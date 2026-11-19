@@ -36,7 +36,6 @@ import { ACTIVE_BUILD_VERSION, manualForceCloudPurgeAndReload } from '../utils/v
 import { purgeUserSessionAndLogout } from '../utils/cloudUserSync';
 import { OrganicCardReveal } from '../utils/useCardScrollReveal';
 import { DeviceIdentityCard } from './DeviceIdentityCard';
-import { CloudAuthCard } from './CloudAuthCard';
 import { TCB_CLOUD_ENABLED } from '../utils/cloudbase';
 
 interface ProfilePageViewProps {
@@ -202,6 +201,13 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
     setIsAuthModalOpen(true);
   };
 
+  /* 【2026-11-20】访客态 UID 兜底：uid 为占位字符串 'guest' 时，
+     原写法 slice(-4) 会截出 "uest"，页面上出现「UID: uest」这种断头文案。
+     统一在源头判定，三处尾号展示全部走这里。 */
+  const isGuestIdentity = isSignedOut || !userProfile.uid || String(userProfile.uid) === 'guest';
+  const uidTail4 = isGuestIdentity ? '7F72' : String(userProfile.uid).slice(-4).toUpperCase();
+  const uidTail6 = isGuestIdentity ? '7F72E5' : String(userProfile.uid).slice(-6).toUpperCase();
+
   // If user opened embedded profile/settings page
   if (isProfileEditOpen) {
     return (
@@ -235,7 +241,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   window.history.back();
                 }
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-brand-border rounded-lg text-xs font-bold tracking-wide text-brand-dark shadow-sm hover:bg-neutral-50 hover:border-neutral-400 active:scale-95 transition flex-shrink-0 cursor-pointer group"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/72 backdrop-blur-md ring-1 ring-black/[0.07] rounded-lg text-xs font-bold tracking-wide text-brand-dark shadow-[0_1px_2px_rgba(17,24,39,0.05),inset_0_1px_0_rgba(255,255,255,0.8)] hover:bg-white/90 active:scale-95 transition flex-shrink-0 cursor-pointer group"
               aria-label="返回点餐"
               title="返回点餐"
             >
@@ -254,7 +260,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   setProfileEditTab('profile');
                   setIsProfileEditOpen(true);
                 }}
-                className="inline-flex items-center gap-1 px-2 py-1.5 bg-white border border-brand-border rounded-full text-xs font-bold text-neutral-700 shadow-sm active:scale-95 transition cursor-pointer hover:bg-neutral-50"
+                className="inline-flex items-center gap-1 px-2 py-1.5 bg-white/72 backdrop-blur-md ring-1 ring-black/[0.07] rounded-full text-xs font-bold text-neutral-700 shadow-[0_1px_2px_rgba(17,24,39,0.05),inset_0_1px_0_rgba(255,255,255,0.8)] active:scale-95 transition cursor-pointer hover:bg-white/90"
               >
                 <Edit3 className="w-3.5 h-3.5 text-brand-emerald" />
                 <span>资料设置</span>
@@ -264,7 +270,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 type="button"
                 aria-label="通知"
                 onClick={toggleMemberNotification}
-                className="w-7 h-7 rounded-full bg-white border border-brand-border flex items-center justify-center text-neutral-600 shadow-sm relative active:scale-95 transition flex-shrink-0 cursor-pointer hover:bg-neutral-50"
+                className="w-7 h-7 rounded-full bg-white/72 backdrop-blur-md ring-1 ring-black/[0.07] flex items-center justify-center text-neutral-600 shadow-[0_1px_2px_rgba(17,24,39,0.05)] relative active:scale-95 transition flex-shrink-0 cursor-pointer hover:bg-white/90"
                 title={isNotificationOn ? '通知已开启（点击关闭）' : '通知已关闭（点击开启）'}
               >
                 <Bell className={`w-3.5 h-3.5 ${isNotificationOn ? 'text-neutral-800' : 'text-neutral-400'}`} />
@@ -277,7 +283,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
         {/* BEGIN: UserProfileBar */}
         <OrganicCardReveal className="w-full">
-          <section className="bg-white rounded-xl p-3 border border-brand-border shadow-card flex items-center justify-between" data-purpose="user-profile-summary">
+          <section className="bg-white/72 backdrop-blur-xl rounded-2xl p-3 ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] flex items-center justify-between" data-purpose="user-profile-summary">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             {/* Avatar with verified check badge */}
             <div className="relative flex-shrink-0">
@@ -305,22 +311,22 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 <span className="text-xs font-bold text-neutral-900 tracking-tight truncate">
                   {isSignedOut ? '访客食客 (未登录)' : userProfile.nickname || '黑曜石先锋食客 #7F72E5'}
                 </span>
-                <span className="text-[10px] bg-neutral-100 text-neutral-500 font-medium px-1.5 py-0.2 rounded border border-neutral-200">
-                  UID: {isSignedOut ? 'GUEST' : userProfile.uid ? userProfile.uid.slice(-4) : '72e5'}
+                <span className="text-[10px] whitespace-nowrap shrink-0 bg-black/[0.05] text-neutral-500 font-medium px-1.5 py-0.2 rounded ring-1 ring-black/[0.05]">
+                  UID: {isGuestIdentity ? 'GUEST' : uidTail4}
                 </span>
               </div>
-              <div className="flex items-center gap-1 text-[11px] text-neutral-500 mt-1">
-                <span className="font-medium">{isSignedOut ? '未绑定手机号' : userProfile.phone || '138-0000-6357'}</span>
-                <span className="text-neutral-300">·</span>
+              <div className="flex items-center gap-1 text-[11px] text-neutral-500 mt-1 min-w-0">
+                <span className="font-medium whitespace-nowrap">{isSignedOut ? '未绑定手机号' : userProfile.phone || '138-0000-6357'}</span>
+                <span className="text-neutral-300 shrink-0">·</span>
                 {TCB_CLOUD_ENABLED ? (
-                  <span className="inline-flex items-center gap-0.5 text-brand-emerald font-medium">
-                    <Cloud className="w-3 h-3" />
-                    云函数已打通
+                  <span className="inline-flex items-center gap-0.5 text-brand-emerald font-medium min-w-0">
+                    <Cloud className="w-3 h-3 shrink-0" />
+                    <span className="truncate">云函数已打通</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-0.5 text-neutral-400 font-medium">
-                    <Cloud className="w-3 h-3" />
-                    本地演示模式 · 未连接云端
+                  <span className="inline-flex items-center gap-0.5 text-neutral-400 font-medium min-w-0">
+                    <Cloud className="w-3 h-3 shrink-0" />
+                    <span className="truncate">本地演示模式 · 未连接云端</span>
                   </span>
                 )}
               </div>
@@ -338,7 +344,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             <button
               type="button"
               onClick={() => handleOpenAuth('presets')}
-              className="inline-flex items-center gap-0.5 px-2 py-1.5 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 rounded-md text-neutral-700 text-xs font-semibold tracking-tight transition active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-0.5 px-2 py-1.5 bg-black/[0.05] hover:bg-black/[0.09] ring-1 ring-black/[0.07] rounded-md text-neutral-700 text-xs font-semibold tracking-tight transition active:scale-95 cursor-pointer"
             >
               <UserCheck className="w-3.5 h-3.5 text-brand-emerald" />
               <span>换号</span>
@@ -443,7 +449,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                     <div className="w-[2px] h-full bg-white" />
                   </div>
                   <span className="mt-1 text-[10px] tracking-widest text-neutral-300 font-bold leading-none">
-                    VIP · {userProfile.uid ? userProfile.uid.slice(-4).toUpperCase() : '7F72'} · E500 · 8892
+                    VIP · {uidTail4} · E500 · 8892
                   </span>
                 </div>
               </div>
@@ -502,7 +508,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] text-neutral-400">食客身份</span>
                     <span className="text-xs font-bold text-amber-400">
-                      #{userProfile.uid ? userProfile.uid.slice(-6).toUpperCase() : '7F72E5'}
+                      #{uidTail6}
                     </span>
                   </div>
                   <div className="text-[11px] text-neutral-300 flex flex-col gap-0.5">
@@ -533,23 +539,20 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
         </OrganicCardReveal>
         {/* END: DeviceIdentity */}
 
-        {/* BEGIN: CloudAuth（阶段四增强：可选登录，同账号跨设备同一人） */}
-        <OrganicCardReveal className="w-full">
-          <CloudAuthCard />
-        </OrganicCardReveal>
-        {/* END: CloudAuth */}
+        {/* CloudAuth（账号（可选）卡片）已按需求整块移除：
+            登录/注册仍可通过顶部「换号」、Account & Security 里的「注册 / 登录」进入 UserAuthModal。 */}
 
         {/* BEGIN: AccountAndSecurity */}
         <OrganicCardReveal className="w-full">
         <section data-purpose="account-and-security">
           <h3 className="text-base font-black tracking-tight text-neutral-900 mb-2">Account &amp; Security</h3>
-          <div className="bg-white rounded-xl border border-brand-border shadow-card divide-y divide-neutral-100 overflow-hidden">
+          <div className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] divide-y divide-black/[0.05] overflow-hidden">
             {/* Exclusive Perks Box */}
-            <div className="p-3 bg-neutral-50/60">
+            <div className="p-3 bg-black/[0.02]">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs font-bold text-neutral-900 tracking-tight">Exclusive Perks</span>
-                  <span className="text-[10px] font-semibold text-brand-emerald bg-brand-emeraldMuted px-2 py-0.5 rounded-full border border-emerald-200">
+                  <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-500/10 px-2 py-0.5 rounded-full ring-1 ring-emerald-500/20">
                     4 项尊享权益
                   </span>
                 </div>
@@ -566,7 +569,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                       handlePerkClick('Priority Radar');
                     }
                   }}
-                  className="bg-white rounded-lg p-2 border border-brand-border text-center shadow-sm flex flex-col items-center justify-center gap-1 hover:border-neutral-400 transition cursor-pointer active:scale-95"
+                  className="bg-white/80 rounded-lg p-2 ring-1 ring-black/[0.06] text-center flex flex-col items-center justify-center gap-1 hover:ring-black/[0.14] transition cursor-pointer active:scale-95"
                 >
                   <div className="w-7 h-7 rounded-full bg-neutral-50 flex items-center justify-center text-neutral-800">
                     <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
@@ -577,7 +580,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handlePerkClick('Free Delivery')}
-                  className="bg-white rounded-lg p-2 border border-brand-border text-center shadow-sm flex flex-col items-center justify-center gap-1 hover:border-neutral-400 transition cursor-pointer active:scale-95"
+                  className="bg-white/80 rounded-lg p-2 ring-1 ring-black/[0.06] text-center flex flex-col items-center justify-center gap-1 hover:ring-black/[0.14] transition cursor-pointer active:scale-95"
                 >
                   <div className="w-7 h-7 rounded-full bg-neutral-50 flex items-center justify-center text-neutral-800">
                     <Truck className="w-3.5 h-3.5 text-brand-emerald" />
@@ -588,7 +591,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handlePerkClick('VIP Support')}
-                  className="bg-white rounded-lg p-2 border border-brand-border text-center shadow-sm flex flex-col items-center justify-center gap-1 hover:border-neutral-400 transition cursor-pointer active:scale-95"
+                  className="bg-white/80 rounded-lg p-2 ring-1 ring-black/[0.06] text-center flex flex-col items-center justify-center gap-1 hover:ring-black/[0.14] transition cursor-pointer active:scale-95"
                 >
                   <div className="w-7 h-7 rounded-full bg-neutral-50 flex items-center justify-center text-neutral-800">
                     <Headset className="w-3.5 h-3.5 text-neutral-700" />
@@ -599,7 +602,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handlePerkClick('Monthly Gift')}
-                  className="bg-white rounded-lg p-2 border border-brand-border text-center shadow-sm flex flex-col items-center justify-center gap-1 hover:border-neutral-400 transition cursor-pointer active:scale-95"
+                  className="bg-white/80 rounded-lg p-2 ring-1 ring-black/[0.06] text-center flex flex-col items-center justify-center gap-1 hover:ring-black/[0.14] transition cursor-pointer active:scale-95"
                 >
                   <div className="w-7 h-7 rounded-full bg-neutral-50 flex items-center justify-center text-neutral-800">
                     <Gift className="w-3.5 h-3.5 text-amber-500" />
@@ -618,16 +621,16 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   setIsCouponsOpen(true);
                 }
               }}
-              className="p-3 hover:bg-neutral-50 transition flex items-center justify-between cursor-pointer"
+              className="p-3 hover:bg-black/[0.03] transition flex items-center justify-between cursor-pointer"
             >
               <div className="flex items-start gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-white flex-shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-lg bg-amber-500/12 text-amber-600 ring-1 ring-amber-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <Ticket className="w-4 h-4" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-bold text-neutral-900">我的优惠券包</span>
-                    <span className="text-[9px] font-bold px-1.5 py-0.2 bg-amber-500/20 text-amber-500 border border-amber-500/30 rounded">
+                    <span className="text-[9px] font-bold px-1.5 py-0.2 bg-amber-500/12 text-amber-700 ring-1 ring-amber-500/20 rounded">
                       {availableCouponsCount} 张可用
                     </span>
                   </div>
@@ -637,7 +640,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 </div>
               </div>
               <div className="flex items-center gap-0.5 text-xs text-brand-emerald font-semibold flex-shrink-0 ml-2">
-                <span className="bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded text-[11px]">
+                <span className="bg-black/[0.05] ring-1 ring-black/[0.05] px-1.5 py-0.2 rounded text-[11px] text-neutral-600">
                   管理与兑换
                 </span>
                 <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
@@ -645,9 +648,9 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             </div>
 
             {/* Auth Center Row */}
-            <div className="p-3 bg-emerald-50/40 hover:bg-emerald-50/70 transition flex items-center justify-between">
+            <div className="p-3 bg-black/[0.02] hover:bg-black/[0.04] transition flex items-center justify-between">
               <div className="flex items-start gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-brand-emerald flex items-center justify-center text-white flex-shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-lg bg-emerald-500/12 text-emerald-700 ring-1 ring-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <KeyRound className="w-4 h-4" />
                 </div>
                 <div>
@@ -665,7 +668,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
               <button
                 type="button"
                 onClick={() => handleOpenAuth('sms')}
-                className="flex-shrink-0 ml-2 inline-flex items-center gap-0.5 text-xs font-bold text-brand-emerald border border-brand-emerald/40 px-2.5 py-1 rounded-full bg-white hover:bg-emerald-50 active:scale-95 transition cursor-pointer"
+                className="flex-shrink-0 ml-2 inline-flex items-center gap-0.5 text-xs font-bold text-[#14181C] ring-1 ring-black/15 px-2.5 py-1 rounded-full bg-white/70 hover:bg-black/[0.04] active:scale-95 transition cursor-pointer"
               >
                 注册 / 登录
                 <ChevronRight className="w-3 h-3 stroke-[2.5]" />
@@ -678,10 +681,10 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 setProfileEditTab('addresses');
                 setIsProfileEditOpen(true);
               }}
-              className="p-3 hover:bg-neutral-50 transition flex items-center justify-between cursor-pointer"
+              className="p-3 hover:bg-black/[0.03] transition flex items-center justify-between cursor-pointer"
             >
               <div className="flex items-start gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-neutral-100 flex items-center justify-center text-neutral-700 flex-shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-lg bg-black/[0.05] flex items-center justify-center text-neutral-700 flex-shrink-0 mt-0.5">
                   <User className="w-4 h-4" />
                 </div>
                 <div>
@@ -690,7 +693,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 </div>
               </div>
               <div className="flex items-center gap-0.5 text-xs text-brand-emerald font-semibold flex-shrink-0">
-                <span className="bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded text-[11px]">
+                <span className="bg-black/[0.05] ring-1 ring-black/[0.05] px-1.5 py-0.2 rounded text-[11px] text-neutral-600">
                   {userProfile.addresses?.length || 1} 个地址
                 </span>
                 <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
@@ -700,10 +703,10 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             {/* Payment Methods Row */}
             <div
               onClick={() => setActiveModal('payment')}
-              className="p-3 hover:bg-neutral-50 transition flex items-center justify-between cursor-pointer"
+              className="p-3 hover:bg-black/[0.03] transition flex items-center justify-between cursor-pointer"
             >
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-neutral-100 flex items-center justify-center text-neutral-700 flex-shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-black/[0.05] flex items-center justify-center text-neutral-700 flex-shrink-0">
                   <CreditCard className="w-4 h-4" />
                 </div>
                 <span className="text-xs font-bold text-neutral-900">Payment Methods</span>
@@ -714,10 +717,10 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             {/* Privacy & Security Row */}
             <div
               onClick={() => setActiveModal('security')}
-              className="p-3 hover:bg-neutral-50 transition flex items-center justify-between cursor-pointer"
+              className="p-3 hover:bg-black/[0.03] transition flex items-center justify-between cursor-pointer"
             >
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-neutral-100 flex items-center justify-center text-neutral-700 flex-shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-black/[0.05] flex items-center justify-center text-neutral-700 flex-shrink-0">
                   <Shield className="w-4 h-4" />
                 </div>
                 <span className="text-xs font-bold text-neutral-900">Privacy &amp; Security</span>
@@ -734,7 +737,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   openDevAuthModal();
                 }
               }}
-              className="p-3 hover:bg-neutral-50 transition flex items-center justify-between cursor-pointer"
+              className="p-3 hover:bg-black/[0.03] transition flex items-center justify-between cursor-pointer"
             >
               <div className="flex items-start gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-neutral-100 flex items-center justify-center text-neutral-600 flex-shrink-0 mt-0.5">
@@ -760,7 +763,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             {/* Version & Cloud Sync Governance Row */}
             <div className="p-3 hover:bg-neutral-50 transition flex items-center justify-between border-t border-neutral-100">
               <div className="flex items-start gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5 border border-emerald-200">
+                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-700 ring-1 ring-emerald-500/15 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <Cloud className="w-4 h-4" />
                 </div>
                 <div>
@@ -789,7 +792,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   );
                   manualForceCloudPurgeAndReload();
                 }}
-                className="flex-shrink-0 ml-2 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-2.5 py-1 rounded-lg transition active:scale-95 cursor-pointer"
+                className="flex-shrink-0 ml-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#14181C] bg-black/[0.05] hover:bg-black/[0.09] ring-1 ring-black/10 px-2.5 py-1 rounded-lg transition active:scale-95 cursor-pointer"
                 title={TCB_CLOUD_ENABLED ? '清空本地所有旧版本缓存并从云端拉取最新数据' : '清空本地所有旧版本缓存并刷新页面'}
               >
                 <RotateCw className="w-3 h-3" />
@@ -808,7 +811,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             aria-label="切换用户"
             title="切换 / 注册新号"
             onClick={() => handleOpenAuth('presets')}
-            className="w-11 h-11 bg-white border border-brand-border rounded-xl text-neutral-700 shadow-sm hover:bg-neutral-50 flex items-center justify-center transition active:scale-95 cursor-pointer"
+            className="w-11 h-11 bg-white/72 backdrop-blur-md ring-1 ring-black/[0.07] rounded-xl text-neutral-700 shadow-[0_8px_24px_-14px_rgba(17,24,39,0.3)] hover:bg-white/90 flex items-center justify-center transition active:scale-95 cursor-pointer"
           >
             <UserCheck className="w-5 h-5 text-neutral-700" />
           </button>
@@ -818,7 +821,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             aria-label="安全退出"
             title="安全退出登录"
             onClick={handleSignOut}
-            className="w-11 h-11 bg-white border border-red-200 rounded-xl text-red-600 shadow-sm hover:bg-red-50/50 flex items-center justify-center transition active:scale-95 cursor-pointer"
+            className="w-11 h-11 bg-white/72 backdrop-blur-md ring-1 ring-red-500/20 rounded-xl text-red-600 shadow-[0_8px_24px_-14px_rgba(17,24,39,0.3)] hover:bg-red-50/60 flex items-center justify-center transition active:scale-95 cursor-pointer"
           >
             <LogOut className="w-5 h-5 text-red-500" />
           </button>
