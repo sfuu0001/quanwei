@@ -182,19 +182,29 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
-        className={`relative flex items-center justify-center rounded border transition cursor-pointer select-none group shrink-0 shadow-xs ${
-          dockLabel ? 'h-[44px] w-8 sm:w-8.5 flex-col gap-0.5' : 'w-7 h-7'
+        className={`relative flex items-center justify-center rounded border transition cursor-pointer select-none group shrink-0 ${
+          dockLabel ? 'h-[44px] w-8 sm:w-8.5 flex-col gap-0.5 shadow-none' : 'w-7 h-7 shadow-xs'
         } ${
-          isOpen
-            ? 'bg-black text-white border-black ring-2 ring-neutral-400/30'
-            : 'bg-[#1a1a17] hover:bg-black text-white border-white/10'
+          dockLabel
+            ? /* 底栏内是「工具入口」不是 tab：压暗改为浅色玻璃块，避免与激活项的黑胶囊连成一片 */
+              isOpen
+              ? 'bg-[#14181C] text-white border-[#14181C]'
+              : 'bg-black/[0.06] hover:bg-black/[0.1] text-[#14181C] border-black/[0.08]'
+            : isOpen
+              ? 'bg-black text-white border-black ring-2 ring-neutral-400/30'
+              : 'bg-[#1a1a17] hover:bg-black text-white border-white/10'
         }`}
         title={`全域工作台与角色切换 (当前: ${currentRoleConfig.title} · ${activeIdentity.tier} ${activeIdentity.name})`}
         aria-label={`切换工作台角色，当前为${currentRoleConfig.title}`}
       >
-        <CurrentIcon className="w-3.5 h-3.5 stroke-current transition-transform duration-fast group-hover:scale-110" />
+        <CurrentIcon
+          className={`stroke-current transition-transform duration-fast group-hover:scale-110 ${
+            dockLabel ? 'w-[15px] h-[15px]' : 'w-3.5 h-3.5'
+          }`}
+          strokeWidth={dockLabel ? 1.8 : undefined}
+        />
         {dockLabel && (
-          <span className="text-[7.5px] tabular-nums tracking-tighter leading-none font-semibold">
+          <span className="text-[8px] tabular-nums tracking-tight leading-none font-semibold">
             {dockLabel}
           </span>
         )}

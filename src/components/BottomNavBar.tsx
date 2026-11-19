@@ -449,10 +449,10 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
       <footer
         id="bottom-navbar-outer-wrapper"
         ref={footerRef}
-        className="w-full shrink-0 z-40 flex flex-col bg-white select-none relative border-t border-neutral-200/80 pb-[env(safe-area-inset-bottom,0px)]"
+        className="w-full shrink-0 z-40 flex flex-col bg-transparent select-none relative pb-[env(safe-area-inset-bottom,0px)]"
       >
-        {/* 祖容器上侧柔和环境光渐变投影 */}
-        <div className="absolute -top-3 left-0 right-0 h-3 pointer-events-none bg-gradient-to-t from-black/[0.04] to-transparent z-10" />
+        {/* 悬浮底座上方的柔和环境光：让玻璃条与页面之间有一层空气感，不再是硬切线 */}
+        <div className="absolute -top-5 left-0 right-0 h-5 pointer-events-none bg-gradient-to-t from-black/[0.05] to-transparent" />
 
         {/* 上层平行常驻：购物车结算条
             原条件：仅点餐主界面(home)且购物车非空 —— 桌主开台后一旦切到订单/会员等页，
@@ -501,7 +501,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
           onMouseDown={(e) => {
             if (e.button === 0) handlePointerDown(e.clientX, e.clientY);
           }}
-          className="relative flex items-center h-[58px] sm:h-[60px] px-1 py-1.5 text-center bg-white border-t border-neutral-200/80 w-full max-w-xl mx-auto overflow-visible select-none touch-none shadow-[0_-2px_12px_rgba(0,0,0,0.03)]"
+          className="relative flex items-center h-[58px] sm:h-[60px] px-1.5 py-1.5 text-center w-[calc(100%_-_20px)] max-w-xl mx-auto mb-2 rounded-[20px] overflow-visible select-none touch-none bg-white/72 backdrop-blur-2xl backdrop-saturate-150 ring-1 ring-black/[0.08] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)]"
         >
           {navTabs.map((tab, idx) => {
             const isActive = tab.id === effectiveActiveTab;
@@ -543,10 +543,10 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
                 transition={DOCK_SPRING}
                 /* 按压反馈：轻微内缩，松手回弹；与 140ms 预选择长按互补，不抢手势 */
                 whileTap={reduceMotion ? undefined : { scale: 0.94 }}
-                className={`relative flex items-center justify-center h-[44px] sm:h-[46px] my-auto cursor-pointer select-none rounded-xl transition-colors duration-normal ${
+                className={`relative flex items-center justify-center h-[44px] sm:h-[46px] my-auto cursor-pointer select-none rounded-[14px] transition-colors duration-normal ${
                   isActive
-                    ? 'flex-[2] sm:flex-[2.2] min-w-0 mx-0.5 text-[#1E40AF] flex-row gap-1.5 px-2 sm:px-2.5'
-                    : 'flex-1 min-w-0 mx-0.5 text-[#374151] flex-col py-0.5 px-0.5 group hover:bg-neutral-100/90 active:bg-neutral-200/60'
+                    ? 'flex-[1.9] sm:flex-[2] min-w-0 mx-0.5 flex-row gap-1 px-2 text-white'
+                    : 'flex-1 min-w-0 mx-0.5 flex-col gap-[3px] py-0.5 px-0.5 group text-[#6B7480] hover:text-[#14181C]'
                 }`}
               >
                 {/* 高亮指示器：全栏共用同一个 layoutId —— 切换时从旧按钮「滑」到新按钮，
@@ -556,11 +556,11 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
                     aria-hidden
                     layoutId={reduceMotion ? undefined : 'dock-active-pill'}
                     transition={DOCK_SPRING}
-                    style={{ borderRadius: 12 }}
-                    className={`absolute inset-0 rounded-xl bg-white border-[1.5px] border-[#1E40AF] pointer-events-none ${
+                    style={{ borderRadius: 14 }}
+                    className={`absolute inset-0 rounded-[14px] bg-gradient-to-b from-[#242A31] to-[#14181C] ring-1 pointer-events-none ${
                       isPreselecting && !isCancelZone
-                        ? 'ring-2 ring-blue-500/50 shadow-[0_0_12px_rgba(30,64,175,0.25)]'
-                        : 'shadow-[0_2px_8px_rgba(30,64,175,0.12)]'
+                        ? 'ring-white/25 shadow-[0_8px_22px_-8px_rgba(20,24,28,0.65),inset_0_1px_0_rgba(255,255,255,0.18)]'
+                        : 'ring-black/20 shadow-[0_6px_16px_-8px_rgba(20,24,28,0.55),inset_0_1px_0_rgba(255,255,255,0.12)]'
                     }`}
                   />
                 )}
@@ -576,12 +576,14 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
                 >
                   {/* 图标容器与角标 */}
                   <div className="relative flex items-center justify-center shrink-0">
+                    {/* 图标：尺寸统一 18px（不再 16↔20 跳变），只用描边粗细与颜色区分状态。
+                        细描边配圆头圆角，观感更柔；激活加粗到 2 保证小尺寸下的识别力。 */}
                     <tab.icon
-                      className={`stroke-current stroke-[1.35] ${
-                        isActive
-                          ? 'w-5 h-5 text-[#1E40AF]'
-                          : 'w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#374151] group-hover:text-black'
+                      className={`w-[18px] h-[18px] stroke-current ${
+                        isActive ? 'stroke-[2]' : 'stroke-[1.6]'
                       }`}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
                     />
 
                     {/* 状态徽标 (红底消息数 / 橙底工单数)：数值变化时以 key 重挂 → 弹入反馈。
@@ -594,7 +596,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
                           animate={reduceMotion ? { opacity: 1 } : { scale: 1, y: 0, opacity: 1 }}
                           exit={reduceMotion ? { opacity: 0 } : { scale: 0.4, y: 2, opacity: 0 }}
                           transition={BADGE_SPRING}
-                          className={`absolute -top-1.5 -right-2 text-white tabular-nums text-[7px] font-bold px-1 rounded-full leading-tight shadow-xs pointer-events-none origin-center ${
+                          className={`absolute -top-1.5 -right-2 text-white tabular-nums text-[8px] font-bold px-1 rounded-full leading-[1.35] shadow-xs pointer-events-none origin-center ring-[1.5px] ring-white/95 ${
                             tab.badgeType === 'red' ? 'bg-[#FF3B30]' : 'bg-[#FF9900]'
                           }`}
                         >
@@ -631,10 +633,10 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: reduceMotion ? 0 : 0.18, ease: [0.2, 0, 0, 1] }}
-                    className={`tracking-tight whitespace-nowrap ${
+                    className={`whitespace-nowrap ${
                       isActive
-                        ? 'text-xs sm:text-[12.5px] font-bold text-[#1E40AF]'
-                        : 'text-[8.5px] sm:text-[9px] font-semibold text-[#4B5563] group-hover:text-black leading-none truncate max-w-full text-center'
+                        ? 'tracking-tight text-[12.5px] font-bold text-white'
+                        : 'tracking-[0.01em] text-[9px] font-semibold leading-none truncate max-w-full text-center'
                     }`}
                   >
                     {tab.label}
@@ -672,18 +674,18 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               style={{
                 left: `${Math.max(65, Math.min(typeof window !== 'undefined' ? window.innerWidth - 65 : 300, cursorPos.x))}px`
               }}
-              className="fixed bottom-[74px] -translate-x-1/2 z-50 pointer-events-none select-none"
+              className="fixed bottom-[78px] -translate-x-1/2 z-50 pointer-events-none select-none"
             >
               <div
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full backdrop-blur-xl shadow-2xl border text-xs font-semibold whitespace-nowrap transition-colors duration-fast ${
+                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full backdrop-blur-2xl text-xs font-semibold whitespace-nowrap transition-colors duration-fast ring-1 ${
                   isCancelZone
-                    ? 'bg-red-950/92 border-red-500/60 text-red-200 shadow-[0_4px_16px_rgba(239,68,68,0.3)]'
-                    : 'bg-neutral-950/92 border-blue-500/60 text-white shadow-[0_4px_20px_rgba(30,64,175,0.35)]'
+                    ? 'bg-[#3B1214]/92 ring-red-400/40 text-red-100 shadow-[0_8px_24px_-10px_rgba(239,68,68,0.55)]'
+                    : 'bg-[#14181C]/92 ring-white/15 text-white shadow-[0_10px_28px_-12px_rgba(17,24,39,0.7)]'
                 }`}
               >
                 {isCancelZone ? (
                   <>
-                    <XCircle className="w-3.5 h-3.5 text-red-400 shrink-0 animate-pulse" />
+                    <XCircle className="w-3.5 h-3.5 text-red-300 shrink-0 animate-pulse" />
                     <span>松开取消切换</span>
                   </>
                 ) : (
@@ -691,12 +693,12 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
                     {(() => {
                       const currentPreview = navTabs.find((t) => t.id === previewTab);
                       const IconComponent = currentPreview?.icon || UtensilsCrossed;
-                      return <IconComponent className="w-3.5 h-3.5 text-blue-400 shrink-0 animate-pulse" />;
+                      return <IconComponent className="w-3.5 h-3.5 text-white/75 shrink-0 animate-pulse" strokeWidth={1.9} />;
                     })()}
                     <span className="font-bold tracking-tight">
                       切至「{navTabs.find((t) => t.id === previewTab)?.label || '目标'}」
                     </span>
-                    <span className="text-[10px] text-blue-300 font-normal bg-blue-500/25 px-1.5 py-0.5 rounded-full">
+                    <span className="text-[10px] text-white/85 font-normal bg-white/15 px-1.5 py-0.5 rounded-full">
                       松开即达
                     </span>
                   </>
@@ -706,7 +708,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               {/* 向下微光三角指示针，垂直瞄准手指触摸落点 */}
               <div
                 className={`w-0 h-0 mx-auto border-x-[5px] border-x-transparent border-t-[6px] transition-colors duration-fast ${
-                  isCancelZone ? 'border-t-red-500/60' : 'border-t-blue-500/60'
+                  isCancelZone ? 'border-t-red-400/45' : 'border-t-[#14181C]/92'
                 }`}
               />
             </motion.div>
