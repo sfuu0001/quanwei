@@ -28,3 +28,10 @@ dist-deploy.tar.gz
 
 # 本机部署指纹记录（防并发覆盖提醒用）
 .deploy-state
+
+# 会话验证截图（不入库）
+scripts/cw-*.png
+scripts/cw-r*.png
+scripts/m-*.png
+scripts/*.png
+scripts/*.html
