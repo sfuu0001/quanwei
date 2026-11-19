@@ -100,7 +100,7 @@ export const DeviceIdentityCard: React.FC = () => {
   return (
     <section data-purpose="device-identity" className="w-full">
       <h3 className="text-base font-black tracking-tight text-neutral-900 mb-2">同桌身份</h3>
-      <div className="bg-white rounded-xl border border-brand-border shadow-card p-3">
+      <div className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] p-3.5">
         <div className="flex items-center gap-2 mb-2">
           <Smartphone className="w-4 h-4 text-neutral-500" />
           <span className="text-xs font-bold text-neutral-900 tracking-tight">本机设备码</span>
@@ -108,7 +108,7 @@ export const DeviceIdentityCard: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2 mb-3">
-          <div className="flex-1 bg-neutral-50 border border-neutral-200 rounded-lg px-3 py-2">
+          <div className="flex-1 bg-white/70 ring-1 ring-black/[0.08] rounded-lg px-3 py-2">
             <span className="font-mono text-lg font-black tracking-[0.3em] text-neutral-900">
               {deviceCode || '------'}
             </span>
@@ -139,7 +139,7 @@ export const DeviceIdentityCard: React.FC = () => {
               onChange={(e) => setInput(e.target.value.toUpperCase().slice(0, 6))}
               placeholder={inSession ? '就餐中不可对齐' : '输入 6 位设备码'}
               disabled={inSession}
-              className="flex-1 bg-neutral-50 border border-neutral-200 rounded-lg px-3 py-2 font-mono text-sm tracking-widest outline-none focus:border-neutral-400 disabled:bg-neutral-100 disabled:text-neutral-400"
+              className="flex-1 bg-white/70 ring-1 ring-black/[0.08] rounded-lg px-3 py-2 font-mono text-sm tracking-widest outline-none focus:bg-white focus:ring-black/25 disabled:bg-black/[0.05] disabled:text-neutral-400"
             />
             <button
               type="button"
@@ -147,8 +147,8 @@ export const DeviceIdentityCard: React.FC = () => {
               disabled={busy || input.length !== 6 || inSession}
               className={`px-3 py-2 rounded-lg text-xs font-bold flex items-center gap-1 transition ${
                 busy || input.length !== 6
-                  ? 'bg-neutral-100 text-neutral-400 cursor-not-allowed'
-                  : 'bg-neutral-900 text-white active:scale-95'
+                  ? 'bg-black/[0.06] text-neutral-400 cursor-not-allowed'
+                  : 'bg-[#14181C] text-white shadow-[0_6px_16px_-9px_rgba(20,24,28,0.7)] active:scale-95'
               }`}
             >
               <Link2 className="w-3.5 h-3.5" />

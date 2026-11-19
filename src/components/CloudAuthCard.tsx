@@ -189,12 +189,12 @@ export const CloudAuthCard: React.FC = () => {
   };
 
   const inputCls =
-    'w-full bg-neutral-50 border border-neutral-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-neutral-400';
+    'w-full bg-white/70 ring-1 ring-black/[0.08] rounded-lg px-3 py-2 text-sm outline-none transition focus:bg-white focus:ring-black/25 focus:shadow-[0_0_0_3px_rgba(20,24,28,0.06)] placeholder:text-neutral-400';
 
   return (
     <section data-purpose="cloud-auth" className="w-full">
       <h3 className="text-base font-black tracking-tight text-neutral-900 mb-2">账号（可选）</h3>
-      <div className="bg-white rounded-xl border border-brand-border shadow-card p-3">
+      <div className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] p-3.5">
         {user ? (
           <div className="space-y-2.5">
             <div className="flex items-center gap-2">
@@ -209,7 +209,7 @@ export const CloudAuthCard: React.FC = () => {
               <button
                 type="button"
                 onClick={handleChangePassword}
-                className="flex-1 py-2 rounded-lg border border-neutral-200 text-xs font-bold text-neutral-700 active:scale-95 transition"
+                className="flex-1 py-2 rounded-lg bg-white/70 ring-1 ring-black/[0.08] text-xs font-bold text-neutral-700 active:scale-95 transition"
               >
                 修改密码
               </button>
@@ -217,7 +217,7 @@ export const CloudAuthCard: React.FC = () => {
                 type="button"
                 onClick={handleSignOut}
                 disabled={busy}
-                className="flex-1 py-2 rounded-lg bg-neutral-900 text-white text-xs font-bold flex items-center justify-center gap-1 active:scale-95 transition"
+                className="flex-1 py-2 rounded-lg bg-[#14181C] text-white text-xs font-bold flex items-center justify-center gap-1 active:scale-95 transition shadow-[0_6px_16px_-9px_rgba(20,24,28,0.7)]"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 退出登录
@@ -227,7 +227,7 @@ export const CloudAuthCard: React.FC = () => {
           </div>
         ) : (
           <>
-            <div className="flex gap-1 mb-2.5 bg-neutral-100 rounded-lg p-1">
+            <div className="flex gap-1 mb-3 bg-black/[0.05] ring-1 ring-black/[0.04] rounded-xl p-1">
               {([
                 ['password', '密码登录'],
                 ['otp', '验证码登录'],
@@ -237,8 +237,10 @@ export const CloudAuthCard: React.FC = () => {
                   key={key}
                   type="button"
                   onClick={() => { setTab(key); reset(); setMsg(''); }}
-                  className={`flex-1 py-1.5 rounded-md text-[11px] font-bold transition ${
-                    tab === key ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-500'
+                  className={`flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-all duration-normal ${
+                    tab === key
+                      ? 'bg-white text-neutral-900 shadow-[0_2px_8px_-2px_rgba(17,24,39,0.18)] ring-1 ring-black/[0.05]'
+                      : 'text-neutral-500 hover:text-neutral-800'
                   }`}
                 >
                   {label}
@@ -284,7 +286,7 @@ export const CloudAuthCard: React.FC = () => {
                   type="button"
                   onClick={handlePasswordLogin}
                   disabled={busy}
-                  className="w-full py-2 rounded-lg bg-neutral-900 text-white text-xs font-bold active:scale-95 transition"
+                  className="w-full py-2 rounded-lg bg-[#14181C] text-white text-xs font-bold active:scale-95 transition shadow-[0_6px_16px_-9px_rgba(20,24,28,0.7)]"
                 >
                   {busy ? '登录中…' : '登录'}
                 </button>
@@ -296,7 +298,7 @@ export const CloudAuthCard: React.FC = () => {
                     type="button"
                     onClick={otpSent ? handleVerifyLoginOtp : handleSendLoginOtp}
                     disabled={busy}
-                    className="flex-1 py-2 rounded-lg bg-neutral-900 text-white text-xs font-bold active:scale-95 transition"
+                    className="flex-1 py-2 rounded-lg bg-[#14181C] text-white text-xs font-bold active:scale-95 transition shadow-[0_6px_16px_-9px_rgba(20,24,28,0.7)]"
                   >
                     {busy ? '处理中…' : otpSent ? '验证并登录' : '发送验证码'}
                   </button>
@@ -304,7 +306,7 @@ export const CloudAuthCard: React.FC = () => {
                     <button
                       type="button"
                       onClick={reset}
-                      className="px-3 py-2 rounded-lg border border-neutral-200 text-xs font-bold text-neutral-600"
+                      className="px-3 py-2 rounded-lg bg-white/70 ring-1 ring-black/[0.08] text-xs font-bold text-neutral-600"
                     >
                       重来
                     </button>
@@ -317,7 +319,7 @@ export const CloudAuthCard: React.FC = () => {
                   type="button"
                   onClick={pending ? handleCompleteSignup : handleSendSignupOtp}
                   disabled={busy}
-                  className="w-full py-2 rounded-lg bg-neutral-900 text-white text-xs font-bold active:scale-95 transition"
+                  className="w-full py-2 rounded-lg bg-[#14181C] text-white text-xs font-bold active:scale-95 transition shadow-[0_6px_16px_-9px_rgba(20,24,28,0.7)]"
                 >
                   {busy ? '处理中…' : pending ? '验证并注册' : '发送验证码'}
                 </button>

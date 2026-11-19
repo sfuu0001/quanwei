@@ -436,8 +436,13 @@ function MainAppContent() {
       }
       if (e.domain === 'truck' && e.payload) {
         // 跨设备场景：先把远端数据落到本地，再触发重渲染
-        mergeRemoteBusinessStatus(e.payload);   // 营业状态（isOpen/渠道开关）
+        const statusChanged = mergeRemoteBusinessStatus(e.payload);   // 营业状态（isOpen/渠道开关）
         mergeRemoteTruckConfigs(e.payload);     // 餐车配置（位置/围栏/停靠状态）
+        /* 渠道开关 / 打烊的跨设备即时性：合并后派发本地事件，
+           让 DiningModeSelector 等监听方立刻重读状态（否则远端关闭入口，本端要等下一次刷新才知道） */
+        if (statusChanged) {
+          window.dispatchEvent(new CustomEvent('obsidian_business_status_changed', { detail: { source: 'remote-sync' } }));
+        }
       }
       if (e.domain === 'orders' && e.payload) {
         // 【2026-11-09】商家端接单/出餐/完成/取消 → 顾客端订单卡片立即刷新
@@ -453,6 +458,34 @@ function MainAppContent() {
     );
     return off;
   }, []);
+
+  /* 【2026-11-20】商家关闭渠道 → 顾客端正停留的被关入口**静默降级**。
+     · 监听 obsidian_business_status_changed（本地渠道开关与跨设备广播都会派发），
+       挂载时也执行一次，兜住「页面加载时该渠道已关」的场景。
+     · 必须静默 setDiningMode，不能走 handleDiningModeChange——
+       那条路径会弹 toast / 开选座弹层，自动降级不该打扰用户。
+     · 三个渠道全关时保持原模式不动（Header 会兜底把入口全部保留为暂停态）。 */
+  useEffect(() => {
+    const fallbackClosedChannel = () => {
+      const st = getTruckBusinessStatus(truck.id || 'truck-01');
+      const isClosed = (m: DiningMode) =>
+        m === 'delivery' ? st.deliveryOpen === false
+        : m === 'dine_in' ? st.dineInOpen === false
+        : st.pickupOpen === false;
+      setDiningMode((cur) => {
+        if (!isClosed(cur)) return cur;
+        const alt = (['delivery', 'dine_in', 'pickup'] as DiningMode[]).find((m) => m !== cur && !isClosed(m));
+        return alt ?? cur;
+      });
+    };
+    fallbackClosedChannel();
+    window.addEventListener('obsidian_business_status_changed', fallbackClosedChannel);
+    window.addEventListener('obsidian_truck_config_changed', fallbackClosedChannel);
+    return () => {
+      window.removeEventListener('obsidian_business_status_changed', fallbackClosedChannel);
+      window.removeEventListener('obsidian_truck_config_changed', fallbackClosedChannel);
+    };
+  }, [truck.id]);
   // 菜品已成功上行的快照（id -> JSON），供差异上行比对，避免全量重复推送
   const dishesPushedRef = useRef<Map<string, string>>(new Map());
   // 菜品云拉取是否已定论（成功用云端 / 空表已播种 / 不可达）。未定论前不做差异上行。
