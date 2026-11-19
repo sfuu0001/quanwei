@@ -66,6 +66,16 @@ SSH=(ssh -i "$KEY" -o "BindAddress=$LOCAL_IP" -o StrictHostKeyChecking=no -o Con
 SCP=(scp -i "$KEY" -o "BindAddress=$LOCAL_IP" -o StrictHostKeyChecking=no)
 say "出口网卡：$LOCAL_IP"
 
+# 源码新鲜度守卫：线上已上线的 commit 必须是本次部署 HEAD 的祖先。
+# 防分叉树回退：从旧检出（如游离 worktree）构建部署，会把线上新功能整体挤掉。
+LAST_META="$("${SSH[@]}" "$HOST" "cat $BAK/releases/latest.meta 2>/dev/null" | tr -d '\r' | awk '{print $1}')"
+if [ -n "$LAST_META" ] && git cat-file -e "$LAST_META" 2>/dev/null; then
+  if ! git merge-base --is-ancestor "$LAST_META" HEAD 2>/dev/null; then
+    git log -1 --format='%h %s' "$LAST_META" 2>/dev/null
+    die "回退式部署被拦截：线上已上线 $LAST_META，而本次要部署的 $COMMIT 不包含它（分叉/旧检出）。先合并最新代码再发"
+  fi
+fi
+
 # ---------- 0.5 并发防护：指纹比对 + 服务器部署锁 ----------
 # 多会话并发时的覆盖问题：A 部署后，B 用自己的（落后）构建切换 index.html，
 # A 的功能就从入口消失。三道防线：
@@ -278,6 +288,8 @@ say "线上 OK：md5=$REMOTE_MD5  HTTP=$CODE"
 
 # 记录本次部署指纹（下次部署开头比对，发现别人部署过会提醒）
 printf '%s\t%s\t%s\t%s\n' "$ENTRY" "$MD5" "$COMMIT" "$(date '+%Y-%m-%d %H:%M:%S')" > "$STATE_FILE"
+# 写远端源码新鲜度记录（任何树下次部署都会比对，防回退式部署）
+"${SSH[@]}" "$HOST" "echo '$COMMIT $TS' > $BAK/releases/latest.meta && sudo chown 197609:197609 $BAK/releases/latest.meta" 2>/dev/null || true
 
 cat <<EOF
 
