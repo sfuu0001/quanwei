@@ -18,6 +18,7 @@ import type { ResolvedDish } from '../utils/dishStoreEngine';
 // 【2026-11-18 多店】顾客端菜品在 DishItem 上附带门店解析字段（价格/售罄/库存）
 type StoreDish = DishItem & Partial<Pick<ResolvedDish, 'storeSoldOut' | 'soldOutReason' | 'storeStock' | 'linkedHidden' | 'basePrice' | 'storePrice'>>;
 import { useFlyingCart } from '../utils/FlyingCartContext';
+import { DishMediaCarousel } from './DishMediaCarousel';
 import { DishQrCodeModal } from './common/DishQrCodeModal';
 import { CATEGORY_TAXONOMY } from '../data/categoryTaxonomy';
 
@@ -64,7 +65,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null);
   const [selectedRemarks, setSelectedRemarks] = useState<string[]>([]);
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
-  const heroImageRef = useRef<HTMLImageElement | null>(null);
+  const heroImageRef = useRef<HTMLElement | null>(null);
 
   // 当菜品改变或弹窗打开时重置状态
   useEffect(() => {
@@ -234,21 +235,18 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
 
           {/* 可滚动的主内容区 */}
           <div className="flex-1 overflow-y-auto overscroll-contain px-5 sm:px-6 py-3 space-y-5">
-            {/* 1. 顶部居中透明底悬浮大图展台 */}
-            <div className="relative w-full py-2 flex items-center justify-center bg-transparent select-none">
-              <img
-                ref={heroImageRef}
-                src={dish.imageUrl}
+            {/* 1. 顶部居中透明底悬浮大图展台 —— 多媒体旋转木马（图片/GIF/视频，2026-11-20） */}
+            <div className="relative w-full py-2 select-none">
+              <DishMediaCarousel
+                dish={dish}
                 alt={dish.name}
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="max-h-48 sm:max-h-56 w-auto object-contain bg-transparent drop-shadow-[0_10px_20px_rgba(0,0,0,0.1)] transition-transform duration-300 hover:scale-[1.03]"
+                variant="stack"
+                containerRef={heroImageRef}
               />
 
               {/* 特惠气泡标签 */}
               {discountBadgeText && (
-                <div className="absolute top-2 right-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500 text-neutral-950 font-bold text-[11px] shadow-sm">
+                <div className="absolute top-2 right-1 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500 text-neutral-950 font-bold text-[11px] shadow-sm">
                   <Sparkles className="w-3 h-3 text-neutral-950" />
                   <span>{discountBadgeText}</span>
                 </div>

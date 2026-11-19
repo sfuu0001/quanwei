@@ -15,9 +15,17 @@ import type { DishItem } from '../types';
 interface Props {
   dish: Pick<DishItem, 'mediaList' | 'imageUrl' | 'galleryImages'>;
   alt?: string;
+  /**
+   * fill  = 填满宿主（absolute inset-0 + object-cover），用于菜品卡图片区
+   * stack = 透明底悬浮展台（object-contain + drop-shadow），用于详情弹窗头部
+   */
+  variant?: 'fill' | 'stack';
+  /** 外部容器 ref（如详情页飞入购物车动效的起始元素） */
+  containerRef?: React.MutableRefObject<HTMLElement | null>;
 }
 
-export const DishMediaCarousel: React.FC<Props> = ({ dish, alt = '' }) => {
+export const DishMediaCarousel: React.FC<Props> = ({ dish, alt = '', variant = 'fill', containerRef }) => {
+  const isStack = variant === 'stack';
   const reduceMotion = useReducedMotion();
   const items = resolveDishMedia(dish);
   const count = items.length;
@@ -92,11 +100,20 @@ export const DishMediaCarousel: React.FC<Props> = ({ dish, alt = '' }) => {
 
   return (
     <div
+      ref={(el) => {
+        if (containerRef) (containerRef as React.MutableRefObject<HTMLElement | null>).current = el;
+      }}
       aria-roledescription="carousel"
       aria-label={`${alt || '菜品'}媒体轮播（${count} 项）`}
-      className={`absolute inset-0 overflow-hidden select-none bg-black ${
-        count > 1 ? 'cursor-grab active:cursor-grabbing' : ''
-      }`}
+      className={
+        isStack
+          ? `relative w-full flex items-center justify-center select-none overflow-hidden ${
+              count > 1 ? 'cursor-grab active:cursor-grabbing' : ''
+            }`
+          : `absolute inset-0 overflow-hidden select-none bg-black ${
+              count > 1 ? 'cursor-grab active:cursor-grabbing' : ''
+            }`
+      }
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd}
@@ -112,7 +129,14 @@ export const DishMediaCarousel: React.FC<Props> = ({ dish, alt = '' }) => {
         }}
       >
         {items.map((it, i) => (
-          <div key={it.id + i} className="h-full w-full shrink-0 relative bg-black">
+          <div
+            key={it.id + i}
+            className={
+              isStack
+                ? 'h-48 sm:h-56 w-full shrink-0 relative flex items-center justify-center'
+                : 'h-full w-full shrink-0 relative bg-black'
+            }
+          >
             {it.type === 'video' ? (
               <>
                 <video
@@ -124,7 +148,11 @@ export const DishMediaCarousel: React.FC<Props> = ({ dish, alt = '' }) => {
                   controls
                   playsInline
                   preload="metadata"
-                  className="h-full w-full object-cover"
+                  className={
+                    isStack
+                      ? 'max-h-full w-auto object-contain'
+                      : 'h-full w-full object-cover'
+                  }
                 />
                 {/* 未播放时居中播放提示（controls 仍可用） */}
                 <span className="pointer-events-none absolute left-1.5 top-1.5 z-[5] flex items-center gap-1 rounded-[2px] bg-black/55 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-white backdrop-blur">
@@ -136,7 +164,11 @@ export const DishMediaCarousel: React.FC<Props> = ({ dish, alt = '' }) => {
               <img
                 src={it.url}
                 alt={it.label || alt || '菜品图'}
-                className="h-full w-full object-cover"
+                className={
+                  isStack
+                    ? 'max-h-full w-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.1)]'
+                    : 'h-full w-full object-cover'
+                }
                 loading={i === 0 ? 'eager' : 'lazy'}
                 decoding="async"
                 draggable={false}
