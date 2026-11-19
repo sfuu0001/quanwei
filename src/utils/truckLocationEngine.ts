@@ -45,6 +45,18 @@ export interface TruckLocationConfig {
   // 商家后台自定义品牌形象与Logo (支持自定义上传 Base64 / 存储 URL)
   logo?: string;
   image?: string;
+  /**
+   * 2026-11-19 卡片背景图（商家后台「卡片背景」页签上传，按车独立）
+   * 用途：食客端「餐车」调度页的车队瓦片 / 展开详情 / 全息大卡统一使用同一张底图。
+   * overlay 是叠在图上的白色遮罩强度（0-1，越大文字越清晰）；blur 为背景虚化像素。
+   * 只放压缩后的 Base64 或同源/网络 URL，禁止塞原图（会撑爆本地存储与实时通道）。
+   */
+  cardBackground?: {
+    url: string;
+    overlay?: number;
+    blur?: number;
+    updatedAt?: string;
+  };
   // 商家后台可自定义实时热更新字段
   chefAnnouncement?: string; // 站台主厨实时通告与寄语
   stationNotice?: string; // 驻点说明、市政备案与交规指引

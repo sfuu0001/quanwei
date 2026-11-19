@@ -55,13 +55,20 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
   truckId,
   onSaved
 }) => {
-  const [activeTab, setActiveTab] = useState<'brand_logo' | 'announcement' | 'station' | 'telemetry' | 'coupons'>('brand_logo');
+  const [activeTab, setActiveTab] = useState<'brand_logo' | 'card_bg' | 'announcement' | 'station' | 'telemetry' | 'coupons'>('brand_logo');
   const [currentTruck, setCurrentTruck] = useState<TruckLocationConfig | null>(null);
 
   // Logo & Brand states
   const [logoUrl, setLogoUrl] = useState('');
   const [logoInputText, setLogoInputText] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // 2026-11-19 卡片背景图（按车独立）：食客端车队瓦片 / 展开详情 / 全息大卡共用
+  const [cardBgUrl, setCardBgUrl] = useState('');
+  const [cardBgInputText, setCardBgInputText] = useState('');
+  const [cardBgOverlay, setCardBgOverlay] = useState(88); // 白色遮罩强度 %
+  const [cardBgBlur, setCardBgBlur] = useState(0); // 背景虚化 px
+  const cardBgFileRef = useRef<HTMLInputElement>(null);
 
   // Form states
   const [chefAnnouncement, setChefAnnouncement] = useState('');
@@ -150,6 +157,12 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
       const activeLogo = target.logo || target.image || PRESET_LOGOS[0].url;
       setLogoUrl(activeLogo);
       setLogoInputText(activeLogo);
+      // 卡片背景图回填（Base64 不回显进输入框，避免几万字符糊满界面）
+      const bg = target.cardBackground;
+      setCardBgUrl(bg?.url || '');
+      setCardBgInputText(bg?.url && !bg.url.startsWith('data:') ? bg.url : '');
+      setCardBgOverlay(Math.round((bg?.overlay ?? 0.88) * 100));
+      setCardBgBlur(Math.max(0, Math.min(12, bg?.blur ?? 0)));
       setChefAnnouncement(target.chefAnnouncement || '');
       setLocationName(target.locationName || '');
       setParkingSpotDetail(target.parkingSpotDetail || '');
@@ -250,6 +263,59 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
     e.target.value = '';
   };
 
+  // 2026-11-19 卡片背景图：本地压缩到 720px 宽（卡片实宽 199~812 CSS px，2x DPR 足够清晰）
+  const handleCardBgFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      showToast('⚠️ 请选择图片文件 (JPG / PNG / WEBP)');
+      return;
+    }
+    if (file.size > 6 * 1024 * 1024) {
+      showToast('⚠️ 图片超过 6MB，请先在手机/电脑里压一压再传');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (readerEvent) => {
+      const img = new window.Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const MAX_W = 720;
+        const MAX_H = 540;
+        let width = img.width;
+        let height = img.height;
+        if (width > height) {
+          if (width > MAX_W) { height = Math.round((height * MAX_W) / width); width = MAX_W; }
+        } else {
+          if (height > MAX_H) { width = Math.round((width * MAX_H) / height); height = MAX_H; }
+        }
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+        if (dataUrl.length > 220 * 1024) {
+          // 极端长图兜底：再压一档，避免 localStorage 与实时通道被撑爆
+          const ctx2 = canvas.getContext('2d');
+          if (ctx2) {
+            canvas.width = Math.round(width * 0.72);
+            canvas.height = Math.round(height * 0.72);
+            ctx2.drawImage(img, 0, 0, canvas.width, canvas.height);
+            setCardBgUrl(canvas.toDataURL('image/jpeg', 0.72));
+          }
+        } else {
+          setCardBgUrl(dataUrl);
+        }
+        setCardBgInputText('（已上传本地图片并压缩）');
+        showToast('✅ 背景图已导入，可拖动下方遮罩滑杆调整清晰度，保存后食客端即时生效');
+      };
+      img.src = readerEvent.target?.result as string;
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+
   const handleSaveAndBroadcast = () => {
     if (!currentTruck) return;
     setIsSaving(true);
@@ -288,6 +354,15 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
       baseDeliveryFee: Number(baseDeliveryFee) || 0,
       deliveryRadiusKm: Number(deliveryRadiusKm) || 3.0,
       stationNotice: stationNotice.trim(),
+      // 2026-11-19：卡片背景图（空 URL = 清除该车背景，食客端回落到纯白卡片）
+      cardBackground: cardBgUrl.trim()
+        ? {
+            url: cardBgUrl.trim(),
+            overlay: Math.min(96, Math.max(50, cardBgOverlay)) / 100,
+            blur: Math.min(12, Math.max(0, cardBgBlur)),
+            updatedAt: new Date().toISOString()
+          }
+        : undefined,
       hardwareStatus: updatedHardware,
       updatedAt: new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
     };
@@ -303,7 +378,7 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
       setHistoryTick((t) => t + 1);
     }
     setIsSaving(false);
-    showToast('✨ 品牌Logo、通告与工况已全网热更新生效！');
+    showToast('✨ Logo、通告、工况与卡片背景已全网热更新生效！');
 
     const fresh = getAllTruckConfigs().find((t) => t.id === currentTruck.id);
     if (fresh) {
@@ -364,7 +439,7 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-neutral-950/60 backdrop-blur-xs animate-in fade-in duration-normal">
-      <div className="bg-white rounded-2xl border border-neutral-200/90 shadow-2xl max-w-xl w-full flex flex-col max-h-[90vh] overflow-hidden">
+      <div className="bg-white rounded-2xl border border-neutral-200/90 shadow-2xl max-w-xl lg:max-w-3xl w-full flex flex-col max-h-[90vh] overflow-hidden">
         {/* 顶部标题栏 */}
         <div className="p-3.5 sm:px-4 sm:py-3.5 border-b border-neutral-100 flex items-center justify-between bg-neutral-50/50">
           <div className="flex items-center gap-2 min-w-0">
@@ -399,6 +474,7 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
           <div className="flex items-center justify-start gap-1.5 overflow-x-auto scrollbar-none py-0.5">
             {[
               { id: 'brand_logo', label: '品牌与Logo', icon: ImageIcon },
+              { id: 'card_bg', label: '卡片背景图', icon: Camera },
               { id: 'announcement', label: '主厨通告热更新', icon: FileText },
               { id: 'station', label: '真实驻点营运', icon: MapPin },
               { id: 'telemetry', label: '车载硬件工况', icon: Activity },
@@ -604,6 +680,202 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
           )}
 
           {/* TAB 1: 主厨通告 */}
+          {/* TAB 1: 卡片背景图（2026-11-19）——按车独立，食客端瓦片/详情/全息大卡共用 */}
+          {activeTab === 'card_bg' && (
+            <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 lg:items-start">
+              <input
+                type="file"
+                ref={cardBgFileRef}
+                onChange={handleCardBgFileChange}
+                accept="image/*"
+                className="hidden"
+              />
+
+              {/* 顶部说明 */}
+              <div className="p-3 rounded-xl border border-neutral-200 bg-neutral-50/60 lg:col-span-2">
+                <h4 className="text-xs font-bold text-neutral-900 flex items-center gap-1.5">
+                  <span>{currentTruck.name} · 食客端卡片背景</span>
+                  <span className="text-[9px] font-semibold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">
+                    按车独立生效
+                  </span>
+                </h4>
+                <p className="text-[10.5px] text-neutral-500 mt-1 leading-relaxed">
+                  这张图会铺在食客端「车队矩阵」瓦片、展开详情卡与全息大卡底层，上面自动叠一层白色遮罩保证数字可读。
+                  建议横图 16:9；上传后会自动压缩到 720px 宽，不必自己处理尺寸。
+                </p>
+              </div>
+
+              {/* 实时预览：1:1 复刻食客端瓦片构图 */}
+              <div className="rounded-xl border border-neutral-200 overflow-hidden">
+                <div className="px-3 py-1.5 bg-white border-b border-neutral-100 flex items-center justify-between">
+                  <span className="text-[11px] font-bold text-neutral-800">实时预览（遮罩 / 虚化即时生效）</span>
+                  <span className="text-[9px] font-mono text-neutral-400">
+                    {cardBgUrl ? `约 ${Math.round(cardBgUrl.length * 0.75 / 1024)} KB` : '未设置背景'}
+                  </span>
+                </div>
+                <div className="bg-neutral-100 p-3 lg:h-full lg:flex lg:items-center">
+                  <div className="relative w-full max-w-[280px] mx-auto rounded-[4px] border border-neutral-300 bg-white overflow-hidden">
+                    {cardBgUrl && (
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0"
+                        style={{
+                          backgroundImage: `linear-gradient(rgba(255,255,255,${cardBgOverlay / 100}), rgba(255,255,255,${cardBgOverlay / 100})), url("${cardBgUrl.replace(/"/g, '%22')}")`,
+                          backgroundSize: 'cover',
+                          backgroundPosition: 'center',
+                          filter: cardBgBlur > 0 ? `blur(${cardBgBlur}px)` : undefined,
+                          transform: cardBgBlur > 0 ? 'scale(1.12)' : undefined
+                        }}
+                      />
+                    )}
+                    <div className="relative px-2 pt-1.5 pb-1.5">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[10px] font-bold text-[#006494]">#{currentTruck.id}</span>
+                        <span className="text-[8.5px] font-bold px-1 py-[2px] rounded-[2px] border text-emerald-700 bg-emerald-50 border-emerald-200">
+                          服务中
+                        </span>
+                      </div>
+                      <div className="mt-1 h-[28px]">
+                        <div className="text-[12px] font-bold leading-[15px] text-[#0f172a] truncate">{currentTruck.name}</div>
+                        <div className="text-[9px] leading-[12px] text-[#64748b] truncate">{locationName || '停靠点名称'}</div>
+                      </div>
+                      <div className="mt-1 flex items-center gap-1 text-[9px] text-[#475569]">
+                        <span className="w-1 h-1 rounded-full bg-amber-500 shrink-0" />
+                        <span className="truncate">
+                          {chefAnnouncement.replace(/^【[^】]*】/, '') || '主厨通告会显示在这里'}
+                        </span>
+                      </div>
+                      <div className="mt-1.5 pt-1 border-t border-dashed border-neutral-300 grid grid-cols-3 gap-0.5">
+                        <div>
+                          <div className="font-mono text-[11.5px] font-bold text-[#0f172a] leading-none">
+                            0.2<span className="text-[8px] text-neutral-500 ml-0.5">km</span>
+                          </div>
+                          <div className="text-[8px] text-neutral-400 mt-[2px]">距离</div>
+                        </div>
+                        <div>
+                          <div className="font-mono text-[11.5px] font-bold text-[#0f172a] leading-none">
+                            2<span className="text-[8px] text-neutral-500 ml-0.5">单</span>
+                          </div>
+                          <div className="text-[8px] text-neutral-400 mt-[2px]">排队</div>
+                        </div>
+                        <div>
+                          <div className="font-mono text-[11.5px] font-bold text-[#0f172a] leading-none">
+                            4.5<span className="text-[8px] text-neutral-500 ml-0.5">h</span>
+                          </div>
+                          <div className="text-[8px] text-neutral-400 mt-[2px]">余时</div>
+                        </div>
+                      </div>
+                      <div className="mt-1.5 flex items-center gap-1">
+                        <div className="flex-1 h-1 bg-neutral-200 rounded-full overflow-hidden">
+                          <div className="h-full rounded-full bg-emerald-400" style={{ width: '45%' }} />
+                        </div>
+                        <span className="text-[8px] font-mono text-neutral-400">展开</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* 右栏：操作 / 滑杆 / URL（lg 起与预览并排） */}
+              <div className="space-y-3">
+              {/* 操作：上传 / 清除 */}
+              <div className="flex items-center gap-2 flex-wrap">
+                <button
+                  type="button"
+                  onClick={() => cardBgFileRef.current?.click()}
+                  className="h-8 px-3.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer shadow-2xs active:scale-95"
+                >
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>{cardBgUrl ? '更换背景图片' : '从本地上传背景图片'}</span>
+                </button>
+                {cardBgUrl && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCardBgUrl('');
+                      setCardBgInputText('');
+                      showToast('已移除背景图，保存后食客端恢复纯白卡片');
+                    }}
+                    className="h-8 px-3 rounded-lg border border-neutral-200 bg-white hover:bg-neutral-100 text-neutral-600 text-[11px] font-semibold flex items-center gap-1 transition cursor-pointer shadow-2xs"
+                  >
+                    <RefreshCw className="w-3 h-3 text-neutral-400" />
+                    <span>移除背景</span>
+                  </button>
+                )}
+              </div>
+
+              {/* 遮罩 / 虚化 滑杆 */}
+              <div className="p-3 rounded-xl border border-neutral-200 bg-white space-y-3">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-[11.5px] font-bold text-neutral-800">白色遮罩强度</label>
+                    <span className="text-[10px] font-mono text-neutral-500">{cardBgOverlay}%（越大文字越清楚）</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={50}
+                    max={96}
+                    step={1}
+                    value={cardBgOverlay}
+                    onChange={(e) => setCardBgOverlay(Number(e.target.value))}
+                    className="w-full accent-emerald-700 cursor-pointer"
+                  />
+                </div>
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-[11.5px] font-bold text-neutral-800">背景虚化</label>
+                    <span className="text-[10px] font-mono text-neutral-500">
+                      {cardBgBlur === 0 ? '关闭' : `${cardBgBlur}px`}
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={12}
+                    step={1}
+                    value={cardBgBlur}
+                    onChange={(e) => setCardBgBlur(Number(e.target.value))}
+                    className="w-full accent-emerald-700 cursor-pointer"
+                  />
+                </div>
+              </div>
+
+              {/* 网络图 URL 兜底入口 */}
+              <div>
+                <label className="block text-[11.5px] font-bold text-neutral-800 mb-1">
+                  或填入图床 / 网络图片 URL（不走本地上传时用）
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="url"
+                    value={cardBgInputText}
+                    onChange={(e) => {
+                      setCardBgInputText(e.target.value);
+                      if (e.target.value.trim().startsWith('http') || e.target.value.trim().startsWith('data:')) {
+                        setCardBgUrl(e.target.value.trim());
+                      }
+                    }}
+                    placeholder="https://... 图床直链"
+                    className="flex-1 h-8 px-3 rounded-lg border border-neutral-200 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/20 text-xs text-neutral-900 outline-none bg-white font-mono"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (cardBgInputText.trim()) {
+                        setCardBgUrl(cardBgInputText.trim());
+                        showToast('已应用预览，保存后全网生效');
+                      }
+                    }}
+                    className="h-8 px-3 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-700 text-[11px] font-bold shrink-0 cursor-pointer shadow-2xs"
+                  >
+                    应用
+                  </button>
+                </div>
+              </div>
+              </div>
+            </div>
+          )}
+
           {activeTab === 'announcement' && (
             <div className="space-y-3">
               <div>

@@ -219,6 +219,14 @@ function buildTrucks(props: DynamicFeedsPageViewProps): {
         rtkCoord: truckHasCoord ? `E ${toDms(config.longitude)}", N ${toDms(config.latitude)}"` : '—',
         satellites: typeof hw.gpsSatellites === 'number' ? hw.gpsSatellites : 32
       },
+      // 2026-11-19：商家后台按车配置的卡片背景图（真实配置，非演示值）
+      cardBackground: config.cardBackground?.url
+        ? {
+            url: config.cardBackground.url,
+            overlay: config.cardBackground.overlay ?? 0.88,
+            blur: config.cardBackground.blur ?? 0
+          }
+        : undefined,
       menu: [
         { id: 'm1', name: '招牌炙烤和牛堡', price: 48, stock: 12 },
         { id: 'm2', name: '黑椒牛肋条贝果', price: 38, stock: 8 },

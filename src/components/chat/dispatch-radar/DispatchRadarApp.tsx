@@ -76,6 +76,12 @@ interface FoodTruck {
     satellites: number;
   };
   menu: Array<{ id: string; name: string; price: number; stock: number }>;
+  /** 2026-11-19 商家后台配置的站台背景图（白遮罩 + 可选虚化，食客端所有卡片共用） */
+  cardBackground?: {
+    url: string;
+    overlay?: number;
+    blur?: number;
+  };
 }
 
 /** 营业时间流转时间线条目（宿主从 obsidian_truck_config_history 注入） */
@@ -392,6 +398,46 @@ function bearingText(deg: number): string {
   return `${Math.round(norm)}° ${BEARING_LABEL[idx]}`;
 }
 
+/**
+ * 站台背景图层（2026-11-19，商家后台「卡片背景」上传）
+ * ----------------------------------------------------------------------------
+ * 做法：整卡铺图 + 一层白色遮罩，遮罩强度由商家在后台调（0.5~0.96）。
+ *   为什么不把图做成顶部 banner：车队瓦片只有 133px 高，切一条 banner 会把
+ *   名称/读数挤成两行，不如整卡铺图 + 高遮罩，既有质感又不牺牲读数可读性。
+ * 实现要点：
+ *   · 用 background-image 的 gradient 叠图，避免额外元素参与层叠；
+ *   · 放在 -z-10，父级需带 isolate（否则会被父背景盖住）；
+ *   · 内层 overflow-hidden 承接 blur 外溢，父卡片不必开 overflow-hidden
+ *     —— 全息大卡的 ••• 菜单要溢出显示。
+ */
+function CardBackdrop({ bg }: { bg?: FoodTruck['cardBackground'] }) {
+  if (!bg || !bg.url) return null;
+  const overlay = Math.min(0.96, Math.max(0.5, typeof bg.overlay === 'number' ? bg.overlay : 0.88));
+  const blur = Math.min(12, Math.max(0, typeof bg.blur === 'number' ? bg.blur : 0));
+  const safeUrl = bg.url.replace(/"/g, '%22');
+
+  return (
+    <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden rounded-[inherit] pointer-events-none">
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage: `linear-gradient(rgba(255,255,255,${overlay}), rgba(255,255,255,${overlay})), url("${safeUrl}")`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          filter: blur > 0 ? `blur(${blur}px)` : undefined,
+          transform: blur > 0 ? 'scale(1.12)' : undefined
+        }}
+      />
+    </div>
+  );
+}
+
+/** 是否有背景图（决定父卡片要不要 isolate 出层叠上下文） */
+function hasBackdrop(bg?: FoodTruck['cardBackground']): boolean {
+  return Boolean(bg && bg.url);
+}
+
 /** 状态 → 语义色（服务中标绿 / 协同中标蓝 / 打烊标灰，三态一眼可分） */
 function statusVisual(truck: FoodTruck) {
   if (truck.status === 'service') {
@@ -418,8 +464,7 @@ function statusVisual(truck: FoodTruck) {
   };
 }
 
-/** 排队读数 → 一句人话（避免只给数字，顾客看不出紧张程度） */
-function queueTone(n: number): string {
+/** 排队读数 → 一句人话（避免只给数字，顾客看不出紧张程度） */function queueTone(n: number): string {
   if (n === 0) return '即刻出餐';
   if (n <= 2) return '出餐顺畅';
   if (n <= 4) return '需稍等';
@@ -455,9 +500,10 @@ function FleetTile({
       whileHover={{ y: -1 }}
       transition={{ type: 'spring', stiffness: 420, damping: 28 }}
       className={`relative flex flex-col h-full text-left bg-white border rounded-precision shadow-2xs hover:shadow-sm transition-shadow overflow-hidden px-2 pt-1.5 pb-1.5 ${
-        truck.isBaseline ? 'border-[#006494]/45 ring-1 ring-[#006494]/15' : 'border-[#D3D1CB]'
-      }`}
+        hasBackdrop(truck.cardBackground) ? 'isolate' : ''
+      } ${truck.isBaseline ? 'border-[#006494]/45 ring-1 ring-[#006494]/15' : 'border-[#D3D1CB]'}`}
     >
+      <CardBackdrop bg={truck.cardBackground} />
       {/* 左侧状态色条：一眼分辨这台车在不在出餐 */}
       <span className={`absolute left-0 top-0 bottom-0 w-[2px] ${sv.dot}`} />
 
@@ -565,9 +611,10 @@ function FleetDetail({
       exit={{ opacity: 0 }}
       transition={{ type: 'spring', stiffness: 320, damping: 26 }}
       className={`col-span-2 relative bg-white border rounded-precision shadow-sm overflow-hidden ${
-        truck.isBaseline ? 'border-[#006494]/45' : 'border-[#D3D1CB]'
-      }`}
+        hasBackdrop(truck.cardBackground) ? 'isolate' : ''
+      } ${truck.isBaseline ? 'border-[#006494]/45' : 'border-[#D3D1CB]'}`}
     >
+      <CardBackdrop bg={truck.cardBackground} />
       <span className={`absolute left-0 top-0 bottom-0 w-[3px] ${sv.dot}`} />
 
       <div className="pl-3 pr-2.5 pt-2 pb-2">
@@ -768,7 +815,12 @@ function TruckPosterCard({
   const queueEta = Math.max(3, truck.queueCount * 3);
 
   return (
-    <article className="relative bg-white border border-[#D3D1CB] rounded-precision shadow-sm flex flex-col overflow-visible">
+    <article
+      className={`relative bg-white border border-[#D3D1CB] rounded-precision shadow-sm flex flex-col overflow-visible ${
+        hasBackdrop(truck.cardBackground) ? 'isolate' : ''
+      }`}
+    >
+      <CardBackdrop bg={truck.cardBackground} />
       {/* 顶部强调条（基准蓝 / 服务橙 / 打烊灰） */}
       <div className={`h-1 w-full rounded-t-precision ${truck.isBaseline ? 'bg-[#006494]' : isService ? 'bg-[#e07b22]' : 'bg-[#94a3b8]'}`} />
 
