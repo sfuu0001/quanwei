@@ -277,7 +277,7 @@ fi
 say "线上 OK：md5=$REMOTE_MD5  HTTP=$CODE"
 
 # 记录本次部署指纹（下次部署开头比对，发现别人部署过会提醒）
-printf '%s\t%s\t%s\t%s\n' "$ENTRY" "$MD5" "$COMMIT" "$(date +%Y-%m-%d %H:%M:%S)" > "$STATE_FILE"
+printf '%s\t%s\t%s\t%s\n' "$ENTRY" "$MD5" "$COMMIT" "$(date '+%Y-%m-%d %H:%M:%S')" > "$STATE_FILE"
 
 cat <<EOF
 
