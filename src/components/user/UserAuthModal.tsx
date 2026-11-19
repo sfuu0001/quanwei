@@ -743,8 +743,8 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
       </header>
 
       {/* ---------- 主区 ---------- */}
-      <main className="relative mx-auto flex w-full max-w-[1360px] flex-col px-4 py-4 sm:px-6 sm:py-6 lg:min-h-[calc(100dvh-3.5rem)]">
-        <div className="my-auto grid w-full items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,468px)]">
+      <main className="relative mx-auto flex w-full max-w-[1360px] flex-col px-0 py-0 sm:px-6 sm:py-6 lg:min-h-[calc(100dvh-3.5rem)]">
+        <div className="my-auto grid w-full items-start gap-0 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,468px)]">
           {/* ===== 左：品牌叙事（lg 及以上显示） ===== */}
           <section className="hidden flex-col gap-3 lg:flex">
             {/* 深色结构块 */}
@@ -867,7 +867,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
           </section>
 
           {/* ===== 右：表单主面板 ===== */}
-          <section className="relative overflow-hidden rounded-console-lg border border-border-main bg-white/85 shadow-console-2 backdrop-blur-2xl">
+          <section className="relative overflow-hidden rounded-none border-0 bg-white/85 shadow-none backdrop-blur-2xl sm:rounded-console-lg sm:border sm:border-border-main sm:shadow-console-2">
             {/* 头部 */}
             <div className="border-b border-border-main px-5 py-4 sm:px-6 sm:py-5">
               <div className="flex items-start justify-between gap-3">
@@ -1326,7 +1326,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
         </div>
 
         {/* 移动端底部白描边留白（避免贴边） */}
-        <div className="mt-3 flex items-center justify-between px-1 font-label-micro text-text-light-mono lg:hidden">
+        <div className="mt-0 flex items-center justify-between px-4 py-3 font-label-micro text-text-light-mono sm:mt-3 sm:px-1 sm:py-0 lg:hidden">
           <span className="flex items-center gap-1">
             <span className="h-1 w-1 rounded-full bg-status-olive" />
             TCB · TLS 1.3 · 阿里云 PNVS
