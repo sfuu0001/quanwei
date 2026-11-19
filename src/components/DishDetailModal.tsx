@@ -5,7 +5,6 @@ import {
   Minus,
   ShoppingBag,
   QrCode,
-  Sparkles,
   Flame,
   Check,
   AlertCircle,
@@ -243,14 +242,6 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                 variant="stack"
                 containerRef={heroImageRef}
               />
-
-              {/* 特惠气泡标签 */}
-              {discountBadgeText && (
-                <div className="absolute top-2 right-1 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500 text-neutral-950 font-bold text-[11px] shadow-sm">
-                  <Sparkles className="w-3 h-3 text-neutral-950" />
-                  <span>{discountBadgeText}</span>
-                </div>
-              )}
             </div>
 
             {/* 2. 菜品标题与价格信息 */}
