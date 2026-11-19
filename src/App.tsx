@@ -29,6 +29,7 @@ import { UserRole } from './components/RoleSwitcherDropdown';
 const OrdersPageView = lazy(() => import('./components/OrdersPageView').then((m) => ({ default: m.OrdersPageView })));
 const ProfilePageView = lazy(() => import('./components/ProfilePageView').then((m) => ({ default: m.ProfilePageView })));
 const UserCouponsPageView = lazy(() => import('./components/UserCouponsPageView').then((m) => ({ default: m.UserCouponsPageView })));
+const CouponWalletPanel = lazy(() => import('./components/CouponWalletPanel').then((m) => ({ default: m.CouponWalletPanel })));
 // 三大角色端视图改为**动态导入**（声明见文件下方「角色端视图按需加载」区块）：
 // 它们受 mountedRoles 保活门控，只有角色首次激活时才真正挂载，
 // 因此不会进入首屏包，而是在角色切换时按需拉取。
@@ -90,7 +91,7 @@ import { applyAvailabilityOverrides, setAvailabilityOverride, isDishAvailableInC
 import { startRealtime, subscribeDomainChange, publishDomainChange } from './utils/realtimeSync';
 import { mergeRemoteOrders, mergeRemoteTables, mergeRemoteTickets, mergeRemoteSoldOutMap, mergeRemoteDishes, mergeRemoteTruckConfigs, applyGenericDomainPayload } from './utils/realtimeMerge';
 import { applyDishFieldOverrides } from './utils/dishFieldOverrides';
-import { resolveCouponByCode, markCouponUsed, claimCouponByCode } from './utils/couponEngine';
+import { resolveCouponByCode, markCouponUsed, claimCouponByCode, getAvailableUserCoupons } from './utils/couponEngine';
 import { getTruckInfo, saveTruckInfo } from './utils/truckInfo';
 import { isOrderMatch, normalizeOrderKey, getCanonicalOrderNo } from './utils/orderNormalizer';
 import { getCurrentBoundTable, setCurrentBoundTable, bindOrderToMerchantTable } from './utils/tableStorage';
@@ -606,6 +607,10 @@ function MainAppContent() {
   };
 
   const [activeCategory, setActiveCategory] = useState<CategoryType>('popular');
+  // 【2026-11-20 优惠券包】侧边栏券包入口模式：true 时右侧滚动区替换为独立券包界面，
+  // 正常加载 (默认分类) 下为 false，不渲染券包界面 —— 与菜品滚动流完全独立。
+  const [isCouponWalletMode, setIsCouponWalletMode] = useState<boolean>(false);
+  const [couponWalletCount, setCouponWalletCount] = useState<number>(0);
   const [categoryScrollProgress, setCategoryScrollProgress] = useState<number>(0);
   const [isScrollingDishes, setIsScrollingDishes] = useState<boolean>(false);
   const [linkageToastInfo, setLinkageToastInfo] = useState<{
@@ -3866,6 +3871,8 @@ function MainAppContent() {
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const handleCategorySelect = (cat: CategoryType) => {
+    // 【2026-11-20 优惠券包】点击普通分类即退出券包独立界面，回到菜品滚动流
+    setIsCouponWalletMode(false);
     setActiveCategory(cat);
     setActiveSubCategory('all');
     setOnlyDiscountFilter(false);
@@ -3931,6 +3938,40 @@ function MainAppContent() {
     }
   };
 
+  // 【2026-11-20 优惠券包】侧边栏券包入口：唤起右侧独立券包界面 (不触碰 activeCategory，
+  // 菜品流状态原样保留；scrollspy 由 isCouponWalletMode 守卫停用，高亮稳定停在券包标签)
+  // 徽章计数与 CouponWalletPanel「可使用」tab 同源判定：status=available 且未过期 (排除已过期票)
+  const countUsableCoupons = () => {
+    try {
+      const now = new Date();
+      return getAvailableUserCoupons().filter((r) => {
+        const exp = r.coupon?.expireDate;
+        return !(exp && new Date(`${exp}T23:59:59`) < now);
+      }).length;
+    } catch {
+      return 0;
+    }
+  };
+
+  const handleCouponWalletSelect = () => {
+    setIsCouponWalletMode(true);
+    setHighlightedCategorySection(null);
+    // 打开时刷新一次可用券徽章（商家派新券/核销后保持准确）
+    setCouponWalletCount(countUsableCoupons());
+    userJourneyTracker.trackAction(
+      'open_coupon_wallet',
+      '打开侧边栏「优惠券包」独立界面',
+      {},
+      'browsing'
+    );
+  };
+
+  // 可用券数量徽章：挂载时初始化一次（进出券包界面时由 handleCouponWalletSelect / onCountChange 刷新）
+  useEffect(() => {
+    setCouponWalletCount(countUsableCoupons());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // 菜品穿透锚点定位器 (Dish Penetration Anchor Locator)
   const scrollToDish = (dishId: string) => {
     const targetDish = dishes.find((d) => d.id === dishId);
@@ -3994,6 +4035,9 @@ function MainAppContent() {
   // 联动滚动监听器 (ScrollSpy) — 菜品卡片滚动时实时联动侧边栏与微触感反馈机制
   useEffect(() => {
     if (activeNavTab !== 'home') return;
+    // 【2026-11-20 优惠券包】券包独立界面模式下停用 scrollspy：
+    // 右侧不再渲染菜品流，滚动不应抢走侧边栏的「优惠券包」高亮
+    if (isCouponWalletMode) return;
 
     let ticking = false;
     const scrollContainer = mainScrollContainerRef.current;
@@ -4114,7 +4158,7 @@ function MainAppContent() {
       if (scrollEndTimerRef.current) clearTimeout(scrollEndTimerRef.current);
       if (toastInfoTimeoutRef.current) clearTimeout(toastInfoTimeoutRef.current);
     };
-  }, [activeNavTab, activeCategory, soundFeedbackEnabled, categoryCounts]);
+  }, [activeNavTab, activeCategory, soundFeedbackEnabled, categoryCounts, isCouponWalletMode]);
 
   const handleScrollToMenu = () => {
     if (menuSectionRef.current) {
@@ -4805,10 +4849,24 @@ function MainAppContent() {
                     isScrolling={isScrollingDishes}
                     soundFeedbackEnabled={soundFeedbackEnabled}
                     onToggleSoundFeedback={() => setSoundFeedbackEnabled((prev) => !prev)}
+                    couponWalletActive={isCouponWalletMode}
+                    couponWalletCount={couponWalletCount}
+                    onSelectCouponWallet={handleCouponWalletSelect}
                   />
 
                   {/* Right Column: Ordered Category Breakpoints & Dish Stream */}
                   <div className={`flex-1 min-w-0 bg-white ${cart.length > 0 ? 'pb-36' : 'pb-24'} select-none relative transition-[padding] duration-normal`}>
+                    {/* 【2026-11-20 优惠券包】券包独立界面模式：替换整个右侧滚动区内容，
+                        正常加载下不渲染（isCouponWalletMode 默认 false），与菜品滚动流完全独立 */}
+                    {isCouponWalletMode ? (
+                      <Suspense fallback={<div className="w-full min-h-[40vh]" />}>
+                        <CouponWalletPanel
+                          onBackToMenu={() => setIsCouponWalletMode(false)}
+                          onCountChange={setCouponWalletCount}
+                        />
+                      </Suspense>
+                    ) : (
+                      <>
                     {/* Unified Sticky Header Strip with Vertical Gear-Wheel Mask Transition & Circular Indicator */}
                     <CategoryStickyHeaderBar
                       activeCategory={activeCategory}
@@ -4919,6 +4977,8 @@ function MainAppContent() {
                         全单即点现烹 · 优质食材锁鲜直达
                       </p>
                     </div>
+                      </>
+                    )}
                   </div>
                 </div>
               )}

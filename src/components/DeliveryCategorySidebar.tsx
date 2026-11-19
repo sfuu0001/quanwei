@@ -11,7 +11,8 @@ import {
   Layers,
   Drumstick,
   XCircle,
-  ChevronRight
+  ChevronRight,
+  Ticket
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CategoryType } from '../types';
@@ -31,6 +32,10 @@ interface DeliveryCategorySidebarProps {
   onToggleSoundFeedback?: () => void;
   /** 【2026-11-19 门店独立分类】本店显示名覆盖（catKey → 名称；空/缺省回落全局注册表名） */
   labelOverrides?: Record<string, string>;
+  /** 【2026-11-20 优惠券包】侧边栏末尾独立「优惠券包」入口：点击唤起右侧独立券包界面 */
+  couponWalletActive?: boolean;
+  couponWalletCount?: number;
+  onSelectCouponWallet?: () => void;
 }
 
 const CategoryThemedIcon: React.FC<{
@@ -73,7 +78,10 @@ export const DeliveryCategorySidebar: React.FC<DeliveryCategorySidebarProps> = (
   categoryCartCounts = {},
   soundFeedbackEnabled = true,
   onToggleSoundFeedback,
-  labelOverrides
+  labelOverrides,
+  couponWalletActive = false,
+  couponWalletCount = 0,
+  onSelectCouponWallet
 }) => {
   const sidebarContainerRef = useRef<HTMLDivElement>(null);
   const previousActiveCatRef = useRef<CategoryType>(activeCategory);
@@ -472,6 +480,69 @@ export const DeliveryCategorySidebar: React.FC<DeliveryCategorySidebarProps> = (
               </motion.button>
             );
           })}
+
+          {/* 【2026-11-20 优惠券包】侧边栏末尾独立入口：点击唤起右侧独立券包界面 (不占菜品分类序号体系) */}
+          <motion.button
+            key="__coupon_wallet__"
+            type="button"
+            data-sidebar-wallet="coupon-wallet"
+            initial={{ opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{
+              delay: 0.05 + categories.length * 0.045,
+              duration: 0.42,
+              ease: [0.18, 0.9, 0.28, 1]
+            }}
+            onClick={() => {
+              if (!didTriggerDragRef.current) {
+                if (soundFeedbackEnabled) playCategorySnapSound();
+                onSelectCouponWallet?.();
+              }
+            }}
+            className={`mt-1.5 py-2 px-0.5 sm:px-1 flex flex-col items-center justify-center relative cursor-pointer select-none transition-colors duration-fast border-t border-dashed border-[#E2E4E8] ${
+              couponWalletActive ? 'text-white' : 'text-gray-700 hover:bg-neutral-50'
+            }`}
+          >
+            {/* 激活滑块 (与分类切换共用同一块平滑滑动黑块) */}
+            {couponWalletActive && (
+              <motion.div
+                layoutId="active-sidebar-category-slider"
+                className="absolute inset-0 bg-[#181818] z-0 shadow-inner"
+                transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+              >
+                <span className="absolute right-0 top-1 bottom-1 w-1 bg-white rounded-l-full opacity-90 shadow-[0_0_4px_rgba(255,255,255,0.5)]" />
+              </motion.div>
+            )}
+
+            <div className="relative z-10 flex flex-col items-center justify-center w-full">
+              <div className={`w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center transition-colors ${
+                couponWalletActive ? 'text-white' : 'text-gray-500'
+              }`}>
+                <Ticket className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform ${
+                  couponWalletActive ? 'text-white scale-105' : 'text-gray-500'
+                }`} />
+              </div>
+              <span className="text-[7.5px] sm:text-[8px] tabular-nums text-gray-400 mt-0.5">
+                #{String(categories.length + 1).padStart(2, '0')}
+              </span>
+              <span className={`text-[9.5px] sm:text-[10px] font-bold tracking-tight truncate w-full px-0.5 text-center transition-colors ${
+                couponWalletActive ? 'text-white' : 'text-gray-700'
+              }`}>
+                优惠券包
+              </span>
+              <span className={`text-[7.5px] sm:text-[8px] scale-90 leading-none mt-0.5 font-medium transition-colors ${
+                couponWalletActive ? 'text-white/80' : 'text-gray-400'
+              }`}>
+                {couponWalletCount}张
+              </span>
+            </div>
+
+            {couponWalletCount > 0 && !couponWalletActive && (
+              <span className="absolute top-1 right-1 z-20 bg-[#FF3B30] text-white text-[8px] tabular-nums font-bold min-w-[13px] h-[13px] px-0.5 rounded-full flex items-center justify-center leading-none shadow-xs">
+                {couponWalletCount}
+              </span>
+            )}
+          </motion.button>
         </nav>
       </aside>
 

@@ -53,6 +53,7 @@ export type UserActionType =
   | 'select_payment_method'    // 切换支付方式
   | 'apply_coupon'             // 选择并使用卡券
   | 'claim_coupon_qr'          // 扫码领取优惠券
+  | 'open_coupon_wallet'       // 打开侧边栏优惠券包独立界面 (2026-11-20)
   | 'cancel_coupon'            // 取消卡券
   | 'input_order_notes'        // 输入订单备注
   | 'cancel_checkout'          // 退出结算台
