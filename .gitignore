@@ -25,3 +25,6 @@ deploy-cloud/
 dist-aliyun/
 dist-deploy.tar.gz
 *.o
+
+# 本机部署指纹记录（防并发覆盖提醒用）
+.deploy-state

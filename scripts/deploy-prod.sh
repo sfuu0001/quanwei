@@ -66,6 +66,58 @@ SSH=(ssh -i "$KEY" -o "BindAddress=$LOCAL_IP" -o StrictHostKeyChecking=no -o Con
 SCP=(scp -i "$KEY" -o "BindAddress=$LOCAL_IP" -o StrictHostKeyChecking=no)
 say "出口网卡：$LOCAL_IP"
 
+# ---------- 0.5 并发防护：指纹比对 + 服务器部署锁 ----------
+# 多会话并发时的覆盖问题：A 部署后，B 用自己的（落后）构建切换 index.html，
+# A 的功能就从入口消失。三道防线：
+#   ① 部署开始/构建后/切换前 三点校验线上指纹，任何一处变化 = 有并发部署 → 中止
+#   ② 服务器端 .deploy.lock 原子锁（mkdir 抢锁），两会话同时部署只有一个能进
+#   ③ 本地 .deploy-state 记录上次部署，开始时发现线上被别人动过 → 提醒先看新提交
+remote_index_md5() {
+  local v=""
+  v="$("${SSH[@]}" "$HOST" "md5sum $SITE/index.html 2>/dev/null | cut -d' ' -f1" | tr -d '\r')"
+  [ -z "$v" ] && v="$("${SSH[@]}" "$HOST" "md5sum $SITE/index.html 2>/dev/null | cut -d' ' -f1" | tr -d '\r')"
+  printf '%s' "$v"
+}
+
+LOCK_DIR="/tmp/wb-deploy.lock"
+HOLD_LOCK=0
+acquire_lock() {
+  if "${SSH[@]}" "$HOST" "mkdir $LOCK_DIR 2>/dev/null && date +%s > $LOCK_DIR/ts" 2>/dev/null; then
+    return 0
+  fi
+  local age
+  age="$("${SSH[@]}" "$HOST" "ts=\$(cat $LOCK_DIR/ts 2>/dev/null || echo 0); echo \$(( \$(date +%s) - ts ))" 2>/dev/null | tr -d '\r')"
+  if [ -n "$age" ] && [ "$age" -gt 900 ] 2>/dev/null; then
+    echo "⚠ 部署锁已被占 ${age}s（>15min，视为上次异常退出残留），强制接管"
+    "${SSH[@]}" "$HOST" "rm -rf $LOCK_DIR && mkdir $LOCK_DIR && date +%s > $LOCK_DIR/ts" && return 0
+  fi
+  return 1
+}
+release_lock() { "${SSH[@]}" "$HOST" "rm -rf $LOCK_DIR" 2>/dev/null || true; }
+
+STATE_FILE="$PROJ/.deploy-state"
+BEFORE_MD5="$(remote_index_md5)"
+[ -n "$BEFORE_MD5" ] || die "取不到线上 index.html 指纹，检查 ssh 连通性"
+if [ -f "$STATE_FILE" ]; then
+  LAST_DEPLOY_MD5="$(cut -f2 "$STATE_FILE" | head -1)"
+  if [ -n "$LAST_DEPLOY_MD5" ] && [ "$LAST_DEPLOY_MD5" != "$BEFORE_MD5" ]; then
+    echo "⚠ 线上已被其他会话部署过（上次本机部署 md5=$LAST_DEPLOY_MD5，线上=$BEFORE_MD5）"
+    echo "  建议先 git log --oneline -10 查看新提交，确认要不要先合并再构建"
+  fi
+fi
+if acquire_lock; then
+  HOLD_LOCK=1
+  say "已取得服务器部署锁"
+else
+  die "另一场部署正在进行（服务器锁被占）。等它结束再跑，或 15 分钟后锁自动视为残留可接管"
+fi
+
+cleanup() {
+  rm -rf "$WORK" 2>/dev/null
+  rm -f "$PKG" 2>/dev/null
+  [ "${HOLD_LOCK:-0}" = "1" ] && release_lock
+}
+
 # ---------- 1. 构建 ----------
 if [ "$DO_BUILD" = "1" ]; then
   say "构建中（vite，通常 66–100s）…"
@@ -88,7 +140,13 @@ fi
 TS="$(date +%Y%m%d-%H%M%S)"
 PKG="${TMPDIR:-/tmp}/wb-deploy-$TS.tar.gz"
 WORK="$(mktemp -d)"
-trap 'rm -rf "$WORK"; rm -f "$PKG"' EXIT
+trap cleanup EXIT
+
+# 构建窗口指纹校验：构建 66–100s，期间若别人部署了，说明有并发发布
+AFTER_MD5="$(remote_index_md5)"
+if [ "$AFTER_MD5" != "$BEFORE_MD5" ]; then
+  die "构建期间线上被其他会话部署过（$BEFORE_MD5 → $AFTER_MD5）。先 git log --oneline -10 看新提交，再重跑本脚本"
+fi
 
 # ---------- 2. 两端文件清单（路径 \t 字节数） ----------
 find "$DIST" -type f -printf '%P\t%s\n' | sort > "$WORK/local.tsv"
@@ -162,7 +220,10 @@ else
   fi
 
   # ---------- 5. 入口 index.html 原子切换 ----------
-  RM_INDEX_MD5="$("${SSH[@]}" "$HOST" "md5sum $SITE/index.html | cut -d' ' -f1" | tr -d '\r')"
+  # 切换前最后一刻指纹校验：上传分片期间若别人部署了，绝不能切入口
+  LAST_MD5="$(remote_index_md5)"
+  [ "$LAST_MD5" = "$AFTER_MD5" ] || die "上传分片期间线上又被其他会话部署（$AFTER_MD5 → $LAST_MD5）。本轮中止，重跑即可"
+  RM_INDEX_MD5="$LAST_MD5"
   if [ "$RM_INDEX_MD5" = "$MD5" ]; then
     say "入口已是同版，跳过切换"
   else
@@ -214,6 +275,9 @@ if [ -f "$WORK/upload.list" ] && [ -s "$WORK/upload.list" ]; then
   done
 fi
 say "线上 OK：md5=$REMOTE_MD5  HTTP=$CODE"
+
+# 记录本次部署指纹（下次部署开头比对，发现别人部署过会提醒）
+printf '%s\t%s\t%s\t%s\n' "$ENTRY" "$MD5" "$COMMIT" "$(date +%Y-%m-%d %H:%M:%S)" > "$STATE_FILE"
 
 cat <<EOF
 
