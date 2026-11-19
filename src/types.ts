@@ -107,6 +107,21 @@ export interface DishVariant {
   refCode?: string; // 专属料号
   specRatio?: string; // 核心配比 (如 RATIO 8:2)
   coreTemp?: string; // 核心温控 (如 TEMP 58°C)
+  /** 规格专属演示视频 (可选，直传云存储或外部 URL)；未设置时规格仅展示图片 */
+  videoUrl?: string;
+}
+
+/**
+ * 菜品媒体项（2026-11-20 多媒体轮播）—— 图片 / GIF / 视频统一抽象。
+ * GIF 归入 'image'（<img> 原生播放），视频为 'video'（<video> 播放）。
+ */
+export interface DishMediaItem {
+  id: string;
+  type: 'image' | 'video';
+  url: string;
+  label?: string;
+  /** 视频封面帧（可选；未填时浏览器取首帧） */
+  posterUrl?: string;
 }
 
 export interface FieldSelectorMediaItem {
@@ -174,6 +189,8 @@ export interface DishItem {
     url: string;
     label: string;
   }[];
+  /** 媒体轮播列表（2026-11-20）：图片/GIF/视频混合，食客端卡片旋转木马展示；为空时回落 imageUrl + galleryImages */
+  mediaList?: DishMediaItem[];
   // --- Specified Parameters for Dish Management & Customization ---
   spicinessLevel?: string; // 默认辣度 (如: '不辣', '微辣', '中辣', '重辣', '变态辣')
   spicinessOptions?: string[]; // 可选辣度池 (如: ['不辣 (原味)', '微辣 (推荐)', '中辣 (经典川香)', '重辣 (嗜辣专享)', '变态辣 (魔鬼椒)'])

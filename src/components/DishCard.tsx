@@ -13,6 +13,7 @@ import { CompanionDishBadge, CompanionDishInteraction } from './table/CompanionD
 import { DishArtisanCapsuleToggle, DishArtisanDropdownCard } from './DishArtisanCapsuleCard';
 import { useCardScrollReveal, organicCardScrollVariants } from '../utils/useCardScrollReveal';
 import { safeVibrate } from '../utils/haptics';
+import { DishMediaCarousel } from './DishMediaCarousel';
 
 interface DishCardProps {
   dish: StoreDish;
@@ -79,7 +80,7 @@ export const DishCard: React.FC<DishCardProps> = ({
   const showLowStock = !storeSoldOut && typeof storeStock === 'number' && storeStock > 0 && storeStock <= 5;
   const isAvailable = dish.available && !isOutOfRange && !isSimulatedStockOut && !storeSoldOut;
   const { triggerFlyToCart } = useFlyingCart();
-  const [imageLoaded, setImageLoaded] = useState(false);
+  // （imageLoaded 已随单图静态展示一并移除，改由 DishMediaCarousel 内部管理加载淡入）
   const [isArtisanOpen, setIsArtisanOpen] = useState(false);
 
   const getSpecRatioLabel = () => {
@@ -211,18 +212,9 @@ export const DishCard: React.FC<DishCardProps> = ({
             : ''
         }`}
       >
-        {/* Product Image */}
+        {/* Product Image —— 多媒体旋转木马（图片/GIF/视频，2026-11-20）；空媒体时轮播不渲染，回落纯色底 */}
         <div className="w-full aspect-square relative bg-black border border-gray-200 overflow-hidden mb-1.5">
-        <img /* 性能手术：非首屏图片懒加载（lazy/决定权在原属性，此处仅补 decoding） */ decoding="async"
-          alt={dish.name}
-          className={`w-full h-full object-cover transition-opacity duration-normal ${
-            imageLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
-          src={dish.imageUrl}
-          onLoad={() => setImageLoaded(true)}
-          loading="lazy"
-          referrerPolicy="no-referrer"
-        />
+          <DishMediaCarousel dish={dish} alt={dish.name} />
         {/* 【2026-11-18 多店】门店售罄遮罩 + 角标（贴合方形图区圆角） */}
         {storeSoldOut && (
           <div className="absolute inset-0 z-10 bg-black/55 flex items-center justify-center">

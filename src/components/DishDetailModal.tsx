@@ -329,6 +329,18 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                             : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100 hover:border-neutral-300'
                         }`}
                       >
+                        {/* 规格专属图（文字+图片；无图则纯文本展示） */}
+                        {v.imageUrl && (
+                          <img
+                            src={v.imageUrl}
+                            alt={v.name}
+                            loading="lazy"
+                            decoding="async"
+                            className={`h-5 w-5 rounded-md object-cover shrink-0 ${
+                              isSelected ? 'ring-1 ring-white/50' : 'ring-1 ring-neutral-200'
+                            }`}
+                          />
+                        )}
                         {isSelected && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
                         <span>{v.name}</span>
                         {diff !== 0 && (
@@ -472,6 +484,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                 <div className="flex flex-wrap gap-2">
                   {dish.flavorOptions.map((opt) => {
                     const isSelected = selectedOptions['口味'] === opt;
+                    const optImg = dish.flavorOptionImages?.[opt];
                     return (
                       <button
                         key={opt}
@@ -485,6 +498,18 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                             : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100'
                         }`}
                       >
+                        {/* 口味专属图（文字+图片；无图则纯文本展示） */}
+                        {optImg && (
+                          <img
+                            src={optImg}
+                            alt={opt}
+                            loading="lazy"
+                            decoding="async"
+                            className={`h-5 w-5 rounded-md object-cover shrink-0 ${
+                              isSelected ? 'ring-1 ring-white/50' : 'ring-1 ring-neutral-200'
+                            }`}
+                          />
+                        )}
                         {isSelected && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
                         <span>{opt}</span>
                       </button>

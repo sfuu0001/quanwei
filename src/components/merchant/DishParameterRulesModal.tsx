@@ -43,6 +43,9 @@ import {
   Eye,
   Activity,
   Wifi,
+  Film,
+  ArrowUp,
+  ArrowDown,
   QrCode,
   CheckCheck
 } from 'lucide-react';
@@ -50,6 +53,7 @@ import {
   DishItem,
   DishVariant,
   DishOptionGroup,
+  DishMediaItem,
   FieldSelectorMediaItem,
   DishIngredientItem
 } from '../../types';
@@ -72,6 +76,8 @@ import {
   saveDishTraceabilityMeta
 } from '../../utils/ingredientTraceEngine';
 import { IngredientTraceSopSection } from './IngredientTraceSopSection';
+import { uploadUserFileToCloud } from '../../utils/cloudFileStorage';
+import { MAX_VIDEO_MB, MAX_IMAGE_MB, isVideoUrl, fileKindOf, formatBytes, newMediaId } from '../../utils/dishMedia';
 import {
   DynamicDishPreviewEngine,
   DynamicPreviewContext,
@@ -91,7 +97,8 @@ export interface DishParameterRulesModalProps {
     | 'preview'
     | 'variants'
     | 'operating_rules'
-    | 'selector_media';
+    | 'selector_media'
+    | 'media';
   onClose: () => void;
   onSave: (updatedDish: DishItem) => void;
   showToast: (msg: string) => void;
@@ -113,6 +120,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
     | 'price_discount'
     | 'operating_rules'
     | 'variants'
+    | 'media'
     | 'selector_media'
     | 'barcode'
     | 'cooking_sop'
@@ -179,6 +187,83 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
   const [editFlavorOptionImages, setEditFlavorOptionImages] = useState<Record<string, string>>(
     dish.flavorOptionImages ? { ...dish.flavorOptionImages } : {}
   );
+
+  // ===== 媒体轮播（2026-11-20）：图片/GIF/视频混合列表 =====
+  const [editMediaList, setEditMediaList] = useState<DishMediaItem[]>(
+    dish.mediaList ? JSON.parse(JSON.stringify(dish.mediaList)) : []
+  );
+  const [mediaUploading, setMediaUploading] = useState(false);
+  const [mediaUrlInput, setMediaUrlInput] = useState('');
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  // 媒体操作：上传（直传腾讯云存储桶）/ URL 添加 / 删除 / 排序
+  const handleMediaUpload = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    setMediaUploading(true);
+    try {
+      const uploaded: DishMediaItem[] = [];
+      for (const f of Array.from(files)) {
+        const kind = fileKindOf(f);
+        if (!kind) {
+          showToast(`跳过不支持的文件类型：${f.name}`);
+          continue;
+        }
+        const limit = kind === 'video' ? MAX_VIDEO_MB : MAX_IMAGE_MB;
+        if (f.size > limit * 1024 * 1024) {
+          showToast(`${f.name} 超过 ${limit}MB 上限（当前 ${formatBytes(f.size)}）`);
+          continue;
+        }
+        try {
+          const res = await uploadUserFileToCloud(f, { folder: 'dish-media' });
+          if (res.success && res.url) {
+            uploaded.push({
+              id: newMediaId(),
+              type: kind,
+              url: res.url,
+              label: kind === 'video' ? '视频' : '图片'
+            });
+          } else {
+            showToast(`${f.name} 上传失败，请重试或改用 URL 方式`);
+          }
+        } catch {
+          showToast(`${f.name} 上传异常，请重试或改用 URL 方式`);
+        }
+      }
+      if (uploaded.length > 0) {
+        setEditMediaList((prev) => [...prev, ...uploaded]);
+        showToast(`已上传 ${uploaded.length} 个媒体文件（保存菜品后生效）`);
+      }
+    } finally {
+      setMediaUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  const handleMediaAddUrl = () => {
+    const url = mediaUrlInput.trim();
+    if (!url) {
+      showToast('请先粘贴媒体 URL');
+      return;
+    }
+    const kind = isVideoUrl(url) ? 'video' : 'image';
+    setEditMediaList((prev) => [...prev, { id: newMediaId(), type: kind, url, label: kind === 'video' ? '视频' : '图片' }]);
+    setMediaUrlInput('');
+    showToast('已添加媒体（保存菜品后生效）');
+  };
+
+  const handleMediaRemove = (id: string) => {
+    setEditMediaList((prev) => prev.filter((m) => m.id !== id));
+  };
+
+  const handleMediaMove = (idx: number, dir: -1 | 1) => {
+    setEditMediaList((prev) => {
+      const next = [...prev];
+      const j = idx + dir;
+      if (j < 0 || j >= next.length) return prev;
+      [next[idx], next[j]] = [next[j], next[idx]];
+      return next;
+    });
+  };
   const [variantImagePickerIndex, setVariantImagePickerIndex] = useState<number | null>(null);
   const [flavorImagePickerTarget, setFlavorImagePickerTarget] = useState<string | null>(null);
   // 方向补充: 平铺模式模块导航（锚点跳转 + 高亮聚焦）
@@ -697,6 +782,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
       flavorOptions: editFlavorOptions,
       flavorTags: editFlavorTags,
       flavorOptionImages: editFlavorOptionImages,
+      mediaList: editMediaList && editMediaList.length > 0 ? editMediaList : undefined,
       cookingStyle: editCookingStyle,
       preparationMode: editPreparationMode,
       preparationSelectable: editPreparationSelectable,
@@ -820,6 +906,12 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
       label: '规格变体矩阵',
       icon: Layers,
       count: editVariants.length
+    },
+    {
+      id: 'media',
+      label: '媒体轮播',
+      icon: Film,
+      newBadge: 'NEW'
     },
     {
       id: 'selector_media',
@@ -2369,6 +2461,183 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                       </tbody>
                     </table>
                   </div>
+                </div>
+              )}
+
+              {/* SECTION 4.5: MEDIA CAROUSEL（图片/GIF/视频旋转木马管理） */}
+              {(isTiledView || activeTab === 'media') && (
+                <div id="tab-pane-media" className="bg-[#ffffff] p-5 border border-[#e2e3e1] shadow-xs space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-[#e2e3e1] bg-[#f9f9f7] p-2.5 gap-2">
+                    <div className="flex items-center gap-2">
+                      <Film className="h-4 w-4 text-[#006494]" />
+                      <div>
+                        <h3 className="text-sm font-bold text-[#1a1c1b]">媒体轮播管理</h3>
+                        <p className="text-[11px] text-[#71716b]">
+                          食客端菜品卡旋转木马展示；顺序即展示顺序；不配置时回落主图
+                        </p>
+                      </div>
+                    </div>
+                    <span className="text-[10px] font-mono text-[#71716b] tabular-nums">
+                      {editMediaList.length} 项
+                    </span>
+                  </div>
+
+                  {/* 上传 / URL 添加 */}
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      multiple
+                      accept="image/*,video/mp4,video/webm,video/quicktime"
+                      className="hidden"
+                      onChange={(e) => handleMediaUpload(e.target.files)}
+                    />
+                    <button
+                      type="button"
+                      disabled={mediaUploading}
+                      onClick={() => fileInputRef.current?.click()}
+                      className="h-9 px-3 rounded-[4px] bg-[#111111] text-white text-xs font-bold tracking-wide flex items-center gap-1.5 hover:bg-black disabled:opacity-50 cursor-pointer transition-colors shrink-0"
+                    >
+                      {mediaUploading ? (
+                        <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <Plus className="h-3.5 w-3.5" />
+                      )}
+                      {mediaUploading ? '上传中…' : '上传图片 / GIF / 视频'}
+                    </button>
+                    <div className="flex flex-1 gap-2 min-w-0">
+                      <input
+                        value={mediaUrlInput}
+                        onChange={(e) => setMediaUrlInput(e.target.value)}
+                        placeholder="或粘贴图片/视频 URL（mp4/webm/mov 自动识别为视频）"
+                        className="flex-1 h-9 px-3 rounded-[4px] border border-[#d3d1cb] bg-white text-xs outline-none focus:border-[#006494] min-w-0"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleMediaAddUrl}
+                        className="h-9 px-3 rounded-[4px] border border-[#d3d1cb] bg-white text-xs font-bold hover:bg-[#f9f9f7] cursor-pointer transition-colors shrink-0"
+                      >
+                        添加
+                      </button>
+                    </div>
+                  </div>
+                  <p className="text-[10px] text-[#71716b]">
+                    直传腾讯云存储桶；视频 ≤ {MAX_VIDEO_MB}MB、图片 ≤ {MAX_IMAGE_MB}MB；GIF 直接可用
+                  </p>
+
+                  {/* 媒体列表 */}
+                  {editMediaList.length === 0 ? (
+                    <div className="p-4 border border-dashed border-[#d3d1cb] rounded-[4px] text-center text-xs text-[#71716b]">
+                      暂未配置媒体 —— 食客端展示主图；添加后将按顺序轮播
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      {editMediaList.map((m, idx) => (
+                        <div
+                          key={m.id}
+                          className="flex items-center gap-2.5 p-2 rounded-[4px] border border-[#e2e3e1] bg-[#fcf9f0]"
+                        >
+                          <span className="h-10 w-10 rounded-[3px] overflow-hidden bg-[#111111] shrink-0 flex items-center justify-center">
+                            {m.type === 'video' ? (
+                              <Film className="h-4 w-4 text-white/80" />
+                            ) : (
+                              <img
+                                src={m.url}
+                                alt={m.label || 'media'}
+                                className="h-full w-full object-cover"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            )}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-[9px] font-bold px-1 py-0.5 rounded-[2px] bg-[#e8f1f7] text-[#006494] font-mono uppercase">
+                                {m.type}
+                              </span>
+                              <span className="text-[10px] text-[#71716b] font-mono truncate max-w-[220px]">
+                                {m.url}
+                              </span>
+                            </div>
+                            <input
+                              value={m.label || ''}
+                              onChange={(e) =>
+                                setEditMediaList((prev) =>
+                                  prev.map((x) =>
+                                    x.id === m.id ? { ...x, label: e.target.value } : x
+                                  )
+                                )
+                              }
+                              placeholder="标签（如：成品图 / 炭火烤制）"
+                              className="mt-1 h-7 w-full sm:w-56 px-2 rounded-[3px] border border-[#d3d1cb] bg-white text-[11px] outline-none focus:border-[#006494]"
+                            />
+                          </div>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => handleMediaMove(idx, -1)}
+                              disabled={idx === 0}
+                              title="上移"
+                              className="h-7 w-7 rounded-[3px] border border-[#d3d1cb] bg-white flex items-center justify-center disabled:opacity-30 hover:bg-[#f9f9f7] cursor-pointer transition-colors"
+                            >
+                              <ArrowUp className="h-3 w-3" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleMediaMove(idx, 1)}
+                              disabled={idx === editMediaList.length - 1}
+                              title="下移"
+                              className="h-7 w-7 rounded-[3px] border border-[#d3d1cb] bg-white flex items-center justify-center disabled:opacity-30 hover:bg-[#f9f9f7] cursor-pointer transition-colors"
+                            >
+                              <ArrowDown className="h-3 w-3" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleMediaRemove(m.id)}
+                              title="删除"
+                              className="h-7 w-7 rounded-[3px] border border-[#fca5a5] bg-white text-[#dc2626] flex items-center justify-center hover:bg-[#fef2f2] cursor-pointer transition-colors"
+                            >
+                              <Trash2 className="h-3 w-3" />
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* 规格演示视频（可选） */}
+                  {editVariants.length > 0 && (
+                    <div className="pt-3 border-t border-[#e2e3e1] space-y-2">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <Film className="h-3.5 w-3.5 text-[#006494]" />
+                        <span className="text-xs font-bold text-[#1a1c1b]">规格演示视频（可选）</span>
+                        <span className="text-[10px] text-[#71716b]">
+                          为规格单独配视频；为空时规格仅用图片
+                        </span>
+                      </div>
+                      {editVariants.map((v, idx) => (
+                        <div key={v.id || idx} className="flex items-center gap-2 min-w-0">
+                          <span className="w-28 shrink-0 truncate text-[11px] font-medium text-[#1a1c1b]">
+                            {v.name}
+                          </span>
+                          <input
+                            value={v.videoUrl || ''}
+                            onChange={(e) =>
+                              setEditVariants((prev) => {
+                                const copy = [...prev];
+                                if (copy[idx]) {
+                                  copy[idx] = { ...copy[idx], videoUrl: e.target.value.trim() || undefined };
+                                }
+                                return copy;
+                              })
+                            }
+                            placeholder="视频 URL（mp4/webm/mov）"
+                            className="flex-1 h-8 px-2 rounded-[3px] border border-[#d3d1cb] bg-white text-[11px] font-mono outline-none focus:border-[#006494] min-w-0"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
 
