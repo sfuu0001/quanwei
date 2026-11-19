@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { ChevronDown, Tag, Check } from 'lucide-react';
+import { ChevronDown, Check } from 'lucide-react';
 import { DishItem, DiningMode } from '../types';
 import type { ResolvedDish } from '../utils/dishStoreEngine';
 
@@ -85,13 +85,10 @@ export const DishListRow: React.FC<DishListRowProps> = ({
   const [imageLoaded, setImageLoaded] = useState(false);
   const [isArtisanOpen, setIsArtisanOpen] = useState(false);
 
-  // 1. Status Highlight
+  // 1. Status Highlight（2026-11-20：招牌信息已由顶条 badgeText 徽章表达，此处去重不再显示"已入选招牌"）
   const getStatusHighlight = () => {
     if (isOutOfRange) {
       return <span className="text-xs font-semibold text-[#FF9900]">超送达范围</span>;
-    }
-    if (dish.badgeText?.includes('招牌') || dish.isChefSpecial || dish.badgeText === '已入选招牌') {
-      return <span className="text-xs font-semibold text-[#04A777]">已入选招牌</span>;
     }
     if (dish.deliveryDiscount && dish.deliveryDiscount > 0) {
       return <span className="text-xs font-medium text-gray-700">外卖特惠</span>;
@@ -196,13 +193,26 @@ export const DishListRow: React.FC<DishListRowProps> = ({
         </div>
       )}
 
-      {/* Top Metadata Strip with Capsule Switch */}
+      {/* Top Metadata Strip with Capsule Switch（2026-11-20：badgeText 徽章上移至顶条，图片不再遮挡） */}
       <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-gray-100 min-w-0 gap-1">
-        <DishArtisanCapsuleToggle
-          dish={dish}
-          isOpen={isArtisanOpen}
-          onToggle={() => setIsArtisanOpen(!isArtisanOpen)}
-        />
+        <div className="flex items-center gap-2 min-w-0">
+          <DishArtisanCapsuleToggle
+            dish={dish}
+            isOpen={isArtisanOpen}
+            onToggle={() => setIsArtisanOpen(!isArtisanOpen)}
+          />
+          {dish.badgeText && (
+            <span
+              className={`font-sans text-[10px] font-bold px-1.5 py-[3px] rounded-[2px] leading-none tracking-wide max-w-[110px] truncate ${
+                dish.badgeText.includes('招牌')
+                  ? 'bg-[#121212] text-[#E8C36A] shadow-[0_1px_2px_rgba(0,0,0,0.35)]'
+                  : 'bg-black/75 text-white'
+              }`}
+            >
+              {dish.badgeText}
+            </span>
+          )}
+        </div>
         <div className="shrink-0">{getStatusHighlight()}</div>
       </div>
 
@@ -246,7 +256,8 @@ export const DishListRow: React.FC<DishListRowProps> = ({
               仅剩 {storeStock}
             </span>
           )}
-          {companionInteraction ? (
+          {/* 同桌好友正在看/已选状态微标联动（2026-11-20：badgeText 徽章已上移顶条，图上不再放营销角标） */}
+          {companionInteraction && (
             <div className="absolute top-1 left-1 z-20">
               <CompanionDishBadge
                 interaction={companionInteraction}
@@ -255,21 +266,6 @@ export const DishListRow: React.FC<DishListRowProps> = ({
                 onBadgeClick={(_, msg) => onCompanionBadgeClick?.(msg)}
               />
             </div>
-          ) : dish.badgeText ? (
-            /* 【2026-11-20 招牌徽章】左上角升级为文字徽章：badgeText 有值显示文字，含「招牌」金色字突出 */
-            <span
-              className={`absolute top-1 left-1 z-10 font-sans text-[9px] font-bold px-1.5 py-[3px] rounded-[2px] leading-none tracking-wide max-w-[76px] truncate ${
-                dish.badgeText.includes('招牌')
-                  ? 'bg-[#121212] text-[#E8C36A] shadow-[0_1px_2px_rgba(0,0,0,0.35)]'
-                  : 'bg-black/75 text-white'
-              }`}
-            >
-              {dish.badgeText}
-            </span>
-          ) : (
-            <span className="absolute top-1 left-1 bg-black/60 text-white p-0.5 rounded-[1px] text-[9px] flex items-center justify-center">
-              <Tag className="w-2.5 h-2.5" />
-            </span>
           )}
           <span className="absolute bottom-0 right-0 bg-black/80 text-gray-200 font-sans text-[8.5px] sm:text-[9px] px-1 font-semibold leading-tight">
             {getSpecRatioLabel()}

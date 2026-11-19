@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { ChevronDown, Tag, Check } from 'lucide-react';
+import { ChevronDown, Check } from 'lucide-react';
 import { DishItem, DiningMode } from '../types';
 import type { ResolvedDish } from '../utils/dishStoreEngine';
 
@@ -184,7 +184,7 @@ export const DishCard: React.FC<DishCardProps> = ({
         </div>
       )}
 
-      {/* Top Tag Header with Capsule Switch（2026-11-11：胶囊保留为工艺小卡入口，仅去除匠人/料号文字） */}
+      {/* Top Tag Header with Capsule Switch（2026-11-11：胶囊保留为工艺小卡入口；2026-11-20：badgeText 徽章上移至顶条右侧） */}
       <div className="flex items-center justify-between font-sans text-[9px] text-gray-500 pb-1 mb-1.5 border-b border-gray-100 min-w-0 gap-1">
         <DishArtisanCapsuleToggle
           dish={dish}
@@ -192,6 +192,17 @@ export const DishCard: React.FC<DishCardProps> = ({
           onToggle={() => setIsArtisanOpen(!isArtisanOpen)}
           compact
         />
+        {dish.badgeText && (
+          <span
+            className={`shrink-0 font-sans text-[9px] font-bold px-1.5 py-[3px] rounded-[2px] leading-none tracking-wide max-w-[96px] truncate ${
+              dish.badgeText.includes('招牌')
+                ? 'bg-[#121212] text-[#E8C36A] shadow-[0_1px_2px_rgba(0,0,0,0.35)]'
+                : 'bg-black/75 text-white'
+            }`}
+          >
+            {dish.badgeText}
+          </span>
+        )}
       </div>
 
       {/* Dropdown Mini Card */}
@@ -226,8 +237,8 @@ export const DishCard: React.FC<DishCardProps> = ({
             仅剩 {storeStock}
           </span>
         )}
-        {/* 同桌好友正在看/已选状态微标联动 */}
-        {companionInteraction ? (
+        {/* 同桌好友正在看/已选状态微标联动（2026-11-20：badgeText 徽章已上移顶条，图上不再放营销角标） */}
+        {companionInteraction && (
           <div className="absolute top-1 left-1 z-20">
             <CompanionDishBadge
               interaction={companionInteraction}
@@ -236,21 +247,6 @@ export const DishCard: React.FC<DishCardProps> = ({
               onBadgeClick={(_, msg) => onCompanionBadgeClick?.(msg)}
             />
           </div>
-        ) : dish.badgeText ? (
-          /* 【2026-11-20 招牌徽章】左上角升级为文字徽章：badgeText 有值显示文字，含「招牌」金色字突出 */
-          <span
-            className={`absolute top-1 left-1 z-10 font-sans text-[9px] font-bold px-1.5 py-[3px] rounded-[2px] leading-none tracking-wide max-w-[76px] truncate ${
-              dish.badgeText.includes('招牌')
-                ? 'bg-[#121212] text-[#E8C36A] shadow-[0_1px_2px_rgba(0,0,0,0.35)]'
-                : 'bg-black/75 text-white'
-            }`}
-          >
-            {dish.badgeText}
-          </span>
-        ) : (
-          <span className="absolute top-1 left-1 bg-black/60 text-white p-0.5 rounded-[1px] text-[8px]">
-            <Tag className="w-2.5 h-2.5" />
-          </span>
         )}
         <span className="absolute bottom-0 right-0 bg-black/80 text-gray-200 font-sans text-[8px] px-1 font-semibold">
           {getSpecRatioLabel()}
