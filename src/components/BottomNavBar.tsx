@@ -14,7 +14,7 @@ import {
   ChevronUp,
   XCircle
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { DiningMode } from './DiningModeSelector';
 import { RoleSwitcherDropdown, UserRole } from './RoleSwitcherDropdown';
 import { Order } from '../types';
@@ -33,6 +33,22 @@ import { safeGetStorage, safeSetStorage } from '../utils/safeStorage';
 import { safeVibrate } from '../utils/haptics';
 
 export type NavTabType = 'home' | 'menu' | 'orders' | 'tracking' | 'profile' | 'checkout' | 'coupons' | 'cart' | 'order_messages' | 'trucks' | 'scan' | 'vip';
+
+/* ============================================================================
+ * 底栏动效参数（2026-11-19）
+ * ----------------------------------------------------------------------------
+ * 原则：同一属性只由一个系统驱动 —— 尺寸/位移交给 motion（FLIP，跑 transform），
+ * 颜色交给 CSS（transition-colors）。两套同时管会互相抢帧。
+ *
+ *   · DOCK_SPRING  指示器滑移 ≈240ms，尾段轻微收敛，不做弹跳（无手势理由不默认弹）
+ *   · TAP_SPRING   按压 0.94 缩放 ≈120ms，落在「微反馈 120–180ms」区间
+ *   · BADGE_SPRING 角标弹入 ≈180ms，略带回弹强调「有新消息/新工单」
+ *
+ * prefers-reduced-motion 时统一退化为纯 opacity 淡入，保留全部状态与内容。
+ * ========================================================================== */
+const DOCK_SPRING = { type: 'spring', stiffness: 380, damping: 32, mass: 0.9 } as const;
+const TAP_SPRING = { type: 'spring', stiffness: 520, damping: 30 } as const;
+const BADGE_SPRING = { type: 'spring', stiffness: 520, damping: 24 } as const;
 
 interface BottomNavBarProps {
   activeTab: NavTabType;
@@ -96,6 +112,9 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
   const cartBtnRef = useRef<HTMLDivElement | null>(null);
   const { registerCartTarget, badgeBounce } = useFlyingCart();
   const [chatTick, setChatTick] = useState(0);
+
+  /** 系统「减少动态效果」偏好：命中后所有位移/缩放动画退化为淡入 */
+  const reduceMotion = useReducedMotion();
 
   // 【2026-11-11】原「防误触整栏锁定」功能已整体下线，该位置改为
   // 「全域工作台与授权中枢」入口（RoleSwitcherDropdown，面板向上弹出）。
@@ -493,7 +512,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             const zIndex = isActive ? 30 : isLeft ? 10 + idx : 25 - idx;
 
             return (
-              <button
+              <motion.button
                 key={tab.id}
                 type="button"
                 id={`bottom-nav-${tab.id}-tab`}
@@ -519,66 +538,109 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
                 title={tab.label}
                 aria-current={isActive ? 'page' : undefined}
                 style={{ zIndex }}
-                className={`relative flex items-center justify-center h-[44px] sm:h-[46px] my-auto cursor-pointer transition duration-slow ease-out select-none rounded-xl ${
+                /* FLIP：尺寸变化交给 motion 用 transform 演算，不再用 CSS transition 动 flex */
+                layout={!reduceMotion}
+                transition={DOCK_SPRING}
+                /* 按压反馈：轻微内缩，松手回弹；与 140ms 预选择长按互补，不抢手势 */
+                whileTap={reduceMotion ? undefined : { scale: 0.94 }}
+                className={`relative flex items-center justify-center h-[44px] sm:h-[46px] my-auto cursor-pointer select-none rounded-xl transition-colors duration-normal ${
                   isActive
-                    ? `flex-[2] sm:flex-[2.2] min-w-0 mx-0.5 z-30 bg-white text-[#1E40AF] border-[1.5px] border-[#1E40AF] shadow-[0_2px_8px_rgba(30,64,175,0.12)] flex-row gap-1.5 px-2 sm:px-2.5 translate-y-0 ${
-                        isPreselecting && !isCancelZone ? 'ring-2 ring-blue-500/50 shadow-[0_0_12px_rgba(30,64,175,0.25)]' : ''
-                      }`
-                    : 'flex-1 min-w-0 mx-0.5 z-10 bg-transparent hover:bg-neutral-100/90 active:bg-neutral-200/60 text-[#374151] border-0 shadow-none flex-col py-0.5 px-0.5 translate-y-0 group'
+                    ? 'flex-[2] sm:flex-[2.2] min-w-0 mx-0.5 text-[#1E40AF] flex-row gap-1.5 px-2 sm:px-2.5'
+                    : 'flex-1 min-w-0 mx-0.5 text-[#374151] flex-col py-0.5 px-0.5 group hover:bg-neutral-100/90 active:bg-neutral-200/60'
                 }`}
               >
-                {/* 图标容器与角标 */}
-                <div className="relative flex items-center justify-center shrink-0">
-                  <tab.icon
-                    className={`stroke-current stroke-[1.35] transition duration-normal ${
-                      isActive
-                        ? 'w-5 h-5 text-[#1E40AF]'
-                        : 'w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#374151] group-hover:text-black'
+                {/* 高亮指示器：全栏共用同一个 layoutId —— 切换时从旧按钮「滑」到新按钮，
+                    而不是旧卡消失、新卡淡入。滑移过程可被下一次点击打断，从当前位置续走。 */}
+                {isActive && (
+                  <motion.span
+                    aria-hidden
+                    layoutId={reduceMotion ? undefined : 'dock-active-pill'}
+                    transition={DOCK_SPRING}
+                    style={{ borderRadius: 12 }}
+                    className={`absolute inset-0 rounded-xl bg-white border-[1.5px] border-[#1E40AF] pointer-events-none ${
+                      isPreselecting && !isCancelZone
+                        ? 'ring-2 ring-blue-500/50 shadow-[0_0_12px_rgba(30,64,175,0.25)]'
+                        : 'shadow-[0_2px_8px_rgba(30,64,175,0.12)]'
                     }`}
                   />
+                )}
 
-                  {/* 状态徽标 (红底消息数 / 橙底工单数 / 状态圆点) */}
-                  {tab.badgeType === 'red' && Boolean(tab.badge) && (
-                    <span
-                      className={`absolute -top-1.5 ${
-                        isActive ? '-right-2' : '-right-2'
-                      } bg-[#FF3B30] text-white tabular-nums text-[7px] font-bold px-1 rounded-full leading-tight shadow-xs pointer-events-none`}
-                    >
-                      {tab.badge}
-                    </span>
-                  )}
-                  {tab.badgeType === 'orange' && Boolean(tab.badge) && (
-                    <span
-                      className={`absolute -top-1.5 ${
-                        isActive ? '-right-2' : '-right-2'
-                      } bg-[#FF9900] text-white tabular-nums text-[7px] font-bold px-1 rounded-full leading-tight shadow-xs pointer-events-none`}
-                    >
-                      {tab.badge}
-                    </span>
-                  )}
-                  {tab.badgeType === 'green-dot' && (
-                    <span
-                      className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 bg-[#00B96B] rounded-full pointer-events-none shadow-xs"
-                    />
-                  )}
-                  {tab.badgeType === 'orange-dot' && (
-                    <span
-                      className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 bg-[#FF9900] rounded-full pointer-events-none shadow-xs"
-                    />
-                  )}
-                </div>
-
-                {/* 文字标签 (Active: 水平并排展示深蓝加粗; Squeezed: 紧凑垂直单行小标) */}
-                <span
-                  className={`tracking-tight whitespace-nowrap transition duration-normal ${
-                    isActive
-                      ? 'text-xs sm:text-[12.5px] font-bold text-[#1E40AF]'
-                      : 'text-[8.5px] sm:text-[9px] font-semibold text-[#4B5563] group-hover:text-black leading-none mt-0.5 truncate max-w-full text-center'
+                {/* 内容层：layout="position" —— 只跟随位置、不跟随尺寸，
+                    避免 FLIP 缩放行程中把图标和文字横向拉扁。 */}
+                <motion.div
+                  layout={reduceMotion ? false : 'position'}
+                  transition={DOCK_SPRING}
+                  className={`relative z-10 flex items-center justify-center ${
+                    isActive ? 'flex-row gap-1.5' : 'flex-col gap-0.5'
                   }`}
                 >
-                  {tab.label}
-                </span>
-              </button>
+                  {/* 图标容器与角标 */}
+                  <div className="relative flex items-center justify-center shrink-0">
+                    <tab.icon
+                      className={`stroke-current stroke-[1.35] ${
+                        isActive
+                          ? 'w-5 h-5 text-[#1E40AF]'
+                          : 'w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#374151] group-hover:text-black'
+                      }`}
+                    />
+
+                    {/* 状态徽标 (红底消息数 / 橙底工单数)：数值变化时以 key 重挂 → 弹入反馈。
+                        9+ 与个位数走同一套 spring，不额外做循环呼吸（避免常驻干扰）。 */}
+                    <AnimatePresence initial={false}>
+                      {(tab.badgeType === 'red' || tab.badgeType === 'orange') && Boolean(tab.badge) && (
+                        <motion.span
+                          key={`${tab.id}-badge-${tab.badge}`}
+                          initial={reduceMotion ? { opacity: 0 } : { scale: 0.4, y: 4, opacity: 0 }}
+                          animate={reduceMotion ? { opacity: 1 } : { scale: 1, y: 0, opacity: 1 }}
+                          exit={reduceMotion ? { opacity: 0 } : { scale: 0.4, y: 2, opacity: 0 }}
+                          transition={BADGE_SPRING}
+                          className={`absolute -top-1.5 -right-2 text-white tabular-nums text-[7px] font-bold px-1 rounded-full leading-tight shadow-xs pointer-events-none origin-center ${
+                            tab.badgeType === 'red' ? 'bg-[#FF3B30]' : 'bg-[#FF9900]'
+                          }`}
+                        >
+                          {tab.badge}
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+
+                    {/* 状态圆点：出现时打一次扩散光环（0.9s 单次，不循环），表达「有新内容」 */}
+                    {(tab.badgeType === 'green-dot' || tab.badgeType === 'orange-dot') && (
+                      <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 pointer-events-none">
+                        {!reduceMotion && (
+                          <motion.span
+                            initial={{ scale: 1, opacity: 0.55 }}
+                            animate={{ scale: 2.6, opacity: 0 }}
+                            transition={{ duration: 0.9, ease: 'easeOut' }}
+                            className={`absolute inset-0 rounded-full ${
+                              tab.badgeType === 'green-dot' ? 'bg-[#00B96B]' : 'bg-[#FF9900]'
+                            }`}
+                          />
+                        )}
+                        <span
+                          className={`absolute inset-0 rounded-full shadow-xs ${
+                            tab.badgeType === 'green-dot' ? 'bg-[#00B96B]' : 'bg-[#FF9900]'
+                          }`}
+                        />
+                      </span>
+                    )}
+                  </div>
+
+                  {/* 文字标签：激活态换行换字号时做一次 180ms 淡入，掩盖字形跳变 */}
+                  <motion.span
+                    key={isActive ? 'label-on' : 'label-off'}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.18, ease: [0.2, 0, 0, 1] }}
+                    className={`tracking-tight whitespace-nowrap ${
+                      isActive
+                        ? 'text-xs sm:text-[12.5px] font-bold text-[#1E40AF]'
+                        : 'text-[8.5px] sm:text-[9px] font-semibold text-[#4B5563] group-hover:text-black leading-none truncate max-w-full text-center'
+                    }`}
+                  >
+                    {tab.label}
+                  </motion.span>
+                </motion.div>
+              </motion.button>
             );
           })}
 

@@ -178,7 +178,23 @@ export const DISH_IMAGE_MAP: Record<string, string> = {
   'baked-sweet-potato-gratin': lowkeyDessertImg, // 芝士焗红薯泥
   'baked-truffle-mushrooms': lowkeyMushroomImg, // 黑松露芝士焗野菌 (真实焗野菌)
   'baked-broccoli-gratin': lowkeyLeekImg, // 芝士焗西兰花
-  'baked-pumpkin-parmesan': lowkeyDessertImg // 芝士焗贝贝南瓜
+  'baked-pumpkin-parmesan': lowkeyDessertImg, // 芝士焗贝贝南瓜
+
+  // === 12. 01 号餐车·面食与卤味实拍 (2026-11-19 商用图，public/img 静态资源) ===
+  // 说明：按菜品 id 钉死专属图，优先于下方按菜名关键词的语义匹配，
+  // 避免「红烧牛肉面 → 默认炭烤串图」「卤鸭掌 → 鸡翅图」这类误配。
+  'noodle-braised-beef': '/img/dish-noodle-braised-beef.webp', // 红烧牛肉面
+  'noodle-turkey': '/img/dish-noodle-turkey.webp', // 火鸡面
+  'noodle-zhajiang': '/img/dish-noodle-zhajiang.webp', // 炸酱面
+  'noodle-pea': '/img/dish-noodle-pea.webp', // 豌豆面
+  'noodle-beef-offal': '/img/dish-noodle-beef-offal.webp', // 牛杂面
+  'braised-duck-web': '/img/dish-braised-duck-web.webp', // 卤鸭掌
+  'braised-duck-head': '/img/dish-braised-duck-head.webp', // 卤鸭头
+  'braised-duck-gizzard': '/img/dish-braised-duck-gizzard.webp', // 卤鸭胗
+  'braised-pork-chop': '/img/dish-braised-pork-chop.webp', // 卤大排
+  'braised-pork-intestine': '/img/dish-braised-pork-intestine.webp', // 卤大肠
+  'braised-pork-kidney': '/img/dish-braised-pork-kidney.webp', // 卤猪腰（腰花）
+  'braised-kelp': '/img/dish-braised-kelp.webp' // 卤海带
 };
 
 /**
