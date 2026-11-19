@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>Tall Calibration 576x900</title></head>
+<body style="margin:0;background:#fff">
+<canvas id="c" width="576" height="900"></canvas>
+<script>
+  const c = document.getElementById('c');
+  const g = c.getContext('2d');
+  g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, 576, 900);
+  g.fillStyle = '#000000'; g.strokeStyle = '#000000';
+  g.fillRect(570, 0, 6, 900);          // right edge bar
+  g.fillRect(0, 0, 6, 900);            // left edge bar
+  g.lineWidth = 2;
+  g.strokeRect(1, 1, 574, 898);        // full border
+  g.font = 'bold 26px "SimHei", "Microsoft YaHei", sans-serif';
+  // ruler at top: ticks every 50, labels every 100
+  for (let x = 0; x <= 550; x += 50) {
+    g.fillRect(x, 0, 2, x % 100 === 0 ? 40 : 22);
+  }
+  g.fillText('0', 8, 66); g.fillText('100', 104, 66); g.fillText('200', 204, 66);
+  g.fillText('300', 304, 66); g.fillText('400', 404, 66); g.fillText('500', 504, 66);
+  // bottom ruler mirrored
+  for (let x = 0; x <= 550; x += 50) {
+    g.fillRect(x, 878, 2, x % 100 === 0 ? 22 : 12);
+  }
+  // center info
+  g.font = 'bold 30px "SimHei", "Microsoft YaHei", sans-serif';
+  g.fillText('高票校准 576 x 900', 60, 200);
+  g.fillText('右缘黑竖杠必须可见', 60, 260);
+  g.font = 'bold 24px "SimHei", "Microsoft YaHei", sans-serif';
+  for (let i = 1; i <= 12; i++) {
+    g.fillText('行 ' + String(i).padStart(2, '0') + ' · 右侧内容测试 · 右端|', 20, 300 + i * 44);
+  }
+  // right-aligned markers column
+  g.textAlign = 'right';
+  for (let i = 1; i <= 12; i++) {
+    g.fillText('|' + i, 566, 300 + i * 44);
+  }
+  g.textAlign = 'left';
+  document.title = 'ready';
+</script>
+</body>
+</html>

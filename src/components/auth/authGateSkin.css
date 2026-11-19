@@ -1,0 +1,78 @@
+/* ============================================================================
+ * authGateSkin.css —— 登录门换肤层
+ * 仿制基准：消息页 src/components/chat/tc1xiaoxi（URBAN RADAR 出餐履约中枢）
+ *   令牌来源：tc1xiaoxi/index.css 与生成物 tcms.css 的 .tcms-scope 变量块
+ * 隔离策略：全部规则限定在 .authgate-skin 作用域内，不污染全局；
+ *          不 import 源 index.css（避免 html/body 全局副作用）。
+ * ==========================================================================*/
+
+.authgate-skin {
+  /* —— 消息页同源令牌（域内覆盖，域外零影响）—— */
+  --ag-primary: #2d3748;
+  --ag-accent: #006494;
+  --ag-accent-dark: #005077;
+  --ag-accent-bright: #38bdf8;
+  --ag-outline: #D3D1CB;
+  --ag-surface: #f4f6fa;
+  --ag-bg: #f4f5f7;
+  --ag-on-surface: #0f172a;
+
+  font-family: 'Hanken Grotesk', 'Noto Sans SC', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: var(--ag-on-surface);
+  background-color: var(--ag-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 标题/品牌字：消息页用 Space Grotesk（全局 font-display 是系统字体，此处覆盖） */
+.authgate-skin .font-display {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* 数字：与消息页一致的几何等宽观感 */
+.authgate-skin .tabular-nums,
+.authgate-skin .font-mono {
+  font-family: 'Space Grotesk', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* HUD 卡片：与消息页 .hud-card 同规格（白底 + 暖灰 1px + 4% 阴影） */
+.authgate-skin .hud-card {
+  background: #ffffff;
+  border: 1px solid var(--ag-outline);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* HUD 顶栏：白 95% + 模糊 + 底描边 */
+.authgate-skin .hud-header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--ag-outline);
+}
+
+/* 输入聚焦：工业蓝描边 + 柔光环 */
+.authgate-skin input:focus,
+.authgate-skin textarea:focus,
+.authgate-skin select:focus {
+  outline: none;
+  border-color: var(--ag-accent);
+  box-shadow: 0 0 0 3px rgba(0, 101, 148, 0.12);
+}
+
+/* 主操作按钮 hover 深一档（消息页 #006494 → #005077） */
+.authgate-skin .ag-btn-primary:hover {
+  background-color: var(--ag-accent-dark);
+}
+
+/* 选中态下划线（端别切换）用工业蓝 */
+.authgate-skin .ag-tab-active {
+  border-color: var(--ag-accent);
+  color: var(--ag-accent);
+}
+
+/* 极小字（9–10px）补一点字距，避免中文挤在一起 */
+.authgate-skin .ag-tight {
+  letter-spacing: 0.01em;
+}

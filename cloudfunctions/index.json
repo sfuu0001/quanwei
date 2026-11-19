@@ -1,0 +1,50 @@
+[
+  {
+    "key": "AUTO_AUTH",
+    "name": "autoAuth",
+    "desc": "无密码智能设备识别：基于高熵硬件指纹跨浏览器/清缓存自动匹配用户，未匹配即刻建档",
+    "jsBytes": 3826
+  },
+  {
+    "key": "USER_PROFILE",
+    "name": "userProfile",
+    "desc": "管理个人资料、收获地址簿、就餐偏好与积分钱包 (内置客户端敏感字段防篡改与白名单",
+    "jsBytes": 1954
+  },
+  {
+    "key": "ORDERS",
+    "name": "orders",
+    "desc": "多端订单查询、分页过滤与状态查询",
+    "jsBytes": 793
+  },
+  {
+    "key": "CREATE_ORDER",
+    "name": "createOrder",
+    "desc": "下发新订单至炭烤工作台并扣减优惠券",
+    "jsBytes": 762
+  },
+  {
+    "key": "SYNC_USER_DATA",
+    "name": "syncUserData",
+    "desc": "双向完整打包同步（用户资料 + 订单记录 + 积分流水）",
+    "jsBytes": 1448
+  },
+  {
+    "key": "CHAT_MESSAGES",
+    "name": "chatMessages",
+    "desc": "三端即时通信会话、语音存证及订单状态联动云函数（支持发送、查询、批量同步）",
+    "jsBytes": 3029
+  },
+  {
+    "key": "RIDER_SETTLEMENT_TRACE",
+    "name": "riderSettlementTrace",
+    "desc": "骑手已结算订单履约生命周期全链路存证（联系回溯 + 订单节点时间轴 + 沟通记录",
+    "jsBytes": 2475
+  },
+  {
+    "key": "TABLE_LINK",
+    "name": "tableLink",
+    "desc": "桌台联动授权的服务端裁决中心：以条件更新实现真 CAS（跨设备下客户端 CAS ",
+    "jsBytes": 9551
+  }
+]

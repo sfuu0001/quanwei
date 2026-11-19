@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DECK v2 按钮规范表</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+<body style="margin:0;background:var(--color-deck-surface-1,#fafbfc)">
+<div id="root"></div>
+<script type="module">
+  import '/src/index.css';
+  import React from 'react';
+  import { createRoot } from 'react-dom/client';
+
+  const h = React.createElement;
+  const SIZES = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl'];
+  const VARIANTS = [['primary', '主操作'], ['secondary', '次操作'], ['ghost', '三级'], ['danger', '危险'], ['cta', '主行动'], ['link', '详情 ›']];
+  const CHIPS = [['warn', '制作中 7'], ['success', '已完成 1'], ['info', '待取/专送 1']];
+
+  const btn = (cls, children, extra = {}) => h('button', Object.assign({ type: 'button', className: cls }, extra), children);
+  const icon = (name) => h('span', { className: 'material-symbols-outlined', style: { fontSize: 14 } }, name);
+
+  const row = (title, hint, children) =>
+    h('div', { style: { display: 'flex', alignItems: 'flex-start', gap: 16, padding: '12px 0', borderBottom: '1px solid var(--color-deck-line-2,#e6eaed)' } },
+      h('div', { style: { width: 132, flex: '0 0 132px', paddingTop: 4 } },
+        h('div', { style: { fontSize: 12, fontWeight: 600, color: 'var(--color-deck-ink-1,#14181c)' } }, title),
+        h('div', { style: { fontSize: 10, color: 'var(--color-deck-ink-3,#6b7480)', lineHeight: 1.5 } }, hint)),
+      h('div', { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 } }, children));
+
+  const app = h('div', { style: { padding: '18px 22px', fontFamily: 'system-ui, "Microsoft YaHei", sans-serif' } },
+    h('div', { style: { display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 6 } },
+      h('span', { style: { fontSize: 15, fontWeight: 500, color: 'var(--color-deck-ink-1,#14181c)' } }, 'DECK v2 · 按钮规范表'),
+      btn('deck-btn deck-btn-xs deck-btn-secondary', 'Button System v1')),
+    h('div', { style: { fontSize: 11, color: 'var(--color-deck-ink-3,#6b7480)', marginBottom: 6 } },
+      '6 档尺寸（20/22/24/28/32/36px）· 8 种变体 · 4 类状态（hover / active / disabled / focus-visible）· 令牌驱动，零裸色值'),
+
+    row('尺寸档', '20 · 22 · 24 · 28 · 32 · 36px',
+      SIZES.map((s) => btn(`deck-btn deck-btn-${s} deck-btn-secondary`, s.toUpperCase() + ' 按钮'))),
+
+    row('变体 · 常规', '一档一色，语义唯一',
+      VARIANTS.map(([v, label]) => btn(`deck-btn deck-btn-md deck-btn-${v}`, label))),
+
+    row('变体 · 禁用态', '原实现 0/42，现已全量补上',
+      VARIANTS.map(([v]) => btn(`deck-btn deck-btn-md deck-btn-${v}`, '已禁用', { disabled: true }))),
+
+    row('带图标', '图标 + 文字，6px 间距',
+      [btn('deck-btn deck-btn-lg deck-btn-primary', [icon('print'), '批量打印']),
+       btn('deck-btn deck-btn-lg deck-btn-secondary', [icon('qr_code_scanner'), '扫码核销']),
+       btn('deck-btn deck-btn-lg deck-btn-cta', [icon('restaurant'), '制作完成 · 传菜上桌'])]),
+
+    row('方形图标按钮', 'deck-btn-icon，宽 = 高',
+      ['call', 'print'].map((n) => btn('deck-btn deck-btn-lg deck-btn-icon deck-btn-secondary', icon(n))).concat([
+        btn('deck-btn deck-btn-lg deck-btn-icon deck-btn-danger', icon('delete'))])),
+
+    row('筛选芯片', '语义色 · 未选中 / 选中两态',
+      CHIPS.map(([v, label]) => btn(`deck-btn deck-btn-md deck-btn-${v}`, label)).concat([
+        btn('deck-btn deck-btn-md deck-btn-info deck-btn-selected-brand', '堂食外摆 4'),
+        btn('deck-btn deck-btn-md deck-btn-warn deck-btn-selected-warn', '制作中 7'),
+        btn('deck-btn deck-btn-md deck-btn-success deck-btn-selected-success', '已完成 1'),
+        btn('deck-btn deck-btn-md deck-btn-danger deck-btn-selected-danger', '退单申请 0')])),
+
+    row('中性选中（分段）', '视图 / 日期切换',
+      [btn('deck-btn deck-btn-sm deck-btn-secondary deck-btn-selected', '全部'),
+       btn('deck-btn deck-btn-sm deck-btn-secondary', '今日'),
+       btn('deck-btn deck-btn-sm deck-btn-secondary', '近 7 天')]),
+
+    row('拼接分段控件', 'deck-btn-group，无间隙',
+      h('div', { className: 'deck-btn-group' },
+        btn('deck-btn deck-btn-md deck-btn-secondary deck-btn-selected', '列表视图'),
+        btn('deck-btn deck-btn-md deck-btn-secondary', '卡片矩阵'))),
+
+    row('焦点环（键盘）', 'Tab 聚焦可见，鼠标点击不打扰',
+      [btn('deck-btn deck-btn-md deck-btn-primary', 'Tab 查看焦点环'),
+       h('span', { style: { fontSize: 10, color: 'var(--color-deck-ink-3,#6b7480)' } }, 'focus-visible：2px 白底 + 4px 品牌色环')]));
+
+  createRoot(document.getElementById('root')).render(app);
+</script>
+</body>
+</html>

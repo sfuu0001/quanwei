@@ -1,0 +1,15 @@
+{
+  "fontFamily": "light",
+  "fontSizePt": 8,
+  "marginLeftMm": 8,
+  "marginRightMm": 8,
+  "marginTopMm": 4,
+  "marginBottomMm": 4,
+  "paperWidthMm": 80,
+  "lineSpacing": "normal",
+  "headerScale": 1.5,
+  "feedLines": 1,
+  "showPrice": true,
+  "showWifi": true,
+  "showQrCode": true
+}

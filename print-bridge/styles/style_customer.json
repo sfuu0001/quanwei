@@ -1,0 +1,17 @@
+{
+  "fontFamily": "simsun",
+  "fontSizePt": 9.5,
+  "marginLeftMm": 2.5,
+  "marginRightMm": 2.5,
+  "marginTopMm": 2.5,
+  "marginBottomMm": 2.5,
+  "paperWidthMm": 80,
+  "lineSpacing": "normal",
+  "headerScale": 1.5,
+  "feedLines": 4,
+  "showPrice": true,
+  "showWifi": true,
+  "showQrCode": true,
+  "qrScale": "md",
+  "showFoodSafetySeal": true
+}

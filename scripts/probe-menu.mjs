@@ -1,0 +1,20 @@
+import { chromium } from 'file:///C:/Users/sfuu0/.workbuddy/binaries/node/workspace/node_modules/playwright-core/index.mjs';
+const EXE = 'C:/Users/sfuu0/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe';
+const SESSION = { isLoggedIn: true, phone: '13800000000', staffId: 'staff-01', staffNo: 'M001', name: '验收店长', role: 'manager', roleTitle: '店长', permissions: ['menu:status_toggle','loss:record','sop:view','staff:manage_members'], hardwareHash: 'test', deviceFingerprint: 'test', loginAt: new Date().toISOString() };
+const browser = await chromium.launch({ executablePath: EXE, headless: true });
+const ctx = await browser.newContext({ viewport: { width: 1600, height: 950 } });
+const p = await ctx.newPage();
+await p.goto('http://127.0.0.1:4201/?role=merchant', { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(8000);
+await p.evaluate((s) => localStorage.setItem('obsidian_merchant_auth', JSON.stringify(s)), SESSION);
+await p.evaluate(() => localStorage.setItem('obsidian_merchant_active_tab', JSON.stringify('menu')));
+await p.reload({ waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(10000);
+const probe = await p.evaluate(() => {
+  const titles = [...document.querySelectorAll('[title]')].map(e => e.getAttribute('title'));
+  const key = titles.filter(t => t && (t.includes('打印热敏标签') || t.includes('工艺配方') || t.includes('参数抽屉') || t.includes('二维码')));
+  const rows = document.querySelectorAll('tbody tr').length;
+  return { keyTitles: key.slice(0,6), totalTitles: titles.length, rows };
+});
+console.log(JSON.stringify(probe));
+await browser.close();

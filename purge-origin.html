@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, shrink-to-fit=no, viewport-fit=cover" />
+<title>来源粉碎台 · Service Worker 卸载 + 站点数据清空</title>
+<style>
+  :root{--canvas:#F4F4F2;--card:#FFF;--line:#E2E2DF;--line2:#CCC;--ink:#1A1918;--soft:#6B6B68;--danger:#D32F2F;--ok:#0F7B4F;--warn:#C26D00;}
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 18px 56px;background:var(--canvas);color:var(--ink);
+    font-family:"Space Grotesk","Hanken Grotesk",-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-text-size-adjust:100%;touch-action:manipulation}
+  .wrap{max-width:760px;margin:0 auto}
+  .capsule{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;
+    background:var(--card);border:1px solid var(--ink);font-size:12px;font-weight:700;white-space:nowrap}
+  .capsule .dot{width:8px;height:8px;border-radius:999px;background:var(--danger);flex:0 0 auto}
+  h1{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:18px 0 6px}
+  p.sub{margin:0 0 20px;font-size:12.5px;line-height:1.75;color:var(--soft)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .card h2{font-size:12px;font-weight:700;margin:0 0 10px;letter-spacing:.02em;color:var(--soft);text-transform:uppercase}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #F0F0EE;font-size:12.5px}
+  .kv:last-child{border-bottom:0}
+  .kv b{font-weight:700;text-align:right;min-width:0;overflow-wrap:anywhere}
+  .danger-card{border-color:#F2C9C9;background:#FFF8F8}
+  .warn-card{border-color:#F0D9B5;background:#FFFBF4}
+  .block-card{border-color:#F2C9C9;background:#FDF2F2}
+  button{appearance:none;border:1px solid var(--ink);background:var(--card);color:var(--ink);height:32px;
+    padding:0 14px;border-radius:999px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;
+    white-space:nowrap;touch-action:manipulation}
+  button:hover{background:#FAFAF9}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  button.danger{border-color:var(--danger);color:var(--danger)}
+  button.danger:hover{background:#FFF1F1}
+  button.primary{border-color:var(--ok);color:var(--ok)}
+  button.primary:hover{background:#F2FBF6}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  pre{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#FCFCFB;
+    font-family:inherit;font-size:12px;line-height:1.7;max-height:280px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);background:#FAFAF9}
+  .tag.hit{border-color:#F2C9C9;background:#FFF1F1;color:var(--danger)}
+  .tag.ok{border-color:#BFE3D0;background:#F2FBF6;color:var(--ok)}
+  .tag.warn{border-color:#F0D9B5;background:#FFFBF4;color:var(--warn)}
+  code{font-family:inherit;font-weight:700;background:#F4F4F2;padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="capsule"><span class="dot"></span>来源粉碎台 · Origin Purge Console</div>
+
+  <h1>卸载 Service Worker 并清空该来源的全部站点数据</h1>
+  <p class="sub">
+    服务工人（Service Worker）会在<strong>本地服务器前面抢先应答</strong>，把缓存里的旧应用外壳直接返回给浏览器。
+    这正是「本地文件已删干净、浏览器却照样显示旧系统」的成因。<br />
+    本页对该<strong>当前来源</strong>执行四重清除：Service Worker 注册 · CacheStorage · IndexedDB · Web Storage。
+  </p>
+
+  <div class="card">
+    <h2>当前来源扫描</h2>
+    <div class="kv"><span>Origin</span><b id="origin">—</b></div>
+    <div class="kv"><span>Service Worker 注册数</span><b id="swCount">—</b></div>
+    <div class="kv"><span>CacheStorage 缓存数</span><b id="cacheCount">—</b></div>
+    <div class="kv"><span>IndexedDB 数据库数</span><b id="idbCount">—</b></div>
+    <div class="kv"><span>localStorage / sessionStorage</span><b id="storeCount">—</b></div>
+    <div class="kv"><span>页面是否被 SW 控制</span><b id="controlled">—</b></div>
+  </div>
+
+  <div class="card" id="guardCard" style="display:none">
+    <h2>来源校验</h2>
+    <p id="guardText" style="font-size:12.5px;line-height:1.75;margin:0"></p>
+  </div>
+
+  <div class="card danger-card">
+    <h2>明细</h2>
+    <pre id="detail">扫描中…</pre>
+  </div>
+
+  <div class="card">
+    <h2>清除操作</h2>
+    <div class="row">
+      <button class="primary" id="btnAll">⚡ 一键全部清除</button>
+      <button id="btnSw">1 · 卸载 Service Worker</button>
+      <button id="btnCache">2 · 清空 CacheStorage</button>
+      <button id="btnIdb">3 · 删除 IndexedDB</button>
+      <button id="btnStore">4 · 清空 Web Storage</button>
+      <button id="btnRescan">重新扫描</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>执行日志</h2>
+    <pre id="log">待执行。</pre>
+  </div>
+
+  <div class="card warn-card">
+    <h2>清除后必做</h2>
+    <p style="font-size:12.5px;line-height:1.75;margin:0">
+      1. <b>关闭该来源的所有标签页</b>（Service Worker 会继续控制已打开的页面，不关标签页等于没卸载）。<br />
+      2. 重新打开 <code id="reopenUrl">—</code>，按 <b>Ctrl+Shift+R</b> 强制刷新。<br />
+      3. 正常结果应为：<b>打不开 / 显示本地项目</b>，而不再出现旧系统界面。
+    </p>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var logLines = [];
+
+  function log(msg) {
+    var t = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+    logLines.unshift('[' + t + '] ' + msg);
+    $('log').textContent = logLines.join('\n');
+  }
+
+  function delDb(name) {
+    return new Promise(function (resolve) {
+      var req = indexedDB.deleteDatabase(name);
+      req.onsuccess = function () { resolve(true); };
+      req.onerror = function () { resolve(false); };
+      req.onblocked = function () { resolve(false); };
+      setTimeout(function () { resolve(false); }, 2500);
+    });
+  }
+
+  var isUrbanRadar = function () {
+    var h = location.hostname, p = location.pathname;
+    return /urban-radar/.test(h) || (/tcloudbaseapp\.com$/.test(h) && !/waste-master/.test(h)) ||
+           /urban-radar|极速配送/.test(document.title + p);
+  };
+
+  function scan() {
+    var lsKeys = [], ssKeys = [];
+    try { for (var i = 0; i < localStorage.length; i++) lsKeys.push(localStorage.key(i)); } catch (e) {}
+    try { for (var j = 0; j < sessionStorage.length; j++) ssKeys.push(sessionStorage.key(j)); } catch (e) {}
+
+    var info = { origin: location.origin, sw: [], caches: [], idbs: [], ls: lsKeys, ss: ssKeys, controlled: !!navigator.serviceWorker.controller };
+
+    $('origin').textContent = info.origin;
+    $('storeCount').textContent = lsKeys.length + ' / ' + ssKeys.length;
+    $('controlled').innerHTML = info.controlled
+      ? '<span class="tag hit">是 · 被劫持</span>'
+      : '<span class="tag ok">否</span>';
+
+    var guard = $('guardCard');
+    if (isUrbanRadar()) {
+      guard.style.display = '';
+      $('guardText').innerHTML = '<span class="tag hit">高危来源</span> 当前来源看起来属于 <b>Urban Radar 线上资产</b>。' +
+        '在这里清空站点数据会登出该项目的云端会话、清掉它的本地缓存。除非你确认要这么做，<b>否则请立即关闭本页</b>。';
+      document.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+      $('btnRescan').disabled = false;
+    } else if (/localhost|127\.0\.0\.1/.test(location.hostname)) {
+      guard.style.display = '';
+      $('guardText').innerHTML = '<span class="tag ok">本机开发来源</span> 这是本地开发来源，清除只会影响本机调试数据，安全。';
+    } else {
+      guard.style.display = '';
+      $('guardText').innerHTML = '<span class="tag warn">远程来源</span> 这是远程来源 <b>' + location.hostname +
+        '</b>。确认它就是你要清除的目标再动手。';
+    }
+
+    $('reopenUrl').textContent = info.origin;
+
+    var p1 = navigator.serviceWorker.getRegistrations().then(function (regs) {
+      info.sw = regs.map(function (r) { return { scope: r.scope, script: (r.active && r.active.scriptURL) || (r.installing && r.installing.scriptURL) || (r.waiting && r.waiting.scriptURL) || '(未知)', reg: r }; });
+      $('swCount').textContent = regs.length + ' 个';
+    }).catch(function () { $('swCount').textContent = '不可读'; });
+
+    var p2 = caches.keys().then(function (ks) { info.caches = ks; $('cacheCount').textContent = ks.length + ' 个'; })
+      .catch(function () { $('cacheCount').textContent = '不可读'; });
+
+    var p3 = (indexedDB.databases ? indexedDB.databases() : Promise.resolve([]))
+      .then(function (ds) { info.idbs = ds.map(function (d) { return d.name; }).filter(Boolean); $('idbCount').textContent = info.idbs.length + ' 个'; })
+      .catch(function () { $('idbCount').textContent = '不可读'; });
+
+    return Promise.all([p1, p2, p3]).then(function () {
+      var out = [];
+      out.push('【Service Worker 注册】' + (info.sw.length ? '' : ' 无'));
+      info.sw.forEach(function (s) { out.push('  · scope = ' + s.scope + '\n    script = ' + s.script); });
+      out.push('');
+      out.push('【CacheStorage】' + (info.caches.length ? '' : ' 无'));
+      info.caches.forEach(function (c) { out.push('  · ' + c); });
+      out.push('');
+      out.push('【IndexedDB】' + (info.idbs.length ? '' : ' 无'));
+      info.idbs.forEach(function (d) { out.push('  · ' + d); });
+      out.push('');
+      out.push('【localStorage】共 ' + info.ls.length + ' 键');
+      info.ls.slice(0, 40).forEach(function (k) { out.push('  · ' + k); });
+      if (info.ls.length > 40) out.push('  …另有 ' + (info.ls.length - 40) + ' 键');
+      out.push('');
+      out.push('【sessionStorage】共 ' + info.ss.length + ' 键');
+      info.ss.slice(0, 20).forEach(function (k) { out.push('  · ' + k); });
+      $('detail').textContent = out.join('\n');
+      return info;
+    });
+  }
+
+  function doSw() {
+    return navigator.serviceWorker.getRegistrations().then(function (regs) {
+      if (!regs.length) { log('Service Worker：无注册项。'); return; }
+      return Promise.all(regs.map(function (r) {
+        var u = (r.active && r.active.scriptURL) || r.scope;
+        return r.unregister().then(function (ok) { log('SW ' + (ok ? '已卸载' : '卸载失败') + '：' + u); });
+      }));
+    });
+  }
+
+  function doCache() {
+    return caches.keys().then(function (ks) {
+      if (!ks.length) { log('CacheStorage：无缓存。'); return; }
+      return Promise.all(ks.map(function (k) { return caches.delete(k).then(function () { log('缓存已删：' + k); }); }));
+    });
+  }
+
+  function doIdb() {
+    if (!indexedDB.databases) { log('IndexedDB：浏览器不支持枚举，跳过。'); return Promise.resolve(); }
+    return indexedDB.databases().then(function (ds) {
+      var names = ds.map(function (d) { return d.name; }).filter(Boolean);
+      if (!names.length) { log('IndexedDB：无数据库。'); return; }
+      return Promise.all(names.map(function (n) { return delDb(n).then(function (ok) { log('IDB ' + (ok ? '已删' : '删除受阻(可能仍被占用)') + '：' + n); }); }));
+    });
+  }
+
+  function doStore() {
+    var a = 0, b = 0;
+    try { var ks = []; for (var i = 0; i < localStorage.length; i++) ks.push(localStorage.key(i)); ks.forEach(function (k) { localStorage.removeItem(k); a++; }); } catch (e) {}
+    try { var ss = []; for (var j = 0; j < sessionStorage.length; j++) ss.push(sessionStorage.key(j)); ss.forEach(function (k) { sessionStorage.removeItem(k); b++; }); } catch (e) {}
+    log('Web Storage 已清空：localStorage ' + a + ' 键 / sessionStorage ' + b + ' 键');
+    return Promise.resolve();
+  }
+
+  $('btnSw').onclick    = function () { $('btnSw').disabled = true;    doSw().then(scan).then(function(){ $('btnSw').disabled = false; }); };
+  $('btnCache').onclick = function () { $('btnCache').disabled = true; doCache().then(scan).then(function(){ $('btnCache').disabled = false; }); };
+  $('btnIdb').onclick   = function () { $('btnIdb').disabled = true;   doIdb().then(scan).then(function(){ $('btnIdb').disabled = false; }); };
+  $('btnStore').onclick = function () { $('btnStore').disabled = true; doStore().then(scan).then(function(){ $('btnStore').disabled = false; }); };
+
+  $('btnAll').onclick = function () {
+    if (!window.confirm('将对该来源执行四重清除：Service Worker / CacheStorage / IndexedDB / Web Storage。此操作不可撤销，继续？')) return;
+    $('btnAll').disabled = true;
+    log('=== 开始一键清除 ===');
+    doSw()
+      .then(doCache)
+      .then(doIdb)
+      .then(doStore)
+      .then(function () { log('=== 全部完成。请关闭该来源所有标签页后重新打开 ==='); return scan(); })
+      .then(function () { $('btnAll').disabled = false; });
+  };
+
+  $('btnRescan').onclick = function () { scan(); log('已重新扫描。'); };
+
+  scan();
+})();
+</script>
+</body>
+</html>

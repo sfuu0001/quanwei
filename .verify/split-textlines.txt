@@ -1,0 +1,96 @@
+function Split-TextLines {
+  param(
+    [System.Drawing.Graphics]$G,
+    [string]$Text,
+    [System.Drawing.Font]$Font,
+    [double]$MaxW
+  )
+
+  $out = New-Object System.Collections.ArrayList
+  if ([string]::IsNullOrEmpty($Text)) { [void]$out.Add(''); return $out.ToArray() }
+
+  foreach ($para in ($Text -split "`n")) {
+    if ($para.Length -eq 0) { [void]$out.Add(''); continue }
+
+    # 分词：CJK/全角字符各成一个 token；连续西文数字算一个词 (不切断单词)
+    $tokens = New-Object System.Collections.ArrayList
+    $buf = ''
+    foreach ($ch in $para.ToCharArray()) {
+      $code = [int][char]$ch
+      if ($ch -eq ' ') { $buf += ' '; continue }
+      if ($code -ge 0x2E80) {
+        if ($buf.Trim().Length -gt 0) { [void]$tokens.Add($buf) }
+        $buf = ''
+        [void]$tokens.Add([string]$ch)
+      }
+      else { $buf += $ch }
+    }
+    if ($buf.Trim().Length -gt 0) { [void]$tokens.Add($buf) }
+    if ($tokens.Count -eq 0) { [void]$out.Add(''); continue }
+
+    $tokenW = @{}
+    foreach ($tk in $tokens) { $tk = [string]$tk; if (-not $tokenW.ContainsKey($tk)) { $tokenW[$tk] = $G.MeasureString($tk, $Font).Width } }
+
+    # ---- 贪心填行 (含避头尾) ----
+    $lineList = New-Object System.Collections.ArrayList      # 每行 = token 数组
+    $lineTokens = New-Object System.Collections.ArrayList
+    $curW = [double]0
+    foreach ($tk in $tokens) {
+      $tk = [string]$tk
+      $tw = [double]$tokenW[$tk]
+      if ($lineTokens.Count -gt 0 -and ($curW + $tw) -gt $MaxW) {
+        $firstCh = if ($tk.Length -gt 0) { $tk.Substring(0, 1) } else { '' }
+        $lastTk = [string]$lineTokens[$lineTokens.Count - 1]
+        $lastCh = if ($lastTk.Length -gt 0) { $lastTk.Substring(0, 1) } else { '' }
+
+        $pullDown = $false
+        if ($firstCh.Length -gt 0 -and $script:NO_LINE_START.IndexOf($firstCh) -ge 0 -and $lineTokens.Count -gt 1) {
+          $pullDown = $true          # 下一 token 不能行首 → 行末 token 一起带下去
+        }
+        elseif ($lastCh.Length -gt 0 -and $script:NO_LINE_END.IndexOf($lastCh) -ge 0 -and $lineTokens.Count -gt 1) {
+          $pullDown = $true          # 行末 token 不能行尾 → 推到下一行
+        }
+
+        if ($pullDown) {
+          $moved = [string]$lineTokens[$lineTokens.Count - 1]
+          $lineTokens.RemoveAt($lineTokens.Count - 1)
+          [void]$lineList.Add($lineTokens)
+          $lineTokens = New-Object System.Collections.ArrayList
+          [void]$lineTokens.Add($moved)
+          $curW = [double]$tokenW[$moved]
+        }
+        else {
+          [void]$lineList.Add($lineTokens)
+          $lineTokens = New-Object System.Collections.ArrayList
+          $curW = [double]0
+        }
+      }
+      [void]$lineTokens.Add($tk)
+      $curW += $tw
+    }
+    if ($lineTokens.Count -gt 0) { [void]$lineList.Add($lineTokens) }
+
+    # ---- 寡行治理：末行过短时从上一行末尾搬 token 过来 (最多 6 次) ----
+    if ($lineList.Count -ge 2) {
+      $guard = 0
+      while ($guard -lt 6) {
+        $guard++
+        $lastArr = $lineList[$lineList.Count - 1]
+        $prevArr = $lineList[$lineList.Count - 2]
+        if ($prevArr.Count -le 3) { break }
+        $lastW = [double]0
+        foreach ($x in $lastArr) { $lastW += [double]$tokenW[[string]$x] }
+        if ($lastW -ge ($MaxW * 0.32)) { break }
+        $moved = $prevArr[$prevArr.Count - 1]
+        $prevArr.RemoveAt($prevArr.Count - 1)
+        $lastArr.Insert(0, $moved)
+      }
+    }
+
+    foreach ($arr in $lineList) {
+      [void]$out.Add((($arr | ForEach-Object { [string]$_ }) -join '').Trim())
+    }
+  }
+
+  return $out.ToArray()
+}

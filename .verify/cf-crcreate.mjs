@@ -1,0 +1,12 @@
+import { chromium } from 'file:///C:/Users/sfuu0/.workbuddy/binaries/node/workspace/node_modules/playwright-core/index.mjs';
+const b = await chromium.connectOverCDP('http://127.0.0.1:9333', { timeout: 15000 });
+const p = (b.contexts()[0]).pages().find(x=>x.url().includes('dash.cloudflare.com'));
+p.setDefaultTimeout(20000);
+await p.locator('button').filter({ hasText: /^Create rule$/ }).first().click();
+await p.waitForTimeout(5000);
+await p.screenshot({ path: '.verify/cf-cr-builder.png' });
+const t = await p.evaluate(()=>document.body.innerText||'');
+const i = t.indexOf('Rule name');
+console.log('URL:', p.url());
+console.log(t.slice(Math.max(0,i-300), i+900).replace(/\n{2,}/g,'\n'));
+await b.close().catch(()=>{});

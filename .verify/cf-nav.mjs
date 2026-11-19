@@ -1,0 +1,12 @@
+import { chromium } from 'file:///C:/Users/sfuu0/.workbuddy/binaries/node/workspace/node_modules/playwright-core/index.mjs';
+const b = await chromium.connectOverCDP('http://127.0.0.1:9333');
+const ctx = b.contexts()[0];
+const p = ctx.pages().find(x => x.url().includes('dash.cloudflare.com')) || ctx.pages()[0];
+const target = process.argv[2];
+await p.goto(target, { waitUntil: 'domcontentloaded', timeout: 60000 });
+await p.waitForTimeout(4000);
+await p.screenshot({ path: process.argv[3] || '.verify/cf-step.png' });
+console.log('URL:', p.url());
+console.log('标题:', await p.title());
+console.log('--- 文本 ---');
+console.log(((await p.evaluate(() => document.body.innerText)) || '').slice(0, 700));

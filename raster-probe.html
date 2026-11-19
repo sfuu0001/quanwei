@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>转图片打印引擎 · 点阵探针 (Raster Probe)</title>
+<style>
+  body{margin:0;background:#e8e6df;font:13px/1.6 "Microsoft YaHei",system-ui,sans-serif;color:#1a1918}
+  .wrap{max-width:720px;margin:0 auto;padding:24px 16px}
+  h1{font-size:16px;margin:0 0 4px}
+  .sub{color:#787774;font-size:12px;margin-bottom:14px}
+  .card{background:#fff;border:1px solid #e2e2df;border-radius:12px;padding:14px 16px;margin-bottom:14px}
+  .ok{color:#0f766e;font-weight:700}
+  .bad{color:#ba1a1a;font-weight:700}
+  table{border-collapse:collapse;width:100%;font-size:12px}
+  td,th{border:1px solid #e5e2d9;padding:4px 8px;text-align:left}
+  img{image-rendering:pixelated;border:1px solid #d5d0c3;background:#fff;max-width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>转图片打印引擎 · 点阵探针</h1>
+  <div class="sub">直接 import 真实引擎模块 imagePrintEngine.ts 渲染（80mm 机 · 576px 画布）· 断言纯黑白 / 无灰阶 / 粗体 ≥24px / PNG 无损</div>
+  <div class="card"><div id="assert">渲染中…</div></div>
+  <div class="card"><h3 style="font-size:13px;margin:0 0 8px">样式验证票（覆盖分栏/分割线/反白/胶囊/二维码）</h3><div id="slot-test"></div></div>
+  <div class="card"><h3 style="font-size:13px;margin:0 0 8px">宽度校准票（诊断驱动出图宽度）</h3><div id="slot-calib"></div></div>
+  <div class="card"><h3 style="font-size:13px;margin:0 0 8px">suite5（法文/左岸报章）真实编译渲染逐联</h3><div id="slot-suite5"></div></div>
+  <div class="card"><h3 style="font-size:13px;margin:0 0 8px">像素审计</h3><div id="audit">—</div></div>
+</div>
+<script type="module">
+  import { renderReceiptToCanvas } from '/src/components/thermal-studio/utils/imagePrintEngine.ts';
+
+  const lines = [
+    { t: 'Urban Radar 流动餐车', a: 'center', size: 1.5 },
+    { t: '【 转图片打印验证票 】', a: 'center', invert: true },
+    { rule: 'double' },
+    { l: '招牌烤串拼盘', r: 'x2  ¥58.0', dots: true },
+    { l: '冰镇鲜啤 · 黑金私享', r: 'x1  ¥268.0', dots: true },
+    { rule: 'solid' },
+    { t: '合计: ¥384.0', a: 'right', size: 1.5 },
+    { box: true, boxFit: true, boxPadX: 6, boxPadY: 2, radius: 6, t: '取餐码 A-07', a: 'center', boxTop: '请凭此码到 3 号档口取餐' },
+    { qr: Array.from({length:21},(_,r)=>Array.from({length:21},(_,c)=>((r*c+r+c)%3===0)?1:0)), a: 'center', qrScale: 4 },
+    { t: '· 扫码追踪餐品履约 ·', a: 'center' },
+    { rule: 'double' },
+    { t: '打印时间: ' + new Date().toLocaleString('zh-CN', { hour12: false }), a: 'center' },
+  ];
+
+  const { canvas, widthPx, heightPx } = renderReceiptToCanvas(lines, { paperWidthMm: 80 });
+
+  // ---- 像素审计：全帧只允许 0,0,0 与 255,255,255 ----
+  const g = canvas.getContext('2d');
+  const d = g.getImageData(0, 0, canvas.width, canvas.height).data;
+  let black = 0, white = 0, gray = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i], gg = d[i+1], b = d[i+2];
+    if (r === 0 && gg === 0 && b === 0) black++;
+    else if (r === 255 && gg === 255 && b === 255) white++;
+    else gray++;
+  }
+
+  const b64 = canvas.toDataURL('image/png');
+  const isPng = b64.startsWith('data:image/png;base64,');
+
+  const rows = [
+    ['画布宽度', `${widthPx}px`, widthPx === 576],
+    ['画布高度', `${heightPx}px`, heightPx > 0],
+    ['导出格式', isPng ? 'PNG 无损' : '非PNG', isPng],
+    ['纯黑像素', black.toLocaleString(), true],
+    ['纯白像素', white.toLocaleString(), true],
+    ['灰阶/抗锯齿残留', gray === 0 ? '0 (已全部二值化)' : String(gray), gray === 0],
+  ];
+  document.getElementById('assert').innerHTML =
+    (gray === 0 && widthPx === 576 && isPng)
+      ? '<span class="ok">✓ 全部断言通过：576px · PNG 无损 · 纯黑 #000000 / 纯白 #FFFFFF · 零灰阶</span>'
+      : '<span class="bad">✗ 存在未通过断言，见下表</span>';
+  document.getElementById('audit').innerHTML =
+    '<table><tr><th>检查项</th><th>实测</th><th>判定</th></tr>' +
+    rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2] ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'}</td></tr>`).join('') +
+    '</table>';
+
+  const img = document.createElement('img');
+  img.src = b64;
+  img.width = 576;
+  document.getElementById('slot-test').appendChild(img);
+
+  // ---- 宽度校准票：边框贴画布边 + 每 50px 刻度 + 右缘黑竖杠 ----
+  const calib = document.createElement('canvas');
+  calib.width = 576; calib.height = 240;
+  const cg = calib.getContext('2d');
+  cg.fillStyle = '#FFFFFF'; cg.fillRect(0, 0, 576, 240);
+  cg.fillStyle = '#000000'; cg.strokeStyle = '#000000';
+  cg.fillRect(570, 0, 6, 240);                       // 右缘黑竖杠（出了=全宽无裁切）
+  cg.fillRect(0, 0, 6, 240);                         // 左缘参照
+  cg.lineWidth = 2;
+  cg.strokeRect(1, 1, 574, 238);                     // 贴边框（右缘被裁=立即可见）
+  cg.font = 'bold 20px "SimHei", "Microsoft YaHei", sans-serif';
+  for (let x = 0; x <= 550; x += 50) {
+    cg.fillRect(x, 0, 2, x % 100 === 0 ? 34 : 18);   // 长短刻度
+    if (x % 100 === 0) cg.fillText(String(x), Math.min(x + 4, 520), 60);
+  }
+  cg.fillText('宽度校准 576px → 应占满 72mm', 60, 110);
+  cg.fillText('若右侧缺角/缺刻度 = 驱动出图宽度不足', 60, 150);
+  const ci = document.createElement('img');
+  ci.src = calib.toDataURL('image/png');
+  ci.width = 576; ci.id = 'calibimg';
+  document.getElementById('slot-calib').appendChild(ci);
+
+  // ---- 真实套系审计：suite5（法文/左岸报章套系）经真实编译器 + 真实引擎渲染 ----
+  const [{ suite5 }, { compileReceiptCopyToLayoutLines }, { INITIAL_MECHANICAL_SETTINGS }] = await Promise.all([
+    import('/src/components/thermal-studio/data/suites/suite5.ts'),
+    import('/src/components/thermal-studio/utils/receiptCompiler.ts'),
+    import('/src/components/thermal-studio/data/receiptTemplates.ts'),
+  ]);
+  const auditRows = [];
+  const slot = document.getElementById('slot-suite5');
+  suite5.copies.forEach((copy, idx) => {
+    const lines = compileReceiptCopyToLayoutLines(copy, suite5, INITIAL_MECHANICAL_SETTINGS);
+    const r = renderReceiptToCanvas(lines, { paperWidthMm: 80 });
+    const gg = r.canvas.getContext('2d');
+    const dd = gg.getImageData(0, 0, r.canvas.width, r.canvas.height).data;
+    let rightmostBlack = -1;
+    for (let y = 0; y < r.canvas.height; y++) {
+      for (let x = r.canvas.width - 1; x > rightmostBlack; x--) {
+        const i = (y * r.canvas.width + x) * 4;
+        if (dd[i] === 0 && dd[i + 1] === 0 && dd[i + 2] === 0) { if (x > rightmostBlack) rightmostBlack = x; break; }
+      }
+    }
+    auditRows.push(`copy${idx} [${copy.title}] lines=${lines.length} canvas=${r.widthPx}x${r.heightPx} rightmostBlackX=${rightmostBlack}`);
+    const im = document.createElement('img');
+    im.src = r.canvas.toDataURL('image/png');
+    im.width = 576;
+    im.id = `suite5-copy-${idx}`;
+    slot.appendChild(im);
+  });
+  document.getElementById('audit').innerHTML +=
+    '<div id="suite5audit" style="font-size:12px">SUITE5: ' + auditRows.join(' || ') + '</div>';
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+# ---------------------------------------------------------------------------
+# 5. 统一文档构建 (预览与打印共用同一页面设置、同一绘制函数、同一 GDI 路径)
+# ---------------------------------------------------------------------------
+function New-ReceiptDocument {
+  param([bool]$ForPaper)
+
+  $pd = New-Object System.Drawing.Printing.PrintDocument
+  $pd.PrinterSettings = $ps
+  if ($ForPaper) {
+    $pd.DocumentName = 'UrbanRadar Receipt'
+    $pd.PrintController = New-Object System.Drawing.Printing.StandardPrintController
+  }
+  else {
+    $pd.DocumentName = 'UrbanRadar Receipt Preview'
+    # PreviewPrintController 走与真实打印完全相同的 GDI 路径 (同一驱动 DPI / 边距原点 / 可打印区),
+    # 只是把页面渲染到内存位图而不投递到打印队列 —— 从机制上保证「预览 = 纸面」
+    $pd.PrintController = New-Object System.Drawing.Printing.PreviewPrintController
+  }
+
+  # 先按打印分辨率量出内容高度，据此裁出「刚好一张」的自定义纸高，避免整卷空走
+  $p = New-ProbeGraphics
+  $pg = $p.g
+  $hTitle = Invoke-DrawTitle -G $pg -WrapW $contentWpx -Text $titleText -MeasureOnly $true
+  $hBody = Invoke-DrawLayout -G $pg -Lines $lines -WrapW $contentWpx -MeasureOnly $true
+  $pg.Dispose(); $p.bmp.Dispose()
+
+  $feedPx = $feedLines * ($fontSizePt * $factor * $dpiY / 72)
+  $contentHmm = ($hTitle + $hBody + $feedPx) / $dpiY * 25.4
+  $script:pageHmm = $marginT + $contentHmm + $marginB
+
+  try {
+    $paper = New-Object System.Drawing.Printing.PaperSize('UrbanRadar Receipt',
+      [int][Math]::Round($paperWmm * 100 / 25.4),
+      [int][Math]::Round($script:pageHmm * 100 / 25.4))
+    $pd.DefaultPageSettings.PaperSize = $paper
+  }
+  catch {
+    # 驱动拒绝自定义纸高时退回驱动预设，仅保证边距正确
+  }
+
+  $pd.DefaultPageSettings.Margins = New-Object System.Drawing.Printing.Margins(
+    [int][Math]::Round($marginL * 100 / 25.4),
+    [int][Math]::Round($marginR * 100 / 25.4),
+    [int][Math]::Round($marginT * 100 / 25.4),
+    [int][Math]::Round($marginB * 100 / 25.4))
+  $pd.OriginAtMargins = $true
+
+  $script:printPageCount = 0
+  $script:pageGeo = @{}
+  $pd.add_PrintPage({
+      param($sender, $e)
+      $script:printPageCount++
+      if ($script:printPageCount -eq 1) {
+        $clip = $e.Graphics.VisibleClipBounds
+        $script:pageGeo = @{
+          dpiY       = $e.Graphics.DpiY
+          pageBounds = ('{0}x{1}' -f $e.PageBounds.Width, $e.PageBounds.Height)
+          marginBox  = ('{0},{1} {2}x{3}' -f $e.MarginBounds.X, $e.MarginBounds.Y, $e.MarginBounds.Width, $e.MarginBounds.Height)
+          clipBox    = ('{0},{1} {2}x{3}' -f [Math]::Round($clip.X, 1), [Math]::Round($clip.Y, 1), [Math]::Round($clip.Width, 1), [Math]::Round($clip.Height, 1))
+          wrapWpx    = $contentWpx
+        }
+      }
+      $e.Graphics.PageUnit = [System.Drawing.GraphicsUnit]::Pixel
+      $e.Graphics.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
+      $e.Graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::None
+      if ($hTitle -gt 0) {
+        [void](Invoke-DrawTitle -G $e.Graphics -WrapW $contentWpx -Text $titleText -MeasureOnly $false)
+        $e.Graphics.TranslateTransform(0, [float]$hTitle)
+      }
+      [void](Invoke-DrawLayout -G $e.Graphics -Lines $lines -WrapW $contentWpx -MeasureOnly $false)
+      $e.HasMorePages = $false
+    })
+
+  return $pd
+}
+
+function Get-GeoResult {
+  $g = $script:pageGeo
+  return @{
+    printDpiY    = $g.dpiY
+    pageBounds   = $g.pageBounds
+    marginBox    = $g.marginBox
+    clipBox      = $g.clipBox
+    wrapWpx      = $g.wrapWpx
+    headWmm      = [Math]::Round($headWmm, 2)
+    printableWmm = [Math]::Round($printableWmm, 2)
+    contentWmm   = [Math]::Round($contentWmm, 2)
+    pageHmm      = [Math]::Round($script:pageHmm, 1)
+  }
+}
+
+# ---------------------------------------------------------------------------
+# 6. 预览模式：走打印路径渲染 (不消耗纸张)
+# ---------------------------------------------------------------------------
+function Invoke-Preview {
+  $pd = New-ReceiptDocument -ForPaper $false
+  $pd.Print()
+
+  $infos = $pd.PrintController.GetPreviewPageInfo()
+  if ($null -eq $infos -or $infos.Count -eq 0) { throw '打印路径预览未产出任何页面' }
+
+  $img = $infos[0].Image
+  $pngPath = [System.IO.Path]::Combine($JobDir, 'preview.png')
+  $img.Save($pngPath, [System.Drawing.Imaging.ImageFormat]::Png)
+  $w = $img.Width; $h = $img.Height
+  $img.Dispose()
+
+  $res = @{
+    ok       = $true
+    mode     = 'preview'
+    pngPath  = $pngPath
+    lines    = $lines.Count
+    widthPx  = $w
+    heightPx = $h
+  }
+  $geo = Get-GeoResult
+  foreach ($k in $geo.Keys) { $res[$k] = $geo[$k] }
+  return $res
+}
+
+# ---------------------------------------------------------------------------
+# 7. 打印模式：GDI PrintDocument 直出 Windows 打印队列
+# ---------------------------------------------------------------------------
+function Invoke-Print {
+  $pd = New-ReceiptDocument -ForPaper $true
+  $pd.Print()
+
+  $res = @{
+    ok      = $true
+    mode    = 'print'
+    printer = $printerName
+    pages   = $script:printPageCount
+    lines   = $lines.Count
+  }
+  $geo = Get-GeoResult
+  foreach ($k in $geo.Keys) { $res[$k] = $geo[$k] }
+  return $res
+}
+
+# ---------------------------------------------------------------------------
+# 8. 执行
+# ---------------------------------------------------------------------------

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>全渠道订单中心 · 渲染探针</title>
+</head>
+<body style="margin:0;background:#fafbfc">
+<div id="root" style="padding:16px 20px"></div>
+<div id="audit" style="padding:8px 20px;font:12px monospace"></div>
+<script type="module">
+  import '/src/index.css';
+  import React from 'react';
+  import { createRoot } from 'react-dom/client';
+  import { MerchantOperationsConsoleReplica } from '/src/components/merchant/console/MerchantOperationsConsoleReplica.tsx';
+  createRoot(document.getElementById('root')).render(React.createElement(MerchantOperationsConsoleReplica, {}));
+
+  // ?notrans=1 → 立即禁用过渡（无头渲染下 CSS transition 不走时钟，会停在旧值；截图/采样前必须关掉）
+  if (new URLSearchParams(location.search).get('notrans') === '1') {
+    const st = document.createElement('style');
+    st.textContent = '*, *::before, *::after { transition: none !important; animation: none !important; }';
+    document.head.appendChild(st);
+  }
+
+  // ---- 令牌生效审计：采样实际计算样式 ----
+  const pick = (sel) => {
+    const el = document.querySelector(sel);
+    if (!el) return 'NOT_FOUND';
+    const cs = getComputedStyle(el);
+    return [cs.color, cs.backgroundColor, cs.borderTopColor].filter((x) => x && x !== 'rgba(0, 0, 0, 0)').join(' | ');
+  };
+  const probeThemeVars = () => {
+    const cs = getComputedStyle(document.documentElement);
+    return ['--color-deck-brand', '--color-deck-ink-1', '--color-deck-line-1', '--color-deck-warn', '--color-deck-success']
+      .map((v) => `${v}=${cs.getPropertyValue(v).trim()}`)
+      .join(' , ');
+  };
+  setTimeout(() => {
+    // 消除 headless 虚拟时间下 transition 未推进导致的"旧值"假象：采样前禁用过渡
+    const killTransition = document.createElement('style');
+    killTransition.textContent = '*, *::before, *::after { transition: none !important; animation: none !important; }';
+    document.head.appendChild(killTransition);
+
+    const rows = [];
+    rows.push('THEME_VARS: ' + probeThemeVars());
+
+    // CSSOM 里是否存在按钮系统规则（递归 @layer 等分组规则，否则会误报 0）
+    let deckBtnRule = 0;
+    let ctaRule = 0;
+    let pillRule = 0;
+    const scanRules = (rules) => {
+      for (const r of rules) {
+        if (r.cssRules) { scanRules(r.cssRules); continue; }
+        const sel = r.selectorText;
+        if (!sel) continue;
+        if (sel === '.deck-btn') deckBtnRule++;
+        if (sel.includes('.deck-btn-cta')) ctaRule++;
+        if (sel.includes('.deck-btn-pill')) pillRule++;
+      }
+    };
+    for (const sheet of document.styleSheets) {
+      try { scanRules(sheet.cssRules); } catch { /* 跨域表跳过 */ }
+    }
+    rows.push(`CSS_RULES: .deck-btn=${deckBtnRule} .deck-btn-cta=${ctaRule} .deck-btn-pill=${pillRule}`);
+
+    // ===== 全量按钮体检 =====
+    const btns = [...document.querySelectorAll('.deck-btn')];
+    const hist = {};
+    const anomalies = [];
+    btns.forEach((b, i) => {
+      const cs = getComputedStyle(b);
+      const rect = b.getBoundingClientRect();
+      const hgt = Math.round(rect.height);
+      hist[hgt] = (hist[hgt] || 0) + 1;
+      const cls = b.className;
+
+      if (cs.display !== 'flex' && cs.display !== 'inline-flex') {
+        anomalies.push(`#${i} display=${cs.display} cls="${cls.slice(0, 60)}"`);
+      }
+      if (/border-(deck|[a-z]+-\[)/.test(cls) && (cs.borderTopWidth === '0px' || /rgba\(0, 0, 0, 0\)/.test(cs.borderTopColor))) {
+        anomalies.push(`#${i} 有边框类但无边框色(${cs.borderTopColor}) cls="${cls.slice(0, 60)}"`);
+      }
+      const hasSvg = !!b.querySelector('svg');
+      const textOnly = (b.textContent || '').trim().length > 0;
+      if (hasSvg && textOnly && cs.flexDirection !== 'row') {
+        anomalies.push(`#${i} 图标文字非横排(dir=${cs.flexDirection}) cls="${cls.slice(0, 60)}"`);
+      }
+      if (rect.width < 8 || (rect.height > 60 && rect.height < 200)) {
+        anomalies.push(`#${i} 尺寸异常 ${Math.round(rect.width)}x${hgt}`);
+      }
+    });
+    rows.push(`BTN_TOTAL: ${btns.length} | HEIGHTS: ${Object.entries(hist).map(([k, v]) => k + 'px:' + v).join(' ')}`);
+    rows.push(`BTN_ANOMALIES(${anomalies.length}): ${anomalies.slice(0, 6).join('  |  ') || 'NONE'}`);
+
+    const pills = [...document.querySelectorAll('.deck-btn-pill')];
+    rows.push(`PILL_COUNT: ${pills.length}`);
+    if (pills.length) {
+      const p = pills[0];
+      const cs = getComputedStyle(p);
+      const rect = p.getBoundingClientRect();
+      rows.push(`PILL_SAMPLE: radius=${cs.borderRadius} h=${Math.round(rect.height)} bg=${cs.backgroundColor} border=${cs.borderTopColor} borderW=${cs.borderTopWidth}`);
+      rows.push(`PILL_0_CLS: ${String(p.className).slice(0, 130)}`);
+      rows.push(`THEME_ATTR: ${document.documentElement.dataset.deckTheme || '(none)'}`);
+      rows.push(`PILL_VAR: line-1=${cs.getPropertyValue('--color-deck-line-1').trim()} surface-2=${cs.getPropertyValue('--color-deck-surface-2').trim()} transitionProperty=${cs.transitionProperty}`);
+    }
+
+    const cta = document.querySelector('.deck-btn-cta');
+    if (cta) {
+      const cs = getComputedStyle(cta);
+      rows.push(`CTA_SAMPLE: display=${cs.display} dir=${cs.flexDirection} align=${cs.alignItems} gap=${cs.gap} bg=${cs.backgroundColor} borderW=${cs.borderTopWidth} border=${cs.borderTopColor}`);
+    }
+
+    const brandChip = [...document.querySelectorAll('span')].find((s) => s.textContent === 'REPLICA v2.0');
+    if (brandChip) {
+      const cs = getComputedStyle(brandChip);
+      rows.push(`BRAND_CHIP: color=${cs.color} bg=${cs.backgroundColor}`);
+    }
+    document.getElementById('audit').textContent = rows.join(' ;; ');
+  }, 2500);
+</script>
+</body>
+</html>

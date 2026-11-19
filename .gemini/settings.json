@@ -1,0 +1,10 @@
+{
+  "theme": "auto",
+  "contextFileName": "GEMINI.md",
+  "usageStatisticsEnabled": false,
+  "fileFiltering": {
+    "respectGitIgnore": true,
+    "excludePatterns": ["node_modules/**", "dist/**", "dist-local/**", "deploy-cloud/**", "bun.lock", "*.log"]
+  },
+  "maxSessionTurns": 100
+}

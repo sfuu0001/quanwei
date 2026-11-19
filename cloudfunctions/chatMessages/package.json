@@ -1,0 +1,9 @@
+{
+  "name": "chatMessages",
+  "version": "1.0.0",
+  "description": "Obsidian Truck Cloud Chat & Voice Persistence Function",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "latest"
+  }
+}

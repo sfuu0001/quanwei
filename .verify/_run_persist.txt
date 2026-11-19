@@ -1,0 +1,6 @@
+第 1 次打开: 排版=beautified  联别=堂食桌台联
+切换后    : 排版=standard  联别=档口拆单联
+第 2 次打开: 排版=standard  联别=档口拆单联
+恢复默认  : 写桥 POST 次数 0 -> 1  (ticketType=kitchen_station)
+
+结论: PASS ✅

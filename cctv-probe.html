@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>CCTV 桌台全景监控台 · 渲染探针</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+<body style="margin:0;background:#0a0b0d">
+<div id="root"></div>
+<div id="archive-result" style="padding:8px 20px;font:12px monospace;color:#7fb8d8;background:#0e1013"></div>
+<div id="audit" style="padding:8px 20px;font:12px monospace;color:#a3a3a3;background:#0e1013"></div>
+<script type="module">
+  import '/src/index.css';
+  import React from 'react';
+  import { createRoot } from 'react-dom/client';
+  import { TablePanoramicMonitorModal } from '/src/components/merchant/table/cctv/TablePanoramicMonitorModal.tsx';
+  import { reactiveSyncBus } from '/src/utils/reactiveSyncBus';
+  import { verifyAuditChain, listAuditEntries } from '/src/utils/cctvAuditStore';
+  import { currentCctvPermission } from '/src/utils/cctvAuditPolicy';
+  import { archiveCctvAuditToCloud, listArchivedBatches } from '/src/utils/cctvAuditArchive';
+
+  const h = React.createElement;
+
+  const doArchive = new URLSearchParams(location.search).get('archive') === '1';
+
+  // ?role=manager|cashier|grill_chef|rider → 注入对应角色的会话，用于验证 S3 权限矩阵
+  const probeRole = new URLSearchParams(location.search).get('role');
+  if (probeRole) {
+    try {
+      localStorage.setItem('obsidian_merchant_auth', JSON.stringify({
+        isLoggedIn: true,
+        phone: '13800000000',
+        staffId: 'staff-probe',
+        staffNo: 'No.99',
+        name: '探针账号',
+        role: probeRole,
+        roleTitle: probeRole,
+        permissions: [],
+        hardwareHash: 'probe',
+        deviceFingerprint: 'probe',
+        loginAt: new Date().toISOString(),
+        authMethod: 'one_click'
+      }));
+    } catch { /* ignore */ }
+  }
+
+  // ?fakeip=1 → 注入一次「探测成功」的模拟响应，用于验证 detected=true 分支的渲染
+  if (new URLSearchParams(location.search).get('fakeip') === '1') {
+    const realFetch = window.fetch;
+    window.fetch = (u, o) => {
+      if (String(u).includes('ipify')) {
+        return Promise.resolve(new Response(JSON.stringify({ ip: '203.0.113.9' }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' }
+        }));
+      }
+      return realFetch(u, o);
+    };
+  }
+  if (new URLSearchParams(location.search).get('notrans') === '1') {
+    const st = document.createElement('style');
+    st.textContent = '*, *::before, *::after { transition: none !important; animation: none !important; }';
+    document.head.appendChild(st);
+  }
+
+  // P0 验证：桌位为空时是否安全（不崩溃）
+  const emptyCase = new URLSearchParams(location.search).get('empty') === '1';
+
+  // 运行时错误捕获（持久收集，最后随审计一起输出，避免被覆盖）
+  window.__errs = [];
+  window.addEventListener('error', (e) => {
+    window.__errs.push('JS_ERROR: ' + (e.message || e.error) + ' @' + (e.filename || '') + ':' + (e.lineno || ''));
+  });
+  window.addEventListener('unhandledrejection', (e) => {
+    window.__errs.push('PROMISE_REJECT: ' + (e.reason && e.reason.message ? e.reason.message : e.reason));
+  });
+
+  const mkTable = (code, name, zone, zoneLabel, status, guests, elapsed, server, amount) => ({
+    orderItems: code === 'A2' ? [
+      { dishId: 'd1', name: '果木烟熏黑豚炙烤五花', price: 55, quantity: 1, options: '孜然椒盐味, 焦香金黄', imageUrl: '/src/assets/images/lowkey_skewers_1788031604251.jpg', serveStatus: 'cooking', prepProgress: 65 },
+      { dishId: 'd2', name: '黑松露墨汁手工玉棋', price: 88, quantity: 2, options: '浓郁黑松露酱', imageUrl: '/src/assets/images/lowkey_gnocchi_1788031630806.jpg', serveStatus: 'ready_to_serve', prepProgress: 100 },
+      { dishId: 'd3', name: '火山岩黑熔岩蛋糕', price: 36, quantity: 1, options: '流心爆浆', imageUrl: '/src/assets/images/lowkey_dessert_1788031701857.jpg', serveStatus: 'preparing', prepProgress: 20 }
+    ] : undefined,
+    id: 't-' + code.toLowerCase(),
+    code,
+    name,
+    zone,
+    zoneLabel,
+    capacity: 4,
+    currentGuests: guests,
+    status,
+    elapsedMinutes: elapsed,
+    serverName: server,
+    totalAmount: amount
+  });
+
+  const tables = [
+    mkTable('A1', '餐车外摆区·A1号桌', 'patio', '外摆区', 'dining', 3, 21, '阿豪(No.02)', 186),
+    mkTable('A2', '餐车外摆区·A2号桌', 'patio', '外摆区', 'dining', 3, 15, '阿豪(No.02)', 248),
+    mkTable('B1', '室内堂食区·B1号桌', 'hall', '堂食区', 'dining', 2, 8, '小美(No.05)', 96),
+    mkTable('C3', '包间·C3号桌', 'booth', '包间', 'idle', 0, 0, '-', 0)
+  ];
+
+  const App = () => h(TablePanoramicMonitorModal, {
+    isOpen: true,
+    onClose: () => console.log('[probe] close'),
+    table: emptyCase ? undefined : tables[1],
+    tables: emptyCase ? [] : tables,
+    onSelectTable: (t) => console.log('[probe] select', t.code),
+    session: null,
+    orders: [],
+    showToast: (m) => console.log('[probe] toast:', m)
+  });
+
+  createRoot(document.getElementById('root')).render(h(App));
+
+  if (doArchive) {
+    setTimeout(async () => {
+      const rows = [];
+      try {
+        const r = await archiveCctvAuditToCloud('A2');
+        rows.push('ARCHIVE_RESULT: ' + (r.ok
+          ? `成功 · 归档 ${r.archived} 条 · ${r.batches} 批`
+          : '失败：' + (r.error || '未知')));
+        const q = await listArchivedBatches('A2');
+        rows.push('ARCHIVE_QUERY: ' + (q.ok
+          ? `云端可检索 ${(q.batches || []).length} 批`
+          : '检索失败：' + (q.error || '')));
+      } catch (e) {
+        rows.push('ARCHIVE_EXCEPTION: ' + (e && e.message ? e.message : e));
+      }
+      const el = document.getElementById('archive-result');
+      if (el) el.textContent = rows.join(' ;; ');
+    }, 5500);
+  }
+
+  // ===== S2/S3/S4 端到端验证：触发一次真实总线事件，审计流应切换为真实数据 =====
+  if (new URLSearchParams(location.search).get('realevent') === '1') {
+    setTimeout(() => {
+      reactiveSyncBus.publish('TABLE_SESSION_MUTATED', {
+        sessionId: 'sess-probe-1',
+        tableCode: 'A2',
+        change: 'opened',
+        actorId: 'cust-probe-1',
+        at: new Date().toISOString()
+      });
+      setTimeout(() => {
+        reactiveSyncBus.publish('KDS_DISH_FINISHED', {
+          orderId: 'UR-DIN-PROBE',
+          dishName: '探针测试菜',
+          station: 'grill',
+          finishedAt: new Date().toISOString()
+        });
+      }, 400);
+    }, 1200);
+  }
+
+  // ---- 改造审计 ----
+  setTimeout(() => {
+    const rows = [];
+    const cs = getComputedStyle(document.documentElement);
+    rows.push(`TOKENS: signal=${cs.getPropertyValue('--color-cctv-signal').trim()} surface1=${cs.getPropertyValue('--color-cctv-surface-1').trim()} ok=${cs.getPropertyValue('--color-cctv-ok').trim()}`);
+    rows.push(`ARIA: aria-*=${document.querySelectorAll('[aria-label],[aria-modal],[aria-valuenow],[aria-live]').length} · role=dialog=${document.querySelectorAll('[role="dialog"]').length} · tabindex=${document.querySelectorAll('[tabindex]').length}`);
+    const rec = [...document.querySelectorAll('span')].find((s) => s.textContent === 'REC');
+    const recBox = rec?.parentElement?.textContent || '(无)';
+    rows.push(`REC_CLOCK: ${recBox}`);
+    const demo = [...document.querySelectorAll('span')].find((s) => s.textContent === '演示数据');
+    rows.push(`DEMO_BADGE: ${demo ? '已显示' : '缺失'}${demo ? ` (${getComputedStyle(demo).color})` : ''}`);
+    const dialog = document.querySelector('[role="dialog"]');
+    if (dialog) {
+      const dcs = getComputedStyle(dialog);
+      rows.push(`DIALOG: bg=${dcs.backgroundColor} border=${dcs.borderTopColor} label="${dialog.getAttribute('aria-label')}"`);
+      rows.push(`DIALOG_FOCUSED: ${document.activeElement === dialog}`);
+    } else {
+      rows.push('DIALOG: 未渲染（守卫生效：桌位为空时安全返回 null）');
+    }
+    const overlay = document.querySelector('.fixed.inset-0.z-50');
+    if (overlay) {
+      const ocs = getComputedStyle(overlay);
+      rows.push(`OVERLAY: bg=${ocs.backgroundColor} backdropFilter=${ocs.backdropFilter}`);
+    }
+    const slider = document.querySelector('[role="slider"]');
+    rows.push(`TIMELINE_SLIDER: ${slider ? slider.getAttribute('aria-valuetext') : '缺失'}`);
+
+    // ===== S1 合规止血验证 =====
+    const bodyText = document.body.innerText || '';
+    const fakeClaims = ['验签成功', '渲染耗时', '低于大盘', '192.168.1.10'].filter((k) => bodyText.includes(k));
+    rows.push(`S1_FAKE_CLAIMS: ${fakeClaims.length === 0 ? '已清零 ✓' : '仍存在 → ' + fakeClaims.join(', ')}`);
+    const demoBadges = ['演示数据', '演示推演'].map((k) => `${k}×${(bodyText.match(new RegExp(k, 'g')) || []).length}`).join(' ');
+    rows.push(`S1_DEMO_BADGES: ${demoBadges}`);
+    rows.push(`S1_NON_ATTEST: ${bodyText.includes('非存证') ? '已标注 ✓' : '未标注'}`);
+    // 取「最内层」匹配元素（外层容器同样包含该文案，需排除）
+    const ipCandidates = [...document.querySelectorAll('div')].filter((d) => (d.textContent || '').includes('当前在网操作者 IP'));
+    const ipRow = ipCandidates[ipCandidates.length - 1];
+    rows.push(`S1_TELEMETRY: ${(ipRow?.textContent || '(未找到)').replace(/\s+/g, ' ').slice(0, 110)}`);
+    rows.push('CAUGHT_ERRORS: ' + (window.__errs.length ? window.__errs.slice(0,3).join('  ||  ') : '无'));
+
+    // ===== S2/S3/S4 断言 =====
+    const bodyTxt = document.body.innerText || '';
+    const modeMatch = bodyTxt.match(/真实审计事件（\d+ 条）|演示数据（非真实交易）|暂无审计记录/);
+    rows.push(`S2_DATA_MODE: ${modeMatch ? modeMatch[0] : '未找到模式徽章'}`);
+    const entries = listAuditEntries({ tableCode: 'A2', limit: 50 });
+    rows.push(`S2_AUDIT_ENTRIES(A2): ${entries.length} 条${entries.length ? ` · 首条 ${entries[0].eventType} @ ${new Date(entries[0].tsMs).toLocaleTimeString('zh-CN', { hour12: false })}` : ''}`);
+    const chainS2 = verifyAuditChain();
+    rows.push(`S4_CHAIN: ${chainS2.ok ? `完整（${chainS2.total} 条）` : `断裂于 #${chainS2.brokenAtSeq} ${chainS2.reason || ''}`}`);
+    const perm = currentCctvPermission();
+    rows.push(`S3_PERM: canView=${perm.canView} canExport=${perm.canExport} 可见工序=${perm.visiblePhases ? perm.visiblePhases.join('/') : '全部'}`);
+    const exportBtn = [...document.querySelectorAll('button')].find((b) => (b.textContent || '').includes('导出 CSV'));
+    rows.push(`S3_EXPORT_BTN: ${exportBtn ? (exportBtn.disabled ? '已禁用（权限不足）' : '可点击') : '未渲染'}`);
+    const verifyBtn = [...document.querySelectorAll('button')].find((b) => (b.textContent || '').includes('校验完整性'));
+    rows.push(`S4_VERIFY_BTN: ${verifyBtn ? '已渲染' : '缺失'}`);
+    const openLog = listAuditEntries({ limit: 200 }).filter((e) => e.eventType === 'view_audit');
+    rows.push(`S3_VIEW_LOG: ${openLog.length} 条留痕${openLog.length ? ` · 最近「${openLog[openLog.length - 1].actionName}」` : ''}`);
+    document.getElementById('audit').textContent = rows.join(' ;; ');
+  }, 4000);
+</script>
+</body>
+</html>

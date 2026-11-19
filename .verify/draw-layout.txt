@@ -1,0 +1,237 @@
+function Invoke-DrawLayout {
+  param(
+    [System.Drawing.Graphics]$G,
+    [object[]]$Lines,
+    [double]$WrapW,
+    [bool]$MeasureOnly
+  )
+
+  $y = [double]0
+
+  foreach ($ln in $Lines) {
+    if ($null -eq $ln) { continue }
+
+    $scale = [double](Get-Prop $ln 'size' 1.0)
+    $bold = [bool](Get-Prop $ln 'b' $false)
+
+    # ---- 纯留白 ----
+    if ($null -ne $ln.gap -and $null -eq $ln.t -and $null -eq $ln.l -and $null -eq $ln.rule -and $null -eq $ln.qr) {
+      $y += $fontNormal.GetHeight($G) * [double]$ln.gap
+      continue
+    }
+
+    # ---- 绘制分割线 ----
+    if ($null -ne $ln.rule) {
+      $kind = [string]$ln.rule
+      $w = [double](Get-Prop $ln 'w' 1.2)
+      $h = $fontNormal.GetHeight($G) * 0.75 * [double](Get-Prop $ln 'lh' 1.0)
+      if (-not $MeasureOnly) {
+        $pen = Get-Pen $kind $w
+        if ($kind -eq 'double') {
+          [void]$G.DrawLine($pen, 0, [float]($y + $h * 0.30), [float]$WrapW, [float]($y + $h * 0.30))
+          [void]$G.DrawLine($pen, 0, [float]($y + $h * 0.62), [float]$WrapW, [float]($y + $h * 0.62))
+        }
+        else {
+          [void]$G.DrawLine($pen, 0, [float]($y + $h * 0.45), [float]$WrapW, [float]($y + $h * 0.45))
+        }
+        $pen.Dispose()
+      }
+      $y += $h
+      continue
+    }
+
+    # ---- 二维码模块矩阵 ----
+    if ($null -ne $ln.qr) {
+      $matrix = @($ln.qr)
+      $n = $matrix.Count
+      if ($n -gt 0) {
+        $module = [double](Get-Prop $ln 'qrScale' 4)
+        $quiet = 4 * $module
+        $side = $n * $module
+        $total = $side + $quiet * 2
+        $qx = [Math]::Max(0, ($WrapW - $total) / 2) + $quiet
+        if (-not $MeasureOnly) {
+          for ($r = 0; $r -lt $n; $r++) {
+            $row = @($matrix[$r])
+            for ($c = 0; $c -lt $row.Count; $c++) {
+              if ([int]$row[$c] -ne 0) {
+                [void]$G.FillRectangle($brush, [float]($qx + $c * $module), [float]($y + $quiet + $r * $module), [float]$module, [float]$module)
+              }
+            }
+          }
+        }
+        $y += $total + 4
+      }
+      continue
+    }
+
+    $font = Get-Font $bold $scale
+    $lhMul = [double](Get-Prop $ln 'lh' 1.0)        # 该元素独立行距倍率 (所见即所得调校)
+    $baseLineH = $font.GetHeight($G) * $factor * $lhMul
+
+    # ---- 反白强调块 (保留能力，正常模板已改用描边区块) ----
+    if ([bool](Get-Prop $ln 'invert' $false)) {
+      $txt = [string](Get-Prop $ln 't' '')
+      $padX = 10.0; $padY = 4.0
+      $fmt = Get-Fmt 'center'
+      $vis = Split-TextLines -G $G -Text $txt -Font $font -MaxW ($WrapW - $padX * 2)
+      $maxW = 0.0
+      foreach ($v in $vis) { $w = $G.MeasureString($v, $font).Width; if ($w -gt $maxW) { $maxW = $w } }
+      $boxW = [Math]::Min($WrapW, $maxW + $padX * 2)
+      $boxH = $baseLineH * $vis.Count + $padY * 2
+      $bx = ($WrapW - $boxW) / 2
+      if (-not $MeasureOnly) {
+        [void]$G.FillRectangle($brush, [float]$bx, [float]$y, [float]$boxW, [float]$boxH)
+        $ty = $y + $padY
+        foreach ($v in $vis) {
+          $vw = $G.MeasureString($v, $font).Width
+          $rect = New-Object System.Drawing.RectangleF([float]($bx + ($boxW - $vw) / 2), [float]$ty, [float]($vw + 2), [float]($baseLineH + 2))
+          [void]$G.DrawString($v, $font, $whiteBrush, $rect, $fmt)
+          $ty += $baseLineH
+        }
+      }
+      $y += $boxH + 3
+      continue
+    }
+
+    # ---- 描边区块 (白底 + 黑框 + 黑字，对应屏幕的浅灰/淡彩圆角胶囊) ----
+    if ([bool](Get-Prop $ln 'box' $false)) {
+      $txt = [string](Get-Prop $ln 't' '')
+      $align = [string](Get-Prop $ln 'a' 'center')
+      $padX = [double](Get-Prop $ln 'boxPadX' 8)
+      $padY = [double](Get-Prop $ln 'boxPadY' 5)
+      $radius = [double](Get-Prop $ln 'radius' 0)
+      $dashed = [bool](Get-Prop $ln 'dash' $false)
+      $boxFit = [bool](Get-Prop $ln 'boxFit' $false)
+      $fmt = Get-Fmt $align
+
+      # 支持 \n 显式分行 (WiFi 卡这类「标题行 + 明细行」结构)
+      $vis = Split-TextLines -G $G -Text $txt -Font $font -MaxW ($WrapW - $padX * 2)
+      $maxW = 0.0
+      foreach ($v in $vis) { $w = $G.MeasureString($v, $font).Width; if ($w -gt $maxW) { $maxW = $w } }
+      $boxW = if ($boxFit) { [Math]::Min($WrapW, $maxW + $padX * 2) } else { $WrapW }
+      $boxH = $baseLineH * $vis.Count + $padY * 2
+      $bx = ($WrapW - $boxW) / 2
+
+      if (-not $MeasureOnly) {
+        $pen = Get-Pen ($(if ($dashed) { 'dashed' } else { 'solid' })) 1.4
+        $rect = New-Object System.Drawing.RectangleF([float]($bx + 0.7), [float]($y + 0.7), [float]([Math]::Max(2, $boxW - 1.4)), [float]([Math]::Max(2, $boxH - 1.4)))
+        if ($radius -gt 0.5) {
+          $d = [float][Math]::Min($radius * 2, [Math]::Min($rect.Width, $rect.Height))
+          $path = New-Object System.Drawing.Drawing2D.GraphicsPath
+          $path.AddArc([float]$rect.X, [float]$rect.Y, $d, $d, 180, 90)
+          $path.AddArc([float]($rect.Right - $d), [float]$rect.Y, $d, $d, 270, 90)
+          $path.AddArc([float]($rect.Right - $d), [float]($rect.Bottom - $d), $d, $d, 0, 90)
+          $path.AddArc([float]$rect.X, [float]($rect.Bottom - $d), $d, $d, 90, 90)
+          $path.CloseFigure()
+          [void]$G.DrawPath($pen, $path)
+          $path.Dispose()
+        }
+        else {
+          [void]$G.DrawRectangle($pen, [float]$rect.X, [float]$rect.Y, [float]$rect.Width, [float]$rect.Height)
+        }
+        $pen.Dispose()
+
+        $ty = $y + $padY
+        foreach ($v in $vis) {
+          $rectT = New-Object System.Drawing.RectangleF([float]($bx + $padX), [float]$ty, [float]($boxW - $padX * 2), [float]($baseLineH + 2))
+          [void]$G.DrawString($v, $font, $brush, $rectT, $fmt)
+          $ty += $baseLineH
+        }
+      }
+      $y += $boxH + 4
+      continue
+    }
+
+    $l = Get-Prop $ln 'l' $null
+    $r = Get-Prop $ln 'r' $null
+    $t = Get-Prop $ln 't' $null
+
+    if ($null -ne $l -or $null -ne $r) {
+      # ---- 两栏行：左标签 + 右值 (精确右对齐，不用空格补位) ----
+      $ls = if ($null -ne $l) { [string]$l } else { '' }
+      $rs = if ($null -ne $r) { [string]$r } else { '' }
+      $useDots = [bool](Get-Prop $ln 'dots' $false)
+      $sizeL = $G.MeasureString($ls, $font)
+      $sizeR = $G.MeasureString($rs, $font)
+      $fmtL = Get-Fmt 'left'
+      $fmtR = Get-Fmt 'right'
+
+      if (($sizeL.Width + $sizeR.Width + 6) -le $WrapW) {
+        if (-not $MeasureOnly) {
+          $rectL = New-Object System.Drawing.RectangleF(0, [float]$y, [float]($sizeL.Width + 2), [float]($baseLineH + 2))
+          [void]$G.DrawString($ls, $font, $brush, $rectL, $fmtL)
+          $rx = [float]([Math]::Max(0, $WrapW - $sizeR.Width - 1))
+          $rectR = New-Object System.Drawing.RectangleF($rx, [float]$y, [float]($sizeR.Width + 2), [float]($baseLineH + 2))
+          [void]$G.DrawString($rs, $font, $brush, $rectR, $fmtL)
+          if ($useDots) {
+            $dx1 = [float]($sizeL.Width + 5)
+            $dx2 = [float]($rx - 5)
+            if ($dx2 -gt $dx1 + 4) {
+              $pen = Get-Pen 'dotted' 1.0
+              [void]$G.DrawLine($pen, $dx1, [float]($y + $baseLineH * 0.62), $dx2, [float]($y + $baseLineH * 0.62))
+              $pen.Dispose()
+            }
+          }
+        }
+        $y += $baseLineH
+      }
+      else {
+        # 窄纸放不下 → 标签若干行 + 数值右对齐若干行 (同样走避头尾换行)
+        $visL = Split-TextLines -G $G -Text $ls -Font $font -MaxW $WrapW
+        foreach ($v in $visL) {
+          if (-not $MeasureOnly) {
+            $w = $G.MeasureString($v, $font).Width
+            $rectL = New-Object System.Drawing.RectangleF(0, [float]$y, [float]($w + 2), [float]($baseLineH + 2))
+            [void]$G.DrawString($v, $font, $brush, $rectL, $fmtL)
+          }
+          $y += $baseLineH
+        }
+        $visR = Split-TextLines -G $G -Text $rs -Font $font -MaxW $WrapW
+        foreach ($v in $visR) {
+          if (-not $MeasureOnly) {
+            $rectR = New-Object System.Drawing.RectangleF(0, [float]$y, [float]$WrapW, [float]($baseLineH + 2))
+            [void]$G.DrawString($v, $font, $brush, $rectR, $fmtR)
+          }
+          $y += $baseLineH
+        }
+      }
+      continue
+    }
+
+    if ($null -ne $t) {
+      # ---- 单栏行：文本 + 对齐 (left/center/right)，逐行绘制以支持独立行距 ----
+      $ts = [string]$t
+      if ($ts.Length -eq 0) { continue }
+      $align = [string](Get-Prop $ln 'a' 'left')
+      $fmt = Get-Fmt $align
+
+      # fit: 宁可微缩字号也不折行 (票头标题/单号/桌号等强调元素用)
+      if ([bool](Get-Prop $ln 'fit' $false)) {
+        $floor = $scale * 0.62
+        $try = $scale
+        while ($try -ge $floor) {
+          $f2 = Get-Font $bold $try
+          $ref = $G.MeasureString($ts, $f2)
+          if ($ref.Width -le $WrapW) {
+            $font = $f2
+            $baseLineH = $font.GetHeight($G) * $factor * $lhMul
+            break
+          }
+          $try = $try - 0.04
+        }
+      }
+
+      $vis = Split-TextLines -G $G -Text $ts -Font $font -MaxW $WrapW
+      foreach ($v in $vis) {
+        if (-not $MeasureOnly) {
+          $rect = New-Object System.Drawing.RectangleF(0, [float]$y, [float]$WrapW, [float]($baseLineH + 2))
+          [void]$G.DrawString($v, $font, $brush, $rect, $fmt)
+        }
+        $y += $baseLineH
+      }
+    }
+  }
+
+  return $y
+}

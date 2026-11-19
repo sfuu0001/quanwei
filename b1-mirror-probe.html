@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>B1 镜像数据同步复现探针 · CCTV 桌台全景监控台</title>
+</head>
+<body style="margin:0;background:#0a0b0d">
+<div id="root"></div>
+<div id="status" style="padding:8px 20px;font:12px monospace;color:#7fb8d8;background:#0e1013"></div>
+<script type="module">
+  // 基于 cctv-probe.html 的最小变体：默认打开 **B1 桌** 的监控台，
+  // 用于 .tmp/repro-b1-mirror.mjs 的「镜像初始快照缺失」复现/验证。
+  // 与 cctv-probe.html 的差异仅：默认选桌 = tables[2]（B1）。
+  import '/src/index.css';
+  import React from 'react';
+  import { createRoot } from 'react-dom/client';
+  import { TablePanoramicMonitorModal } from '/src/components/merchant/table/cctv/TablePanoramicMonitorModal.tsx';
+
+  const h = React.createElement;
+
+  const mkTable = (code, name, zone, zoneLabel, status, guests, elapsed, server, amount) => ({
+    orderItems: code === 'A2' ? [
+      { dishId: 'd1', name: '果木烟熏黑豚炙烤五花', price: 55, quantity: 1, options: '孜然椒盐味', imageUrl: '', serveStatus: 'cooking', prepProgress: 65 }
+    ] : undefined,
+    id: 't-' + code.toLowerCase(),
+    code,
+    name,
+    zone,
+    zoneLabel,
+    capacity: 4,
+    currentGuests: guests,
+    status,
+    elapsedMinutes: elapsed,
+    serverName: server,
+    totalAmount: amount
+  });
+
+  const tables = [
+    mkTable('A1', '餐车外摆区·A1号桌', 'patio', '外摆区', 'dining', 3, 21, '阿豪(No.02)', 186),
+    mkTable('A2', '餐车外摆区·A2号桌', 'patio', '外摆区', 'dining', 3, 15, '阿豪(No.02)', 248),
+    mkTable('B1', '室内堂食区·B1号桌', 'hall', '堂食区', 'dining', 2, 8, '小美(No.05)', 96),
+    mkTable('C3', '包间·C3号桌', 'booth', '包间', 'idle', 0, 0, '-', 0)
+  ];
+
+  // ?table=B1 可选桌号（默认 B1）
+  const want = new URLSearchParams(location.search).get('table') || 'B1';
+  const table = tables.find((t) => t.code === want) || tables[2];
+
+  window.__errs = [];
+  window.addEventListener('error', (e) => {
+    window.__errs.push('JS_ERROR: ' + (e.message || e.error));
+  });
+
+  const App = () => h(TablePanoramicMonitorModal, {
+    isOpen: true,
+    onClose: () => console.log('[probe] close'),
+    table,
+    tables,
+    onSelectTable: (t) => console.log('[probe] select', t.code),
+    session: null,
+    orders: [],
+    showToast: (m) => console.log('[probe] toast:', m)
+  });
+
+  createRoot(document.getElementById('root')).render(h(App));
+
+  setTimeout(() => {
+    const el = document.getElementById('status');
+    if (el) el.textContent =
+      'probe-table=' + table.code +
+      ' | iframes=' + document.querySelectorAll('iframe').length +
+      ' | errs=' + window.__errs.length;
+  }, 3000);
+</script>
+</body>
+</html>

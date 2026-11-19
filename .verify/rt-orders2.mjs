@@ -1,0 +1,20 @@
+import { chromium } from 'file:///C:/Users/sfuu0/.workbuddy/binaries/node/workspace/node_modules/playwright-core/index.mjs';
+const C='C:/Users/sfuu0/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe';
+const S={isLoggedIn:true,phone:'13800000000',staffId:'s',staffNo:'ST-9001',name:'店长',role:'manager',roleTitle:'店长',permissions:['all'],hardwareHash:'h',deviceFingerprint:'CF',deviceDetails:{physicalResolution:'1920x1080',gpuRenderer:'t',cpuCores:8,audioDspHash:'a',canvasHash:'c'},loginAt:new Date().toISOString()};
+const BASE='http://urbradar.com';
+const b=await chromium.launch({executablePath:C,headless:true,args:['--no-sandbox','--disable-quic','--disable-ipv6','--host-resolver-rules=MAP urbradar.com 8.218.78.55']});
+const p=await b.newContext({viewport:{width:1600,height:1000}}).then(c=>c.newPage());
+await p.goto(`${BASE}/index.html`,{waitUntil:'load',timeout:90000});
+await p.waitForTimeout(2000);
+const orders = await p.evaluate(()=>JSON.parse(localStorage.getItem('obsidian_truck_orders')||'[]'));
+await p.evaluate(({o,s})=>{ localStorage.setItem('obsidian_merchant_auth',JSON.stringify(s)); localStorage.setItem('obsidian_truck_orders',JSON.stringify(o)); },{o:orders,s:S});
+await p.goto(`${BASE}/index.html?role=merchant&merchantTab=orders`,{waitUntil:'load',timeout:90000});
+await p.waitForTimeout(12000);
+const dump = await p.evaluate(()=>{
+  const btns=[...document.querySelectorAll('button')].map(x=>({t:(x.innerText||'').trim().slice(0,20), title:x.getAttribute('title')||''})).filter(x=>x.t||x.title);
+  return {total:btns.length, sample:btns.slice(0,40)};
+});
+console.log('按钮总数:', dump.total);
+console.log(JSON.stringify(dump.sample,null,0).slice(0,1200));
+await p.screenshot({path:'.verify/merchant-orders-ui.png'});
+await b.close();

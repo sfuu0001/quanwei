@@ -1,0 +1,113 @@
+/* ============================================================================
+   CCTV DARK TOKENS (2026-10-01)
+   ----------------------------------------------------------------------------
+   桌台全景监控台（cctv/）专属深色令牌集。为什么单独一套：
+     · 该模块是工控深色舱体，与 DECK v2 的三套浅色主题正交，混用会互相污染；
+     · 现状 110 处 hex + 400+ 处 Tailwind 中性色硬编码，且**已出现色值漂移**
+       （同一"最深面层"被写成 #121316 / #121418 / #14161b / #16181d 四个近似值）。
+   ----------------------------------------------------------------------------
+   用法：bg-cctv-surface-2 / text-cctv-ink-3 / border-cctv-line-2；（支持 /15 透明度）
+   主题：html[data-cctv-theme='night']（夜班护眼）· 'contrast'（强光高对比）
+        激活方式见 utils/cctvTheme.ts（localStorage + URL ?cctv=night）
+   范围：仅深色舱体。手机镜面（TablePlaybackSimulator 内部还原的顾客端浅色界面）
+        刻意不纳入本令牌集 —— 它模拟的是真实顾客端外观。
+   ============================================================================ */
+@theme {
+  /* ---- 面层 surface（由深到浅）---- */
+  --color-cctv-surface-0: #0e1013;
+  --color-cctv-surface-1: #121418;
+  --color-cctv-surface-2: #1a1d24;
+  --color-cctv-surface-3: #232731;
+  --color-cctv-surface-4: #2b303c;
+  --color-cctv-surface-5: #262626; /* 原 bg-neutral-800（Tailwind 中性阶，1:1 保留）*/
+
+  /* ---- 线条 line ---- */
+  --color-cctv-line-1: #262626;
+  --color-cctv-line-2: #404040;
+  --color-cctv-line-3: #2e333d;
+  --color-cctv-line-shell: #262930;
+  --color-cctv-line-card: #232731;
+  --color-cctv-line-inner: #2b303c;
+  --color-cctv-line-strong: #4b515e;
+
+  /* ---- 文字 ink ---- */
+  --color-cctv-ink-max: #ffffff;
+  --color-cctv-ink-1: #e5e5e5;
+  --color-cctv-ink-2: #d4d4d4;
+  --color-cctv-ink-3: #a3a3a3;
+  --color-cctv-ink-4: #737373;
+  --color-cctv-ink-5: #525252;
+
+  /* ---- 信号/品牌 ---- */
+  --color-cctv-signal: #3bb4fe;
+  --color-cctv-brand: #006494;
+  --color-cctv-wechat: #07c160;
+  --color-cctv-inv: #f8f8f6; /* 深色舱体内偶用的浅色贴片 */
+
+  /* ---- 状态 ---- */
+  --color-cctv-ok: #34d399;
+  --color-cctv-warn: #fbbf24;
+  --color-cctv-danger: #f87171;
+
+  /* ---- 遮罩（替代全屏 backdrop-blur，降低低配机 GPU 负担）---- */
+  --color-cctv-scrim: rgba(0, 0, 0, 0.86);
+  --color-cctv-scrim-weak: rgba(0, 0, 0, 0.62);
+}
+
+/* ============================================================================
+   主题变体：同一套角色名、不同取值 → 整套监控台即时换肤，组件零改动
+   ============================================================================ */
+
+/* ---- 夜班护眼：降低蓝光与高饱和，面层微暖、文字降亮一档 ---- */
+html[data-cctv-theme='night'] {
+  --color-cctv-surface-0: #111013;
+  --color-cctv-surface-1: #16151a;
+  --color-cctv-surface-2: #1e1d23;
+  --color-cctv-surface-3: #27262e;
+  --color-cctv-surface-4: #302f38;
+
+  --color-cctv-line-shell: #2a2831;
+  --color-cctv-line-card: #27262e;
+  --color-cctv-line-inner: #302f38;
+  --color-cctv-line-strong: #4f4c58;
+
+  --color-cctv-ink-max: #f2f0ec;
+  --color-cctv-ink-1: #ddd9d3;
+  --color-cctv-ink-2: #c6c2bc;
+  --color-cctv-ink-3: #97938d;
+  --color-cctv-ink-4: #6d6a65;
+  --color-cctv-ink-5: #4e4b47;
+
+  --color-cctv-signal: #7fb8d8;
+  --color-cctv-brand: #0a5c86;
+  --color-cctv-ok: #4fb98a;
+  --color-cctv-warn: #d9a13a;
+  --color-cctv-danger: #e07a72;
+}
+
+/* ---- 强光高对比：户外餐车白天直射光下的可读性 ---- */
+html[data-cctv-theme='contrast'] {
+  --color-cctv-surface-0: #0a0b0d;
+  --color-cctv-surface-1: #0f1114;
+  --color-cctv-surface-2: #171a1f;
+  --color-cctv-surface-3: #21252c;
+  --color-cctv-surface-4: #2a2f37;
+
+  --color-cctv-line-shell: #3d434f;
+  --color-cctv-line-card: #383e49;
+  --color-cctv-line-inner: #434a56;
+  --color-cctv-line-strong: #6b7383;
+
+  --color-cctv-ink-max: #ffffff;
+  --color-cctv-ink-1: #ffffff;
+  --color-cctv-ink-2: #e9edf2;
+  --color-cctv-ink-3: #c9cdd2;
+  --color-cctv-ink-4: #a0a5ab;
+  --color-cctv-ink-5: #7c8188;
+
+  --color-cctv-signal: #52c7ff;
+  --color-cctv-brand: #0b7ab0;
+  --color-cctv-ok: #3fe0a6;
+  --color-cctv-warn: #ffc94d;
+  --color-cctv-danger: #ff8a8a;
+}

@@ -1,0 +1,41 @@
+import { chromium } from 'file:///C:/Users/sfuu0/.workbuddy/binaries/node/workspace/node_modules/playwright-core/index.mjs';
+import fs from 'node:fs';
+const C='C:/Users/sfuu0/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe';
+const S={isLoggedIn:true,phone:'13800000000',staffId:'s',staffNo:'ST-9001',name:'店长',role:'manager',roleTitle:'店长',permissions:['all'],hardwareHash:'h',deviceFingerprint:'CF',deviceDetails:{physicalResolution:'1920x1080',gpuRenderer:'t',cpuCores:8,audioDspHash:'a',canvasHash:'c'},loginAt:new Date().toISOString()};
+const all = JSON.parse(fs.readFileSync('.verify/cloud-as-dishes.json','utf8'));
+const one = [{...all.find(d=>d.id==='dish-1'), available:true}];
+const BASE='http://urbradar.com';
+const b=await chromium.launch({executablePath:C,headless:true,args:['--no-sandbox','--disable-quic','--disable-ipv6','--host-resolver-rules=MAP urbradar.com 8.218.78.55']});
+const ctxA=await b.newContext({viewport:{width:430,height:932}});
+const pA=await ctxA.newPage();
+await pA.addInitScript(()=>{
+  window.__setlog=[];
+  const orig=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(k,v){
+    if(/dish_availability|dish_channel/.test(k)) window.__setlog.push({k, v:String(v).slice(0,90), len:String(v).length, at:Date.now()});
+    return orig.call(this,k,v);
+  };
+  window.__remlog=[];
+  const origR=Storage.prototype.removeItem;
+  Storage.prototype.removeItem=function(k){ if(/dish_availability|dish_channel/.test(k)) window.__remlog.push({k,at:Date.now()}); return origR.call(this,k); };
+});
+await pA.goto(`${BASE}/index.html`,{waitUntil:'load',timeout:90000});
+await pA.evaluate((d)=>{ localStorage.setItem('obsidian_truck_dishes',JSON.stringify(d)); },one);
+await pA.evaluate(()=>{ localStorage.removeItem('obsidian_dish_channel_overrides'); localStorage.removeItem('obsidian_dish_availability_overrides'); window.__setlog=[]; window.__remlog=[]; });
+await pA.goto(`${BASE}/index.html`,{waitUntil:'load',timeout:90000});
+await pA.waitForTimeout(9000);
+console.log('A 启动后 setItem 日志:', JSON.stringify(await pA.evaluate(()=>window.__setlog)).slice(0,300));
+
+const ctxB=await b.newContext({viewport:{width:1600,height:1000}});
+const pB=await ctxB.newPage();
+await pB.goto(`${BASE}/index.html`,{waitUntil:'load',timeout:90000});
+await pB.evaluate(({d,s})=>{ localStorage.setItem('obsidian_merchant_auth',JSON.stringify(s)); localStorage.setItem('obsidian_truck_dishes',JSON.stringify(d)); localStorage.removeItem('obsidian_dish_channel_overrides'); },{d:one,s:S});
+await pB.goto(`${BASE}/index.html?role=merchant&merchantTab=menu`,{waitUntil:'load',timeout:90000});
+await pB.waitForTimeout(12000);
+await pA.evaluate(()=>{ window.__setlog=[]; });
+await pB.evaluate(()=>{ const x=[...document.querySelectorAll('button')].filter(y=>/^堂食/.test((y.innerText||'').trim())); x[0]&&x[0].click(); });
+await pA.waitForTimeout(3000);
+console.log('B 操作后 A 的 setItem:', JSON.stringify(await pA.evaluate(()=>window.__setlog)).slice(0,500));
+console.log('B 操作后 A 的 removeItem:', JSON.stringify(await pA.evaluate(()=>window.__remlog)).slice(0,300));
+console.log('最终 channel 值:', (await pA.evaluate(()=>localStorage.getItem('obsidian_dish_channel_overrides'))||'').slice(0,120));
+await b.close();

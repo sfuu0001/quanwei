@@ -1,0 +1,16 @@
+{
+  "fontFamily": "light",
+  "fontSizePt": 9,
+  "marginLeftMm": 3,
+  "marginRightMm": 3,
+  "marginTopMm": 4,
+  "marginBottomMm": 3,
+  "paperWidthMm": 80,
+  "lineSpacing": "normal",
+  "headerScale": 1.5,
+  "feedLines": 3,
+  "showPrice": true,
+  "showWifi": true,
+  "showQrCode": true,
+  "showFoodSafetySeal": true
+}

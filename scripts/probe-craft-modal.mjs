@@ -1,0 +1,24 @@
+import { chromium } from 'file:///C:/Users/sfuu0/.workbuddy/binaries/node/workspace/node_modules/playwright-core/index.mjs';
+import fs from 'node:fs';
+const EXE = 'C:/Users/sfuu0/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe';
+const SESSION = { isLoggedIn: true, phone: '13800000000', staffId: 'staff-01', staffNo: 'M001', name: '验收店长', role: 'manager', roleTitle: '店长', permissions: ['menu:status_toggle','loss:record','sop:view'], hardwareHash: 'test', deviceFingerprint: 'test', loginAt: new Date().toISOString() };
+const browser = await chromium.launch({ executablePath: EXE, headless: true });
+const ctx = await browser.newContext({ viewport: { width: 1600, height: 950 } });
+const p = await ctx.newPage();
+const cdp = await ctx.newCDPSession(p);
+await p.goto('http://127.0.0.1:4201/?role=merchant', { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(8000);
+await p.evaluate((s) => localStorage.setItem('obsidian_merchant_auth', JSON.stringify(s)), SESSION);
+await p.evaluate(() => localStorage.setItem('obsidian_merchant_active_tab', JSON.stringify('menu')));
+await p.reload({ waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(10000);
+await p.evaluate(() => document.querySelector('[title*="工艺配方"]').click());
+await p.waitForTimeout(2000);
+const probe = await p.evaluate(() => {
+  const t = document.body.innerText;
+  return { modalOpen: t.includes('烤制') && (t.includes('腌制配方') || t.includes('选料')), toastHint: t.includes('按分类关联') };
+});
+console.log('[B2-S2c 真弹窗]', JSON.stringify(probe));
+const s = await cdp.send('Page.captureScreenshot', { format: 'png' });
+fs.writeFileSync('C:/Users/Public/wb-p0-ws/scripts/b2-s2c-craft-modal-real.png', Buffer.from(s.data, 'base64'));
+await browser.close();

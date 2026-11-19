@@ -1,0 +1,11 @@
+import { chromium } from 'file:///C:/Users/sfuu0/.workbuddy/binaries/node/workspace/node_modules/playwright-core/index.mjs';
+const b = await chromium.connectOverCDP('http://127.0.0.1:9333', { timeout: 15000 });
+const p = (b.contexts()[0]).pages().find(x=>x.url().includes('dash.cloudflare.com'));
+p.setDefaultTimeout(20000);
+await p.getByText('Cache Rules', { exact: true }).last().click();
+await p.waitForTimeout(6000);
+await p.screenshot({ path: '.verify/cf-cr-b2.png' });
+console.log('URL:', p.url());
+const inputs = await p.evaluate(()=>[...document.querySelectorAll('input')].map(i=>({ph:i.placeholder||'', name:i.name||'', type:i.type})));
+console.log('输入框:', JSON.stringify(inputs.slice(0,10)));
+await b.close().catch(()=>{});

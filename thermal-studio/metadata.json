@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix THERMAL STUDIO - ESC/POS Hardware IDE",
+  "description": "Professional 203 DPI thermal receipt designer, ESC/POS hardware emulator, and mechanical layout engineering workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

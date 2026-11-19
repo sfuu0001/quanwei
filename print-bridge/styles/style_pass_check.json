@@ -1,0 +1,15 @@
+{
+  "fontFamily": "regular",
+  "fontSizePt": 9.5,
+  "marginLeftMm": 3,
+  "marginRightMm": 3,
+  "marginTopMm": 3,
+  "marginBottomMm": 3,
+  "paperWidthMm": 80,
+  "lineSpacing": "compact",
+  "headerScale": 1.5,
+  "feedLines": 3,
+  "showPrice": false,
+  "showWifi": false,
+  "showQrCode": false
+}

@@ -1,0 +1,15 @@
+import { chromium } from 'file:///C:/Users/sfuu0/.workbuddy/binaries/node/workspace/node_modules/playwright-core/index.mjs';
+const b = await chromium.connectOverCDP('http://127.0.0.1:9333');
+const ctx = b.contexts()[0];
+const pages = ctx.pages().filter(p => p.url().includes('dash.cloudflare.com') || p.url().includes('cloudflare.com'));
+const p = pages[0] || ctx.pages()[0];
+await p.bringToFront().catch(()=>{});
+await p.screenshot({ path: '.verify/cf-now.png' });
+console.log('URL:', p.url());
+console.log('标题:', await p.title());
+const txt = (await p.evaluate(() => document.body.innerText || '')).slice(0, 600);
+console.log('--- 可见文本 ---');
+console.log(txt);
+const links = await p.evaluate(() => [...document.querySelectorAll('a')].map(a=>a.getAttribute('href')).filter(Boolean).slice(0,20));
+console.log('--- 链接 ---');
+console.log(links.join('\n'));

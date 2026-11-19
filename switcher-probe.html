@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Print Channel Switcher Probe</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+<body style="margin:0;background:#f5f4ee">
+<div id="root" style="padding:24px 20px"></div>
+<script type="module">
+  import '/src/index.css';
+  import React from 'react';
+  import { createRoot } from 'react-dom/client';
+  import { PrintChannelSwitcher } from '/src/components/thermal-studio/components/PrintChannelSwitcher.tsx';
+  createRoot(document.getElementById('root')).render(React.createElement(PrintChannelSwitcher));
+</script>
+</body>
+</html>

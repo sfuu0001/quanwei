@@ -1,0 +1,72 @@
+              {/* 非打印区 (直接暴露该量，可输入/步进；随联别样式持久化) */}
+              <div className="pt-2 border-t border-neutral-200/80 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-neutral-700">非打印区 (热敏头打不到)</span>
+                  <span className={`font-bold text-[11px] ${canEditNonPrint ? 'text-neutral-900' : 'text-neutral-400'}`}>
+                    {deadMm.toFixed(1)}mm
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={!canEditNonPrint}
+                    onClick={() => commitNonPrint(String(deadMm - 0.5))}
+                    className="w-7 h-7 rounded-lg bg-white border border-neutral-200 text-neutral-700 font-bold disabled:opacity-40 hover:bg-neutral-50 cursor-pointer disabled:cursor-not-allowed"
+                    title="非打印区 −0.5mm"
+                  >
+                    −
+                  </button>
+                  <input
+                    type="text"
+                    inputMode="decimal"
+                    disabled={!canEditNonPrint}
+                    value={nonPrintDraft ?? deadMm.toFixed(1)}
+                    onChange={(e) => setNonPrintDraft(e.target.value)}
+                    onBlur={(e) => commitNonPrint(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
+                      if (e.key === 'Escape') setNonPrintDraft(null);
+                    }}
+                    className="w-16 h-7 px-1.5 rounded-lg border border-neutral-200 bg-white text-[11px] font-bold text-neutral-900 text-right outline-none focus:border-emerald-500 disabled:bg-neutral-50 disabled:text-neutral-400"
+                    style={{ fontSize: '16px' }}
+                    title="非打印区宽度 (mm)：留白越多，可打印区越窄"
+                  />
+                  <span className="text-[10px] text-neutral-400 shrink-0">mm</span>
+                  <button
+                    type="button"
+                    disabled={!canEditNonPrint}
+                    onClick={() => commitNonPrint(String(deadMm + 0.5))}
+                    className="w-7 h-7 rounded-lg bg-white border border-neutral-200 text-neutral-700 font-bold disabled:opacity-40 hover:bg-neutral-50 cursor-pointer disabled:cursor-not-allowed"
+                    title="非打印区 +0.5mm"
+                  >
+                    +
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => patch({ printableWidthMm: undefined })}
+                    disabled={style.printableWidthMm === undefined}
+                    className="h-7 px-2 rounded-lg text-[10px] font-bold bg-white text-neutral-600 border border-neutral-200 hover:bg-neutral-100 whitespace-nowrap cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    title="清除手动值，恢复打印桥实测宽度"
+                  >
+                    实测值
+                  </button>
+                </div>
+
+                <div className="flex justify-between text-[10px] text-neutral-400">
+                  <span>可打印 {printableMm.toFixed(1)}mm</span>
+                  <span>
+                    {headPrintableMm
+                      ? `物理上限 ${maxPrintableMm.toFixed(1)}mm`
+                      : style.printableWidthMm !== undefined
+                        ? '手动值生效中'
+                        : '打印桥离线 · 无法获知可打印宽度'}
+                  </span>
+                </div>
+                {!canEditNonPrint && (
+                  <p className="text-[10px] text-amber-600 leading-relaxed">
+                    打印桥离线时无法得知热敏头真实可打印宽度，为避免把小票排到印不出来的区域，此处暂不可调；启动打印桥后会自动启用。
+                  </p>
+                )}
+              </div>
+

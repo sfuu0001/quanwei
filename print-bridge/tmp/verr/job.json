@@ -1,0 +1,24 @@
+{
+  "mode": "preview",
+  "printerName": "POS-80",
+  "lines": [
+    {
+      "a": "center",
+      "key": "k1",
+      "t": "TEST"
+    }
+  ],
+  "style": {
+    "lineSpacing": "normal",
+    "marginTopMm": 4,
+    "marginBottomMm": 3,
+    "fontFamily": "light",
+    "marginLeftMm": 3,
+    "fontSizePt": 9,
+    "printableWidthMm": 60,
+    "paperWidthMm": 80,
+    "headerScale": 1.5,
+    "marginRightMm": 3,
+    "feedLines": 1
+  }
+}

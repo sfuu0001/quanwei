@@ -1,0 +1,12 @@
+import { chromium } from 'file:///C:/Users/sfuu0/.workbuddy/binaries/node/workspace/node_modules/playwright-core/index.mjs';
+const C='C:/Users/sfuu0/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe';
+const b=await chromium.launch({executablePath:C,headless:true,args:['--no-sandbox']});
+const p=await (await b.newContext({viewport:{width:430,height:932}})).newPage();
+const req=[];
+p.on('request',r=>{const u=r.url(); if(/\/assets\/.*\.js/.test(u)) req.push(u.split('/').pop());});
+await p.goto('http://127.0.0.1:4174/',{waitUntil:'load',timeout:90000});
+await p.waitForTimeout(5000);
+console.log('JS 请求清单（含动态）:');
+[...new Set(req)].forEach(n=>console.log('  '+n));
+console.log('去重后:', new Set(req).size);
+await b.close();
