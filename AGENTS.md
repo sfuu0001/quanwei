@@ -25,6 +25,23 @@
 4. **旧分片按代清理，不整站覆盖**。每次部署会把本代分片清单写到服务器 `/var/www/foodtruck-bak/releases/<ts>.list`，只保留最近 8 代；不在任何一代里的旧分片才删。首次切增量会做一次整站兜底备份并跳过清理。
 5. **临时包只落 `%TEMP%`**，项目目录里不允许出现 `.tar.gz` 构建包（历史遗留的 `dist-deploy.tar.gz`、`ft-dist-*.tgz` 待清理）。
 
+### 多会话并发隔离（2026-11-20 新增，出现并发时强制使用）
+
+**三层防护链**：任务树隔离源码 → 部署锁+三点指纹隔离发布 → 增量上传只传变化分片。
+
+- **单会话干活**：直接在主树（现状不变）。
+- **发现并发**（`git status` 出现不属于自己的改动/新文件）：**立刻停止在主树改码**，改走任务树：
+  ```bash
+  bash scripts/session-new.sh <任务名> <dev端口>   # 建独立树 + 装依赖，例：session-new.sh fix-bottomnav 4301
+  cd C:/Users/Public/wb-task-<任务名>              # 之后所有改动、构建、验证都在这棵树
+  bash scripts/session-finish.sh <任务名>          # 改完 commit 后：合并回 master + 清理
+  bash scripts/session-finish.sh <任务名> --abort  # 或放弃
+  ```
+- **主树只做三件事**：合并（session-finish 自动做）、构建、部署。不在主树编辑代码。
+- 收尾硬规则：任务树不干净（有未提交改动）时 session-finish 拒绝合并——半成品不允许回主线。
+- 部署永远在主树跑 `deploy-prod.sh`（脚本自带服务器锁 + 三点指纹校验，构建/上传期间被别人部署会自动中止）。
+- dev 端口约定：任务树用 4300+（4301/4302…），主树预览用 4201 起，互不抢占。
+
 ### 增量发布是怎么工作的（发布前先懂这个）
 
 Vite 产物文件名自带内容哈希（`index-b1hm9_fh.js`、`Chat-HistoryMessageFoldBanner-CeEpamHO.js`），所以：
