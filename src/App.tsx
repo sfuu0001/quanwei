@@ -37,7 +37,7 @@ const CouponWalletPanel = lazy(() => import('./components/CouponWalletPanel').th
 import { CustomerPhoneFrame } from './components/customer/CustomerPhoneFrame';
 // 性能手术：切断首屏静态依赖，改按需加载（聊天相关视图见文件下方 React.lazy 声明，仅在用户进入对应页签时拉取）
 const CloudbaseStatusModal = lazy(() => import('./components/CloudbaseStatusModal').then((m) => ({ default: m.CloudbaseStatusModal })));
-import { INITIAL_DISHES, INITIAL_TRUCK_INFO } from './data/mockData';
+import { INITIAL_TRUCK_INFO } from './data/mockData';
 import { useMobileSwipeNav } from './hooks/useMobileSwipeNav';
 import { SwipeGestureIndicator } from './components/SwipeGestureIndicator';
 import { CategoryStickyHeaderBar } from './components/CategoryStickyHeaderBar';
@@ -341,9 +341,11 @@ function MainAppContent() {
   // Core state
   const [truck, setTruck] = useState<TruckInfo>(() => getTruckInfo());
   const [dishes, setDishes] = useState<DishItem[]>(() => {
-    const raw = safeGetStorage<DishItem[]>('obsidian_truck_dishes', INITIAL_DISHES);
+    // 【2026-11-20 菜品污染修复】兜底改空数组（与订单修复同构）：无缓存就从空开始等云端，
+    // 不再把 INITIAL_DISHES 演示菜单注入 state —— 否则云端拉取失败后演示菜会经差异上行推上云端并被上架。
+    const raw = safeGetStorage<DishItem[]>('obsidian_truck_dishes', []);
     return applyAvailabilityOverrides(
-      applyDishFieldOverrides(ensureDishBarcodes(rematchAllDishImages(raw)))
+      applyDishFieldOverrides(ensureDishBarcodes(rematchAllDishImages(Array.isArray(raw) ? raw : [])))
     );
   });
 
@@ -1345,11 +1347,11 @@ function MainAppContent() {
       void pullDishes().then(async (res) => {
         if (!isMounted) return;
         if (!res.ok) {
-          // 不可达：本地数据原样保留。以本地现状建立快照基线——此后用户真实改动才上行，
-          // 避免「云恢复后第一次 state 变更把整包本地种子当成新增」。
-          commitSnapshot(dishesPushedRef.current, dishesRef.current);
-          dishesSeedDoneRef.current = true;
-          dishesCloudReadyRef.current = true;
+          // 【2026-11-20 菜品污染修复】拉取失败时不再置位云端就绪、不建立本地基线
+          // → 本次会话对云端菜品只读不上行（1696 行闸门拦截）。
+          // 原行为：失败也 commitSnapshot + 置位 ready，随后 ensureDishBarcodes/rematchAllDishImages
+          // 造成的 JSON 差异会把本地兜底/缓存里的演示菜以 available=true upsert 上云 —— 菜品莫名多出来被上架的复发机制。
+          // 代价：云端不可达期间商家菜品改动只落 localStorage，恢复后刷新页面由正常差异上行补推。
           return;
         }
         if (res.rows.length > 0) {
@@ -1761,10 +1763,11 @@ function MainAppContent() {
     const handleDataRestored = (e: Event) => {
       const detail = (e as CustomEvent<{ module?: string; fullRestore?: boolean }>).detail || {};
       if (!detail.module || detail.module === 'dishes' || detail.fullRestore) {
-        const fresh = safeGetStorage<DishItem[]>('obsidian_truck_dishes', INITIAL_DISHES);
+        // 【2026-11-20 菜品污染修复】兜底改空数组，版本回滚恢复时不再注入演示菜
+        const fresh = safeGetStorage<DishItem[]>('obsidian_truck_dishes', []);
         setDishes(
           applyAvailabilityOverrides(
-            applyDishFieldOverrides(rematchAllDishImages(ensureDishBarcodes(fresh)))
+            applyDishFieldOverrides(rematchAllDishImages(ensureDishBarcodes(Array.isArray(fresh) ? fresh : [])))
           )
         );
       }
@@ -1782,8 +1785,9 @@ function MainAppContent() {
       if (Array.isArray(detail) && detail.length > 0) {
         setDishes(applyDishFieldOverrides(applyAvailabilityOverrides(rematchAllDishImages(detail))));
       } else {
-        const fresh = safeGetStorage<DishItem[]>('obsidian_truck_dishes', INITIAL_DISHES);
-        setDishes(applyDishFieldOverrides(applyAvailabilityOverrides(rematchAllDishImages(fresh))));
+        // 【2026-11-20 菜品污染修复】兜底改空数组，不再注入演示菜
+        const fresh = safeGetStorage<DishItem[]>('obsidian_truck_dishes', []);
+        setDishes(applyDishFieldOverrides(applyAvailabilityOverrides(rematchAllDishImages(Array.isArray(fresh) ? fresh : []))));
       }
     };
     const handleOrdersUpdated = (e: Event) => {

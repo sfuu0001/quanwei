@@ -35,7 +35,7 @@ import {
   BadgeCheck
 } from 'lucide-react';
 import { MaterialItem, DishItem } from '../../../types';
-import { INITIAL_DISHES } from '../../../data/mockData';
+
 import { safeGetStorage, safeSetStorage } from '../../../utils/safeStorage';
 import { WeightSkewerCalculatorModal } from './WeightSkewerCalculatorModal';
 
@@ -116,9 +116,10 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
   // 当前高亮字段 (支持外部点击传入与内部快速导航切换)
   const [activeHighlightField, setActiveHighlightField] = useState<string | null>(highlightField || null);
 
-  // 商品联动与新增状态
+  // 商品联动与新增状态（【2026-11-20 菜品污染修复】兜底改空数组，不再注入演示菜单）
   const [dishes, setDishes] = useState<DishItem[]>(() => {
-    return safeGetStorage<DishItem[]>('obsidian_truck_dishes', INITIAL_DISHES);
+    const cached = safeGetStorage<DishItem[]>('obsidian_truck_dishes', []);
+    return Array.isArray(cached) ? cached : [];
   });
   const [dishSearchKeyword, setDishSearchKeyword] = useState<string>('');
   const [dishCategoryFilter, setDishCategoryFilter] = useState<string>('all');
@@ -163,10 +164,10 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
     brandSpec: useRef<HTMLDivElement>(null)
   };
 
-  // 刷新全量菜品
+  // 刷新全量菜品（【2026-11-20 菜品污染修复】兜底改空数组）
   const refreshDishes = () => {
-    const latest = safeGetStorage<DishItem[]>('obsidian_truck_dishes', INITIAL_DISHES);
-    setDishes(latest);
+    const latest = safeGetStorage<DishItem[]>('obsidian_truck_dishes', []);
+    setDishes(Array.isArray(latest) ? latest : []);
   };
 
   useEffect(() => {

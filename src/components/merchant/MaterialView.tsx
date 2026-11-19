@@ -44,7 +44,7 @@ import {
 } from 'lucide-react';
 import { MaterialItem, PurchaseRecord, DishItem } from '../../types';
 import { INITIAL_MATERIALS, INITIAL_PURCHASE_RECORDS } from '../../data/mockEnhancedData';
-import { INITIAL_DISHES } from '../../data/mockData';
+
 import { safeGetStorage, safeSetStorage } from '../../utils/safeStorage';
 import { globalVersionEngine } from '../../utils/versionPointerEngine';
 import {
@@ -676,9 +676,10 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
 
     // 同步更新关联菜品的在售状态与前台打通
     if (params.linkedDishId || params.linkedDishName) {
-      const storedDishes = safeGetStorage<DishItem[]>('obsidian_truck_dishes', INITIAL_DISHES);
+      // 【2026-11-20 菜品污染修复】兜底改空数组，缓存为空时不把演示菜单写回存储
+      const storedDishes = safeGetStorage<DishItem[]>('obsidian_truck_dishes', []);
       let dishUpdated = false;
-      const updatedDishes = storedDishes.map((dish) => {
+      const updatedDishes = (Array.isArray(storedDishes) ? storedDishes : []).map((dish) => {
         if ((params.linkedDishId && dish.id === params.linkedDishId) || (!params.linkedDishId && dish.name === params.linkedDishName)) {
           dishUpdated = true;
           return {
@@ -726,8 +727,9 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
 
     // 同步关联菜品前台供售
     if (item.linkedDishId || item.linkedDishName) {
-      const storedDishes = safeGetStorage<DishItem[]>('obsidian_truck_dishes', INITIAL_DISHES);
-      const updatedDishes = storedDishes.map((dish) => {
+      // 【2026-11-20 菜品污染修复】兜底改空数组，缓存为空时不把演示菜单写回存储
+      const storedDishes = safeGetStorage<DishItem[]>('obsidian_truck_dishes', []);
+      const updatedDishes = (Array.isArray(storedDishes) ? storedDishes : []).map((dish) => {
         if ((item.linkedDishId && dish.id === item.linkedDishId) || (!item.linkedDishId && dish.name === item.linkedDishName)) {
           return {
             ...dish,
