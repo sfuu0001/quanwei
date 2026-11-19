@@ -449,7 +449,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
       <footer
         id="bottom-navbar-outer-wrapper"
         ref={footerRef}
-        className="w-full shrink-0 z-40 flex flex-col bg-white select-none relative border-t border-neutral-200/80 pb-[env(safe-area-inset-bottom,0px)]"
+        className="w-full shrink-0 z-40 flex flex-col bg-white/80 backdrop-blur-2xl select-none relative border-t border-neutral-200/60 pb-[env(safe-area-inset-bottom,0px)]"
       >
         {/* 祖容器上侧柔和环境光渐变投影 */}
         <div className="absolute -top-3 left-0 right-0 h-3 pointer-events-none bg-gradient-to-t from-black/[0.04] to-transparent z-10" />
@@ -501,7 +501,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
           onMouseDown={(e) => {
             if (e.button === 0) handlePointerDown(e.clientX, e.clientY);
           }}
-          className="relative flex items-center h-[58px] sm:h-[60px] px-1 py-1.5 text-center bg-white border-t border-neutral-200/80 w-full max-w-xl mx-auto overflow-visible select-none touch-none shadow-[0_-2px_12px_rgba(0,0,0,0.03)]"
+          className="relative flex items-center h-[58px] sm:h-[60px] px-1 py-1.5 text-center bg-transparent border-t-0 w-full max-w-xl mx-auto overflow-visible select-none touch-none shadow-[0_-2px_12px_rgba(0,0,0,0.03)]"
         >
           {navTabs.map((tab, idx) => {
             const isActive = tab.id === effectiveActiveTab;
@@ -557,10 +557,10 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
                     layoutId={reduceMotion ? undefined : 'dock-active-pill'}
                     transition={DOCK_SPRING}
                     style={{ borderRadius: 12 }}
-                    className={`absolute inset-0 rounded-xl bg-white border-[1.5px] border-[#1E40AF] pointer-events-none ${
+                    className={`absolute inset-0 rounded-xl bg-white/90 backdrop-blur-md pointer-events-none ${
                       isPreselecting && !isCancelZone
-                        ? 'ring-2 ring-blue-500/50 shadow-[0_0_12px_rgba(30,64,175,0.25)]'
-                        : 'shadow-[0_2px_8px_rgba(30,64,175,0.12)]'
+                        ? 'ring-1 ring-black/10 shadow-[0_0_12px_rgba(0,0,0,0.12)]'
+                        : 'shadow-[0_2px_8px_rgba(0,0,0,0.10)]'
                     }`}
                   />
                 )}
