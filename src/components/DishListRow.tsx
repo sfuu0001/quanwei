@@ -255,6 +255,17 @@ export const DishListRow: React.FC<DishListRowProps> = ({
                 onBadgeClick={(_, msg) => onCompanionBadgeClick?.(msg)}
               />
             </div>
+          ) : dish.badgeText ? (
+            /* 【2026-11-20 招牌徽章】左上角升级为文字徽章：badgeText 有值显示文字，含「招牌」金色字突出 */
+            <span
+              className={`absolute top-1 left-1 z-10 font-sans text-[9px] font-bold px-1.5 py-[3px] rounded-[2px] leading-none tracking-wide max-w-[76px] truncate ${
+                dish.badgeText.includes('招牌')
+                  ? 'bg-[#121212] text-[#E8C36A] shadow-[0_1px_2px_rgba(0,0,0,0.35)]'
+                  : 'bg-black/75 text-white'
+              }`}
+            >
+              {dish.badgeText}
+            </span>
           ) : (
             <span className="absolute top-1 left-1 bg-black/60 text-white p-0.5 rounded-[1px] text-[9px] flex items-center justify-center">
               <Tag className="w-2.5 h-2.5" />
