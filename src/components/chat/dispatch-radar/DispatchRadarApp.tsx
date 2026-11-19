@@ -471,12 +471,13 @@ function FleetTile({
         </span>
       </div>
 
-      {/* 名称最多两行；高度由网格行自动拉齐（根节点 flex-col + 读数 mt-auto） */}
-      <div className="pl-1 mt-1 text-[12px] font-bold leading-[1.25] text-[#0f172a] line-clamp-2">
-        {truck.name}
-      </div>
-      <div className="pl-1 text-[9px] text-[#64748b] truncate">
-        {truck.location || '位置未标注'}
+      {/* 两行定高槽位：一行名称 + 一行位置。名称单行截断（全名在详情卡内），
+          位置永远有值 —— 两行都填满，不再出现「为长名预留空行」的松散感。 */}
+      <div className="pl-1 mt-1 h-[28px] min-w-0">
+        <div className="text-[12px] font-bold leading-[15px] text-[#0f172a] truncate">{truck.name}</div>
+        <div className="text-[9px] leading-[12px] text-[#64748b] truncate">
+          {truck.location || '位置未标注'}
+        </div>
       </div>
 
       {/* 通告摘要：让每张瓦片都带一条「此刻正在发生什么」，而不是只有静态读数 */}
@@ -702,7 +703,7 @@ function FleetSummary({
   ];
 
   return (
-    <div className="relative bg-[#f8fafc] border border-dashed border-[#D3D1CB] rounded-precision px-2 pt-1.5 pb-1.5 flex flex-col">
+    <div className="relative bg-[#f8fafc] border border-dashed border-[#D3D1CB] rounded-precision px-2 pt-1.5 pb-1.5 flex flex-col justify-between">
       <div className="flex items-center justify-between">
         <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-[#94a3b8]">FLEET OPS</span>
         <span className="font-mono text-[9px] font-bold text-[#64748b]">
@@ -710,7 +711,7 @@ function FleetSummary({
         </span>
       </div>
 
-      <div className="mt-1 space-y-[3px]">
+      <div className="mt-1 flex-1 flex flex-col justify-evenly gap-[4px]">
         {rows.map(r => {
           const n = trucks.filter(t => t.status === r.key).length;
           return (
@@ -723,7 +724,7 @@ function FleetSummary({
         })}
       </div>
 
-      <div className="mt-auto pt-1 border-t border-[#D3D1CB]/70 grid grid-cols-3 gap-x-1 text-[8px] text-[#94a3b8]">
+      <div className="pt-1 border-t border-[#D3D1CB]/70 grid grid-cols-3 gap-x-1 text-[8px] text-[#94a3b8]">
         <span className="truncate">
           均距<b className="font-mono text-[9px] text-[#334155] ml-0.5">{avgDistance.toFixed(1)}k</b>
         </span>
@@ -1295,6 +1296,19 @@ export default function App({
   const baselineTruck = useMemo(() => {
     return trucks.find(t => t.isBaseline) || trucks[0];
   }, [trucks]);
+
+  /**
+   * 2026-11-19：展开的详情卡固定排到矩阵首位。
+   * 原因：它是 col-span-2，若按原顺序落在某一行中段，浏览器会把它推到下一行，
+   * 同排另一格留下一个整列的空白洞（用户反馈「卡片大小不一致」的直接观感来源）。
+   * 提到首位后矩阵永远是「详情独占一行 + 瓦片成对排列」，无空洞、每格等高。
+   */
+  const matrixTrucks = useMemo(() => {
+    if (!expandedId) return filteredTrucks;
+    const hit = filteredTrucks.find(t => t.id === expandedId);
+    if (!hit) return filteredTrucks;
+    return [hit, ...filteredTrucks.filter(t => t.id !== expandedId)];
+  }, [filteredTrucks, expandedId]);
 
   // Handle transfer order
   const handleExecuteTransfer = (fromId: string, toId: string) => {
@@ -2056,7 +2070,7 @@ export default function App({
                   </motion.div>
                 ) : (
                   <div className="mt-2 grid grid-cols-2 gap-2">
-                    {filteredTrucks.map(truck => (
+                    {matrixTrucks.map(truck => (
                       expandedId === truck.id ? (
                         <FleetDetail
                           key={truck.id}
@@ -2085,8 +2099,8 @@ export default function App({
                         />
                       )
                     ))}
-                    {/* 奇数车队时补一块「全队态势」，避免右下角空洞 + 顺手给出全局读数 */}
-                    {filteredTrucks.length % 2 === 1 && (
+                    {/* 奇数瓦片时补一块「全队态势」，避免右下角空洞 + 顺手给出全局读数 */}
+                    {matrixTrucks.filter(t => t.id !== expandedId).length % 2 === 1 && (
                       <FleetSummary
                         trucks={trucks}
                         avgDistance={telemetry.avgDistance}
