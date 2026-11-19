@@ -217,6 +217,13 @@ import {
   STORE_CATEGORY_EVENT,
   type StoreCategoryConfig
 } from './utils/storeCategoryEngine';
+// 【2026-11-20 优惠券包】标签主题色引擎（商家端自定义红/任意预设色，menu 域跨端实时同步）
+import {
+  applyRemoteCouponWalletThemes,
+  getCouponWalletColor,
+  COUPON_WALLET_THEME_EVENT
+} from './utils/couponWalletThemeEngine';
+import { CouponWalletGuideBubble, COUPON_WALLET_GUIDE_DISMISSED_KEY } from './components/CouponWalletGuideBubble';
 import { DevSimulationProvider } from './context/DevSimulationContext';
 // 【2026-10-05 配额优化】模拟调试台仅在开发构建挂载（下方渲染处用 IS_DEV_BUILD 门控）：
 // 生产包（COS 线上）不再出现仿真引擎入口，防止无人值守页面长期空转烧穿云开发资源点。
@@ -404,6 +411,10 @@ function MainAppContent() {
         if (payload && payload.storeCategoryConfigs && typeof payload.storeCategoryConfigs === 'object') {
           applyRemoteStoreCategoryConfigs(payload.storeCategoryConfigs as Record<string, StoreCategoryConfig>);
           setStoreCategoryVersion((v) => v + 1);
+        }
+        // 【2026-11-20 优惠券包】商家端改券包标签主题色 → 远端主题到达（applyRemote 内部广播 EVENT 刷新本端 state）
+        if (payload && payload.couponWalletThemes && typeof payload.couponWalletThemes === 'object') {
+          applyRemoteCouponWalletThemes(payload.couponWalletThemes);
         }
         if (payload && Array.isArray(payload.dishes)) {
           // 菜品「主数据」：改价/改名/换图/改分类 → 整表落地后再套覆盖层
@@ -611,6 +622,10 @@ function MainAppContent() {
   // 正常加载 (默认分类) 下为 false，不渲染券包界面 —— 与菜品滚动流完全独立。
   const [isCouponWalletMode, setIsCouponWalletMode] = useState<boolean>(false);
   const [couponWalletCount, setCouponWalletCount] = useState<number>(0);
+  // 券包标签主题色（商家端自定义，默认红；truck 切换重读 + THEME_EVENT 刷新）
+  const [couponWalletColor, setCouponWalletColorState] = useState<string>(() => getCouponWalletColor(truck.id));
+  // 首次入场气泡引导（已读标记 localStorage 后永不再弹）
+  const [showCouponWalletGuide, setShowCouponWalletGuide] = useState<boolean>(false);
   const [categoryScrollProgress, setCategoryScrollProgress] = useState<number>(0);
   const [isScrollingDishes, setIsScrollingDishes] = useState<boolean>(false);
   const [linkageToastInfo, setLinkageToastInfo] = useState<{
@@ -3955,6 +3970,8 @@ function MainAppContent() {
 
   const handleCouponWalletSelect = () => {
     setIsCouponWalletMode(true);
+    setShowCouponWalletGuide(false); // 引导即完成：打开券包后气泡收回并写已读标记
+    try { localStorage.setItem(COUPON_WALLET_GUIDE_DISMISSED_KEY, '1'); } catch { /* ignore */ }
     setHighlightedCategorySection(null);
     // 打开时刷新一次可用券徽章（商家派新券/核销后保持准确）
     setCouponWalletCount(countUsableCoupons());
@@ -3966,11 +3983,42 @@ function MainAppContent() {
     );
   };
 
+  // 仅关闭引导气泡（不打开券包，写已读标记永不再弹）
+  const dismissCouponWalletGuide = () => {
+    setShowCouponWalletGuide(false);
+    try { localStorage.setItem(COUPON_WALLET_GUIDE_DISMISSED_KEY, '1'); } catch { /* ignore */ }
+  };
+
   // 可用券数量徽章：挂载时初始化一次（进出券包界面时由 handleCouponWalletSelect / onCountChange 刷新）
   useEffect(() => {
     setCouponWalletCount(countUsableCoupons());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // 券包标签主题色：切换餐车重读 + 商家改色广播（THEME_EVENT）实时刷新
+  useEffect(() => {
+    setCouponWalletColorState(getCouponWalletColor(truck.id));
+    const bumpColor = () => setCouponWalletColorState(getCouponWalletColor(truck.id));
+    window.addEventListener(COUPON_WALLET_THEME_EVENT, bumpColor);
+    return () => window.removeEventListener(COUPON_WALLET_THEME_EVENT, bumpColor);
+  }, [truck.id]);
+
+  // 首次入场气泡引导：进点餐首页且菜单加载完成后延迟 1.2s 弹出（等侧边栏标签入场动画结束）；
+  // 已读标记（obsidian_coupon_wallet_guide_dismissed）存在则永不再弹；
+  // 仅顾客端角色弹（商家/骑手端视图加载期间顾客端菜单短暂渲染过，需角色守卫防气泡误弹滞留）
+  useEffect(() => {
+    if (activeNavTab !== 'home' || isLoadingMenu || isCouponWalletMode || currentRole !== 'customer') return;
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(COUPON_WALLET_GUIDE_DISMISSED_KEY) === '1'; } catch { /* ignore */ }
+    if (dismissed) return;
+    const t = setTimeout(() => {
+      // 券包标签已渲染（入场动画完成）才弹气泡
+      if (document.querySelector('[data-sidebar-wallet="coupon-wallet"]')) {
+        setShowCouponWalletGuide(true);
+      }
+    }, 1200);
+    return () => clearTimeout(t);
+  }, [activeNavTab, isLoadingMenu, isCouponWalletMode, currentRole]);
 
   // 菜品穿透锚点定位器 (Dish Penetration Anchor Locator)
   const scrollToDish = (dishId: string) => {
@@ -4852,6 +4900,8 @@ function MainAppContent() {
                     couponWalletActive={isCouponWalletMode}
                     couponWalletCount={couponWalletCount}
                     onSelectCouponWallet={handleCouponWalletSelect}
+                    couponWalletColor={couponWalletColor}
+                    couponWalletGuidePulse={showCouponWalletGuide}
                   />
 
                   {/* Right Column: Ordered Category Breakpoints & Dish Stream */}
@@ -4987,6 +5037,16 @@ function MainAppContent() {
         )}
         </motion.div>
       </main>
+
+      {/* 【2026-11-20 优惠券包】首次入场气泡引导（portal 定位到侧边栏券包标签旁；点气泡即打开券包完成引导；仅顾客端角色渲染） */}
+      {currentRole === 'customer' && (activeNavTab === 'home' || showCouponWalletGuide) && (
+        <CouponWalletGuideBubble
+          visible={showCouponWalletGuide && activeNavTab === 'home' && !isCouponWalletMode}
+          accentColor={couponWalletColor}
+          onOpenWallet={handleCouponWalletSelect}
+          onDismiss={dismissCouponWalletGuide}
+        />
+      )}
 
       {/* 菜品卡片滚动与侧边栏联动反馈悬浮指示器 (Floating Linked Scroll HUD)
           必须限定在点餐首页：HUD 是 position:fixed 且渲染在 main 之外，

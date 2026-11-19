@@ -8,7 +8,7 @@
  */
 import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowDown, ArrowUp, RotateCcw, Store, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Check, RotateCcw, Store, Ticket, X } from 'lucide-react';
 import { getAllCategories, getCategorySidebarName } from '../../data/dishCategories';
 import { getAllTruckConfigs } from '../../utils/truckLocationEngine';
 import {
@@ -17,6 +17,14 @@ import {
   setStoreCategoryConfig,
   type StoreCategoryItem
 } from '../../utils/storeCategoryEngine';
+// 【2026-11-20 优惠券包】标签主题色引擎（本地 + menu 域跨端广播，顾客端实时生效）
+import {
+  COUPON_WALLET_COLOR_PRESETS,
+  DEFAULT_COUPON_WALLET_COLOR,
+  getCouponWalletColor,
+  resetCouponWalletColor,
+  setCouponWalletColor
+} from '../../utils/couponWalletThemeEngine';
 
 interface Props {
   currentTruckId?: string;
@@ -81,12 +89,29 @@ export const MerchantStoreCategoryPanel: React.FC<Props> = ({ currentTruckId, sh
     const cfg = getStoreCategoryConfig(currentTruckId || trucks[0]?.id || 'truck-01');
     return cfg ? cfg.autoAssign !== false : true;
   });
+  // 【2026-11-20 优惠券包】标签主题色（跟随所选门店重读；预设色板即点即存）
+  const [walletColor, setWalletColor] = useState<string>(
+    () => getCouponWalletColor(currentTruckId || trucks[0]?.id || 'truck-01')
+  );
 
   useEffect(() => {
     setRows(buildRows(truckId));
     const cfg = getStoreCategoryConfig(truckId);
     setAutoAssign(cfg ? cfg.autoAssign !== false : true);
+    setWalletColor(getCouponWalletColor(truckId));
   }, [truckId]);
+
+  const handlePickWalletColor = (color: string, label: string) => {
+    setWalletColor(color);
+    setCouponWalletColor(truckId, color); // 本地落盘 + menu 域广播，顾客端实时生效
+    showToast?.(`优惠券包标签已改为「${label}」`, '顾客端侧边栏入口已实时生效');
+  };
+
+  const handleResetWalletColor = () => {
+    resetCouponWalletColor(truckId);
+    setWalletColor(DEFAULT_COUPON_WALLET_COLOR);
+    showToast?.('优惠券包标签已恢复默认红', '顾客端侧边栏入口已实时生效');
+  };
 
   const hasConfig = !!getStoreCategoryConfig(truckId);
 
@@ -114,6 +139,8 @@ export const MerchantStoreCategoryPanel: React.FC<Props> = ({ currentTruckId, sh
 
   const handleReset = async () => {
     await removeStoreCategoryConfig(truckId);
+    resetCouponWalletColor(truckId); // 【2026-11-20 优惠券包】恢复全局默认时顺带还原券包标签色
+    setWalletColor(DEFAULT_COUPON_WALLET_COLOR);
     setRows(buildRows(truckId));
     setAutoAssign(true);
     showToast?.('已恢复全局默认', '该店侧边栏回到自动分配模式');
@@ -170,6 +197,44 @@ export const MerchantStoreCategoryPanel: React.FC<Props> = ({ currentTruckId, sh
               开启后本店标签自动跟随该店在售菜品分类（自动隔离无货分类）；关闭则按下方清单手动管理。
             </span>
           </label>
+        </div>
+
+        {/* 【2026-11-20 优惠券包】标签主题色（即点即存，顾客端实时生效） */}
+        <div className="px-4 py-3 border-b border-neutral-100">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <Ticket className="w-3.5 h-3.5 shrink-0" style={{ color: walletColor }} />
+              <span className="text-xs font-bold text-neutral-800 whitespace-nowrap">「优惠券包」标签颜色</span>
+              <span className="text-[11px] text-neutral-500 truncate">顾客端侧边栏入口主题色，点选即实时生效</span>
+            </div>
+            <button
+              type="button"
+              onClick={handleResetWalletColor}
+              className="text-[11px] text-neutral-500 hover:text-neutral-800 underline underline-offset-2 cursor-pointer whitespace-nowrap"
+            >
+              恢复默认红
+            </button>
+          </div>
+          <div className="mt-2.5 flex items-center gap-3">
+            {COUPON_WALLET_COLOR_PRESETS.map((c) => {
+              const isActive = walletColor.toLowerCase() === c.value.toLowerCase();
+              return (
+                <button
+                  key={c.key}
+                  type="button"
+                  title={c.label}
+                  onClick={() => handlePickWalletColor(c.value, c.label)}
+                  className={`w-7 h-7 rounded-full cursor-pointer border-2 transition-transform hover:scale-110 active:scale-95 ${
+                    isActive ? 'border-neutral-900 scale-110 shadow-md' : 'border-neutral-200'
+                  }`}
+                  style={{ backgroundColor: c.value }}
+                >
+                  {isActive && <Check className="w-3.5 h-3.5 text-white mx-auto drop-shadow" />}
+                </button>
+              );
+            })}
+            <span className="text-[11px] text-neutral-400 tabular-nums ml-1">当前 {walletColor.toUpperCase()}</span>
+          </div>
         </div>
 
         {/* 分类列表 */}

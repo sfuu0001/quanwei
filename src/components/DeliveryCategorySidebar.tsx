@@ -36,6 +36,10 @@ interface DeliveryCategorySidebarProps {
   couponWalletActive?: boolean;
   couponWalletCount?: number;
   onSelectCouponWallet?: () => void;
+  /** 【2026-11-20 优惠券包】标签主题色（商家端可自定义，默认红 #FF3B30） */
+  couponWalletColor?: string;
+  /** 【2026-11-20 优惠券包】首次入场引导：在券包标签上叠加脉冲吸引圈 */
+  couponWalletGuidePulse?: boolean;
 }
 
 const CategoryThemedIcon: React.FC<{
@@ -81,7 +85,9 @@ export const DeliveryCategorySidebar: React.FC<DeliveryCategorySidebarProps> = (
   labelOverrides,
   couponWalletActive = false,
   couponWalletCount = 0,
-  onSelectCouponWallet
+  onSelectCouponWallet,
+  couponWalletColor = '#FF3B30',
+  couponWalletGuidePulse = false
 }) => {
   const sidebarContainerRef = useRef<HTMLDivElement>(null);
   const previousActiveCatRef = useRef<CategoryType>(activeCategory);
@@ -481,11 +487,12 @@ export const DeliveryCategorySidebar: React.FC<DeliveryCategorySidebarProps> = (
             );
           })}
 
-          {/* 【2026-11-20 优惠券包】侧边栏末尾独立入口：点击唤起右侧独立券包界面 (不占菜品分类序号体系) */}
+          {/* 【2026-11-20 优惠券包】侧边栏末尾独立入口：红色主题（商家端可自定义色），点击唤起右侧独立券包界面 (不占菜品分类序号体系) */}
           <motion.button
             key="__coupon_wallet__"
             type="button"
             data-sidebar-wallet="coupon-wallet"
+            data-wallet-color={couponWalletColor}
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{
@@ -499,46 +506,60 @@ export const DeliveryCategorySidebar: React.FC<DeliveryCategorySidebarProps> = (
                 onSelectCouponWallet?.();
               }
             }}
-            className={`mt-1.5 py-2 px-0.5 sm:px-1 flex flex-col items-center justify-center relative cursor-pointer select-none transition-colors duration-fast border-t border-dashed border-[#E2E4E8] ${
-              couponWalletActive ? 'text-white' : 'text-gray-700 hover:bg-neutral-50'
+            style={{
+              ...(couponWalletActive ? {} : { color: couponWalletColor }),
+              ...(couponWalletActive ? {} : { borderColor: `${couponWalletColor}55` })
+            }}
+            className={`mt-1.5 py-2 px-0.5 sm:px-1 flex flex-col items-center justify-center relative cursor-pointer select-none transition-colors duration-fast border-t border-dashed ${
+              couponWalletActive ? 'text-white hover:bg-black/5' : 'hover:bg-neutral-50'
             }`}
           >
-            {/* 激活滑块 (与分类切换共用同一块平滑滑动黑块) */}
+            {/* 激活滑块 (与分类切换共用同一块平滑滑动黑块；底色跟随商家自定义主题色) */}
             {couponWalletActive && (
               <motion.div
                 layoutId="active-sidebar-category-slider"
-                className="absolute inset-0 bg-[#181818] z-0 shadow-inner"
+                className="absolute inset-0 z-0 shadow-inner"
+                style={{ backgroundColor: couponWalletColor }}
                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
               >
                 <span className="absolute right-0 top-1 bottom-1 w-1 bg-white rounded-l-full opacity-90 shadow-[0_0_4px_rgba(255,255,255,0.5)]" />
               </motion.div>
             )}
 
+            {/* 首次入场引导脉冲圈（引导期吸引注意，pointer-events-none 不挡点击） */}
+            {couponWalletGuidePulse && !couponWalletActive && (
+              <span
+                className="absolute inset-0 z-10 rounded-md pointer-events-none animate-ping"
+                style={{ backgroundColor: `${couponWalletColor}20`, boxShadow: `0 0 0 2px ${couponWalletColor}66` }}
+              />
+            )}
+
             <div className="relative z-10 flex flex-col items-center justify-center w-full">
-              <div className={`w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center transition-colors ${
-                couponWalletActive ? 'text-white' : 'text-gray-500'
-              }`}>
+              <div className="w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center transition-colors">
                 <Ticket className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform ${
-                  couponWalletActive ? 'text-white scale-105' : 'text-gray-500'
-                }`} />
+                  couponWalletActive ? 'text-white scale-105' : ''
+                }`} style={couponWalletActive ? undefined : { color: couponWalletColor }} />
               </div>
               <span className="text-[7.5px] sm:text-[8px] tabular-nums text-gray-400 mt-0.5">
                 #{String(categories.length + 1).padStart(2, '0')}
               </span>
               <span className={`text-[9.5px] sm:text-[10px] font-bold tracking-tight truncate w-full px-0.5 text-center transition-colors ${
-                couponWalletActive ? 'text-white' : 'text-gray-700'
-              }`}>
+                couponWalletActive ? 'text-white' : ''
+              }`} style={couponWalletActive ? undefined : { color: couponWalletColor }}>
                 优惠券包
               </span>
               <span className={`text-[7.5px] sm:text-[8px] scale-90 leading-none mt-0.5 font-medium transition-colors ${
-                couponWalletActive ? 'text-white/80' : 'text-gray-400'
-              }`}>
+                couponWalletActive ? 'text-white/80' : 'opacity-70'
+              }`} style={couponWalletActive ? undefined : { color: couponWalletColor }}>
                 {couponWalletCount}张
               </span>
             </div>
 
             {couponWalletCount > 0 && !couponWalletActive && (
-              <span className="absolute top-1 right-1 z-20 bg-[#FF3B30] text-white text-[8px] tabular-nums font-bold min-w-[13px] h-[13px] px-0.5 rounded-full flex items-center justify-center leading-none shadow-xs">
+              <span
+                className="absolute top-1 right-1 z-20 text-white text-[8px] tabular-nums font-bold min-w-[13px] h-[13px] px-0.5 rounded-full flex items-center justify-center leading-none shadow-xs"
+                style={{ backgroundColor: couponWalletColor }}
+              >
                 {couponWalletCount}
               </span>
             )}
