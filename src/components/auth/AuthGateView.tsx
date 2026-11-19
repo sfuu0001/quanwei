@@ -601,31 +601,31 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
       ];
 
   return (
-    <main className="authgate-skin min-h-screen w-full bg-[#f4f5f7] p-3 lg:p-5 flex flex-col relative overflow-hidden">
-      <div className="flex flex-col w-full max-w-[1680px] mx-auto flex-1 space-y-3">
-        {/* ① 顶部轻量栏：品牌 + 端别切换 + 遥测 */}
-        <header className="w-full flex items-center justify-between gap-3 backdrop-blur-md border border-[#D3D1CB] rounded-[3px] px-3 py-2 z-20 shadow-[0_2px_12px_rgba(0,0,0,0.03)] bg-white">
-          <div className="flex items-center gap-4 overflow-x-auto no-scrollbar min-w-0">
-            <div className="flex items-center gap-2 pr-3 border-r border-[#D3D1CB] shrink-0">
-              <div className="w-6 h-6 rounded-[3px] bg-[#006494] text-white flex items-center justify-center">
-                <UtensilsCrossed className="w-[15px] h-[15px]" strokeWidth={2.2} />
+    <main className="authgate-skin min-h-screen w-full bg-[#f4f4f2] text-[#1a1c1b] flex flex-col">
+      {/* ① 顶栏：品牌锁标 + 端别切换 + 安全信道（对齐样本「会员登录」顶栏） */}
+      <header className="sticky top-0 z-30 w-full border-b border-[#e6e5e1] bg-[#f4f4f2]/92 backdrop-blur">
+        <div className="mx-auto flex h-14 w-full max-w-[1240px] items-center justify-between gap-3 px-4 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#111312] text-white">
+              <UtensilsCrossed className="h-4 w-4" strokeWidth={2.1} />
+            </div>
+            <div className="min-w-0">
+              <div className="truncate font-mono text-[9px] uppercase leading-none tracking-[0.18em] text-[#8f8f8b]">
+                URBAN RADAR · AUTH GATEWAY
               </div>
-              <div className="flex flex-col">
-                <span className="tabular-nums text-[11px] font-bold tracking-tight text-[#0f172a] leading-none">
-                  URBAN RADAR · POS GATE
-                </span>
-                <span className="tabular-nums text-[9px] text-[#94a3b8] leading-none mt-0.5">GATEWAY #CR-88029</span>
+              <div className="mt-1 truncate text-[12px] font-semibold leading-none text-[#1a1c1b]">
+                黑曜石{isMerchant ? '商户' : '骑手'} · 操作台准入
               </div>
             </div>
 
-            <nav aria-label="登录端别" className="flex items-center gap-4 shrink-0 tabular-nums text-xs">
+            <nav aria-label="登录端别" className="ml-1 hidden items-center gap-4 border-l border-[#e6e5e1] pl-4 text-[11px] md:flex">
               <button
                 type="button"
                 onClick={() => onSwitchRole('merchant')}
-                className={`pb-0.5 border-b-2 transition-colors cursor-pointer ${
+                className={`border-b-2 pb-0.5 transition-colors cursor-pointer ${
                   isMerchant
-                    ? 'border-[#006494] text-[#0f172a] font-bold'
-                    : 'border-transparent text-[#94a3b8] hover:text-[#334155]'
+                    ? 'border-[#111312] font-semibold text-[#111312]'
+                    : 'border-transparent text-[#9a9a96] hover:text-[#3f3f3b]'
                 }`}
               >
                 MERCHANT CONSOLE
@@ -633,674 +633,704 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
               <button
                 type="button"
                 onClick={() => onSwitchRole('rider')}
-                className={`pb-0.5 border-b-2 transition-colors cursor-pointer ${
+                className={`border-b-2 pb-0.5 transition-colors cursor-pointer ${
                   !isMerchant
-                    ? 'border-[#006494] text-[#0f172a] font-bold'
-                    : 'border-transparent text-[#94a3b8] hover:text-[#334155]'
+                    ? 'border-[#111312] font-semibold text-[#111312]'
+                    : 'border-transparent text-[#9a9a96] hover:text-[#3f3f3b]'
                 }`}
               >
                 RIDER DISPATCH
               </button>
             </nav>
+          </div>
 
+          <div className="flex items-center gap-2">
+            <span className="hidden items-center gap-1.5 rounded-full border border-[#d7e8dd] bg-[#eef6f1] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#0f7a4f] sm:flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#12a35f]" />
+              SECURE CHANNEL
+            </span>
             <button
               type="button"
               onClick={onCancel}
-              className="ml-auto sm:ml-0 flex items-center gap-1 text-[11px] tabular-nums text-[#94a3b8] hover:text-[#0f172a] transition-colors cursor-pointer shrink-0"
+              aria-label="返回前台点餐"
+              title="返回前台点餐"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e6e5e1] bg-white text-[#6b6b66] transition-colors hover:text-[#111312] cursor-pointer"
             >
-              <ArrowLeft className="w-3.5 h-3.5" strokeWidth={2} />
-              返回前台点餐
+              <X className="h-4 w-4" strokeWidth={2} />
             </button>
           </div>
+        </div>
+      </header>
 
-          <div className="flex items-center gap-2 tabular-nums text-[11px] shrink-0">
-            <div className="hidden md:flex items-center gap-1.5 bg-[#f4f6fa] border border-[#D3D1CB] px-2 py-1 rounded-[3px] text-[#475569]">
-              <Wifi className="w-[13px] h-[13px] text-emerald-600" strokeWidth={2} />
-              <span>RTK 5G · 18ms</span>
-            </div>
-            <div className="hidden lg:flex items-center gap-1 bg-[#f4f6fa] border border-[#D3D1CB] px-2 py-1 rounded-[3px] text-[#475569]">
-              <Fingerprint className="w-[13px] h-[13px] text-[#64748b]" strokeWidth={2} />
-              <span>{hardware ? `FP ${hardware.hardwareHash.slice(0, 8).toUpperCase()}` : 'FP 采集中'}</span>
-            </div>
-          </div>
-        </header>
-
-        {/* ② 主工作台：左画廊 + 右核验面板 */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1 items-stretch lg:min-h-[720px]">
-          {/* 左：出餐工坊画廊 */}
-          <section className="lg:col-span-8 relative flex flex-col rounded-[3px] overflow-hidden border border-[#D3D1CB] bg-neutral-950 shadow-sm min-h-[420px]">
-            {SLIDES.map((item, index) => (
-              <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
-                key={item.title}
-                src={item.image}
-                alt={item.title}
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
-                  index === slideIndex ? 'opacity-100' : 'opacity-0'
-                }`}
+      <div className="mx-auto w-full max-w-[1240px] flex-1 px-4 py-4 lg:px-8 lg:py-7">
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[1.1fr_0.9fr] lg:gap-6">
+          {/* ② 左列：深色品牌块 + 准入凭证 + 元信息 */}
+          <div className="space-y-4">
+            <section className="relative overflow-hidden rounded-[10px] bg-[#111312] px-6 py-6 text-white lg:px-8 lg:py-8">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(to right, rgba(255,255,255,0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.055) 1px, transparent 1px)',
+                  backgroundSize: '26px 26px'
+                }}
               />
-            ))}
-            <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-neutral-950/10" />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-20 -right-12 h-[260px] w-[260px] rounded-full border-[24px] border-white/[0.055]"
+              />
 
-            {/* 顶部徽标与切换 */}
-            <div className="relative z-10 flex items-start justify-between p-4">
-              <div className="flex items-center gap-2 bg-[#006494]/85 backdrop-blur px-2.5 py-1.5 rounded-[3px]">
-                <Flame className="w-4 h-4 text-amber-300" strokeWidth={2.2} />
-                <span className="font-display text-[13px] font-bold text-white tracking-tight">
-                  URBAN RADAR WORKBENCH <span className="text-[#94a3b8]">//</span> 流动餐车出餐工坊
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  aria-label="上一道"
-                  onClick={() => manualGoto(slideIndex - 1)}
-                  className="h-7 w-7 bg-white/90 hover:bg-white text-[#0f172a] rounded-[3px] flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" strokeWidth={2.2} />
-                </button>
-                <button
-                  type="button"
-                  aria-label="下一道"
-                  onClick={() => manualGoto(slideIndex + 1)}
-                  className="h-7 w-7 bg-white/90 hover:bg-white text-[#0f172a] rounded-[3px] flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" strokeWidth={2.2} />
-                </button>
-              </div>
-            </div>
+              <div className="relative">
+                <div className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-white/55">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#12a35f]" />
+                  URBAN RADAR · {isMerchant ? 'MERCHANT ACCESS' : 'RIDER ACCESS'}
+                </div>
+                <h1 className="mt-3 text-[32px] font-bold leading-[1.05] tracking-[-0.02em] lg:text-[38px]">
+                  黑曜石{isMerchant ? '商户' : '骑手'}操作台
+                </h1>
+                <div className="mt-1 text-[20px] font-semibold leading-none text-white/38 lg:text-[23px]">
+                  身份核验 / 一键升台
+                </div>
+                <p className="mt-4 max-w-[44ch] text-[12.5px] leading-relaxed text-white/60">
+                  一个账号贯通出餐、挂账、沽清与交接班。当班身份、动态口令、硬件指纹三证齐验，才放行操作台。
+                </p>
 
-            {/* 底部菜品详情 */}
-            <div className="relative z-10 mt-auto p-4 lg:p-5 space-y-3">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className={`px-2 py-0.5 rounded-[2px] tabular-nums text-[10px] font-bold tracking-wider ${slide.categoryTone}`}>
-                  {slide.category}
-                </span>
-                <span className="tabular-nums text-[10px] text-[#cbd5e1]">PASTA-REF #{slide.refCode}</span>
-              </div>
-              <div>
-                <h2 className="font-display text-2xl lg:text-3xl font-bold text-white tracking-tight leading-tight">
-                  {slide.title}
-                  <span className="text-[#94a3b8] font-normal text-base lg:text-lg ml-2">/ {slide.enName}</span>
-                </h2>
-                <p className="text-xs text-[#cbd5e1] mt-1.5 max-w-2xl leading-relaxed">{slide.desc}</p>
-              </div>
-
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 pt-1">
-                {slide.specs.map((spec) => (
-                  <div
-                    key={spec.label}
-                    className="bg-[#006494]/70 backdrop-blur border border-white/10 rounded-[3px] px-2.5 py-2"
-                  >
-                    <div className="flex items-center gap-1 tabular-nums text-[9px] text-[#94a3b8] uppercase tracking-wider">
-                      <spec.icon className={`w-3 h-3 ${spec.tone}`} strokeWidth={2} />
-                      <span>{spec.label}</span>
-                    </div>
-                    <div className="tabular-nums text-[11px] font-bold text-white mt-1 truncate">{spec.value}</div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex items-center justify-between gap-4 pt-1.5">
-                <div className="flex items-center gap-1.5 flex-1">
-                  {SLIDES.map((item, index) => (
-                    <button
-                      key={`bar-${item.title}`}
-                      type="button"
-                      aria-label={`切换到 ${item.title}`}
-                      onClick={() => manualGoto(index)}
-                      className={`h-1 flex-1 rounded-full transition-colors cursor-pointer ${
-                        index === slideIndex ? 'bg-white' : 'bg-white/25 hover:bg-white/50'
-                      }`}
-                    />
+                <div className="mt-5 flex flex-wrap items-center gap-2">
+                  {['TLS 1.3 信道', '动态口令 60s', '硬件指纹绑定'].map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-[4px] border border-white/12 bg-white/[0.045] px-2 py-1 font-mono text-[9.5px] tracking-[0.08em] text-white/65"
+                    >
+                      {tag}
+                    </span>
                   ))}
                 </div>
-                <span className="tabular-nums text-[10px] text-[#94a3b8] shrink-0">
-                  {String(slideIndex + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')} GALLERY VIEW
+
+                {/* 今日出品：保留原画廊信息，去掉大图，改成一行可点的轮播标签 */}
+                <div className="mt-6 flex items-center gap-2.5 border-t border-white/10 pt-3">
+                  <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
+                    TODAY'S PASS
+                  </span>
+                  <span className="truncate text-[11.5px] font-medium text-white/85">{slide.title}</span>
+                  <span className="hidden truncate font-mono text-[9.5px] text-white/30 sm:inline">{slide.enName}</span>
+                  <div className="ml-auto flex shrink-0 items-center gap-1">
+                    {SLIDES.map((item, index) => (
+                      <button
+                        key={`dot-${item.title}`}
+                        type="button"
+                        aria-label={`切换到 ${item.title}`}
+                        onClick={() => manualGoto(index)}
+                        className={`h-1 rounded-full transition-all cursor-pointer ${
+                          index === slideIndex ? 'w-4 bg-white/90' : 'w-1.5 bg-white/20 hover:bg-white/40'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 准入凭证：三项真实状态（不写死） */}
+            <section className="overflow-hidden rounded-[10px] border border-[#e6e5e1] bg-white">
+              <div className="flex items-center justify-between border-b border-[#efeeea] px-4 py-2.5">
+                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#9a9a96]">
+                  ACCESS PROTOCOL
                 </span>
+                <span className="font-mono text-[9px] text-[#c4c4bf]">03</span>
+              </div>
+              <ul className="divide-y divide-[#f2f1ed]">
+                <li className="flex items-start gap-3 px-4 py-3">
+                  <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0f7a4f]" strokeWidth={1.9} />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[12px] font-semibold text-[#1a1c1b]">
+                      {isMerchant ? '在册当班专员' : '在册当班骑手'}
+                    </div>
+                    <div className="mt-0.5 text-[11px] leading-relaxed text-[#8f8f8b]">
+                      名册实时同步 · {roster.length} 人在岗，可轻触速选
+                    </div>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-[#eef6f1] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0f7a4f]">
+                    {roster.length}
+                  </span>
+                </li>
+                <li className="flex items-start gap-3 px-4 py-3">
+                  <Timer className="mt-0.5 h-4 w-4 shrink-0 text-[#8f8f8b]" strokeWidth={1.9} />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[12px] font-semibold text-[#1a1c1b]">动态口令</div>
+                    <div className="mt-0.5 text-[11px] leading-relaxed text-[#8f8f8b]">
+                      服务端下发 · 5 分钟有效 · 60 秒可重发
+                    </div>
+                  </div>
+                  <span className="shrink-0 font-mono text-[10px] text-[#9a9a96]">
+                    {countdown > 0 ? `${countdown}s` : 'READY'}
+                  </span>
+                </li>
+                <li className="flex items-start gap-3 px-4 py-3">
+                  <Fingerprint className="mt-0.5 h-4 w-4 shrink-0 text-[#8f8f8b]" strokeWidth={1.9} />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[12px] font-semibold text-[#1a1c1b]">硬件指纹</div>
+                    <div className="mt-0.5 text-[11px] leading-relaxed text-[#8f8f8b]">
+                      {hardware ? `本机 ${hardware.cpuCores ?? '--'}C / ${hardware.deviceMemoryGb ?? '--'}GB · 指纹已采集` : '本机指纹采集中…'}
+                    </div>
+                  </div>
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[9.5px] font-semibold ${
+                      fpMatch ? 'bg-[#eef6f1] text-[#0f7a4f]' : 'bg-[#fdecec] text-[#b42318]'
+                    }`}
+                  >
+                    {fpMatch ? 'MATCH' : 'MISMATCH'}
+                  </span>
+                </li>
+              </ul>
+            </section>
+
+            {/* 元信息行（对齐样本底部 DATA / CIPHER / SMS） */}
+            <div className="grid grid-cols-3 gap-4 px-1 pt-0.5">
+              {[
+                { icon: Activity, k: 'GATEWAY', v: isMerchant ? 'POS-01' : 'RIDER-01' },
+                { icon: ShieldCheck, k: 'CIPHER', v: 'TLS 1.3' },
+                { icon: MessageSquareText, k: 'SMS', v: '服务端下发' }
+              ].map((item) => (
+                <div key={item.k} className="min-w-0">
+                  <div className="flex items-center gap-1 font-mono text-[8.5px] uppercase tracking-[0.14em] text-[#a8a8a3]">
+                    <item.icon className="h-3 w-3" strokeWidth={1.8} />
+                    {item.k}
+                  </div>
+                  <div className="mt-1 truncate text-[11px] font-medium text-[#5f5f5a]">{item.v}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* ③ 右列：核验表单卡 */}
+          <aside className="overflow-hidden rounded-[10px] border border-[#e6e5e1] bg-white">
+            <div className="flex items-start justify-between gap-3 px-5 pt-5">
+              <div className="min-w-0">
+                <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#9a9a96]">
+                  {isMasterMode ? 'MASTER KEY' : 'SMS PASSWORDLESS'}
+                </div>
+                <h2 className="mt-2 text-[20px] font-bold leading-tight tracking-[-0.01em] text-[#111312]">
+                  {isMasterMode ? '主控密钥通道' : isMerchant ? '商户登录 / 准入' : '骑手登录 / 准入'}
+                </h2>
+                <p className="mt-1 text-[11px] text-[#8f8f8b]">
+                  {isMasterMode ? '总部签发 · 应急通道 · 全程审计' : '验证手机号即可登入，未注册将自动进入准入流程'}
+                </p>
+              </div>
+              <span className="shrink-0 font-mono text-[10px] text-[#c4c4bf]">01</span>
+            </div>
+
+            {/* 模式切换 */}
+            <div className="px-5 pt-4">
+              <div className="grid grid-cols-2 gap-1 rounded-[6px] border border-[#e6e5e1] bg-[#f7f7f5] p-1">
+                <button
+                  type="button"
+                  aria-label="短信 / 专员速选"
+                  onClick={() => setAuthMode('sms')}
+                  className={`flex items-center justify-center gap-1.5 rounded-[4px] py-2 text-[11.5px] transition-colors cursor-pointer ${
+                    authMode === 'sms'
+                      ? 'bg-white font-semibold text-[#111312] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                      : 'text-[#8f8f8b] hover:text-[#3f3f3b]'
+                  }`}
+                >
+                  <MessageSquareText className="h-3.5 w-3.5" strokeWidth={1.9} />
+                  短信免密
+                </button>
+                <button
+                  type="button"
+                  aria-label="账号与主密码"
+                  onClick={() => setAuthMode('pwd')}
+                  className={`flex items-center justify-center gap-1.5 rounded-[4px] py-2 text-[11.5px] transition-colors cursor-pointer ${
+                    authMode === 'pwd'
+                      ? 'bg-white font-semibold text-[#111312] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                      : 'text-[#8f8f8b] hover:text-[#3f3f3b]'
+                  }`}
+                >
+                  <KeyRound className="h-3.5 w-3.5" strokeWidth={1.9} />
+                  主密码
+                </button>
               </div>
             </div>
-          </section>
 
-          {/* 右：身份核验面板 */}
-          <aside className="lg:col-span-4 flex flex-col space-y-3">
-            <div className="backdrop-blur-md border border-[#D3D1CB] rounded-[3px] p-4 lg:p-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col justify-between bg-white">
-              <div>
-                {/* 面板头 */}
-                <div className="flex items-start justify-between pb-3 border-b border-[#D3D1CB]">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="tabular-nums text-[10px] bg-[#006494] text-white px-1.5 py-0.5 rounded-[3px] font-semibold">
-                        GATEWAY L-4
+            <form onSubmit={handleSubmit} className="space-y-3 px-5 pb-5 pt-4">
+              {/* 在册人员速选 */}
+              {authMode === 'sms' && !isMasterMode && (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] text-[#8f8f8b]">
+                      {isMerchant ? '在册当班专员' : '在册骑手'} · 轻触速选
+                    </span>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <span className="flex items-center gap-1 font-mono text-[9.5px] text-[#0f7a4f]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#12a35f]" />
+                        {roster.length} 人在岗
                       </span>
-                      <span className="tabular-nums text-[11px] text-[#64748b] font-medium">STATION #POS-01</span>
-                    </div>
-                    <h3 className="font-display text-base text-[#0f172a] font-bold mt-1 tracking-tight">
-                      {isMerchant ? '餐车·商户端操作台身份核验' : '骑手专送·站点登录身份核验'}
-                    </h3>
-                  </div>
-                  <div className="h-8 w-8 rounded-[3px] bg-[#f4f6fa] flex items-center justify-center border border-[#D3D1CB] text-[#1e293b] shrink-0">
-                    <ShieldCheck className="w-[17px] h-[17px]" strokeWidth={2} />
-                  </div>
-                </div>
-
-                {/* 模式切换 */}
-                <div className="flex items-center gap-2 pt-3">
-                  <div className="grid grid-cols-2 w-full bg-[#f4f6fa] p-0.5 rounded-[3px] tabular-nums text-xs">
-                    <button
-                      type="button"
-                      aria-label="短信 / 专员速选"
-                      onClick={() => setAuthMode('sms')}
-                      className={`py-2 rounded-[2px] transition flex items-center justify-center gap-1.5 cursor-pointer ${
-                        authMode === 'sms'
-                          ? 'bg-white text-[#0f172a] shadow-xs font-semibold'
-                          : 'text-[#64748b] hover:text-[#0f172a]'
-                      }`}
-                    >
-                      <MessageSquareText className="w-[14px] h-[14px]" strokeWidth={2} />
-                      短信口令
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="账号与主密码"
-                      onClick={() => setAuthMode('pwd')}
-                      className={`py-2 rounded-[2px] transition flex items-center justify-center gap-1.5 cursor-pointer ${
-                        authMode === 'pwd'
-                          ? 'bg-white text-[#0f172a] shadow-xs font-semibold'
-                          : 'text-[#64748b] hover:text-[#0f172a]'
-                      }`}
-                    >
-                      <KeyRound className="w-[14px] h-[14px]" strokeWidth={2} />
-                      主密码
-                    </button>
-                  </div>
-                </div>
-
-                {/* 在册专员速选（主控密钥模式隐藏） */}
-                {authMode === 'sms' && !isMasterMode && (
-                  <div className="mt-3.5 space-y-1.5">
-                    <div className="flex items-center justify-between tabular-nums text-[11px] gap-2">
-                      <span className="text-[#64748b] shrink-0">
-                        {isMerchant ? '在册当班专员' : '在册骑手'} (轻触速选):
-                      </span>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="text-emerald-700 font-medium flex items-center gap-1">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                          {roster.length} 人在岗
-                        </span>
+                      {rosterSearchOpen ? (
                         <div className="flex items-center gap-1">
-                          {rosterSearchOpen ? (
-                            <>
-                              <input
-                                autoFocus
-                                value={rosterQuery}
-                                onChange={(event) => setRosterQuery(event.target.value)}
-                                placeholder="搜手机/工号"
-                                className="w-24 h-5 px-1.5 bg-white border border-[#D3D1CB] rounded-[3px] tabular-nums text-[10px] text-[#0f172a] focus:outline-none focus:border-[#006494]"
-                              />
-                              <button
-                                type="button"
-                                aria-label="收起搜索"
-                                onClick={() => {
-                                  setRosterSearchOpen(false);
-                                  setRosterQuery('');
-                                }}
-                                className="w-4 h-4 flex items-center justify-center text-[#94a3b8] hover:text-[#0f172a] cursor-pointer"
-                              >
-                                <X className="w-3 h-3" strokeWidth={2.2} />
-                              </button>
-                            </>
-                          ) : (
-                            <button
-                              type="button"
-                              aria-label="搜索在册人员"
-                              onClick={() => setRosterSearchOpen(true)}
-                              className="w-5 h-5 rounded-[3px] bg-[#f4f6fa] hover:bg-[#e8e9ec] border border-[#D3D1CB] flex items-center justify-center text-[#475569] hover:text-[#0f172a] transition-colors cursor-pointer"
-                            >
-                              <Search className="w-3 h-3" strokeWidth={2} />
-                            </button>
-                          )}
+                          <input
+                            autoFocus
+                            value={rosterQuery}
+                            onChange={(event) => setRosterQuery(event.target.value)}
+                            placeholder="搜手机/工号"
+                            className="h-6 w-24 rounded-[4px] border border-[#e2e1dd] bg-white px-1.5 font-mono text-[10px] text-[#111312] outline-none focus:border-[#0f7a4f]"
+                          />
+                          <button
+                            type="button"
+                            aria-label="收起搜索"
+                            onClick={() => {
+                              setRosterSearchOpen(false);
+                              setRosterQuery('');
+                            }}
+                            className="flex h-5 w-5 items-center justify-center text-[#9a9a96] hover:text-[#111312] cursor-pointer"
+                          >
+                            <X className="h-3 w-3" strokeWidth={2.2} />
+                          </button>
                         </div>
-                      </div>
+                      ) : (
+                        <button
+                          type="button"
+                          aria-label="搜索在册人员"
+                          onClick={() => setRosterSearchOpen(true)}
+                          className="flex h-6 w-6 items-center justify-center rounded-[4px] border border-[#e6e5e1] bg-[#f7f7f5] text-[#6b6b66] transition-colors hover:text-[#111312] cursor-pointer"
+                        >
+                          <Search className="h-3 w-3" strokeWidth={2} />
+                        </button>
+                      )}
                     </div>
+                  </div>
 
-                    <div className="grid grid-cols-3 gap-1.5">
-                      {filteredRoster.map((item, index) => (
+                  <div className={`grid gap-1.5 ${filteredRoster.length >= 4 ? 'grid-cols-4' : 'grid-cols-3'}`}>
+                    {filteredRoster.map((item) => {
+                      const active = activeChipPhone === item.phone;
+                      return (
                         <button
                           key={item.phone}
                           type="button"
                           onClick={() => handleSelectPreset(item.phone)}
-                          className={`group py-2 px-1 flex flex-col items-center justify-center border rounded-[3px] transition cursor-pointer ${chipTone(item.phone)}`}
+                          title={`${item.name} · ${item.phone}`}
+                          className={`flex flex-col items-center justify-center rounded-[6px] border px-1 py-2 transition-colors cursor-pointer ${
+                            active
+                              ? 'border-[#111312] bg-[#111312] text-white'
+                              : 'border-[#e6e5e1] bg-[#f9f9f7] text-[#1a1c1b] hover:border-[#c9c8c3] hover:bg-white'
+                          }`}
                         >
-                          <span className="text-base leading-none">{item.avatar}</span>
-                          <span
-                            className={`tabular-nums text-[10px] font-bold mt-1 tracking-tight ${
-                              activeChipPhone === item.phone
-                                ? 'text-white'
-                                : 'text-[#64748b] group-hover:text-[#0f172a]'
-                            }`}
-                          >
+                          <span className="text-[15px] leading-none">{item.avatar}</span>
+                          <span className="mt-1 font-mono text-[9.5px] font-semibold leading-none tracking-tight">
                             {item.code}
                           </span>
                           <span
-                            className={`text-[9px] leading-tight text-center mt-0.5 line-clamp-1 ${
-                              activeChipPhone === item.phone ? 'text-[#cbd5e1]' : 'text-[#94a3b8]'
+                            className={`mt-1 w-full truncate text-center text-[9px] leading-none ${
+                              active ? 'text-white/60' : 'text-[#9a9a96]'
                             }`}
                           >
                             {item.name}
                           </span>
-                          <span className="sr-only">第 {index + 1} 位</span>
                         </button>
-                      ))}
-                      {filteredRoster.length === 0 && (
-                        <div className="col-span-3 py-3 text-center tabular-nums text-[10px] text-[#94a3b8]">
-                          无匹配的在册人员
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
-
-                {/* 表单 */}
-                <form onSubmit={handleSubmit} className="mt-3.5 space-y-3">
-                  <div className="space-y-1">
-                    <label htmlFor="gate-phone" className="block tabular-nums text-[11px] text-[#475569]">
-                      {isMasterMode ? '主控密钥 (MASTER KEY · 应急通道)' : '认证手机号 (REGISTERED MOBILE)'}
-                    </label>
-                    <div className="flex rounded-[3px] overflow-hidden border border-[#D3D1CB] focus-within:border-[#006494] bg-white transition-colors">
-                      {!isMasterMode && (
-                        <span className="inline-flex items-center px-2.5 bg-[#f4f6fa] tabular-nums text-xs text-[#334155] select-none border-r border-[#D3D1CB]">
-                          +86
-                        </span>
-                      )}
-                      <input
-                        id="gate-phone"
-                        type={isMasterMode ? 'password' : 'tel'}
-                        inputMode={isMasterMode ? 'text' : 'numeric'}
-                        autoComplete={isMasterMode ? 'off' : 'tel'}
-                        maxLength={18}
-                        value={phone}
-                        onChange={(event) => handlePhoneChange(event.target.value)}
-                        placeholder={isMasterMode ? 'MK-XXXX-XXXX-XXXX（主控密钥）' : '输入11位在册专员手机'}
-                        className="w-full h-8 px-2.5 tabular-nums text-xs text-[#0f172a] focus:outline-none bg-transparent"
-                      />
-                    </div>
-                    {/* 密钥模式提示（琥珀色，与现有 alert 样式一致） */}
-                    {isMasterMode && (
-                      <div className="p-2 bg-amber-50 border border-amber-200 rounded-[3px] flex items-start gap-1.5 text-[11px] text-amber-800 tabular-nums">
-                        <ShieldAlert className="w-3.5 h-3.5 shrink-0 mt-0.5" strokeWidth={2} />
-                        <span>已检测到主控密钥：验证通过将直接进入最高权限（应急通道）</span>
+                      );
+                    })}
+                    {filteredRoster.length === 0 && (
+                      <div className={`${filteredRoster.length >= 4 ? 'col-span-4' : 'col-span-3'} py-3 text-center font-mono text-[10px] text-[#9a9a96]`}>
+                        无匹配的在册人员
                       </div>
                     )}
                   </div>
+                </div>
+              )}
 
-                  {authMode === 'sms' || isMasterMode ? (
-                    <div className="space-y-1">
-                      <div className="flex items-center justify-between tabular-nums text-[11px]">
-                        <label htmlFor="gate-code" className="text-[#475569]">
-                          {isMasterMode ? '主控密钥验签' : '6位动态短信口令'}
-                        </label>
-                        <span className="text-[#94a3b8]">
-                          {isMasterMode ? '主控密钥通道 · 应急登录' : '短信服务端下发 · 5 分钟有效'}
+              {/* 手机号 / 主控密钥 */}
+              <div className="space-y-1">
+                <label htmlFor="gate-phone" className="block text-[11px] font-medium text-[#5f5f5a]">
+                  {isMasterMode ? '主控密钥' : '认证手机号'}
+                  <span className="ml-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-[#b5b5b0]">
+                    {isMasterMode ? 'MASTER KEY' : 'PHONE NUMBER'}
+                  </span>
+                </label>
+                <div className="flex overflow-hidden rounded-[6px] border border-[#e2e1dd] bg-[#f9f9f7] transition-colors focus-within:border-[#0f7a4f] focus-within:bg-white">
+                  {!isMasterMode && (
+                    <span className="inline-flex select-none items-center border-r border-[#e6e5e1] px-2.5 font-mono text-[11px] text-[#6b6b66]">
+                      +86
+                    </span>
+                  )}
+                  <input
+                    id="gate-phone"
+                    type={isMasterMode ? 'password' : 'tel'}
+                    inputMode={isMasterMode ? 'text' : 'numeric'}
+                    autoComplete={isMasterMode ? 'off' : 'tel'}
+                    maxLength={18}
+                    value={phone}
+                    onChange={(event) => handlePhoneChange(event.target.value)}
+                    placeholder={isMasterMode ? 'MK-XXXX-XXXX-XXXX（主控密钥）' : '输入 11 位在册专员手机'}
+                    className="h-10 w-full bg-transparent px-2.5 font-mono text-[12px] text-[#111312] outline-none placeholder:text-[#b5b5b0]"
+                  />
+                </div>
+                {isMasterMode && (
+                  <div className="flex items-start gap-1.5 rounded-[6px] border border-[#f0e0c8] bg-[#fdf7ec] p-2 text-[11px] text-[#8a5a12]">
+                    <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+                    <span>已检测到主控密钥：验证通过将直接进入最高权限（应急通道）</span>
+                  </div>
+                )}
+              </div>
+
+              {/* 动态口令 / 主密码 */}
+              {authMode === 'sms' || isMasterMode ? (
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between">
+                    <label htmlFor="gate-code" className="text-[11px] font-medium text-[#5f5f5a]">
+                      {isMasterMode ? '主控密钥验签' : '短信验证码'}
+                      <span className="ml-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-[#b5b5b0]">
+                        {isMasterMode ? 'MASTER KEY' : 'VERIFICATION CODE'}
+                      </span>
+                    </label>
+                    <span className="font-mono text-[9.5px] text-[#b5b5b0]">
+                      {isMasterMode ? '应急通道' : '5 分钟有效'}
+                    </span>
+                  </div>
+
+                  {!isMasterMode && (
+                    <div className="flex gap-2">
+                      <input
+                        id="gate-code"
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={6}
+                        value={smsCode}
+                        onChange={(event) => setSmsCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
+                        placeholder="6 位数字验证码"
+                        className="h-10 w-full rounded-[6px] border border-[#e2e1dd] bg-[#f9f9f7] px-2.5 font-mono text-[13px] tracking-[0.32em] text-[#111312] outline-none transition-colors focus:border-[#0f7a4f] focus:bg-white placeholder:text-[#b5b5b0] placeholder:tracking-normal"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleSendCode}
+                        disabled={countdown > 0 || isSending}
+                        className="flex h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-[6px] border border-[#e2e1dd] bg-white px-3 font-mono text-[11px] text-[#3f3f3b] transition-colors hover:border-[#111312] hover:text-[#111312] disabled:cursor-not-allowed disabled:opacity-55 cursor-pointer"
+                      >
+                        <Timer className="h-3.5 w-3.5" strokeWidth={1.9} />
+                        <span>{isSending ? '发送中…' : countdown > 0 ? `${countdown}s` : '获取验证码'}</span>
+                      </button>
+                    </div>
+                  )}
+
+                  {!isMasterMode && captcha && (
+                    <div className="mt-1 space-y-1.5 rounded-[6px] border border-[#f0e0c8] bg-[#fdf7ec] p-2">
+                      <div className="text-[11px] font-semibold text-[#8a5a12]">操作过于频繁，请完成验证</div>
+                      <div className="flex items-center gap-2">
+                        <span className="select-none rounded-[4px] border border-[#e6e5e1] bg-white px-2 py-1 font-mono text-sm font-bold tracking-wider text-[#111312]">
+                          {captcha.question}
                         </span>
-                      </div>
-                      {!isMasterMode && (
-                      <div className="flex gap-2">
                         <input
-                          id="gate-code"
                           type="text"
                           inputMode="numeric"
                           maxLength={6}
-                          value={smsCode}
-                          onChange={(event) => setSmsCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
-                          placeholder="6 位动态口令"
-                          className="w-full h-8 px-2.5 bg-white border border-[#D3D1CB] focus:border-[#006494] rounded-[3px] tabular-nums text-xs tracking-widest text-[#0f172a] focus:outline-none transition-colors"
+                          value={captchaAnswer}
+                          onChange={(event) => setCaptchaAnswer(event.target.value.replace(/\D/g, '').slice(0, 6))}
+                          placeholder="答案"
+                          className="h-8 w-16 rounded-[4px] border border-[#e2e1dd] bg-white px-2 font-mono text-xs text-[#111312] outline-none focus:border-[#0f7a4f]"
                         />
                         <button
                           type="button"
-                          onClick={handleSendCode}
-                          disabled={countdown > 0 || isSending}
-                          className="relative h-8 px-3 bg-[#f4f6fa] hover:bg-[#e8e9ec] disabled:opacity-60 disabled:cursor-not-allowed text-[#1e293b] tabular-nums text-xs rounded-[3px] border border-[#D3D1CB]/60 whitespace-nowrap transition-colors flex items-center gap-1 cursor-pointer"
+                          disabled={isSending || !captchaAnswer.trim()}
+                          onClick={handleCaptchaSend}
+                          className="h-8 whitespace-nowrap rounded-[4px] bg-[#111312] px-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-55 cursor-pointer"
                         >
-                          <Timer className="w-3.5 h-3.5" strokeWidth={2} />
-                          <span>{isSending ? '发送中...' : countdown > 0 ? `${countdown}s 后重发` : '获取口令'}</span>
+                          {isSending ? '提交中…' : '验证并发送'}
                         </button>
                       </div>
-                      )}
-
-                      {/* 图形验证码：发码触发限频（HTTP 428）时展开 */}
-                      {!isMasterMode && captcha && (
-                        <div className="mt-2 p-2 bg-amber-50 border border-amber-200 rounded-[3px] space-y-1.5">
-                          <div className="tabular-nums text-[11px] text-amber-800 font-semibold">
-                            操作过于频繁，请完成验证
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <span className="select-none tabular-nums text-sm font-bold tracking-wider text-[#0f172a] bg-white border border-amber-200 rounded-[3px] px-2 py-1">
-                              {captcha.question}
-                            </span>
-                            <input
-                              type="text"
-                              inputMode="numeric"
-                              maxLength={6}
-                              value={captchaAnswer}
-                              onChange={(event) => setCaptchaAnswer(event.target.value.replace(/\D/g, '').slice(0, 6))}
-                              placeholder="答案"
-                              className="w-16 h-8 px-2 bg-white border border-[#D3D1CB] focus:border-[#006494] rounded-[3px] tabular-nums text-xs text-[#0f172a] focus:outline-none"
-                            />
-                            <button
-                              type="button"
-                              disabled={isSending || !captchaAnswer.trim()}
-                              onClick={handleCaptchaSend}
-                              className="h-8 px-2.5 bg-[#006494] hover:bg-[#005077] disabled:opacity-60 disabled:cursor-not-allowed text-white rounded-[3px] tabular-nums text-xs cursor-pointer whitespace-nowrap transition-colors"
-                            >
-                              {isSending ? '提交中...' : '验证并发送'}
-                            </button>
-                          </div>
-                          {captchaError && (
-                            <div className="tabular-nums text-[10px] text-red-600">{captchaError}</div>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="space-y-1">
-                      <label htmlFor="gate-pwd" className="block tabular-nums text-[11px] text-[#475569]">
-                        操作台主密码 (MASTER PASSWORD)
-                      </label>
-                      <input
-                        id="gate-pwd"
-                        type="password"
-                        value={password}
-                        onChange={(event) => setPassword(event.target.value)}
-                        placeholder="输入操作台主密码"
-                        className="w-full h-8 px-2.5 bg-white border border-[#D3D1CB] focus:border-[#006494] rounded-[3px] tabular-nums text-xs text-[#0f172a] focus:outline-none transition-colors"
-                      />
+                      {captchaError && <div className="text-[10px] text-[#b42318]">{captchaError}</div>}
                     </div>
                   )}
-
-                  {/* 物理工卡指示 */}
-                  <div className="p-2 bg-[#f4f6fa] border border-[#D3D1CB] rounded-[3px] flex items-center justify-between tabular-nums text-[11px]">
-                    <div className="flex items-center gap-1.5 text-[#475569]">
-                      <BadgeCheck className="w-[15px] h-[15px] text-emerald-600" strokeWidth={2} />
-                      <span>
-                        厨房物理工卡: <strong className="text-[#0f172a]">#SLOT-01 已就绪</strong>
-                      </span>
-                    </div>
-                    <span className="text-emerald-700 font-bold">VALID</span>
-                  </div>
-
-                  {errorMessage && (
-                    <div className="p-2 bg-red-50 border border-red-200 rounded-[3px] flex items-start gap-1.5 text-[11px] text-red-700 tabular-nums">
-                      <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" strokeWidth={2} />
-                      <span>{errorMessage}</span>
-                    </div>
-                  )}
-                  {masterMsg && (
-                    <div className="p-2 bg-emerald-50 border border-emerald-200 rounded-[3px] flex items-start gap-1.5 text-[11px] text-emerald-700 tabular-nums">
-                      <BadgeCheck className="w-3.5 h-3.5 shrink-0 mt-0.5" strokeWidth={2} />
-                      <span>{masterMsg}</span>
-                    </div>
-                  )}
-
-                  {/* 提交 */}
-                  <button
-                    type="submit"
-                    disabled={isLoading}
-                    className="w-full h-10 bg-[#006494] hover:bg-[#005077] disabled:opacity-60 text-white rounded-[3px] font-semibold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm cursor-pointer"
-                  >
-                    <KeyRound className="w-4 h-4" strokeWidth={2} />
-                    <span>{isLoading ? '准入验签中…' : isMerchant ? '验签并一键准入开台' : '验签并上线接单'}</span>
-                    {!isLoading && <ArrowRight className="w-4 h-4" strokeWidth={2.2} />}
-                  </button>
-
-                  <div className="flex items-center justify-between tabular-nums text-[9px] text-[#94a3b8] pt-0.5">
-                    <span>GBT/ 35273-2020 · 生物特征已脱敏</span>
-                    <span>URBAN-RADAR-OS v4.8</span>
-                  </div>
-                  <div className="tabular-nums text-[9px] text-amber-600/80 pt-0.5">
-                    主控密钥由总部签发，使用记录会写审计日志
-                  </div>
-                </form>
-              </div>
-            </div>
-
-            {/* 次级折叠模块集合：硬件遥测 / RBAC 店长短时提权 / 在岗交接班换登矩阵（三态切换） */}
-            <div className="border border-[#D3D1CB] rounded-[3px] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04)] overflow-hidden">
-              {/* 三态切换 + 指纹状态胶囊 + 折叠开关 */}
-              <div className="px-3 pt-2 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1">
-                  {([
-                    { key: 'telemetry', icon: Cpu, label: '硬件指纹与信道监测' },
-                    { key: 'rbac', icon: ShieldAlert, label: 'RBAC 店长短时提权' },
-                    { key: 'shift', icon: ArrowLeftRight, label: '在岗交接班换登矩阵' }
-                  ] as const).map((tab) => (
-                    <button
-                      key={tab.key}
-                      type="button"
-                      title={tab.label}
-                      aria-label={tab.label}
-                      aria-pressed={subPanel === tab.key}
-                      onClick={() => {
-                        setSubPanel(tab.key);
-                        setShowTelemetry(true);
-                      }}
-                      className={`w-9 h-9 rounded-[3px] flex items-center justify-center transition cursor-pointer border ${
-                        subPanel === tab.key
-                          ? 'bg-[#006494] text-white border-[#006494] shadow-xs'
-                          : 'bg-[#f4f6fa] hover:bg-[#e8e9ec] text-[#334155] border-[#D3D1CB]'
-                      }`}
-                    >
-                      <tab.icon className="w-[18px] h-[18px]" strokeWidth={1.9} />
-                    </button>
-                  ))}
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <span
-                    className={`px-1.5 py-0.5 rounded-[2px] tabular-nums text-[10px] border ${
-                      fpMatch
-                        ? 'bg-[#f4f6fa] text-[#334155] border-[#D3D1CB]'
-                        : 'bg-red-50 text-red-700 border-red-200 font-bold'
-                    }`}
-                  >
-                    {matchPill}
+              ) : (
+                <div className="space-y-1">
+                  <label htmlFor="gate-pwd" className="block text-[11px] font-medium text-[#5f5f5a]">
+                    操作台主密码
+                    <span className="ml-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-[#b5b5b0]">
+                      MASTER PASSWORD
+                    </span>
+                  </label>
+                  <input
+                    id="gate-pwd"
+                    type="password"
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    placeholder="输入操作台主密码"
+                    className="h-10 w-full rounded-[6px] border border-[#e2e1dd] bg-[#f9f9f7] px-2.5 font-mono text-[12px] text-[#111312] outline-none transition-colors focus:border-[#0f7a4f] focus:bg-white placeholder:text-[#b5b5b0]"
+                  />
+                </div>
+              )}
+
+              {/* 提示条：脚本给出「证件齐备」摘要（对齐样本绿色提示条） */}
+              <div className="flex items-start gap-2 rounded-[6px] border border-[#d7e8dd] bg-[#f2f8f4] p-2.5">
+                <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0f7a4f]" strokeWidth={2} />
+                <div className="text-[10.5px] leading-relaxed text-[#3d6b52]">
+                  <span className="font-semibold text-[#0f7a4f]">三证齐验后放行：</span>
+                  当班身份、动态口令、本机硬件指纹；准入结果与操作人写入安全审计。
+                </div>
+              </div>
+
+              {/* 物理工卡 */}
+              <div className="flex items-center justify-between rounded-[6px] border border-[#e6e5e1] bg-[#f9f9f7] px-2.5 py-2">
+                <div className="flex min-w-0 items-center gap-1.5 text-[11px] text-[#5f5f5a]">
+                  <BadgeCheck className="h-4 w-4 shrink-0 text-[#0f7a4f]" strokeWidth={1.9} />
+                  <span className="truncate">
+                    厨房物理工卡 <strong className="font-semibold text-[#111312]">#SLOT-01 已就绪</strong>
                   </span>
-                  <button
-                    type="button"
-                    aria-label="折叠/展开"
-                    onClick={() => setShowTelemetry((prev) => !prev)}
-                    className="w-6 h-6 rounded-[2px] bg-[#f4f6fa] hover:bg-[#e2e4e8] text-[#475569] flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    <ChevronRight
-                      className={`w-[15px] h-[15px] transition-transform duration-normal ${showTelemetry ? 'rotate-90' : ''}`}
-                      strokeWidth={2}
-                    />
-                  </button>
                 </div>
+                <span className="shrink-0 font-mono text-[9.5px] font-bold text-[#0f7a4f]">VALID</span>
               </div>
 
-              {showTelemetry && (
-                <div className="px-3 pb-3 pt-2 space-y-2">
-                  {/* ① 硬件指纹与信道监测（真实采集值） */}
-                  {subPanel === 'telemetry' && (
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between pb-1.5 border-b border-[#D3D1CB] tabular-nums text-[11px]">
-                        <span className="font-semibold text-[#0f172a] flex items-center gap-1.5">
-                          <Cpu className="w-[15px] h-[15px] text-[#334155]" strokeWidth={2} />
-                          硬件指纹与信道监测
-                        </span>
-                        <span className="text-[#64748b] text-[10px]">POS 外设 1.2ms</span>
+              {errorMessage && (
+                <div className="flex items-start gap-1.5 rounded-[6px] border border-[#f3d3d0] bg-[#fdf1f0] p-2 text-[11px] text-[#b42318]">
+                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+                  <span>{errorMessage}</span>
+                </div>
+              )}
+              {masterMsg && (
+                <div className="flex items-start gap-1.5 rounded-[6px] border border-[#d7e8dd] bg-[#f2f8f4] p-2 text-[11px] text-[#0f7a4f]">
+                  <BadgeCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+                  <span>{masterMsg}</span>
+                </div>
+              )}
+
+              {/* 主操作：黑底白字（对齐样本 CTA） */}
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-[6px] bg-[#111312] text-[13px] font-semibold text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+              >
+                <KeyRound className="h-4 w-4" strokeWidth={2} />
+                <span>{isLoading ? '准入验签中…' : isMerchant ? '签验并一键准入升台' : '签验并上线接单'}</span>
+                {!isLoading && <ArrowRight className="h-4 w-4" strokeWidth={2.2} />}
+              </button>
+
+              <div className="flex items-center justify-between pt-0.5 font-mono text-[9px] text-[#b5b5b0]">
+                <span>GBT/ 35273-2020 · 生物特征已脱敏</span>
+                <span>URBAN-RADAR-OS v4.8</span>
+              </div>
+              <div className="text-[9.5px] leading-relaxed text-[#a08a5a]">
+                主控密钥由总部签发，使用记录会写入审计日志
+              </div>
+            </form>
+          </aside>
+        </div>
+
+        {/* ④ 设备与权限工具台（原三态折叠模块，改为通栏卡片） */}
+        <section className="mt-4 overflow-hidden rounded-[10px] border border-[#e6e5e1] bg-white">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#efeeea] px-4 py-2.5">
+            <div className="flex items-center gap-1.5">
+              {(
+                [
+                  { key: 'telemetry', icon: Cpu, label: '硬件指纹 & 信道监测' },
+                  { key: 'rbac', icon: ShieldAlert, label: 'RBAC 店长短时提权' },
+                  { key: 'shift', icon: ArrowLeftRight, label: '在岗交接班' }
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  aria-pressed={subPanel === tab.key}
+                  aria-label={tab.label}
+                  title={tab.label}
+                  onClick={() => {
+                    setSubPanel(tab.key);
+                    setShowTelemetry(true);
+                  }}
+                  className={`flex items-center gap-1.5 rounded-[6px] border px-2.5 py-1.5 text-[10.5px] transition-colors cursor-pointer ${
+                    subPanel === tab.key
+                      ? 'border-[#111312] bg-[#111312] font-semibold text-white'
+                      : 'border-[#e6e5e1] bg-white text-[#6b6b66] hover:border-[#c9c8c3] hover:text-[#111312]'
+                  }`}
+                >
+                  <tab.icon className="h-3.5 w-3.5" strokeWidth={1.9} />
+                  <span className="hidden sm:inline">{tab.label}</span>
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span
+                className={`rounded-full px-2 py-0.5 font-mono text-[9.5px] ${
+                  fpMatch ? 'bg-[#eef6f1] text-[#0f7a4f]' : 'bg-[#fdecec] font-semibold text-[#b42318]'
+                }`}
+              >
+                {matchPill}
+              </span>
+              <button
+                type="button"
+                aria-label="折叠/展开"
+                onClick={() => setShowTelemetry((prev) => !prev)}
+                className="flex h-6 w-6 items-center justify-center rounded-[4px] bg-[#f7f7f5] text-[#6b6b66] transition-colors hover:text-[#111312] cursor-pointer"
+              >
+                <ChevronRight
+                  className={`h-[15px] w-[15px] transition-transform ${showTelemetry ? 'rotate-90' : ''}`}
+                  strokeWidth={2}
+                />
+              </button>
+            </div>
+          </div>
+
+          {showTelemetry && (
+            <div className="px-4 py-3">
+              {subPanel === 'telemetry' && (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between border-b border-[#efeeea] pb-1.5">
+                    <span className="text-[11px] font-semibold text-[#111312]">硬件指纹与信道监测</span>
+                    <span className="font-mono text-[9.5px] text-[#9a9a96]">POS 外设 1.2ms</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-4">
+                    {telemetryRows.map((row) => (
+                      <div key={row.label} className="rounded-[6px] border border-[#efeeea] bg-[#fafaf8] p-2">
+                        <div className="truncate font-mono text-[8.5px] uppercase tracking-[0.1em] text-[#a8a8a3]">
+                          {row.label}
+                        </div>
+                        <div className="mt-1 truncate font-mono text-[10px] font-semibold text-[#2f2f2b]">
+                          {row.value}
+                        </div>
                       </div>
-                      <div className="grid grid-cols-2 gap-1.5">
-                        {telemetryRows.map((row) => (
-                          <div key={row.label} className="bg-[#fafbfc] border border-[#D3D1CB]/70 rounded-[2px] p-2">
-                            <div className="tabular-nums text-[9px] text-[#94a3b8] uppercase tracking-wider truncate">
-                              {row.label}
-                            </div>
-                            <div className="tabular-nums text-[10px] font-bold text-[#1e293b] mt-1 truncate">
-                              {row.value}
-                            </div>
+                    ))}
+                  </div>
+                  <div className="flex items-center justify-between pt-0.5 text-[10px] text-[#9a9a96]">
+                    <span className="flex items-center gap-1">
+                      <UserCheck className="h-3 w-3 text-[#0f7a4f]" strokeWidth={2} />
+                      沙盒环境核验完成
+                    </span>
+                    <button
+                      type="button"
+                      onClick={openSecurityCheck}
+                      className="text-[#6b6b66] underline transition-colors hover:text-[#b42318] cursor-pointer"
+                    >
+                      自检异常报警
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {subPanel === 'rbac' && (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between border-b border-[#efeeea] pb-1.5">
+                    <span className="text-[11px] font-semibold text-[#111312]">RBAC 店长短时提权</span>
+                    <span className="font-mono text-[9.5px] text-[#9a9a96]">TIER-1 · 15 分钟</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 text-[11px] text-[#5f5f5a]">
+                    <span className="truncate">拦截：批量订单退款 (#O-89102)</span>
+                    <span className="shrink-0 font-semibold text-[#111312]">需店长 Tier-1</span>
+                  </div>
+                  <div className="flex gap-1.5">
+                    <input
+                      value={overridePin}
+                      onChange={(event) => setOverridePin(event.target.value.replace(/\D/g, '').slice(0, 6))}
+                      maxLength={6}
+                      placeholder="4-6 位店长授权码"
+                      className="h-8 w-full rounded-[6px] border border-[#e2e1dd] bg-[#f9f9f7] px-2 font-mono text-xs text-[#111312] outline-none focus:border-[#0f7a4f] focus:bg-white"
+                    />
+                    <button
+                      type="button"
+                      onClick={applyElevation}
+                      disabled={overridePin.length < 4}
+                      className="h-8 shrink-0 whitespace-nowrap rounded-[6px] bg-[#111312] px-3 text-[11px] font-semibold text-white transition-colors hover:bg-black disabled:opacity-50 cursor-pointer"
+                    >
+                      释放
+                    </button>
+                  </div>
+                  {overrideMsg && (
+                    <div className={`text-[10px] leading-relaxed ${overrideMsg.ok ? 'text-[#0f7a4f]' : 'text-[#b42318]'}`}>
+                      {overrideMsg.text}
+                    </div>
+                  )}
+                  {activeOverride && (
+                    <div className="space-y-0.5 rounded-[6px] border border-[#d7e8dd] bg-[#f2f8f4] p-2 text-[10px] text-[#2f5f46]">
+                      <div className="font-semibold">提权窗口已激活（15 分钟）</div>
+                      <div>授权人: {activeOverride.authorizedBy}</div>
+                      <div>有效期至 {new Date(activeOverride.expiresAt).toLocaleTimeString()}</div>
+                      <div className="truncate">事由: {activeOverride.reason}</div>
+                    </div>
+                  )}
+                  <div className="text-[10px] leading-relaxed text-[#9a9a96]">
+                    真实引擎：verifyAndGrantManagerOverride · 默认授权码 8888 · 每次校验（含失败）均写入安全审计
+                  </div>
+                </div>
+              )}
+
+              {subPanel === 'shift' && (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between border-b border-[#efeeea] pb-1.5">
+                    <span className="text-[11px] font-semibold text-[#111312]">在岗交接班换登矩阵</span>
+                    <span className="font-mono text-[9.5px] text-[#9a9a96]">SHIFT-A</span>
+                  </div>
+                  <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                    {roster.map((entry) => (
+                      <div
+                        key={entry.phone}
+                        className="flex items-center justify-between gap-2 rounded-[6px] border border-[#efeeea] bg-[#fafaf8] p-1.5"
+                      >
+                        <div className="min-w-0">
+                          <div className="truncate text-[11.5px] font-semibold text-[#111312]">{entry.name}</div>
+                          <div className="truncate font-mono text-[9.5px] text-[#9a9a96]">
+                            {entry.code} · {entry.phone.slice(-4)} 就绪
                           </div>
-                        ))}
-                      </div>
-                      <div className="flex items-center justify-between tabular-nums text-[10px] text-[#94a3b8] pt-1">
-                        <span className="flex items-center gap-1">
-                          <UserCheck className="w-3 h-3 text-emerald-600" strokeWidth={2} />
-                          沙盒环境核验完成
-                        </span>
-                        <button
-                          type="button"
-                          onClick={openSecurityCheck}
-                          className="text-[#64748b] hover:text-red-600 underline transition-colors cursor-pointer"
-                        >
-                          自检异常报警
-                        </button>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* ② RBAC 店长短时提权（真实引擎：15 分钟窗口 + 安全审计） */}
-                  {subPanel === 'rbac' && (
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between pb-1.5 border-b border-[#D3D1CB] tabular-nums text-[11px]">
-                        <span className="font-semibold text-[#0f172a] flex items-center gap-1.5">
-                          <ShieldAlert className="w-[15px] h-[15px] text-amber-700" strokeWidth={2} />
-                          RBAC 店长短时提权
-                        </span>
-                        <span className="text-[#64748b] text-[10px]">TIER-1</span>
-                      </div>
-                      <div className="text-[11px] tabular-nums text-[#475569] flex items-center justify-between gap-2">
-                        <span className="truncate">拦截: 批量订单退款 (#O-89102)</span>
-                        <span className="text-[#0f172a] font-semibold shrink-0">需店长 Tier-1</span>
-                      </div>
-                      <div className="flex gap-1.5">
-                        <input
-                          value={overridePin}
-                          onChange={(event) => setOverridePin(event.target.value.replace(/\D/g, '').slice(0, 6))}
-                          maxLength={6}
-                          placeholder="4-6 位店长授权码"
-                          className="w-full h-7 px-2 bg-white border border-[#D3D1CB] rounded-[2px] tabular-nums text-xs text-[#0f172a] focus:outline-none focus:border-[#006494]"
-                        />
-                        <button
-                          type="button"
-                          onClick={applyElevation}
-                          disabled={overridePin.length < 4}
-                          className="h-7 px-2.5 bg-[#006494] hover:bg-black disabled:opacity-50 text-white tabular-nums text-[11px] rounded-[2px] whitespace-nowrap transition-colors cursor-pointer"
-                        >
-                          释放
-                        </button>
-                      </div>
-                      {overrideMsg && (
-                        <div
-                          className={`tabular-nums text-[10px] leading-relaxed ${
-                            overrideMsg.ok ? 'text-emerald-700' : 'text-red-600'
-                          }`}
-                        >
-                          {overrideMsg.text}
                         </div>
-                      )}
-                      {activeOverride && (
-                        <div className="p-2 bg-emerald-50 border border-emerald-200 rounded-[2px] tabular-nums text-[10px] text-emerald-800 space-y-0.5">
-                          <div className="font-bold">提权窗口已激活（15 分钟）</div>
-                          <div>授权人: {activeOverride.authorizedBy}</div>
-                          <div>有效期至 {new Date(activeOverride.expiresAt).toLocaleTimeString()}</div>
-                          <div className="truncate">事由: {activeOverride.reason}</div>
-                        </div>
-                      )}
-                      <div className="text-[10px] tabular-nums text-[#64748b] leading-relaxed">
-                        真实引擎: verifyAndGrantManagerOverride · 默认授权码 8888 · 每次校验（含失败）均写入安全审计
-                      </div>
-                    </div>
-                  )}
-
-                  {/* ③ 在岗交接班换登矩阵（真实在册账号 + 安全审计） */}
-                  {subPanel === 'shift' && (
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between pb-1.5 border-b border-[#D3D1CB] tabular-nums text-[11px]">
-                        <span className="font-semibold text-[#0f172a] flex items-center gap-1.5">
-                          <ArrowLeftRight className="w-[15px] h-[15px] text-[#334155]" strokeWidth={2} />
-                          在岗交接班换登矩阵
-                        </span>
-                        <span className="text-[#64748b] text-[10px]">SHIFT-A</span>
-                      </div>
-                      <div className="space-y-1.5">
-                        {roster.map((entry) => (
-                          <div
-                            key={entry.phone}
-                            className="flex items-center justify-between p-1.5 bg-[#fafbfc] border border-[#D3D1CB] rounded-[2px] gap-2"
+                        <div className="flex shrink-0 items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => handleHandover(entry)}
+                            className="h-6 rounded-[4px] border border-[#e2e1dd] bg-white px-1.5 text-[10px] text-[#3f3f3b] transition-colors hover:border-[#c9c8c3] cursor-pointer"
+                            title="填入账号口令"
                           >
-                            <div className="min-w-0">
-                              <div className="tabular-nums text-xs font-semibold text-[#0f172a] truncate">
-                                {entry.name}
-                              </div>
-                              <div className="tabular-nums text-[10px] text-[#64748b] truncate">
-                                工号: {entry.code} · {entry.phone.slice(-4)} 就绪
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-1 shrink-0">
-                              <button
-                                type="button"
-                                onClick={() => handleHandover(entry)}
-                                className="h-6 px-1.5 bg-white hover:bg-[#f4f6fa] text-[#1e293b] border border-[#D3D1CB] tabular-nums text-[10px] rounded-[2px] transition-colors cursor-pointer"
-                                title="填入账号口令"
-                              >
-                                填入
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handleQuickInstantLogin(entry)}
-                                className="h-6 px-2 bg-[#006494] hover:bg-black text-white tabular-nums text-[10px] rounded-[2px] transition-colors cursor-pointer font-medium shadow-2xs"
-                                title="一键免密直接登入操作台"
-                              >
-                                速登
-                              </button>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                      {handoverMsg && (
-                        <div className="p-2 bg-blue-50 border border-blue-200 rounded-[2px] tabular-nums text-[10px] text-blue-800 leading-relaxed">
-                          {handoverMsg}
+                            填入
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleQuickInstantLogin(entry)}
+                            className="h-6 rounded-[4px] bg-[#111312] px-2 text-[10px] font-medium text-white transition-colors hover:bg-black cursor-pointer"
+                            title="一键免密直接登入操作台"
+                          >
+                            速登
+                          </button>
                         </div>
-                      )}
-                      <div className="text-[10px] tabular-nums text-[#64748b] leading-relaxed">
-                        交接即把准入上下文切换至该在册账号（自动填入口令）并写入安全审计；数据源为
-                        PRESET_MERCHANT_STAFF / PRESET_RIDERS。
                       </div>
-                      <div className="text-[10px] tabular-nums text-amber-600 leading-relaxed">
-                        演示环境 · 仅可使用在册预设账号一键登录
-                      </div>
+                    ))}
+                  </div>
+                  {handoverMsg && (
+                    <div className="rounded-[6px] border border-[#d6e4f0] bg-[#f1f7fc] p-2 text-[10px] leading-relaxed text-[#2f5f7f]">
+                      {handoverMsg}
                     </div>
                   )}
+                  <div className="text-[10px] leading-relaxed text-[#9a9a96]">
+                    交接即把准入上下文切换至该在册账号（自动填入口令）并写入安全审计；数据源为
+                    PRESET_MERCHANT_STAFF / PRESET_RIDERS。
+                  </div>
+                  <div className="text-[10px] leading-relaxed text-[#a08a5a]">
+                    演示环境 · 仅可使用在册预设账号一键登录
+                  </div>
                 </div>
               )}
             </div>
-          </aside>
-        </div>
+          )}
+        </section>
       </div>
 
-      {/* 安全模态：终端指纹离散度核验（真实哈希对比 / ESC 关闭） */}
+      {/* ⑤ 安全模态：终端指纹离散度核验 */}
       {securityModal && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="gate-security-title"
           tabIndex={-1}
-          className="fixed inset-0 z-50 bg-neutral-950/70 backdrop-blur-sm flex items-center justify-center p-4 outline-none"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 outline-none backdrop-blur-sm"
           onClick={() => setSecurityModal(null)}
           onKeyDown={(event) => {
             if (event.key === 'Escape') setSecurityModal(null);
           }}
         >
           <div
-            className="bg-white border border-[#D3D1CB] rounded-[3px] max-w-md w-full p-5 shadow-2xl space-y-3 text-[#0f172a]"
+            className="w-full max-w-md space-y-3 rounded-[10px] border border-[#e6e5e1] bg-white p-5 text-[#1a1c1b] shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2">
                 <ShieldAlert
-                  className={`w-[18px] h-[18px] ${securityModal.match ? 'text-emerald-600' : 'text-red-600'}`}
+                  className={`h-[18px] w-[18px] ${securityModal.match ? 'text-[#0f7a4f]' : 'text-[#b42318]'}`}
                   strokeWidth={2}
                 />
-                <h4 id="gate-security-title" className="tabular-nums text-sm font-bold tracking-tight">
+                <h4 id="gate-security-title" className="text-sm font-bold tracking-tight">
                   {securityModal.title}
                 </h4>
               </div>
@@ -1308,44 +1338,42 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                 type="button"
                 aria-label="关闭"
                 onClick={() => setSecurityModal(null)}
-                className="text-[#94a3b8] hover:text-[#0f172a] cursor-pointer"
+                className="text-[#9a9a96] hover:text-[#111312] cursor-pointer"
               >
-                <X className="w-4 h-4" strokeWidth={2.2} />
+                <X className="h-4 w-4" strokeWidth={2.2} />
               </button>
             </div>
 
-            <p className="text-xs text-[#475569] leading-relaxed">
+            <p className="text-xs leading-relaxed text-[#5f5f5a]">
               {securityModal.match
                 ? '当前终端指纹与餐车固定 POS 注册签名一致，可以安全载入操作台。'
                 : '检测到当前终端 GPU 指纹与餐车固定 POS 注册签名不吻合（离散度差值超过阈值）。系统已激活沙盒锁定策略，请联系值班店长或向运维上报工单。'}
             </p>
 
-            <div className="p-2.5 bg-[#f4f6fa] rounded-[3px] tabular-nums text-[11px] space-y-1">
+            <div className="space-y-1 rounded-[6px] border border-[#efeeea] bg-[#fafaf8] p-2.5 font-mono text-[11px] text-[#5f5f5a]">
               <div className="flex items-center justify-between gap-2">
-                <span>PROD-HASH:</span>
-                <span className="font-semibold text-[#0f172a] truncate">
+                <span>PROD-HASH</span>
+                <span className="truncate font-semibold text-[#111312]">
                   {(securityModal.prodHash || '--').slice(0, 16).toUpperCase()}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span>CURR-HASH:</span>
-                <span
-                  className={`font-semibold truncate ${securityModal.match ? 'text-emerald-700' : 'text-red-600'}`}
-                >
+                <span>CURR-HASH</span>
+                <span className={`truncate font-semibold ${securityModal.match ? 'text-[#0f7a4f]' : 'text-[#b42318]'}`}>
                   {(securityModal.currHash || '--').slice(0, 16).toUpperCase()}
                   {!securityModal.match && ' (MISMATCH)'}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span>离散度 Δ:</span>
-                <span className={`font-semibold ${securityModal.match ? 'text-[#0f172a]' : 'text-red-600'}`}>
+                <span>离散度 Δ</span>
+                <span className={`font-semibold ${securityModal.match ? 'text-[#111312]' : 'text-[#b42318]'}`}>
                   {securityModal.divergence}% / 阈值 {FP_DIVERGENCE_THRESHOLD}%
                 </span>
               </div>
             </div>
 
             {posTicketId && (
-              <div className="p-2 bg-amber-50 border border-amber-200 rounded-[3px] tabular-nums text-[11px] text-amber-800">
+              <div className="rounded-[6px] border border-[#f0e0c8] bg-[#fdf7ec] p-2 font-mono text-[11px] text-[#8a5a12]">
                 运维工单已生成: <strong>{posTicketId}</strong>（已写入安全审计日志）
               </div>
             )}
@@ -1354,7 +1382,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
               <button
                 type="button"
                 onClick={() => setSecurityModal(null)}
-                className="px-3 py-1.5 bg-[#f4f6fa] hover:bg-[#e2e4e8] text-[#1e293b] tabular-nums text-xs rounded-[3px] transition-colors cursor-pointer"
+                className="rounded-[6px] border border-[#e2e1dd] bg-white px-3 py-1.5 text-xs text-[#3f3f3b] transition-colors hover:border-[#c9c8c3] cursor-pointer"
               >
                 关闭窗口
               </button>
@@ -1362,7 +1390,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                 <button
                   type="button"
                   onClick={submitOpsTicket}
-                  className="px-3 py-1.5 bg-[#006494] hover:bg-black text-white tabular-nums text-xs rounded-[3px] transition-colors cursor-pointer"
+                  className="rounded-[6px] bg-[#111312] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-black cursor-pointer"
                 >
                   向运维上报工单
                 </button>
