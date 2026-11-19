@@ -12,7 +12,7 @@
 | :--- | :--- |
 | 唯一开发树 | `C:\Users\Public\wb-p0-ws`（本仓库，已建本地 git，无远端） |
 | 唯一产物目录 | `dist/`（每次覆盖，**禁止** `dist-日期` / `dist-会话N` / `*-final`） |
-| 唯一部署入口 | `bash scripts/deploy-prod.sh` |
+| 唯一部署入口 | `bash scripts/deploy-prod.sh`（默认**增量**发布） |
 | 唯一生产站点 | `admin@8.218.78.55:/var/www/foodtruck`（HTTP only，无 TLS） |
 | 版本区分方式 | **git commit**，不是目录名 / 部署槽 / 时间戳 |
 | 每会话收尾 | 一次 commit（`session: <任务>`）+ 一次部署 + 一条工作日志 |
@@ -21,9 +21,25 @@
 
 1. **不复制项目**。不要新建 `wb-backup-*`、`项目-副本`、`dist-<日期>`。要回滚用 `git log` / `git checkout <commit> -- <file>`。
 2. **一个会话一个 commit**。开工先 `git status`：出现不属于本次任务的改动/新文件，说明**另一个会话正在同一棵树上干活**，先停下确认，别替它提交、也别 `checkout` 掉它的文件。提交时按文件挑，不无脑 `git add -A`。
-3. **部署只走 `scripts/deploy-prod.sh`**。它固定站点、固定临时包、自动服务器备份（保留 8 份）、部署后 md5+HTTP 双校验；脏树默认拒绝部署。
-4. **服务器备份是唯一外部快照**，保留最近 8 份自动滚动清理；本地不再堆备份目录。
+3. **部署只走 `scripts/deploy-prod.sh`**，脏树默认拒绝部署，部署后 md5 + HTTP 双校验。
+4. **旧分片按代清理，不整站覆盖**。每次部署会把本代分片清单写到服务器 `/var/www/foodtruck-bak/releases/<ts>.list`，只保留最近 8 代；不在任何一代里的旧分片才删。首次切增量会做一次整站兜底备份并跳过清理。
 5. **临时包只落 `%TEMP%`**，项目目录里不允许出现 `.tar.gz` 构建包（历史遗留的 `dist-deploy.tar.gz`、`ft-dist-*.tgz` 待清理）。
+
+### 增量发布是怎么工作的（发布前先懂这个）
+
+Vite 产物文件名自带内容哈希（`index-b1hm9_fh.js`、`Chat-HistoryMessageFoldBanner-CeEpamHO.js`），所以：
+
+- **分片**：文件名相同 = 内容相同 → 远端已有的直接跳过，只传新出现的文件名。一次小改通常 5–30 个分片，几百 KB。
+- **静态资源**（`img/` `fonts/` `audio/` `leaflet/` 等 258 个不带哈希的文件）：按字节数比对，变了才传。
+- **入口 `index.html`**：引用串（`/assets/xxx-HASH.js` 共 200+ 条）每次构建都会变，所以**最后一步原子切换**——先 scp 到服务器临时名，再 `mv` 覆盖。切换前线上一直是旧版，中途失败不用回滚。
+- **旧分片不立刻删**：还开着旧页面的用户按需加载旧 chunk 不会 404，等它自然滚出 8 代再清理。
+
+| 命令 | 用途 |
+| :--- | :--- |
+| `bash scripts/deploy-prod.sh` | 构建 + 增量发布（日常） |
+| `bash scripts/deploy-prod.sh --dry-run` | 只看"这次要传几个文件、多少 KB"，不上传 |
+| `bash scripts/deploy-prod.sh --full` | 整站覆盖（首次接手、产物目录结构大改、增量出问题时的兜底） |
+| `bash scripts/deploy-prod.sh --no-build` | 复用当前 `dist/` 直接发（构建很贵时） |
 
 > 第 1 节「腾讯云 COS / 静态托管」是历史方案，**当前生产不走 COS**；`npm run deploy:cos` 仅在做 COS 侧验时使用，不作为发布动作。
 
