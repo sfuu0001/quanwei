@@ -728,25 +728,16 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
   };
 
   return createPortal(
-    <div
+    <motion.div
       role="dialog"
       aria-modal="true"
       aria-label="黑曜石会员登录与注册"
-      className="fixed inset-0 z-[99999] overflow-y-auto bg-background font-sans text-text-prominent antialiased animate-in fade-in duration-normal"
+      initial={reduceMotion ? false : { opacity: 0 }}
+      animate={reduceMotion ? {} : { opacity: 1 }}
+      transition={panelFade}
+      className="fixed inset-0 z-[99999] overflow-y-auto bg-background font-sans text-text-prominent antialiased"
     >
-      {/* ---------- 背景层：三层径向信号光（color-mix 引令牌，无大 blur） ---------- */}
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-0"
-        style={{
-          backgroundImage: [
-            'radial-gradient(ellipse 72% 62% at -2% -8%, color-mix(in oklab, var(--color-status-olive) 21%, transparent) 0%, transparent 66%)',
-            'radial-gradient(ellipse 66% 58% at 102% 108%, color-mix(in oklab, var(--color-status-terracotta) 17%, transparent) 0%, transparent 64%)',
-            'radial-gradient(ellipse 52% 46% at 92% -12%, color-mix(in oklab, var(--color-slate-blue) 11%, transparent) 0%, transparent 60%)'
-          ].join(',')
-        }}
-      />
-      {/* 工业细网格 */}
+      {/* ---------- 背景层：纯色暖白 + 工业细网格（无渐变） ---------- */}
       <div
         aria-hidden
         className="pointer-events-none fixed inset-0 opacity-50"
@@ -758,7 +749,12 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
       />
 
       {/* ---------- 顶栏 ---------- */}
-      <header className="sticky top-0 z-30 border-b border-border-main bg-white/70 backdrop-blur-xl">
+      <motion.header
+        initial={reduceMotion ? false : { opacity: 0, y: -14 }}
+        animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
+        transition={{ ...panelFade, delay: reduceMotion ? 0 : 0.05 }}
+        className="sticky top-0 z-30 border-b border-border-main bg-white/70 backdrop-blur-xl"
+      >
         <div className="mx-auto flex h-14 w-full max-w-[1360px] items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
             <motion.div
@@ -797,16 +793,17 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
               type="button"
               onClick={onClose}
               title="关闭 (Esc)"
-              whileHover={reduceMotion ? undefined : { scale: 1.06 }}
+              whileHover={reduceMotion ? undefined : { scale: 1.06, rotate: 90 }}
               whileTap={reduceMotion ? undefined : { scale: 0.94 }}
               transition={microFade}
               className="flex h-8 w-8 items-center justify-center rounded-console border border-border-main bg-card-bg text-text-secondary transition-colors hover:border-text-prominent hover:text-text-prominent cursor-pointer"
             >
+              {/* 交互图标 3/3：关闭 X 悬停旋转 90° */}
               <X className="h-4 w-4" />
             </motion.button>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       {/* ---------- 主区 ---------- */}
       <main className="relative mx-auto flex w-full max-w-[1360px] flex-col px-0 py-0 sm:px-6 sm:py-6 lg:min-h-[calc(100dvh-3.5rem)]">
@@ -817,7 +814,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
-              transition={panelFade}
+              transition={{ ...panelFade, delay: reduceMotion ? 0 : 0.08 }}
               className="relative overflow-hidden rounded-console-lg bg-dark-container px-6 py-7 text-white"
             >
               <div
@@ -877,7 +874,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
-              transition={{ ...panelFade, delay: reduceMotion ? 0 : 0.06 }}
+              transition={{ ...panelFade, delay: reduceMotion ? 0 : 0.14 }}
               className="rounded-console-lg border border-border-main bg-white/60 p-5 backdrop-blur-2xl"
             >
               <div className="flex items-center justify-between">
@@ -888,7 +885,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
               </div>
 
               <ul className="mt-2 divide-y divide-border-main">
-                <li className="flex items-start gap-3 pb-3 pt-3 first:pt-1">
+                <li className="flex items-start gap-3 transition-transform duration-150 ease-out hover:translate-x-1 pb-3 pt-3 first:pt-1">
                   <span className="mt-px flex h-7 w-7 shrink-0 items-center justify-center rounded-console border border-border-main bg-card-bg">
                     <Gift className="h-3.5 w-3.5 text-status-olive" />
                   </span>
@@ -900,7 +897,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                   </div>
                 </li>
 
-                <li className="flex items-start gap-3 py-3">
+                <li className="flex items-start gap-3 transition-transform duration-150 ease-out hover:translate-x-1 py-3">
                   <span className="mt-px flex h-7 w-7 shrink-0 items-center justify-center rounded-console border border-border-main bg-card-bg">
                     <CheckCircle2 className="h-3.5 w-3.5 text-status-olive" />
                   </span>
@@ -912,7 +909,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                   </div>
                 </li>
 
-                <li className="flex items-start gap-3 pb-1 pt-3">
+                <li className="flex items-start gap-3 transition-transform duration-150 ease-out hover:translate-x-1 pb-1 pt-3">
                   <span className="mt-px flex h-7 w-7 shrink-0 items-center justify-center rounded-console border border-border-main bg-card-bg">
                     <Fingerprint className="h-3.5 w-3.5 text-slate-blue" />
                   </span>
@@ -930,7 +927,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
-              transition={{ ...panelFade, delay: reduceMotion ? 0 : 0.12 }}
+              transition={{ ...panelFade, delay: reduceMotion ? 0 : 0.2 }}
               className="rounded-console-lg border border-border-main bg-white/45 px-4 py-3 backdrop-blur-xl"
             >
               <div className="grid grid-cols-3 gap-3">
@@ -955,7 +952,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
           <motion.section
             initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
-            transition={panelFade}
+            transition={{ ...panelFade, delay: reduceMotion ? 0 : 0.12 }}
             className="relative overflow-hidden rounded-none border-0 bg-white/85 shadow-none backdrop-blur-2xl sm:rounded-console-lg sm:border sm:border-border-main sm:shadow-console-2"
           >
             {/* 头部 */}
@@ -1041,7 +1038,16 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                         animate={isActive && !reduceMotion ? { scale: 1.04 } : { scale: 1 }}
                         transition={microFade}
                       >
-                        <Icon className={`h-3.5 w-3.5 shrink-0 ${isActive ? fg : ''}`} />
+                        {/* 交互图标 1/3：页签切换时图标弹入（pop） */}
+                        <motion.span
+                          key={`${id}-${isActive ? 'on' : 'off'}`}
+                          initial={reduceMotion ? false : { scale: 0.6, rotate: -14, opacity: 0 }}
+                          animate={reduceMotion ? {} : { scale: 1, rotate: 0, opacity: 1 }}
+                          transition={spring}
+                          className="inline-flex"
+                        >
+                          <Icon className={`h-3.5 w-3.5 shrink-0 ${isActive ? fg : ''}`} />
+                        </motion.span>
                         <span className="font-label-micro">{label}</span>
                       </motion.span>
                     </button>
@@ -1509,7 +1515,19 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                           className="absolute right-3 cursor-pointer text-text-light-mono transition-colors hover:text-text-prominent"
                           title={showPassword ? '隐藏密码' : '显示密码'}
                         >
-                          {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                          {/* 交互图标 2/3：明暗文切换时眼睛图标弹跳换形 */}
+                          <AnimatePresence mode="wait" initial={false}>
+                            <motion.span
+                              key={showPassword ? 'eye-off' : 'eye-on'}
+                              initial={reduceMotion ? false : { scale: 0.5, opacity: 0, rotate: -18 }}
+                              animate={reduceMotion ? {} : { scale: 1, opacity: 1, rotate: 0 }}
+                              exit={reduceMotion ? {} : { scale: 0.5, opacity: 0, rotate: 18 }}
+                              transition={spring}
+                              className="inline-flex"
+                            >
+                              {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                            </motion.span>
+                          </AnimatePresence>
                         </motion.button>
                       </div>
                     </div>
@@ -1675,15 +1693,20 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
         </div>
 
         {/* 移动端底部状态行 */}
-        <div className="mt-0 flex items-center justify-between px-4 py-3 font-label-micro text-text-light-mono sm:mt-3 sm:px-1 sm:py-0 lg:hidden">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0 }}
+          animate={reduceMotion ? {} : { opacity: 1 }}
+          transition={{ ...panelFade, delay: reduceMotion ? 0 : 0.26 }}
+          className="mt-0 flex items-center justify-between px-4 py-3 font-label-micro text-text-light-mono sm:mt-3 sm:px-1 sm:py-0 lg:hidden"
+        >
           <span className="flex items-center gap-1">
             <Lock className="h-2.5 w-2.5" />
             TCB · TLS 1.3 · 阿里云 PNVS
           </span>
           <span>UR-AUTH</span>
-        </div>
+        </motion.div>
       </main>
-    </div>,
+    </motion.div>,
     document.body
   );
 };
