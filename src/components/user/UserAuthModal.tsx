@@ -682,7 +682,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="黑曜石会员登录与注册"
-      className="fixed inset-0 z-[120] overflow-y-auto bg-page-bg font-sans text-text-prominent antialiased animate-in fade-in duration-normal"
+      className="fixed inset-0 z-[99999] overflow-y-auto bg-page-bg font-sans text-text-prominent antialiased animate-in fade-in duration-normal"
     >
       {/* ---------- 背景层：工业细网格 + 两枚极淡信号光斑 ---------- */}
       <div
@@ -743,8 +743,8 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
       </header>
 
       {/* ---------- 主区 ---------- */}
-      <main className="relative mx-auto w-full max-w-[1360px] px-4 pb-6 pt-4 sm:px-6 sm:pt-6">
-        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,468px)]">
+      <main className="relative mx-auto flex w-full max-w-[1360px] flex-col px-4 py-4 sm:px-6 sm:py-6 lg:min-h-[calc(100dvh-3.5rem)]">
+        <div className="my-auto grid w-full items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,468px)]">
           {/* ===== 左：品牌叙事（lg 及以上显示） ===== */}
           <section className="hidden flex-col gap-3 lg:flex">
             {/* 深色结构块 */}
