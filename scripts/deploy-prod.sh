@@ -129,9 +129,21 @@ cleanup() {
 }
 
 # ---------- 1. 构建 ----------
+# 源码指纹：构建 66–100s 窗口里若有人（另一个会话）改了源码，产物就是混合态 → 必须发现并中止
+src_fingerprint() {
+  { find src -type f -printf '%P %s %T@\n' 2>/dev/null
+    stat -c '%n %s %Y' index.html vite.config.ts package.json tsconfig.json 2>/dev/null
+  } | sort | md5sum | cut -d' ' -f1
+}
+SRC_FP_BEFORE="$(src_fingerprint)"
 if [ "$DO_BUILD" = "1" ]; then
   say "构建中（vite，通常 66–100s）…"
   npm run build
+  SRC_FP_AFTER="$(src_fingerprint)"
+  if [ "$SRC_FP_AFTER" != "$SRC_FP_BEFORE" ]; then
+    die "构建期间源码被改动（有并发编辑）——本次产物是混合态，已中止。等对方 commit 后重跑"
+  fi
+  say "源码指纹未变（构建期间无并发编辑）"
 else
   say "跳过构建，复用现有 dist"
 fi
@@ -289,7 +301,9 @@ say "线上 OK：md5=$REMOTE_MD5  HTTP=$CODE"
 # 记录本次部署指纹（下次部署开头比对，发现别人部署过会提醒）
 printf '%s\t%s\t%s\t%s\n' "$ENTRY" "$MD5" "$COMMIT" "$(date '+%Y-%m-%d %H:%M:%S')" > "$STATE_FILE"
 # 写远端源码新鲜度记录（任何树下次部署都会比对，防回退式部署）
-"${SSH[@]}" "$HOST" "echo '$COMMIT $TS' > $BAK/releases/latest.meta && sudo chown 197609:197609 $BAK/releases/latest.meta" 2>/dev/null || true
+if ! "${SSH[@]}" "$HOST" "echo '$COMMIT $TS' | sudo tee $BAK/releases/latest.meta > /dev/null && sudo chown 197609:197609 $BAK/releases/latest.meta" 2>/dev/null; then
+  echo "⚠ 警告：latest.meta 写入失败——下次部署的「回退式部署拦截」将失效，请手动补写：$COMMIT $TS"
+fi
 
 cat <<EOF
 
