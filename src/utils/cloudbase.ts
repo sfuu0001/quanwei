@@ -1646,7 +1646,11 @@ export async function fetchTruckLocationsFromCloud(): Promise<{
     if (res.data && res.data.length > 0) {
       const cloudList: TruckLocationConfig[] = res.data.map((doc: any) => {
         const { _id, ...rest } = doc;
+        // 2026-11-19：先整体展开云端文档再做字段归一 —— 此前白名单只挑 11 个字段，
+        // 会把商家后台新加的 cardBackground（卡片背景图）与 logo/chefAnnouncement/
+        // businessHours 等既有热更新字段剥掉，导致云端权威覆盖后食客端背景图消失。
         return {
+          ...rest,
           id: rest.id || _id,
           name: rest.name,
           code: rest.code,

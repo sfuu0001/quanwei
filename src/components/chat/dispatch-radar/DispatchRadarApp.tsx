@@ -410,18 +410,23 @@ function bearingText(deg: number): string {
  *   · 内层 overflow-hidden 承接 blur 外溢，父卡片不必开 overflow-hidden
  *     —— 全息大卡的 ••• 菜单要溢出显示。
  */
-function CardBackdrop({ bg }: { bg?: FoodTruck['cardBackground'] }) {
+function CardBackdrop({ bg, tone = 'light' }: { bg?: FoodTruck['cardBackground']; tone?: 'light' | 'dark' }) {
   if (!bg || !bg.url) return null;
   const overlay = Math.min(0.96, Math.max(0.5, typeof bg.overlay === 'number' ? bg.overlay : 0.88));
   const blur = Math.min(12, Math.max(0, typeof bg.blur === 'number' ? bg.blur : 0));
   const safeUrl = bg.url.replace(/"/g, '%22');
+  // light = 白遮罩（白底卡片，保黑字）；dark = 深青遮罩（基准指挥台，保白字），取同一个强度值
+  const scrim =
+    tone === 'dark'
+      ? `rgba(7,24,38,${Math.min(0.94, overlay + 0.02)})`
+      : `rgba(255,255,255,${overlay})`;
 
   return (
     <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden rounded-[inherit] pointer-events-none">
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,${overlay}), rgba(255,255,255,${overlay})), url("${safeUrl}")`,
+          backgroundImage: `linear-gradient(${scrim}, ${scrim}), url("${safeUrl}")`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
@@ -1563,7 +1568,13 @@ export default function App({
           transition={{ type: 'spring', stiffness: 260, damping: 24 }}
           className="mx-3 mt-2.5"
         >
-          <div className="relative overflow-hidden rounded-precision border border-[#123449] bg-[linear-gradient(180deg,#0d2434_0%,#0a1823_100%)] shadow-md">
+          <div
+            className={`relative overflow-hidden rounded-precision border border-[#123449] bg-[linear-gradient(180deg,#0d2434_0%,#0a1823_100%)] shadow-md ${
+              hasBackdrop(baselineTruck.cardBackground) ? 'isolate' : ''
+            }`}
+          >
+            {/* 商家配置的站台背景图（深色遮罩版）：铺在整块指挥台底层，白字读数不受影响 */}
+            <CardBackdrop bg={baselineTruck.cardBackground} tone="dark" />
             <div className="absolute inset-0 radar-spatial-grid opacity-70 pointer-events-none" />
 
             <div className="relative px-3 pt-2.5 pb-2">
