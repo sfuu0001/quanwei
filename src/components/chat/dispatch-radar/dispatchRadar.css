@@ -148,3 +148,19 @@
 .dr-scope {
   font-family: 'Hanken Grotesk', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
+
+/* ============================================================================
+   无障碍（2026-11-19 布局重构时补齐，依据网页动效技能验收项）
+   系统开启「减弱动态效果」时，停掉本页的循环扫描 / 快门 / 位移过渡，
+   仅保留状态色变化与即时状态更新 —— 内容与交互全部照常可用。
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .dr-scope *,
+  .dr-scope *::before,
+  .dr-scope *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

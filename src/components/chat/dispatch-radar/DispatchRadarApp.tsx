@@ -443,7 +443,7 @@ function FleetTile({
   onToggle: () => void;
 }) {
   const sv = statusVisual(truck);
-  const loadWidth = Math.max(8, Math.min(100, 10 + truck.queueCount * 20));
+  const loadWidth = truck.queueCount === 0 ? 0 : Math.max(10, Math.min(100, truck.queueCount * 20));
   const loadColor =
     truck.queueCount >= 5 ? 'bg-rose-400' : truck.queueCount >= 3 ? 'bg-amber-400' : 'bg-emerald-400';
 
@@ -454,7 +454,7 @@ function FleetTile({
       whileTap={{ scale: 0.985 }}
       whileHover={{ y: -1 }}
       transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-      className={`relative text-left bg-white border rounded-precision shadow-2xs hover:shadow-sm transition-shadow overflow-hidden px-2 pt-1.5 pb-1.5 ${
+      className={`relative flex flex-col h-full text-left bg-white border rounded-precision shadow-2xs hover:shadow-sm transition-shadow overflow-hidden px-2 pt-1.5 pb-1.5 ${
         truck.isBaseline ? 'border-[#006494]/45 ring-1 ring-[#006494]/15' : 'border-[#D3D1CB]'
       }`}
     >
@@ -471,16 +471,23 @@ function FleetTile({
         </span>
       </div>
 
-      {/* 名称固定两行高度，避免网格瓦片高低不齐 */}
-      <div className="pl-1 mt-1 text-[12px] font-bold leading-[1.25] text-[#0f172a] line-clamp-2 min-h-[30px]">
+      {/* 名称最多两行；高度由网格行自动拉齐（根节点 flex-col + 读数 mt-auto） */}
+      <div className="pl-1 mt-1 text-[12px] font-bold leading-[1.25] text-[#0f172a] line-clamp-2">
         {truck.name}
       </div>
       <div className="pl-1 text-[9px] text-[#64748b] truncate">
         {truck.location || '位置未标注'}
       </div>
 
-      {/* 三读数：距离 / 排队 / 余时 */}
-      <div className="mt-1.5 pl-1 grid grid-cols-3 gap-0.5 pt-1 border-t border-dashed border-[#D3D1CB]">
+      {/* 通告摘要：让每张瓦片都带一条「此刻正在发生什么」，而不是只有静态读数 */}
+      <div className="pl-1 mt-1 flex items-center gap-1 min-w-0 text-[9px] text-[#475569]">
+        <span className={`w-1 h-1 rounded-full shrink-0 ${truck.chefAnnouncement.badgeColor}`} />
+        <span className="truncate">{truck.chefAnnouncement.detail || '暂无主厨通告'}</span>
+      </div>
+
+      <div className="mt-auto">
+        {/* 三读数：距离 / 排队 / 余时 */}
+        <div className="mt-1.5 pl-1 grid grid-cols-3 gap-0.5 pt-1 border-t border-dashed border-[#D3D1CB]">
         <div className="min-w-0">
           <div className="font-mono text-[11.5px] font-bold text-[#0f172a] leading-none">
             {truck.distanceKm < 0.1 ? '<0.1' : truck.distanceKm.toFixed(1)}
@@ -504,7 +511,7 @@ function FleetTile({
         </div>
       </div>
 
-      {/* 负荷条 + 展开提示 */}
+      {/* 负荷条 + 展开提示（零排队时轨道留空，避免绿色小段被误读成「还有人在等」） */}
       <div className="mt-1.5 pl-1 flex items-center gap-1">
         <div className="flex-1 h-1 bg-[#eef2f6] rounded-full overflow-hidden">
           <div className={`h-full rounded-full ${loadColor}`} style={{ width: `${loadWidth}%` }} />
@@ -512,6 +519,7 @@ function FleetTile({
         <span className="text-[8px] font-mono text-[#94a3b8] shrink-0">
           {truck.isBaseline ? '基准' : '展开'}
         </span>
+      </div>
       </div>
     </motion.button>
   );
@@ -544,7 +552,7 @@ function FleetDetail({
     },
     { label: '排队', value: String(truck.queueCount), unit: '单', note: queueTone(truck.queueCount) },
     { label: '可营业', value: truck.remainingHours.toFixed(1), unit: 'h', note: hoursTone(truck.remainingHours) },
-    { label: '起送', value: String(truck.minOrderPrice), unit: '¥', note: '配送门槛' },
+    { label: '起送', value: `¥${truck.minOrderPrice}`, unit: '', note: '配送门槛' },
     { label: '配送半径', value: truck.deliveryRadiusKm.toFixed(1), unit: 'km', note: '自提同享' },
     { label: '营业时段', value: truck.businessHours || '—', unit: '', note: truck.businessIsOverride ? '今日临时调整' : '常规排期' }
   ];
@@ -668,6 +676,65 @@ function FleetDetail({
         </div>
       </div>
     </motion.article>
+  );
+}
+
+/**
+ * 全队态势瓦片（2026-11-19）
+ * 作用：① 补上奇数车队时网格右下角的空洞；② 用同一套真实计数给出全局视角，
+ *      让「哪台在出餐 / 哪台在协同 / 哪台打烊」一眼看完，而不是逐张卡片去数。
+ */
+function FleetSummary({
+  trucks,
+  avgDistance,
+  avgPrice,
+  zeroQueue
+}: {
+  trucks: FoodTruck[];
+  avgDistance: number;
+  avgPrice: number;
+  zeroQueue: number;
+}) {
+  const rows = [
+    { key: 'service' as const, label: '服务中', dot: 'bg-emerald-500' },
+    { key: 'collaborative' as const, label: '协同中', dot: 'bg-sky-500' },
+    { key: 'standby' as const, label: '暂停打烊', dot: 'bg-slate-400' }
+  ];
+
+  return (
+    <div className="relative bg-[#f8fafc] border border-dashed border-[#D3D1CB] rounded-precision px-2 pt-1.5 pb-1.5 flex flex-col">
+      <div className="flex items-center justify-between">
+        <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-[#94a3b8]">FLEET OPS</span>
+        <span className="font-mono text-[9px] font-bold text-[#64748b]">
+          {String(trucks.length).padStart(2, '0')} 台
+        </span>
+      </div>
+
+      <div className="mt-1 space-y-[3px]">
+        {rows.map(r => {
+          const n = trucks.filter(t => t.status === r.key).length;
+          return (
+            <div key={r.key} className="flex items-center gap-1 text-[9px] text-[#475569]">
+              <span className={`w-1 h-1 rounded-full ${r.dot}`} />
+              <span className="flex-1 truncate">{r.label}</span>
+              <span className="font-mono font-bold text-[#0f172a] tabular-nums">{n}</span>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="mt-auto pt-1 border-t border-[#D3D1CB]/70 grid grid-cols-3 gap-x-1 text-[8px] text-[#94a3b8]">
+        <span className="truncate">
+          均距<b className="font-mono text-[9px] text-[#334155] ml-0.5">{avgDistance.toFixed(1)}k</b>
+        </span>
+        <span className="truncate text-center">
+          零排队<b className="font-mono text-[9px] text-emerald-600 ml-0.5">{zeroQueue}</b>
+        </span>
+        <span className="truncate text-right">
+          均起送<b className="font-mono text-[9px] text-[#334155] ml-0.5">¥{Math.round(avgPrice)}</b>
+        </span>
+      </div>
+    </div>
   );
 }
 
@@ -1485,35 +1552,35 @@ export default function App({
               {/* 四项读数（真实派生，无编造） */}
               <div className="mt-2 grid grid-cols-4 border-t border-white/10 divide-x divide-white/10">
                 <div className="pt-1.5 pr-2">
-                  <div className="font-mono text-[7.5px] uppercase tracking-[0.12em] text-slate-500">QUEUE</div>
+                  <div className="font-mono text-[7.5px] uppercase tracking-[0.12em] text-slate-400/80">QUEUE</div>
                   <div className="flex items-baseline gap-0.5 leading-none mt-1">
                     <span className="font-mono text-[17px] font-bold text-white">{baselineTruck.queueCount}</span>
                     <span className="text-[8px] text-slate-400">单</span>
                   </div>
-                  <div className="mt-1 text-[8px] text-slate-500 truncate">{queueTone(baselineTruck.queueCount)}</div>
+                  <div className="mt-1 text-[8px] text-slate-400 truncate">{queueTone(baselineTruck.queueCount)}</div>
                 </div>
                 <div className="pt-1.5 px-2">
-                  <div className="font-mono text-[7.5px] uppercase tracking-[0.12em] text-slate-500">OPEN</div>
+                  <div className="font-mono text-[7.5px] uppercase tracking-[0.12em] text-slate-400/80">OPEN</div>
                   <div className="flex items-baseline gap-0.5 leading-none mt-1">
                     <span className="font-mono text-[17px] font-bold text-white">{baselineTruck.remainingHours.toFixed(1)}</span>
                     <span className="text-[8px] text-slate-400">h</span>
                   </div>
-                  <div className="mt-1 text-[8px] text-slate-500 truncate">{hoursTone(baselineTruck.remainingHours)}</div>
+                  <div className="mt-1 text-[8px] text-slate-400 truncate">{hoursTone(baselineTruck.remainingHours)}</div>
                 </div>
                 <div className="pt-1.5 px-2">
-                  <div className="font-mono text-[7.5px] uppercase tracking-[0.12em] text-slate-500">MIN</div>
+                  <div className="font-mono text-[7.5px] uppercase tracking-[0.12em] text-slate-400/80">MIN</div>
                   <div className="flex items-baseline gap-0.5 leading-none mt-1">
                     <span className="font-mono text-[17px] font-bold text-white">¥{baselineTruck.minOrderPrice}</span>
                   </div>
-                  <div className="mt-1 text-[8px] text-slate-500 truncate">配送门槛</div>
+                  <div className="mt-1 text-[8px] text-slate-400 truncate">配送门槛</div>
                 </div>
                 <div className="pt-1.5 pl-2">
-                  <div className="font-mono text-[7.5px] uppercase tracking-[0.12em] text-slate-500">RADIUS</div>
+                  <div className="font-mono text-[7.5px] uppercase tracking-[0.12em] text-slate-400/80">RADIUS</div>
                   <div className="flex items-baseline gap-0.5 leading-none mt-1">
                     <span className="font-mono text-[17px] font-bold text-white">{baselineTruck.deliveryRadiusKm.toFixed(1)}</span>
                     <span className="text-[8px] text-slate-400">km</span>
                   </div>
-                  <div className="mt-1 text-[8px] text-slate-500 truncate">
+                  <div className="mt-1 text-[8px] text-slate-400 truncate">
                     覆盖 {Math.round(Math.PI * baselineTruck.deliveryRadiusKm ** 2)} km²
                   </div>
                 </div>
@@ -1543,7 +1610,7 @@ export default function App({
               </div>
 
               {/* 全队遥测条 */}
-              <div className="mt-1.5 flex items-center gap-1 font-mono text-[8.5px] text-slate-500 overflow-hidden whitespace-nowrap">
+              <div className="mt-1.5 flex items-center gap-1 font-mono text-[8.5px] text-slate-400 overflow-hidden whitespace-nowrap">
                 <span>在网<b className="text-sky-300 font-bold ml-0.5">{String(telemetry.total).padStart(2, '0')}</b></span>
                 <span className="text-slate-700">/</span>
                 <span>均距<b className="text-slate-300 font-bold ml-0.5">{telemetry.avgDistance.toFixed(1)}km</b></span>
@@ -1766,7 +1833,7 @@ export default function App({
             },
             {
               key: 'service' as const,
-              label: '制作服务中',
+              label: '制作中',
               icon: UtensilsCrossed,
               count: trucks.filter(t => t.status === 'service' || t.status === 'collaborative').length,
               on: 'text-[#b45309] bg-[#fffbeb] border-2 border-[#f59e0b] shadow-xs',
@@ -1786,7 +1853,7 @@ export default function App({
             },
             {
               key: 'standby' as const,
-              label: '暂停打烊',
+              label: '打烊',
               icon: Thermometer,
               count: trucks.filter(t => t.status === 'standby').length,
               on: 'text-[#be123c] bg-rose-50 border-2 border-rose-400 shadow-xs',
@@ -1817,7 +1884,7 @@ export default function App({
                   triggerVibrate();
                   setActiveTab(tab.key);
                 }}
-                className={`relative px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer flex items-center gap-1 shrink-0 whitespace-nowrap transition-all shadow-2xs transform-gpu ${
+                className={`relative px-2 py-[3px] rounded-full text-[10.5px] font-bold cursor-pointer flex items-center gap-[3px] shrink-0 whitespace-nowrap transition-all shadow-2xs transform-gpu ${
                   isActive ? tab.on : tab.off
                 }`}
               >
@@ -1951,7 +2018,7 @@ export default function App({
               </div>
 
               {/* 全队状态分布条（真实计数，宽度按占比） */}
-              <div className="mt-1.5 flex h-1.5 w-full overflow-hidden rounded-full border border-[#D3D1CB] bg-[#f1f5f9]">
+              <div className="mt-1.5 flex h-2 w-full overflow-hidden rounded-full border border-[#D3D1CB] bg-[#f1f5f9]">
                 {[
                   { key: 'service' as const, color: 'bg-emerald-500' },
                   { key: 'collaborative' as const, color: 'bg-sky-500' },
@@ -2018,6 +2085,19 @@ export default function App({
                         />
                       )
                     ))}
+                    {/* 奇数车队时补一块「全队态势」，避免右下角空洞 + 顺手给出全局读数 */}
+                    {filteredTrucks.length % 2 === 1 && (
+                      <FleetSummary
+                        trucks={trucks}
+                        avgDistance={telemetry.avgDistance}
+                        avgPrice={
+                          trucks.length
+                            ? trucks.reduce((sum, t) => sum + t.minOrderPrice, 0) / trucks.length
+                            : 0
+                        }
+                        zeroQueue={telemetry.queueFree}
+                      />
+                    )}
                   </div>
                 )}
               </AnimatePresence>
@@ -2518,4 +2598,3 @@ export default function App({
     </div>
   );
 }
-                                    
