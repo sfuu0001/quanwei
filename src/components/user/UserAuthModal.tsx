@@ -18,9 +18,16 @@ import {
   Gift,
   Check,
   Flame,
-  KeyRound
+  KeyRound,
+  Send,
+  Clock,
+  Database,
+  MessageSquare,
+  Cpu,
+  Hash,
+  UserRound
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { UserProfile } from '../../types/user';
 import { INITIAL_USER_PROFILE } from '../../data/mockUser';
 import { safeGetStorage, safeSetStorage } from '../../utils/safeStorage';
@@ -120,6 +127,11 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [hardwareDetails, setHardwareDetails] = useState<DeviceHardwareDetails | null>(null);
+
+  // 动效偏好降级（bx-motion-design 纪律：prefers-reduced-motion 时必须静态化）
+  const reduceMotion = useReducedMotion();
+  // 输入框聚焦态，仅驱动前置图标的微反馈，不参与业务逻辑
+  const [focusedField, setFocusedField] = useState<string | null>(null);
 
   // SMS Timer Effect
   useEffect(() => {
@@ -655,12 +667,26 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
   };
 
   /* ==========================================================================
-     全屏门禁皮肤（白色 + 毛玻璃）
-     - 底：bg-page-bg + 工业细网格 + 极淡信号光斑（玻璃需要底纹才可见）
-     - 左：品牌叙事（lg 以上）· 深色结构块 + 毛玻璃权益面板 + 状态条
-     - 右：表单主面板（白 85% + backdrop-blur）· 三段式：头部 / 页签 / 表单 / 安全条
-     - 圆角一律 rounded-console*，边框一律 border-border-main，禁自创彩底
+     全屏门禁皮肤 V2（白色 + 毛玻璃 + 动效）
+     - 底：bg-background 暖白 + 三层径向信号光（color-mix 引令牌，替代大 blur，省性能）
+     - 左：品牌叙事（lg+）· 深色结构块 + 毛玻璃权益面板 + 底座状态条
+     - 右：表单主面板 · 头部 / 页签（layoutId 滑块）/ 表单 / 安全条
+     - 动效纪律（bx-motion-design）：微反馈 120–180ms、面板 180–280ms；
+       只动 transform / opacity；全部经 useReducedMotion 降级为静态
+     - 圆角一律 rounded-console*，边框一律 border-border-main
      ========================================================================== */
+  const spring = reduceMotion
+    ? { duration: 0 }
+    : { type: 'spring' as const, stiffness: 420, damping: 34 };
+  const panelFade = reduceMotion ? { duration: 0 } : { duration: 0.22, ease: 'easeOut' as const };
+  const microFade = reduceMotion ? { duration: 0 } : { duration: 0.16, ease: 'easeOut' as const };
+  const spinLoop = reduceMotion
+    ? {}
+    : { animate: { rotate: 360 }, transition: { repeat: Infinity, duration: 0.9, ease: 'linear' as const } };
+  const pulseLoop = reduceMotion
+    ? {}
+    : { animate: { scale: [1, 1.5], opacity: [0.5, 0] }, transition: { repeat: Infinity, duration: 1.8, ease: 'easeOut' as const } };
+
   const inputCls =
     'w-full rounded-console border border-border-main bg-page-bg px-3 py-2.5 font-label-md text-text-prominent outline-none transition-colors placeholder:text-text-light-mono focus:border-text-prominent focus:bg-card-bg';
   const labelCls =
@@ -670,6 +696,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
   const ghostBtnCls =
     'flex h-10 shrink-0 items-center justify-center rounded-console border border-border-main bg-card-bg px-3 font-label-micro text-text-prominent transition-colors hover:bg-page-bg disabled:cursor-not-allowed disabled:text-text-light-mono disabled:hover:bg-card-bg cursor-pointer';
   const hintCardCls = 'flex items-start gap-2.5 rounded-console border px-3.5 py-3';
+  const iconCls = 'pointer-events-none absolute left-3 h-3.5 w-3.5 shrink-0 transition-colors';
 
   const tabDefs = [
     { id: 'sms' as const, label: '短信免密', Icon: Smartphone, bar: 'bg-status-olive', fg: 'text-status-olive' },
@@ -677,39 +704,70 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
     { id: 'auto' as const, label: '设备指纹', Icon: Fingerprint, bar: 'bg-slate-blue', fg: 'text-slate-blue' }
   ] as const;
 
+  /** 输入框前置图标：聚焦时放大并跟随信号色 */
+  const FieldIcon = ({
+    name,
+    Icon,
+    tone
+  }: {
+    name: string;
+    Icon: React.ComponentType<{ className?: string }>;
+    tone: string;
+  }) => {
+    const active = focusedField === name;
+    return (
+      <motion.span
+        aria-hidden
+        className="pointer-events-none absolute left-3 flex items-center"
+        animate={active && !reduceMotion ? { scale: 1.12 } : { scale: 1 }}
+        transition={microFade}
+      >
+        <Icon className={`h-3.5 w-3.5 transition-colors ${active ? tone : 'text-text-light-mono'}`} />
+      </motion.span>
+    );
+  };
+
   return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label="黑曜石会员登录与注册"
-      className="fixed inset-0 z-[99999] overflow-y-auto bg-page-bg font-sans text-text-prominent antialiased animate-in fade-in duration-normal"
+      className="fixed inset-0 z-[99999] overflow-y-auto bg-background font-sans text-text-prominent antialiased animate-in fade-in duration-normal"
     >
-      {/* ---------- 背景层：工业细网格 + 两枚极淡信号光斑 ---------- */}
+      {/* ---------- 背景层：三层径向信号光（color-mix 引令牌，无大 blur） ---------- */}
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-0 opacity-60"
+        className="pointer-events-none fixed inset-0"
+        style={{
+          backgroundImage: [
+            'radial-gradient(ellipse 72% 62% at -2% -8%, color-mix(in oklab, var(--color-status-olive) 21%, transparent) 0%, transparent 66%)',
+            'radial-gradient(ellipse 66% 58% at 102% 108%, color-mix(in oklab, var(--color-status-terracotta) 17%, transparent) 0%, transparent 64%)',
+            'radial-gradient(ellipse 52% 46% at 92% -12%, color-mix(in oklab, var(--color-slate-blue) 11%, transparent) 0%, transparent 60%)'
+          ].join(',')
+        }}
+      />
+      {/* 工业细网格 */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 opacity-50"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(17,17,17,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(17,17,17,0.045) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(17,17,17,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(17,17,17,0.035) 1px, transparent 1px)',
           backgroundSize: '28px 28px'
         }}
       />
-      <div
-        aria-hidden
-        className="pointer-events-none fixed -left-32 -top-24 h-[460px] w-[460px] rounded-full bg-status-olive-bg blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none fixed -bottom-32 -right-24 h-[480px] w-[480px] rounded-full bg-status-terracotta-bg blur-3xl"
-      />
 
-      {/* ---------- 顶栏（毛玻璃，滚动吸顶） ---------- */}
+      {/* ---------- 顶栏 ---------- */}
       <header className="sticky top-0 z-30 border-b border-border-main bg-white/70 backdrop-blur-xl">
         <div className="mx-auto flex h-14 w-full max-w-[1360px] items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-console bg-dark-container text-white">
+            <motion.div
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-console bg-dark-container text-white"
+              whileHover={reduceMotion ? undefined : { scale: 1.06 }}
+              transition={microFade}
+            >
               <Sparkles className="h-3.5 w-3.5" />
-            </div>
+            </motion.div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <span className="truncate font-label-sm text-text-prominent">黑曜石会员中心</span>
@@ -725,19 +783,27 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
 
           <div className="flex shrink-0 items-center gap-2">
             <span className="hidden items-center gap-1.5 rounded-console border border-border-main bg-card-bg px-2 py-1 sm:flex">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-status-olive" />
+              <motion.span
+                className="h-1.5 w-1.5 rounded-full bg-status-olive"
+                animate={reduceMotion ? undefined : { opacity: [1, 0.35, 1] }}
+                transition={reduceMotion ? undefined : { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+              />
+              <Lock className="h-2.5 w-2.5 text-text-light-mono" />
               <span className="font-label-micro uppercase tracking-wider text-text-secondary">
                 Secure Channel
               </span>
             </span>
-            <button
+            <motion.button
               type="button"
               onClick={onClose}
               title="关闭 (Esc)"
+              whileHover={reduceMotion ? undefined : { scale: 1.06 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.94 }}
+              transition={microFade}
               className="flex h-8 w-8 items-center justify-center rounded-console border border-border-main bg-card-bg text-text-secondary transition-colors hover:border-text-prominent hover:text-text-prominent cursor-pointer"
             >
               <X className="h-4 w-4" />
-            </button>
+            </motion.button>
           </div>
         </div>
       </header>
@@ -745,16 +811,21 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
       {/* ---------- 主区 ---------- */}
       <main className="relative mx-auto flex w-full max-w-[1360px] flex-col px-0 py-0 sm:px-6 sm:py-6 lg:min-h-[calc(100dvh-3.5rem)]">
         <div className="my-auto grid w-full items-start gap-0 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,468px)]">
-          {/* ===== 左：品牌叙事（lg 及以上显示） ===== */}
+          {/* ===== 左：品牌叙事（lg 及以上） ===== */}
           <section className="hidden flex-col gap-3 lg:flex">
             {/* 深色结构块 */}
-            <div className="relative overflow-hidden rounded-console-lg bg-dark-container px-6 py-7 text-white">
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
+              transition={panelFade}
+              className="relative overflow-hidden rounded-console-lg bg-dark-container px-6 py-7 text-white"
+            >
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-0 opacity-[0.14]"
                 style={{
                   backgroundImage:
-                    'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
+                    'linear-gradient(to right, rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.5) 1px, transparent 1px)',
                   backgroundSize: '24px 24px'
                 }}
               />
@@ -765,7 +836,11 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
 
               <div className="relative">
                 <div className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-signal-live" />
+                  <motion.span
+                    className="h-1.5 w-1.5 rounded-full bg-signal-live"
+                    animate={reduceMotion ? undefined : { opacity: [1, 0.35, 1] }}
+                    transition={reduceMotion ? undefined : { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                  />
                   <span className="font-label-micro uppercase tracking-[0.2em] text-white/45">
                     Urban Radar · Member Access
                   </span>
@@ -781,20 +856,30 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-2">
-                  {['TCB CLOUD', 'TLS 1.3', 'PNVS SMS'].map((tag) => (
+                  {[
+                    { label: 'TCB CLOUD', Icon: Database },
+                    { label: 'TLS 1.3', Icon: ShieldCheck },
+                    { label: 'PNVS SMS', Icon: MessageSquare }
+                  ].map(({ label, Icon }) => (
                     <span
-                      key={tag}
-                      className="rounded-console border border-white/15 bg-white/[0.06] px-2 py-1 font-label-micro uppercase tracking-wider text-white/70"
+                      key={label}
+                      className="flex items-center gap-1.5 rounded-console border border-white/15 bg-white/[0.06] px-2 py-1 font-label-micro uppercase tracking-wider text-white/70"
                     >
-                      {tag}
+                      <Icon className="h-2.5 w-2.5" />
+                      {label}
                     </span>
                   ))}
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* 权益面板（毛玻璃） */}
-            <div className="rounded-console-lg border border-border-main bg-white/60 p-5 backdrop-blur-2xl">
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
+              transition={{ ...panelFade, delay: reduceMotion ? 0 : 0.06 }}
+              className="rounded-console-lg border border-border-main bg-white/60 p-5 backdrop-blur-2xl"
+            >
               <div className="flex items-center justify-between">
                 <span className="font-label-micro uppercase tracking-[0.16em] text-text-muted">
                   Member Benefits
@@ -839,47 +924,69 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                   </div>
                 </li>
               </ul>
-            </div>
+            </motion.div>
 
             {/* 底座状态条（毛玻璃） */}
-            <div className="rounded-console-lg border border-border-main bg-white/45 px-4 py-3 backdrop-blur-xl">
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
+              transition={{ ...panelFade, delay: reduceMotion ? 0 : 0.12 }}
+              className="rounded-console-lg border border-border-main bg-white/45 px-4 py-3 backdrop-blur-xl"
+            >
               <div className="grid grid-cols-3 gap-3">
-                <div>
-                  <div className="font-label-micro uppercase tracking-wider text-text-light-mono">
-                    Data
+                {[
+                  { k: 'Data', v: 'TCB 云开发', Icon: Database },
+                  { k: 'Cipher', v: 'TLS 1.3', Icon: ShieldCheck },
+                  { k: 'SMS', v: '阿里云 PNVS', Icon: MessageSquare }
+                ].map(({ k, v, Icon }) => (
+                  <div key={k}>
+                    <div className="flex items-center gap-1 font-label-micro uppercase tracking-wider text-text-light-mono">
+                      <Icon className="h-3 w-3" />
+                      {k}
+                    </div>
+                    <div className="mt-0.5 font-label-sm text-text-secondary">{v}</div>
                   </div>
-                  <div className="mt-0.5 font-label-sm text-text-secondary">TCB 云开发</div>
-                </div>
-                <div>
-                  <div className="font-label-micro uppercase tracking-wider text-text-light-mono">
-                    Cipher
-                  </div>
-                  <div className="mt-0.5 font-label-sm text-text-secondary">TLS 1.3</div>
-                </div>
-                <div>
-                  <div className="font-label-micro uppercase tracking-wider text-text-light-mono">
-                    SMS
-                  </div>
-                  <div className="mt-0.5 font-label-sm text-text-secondary">阿里云 PNVS</div>
-                </div>
+                ))}
               </div>
-            </div>
+            </motion.div>
           </section>
 
           {/* ===== 右：表单主面板 ===== */}
-          <section className="relative overflow-hidden rounded-none border-0 bg-white/85 shadow-none backdrop-blur-2xl sm:rounded-console-lg sm:border sm:border-border-main sm:shadow-console-2">
+          <motion.section
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
+            transition={panelFade}
+            className="relative overflow-hidden rounded-none border-0 bg-white/85 shadow-none backdrop-blur-2xl sm:rounded-console-lg sm:border sm:border-border-main sm:shadow-console-2"
+          >
             {/* 头部 */}
             <div className="border-b border-border-main px-5 py-4 sm:px-6 sm:py-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="font-label-micro uppercase tracking-[0.18em] text-text-light-mono">
-                    {tab === 'sms'
-                      ? 'SMS Passwordless'
-                      : tab === 'password'
-                        ? isRegisterMode
-                          ? 'Account Registration'
-                          : 'Password Sign-in'
-                        : 'Device Identity'}
+                  <div className="flex items-center gap-1.5 font-label-micro uppercase tracking-[0.18em] text-text-light-mono">
+                    {tab === 'sms' ? (
+                      <Smartphone className="h-2.5 w-2.5" />
+                    ) : tab === 'password' ? (
+                      <KeyRound className="h-2.5 w-2.5" />
+                    ) : (
+                      <Fingerprint className="h-2.5 w-2.5" />
+                    )}
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.span
+                        key={tab}
+                        initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+                        animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
+                        exit={reduceMotion ? {} : { opacity: 0, y: -4 }}
+                        transition={microFade}
+                      >
+                        {tab === 'sms'
+                          ? 'SMS Passwordless'
+                          : tab === 'password'
+                            ? isRegisterMode
+                              ? 'Account Registration'
+                              : 'Password Sign-in'
+                            : 'Device Identity'}
+                      </motion.span>
+                    </AnimatePresence>
                   </div>
                   <h2 className="mt-1.5 font-headline-md text-text-prominent">
                     {isRegisterMode && tab === 'password'
@@ -898,7 +1005,7 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
               </div>
             </div>
 
-            {/* 三段页签 */}
+            {/* 三段页签：layoutId 白底滑块 + 顶部信号色条 */}
             <div className="border-b border-border-main px-3 py-2 sm:px-5">
               <div className="grid grid-cols-3 gap-1 rounded-console border border-border-main bg-page-bg p-1">
                 {tabDefs.map(({ id, label, Icon, bar, fg }) => {
@@ -911,408 +1018,650 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                         setTab(id);
                         setErrorMessage(null);
                       }}
-                      className={`relative flex h-9 items-center justify-center gap-1.5 rounded-console border transition-colors cursor-pointer ${
-                        isActive
-                          ? 'border-border-main bg-card-bg text-text-prominent shadow-console-1'
-                          : 'border-transparent text-text-muted hover:bg-white/70 hover:text-text-secondary'
+                      className={`relative flex h-9 items-center justify-center gap-1.5 rounded-console transition-colors cursor-pointer ${
+                        isActive ? 'text-text-prominent' : 'text-text-muted hover:text-text-secondary'
                       }`}
                     >
                       {isActive && (
-                        <span
+                        <motion.span
+                          layoutId="authTabPill"
+                          transition={spring}
+                          className="absolute inset-0 rounded-console border border-border-main bg-card-bg shadow-console-1"
+                        />
+                      )}
+                      {isActive && (
+                        <motion.span
+                          layoutId="authTabBar"
+                          transition={spring}
                           className={`absolute inset-x-2.5 top-0 h-[2px] rounded-full ${bar}`}
                         />
                       )}
-                      <Icon className={`h-3.5 w-3.5 shrink-0 ${isActive ? fg : ''}`} />
-                      <span className="font-label-micro">{label}</span>
+                      <motion.span
+                        className="relative flex items-center gap-1.5"
+                        animate={isActive && !reduceMotion ? { scale: 1.04 } : { scale: 1 }}
+                        transition={microFade}
+                      >
+                        <Icon className={`h-3.5 w-3.5 shrink-0 ${isActive ? fg : ''}`} />
+                        <span className="font-label-micro">{label}</span>
+                      </motion.span>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* 表单体 */}
-            <div className="space-y-3.5 px-5 py-4 sm:px-6 sm:py-5">
-              {/* 错误横幅 */}
-              {errorMessage && (
-                <div className="flex items-start gap-2 rounded-console border border-signal-critical-border-soft bg-signal-critical-surface px-3 py-2 animate-in fade-in">
-                  <AlertCircle className="mt-px h-3.5 w-3.5 shrink-0 text-signal-critical-text" />
-                  <span className="font-label-sm leading-relaxed text-signal-critical-strong">
-                    {errorMessage}
-                  </span>
-                </div>
-              )}
+            {/* 表单体：按 tab 换场 */}
+            <div className="px-5 py-4 sm:px-6 sm:py-5">
+              <AnimatePresence mode="wait" initial={false}>
+                {/* 错误横幅 */}
+                {errorMessage && (
+                  <motion.div
+                    key="auth-error"
+                    initial={reduceMotion ? false : { opacity: 0, y: -6, x: 0 }}
+                    animate={
+                      reduceMotion
+                        ? {}
+                        : { opacity: 1, y: 0, x: [0, -5, 5, -3, 3, 0] }
+                    }
+                    exit={reduceMotion ? {} : { opacity: 0, y: -4 }}
+                    transition={reduceMotion ? undefined : { duration: 0.36, ease: 'easeOut' }}
+                    className="mb-3.5 flex items-start gap-2 rounded-console border border-signal-critical-border-soft bg-signal-critical-surface px-3 py-2"
+                  >
+                    <AlertCircle className="mt-px h-3.5 w-3.5 shrink-0 text-signal-critical-text" />
+                    <span className="font-label-sm leading-relaxed text-signal-critical-strong">
+                      {errorMessage}
+                    </span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-              {/* ---------- TAB 1：短信免密 ---------- */}
-              {tab === 'sms' && (
-                <form onSubmit={handleSubmitSms} className="space-y-3.5">
-                  <div className={`${hintCardCls} border-status-olive-border bg-status-olive-bg`}>
-                    <Gift className="mt-0.5 h-4 w-4 shrink-0 text-status-olive" />
-                    <div className="font-label-sm leading-relaxed text-text-body">
-                      <span className="font-bold text-text-prominent">极速无感登录 · </span>
-                      输入手机号即可登录；未注册手机号将
-                      <span className="font-bold text-status-olive">
-                        自动注册并赠送 ¥88 迎新体验金
-                      </span>
-                      与 VIP 会员卡。
-                      {reverifyDays !== null && (
-                        <span className="mt-1 block font-label-micro text-text-muted">
-                          手机号验证有效期由总部设置（当前 {reverifyDays} 天）
+              <AnimatePresence mode="wait" initial={false}>
+                {/* ---------- TAB 1：短信免密 ---------- */}
+                {tab === 'sms' && (
+                  <motion.form
+                    key="tab-sms"
+                    onSubmit={handleSubmitSms}
+                    initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                    animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
+                    exit={reduceMotion ? {} : { opacity: 0, y: -6 }}
+                    transition={panelFade}
+                    className="space-y-3.5"
+                  >
+                    <div className={`${hintCardCls} border-status-olive-border bg-status-olive-bg`}>
+                      <Gift className="mt-0.5 h-4 w-4 shrink-0 text-status-olive" />
+                      <div className="font-label-sm leading-relaxed text-text-body">
+                        <span className="font-bold text-text-prominent">极速无感登录 · </span>
+                        输入手机号即可登录；未注册手机号将
+                        <span className="font-bold text-status-olive">
+                          自动注册并赠送 ¥88 迎新体验金
                         </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className={labelCls}>手机号码 (Phone Number)</label>
-                    <div className="relative flex items-center">
-                      <span className="pointer-events-none absolute left-3 font-label-micro uppercase text-text-muted">
-                        +86
-                      </span>
-                      <input
-                        type="tel"
-                        value={smsPhone}
-                        onChange={(e) => setSmsPhone(e.target.value)}
-                        placeholder="请输入 11 位手机号码"
-                        className={`${inputCls} pl-11 tabular-nums`}
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className={labelCls}>短信验证码 (Verification Code)</label>
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        maxLength={6}
-                        value={smsCode}
-                        onChange={(e) => setSmsCode(e.target.value)}
-                        placeholder="6 位数字验证码"
-                        className={`${inputCls} flex-1 tracking-[0.3em] tabular-nums`}
-                      />
-                      <button
-                        type="button"
-                        disabled={countdown > 0 || isSendingCode}
-                        onClick={handleSendSmsCode}
-                        className={`${ghostBtnCls} w-[104px]`}
-                      >
-                        {isSendingCode ? (
-                          <span className="flex items-center gap-1">
-                            <RefreshCw className="h-3 w-3 animate-spin" />
-                            发送中
+                        与 VIP 会员卡。
+                        {reverifyDays !== null && (
+                          <span className="mt-1 block font-label-micro text-text-muted">
+                            手机号验证有效期由总部设置（当前 {reverifyDays} 天）
                           </span>
-                        ) : countdown > 0 ? (
-                          <span className="tabular-nums">{countdown}s 后重发</span>
-                        ) : (
-                          <span>获取验证码</span>
                         )}
-                      </button>
+                      </div>
                     </div>
-                  </div>
 
-                  {/* 图形验证码（服务端 428 时出现） */}
-                  {captcha && (
-                    <div className="flex flex-wrap items-center gap-2 rounded-console border border-status-terracotta-border bg-status-terracotta-bg px-3 py-2">
-                      <span className="font-label-micro text-text-secondary">安全验证</span>
-                      <span className="font-label-sm tabular-nums text-text-prominent">
-                        {captcha.question}
-                      </span>
-                      <input
-                        value={captchaAnswer}
-                        onChange={(e) =>
-                          setCaptchaAnswer(e.target.value.replace(/\D/g, '').slice(0, 4))
-                        }
-                        inputMode="numeric"
-                        placeholder="答案"
-                        className="w-16 rounded-console border border-border-main bg-card-bg px-2 py-1 font-label-sm tabular-nums outline-none focus:border-text-prominent"
-                      />
-                      <button
-                        type="button"
-                        disabled={!captchaAnswer.trim() || isSendingCode}
-                        onClick={handleCaptchaSend}
-                        className="ml-auto rounded-console bg-dark-container px-2.5 py-1 font-label-micro text-white transition-colors hover:bg-dark-container-hover disabled:opacity-40 cursor-pointer"
-                      >
-                        验证并发送
-                      </button>
-                    </div>
-                  )}
-
-                  <div className="flex items-center justify-between pt-0.5 font-label-micro text-text-light-mono">
-                    <span>
-                      {countdown > 0 ? '验证码 5 分钟内有效' : '验证码由短信下发，请勿泄露'}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <span className="h-1 w-1 rounded-full bg-status-olive" />
-                      银行级安全通道
-                    </span>
-                  </div>
-
-                  <button type="submit" disabled={isLoading} className={primaryBtnCls}>
-                    {isLoading ? (
-                      <>
-                        <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-                        <span>正在鉴权验证…</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>立即验证并登录 / 自动注册</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </>
-                    )}
-                  </button>
-                </form>
-              )}
-
-              {/* ---------- TAB 2：密码账密（双因子） ---------- */}
-              {tab === 'password' && (
-                <form onSubmit={handleSubmitPassword} className="space-y-3.5">
-                  <div className={`${hintCardCls} border-status-terracotta-border bg-status-terracotta-bg`}>
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-status-terracotta" />
-                    <div className="font-label-sm leading-relaxed text-text-body">
-                      <span className="font-bold text-text-prominent">双因子校验 · </span>
-                      短信验证码 + 密码，二者都通过才能登录。
-                    </div>
-                  </div>
-
-                  {/* 登录 / 注册 子模式 */}
-                  <div className="grid grid-cols-2 gap-1 rounded-console border border-border-main bg-page-bg p-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsRegisterMode(false);
-                        setErrorMessage(null);
-                      }}
-                      className={`h-8 rounded-console font-label-micro transition-colors cursor-pointer ${
-                        !isRegisterMode
-                          ? 'bg-card-bg text-text-prominent shadow-console-1'
-                          : 'text-text-muted hover:text-text-secondary'
-                      }`}
-                    >
-                      已有账号密码登录
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsRegisterMode(true);
-                        setErrorMessage(null);
-                      }}
-                      className={`h-8 rounded-console font-label-micro transition-colors cursor-pointer ${
-                        isRegisterMode
-                          ? 'bg-card-bg text-text-prominent shadow-console-1'
-                          : 'text-text-muted hover:text-text-secondary'
-                      }`}
-                    >
-                      注册新食客账号
-                    </button>
-                  </div>
-
-                  {/* 注册态：昵称 + 头像 */}
-                  {isRegisterMode && (
-                    <div className="space-y-2.5 rounded-console border border-border-main bg-page-bg p-3">
-                      <div>
-                        <label className={labelCls}>食客专属昵称 (Nickname)</label>
+                    <div>
+                      <label className={labelCls}>手机号码 (Phone Number)</label>
+                      <div className="relative flex items-center">
+                        <FieldIcon name="smsPhone" Icon={Smartphone} tone="text-status-olive" />
+                        <span className="pointer-events-none absolute left-9 font-label-micro uppercase text-text-muted">
+                          +86
+                        </span>
                         <input
-                          type="text"
-                          value={registerNickname}
-                          onChange={(e) => setRegisterNickname(e.target.value)}
-                          placeholder="例：和牛炭烤达人"
-                          className={`${inputCls} bg-card-bg`}
+                          type="tel"
+                          value={smsPhone}
+                          onChange={(e) => setSmsPhone(e.target.value)}
+                          onFocus={() => setFocusedField('smsPhone')}
+                          onBlur={() => setFocusedField(null)}
+                          placeholder="请输入 11 位手机号码"
+                          className={`${inputCls} pl-16 tabular-nums`}
                         />
                       </div>
+                    </div>
 
-                      <div>
-                        <label className={labelCls}>选择头像 (Avatar)</label>
-                        <div className="flex items-center gap-2">
-                          {PRESET_AVATARS.map((av, idx) => (
-                            <button
-                              key={idx}
-                              type="button"
-                              onClick={() => setSelectedAvatar(av)}
-                              className={`relative h-8 w-8 overflow-hidden rounded-full border-2 transition cursor-pointer ${
-                                selectedAvatar === av
-                                  ? 'border-status-olive'
-                                  : 'border-transparent opacity-60 hover:opacity-100'
-                              }`}
-                            >
-                              <img
-                                /* 性能手术：非首屏图片懒加载 */
-                                loading="lazy"
-                                decoding="async"
-                                src={av}
-                                alt="Avatar"
-                                className="h-full w-full object-cover"
-                              />
-                              {selectedAvatar === av && (
-                                <span className="absolute inset-0 flex items-center justify-center bg-dark-container/45">
-                                  <Check className="h-3 w-3 stroke-[3] text-white" />
-                                </span>
-                              )}
-                            </button>
-                          ))}
+                    <div>
+                      <label className={labelCls}>短信验证码 (Verification Code)</label>
+                      <div className="flex gap-2">
+                        <div className="relative flex flex-1 items-center">
+                          <FieldIcon name="smsCode" Icon={KeyRound} tone="text-status-olive" />
+                          <input
+                            type="text"
+                            maxLength={6}
+                            value={smsCode}
+                            onChange={(e) => setSmsCode(e.target.value)}
+                            onFocus={() => setFocusedField('smsCode')}
+                            onBlur={() => setFocusedField(null)}
+                            placeholder="6 位数字验证码"
+                            className={`${inputCls} pl-9 tracking-[0.3em] tabular-nums`}
+                          />
                         </div>
+                        <motion.button
+                          type="button"
+                          disabled={countdown > 0 || isSendingCode}
+                          onClick={handleSendSmsCode}
+                          whileTap={countdown > 0 || isSendingCode || reduceMotion ? undefined : { scale: 0.96 }}
+                          transition={microFade}
+                          className={`${ghostBtnCls} ml-auto w-[112px] gap-1.5`}
+                        >
+                          <AnimatePresence mode="wait" initial={false}>
+                            {isSendingCode ? (
+                              <motion.span
+                                key="sending"
+                                initial={reduceMotion ? false : { opacity: 0 }}
+                                animate={reduceMotion ? {} : { opacity: 1 }}
+                                exit={reduceMotion ? {} : { opacity: 0 }}
+                                transition={microFade}
+                                className="flex items-center gap-1"
+                              >
+                                <motion.span className="inline-flex" {...spinLoop}>
+                                  <RefreshCw className="h-3 w-3" />
+                                </motion.span>
+                                发送中
+                              </motion.span>
+                            ) : countdown > 0 ? (
+                              <motion.span
+                                key="counting"
+                                initial={reduceMotion ? false : { opacity: 0 }}
+                                animate={reduceMotion ? {} : { opacity: 1 }}
+                                exit={reduceMotion ? {} : { opacity: 0 }}
+                                transition={microFade}
+                                className="flex items-center gap-1"
+                              >
+                                <Clock className="h-3 w-3" />
+                                <span className="tabular-nums">{countdown}s</span>
+                              </motion.span>
+                            ) : (
+                              <motion.span
+                                key="idle"
+                                initial={reduceMotion ? false : { opacity: 0 }}
+                                animate={reduceMotion ? {} : { opacity: 1 }}
+                                exit={reduceMotion ? {} : { opacity: 0 }}
+                                transition={microFade}
+                                className="flex items-center gap-1"
+                              >
+                                <Send className="h-3 w-3" />
+                                获取验证码
+                              </motion.span>
+                            )}
+                          </AnimatePresence>
+                        </motion.button>
                       </div>
                     </div>
-                  )}
 
-                  <div>
-                    <label className={labelCls}>手机号码 (Phone Number)</label>
-                    <div className="relative flex items-center">
-                      <User className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-text-light-mono" />
-                      <input
-                        type="tel"
-                        value={accountInput}
-                        onChange={(e) =>
-                          setAccountInput(e.target.value.replace(/\D/g, '').slice(0, 11))
-                        }
-                        placeholder="11 位手机号"
-                        className={`${inputCls} pl-9 tabular-nums`}
-                      />
+                    {/* 图形验证码（服务端 428 时出现） */}
+                    <AnimatePresence>
+                      {captcha && (
+                        <motion.div
+                          initial={reduceMotion ? false : { opacity: 0, height: 0, y: -4 }}
+                          animate={reduceMotion ? {} : { opacity: 1, height: 'auto', y: 0 }}
+                          exit={reduceMotion ? {} : { opacity: 0, height: 0, y: -4 }}
+                          transition={microFade}
+                          className="overflow-hidden"
+                        >
+                          <div className="flex flex-wrap items-center gap-2 rounded-console border border-status-terracotta-border bg-status-terracotta-bg px-3 py-2">
+                            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-status-terracotta" />
+                            <span className="font-label-sm tabular-nums text-text-prominent">
+                              {captcha.question}
+                            </span>
+                            <input
+                              value={captchaAnswer}
+                              onChange={(e) =>
+                                setCaptchaAnswer(e.target.value.replace(/\D/g, '').slice(0, 4))
+                              }
+                              inputMode="numeric"
+                              placeholder="答案"
+                              className="w-16 rounded-console border border-border-main bg-card-bg px-2 py-1 font-label-sm tabular-nums outline-none focus:border-text-prominent"
+                            />
+                            <button
+                              type="button"
+                              disabled={!captchaAnswer.trim() || isSendingCode}
+                              onClick={handleCaptchaSend}
+                              className="ml-auto rounded-console bg-dark-container px-2.5 py-1 font-label-micro text-white transition-colors hover:bg-dark-container-hover disabled:opacity-40 cursor-pointer"
+                            >
+                              验证并发送
+                            </button>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+
+                    <div className="flex items-center justify-between pt-0.5 font-label-micro text-text-light-mono">
+                      <span className="flex items-center gap-1">
+                        <Clock className="h-2.5 w-2.5" />
+                        {countdown > 0 ? '验证码 5 分钟内有效' : '验证码由短信下发，请勿泄露'}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <ShieldCheck className="h-2.5 w-2.5 text-status-olive" />
+                        银行级安全通道
+                      </span>
                     </div>
-                  </div>
 
-                  <div>
-                    <label className={labelCls}>短信验证码 (Verification Code)</label>
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        maxLength={6}
-                        value={pwdCode}
-                        onChange={(e) => setPwdCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                        placeholder="6 位数字验证码"
-                        className={`${inputCls} flex-1 tracking-[0.3em] tabular-nums`}
-                      />
+                    <motion.button
+                      type="submit"
+                      disabled={isLoading}
+                      whileHover={isLoading || reduceMotion ? undefined : { y: -1 }}
+                      whileTap={isLoading || reduceMotion ? undefined : { scale: 0.99 }}
+                      transition={microFade}
+                      className={primaryBtnCls}
+                    >
+                      {isLoading ? (
+                        <>
+                          <motion.span className="inline-flex" {...spinLoop}>
+                            <RefreshCw className="h-3.5 w-3.5" />
+                          </motion.span>
+                          <span>正在鉴权验证…</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>立即验证并登录 / 自动注册</span>
+                          <motion.span
+                            className="inline-flex"
+                            animate={reduceMotion ? undefined : { x: [0, 3, 0] }}
+                            transition={reduceMotion ? undefined : { duration: 1.8, repeat: Infinity, repeatDelay: 1.2, ease: 'easeInOut' }}
+                          >
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </motion.span>
+                        </>
+                      )}
+                    </motion.button>
+                  </motion.form>
+                )}
+
+                {/* ---------- TAB 2：密码账密（双因子） ---------- */}
+                {tab === 'password' && (
+                  <motion.form
+                    key="tab-password"
+                    onSubmit={handleSubmitPassword}
+                    initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                    animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
+                    exit={reduceMotion ? {} : { opacity: 0, y: -6 }}
+                    transition={panelFade}
+                    className="space-y-3.5"
+                  >
+                    <div className={`${hintCardCls} border-status-terracotta-border bg-status-terracotta-bg`}>
+                      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-status-terracotta" />
+                      <div className="font-label-sm leading-relaxed text-text-body">
+                        <span className="font-bold text-text-prominent">双因子校验 · </span>
+                        短信验证码 + 密码，二者都通过才能登录。
+                      </div>
+                    </div>
+
+                    {/* 登录 / 注册 子模式：layoutId 滑块 */}
+                    <div className="relative grid grid-cols-2 gap-1 rounded-console border border-border-main bg-page-bg p-1">
                       <button
                         type="button"
-                        disabled={pwdCountdown > 0 || isSendingPwdCode}
-                        onClick={handleSendPwdCode}
-                        className={`${ghostBtnCls} w-[104px]`}
+                        onClick={() => {
+                          setIsRegisterMode(false);
+                          setErrorMessage(null);
+                        }}
+                        className={`relative h-8 rounded-console font-label-micro transition-colors cursor-pointer ${
+                          !isRegisterMode ? 'text-text-prominent' : 'text-text-muted hover:text-text-secondary'
+                        }`}
                       >
-                        {isSendingPwdCode ? (
-                          <span className="flex items-center gap-1">
-                            <RefreshCw className="h-3 w-3 animate-spin" />
-                            发送中
-                          </span>
-                        ) : pwdCountdown > 0 ? (
-                          <span className="tabular-nums">{pwdCountdown}s 后重发</span>
-                        ) : (
-                          <span>获取验证码</span>
+                        {!isRegisterMode && (
+                          <motion.span
+                            layoutId="authSubMode"
+                            transition={spring}
+                            className="absolute inset-0 rounded-console bg-card-bg shadow-console-1"
+                          />
                         )}
+                        <span className="relative">已有账号密码登录</span>
                       </button>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className={labelCls}>登录密码 (Password)</label>
-                    <div className="relative flex items-center">
-                      <Lock className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-text-light-mono" />
-                      <input
-                        type={showPassword ? 'text' : 'password'}
-                        value={passwordInput}
-                        onChange={(e) => setPasswordInput(e.target.value)}
-                        placeholder="至少 8 位：字母+数字+符号更安全"
-                        className={`${inputCls} pl-9 pr-10`}
-                      />
                       <button
                         type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 cursor-pointer text-text-light-mono transition-colors hover:text-text-prominent"
+                        onClick={() => {
+                          setIsRegisterMode(true);
+                          setErrorMessage(null);
+                        }}
+                        className={`relative h-8 rounded-console font-label-micro transition-colors cursor-pointer ${
+                          isRegisterMode ? 'text-text-prominent' : 'text-text-muted hover:text-text-secondary'
+                        }`}
                       >
-                        {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                        {isRegisterMode && (
+                          <motion.span
+                            layoutId="authSubMode"
+                            transition={spring}
+                            className="absolute inset-0 rounded-console bg-card-bg shadow-console-1"
+                          />
+                        )}
+                        <span className="relative">注册新食客账号</span>
                       </button>
                     </div>
-                  </div>
 
-                  {isRegisterMode && (
+                    {/* 注册态：昵称 + 头像 */}
+                    <AnimatePresence initial={false}>
+                      {isRegisterMode && (
+                        <motion.div
+                          initial={reduceMotion ? false : { opacity: 0, height: 0 }}
+                          animate={reduceMotion ? {} : { opacity: 1, height: 'auto' }}
+                          exit={reduceMotion ? {} : { opacity: 0, height: 0 }}
+                          transition={panelFade}
+                          className="overflow-hidden"
+                        >
+                          <div className="space-y-2.5 rounded-console border border-border-main bg-page-bg p-3">
+                            <div>
+                              <label className={labelCls}>食客专属昵称 (Nickname)</label>
+                              <div className="relative flex items-center">
+                                <FieldIcon name="nickname" Icon={UserRound} tone="text-status-terracotta" />
+                                <input
+                                  type="text"
+                                  value={registerNickname}
+                                  onChange={(e) => setRegisterNickname(e.target.value)}
+                                  onFocus={() => setFocusedField('nickname')}
+                                  onBlur={() => setFocusedField(null)}
+                                  placeholder="例：和牛炭烤达人"
+                                  className={`${inputCls} bg-card-bg pl-9`}
+                                />
+                              </div>
+                            </div>
+
+                            <div>
+                              <label className={labelCls}>选择头像 (Avatar)</label>
+                              <div className="flex items-center gap-2">
+                                {PRESET_AVATARS.map((av, idx) => (
+                                  <motion.button
+                                    key={idx}
+                                    type="button"
+                                    onClick={() => setSelectedAvatar(av)}
+                                    whileHover={reduceMotion ? undefined : { scale: 1.08 }}
+                                    whileTap={reduceMotion ? undefined : { scale: 0.95 }}
+                                    animate={
+                                      selectedAvatar === av && !reduceMotion ? { scale: 1.04 } : { scale: 1 }
+                                    }
+                                    transition={microFade}
+                                    className={`relative h-8 w-8 overflow-hidden rounded-full border-2 transition-colors cursor-pointer ${
+                                      selectedAvatar === av
+                                        ? 'border-status-olive'
+                                        : 'border-transparent opacity-60 hover:opacity-100'
+                                    }`}
+                                  >
+                                    <img
+                                      /* 性能手术：非首屏图片懒加载 */
+                                      loading="lazy"
+                                      decoding="async"
+                                      src={av}
+                                      alt="Avatar"
+                                      className="h-full w-full object-cover"
+                                    />
+                                    {selectedAvatar === av && (
+                                      <span className="absolute inset-0 flex items-center justify-center bg-dark-container/45">
+                                        <Check className="h-3 w-3 stroke-[3] text-white" />
+                                      </span>
+                                    )}
+                                  </motion.button>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+
                     <div>
-                      <label className={labelCls}>确认密码 (Confirm Password)</label>
+                      <label className={labelCls}>手机号码 (Phone Number)</label>
                       <div className="relative flex items-center">
-                        <Lock className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-text-light-mono" />
+                        <FieldIcon name="account" Icon={Smartphone} tone="text-status-terracotta" />
+                        <input
+                          type="tel"
+                          value={accountInput}
+                          onChange={(e) =>
+                            setAccountInput(e.target.value.replace(/\D/g, '').slice(0, 11))
+                          }
+                          onFocus={() => setFocusedField('account')}
+                          onBlur={() => setFocusedField(null)}
+                          placeholder="11 位手机号"
+                          className={`${inputCls} pl-9 tabular-nums`}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className={labelCls}>短信验证码 (Verification Code)</label>
+                      <div className="flex gap-2">
+                        <div className="relative flex flex-1 items-center">
+                          <FieldIcon name="pwdCode" Icon={KeyRound} tone="text-status-terracotta" />
+                          <input
+                            type="text"
+                            maxLength={6}
+                            value={pwdCode}
+                            onChange={(e) => setPwdCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                            onFocus={() => setFocusedField('pwdCode')}
+                            onBlur={() => setFocusedField(null)}
+                            placeholder="6 位数字验证码"
+                            className={`${inputCls} pl-9 tracking-[0.3em] tabular-nums`}
+                          />
+                        </div>
+                        <motion.button
+                          type="button"
+                          disabled={pwdCountdown > 0 || isSendingPwdCode}
+                          onClick={handleSendPwdCode}
+                          whileTap={pwdCountdown > 0 || isSendingPwdCode || reduceMotion ? undefined : { scale: 0.96 }}
+                          transition={microFade}
+                          className={`${ghostBtnCls} ml-auto w-[112px] gap-1.5`}
+                        >
+                          <AnimatePresence mode="wait" initial={false}>
+                            {isSendingPwdCode ? (
+                              <motion.span
+                                key="pwd-sending"
+                                initial={reduceMotion ? false : { opacity: 0 }}
+                                animate={reduceMotion ? {} : { opacity: 1 }}
+                                exit={reduceMotion ? {} : { opacity: 0 }}
+                                transition={microFade}
+                                className="flex items-center gap-1"
+                              >
+                                <motion.span className="inline-flex" {...spinLoop}>
+                                  <RefreshCw className="h-3 w-3" />
+                                </motion.span>
+                                发送中
+                              </motion.span>
+                            ) : pwdCountdown > 0 ? (
+                              <motion.span
+                                key="pwd-counting"
+                                initial={reduceMotion ? false : { opacity: 0 }}
+                                animate={reduceMotion ? {} : { opacity: 1 }}
+                                exit={reduceMotion ? {} : { opacity: 0 }}
+                                transition={microFade}
+                                className="flex items-center gap-1"
+                              >
+                                <Clock className="h-3 w-3" />
+                                <span className="tabular-nums">{pwdCountdown}s</span>
+                              </motion.span>
+                            ) : (
+                              <motion.span
+                                key="pwd-idle"
+                                initial={reduceMotion ? false : { opacity: 0 }}
+                                animate={reduceMotion ? {} : { opacity: 1 }}
+                                exit={reduceMotion ? {} : { opacity: 0 }}
+                                transition={microFade}
+                                className="flex items-center gap-1"
+                              >
+                                <Send className="h-3 w-3" />
+                                获取验证码
+                              </motion.span>
+                            )}
+                          </AnimatePresence>
+                        </motion.button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className={labelCls}>登录密码 (Password)</label>
+                      <div className="relative flex items-center">
+                        <FieldIcon name="password" Icon={Lock} tone="text-status-terracotta" />
                         <input
                           type={showPassword ? 'text' : 'password'}
-                          value={confirmPasswordInput}
-                          onChange={(e) => setConfirmPasswordInput(e.target.value)}
-                          placeholder="请再次输入密码"
-                          className={`${inputCls} pl-9`}
+                          value={passwordInput}
+                          onChange={(e) => setPasswordInput(e.target.value)}
+                          onFocus={() => setFocusedField('password')}
+                          onBlur={() => setFocusedField(null)}
+                          placeholder="至少 8 位：字母+数字+符号更安全"
+                          className={`${inputCls} pl-9 pr-10`}
                         />
-                      </div>
-                    </div>
-                  )}
-
-                  <button type="submit" disabled={isLoading} className={primaryBtnCls}>
-                    {isLoading ? (
-                      <>
-                        <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-                        <span>正在提交…</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>{isRegisterMode ? '立即注册并进入会员中心' : '立即登录'}</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </>
-                    )}
-                  </button>
-                </form>
-              )}
-
-              {/* ---------- TAB 3：设备指纹免密 ---------- */}
-              {tab === 'auto' && (
-                <div className="space-y-3.5">
-                  <div className="rounded-console-lg border border-dark-container-border bg-dark-container p-4 text-white">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <Fingerprint className="h-4 w-4 shrink-0 text-signal-live" />
-                        <span className="truncate font-label-sm text-white">
-                          当前设备硬件特征已就绪
-                        </span>
-                      </div>
-                      <span className="shrink-0 rounded-[2px] border border-white/15 bg-white/[0.08] px-1.5 py-0.5 font-label-micro text-white/70">
-                        高熵 99.8%
-                      </span>
-                    </div>
-
-                    <div className="mt-3 grid grid-cols-2 gap-2 rounded-console border border-white/10 bg-white/[0.04] p-2.5">
-                      <div className="min-w-0">
-                        <span className="block font-label-micro uppercase tracking-wider text-white/40">
-                          硬件指纹码
-                        </span>
-                        <span className="mt-0.5 block truncate font-label-micro text-signal-live">
-                          {hardwareDetails?.hardwareHash || 'HW-SCANNING…'}
-                        </span>
-                      </div>
-                      <div className="min-w-0">
-                        <span className="block font-label-micro uppercase tracking-wider text-white/40">
-                          GPU 渲染器
-                        </span>
-                        <span className="mt-0.5 block truncate font-label-micro text-white/70">
-                          {hardwareDetails?.gpuRenderer || 'Apple M-Series / RTX'}
-                        </span>
+                        <motion.button
+                          type="button"
+                          onClick={() => setShowPassword(!showPassword)}
+                          whileTap={reduceMotion ? undefined : { scale: 0.9 }}
+                          transition={microFade}
+                          className="absolute right-3 cursor-pointer text-text-light-mono transition-colors hover:text-text-prominent"
+                          title={showPassword ? '隐藏密码' : '显示密码'}
+                        >
+                          {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                        </motion.button>
                       </div>
                     </div>
 
-                    <p className="mt-3 font-label-micro leading-relaxed text-white/45">
-                      通过设备原生不可变硬件特征码自动识别。换浏览器或清空缓存依然秒级识别常驻会员账号。
-                    </p>
-                  </div>
+                    <AnimatePresence initial={false}>
+                      {isRegisterMode && (
+                        <motion.div
+                          initial={reduceMotion ? false : { opacity: 0, height: 0 }}
+                          animate={reduceMotion ? {} : { opacity: 1, height: 'auto' }}
+                          exit={reduceMotion ? {} : { opacity: 0, height: 0 }}
+                          transition={panelFade}
+                          className="overflow-hidden"
+                        >
+                          <div>
+                            <label className={labelCls}>确认密码 (Confirm Password)</label>
+                            <div className="relative flex items-center">
+                              <FieldIcon name="confirm" Icon={Lock} tone="text-status-terracotta" />
+                              <input
+                                type={showPassword ? 'text' : 'password'}
+                                value={confirmPasswordInput}
+                                onChange={(e) => setConfirmPasswordInput(e.target.value)}
+                                onFocus={() => setFocusedField('confirm')}
+                                onBlur={() => setFocusedField(null)}
+                                placeholder="请再次输入密码"
+                                className={`${inputCls} pl-9`}
+                              />
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
 
-                  <button
-                    type="button"
-                    disabled={isLoading}
-                    onClick={handleAutoLoginClick}
-                    className="flex h-11 w-full items-center justify-center gap-2 rounded-console bg-status-olive font-label-sm text-white transition-colors hover:bg-status-olive/90 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+                    <motion.button
+                      type="submit"
+                      disabled={isLoading}
+                      whileHover={isLoading || reduceMotion ? undefined : { y: -1 }}
+                      whileTap={isLoading || reduceMotion ? undefined : { scale: 0.99 }}
+                      transition={microFade}
+                      className={primaryBtnCls}
+                    >
+                      {isLoading ? (
+                        <>
+                          <motion.span className="inline-flex" {...spinLoop}>
+                            <RefreshCw className="h-3.5 w-3.5" />
+                          </motion.span>
+                          <span>正在提交…</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>{isRegisterMode ? '立即注册并进入会员中心' : '立即登录'}</span>
+                          <motion.span
+                            className="inline-flex"
+                            animate={reduceMotion ? undefined : { x: [0, 3, 0] }}
+                            transition={reduceMotion ? undefined : { duration: 1.8, repeat: Infinity, repeatDelay: 1.2, ease: 'easeInOut' }}
+                          >
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </motion.span>
+                        </>
+                      )}
+                    </motion.button>
+                  </motion.form>
+                )}
+
+                {/* ---------- TAB 3：设备指纹免密 ---------- */}
+                {tab === 'auto' && (
+                  <motion.div
+                    key="tab-auto"
+                    initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                    animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
+                    exit={reduceMotion ? {} : { opacity: 0, y: -6 }}
+                    transition={panelFade}
+                    className="space-y-3.5"
                   >
-                    {isLoading ? (
-                      <>
-                        <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-                        <span>正在进行高熵硬件比对…</span>
-                      </>
-                    ) : (
-                      <>
-                        <Fingerprint className="h-3.5 w-3.5" />
-                        <span>一键免密识别并登录</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              )}
+                    <div className="rounded-console-lg border border-dark-container-border bg-dark-container p-4 text-white">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex min-w-0 items-center gap-2">
+                          {/* 指纹扫描：外圈扩散脉冲 */}
+                          <span className="relative flex h-4 w-4 shrink-0 items-center justify-center">
+                            <motion.span
+                              className="absolute inset-0 rounded-full border border-signal-live"
+                              {...pulseLoop}
+                            />
+                            {!reduceMotion && (
+                              <motion.span
+                                className="absolute inset-0 rounded-full border border-signal-live"
+                                animate={{ scale: [1, 1.5], opacity: [0.5, 0] }}
+                                transition={{ repeat: Infinity, duration: 1.8, delay: 0.6, ease: 'easeOut' }}
+                              />
+                            )}
+                            <Fingerprint className="relative h-4 w-4 text-signal-live" />
+                          </span>
+                          <span className="truncate font-label-sm text-white">
+                            当前设备硬件特征已就绪
+                          </span>
+                        </div>
+                        <span className="shrink-0 rounded-[2px] border border-white/15 bg-white/[0.08] px-1.5 py-0.5 font-label-micro text-white/70">
+                          高熵 99.8%
+                        </span>
+                      </div>
+
+                      <div className="mt-3 grid grid-cols-2 gap-2 rounded-console border border-white/10 bg-white/[0.04] p-2.5">
+                        <div className="min-w-0">
+                          <span className="flex items-center gap-1 font-label-micro uppercase tracking-wider text-white/40">
+                            <Hash className="h-2.5 w-2.5" />
+                            硬件指纹码
+                          </span>
+                          <span className="mt-0.5 block truncate font-label-micro text-signal-live">
+                            {hardwareDetails?.hardwareHash || 'HW-SCANNING…'}
+                          </span>
+                        </div>
+                        <div className="min-w-0">
+                          <span className="flex items-center gap-1 font-label-micro uppercase tracking-wider text-white/40">
+                            <Cpu className="h-2.5 w-2.5" />
+                            GPU 渲染器
+                          </span>
+                          <span className="mt-0.5 block truncate font-label-micro text-white/70">
+                            {hardwareDetails?.gpuRenderer || 'Apple M-Series / RTX'}
+                          </span>
+                        </div>
+                      </div>
+
+                      <p className="mt-3 font-label-micro leading-relaxed text-white/45">
+                        通过设备原生不可变硬件特征码自动识别。换浏览器或清空缓存依然秒级识别常驻会员账号。
+                      </p>
+                    </div>
+
+                    <motion.button
+                      type="button"
+                      disabled={isLoading}
+                      onClick={handleAutoLoginClick}
+                      whileHover={isLoading || reduceMotion ? undefined : { y: -1 }}
+                      whileTap={isLoading || reduceMotion ? undefined : { scale: 0.99 }}
+                      transition={microFade}
+                      className="flex h-11 w-full items-center justify-center gap-2 rounded-console bg-status-olive font-label-sm text-white transition-colors hover:bg-status-olive/90 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+                    >
+                      {isLoading ? (
+                        <>
+                          <motion.span className="inline-flex" {...spinLoop}>
+                            <RefreshCw className="h-3.5 w-3.5" />
+                          </motion.span>
+                          <span>正在进行高熵硬件比对…</span>
+                        </>
+                      ) : (
+                        <>
+                          <Fingerprint className="h-3.5 w-3.5" />
+                          <span>一键免密识别并登录</span>
+                        </>
+                      )}
+                    </motion.button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* 安全条 */}
@@ -1322,13 +1671,13 @@ export const UserAuthModal: React.FC<UserAuthModalProps> = ({
                 腾讯云开发 TCB 与 TLS 1.3 银行级安全加密保护
               </span>
             </div>
-          </section>
+          </motion.section>
         </div>
 
-        {/* 移动端底部白描边留白（避免贴边） */}
+        {/* 移动端底部状态行 */}
         <div className="mt-0 flex items-center justify-between px-4 py-3 font-label-micro text-text-light-mono sm:mt-3 sm:px-1 sm:py-0 lg:hidden">
           <span className="flex items-center gap-1">
-            <span className="h-1 w-1 rounded-full bg-status-olive" />
+            <Lock className="h-2.5 w-2.5" />
             TCB · TLS 1.3 · 阿里云 PNVS
           </span>
           <span>UR-AUTH</span>
