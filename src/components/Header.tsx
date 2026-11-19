@@ -17,6 +17,7 @@ import {
   X
 } from 'lucide-react';
 import { DiningMode } from './DiningModeSelector';
+import { getTruckBusinessStatus } from '../utils/businessStatusEngine';
 import type { UserRole } from './RoleSwitcherDropdown';
 import { DeliveryRangeEvaluation } from '../utils/truckLocationEngine';
 import { ViewMode, DishItem } from '../types';
@@ -247,6 +248,36 @@ export const Header: React.FC<HeaderProps> = ({
     }
   };
 
+  /* 【2026-11-20】商家渠道开关联动：被关闭的入口从选择器中**整体移除**。
+     监听营业状态事件（本地渠道开关与跨设备广播都会派发），事件驱动重渲染。
+     注意：模式自动降级在 App.tsx 的静默监听里做，这里只负责"少画按钮"。 */
+  const [modeStatusTick, setModeStatusTick] = useState(0);
+  useEffect(() => {
+    const refresh = () => setModeStatusTick((t) => t + 1);
+    window.addEventListener('obsidian_business_status_changed', refresh);
+    window.addEventListener('obsidian_truck_config_changed', refresh);
+    return () => {
+      window.removeEventListener('obsidian_business_status_changed', refresh);
+      window.removeEventListener('obsidian_truck_config_changed', refresh);
+    };
+  }, []);
+
+  const diningModeItems = useMemo(() => {
+    const all = [
+      { mode: 'delivery' as DiningMode, label: '外卖', icon: Bike, title: '外卖专送 · 极速直送', activeBg: 'bg-[#0092D6]' },
+      { mode: 'dine_in' as DiningMode, label: '堂食', icon: Utensils, title: '堂食就餐 · 扫码入座', activeBg: 'bg-[#F59E0B]' },
+      { mode: 'pickup' as DiningMode, label: '自提', icon: ShoppingBag, title: '餐车自提 · 免配送费', activeBg: 'bg-[#10B981]' },
+    ];
+    const status = getTruckBusinessStatus();
+    const isClosed = (m: DiningMode) =>
+      m === 'delivery' ? status.deliveryOpen === false
+      : m === 'dine_in' ? status.dineInOpen === false
+      : status.pickupOpen === false;
+    const visible = all.filter((i) => !isClosed(i.mode));
+    return visible.length > 0 ? visible : all; // 三个全关 → 兜底全保留（App 侧保持原模式）
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [modeStatusTick]);
+
   return (
     <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl supports-[backdrop-filter]:bg-white/75 border-b border-black/[0.08] select-none w-full shadow-[0_1px_0_0_rgba(255,255,255,0.8)_inset,0_4px_16px_-4px_rgba(0,0,0,0.05)] transition-all">
       {/* Row 1: Consolidated Status & Service Mode Line (Ultra-compact 40px) */}
@@ -260,13 +291,7 @@ export const Header: React.FC<HeaderProps> = ({
             transition={{ duration: 0.38, delay: 0.04, ease: [0.18, 0.9, 0.28, 1] }}
             className="flex items-center border border-black/[0.08] rounded-[8px] p-[2px] bg-white/60 backdrop-blur-md shrink-0 gap-0.5 shadow-[0_1px_2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.8)] relative select-none"
           >
-            {(
-              [
-                { mode: 'delivery' as DiningMode, label: '外卖', icon: Bike, title: '外卖专送 · 极速直送', activeBg: 'bg-[#0092D6]' },
-                { mode: 'dine_in' as DiningMode, label: '堂食', icon: Utensils, title: '堂食就餐 · 扫码入座', activeBg: 'bg-[#F59E0B]' },
-                { mode: 'pickup' as DiningMode, label: '自提', icon: ShoppingBag, title: '餐车自提 · 免配送费', activeBg: 'bg-[#10B981]' },
-              ] as const
-            ).map((item) => {
+            {diningModeItems.map((item) => {
               const isSelected = diningMode === item.mode;
               const Icon = item.icon;
               return (

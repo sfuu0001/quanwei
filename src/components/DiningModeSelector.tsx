@@ -70,9 +70,20 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const isDineHalted = !businessStatus.isOpen || businessStatus.dineInOpen === false;
-  const isDeliveryHalted = !businessStatus.isOpen || businessStatus.deliveryOpen === false;
-  const isPickupHalted = !businessStatus.isOpen || businessStatus.pickupOpen === false;
+  /* 渠道开关与整体打烊是两件事（2026-11-20 拆分语义）：
+     · 商家在全域工作台关闭某渠道（deliveryOpen / dineInOpen / pickupOpen = false）
+       → 该入口从选择器中**整体移除**（需求：关闭相应的入口位置）
+     · 整体打烊（isOpen = false）→ 三个入口保留，只进入「暂停接单」态 */
+  const isChannelClosed = (key: DiningMode) =>
+    key === 'delivery'
+      ? businessStatus.deliveryOpen === false
+      : key === 'dine_in'
+      ? businessStatus.dineInOpen === false
+      : businessStatus.pickupOpen === false;
+
+  const isDeliveryHalted = !businessStatus.isOpen;
+  const isDineHalted = !businessStatus.isOpen;
+  const isPickupHalted = !businessStatus.isOpen;
 
   // 起送/包邮文案改为读取商家「配送设置」配置，渲染时实时拼接（不再写死 35/80）
   const { minDeliveryAmount, freeDeliveryThreshold } = getDeliverySettings();
@@ -167,13 +178,27 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
     }
   ];
 
+  /* 渠道被商家关闭 → 入口整体移除（外卖/堂食/自提按需消失）。
+     兜底：三个全关时退回「全部保留为暂停态」，避免选择器被清空。 */
+  let visibleModes = modesConfig.filter((m) => !isChannelClosed(m.key));
+  if (visibleModes.length === 0) visibleModes = modesConfig;
+
   const activeModeItem = modesConfig.find((m) => m.key === currentMode) || modesConfig[0];
+
+  /* 顾客正停留在被关闭的模式上 → 立即降级到第一个可用入口（同设备与跨设备关闭都走这里：
+     businessStatusEngine 的渠道开关会 publishDomainChange('truck') 广播并派发
+     obsidian_business_status_changed，本组件监听后重读状态触发本 effect）。 */
+  useEffect(() => {
+    if (visibleModes.some((m) => m.key === currentMode)) return;
+    if (visibleModes.length > 0) onModeChange(visibleModes[0].key);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [businessStatus, currentMode]);
 
   return (
     <div className="relative inline-block text-left" ref={containerRef}>
       {/* Segmented Desktop / Mobile Trigger Bar with Clean White Background */}
       <div className="flex items-center bg-gray-100/90 p-0.5 rounded-full border border-gray-200 shadow-sm">
-        {modesConfig.map((item) => {
+        {visibleModes.map((item) => {
           const isSelected = item.key === currentMode;
           return (
             <motion.button
@@ -254,7 +279,7 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
 
             {/* Mode Selection Cards */}
             <div className="space-y-2 mt-3">
-              {modesConfig.map((item) => {
+              {visibleModes.map((item) => {
                 const isSelected = item.key === currentMode;
                 return (
                   <motion.div
