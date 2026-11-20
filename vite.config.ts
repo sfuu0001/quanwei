@@ -1,7 +1,28 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import { execSync } from 'node:child_process';
 import {defineConfig} from 'vite';
+
+/**
+ * 解析构建指纹：默认绑定 git（同一 commit → 同一版本串 → 产物可复现）
+ * 失败（无 git / 非仓库）时退化为 `v2.9.local` 且时间戳留空，不阻断构建。
+ */
+function resolveBuildStamp(): { version: string; timestamp: string } {
+  const envVersion = process.env.APP_BUILD_VERSION;
+  if (envVersion) {
+    return { version: envVersion, timestamp: process.env.APP_BUILD_TIMESTAMP || '' };
+  }
+  try {
+    const opt = { encoding: 'utf8' as const, stdio: ['ignore', 'pipe', 'ignore'] as const };
+    const sha = execSync('git rev-parse --short HEAD', opt).trim();
+    const committedAt = execSync('git log -1 --format=%cI', opt).trim();
+    const dirty = execSync('git status --porcelain', opt).trim().length > 0;
+    return { version: `v2.9.${sha}${dirty ? '-dirty' : ''}`, timestamp: committedAt };
+  } catch {
+    return { version: 'v2.9.local', timestamp: '' };
+  }
+}
 
 // ============================================================================
 // 共享层白名单（性能手术·2026-10-11 第二轮）
@@ -248,8 +269,19 @@ function nonBlockingAppCss() {
 }
 
 export default defineConfig(() => {
-  const buildVersion = process.env.APP_BUILD_VERSION || `v2.9.${Date.now()}`;
-  const buildTimestamp = new Date().toISOString();
+  /**
+   * 构建版本指纹（2026-11-20 改造：与源码 bind，而非与「构建时刻」bind）
+   * --------------------------------------------------------------------------
+   * 旧实现：`v2.9.${Date.now()}` + `new Date().toISOString()` —— 每次构建都变，后果：
+   *   ① 同一份源码重复构建，产物哈希全变，无法判断内容是否真的改了；
+   *   ② 增量发布的「同名=同内容」判定失效，每次都要上传 ~7MB「新」分片；
+   *   ③ 线上与本地对比只能靠 commit/特征串，不能靠产物指纹。
+   * 新实现：默认从 git 派生（commit 短号 + 提交时间），同一 commit 恒定 → 构建可复现。
+   *   工作树有未提交改动时追加 `-dirty`，避免脏树产物伪装成干净 commit。
+   * 仍可用环境变量显式覆盖（CI 或指定发布号）：
+   *   APP_BUILD_VERSION=v1.2.3 APP_BUILD_TIMESTAMP=2026-11-20T00:00:00Z npm run build
+   */
+  const { version: buildVersion, timestamp: buildTimestamp } = resolveBuildStamp();
 
   return {
     // 【2026-10-10 探针专用】主号沙箱跑 vite dev 时跨账号 node_modules/.vite 写入
