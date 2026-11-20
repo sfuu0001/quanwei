@@ -20,7 +20,6 @@ import {
   Thermometer, 
   Layers, 
   Plus, 
-  Info,
   Activity,
   Clock,
   Truck,
@@ -1136,8 +1135,6 @@ export interface DispatchRadarAppProps {
   embedded?: boolean;
   /** 宿主注入的真实车队（TruckConfig + 营业状态 + 真实订单统计后映射），不传则回退到源码写死 INITIAL_TRUCKS */
   initialTrucks?: FoodTruck[];
-  /** 卡片底部数据来源小字，如实标注哪些来自本机配置、哪些是真实订单 */
-  dataSourceNote?: string;
   /** 2026-11-11 营业时间流转：宿主提供按配置 id 查询变更时间线的函数 */
   hoursHistory?: (configId: string) => TruckHistoryEntry[];
   /** 切换基准车：本地 state 更新后追加调用，宿主可借此写入存储并广播 */
@@ -1155,7 +1152,6 @@ export interface DispatchRadarAppProps {
 export default function App({
   embedded = false,
   initialTrucks,
-  dataSourceNote,
   hoursHistory,
   onBack,
   onSetBaseline,
@@ -1185,10 +1181,8 @@ export default function App({
   // 折叠态 state
   //  · expandedId          2026-11-19 布局重构：矩阵中当前展开为全宽详情的瓦片 id（null = 全收起）
   //  · searchExpanded      搜索输入框（默认收起为标题行搜索图标）
-  //  · noteExpanded        底部数据来源说明（默认收起为一个「数据说明」小按钮）
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [searchExpanded, setSearchExpanded] = useState(false);
-  const [noteExpanded, setNoteExpanded] = useState(false);
 
   // 2026-11-11 全息视图旋转木马（carousel）：单张大卡片，左右滑动/箭头/圆点切换
   //  · 用原生 CSS scroll-snap 承载手势与惯性，JS 只负责同步索引与箭头/圆点跳转
@@ -2651,23 +2645,6 @@ export default function App({
           )}
         </AnimatePresence>
 
-        {/* 数据来源诚实标注（2026-11-11 折叠：默认仅「数据说明」小按钮，点击展开完整说明，保留诚实标注不删除） */}
-        {dataSourceNote && (
-          <div className="border-t border-[#e6e5e1] bg-[#ecebe8]">
-            <button
-              type="button"
-              onClick={() => setNoteExpanded(v => !v)}
-              className="w-full flex items-center justify-center gap-1 py-1.5 text-[10px] text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
-            >
-              <Info className="w-3 h-3" />
-              <span>数据说明</span>
-              <ChevronDown className={`w-3 h-3 transition-transform ${noteExpanded ? 'rotate-180' : ''}`} />
-            </button>
-            {noteExpanded && (
-              <p className="px-3 pb-2 text-[10px] leading-relaxed text-slate-400">{dataSourceNote}</p>
-            )}
-          </div>
-        )}
       </main>
     </div>
   );

@@ -118,10 +118,8 @@ function calcRemainingHours(businessHours?: string): number {
 }
 
 /** 把真实数据源映射为调度雷达吃得的 FoodTruck[] */
-function buildTrucks(props: DynamicFeedsPageViewProps): {
-  trucks: DispatchRadarAppProps['initialTrucks'];
-  hasRealOrders: boolean;
-} {  const configs = getAllTruckConfigs();
+function buildTrucks(props: DynamicFeedsPageViewProps): DispatchRadarAppProps['initialTrucks'] {
+  const configs = getAllTruckConfigs();
   const statuses = getAllTruckBusinessStatuses();
   const activeId = getActiveTruckConfig()?.id || ''; // 配置级 id，如 'truck-01'
   const orders = resolveOrders(props.orders);
@@ -157,7 +155,7 @@ function buildTrucks(props: DynamicFeedsPageViewProps): {
       distanceKm = calculateGeodesicDistanceKm(baseLat, baseLng, config.latitude, config.longitude);
       bearingDeg = calculateGeodesicBearing(baseLat, baseLng, config.latitude, config.longitude);
     } else {
-      // 无坐标时的中性兜底（源码默认值在 dataSourceNote 中说明）
+      // 无坐标时的中性兜底
       distanceKm = 1.0;
       bearingDeg = 0;
     }
@@ -236,7 +234,7 @@ function buildTrucks(props: DynamicFeedsPageViewProps): {
     };
   });
 
-  return { trucks, hasRealOrders: orders.length > 0 };
+  return trucks;
 }
 
 export const DynamicFeedsPageView: FC<DynamicFeedsPageViewProps> = (props) => {
@@ -257,12 +255,7 @@ export const DynamicFeedsPageView: FC<DynamicFeedsPageViewProps> = (props) => {
     };
   }, []);
 
-  const { trucks, hasRealOrders } = useMemo(() => buildTrucks(props), [orders, tick]);
-
-  // 数据来源诚实标注
-  const dataSourceNote = `车队 / 营业状态：本机配置 · 排队数：${
-    hasRealOrders ? '真实订单' : '当前无进行中订单'
-  } · 净水/灰水/厨房温控/抽风风量等工况为演示值，未接入真实传感器`;
+  const { trucks } = useMemo(() => buildTrucks(props), [orders, tick]);
 
   // 切换基准车：写 obsidian_active_truck_id（主站已有键，其它页面会读），并广播让其它页同步
   const handleSetBaseline: DispatchRadarAppProps['onSetBaseline'] = (shortId) => {
@@ -303,7 +296,6 @@ export const DynamicFeedsPageView: FC<DynamicFeedsPageViewProps> = (props) => {
     <DispatchRadarApp
       embedded={embedded}
       initialTrucks={trucks}
-      dataSourceNote={dataSourceNote}
       hoursHistory={(configId: string) => getTruckConfigHistory(configId)}
       onBack={props.onBackToMenu}
       onSetBaseline={handleSetBaseline}
