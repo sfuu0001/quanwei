@@ -87,7 +87,7 @@ Vite 产物文件名自带内容哈希（`index-b1hm9_fh.js`、`Chat-HistoryMess
 1. `vite.config.ts` 的 `define` 里**禁止**出现任何随构建变化的量（时间、随机、pid、机器名、路径）。
    需要展示构建时间 → 用运行时时间，不要塞进包。
 2. `__APP_BUILD_TIMESTAMP__` 固定空串（全仓无消费方，留着只是噪声）。
-3. 每次部署都记录**源码内容指纹 + 环境指纹**：`latest.meta` = `COMMIT TS tree=<hash8> node=<ver> lock=<lockfile hash8>`。
+3. 每次部署都记录**源码内容指纹 + 环境指纹**：`latest.meta` = `COMMIT TS build=v2.9.<hash8> node=<ver> lock=<lockfile hash8>`（build 必须与产物内 `__APP_BUILD_VERSION__` 逐字一致，由 `.build-version` sidecar 传递）。
    首字段必须是 commit —— 部署脚本靠它做「回退式部署拦截」的祖先校验。
 4. 脏树产物**禁止上生产**。`--allow-dirty` 只用于本地排查；线上版本必须能对应一个 commit。
 
@@ -103,9 +103,9 @@ bash scripts/deploy-prod.sh --dry-run      # 无源码改动时应为：新分�
 
 | 现象 | 判断 | 处理 |
 | :--- | :--- | :--- |
-| `tree=` 不同 | 构建输入内容真的变了 | 正常发布 |
-| `tree=` 相同、`lock=` 不同 | 依赖树漂移 | 恢复 lockfile → `npm ci` → 重建 |
-| `tree=` 相同、`node=` 不同 | 构建环境漂移 | 用 meta 记录的 node 版本重建 |
+| `build=` 不同 | 构建输入内容真的变了 | 正常发布 |
+| `build=` 相同、`lock=` 不同 | 依赖树漂移 | 恢复 lockfile → `npm ci` → 重建 |
+| `build=` 相同、`node=` 不同 | 构建环境漂移 | 用 meta 记录的 node 版本重建 |
 | 版本串带 `-dirty` | 有未提交的构建输入改动 | 先 commit；不要 `--allow-dirty` 上线 |
 | 版本串是 `v2.9.local` | 构建机上没有 `.git` | 在仓库内构建，或注入 `APP_BUILD_VERSION` |
 

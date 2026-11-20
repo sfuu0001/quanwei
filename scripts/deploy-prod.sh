@@ -303,10 +303,13 @@ printf '%s\t%s\t%s\t%s\n' "$ENTRY" "$MD5" "$COMMIT" "$(date '+%Y-%m-%d %H:%M:%S'
 # 写远端源码新鲜度记录（任何树下次部署都会比对，防回退式部署）
 # 2026-11-20：附带记录「源码树哈希 / node 版本 / lockfile 哈希」——
 # 产物哈希对不上时，能立刻判断是源码变了、还是构建环境漂移了。
-TREE_HASH="$(git show -s --format=%T HEAD 2>/dev/null | cut -c1-8 || echo '-')"
+# 构建版本串由 vite.config 写入 .build-version，与产物内 __APP_BUILD_VERSION__ 完全一致
+BUILD_VER="$(cat .build-version 2>/dev/null | tr -d '
+')"
+[ -n "${BUILD_VER:-}" ] || BUILD_VER='-'
 NODE_VER="$(node -v 2>/dev/null | tr -d 'v' || echo '-')"
 LOCK_HASH="$([ -f package-lock.json ] && sha1sum package-lock.json | cut -c1-8 || echo none)"
-META_LINE="$COMMIT $TS tree=$TREE_HASH node=$NODE_VER lock=$LOCK_HASH"
+META_LINE="$COMMIT $TS build=$BUILD_VER node=$NODE_VER lock=$LOCK_HASH"
 if ! "${SSH[@]}" "$HOST" "echo '$META_LINE' | sudo tee $BAK/releases/latest.meta > /dev/null && sudo chown 197609:197609 $BAK/releases/latest.meta" 2>/dev/null; then
   echo "⚠ 警告：latest.meta 写入失败——下次部署的「回退式部署拦截」将失效，请手动补写：$META_LINE"
 fi
@@ -315,7 +318,7 @@ cat <<EOF
 
 ============== 部署完成（$MODE）==============
   基线 commit : $COMMIT（$BRANCH）
-  源码树指纹  : $TREE_HASH   node $NODE_VER   lock $LOCK_HASH
+  构建版本    : $BUILD_VER   node $NODE_VER   lock $LOCK_HASH
   入口文件    : $ENTRY
   index md5   : $MD5
   线上地址    : http://8.218.78.55/

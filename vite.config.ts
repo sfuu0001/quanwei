@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import { execSync, type ExecSyncOptionsWithStringEncoding } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import {defineConfig} from 'vite';
 
 /**
@@ -312,7 +312,7 @@ function nonBlockingAppCss() {
   };
 }
 
-export default defineConfig(() => {
+export default defineConfig(({ command }) => {
   /**
    * 构建版本指纹（2026-11-20 改造：与源码 bind，而非与「构建时刻」bind）
    * --------------------------------------------------------------------------
@@ -346,6 +346,15 @@ export default defineConfig(() => {
   console.log(
     `[build] 构建版本 ${buildVersion}（来源：${stamp.source}）· commit ${commitSha} · node ${process.version} · lock ${lockHash}`
   );
+  // 产物与部署记录必须用同一个版本串：写一个 sidecar 给 deploy-prod.sh 读，
+  // 避免「产物里是 build 哈希、meta 里是整树哈希」两套指纹互相打架。
+  if (command === 'build') {
+    try {
+      writeFileSync(path.join(__dirname, '.build-version'), buildVersion, 'utf8');
+    } catch {
+      console.warn('[build] ⚠ 写入 .build-version 失败，部署 meta 会缺少构建版本');
+    }
+  }
 
   return {
     // 【2026-10-10 探针专用】主号沙箱跑 vite dev 时跨账号 node_modules/.vite 写入

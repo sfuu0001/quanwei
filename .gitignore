@@ -35,3 +35,6 @@ scripts/cw-r*.png
 scripts/m-*.png
 scripts/*.png
 scripts/*.html
+
+# 构建版本 sidecar（vite 构建时生成，部署脚本读取）
+.build-version
