@@ -34,10 +34,18 @@
 
 ```bash
 cd C:/Users/Public/wb-p0-ws
-git log --oneline -3      # 上一个会话做了什么
-git status --porcelain    # 有没有不属于自己的改动 → 有则走任务树（§0·并发）
+bash scripts/rules.sh     # ① 先看规则总索引（也可 --brief 只看四条高频红线）
+git log --oneline -3      # ② 上一个会话做了什么
+git status --porcelain    # ③ 有没有不属于自己的改动 → 有则走任务树（§0·并发）
 # 读 §0（部署/并发/指纹）+ 本次任务相关章节（UI 必读 §4/§5/§6）
 ```
+
+**规则不是靠自觉，有两道被动提醒**：
+
+| 机制 | 触发时机 | 作用 |
+| :--- | :--- | :--- |
+| `bash scripts/rules.sh` / `--brief` | 随时手动；**每次部署开头自动播报** | 从 AGENTS.md 现抽索引，不会有两份说法 |
+| `.githooks/pre-commit`（`bash scripts/install-hooks.sh` 安装） | `git commit` 时 | 新增代码若出现 `font-mono` 直接拦下（§4），存量 3000+ 处不挡人 |
 
 **收尾三件套**：`git commit`（按文件挑，不 `add -A`）→ `bash scripts/deploy-prod.sh`（脏树会被拒）→ 追加 `.workbuddy/memory/YYYY-MM-DD.md` 日志。
 
@@ -226,6 +234,8 @@ TENCENT_COS_REGION=ap-shanghai
 3. **存量不清零**：全仓仍有约 3100 处 `font-mono`（历史存量，视觉无害）。禁止为此发起「全站替换」式大改——
    收益只是代码整洁，风险是满站视觉漂移；改到哪个文件就顺手清哪个文件。
 4. **本次已清理**：登录门禁 / 调度雷达 / 卡片背景页签三个文件共 114 处已改为 `tabular-nums`（2026-11-20）。
+5. **提交前自动拦截**：`.githooks/pre-commit` 会扫暂存区 `src/**` 的新增行，出现 `font-mono` 直接拒绝提交。
+   安装一次即可（`bash scripts/install-hooks.sh`，设 `core.hooksPath=.githooks`）；新克隆/任务树要各自装。
 
 ---
 

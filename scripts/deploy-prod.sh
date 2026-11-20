@@ -50,6 +50,8 @@ cd "$PROJ"
 COMMIT="$(git rev-parse --short HEAD 2>/dev/null || echo 'no-git')"
 BRANCH="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo '-')"
 DIRTY="$(git status --porcelain 2>/dev/null | wc -l | tr -d ' ')"
+# 每次部署都把最常违反的规则播报一遍（内容取自 AGENTS.md，不复制维护）
+bash "$PROJ/scripts/rules.sh" --brief || true
 say "项目：$PROJ"
 say "基线：$BRANCH@$COMMIT  未提交文件：$DIRTY  模式：$MODE"
 
