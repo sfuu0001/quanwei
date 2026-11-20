@@ -8,10 +8,8 @@
    body/:root 的字体与底色不移植——宿主有自己的排版基线。
    ============================================================================ */
 
-/* 精密直角圆角 */
-.dr-scope .rounded-precision {
-  border-radius: 3px;
-}
+/* 圆角 2026-11-20：原 3px「精密直角」rounded-precision 已按母版分级迁移为
+   rounded-xl(容器12px) / rounded-lg(按钮8px) / rounded-full(胶囊)，此定义无引用故删除 */
 
 /* 发丝级工控测绘网格 */
 .dr-scope .radar-spatial-grid {

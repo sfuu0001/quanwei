@@ -500,7 +500,7 @@ function FleetTile({
       whileTap={{ scale: 0.985 }}
       whileHover={{ y: -1 }}
       transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-      className={`relative flex flex-col h-full text-left bg-white border rounded-precision shadow-2xs hover:shadow-sm transition-shadow overflow-hidden px-2 pt-1.5 pb-1.5 ${
+      className={`relative flex flex-col h-full text-left bg-white border rounded-xl shadow-2xs hover:shadow-sm transition-shadow overflow-hidden px-2 pt-1.5 pb-1.5 ${
         hasBackdrop(truck.cardBackground) ? 'isolate' : ''
       } ${truck.isBaseline ? 'border-[#006494]/45 ring-1 ring-[#006494]/15' : 'border-[#D3D1CB]'}`}
     >
@@ -511,7 +511,7 @@ function FleetTile({
       <div className="flex items-center justify-between gap-1 pl-1">
         <span className="tabular-nums text-[10px] font-bold text-[#006494] leading-none">#{truck.id}</span>
         <span
-          className={`flex items-center gap-0.5 text-[8.5px] font-bold leading-none px-1 py-[2px] rounded-[2px] border ${sv.text} ${sv.bg} ${sv.border}`}
+          className={`flex items-center gap-0.5 text-[8.5px] font-bold leading-none px-1 py-[2px] rounded-full border ${sv.text} ${sv.bg} ${sv.border}`}
         >
           <span className={`w-1 h-1 rounded-full ${sv.dot}`} />
           {truck.statusLabel}
@@ -611,7 +611,7 @@ function FleetDetail({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
       transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-      className={`col-span-2 relative bg-white border rounded-precision shadow-sm overflow-hidden ${
+      className={`col-span-2 relative bg-white border rounded-xl shadow-sm overflow-hidden ${
         hasBackdrop(truck.cardBackground) ? 'isolate' : ''
       } ${truck.isBaseline ? 'border-[#006494]/45' : 'border-[#D3D1CB]'}`}
     >
@@ -623,7 +623,7 @@ function FleetDetail({
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="tabular-nums text-[10px] font-bold text-[#006494] bg-[#f1f5f9] px-1 py-[1px] rounded-[2px]">
+              <span className="tabular-nums text-[10px] font-bold text-[#006494] bg-[#f1f5f9] px-1 py-[1px] rounded-lg">
                 #{truck.id}
               </span>
               <span className="text-[13.5px] font-bold text-[#0f172a] truncate">{truck.name}</span>
@@ -637,7 +637,7 @@ function FleetDetail({
                 </>
               )}
               {truck.businessIsOverride && (
-                <span className="shrink-0 text-[8.5px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1 rounded-[2px]">
+                <span className="shrink-0 text-[8.5px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1 rounded-full">
                   临时调整
                 </span>
               )}
@@ -645,7 +645,7 @@ function FleetDetail({
           </div>
           <div className="flex items-center gap-1 shrink-0">
             <span
-              className={`text-[9px] font-bold px-1 py-[2px] rounded-[2px] border ${sv.text} ${sv.bg} ${sv.border}`}
+              className={`text-[9px] font-bold px-1 py-[2px] rounded-full border ${sv.text} ${sv.bg} ${sv.border}`}
             >
               {truck.statusLabel}
             </span>
@@ -653,7 +653,7 @@ function FleetDetail({
               type="button"
               onClick={onToggle}
               aria-label="收起详情"
-              className="w-6 h-6 border border-[#D3D1CB] rounded-precision flex items-center justify-center text-[#64748b] hover:bg-gray-50 cursor-pointer"
+              className="w-6 h-6 border border-[#D3D1CB] rounded-lg flex items-center justify-center text-[#64748b] hover:bg-gray-50 cursor-pointer"
             >
               <ChevronDown className="w-3 h-3 rotate-180" />
             </button>
@@ -661,7 +661,7 @@ function FleetDetail({
         </div>
 
         {/* 主厨通告：展开态给全文，不再截成残句 */}
-        <div className="mt-2 border-l-2 border-amber-300 bg-amber-50/50 px-2 py-1 rounded-r-[2px]">
+        <div className="mt-2 border-l-2 border-amber-300 bg-amber-50/50 px-2 py-1 rounded-r-lg">
           <div className="flex items-center gap-1 text-[9px] font-bold text-amber-700">
             <span className="w-1 h-1 rounded-full bg-amber-500" />
             主厨通告
@@ -675,7 +675,7 @@ function FleetDetail({
         {/* 六读数 3×2 网格 */}
         <div className="mt-2 grid grid-cols-3 gap-1">
           {readouts.map(item => (
-            <div key={item.label} className="border border-[#D3D1CB]/70 rounded-[2px] bg-[#f8fafc] px-1.5 py-1">
+            <div key={item.label} className="border border-[#D3D1CB]/70 rounded-lg bg-[#f8fafc] px-1.5 py-1">
               <div className="text-[8.5px] text-[#94a3b8] leading-none">{item.label}</div>
               <div className="mt-1 tabular-nums text-[11.5px] font-bold text-[#0f172a] leading-none truncate">
                 {item.value}
@@ -691,7 +691,7 @@ function FleetDetail({
           <button
             type="button"
             onClick={onOpenSpecs}
-            className="flex items-center gap-1 text-[10px] text-[#64748b] px-1.5 py-1 border border-[#D3D1CB] rounded-precision hover:bg-gray-50 cursor-pointer"
+            className="flex items-center gap-1 text-[10px] text-[#64748b] px-1.5 py-1 border border-[#D3D1CB] rounded-lg hover:bg-gray-50 cursor-pointer"
           >
             <FileText className="w-3 h-3" />
             时空细则
@@ -699,7 +699,7 @@ function FleetDetail({
           <button
             type="button"
             onClick={onTransfer}
-            className="flex items-center gap-1 text-[10px] text-[#006494] px-1.5 py-1 border border-[#D3D1CB] rounded-precision hover:bg-sky-50 cursor-pointer"
+            className="flex items-center gap-1 text-[10px] text-[#006494] px-1.5 py-1 border border-[#D3D1CB] rounded-lg hover:bg-sky-50 cursor-pointer"
           >
             <ArrowRightLeft className="w-3 h-3" />
             协同转单
@@ -708,7 +708,7 @@ function FleetDetail({
             <button
               type="button"
               onClick={onSetBaseline}
-              className="flex items-center gap-1 text-[10px] text-[#0f172a] px-1.5 py-1 border border-[#D3D1CB] rounded-precision hover:bg-gray-50 cursor-pointer"
+              className="flex items-center gap-1 text-[10px] text-[#0f172a] px-1.5 py-1 border border-[#D3D1CB] rounded-lg hover:bg-gray-50 cursor-pointer"
             >
               <MapPin className="w-3 h-3" />
               设为基准
@@ -718,7 +718,7 @@ function FleetDetail({
             type="button"
             whileTap={{ scale: 0.94 }}
             onClick={onCallOrder}
-            className="ml-auto bg-[#0b4a6f] text-white rounded-precision px-2.5 py-1 text-[10.5px] font-bold shadow-sm whitespace-nowrap cursor-pointer"
+            className="ml-auto bg-[#0b4a6f] text-white rounded-lg px-2.5 py-1 text-[10.5px] font-bold shadow-sm whitespace-nowrap cursor-pointer"
           >
             呼叫备餐
           </motion.button>
@@ -751,7 +751,7 @@ function FleetSummary({
   ];
 
   return (
-    <div className="relative bg-[#f8fafc] border border-dashed border-[#D3D1CB] rounded-precision px-2 pt-1.5 pb-1.5 flex flex-col justify-between">
+    <div className="relative bg-[#f8fafc] border border-dashed border-[#D3D1CB] rounded-xl px-2 pt-1.5 pb-1.5 flex flex-col justify-between">
       <div className="flex items-center justify-between">
         <span className="tabular-nums text-[8px] uppercase tracking-[0.16em] text-[#94a3b8]">FLEET OPS</span>
         <span className="tabular-nums text-[9px] font-bold text-[#64748b]">
@@ -817,19 +817,19 @@ function TruckPosterCard({
 
   return (
     <article
-      className={`relative bg-white border border-[#D3D1CB] rounded-precision shadow-sm flex flex-col overflow-visible ${
+      className={`relative bg-white border border-[#D3D1CB] rounded-xl shadow-sm flex flex-col overflow-visible ${
         hasBackdrop(truck.cardBackground) ? 'isolate' : ''
       }`}
     >
       <CardBackdrop bg={truck.cardBackground} />
       {/* 顶部强调条（基准蓝 / 服务橙 / 打烊灰） */}
-      <div className={`h-1 w-full rounded-t-precision ${truck.isBaseline ? 'bg-[#006494]' : isService ? 'bg-[#e07b22]' : 'bg-[#94a3b8]'}`} />
+      <div className={`h-1 w-full rounded-t-xl ${truck.isBaseline ? 'bg-[#006494]' : isService ? 'bg-[#e07b22]' : 'bg-[#94a3b8]'}`} />
 
       {/* 头部：车号 + 名称 + 地址 + 状态 */}
       <div className="px-3 pt-2.5 pb-2">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-9 h-9 rounded-[4px] bg-[#0f172a] text-white flex items-center justify-center tabular-nums font-bold text-[13px] shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-[#0f172a] text-white flex items-center justify-center tabular-nums font-bold text-[13px] shrink-0">
               #{truck.id}
             </div>
             <div className="min-w-0">
@@ -890,7 +890,7 @@ function TruckPosterCard({
 
       {/* 距离 + 排队（双列大数字） */}
       <div className="mx-3 mt-3 grid grid-cols-2 gap-2">
-        <div className="bg-[#f8fafc] border border-[#D3D1CB]/60 rounded-precision p-2.5">
+        <div className="bg-[#f8fafc] border border-[#D3D1CB]/60 rounded-xl p-2.5">
           <div className="text-[10.5px] text-[#64748b] flex items-center gap-1">
             <Compass className="w-3 h-3 shrink-0" />当前位置距离
           </div>
@@ -902,7 +902,7 @@ function TruckPosterCard({
           </div>
           <div className="text-[10px] text-[#94a3b8] mt-1 tabular-nums">专送半径 {truck.deliveryRadiusKm.toFixed(1)}km</div>
         </div>
-        <div className="bg-[#f8fafc] border border-[#D3D1CB]/60 rounded-precision p-2.5">
+        <div className="bg-[#f8fafc] border border-[#D3D1CB]/60 rounded-xl p-2.5">
           <div className="text-[10.5px] text-[#64748b] flex items-center gap-1">
             <FileText className="w-3 h-3 shrink-0" />排队情况
           </div>
@@ -919,7 +919,7 @@ function TruckPosterCard({
       </div>
 
       {/* 是否支持外送（重点徽标） */}
-      <div className="mx-3 mt-2 flex items-center justify-between bg-[#f8fafc] border border-[#D3D1CB]/60 rounded-precision px-2.5 py-2">
+      <div className="mx-3 mt-2 flex items-center justify-between bg-[#f8fafc] border border-[#D3D1CB]/60 rounded-xl px-2.5 py-2">
         <span className="text-[11px] font-semibold text-[#64748b] flex items-center gap-1">
           <Truck className="w-3.5 h-3.5" />外送服务
         </span>
@@ -933,7 +933,7 @@ function TruckPosterCard({
       </div>
 
       {/* 主厨通告（重点字段 · 两行全文） */}
-      <div className="mx-3 mt-2 bg-[#f4f6fa] border border-sky-900/10 rounded-precision px-2.5 py-2">
+      <div className="mx-3 mt-2 bg-[#f4f6fa] border border-sky-900/10 rounded-xl px-2.5 py-2">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-bold text-[#006494] flex items-center gap-1">
             <span className={`w-1.5 h-1.5 rounded-full ${truck.chefAnnouncement.badgeColor} ${isService ? 'animate-pulse' : ''}`} />
@@ -951,7 +951,7 @@ function TruckPosterCard({
         <button
           type="button"
           onClick={onOpenSpecs}
-          className="flex items-center space-x-1 text-[#64748b] text-[11px] px-1 py-1 rounded cursor-pointer whitespace-nowrap"
+          className="flex items-center space-x-1 text-[#64748b] text-[11px] px-1 py-1 rounded-lg cursor-pointer whitespace-nowrap"
         >
           <FileText className="w-3.5 h-3.5" />
           <span>时空细则</span>
@@ -961,7 +961,7 @@ function TruckPosterCard({
           <button
             type="button"
             onClick={onCallOrder}
-            className="bg-[#0b4a6f] text-white rounded-precision px-2.5 py-1.5 text-[12px] font-bold shadow-sm cursor-pointer whitespace-nowrap"
+            className="bg-[#0b4a6f] text-white rounded-lg px-2.5 py-1.5 text-[12px] font-bold shadow-sm cursor-pointer whitespace-nowrap"
           >
             呼叫备餐
           </button>
@@ -971,7 +971,7 @@ function TruckPosterCard({
               onClick={(e) => { e.stopPropagation(); setMoreOpen(v => !v); }}
               aria-label="更多操作"
               aria-expanded={moreOpen}
-              className="w-8 h-8 border border-[#D3D1CB] rounded-precision flex items-center justify-center text-[#64748b] cursor-pointer"
+              className="w-8 h-8 border border-[#D3D1CB] rounded-lg flex items-center justify-center text-[#64748b] cursor-pointer"
             >
               <span className="text-xs tracking-tighter leading-none">•••</span>
             </button>
@@ -982,7 +982,7 @@ function TruckPosterCard({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.96 }}
                   transition={{ type: 'spring', stiffness: 480, damping: 26 }}
-                  className="absolute bottom-full right-0 mb-1 w-32 bg-white border border-[#D3D1CB] rounded-precision shadow-xl py-1 z-40"
+                  className="absolute bottom-full right-0 mb-1 w-32 bg-white border border-[#D3D1CB] rounded-xl shadow-xl py-1 z-40"
                   onClick={(e) => e.stopPropagation()}
                 >
                   {truck.isBaseline ? (
@@ -1465,7 +1465,7 @@ export default function App({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -15, scale: 0.9 }}
               transition={{ type: 'spring', stiffness: 450, damping: 25 }}
-              className="fixed top-3 left-1/2 -translate-x-1/2 z-50 max-w-[90%] bg-[#0f172a] text-sky-200 border border-sky-500/40 px-3 py-1.5 rounded-precision shadow-xl text-[11px] tabular-nums flex items-center space-x-2 pointer-events-none"
+              className="fixed top-3 left-1/2 -translate-x-1/2 z-50 max-w-[90%] bg-[#0f172a] text-sky-200 border border-sky-500/40 px-3 py-1.5 rounded-xl shadow-xl text-[11px] tabular-nums flex items-center space-x-2 pointer-events-none"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-ping"></span>
               <span>{notification}</span>
@@ -1491,7 +1491,7 @@ export default function App({
                 aria-label="返回点餐"
                 title="返回点餐"
                 type="button"
-                className="w-8 h-8 flex items-center justify-center text-[#006494] hover:bg-slate-100 transition-colors rounded-[3px] bg-white border border-[#D3D1CB] active:scale-95 cursor-pointer shadow-xs flex-shrink-0"
+                className="w-8 h-8 flex items-center justify-center text-[#006494] hover:bg-slate-100 transition-colors rounded-lg bg-white border border-[#D3D1CB] active:scale-95 cursor-pointer shadow-xs flex-shrink-0"
               >
                 <span className="material-symbols-outlined text-[18px]">arrow_back</span>
               </motion.button>
@@ -1513,7 +1513,7 @@ export default function App({
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.94 }}
                 onClick={() => { triggerVibrate(); setSearchExpanded(v => !v); }}
-                className={`flex items-center justify-center w-7 h-7 rounded-precision border shadow-xs transition-colors cursor-pointer ${
+                className={`flex items-center justify-center w-7 h-7 rounded-lg border shadow-xs transition-colors cursor-pointer ${
                   searchExpanded
                     ? 'bg-[#006494] text-white border-[#006494]'
                     : 'bg-white border-[#D3D1CB] text-[#0f172a] hover:bg-gray-50'
@@ -1532,7 +1532,7 @@ export default function App({
                 }}
                 title={viewMode === 'radar' ? '切换到列表视图' : '切换到矩阵（全息）视图'}
                 aria-label="切换视图模式"
-                className={`w-8 h-8 flex items-center justify-center border rounded-precision shadow-xs transition-all cursor-pointer ${
+                className={`w-8 h-8 flex items-center justify-center border rounded-lg shadow-xs transition-all cursor-pointer ${
                   viewMode === 'radar' 
                     ? 'bg-[#006494] text-white border-[#006494]' 
                     : 'bg-white border-[#D3D1CB] text-[#0f172a] hover:bg-gray-50'
@@ -1560,7 +1560,7 @@ export default function App({
           className="mx-3 mt-2.5"
         >
           <div
-            className={`relative overflow-hidden rounded-precision border border-[#D3D1CB] bg-white/95 backdrop-blur-md shadow-sm ${
+            className={`relative overflow-hidden rounded-xl border border-[#D3D1CB] bg-white/95 backdrop-blur-md shadow-sm ${
               hasBackdrop(baselineTruck.cardBackground) ? 'isolate' : ''
             }`}
           >
@@ -1577,7 +1577,7 @@ export default function App({
                     BASELINE DECK · 基准指挥台
                   </div>
                   <div className="mt-1 flex items-baseline gap-1.5 min-w-0">
-                    <span className="shrink-0 tabular-nums text-[10px] font-bold text-sky-700 bg-sky-50 px-1 py-[1px] rounded-[2px]">
+                    <span className="shrink-0 tabular-nums text-[10px] font-bold text-sky-700 bg-sky-50 px-1 py-[1px] rounded-lg">
                       #{baselineTruck.id}
                     </span>
                     <h2 className="text-[15px] font-bold text-slate-900 leading-tight truncate">
@@ -1595,7 +1595,7 @@ export default function App({
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
                   <span
-                    className={`text-[9px] font-bold px-1 py-[2px] rounded-[2px] border ${
+                    className={`text-[9px] font-bold px-1 py-[2px] rounded-full border ${
                       baselineTruck.status === 'standby'
                         ? 'text-slate-500 bg-slate-50 border-slate-200'
                         : 'text-emerald-700 bg-emerald-50 border-emerald-200'
@@ -1610,7 +1610,7 @@ export default function App({
                       triggerVibrate();
                       setSelectedTruckForSpecs(baselineTruck);
                     }}
-                    className="w-6 h-6 border border-slate-200 rounded-precision text-slate-500 hover:bg-slate-50 hover:text-slate-800 flex items-center justify-center cursor-pointer"
+                    className="w-6 h-6 border border-slate-200 rounded-lg text-slate-500 hover:bg-slate-50 hover:text-slate-800 flex items-center justify-center cursor-pointer"
                   >
                     <FileText className="w-3 h-3" />
                   </button>
@@ -1671,7 +1671,7 @@ export default function App({
                     setOrderModalTruck(baselineTruck);
                     setOrderCart({});
                   }}
-                  className="shrink-0 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 rounded-precision px-2.5 py-1 text-[10.5px] font-bold cursor-pointer whitespace-nowrap"
+                  className="shrink-0 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 rounded-lg px-2.5 py-1 text-[10.5px] font-bold cursor-pointer whitespace-nowrap"
                 >
                   呼叫备餐
                 </motion.button>
@@ -1715,7 +1715,7 @@ export default function App({
                 setShowBaselinePicker(prev => !prev);
                 setShowSortPicker(false);
               }}
-              className="w-full bg-white border border-[#D3D1CB] rounded-precision px-2 py-1.5 flex items-center justify-between text-left shadow-xs active:bg-gray-50 cursor-pointer"
+              className="w-full bg-white border border-[#D3D1CB] rounded-lg px-2 py-1.5 flex items-center justify-between text-left shadow-xs active:bg-gray-50 cursor-pointer"
               type="button"
             >
               <div className="flex items-center space-x-1.5 min-w-0">
@@ -1734,7 +1734,7 @@ export default function App({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -6, scale: 0.95 }}
                   transition={{ type: 'spring', stiffness: 450, damping: 25 }}
-                  className="absolute top-full left-0 right-0 mt-1 bg-white border border-[#D3D1CB] rounded-precision shadow-xl py-1 z-40"
+                  className="absolute top-full left-0 right-0 mt-1 bg-white border border-[#D3D1CB] rounded-xl shadow-xl py-1 z-40"
                 >
                   <div className="px-2.5 py-1 text-[10px] tabular-nums text-[#64748b] border-b border-[#D3D1CB]">
                     选择重定位标定基准站：
@@ -1752,7 +1752,7 @@ export default function App({
                         <span className="text-[12px] text-[#0f172a]">{truck.name}</span>
                       </div>
                       {truck.isBaseline && (
-                        <span className="text-[10px] text-sky-700 font-bold bg-sky-50 px-1 rounded-precision border border-sky-200">
+                        <span className="text-[10px] text-sky-700 font-bold bg-sky-50 px-1 rounded-full border border-sky-200">
                           当前基准
                         </span>
                       )}
@@ -1775,7 +1775,7 @@ export default function App({
               }}
               title={`排序方式：${sortMode === 'distance' ? '时空近序' : sortMode === 'queue' ? '排队升序' : sortMode === 'hours' ? '余量最长' : '起送最低'}`}
               aria-label="排序方式"
-              className="h-[30px] px-1.5 bg-white border border-[#D3D1CB] rounded-precision flex items-center gap-1 shadow-xs active:bg-gray-50 cursor-pointer"
+              className="h-[30px] px-1.5 bg-white border border-[#D3D1CB] rounded-lg flex items-center gap-1 shadow-xs active:bg-gray-50 cursor-pointer"
               type="button"
             >
               <ArrowUpDown className="w-3 h-3 text-[#0f172a]" />
@@ -1792,7 +1792,7 @@ export default function App({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -6, scale: 0.95 }}
                   transition={{ type: 'spring', stiffness: 450, damping: 25 }}
-                  className="absolute top-full right-0 w-32 mt-1 bg-white border border-[#D3D1CB] rounded-precision shadow-xl py-1 z-40"
+                  className="absolute top-full right-0 w-32 mt-1 bg-white border border-[#D3D1CB] rounded-xl shadow-xl py-1 z-40"
                 >
                   {[
                     { key: 'distance', label: '时空近序' },
@@ -1829,7 +1829,7 @@ export default function App({
             onClick={handleScan}
             aria-label="重新巡检"
             title="重新巡检"
-            className="w-[30px] h-[30px] bg-white border border-[#D3D1CB] rounded-precision flex items-center justify-center text-[#0f172a] hover:bg-gray-50 shadow-xs active:bg-gray-100 flex-shrink-0 cursor-pointer"
+            className="w-[30px] h-[30px] bg-white border border-[#D3D1CB] rounded-lg flex items-center justify-center text-[#0f172a] hover:bg-gray-50 shadow-xs active:bg-gray-100 flex-shrink-0 cursor-pointer"
             type="button"
           >
             <motion.div
@@ -1857,7 +1857,7 @@ export default function App({
               whileFocus={{ scale: 1.01, borderColor: '#006494' }}
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-[#D3D1CB] rounded-precision pl-8 pr-8 py-1.5 text-[12px] text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none focus:ring-1 focus:ring-sky-600 focus:border-sky-600 shadow-xs transition-shadow"
+              className="w-full bg-white border border-[#D3D1CB] rounded-lg pl-8 pr-8 py-1.5 text-[12px] text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none focus:ring-1 focus:ring-sky-600 focus:border-sky-600 shadow-xs transition-shadow"
               placeholder="搜索编号 / 商圈 / 菜品"
               type="text"
             />
@@ -1995,7 +1995,7 @@ export default function App({
               </div>
 
               {filteredTrucks.length === 0 ? (
-                <div className="mx-3 mt-2 bg-white border border-[#D3D1CB] rounded-precision p-6 text-center text-[12px] text-[#64748b]">
+                <div className="mx-3 mt-2 bg-white border border-[#D3D1CB] rounded-xl p-6 text-center text-[12px] text-[#64748b]">
                   无符合筛选条件的餐车站台
                 </div>
               ) : (
@@ -2111,7 +2111,7 @@ export default function App({
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    className="mt-2 bg-white border border-[#D3D1CB] rounded-precision p-8 text-center text-[#64748b]"
+                    className="mt-2 bg-white border border-[#D3D1CB] rounded-xl p-8 text-center text-[#64748b]"
                   >
                     <p className="text-sm font-medium">无符合筛选条件的餐车站台</p>
                     <motion.button
@@ -2211,14 +2211,14 @@ export default function App({
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: '100%', opacity: 0 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                className="w-full max-w-md bg-white rounded-t-lg sm:rounded-precision border border-[#D3D1CB] shadow-2xl p-4 max-h-[85vh] overflow-y-auto"
+                className="w-full max-w-md bg-white rounded-t-xl sm:rounded-xl border border-[#D3D1CB] shadow-2xl p-4 max-h-[85vh] overflow-y-auto"
               >
                 {/* Header */}
                 <div className="flex items-center justify-between border-b border-[#D3D1CB] pb-3 mb-3">
                   <div className="flex items-center space-x-2">
                     <motion.div 
                       whileHover={{ rotate: 10 }}
-                      className="w-8 h-8 rounded-precision bg-[#0f172a] text-sky-300 flex items-center justify-center tabular-nums font-bold text-xs"
+                      className="w-8 h-8 rounded-lg bg-[#0f172a] text-sky-300 flex items-center justify-center tabular-nums font-bold text-xs"
                     >
                       #{selectedTruckForSpecs.id}
                     </motion.div>
@@ -2231,7 +2231,7 @@ export default function App({
                     whileHover={{ scale: 1.15, rotate: 90 }}
                     whileTap={{ scale: 0.85 }}
                     onClick={() => setSelectedTruckForSpecs(null)}
-                    className="p-1 rounded hover:bg-gray-100 text-[#64748b] cursor-pointer"
+                    className="p-1 rounded-lg hover:bg-gray-100 text-[#64748b] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </motion.button>
@@ -2242,7 +2242,7 @@ export default function App({
                   {/* Power & Energy */}
                   <motion.div 
                     whileHover={{ scale: 1.01 }}
-                    className="bg-gray-50 border border-[#D3D1CB] p-2.5 rounded-precision"
+                    className="bg-gray-50 border border-[#D3D1CB] p-2.5 rounded-xl"
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="font-bold text-[#0f172a] flex items-center">
@@ -2267,12 +2267,12 @@ export default function App({
                   {/* Water Systems */}
                   <motion.div 
                     whileHover={{ scale: 1.01 }}
-                    className="bg-gray-50 border border-[#D3D1CB] p-2.5 rounded-precision"
+                    className="bg-gray-50 border border-[#D3D1CB] p-2.5 rounded-xl"
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="font-bold text-[#0f172a] flex items-center">
                         <Droplet className="w-3.5 h-3.5 text-sky-600 mr-1" /> 食品级水箱与循环
-                        <span className="ml-2 text-[9px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded px-1 py-0.5">
+                        <span className="ml-2 text-[9px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-1 py-0.5">
                           演示数据
                         </span>
                       </span>
@@ -2310,10 +2310,10 @@ export default function App({
                   </motion.div>
 
                   {/* Temperature HUD */}
-                  <div className="bg-gray-50 border border-[#D3D1CB] p-2.5 rounded-precision">
+                  <div className="bg-gray-50 border border-[#D3D1CB] p-2.5 rounded-xl">
                     <span className="font-bold text-[#0f172a] flex items-center mb-1.5">
                       <Thermometer className="w-3.5 h-3.5 text-rose-500 mr-1" /> 厨房设备温控遥测
-                      <span className="ml-2 text-[9px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded px-1 py-0.5">
+                      <span className="ml-2 text-[9px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-1 py-0.5">
                         演示数据 · 未接入真实传感器
                       </span>
                     </span>
@@ -2326,7 +2326,7 @@ export default function App({
                         <motion.div 
                           key={i}
                           whileHover={{ y: -2 }}
-                          className="bg-white border border-[#D3D1CB] p-1.5 rounded-precision"
+                          className="bg-white border border-[#D3D1CB] p-1.5 rounded-xl"
                         >
                           <span className="text-[9px] text-[#64748b] block">{item.label}</span>
                           <span className={`font-bold ${item.col}`}>{item.val}</span>
@@ -2351,7 +2351,7 @@ export default function App({
                           handleSetBaseline(selectedTruckForSpecs.id);
                           setSelectedTruckForSpecs(null);
                         }}
-                        className="flex-1 bg-white border border-[#006494] text-[#006494] py-2 rounded-precision font-bold hover:bg-sky-50 text-[11px] cursor-pointer"
+                        className="flex-1 bg-white border border-[#006494] text-[#006494] py-2 rounded-lg font-bold hover:bg-sky-50 text-[11px] cursor-pointer"
                       >
                         设为当前调度基准
                       </motion.button>
@@ -2363,7 +2363,7 @@ export default function App({
                         setSelectedTruckForSpecs(null);
                         setOrderModalTruck(selectedTruckForSpecs);
                       }}
-                      className="flex-1 bg-[#0b4a6f] text-white py-2 rounded-precision font-bold text-[11px] cursor-pointer"
+                      className="flex-1 bg-[#0b4a6f] text-white py-2 rounded-lg font-bold text-[11px] cursor-pointer"
                     >
                       呼叫厨房备餐
                     </motion.button>
@@ -2388,7 +2388,7 @@ export default function App({
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.88, opacity: 0 }}
                 transition={{ type: 'spring', stiffness: 360, damping: 25 }}
-                className="w-full max-w-sm bg-white rounded-precision border border-[#D3D1CB] shadow-2xl p-4"
+                className="w-full max-w-sm bg-white rounded-xl border border-[#D3D1CB] shadow-2xl p-4"
               >
                 <div className="flex items-center justify-between border-b border-[#D3D1CB] pb-2 mb-3">
                   <div className="flex items-center space-x-1.5">
@@ -2419,7 +2419,7 @@ export default function App({
                         whileHover={{ scale: 1.02, x: 2, borderColor: '#006494' }}
                         whileTap={{ scale: 0.95 }}
                         onClick={() => handleExecuteTransfer(transferOrderTruck.id, target.id)}
-                        className="w-full p-2 border border-[#D3D1CB] rounded-precision hover:bg-sky-50/40 text-left transition-colors flex items-center justify-between group cursor-pointer"
+                        className="w-full p-2 border border-[#D3D1CB] rounded-lg hover:bg-sky-50/40 text-left transition-colors flex items-center justify-between group cursor-pointer"
                       >
                         <div>
                           <div className="flex items-center space-x-1.5">
@@ -2440,7 +2440,7 @@ export default function App({
                 <motion.button
                   whileTap={{ scale: 0.96 }}
                   onClick={() => setTransferOrderTruck(null)}
-                  className="w-full bg-gray-100 text-[#64748b] py-2 rounded-precision text-xs font-medium hover:bg-gray-200 cursor-pointer"
+                  className="w-full bg-gray-100 text-[#64748b] py-2 rounded-lg text-xs font-medium hover:bg-gray-200 cursor-pointer"
                 >
                   取消转单
                 </motion.button>
@@ -2463,7 +2463,7 @@ export default function App({
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: '100%', opacity: 0 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                className="w-full max-w-md bg-white rounded-t-lg sm:rounded-precision border border-[#D3D1CB] shadow-2xl p-4 max-h-[85vh] overflow-y-auto"
+                className="w-full max-w-md bg-white rounded-t-xl sm:rounded-xl border border-[#D3D1CB] shadow-2xl p-4 max-h-[85vh] overflow-y-auto"
               >
                 <div className="flex items-center justify-between border-b border-[#D3D1CB] pb-2.5 mb-3">
                   <div className="flex items-center space-x-2">
@@ -2490,7 +2490,7 @@ export default function App({
                       <motion.div
                         key={item.id}
                         whileHover={{ scale: 1.01 }}
-                        className="flex items-center justify-between p-2 border border-[#D3D1CB] rounded-precision bg-gray-50/60"
+                        className="flex items-center justify-between p-2 border border-[#D3D1CB] rounded-xl bg-gray-50/60"
                       >
                         <div>
                           <div className="text-[12px] font-bold text-[#0f172a]">{item.name}</div>
@@ -2509,7 +2509,7 @@ export default function App({
                                 [item.id]: Math.max(0, (prev[item.id] || 0) - 1)
                               }));
                             }}
-                            className="w-6 h-6 border border-[#D3D1CB] rounded-precision flex items-center justify-center text-[#0f172a] disabled:opacity-30 bg-white cursor-pointer"
+                            className="w-6 h-6 border border-[#D3D1CB] rounded-lg flex items-center justify-center text-[#0f172a] disabled:opacity-30 bg-white cursor-pointer"
                           >
                             <Minus className="w-3 h-3" />
                           </motion.button>
@@ -2524,7 +2524,7 @@ export default function App({
                                 [item.id]: (prev[item.id] || 0) + 1
                               }));
                             }}
-                            className="w-6 h-6 border border-[#D3D1CB] rounded-precision flex items-center justify-center text-white bg-[#006494] disabled:opacity-30 shadow-xs cursor-pointer"
+                            className="w-6 h-6 border border-[#D3D1CB] rounded-lg flex items-center justify-center text-white bg-[#006494] disabled:opacity-30 shadow-xs cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
                           </motion.button>
@@ -2541,7 +2541,7 @@ export default function App({
                     placeholder="备注（如：少冰、外带）"
                     value={orderNotes}
                     onChange={e => setOrderNotes(e.target.value)}
-                    className="w-full bg-white border border-[#D3D1CB] rounded-precision px-2.5 py-1.5 text-[11px] placeholder:text-[#94a3b8] focus:outline-none focus:ring-1 focus:ring-sky-600"
+                    className="w-full bg-white border border-[#D3D1CB] rounded-lg px-2.5 py-1.5 text-[11px] placeholder:text-[#94a3b8] focus:outline-none focus:ring-1 focus:ring-sky-600"
                   />
                 </div>
 
@@ -2560,7 +2560,7 @@ export default function App({
                     whileHover={{ scale: 1.04, backgroundColor: '#0a2a44' }}
                     whileTap={{ scale: 0.92 }}
                     onClick={handleConfirmOrder}
-                    className="bg-[#0b4a6f] text-white px-4 py-2 rounded-precision text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                    className="bg-[#0b4a6f] text-white px-4 py-2 rounded-lg text-xs font-bold shadow-xs transition-colors cursor-pointer"
                   >
                     确认即刻呼叫
                   </motion.button>
@@ -2584,7 +2584,7 @@ export default function App({
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.88, opacity: 0 }}
                 transition={{ type: 'spring', stiffness: 360, damping: 25 }}
-                className="w-full max-w-sm bg-[#0e171b] border border-[#1e3a5f] text-sky-300 rounded-precision shadow-2xl p-4 tabular-nums text-[11px]"
+                className="w-full max-w-sm bg-[#0e171b] border border-[#1e3a5f] text-sky-300 rounded-xl shadow-2xl p-4 tabular-nums text-[11px]"
               >
                 <div className="flex items-center justify-between border-b border-[#1e3a5f] pb-2 mb-3">
                   <div className="flex items-center space-x-2 text-white">
@@ -2625,7 +2625,7 @@ export default function App({
                 </div>
 
                 {/* Simulated hex stream */}
-                <div className="mt-3 bg-[#080d10] p-2 border border-sky-900/60 rounded text-[9px] text-sky-400/90 leading-tight">
+                <div className="mt-3 bg-[#080d10] p-2 border border-sky-900/60 rounded-lg text-[9px] text-sky-400/90 leading-tight">
                   <div>[0x07E8] 08 04 41 0C 1A F8 00 00 | RPM:OK</div>
                   <div>[0x07E9] 08 03 41 05 5B 00 00 00 | TEMP:240C</div>
                   <div>[0x018F] 08 82 12 F0 11 00 00 00 | RTK:LOCK</div>
@@ -2636,7 +2636,7 @@ export default function App({
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.94 }}
                   onClick={() => setShowBusDiagnostics(false)}
-                  className="mt-3 w-full bg-[#163640] hover:bg-[#1f4c5a] text-sky-200 py-1.5 rounded-precision text-xs font-bold cursor-pointer"
+                  className="mt-3 w-full bg-[#163640] hover:bg-[#1f4c5a] text-sky-200 py-1.5 rounded-lg text-xs font-bold cursor-pointer"
                 >
                   关闭监视台
                 </motion.button>
