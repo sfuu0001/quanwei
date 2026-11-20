@@ -6,21 +6,33 @@ import {defineConfig} from 'vite';
 
 /**
  * 解析构建指纹：默认绑定 git（同一 commit → 同一版本串 → 产物可复现）
- * 失败（无 git / 非仓库）时退化为 `v2.9.local` 且时间戳留空，不阻断构建。
+ * 失败（无 git / 非仓库）时退化为 `v2.9.local` 并**大声告警**，不阻断构建。
+ *
+ * 2026-11-20 加固：
+ *   ① 脏树判定用 --untracked-files=no —— 只看已跟踪文件的改动。
+ *      实测：仓库根丢一个临时截图/日志（未跟踪）就会被 `git status --porcelain`
+ *      算成脏，版本串平白变成 `-dirty`，导致同一份源码的版本号抖动。
+ *   ② 无 git 环境必须告警 —— 静默退化成 v2.9.local 会让「版本对比」
+ *      和增量发布同时失去判断依据（所有人版本串一样）。
  */
-function resolveBuildStamp(): { version: string; timestamp: string } {
+function resolveBuildStamp(): { version: string; timestamp: string; source: 'env' | 'git' | 'fallback' } {
   const envVersion = process.env.APP_BUILD_VERSION;
   if (envVersion) {
-    return { version: envVersion, timestamp: process.env.APP_BUILD_TIMESTAMP || '' };
+    return { version: envVersion, timestamp: process.env.APP_BUILD_TIMESTAMP || '', source: 'env' };
   }
   try {
     const opt = { encoding: 'utf8' as const, stdio: ['ignore', 'pipe', 'ignore'] as const };
     const sha = execSync('git rev-parse --short HEAD', opt).trim();
     const committedAt = execSync('git log -1 --format=%cI', opt).trim();
-    const dirty = execSync('git status --porcelain', opt).trim().length > 0;
-    return { version: `v2.9.${sha}${dirty ? '-dirty' : ''}`, timestamp: committedAt };
+    // 只看已跟踪文件的改动：未跟踪的临时截图/探针文件不该把版本打上 -dirty
+    const dirty = execSync('git status --porcelain --untracked-files=no', opt).trim().length > 0;
+    return { version: `v2.9.${sha}${dirty ? '-dirty' : ''}`, timestamp: committedAt, source: 'git' };
   } catch {
-    return { version: 'v2.9.local', timestamp: '' };
+    console.warn(
+      '[build] ⚠ 未检测到可用的 git 仓库：构建版本退化为 v2.9.local。\n' +
+        '        该产物无法用于版本对比与增量发布判定；请在仓库内构建，或注入 APP_BUILD_VERSION。'
+    );
+    return { version: 'v2.9.local', timestamp: '', source: 'fallback' };
   }
 }
 
@@ -281,7 +293,11 @@ export default defineConfig(() => {
    * 仍可用环境变量显式覆盖（CI 或指定发布号）：
    *   APP_BUILD_VERSION=v1.2.3 APP_BUILD_TIMESTAMP=2026-11-20T00:00:00Z npm run build
    */
-  const { version: buildVersion, timestamp: buildTimestamp } = resolveBuildStamp();
+  const stamp = resolveBuildStamp();
+  const buildVersion = stamp.version;
+  const buildTimestamp = stamp.timestamp;
+  // 让每次构建都能在日志里看到「这次用的是哪个版本串、从哪来」
+  console.log(`[build] 构建版本 ${buildVersion}（来源：${stamp.source}）`);
 
   return {
     // 【2026-10-10 探针专用】主号沙箱跑 vite dev 时跨账号 node_modules/.vite 写入
