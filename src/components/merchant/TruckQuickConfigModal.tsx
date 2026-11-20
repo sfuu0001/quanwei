@@ -776,18 +776,18 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                 </div>
               </div>
 
-              {/* 基准指挥台预览（同一张图，深色遮罩 · 白字） */}
+              {/* 基准指挥台预览（同一张图，白色遮罩 · 深色字） */}
               <div className="border-t border-neutral-100 bg-white px-3 py-2.5">
                 <div className="text-[10px] font-bold text-neutral-500 mb-1.5">
-                  基准指挥台预览（食客端顶部深色卡 · 同一张图自动转深色遮罩）
+                  基准指挥台预览（食客端顶部浅色卡 · 同一张图自动转白色遮罩）
                 </div>
-                <div className="relative w-full max-w-[280px] mx-auto rounded-[4px] border border-[#123449] overflow-hidden isolate bg-[linear-gradient(180deg,#0d2434_0%,#0a1823_100%)]">
+                <div className="relative w-full max-w-[280px] mx-auto rounded-[4px] border border-[#D3D1CB] overflow-hidden isolate bg-white/95 backdrop-blur-md">
                   {cardBgUrl && (
                     <div
                       aria-hidden="true"
                       className="absolute inset-0"
                       style={{
-                        backgroundImage: `linear-gradient(rgba(7,24,38,${Math.min(0.94, cardBgOverlay / 100 + 0.02)}), rgba(7,24,38,${Math.min(0.94, cardBgOverlay / 100 + 0.02)})), url("${cardBgUrl.replace(/"/g, '%22')}")`,
+                        backgroundImage: `linear-gradient(rgba(255,255,255,${Math.min(0.96, cardBgOverlay / 100)}), rgba(255,255,255,${Math.min(0.96, cardBgOverlay / 100)})), url("${cardBgUrl.replace(/"/g, '%22')}")`,
                         backgroundSize: 'cover',
                         backgroundPosition: 'center',
                         filter: cardBgBlur > 0 ? `blur(${cardBgBlur}px)` : undefined,
@@ -796,18 +796,18 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                     />
                   )}
                   <div className="relative px-2.5 pt-2 pb-2">
-                    <div className="flex items-center gap-1 tabular-nums text-[7px] uppercase tracking-[0.14em] text-sky-300/60">
-                      <span className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse" />
+                    <div className="flex items-center gap-1 tabular-nums text-[7px] uppercase tracking-[0.14em] text-slate-400">
+                      <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
                       BASELINE DECK · 基准指挥台
                     </div>
                     <div className="mt-1 flex items-baseline gap-1.5 min-w-0">
-                      <span className="shrink-0 tabular-nums text-[9px] font-bold text-sky-200 bg-white/10 px-1 rounded-[2px]">#{currentTruck.id}</span>
-                      <span className="text-[13px] font-bold text-white truncate">{currentTruck.name}</span>
+                      <span className="shrink-0 tabular-nums text-[9px] font-bold text-sky-700 bg-sky-50 px-1 rounded-[2px]">#{currentTruck.id}</span>
+                      <span className="text-[13px] font-bold text-slate-900 truncate">{currentTruck.name}</span>
                     </div>
-                    <div className="mt-0.5 text-[9px] text-slate-400 truncate">
+                    <div className="mt-0.5 text-[9px] text-slate-500 truncate">
                       {locationName || '停靠点名称'} / {businessHours || '10:30 - 22:30'}
                     </div>
-                    <div className="mt-2 grid grid-cols-4 border-t border-white/10 divide-x divide-white/10">
+                    <div className="mt-2 grid grid-cols-4 border-t border-slate-200/80 divide-x divide-slate-200/80">
                       {[
                         { k: 'QUEUE', v: '2', u: '单' },
                         { k: 'OPEN', v: '4.5', u: 'h' },
@@ -815,19 +815,19 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                         { k: 'RADIUS', v: '2.5', u: 'km' }
                       ].map((c) => (
                         <div key={c.k} className="pt-1.5 px-1.5 first:pl-0 last:pr-0">
-                          <div className="tabular-nums text-[6.5px] uppercase tracking-[0.1em] text-slate-400/80">{c.k}</div>
-                          <div className="mt-0.5 tabular-nums text-[12px] font-bold text-white leading-none">
+                          <div className="tabular-nums text-[6.5px] uppercase tracking-[0.1em] text-slate-400">{c.k}</div>
+                          <div className="mt-0.5 tabular-nums text-[12px] font-bold text-slate-900 leading-none">
                             {c.v}
                             {c.u && <span className="text-[7px] text-slate-400 ml-0.5">{c.u}</span>}
                           </div>
                         </div>
                       ))}
                     </div>
-                    <div className="mt-2 pt-1.5 border-t border-white/10 flex items-center gap-1.5">
-                      <span className="flex-1 truncate text-[9px] text-slate-300">
+                    <div className="mt-2 pt-1.5 border-t border-slate-200/80 flex items-center gap-1.5">
+                      <span className="flex-1 truncate text-[9px] text-slate-600">
                         {chefAnnouncement.replace(/^【[^】]*】/, '') || '主厨通告会显示在这里'}
                       </span>
-                      <span className="shrink-0 bg-sky-500/90 text-[8px] font-bold text-[#04222f] px-1.5 py-0.5 rounded-[2px]">
+                      <span className="shrink-0 bg-sky-50 text-sky-700 border border-sky-200 text-[8px] font-bold px-1.5 py-0.5 rounded-[2px]">
                         呼叫备餐
                       </span>
                     </div>

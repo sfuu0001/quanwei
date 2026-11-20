@@ -410,16 +410,13 @@ function bearingText(deg: number): string {
  *   · 内层 overflow-hidden 承接 blur 外溢，父卡片不必开 overflow-hidden
  *     —— 全息大卡的 ••• 菜单要溢出显示。
  */
-function CardBackdrop({ bg, tone = 'light' }: { bg?: FoodTruck['cardBackground']; tone?: 'light' | 'dark' }) {
+function CardBackdrop({ bg }: { bg?: FoodTruck['cardBackground'] }) {
   if (!bg || !bg.url) return null;
   const overlay = Math.min(0.96, Math.max(0.5, typeof bg.overlay === 'number' ? bg.overlay : 0.88));
   const blur = Math.min(12, Math.max(0, typeof bg.blur === 'number' ? bg.blur : 0));
   const safeUrl = bg.url.replace(/"/g, '%22');
-  // light = 白遮罩（白底卡片，保黑字）；dark = 深青遮罩（基准指挥台，保白字），取同一个强度值
-  const scrim =
-    tone === 'dark'
-      ? `rgba(7,24,38,${Math.min(0.94, overlay + 0.02)})`
-      : `rgba(255,255,255,${overlay})`;
+  // 2026-11-20：基准指挥台改浅色卡片后，全站统一白遮罩（深色文字可读），深色遮罩分支废弃
+  const scrim = `rgba(255,255,255,${overlay})`;
 
   return (
     <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden rounded-[inherit] pointer-events-none">
@@ -1559,7 +1556,7 @@ export default function App({
 
         {/* BEGIN: CommandDeck —— 2026-11-19 布局重构
             旧版：① 折叠的四卡摘要按钮 ② 基准选择条 ③ 排序/巡检 —— 三行控件各自独立、
-                  信息稀薄。新版合并为一块深色「基准指挥台」：身份 / 四项真实读数 /
+                  信息稀薄。新版合并为一块浅色柔和「基准指挥台」：身份 / 四项真实读数 /
                   通告 / 主操作 / 全队遥测，顶部一屏即可判断「在哪、多远、排多久、还开多久」。
             数据：全部由 trucks + telemetry 派生，无新增编造字段。 */}
         <motion.section
@@ -1569,35 +1566,35 @@ export default function App({
           className="mx-3 mt-2.5"
         >
           <div
-            className={`relative overflow-hidden rounded-precision border border-[#123449] bg-[linear-gradient(180deg,#0d2434_0%,#0a1823_100%)] shadow-md ${
+            className={`relative overflow-hidden rounded-precision border border-[#D3D1CB] bg-white/95 backdrop-blur-md shadow-sm ${
               hasBackdrop(baselineTruck.cardBackground) ? 'isolate' : ''
             }`}
           >
-            {/* 商家配置的站台背景图（深色遮罩版）：铺在整块指挥台底层，白字读数不受影响 */}
-            <CardBackdrop bg={baselineTruck.cardBackground} tone="dark" />
+            {/* 商家配置的站台背景图（白色遮罩版）：铺在整块指挥台底层，深色读数不受影响 */}
+            <CardBackdrop bg={baselineTruck.cardBackground} />
             <div className="absolute inset-0 radar-spatial-grid opacity-70 pointer-events-none" />
 
             <div className="relative px-3 pt-2.5 pb-2">
               {/* 身份行 */}
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1 tabular-nums text-[8.5px] uppercase tracking-[0.16em] text-sky-300/60">
-                    <span className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse" />
+                  <div className="flex items-center gap-1 tabular-nums text-[8.5px] uppercase tracking-[0.16em] text-slate-400">
+                    <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
                     BASELINE DECK · 基准指挥台
                   </div>
                   <div className="mt-1 flex items-baseline gap-1.5 min-w-0">
-                    <span className="shrink-0 tabular-nums text-[10px] font-bold text-sky-200 bg-white/10 px-1 py-[1px] rounded-[2px]">
+                    <span className="shrink-0 tabular-nums text-[10px] font-bold text-sky-700 bg-sky-50 px-1 py-[1px] rounded-[2px]">
                       #{baselineTruck.id}
                     </span>
-                    <h2 className="text-[15px] font-bold text-white leading-tight truncate">
+                    <h2 className="text-[15px] font-bold text-slate-900 leading-tight truncate">
                       {baselineTruck.name}
                     </h2>
                   </div>
-                  <div className="mt-0.5 flex items-center gap-1 text-[10px] text-slate-400 min-w-0">
-                    <MapPin className="w-2.5 h-2.5 shrink-0 text-sky-400/70" />
+                  <div className="mt-0.5 flex items-center gap-1 text-[10px] text-slate-500 min-w-0">
+                    <MapPin className="w-2.5 h-2.5 shrink-0 text-sky-500" />
                     <span className="truncate">{baselineTruck.location || '位置未标注'}</span>
-                    <span className="text-slate-600 shrink-0">/</span>
-                    <span className="tabular-nums shrink-0 text-slate-300">
+                    <span className="text-slate-300 shrink-0">/</span>
+                    <span className="tabular-nums shrink-0 text-slate-600">
                       {baselineTruck.businessHours || '营业中'}
                     </span>
                   </div>
@@ -1606,8 +1603,8 @@ export default function App({
                   <span
                     className={`text-[9px] font-bold px-1 py-[2px] rounded-[2px] border ${
                       baselineTruck.status === 'standby'
-                        ? 'text-slate-300 bg-white/5 border-white/15'
-                        : 'text-emerald-300 bg-emerald-400/10 border-emerald-400/30'
+                        ? 'text-slate-500 bg-slate-50 border-slate-200'
+                        : 'text-emerald-700 bg-emerald-50 border-emerald-200'
                     }`}
                   >
                     {baselineTruck.statusLabel}
@@ -1619,7 +1616,7 @@ export default function App({
                       triggerVibrate();
                       setSelectedTruckForSpecs(baselineTruck);
                     }}
-                    className="w-6 h-6 border border-white/15 rounded-precision text-sky-200 hover:bg-white/10 flex items-center justify-center cursor-pointer"
+                    className="w-6 h-6 border border-slate-200 rounded-precision text-slate-500 hover:bg-slate-50 hover:text-slate-800 flex items-center justify-center cursor-pointer"
                   >
                     <FileText className="w-3 h-3" />
                   </button>
@@ -1627,48 +1624,48 @@ export default function App({
               </div>
 
               {/* 四项读数（真实派生，无编造） */}
-              <div className="mt-2 grid grid-cols-4 border-t border-white/10 divide-x divide-white/10">
+              <div className="mt-2 grid grid-cols-4 border-t border-slate-200/80 divide-x divide-slate-200/80">
                 <div className="pt-1.5 pr-2">
-                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-slate-400/80">QUEUE</div>
+                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-slate-400">QUEUE</div>
                   <div className="flex items-baseline gap-0.5 leading-none mt-1">
-                    <span className="tabular-nums text-[17px] font-bold text-white">{baselineTruck.queueCount}</span>
+                    <span className="tabular-nums text-[17px] font-bold text-slate-900">{baselineTruck.queueCount}</span>
                     <span className="text-[8px] text-slate-400">单</span>
                   </div>
-                  <div className="mt-1 text-[8px] text-slate-400 truncate">{queueTone(baselineTruck.queueCount)}</div>
+                  <div className="mt-1 text-[8px] text-slate-500 truncate">{queueTone(baselineTruck.queueCount)}</div>
                 </div>
                 <div className="pt-1.5 px-2">
-                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-slate-400/80">OPEN</div>
+                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-slate-400">OPEN</div>
                   <div className="flex items-baseline gap-0.5 leading-none mt-1">
-                    <span className="tabular-nums text-[17px] font-bold text-white">{baselineTruck.remainingHours.toFixed(1)}</span>
+                    <span className="tabular-nums text-[17px] font-bold text-slate-900">{baselineTruck.remainingHours.toFixed(1)}</span>
                     <span className="text-[8px] text-slate-400">h</span>
                   </div>
-                  <div className="mt-1 text-[8px] text-slate-400 truncate">{hoursTone(baselineTruck.remainingHours)}</div>
+                  <div className="mt-1 text-[8px] text-slate-500 truncate">{hoursTone(baselineTruck.remainingHours)}</div>
                 </div>
                 <div className="pt-1.5 px-2">
-                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-slate-400/80">MIN</div>
+                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-slate-400">MIN</div>
                   <div className="flex items-baseline gap-0.5 leading-none mt-1">
-                    <span className="tabular-nums text-[17px] font-bold text-white">¥{baselineTruck.minOrderPrice}</span>
+                    <span className="tabular-nums text-[17px] font-bold text-slate-900">¥{baselineTruck.minOrderPrice}</span>
                   </div>
-                  <div className="mt-1 text-[8px] text-slate-400 truncate">配送门槛</div>
+                  <div className="mt-1 text-[8px] text-slate-500 truncate">配送门槛</div>
                 </div>
                 <div className="pt-1.5 pl-2">
-                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-slate-400/80">RADIUS</div>
+                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-slate-400">RADIUS</div>
                   <div className="flex items-baseline gap-0.5 leading-none mt-1">
-                    <span className="tabular-nums text-[17px] font-bold text-white">{baselineTruck.deliveryRadiusKm.toFixed(1)}</span>
+                    <span className="tabular-nums text-[17px] font-bold text-slate-900">{baselineTruck.deliveryRadiusKm.toFixed(1)}</span>
                     <span className="text-[8px] text-slate-400">km</span>
                   </div>
-                  <div className="mt-1 text-[8px] text-slate-400 truncate">
+                  <div className="mt-1 text-[8px] text-slate-500 truncate">
                     覆盖 {Math.round(Math.PI * baselineTruck.deliveryRadiusKm ** 2)} km²
                   </div>
                 </div>
               </div>
 
               {/* 通告 + 主操作 */}
-              <div className="mt-2 pt-2 border-t border-white/10 flex items-center gap-2">
+              <div className="mt-2 pt-2 border-t border-slate-200/80 flex items-center gap-2">
                 <div className="flex items-center gap-1 min-w-0 flex-1">
                   <span className={`w-1 h-1 rounded-full shrink-0 ${baselineTruck.chefAnnouncement.badgeColor}`} />
-                  <span className="tabular-nums text-[8px] uppercase tracking-wider text-amber-300/80 shrink-0">通告</span>
-                  <span className="text-[10px] text-slate-300 truncate">
+                  <span className="tabular-nums text-[8px] uppercase tracking-wider text-amber-600 shrink-0">通告</span>
+                  <span className="text-[10px] text-slate-600 truncate">
                     {baselineTruck.chefAnnouncement.detail || '暂无主厨通告'}
                   </span>
                 </div>
@@ -1680,7 +1677,7 @@ export default function App({
                     setOrderModalTruck(baselineTruck);
                     setOrderCart({});
                   }}
-                  className="shrink-0 bg-sky-500/90 hover:bg-sky-400 text-[#04222f] rounded-precision px-2.5 py-1 text-[10.5px] font-bold shadow-sm cursor-pointer whitespace-nowrap"
+                  className="shrink-0 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 rounded-precision px-2.5 py-1 text-[10.5px] font-bold cursor-pointer whitespace-nowrap"
                 >
                   呼叫备餐
                 </motion.button>
@@ -1688,19 +1685,19 @@ export default function App({
 
               {/* 全队遥测条 */}
               <div className="mt-1.5 flex items-center gap-1 tabular-nums text-[8.5px] text-slate-400 overflow-hidden whitespace-nowrap">
-                <span>在网<b className="text-sky-300 font-bold ml-0.5">{String(telemetry.total).padStart(2, '0')}</b></span>
-                <span className="text-slate-700">/</span>
-                <span>均距<b className="text-slate-300 font-bold ml-0.5">{telemetry.avgDistance.toFixed(1)}km</b></span>
-                <span className="text-slate-700">/</span>
-                <span>出餐<b className="text-emerald-300 font-bold ml-0.5">{telemetry.minQueue === 0 ? '即刻' : `${telemetry.minQueue}单`}</b></span>
-                <span className="text-slate-700">/</span>
-                <span className={telemetry.latencyBad ? 'text-rose-300' : ''}>
-                  时延<b className={`ml-0.5 font-bold ${telemetry.latencyBad ? 'text-rose-300' : 'text-slate-300'}`}>
+                <span>在网<b className="text-sky-600 font-bold ml-0.5">{String(telemetry.total).padStart(2, '0')}</b></span>
+                <span className="text-slate-300">/</span>
+                <span>均距<b className="text-slate-600 font-bold ml-0.5">{telemetry.avgDistance.toFixed(1)}km</b></span>
+                <span className="text-slate-300">/</span>
+                <span>出餐<b className="text-emerald-600 font-bold ml-0.5">{telemetry.minQueue === 0 ? '即刻' : `${telemetry.minQueue}单`}</b></span>
+                <span className="text-slate-300">/</span>
+                <span className={telemetry.latencyBad ? 'text-rose-500' : ''}>
+                  时延<b className={`ml-0.5 font-bold ${telemetry.latencyBad ? 'text-rose-500' : 'text-slate-600'}`}>
                     {telemetry.latency === null ? '—' : telemetry.latency}ms
                   </b>
                 </span>
-                <span className="text-slate-700">/</span>
-                <span>零排队<b className="text-emerald-300 font-bold ml-0.5">{telemetry.queueFree}/{telemetry.total}</b></span>
+                <span className="text-slate-300">/</span>
+                <span>零排队<b className="text-emerald-600 font-bold ml-0.5">{telemetry.queueFree}/{telemetry.total}</b></span>
               </div>
             </div>
           </div>
