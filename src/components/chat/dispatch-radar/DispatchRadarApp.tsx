@@ -1493,7 +1493,7 @@ export default function App({
                 aria-label="返回点餐"
                 title="返回点餐"
                 type="button"
-                className="w-8 h-8 flex items-center justify-center text-[#006494] hover:bg-slate-100 transition-colors rounded-lg bg-white border border-[#D3D1CB] active:scale-95 cursor-pointer shadow-xs flex-shrink-0"
+                className="w-8 h-8 flex items-center justify-center text-[#006494] hover:bg-slate-100 transition-colors rounded-[3px] bg-white border border-[#D3D1CB] active:scale-95 cursor-pointer shadow-xs flex-shrink-0"
               >
                 <span className="material-symbols-outlined text-[18px]">arrow_back</span>
               </motion.button>
@@ -1717,7 +1717,7 @@ export default function App({
                 setShowBaselinePicker(prev => !prev);
                 setShowSortPicker(false);
               }}
-              className="w-full h-8 bg-white border border-[#E2E2DF] rounded-lg px-3 flex items-center justify-between text-left shadow-xs active:bg-gray-50 cursor-pointer"
+              className="w-full h-8 bg-white border border-[#E2E2DF] rounded-[3px] px-3 flex items-center justify-between text-left shadow-xs active:bg-gray-50 cursor-pointer"
               type="button"
             >
               <div className="flex items-center space-x-1.5 min-w-0">
