@@ -360,7 +360,7 @@ function TabularRollingCounter({
     : Math.round(displayValue).toString().padStart(padZero, '0');
 
   return (
-    <span className={`font-mono tabular-nums inline-block ${className}`}>
+    <span className={`tabular-nums tabular-nums inline-block ${className}`}>
       {prefix}{formattedNum}{suffix}
     </span>
   );
@@ -372,7 +372,7 @@ function TabularRollingCounter({
  */
 function TelemetryNumber({ value, suffix = '', className = '' }: { value: number | null; suffix?: string; className?: string }) {
   if (value === null || Number.isNaN(value)) {
-    return <span className={`font-mono tabular-nums ${className}`}>—</span>;
+    return <span className={`tabular-nums tabular-nums ${className}`}>—</span>;
   }
   return <TabularRollingCounter value={value} suffix={suffix} className={className} />;
 }
@@ -513,7 +513,7 @@ function FleetTile({
       <span className={`absolute left-0 top-0 bottom-0 w-[2px] ${sv.dot}`} />
 
       <div className="flex items-center justify-between gap-1 pl-1">
-        <span className="font-mono text-[10px] font-bold text-[#006494] leading-none">#{truck.id}</span>
+        <span className="tabular-nums text-[10px] font-bold text-[#006494] leading-none">#{truck.id}</span>
         <span
           className={`flex items-center gap-0.5 text-[8.5px] font-bold leading-none px-1 py-[2px] rounded-[2px] border ${sv.text} ${sv.bg} ${sv.border}`}
         >
@@ -541,21 +541,21 @@ function FleetTile({
         {/* 三读数：距离 / 排队 / 余时 */}
         <div className="mt-1.5 pl-1 grid grid-cols-3 gap-0.5 pt-1 border-t border-dashed border-[#D3D1CB]">
         <div className="min-w-0">
-          <div className="font-mono text-[11.5px] font-bold text-[#0f172a] leading-none">
+          <div className="tabular-nums text-[11.5px] font-bold text-[#0f172a] leading-none">
             {truck.distanceKm < 0.1 ? '<0.1' : truck.distanceKm.toFixed(1)}
             <span className="text-[8px] font-medium text-[#64748b] ml-0.5">km</span>
           </div>
           <div className="text-[8px] text-[#94a3b8] mt-[2px]">距离</div>
         </div>
         <div className="min-w-0">
-          <div className="font-mono text-[11.5px] font-bold leading-none text-[#0f172a]">
+          <div className="tabular-nums text-[11.5px] font-bold leading-none text-[#0f172a]">
             {truck.queueCount}
             <span className="text-[8px] font-medium text-[#64748b] ml-0.5">单</span>
           </div>
           <div className="text-[8px] text-[#94a3b8] mt-[2px]">排队</div>
         </div>
         <div className="min-w-0">
-          <div className="font-mono text-[11.5px] font-bold leading-none text-[#0f172a]">
+          <div className="tabular-nums text-[11.5px] font-bold leading-none text-[#0f172a]">
             {truck.remainingHours.toFixed(1)}
             <span className="text-[8px] font-medium text-[#64748b] ml-0.5">h</span>
           </div>
@@ -568,7 +568,7 @@ function FleetTile({
         <div className="flex-1 h-1 bg-[#eef2f6] rounded-full overflow-hidden">
           <div className={`h-full rounded-full ${loadColor}`} style={{ width: `${loadWidth}%` }} />
         </div>
-        <span className="text-[8px] font-mono text-[#94a3b8] shrink-0">
+        <span className="text-[8px] tabular-nums text-[#94a3b8] shrink-0">
           {truck.isBaseline ? '基准' : '展开'}
         </span>
       </div>
@@ -627,7 +627,7 @@ function FleetDetail({
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="font-mono text-[10px] font-bold text-[#006494] bg-[#f1f5f9] px-1 py-[1px] rounded-[2px]">
+              <span className="tabular-nums text-[10px] font-bold text-[#006494] bg-[#f1f5f9] px-1 py-[1px] rounded-[2px]">
                 #{truck.id}
               </span>
               <span className="text-[13.5px] font-bold text-[#0f172a] truncate">{truck.name}</span>
@@ -637,7 +637,7 @@ function FleetDetail({
               {truck.businessHours && (
                 <>
                   <span className="text-[#D3D1CB] shrink-0">/</span>
-                  <span className="font-mono shrink-0">{truck.businessHours}</span>
+                  <span className="tabular-nums shrink-0">{truck.businessHours}</span>
                 </>
               )}
               {truck.businessIsOverride && (
@@ -669,7 +669,7 @@ function FleetDetail({
           <div className="flex items-center gap-1 text-[9px] font-bold text-amber-700">
             <span className="w-1 h-1 rounded-full bg-amber-500" />
             主厨通告
-            <span className="font-mono font-medium text-amber-600/70">{truck.chefAnnouncement.timeAgo}</span>
+            <span className="tabular-nums font-medium text-amber-600/70">{truck.chefAnnouncement.timeAgo}</span>
           </div>
           <div className="mt-0.5 text-[10.5px] leading-snug text-[#475569] line-clamp-2">
             {truck.chefAnnouncement.detail || '暂无主厨通告'}
@@ -681,7 +681,7 @@ function FleetDetail({
           {readouts.map(item => (
             <div key={item.label} className="border border-[#D3D1CB]/70 rounded-[2px] bg-[#f8fafc] px-1.5 py-1">
               <div className="text-[8.5px] text-[#94a3b8] leading-none">{item.label}</div>
-              <div className="mt-1 font-mono text-[11.5px] font-bold text-[#0f172a] leading-none truncate">
+              <div className="mt-1 tabular-nums text-[11.5px] font-bold text-[#0f172a] leading-none truncate">
                 {item.value}
                 {item.unit && <span className="text-[8px] font-medium text-[#64748b] ml-0.5">{item.unit}</span>}
               </div>
@@ -757,8 +757,8 @@ function FleetSummary({
   return (
     <div className="relative bg-[#f8fafc] border border-dashed border-[#D3D1CB] rounded-precision px-2 pt-1.5 pb-1.5 flex flex-col justify-between">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-[#94a3b8]">FLEET OPS</span>
-        <span className="font-mono text-[9px] font-bold text-[#64748b]">
+        <span className="tabular-nums text-[8px] uppercase tracking-[0.16em] text-[#94a3b8]">FLEET OPS</span>
+        <span className="tabular-nums text-[9px] font-bold text-[#64748b]">
           {String(trucks.length).padStart(2, '0')} 台
         </span>
       </div>
@@ -770,7 +770,7 @@ function FleetSummary({
             <div key={r.key} className="flex items-center gap-1 text-[9px] text-[#475569]">
               <span className={`w-1 h-1 rounded-full ${r.dot}`} />
               <span className="flex-1 truncate">{r.label}</span>
-              <span className="font-mono font-bold text-[#0f172a] tabular-nums">{n}</span>
+              <span className="tabular-nums font-bold text-[#0f172a] tabular-nums">{n}</span>
             </div>
           );
         })}
@@ -778,13 +778,13 @@ function FleetSummary({
 
       <div className="pt-1 border-t border-[#D3D1CB]/70 grid grid-cols-3 gap-x-1 text-[8px] text-[#94a3b8]">
         <span className="truncate">
-          均距<b className="font-mono text-[9px] text-[#334155] ml-0.5">{avgDistance.toFixed(1)}k</b>
+          均距<b className="tabular-nums text-[9px] text-[#334155] ml-0.5">{avgDistance.toFixed(1)}k</b>
         </span>
         <span className="truncate text-center">
-          零排队<b className="font-mono text-[9px] text-emerald-600 ml-0.5">{zeroQueue}</b>
+          零排队<b className="tabular-nums text-[9px] text-emerald-600 ml-0.5">{zeroQueue}</b>
         </span>
         <span className="truncate text-right">
-          均起送<b className="font-mono text-[9px] text-[#334155] ml-0.5">¥{Math.round(avgPrice)}</b>
+          均起送<b className="tabular-nums text-[9px] text-[#334155] ml-0.5">¥{Math.round(avgPrice)}</b>
         </span>
       </div>
     </div>
@@ -833,7 +833,7 @@ function TruckPosterCard({
       <div className="px-3 pt-2.5 pb-2">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-9 h-9 rounded-[4px] bg-[#0f172a] text-white flex items-center justify-center font-mono font-bold text-[13px] shrink-0">
+            <div className="w-9 h-9 rounded-[4px] bg-[#0f172a] text-white flex items-center justify-center tabular-nums font-bold text-[13px] shrink-0">
               #{truck.id}
             </div>
             <div className="min-w-0">
@@ -869,12 +869,12 @@ function TruckPosterCard({
               <ChevronRight className="w-2.5 h-2.5" />
             </span>
           </span>
-          <span className={`text-[10px] font-mono ${truck.status === 'standby' ? 'text-[#94a3b8]' : 'text-[#047857]'}`}>
+          <span className={`text-[10px] tabular-nums ${truck.status === 'standby' ? 'text-[#94a3b8]' : 'text-[#047857]'}`}>
             {truck.status === 'standby' ? '今日已打烊' : `剩余约 ${truck.remainingHours.toFixed(1)} 小时`}
           </span>
         </div>
         <div className="mt-1 flex items-baseline gap-1.5 min-w-0 flex-wrap">
-          <span className="font-mono font-bold text-[22px] leading-none text-[#0f172a] tracking-tight whitespace-nowrap">
+          <span className="tabular-nums font-bold text-[22px] leading-none text-[#0f172a] tracking-tight whitespace-nowrap">
             {truck.businessHours ? truck.businessHours.split(' (')[0] : '营业中'}
           </span>
           {truck.businessHours && truck.businessHours.includes('(') && (
@@ -899,24 +899,24 @@ function TruckPosterCard({
             <Compass className="w-3 h-3 shrink-0" />当前位置距离
           </div>
           <div className="mt-1 flex items-baseline gap-1">
-            <span className="font-mono font-bold text-[20px] leading-none text-[#0f172a]">
+            <span className="tabular-nums font-bold text-[20px] leading-none text-[#0f172a]">
               {truck.distanceKm < 0.1 ? '<0.1' : truck.distanceKm.toFixed(1)}
             </span>
             <span className="text-[11px] text-[#64748b] font-medium">km</span>
           </div>
-          <div className="text-[10px] text-[#94a3b8] mt-1 font-mono">专送半径 {truck.deliveryRadiusKm.toFixed(1)}km</div>
+          <div className="text-[10px] text-[#94a3b8] mt-1 tabular-nums">专送半径 {truck.deliveryRadiusKm.toFixed(1)}km</div>
         </div>
         <div className="bg-[#f8fafc] border border-[#D3D1CB]/60 rounded-precision p-2.5">
           <div className="text-[10.5px] text-[#64748b] flex items-center gap-1">
             <FileText className="w-3 h-3 shrink-0" />排队情况
           </div>
           <div className="mt-1 flex items-baseline gap-1">
-            <span className={`font-mono font-bold text-[20px] leading-none ${truck.queueCount > 3 ? 'text-[#b45309]' : 'text-[#0f172a]'}`}>
+            <span className={`tabular-nums font-bold text-[20px] leading-none ${truck.queueCount > 3 ? 'text-[#b45309]' : 'text-[#0f172a]'}`}>
               {truck.queueCount}
             </span>
             <span className="text-[11px] text-[#64748b] font-medium">单</span>
           </div>
-          <div className="text-[10px] text-[#94a3b8] mt-1 font-mono">
+          <div className="text-[10px] text-[#94a3b8] mt-1 tabular-nums">
             {truck.queueCount === 0 ? '即刻出餐' : `约等待 ${queueEta} 分钟`}
           </div>
         </div>
@@ -943,7 +943,7 @@ function TruckPosterCard({
             <span className={`w-1.5 h-1.5 rounded-full ${truck.chefAnnouncement.badgeColor} ${isService ? 'animate-pulse' : ''}`} />
             主厨通告
           </span>
-          <span className="text-[10px] font-mono text-[#94a3b8]">{truck.chefAnnouncement.timeAgo}</span>
+          <span className="text-[10px] tabular-nums text-[#94a3b8]">{truck.chefAnnouncement.timeAgo}</span>
         </div>
         <p className="text-[11.5px] leading-relaxed text-[#334155] mt-1 line-clamp-2">
           {truck.chefAnnouncement.detail}
@@ -1067,7 +1067,7 @@ function TruckPosterCard({
               <div className="px-4 py-2.5 bg-[#f8fafc] border-b border-[#D3D1CB]/60 shrink-0">
                 <div className="text-[10px] text-[#64748b]">当前生效</div>
                 <div className="flex items-baseline gap-2 mt-0.5 flex-wrap">
-                  <span className="font-mono font-bold text-[20px] text-[#0f172a]">
+                  <span className="tabular-nums font-bold text-[20px] text-[#0f172a]">
                     {truck.businessHours ? truck.businessHours.split(' (')[0] : '营业中'}
                   </span>
                   {truck.businessIsOverride && (
@@ -1102,7 +1102,7 @@ function TruckPosterCard({
                             }`}
                           />
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[10px] font-mono text-[#94a3b8]">{h.ts}</span>
+                            <span className="text-[10px] tabular-nums text-[#94a3b8]">{h.ts}</span>
                             <span className="text-[9.5px] font-semibold text-[#006494] bg-sky-50 border border-sky-200 px-1.5 py-0.5 rounded-full shrink-0">
                               {HISTORY_FIELD_LABEL[h.field] || h.field}
                             </span>
@@ -1474,7 +1474,7 @@ export default function App({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -15, scale: 0.9 }}
               transition={{ type: 'spring', stiffness: 450, damping: 25 }}
-              className="fixed top-3 left-1/2 -translate-x-1/2 z-50 max-w-[90%] bg-[#0f172a] text-sky-200 border border-sky-500/40 px-3 py-1.5 rounded-precision shadow-xl text-[11px] font-mono flex items-center space-x-2 pointer-events-none"
+              className="fixed top-3 left-1/2 -translate-x-1/2 z-50 max-w-[90%] bg-[#0f172a] text-sky-200 border border-sky-500/40 px-3 py-1.5 rounded-precision shadow-xl text-[11px] tabular-nums flex items-center space-x-2 pointer-events-none"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-ping"></span>
               <span>{notification}</span>
@@ -1581,12 +1581,12 @@ export default function App({
               {/* 身份行 */}
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1 font-mono text-[8.5px] uppercase tracking-[0.16em] text-sky-300/60">
+                  <div className="flex items-center gap-1 tabular-nums text-[8.5px] uppercase tracking-[0.16em] text-sky-300/60">
                     <span className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse" />
                     BASELINE DECK · 基准指挥台
                   </div>
                   <div className="mt-1 flex items-baseline gap-1.5 min-w-0">
-                    <span className="shrink-0 font-mono text-[10px] font-bold text-sky-200 bg-white/10 px-1 py-[1px] rounded-[2px]">
+                    <span className="shrink-0 tabular-nums text-[10px] font-bold text-sky-200 bg-white/10 px-1 py-[1px] rounded-[2px]">
                       #{baselineTruck.id}
                     </span>
                     <h2 className="text-[15px] font-bold text-white leading-tight truncate">
@@ -1597,7 +1597,7 @@ export default function App({
                     <MapPin className="w-2.5 h-2.5 shrink-0 text-sky-400/70" />
                     <span className="truncate">{baselineTruck.location || '位置未标注'}</span>
                     <span className="text-slate-600 shrink-0">/</span>
-                    <span className="font-mono shrink-0 text-slate-300">
+                    <span className="tabular-nums shrink-0 text-slate-300">
                       {baselineTruck.businessHours || '营业中'}
                     </span>
                   </div>
@@ -1629,32 +1629,32 @@ export default function App({
               {/* 四项读数（真实派生，无编造） */}
               <div className="mt-2 grid grid-cols-4 border-t border-white/10 divide-x divide-white/10">
                 <div className="pt-1.5 pr-2">
-                  <div className="font-mono text-[7.5px] uppercase tracking-[0.12em] text-slate-400/80">QUEUE</div>
+                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-slate-400/80">QUEUE</div>
                   <div className="flex items-baseline gap-0.5 leading-none mt-1">
-                    <span className="font-mono text-[17px] font-bold text-white">{baselineTruck.queueCount}</span>
+                    <span className="tabular-nums text-[17px] font-bold text-white">{baselineTruck.queueCount}</span>
                     <span className="text-[8px] text-slate-400">单</span>
                   </div>
                   <div className="mt-1 text-[8px] text-slate-400 truncate">{queueTone(baselineTruck.queueCount)}</div>
                 </div>
                 <div className="pt-1.5 px-2">
-                  <div className="font-mono text-[7.5px] uppercase tracking-[0.12em] text-slate-400/80">OPEN</div>
+                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-slate-400/80">OPEN</div>
                   <div className="flex items-baseline gap-0.5 leading-none mt-1">
-                    <span className="font-mono text-[17px] font-bold text-white">{baselineTruck.remainingHours.toFixed(1)}</span>
+                    <span className="tabular-nums text-[17px] font-bold text-white">{baselineTruck.remainingHours.toFixed(1)}</span>
                     <span className="text-[8px] text-slate-400">h</span>
                   </div>
                   <div className="mt-1 text-[8px] text-slate-400 truncate">{hoursTone(baselineTruck.remainingHours)}</div>
                 </div>
                 <div className="pt-1.5 px-2">
-                  <div className="font-mono text-[7.5px] uppercase tracking-[0.12em] text-slate-400/80">MIN</div>
+                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-slate-400/80">MIN</div>
                   <div className="flex items-baseline gap-0.5 leading-none mt-1">
-                    <span className="font-mono text-[17px] font-bold text-white">¥{baselineTruck.minOrderPrice}</span>
+                    <span className="tabular-nums text-[17px] font-bold text-white">¥{baselineTruck.minOrderPrice}</span>
                   </div>
                   <div className="mt-1 text-[8px] text-slate-400 truncate">配送门槛</div>
                 </div>
                 <div className="pt-1.5 pl-2">
-                  <div className="font-mono text-[7.5px] uppercase tracking-[0.12em] text-slate-400/80">RADIUS</div>
+                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-slate-400/80">RADIUS</div>
                   <div className="flex items-baseline gap-0.5 leading-none mt-1">
-                    <span className="font-mono text-[17px] font-bold text-white">{baselineTruck.deliveryRadiusKm.toFixed(1)}</span>
+                    <span className="tabular-nums text-[17px] font-bold text-white">{baselineTruck.deliveryRadiusKm.toFixed(1)}</span>
                     <span className="text-[8px] text-slate-400">km</span>
                   </div>
                   <div className="mt-1 text-[8px] text-slate-400 truncate">
@@ -1667,7 +1667,7 @@ export default function App({
               <div className="mt-2 pt-2 border-t border-white/10 flex items-center gap-2">
                 <div className="flex items-center gap-1 min-w-0 flex-1">
                   <span className={`w-1 h-1 rounded-full shrink-0 ${baselineTruck.chefAnnouncement.badgeColor}`} />
-                  <span className="font-mono text-[8px] uppercase tracking-wider text-amber-300/80 shrink-0">通告</span>
+                  <span className="tabular-nums text-[8px] uppercase tracking-wider text-amber-300/80 shrink-0">通告</span>
                   <span className="text-[10px] text-slate-300 truncate">
                     {baselineTruck.chefAnnouncement.detail || '暂无主厨通告'}
                   </span>
@@ -1687,7 +1687,7 @@ export default function App({
               </div>
 
               {/* 全队遥测条 */}
-              <div className="mt-1.5 flex items-center gap-1 font-mono text-[8.5px] text-slate-400 overflow-hidden whitespace-nowrap">
+              <div className="mt-1.5 flex items-center gap-1 tabular-nums text-[8.5px] text-slate-400 overflow-hidden whitespace-nowrap">
                 <span>在网<b className="text-sky-300 font-bold ml-0.5">{String(telemetry.total).padStart(2, '0')}</b></span>
                 <span className="text-slate-700">/</span>
                 <span>均距<b className="text-slate-300 font-bold ml-0.5">{telemetry.avgDistance.toFixed(1)}km</b></span>
@@ -1745,7 +1745,7 @@ export default function App({
                   transition={{ type: 'spring', stiffness: 450, damping: 25 }}
                   className="absolute top-full left-0 right-0 mt-1 bg-white border border-[#D3D1CB] rounded-precision shadow-xl py-1 z-40"
                 >
-                  <div className="px-2.5 py-1 text-[10px] font-mono text-[#64748b] border-b border-[#D3D1CB]">
+                  <div className="px-2.5 py-1 text-[10px] tabular-nums text-[#64748b] border-b border-[#D3D1CB]">
                     选择重定位标定基准站：
                   </div>
                   {trucks.map(truck => (
@@ -1757,7 +1757,7 @@ export default function App({
                       className="w-full px-2.5 py-1.5 flex items-center justify-between text-left transition-colors cursor-pointer"
                     >
                       <div className="flex items-center space-x-2">
-                        <span className="font-mono text-[11px] font-bold text-[#006494]">#{truck.id}</span>
+                        <span className="tabular-nums text-[11px] font-bold text-[#006494]">#{truck.id}</span>
                         <span className="text-[12px] text-[#0f172a]">{truck.name}</span>
                       </div>
                       {truck.isBaseline && (
@@ -1996,7 +1996,7 @@ export default function App({
               transition={{ type: 'spring', stiffness: 260, damping: 26, delay: 0.05 }}
               className="mt-2.5"
             >
-              <div className="mx-3 flex items-center justify-between text-[10px] font-mono text-[#64748b]">
+              <div className="mx-3 flex items-center justify-between text-[10px] tabular-nums text-[#64748b]">
                 <span className="font-bold text-[#0f172a] text-[11px]">旋转木马 · 单站大卡</span>
                 <span className="tabular-nums">
                   {filteredTrucks.length === 0 ? '0 / 0' : `${Math.min(carouselIndex + 1, filteredTrucks.length)} / ${filteredTrucks.length}`}
@@ -2077,10 +2077,10 @@ export default function App({
               {/* 矩阵标题 + 排序口径 */}
               <div className="flex items-end justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="font-mono text-[8px] uppercase tracking-[0.18em] text-[#94a3b8]">FLEET MATRIX</div>
+                  <div className="tabular-nums text-[8px] uppercase tracking-[0.18em] text-[#94a3b8]">FLEET MATRIX</div>
                   <div className="flex items-baseline gap-1 min-w-0">
                     <span className="text-[12.5px] font-bold text-[#0f172a]">车队矩阵</span>
-                    <span className="font-mono text-[10px] font-bold text-[#006494]">
+                    <span className="tabular-nums text-[10px] font-bold text-[#006494]">
                       {String(filteredTrucks.length).padStart(2, '0')}
                     </span>
                     <span className="text-[9px] text-[#94a3b8] truncate">
@@ -2088,7 +2088,7 @@ export default function App({
                     </span>
                   </div>
                 </div>
-                <div className="text-[8px] font-mono text-[#94a3b8] text-right leading-tight shrink-0">
+                <div className="text-[8px] tabular-nums text-[#94a3b8] text-right leading-tight shrink-0">
                   <div>点击瓦片展开细则</div>
                   <div className="text-[#cbd5e1]">TAP TO EXPAND</div>
                 </div>
@@ -2227,13 +2227,13 @@ export default function App({
                   <div className="flex items-center space-x-2">
                     <motion.div 
                       whileHover={{ rotate: 10 }}
-                      className="w-8 h-8 rounded-precision bg-[#0f172a] text-sky-300 flex items-center justify-center font-mono font-bold text-xs"
+                      className="w-8 h-8 rounded-precision bg-[#0f172a] text-sky-300 flex items-center justify-center tabular-nums font-bold text-xs"
                     >
                       #{selectedTruckForSpecs.id}
                     </motion.div>
                     <div>
                       <h3 className="font-bold text-[14px] text-[#0f172a]">{selectedTruckForSpecs.name}</h3>
-                      <p className="text-[10px] font-mono text-[#64748b]">{selectedTruckForSpecs.specs.rtkCoord}</p>
+                      <p className="text-[10px] tabular-nums text-[#64748b]">{selectedTruckForSpecs.specs.rtkCoord}</p>
                     </div>
                   </div>
                   <motion.button
@@ -2267,7 +2267,7 @@ export default function App({
                         className="bg-emerald-500 h-full rounded-full" 
                       />
                     </div>
-                    <div className="mt-1 flex justify-between text-[10px] font-mono text-[#64748b]">
+                    <div className="mt-1 flex justify-between text-[10px] tabular-nums text-[#64748b]">
                       <span>总线电压: {selectedTruckForSpecs.specs.voltage}</span>
                       <span>预计可用: <TabularRollingCounter value={selectedTruckForSpecs.remainingHours} decimals={1} suffix=" 小时" /></span>
                     </div>
@@ -2326,7 +2326,7 @@ export default function App({
                         演示数据 · 未接入真实传感器
                       </span>
                     </span>
-                    <div className="grid grid-cols-3 gap-1.5 text-center font-mono">
+                    <div className="grid grid-cols-3 gap-1.5 text-center tabular-nums">
                       {[
                         { label: '冷冻温控', val: selectedTruckForSpecs.specs.freezerTemp, col: 'text-sky-700' },
                         { label: '恒温保鲜', val: selectedTruckForSpecs.specs.fridgeTemp, col: 'text-emerald-700' },
@@ -2416,7 +2416,7 @@ export default function App({
 
                 <p className="text-[11px] text-[#64748b] mb-3">
                   <span className="font-bold text-[#0f172a]">#{transferOrderTruck.id} {transferOrderTruck.name}</span> 排队
-                  <span className="font-mono font-bold text-amber-700"> {transferOrderTruck.queueCount} </span>单 · 选择目标车分流：
+                  <span className="tabular-nums font-bold text-amber-700"> {transferOrderTruck.queueCount} </span>单 · 选择目标车分流：
                 </p>
 
                 <div className="space-y-2 mb-4">
@@ -2432,7 +2432,7 @@ export default function App({
                       >
                         <div>
                           <div className="flex items-center space-x-1.5">
-                            <span className="font-mono text-xs font-bold text-[#006494]">#{target.id}</span>
+                            <span className="tabular-nums text-xs font-bold text-[#006494]">#{target.id}</span>
                             <span className="text-[12px] font-semibold text-[#0f172a]">{target.name}</span>
                           </div>
                           <div className="text-[10px] text-[#64748b] mt-0.5">
@@ -2479,7 +2479,7 @@ export default function App({
                     <UtensilsCrossed className="w-4 h-4 text-[#006494]" />
                     <div>
                       <h3 className="font-bold text-[14px] text-[#0f172a]">呼叫主厨备餐通道</h3>
-                      <span className="text-[10px] font-mono text-[#64748b]">目标站台: #{orderModalTruck.id} {orderModalTruck.name}</span>
+                      <span className="text-[10px] tabular-nums text-[#64748b]">目标站台: #{orderModalTruck.id} {orderModalTruck.name}</span>
                     </div>
                   </div>
                   <motion.button 
@@ -2503,7 +2503,7 @@ export default function App({
                       >
                         <div>
                           <div className="text-[12px] font-bold text-[#0f172a]">{item.name}</div>
-                          <div className="text-[10px] text-[#64748b] font-mono">
+                          <div className="text-[10px] text-[#64748b] tabular-nums">
                             <span className="font-amount">¥{item.price}</span> · 库存: {item.stock > 0 ? `${item.stock}份` : '售罄'}
                           </div>
                         </div>
@@ -2522,7 +2522,7 @@ export default function App({
                           >
                             <Minus className="w-3 h-3" />
                           </motion.button>
-                          <span className="w-5 text-center font-mono font-bold text-[12px]">{qty}</span>
+                          <span className="w-5 text-center tabular-nums font-bold text-[12px]">{qty}</span>
                           <motion.button
                             whileTap={{ scale: 0.85 }}
                             disabled={item.stock <= 0}
@@ -2556,7 +2556,7 @@ export default function App({
 
                 {/* Submit Button */}
                 <div className="flex items-center justify-between pt-2 border-t border-[#D3D1CB]">
-                  <div className="text-[12px] font-mono">
+                  <div className="text-[12px] tabular-nums">
                     <span className="text-[#64748b]">合计: </span>
                     <span className="font-bold text-[#006494] text-base font-amount">
                       ¥{Object.entries(orderCart).reduce((sum, [id, count]) => {
@@ -2593,7 +2593,7 @@ export default function App({
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.88, opacity: 0 }}
                 transition={{ type: 'spring', stiffness: 360, damping: 25 }}
-                className="w-full max-w-sm bg-[#0e171b] border border-[#1e3a5f] text-sky-300 rounded-precision shadow-2xl p-4 font-mono text-[11px]"
+                className="w-full max-w-sm bg-[#0e171b] border border-[#1e3a5f] text-sky-300 rounded-precision shadow-2xl p-4 tabular-nums text-[11px]"
               >
                 <div className="flex items-center justify-between border-b border-[#1e3a5f] pb-2 mb-3">
                   <div className="flex items-center space-x-2 text-white">

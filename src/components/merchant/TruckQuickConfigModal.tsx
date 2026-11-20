@@ -617,7 +617,7 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                       }
                     }}
                     placeholder="https://... 或直接点击上方上传本地图片"
-                    className="flex-1 h-8 px-3 rounded-lg border border-neutral-200 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/20 text-xs text-neutral-900 outline-none bg-white font-mono"
+                    className="flex-1 h-8 px-3 rounded-lg border border-neutral-200 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/20 text-xs text-neutral-900 outline-none bg-white tabular-nums"
                   />
                   <button
                     type="button"
@@ -709,7 +709,7 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
               <div className="rounded-xl border border-neutral-200 overflow-hidden">
                 <div className="px-3 py-1.5 bg-white border-b border-neutral-100 flex items-center justify-between">
                   <span className="text-[11px] font-bold text-neutral-800">实时预览（遮罩 / 虚化即时生效）</span>
-                  <span className="text-[9px] font-mono text-neutral-400">
+                  <span className="text-[9px] tabular-nums text-neutral-400">
                     {cardBgUrl ? `约 ${Math.round(cardBgUrl.length * 0.75 / 1024)} KB` : '未设置背景'}
                   </span>
                 </div>
@@ -730,7 +730,7 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                     )}
                     <div className="relative px-2 pt-1.5 pb-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] font-bold text-[#006494]">#{currentTruck.id}</span>
+                        <span className="tabular-nums text-[10px] font-bold text-[#006494]">#{currentTruck.id}</span>
                         <span className="text-[8.5px] font-bold px-1 py-[2px] rounded-[2px] border text-emerald-700 bg-emerald-50 border-emerald-200">
                           服务中
                         </span>
@@ -747,19 +747,19 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                       </div>
                       <div className="mt-1.5 pt-1 border-t border-dashed border-neutral-300 grid grid-cols-3 gap-0.5">
                         <div>
-                          <div className="font-mono text-[11.5px] font-bold text-[#0f172a] leading-none">
+                          <div className="tabular-nums text-[11.5px] font-bold text-[#0f172a] leading-none">
                             0.2<span className="text-[8px] text-neutral-500 ml-0.5">km</span>
                           </div>
                           <div className="text-[8px] text-neutral-400 mt-[2px]">距离</div>
                         </div>
                         <div>
-                          <div className="font-mono text-[11.5px] font-bold text-[#0f172a] leading-none">
+                          <div className="tabular-nums text-[11.5px] font-bold text-[#0f172a] leading-none">
                             2<span className="text-[8px] text-neutral-500 ml-0.5">单</span>
                           </div>
                           <div className="text-[8px] text-neutral-400 mt-[2px]">排队</div>
                         </div>
                         <div>
-                          <div className="font-mono text-[11.5px] font-bold text-[#0f172a] leading-none">
+                          <div className="tabular-nums text-[11.5px] font-bold text-[#0f172a] leading-none">
                             4.5<span className="text-[8px] text-neutral-500 ml-0.5">h</span>
                           </div>
                           <div className="text-[8px] text-neutral-400 mt-[2px]">余时</div>
@@ -769,7 +769,7 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                         <div className="flex-1 h-1 bg-neutral-200 rounded-full overflow-hidden">
                           <div className="h-full rounded-full bg-emerald-400" style={{ width: '45%' }} />
                         </div>
-                        <span className="text-[8px] font-mono text-neutral-400">展开</span>
+                        <span className="text-[8px] tabular-nums text-neutral-400">展开</span>
                       </div>
                     </div>
                   </div>
@@ -796,12 +796,12 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                     />
                   )}
                   <div className="relative px-2.5 pt-2 pb-2">
-                    <div className="flex items-center gap-1 font-mono text-[7px] uppercase tracking-[0.14em] text-sky-300/60">
+                    <div className="flex items-center gap-1 tabular-nums text-[7px] uppercase tracking-[0.14em] text-sky-300/60">
                       <span className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse" />
                       BASELINE DECK · 基准指挥台
                     </div>
                     <div className="mt-1 flex items-baseline gap-1.5 min-w-0">
-                      <span className="shrink-0 font-mono text-[9px] font-bold text-sky-200 bg-white/10 px-1 rounded-[2px]">#{currentTruck.id}</span>
+                      <span className="shrink-0 tabular-nums text-[9px] font-bold text-sky-200 bg-white/10 px-1 rounded-[2px]">#{currentTruck.id}</span>
                       <span className="text-[13px] font-bold text-white truncate">{currentTruck.name}</span>
                     </div>
                     <div className="mt-0.5 text-[9px] text-slate-400 truncate">
@@ -815,8 +815,8 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                         { k: 'RADIUS', v: '2.5', u: 'km' }
                       ].map((c) => (
                         <div key={c.k} className="pt-1.5 px-1.5 first:pl-0 last:pr-0">
-                          <div className="font-mono text-[6.5px] uppercase tracking-[0.1em] text-slate-400/80">{c.k}</div>
-                          <div className="mt-0.5 font-mono text-[12px] font-bold text-white leading-none">
+                          <div className="tabular-nums text-[6.5px] uppercase tracking-[0.1em] text-slate-400/80">{c.k}</div>
+                          <div className="mt-0.5 tabular-nums text-[12px] font-bold text-white leading-none">
                             {c.v}
                             {c.u && <span className="text-[7px] text-slate-400 ml-0.5">{c.u}</span>}
                           </div>
@@ -868,7 +868,7 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label className="text-[11.5px] font-bold text-neutral-800">白色遮罩强度</label>
-                    <span className="text-[10px] font-mono text-neutral-500">{cardBgOverlay}%（越大文字越清楚）</span>
+                    <span className="text-[10px] tabular-nums text-neutral-500">{cardBgOverlay}%（越大文字越清楚）</span>
                   </div>
                   <input
                     type="range"
@@ -883,7 +883,7 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label className="text-[11.5px] font-bold text-neutral-800">背景虚化</label>
-                    <span className="text-[10px] font-mono text-neutral-500">
+                    <span className="text-[10px] tabular-nums text-neutral-500">
                       {cardBgBlur === 0 ? '关闭' : `${cardBgBlur}px`}
                     </span>
                   </div>
@@ -915,7 +915,7 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                       }
                     }}
                     placeholder="https://... 图床直链"
-                    className="flex-1 h-8 px-3 rounded-lg border border-neutral-200 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/20 text-xs text-neutral-900 outline-none bg-white font-mono"
+                    className="flex-1 h-8 px-3 rounded-lg border border-neutral-200 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/20 text-xs text-neutral-900 outline-none bg-white tabular-nums"
                   />
                   <button
                     type="button"
@@ -1025,7 +1025,7 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                           className="flex items-start gap-1.5 p-1.5 rounded-lg border border-neutral-200 bg-white"
                         >
                           <div className="min-w-0 flex-1">
-                            <div className="text-[9.5px] text-neutral-400 font-mono">
+                            <div className="text-[9.5px] text-neutral-400 tabular-nums">
                               {new Date(a.createdAt).toLocaleString('zh-CN', {
                                 month: '2-digit',
                                 day: '2-digit',

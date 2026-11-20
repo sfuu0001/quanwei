@@ -610,7 +610,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
               <UtensilsCrossed className="h-4 w-4" strokeWidth={2.1} />
             </div>
             <div className="min-w-0">
-              <div className="truncate font-mono text-[9px] uppercase leading-none tracking-[0.18em] text-[#8f8f8b]">
+              <div className="truncate tabular-nums text-[9px] uppercase leading-none tracking-[0.18em] text-[#8f8f8b]">
                 URBAN RADAR · AUTH GATEWAY
               </div>
               <div className="mt-1 truncate text-[12px] font-semibold leading-none text-[#1a1c1b]">
@@ -645,7 +645,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="hidden items-center gap-1.5 rounded-full border border-[#d7e8dd] bg-[#eef6f1] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#0f7a4f] sm:flex">
+            <span className="hidden items-center gap-1.5 rounded-full border border-[#d7e8dd] bg-[#eef6f1] px-2.5 py-1 tabular-nums text-[9px] uppercase tracking-[0.12em] text-[#0f7a4f] sm:flex">
               <span className="h-1.5 w-1.5 rounded-full bg-[#12a35f]" />
               SECURE CHANNEL
             </span>
@@ -682,7 +682,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
               />
 
               <div className="relative">
-                <div className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-white/55">
+                <div className="flex items-center gap-1.5 tabular-nums text-[9px] uppercase tracking-[0.2em] text-white/55">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#12a35f]" />
                   URBAN RADAR · {isMerchant ? 'MERCHANT ACCESS' : 'RIDER ACCESS'}
                 </div>
@@ -700,7 +700,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                   {['TLS 1.3 信道', '动态口令 60s', '硬件指纹绑定'].map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-[4px] border border-white/12 bg-white/[0.045] px-2 py-1 font-mono text-[9.5px] tracking-[0.08em] text-white/65"
+                      className="rounded-[4px] border border-white/12 bg-white/[0.045] px-2 py-1 tabular-nums text-[9.5px] tracking-[0.08em] text-white/65"
                     >
                       {tag}
                     </span>
@@ -709,11 +709,11 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
 
                 {/* 今日出品：保留原画廊信息，去掉大图，改成一行可点的轮播标签 */}
                 <div className="mt-6 flex items-center gap-2.5 border-t border-white/10 pt-3">
-                  <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
+                  <span className="shrink-0 tabular-nums text-[9px] uppercase tracking-[0.16em] text-white/35">
                     TODAY'S PASS
                   </span>
                   <span className="truncate text-[11.5px] font-medium text-white/85">{slide.title}</span>
-                  <span className="hidden truncate font-mono text-[9.5px] text-white/30 sm:inline">{slide.enName}</span>
+                  <span className="hidden truncate tabular-nums text-[9.5px] text-white/30 sm:inline">{slide.enName}</span>
                   <div className="ml-auto flex shrink-0 items-center gap-1">
                     {SLIDES.map((item, index) => (
                       <button
@@ -734,10 +734,10 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
             {/* 准入凭证：三项真实状态（不写死） */}
             <section className="overflow-hidden rounded-[10px] border border-[#e6e5e1] bg-white">
               <div className="flex items-center justify-between border-b border-[#efeeea] px-4 py-2.5">
-                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#9a9a96]">
+                <span className="tabular-nums text-[9px] uppercase tracking-[0.18em] text-[#9a9a96]">
                   ACCESS PROTOCOL
                 </span>
-                <span className="font-mono text-[9px] text-[#c4c4bf]">03</span>
+                <span className="tabular-nums text-[9px] text-[#c4c4bf]">03</span>
               </div>
               <ul className="divide-y divide-[#f2f1ed]">
                 <li className="flex items-start gap-3 px-4 py-3">
@@ -750,7 +750,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                       名册实时同步 · {roster.length} 人在岗，可轻触速选
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-full bg-[#eef6f1] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0f7a4f]">
+                  <span className="shrink-0 rounded-full bg-[#eef6f1] px-2 py-0.5 tabular-nums text-[10px] font-semibold text-[#0f7a4f]">
                     {roster.length}
                   </span>
                 </li>
@@ -762,7 +762,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                       服务端下发 · 5 分钟有效 · 60 秒可重发
                     </div>
                   </div>
-                  <span className="shrink-0 font-mono text-[10px] text-[#9a9a96]">
+                  <span className="shrink-0 tabular-nums text-[10px] text-[#9a9a96]">
                     {countdown > 0 ? `${countdown}s` : 'READY'}
                   </span>
                 </li>
@@ -775,7 +775,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                     </div>
                   </div>
                   <span
-                    className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[9.5px] font-semibold ${
+                    className={`shrink-0 rounded-full px-2 py-0.5 tabular-nums text-[9.5px] font-semibold ${
                       fpMatch ? 'bg-[#eef6f1] text-[#0f7a4f]' : 'bg-[#fdecec] text-[#b42318]'
                     }`}
                   >
@@ -793,7 +793,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                 { icon: MessageSquareText, k: 'SMS', v: '服务端下发' }
               ].map((item) => (
                 <div key={item.k} className="min-w-0">
-                  <div className="flex items-center gap-1 font-mono text-[8.5px] uppercase tracking-[0.14em] text-[#a8a8a3]">
+                  <div className="flex items-center gap-1 tabular-nums text-[8.5px] uppercase tracking-[0.14em] text-[#a8a8a3]">
                     <item.icon className="h-3 w-3" strokeWidth={1.8} />
                     {item.k}
                   </div>
@@ -807,7 +807,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
           <aside className="overflow-hidden rounded-[10px] border border-[#e6e5e1] bg-white">
             <div className="flex items-start justify-between gap-3 px-5 pt-5">
               <div className="min-w-0">
-                <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#9a9a96]">
+                <div className="tabular-nums text-[9px] uppercase tracking-[0.18em] text-[#9a9a96]">
                   {isMasterMode ? 'MASTER KEY' : 'SMS PASSWORDLESS'}
                 </div>
                 <h2 className="mt-2 text-[20px] font-bold leading-tight tracking-[-0.01em] text-[#111312]">
@@ -817,7 +817,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                   {isMasterMode ? '总部签发 · 应急通道 · 全程审计' : '验证手机号即可登入，未注册将自动进入准入流程'}
                 </p>
               </div>
-              <span className="shrink-0 font-mono text-[10px] text-[#c4c4bf]">01</span>
+              <span className="shrink-0 tabular-nums text-[10px] text-[#c4c4bf]">01</span>
             </div>
 
             {/* 模式切换 */}
@@ -861,7 +861,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                       {isMerchant ? '在册当班专员' : '在册骑手'} · 轻触速选
                     </span>
                     <div className="flex shrink-0 items-center gap-1.5">
-                      <span className="flex items-center gap-1 font-mono text-[9.5px] text-[#0f7a4f]">
+                      <span className="flex items-center gap-1 tabular-nums text-[9.5px] text-[#0f7a4f]">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#12a35f]" />
                         {roster.length} 人在岗
                       </span>
@@ -872,7 +872,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                             value={rosterQuery}
                             onChange={(event) => setRosterQuery(event.target.value)}
                             placeholder="搜手机/工号"
-                            className="h-6 w-24 rounded-[4px] border border-[#e2e1dd] bg-white px-1.5 font-mono text-[10px] text-[#111312] outline-none focus:border-[#0f7a4f]"
+                            className="h-6 w-24 rounded-[4px] border border-[#e2e1dd] bg-white px-1.5 tabular-nums text-[10px] text-[#111312] outline-none focus:border-[#0f7a4f]"
                           />
                           <button
                             type="button"
@@ -915,7 +915,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                           }`}
                         >
                           <span className="text-[15px] leading-none">{item.avatar}</span>
-                          <span className="mt-1 font-mono text-[9.5px] font-semibold leading-none tracking-tight">
+                          <span className="mt-1 tabular-nums text-[9.5px] font-semibold leading-none tracking-tight">
                             {item.code}
                           </span>
                           <span
@@ -929,7 +929,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                       );
                     })}
                     {filteredRoster.length === 0 && (
-                      <div className={`${filteredRoster.length >= 4 ? 'col-span-4' : 'col-span-3'} py-3 text-center font-mono text-[10px] text-[#9a9a96]`}>
+                      <div className={`${filteredRoster.length >= 4 ? 'col-span-4' : 'col-span-3'} py-3 text-center tabular-nums text-[10px] text-[#9a9a96]`}>
                         无匹配的在册人员
                       </div>
                     )}
@@ -941,13 +941,13 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
               <div className="space-y-1">
                 <label htmlFor="gate-phone" className="block text-[11px] font-medium text-[#5f5f5a]">
                   {isMasterMode ? '主控密钥' : '认证手机号'}
-                  <span className="ml-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-[#b5b5b0]">
+                  <span className="ml-1.5 tabular-nums text-[9px] uppercase tracking-[0.1em] text-[#b5b5b0]">
                     {isMasterMode ? 'MASTER KEY' : 'PHONE NUMBER'}
                   </span>
                 </label>
                 <div className="flex overflow-hidden rounded-[6px] border border-[#e2e1dd] bg-[#f9f9f7] transition-colors focus-within:border-[#0f7a4f] focus-within:bg-white">
                   {!isMasterMode && (
-                    <span className="inline-flex select-none items-center border-r border-[#e6e5e1] px-2.5 font-mono text-[11px] text-[#6b6b66]">
+                    <span className="inline-flex select-none items-center border-r border-[#e6e5e1] px-2.5 tabular-nums text-[11px] text-[#6b6b66]">
                       +86
                     </span>
                   )}
@@ -960,7 +960,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                     value={phone}
                     onChange={(event) => handlePhoneChange(event.target.value)}
                     placeholder={isMasterMode ? 'MK-XXXX-XXXX-XXXX（主控密钥）' : '输入 11 位在册专员手机'}
-                    className="h-10 w-full bg-transparent px-2.5 font-mono text-[12px] text-[#111312] outline-none placeholder:text-[#b5b5b0]"
+                    className="h-10 w-full bg-transparent px-2.5 tabular-nums text-[12px] text-[#111312] outline-none placeholder:text-[#b5b5b0]"
                   />
                 </div>
                 {isMasterMode && (
@@ -977,11 +977,11 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                   <div className="flex items-center justify-between">
                     <label htmlFor="gate-code" className="text-[11px] font-medium text-[#5f5f5a]">
                       {isMasterMode ? '主控密钥验签' : '短信验证码'}
-                      <span className="ml-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-[#b5b5b0]">
+                      <span className="ml-1.5 tabular-nums text-[9px] uppercase tracking-[0.1em] text-[#b5b5b0]">
                         {isMasterMode ? 'MASTER KEY' : 'VERIFICATION CODE'}
                       </span>
                     </label>
-                    <span className="font-mono text-[9.5px] text-[#b5b5b0]">
+                    <span className="tabular-nums text-[9.5px] text-[#b5b5b0]">
                       {isMasterMode ? '应急通道' : '5 分钟有效'}
                     </span>
                   </div>
@@ -996,13 +996,13 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                         value={smsCode}
                         onChange={(event) => setSmsCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
                         placeholder="6 位数字验证码"
-                        className="h-10 w-full rounded-[6px] border border-[#e2e1dd] bg-[#f9f9f7] px-2.5 font-mono text-[13px] tracking-[0.32em] text-[#111312] outline-none transition-colors focus:border-[#0f7a4f] focus:bg-white placeholder:text-[#b5b5b0] placeholder:tracking-normal"
+                        className="h-10 w-full rounded-[6px] border border-[#e2e1dd] bg-[#f9f9f7] px-2.5 tabular-nums text-[13px] tracking-[0.32em] text-[#111312] outline-none transition-colors focus:border-[#0f7a4f] focus:bg-white placeholder:text-[#b5b5b0] placeholder:tracking-normal"
                       />
                       <button
                         type="button"
                         onClick={handleSendCode}
                         disabled={countdown > 0 || isSending}
-                        className="flex h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-[6px] border border-[#e2e1dd] bg-white px-3 font-mono text-[11px] text-[#3f3f3b] transition-colors hover:border-[#111312] hover:text-[#111312] disabled:cursor-not-allowed disabled:opacity-55 cursor-pointer"
+                        className="flex h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-[6px] border border-[#e2e1dd] bg-white px-3 tabular-nums text-[11px] text-[#3f3f3b] transition-colors hover:border-[#111312] hover:text-[#111312] disabled:cursor-not-allowed disabled:opacity-55 cursor-pointer"
                       >
                         <Timer className="h-3.5 w-3.5" strokeWidth={1.9} />
                         <span>{isSending ? '发送中…' : countdown > 0 ? `${countdown}s` : '获取验证码'}</span>
@@ -1014,7 +1014,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                     <div className="mt-1 space-y-1.5 rounded-[6px] border border-[#f0e0c8] bg-[#fdf7ec] p-2">
                       <div className="text-[11px] font-semibold text-[#8a5a12]">操作过于频繁，请完成验证</div>
                       <div className="flex items-center gap-2">
-                        <span className="select-none rounded-[4px] border border-[#e6e5e1] bg-white px-2 py-1 font-mono text-sm font-bold tracking-wider text-[#111312]">
+                        <span className="select-none rounded-[4px] border border-[#e6e5e1] bg-white px-2 py-1 tabular-nums text-sm font-bold tracking-wider text-[#111312]">
                           {captcha.question}
                         </span>
                         <input
@@ -1024,7 +1024,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                           value={captchaAnswer}
                           onChange={(event) => setCaptchaAnswer(event.target.value.replace(/\D/g, '').slice(0, 6))}
                           placeholder="答案"
-                          className="h-8 w-16 rounded-[4px] border border-[#e2e1dd] bg-white px-2 font-mono text-xs text-[#111312] outline-none focus:border-[#0f7a4f]"
+                          className="h-8 w-16 rounded-[4px] border border-[#e2e1dd] bg-white px-2 tabular-nums text-xs text-[#111312] outline-none focus:border-[#0f7a4f]"
                         />
                         <button
                           type="button"
@@ -1043,7 +1043,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                 <div className="space-y-1">
                   <label htmlFor="gate-pwd" className="block text-[11px] font-medium text-[#5f5f5a]">
                     操作台主密码
-                    <span className="ml-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-[#b5b5b0]">
+                    <span className="ml-1.5 tabular-nums text-[9px] uppercase tracking-[0.1em] text-[#b5b5b0]">
                       MASTER PASSWORD
                     </span>
                   </label>
@@ -1053,7 +1053,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                     placeholder="输入操作台主密码"
-                    className="h-10 w-full rounded-[6px] border border-[#e2e1dd] bg-[#f9f9f7] px-2.5 font-mono text-[12px] text-[#111312] outline-none transition-colors focus:border-[#0f7a4f] focus:bg-white placeholder:text-[#b5b5b0]"
+                    className="h-10 w-full rounded-[6px] border border-[#e2e1dd] bg-[#f9f9f7] px-2.5 tabular-nums text-[12px] text-[#111312] outline-none transition-colors focus:border-[#0f7a4f] focus:bg-white placeholder:text-[#b5b5b0]"
                   />
                 </div>
               )}
@@ -1075,7 +1075,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                     厨房物理工卡 <strong className="font-semibold text-[#111312]">#SLOT-01 已就绪</strong>
                   </span>
                 </div>
-                <span className="shrink-0 font-mono text-[9.5px] font-bold text-[#0f7a4f]">VALID</span>
+                <span className="shrink-0 tabular-nums text-[9.5px] font-bold text-[#0f7a4f]">VALID</span>
               </div>
 
               {errorMessage && (
@@ -1102,7 +1102,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                 {!isLoading && <ArrowRight className="h-4 w-4" strokeWidth={2.2} />}
               </button>
 
-              <div className="flex items-center justify-between pt-0.5 font-mono text-[9px] text-[#b5b5b0]">
+              <div className="flex items-center justify-between pt-0.5 tabular-nums text-[9px] text-[#b5b5b0]">
                 <span>GBT/ 35273-2020 · 生物特征已脱敏</span>
                 <span>URBAN-RADAR-OS v4.8</span>
               </div>
@@ -1147,7 +1147,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
             </div>
             <div className="flex items-center gap-1.5">
               <span
-                className={`rounded-full px-2 py-0.5 font-mono text-[9.5px] ${
+                className={`rounded-full px-2 py-0.5 tabular-nums text-[9.5px] ${
                   fpMatch ? 'bg-[#eef6f1] text-[#0f7a4f]' : 'bg-[#fdecec] font-semibold text-[#b42318]'
                 }`}
               >
@@ -1173,15 +1173,15 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between border-b border-[#efeeea] pb-1.5">
                     <span className="text-[11px] font-semibold text-[#111312]">硬件指纹与信道监测</span>
-                    <span className="font-mono text-[9.5px] text-[#9a9a96]">POS 外设 1.2ms</span>
+                    <span className="tabular-nums text-[9.5px] text-[#9a9a96]">POS 外设 1.2ms</span>
                   </div>
                   <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-4">
                     {telemetryRows.map((row) => (
                       <div key={row.label} className="rounded-[6px] border border-[#efeeea] bg-[#fafaf8] p-2">
-                        <div className="truncate font-mono text-[8.5px] uppercase tracking-[0.1em] text-[#a8a8a3]">
+                        <div className="truncate tabular-nums text-[8.5px] uppercase tracking-[0.1em] text-[#a8a8a3]">
                           {row.label}
                         </div>
-                        <div className="mt-1 truncate font-mono text-[10px] font-semibold text-[#2f2f2b]">
+                        <div className="mt-1 truncate tabular-nums text-[10px] font-semibold text-[#2f2f2b]">
                           {row.value}
                         </div>
                       </div>
@@ -1207,7 +1207,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between border-b border-[#efeeea] pb-1.5">
                     <span className="text-[11px] font-semibold text-[#111312]">RBAC 店长短时提权</span>
-                    <span className="font-mono text-[9.5px] text-[#9a9a96]">TIER-1 · 15 分钟</span>
+                    <span className="tabular-nums text-[9.5px] text-[#9a9a96]">TIER-1 · 15 分钟</span>
                   </div>
                   <div className="flex items-center justify-between gap-2 text-[11px] text-[#5f5f5a]">
                     <span className="truncate">拦截：批量订单退款 (#O-89102)</span>
@@ -1219,7 +1219,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                       onChange={(event) => setOverridePin(event.target.value.replace(/\D/g, '').slice(0, 6))}
                       maxLength={6}
                       placeholder="4-6 位店长授权码"
-                      className="h-8 w-full rounded-[6px] border border-[#e2e1dd] bg-[#f9f9f7] px-2 font-mono text-xs text-[#111312] outline-none focus:border-[#0f7a4f] focus:bg-white"
+                      className="h-8 w-full rounded-[6px] border border-[#e2e1dd] bg-[#f9f9f7] px-2 tabular-nums text-xs text-[#111312] outline-none focus:border-[#0f7a4f] focus:bg-white"
                     />
                     <button
                       type="button"
@@ -1253,7 +1253,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between border-b border-[#efeeea] pb-1.5">
                     <span className="text-[11px] font-semibold text-[#111312]">在岗交接班换登矩阵</span>
-                    <span className="font-mono text-[9.5px] text-[#9a9a96]">SHIFT-A</span>
+                    <span className="tabular-nums text-[9.5px] text-[#9a9a96]">SHIFT-A</span>
                   </div>
                   <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                     {roster.map((entry) => (
@@ -1263,7 +1263,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                       >
                         <div className="min-w-0">
                           <div className="truncate text-[11.5px] font-semibold text-[#111312]">{entry.name}</div>
-                          <div className="truncate font-mono text-[9.5px] text-[#9a9a96]">
+                          <div className="truncate tabular-nums text-[9.5px] text-[#9a9a96]">
                             {entry.code} · {entry.phone.slice(-4)} 就绪
                           </div>
                         </div>
@@ -1350,7 +1350,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
                 : '检测到当前终端 GPU 指纹与餐车固定 POS 注册签名不吻合（离散度差值超过阈值）。系统已激活沙盒锁定策略，请联系值班店长或向运维上报工单。'}
             </p>
 
-            <div className="space-y-1 rounded-[6px] border border-[#efeeea] bg-[#fafaf8] p-2.5 font-mono text-[11px] text-[#5f5f5a]">
+            <div className="space-y-1 rounded-[6px] border border-[#efeeea] bg-[#fafaf8] p-2.5 tabular-nums text-[11px] text-[#5f5f5a]">
               <div className="flex items-center justify-between gap-2">
                 <span>PROD-HASH</span>
                 <span className="truncate font-semibold text-[#111312]">
@@ -1373,7 +1373,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
             </div>
 
             {posTicketId && (
-              <div className="rounded-[6px] border border-[#f0e0c8] bg-[#fdf7ec] p-2 font-mono text-[11px] text-[#8a5a12]">
+              <div className="rounded-[6px] border border-[#f0e0c8] bg-[#fdf7ec] p-2 tabular-nums text-[11px] text-[#8a5a12]">
                 运维工单已生成: <strong>{posTicketId}</strong>（已写入安全审计日志）
               </div>
             )}
