@@ -1478,8 +1478,10 @@ export default function App({
           initial={{ opacity: 0, y: -24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-          className="bg-white/95 backdrop-blur-md border-b border-[#D3D1CB] px-3.5 pt-3 pb-2.5 sticky top-0 z-40"
+          className="bg-white border-b border-[#D3D1CB] px-3.5 pt-3 pb-2.5 sticky top-0 z-40"
         >
+          {/* 顶部橙色强调线：参考设计，贴 sticky header 顶端通栏 2px */}
+          <div className="absolute inset-x-0 top-0 h-[2px] bg-[#F97316] pointer-events-none" />
           <div className="flex items-center justify-between">
             {/* Logo and RTK Meta */}
             <div className="flex items-center space-x-2.5 min-w-0">
@@ -1513,10 +1515,10 @@ export default function App({
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.94 }}
                 onClick={() => { triggerVibrate(); setSearchExpanded(v => !v); }}
-                className={`flex items-center justify-center w-7 h-7 rounded-lg border shadow-xs transition-colors cursor-pointer ${
+                className={`flex items-center justify-center w-8 h-8 rounded-lg border shadow-xs transition-colors cursor-pointer ${
                   searchExpanded
                     ? 'bg-[#006494] text-white border-[#006494]'
-                    : 'bg-white border-[#D3D1CB] text-[#0f172a] hover:bg-gray-50'
+                    : 'bg-white border-[#D3D1CB] text-[#64748b] hover:bg-gray-50'
                 }`}
                 type="button"
                 title="搜索餐车"
@@ -1535,7 +1537,7 @@ export default function App({
                 className={`w-8 h-8 flex items-center justify-center border rounded-lg shadow-xs transition-all cursor-pointer ${
                   viewMode === 'radar' 
                     ? 'bg-[#006494] text-white border-[#006494]' 
-                    : 'bg-white border-[#D3D1CB] text-[#0f172a] hover:bg-gray-50'
+                    : 'bg-white border-[#D3D1CB] text-[#64748b] hover:bg-gray-50'
                 }`}
                 type="button"
               >
@@ -1715,11 +1717,11 @@ export default function App({
                 setShowBaselinePicker(prev => !prev);
                 setShowSortPicker(false);
               }}
-              className="w-full bg-white border border-[#D3D1CB] rounded-lg px-2 py-1.5 flex items-center justify-between text-left shadow-xs active:bg-gray-50 cursor-pointer"
+              className="w-full h-8 bg-white border border-[#E2E2DF] rounded-full px-3 flex items-center justify-between text-left shadow-xs active:bg-gray-50 cursor-pointer"
               type="button"
             >
               <div className="flex items-center space-x-1.5 min-w-0">
-                <MapPin className="w-3.5 h-3.5 text-sky-700 flex-shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-[#006494] flex-shrink-0" />
                 <span className="text-[10px] text-[#64748b] flex-shrink-0">基准</span>
                 <span className="text-[11.5px] font-bold text-[#0f172a] truncate">{baselineTruck.name}</span>
               </div>
@@ -1775,10 +1777,10 @@ export default function App({
               }}
               title={`排序方式：${sortMode === 'distance' ? '时空近序' : sortMode === 'queue' ? '排队升序' : sortMode === 'hours' ? '余量最长' : '起送最低'}`}
               aria-label="排序方式"
-              className="h-[30px] px-1.5 bg-white border border-[#D3D1CB] rounded-lg flex items-center gap-1 shadow-xs active:bg-gray-50 cursor-pointer"
+              className="h-8 px-2 bg-white border border-[#E2E2DF] rounded-lg flex items-center gap-1 shadow-xs active:bg-gray-50 cursor-pointer"
               type="button"
             >
-              <ArrowUpDown className="w-3 h-3 text-[#0f172a]" />
+              <ArrowUpDown className="w-3.5 h-3.5 text-[#006494]" />
               <span className="text-[9.5px] font-bold text-[#334155] whitespace-nowrap">
                 {sortMode === 'distance' ? '近序' : sortMode === 'queue' ? '排队' : sortMode === 'hours' ? '余量' : '起送'}
               </span>
@@ -1829,7 +1831,7 @@ export default function App({
             onClick={handleScan}
             aria-label="重新巡检"
             title="重新巡检"
-            className="w-[30px] h-[30px] bg-white border border-[#D3D1CB] rounded-lg flex items-center justify-center text-[#0f172a] hover:bg-gray-50 shadow-xs active:bg-gray-100 flex-shrink-0 cursor-pointer"
+            className="w-8 h-8 bg-white border border-[#E2E2DF] rounded-full flex items-center justify-center text-[#0f172a] hover:bg-gray-50 shadow-xs active:bg-gray-100 flex-shrink-0 cursor-pointer"
             type="button"
           >
             <motion.div
