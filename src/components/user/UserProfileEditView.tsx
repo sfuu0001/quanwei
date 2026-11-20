@@ -772,113 +772,62 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
     return rec.type === financeFilter;
   });
 
+
   return (
     <div className="w-full min-h-screen bg-[#f6f6f4] text-[#1a1a17] pb-28 select-none font-sans">
-      <div className="w-full max-w-5xl mx-auto px-3.5 sm:px-6 pt-4 flex flex-col gap-4">
+      <div className="w-full max-w-3xl mx-auto px-3.5 sm:px-6 pt-4 flex flex-col gap-3.5">
 
-        {/* ===== Header：毛玻璃白卡（母版 ProfilePageView page-header） ===== */}
+        {/* ===== Header ===== */}
         <header className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] px-3 py-2.5 flex items-center justify-between gap-2" data-purpose="page-header">
           <div className="flex items-center gap-2 min-w-0">
             {onBack && (
-              <button
-                onClick={onBack}
-                type="button"
-                id="back-to-member-center-btn"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white/72 backdrop-blur-md ring-1 ring-black/[0.07] rounded-lg text-xs font-bold text-brand-dark shadow-[0_1px_2px_rgba(17,24,39,0.05),inset_0_1px_0_rgba(255,255,255,0.8)] hover:bg-white/90 active:scale-95 transition cursor-pointer flex-shrink-0 group"
-              >
-                <ArrowLeft className="w-3.5 h-3.5 text-neutral-800 transition-transform group-hover:-translate-x-0.5" />
-                <span className="hidden sm:inline">返回中心</span>
+              <button onClick={onBack} type="button" id="back-to-member-center-btn"
+                className="w-8 h-8 shrink-0 rounded-full bg-white/72 backdrop-blur-md ring-1 ring-black/[0.07] flex items-center justify-center text-neutral-700 hover:bg-white/90 active:scale-95 transition cursor-pointer">
+                <ArrowLeft className="w-4 h-4 text-neutral-800" />
               </button>
             )}
-            <div className="min-w-0">
-              <h1 className="text-xs sm:text-sm font-extrabold text-neutral-900 tracking-tight truncate">
-                会员资料与参数控制台
-              </h1>
-              <span className="text-[10px] text-neutral-400 tabular-nums hidden sm:block">上次同步：{lastSyncTime}</span>
-            </div>
+            <h1 className="text-sm font-extrabold text-neutral-900 tracking-tight truncate">会员资料与参数控制台</h1>
           </div>
-
-          <div className="flex items-center gap-1.5 flex-shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             {onOpenCloudMonitor && (
-              <button
-                type="button"
-                onClick={onOpenCloudMonitor}
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white/72 backdrop-blur-md ring-1 ring-black/[0.07] rounded-lg text-xs font-bold text-neutral-700 shadow-[0_1px_2px_rgba(17,24,39,0.05)] hover:bg-white/90 active:scale-95 transition cursor-pointer"
-              >
+              <button type="button" onClick={onOpenCloudMonitor} title="云监控"
+                className="w-8 h-8 rounded-full bg-white/72 backdrop-blur-md ring-1 ring-black/[0.07] flex items-center justify-center hover:bg-white/90 active:scale-95 transition cursor-pointer">
                 <Radio className="w-3.5 h-3.5 text-brand-emerald animate-pulse" />
-                <span>云监控</span>
               </button>
             )}
-            <button
-              onClick={handleSaveAndSync}
-              disabled={isSyncing}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-xs font-bold rounded-lg shadow-xs transition cursor-pointer disabled:opacity-70"
-              id="top-sync-btn"
-              type="button"
-            >
+            <button onClick={handleSaveAndSync} disabled={isSyncing} className="inline-flex items-center gap-1.5 h-8 px-3.5 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-xs font-bold rounded-full shadow-xs transition cursor-pointer disabled:opacity-70" id="top-sync-btn" type="button">
               <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
               <span>{isSyncing ? '同步中...' : '保存并下发'}</span>
             </button>
           </div>
         </header>
 
-        {/* ===== 会员概要 + VIP 黑卡（母版 user-profile-summary + obsidian-vip-card） ===== */}
-        <section className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] p-3.5" data-purpose="user-profile-summary">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="relative flex-shrink-0">
-                <div className="w-12 h-12 rounded-full overflow-hidden border border-neutral-200 bg-neutral-100 flex items-center justify-center text-2xl">
-                  {avatar}
-                </div>
-                <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-brand-emerald rounded-full flex items-center justify-center text-white ring-2 ring-white">
-                  <Check className="w-2.5 h-2.5 stroke-[3]" />
-                </span>
-              </div>
-              <div className="flex flex-col leading-tight min-w-0">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-xs font-bold text-neutral-900 tracking-tight truncate">{nickname || '张伟 (店长)'}</span>
-                  <span className="text-[10px] whitespace-nowrap shrink-0 bg-black/[0.05] text-neutral-500 font-medium px-1.5 py-0.2 rounded ring-1 ring-black/[0.05]">
-                    {gender === 'male' ? '先生' : gender === 'female' ? '女士' : '保密'}
-                  </span>
-                </div>
-                <div className="flex items-center gap-1 text-[11px] text-neutral-500 mt-1 min-w-0">
-                  <span className="font-medium tabular-nums">{phone || '未绑定手机号'}</span>
-                  <span className="text-neutral-300 shrink-0">·</span>
-                  <span className="truncate">{bio}</span>
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 pl-2 flex-shrink-0">
-              <div className="text-right">
-                <div className="text-sm font-extrabold text-neutral-900 leading-none tabular-nums">¥{balance.toFixed(2)}</div>
-                <div className="text-[10px] text-neutral-400 mt-0.5">账户余额</div>
-              </div>
-              <div className="text-right hidden sm:block">
-                <div className="text-sm font-extrabold text-brand-emerald leading-none tabular-nums">{points}</div>
-                <div className="text-[10px] text-neutral-400 mt-0.5">尊享积分</div>
-              </div>
-            </div>
+        {/* ===== 会员概要 ===== */}
+        <section className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] px-4 py-3 flex items-center gap-3" data-purpose="user-profile-summary">
+          <div className="relative shrink-0">
+            <div className="w-11 h-11 rounded-full overflow-hidden border border-neutral-200 bg-neutral-100 flex items-center justify-center text-xl">{avatar}</div>
+            <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-brand-emerald rounded-full flex items-center justify-center text-white ring-2 ring-white"><Check className="w-2.5 h-2.5 stroke-[3]" /></span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="text-xs font-bold text-neutral-900 truncate">{nickname || '张伟 (店长)'}</div>
+            <div className="text-[11px] text-neutral-500 tabular-nums truncate mt-0.5">{phone || '未绑定手机号'}</div>
+          </div>
+          <div className="text-right shrink-0">
+            <div className="text-sm font-extrabold text-neutral-900 leading-none tabular-nums">¥{balance.toFixed(2)}</div>
+            <div className="text-[10px] text-neutral-400 mt-1">余额 · <span className="text-brand-emerald font-bold">{points}</span> 积分</div>
           </div>
         </section>
 
-        {/* ===== 横向胶囊导航（母版分段控制器 §5.4，替代原左侧竖排工控导航） ===== */}
-        <nav className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3)] p-2 flex items-center gap-1.5 overflow-x-auto scrollbar-none" data-purpose="tab-navigator">
+        {/* ===== 胶囊导航 ===== */}
+        <nav className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3)] p-1.5 flex items-center gap-1 overflow-x-auto scrollbar-none" data-purpose="tab-navigator">
           {tabsList.map((t) => {
             const Icon = t.icon;
             const isActive = activeTab === t.id;
             return (
-              <button
-                key={t.id}
-                type="button"
-                data-tab={t.id}
-                id={`tab-nav-${t.id}`}
-                onClick={() => setActiveTab(t.id)}
-                className={`w-auto shrink-0 h-8 px-3 rounded-full text-[11px] font-semibold flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition ${
-                  isActive
-                    ? 'bg-white text-emerald-700 border border-emerald-600 ring-1.5 ring-emerald-600/15 shadow-xs font-bold'
-                    : 'bg-white text-neutral-600 border border-neutral-200/90 hover:bg-neutral-50 hover:text-neutral-900'
-                }`}
-              >
+              <button key={t.id} type="button" data-tab={t.id} id={`tab-nav-${t.id}`} onClick={() => setActiveTab(t.id)}
+                className={`flex-1 shrink-0 h-8 px-2 rounded-full text-[11px] font-semibold flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition ${
+                  isActive ? 'bg-white text-emerald-700 border border-emerald-600 ring-1.5 ring-emerald-600/15 shadow-xs font-bold' : 'text-neutral-500 hover:text-neutral-900 hover:bg-white/60'
+                }`}>
                 <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-emerald-700' : 'text-neutral-400'}`} />
                 {t.label}
               </button>
@@ -886,554 +835,400 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
           })}
         </nav>
 
-        {/* ===== 内容工作区（单列白卡，母版卡片流） ===== */}
-        <section className="flex flex-col gap-4">
+        {/* ===== 内容工作区 ===== */}
+        <section>
+          <div className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] px-4 sm:px-5 py-4">
 
-          {/* TAB 1: 基本资料与身份 */}
-          {activeTab === 'tab-profile' && (
-            <div className="tab-panel animate-in fade-in duration-normal space-y-4" id="tab-panel-profile">
-              <div className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] p-4 sm:p-5 space-y-5">
-                <div className="flex items-start justify-between gap-2 pb-3 border-b border-neutral-200/80">
-                  <div>
-                    <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-brand-emerald" />
-                      基本资料与数字身份
-                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">实时广播</span>
-                    </h3>
-                    <p className="text-[11px] text-neutral-500 mt-1">用于餐车站台身份识别、外送配送呼叫与电子小票出票人称呼。</p>
-                  </div>
+            {/* 通用键值行组件：label 左，输入右（限宽不通栏） */}
+            {/* TAB 1: 基本资料 */}
+            {activeTab === 'tab-profile' && (
+              <div className="animate-in fade-in duration-normal" id="tab-panel-profile">
+                <div className="flex items-center gap-2 mb-4 pb-3 border-b border-neutral-200/80">
+                  <User className="w-4 h-4 text-brand-emerald" />
+                  <h3 className="text-sm font-bold text-neutral-900">基本资料与数字身份</h3>
                 </div>
 
-                {/* 头像选择 */}
-                <div>
-                  <div className="flex items-center justify-between mb-2.5">
-                    <label className="text-xs font-bold text-neutral-800 flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                      数字头像设定
-                    </label>
-                    <span className="text-[11px] text-neutral-400">点击图标一键切换</span>
-                  </div>
-                  <div className="grid grid-cols-4 sm:grid-cols-8 gap-2.5" id="avatar-container">
+                {/* 头像：横排，不通栏限制在左 */}
+                <div className="mb-4">
+                  <div className="text-[11px] font-bold text-neutral-500 mb-2">数字头像</div>
+                  <div className="flex flex-wrap gap-2" id="avatar-container">
                     {avatarPresets.map((icon, idx) => {
                       const isSelected = avatar === icon;
                       return (
-                        <button
-                          key={icon}
-                          type="button"
-                          data-avatar-id={idx + 1}
-                          onClick={() => setAvatar(icon)}
-                          className={`group relative h-12 flex items-center justify-center transition rounded-lg cursor-pointer ${
-                            isSelected
-                              ? 'border border-emerald-600 ring-1.5 ring-emerald-600/15 bg-emerald-50/60 shadow-xs scale-102'
-                              : 'border border-neutral-200 bg-white hover:border-neutral-300 hover:bg-neutral-50'
-                          }`}
-                        >
-                          <span className="text-2xl group-hover:scale-110 transition-transform">{icon}</span>
-                          {isSelected && (
-                            <span className="absolute -top-1 -right-1 bg-emerald-600 text-white w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold shadow-xs">✓</span>
-                          )}
+                        <button key={icon} type="button" data-avatar-id={idx + 1} onClick={() => setAvatar(icon)}
+                          className={`w-10 h-10 flex items-center justify-center rounded-xl text-xl transition cursor-pointer ${
+                            isSelected ? 'ring-2 ring-emerald-500 bg-emerald-50/70 scale-105' : 'bg-neutral-50 ring-1 ring-neutral-200 hover:bg-neutral-100'
+                          }`}>
+                          {icon}
                         </button>
                       );
                     })}
                   </div>
                 </div>
 
-                {/* 表单字段 */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label className="block text-[11px] font-bold text-neutral-700 mb-1.5" htmlFor="nickname">食客公开昵称 / 操作员名称</label>
-                    <div className="relative">
+                <div className="divide-y divide-neutral-200/70">
+                  {/* 昵称 */}
+                  <div className="flex items-center justify-between gap-4 py-3">
+                    <label className="text-xs font-semibold text-neutral-700 shrink-0" htmlFor="nickname">公开昵称</label>
+                    <div className="relative w-full max-w-[220px]">
                       <input id="nickname" type="text" value={nickname} maxLength={20} onChange={(e) => setNickname(e.target.value)} placeholder="输入您的称呼"
-                        className="w-full h-8 px-2.5 pr-12 rounded-lg border border-neutral-200 bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/20 text-xs text-neutral-900 outline-none transition tabular-nums" />
+                        className="w-full h-8 px-2.5 pr-11 rounded-lg border border-neutral-200 bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/20 text-xs text-neutral-900 outline-none transition tabular-nums" />
                       <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-neutral-400 tabular-nums">{nickname.length}/20</span>
                     </div>
                   </div>
 
-                  <div>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <label className="block text-[11px] font-bold text-neutral-700" htmlFor="phone">绑定手机号 (核心账户凭证)</label>
-                      {phone ? (
-                        <span className="text-[10px] font-bold text-emerald-700 flex items-center gap-1"><ShieldCheck className="w-3 h-3" />已验证</span>
-                      ) : (
-                        <span className="text-[10px] font-bold text-amber-600 flex items-center gap-1"><AlertCircle className="w-3 h-3" />未绑定</span>
+                  {/* 手机号 */}
+                  <div className="py-3">
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <span className="text-xs font-semibold text-neutral-700">绑定手机号</span>
+                        {phone ? <span className="text-[10px] font-bold text-emerald-700 flex items-center gap-0.5"><ShieldCheck className="w-3 h-3" />已验证</span>
+                          : <span className="text-[10px] font-bold text-amber-600 flex items-center gap-0.5"><AlertCircle className="w-3 h-3" />未绑定</span>}
+                      </div>
+                      {!isBindOpen && (
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-neutral-500 tabular-nums">{phone ? (phone.slice(0, 3) + '****' + phone.slice(-4)) : '尚未绑定'}</span>
+                          <button type="button" onClick={openBindPanel} className="h-7 px-2.5 rounded-full bg-white text-emerald-700 border border-emerald-600 text-[11px] font-bold hover:bg-emerald-50 transition cursor-pointer">{phone ? '更换' : '去绑定'}</button>
+                        </div>
                       )}
                     </div>
 
-                    {!isBindOpen ? (
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <div className="relative flex-1 min-w-0">
-                            <input id="phone" type="text" value={phone ? (phone.slice(0, 3) + '****' + phone.slice(-4)) : '尚未绑定手机号'} readOnly
-                              className="w-full h-8 px-2.5 pr-8 rounded-lg border border-neutral-200 bg-neutral-50 text-xs text-neutral-500 outline-none cursor-not-allowed tabular-nums" />
-                            <Lock className="w-3.5 h-3.5 text-neutral-400 absolute right-2.5 top-1/2 -translate-y-1/2" />
-                          </div>
-                          <button type="button" onClick={openBindPanel}
-                            className="shrink-0 h-8 px-3 rounded-lg bg-white text-emerald-700 border border-emerald-600 text-[11px] font-bold hover:bg-emerald-50 transition cursor-pointer">
-                            {phone ? '更换' : '去绑定'}
-                          </button>
-                        </div>
+                    {phone && !isBindOpen && (
+                      <button type="button" disabled={!userProfile.uid || isUnbinding} onClick={handleUnbindPhone} title={!userProfile.uid ? '当前为本地档案，暂不支持解绑' : undefined}
+                        className={`mt-2 text-[10px] underline underline-offset-2 disabled:opacity-40 disabled:cursor-not-allowed ${unbindConfirming ? 'font-bold text-amber-600' : 'text-neutral-400 hover:text-amber-600'}`}>
+                        {isUnbinding ? '解绑中...' : unbindConfirming ? '确认解绑' : '解绑手机号'}
+                      </button>
+                    )}
+
+                    {isBindOpen && (
+                      <div className="mt-3 rounded-xl border border-neutral-200 bg-neutral-50/60 p-3 space-y-2.5">
                         {phone && (
-                          <div className="flex items-center justify-between mt-1.5">
-                            <button type="button" disabled={!userProfile.uid || isUnbinding} onClick={handleUnbindPhone}
-                              title={!userProfile.uid ? '当前为本地档案，暂不支持解绑' : undefined}
-                              className={`text-[10px] underline underline-offset-2 disabled:opacity-40 disabled:cursor-not-allowed ${unbindConfirming ? 'font-bold text-amber-600' : 'text-neutral-400 hover:text-amber-600'}`}>
-                              {isUnbinding ? '解绑中...' : unbindConfirming ? '确认解绑' : '解绑手机号'}
-                            </button>
-                            {!userProfile.uid && <span className="text-[10px] text-amber-600">当前为本地档案，暂不支持解绑</span>}
-                          </div>
-                        )}
-                      </div>
-                    ) : (
-                      <div className="rounded-xl border border-neutral-200 p-3 space-y-2.5 bg-neutral-50/50">
-                        {phone && (
-                          <div className="border-b border-neutral-200 pb-2.5 space-y-2">
+                          <div className="space-y-2 pb-2.5 border-b border-neutral-200">
                             <div className="flex items-center justify-between">
-                              <span className="text-[10px] font-bold text-neutral-800">第一步 · 验证旧号 {phone.slice(0, 3)}****{phone.slice(-4)}</span>
-                              {oldPhoneVerified && <span className="text-[10px] font-bold text-emerald-700 flex items-center gap-1"><CheckCircle2 className="w-3 h-3" />已验证</span>}
+                              <span className="text-[11px] font-bold text-neutral-700">验证旧号 {phone.slice(0, 3)}****{phone.slice(-4)}</span>
+                              {oldPhoneVerified && <span className="text-[11px] font-bold text-emerald-700 flex items-center gap-1"><CheckCircle2 className="w-3 h-3" />已通过</span>}
                             </div>
                             {!oldPhoneVerified && (
-                              <>
-                                <button type="button" disabled={oldPhoneCountdown > 0 || isSendingOldCode} onClick={handleSendOldCode}
-                                  className="h-8 px-3 rounded-lg bg-emerald-700 text-white text-[11px] font-bold disabled:opacity-40 disabled:cursor-not-allowed transition">
-                                  {isSendingOldCode ? '发送中...' : oldPhoneCountdown > 0 ? (oldPhoneCountdown + 's') : '获取旧号验证码'}
-                                </button>
-                                <div className="flex items-center gap-2">
-                                  <input type="text" inputMode="numeric" maxLength={6} value={oldPhoneCode} onChange={(e) => setOldPhoneCode(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="旧号 6 位验证码"
-                                    className="flex-1 h-8 px-2.5 rounded-lg border border-neutral-200 bg-white text-xs tabular-nums tracking-widest outline-none focus:border-emerald-600" />
-                                  <button type="button" disabled={isVerifyingOld} onClick={handleVerifyOldPhone}
-                                    className="shrink-0 h-8 px-3 rounded-lg bg-white text-emerald-700 border border-emerald-600 text-[11px] font-bold hover:bg-emerald-50 disabled:opacity-40 transition">
-                                    {isVerifyingOld ? '校验中...' : '验证旧号'}
-                                  </button>
-                                </div>
-                              </>
+                              <div className="flex items-center gap-2">
+                                <input type="text" inputMode="numeric" maxLength={6} value={oldPhoneCode} onChange={(e) => setOldPhoneCode(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="旧号验证码"
+                                  className="w-32 h-8 px-2.5 rounded-lg border border-neutral-200 bg-white text-xs tabular-nums tracking-widest outline-none focus:border-emerald-600" />
+                                <button type="button" disabled={oldPhoneCountdown > 0 || isSendingOldCode} onClick={handleSendOldCode} className="h-8 px-2.5 rounded-lg bg-white text-emerald-700 border border-emerald-600 text-[11px] font-bold disabled:opacity-40 cursor-pointer">{isSendingOldCode ? '发送中' : oldPhoneCountdown > 0 ? oldPhoneCountdown + 's' : '获取验证码'}</button>
+                                <button type="button" disabled={isVerifyingOld} onClick={handleVerifyOldPhone} className="h-8 px-2.5 rounded-lg bg-emerald-700 text-white text-[11px] font-bold disabled:opacity-40 cursor-pointer">{isVerifyingOld ? '校验中' : '验证'}</button>
+                              </div>
                             )}
                           </div>
                         )}
                         <div className={`space-y-2 ${phone && !oldPhoneVerified ? 'opacity-40 pointer-events-none' : ''}`}>
                           <div className="flex items-center gap-2">
-                            <input type="tel" inputMode="numeric" maxLength={11} value={bindPhone} onChange={(e) => setBindPhone(e.target.value.replace(/\D/g, '').slice(0, 11))} placeholder="输入 11 位新手机号"
-                              className="flex-1 h-8 px-2.5 rounded-lg border border-neutral-200 bg-white text-xs tabular-nums outline-none focus:border-emerald-600" />
-                            <button type="button" disabled={bindCountdown > 0 || isSendingBind} onClick={handleSendBindCode}
-                              className="shrink-0 h-8 px-3 rounded-lg bg-emerald-700 text-white text-[11px] font-bold disabled:opacity-40 disabled:cursor-not-allowed transition">
-                              {isSendingBind ? '发送中...' : bindCountdown > 0 ? (bindCountdown + 's') : '获取验证码'}
-                            </button>
+                            <input type="tel" inputMode="numeric" maxLength={11} value={bindPhone} onChange={(e) => setBindPhone(e.target.value.replace(/\D/g, '').slice(0, 11))} placeholder="11 位新手机号"
+                              className="w-40 h-8 px-2.5 rounded-lg border border-neutral-200 bg-white text-xs tabular-nums outline-none focus:border-emerald-600" />
+                            <button type="button" disabled={bindCountdown > 0 || isSendingBind} onClick={handleSendBindCode} className="h-8 px-2.5 rounded-lg bg-white text-emerald-700 border border-emerald-600 text-[11px] font-bold disabled:opacity-40 cursor-pointer">{isSendingBind ? '发送中' : bindCountdown > 0 ? bindCountdown + 's' : '获取验证码'}</button>
                           </div>
                           <div className="flex items-center gap-2">
-                            <input type="text" inputMode="numeric" maxLength={6} value={bindCode} onChange={(e) => setBindCode(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="6 位短信验证码"
-                              className="flex-1 h-8 px-2.5 rounded-lg border border-neutral-200 bg-white text-xs tabular-nums tracking-widest outline-none focus:border-emerald-600" />
-                            <button type="button" disabled={isBinding} onClick={handleConfirmBind}
-                              className="shrink-0 h-8 px-3 rounded-lg bg-emerald-700 text-white text-[11px] font-bold hover:bg-emerald-800 disabled:opacity-40 transition">
-                              {isBinding ? '校验中...' : '确认绑定'}
-                            </button>
+                            <input type="text" inputMode="numeric" maxLength={6} value={bindCode} onChange={(e) => setBindCode(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="6 位验证码"
+                              className="w-32 h-8 px-2.5 rounded-lg border border-neutral-200 bg-white text-xs tabular-nums tracking-widest outline-none focus:border-emerald-600" />
+                            <button type="button" disabled={isBinding} onClick={handleConfirmBind} className="h-8 px-3 rounded-lg bg-emerald-700 text-white text-[11px] font-bold hover:bg-emerald-800 disabled:opacity-40 cursor-pointer">{isBinding ? '校验中' : '确认绑定'}</button>
+                            <button type="button" onClick={closeBindPanel} className="ml-auto text-[11px] text-neutral-400 hover:text-neutral-700 cursor-pointer">取消</button>
                           </div>
                         </div>
-                        {phone && !oldPhoneVerified && <p className="text-[10px] text-amber-600 flex items-center gap-1"><Lock className="w-3 h-3" />请先验证旧手机号后再设置新号</p>}
-                        <div className="flex items-center justify-between">
-                          <span className="text-[10px] text-neutral-400">验证码 5 分钟有效 · 最多试 5 次</span>
-                          <button type="button" onClick={closeBindPanel} className="text-[10px] text-neutral-400 hover:text-neutral-700 underline underline-offset-2 cursor-pointer">取消</button>
-                        </div>
-                        <p className="text-[10px] leading-relaxed text-neutral-400 border-t border-neutral-200 pt-2">绑定后可用于登录与找回，一个手机号仅可绑定一个账号</p>
+                        <p className="text-[10px] text-neutral-400 border-t border-neutral-200 pt-2">验证码 5 分钟有效 · 一个手机号仅可绑定一个账号</p>
                       </div>
                     )}
                   </div>
 
-                  <div>
-                    <label className="block text-[11px] font-bold text-neutral-700 mb-1.5">性别偏好 (称谓使用)</label>
-                    <div className="grid grid-cols-3 gap-2">
+                  {/* 性别 */}
+                  <div className="flex items-center justify-between gap-4 py-3">
+                    <span className="text-xs font-semibold text-neutral-700 shrink-0">性别称谓</span>
+                    <div className="inline-flex rounded-full bg-neutral-100 p-0.5">
                       {[{ val: 'secret', label: '保密' }, { val: 'male', label: '先生' }, { val: 'female', label: '女士' }].map((item) => (
                         <button key={item.val} type="button" onClick={() => setGender(item.val as any)}
-                          className={`h-8 text-xs font-bold rounded-lg border cursor-pointer transition ${
-                            gender === item.val ? 'bg-white text-emerald-700 border-emerald-600 ring-1.5 ring-emerald-600/15 shadow-xs font-bold' : 'bg-white text-neutral-600 border-neutral-200 hover:border-neutral-300 hover:bg-neutral-50'
-                          }`}>
+                          className={`h-7 px-3 rounded-full text-[11px] font-semibold cursor-pointer transition ${gender === item.val ? 'bg-white text-emerald-700 shadow-xs' : 'text-neutral-500 hover:text-neutral-800'}`}>
                           {item.label}
                         </button>
                       ))}
                     </div>
                   </div>
 
-                  <div>
-                    <label className="block text-[11px] font-bold text-neutral-700 mb-1.5" htmlFor="birthday">生日 (享会员日专属双倍积分)</label>
-                    <div className="relative">
-                      <input id="birthday" type="text" value={birthday} onChange={(e) => setBirthday(e.target.value)} placeholder="YYYY/MM/DD (例如 1990/01/01)"
+                  {/* 生日 */}
+                  <div className="flex items-center justify-between gap-4 py-3">
+                    <label className="text-xs font-semibold text-neutral-700 shrink-0" htmlFor="birthday">生日</label>
+                    <div className="relative w-full max-w-[220px]">
+                      <input id="birthday" type="text" value={birthday} onChange={(e) => setBirthday(e.target.value)} placeholder="YYYY/MM/DD"
                         className="w-full h-8 px-2.5 pr-8 rounded-lg border border-neutral-200 bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/20 text-xs text-neutral-900 outline-none transition tabular-nums" />
                       <Calendar className="w-3.5 h-3.5 text-neutral-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     </div>
                   </div>
-                </div>
 
-                <div>
-                  <label className="block text-[11px] font-bold text-neutral-700 mb-1.5" htmlFor="bio">个性签名 / 站台运营职务备注</label>
-                  <textarea id="bio" rows={2} value={bio} maxLength={60} onChange={(e) => setBio(e.target.value)} placeholder="写下您的点单偏好或业务备注..."
-                    className="w-full p-2.5 rounded-xl border border-neutral-200 bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/20 text-xs text-neutral-900 outline-none transition resize-none" />
-                  <div className="flex justify-between items-center text-[10px] text-neutral-400 mt-1">
-                    <span>此内容将在站台呼叫屏与订单流水日志中作为备用字段呈现</span>
-                    <span className="tabular-nums">{bio.length}/60</span>
+                  {/* 签名 */}
+                  <div className="flex items-start justify-between gap-4 py-3">
+                    <div className="shrink-0 pt-1.5">
+                      <label className="text-xs font-semibold text-neutral-700" htmlFor="bio">个性签名</label>
+                      <div className="text-[10px] text-neutral-400 tabular-nums mt-1">{bio.length}/60</div>
+                    </div>
+                    <textarea id="bio" rows={2} value={bio} maxLength={60} onChange={(e) => setBio(e.target.value)} placeholder="写点什么..."
+                      className="w-full max-w-[280px] p-2.5 rounded-lg border border-neutral-200 bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/20 text-xs text-neutral-900 outline-none transition resize-none" />
                   </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {/* TAB 2: 就餐偏好与策略 */}
-          {activeTab === 'tab-preference' && (
-            <div className="tab-panel animate-in fade-in duration-normal space-y-4" id="tab-panel-preference">
-              <div className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] p-4 sm:p-5 space-y-5">
-                <div className="flex items-start justify-between gap-2 pb-3 border-b border-neutral-200/80">
-                  <div>
-                    <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-amber-500" />
-                      就餐偏好与出餐策略联动
-                      <span className="text-[10px] font-bold text-amber-600 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">后厨联动</span>
-                    </h3>
-                    <p className="text-[11px] text-neutral-500 mt-1">设置您的辣度基准、环保餐具与自动抵扣规则，下单时无需重复叮嘱。</p>
-                  </div>
-                  <button type="button" onClick={handleResetToInitial}
-                    className="h-8 px-3 shrink-0 rounded-lg bg-white text-neutral-500 border border-neutral-200 hover:bg-neutral-50 hover:text-neutral-800 text-[11px] font-bold cursor-pointer transition">恢复默认偏好</button>
+            {/* TAB 2: 就餐偏好 */}
+            {activeTab === 'tab-preference' && (
+              <div className="animate-in fade-in duration-normal" id="tab-panel-preference">
+                <div className="flex items-center justify-between mb-4 pb-3 border-b border-neutral-200/80">
+                  <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-2"><Sliders className="w-4 h-4 text-brand-emerald" />就餐偏好与出餐策略</h3>
+                  <button type="button" onClick={handleResetToInitial} className="text-[11px] text-neutral-400 hover:text-neutral-700 cursor-pointer">恢复默认</button>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-neutral-800 mb-2 flex items-center gap-1.5"><Flame className="w-3.5 h-3.5 text-amber-500" />默认风味辣度基准 (后厨出餐统一参考)</label>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    {[
-                      { id: 'none', label: '免辣', desc: '纯鲜原味，不加椒粉' },
-                      { id: 'mild', label: '微辣', desc: '少许香辣，提鲜不燥' },
-                      { id: 'medium', label: '中辣', desc: '经典川味，过瘾香麻' },
-                      { id: 'hot', label: '重辣', desc: '地道川湘，嗜辣专享' }
-                    ].map((item) => {
-                      const isSelected = spiciness === item.id;
+                <div className="mb-4">
+                  <div className="text-[11px] font-semibold text-neutral-500 mb-2 flex items-center gap-1.5"><Flame className="w-3.5 h-3.5 text-amber-500" />默认辣度</div>
+                  <div className="inline-flex rounded-xl bg-neutral-100 p-1 gap-1 flex-wrap">
+                    {[{ id: 'none', label: '免辣' }, { id: 'mild', label: '微辣' }, { id: 'medium', label: '中辣' }, { id: 'hot', label: '重辣' }].map((item) => {
+                      const isSel = spiciness === item.id;
                       return (
                         <button key={item.id} type="button" onClick={() => setSpiciness(item.id as any)}
-                          className={`p-3 text-left rounded-xl border cursor-pointer transition ${
-                            isSelected ? 'bg-white text-emerald-700 border-emerald-600 ring-1.5 ring-emerald-600/15 shadow-xs' : 'bg-white border-neutral-200 hover:border-neutral-300 text-neutral-800'
-                          }`}>
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold">{item.label}</span>
-                            {isSelected && <Check className="w-3.5 h-3.5 text-emerald-700" />}
-                          </div>
-                          <span className={`text-[10px] block mt-1 ${isSelected ? 'text-emerald-700/80' : 'text-neutral-400'}`}>{item.desc}</span>
+                          className={`h-7 px-3.5 rounded-lg text-[11px] font-semibold cursor-pointer transition ${isSel ? 'bg-white text-emerald-700 shadow-xs' : 'text-neutral-500 hover:text-neutral-800'}`}>
+                          {item.label}
                         </button>
                       );
                     })}
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-1">
+                <div className="divide-y divide-neutral-200/70">
                   {[
-                    { icon: Leaf, color: 'text-emerald-600', title: '践行低碳就餐 (免一次性餐具)', badge: '每次点单 +5 积分', desc: '开启后外送将默认不配送一次性筷子与勺子，助力减少碳足迹。', val: ecoMode, set: () => setEcoMode(!ecoMode) },
-                    { icon: Tag, color: 'text-violet-600', title: '自动选用最优满减券与折扣方案', badge: '省心立减', desc: '结算时由系统算法自动比对优惠券与储值立减，始终应用最大优惠。', val: autoCoupons, set: () => setAutoCoupons(!autoCoupons) },
-                    { icon: BellOff, color: 'text-neutral-500', title: '免电话打扰 (仅限短信或雷达提醒)', badge: '', desc: '出餐或送达时仅通过车载雷达推送与短信通知，骑手不主动拨打电话。', val: silentCall, set: () => setSilentCall(!silentCall) }
+                    { icon: Leaf, color: 'text-emerald-600', title: '低碳就餐（免一次性餐具）', sub: '每次点单 +5 积分', val: ecoMode, set: () => setEcoMode(!ecoMode) },
+                    { icon: Tag, color: 'text-violet-600', title: '自动选用最优满减券', sub: '省心立减', val: autoCoupons, set: () => setAutoCoupons(!autoCoupons) },
+                    { icon: BellOff, color: 'text-neutral-500', title: '免电话打扰', sub: '仅短信或雷达提醒', val: silentCall, set: () => setSilentCall(!silentCall) }
                   ].map((row) => {
                     const Icon = row.icon;
                     return (
-                      <div key={row.title} className="p-3.5 rounded-xl border border-neutral-200 bg-white flex items-center justify-between gap-4">
-                        <div className="flex items-start gap-3">
-                          <Icon className={`w-4 h-4 ${row.color} mt-0.5 shrink-0`} />
-                          <div>
-                            <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="text-xs font-bold text-neutral-900">{row.title}</span>
-                              {row.badge && <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded-full">{row.badge}</span>}
-                            </div>
-                            <p className="text-[11px] text-neutral-500 mt-0.5">{row.desc}</p>
+                      <div key={row.title} className="flex items-center justify-between gap-4 py-3">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <Icon className={`w-4 h-4 ${row.color} shrink-0`} />
+                          <div className="min-w-0">
+                            <div className="text-xs font-semibold text-neutral-800 truncate">{row.title}</div>
+                            <div className="text-[10px] text-neutral-400">{row.sub}</div>
                           </div>
                         </div>
-                        <button type="button" onClick={row.set}
-                          className={`w-11 h-6 rounded-full p-0.5 transition-colors cursor-pointer shrink-0 border ${row.val ? 'bg-emerald-600 border-emerald-600' : 'bg-neutral-200 border-neutral-200'}`}>
-                          <div className={`w-4.5 h-4.5 rounded-full bg-white shadow-sm transition-transform ${row.val ? 'translate-x-5' : 'translate-x-0'}`} />
+                        <button type="button" onClick={row.set} aria-label={row.title}
+                          className={`w-10 h-6 rounded-full p-0.5 transition-colors cursor-pointer shrink-0 border ${row.val ? 'bg-emerald-600 border-emerald-600' : 'bg-neutral-200 border-neutral-200'}`}>
+                          <div className={`w-4.5 h-4.5 rounded-full bg-white shadow-sm transition-transform ${row.val ? 'translate-x-4' : 'translate-x-0'}`} />
                         </button>
                       </div>
                     );
                   })}
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-neutral-800 mb-1.5" htmlFor="dietary-notes">常规忌口标签与叮嘱 (点击快速添加)</label>
-                  <div className="flex flex-wrap gap-1.5 mb-2">
+                <div className="mt-4 pt-3 border-t border-neutral-200/80">
+                  <label className="block text-[11px] font-semibold text-neutral-500 mb-2" htmlFor="dietary-notes">忌口标签（点击添加）</label>
+                  <div className="flex flex-wrap gap-1.5 mb-2.5">
                     {dietaryPresets.map((tag) => {
                       const isIncluded = dietaryNotes.includes(tag);
                       return (
                         <button key={tag} type="button" onClick={() => handleToggleDietaryTag(tag)}
-                          className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border cursor-pointer transition ${
-                            isIncluded ? 'bg-white text-emerald-700 border-emerald-600 ring-1.5 ring-emerald-600/15 font-bold' : 'bg-white text-neutral-600 border-neutral-200 hover:border-neutral-300'
-                          }`}>
+                          className={`text-[11px] px-2.5 py-1 rounded-full border cursor-pointer transition ${isIncluded ? 'bg-white text-emerald-700 border-emerald-600 ring-1.5 ring-emerald-600/15 font-bold' : 'bg-white text-neutral-600 border-neutral-200 hover:border-neutral-300'}`}>
                           {tag}
                         </button>
                       );
                     })}
                   </div>
-                  <input id="dietary-notes" type="text" value={dietaryNotes} onChange={(e) => setDietaryNotes(e.target.value)} placeholder="输入其他过敏原或打包注意事项..."
-                    className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/20 text-xs text-neutral-900 outline-none transition" />
+                  <input id="dietary-notes" type="text" value={dietaryNotes} onChange={(e) => setDietaryNotes(e.target.value)} placeholder="其他过敏原或备注"
+                    className="w-full max-w-[320px] h-8 px-2.5 rounded-lg border border-neutral-200 bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/20 text-xs text-neutral-900 outline-none transition" />
                 </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {/* TAB 3: 常用收货地址簿 */}
-          {activeTab === 'tab-address' && (
-            <div className="tab-panel animate-in fade-in duration-normal space-y-4" id="tab-panel-address">
-              <div className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] p-4 sm:p-5 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-neutral-200/80">
-                  <div>
-                    <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-brand-emerald" />
-                      常用送达地址簿与调度站台
-                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">全端自适应网格</span>
-                    </h3>
-                    <p className="text-[11px] text-neutral-500 mt-1">双向同步至流动餐车车载 GPS 与骑手专送调度台。</p>
-                  </div>
-                  <div className="flex items-center gap-2 flex-shrink-0">
-                    <span className="text-xs text-neutral-500 bg-neutral-50 border border-neutral-200 px-2.5 py-1 rounded-lg">共 <strong className="text-neutral-900 tabular-nums">{addresses.length}</strong> 处点位</span>
-                    <button type="button" id="btn-add-address" onClick={() => {
-                      setIsAddingAddress(true); setEditingAddress(null); setAddrName(nickname); setAddrPhone(phone);
-                      setAddrLocation(''); setAddrHouseNumber(''); setAddrDetail(''); setAddrRemarks('');
-                      setAddrLat(31.2435); setAddrLng(121.469);
-                    }} className="h-8 px-3 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center rounded-lg cursor-pointer shadow-xs active:scale-95">
-                      <Plus className="w-3.5 h-3.5 mr-1" /><span>新增地址</span>
+            {/* TAB 3: 常用地址 */}
+            {activeTab === 'tab-address' && (
+              <div className="animate-in fade-in duration-normal" id="tab-panel-address">
+                <div className="flex items-center justify-between mb-4 pb-3 border-b border-neutral-200/80">
+                  <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-2"><MapPin className="w-4 h-4 text-brand-emerald" />常用送达地址 <span className="text-[11px] font-normal text-neutral-400">{addresses.length} 处</span></h3>
+                  <button type="button" id="btn-add-address" onClick={() => { setIsAddingAddress(true); setEditingAddress(null); setAddrName(nickname); setAddrPhone(phone); setAddrLocation(''); setAddrHouseNumber(''); setAddrDetail(''); setAddrRemarks(''); setAddrLat(31.2435); setAddrLng(121.469); }}
+                    className="h-8 px-3 bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold flex items-center rounded-full cursor-pointer shadow-xs active:scale-95"><Plus className="w-3.5 h-3.5 mr-1" />新增</button>
+                </div>
+
+                <div className="flex items-center gap-1.5 mb-3 overflow-x-auto scrollbar-none pb-1">
+                  {([
+                    { key: 'all', label: '全部' }, { key: '公司', label: '写字楼' }, { key: '家', label: '住宅' }, { key: '学校', label: '高校' }, { key: '其他', label: '临时' }
+                  ] as const).map((item) => (
+                    <button key={item.key} type="button" onClick={() => setAddressTagFilter(item.key as any)}
+                      className={`h-7 px-3 rounded-full text-[11px] font-semibold border cursor-pointer whitespace-nowrap shrink-0 transition ${addressTagFilter === item.key ? 'bg-white text-emerald-700 border-emerald-600 ring-1.5 ring-emerald-600/15 font-bold' : 'bg-white text-neutral-500 border-neutral-200 hover:bg-neutral-50'}`}>
+                      {item.label}
                     </button>
-                  </div>
-                </div>
-
-                {/* 商圈预设 */}
-                <div className="bg-neutral-50/70 border border-neutral-200 rounded-xl p-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-800 shrink-0"><Compass className="w-3.5 h-3.5 text-neutral-500" /><span>商圈常用点位快速录入：</span></div>
-                  <div className="flex flex-wrap items-center gap-1.5 overflow-x-auto py-0.5">
-                    {PRESET_DISTRICT_ADDRESSES.map((preset, idx) => (
-                      <button key={idx} type="button" onClick={() => handleApplyPreset(preset)} title="点击快速以此模板载入"
-                        className="text-[11px] bg-white hover:bg-neutral-50 text-neutral-600 hover:text-neutral-900 border border-neutral-200 px-2 py-1 rounded-lg cursor-pointer flex items-center gap-1 shadow-2xs transition">
-                        <span className="font-bold text-neutral-800">[{preset.tag}]</span>
-                        <span className="truncate max-w-[130px]">{preset.address}</span>
-                        <span className="text-neutral-400 text-[10px]">+导入</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* 搜索 + 标签筛选 */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1">
-                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-                    {([
-                      { key: 'all', label: '全部点位', count: addresses.length },
-                      { key: '公司', label: '写字楼', count: addresses.filter((a) => a.tag === '公司').length },
-                      { key: '家', label: '住宅公寓', count: addresses.filter((a) => a.tag === '家').length },
-                      { key: '学校', label: '高校校区', count: addresses.filter((a) => a.tag === '学校').length },
-                      { key: '其他', label: '临时驻点', count: addresses.filter((a) => a.tag === '其他').length }
-                    ] as const).map((item) => (
-                      <button key={item.key} type="button" onClick={() => setAddressTagFilter(item.key as any)}
-                        className={`h-8 px-3 rounded-full text-[11px] font-semibold border cursor-pointer whitespace-nowrap flex items-center gap-1 shrink-0 transition ${
-                          addressTagFilter === item.key ? 'bg-white text-emerald-700 border-emerald-600 ring-1.5 ring-emerald-600/15 shadow-xs font-bold' : 'bg-white text-neutral-600 border-neutral-200 hover:bg-neutral-50'
-                        }`}>
-                        <span>{item.label}</span><span className="opacity-60 text-[10px] tabular-nums">({item.count})</span>
-                      </button>
-                    ))}
-                  </div>
-                  <div className="relative w-full sm:w-56 shrink-0">
+                  ))}
+                  <div className="relative ml-auto shrink-0 w-36">
                     <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input type="text" value={addressSearchQuery} onChange={(e) => setAddressSearchQuery(e.target.value)} placeholder="搜索写字楼 / 房间 / 备注..."
-                      className="w-full h-8 pl-8 pr-7 rounded-lg bg-white border border-neutral-200 text-xs text-neutral-900 placeholder:text-neutral-400 outline-none focus:border-emerald-600" />
-                    {addressSearchQuery && (
-                      <button type="button" onClick={() => setAddressSearchQuery('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700 cursor-pointer"><X className="w-3.5 h-3.5" /></button>
-                    )}
+                    <input type="text" value={addressSearchQuery} onChange={(e) => setAddressSearchQuery(e.target.value)} placeholder="搜索..."
+                      className="w-full h-7 pl-7 pr-2 rounded-full bg-neutral-50 border border-neutral-200 text-[11px] outline-none focus:border-emerald-600" />
                   </div>
                 </div>
 
-                {/* 内联新增/编辑地址卡 */}
+                {/* 内联表单 */}
                 {(isAddingAddress || editingAddress) && (
-                  <div className="p-4 rounded-xl bg-white border border-emerald-200 ring-1 ring-emerald-600/10 space-y-3.5 animate-in fade-in duration-fast shadow-xs">
-                    <div className="flex items-center justify-between text-xs font-bold text-neutral-900 border-b border-neutral-200 pb-2.5">
-                      <span className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-emerald-600" /><span className="text-sm font-bold">{editingAddress ? '编辑送达地址与调度参数' : '录入新常用送达地址与驻点'}</span></span>
-                      <div className="flex items-center gap-2">
-                        <button type="button" onClick={handleSimulateGpsAutofill} className="h-8 px-2.5 bg-neutral-50 hover:bg-neutral-100 text-neutral-700 border border-neutral-200 rounded-lg cursor-pointer flex items-center gap-1 text-[11px] shadow-2xs">
-                          <Crosshair className="w-3 h-3 text-neutral-500" /><span>读取当前 GPS 坐标（演示）</span>
-                        </button>
+                  <div className="mb-3 p-3.5 rounded-xl bg-neutral-50/70 border border-emerald-200 space-y-2.5 animate-in fade-in duration-fast">
+                    <div className="flex items-center justify-between pb-2 border-b border-neutral-200">
+                      <span className="text-xs font-bold text-neutral-800 flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />{editingAddress ? '编辑地址' : '新增地址'}</span>
+                      <div className="flex items-center gap-1.5">
+                        <button type="button" onClick={handleSimulateGpsAutofill} className="h-7 px-2 rounded-lg bg-white border border-neutral-200 text-[10px] text-neutral-600 cursor-pointer flex items-center gap-1"><Crosshair className="w-3 h-3" />GPS 演示</button>
                         <button type="button" onClick={() => { setIsAddingAddress(false); setEditingAddress(null); }} className="text-neutral-400 hover:text-neutral-700 cursor-pointer p-1"><X className="w-4 h-4" /></button>
                       </div>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      <div><label className="block text-[11px] font-bold text-neutral-700 mb-1">收件联系人姓名</label><input type="text" value={addrName} onChange={(e) => setAddrName(e.target.value)} placeholder="收货人姓名" className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 bg-white text-xs outline-none focus:border-emerald-600" /></div>
-                      <div><label className="block text-[11px] font-bold text-neutral-700 mb-1">联系手机号码</label><input type="text" value={addrPhone} onChange={(e) => setAddrPhone(e.target.value)} placeholder="联系电话" className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 bg-white text-xs tabular-nums outline-none focus:border-emerald-600" /></div>
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-bold text-neutral-700 mb-1">地址类别标签</label>
-                      <div className="flex items-center gap-2">
+                    {[
+                      { label: '联系人', val: addrName, set: setAddrName, ph: '收货人姓名' },
+                      { label: '手机号', val: addrPhone, set: setAddrPhone, ph: '联系电话' },
+                      { label: '建筑/商圈', val: addrLocation, set: setAddrLocation, ph: '例: 静安大悦城南座' },
+                      { label: '门牌号', val: addrHouseNumber, set: setAddrHouseNumber, ph: '例: 南座8楼801室' },
+                      { label: '详细街道', val: addrDetail, set: setAddrDetail, ph: '例: 西藏北路166号' },
+                      { label: '交接备注', val: addrRemarks, set: setAddrRemarks, ph: '例: 放前台外卖架' }
+                    ].map((f) => (
+                      <div key={f.label} className="flex items-center justify-between gap-3">
+                        <label className="text-[11px] font-semibold text-neutral-600 shrink-0 w-16">{f.label}</label>
+                        <input type="text" value={f.val} onChange={(e) => f.set(e.target.value)} placeholder={f.ph}
+                          className="w-full max-w-[260px] h-8 px-2.5 rounded-lg border border-neutral-200 bg-white text-xs outline-none focus:border-emerald-600" />
+                      </div>
+                    ))}
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-[11px] font-semibold text-neutral-600 w-16">类别标签</span>
+                      <div className="flex gap-1.5">
                         {(['公司', '家', '学校', '其他'] as const).map((tag) => (
-                          <button key={tag} type="button" onClick={() => setAddrTag(tag)}
-                            className={`h-8 px-3 rounded-lg text-xs font-bold border cursor-pointer transition ${addrTag === tag ? 'bg-white text-emerald-700 border-emerald-600 ring-1.5 ring-emerald-600/15' : 'bg-white text-neutral-600 border-neutral-200 hover:border-neutral-300'}`}>
-                            {tag}
+                          <button key={tag} type="button" onClick={() => setAddrTag(tag)} className={`h-7 px-2.5 rounded-lg text-[11px] font-bold border cursor-pointer ${addrTag === tag ? 'bg-white text-emerald-700 border-emerald-600 ring-1.5 ring-emerald-600/15' : 'bg-white text-neutral-500 border-neutral-200'}`}>{tag}</button>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 pt-1">
+                      <span className="text-[10px] text-neutral-400 shrink-0 flex items-center gap-1"><Compass className="w-3 h-3" />快速导入</span>
+                      <div className="flex gap-1 flex-wrap">
+                        {PRESET_DISTRICT_ADDRESSES.map((preset, idx) => (
+                          <button key={idx} type="button" onClick={() => handleApplyPreset(preset)} title={preset.address}
+                            className="text-[10px] px-1.5 py-0.5 rounded-full bg-white border border-neutral-200 text-neutral-500 hover:text-emerald-700 hover:border-emerald-400 cursor-pointer truncate max-w-[110px]">
+                            {preset.address}
                           </button>
                         ))}
                       </div>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      <div><label className="block text-[11px] font-bold text-neutral-700 mb-1">建筑物 / 园区 / 商圈名称</label><input type="text" value={addrLocation} onChange={(e) => setAddrLocation(e.target.value)} placeholder="例: 静安大悦城南座办公楼" className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 bg-white text-xs outline-none focus:border-emerald-600" /></div>
-                      <div><label className="block text-[11px] font-bold text-neutral-700 mb-1">门牌号 / 楼层 / 室号</label><input type="text" value={addrHouseNumber} onChange={(e) => setAddrHouseNumber(e.target.value)} placeholder="例: 南座8楼801室" className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 bg-white text-xs outline-none focus:border-emerald-600" /></div>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      <div><label className="block text-[11px] font-bold text-neutral-700 mb-1">详细街道位置</label><input type="text" value={addrDetail} onChange={(e) => setAddrDetail(e.target.value)} placeholder="例: 西藏北路166号" className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 bg-white text-xs outline-none focus:border-emerald-600" /></div>
-                      <div><label className="block text-[11px] font-bold text-neutral-700 mb-1">外送嘱咐与交接备注</label><input type="text" value={addrRemarks} onChange={(e) => setAddrRemarks(e.target.value)} placeholder="例: 放前台外卖架 / 到楼下电联" className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 bg-white text-xs outline-none focus:border-emerald-600" /></div>
-                    </div>
-                    {addrLat && addrLng && (
-                      <div className="flex items-center gap-2 text-[11px] text-neutral-600 bg-neutral-50 p-2 rounded-lg border border-neutral-200">
-                        <Navigation className="w-3.5 h-3.5 text-emerald-600 shrink-0" /><span className="tabular-nums">绑定的 GPS 空间坐标：{addrLat.toFixed(4)}°N, {addrLng.toFixed(4)}°E (已校准)</span>
-                      </div>
-                    )}
-                    <div className="flex items-center justify-end gap-2 pt-1 border-t border-neutral-200">
-                      <button type="button" onClick={() => { setIsAddingAddress(false); setEditingAddress(null); }} className="h-8 px-3 rounded-lg bg-white border border-neutral-300 hover:bg-neutral-50 text-neutral-700 text-xs font-bold cursor-pointer">取消</button>
-                      <button type="button" id="btn-confirm-save-addr" onClick={handleSaveAddress} className="h-8 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer shadow-xs active:scale-95">保存常用地址</button>
+                    {addrLat && addrLng && <div className="text-[10px] text-neutral-500 flex items-center gap-1.5 tabular-nums"><Navigation className="w-3 h-3 text-emerald-600" />GPS {addrLat.toFixed(4)}°N, {addrLng.toFixed(4)}°E</div>}
+                    <div className="flex items-center justify-end gap-2 pt-2 border-t border-neutral-200">
+                      <button type="button" onClick={() => { setIsAddingAddress(false); setEditingAddress(null); }} className="h-8 px-3 rounded-lg bg-white border border-neutral-300 text-neutral-700 text-[11px] font-bold cursor-pointer">取消</button>
+                      <button type="button" id="btn-confirm-save-addr" onClick={handleSaveAddress} className="h-8 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold cursor-pointer shadow-xs active:scale-95">保存常用地址</button>
                     </div>
                   </div>
                 )}
 
                 {/* 地址网格 */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 items-stretch" id="address-list-container">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="address-list-container">
                   {filteredAddresses.map((addr, idx) => {
                     const isDef = !!addr.isDefault;
                     return (
-                      <div key={addr.id} id={`address-card-${addr.id}`} className={`rounded-xl p-3.5 transition flex flex-col justify-between relative group ${isDef ? 'bg-white border border-emerald-600 ring-1.5 ring-emerald-600/15 shadow-xs' : 'bg-white border border-neutral-200 hover:border-neutral-300 hover:shadow-xs'}`}>
-                        <div>
-                          <div className="flex items-center justify-between gap-1 mb-2">
-                            <div className="flex items-center gap-1.5">
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${addr.tag === '公司' ? 'bg-neutral-900 text-white' : addr.tag === '家' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : addr.tag === '学校' ? 'bg-violet-50 text-violet-700 border border-violet-200' : 'bg-neutral-100 text-neutral-600 border border-neutral-200'}`}>{addr.tag}</span>
-                              {isDef ? (
-                                <span className="text-[10px] font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full flex items-center gap-1"><Check className="w-2.5 h-2.5 stroke-[3]" />默认送达</span>
-                              ) : (
-                                <span className="text-[10px] text-neutral-400 tabular-nums">LOC-{String(idx + 1).padStart(2, '0')}</span>
-                              )}
-                            </div>
-                            <div className="text-[10px] text-neutral-400 flex items-center gap-1"><Navigation className="w-2.5 h-2.5 text-neutral-400" /><span className="tabular-nums">{addr.latitude ? `${addr.latitude.toFixed(2)}°N` : '31.24°N'}</span></div>
+                      <div key={addr.id} id={`address-card-${addr.id}`} className={`rounded-xl p-3 flex flex-col gap-2 ${isDef ? 'bg-emerald-50/40 border border-emerald-300' : 'bg-white border border-neutral-200 hover:border-neutral-300'}`}>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5">
+                            <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${addr.tag === '公司' ? 'bg-neutral-900 text-white' : addr.tag === '家' ? 'bg-emerald-100 text-emerald-700' : 'bg-neutral-100 text-neutral-600'}`}>{addr.tag}</span>
+                            {isDef && <span className="text-[10px] font-bold text-emerald-700 flex items-center gap-0.5"><Check className="w-3 h-3 stroke-[3]" />默认</span>}
                           </div>
-                          <div className="flex items-start gap-1.5"><MapPin className="w-4 h-4 text-neutral-500 shrink-0 mt-0.5" /><h4 className="text-xs sm:text-sm font-bold text-neutral-900 leading-snug break-words">{addr.address}</h4></div>
-                          <p className="text-xs text-neutral-500 mt-1 pl-5.5 leading-relaxed">{addr.detail} {addr.houseNumber ? `· ${addr.houseNumber}` : ''}</p>
-                          <div className="mt-2.5 pt-2 border-t border-neutral-200/80 flex items-center justify-between text-xs text-neutral-500">
-                            <div className="flex items-center gap-1.5 truncate"><User className="w-3 h-3 text-neutral-400 shrink-0" /><span className="font-bold text-neutral-800">{addr.name}</span><span className="text-neutral-400 tabular-nums">({addr.phone})</span></div>
-                          </div>
-                          {addr.remarks && <div className="mt-2 text-[11px] text-neutral-500 bg-neutral-50 px-2 py-1 rounded-lg border border-neutral-200/60 flex items-center gap-1.5 truncate"><span className="text-[10px] text-neutral-400 font-bold shrink-0">嘱咐:</span><span className="truncate">{addr.remarks}</span></div>}
+                          <span className="text-[10px] text-neutral-400 tabular-nums">{addr.latitude ? addr.latitude.toFixed(2) + '°N' : ''}</span>
                         </div>
-                        <div className="mt-3 pt-2.5 border-t border-neutral-200 flex items-center justify-between gap-1 text-xs">
-                          <div>
-                            {!isDef ? (
-                              <button type="button" onClick={() => handleSetDefaultAddress(addr.id)} className="text-[10px] text-neutral-600 hover:text-neutral-900 border border-neutral-200 px-2 py-1 rounded-lg cursor-pointer bg-white hover:bg-neutral-50 transition">设为默认</button>
-                            ) : (
-                              <span className="text-[10px] text-emerald-700 font-bold flex items-center gap-1"><CheckCircle2 className="w-3 h-3" />极速派送优先</span>
-                            )}
+                        <div className="flex items-start gap-1.5">
+                          <MapPin className="w-3.5 h-3.5 text-neutral-400 shrink-0 mt-0.5" />
+                          <div className="min-w-0">
+                            <div className="text-xs font-bold text-neutral-900 truncate">{addr.address}</div>
+                            <div className="text-[10px] text-neutral-500 truncate">{addr.detail}{addr.houseNumber ? ' · ' + addr.houseNumber : ''}</div>
                           </div>
-                          <div className="flex items-center gap-1">
-                            <button type="button" onClick={() => handleSimulateRadarCheck(addr)} className="p-1.5 text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50 rounded-lg border border-neutral-200 transition cursor-pointer" title="雷达测距与送达模拟"><Crosshair className="w-3.5 h-3.5" /></button>
-                            <button type="button" onClick={() => handleCopyAddressInfo(addr)} className="p-1.5 text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50 rounded-lg border border-neutral-200 transition cursor-pointer" title="复制完整联系地址"><Copy className="w-3.5 h-3.5" /></button>
-                            <button type="button" onClick={() => { setEditingAddress(addr); setIsAddingAddress(false); setAddrName(addr.name); setAddrPhone(addr.phone); setAddrTag(addr.tag); setAddrLocation(addr.address); setAddrHouseNumber(addr.houseNumber || ''); setAddrDetail(addr.detail); setAddrRemarks(addr.remarks || ''); setAddrLat(addr.latitude); setAddrLng(addr.longitude); }} className="p-1.5 text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50 rounded-lg border border-neutral-200 transition cursor-pointer" title="编辑此地址"><Edit2 className="w-3.5 h-3.5" /></button>
-                            <button type="button" onClick={() => { if (window.confirm(`确定移除常用地址【${addr.address}】？`)) handleDeleteAddress(addr.id); }} className="p-1.5 text-neutral-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg border border-neutral-200 transition cursor-pointer" title="删除地址"><Trash2 className="w-3.5 h-3.5" /></button>
+                        </div>
+                        <div className="flex items-center justify-between pt-2 border-t border-neutral-200/70">
+                          <span className="text-[10px] text-neutral-500 truncate"><span className="font-bold text-neutral-700">{addr.name}</span> · <span className="tabular-nums">{addr.phone}</span></span>
+                          <div className="flex items-center gap-1 shrink-0">
+                            {!isDef && <button type="button" onClick={() => handleSetDefaultAddress(addr.id)} className="text-[10px] px-1.5 py-1 rounded-md border border-neutral-200 bg-white text-neutral-600 hover:text-emerald-700 cursor-pointer">默认</button>}
+                            <button type="button" onClick={() => handleSimulateRadarCheck(addr)} className="p-1 rounded-md border border-neutral-200 text-neutral-500 hover:text-neutral-800 cursor-pointer" title="雷达测距"><Crosshair className="w-3 h-3" /></button>
+                            <button type="button" onClick={() => handleCopyAddressInfo(addr)} className="p-1 rounded-md border border-neutral-200 text-neutral-500 hover:text-neutral-800 cursor-pointer" title="复制"><Copy className="w-3 h-3" /></button>
+                            <button type="button" onClick={() => { setEditingAddress(addr); setIsAddingAddress(false); setAddrName(addr.name); setAddrPhone(addr.phone); setAddrTag(addr.tag); setAddrLocation(addr.address); setAddrHouseNumber(addr.houseNumber || ''); setAddrDetail(addr.detail); setAddrRemarks(addr.remarks || ''); setAddrLat(addr.latitude); setAddrLng(addr.longitude); }} className="p-1 rounded-md border border-neutral-200 text-neutral-500 hover:text-neutral-800 cursor-pointer" title="编辑"><Edit2 className="w-3 h-3" /></button>
+                            <button type="button" onClick={() => { if (window.confirm(`确定移除常用地址【${addr.address}】？`)) handleDeleteAddress(addr.id); }} className="p-1 rounded-md border border-neutral-200 text-neutral-400 hover:text-rose-600 cursor-pointer" title="删除"><Trash2 className="w-3 h-3" /></button>
                           </div>
                         </div>
                       </div>
                     );
                   })}
-
-                  {/* 快速添加卡 */}
                   <div onClick={() => { setIsAddingAddress(true); setEditingAddress(null); setAddrName(nickname); setAddrPhone(phone); setAddrLocation(''); setAddrHouseNumber(''); setAddrDetail(''); setAddrRemarks(''); setAddrLat(31.2435); setAddrLng(121.469); }}
-                    className="border-2 border-dashed border-neutral-300 hover:border-emerald-500 bg-white/40 hover:bg-emerald-50/30 transition flex flex-col items-center justify-center p-6 rounded-xl cursor-pointer min-h-[170px] group text-center">
-                    <div className="w-9 h-9 rounded-lg bg-white border border-neutral-200 flex items-center justify-center text-neutral-500 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600 transition shadow-2xs mb-2"><Plus className="w-4 h-4" /></div>
-                    <span className="text-xs font-bold text-neutral-800">新增送达地址点位</span>
-                    <span className="text-[10px] text-neutral-400 mt-0.5">点击录入写字楼、园区或住宅</span>
+                    className="border-2 border-dashed border-neutral-300 hover:border-emerald-500 rounded-xl flex flex-col items-center justify-center p-4 min-h-[110px] cursor-pointer group">
+                    <div className="w-8 h-8 rounded-lg bg-white border border-neutral-200 flex items-center justify-center text-neutral-400 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600 transition"><Plus className="w-4 h-4" /></div>
+                    <span className="text-[11px] font-semibold text-neutral-600 mt-2">新增地址</span>
                   </div>
                 </div>
 
                 {filteredAddresses.length === 0 && (
-                  <div id="address-empty-state" className="flex flex-col items-center justify-center py-10 px-4 bg-neutral-50/50 border border-dashed border-neutral-300 rounded-xl text-center">
-                    <MapPin className="w-7 h-7 text-neutral-400 mb-2" />
-                    <span className="text-xs text-neutral-800 font-bold">未匹配到符合条件的常用地址</span>
-                    <span className="text-[11px] text-neutral-400 mt-0.5">请尝试清除搜索关键词或切换分类标签</span>
-                    <button type="button" onClick={() => { setAddressSearchQuery(''); setAddressTagFilter('all'); }} className="mt-3 text-xs text-neutral-800 bg-white border border-neutral-200 px-3 py-1 rounded-lg hover:bg-neutral-50 cursor-pointer">重置所有筛选</button>
+                  <div id="address-empty-state" className="flex flex-col items-center py-8 text-center">
+                    <MapPin className="w-6 h-6 text-neutral-300 mb-2" />
+                    <span className="text-xs text-neutral-500 font-semibold">未匹配到地址</span>
+                    <button type="button" onClick={() => { setAddressSearchQuery(''); setAddressTagFilter('all'); }} className="mt-2 text-[11px] text-emerald-700 cursor-pointer">重置筛选</button>
                   </div>
                 )}
               </div>
-            </div>
-          )}
+            )}
 
-          {/* TAB 4: 安全凭据与硬件指纹 */}
-          {activeTab === 'tab-security' && (
-            <div className="tab-panel animate-in fade-in duration-normal space-y-4" id="tab-panel-security">
-              <div className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] p-4 sm:p-5 space-y-4">
-                <div className="flex items-start justify-between gap-2 pb-3 border-b border-neutral-200/80">
-                  <div>
-                    <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-brand-emerald" />
-                      云端安全凭据与硬件芯片级指纹
-                      <span className="text-[10px] font-bold text-neutral-600 bg-neutral-100 border border-neutral-200 px-2 py-0.5 rounded-full">99.8% 匹配率</span>
-                    </h3>
-                    <p className="text-[11px] text-neutral-500 mt-1">基于 SHA-256 HMAC 与设备芯片生成的唯一密钥，防止账号盗用与刷单行为。</p>
-                  </div>
-                  <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg flex items-center gap-1.5 flex-shrink-0"><ShieldCheck className="w-3.5 h-3.5" />安全防御生效中</span>
+            {/* TAB 4: 安全凭据 */}
+            {activeTab === 'tab-security' && (
+              <div className="animate-in fade-in duration-normal" id="tab-panel-security">
+                <div className="flex items-center justify-between mb-4 pb-3 border-b border-neutral-200/80">
+                  <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-brand-emerald" />安全凭据与硬件指纹</h3>
+                  <span className="text-[10px] font-bold text-emerald-700 flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />防御生效中</span>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200">
-                    <div className="flex justify-between items-center text-[10px] text-neutral-500 uppercase mb-1 font-bold"><span>云端用户权威唯一 UID</span><span className="text-emerald-700 font-bold">ACTIVE 在线</span></div>
-                    <div className="text-xs text-neutral-900 truncate font-bold tabular-nums">merchant_{phone}</div>
-                    <div className="text-[10px] text-neutral-400 mt-1.5">绑定生效时间: {userProfile.createdAt || '2024-01-15 09:20:11 UTC+8'}</div>
+                <div className="divide-y divide-neutral-200/70">
+                  <div className="flex items-center justify-between gap-4 py-3">
+                    <span className="text-xs font-semibold text-neutral-700 shrink-0">云端唯一 UID</span>
+                    <span className="text-xs text-neutral-600 tabular-nums truncate max-w-[220px]">merchant_{phone}</span>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200">
-                    <div className="flex justify-between items-center text-[10px] text-neutral-500 uppercase mb-1 font-bold"><span>POS 硬件芯片签名令牌 (HW TOKEN)</span><span className="text-neutral-700 font-bold">ENCRYPTED</span></div>
-                    <div className="text-xs text-neutral-900 truncate font-bold flex items-center justify-between tabular-nums">
-                      <span>{hwToken}</span>
-                      <button type="button" onClick={() => { navigator.clipboard.writeText(hwToken); toast.info('复制成功', '硬件 Token 已复制到剪贴板'); }} className="p-1 text-neutral-400 hover:text-neutral-800 cursor-pointer" title="复制硬件 Token"><Copy className="w-3.5 h-3.5" /></button>
+                  <div className="flex items-center justify-between gap-4 py-3">
+                    <span className="text-xs font-semibold text-neutral-700 shrink-0">硬件签名令牌</span>
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="text-xs text-neutral-600 tabular-nums truncate max-w-[200px]">{hwToken}</span>
+                      <button type="button" onClick={() => { navigator.clipboard.writeText(hwToken); toast.info('复制成功', '硬件 Token 已复制到剪贴板'); }} className="p-1 text-neutral-400 hover:text-neutral-800 cursor-pointer" title="复制"><Copy className="w-3.5 h-3.5" /></button>
                     </div>
-                    <div className="text-[10px] text-neutral-400 mt-1.5">芯片级防重放攻击 / 双向鉴权校验</div>
                   </div>
-                </div>
-                <div className="rounded-xl border border-neutral-200 p-3.5 bg-neutral-50/60 flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <div className="flex items-center gap-2 text-xs text-neutral-600"><KeyRound className="w-4 h-4 text-amber-500 shrink-0" /><div><span className="font-bold text-neutral-900">更换设备或重装系统：</span><span className="text-neutral-600">若检测到硬件指纹变更，需重新签发安全凭证。</span></div></div>
-                  <button type="button" id="reissue-key-btn" onClick={handleReissueKey} className="w-full sm:w-auto h-8 px-3.5 rounded-lg bg-white border border-neutral-200 hover:border-emerald-600 hover:text-emerald-700 text-xs font-bold text-neutral-800 transition cursor-pointer shadow-2xs active:scale-95 shrink-0">重新签发密钥</button>
+                  <div className="flex items-center justify-between gap-4 py-3">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <KeyRound className="w-4 h-4 text-amber-500 shrink-0" />
+                      <span className="text-xs text-neutral-600 truncate">更换设备后需重新签发凭证</span>
+                    </div>
+                    <button type="button" id="reissue-key-btn" onClick={handleReissueKey} className="h-8 px-3 shrink-0 rounded-full bg-white border border-neutral-300 hover:border-emerald-600 hover:text-emerald-700 text-[11px] font-bold text-neutral-800 cursor-pointer shadow-2xs active:scale-95">重新签发</button>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {/* TAB 5: 财务账户与流水快照 */}
-          {activeTab === 'tab-finance' && (
-            <div className="tab-panel animate-in fade-in duration-normal space-y-4" id="tab-panel-finance">
-              <div className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] p-4 sm:p-5 space-y-4">
-                <div className="flex items-start justify-between gap-2 pb-3 border-b border-neutral-200/80">
-                  <div>
-                    <h3 className="text-sm font-bold text-neutral-900 flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-brand-emerald" />
-                      财务账户与流水快照
-                      <span className="text-[10px] font-bold text-neutral-600 bg-neutral-100 border border-neutral-200 px-2 py-0.5 rounded-full">实时结算对账</span>
-                    </h3>
-                    <p className="text-[11px] text-neutral-500 mt-1">查看账户可用储值额度、会员积分变动流水及最近对账明细。</p>
-                  </div>
-                  <span className="text-xs text-neutral-400 flex-shrink-0 hidden sm:block">近 30 天结算流水</span>
+            {/* TAB 5: 财务对账 */}
+            {activeTab === 'tab-finance' && (
+              <div className="animate-in fade-in duration-normal" id="tab-panel-finance">
+                <div className="flex items-center gap-2 mb-4 pb-3 border-b border-neutral-200/80">
+                  <Wallet className="w-4 h-4 text-brand-emerald" />
+                  <h3 className="text-sm font-bold text-neutral-900">财务账户与流水快照</h3>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200"><span className="text-[10px] text-neutral-500 block uppercase mb-1 font-bold">储值账户可用额度</span><span className="text-2xl font-black text-neutral-900 block leading-tight tabular-nums">¥{balance.toFixed(2)}</span><span className="text-[10px] text-neutral-400 block mt-1">支持全额立减冲抵</span></div>
-                  <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200"><span className="text-[10px] text-neutral-500 block uppercase mb-1 font-bold">活跃忠诚度积分</span><span className="text-2xl font-black text-brand-emerald block leading-tight tabular-nums">{points}</span><span className="text-[10px] text-neutral-400 block mt-1">100 积分抵扣 ¥1.00</span></div>
-                  <div className="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200"><span className="text-[10px] text-emerald-700 block uppercase mb-1 font-bold">挂账与待清算款项</span><span className="text-2xl font-black text-emerald-700 block leading-tight tabular-nums">¥0.00</span><span className="text-[10px] text-emerald-700/80 block mt-1">✓ 当前无挂账款项</span></div>
+                <div className="grid grid-cols-3 gap-2 mb-4">
+                  <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 text-center"><div className="text-[10px] text-neutral-500">可用余额</div><div className="text-lg font-black text-neutral-900 leading-tight tabular-nums mt-1">¥{balance.toFixed(2)}</div></div>
+                  <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 text-center"><div className="text-[10px] text-neutral-500">尊享积分</div><div className="text-lg font-black text-brand-emerald leading-tight tabular-nums mt-1">{points}</div></div>
+                  <div className="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200 text-center"><div className="text-[10px] text-emerald-700">待清算</div><div className="text-lg font-black text-emerald-700 leading-tight tabular-nums mt-1">¥0.00</div></div>
                 </div>
-                <div className="flex items-center gap-1.5 border-b border-neutral-200 pb-2 pt-1 text-xs overflow-x-auto scrollbar-none">
-                  {[
-                    { key: 'all', label: '全部流水' }, { key: 'recharge', label: '在线充值' }, { key: 'expense', label: '外送扣款' }, { key: 'points', label: '积分奖励' }
-                  ].map((f) => (
-                    <button key={f.key} type="button" onClick={() => setFinanceFilter(f.key as any)}
-                      className={`h-8 px-3 rounded-full cursor-pointer transition whitespace-nowrap shrink-0 ${
-                        financeFilter === f.key ? 'bg-white text-emerald-700 border border-emerald-600 ring-1.5 ring-emerald-600/15 font-bold shadow-xs' : 'text-neutral-600 hover:bg-neutral-50'
-                      }`}>
-                      {f.label}
-                    </button>
+                <div className="flex items-center gap-1.5 mb-3 overflow-x-auto scrollbar-none">
+                  {[{ key: 'all', label: '全部' }, { key: 'recharge', label: '充值' }, { key: 'expense', label: '扣款' }, { key: 'points', label: '积分' }].map((f) => (
+                    <button key={f.key} type="button" onClick={() => setFinanceFilter(f.key as any)} className={`h-7 px-3 rounded-full text-[11px] cursor-pointer whitespace-nowrap shrink-0 ${financeFilter === f.key ? 'bg-white text-emerald-700 border border-emerald-600 ring-1.5 ring-emerald-600/15 font-bold' : 'text-neutral-500 hover:bg-neutral-50'}`}>{f.label}</button>
                   ))}
                 </div>
                 <div className="space-y-2">
                   {filteredFinancialRecords.map((item) => (
-                    <div key={item.id} className="p-3 rounded-xl bg-white border border-neutral-200 flex items-center justify-between gap-3 text-xs">
-                      <div className="flex items-center gap-2.5">
-                        <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${item.type === 'recharge' ? 'bg-emerald-50 text-emerald-700' : item.type === 'points' ? 'bg-violet-50 text-violet-700' : 'bg-neutral-100 text-neutral-500'}`}><CreditCard className="w-3.5 h-3.5" /></div>
-                        <div>
-                          <div className="font-bold text-neutral-900 flex items-center gap-1.5"><span>{item.title}</span><span className="text-[10px] bg-neutral-50 border border-neutral-200 px-1.5 py-0.2 rounded-full">{item.status}</span></div>
-                          <div className="text-[11px] text-neutral-400 mt-0.5">{item.sub} · {item.time}</div>
+                    <div key={item.id} className="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-neutral-50/70 border border-neutral-200/70">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${item.type === 'recharge' ? 'bg-emerald-100 text-emerald-700' : item.type === 'points' ? 'bg-violet-100 text-violet-700' : 'bg-neutral-200 text-neutral-500'}`}><CreditCard className="w-3.5 h-3.5" /></div>
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-neutral-900 truncate">{item.title}</div>
+                          <div className="text-[10px] text-neutral-400 truncate">{item.sub} · {item.time}</div>
                         </div>
                       </div>
-                      <div className="text-right shrink-0"><span className={`text-sm font-bold tabular-nums ${item.amount.startsWith('+') ? 'text-emerald-700' : 'text-neutral-900'}`}>{item.amount}</span></div>
+                      <span className={`text-sm font-bold tabular-nums shrink-0 ${item.amount.startsWith('+') ? 'text-emerald-700' : 'text-neutral-900'}`}>{item.amount}</span>
                     </div>
                   ))}
                 </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </section>
       </div>
     </div>
