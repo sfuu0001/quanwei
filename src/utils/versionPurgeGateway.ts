@@ -62,6 +62,28 @@ const SENSITIVE_STORAGE_PATTERNS = [
 ];
 
 /**
+ * 【2026-11-20】只有这些「文件 / 缓存」命名空间的键，才适用“超大内联资源”判定。
+ *
+ * 事故复盘：原判定对**任意键**生效 —— 只要值长度 > 50KB 且出现过 `base64` 就整键删除。
+ * 而 141 道菜的菜单 JSON（`obsidian_truck_dishes`）一旦携带内联图片，体积轻松破 50KB，
+ * 于是每次发版（构建指纹变化触发清理）菜单都被当成脏文件删掉，重载时从云端重拉；
+ * 云端主数据上行通道 `dishToRow` 又刻意排除 `available` 字段，
+ * 最终表现为「部署新版本 → 菜品沽清与当前在售菜品全部回退」。
+ * 现改为白名单式：仅文件/缓存类键参与体积判定，经营数据永不因体积被清。
+ */
+const CACHE_LIKE_PREFIXES = [
+  'obsidian_file_',
+  'obsidian_upload_',
+  'obsidian_avatar_',
+  'obsidian_cached_',
+  'obsidian_image_library',
+  'obsidian_cached_images',
+  'obsidian_receipt_',
+  'obsidian_draft_',
+  'blob_cache_'
+];
+
+/**
  * 需严格保留的基础只读/UI配置键与商户租户核心策略（免打扰项）
  */
 const WHITELIST_STORAGE_KEYS = new Set([
@@ -90,7 +112,14 @@ const WHITELIST_STORAGE_KEYS = new Set([
   'obsidian_workspace_preferences_backup',
   'obsidian_merchant_sidebar_collapsed',
   'obsidian_merchant_active_tab',
-  'obsidian_merchant_marketing_tab'
+  'obsidian_merchant_marketing_tab',
+  // 【2026-11-20】菜品经营数据永久豁免：菜单本体 + 商家沽清/渠道/字段覆盖层。
+  // 它们是商家的真实经营结果，不是可重建的缓存；云端 dishToRow 不承接 available，
+  // 本地丢一次就等于沽清记录不可恢复（见 CACHE_LIKE_PREFIXES 上方复盘）。
+  'obsidian_truck_dishes',
+  'obsidian_dish_availability_overrides',
+  'obsidian_dish_channel_overrides',
+  'obsidian_dish_field_overrides'
 ]);
 
 /**
@@ -161,6 +190,10 @@ function purgeLocalStorageUserData(): number {
       // 命中白名单则保留
       if (WHITELIST_STORAGE_KEYS.has(key)) continue;
 
+      // 【2026-11-20】菜品域整体免疫：菜单本体与任何 obsidian_dish_* 覆盖层（沽清/渠道/字段）
+      // 都不属于“可重建的缓存”，即便日后有人调了白名单也不会被误伤。
+      if (key === 'obsidian_truck_dishes' || key.startsWith('obsidian_dish_')) continue;
+
       // 租户策略、沙箱隔离配置、餐车设置与工作台显示偏好永久保留，防误清除
       if (key.startsWith('obsidian:t_') || key.startsWith('obsidian_truck_expand_') || key.startsWith('obsidian_workspace_')) continue;
 
@@ -170,14 +203,17 @@ function purgeLocalStorageUserData(): number {
       // 检查敏感模式
       const matchesSensitive = SENSITIVE_STORAGE_PATTERNS.some((pattern) => key.startsWith(pattern) || key.includes(pattern));
 
-      // 检查超大 Base64 数据字符串 (任何 > 50KB 疑似内联文件的 key 也强制移除)
+      // 检查超大 Base64 数据字符串：**仅限文件/缓存命名空间**（2026-11-20 收窄）
       let isOversizedData = false;
-      try {
-        const val = localStorage.getItem(key);
-        if (val && val.length > 50000 && (val.startsWith('data:') || val.includes('base64'))) {
-          isOversizedData = true;
-        }
-      } catch {}
+      const isCacheLikeKey = CACHE_LIKE_PREFIXES.some((prefix) => key.startsWith(prefix));
+      if (isCacheLikeKey) {
+        try {
+          const val = localStorage.getItem(key);
+          if (val && val.length > 50000 && (val.startsWith('data:') || val.includes('base64'))) {
+            isOversizedData = true;
+          }
+        } catch {}
+      }
 
       if (matchesSensitive || isOversizedData) {
         keysToRemove.push(key);
