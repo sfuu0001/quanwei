@@ -1,7 +1,9 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import { execSync } from 'node:child_process';
+import { execSync, type ExecSyncOptionsWithStringEncoding } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import {defineConfig} from 'vite';
 
 /**
@@ -21,16 +23,27 @@ function resolveBuildStamp(): { version: string; timestamp: string; source: 'env
     return { version: envVersion, timestamp: process.env.APP_BUILD_TIMESTAMP || '', source: 'env' };
   }
   try {
-    const opt = { encoding: 'utf8' as const, stdio: ['ignore', 'pipe', 'ignore'] as const };
-    const sha = execSync('git rev-parse --short HEAD', opt).trim();
-    const committedAt = execSync('git log -1 --format=%cI', opt).trim();
-    // 只看已跟踪文件的改动：未跟踪的临时截图/探针文件不该把版本打上 -dirty
-    const dirty = execSync('git status --porcelain --untracked-files=no', opt).trim().length > 0;
-    return { version: `v2.9.${sha}${dirty ? '-dirty' : ''}`, timestamp: committedAt, source: 'git' };
+    const opt: ExecSyncOptionsWithStringEncoding = {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore']
+    };
+    // 版本串取「源码树哈希」而不是 commit 号：
+    //   ① rebase / amend / 空提交只改 commit，不改树内容 → 版本号不会无故变；
+    //   ② 同一份文件内容在任何分支/任何机器上都是同一个版本号，真正内容寻址。
+    //   commit 号另记在构建日志与部署 meta 里，保留可追溯性。
+    const tree = execSync('git show -s --format=%T HEAD', opt).trim().slice(0, 8);
+    // 脏树：用 diff 内容哈希区分「改了什么」，而不是只标一个 -dirty
+    const dirtyDiff = execSync('git diff HEAD', { ...opt, maxBuffer: 32 * 1024 * 1024 });
+    let dirtySuffix = '';
+    if (dirtyDiff.trim().length > 0) {
+      const h = createHash('sha1').update(dirtyDiff).digest('hex').slice(0, 6);
+      dirtySuffix = `-dirty.${h}`;
+    }
+    return { version: `v2.9.${tree}${dirtySuffix}`, timestamp: '', source: 'git' };
   } catch {
     console.warn(
-      '[build] ⚠ 未检测到可用的 git 仓库：构建版本退化为 v2.9.local。\n' +
-        '        该产物无法用于版本对比与增量发布判定；请在仓库内构建，或注入 APP_BUILD_VERSION。'
+      '[build] ⚠ 未检测到可用的 git 仓库：构建版本退化为 v2.9.local；' +
+        '该产物无法用于版本对比与增量发布判定，请在仓库内构建或注入 APP_BUILD_VERSION。'
     );
     return { version: 'v2.9.local', timestamp: '', source: 'fallback' };
   }
@@ -297,7 +310,23 @@ export default defineConfig(() => {
   const buildVersion = stamp.version;
   const buildTimestamp = stamp.timestamp;
   // 让每次构建都能在日志里看到「这次用的是哪个版本串、从哪来」
-  console.log(`[build] 构建版本 ${buildVersion}（来源：${stamp.source}）`);
+  const lockHash = (() => {
+    try {
+      return createHash('sha1').update(readFileSync(path.join(__dirname, 'package-lock.json'))).digest('hex').slice(0, 8);
+    } catch {
+      return 'none';
+    }
+  })();
+  const commitSha = (() => {
+    try {
+      return execSync('git rev-parse --short HEAD', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    } catch {
+      return '-';
+    }
+  })();
+  console.log(
+    `[build] 构建版本 ${buildVersion}（来源：${stamp.source}）· commit ${commitSha} · node ${process.version} · lock ${lockHash}`
+  );
 
   return {
     // 【2026-10-10 探针专用】主号沙箱跑 vite dev 时跨账号 node_modules/.vite 写入
