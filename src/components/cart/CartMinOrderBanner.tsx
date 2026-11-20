@@ -1,105 +1,64 @@
 import React from 'react';
-import { Check, AlertCircle, ArrowRight, Info } from 'lucide-react';
-import { DiningMode } from '../DiningModeSelector';
+import { AlertTriangle, ArrowLeft } from 'lucide-react';
+import type { DiningMode } from '../../types';
 
-interface CartMinOrderBannerProps {
+export interface CartMinOrderBannerProps {
   diningMode: DiningMode;
-  isEligible: boolean;
-  minDeliveryAmount: number;
-  discountAmount: number;
-  netFood: number;
-  amountNeeded: number;
-  onGoToMenu?: () => void;
+  minOrderThreshold: number;
+  postDiscountDishAmount: number;
+  minOrderMet: boolean;
+  minOrderShortfall: number;
+  onBackToMenu: () => void;
 }
 
+/**
+ * 仅在「外卖专送且未达到起送线」时显示紧凑提示条；
+ * 自提、堂食及已达标状态自动收纳隐藏，减少无效占屏。
+ */
 export const CartMinOrderBanner: React.FC<CartMinOrderBannerProps> = ({
   diningMode,
-  isEligible,
-  minDeliveryAmount,
-  discountAmount,
-  netFood,
-  amountNeeded,
-  onGoToMenu
+  minOrderThreshold,
+  postDiscountDishAmount,
+  minOrderMet,
+  minOrderShortfall,
+  onBackToMenu
 }) => {
-  if (diningMode === 'delivery') {
-    if (isEligible) {
-      return (
-        <section
-          className="bg-[var(--ipc-green-bg)] border border-[var(--ipc-green-border)] rounded-[3px] p-2.5 flex items-start gap-1.5 text-xs text-[var(--ipc-text)] transition duration-slow"
-          data-purpose="minimum-order-threshold-status"
-          id="minOrderBanner"
-        >
-          <div className="w-4 h-4 rounded-full bg-[var(--ipc-green)] text-white flex items-center justify-center shrink-0 mt-1">
-            <Check className="w-2.5 h-2.5 stroke-[3]" />
-          </div>
-          <div className="space-y-1 min-w-0">
-            <p className="font-bold text-[var(--ipc-green)]" id="minBannerTitle">
-              已满足外卖起送结算标准
-            </p>
-            <p className="text-[11px] text-[var(--ipc-muted)] leading-normal" id="minBannerDesc">
-              商家设定外卖起送线为实付满 ¥{minDeliveryAmount.toFixed(2)}
-              {discountAmount > 0 ? `（已剔除优惠 ¥${discountAmount.toFixed(2)}，当前菜品实付 ¥${netFood.toFixed(2)}）` : `（当前菜品实付 ¥${netFood.toFixed(2)}）`}。
-            </p>
-          </div>
-        </section>
-      );
-    }
-
-    return (
-      <section
-          className="bg-[var(--ipc-amber-bg)] border border-[var(--ipc-amber-border)] rounded-[3px] p-2.5 flex items-start justify-between gap-1.5 text-xs text-[var(--ipc-text)] transition duration-slow"
-          data-purpose="minimum-order-threshold-status"
-          id="minOrderBanner"
-        >
-          <div className="flex items-start gap-1 min-w-0">
-            <div className="w-4 h-4 rounded-full bg-[var(--ipc-amber)] text-white flex items-center justify-center shrink-0 mt-1">
-            <AlertCircle className="w-2.5 h-2.5 stroke-[3]" />
-          </div>
-          <div className="space-y-1 min-w-0">
-            <p className="font-bold text-[var(--ipc-amber)]" id="minBannerTitle">
-              未达到起送标准
-            </p>
-            <p className="text-[11px] text-[var(--ipc-muted)] leading-normal" id="minBannerDesc">
-              外卖起送门槛实付满 ¥{minDeliveryAmount.toFixed(2)}，还差{' '}
-              <span className="font-bold text-[var(--ipc-amber)] font-amount">
-                ¥{amountNeeded.toFixed(2)}
-              </span>
-              ，快去加购吧！
-            </p>
-          </div>
-        </div>
-
-        {onGoToMenu && (
-          <button
-            type="button"
-            onClick={onGoToMenu}
-            className="shrink-0 px-2 py-1 bg-[var(--ipc-amber)] hover:opacity-90 text-white text-[11px] font-bold rounded-[3px] cursor-pointer flex items-center gap-1 active:scale-95 transition"
-          >
-            <span>凑单</span>
-            <ArrowRight className="w-3 h-3" />
-          </button>
-        )}
-      </section>
-    );
+  if (diningMode !== 'delivery' || minOrderMet) {
+    return null;
   }
 
+  const ratio =
+    minOrderThreshold > 0
+      ? Math.max(0, Math.min(100, Math.round((postDiscountDishAmount / minOrderThreshold) * 100)))
+      : 100;
+
   return (
-    <section
-          className="bg-[var(--ipc-bg)] border border-[var(--ipc-border)] rounded-[3px] p-2.5 flex items-start gap-1.5 text-xs text-[var(--ipc-text)] transition duration-slow"
-          data-purpose="minimum-order-threshold-status"
-          id="minOrderBanner"
+    <div
+      role="status"
+      className="accordion-panel-enter bg-amber-50/85 backdrop-blur-md rounded-2xl border border-amber-200/80 px-3.5 py-2.5 space-y-1.5 text-xs shadow-[0_4px_16px_-10px_rgba(217,119,6,0.2)]"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+          <span className="font-bold text-amber-900 tabular-nums truncate">
+            还差 ¥{minOrderShortfall.toFixed(2)} 起送（满 ¥{minOrderThreshold}）
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={onBackToMenu}
+          className="h-8 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer tap-feedback"
         >
-          <div className="w-4 h-4 rounded-full bg-[var(--ipc-dark)] text-white flex items-center justify-center shrink-0 mt-1">
-        <Info className="w-2.5 h-2.5 stroke-[3]" />
+          <ArrowLeft className="w-3 h-3" />
+          <span>去加购</span>
+        </button>
       </div>
-      <div className="space-y-1">
-        <p className="font-bold text-[var(--ipc-text)]" id="minBannerTitle">
-          {diningMode === 'dine_in' ? '当前为堂食点单' : '当前为到车站自提'}
-        </p>
-        <p className="text-[11px] text-[var(--ipc-muted)] leading-normal" id="minBannerDesc">
-          无配送起送门槛，即点即享车内现烤制作。
-        </p>
+      <div className="w-full h-1 rounded-full bg-amber-200/80 overflow-hidden">
+        <div
+          className="progress-fill-animate h-full bg-amber-600 rounded-full transition-all duration-300"
+          style={{ width: `${ratio}%` }}
+        />
       </div>
-    </section>
+    </div>
   );
 };

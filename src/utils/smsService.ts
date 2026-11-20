@@ -40,6 +40,8 @@ export interface SmsSendResult {
   error?: string;
   message?: string;
   retryAfter?: number;
+  /** 【2026-11-21】统一倒计时字段：新版资料页按此值起倒计时，服务端只给 retryAfter 时由下方归一化补齐 */
+  cooldownSeconds?: number;
   /** HTTP 428：需要先完成图形验证码再发码 */
   captchaRequired?: boolean;
   /** HTTP 428 时下发的题目与签名 */
@@ -148,7 +150,7 @@ export async function sendSmsCode(
         message: data.message || '操作过于频繁，请完成图形验证'
       };
     }
-    return { ...data, httpStatus: status };
+    return { ...data, httpStatus: status, cooldownSeconds: data.cooldownSeconds ?? data.retryAfter ?? (data.ok ? 60 : undefined) };
   } catch (e) {
     return { ok: false, error: 'NETWORK', message: `短信服务不可达：${(e as Error).message}` };
   }

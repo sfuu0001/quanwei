@@ -1,111 +1,75 @@
-import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
-import {
-  Radio,
-  ArrowLeft,
-  Sparkles,
-  ShieldCheck,
-  Zap,
-  Copy
-} from 'lucide-react';
-import { CartItem, DishItem, BoundTableInfo } from '../types';
-import { DiningMode } from './DiningModeSelector';
-import { UserRole } from './RoleSwitcherDropdown';
-import {
+import React, { useMemo, useState } from 'react';
+import type {
+  BoundTableInfo,
+  CartItem,
   DeliverySettings,
-  getDeliverySettings,
-  calculateDeliveryThreshold,
-  DELIVERY_SETTINGS_EVENT
-} from '../utils/deliverySettings';
-import { computeOrderTotals } from '../utils/orderTotals';
-// 2026-11-10 性能手术：getChannelDiscount 已抽到 utils/channelDiscount。
-import { getChannelDiscount } from '../utils/channelDiscount';
-import { getCurrentBoundTable } from '../utils/tableStorage';
-// 2026-11-12 首屏瘦身：TableBindModal 改为按需懒加载。
-// 本组件属于首屏 shared-widgets chunk，静态 import 会把整个绑桌弹窗（含 INITIAL_TABLES、
-// 等位队列逻辑）拖进首屏；改为 lazy + 仅打开时渲染后，弹窗变为独立 chunk。
-const TableBindModal = lazy(() =>
-  import('./table/TableBindModal').then((m) => ({ default: m.TableBindModal }))
-);
+  DiningMode,
+  UserAddress,
+  UserProfile
+} from '../types';
+import type { UserCouponRecord } from '../types/coupon';
+import type { PaymentChannelId, PaymentVoucher } from '../types/payment';
+import { INITIAL_MERCHANT_COUPONS } from '../data/mockCoupons';
+import {
+  CURRENT_TRUCK_SUMMARY,
+  DEFAULT_DELIVERY_SETTINGS,
+  INITIAL_CART_ITEMS
+} from '../data/mockCart';
+import { getUserCouponRecords, saveUserCouponRecords } from '../utils/couponEngine';
+import { computeOrderTotals } from '../utils/orderPricingEngine';
+import { safeGetStorage, safeSetStorage } from '../utils/safeStorage';
 import { useToast } from './ui/ToastContext';
-import {
-  PaymentChannelId,
-  PaymentVoucher,
-  MerchantPaymentSettings,
-  DEFAULT_MERCHANT_PAYMENT_SETTINGS
-} from '../types/payment';
-import {
-  validatePaymentChannel,
-  getChannelHealthDiagnostics
-} from '../utils/paymentSecurityEngine';
-import { safeGetStorage } from '../utils/safeStorage';
-import { matchDishImageUrl } from '../utils/dishImageMatcher';
-import { PaymentConfirmCashierModal } from './payment/PaymentConfirmCashierModal';
-import { ElectronicPaymentVoucherModal } from './payment/ElectronicPaymentVoucherModal';
 import { CartHeaderSection } from './cart/CartHeaderSection';
 import { CartDeliveryCard } from './cart/CartDeliveryCard';
 import { CartItemListSection } from './cart/CartItemListSection';
-import { CartServiceCard } from './cart/CartServiceCard';
+import { CartServiceCard, type PackagingOption } from './cart/CartServiceCard';
 import { CartMinOrderBanner } from './cart/CartMinOrderBanner';
-import { CartPriceBreakdownCard } from './cart/CartPriceBreakdownCard';
 import { CartBottomCheckoutBar } from './cart/CartBottomCheckoutBar';
-import { CartNoteModal, CartCouponModal, CartClearConfirmModal } from './cart/CartModals';
-import { getSavedAddresses } from '../utils/truckLocationEngine';
-import { generateUniquePickupCode } from '../utils/pickupCodeEngine';
+import {
+  CartAddressModal,
+  CartCouponModal,
+  CartRemarkModal,
+  ClearCartConfirmModal
+} from './cart/CartCouponAndRemarkModals';
+import { CartTableSelectorModal } from './cart/CartTableSelectorModal';
+import {
+  CartCashierModal,
+  CartVoucherModal,
+  PAYMENT_CHANNELS
+} from './cart/CartCashierModal';
 
-/**
- * ============================================================================
- * 餐车选购清单 · Industrial Precision Console 设计底座（画布内自持令牌）
- * ----------------------------------------------------------------------------
- * 来源：全新设计源码《Industrial Precision Console · 高密折叠收拢版》。
- *
- * 隔离承诺：
- *   · 本对象定义的 CSS 变量只挂在购物车画布根节点上，随 DOM 向下级联；
- *   · 不写入 src/index.css，不新增/修改任何全局 @theme 令牌；
- *   · 其余页面（首页/菜单/商家端…）完全不受影响。
- *
- * 令牌退役清单（购物车画布内一律不再引用）：
- *   shadow-card / shadow-sm  → 改结构化 hairline 边界（border-[var(--ipc-border)]）
- *   rounded-md / rounded-xl  → 改 rounded-[3px]（precision 微圆角）
- *   text-neutral-*           → 改 text-[var(--ipc-*)]
- *   bg-emerald-50 / amber-50 → 改 var(--ipc-green-bg) / var(--ipc-amber-bg)
- *   裸 hex（#e6e6e2 / #f7f7f5 / #121312 …）→ 改 var(--ipc-*)
- * ============================================================================
- */
-const IPC_THEME = {
-  /* 画布与表面 */
-  '--ipc-bg': '#F4F4F2',
-  '--ipc-surface': '#FFFFFF',
-  '--ipc-dark': '#001020',
-  /* 文本层级 */
-  '--ipc-text': '#111827',
-  '--ipc-muted': '#6B7280',
-  '--ipc-faint': '#9CA3AF',
-  /* 结构描边（hairline） */
-  '--ipc-border': '#E2E2DF',
-  '--ipc-border-strong': '#CCCCCC',
-  /* 状态：成功 / 标签 */
-  '--ipc-green': '#059669',
-  '--ipc-green-bg': '#ECFDF5',
-  '--ipc-green-border': '#A7F3D0',
-  /* 状态：等待 / 告警 */
-  '--ipc-amber': '#D97706',
-  '--ipc-amber-bg': '#FFFBEB',
-  '--ipc-amber-border': '#FDE68A',
-  /* 状态：异常 / 删除 */
-  '--ipc-red': '#DC2626',
-  '--ipc-red-bg': '#FEF2F2',
-  '--ipc-red-border': '#FECACA',
-  /* 工业级微圆角（precision = 3px） */
-  '--ipc-radius': '3px'
-} as React.CSSProperties;
+const CART_ITEMS_KEY = 'obsidian_cart_items_v1';
+const CART_MODE_KEY = 'obsidian_cart_dining_mode_v1';
+const CART_TABLE_KEY = 'obsidian_current_bound_table_info_v1';
 
 export interface CartPageViewProps {
-  items: CartItem[];
-  onUpdateQuantity: (cartItemId: string, newQty: number) => void;
-  onRemoveItem: (cartItemId: string) => void;
-  onClearCart: () => void;
-  onProceedToCheckout: () => void;
-  onCheckout?: (orderNotes: string, couponCode?: string, paymentMethod?: string) => void;
+  userProfile: UserProfile;
+  onBackToMenu: () => void;
+  onOpenAddressManager?: () => void;
+  headerStickyClass?: string;
+
+  /* ==========================================================
+   * 【2026-11-21 接线】生产数据注入面
+   *
+   * 本组件原本是「自持状态 + 演示数据」的独立控制台：购物车、就餐模式、
+   * 绑桌都存 localStorage，支付成功后只在本地生成一张存证。接进主工程后
+   * 这些必须让位给 App 的真实状态，否则会出现「购物车两套真源」。
+   *
+   * 约定：**哪个 prop 传了，就以它为准（受控）；没传则退回本地/演示行为。**
+   * 这样同一份文件既能跑独立演示，也能在生产里接真实数据。
+   * ========================================================== */
+  /** 真实购物车（受控）。不传时用 localStorage 的演示清单 */
+  items?: CartItem[];
+  /** 改数量：生产签名是**绝对数量**（非增量），内部已做换算 */
+  onUpdateQuantity?: (cartItemId: string, newQty: number) => void;
+  onRemoveItem?: (cartItemId: string) => void;
+  onClearCart?: () => void;
+  /** 前往结算（走生产既有结算页） */
+  onProceedToCheckout?: () => void;
+  /**
+   * 收银台确认支付 → 真实下单。
+   * 返回字符串表示失败原因（与生产既有约定一致），返回空/void 视为成功。
+   */
   onCompleteCheckout?: (
     orderNotes: string,
     coupon: string,
@@ -113,569 +77,644 @@ export interface CartPageViewProps {
     paymentVoucher?: PaymentVoucher,
     pickupCode?: string
   ) => string | void;
-  onGoToMenu: () => void;
+  /** 下单成功后跳转订单追踪 */
   onGoToTracking?: (orderId?: string) => void;
-  deliveryAddress: string;
+  /** 收货地址文本（生产只传字符串，内部会包成 UserAddress 供展示） */
+  deliveryAddress?: string;
   onOpenAddress?: () => void;
-  isVIPActive: boolean;
-  diningMode: DiningMode;
-  onDiningModeChange: (mode: DiningMode) => void;
-  currentRole?: UserRole;
-  onSelectRole?: (role: UserRole) => void;
-  minDeliveryAmount?: number;
+  isVIPActive?: boolean;
+  diningMode?: DiningMode;
+  onDiningModeChange?: (mode: DiningMode) => void;
   deliverySettings?: DeliverySettings;
-  dishes?: DishItem[];
-  onAddToCart?: (dish: DishItem) => void;
-  onGoToCategory?: (category: string, subCategory?: string) => void;
+  /** 已绑定的堂食桌台（受控） */
+  boundTable?: BoundTableInfo | null;
+  /** 选桌回调：生产走既有桌台绑定链路；不传则只在本页生效 */
+  onBindTable?: (table: BoundTableInfo, guests: number) => void;
 }
 
+/**
+ * 餐车选购清单（购物车独立控制台页面）
+ * - 画布内自持 --ipc-* 工业微圆角白底令牌，不污染全局 index.css
+ */
 export const CartPageView: React.FC<CartPageViewProps> = ({
-  items,
-  onUpdateQuantity,
-  onRemoveItem,
-  onClearCart,
+  userProfile,
+  onBackToMenu,
+  onOpenAddressManager,
+  headerStickyClass = 'sticky top-0 z-30',
+  items: controlledItems,
+  onUpdateQuantity: controlledUpdateQuantity,
+  onRemoveItem: controlledRemoveItem,
+  onClearCart: controlledClearCart,
   onProceedToCheckout,
-  onCheckout,
   onCompleteCheckout,
-  onGoToMenu,
   onGoToTracking,
   deliveryAddress,
   onOpenAddress,
-  isVIPActive,
-  diningMode,
+  isVIPActive: isVIPActiveProp,
+  diningMode: controlledDiningMode,
   onDiningModeChange,
-  minDeliveryAmount: propMinDeliveryAmount,
-  deliverySettings: propDeliverySettings,
-  dishes = [],
-  onAddToCart
+  deliverySettings: controlledDeliverySettings,
+  boundTable: controlledBoundTable,
+  onBindTable
 }) => {
   const toast = useToast();
 
-  // Internal preferences & interactive modal states
-  const [orderNotes, setOrderNotes] = useState('');
-  const [appliedCoupon, setAppliedCoupon] = useState<string | null>(isVIPActive ? 'UR-VIP5' : null);
-  const [packagingPreference, setPackagingPreference] = useState<'eco' | 'standard'>('eco');
-  const [selectedChannel, setSelectedChannel] = useState<PaymentChannelId>('wechat');
+  const isVIPActive = isVIPActiveProp ?? userProfile.isVIPActive ?? true;
 
-  // Modals state
-  const [isNoteModalOpen, setIsNoteModalOpen] = useState(false);
-  const [isCouponModalOpen, setIsCouponModalOpen] = useState(false);
-  const [isClearModalOpen, setIsClearModalOpen] = useState(false);
+  // 1. 购物车清单与履约状态
+  //    受控优先：App 传了 items 就用 App 的（单一真源），否则退回本地演示清单
+  const [localCartItems, setLocalCartItems] = useState<CartItem[]>(() =>
+    safeGetStorage<CartItem[]>(CART_ITEMS_KEY, INITIAL_CART_ITEMS)
+  );
+  const cartItems = controlledItems ?? localCartItems;
+  const isCartControlled = controlledItems !== undefined;
 
-  // Table Binding state for Dine-in
-  const [boundTable, setBoundTable] = useState<BoundTableInfo | null>(() => getCurrentBoundTable());
-  const [isTableBindModalOpen, setIsTableBindModalOpen] = useState(false);
+  const [localDiningMode, setLocalDiningMode] = useState<DiningMode>(() =>
+    safeGetStorage<DiningMode>(CART_MODE_KEY, 'delivery')
+  );
+  const diningMode = controlledDiningMode ?? localDiningMode;
 
-  // Cashier & Voucher Modal states
-  const [isCashierOpen, setIsCashierOpen] = useState(false);
-  const [isVoucherOpen, setIsVoucherOpen] = useState(false);
-  const [completedVoucher, setCompletedVoucher] = useState<PaymentVoucher | null>(null);
-  const [generatedOrderNo, setGeneratedOrderNo] = useState('');
+  const [displayMode, setDisplayMode] = useState<'rich' | 'text'>('rich');
+  const [packaging, setPackaging] = useState<PackagingOption>('eco_cane');
+  const [orderRemark, setOrderRemark] = useState<string>('');
+  const [breakdownExpanded, setBreakdownExpanded] = useState<boolean>(false);
 
-  // Listen to table changes
-  useEffect(() => {
-    const handleBoundTableChanged = (e: Event) => {
-      const customEvent = e as CustomEvent<BoundTableInfo | null>;
-      setBoundTable(customEvent.detail ?? getCurrentBoundTable());
+  // 2. 商家配送配置（支持外部事件推送实时更新）
+  const [localDeliverySettings, setLocalDeliverySettings] = useState<DeliverySettings>(() =>
+    safeGetStorage<DeliverySettings>('obsidian_delivery_settings', DEFAULT_DELIVERY_SETTINGS)
+  );
+  const deliverySettings = controlledDeliverySettings ?? localDeliverySettings;
+
+  React.useEffect(() => {
+    // 受控时以 App 为准，不再响应本地事件，避免两套真源互相覆盖
+    if (controlledDeliverySettings) return;
+    const handler = (ev: Event) => {
+      const detail = (ev as CustomEvent<DeliverySettings>).detail;
+      if (detail) setLocalDeliverySettings(detail);
     };
-    window.addEventListener('obsidian_bound_table_changed', handleBoundTableChanged);
-    return () => window.removeEventListener('obsidian_bound_table_changed', handleBoundTableChanged);
-  }, []);
+    window.addEventListener('obsidian:delivery-settings-updated', handler);
+    return () => window.removeEventListener('obsidian:delivery-settings-updated', handler);
+  }, [controlledDeliverySettings]);
 
-  // Dynamic delivery threshold settings
-  const [deliverySettings, setDeliverySettings] = useState<DeliverySettings>(() => {
-    return propDeliverySettings || getDeliverySettings();
+  // 3. 地址与堂食桌台
+  //    生产只传一段地址文本（deliveryAddress），这里包成 UserAddress 供卡片展示；
+  //    若资料里有完整地址簿，则以地址簿为准，文本地址只作兜底展示。
+  const addresses: UserAddress[] = useMemo(() => {
+    const list = userProfile.addresses || [];
+    if (deliveryAddress && !list.some((a) => a.address === deliveryAddress)) {
+      return [
+        {
+          id: '__delivery_address__',
+          name: userProfile.nickname || '本单收货人',
+          phone: userProfile.phone || '',
+          tag: '其他',
+          address: deliveryAddress,
+          detail: '',
+          isDefault: true
+        } as UserAddress,
+        ...list
+      ];
+    }
+    return list;
+  }, [userProfile, deliveryAddress]);
+
+  const defaultAddress = addresses.find((a) => a.isDefault) || addresses[0] || null;
+  const [selectedAddressId, setSelectedAddressId] = useState<string | null>(
+    defaultAddress?.id || null
+  );
+  const selectedAddress =
+    addresses.find((a) => a.id === selectedAddressId) || defaultAddress;
+
+  const [localBoundTable, setLocalBoundTable] = useState<BoundTableInfo | null>(() =>
+    safeGetStorage<BoundTableInfo | null>(CART_TABLE_KEY, null)
+  );
+  // 生产传了 boundTable（含 null）就完全受控
+  const boundTable = controlledBoundTable !== undefined ? controlledBoundTable : localBoundTable;
+  const [dinerCount, setDinerCount] = useState<number>(boundTable?.guests || 2);
+
+  // 4. 优惠券（VIP 默认优先选中 UR-VIP5）
+  const [userCoupons, setUserCoupons] = useState<UserCouponRecord[]>(() =>
+    getUserCouponRecords()
+  );
+  const availableCoupons = useMemo(
+    () => userCoupons.filter((c) => c.status === 'available'),
+    [userCoupons]
+  );
+  const [selectedCouponId, setSelectedCouponId] = useState<string | null>(() => {
+    if (!isVIPActive) return null;
+    const records = getUserCouponRecords().filter((c) => c.status === 'available');
+    const vip5 = records.find((c) => c.coupon.code.toUpperCase() === 'UR-VIP5');
+    return vip5?.userCouponId || records[0]?.userCouponId || null;
   });
 
-  useEffect(() => {
-    const handleSettingsEvent = (e: Event) => {
-      const customEvent = e as CustomEvent<DeliverySettings>;
-      if (customEvent.detail) {
-        setDeliverySettings(customEvent.detail);
-      }
-    };
-    window.addEventListener(DELIVERY_SETTINGS_EVENT, handleSettingsEvent);
-    return () => {
-      window.removeEventListener(DELIVERY_SETTINGS_EVENT, handleSettingsEvent);
-    };
-  }, []);
+  const selectedCoupon = useMemo(
+    () => availableCoupons.find((c) => c.userCouponId === selectedCouponId) || null,
+    [availableCoupons, selectedCouponId]
+  );
 
-  const effectiveSettings: DeliverySettings = {
-    ...deliverySettings,
-    minDeliveryAmount: propMinDeliveryAmount !== undefined ? propMinDeliveryAmount : deliverySettings.minDeliveryAmount
+  // 5. 支付渠道状态与弹层开关
+  const [paymentChannel, setPaymentChannel] = useState<PaymentChannelId>('wechat');
+  const [disabledChannels, setDisabledChannels] = useState<Record<PaymentChannelId, boolean>>({
+    wechat: false,
+    alipay: false,
+    card: false,
+    dcep: false,
+    enterprise: false,
+    cash: false
+  });
+  const [channelAlert, setChannelAlert] = useState<string | null>(null);
+
+  const [couponModalOpen, setCouponModalOpen] = useState(false);
+  const [remarkModalOpen, setRemarkModalOpen] = useState(false);
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
+  const [addressModalOpen, setAddressModalOpen] = useState(false);
+  const [tableModalOpen, setTableModalOpen] = useState(false);
+  const [cashierModalOpen, setCashierModalOpen] = useState(false);
+  const [generatedVoucher, setGeneratedVoucher] = useState<PaymentVoucher | null>(null);
+
+  const persistCart = (next: CartItem[]) => {
+    if (isCartControlled) return; // 受控时由 App 落盘，本组件不写本地，避免两套真源
+    setLocalCartItems(next);
+    safeSetStorage(CART_ITEMS_KEY, next);
   };
 
-  const subtotal = items.reduce((sum, item) => sum + item.calculatedPrice, 0);
-  const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
+  // 6. 统一算价
+  const totals = useMemo(
+    () =>
+      computeOrderTotals({
+        items: cartItems,
+        diningMode,
+        deliverySettings,
+        selectedCoupon,
+        isVIPActive,
+        paymentChannel
+      }),
+    [cartItems, diningMode, deliverySettings, selectedCoupon, isVIPActive, paymentChannel]
+  );
 
-  // 统一金额引擎：购物车页与结算页 / 落库共用同一套算价规则。
-  // 渠道立减按当前所选支付渠道（默认微信）从配置算好传入；其余费用全部来自配置。
-  const channelDiscount = getChannelDiscount(selectedChannel);
-  const totals = computeOrderTotals({
-    items,
-    diningMode,
-    couponCode: appliedCoupon,
-    channelDiscount,
-    isVIPActive,
-    packagingCount: totalCount
-  });
-  const discount = totals.totalDiscount;
-  const grandTotal = totals.payable;
-  const effectiveDeliveryFee = totals.deliveryFee;
+  // 交互处理器
+  const handleChangeDiningMode = (nextMode: DiningMode) => {
+    if (onDiningModeChange) {
+      onDiningModeChange(nextMode);
+    } else {
+      setLocalDiningMode(nextMode);
+      safeSetStorage(CART_MODE_KEY, nextMode);
+    }
+    const label =
+      nextMode === 'delivery' ? '外卖专送' : nextMode === 'dine_in' ? '堂食就餐' : '到车自提';
+    toast.info(`已切换为「${label}」`, '起送门槛与配送费用已同步重算');
+  };
 
-  // Delivery threshold calculation with strict post-discount deduction
-  const thresholdCalc = calculateDeliveryThreshold(subtotal, totals.totalDiscount, diningMode, effectiveSettings);
-  const {
-    isEligible,
-    amountNeeded,
-    actualAmount,
-    minDeliveryAmount,
-    freeDeliveryThreshold
-  } = thresholdCalc;
-
-  // Retrieve matched address with details (name, phone, houseNumber, remarks)
-  const matchedAddr = useMemo(() => {
-    const list = getSavedAddresses();
-    return list.find(a => 
-      deliveryAddress.includes(a.title) || 
-      a.title.includes(deliveryAddress) ||
-      deliveryAddress.includes(a.detail)
-    ) || list.find(a => a.isDefault) || list[0];
-  }, [deliveryAddress]);
-
-  // Quick add-on recommendations for quick cart upsell
-  const upsellDishes = useMemo(() => {
-    const cartDishIds = new Set(items.map((i) => i.dish.id));
-    return dishes
-      .filter((d) => !cartDishIds.has(d.id))
-      .slice(0, 6);
-  }, [dishes, items]);
-
-  // Merchant payment settings
-  const merchantSettings: MerchantPaymentSettings = useMemo(() => {
-    return safeGetStorage<MerchantPaymentSettings>(
-      'obsidian_merchant_payment_channels',
-      DEFAULT_MERCHANT_PAYMENT_SETTINGS
+  const handleUpdateQuantity = (cartItemId: string, delta: number) => {
+    // 生产回调收的是**绝对数量**，本地演示用的是增量，这里做一次换算
+    if (controlledUpdateQuantity) {
+      const target = cartItems.find((i) => i.cartItemId === cartItemId);
+      const nextQty = Math.max(0, (target?.quantity ?? 0) + delta);
+      controlledUpdateQuantity(cartItemId, nextQty);
+      return;
+    }
+    persistCart(
+      cartItems
+        .map((item) =>
+          item.cartItemId === cartItemId
+            ? { ...item, quantity: Math.max(0, item.quantity + delta) }
+            : item
+        )
+        .filter((item) => item.quantity > 0)
     );
-  }, []);
-
-  // Real-time channel verification result
-  const channelValidation = useMemo(() => {
-    return validatePaymentChannel({
-      channelId: selectedChannel,
-      payAmount: grandTotal,
-      subtotal,
-      discountAmount: discount,
-      deliveryFee: effectiveDeliveryFee,
-      merchantSettings
-    });
-  }, [selectedChannel, grandTotal, subtotal, discount, effectiveDeliveryFee, merchantSettings]);
-
-  // Copy cart summary
-  const handleCopyCartSummary = () => {
-    const listText = items
-      .map((i, idx) => `${idx + 1}. ${i.dish.name} ×${i.quantity} (¥${i.calculatedPrice.toFixed(2)})`)
-      .join('\n');
-    const fullText = `【黑曜石流动餐车 01 号 · 选购清单】\n就餐方式: ${
-      diningMode === 'delivery' ? '外卖专送' : diningMode === 'dine_in' ? '堂食现点' : '餐车自提'
-    }\n${listText}\n实付总额: ¥${grandTotal.toFixed(2)}`;
-    navigator.clipboard?.writeText(fullText);
-    toast.success('清单已复制到剪贴板', '可直接发送给好友或拼单群');
   };
 
-  // Direct confirmation payment cashier trigger
-  const handleOpenCashierPayment = () => {
-    if (items.length === 0) {
-      toast.info('选购清单暂无餐品', '请先返回菜单挑选黑曜石现烤餐品');
-      onGoToMenu();
-      return;
+  const handleRemoveItem = (cartItemId: string) => {
+    const target = cartItems.find((i) => i.cartItemId === cartItemId);
+    if (controlledRemoveItem) {
+      controlledRemoveItem(cartItemId);
+    } else {
+      persistCart(cartItems.filter((i) => i.cartItemId !== cartItemId));
     }
-
-    if (diningMode === 'dine_in' && !boundTable) {
-      toast.warning('请先绑定堂食桌台', '堂食下单需先关联桌号，以便餐车后厨精准传菜');
-      setIsTableBindModalOpen(true);
-      return;
+    if (target) {
+      toast.info(`已移除「${target.dish.name}」`);
     }
-
-    if (diningMode === 'delivery' && !isEligible) {
-      toast.error(
-        '未达到外卖起送门槛',
-        `外卖专送需实付满 ¥${minDeliveryAmount.toFixed(2)}，当前实付 ¥${actualAmount.toFixed(2)}，还差 ¥${amountNeeded.toFixed(2)} 起送`
-      );
-      return;
-    }
-
-    if (!channelValidation.valid) {
-      toast.error('支付渠道校验未通过', channelValidation.message);
-      if (channelValidation.recommendedFallbackChannel) {
-        setSelectedChannel(channelValidation.recommendedFallbackChannel);
-      }
-    }
-
-    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    const modePrefix = diningMode === 'dine_in' ? 'UR-DIN' : diningMode === 'pickup' ? 'UR-PK' : 'UR';
-    const tempOrderNo = `${modePrefix}-${randomSuffix}`;
-    setGeneratedOrderNo(tempOrderNo);
-    setIsCashierOpen(true);
   };
 
-  // Navigation to full checkout page view
-  const handleProceedToCheckout = () => {
-    if (items.length === 0) {
-      toast.info('选购单暂无餐品', '请先挑选餐品后结算');
-      onGoToMenu();
+  const handleClearCart = () => {
+    if (controlledClearCart) {
+      controlledClearCart();
+    } else {
+      persistCart([]);
+    }
+    toast.success('已清空选购清单');
+  };
+
+  const handleCopyList = () => {
+    const modeName =
+      diningMode === 'delivery' ? '外卖专送' : diningMode === 'dine_in' ? '堂食就餐' : '到车自提';
+    const lines = [
+      `【${CURRENT_TRUCK_SUMMARY.name} · ${modeName}】`,
+      ...cartItems.map(
+        (i) =>
+          `• ${i.dish.name} x${i.quantity}  ¥${(i.calculatedPrice * i.quantity).toFixed(2)}`
+      ),
+      `----------------`,
+      `优惠合计：-¥${totals.totalDiscount.toFixed(2)}`,
+      `实付总额：¥${totals.finalTotal.toFixed(2)}`
+    ];
+    void navigator.clipboard?.writeText(lines.join('\n')).catch(() => {});
+    toast.success('选购清单已复制', '可直接粘贴发送给同桌好友或拼单群');
+  };
+
+  const handleRedeemCouponCode = (code: string) => {
+    const already = userCoupons.find(
+      (uc) => uc.coupon.code.toUpperCase() === code && uc.status === 'available'
+    );
+    if (already) {
+      setSelectedCouponId(already.userCouponId);
+      toast.info('已选中该优惠券', `「${already.coupon.title}」已自动应用`);
       return;
     }
+    const merchantMatch = INITIAL_MERCHANT_COUPONS.find(
+      (mc) => mc.code.toUpperCase() === code
+    );
+    const couponEntity = merchantMatch || {
+      id: `cpn-cart-${Date.now()}`,
+      code,
+      title: `口令立减礼券 (${code})`,
+      subtitle: '黑曜石餐车全品类立减可用',
+      couponType: 'amount_cut' as const,
+      discountValue: 8,
+      minSpend: 40,
+      scopeType: 'all_dishes' as const,
+      timeSlotType: 'all_day' as const,
+      timeSlotLabel: '全天通用',
+      dayRestriction: 'all_week' as const,
+      dayRestrictionLabel: '全周通用',
+      designStyle: 'black_gold' as const,
+      badgeText: '口令券',
+      totalQuantity: 100,
+      issuedCount: 1,
+      usedCount: 0,
+      status: 'active' as const,
+      expireDate: '2026-09-30',
+      createdAt: new Date().toISOString().slice(0, 10)
+    };
+    const newRecord: UserCouponRecord = {
+      userCouponId: `uc-cart-${Date.now()}`,
+      couponId: couponEntity.id,
+      coupon: couponEntity,
+      status: 'available',
+      acquiredAt: new Date().toISOString().slice(0, 16).replace('T', ' ')
+    };
+    const updated = [newRecord, ...userCoupons];
+    setUserCoupons(updated);
+    saveUserCouponRecords(updated);
+    setSelectedCouponId(newRecord.userCouponId);
+    toast.success('兑换并已选用', `「${couponEntity.title}」已应用至本单`);
+  };
 
+  const handleChangePackaging = (pkg: PackagingOption) => {
+    setPackaging(pkg);
+    toast.success(
+      pkg === 'eco_cane' ? '已选择环保甘蔗降解包装' : '已选择标准保温装',
+      pkg === 'eco_cane' ? '预计减碳 25g' : '长效锁温 30 分钟'
+    );
+  };
+
+  // 4 道前置结算门禁校验
+  const validateBeforeCheckout = (): boolean => {
+    // 门 1：空清单拦截
+    if (cartItems.length === 0) {
+      toast.warning('选购单暂无餐品', '正在为您返回挑选美味');
+      onBackToMenu();
+      return false;
+    }
+
+    // 门 2：堂食未绑桌硬拦截
     if (diningMode === 'dine_in' && !boundTable) {
-      toast.warning('请先绑定堂食桌台', '堂食下单需先关联桌号');
-      setIsTableBindModalOpen(true);
-      return;
+      toast.warning('请先绑定堂食桌台', '堂食必须先选择桌台或扫码绑桌才可结算');
+      setTableModalOpen(true);
+      return false;
     }
 
-    if (diningMode === 'delivery' && !isEligible) {
-      toast.error(
-        '未达到外卖起送标准',
-        `还差 ¥${amountNeeded.toFixed(2)} 即可起送，快去挑选招牌餐品吧！`
+    // 门 3：外卖未达起送线拦截（按剔除优惠后菜品实付判定）
+    if (diningMode === 'delivery' && !totals.minOrderMet) {
+      toast.warning(
+        `未达到外卖起送标准 · 还差 ¥${totals.minOrderShortfall.toFixed(2)}`,
+        '请补充选购餐品或切换为「自提 / 堂食」'
       );
-      return;
+      return false;
     }
 
+    // 门 4：支付渠道可用性校验 + 自动降级兜底
+    if (disabledChannels[paymentChannel]) {
+      const fallbackOrder: PaymentChannelId[] = ['wechat', 'alipay', 'dcep', 'card', 'cash'];
+      const fallback =
+        fallbackOrder.find((id) => !disabledChannels[id]) || 'cash';
+      const fallbackLabel =
+        PAYMENT_CHANNELS.find((c) => c.id === fallback)?.name || '现金到付';
+      const currentLabel =
+        PAYMENT_CHANNELS.find((c) => c.id === paymentChannel)?.name || paymentChannel;
+
+      setPaymentChannel(fallback);
+      const alertText = `「${currentLabel}」当前暂不可用，已自动为您切换至推荐兜底渠道：${fallbackLabel}`;
+      setChannelAlert(alertText);
+      toast.warning('支付渠道已自动切换', alertText);
+      return true;
+    }
+
+    setChannelAlert(null);
+    return true;
+  };
+
+  /** 前往结算：有生产结算页就跳过去；独立演示时没有下一站，直接进收银台 */
+  const handleProceedCheckout = () => {
+    if (!validateBeforeCheckout()) return;
     if (onProceedToCheckout) {
       onProceedToCheckout();
-    } else if (onCheckout) {
-      onCheckout(orderNotes, appliedCoupon || '', selectedChannel);
+      return;
     }
+    setCashierModalOpen(true);
   };
 
-  // Payment success callback
-  const handleCashierPaymentSuccess = (voucher: PaymentVoucher, channel: PaymentChannelId) => {
-    setCompletedVoucher(voucher);
-    setSelectedChannel(channel);
-    setIsCashierOpen(false);
+  /** 直通安全收银台：始终留在本页完成支付 */
+  const handleOpenDirectCashier = () => {
+    if (!validateBeforeCheckout()) return;
+    setCashierModalOpen(true);
+  };
 
+  const handleSelectChannel = (ch: PaymentChannelId) => {
+    if (disabledChannels[ch]) {
+      const fallbackOrder: PaymentChannelId[] = ['wechat', 'alipay', 'dcep', 'card', 'cash'];
+      const fallback = fallbackOrder.find((id) => !disabledChannels[id]) || 'cash';
+      const chName = PAYMENT_CHANNELS.find((c) => c.id === ch)?.name || ch;
+      const fbName = PAYMENT_CHANNELS.find((c) => c.id === fallback)?.name || fallback;
+      setPaymentChannel(fallback);
+      const msg = `「${chName}」商户通道暂未开启，已自动切换兜底渠道：${fbName}`;
+      setChannelAlert(msg);
+      toast.warning('通道校验未通过', msg);
+      return;
+    }
+    setChannelAlert(null);
+    setPaymentChannel(ch);
+  };
+
+  const handleToggleSimulateDisabled = (ch: PaymentChannelId) => {
+    setDisabledChannels((prev) => {
+      const nextState = !prev[ch];
+      const updated = { ...prev, [ch]: nextState };
+      if (nextState && paymentChannel === ch) {
+        const fallbackOrder: PaymentChannelId[] = ['wechat', 'alipay', 'dcep', 'card', 'cash'];
+        const fallback = fallbackOrder.find((id) => !updated[id]) || 'cash';
+        const chName = PAYMENT_CHANNELS.find((c) => c.id === ch)?.name || ch;
+        const fbName = PAYMENT_CHANNELS.find((c) => c.id === fallback)?.name || fallback;
+        setPaymentChannel(fallback);
+        setChannelAlert(`「${chName}」已关闭，已自动切换至兜底渠道：${fbName}`);
+      } else if (!nextState) {
+        setChannelAlert(null);
+      }
+      return updated;
+    });
+  };
+
+  const handleConfirmPay = () => {
+    if (!validateBeforeCheckout()) return;
+    const chInfo = PAYMENT_CHANNELS.find((c) => c.id === paymentChannel);
+    const now = new Date();
+    const random4 = String(Math.floor(1000 + Math.random() * 9000));
+    const voucher: PaymentVoucher = {
+      voucherNo: `VOU-${now.toISOString().slice(0, 10).replace(/-/g, '')}-${random4}`,
+      orderNo: `UR-${diningMode === 'dine_in' ? 'DIN-' : ''}${random4}`,
+      transactionId: `TXN${Date.now().toString().slice(-10)}${random4}`,
+      channelId: paymentChannel,
+      channelName: chInfo?.name || '微信免密支付',
+      mchId: '1688920199',
+      paidAmount: totals.finalTotal,
+      originalAmount: totals.itemsSubtotal + totals.rawDeliveryFee,
+      discountAmount: totals.totalDiscount,
+      paidAt: now.toISOString(),
+      paidTimeFormatted: now.toISOString().slice(0, 19).replace('T', ' '),
+      idempotencyKey: `IDEM-${Date.now()}`,
+      securityHash: `SM3:${Math.random().toString(16).slice(2, 10).toUpperCase()}${Math.random()
+        .toString(16)
+        .slice(2, 10)
+        .toUpperCase()}`,
+      escrowStatus: 'verified_synced',
+      offlineRecoveryCode: random4,
+      diningMode:
+        diningMode === 'delivery' ? '外卖专送' : diningMode === 'dine_in' ? '堂食就餐' : '到车自提',
+      customerPhone: userProfile.phone,
+      tableCode: diningMode === 'dine_in' ? boundTable?.code : undefined
+    };
+
+    // 真实下单：把备注 / 券码 / 支付渠道 / 交易存证交给 App 既有链路。
+    // 生产回调返回字符串表示失败原因（沿用既有约定），此时保留收银台让用户重试。
     if (onCompleteCheckout) {
-      // 2026-11-12：取餐核对码在收银台路径同样生成（与结算页同口径），防跑单兜底
-      const existingCodes = ((): string[] => {
-        try {
-          const list = JSON.parse(localStorage.getItem('obsidian_truck_orders') || '[]');
-          return Array.isArray(list) ? list.map((o: any) => o?.pickupCode).filter(Boolean) : [];
-        } catch {
-          return [];
-        }
-      })();
-      const pickupCode = generateUniquePickupCode(existingCodes);
-      const stampedVoucher = { ...voucher, offlineRecoveryCode: pickupCode };
-      onCompleteCheckout(orderNotes, appliedCoupon || '', channel, stampedVoucher, pickupCode);
-    } else if (onCheckout) {
-      onCheckout(orderNotes, appliedCoupon || '', channel);
+      const couponCode = selectedCoupon?.coupon.code || '';
+      const failed = onCompleteCheckout(
+        orderRemark,
+        couponCode,
+        paymentChannel,
+        voucher,
+        random4
+      );
+      if (typeof failed === 'string' && failed) {
+        toast.error('下单未完成', failed);
+        return;
+      }
     }
 
-    toast.success('支付成功 · 存证已生成', `凭证号: ${voucher.voucherNo}`);
-    setIsVoucherOpen(true);
+    setCashierModalOpen(false);
+    setGeneratedVoucher(voucher);
+    toast.success('支付成功', `取餐核对码 ${random4} 与电子凭证已生成`);
   };
 
-  // 1. Empty Cart State
-  if (items.length === 0) {
-    return (
-      <div
-        style={IPC_THEME}
-        className="w-full min-h-[80vh] flex items-center justify-center p-2 bg-[var(--ipc-bg)] text-[var(--ipc-text)] relative"
-      >
-        <button
-          type="button"
-          onClick={onGoToMenu}
-          aria-label="返回"
-          title="返回"
-          id="cartBackBtnEmpty"
-          className="absolute top-2 left-2 z-10 w-7 h-7 flex items-center justify-center rounded-[3px] border border-[var(--ipc-border-strong)] bg-[var(--ipc-surface)] text-[var(--ipc-muted)] hover:text-[var(--ipc-dark)] hover:border-[var(--ipc-dark)] transition cursor-pointer active:scale-95"
-        >
-          <ArrowLeft className="w-4 h-4" />
-        </button>
-        <div className="w-full max-w-md bg-[var(--ipc-surface)] rounded-[3px] border border-[var(--ipc-border)] p-3 text-center space-y-3">
-          <div className="w-16 h-16 rounded-[3px] bg-[var(--ipc-bg)] border border-[var(--ipc-border)] flex items-center justify-center mx-auto text-[var(--ipc-faint)]">
-            <Radio className="w-8 h-8 text-[var(--ipc-muted)] animate-pulse" />
-          </div>
+  // 画布内自持 --ipc-* 令牌，对齐全站毛玻璃与圆角体系（不污染全局 index.css）
+  const ipcCanvasTokens = {
+    '--ipc-bg': '#ffffff',
+    '--ipc-surface': 'rgba(255, 255, 255, 0.82)',
+    '--ipc-surface-muted': 'rgba(244, 244, 245, 0.85)',
+    '--ipc-border': 'rgba(20, 20, 19, 0.07)',
+    '--ipc-ink': '#141413',
+    '--ipc-ink-muted': '#71717a',
+    '--ipc-accent': '#059669',
+    '--ipc-radius': '16px'
+  } as React.CSSProperties;
 
-          <div className="space-y-1.5">
-            <h3 className="text-lg font-bold text-[var(--ipc-text)]">餐车选购清单暂无餐品</h3>
-            <p className="text-xs text-[var(--ipc-muted)] leading-relaxed">
-              黑曜石 01 号流动餐车距您 180 米，现烤炭火已热，快去选购心仪美味吧！
-            </p>
-          </div>
-
-          <div className="pt-1">
-            <button
-              type="button"
-              onClick={onGoToMenu}
-              className="w-full py-2.5 bg-[var(--ipc-dark)] hover:bg-black text-white font-bold text-xs rounded-[3px] transition cursor-pointer active:scale-98 inline-flex items-center justify-center gap-1.5"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>返回挑选餐品</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // 2. Full Brand New Cart View
   return (
     <div
-      style={IPC_THEME}
-      className="text-[var(--ipc-text)] min-h-full pb-[calc(var(--ur-bottom-nav-h,0px)+64px)] flex flex-col bg-[var(--ipc-bg)] font-sans"
+      style={ipcCanvasTokens}
+      className="w-full min-h-screen bg-white bg-[radial-gradient(90%_55%_at_100%_0%,rgba(16,185,129,0.055)_0%,transparent_60%),radial-gradient(80%_50%_at_0%_100%,rgba(244,244,245,0.9)_0%,transparent_65%)] text-[var(--ipc-ink)] flex flex-col font-sans select-none"
     >
-      {/* Viewport Container（宽度沿用旧令牌 max-w-5xl，仅替换设计系统） */}
-      <main className="w-full max-w-5xl mx-auto min-h-full bg-[var(--ipc-bg)] flex flex-col relative overflow-x-hidden">
-        {/* Top Header Section with Title, Count Badge, Clear Button & Fulfillment Mode Selector */}
-        <CartHeaderSection
-          itemCount={totalCount}
+      {/* 1. 顶部清单头 + 履约模式三选一 */}
+      <CartHeaderSection
+        itemCount={totals.totalQuantity}
+        diningMode={diningMode}
+        onChangeDiningMode={handleChangeDiningMode}
+        onBack={onBackToMenu}
+        onCopyList={handleCopyList}
+        onRequestClear={() => setClearConfirmOpen(true)}
+        stickyClassName={headerStickyClass}
+      />
+
+      {/* 主内容流 */}
+      <main className="flex-1 w-full max-w-5xl mx-auto px-3.5 pt-2.5 pb-4 space-y-3">
+        {/* 2. 配送路径 / 自提 / 堂食餐位详情 */}
+        <CartDeliveryCard
           diningMode={diningMode}
-          onDiningModeChange={onDiningModeChange}
-          onClearClick={() => setIsClearModalOpen(true)}
-          onBack={() => onGoToMenu()}
-          truckName="黑曜石 01 号车"
+          selectedAddress={selectedAddress}
+          boundTable={boundTable}
+          dinerCount={dinerCount}
+          isVIPActive={isVIPActive}
+          onChangeAddress={() => setAddressModalOpen(true)}
+          onOpenTableSelector={() => setTableModalOpen(true)}
         />
 
-        <div className="px-2 pt-2 pb-2 space-y-2 flex-1">
-          {/* Delivery & Route Details Card */}
-          <CartDeliveryCard
-            diningMode={diningMode}
-            deliveryAddress={deliveryAddress}
-            onOpenAddress={onOpenAddress}
-            isVIPActive={isVIPActive}
-            boundTable={boundTable}
-            onOpenTableBindModal={() => setIsTableBindModalOpen(true)}
-            truckName="黑曜石 01 号餐车"
-            truckLocation="静安大悦城北座 1F 中庭"
-            distanceDesc="直距 420m"
-            recipientName={matchedAddr?.receiverName || '张先生'}
-            recipientPhone={matchedAddr?.receiverPhone || '138****8821'}
-            houseNumber={matchedAddr?.houseNumber}
-            remarks={matchedAddr?.remarks}
-          />
+        {/* 3. 已点餐品明细（图文/纯文字 + 同桌分组 + 步进器） */}
+        <CartItemListSection
+          items={cartItems}
+          diningMode={diningMode}
+          displayMode={displayMode}
+          onChangeDisplayMode={setDisplayMode}
+          onUpdateQuantity={handleUpdateQuantity}
+          onRemoveItem={handleRemoveItem}
+          onBackToMenu={onBackToMenu}
+        />
 
-          {/* Ordered Dish List with Rich/Compact View Switcher, Modifiers, and Stepper Controls */}
-          <CartItemListSection
-            items={items}
-            onUpdateQuantity={onUpdateQuantity}
-            onRemoveItem={onRemoveItem}
-            diningMode={diningMode}
-            currentTable={boundTable?.code || 'A1'}
-          />
+        {/* 4. 服务偏好与费用明细（统一收纳折叠卡片） */}
+        <CartServiceCard
+          selectedCoupon={selectedCoupon}
+          couponDiscount={totals.couponDiscount}
+          packaging={packaging}
+          orderRemark={orderRemark}
+          diningMode={diningMode}
+          totals={totals}
+          breakdownExpanded={breakdownExpanded}
+          onToggleBreakdown={() => setBreakdownExpanded((p) => !p)}
+          onOpenCouponModal={() => setCouponModalOpen(true)}
+          onChangePackaging={handleChangePackaging}
+          onOpenRemarkModal={() => setRemarkModalOpen(true)}
+        />
 
-          {/* Service Preference Card: Voucher & Discount, Eco Packaging, and Chef Notes */}
-          <CartServiceCard
-            appliedCoupon={appliedCoupon}
-            discountAmount={discount}
-            onOpenCouponModal={() => setIsCouponModalOpen(true)}
-            packagingPreference={packagingPreference}
-            onPackagingChange={(pref) => {
-              setPackagingPreference(pref);
-              toast.success(
-                pref === 'eco' ? '已选择甘蔗降解环保盒' : '已选择标准保温铝箔袋',
-                pref === 'eco' ? '本次点单减少碳排放 25g' : '锁温 30 分钟'
-              );
-            }}
-            orderNotes={orderNotes}
-            onOpenNotesModal={() => setIsNoteModalOpen(true)}
-          />
-
-          {/* Minimum Order Threshold Status Banner */}
-          <CartMinOrderBanner
-            diningMode={diningMode}
-            isEligible={isEligible}
-            minDeliveryAmount={minDeliveryAmount}
-            discountAmount={discount}
-            netFood={actualAmount}
-            amountNeeded={amountNeeded}
-            onGoToMenu={onGoToMenu}
-          />
-
-          {/* Collapsible Price Breakdown Card */}
-          <CartPriceBreakdownCard
-            subtotal={subtotal}
-            deliveryFee={effectiveDeliveryFee}
-            discount={discount}
-            netFood={actualAmount}
-            diningMode={diningMode}
-            appliedCoupon={appliedCoupon}
-            freeDeliveryThreshold={freeDeliveryThreshold}
-            activityDiscount={totals.activityDiscount}
-            activityLabel={totals.activityLabel}
-            couponDiscount={totals.couponDiscount}
-            paymentDiscount={totals.paymentDiscount}
-            paymentLabel={totals.paymentLabel}
-            vipDiscount={totals.vipDiscount}
-          />
-
-          {/* Quick Upsell Add-ons Rail */}
-          {upsellDishes.length > 0 && (
-            <section className="bg-[var(--ipc-surface)] p-2.5 border border-[var(--ipc-border)] rounded-[3px] space-y-2">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 font-bold text-xs text-[var(--ipc-text)]">
-                  <Sparkles className="w-3.5 h-3.5 text-[var(--ipc-amber)]" />
-                  <span>加份招牌 · 凑单神器</span>
-                </div>
-                <span className="text-[10px] text-[var(--ipc-faint)]">
-                  {!isEligible && diningMode === 'delivery'
-                    ? `差 ¥${amountNeeded.toFixed(2)} 起送`
-                    : '先锋食客最爱搭档'}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-                {upsellDishes.map((dish) => {
-                  const imgUrl = matchDishImageUrl(dish);
-                  return (
-                    <div
-                      key={`upsell-${dish.id}`}
-                      className="w-32 shrink-0 bg-[var(--ipc-bg)] border border-[var(--ipc-border)] rounded-[3px] p-2 flex flex-col justify-between space-y-2 hover:border-[var(--ipc-border-strong)] transition-colors"
-                    >
-                      <div className="w-full h-16 bg-[var(--ipc-bg)] border border-[var(--ipc-border)] overflow-hidden relative rounded-[3px]">
-                        <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
-                          src={imgUrl}
-                          alt={dish.name}
-                          className="w-full h-full object-cover"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="min-w-0">
-                        <h5 className="font-bold text-[var(--ipc-text)] truncate text-[11px]">{dish.name}</h5>
-                      </div>
-                      <div className="flex items-center justify-between pt-1.5 border-t border-[var(--ipc-border)]">
-                        <span className="tabular-nums font-bold text-[var(--ipc-text)] text-xs">
-                          ¥{dish.price.toFixed(2)}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onAddToCart?.(dish);
-                            toast.success(`已添加【${dish.name}】至清单`);
-                          }}
-                          className="px-2 py-1 bg-[var(--ipc-dark)] hover:bg-black text-white rounded-[3px] text-[10px] font-bold cursor-pointer transition-colors"
-                        >
-                          + 加入
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-          )}
-
-          {/* Bottom Security / Sync Assurance Strip */}
-          <div className="flex items-center justify-between px-1 pt-1 text-[10.5px] text-[var(--ipc-faint)]">
-            <button
-              type="button"
-              onClick={handleCopyCartSummary}
-              className="inline-flex items-center gap-1.5 hover:text-[var(--ipc-text)] cursor-pointer transition-colors"
-            >
-              <Copy className="w-3 h-3" />
-              <span>复制清单</span>
-            </button>
-            <div className="flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[var(--ipc-green)]" />
-              <span>全链路加密校验 · 4G云音箱实时联通</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Floating Bottom Checkout Bar */}
-        <CartBottomCheckoutBar
-          grandTotal={grandTotal}
-          itemCount={totalCount}
-          isEligible={isEligible || diningMode !== 'delivery'}
-          onProceedToCheckout={handleProceedToCheckout}
-          onOpenCashierPayment={handleOpenCashierPayment}
+        {/* 5. 起送门槛差额提示（仅外卖未达标时出现） */}
+        <CartMinOrderBanner
+          diningMode={diningMode}
+          minOrderThreshold={totals.minOrderThreshold}
+          postDiscountDishAmount={totals.postDiscountDishAmount}
+          minOrderMet={totals.minOrderMet}
+          minOrderShortfall={totals.minOrderShortfall}
+          onBackToMenu={onBackToMenu}
         />
       </main>
 
-      {/* Note Editing Modal */}
-      <CartNoteModal
-        isOpen={isNoteModalOpen}
-        onClose={() => setIsNoteModalOpen(false)}
-        currentNote={orderNotes}
-        onSaveNote={(note) => {
-          setOrderNotes(note);
-          toast.success('制作备注已保存');
-        }}
+      {/* 底部固定结算条 */}
+      <CartBottomCheckoutBar
+        finalTotal={totals.finalTotal}
+        totalDiscount={totals.totalDiscount}
+        disabled={false}
+        onOpenDirectCashier={handleOpenDirectCashier}
+        onProceedCheckout={handleProceedCheckout}
       />
 
-      {/* Coupon Choosing Modal */}
+      {/* 弹层 1：选择或兑换优惠券 */}
       <CartCouponModal
-        isOpen={isCouponModalOpen}
-        onClose={() => setIsCouponModalOpen(false)}
-        appliedCoupon={appliedCoupon}
-        onApplyCoupon={(code) => {
-          setAppliedCoupon(code);
-          if (code) {
-            toast.success(`优惠券 [${code}] 已生效`);
+        isOpen={couponModalOpen}
+        availableCoupons={availableCoupons}
+        selectedCouponId={selectedCouponId}
+        itemsSubtotal={totals.itemsSubtotal}
+        onSelectCoupon={(rec) => {
+          setSelectedCouponId(rec?.userCouponId || null);
+          if (rec) {
+            toast.success(`已选用「${rec.coupon.title}」`);
           } else {
             toast.info('已取消使用优惠券');
           }
         }}
+        onRedeemCode={handleRedeemCouponCode}
+        onClose={() => setCouponModalOpen(false)}
       />
 
-      {/* Clear Cart Confirmation Modal */}
-      <CartClearConfirmModal
-        isOpen={isClearModalOpen}
-        onClose={() => setIsClearModalOpen(false)}
-        onConfirmClear={() => {
-          onClearCart();
-          toast.info('选购清单已清空');
+      {/* 弹层 2：制作与口味备注（整单级） */}
+      <CartRemarkModal
+        isOpen={remarkModalOpen}
+        initialRemark={orderRemark}
+        onSave={(val) => {
+          setOrderRemark(val);
+          toast.success(val ? '整单备注已保存' : '已清除整单备注');
         }}
+        onClose={() => setRemarkModalOpen(false)}
       />
 
-      {/* Table Bind Modal for Dine-in（懒加载：仅在打开时拉取独立 chunk） */}
-      {isTableBindModalOpen && (
-        <Suspense fallback={null}>
-          <TableBindModal
-            isOpen={isTableBindModalOpen}
-            onClose={() => setIsTableBindModalOpen(false)}
-            currentBoundTable={boundTable}
-            onConfirmBind={(table) => {
-              setBoundTable(table);
-              setIsTableBindModalOpen(false);
-              toast.success('桌台绑定成功', `已关联【${table.code} 号桌】，后厨将直传该桌`);
-            }}
-          />
-        </Suspense>
-      )}
+      {/* 弹层 3：确认清空清单 */}
+      <ClearCartConfirmModal
+        isOpen={clearConfirmOpen}
+        onConfirm={handleClearCart}
+        onClose={() => setClearConfirmOpen(false)}
+      />
 
-      {/* Payment Confirmation Cashier Modal (安全收银台直通闭环) */}
-      <PaymentConfirmCashierModal
-        isOpen={isCashierOpen}
-        onClose={() => setIsCashierOpen(false)}
-        orderNo={generatedOrderNo}
-        items={items}
-        subtotal={subtotal}
-        discountAmount={discount}
-        deliveryFee={effectiveDeliveryFee}
-        finalAmount={grandTotal}
-        diningMode={diningMode}
-        deliveryAddress={deliveryAddress}
-        tableCode={boundTable?.code}
-        initialChannel={selectedChannel}
-        onPaymentSuccess={handleCashierPaymentSuccess}
-        onViewVoucherRequest={(voucher) => {
-          setCompletedVoucher(voucher);
-          setIsCashierOpen(false);
-          setIsVoucherOpen(true);
+      {/* 弹层 4：收货地址快选 */}
+      <CartAddressModal
+        isOpen={addressModalOpen}
+        addresses={addresses}
+        selectedAddressId={selectedAddress?.id || null}
+        onSelectAddress={(addr) => {
+          setSelectedAddressId(addr.id);
+          toast.success('收货地址已更新', `${addr.address} ${addr.detail}`);
         }}
-      />
-
-      {/* Electronic Payment Voucher Modal (官方电子支付凭证) */}
-      <ElectronicPaymentVoucherModal
-        isOpen={isVoucherOpen}
-        onClose={() => setIsVoucherOpen(false)}
-        voucher={completedVoucher}
-        onGoToOrderTracking={() => {
-          setIsVoucherOpen(false);
-          if (onGoToTracking) {
-            onGoToTracking(completedVoucher?.orderNo);
+        onManageAddresses={() => {
+          if (onOpenAddress) {
+            setAddressModalOpen(false);
+            onOpenAddress();
+          } else if (onOpenAddressManager) {
+            setAddressModalOpen(false);
+            onOpenAddressManager();
+          } else {
+            toast.info('请在顶部下拉切换至「资料设置 → 常用地址」管理地址簿');
           }
+        }}
+        onClose={() => setAddressModalOpen(false)}
+      />
+
+      {/* 弹层 5：堂食选桌 */}
+      <CartTableSelectorModal
+        isOpen={tableModalOpen}
+        currentTable={boundTable}
+        dinerCount={dinerCount}
+        onSelectTable={(table, guests) => {
+          if (onBindTable) {
+            onBindTable(table, guests);
+          } else {
+            setLocalBoundTable(table);
+            safeSetStorage(CART_TABLE_KEY, table);
+          }
+          setDinerCount(guests);
+          toast.success(`已绑定 ${table.code} 号桌`, `${table.zoneLabel} · ${guests} 位就餐`);
+        }}
+        onClose={() => setTableModalOpen(false)}
+      />
+
+      {/* 弹层 6：直通安全收银台 */}
+      <CartCashierModal
+        isOpen={cashierModalOpen}
+        diningMode={diningMode}
+        totals={totals}
+        selectedChannel={paymentChannel}
+        disabledChannels={disabledChannels}
+        channelAlert={channelAlert}
+        onSelectChannel={handleSelectChannel}
+        onToggleSimulateDisabled={handleToggleSimulateDisabled}
+        onConfirmPay={handleConfirmPay}
+        onClose={() => setCashierModalOpen(false)}
+      />
+
+      {/* 弹层 7：支付存证与取餐核对码 */}
+      <CartVoucherModal
+        voucher={generatedVoucher}
+        onCopyCode={(text, label) => {
+          void navigator.clipboard?.writeText(text).catch(() => {});
+          toast.success(`${label}已复制`, text);
+        }}
+        onDone={() => {
+          setGeneratedVoucher(null);
+          // 生产环境：看完存证直接进订单追踪，省掉用户再点一次
+          if (onGoToTracking) onGoToTracking();
         }}
       />
     </div>

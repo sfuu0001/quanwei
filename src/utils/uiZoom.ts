@@ -222,10 +222,25 @@ export function mountZoomControl(): () => void {
    */
   const applyBottom = () => {
     if (typeof document === 'undefined') return;
-    let extra = 0;
+    // 【2026-11-21】优先按「贴底动作条」的真实位置定位。
+    // 原实现依赖 CSS 变量 --ur-bottom-nav-h，但该变量并非在所有页面/布局下都被写入
+    // （新版购物车控制台实测读不到，值为 0），于是控件落到 bottom:16px，
+    // 正好压住「前往结算」按钮右侧，点击会被缩放控件吃掉。
+    // 改为直接读结算条自身的 rect：视口底部到它顶边的距离，就是控件该抬的高度。
+    let next: string;
     const bar = document.querySelector('[data-purpose="checkout-bar"]');
-    if (bar) extra = Math.round(bar.getBoundingClientRect().height);
-    const next = `calc(var(--ur-bottom-nav-h, 0px) + ${extra}px + 16px)`;
+    if (bar) {
+      const rect = bar.getBoundingClientRect();
+      // 只在动作条确实处于视口下半部时采用（避免它被滚出视口时把控件顶飞）
+      if (rect.height > 0 && rect.top > window.innerHeight * 0.4) {
+        const lift = Math.round(window.innerHeight - rect.top) + 8;
+        next = `${lift}px`;
+      } else {
+        next = `calc(var(--ur-bottom-nav-h, 0px) + 16px)`;
+      }
+    } else {
+      next = `calc(var(--ur-bottom-nav-h, 0px) + 16px)`;
+    }
     if (wrap.dataset.lastBottom !== next) {
       wrap.dataset.lastBottom = next;
       wrap.style.bottom = next;

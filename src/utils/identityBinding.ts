@@ -583,3 +583,41 @@ export function describeIdentityMode(identity: ResolvedIdentity | null): {
     degraded: false
   };
 }
+
+/* ------------------------------------------------------------------
+ * 【2026-11-21】本设备 6 位码（同桌对齐用）
+ *
+ * 新版「我的」页与设备身份卡要展示一个 6 位可读码，用于同一台餐车前
+ * 多台手机互相对齐成同一参与者。原实现只暴露 participantId（形如
+ * cust_local_xxx），既长又不可口述，界面侧各写一份派生逻辑。
+ * 这里统一收口：由 participantId 确定性派生，写入独立键做缓存，
+ * 保证「同一设备永远同一个码」，且不影响 participantId 本身。
+ * ------------------------------------------------------------------ */
+const STORAGE_KEY_LOCAL_DEVICE_CODE = 'obsidian_local_device_code';
+const DEVICE_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+function deriveDeviceCode(seed: string): string {
+  const raw = hashString(seed);
+  let code = '';
+  for (let i = 0; i < 6; i++) {
+    const slice = parseInt(raw.slice((i % 4) * 2, (i % 4) * 2 + 2), 16) || 7;
+    code += DEVICE_CODE_ALPHABET[(slice + i * 11) % DEVICE_CODE_ALPHABET.length];
+  }
+  return code;
+}
+
+/** 读取本设备 6 位码；无 participantId 时按设备指纹兜底生成并缓存 */
+export function getLocalDeviceCode(): string {
+  try {
+    const cached = localStorage.getItem(STORAGE_KEY_LOCAL_DEVICE_CODE);
+    if (cached && /^[A-Z0-9]{6}$/.test(cached)) return cached;
+
+    const pid = localStorage.getItem(STORAGE_KEY_LOCAL_PARTICIPANT_ID);
+    const seed = pid || `device-${navigator.userAgent.length}-${screen.width}x${screen.height}`;
+    const code = deriveDeviceCode(seed);
+    localStorage.setItem(STORAGE_KEY_LOCAL_DEVICE_CODE, code);
+    return code;
+  } catch {
+    return 'DEMO01';
+  }
+}

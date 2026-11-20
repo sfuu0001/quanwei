@@ -1,206 +1,202 @@
 import React from 'react';
-import { Star, ChevronRight, Utensils, Clock, QrCode } from 'lucide-react';
-import { DiningMode } from '../DiningModeSelector';
-import { BoundTableInfo } from '../../types';
+import { MapPin, Navigation, Edit3, Store, QrCode, Zap, Clock } from 'lucide-react';
+import type { BoundTableInfo, DiningMode, UserAddress } from '../../types';
+import { CURRENT_TRUCK_SUMMARY } from '../../data/mockCart';
 
-interface CartDeliveryCardProps {
+export interface CartDeliveryCardProps {
   diningMode: DiningMode;
-  deliveryAddress: string;
-  onOpenAddress?: () => void;
-  isVIPActive: boolean;
+  selectedAddress: UserAddress | null;
   boundTable: BoundTableInfo | null;
-  onOpenTableBindModal: () => void;
-  truckName?: string;
-  truckLocation?: string;
-  distanceDesc?: string;
-  recipientName?: string;
-  recipientPhone?: string;
-  houseNumber?: string;
-  remarks?: string;
+  dinerCount: number;
+  isVIPActive: boolean;
+  onChangeAddress: () => void;
+  onOpenTableSelector: () => void;
 }
 
 export const CartDeliveryCard: React.FC<CartDeliveryCardProps> = ({
   diningMode,
-  deliveryAddress,
-  onOpenAddress,
-  isVIPActive,
+  selectedAddress,
   boundTable,
-  onOpenTableBindModal,
-  truckName = '黑曜石 01 号餐车',
-  truckLocation = '静安大悦城北座 1F 中庭',
-  distanceDesc = '直距 420m',
-  recipientName = '张先生',
-  recipientPhone = '138****8821',
-  houseNumber,
-  remarks
+  dinerCount,
+  isVIPActive,
+  onChangeAddress,
+  onOpenTableSelector
 }) => {
-  if (diningMode === 'delivery') {
-    return (
-      <section
-        className="bg-[var(--ipc-surface)] p-2.5 border border-[var(--ipc-border)] rounded-[3px]"
-        data-purpose="location-info"
-      >
-        {/* Header: Route Header & VIP Priority Tag */}
-        <div className="flex items-center justify-between pb-1.5 border-b border-[var(--ipc-border)]">
-          <div className="flex items-center gap-1">
-            <span className="text-[11px] font-bold text-[var(--ipc-text)]">配送路径详情</span>
-            <span className="text-[10px] text-[var(--ipc-green)] bg-[var(--ipc-green-bg)] border border-[var(--ipc-green-border)] px-1 py-0.5 rounded-[3px] font-medium">
-              专人直送 · 约 12-15min
+  return (
+    <section
+      style={{ '--stagger-index': 0 } as React.CSSProperties}
+      aria-label="配送与履约路径详情"
+      className="stagger-card-enter card-hover-lift bg-white/82 backdrop-blur-md rounded-2xl border border-black/[0.06] shadow-[0_6px_24px_-12px_rgba(20,20,19,0.1)] p-3.5 space-y-3"
+    >
+      {/* Card Top Line */}
+      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-black/[0.06]">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <span key={diningMode} className="tab-switch-pop text-[11px] font-bold text-neutral-400 uppercase tracking-wider shrink-0">
+            {diningMode === 'delivery'
+              ? '配送路径'
+              : diningMode === 'pickup'
+                ? '餐车自提'
+                : '堂食餐位'}
+          </span>
+          <span aria-hidden="true" className="text-neutral-300">
+            ·
+          </span>
+          <span className="text-xs font-bold text-[#141413] truncate">
+            {CURRENT_TRUCK_SUMMARY.name}
+          </span>
+        </div>
+
+        {isVIPActive && (
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg obsidian-mesh obsidian-sheen-container text-[10px] font-bold text-amber-300 whitespace-nowrap shrink-0 border border-white/10">
+            <Zap className="w-3 h-3 text-amber-300 fill-amber-300" />
+            <span>VIP 优先制作</span>
+          </span>
+        )}
+      </div>
+
+      {/* Mode Specific Body */}
+      {diningMode === 'delivery' && (
+        <div key="delivery" className="accordion-panel-enter relative pl-6 space-y-3.5">
+          {/* Vertical Route Rail */}
+          <span
+            aria-hidden="true"
+            className="route-rail-flow absolute left-[9px] top-3 bottom-7 w-px border-l border-dashed border-neutral-300"
+          />
+
+          {/* Origin Truck Point */}
+          <div className="relative flex items-start justify-between gap-2">
+            <span
+              aria-hidden="true"
+              className="absolute -left-6 top-0.5 w-5 h-5 rounded-md bg-[#f4f4f5] border border-black/[0.08] text-[#141413] flex items-center justify-center"
+            >
+              <Navigation className="w-2.5 h-2.5" />
             </span>
-          </div>
-          {isVIPActive && (
-            <div className="shrink-0 flex items-center gap-1 bg-[var(--ipc-amber-bg)] text-[var(--ipc-amber)] text-[11px] font-semibold px-1 py-0.5 rounded-[3px] border border-[var(--ipc-amber-border)]">
-              <Star className="w-3 h-3 text-[var(--ipc-amber)] fill-[var(--ipc-amber)]" />
-              <span>VIP优先制作</span>
-            </div>
-          )}
-        </div>
-
-        {/* Route Body: Origin to Destination with Connector */}
-        <div className="pt-1.5 relative flex items-start gap-1">
-          {/* Vertical Step Indicator Line */}
-          <div className="flex flex-col items-center pt-1.5 shrink-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--ipc-dark)] ring-2 ring-[var(--ipc-border)]" />
-            <span className="w-0.5 h-8 bg-[var(--ipc-border)] my-0.5" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--ipc-green)] ring-2 ring-[var(--ipc-green-border)]" />
-          </div>
-
-          {/* Route Text Details */}
-          <div className="flex-1 min-w-0 space-y-1.5">
-            {/* Origin */}
-            <div className="flex items-center justify-between text-xs gap-1 min-w-0">
-              <div className="truncate min-w-0 flex-1">
-                <span className="inline-block text-[10px] text-[var(--ipc-muted)] bg-[var(--ipc-bg)] px-1 py-0.5 rounded-[3px] mr-1 font-medium shrink-0 border border-[var(--ipc-border)]">
-                  起送点
-                </span>
-                <span className="font-medium text-[var(--ipc-text)]">{truckName}</span>
-                <span className="text-[var(--ipc-faint)] text-[11px] ml-1">({truckLocation})</span>
+            <div className="min-w-0 flex-1">
+              <div className="text-[11px] text-neutral-500">起送点 · 餐车实时停泊</div>
+              <div className="text-xs font-bold text-[#141413] mt-0.5 tabular-nums">
+                {CURRENT_TRUCK_SUMMARY.location} · 直距 {CURRENT_TRUCK_SUMMARY.distanceMeters}m
               </div>
-              <span className="text-[10px] text-[var(--ipc-faint)] shrink-0 tabular-nums">{distanceDesc}</span>
             </div>
-
-            {/* Destination */}
-            <div className="flex items-center justify-between text-xs gap-1 min-w-0">
-              <div className="truncate min-w-0 flex-1">
-                <span className="inline-block text-[10px] text-[var(--ipc-green)] bg-[var(--ipc-green-bg)] border border-[var(--ipc-green-border)] px-1 py-0.5 rounded-[3px] mr-1 font-bold shrink-0">
-                  收货点
-                </span>
-                <span className="font-bold text-[var(--ipc-text)] truncate">{deliveryAddress}</span>
-                <div className="text-[var(--ipc-muted)] text-[11px] mt-0.5 font-normal truncate">
-                  {recipientName} · {recipientPhone}
-                  {houseNumber ? ` · ${houseNumber}` : ''}
-                </div>
-                {remarks && (
-                  <div className="text-[10px] text-[var(--ipc-green)] bg-[var(--ipc-green-bg)] px-1 py-0.5 rounded-[3px] mt-0.5 inline-block border border-[var(--ipc-green-border)] font-medium truncate max-w-full">
-                    备注: {remarks}
-                  </div>
-                )}
-              </div>
-              <button
-                type="button"
-                onClick={onOpenAddress}
-                className="shrink-0 text-xs text-[var(--ipc-muted)] hover:text-[var(--ipc-text)] font-medium px-2 py-1 rounded-[3px] border border-[var(--ipc-border-strong)] cursor-pointer active:scale-95 flex items-center gap-0.5 transition-colors bg-[var(--ipc-surface)] whitespace-nowrap"
-              >
-                <span>修改</span>
-                <ChevronRight className="w-3 h-3 text-[var(--ipc-muted)]" />
-              </button>
+            <div className="text-[11px] text-emerald-700 font-bold shrink-0 tabular-nums">
+              约 {CURRENT_TRUCK_SUMMARY.etaMinutes}m
             </div>
           </div>
-        </div>
-      </section>
-    );
-  }
 
-  if (diningMode === 'dine_in') {
-    return (
-      <section
-        className="bg-[var(--ipc-surface)] p-2.5 border border-[var(--ipc-border)] rounded-[3px]"
-        data-purpose="dinein-info"
-      >
-        <div className="flex items-center justify-between pb-1.5 border-b border-[var(--ipc-border)]">
-          <div className="flex items-center gap-1">
-            <span className="text-[11px] font-bold text-[var(--ipc-text)]">堂食餐位详情</span>
-            <span className="text-[10px] text-[var(--ipc-amber)] bg-[var(--ipc-amber-bg)] border border-[var(--ipc-amber-border)] px-1 py-0.5 rounded-[3px] font-medium">
-              即烤现切 · 传菜到桌
+          {/* Destination Receiver Address */}
+          <div className="relative flex items-start justify-between gap-2.5 pt-2.5 border-t border-black/[0.05]">
+            <span
+              aria-hidden="true"
+              className="absolute -left-6 top-3 w-5 h-5 rounded-md bg-emerald-600 text-white flex items-center justify-center shadow-2xs"
+            >
+              <MapPin className="w-3 h-3" />
             </span>
-          </div>
-          {isVIPActive && (
-            <div className="shrink-0 flex items-center gap-1 bg-[var(--ipc-amber-bg)] text-[var(--ipc-amber)] text-[11px] font-semibold px-1 py-0.5 rounded-[3px] border border-[var(--ipc-amber-border)]">
-              <Star className="w-3 h-3 text-[var(--ipc-amber)] fill-[var(--ipc-amber)]" />
-              <span>VIP优先排单</span>
-            </div>
-          )}
-        </div>
 
-        <div className="pt-1.5 flex items-center justify-between">
-          <div className="flex items-center gap-1 min-w-0">
-            <div className="w-8 h-8 rounded-[3px] bg-[var(--ipc-amber)] text-white flex items-center justify-center font-black text-xs shrink-0">
-              {boundTable ? boundTable.code : <Utensils className="w-4 h-4" />}
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-1">
-                <span className="font-bold text-xs text-[var(--ipc-text)]">
-                  {boundTable ? `就餐桌台: ${boundTable.code} 号桌` : '未选定堂食桌位'}
-                </span>
-                {boundTable && (
-                  <span className="text-[10px] bg-[var(--ipc-amber-bg)] text-[var(--ipc-amber)] px-1 py-0.2 rounded-[3px] font-medium border border-[var(--ipc-amber-border)]">
-                    {boundTable.zoneLabel} · {boundTable.guests}人
+            {selectedAddress ? (
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-[11px] font-bold text-emerald-700">
+                    [{selectedAddress.tag}]
                   </span>
-                )}
+                  <span className="text-xs font-extrabold text-[#141413] break-words">
+                    {selectedAddress.address}
+                  </span>
+                </div>
+                <div className="text-[11px] text-neutral-600">
+                  {selectedAddress.detail}
+                </div>
+                <div className="text-[11px] text-neutral-400 tabular-nums">
+                  {selectedAddress.name} · {selectedAddress.phone} · 备注：放前台即可
+                </div>
               </div>
-              <p className="text-[11px] text-[var(--ipc-muted)] mt-0.5 truncate">
-                {boundTable
-                  ? `服务员: ${boundTable.serverName} · 后厨将精准传菜至此桌`
-                  : '请先扫码或选择桌台，以便餐车精准派餐'}
-              </p>
+            ) : (
+              <div className="text-xs text-neutral-500">尚未选择收货地址，请点击右侧修改</div>
+            )}
+
+            <button
+              type="button"
+              onClick={onChangeAddress}
+              className="h-8 px-2.5 rounded-xl border border-black/[0.08] bg-white/90 hover:bg-[#f4f4f5] text-[11px] font-bold text-[#141413] inline-flex items-center gap-1 shrink-0 tap-feedback cursor-pointer"
+            >
+              <Edit3 className="w-3 h-3 text-neutral-500" />
+              <span>修改</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {diningMode === 'pickup' && (
+        <div key="pickup" className="accordion-panel-enter flex items-start justify-between gap-3">
+          <div className="flex items-start gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-[#f4f4f5] border border-black/[0.06] text-[#141413] flex items-center justify-center shrink-0">
+              <Store className="w-4 h-4" />
             </div>
+            <div className="min-w-0 space-y-1">
+              <div className="text-xs font-extrabold text-[#141413]">
+                {CURRENT_TRUCK_SUMMARY.location} · 1 号取餐口
+              </div>
+              <div className="text-[11px] text-neutral-500 flex items-center gap-1.5">
+                <Clock className="w-3 h-3 text-emerald-600 shrink-0" />
+                <span>{CURRENT_TRUCK_SUMMARY.pickupWindow} · 凭取餐核对码到车直接领取</span>
+              </div>
+              <div className="text-[11px] text-neutral-400 tabular-nums">
+                直距餐车 {CURRENT_TRUCK_SUMMARY.distanceMeters}m · 无需收货地址
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {diningMode === 'dine_in' && (
+        <div key="dine_in" className="accordion-panel-enter flex items-center justify-between gap-3">
+          <div className="flex items-start gap-2.5 min-w-0 flex-1">
+            <div
+              className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${
+                boundTable
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                  : 'bg-amber-50 border-amber-200 text-amber-700'
+              }`}
+            >
+              <QrCode className="w-4 h-4" />
+            </div>
+            {boundTable ? (
+              <div className="min-w-0 space-y-0.5">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-black text-[#141413] tabular-nums">
+                    {boundTable.code} 号桌
+                  </span>
+                  <span className="text-xs font-semibold text-neutral-600">
+                    {boundTable.zoneLabel}
+                  </span>
+                </div>
+                <div className="text-[11px] text-neutral-500 tabular-nums">
+                  {boundTable.name} · 当前 {dinerCount} 位就餐 · {boundTable.serverName || '主理人派餐'}
+                </div>
+              </div>
+            ) : (
+              <div className="min-w-0 space-y-0.5">
+                <div className="text-xs font-extrabold text-amber-800">
+                  尚未绑定堂食桌台
+                </div>
+                <div className="text-[11px] text-neutral-500">
+                  请先扫码或选择桌台，以便餐车精准派餐
+                </div>
+              </div>
+            )}
           </div>
 
           <button
             type="button"
-            onClick={onOpenTableBindModal}
-            className="shrink-0 text-xs bg-[var(--ipc-amber)] hover:opacity-90 text-white font-semibold px-1 py-1.5 rounded-[3px] border border-[var(--ipc-amber)] cursor-pointer active:scale-95 flex items-center gap-1 transition"
+            onClick={onOpenTableSelector}
+            className={`h-9 px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 tap-feedback cursor-pointer ${
+              boundTable
+                ? 'border border-black/[0.08] bg-white/90 hover:bg-[#f4f4f5] text-[#141413]'
+                : 'bg-[#141413] hover:bg-neutral-800 text-white'
+            }`}
           >
-            <QrCode className="w-3.5 h-3.5" />
-            <span>{boundTable ? '换桌' : '选桌'}</span>
+            {boundTable ? '换桌 / 改人数' : '立即选桌'}
           </button>
         </div>
-      </section>
-    );
-  }
-
-  // Pickup Mode
-  return (
-    <section
-      className="bg-[var(--ipc-surface)] p-2.5 border border-[var(--ipc-border)] rounded-[3px]"
-      data-purpose="pickup-info"
-    >
-      <div className="flex items-center justify-between pb-1.5 border-b border-[var(--ipc-border)]">
-        <div className="flex items-center gap-1">
-          <span className="text-[11px] font-bold text-[var(--ipc-text)]">餐车自提详情</span>
-          <span className="text-[10px] text-[var(--ipc-green)] bg-[var(--ipc-green-bg)] border border-[var(--ipc-green-border)] px-1 py-0.5 rounded-[3px] font-medium">
-            免排队 · 提货码秒取
-          </span>
-        </div>
-        <div className="shrink-0 flex items-center gap-1 bg-[var(--ipc-green-bg)] text-[var(--ipc-green)] text-[11px] font-semibold px-1 py-0.5 rounded-[3px] border border-[var(--ipc-green-border)]">
-          <Clock className="w-3 h-3 text-[var(--ipc-green)]" />
-          <span>预计 8-10min 备齐</span>
-        </div>
-      </div>
-
-      <div className="pt-1.5 flex items-center justify-between text-xs">
-        <div className="min-w-0 pr-1">
-          <div className="font-bold text-[var(--ipc-text)] truncate">
-            自提窗口: {truckName} ({truckLocation})
-          </div>
-          <p className="text-[11px] text-[var(--ipc-muted)] mt-0.5">
-            下单制作完成后将生成 4 位专属提货码，直接到车窗凭码取餐
-          </p>
-        </div>
-        <span className="shrink-0 text-[10px] text-[var(--ipc-green)] bg-[var(--ipc-green-bg)] px-1 py-1.5 rounded-[3px] font-bold border border-[var(--ipc-green-border)]">
-          免配送费
-        </span>
-      </div>
+      )}
     </section>
   );
 };

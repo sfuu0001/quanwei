@@ -143,7 +143,20 @@ export function sanitizeUserProfileForCloud(
         address: String(a.address || '').slice(0, 100),
         detail: String(a.detail || '').slice(0, 100),
         isDefault: Boolean(a.isDefault),
-        createdAt: a.createdAt || new Date().toLocaleString()
+        createdAt: a.createdAt || new Date().toLocaleString(),
+        // 【2026-11-21】新版资料页的地址表单会编辑这 4 个字段。
+        // 原白名单只放行上面 7 个字段，导致「门牌号 / 备注 / 经纬度」保存后被静默丢弃
+        // （用户看到保存成功，重开就没了）。这里按同规则做长度/范围清洗后放行。
+        houseNumber: a.houseNumber ? String(a.houseNumber).slice(0, 30) : undefined,
+        remarks: a.remarks ? String(a.remarks).slice(0, 100) : undefined,
+        latitude:
+          typeof a.latitude === 'number' && Number.isFinite(a.latitude)
+            ? Math.max(-90, Math.min(90, a.latitude))
+            : undefined,
+        longitude:
+          typeof a.longitude === 'number' && Number.isFinite(a.longitude)
+            ? Math.max(-180, Math.min(180, a.longitude))
+            : undefined
       }))
     : authoritativeProfile.addresses;
 

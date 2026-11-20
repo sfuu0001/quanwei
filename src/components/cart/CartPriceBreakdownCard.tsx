@@ -1,190 +1,143 @@
-import React, { useState } from 'react';
-import { Calculator, ChevronDown } from 'lucide-react';
-import { DiningMode } from '../DiningModeSelector';
-import { getDeliverySettings } from '../../utils/deliverySettings';
+import React from 'react';
+import { ChevronDown, Receipt } from 'lucide-react';
+import type { DiningMode } from '../../types';
+import type { OrderPricingTotals } from '../../utils/orderPricingEngine';
 
-interface CartPriceBreakdownCardProps {
-  subtotal: number;
-  deliveryFee: number;
-  discount: number;
-  netFood: number;
+export interface CartPriceBreakdownCardProps {
+  expanded: boolean;
+  onToggleExpand: () => void;
   diningMode: DiningMode;
-  appliedCoupon: string | null;
-  freeDeliveryThreshold?: number;
-  /** 满减活动减免（来自商家「营销中心」配置；未传则不影响原渲染） */
-  activityDiscount?: number;
-  /** 命中的满减活动名（小字标签） */
-  activityLabel?: string;
-  /** 优惠券真实抵扣 */
-  couponDiscount?: number;
-  /** 支付渠道立减 */
-  paymentDiscount?: number;
-  /** 命中的支付渠道规则名（小字标签） */
-  paymentLabel?: string;
-  /** VIP 权益立减 */
-  vipDiscount?: number;
+  totals: OrderPricingTotals;
+  selectedCouponCode?: string;
+  embedded?: boolean;
 }
 
 export const CartPriceBreakdownCard: React.FC<CartPriceBreakdownCardProps> = ({
-  subtotal,
-  deliveryFee,
-  discount,
-  netFood,
+  expanded,
+  onToggleExpand,
   diningMode,
-  appliedCoupon,
-  freeDeliveryThreshold = getDeliverySettings().freeDeliveryThreshold,
-  activityDiscount,
-  activityLabel,
-  couponDiscount,
-  paymentDiscount,
-  paymentLabel,
-  vipDiscount
+  totals,
+  selectedCouponCode,
+  embedded = false
 }) => {
-  const [isOpen, setIsOpen] = useState(false);
+  const activityAndChannelDiscount = totals.channelDiscount + totals.tieredActivityDiscount;
 
-  // 是否有任一优惠分项 > 0：有则拆成明细行，无则保持原有单行渲染（向后兼容未传新 props 的调用方）
-  const hasDiscountBreakdown =
-    (activityDiscount ?? 0) > 0 ||
-    (couponDiscount ?? 0) > 0 ||
-    (paymentDiscount ?? 0) > 0 ||
-    (vipDiscount ?? 0) > 0;
-
-  const deliveryLabel =
-    diningMode === 'delivery'
-      ? '餐车专送服务'
-      : diningMode === 'dine_in'
-      ? '堂食餐位及服务（免）'
-      : '到车自提（免配送）';
-
-  return (
-    <section
-      className="bg-[var(--ipc-surface)] border border-[var(--ipc-border)] rounded-[3px] text-xs overflow-hidden"
-      data-purpose="cost-breakdown"
-      id="costBreakdownSection"
-    >
+  const content = (
+    <>
       <button
         type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        aria-expanded={isOpen}
-        className="w-full p-2.5 flex items-center justify-between text-[var(--ipc-text)] font-semibold hover:bg-[var(--ipc-bg)] active:bg-[var(--ipc-bg)] transition-colors cursor-pointer"
+        onClick={onToggleExpand}
+        aria-expanded={expanded}
+        className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-white/60 tap-feedback cursor-pointer"
       >
-        <span className="flex items-center gap-1.5 text-xs text-[var(--ipc-text)] font-bold">
-          <Calculator className="w-3.5 h-3.5 text-[var(--ipc-muted)]" />
-          <span>费用明细</span>
-        </span>
-        <div className="flex items-center gap-1.5 text-[var(--ipc-muted)] text-[11px] font-normal">
-          <span>{isOpen ? '收起明细' : '查看明细'}</span>
+        <div className="flex items-center gap-2 min-w-0">
+          <Receipt className="w-4 h-4 text-neutral-500 shrink-0" />
+          <span className="text-xs font-bold text-[#141413] shrink-0">费用明细</span>
+          {!expanded && totals.totalDiscount > 0 && (
+            <span className="text-[11px] font-bold text-emerald-700 tabular-nums truncate">
+              共省 ¥{totals.totalDiscount.toFixed(2)}
+            </span>
+          )}
+        </div>
+
+        <div className="flex items-center gap-1.5 text-neutral-500 shrink-0">
+          <span key={totals.finalTotal} className="qty-pop text-xs font-extrabold text-[#141413] tabular-nums">
+            ¥{totals.finalTotal.toFixed(2)}
+          </span>
           <ChevronDown
-            id="breakdownArrow"
-            className={`w-3.5 h-3.5 transform transition-transform duration-normal ${
-              isOpen ? 'rotate-180' : ''
+            className={`w-3.5 h-3.5 transition-transform duration-200 ${
+              expanded ? 'rotate-180 text-[#141413]' : ''
             }`}
           />
         </div>
       </button>
 
-      {isOpen && (
-        <div
-          id="breakdownDetails"
-          className="px-2.5 pb-2.5 space-y-2 pt-2.5 border-t border-[var(--ipc-border)] animate-in fade-in duration-fast"
-        >
-          {/* Raw item subtotal */}
-          <div className="flex items-center justify-between text-[var(--ipc-muted)]">
-            <span>餐品原价小计</span>
-            <span className="font-medium text-[var(--ipc-text)] font-amount">
-              ¥<span id="breakdownSubtotal">{subtotal.toFixed(2)}</span>
+      {expanded && (
+        <div className="accordion-panel-enter px-3.5 pb-3 pt-2 border-t border-black/[0.05] bg-[#fafafa]/80 backdrop-blur-sm space-y-1.5 text-[11px]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-neutral-500">餐品小计</span>
+            <span className="font-bold text-[#141413] tabular-nums">
+              ¥{totals.itemsSubtotal.toFixed(2)}
             </span>
           </div>
 
-          {/* Delivery Fee */}
-          <div className="flex items-center justify-between text-[var(--ipc-muted)]">
-            <span id="deliveryLabel" className="flex items-center gap-1">
-              <span>{deliveryLabel}</span>
-              {diningMode === 'delivery' && subtotal >= freeDeliveryThreshold && (
-                <span className="text-[10px] text-[var(--ipc-green)] bg-[var(--ipc-green-bg)] border border-[var(--ipc-green-border)] rounded-[3px] px-1.5 py-0.5 font-medium font-amount">
-                  满 ¥{freeDeliveryThreshold} 免配
-                </span>
-              )}
-            </span>
-            <span className="font-medium text-[var(--ipc-text)] font-amount">
-              ¥<span id="breakdownDeliveryFee">{deliveryFee.toFixed(2)}</span>
-            </span>
-          </div>
-
-          {/* 优惠明细：任一优惠分项 > 0 时拆成明细行，否则保持原单行渲染（向后兼容） */}
-          {hasDiscountBreakdown ? (
-            <>
-              {activityDiscount !== undefined && activityDiscount > 0 && (
-                <div className="flex items-center justify-between text-[var(--ipc-green)]">
-                  <span className="flex items-center gap-1">
-                    满减活动
-                    {activityLabel && (
-                      <span className="text-[10px] text-[var(--ipc-muted)]">{activityLabel}</span>
-                    )}
+          {diningMode === 'delivery' && (
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-neutral-500">
+                配送费
+                {totals.deliveryWaivedReason && (
+                  <span className="ml-1 text-emerald-700 font-medium">
+                    ({totals.deliveryWaivedReason})
                   </span>
-                  <span className="font-semibold font-amount">
-                    -¥<span>{activityDiscount.toFixed(2)}</span>
-                  </span>
-                </div>
-              )}
-              {couponDiscount !== undefined && couponDiscount > 0 && (
-                <div className="flex items-center justify-between text-[var(--ipc-green)]">
-                  <span>优惠券</span>
-                  <span className="font-semibold font-amount">
-                    -¥<span>{couponDiscount.toFixed(2)}</span>
-                  </span>
-                </div>
-              )}
-              {paymentDiscount !== undefined && paymentDiscount > 0 && (
-                <div className="flex items-center justify-between text-[var(--ipc-green)]">
-                  <span className="flex items-center gap-1">
-                    支付立减
-                    {paymentLabel && (
-                      <span className="text-[10px] text-[var(--ipc-muted)]">{paymentLabel}</span>
-                    )}
-                  </span>
-                  <span className="font-semibold font-amount">
-                    -¥<span>{paymentDiscount.toFixed(2)}</span>
-                  </span>
-                </div>
-              )}
-              {vipDiscount !== undefined && vipDiscount > 0 && (
-                <div className="flex items-center justify-between text-[var(--ipc-green)]">
-                  <span>VIP 权益</span>
-                  <span className="font-semibold font-amount">
-                    -¥<span>{vipDiscount.toFixed(2)}</span>
-                  </span>
-                </div>
-              )}
-              <div className="flex items-center justify-between text-[var(--ipc-green)] pt-2 border-t border-[var(--ipc-border)]">
-                <span className="font-semibold">优惠合计</span>
-                <span className="font-semibold font-amount">
-                  -¥<span id="breakdownDiscount">{discount.toFixed(2)}</span>
-                </span>
-              </div>
-            </>
-          ) : (
-            discount > 0 && (
-              <div className="flex items-center justify-between text-[var(--ipc-green)]">
-                <span className="flex items-center gap-1">
-                  优惠券抵扣 [{appliedCoupon || 'UR-VIP5'}]
-                </span>
-                <span className="font-semibold font-amount">
-                  -¥<span id="breakdownDiscount">{discount.toFixed(2)}</span>
-                </span>
-              </div>
-            )
+                )}
+              </span>
+              <span className="font-bold text-[#141413] tabular-nums">
+                ¥{totals.deliveryFee.toFixed(2)}
+              </span>
+            </div>
           )}
 
-          {/* Real Food Subtotal */}
-          <div className="flex items-center justify-between text-[var(--ipc-muted)] pt-2 border-t border-[var(--ipc-border)] text-[11px]">
-            <span>剔除优惠后菜品实付</span>
-            <span className="text-[var(--ipc-text)] font-medium font-amount">
-              ¥<span id="breakdownNetFood">{netFood.toFixed(2)}</span>
+          {totals.couponDiscount > 0 && (
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-neutral-500">
+                优惠券{selectedCouponCode ? ` (${selectedCouponCode})` : ''}
+              </span>
+              <span className="font-bold text-emerald-700 tabular-nums">
+                -¥{totals.couponDiscount.toFixed(2)}
+              </span>
+            </div>
+          )}
+
+          {totals.vipDiscount > 0 && (
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-neutral-500">VIP 专享权益</span>
+              <span className="font-bold text-emerald-700 tabular-nums">
+                -¥{totals.vipDiscount.toFixed(2)}
+              </span>
+            </div>
+          )}
+
+          {activityAndChannelDiscount > 0 && (
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-neutral-500">
+                {totals.tieredActivityDiscount > 0
+                  ? totals.tieredActivityLabel
+                  : totals.channelDiscountLabel}
+              </span>
+              <span className="font-bold text-emerald-700 tabular-nums">
+                -¥{activityAndChannelDiscount.toFixed(2)}
+              </span>
+            </div>
+          )}
+
+          <div className="pt-1.5 mt-1 border-t border-dashed border-black/[0.08] flex items-center justify-between gap-2">
+            <span className="text-neutral-600 font-semibold">
+              实付合计
+              {diningMode === 'delivery' && (
+                <span className="ml-1.5 text-[10px] font-normal text-neutral-400 tabular-nums">
+                  (起送计价 ¥{totals.postDiscountDishAmount.toFixed(2)})
+                </span>
+              )}
+            </span>
+            <span className="text-xs font-black text-[#141413] tabular-nums">
+              ¥{totals.finalTotal.toFixed(2)}
             </span>
           </div>
         </div>
       )}
+    </>
+  );
+
+  if (embedded) {
+    return <div aria-label="费用明细">{content}</div>;
+  }
+
+  return (
+    <section
+      aria-label="费用明细"
+      className="bg-white/82 backdrop-blur-md rounded-2xl border border-black/[0.06] shadow-[0_6px_24px_-12px_rgba(20,20,19,0.1)] overflow-hidden"
+    >
+      {content}
     </section>
   );
 };

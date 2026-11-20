@@ -1,80 +1,65 @@
 import React from 'react';
-import { ArrowRight, Zap, ShieldCheck } from 'lucide-react';
+import { Zap, ShieldCheck } from 'lucide-react';
 
-interface CartBottomCheckoutBarProps {
-  grandTotal: number;
-  itemCount: number;
-  isEligible: boolean;
-  onProceedToCheckout: () => void;
-  onOpenCashierPayment?: () => void;
+export interface CartBottomCheckoutBarProps {
+  finalTotal: number;
+  totalDiscount?: number;
+  disabled?: boolean;
+  onOpenDirectCashier: () => void;
+  onProceedCheckout: () => void;
 }
 
 export const CartBottomCheckoutBar: React.FC<CartBottomCheckoutBarProps> = ({
-  grandTotal,
-  itemCount,
-  isEligible,
-  onProceedToCheckout,
-  onOpenCashierPayment
+  finalTotal,
+  totalDiscount = 0,
+  disabled = false,
+  onOpenDirectCashier,
+  onProceedCheckout
 }) => {
-  const isDisabled = itemCount === 0 || !isEligible;
-
   return (
-    /* 贴底动作条：bottom 读「底栏实测高度」变量 —— 永不与系统主导航栏互相遮挡
-       （原实现 bottom-0 与 BottomNavBar 同在视口底部且同为 z-40，被导航栏盖住）
-       z-30 < 底栏 z-40：万一极端窄屏两者相邻，也保证导航栏在上、动作条可完整点按 */
-    <footer
-      className="fixed left-0 right-0 z-30 flex justify-center bg-[var(--ipc-surface)] border-t border-[var(--ipc-border)] pb-safe"
-      style={{ bottom: 'var(--ur-bottom-nav-h, 0px)' }}
+    <div
       data-purpose="checkout-bar"
+      className="sticky bottom-2.5 z-30 w-full px-3 pb-2 pointer-events-none"
     >
-      <div className="w-full max-w-5xl px-2 py-2 min-h-[56px] flex items-center justify-between gap-2">
-        {/* Price Summary on the Left */}
-        <div className="flex flex-col">
-          <div className="flex items-baseline gap-1">
-            <span className="text-xs font-bold text-[var(--ipc-text)]">实付总额</span>
-            <span className="text-xl font-extrabold tracking-tight text-[var(--ipc-text)] font-amount">
-              ¥<span id="bottomTotalAmount">{grandTotal.toFixed(2)}</span>
+      <div className="dock-float-enter max-w-5xl mx-auto rounded-2xl bg-white/80 backdrop-blur-xl border border-black/[0.08] px-3.5 py-2.5 shadow-[0_14px_34px_-10px_rgba(20,20,19,0.18)] pointer-events-auto flex items-center justify-between gap-2.5">
+        <div className="min-w-0">
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-[11px] font-bold text-neutral-500">实付总额</span>
+            <span key={finalTotal} className="qty-pop text-[22px] font-black text-[#141413] tracking-tight tabular-nums leading-none">
+              ¥{finalTotal.toFixed(2)}
             </span>
           </div>
-          <span className="text-[10px] text-[var(--ipc-faint)]">
-            已含全部税费、包装费及配送费
-          </span>
+          <div className="text-[10px] text-neutral-500 flex items-center gap-1 mt-1 truncate tabular-nums">
+            <ShieldCheck className="w-3 h-3 text-emerald-600 shrink-0" />
+            <span className="truncate">
+              {totalDiscount > 0
+                ? `已省 ¥${totalDiscount.toFixed(2)} · 含税费、包装及配送费`
+                : '已含全部税费、包装费及配送费'}
+            </span>
+          </div>
         </div>
 
-        {/* Checkout Action Button on the Right */}
-        <div className="flex items-center gap-2 shrink-0">
-          {onOpenCashierPayment && (
-            <button
-              type="button"
-              disabled={isDisabled}
-              onClick={onOpenCashierPayment}
-              className={`p-2 rounded-[3px] border border-[var(--ipc-border-strong)] text-[var(--ipc-text)] hover:bg-[var(--ipc-bg)] text-xs font-bold transition cursor-pointer active:scale-95 flex items-center justify-center ${
-                isDisabled ? 'opacity-40 pointer-events-none' : ''
-              }`}
-              title="直通安全收银台"
-            >
-              <Zap className="w-4 h-4 text-[var(--ipc-amber)]" />
-            </button>
-          )}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenDirectCashier}
+            title="直通安全收银台"
+            aria-label="直通安全收银台"
+            className="w-11 h-11 rounded-xl border border-black/[0.08] bg-white/90 hover:bg-[#f4f4f5] text-[#141413] flex items-center justify-center shrink-0 tap-feedback cursor-pointer shadow-[0_1px_2px_rgba(20,20,19,0.04)]"
+          >
+            <Zap className="w-4 h-4 text-amber-500 fill-amber-400" />
+          </button>
 
           <button
             type="button"
-            disabled={isDisabled}
-            onClick={onProceedToCheckout}
-            className={`bg-[var(--ipc-dark)] hover:bg-black active:scale-[0.98] text-white py-2.5 px-3 rounded-[3px] font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer ${
-              isDisabled ? 'opacity-40 pointer-events-none' : ''
-            }`}
-            data-purpose="confirm-order-action"
-            id="checkoutBtn"
+            onClick={onProceedCheckout}
+            disabled={disabled}
+            className="h-11 px-4 rounded-xl bg-[#141413] hover:bg-neutral-800 disabled:bg-neutral-200 disabled:text-neutral-400 text-white text-xs font-extrabold tracking-tight whitespace-nowrap shrink-0 tap-feedback cursor-pointer disabled:cursor-not-allowed tabular-nums shadow-[0_6px_16px_-6px_rgba(20,20,19,0.4)]"
           >
-            <span className="truncate">前往结算</span>
-            <span className="font-bold font-amount">
-              ¥<span id="btnPriceAmount">{grandTotal.toFixed(2)}</span>
-            </span>
-            <ArrowRight className="w-3.5 h-3.5 text-white/60" />
+            前往结算 ¥{finalTotal.toFixed(2)}
           </button>
         </div>
       </div>
-    </footer>
+    </div>
   );
 };

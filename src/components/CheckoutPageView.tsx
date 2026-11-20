@@ -1234,8 +1234,11 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
 
         {/* ========================================================
             FIXED BOTTOM ACTION BAR
+            data-purpose="checkout-bar"：给右下角缩放控件（uiZoom.ts）报高度用。
+            缺这个标记时，控件会停在 bottom:16px，直接压住「去支付」按钮右侧约 100px，
+            点那里触发的是缩放而不是支付（2026-11-20 实测截图发现）。
            ======================================================== */}
-        <footer className="shrink-0 z-30 bg-[#f9f9f7]/95 backdrop-blur-md border-t border-[#e2e2dc] p-3">
+        <footer data-purpose="checkout-bar" className="shrink-0 z-30 bg-[#f9f9f7]/95 backdrop-blur-md border-t border-[#e2e2dc] p-3">
           {activeStage === 1 ? (
             <div id="footer-stage1" className="flex items-center justify-between gap-3">
               <div>

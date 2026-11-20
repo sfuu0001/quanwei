@@ -28,7 +28,9 @@ import { getMemberAvatar } from './utils/tableAvatarHelper';
 import { UserRole } from './components/RoleSwitcherDropdown';
 const OrdersPageView = lazy(() => import('./components/OrdersPageView').then((m) => ({ default: m.OrdersPageView })));
 const ProfilePageView = lazy(() => import('./components/ProfilePageView').then((m) => ({ default: m.ProfilePageView })));
-const UserCouponsPageView = lazy(() => import('./components/UserCouponsPageView').then((m) => ({ default: m.UserCouponsPageView })));
+// 【2026-11-21】旧券包页已被新版「礼券中心 · 我的优惠券包」替换，保留文件但不再挂载
+// const UserCouponsPageView = lazy(...)
+const CouponsCenterView = lazy(() => import('./components/CouponsCenterView').then((m) => ({ default: m.CouponsCenterView })));
 const CouponWalletPanel = lazy(() => import('./components/CouponWalletPanel').then((m) => ({ default: m.CouponWalletPanel })));
 // 三大角色端视图改为**动态导入**（声明见文件下方「角色端视图按需加载」区块）：
 // 它们受 mountedRoles 保活门控，只有角色首次激活时才真正挂载，
@@ -4709,30 +4711,15 @@ function MainAppContent() {
           </Suspense>
         ) : activeNavTab === 'cart' ? (
           <CartPageView
+            /* 【2026-11-21】新版购物车改为「受控优先」：App 是唯一真源 */
+            userProfile={userProfile}
+            onBackToMenu={handleBackNav}
+            onOpenAddressManager={() => setIsAddressModalOpen(true)}
             items={cart}
-            onUpdateQuantity={handleUpdateCartQuantity}
+            onUpdateQuantity={(cartItemId, newQty) => handleUpdateCartQuantity(cartItemId, newQty)}
             onRemoveItem={handleRemoveCartItem}
             onClearCart={handleClearCart}
             onProceedToCheckout={() => navigateTo('checkout')}
-            onGoToMenu={handleBackNav}
-            deliveryAddress={deliveryAddress}
-            onOpenAddress={() => setIsAddressModalOpen(true)}
-            isVIPActive={isVIPActive}
-            diningMode={diningMode}
-            onDiningModeChange={handleDiningModeChange}
-            currentRole={currentRole}
-            onSelectRole={handleSelectRole}
-            dishes={dishes}
-            onAddToCart={(dish) => {
-              handleAddToCart(dish, 1, {}, dish.price, false);
-            }}
-            onGoToCategory={(cat, subCat) => {
-              handleCategorySelect(cat as CategoryType);
-              if (subCat) {
-                setActiveSubCategory(subCat);
-              }
-              navigateTo('home');
-            }}
             onCompleteCheckout={(notes, coupon, paymentMethod, voucher, pickupCode) => {
               const res = handleCheckout(notes, coupon, paymentMethod, voucher, pickupCode);
               return typeof res === 'string' ? res : '';
@@ -4741,6 +4728,13 @@ function MainAppContent() {
               if (orderId) setActiveTrackingOrderId(orderId);
               navigateTo('tracking');
             }}
+            deliveryAddress={deliveryAddress}
+            onOpenAddress={() => setIsAddressModalOpen(true)}
+            isVIPActive={isVIPActive}
+            diningMode={diningMode}
+            onDiningModeChange={handleDiningModeChange}
+            boundTable={currentBoundTable}
+            onBindTable={() => setIsTableBindModalOpen(true)}
           />
         ) : activeNavTab === 'tracking' ? (
           (() => {
@@ -4823,14 +4817,15 @@ function MainAppContent() {
           </Suspense>
         ) : activeNavTab === 'coupons' ? (
           <Suspense fallback={<div className="w-full min-h-[60vh]" />}>
-          <UserCouponsPageView
-            onBackToMenu={handleBackNav}
-            onGoToCategory={(cat) => {
-              handleCategorySelect(cat);
-              navigateTo('home');
-            }}
-            onOpenVIP={() => navigateTo('profile')}
+          <CouponsCenterView
+            onBack={handleBackNav}
             isVIPActive={isVIPActive}
+            onGoToMenu={handleBackNav}
+            onSelectCouponToUse={() => {
+              // 券的选中态由结算页按「最优可用」自动判定，这里只负责把用户带回下单链路
+              navigateTo('cart');
+              toast.success('已加入本单可用券池', '结算时将自动抵扣最优金额');
+            }}
           />
           </Suspense>
         ) : activeNavTab === 'trucks' ? (

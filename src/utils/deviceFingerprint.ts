@@ -234,3 +234,29 @@ export async function collectDeviceHardwareDetails(): Promise<DeviceHardwareDeta
     collectedAt: new Date().toISOString()
   };
 }
+
+/* ------------------------------------------------------------------
+ * 【2026-11-21】演示/兜底设备哈希
+ *
+ * 新版资料页在「安全凭据」分区要展示一个设备标识（形如 HW-XXXXXXXXXXXX），
+ * 用于说明「本设备已绑定」。生产走 collectDeviceHardwareDetails() 的完整采样，
+ * 这里给出同一形状的轻量哈希，供无法采样（隐私模式/老浏览器）时兜底与展示。
+ * ------------------------------------------------------------------ */
+const DEMO_DEVICE_HASH_KEY = 'obsidian_demo_device_hash';
+
+export function getDemoDeviceHash(): string {
+  try {
+    const cached = localStorage.getItem(DEMO_DEVICE_HASH_KEY);
+    if (cached && /^HW-[0-9A-F]{12}$/.test(cached)) return cached;
+    const seed = [
+      typeof navigator !== 'undefined' ? navigator.userAgent : 'ssr',
+      typeof screen !== 'undefined' ? `${screen.width}x${screen.height}` : '0x0',
+      Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai'
+    ].join('|');
+    const code = `HW-${hashString(seed).toUpperCase()}${hashString(seed + '|salt', 0x2545f491).toUpperCase().slice(0, 4)}`;
+    localStorage.setItem(DEMO_DEVICE_HASH_KEY, code);
+    return code;
+  } catch {
+    return 'HW-DEMO0000DEMO';
+  }
+}

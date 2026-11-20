@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useCallback, useRef } from 'react';
+import { CheckCircle2, AlertTriangle, XCircle, Info, X } from 'lucide-react';
 
 export type ToastType = 'success' | 'error' | 'warning' | 'info';
 
@@ -157,6 +158,88 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   return (
     <ToastContext.Provider value={{ showToast, success, error, warning, info, dismissAll }}>
       {children}
+
+      {toasts.length > 0 && (
+        <div
+          aria-live="polite"
+          aria-label="操作反馈提示"
+          className="fixed top-3 left-1/2 -translate-x-1/2 z-[120] w-[calc(100%-24px)] max-w-[404px] pointer-events-none space-y-2"
+        >
+          {toasts.map((item) => {
+            const Icon =
+              item.type === 'success'
+                ? CheckCircle2
+                : item.type === 'warning'
+                  ? AlertTriangle
+                  : item.type === 'error'
+                    ? XCircle
+                    : Info;
+            const iconTone =
+              item.type === 'success'
+                ? 'text-emerald-600'
+                : item.type === 'warning'
+                  ? 'text-amber-600'
+                  : item.type === 'error'
+                    ? 'text-rose-600'
+                    : 'text-[#141413]';
+            const barTone =
+              item.type === 'success'
+                ? 'bg-emerald-500'
+                : item.type === 'warning'
+                  ? 'bg-amber-500'
+                  : item.type === 'error'
+                    ? 'bg-rose-500'
+                    : 'bg-[#141413]';
+
+            return (
+              <div
+                key={item.id}
+                role="status"
+                onMouseEnter={() => pauseToast(item.id)}
+                onMouseLeave={() => resumeToast(item.id, 1800)}
+                style={{ '--toast-duration': `${item.duration ?? 3200}ms` } as React.CSSProperties}
+                className="toast-slide-enter pointer-events-auto relative overflow-hidden rounded-2xl bg-white/92 backdrop-blur-xl border border-black/[0.08] shadow-[0_14px_34px_-10px_rgba(20,20,19,0.22)] px-3.5 py-2.5 flex items-start gap-2.5"
+              >
+                <Icon className={`w-4 h-4 shrink-0 mt-0.5 ${iconTone}`} />
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs font-extrabold text-[#141413] leading-snug">
+                    {item.title}
+                  </div>
+                  {item.description && (
+                    <div className="text-[11px] text-neutral-500 leading-snug mt-0.5">
+                      {item.description}
+                    </div>
+                  )}
+                  {item.action && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        item.action?.onClick();
+                        removeToast(item.id);
+                      }}
+                      className="mt-1.5 text-[11px] font-black text-emerald-700 hover:text-emerald-800 cursor-pointer"
+                    >
+                      {item.action.label}
+                    </button>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => removeToast(item.id)}
+                  aria-label="关闭提示"
+                  className="w-6 h-6 rounded-lg hover:bg-black/[0.05] text-neutral-400 hover:text-[#141413] flex items-center justify-center shrink-0 tap-feedback cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+                <span
+                  aria-hidden="true"
+                  className={`toast-progress-bar absolute left-0 right-0 bottom-0 h-[2px] ${barTone}`}
+                />
+              </div>
+            );
+          })}
+        </div>
+      )}
     </ToastContext.Provider>
   );
 };
