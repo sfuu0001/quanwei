@@ -255,7 +255,10 @@ export const DynamicFeedsPageView: FC<DynamicFeedsPageViewProps> = (props) => {
     };
   }, []);
 
-  const { trucks } = useMemo(() => buildTrucks(props), [orders, tick]);
+  /* 【2026-11-20】buildTrucks 返回 FoodTruck[]（数组），原写成对象解构 `const { trucks } = ...`
+     结果恒为 undefined，initialTrucks 一路传到 DispatchRadarApp 后回落到内置假车队，
+     商家端配置的真实车辆/营业状态全被丢弃。此处直接接收数组。 */
+  const trucks = useMemo(() => buildTrucks(props), [orders, tick]);
 
   // 切换基准车：写 obsidian_active_truck_id（主站已有键，其它页面会读），并广播让其它页同步
   const handleSetBaseline: DispatchRadarAppProps['onSetBaseline'] = (shortId) => {

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { sendSmsCode, verifySmsCode } from '../../utils/smsService';
 import {
   ArrowLeft,
@@ -137,6 +137,13 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
   }, [initialTab]);
 
   const [activeTab, setActiveTab] = useState<TabType>(resolvedInitialTab);
+
+  /* 【2026-11-20】入口 tab 跟随：父级可通过 initialTab 指定落地分区（如「常用地址」卡片进入）。
+     原先只在 useState 初始值里读一次，若父级在挂载后切换入口（不卸载重挂），tab 不会跟随。
+     这里仅在 initialTab 变化时同步，不会干扰用户在页内手动切换。 */
+  useEffect(() => {
+    setActiveTab(resolvedInitialTab);
+  }, [resolvedInitialTab]);
 
   // Form State
   const [nickname, setNickname] = useState(userProfile.nickname || '张伟 (店长)');
@@ -730,6 +737,21 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
     }
   ];
 
+  // 分段控件滑块索引（与 tabsList 一一对应）
+  const activeTabIndex = Math.max(0, tabsList.findIndex((t) => t.id === activeTab));
+
+  /* 【2026-11-20】访客态 UID 兜底：uid 为 'guest' 时 slice(-4) 会截出 "uest"，
+     页面上出现「UID: uest」断头文案（母版 ProfilePageView 已修，此处同步）。
+     云端唯一标识同样不能在手机号为空时退化成 "merchant_"。 */
+  const rawUid = String(userProfile.uid || '');
+  const isGuestUid = !rawUid || rawUid.toLowerCase() === 'guest';
+  const uidTail = isGuestUid ? 'GUEST' : rawUid.slice(-4).toUpperCase();
+  const cloudUid = isGuestUid
+    ? 'visitor#local'
+    : phone
+      ? `merchant_${phone}`
+      : `member_${uidTail.toLowerCase()}`;
+
   // Simulated recent financial transactions
   const financialRecords = [
     {
@@ -826,7 +848,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
             <div className="flex flex-col leading-tight min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
                 <span className="text-xs font-bold text-neutral-900 tracking-tight truncate">{nickname || '张伟 (店长)'}</span>
-                <span className="text-[10px] whitespace-nowrap shrink-0 bg-black/[0.05] text-neutral-500 font-medium px-1.5 py-0.2 rounded ring-1 ring-black/[0.05]">UID: {String(userProfile.uid || 'GUEST').slice(-4)}</span>
+                <span className="text-[10px] whitespace-nowrap shrink-0 bg-black/[0.05] text-neutral-500 font-medium px-1.5 py-0.2 rounded ring-1 ring-black/[0.05]">UID: {uidTail}</span>
               </div>
               <div className="flex items-center gap-1 text-[11px] text-neutral-500 mt-1 min-w-0">
                 <span className="font-medium whitespace-nowrap">{phone || '未绑定手机号'}</span>
@@ -846,18 +868,46 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
           </div>
         </section>
 
-        {/* ===== 胶囊导航 ===== */}
-        <nav className="bg-white/72 backdrop-blur-xl rounded-2xl p-1.5 ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] flex items-center gap-1 overflow-x-auto scrollbar-none" data-purpose="tab-navigator">
+        {/* ===== 分段控件 TAB（灰底轨道 + 白色滑动胶囊，仿母版性别分段） ===== */}
+        <nav
+          role="tablist"
+          aria-label="资料分区"
+          data-purpose="tab-navigator"
+          className="relative grid grid-cols-5 bg-black/[0.045] rounded-full p-1 ring-1 ring-black/[0.05] shadow-[inset_0_1px_2px_rgba(17,24,39,0.045)]"
+        >
+          {/* 滑动白胶囊：位置随 activeTabIndex 平移，宽度恒为 1/5 */}
+          <span
+            aria-hidden="true"
+            className="absolute top-1 bottom-1 rounded-full bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(17,24,39,0.1),0_2px_8px_-2px_rgba(17,24,39,0.14)] transition-[left] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] pointer-events-none"
+            style={{
+              width: `calc((100% - 0.5rem) / ${tabsList.length})`,
+              left: `calc(0.25rem + (100% - 0.5rem) / ${tabsList.length} * ${activeTabIndex})`
+            }}
+          />
           {tabsList.map((t) => {
             const Icon = t.icon;
             const isActive = activeTab === t.id;
             return (
-              <button key={t.id} type="button" data-tab={t.id} id={`tab-nav-${t.id}`} onClick={() => setActiveTab(t.id)}
-                className={`flex-1 shrink-0 h-8 px-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition ${
-                  isActive ? 'bg-neutral-900/[0.07] text-neutral-950 font-bold' : 'text-neutral-500 hover:text-neutral-900 hover:bg-black/[0.03]'
-                }`}>
-                <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-brand-emerald' : 'text-neutral-400'}`} />
-                {t.label}
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-controls={`tab-panel-${t.id.replace('tab-', '')}`}
+                data-tab={t.id}
+                id={`tab-nav-${t.id}`}
+                onClick={() => setActiveTab(t.id)}
+                className={`relative z-10 h-9 px-0.5 rounded-full flex items-center justify-center gap-1 text-[11px] sm:text-xs whitespace-nowrap cursor-pointer transition-colors duration-200 ${
+                  isActive
+                    ? 'text-neutral-900 font-black'
+                    : 'text-neutral-500 font-semibold hover:text-neutral-800'
+                }`}
+              >
+                <Icon
+                  className={`w-3.5 h-3.5 shrink-0 transition-colors ${isActive ? 'text-brand-emerald' : 'text-neutral-400'}`}
+                  strokeWidth={isActive ? 2.4 : 2}
+                />
+                <span className="truncate">{t.label}</span>
               </button>
             );
           })}
@@ -1202,7 +1252,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
               <div className="divide-y divide-black/[0.05]">
                 <div className="flex items-center justify-between gap-4 py-3.5">
                   <span className="text-xs font-bold text-neutral-900">云端唯一 UID</span>
-                  <span className="text-xs text-neutral-600 tabular-nums truncate max-w-[220px]">merchant_{phone}</span>
+                  <span className="text-xs text-neutral-600 tabular-nums truncate max-w-[220px]">{cloudUid}</span>
                 </div>
                 <div className="flex items-center justify-between gap-4 py-3.5">
                   <span className="text-xs font-bold text-neutral-900">硬件签名令牌</span>
