@@ -23,28 +23,30 @@ const ctx = await browser.newContext({
 const page = await ctx.newPage();
 
 /**
- * dev 环境（127.0.0.1:3000）访问云 API 属跨源，Caddy 对 OPTIONS 预检一律 403，
- * 菜单会拉不到、首屏显示「未找到符合条件的菜品」。这里用路由代理转发，
- * 绕开 CORS —— 被测页面与云端 API 仍是真实的。
+ * 仅 dev 需要代理：127.0.0.1:3000 访问云 API 属跨源，Caddy 预检一律 403。
+ * 生产（http://8.218.78.55/）本来就与 API 同源，再套一层代理会干扰资源与
+ * 页面自身请求的加载，必须跳过。
  */
-await page.route('http://8.218.78.55/**', async (route) => {
-  const req = route.request();
-  try {
-    const res = await fetch(req.url(), {
-      method: req.method(),
-      headers: req.headers(),
-      body: ['GET', 'HEAD'].includes(req.method()) ? undefined : req.postData() ?? undefined
-    });
-    const body = await res.text();
-    await route.fulfill({
-      status: res.status,
-      headers: { 'content-type': res.headers.get('content-type') || 'application/json' },
-      body
-    });
-  } catch {
-    await route.abort();
-  }
-});
+if (!BASE.includes('8.218.78.55')) {
+  await page.route('http://8.218.78.55/**', async (route) => {
+    const req = route.request();
+    try {
+      const res = await fetch(req.url(), {
+        method: req.method(),
+        headers: req.headers(),
+        body: ['GET', 'HEAD'].includes(req.method()) ? undefined : req.postData() ?? undefined
+      });
+      const body = await res.text();
+      await route.fulfill({
+        status: res.status,
+        headers: { 'content-type': res.headers.get('content-type') || 'application/json' },
+        body
+      });
+    } catch {
+      await route.abort();
+    }
+  });
+}
 
 const log = [];
 const errors = [];
@@ -59,14 +61,21 @@ const shot = async (name) => {
   }
 };
 const click = async (sel, wait = 1200, force = false) => {
+  const loc = page.locator(sel).first();
+  // 先直接点（生产实测最稳），失败再退回「滚动到可视区 + 强制点击」
   try {
-    const loc = page.locator(sel).first();
-    await loc.scrollIntoViewIfNeeded({ timeout: 2500 }).catch(() => {});
-    await loc.click({ timeout: 3500, force });
+    await loc.click({ timeout: 3000, force });
     await page.waitForTimeout(wait);
     return true;
   } catch {
-    return false;
+    try {
+      await loc.scrollIntoViewIfNeeded({ timeout: 2000 });
+      await loc.click({ timeout: 3000, force: true });
+      await page.waitForTimeout(wait);
+      return true;
+    } catch {
+      return false;
+    }
   }
 };
 const clickText = async (t, wait = 1200) => {
@@ -87,12 +96,16 @@ for (const t of ['以后再说', '暂不领取', '知道了']) {
 
 /* ---- 1. 购物车：先加两件餐品 ---- */
 for (let i = 0; i < 2; i++) {
-  if (await click('button:has-text("选规格")', 1400)) {
-    if (!(await click('button:has-text("加入购物车")', 1400))) {
+  if (await click('button:has-text("选规格")', 1600)) {
+    if (!(await click('button:has-text("加入购物车")', 1600))) {
       await click('button:has(svg.lucide-x)', 600);
     }
   }
+  // 弹层未关会挡住底部购物车条，先确保回到列表
+  await page.keyboard.press('Escape').catch(() => {});
+  await click('button:has(svg.lucide-x)', 400);
 }
+await page.waitForTimeout(600);
 if (await click('[title="查看购物车选购清单"]', 1800)) {
   await shot('01-cart');
   // 履约模式三选一
