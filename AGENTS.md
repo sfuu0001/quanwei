@@ -61,6 +61,60 @@ Vite 产物文件名自带内容哈希（`index-b1hm9_fh.js`、`Chat-HistoryMess
 
 > 第 1 节「腾讯云 COS / 静态托管」是历史方案，**当前生产不走 COS**；`npm run deploy:cos` 仅在做 COS 侧验时使用，不作为发布动作。
 
+### 构建指纹与可复现性（2026-11-20 定案，改构建配置前必读）
+
+**一句话：版本号只能跟「源码内容」绑定，绝不能跟「构建时刻」绑定。**
+
+为什么：Vite 的文件名 = 内容哈希。任何随构建变化的量（`Date.now()`、`new Date()`、随机 id、pid）
+只要进了 bundle，同一份源码每次构建的产物名就不一样 → 「同名 = 同内容」失效 → 增量发布退化成全量。
+历史事故：`v2.9.${Date.now()}` 曾让「改一个页面」变成「139 个分片换名、每次上传 7MB」。
+
+**唯一的版本串来源**：`vite.config.ts` → `resolveBuildStamp()`，产物形如
+
+| 状态 | 版本串 | 含义 |
+| :--- | :--- | :--- |
+| 干净树 | `v2.9.<hash8>` | 构建输入内容的哈希（`git ls-tree -r HEAD -- <BUILD_INPUTS>` 的 sha1 前 8 位） |
+| 有未提交改动 | `v2.9.<hash8>-dirty.<diff6>` | 额外带上改动 diff 的指纹，不同改法不同号 |
+| 环境变量覆盖 | `APP_BUILD_VERSION` 原值 | CI / 指定发布号时使用 |
+| 无 git | `v2.9.local` | **会告警**；该产物不参与版本对比，不要拿来发布 |
+
+`BUILD_INPUTS` = `src` / `public` / `index.html` / `vite.config.ts` / `package.json` / `package-lock.json` / `tsconfig.json`。
+**只对这些路径做哈希**，所以改 `AGENTS.md`、`docs/`、截图不会让版本号和 100+ 分片重算。
+⚠ 新增「影响产物的根级配置」（例如 `postcss.config.js`、新的代码生成目录）时，**必须同步把路径加进这张表**，否则版本号不跟着变。
+
+**四条硬规则**
+
+1. `vite.config.ts` 的 `define` 里**禁止**出现任何随构建变化的量（时间、随机、pid、机器名、路径）。
+   需要展示构建时间 → 用运行时时间，不要塞进包。
+2. `__APP_BUILD_TIMESTAMP__` 固定空串（全仓无消费方，留着只是噪声）。
+3. 每次部署都记录**源码内容指纹 + 环境指纹**：`latest.meta` = `COMMIT TS tree=<hash8> node=<ver> lock=<lockfile hash8>`。
+   首字段必须是 commit —— 部署脚本靠它做「回退式部署拦截」的祖先校验。
+4. 脏树产物**禁止上生产**。`--allow-dirty` 只用于本地排查；线上版本必须能对应一个 commit。
+
+**发布前自检（改了构建配置 / 依赖 / 版本逻辑后必跑）**
+
+```bash
+npm run build && md5sum dist/index.html
+npm run build && md5sum dist/index.html   # 两行 md5 必须完全一致
+bash scripts/deploy-prod.sh --dry-run      # 无源码改动时应为：新分片 0 个 / 上传 0 KB
+```
+
+**产物 md5 与线上对不上时的排查表**
+
+| 现象 | 判断 | 处理 |
+| :--- | :--- | :--- |
+| `tree=` 不同 | 构建输入内容真的变了 | 正常发布 |
+| `tree=` 相同、`lock=` 不同 | 依赖树漂移 | 恢复 lockfile → `npm ci` → 重建 |
+| `tree=` 相同、`node=` 不同 | 构建环境漂移 | 用 meta 记录的 node 版本重建 |
+| 版本串带 `-dirty` | 有未提交的构建输入改动 | 先 commit；不要 `--allow-dirty` 上线 |
+| 版本串是 `v2.9.local` | 构建机上没有 `.git` | 在仓库内构建，或注入 `APP_BUILD_VERSION` |
+
+**已知边界（不改，认了）**
+
+- 「内容相同」不等于「版本相同」：只改文档不影响版本号（已做路径隔离），但改注释/空行属于 `src` 内容，仍会变一次。
+- 同一份内容跨机器构建，node / 依赖版本不同仍可能产出不同哈希 —— 这是环境漂移的**可见信号**，靠 `node=` / `lock=` 对比定位，不要试图抹平。
+- `git diff HEAD` 对二进制改动只记「Binary files differ」，极端情况下不同图片改动可能撞同一个 diff 指纹（实际影响：脏树版本号重复，而脏树本就不允许发布）。
+
 ---
 
 ## 1. 腾讯云静态网站托管与 COS 配置

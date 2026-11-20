@@ -27,13 +27,32 @@ function resolveBuildStamp(): { version: string; timestamp: string; source: 'env
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore']
     };
-    // 版本串取「源码树哈希」而不是 commit 号：
-    //   ① rebase / amend / 空提交只改 commit，不改树内容 → 版本号不会无故变；
-    //   ② 同一份文件内容在任何分支/任何机器上都是同一个版本号，真正内容寻址。
-    //   commit 号另记在构建日志与部署 meta 里，保留可追溯性。
-    const tree = execSync('git show -s --format=%T HEAD', opt).trim().slice(0, 8);
-    // 脏树：用 diff 内容哈希区分「改了什么」，而不是只标一个 -dirty
-    const dirtyDiff = execSync('git diff HEAD', { ...opt, maxBuffer: 32 * 1024 * 1024 });
+    // 参与构建的路径：只对这些做内容哈希。
+    // 好处：改 AGENTS.md / docs / 截图不会改版本号、不会让 100+ 分片重新换名；
+    // 代价：新增会影响产物的根级配置时，必须把路径补进这张表（否则版本号不跟着变）。
+    const BUILD_INPUTS = [
+      'src',
+      'public',
+      'index.html',
+      'vite.config.ts',
+      'package.json',
+      'package-lock.json',
+      'tsconfig.json'
+    ];
+    const paths = BUILD_INPUTS.join(' ');
+    // 版本串 = 构建输入内容的哈希（git blob 列表），不是 commit 号：
+    //   ① rebase / amend / 空提交只改 commit，不改内容 → 版本号不会无故变；
+    //   ② 同一份内容在任何分支/任何机器上都是同一个版本号，真正内容寻址。
+    const listing = execSync(`git ls-tree -r HEAD -- ${paths}`, {
+      ...opt,
+      maxBuffer: 64 * 1024 * 1024
+    });
+    const tree = createHash('sha1').update(listing).digest('hex').slice(0, 8);
+    // 脏树：只统计构建输入范围内的改动，并用 diff 内容哈希区分「改了什么」
+    const dirtyDiff = execSync(`git diff HEAD -- ${paths}`, {
+      ...opt,
+      maxBuffer: 64 * 1024 * 1024
+    });
     let dirtySuffix = '';
     if (dirtyDiff.trim().length > 0) {
       const h = createHash('sha1').update(dirtyDiff).digest('hex').slice(0, 6);
