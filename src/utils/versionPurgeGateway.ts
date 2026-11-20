@@ -173,9 +173,18 @@ async function purgeIndexedDbVaults(): Promise<boolean> {
 }
 
 /**
+ * 清理作用域：
+ * - `version`：发版触发的自动清理。**保留**商家经营数据（菜单本体 / 沽清 / 渠道 / 字段覆盖），
+ *   因为那是不可从云端完整重建的真值（dishToRow 不承接 available）。
+ * - `manual`：用户主动点「本地强刷」时的清理。语义是「清空本地 → 回到云端权威」，
+ *   菜品域也必须清，否则按钮名不副实（本地脏菜单会一直留着）。
+ */
+export type PurgeScope = 'version' | 'manual';
+
+/**
  * 清理 LocalStorage 中所有敏感用户数据与文件残留
  */
-function purgeLocalStorageUserData(): number {
+function purgeLocalStorageUserData(scope: PurgeScope = 'version'): number {
   if (typeof window === 'undefined' || !window.localStorage) return 0;
 
   let purgedCount = 0;
@@ -187,12 +196,20 @@ function purgeLocalStorageUserData(): number {
       const key = localStorage.key(i);
       if (!key) continue;
 
-      // 命中白名单则保留
-      if (WHITELIST_STORAGE_KEYS.has(key)) continue;
-
-      // 【2026-11-20】菜品域整体免疫：菜单本体与任何 obsidian_dish_* 覆盖层（沽清/渠道/字段）
-      // 都不属于“可重建的缓存”，即便日后有人调了白名单也不会被误伤。
-      if (key === 'obsidian_truck_dishes' || key.startsWith('obsidian_dish_')) continue;
+      // 【2026-11-20】菜品域分级处理：发版自动清理必须保住（见 CACHE_LIKE_PREFIXES 复盘），
+      // 手动强刷则按用户意图清掉，让它回到云端权威。
+      // 注意：这里必须**显式加入删除队列**——菜品键既不命中敏感前缀、通常也不超大，
+      // 仅仅“不跳过”是不会被删的（首版实现漏了 continue，导致手动强刷清不掉菜单）。
+      const isDishDomainKey = key === 'obsidian_truck_dishes' || key.startsWith('obsidian_dish_');
+      if (isDishDomainKey) {
+        if (scope === 'version') continue;
+        keysToRemove.push(key);
+        continue;
+      }
+      if (WHITELIST_STORAGE_KEYS.has(key)) {
+        // 命中白名单则保留
+        continue;
+      }
 
       // 租户策略、沙箱隔离配置、餐车设置与工作台显示偏好永久保留，防误清除
       if (key.startsWith('obsidian:t_') || key.startsWith('obsidian_truck_expand_') || key.startsWith('obsidian_workspace_')) continue;
@@ -314,8 +331,8 @@ export async function manualForceCloudPurgeAndReload(): Promise<void> {
 
   console.log('[VersionPurgeGateway] 用户手动触发一键云端强制刷新与本地清空...');
 
-  // 1. 清空全部 LocalStorage (保留白名单系统偏好)
-  purgeLocalStorageUserData();
+  // 1. 清空全部 LocalStorage（保留白名单系统偏好；菜品域按"回到云端权威"语义一并清空）
+  purgeLocalStorageUserData('manual');
 
   // 2. 清理 SessionStorage 与 Cookie
   try { sessionStorage.clear(); } catch {}

@@ -77,6 +77,35 @@ const checks = [
   ['无运行时报错', errors.length === 0]
 ];
 
+/* ---- 第二段：手动「本地强刷」必须按用户意图清空菜品域（回到云端权威）---- */
+await page.evaluate(() => {
+  localStorage.setItem('obsidian_truck_dishes', JSON.stringify([{ id: 'dish-1', name: '压测菜', price: 1, available: false }]));
+  localStorage.setItem('obsidian_dish_availability_overrides', JSON.stringify({ 'dish-1': false }));
+  localStorage.setItem('obsidian_truck_info', JSON.stringify({ id: 'keep-me' }));
+});
+await page.evaluate(async () => {
+  const mod = await import('/src/utils/versionPurgeGateway.ts');
+  void mod.manualForceCloudPurgeAndReload();
+});
+await page.waitForTimeout(9000);
+
+const manual = await page.evaluate(() => ({
+  overridesCleared: localStorage.getItem('obsidian_dish_availability_overrides') === null,
+  dishesCleared: (() => {
+    try { return (JSON.parse(localStorage.getItem('obsidian_truck_dishes') || '[]') || []).length === 0; }
+    catch { return false; }
+  })(),
+  whitelistKept: localStorage.getItem('obsidian_truck_info') !== null,
+  versionStamped: !!localStorage.getItem('URBAN_RADAR_ACTIVE_BUILD_VERSION')
+}));
+
+checks.push(
+  ['手动强刷清空沽清覆盖层', manual.overridesCleared === true],
+  ['手动强刷清空本地菜单', manual.dishesCleared === true],
+  ['手动强刷保留白名单配置', manual.whitelistKept === true],
+  ['手动强刷后版本戳已更新', manual.versionStamped === true]
+);
+
 let ok = true;
 for (const [name, pass] of checks) {
   console.log(`${pass ? '✓' : '✗'} ${name}`);
