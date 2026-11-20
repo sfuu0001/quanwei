@@ -914,26 +914,39 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
         </nav>
 
         {/* ===== 内容卡片（母版白卡） ===== */}
-        <section className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] p-4 sm:p-5">
+        <section className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] p-3.5 sm:p-4">
 
           {/* TAB 1: 基本资料 */}
           {activeTab === 'tab-profile' && (
-            <div className="animate-in fade-in duration-normal" id="tab-panel-profile">
-              <div className="flex items-center gap-2 pb-3 border-b border-black/[0.05]">
-                <div className="w-2 h-2 rounded-full bg-brand-emerald" />
-                <h3 className="text-base font-black tracking-tight text-neutral-900">基本资料</h3>
+            <div className="animate-in fade-in duration-normal space-y-2.5" id="tab-panel-profile">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-brand-emerald" />
+                  <h3 className="text-base font-black tracking-tight text-neutral-900">基本资料</h3>
+                </div>
+                <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ring-1 ${nickname && phone ? 'text-emerald-700 bg-emerald-50/70 ring-emerald-600/20' : 'text-amber-700 bg-amber-50/70 ring-amber-600/20'}`}>
+                  {nickname && phone ? '档案已完善' : '待补齐手机号'}
+                </span>
               </div>
 
-              {/* 头像 */}
-              <div className="py-4 border-b border-black/[0.05]">
-                <div className="text-[11px] font-bold text-neutral-500 mb-2.5">数字头像</div>
+              <div className="grid gap-2.5 md:grid-cols-2 md:items-start">
+              <div className="space-y-2.5">
+
+              {/* 区块 1：数字头像 */}
+              <div className="rounded-xl bg-black/[0.02] ring-1 ring-black/[0.04] p-3">
+                <div className="flex items-baseline justify-between mb-2.5">
+                  <span className="text-[11px] font-black text-neutral-500 tracking-wide">数字头像</span>
+                  <span className="text-[10px] text-neutral-400">点选即生效</span>
+                </div>
                 <div className="flex flex-wrap gap-2" id="avatar-container">
                   {avatarPresets.map((icon, idx) => {
                     const isSelected = avatar === icon;
                     return (
                       <button key={icon} type="button" data-avatar-id={idx + 1} onClick={() => setAvatar(icon)}
-                        className={`w-10 h-10 rounded-full flex items-center justify-center text-xl transition cursor-pointer ${
-                          isSelected ? 'ring-2 ring-brand-emerald bg-emerald-50/60' : 'bg-black/[0.03] ring-1 ring-black/[0.05] hover:bg-black/[0.05]'
+                        className={`w-9 h-9 rounded-full flex items-center justify-center text-lg transition cursor-pointer ${
+                          isSelected
+                            ? 'bg-white ring-2 ring-brand-emerald ring-offset-2 ring-offset-[#fafaf8] shadow-[0_2px_8px_-2px_rgba(5,150,105,0.35)]'
+                            : 'bg-white/70 ring-1 ring-black/[0.06] hover:bg-white hover:ring-black/[0.14] hover:-translate-y-0.5'
                         }`}>
                         {icon}
                       </button>
@@ -942,29 +955,53 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                 </div>
               </div>
 
-              <div className="divide-y divide-black/[0.05]">
+              {/* 区块 2：个性签名 */}
+              <div className="rounded-xl bg-black/[0.02] ring-1 ring-black/[0.04] p-3">
+                <div className="flex items-baseline justify-between mb-2">
+                  <span className="text-[11px] font-black text-neutral-500 tracking-wide">个性签名</span>
+                  <span className={`text-[10px] tabular-nums ${bio.length >= 55 ? 'text-amber-600 font-bold' : 'text-neutral-400'}`}>{bio.length}/60</span>
+                </div>
+                <textarea id="bio" rows={3} value={bio} maxLength={60} onChange={(e) => setBio(e.target.value)} placeholder="写点什么..."
+                  className="w-full p-2.5 rounded-lg bg-white ring-1 ring-black/[0.06] focus:ring-2 focus:ring-emerald-600/35 focus:border-emerald-600 border border-transparent outline-none text-xs leading-relaxed text-neutral-900 transition resize-none placeholder:text-neutral-300" />
+                <div className="text-[10px] text-neutral-400 mt-1.5">展示在雷达卡片与商家端</div>
+              </div>
+              </div>
+
+              {/* 区块 3：身份档案 */}
+              <div className="rounded-xl bg-black/[0.02] ring-1 ring-black/[0.04] px-3 pb-1">
+                <div className="flex items-baseline justify-between pt-3">
+                  <span className="text-[11px] font-black text-neutral-500 tracking-wide">身份档案</span>
+                  <span className="text-[10px] text-neutral-400">仅自己与商家可见</span>
+                </div>
+              <div className="divide-y divide-black/[0.04]">
                 {/* 昵称 */}
-                <div className="flex items-center justify-between gap-4 py-3.5">
-                  <label className="text-xs font-bold text-neutral-900 shrink-0" htmlFor="nickname">公开昵称</label>
-                  <div className="relative w-full max-w-[220px]">
+                <div className="flex items-center justify-between gap-3 py-2.5">
+                  <div className="min-w-0">
+                    <label className="text-xs font-bold text-neutral-900" htmlFor="nickname">公开昵称</label>
+                    <div className="text-[10px] text-neutral-400 mt-0.5">展示在订单与雷达卡片</div>
+                  </div>
+                  <div className="relative w-full max-w-[200px] shrink-0">
                     <input id="nickname" type="text" value={nickname} maxLength={20} onChange={(e) => setNickname(e.target.value)} placeholder="输入您的称呼"
-                      className="w-full h-8 px-3 pr-11 rounded-lg border border-neutral-200 bg-white/80 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none text-xs text-neutral-900 transition tabular-nums" />
+                      className="w-full h-9 px-3 pr-11 rounded-lg bg-white ring-1 ring-black/[0.06] focus:ring-2 focus:ring-emerald-600/35 focus:border-emerald-600 border border-transparent outline-none text-xs text-neutral-900 transition tabular-nums placeholder:text-neutral-300" />
                     <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-neutral-400 tabular-nums">{nickname.length}/20</span>
                   </div>
                 </div>
 
                 {/* 手机号 */}
-                <div className="py-3.5">
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="text-xs font-bold text-neutral-900">绑定手机号</span>
-                      {phone ? <span className="text-[10px] font-bold text-emerald-700 flex items-center gap-0.5"><ShieldCheck className="w-3 h-3" />已验证</span>
-                        : <span className="text-[10px] font-bold text-amber-600 flex items-center gap-0.5"><AlertCircle className="w-3 h-3" />未绑定</span>}
+                <div className="py-2.5">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-xs font-bold text-neutral-900">绑定手机号</span>
+                        {phone ? <span className="text-[10px] font-bold text-emerald-700 flex items-center gap-0.5"><ShieldCheck className="w-3 h-3" />已验证</span>
+                          : <span className="text-[10px] font-bold text-amber-600 flex items-center gap-0.5"><AlertCircle className="w-3 h-3" />未绑定</span>}
+                      </div>
+                      <div className="text-[10px] text-neutral-400 mt-0.5">用于登录与订单通知</div>
                     </div>
                     {!isBindOpen && (
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs text-neutral-500 tabular-nums">{phone ? (phone.slice(0, 3) + '****' + phone.slice(-4)) : '尚未绑定'}</span>
-                        <button type="button" onClick={openBindPanel} className="h-7 px-3 rounded-full bg-black/[0.05] hover:bg-black/[0.09] ring-1 ring-black/[0.07] text-neutral-700 text-[11px] font-bold transition cursor-pointer">{phone ? '更换' : '去绑定'}</button>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <span className="text-xs text-neutral-600 tabular-nums">{phone ? (phone.slice(0, 3) + '****' + phone.slice(-4)) : '尚未绑定'}</span>
+                        <button type="button" onClick={openBindPanel} className="h-7 px-2.5 rounded-lg bg-white ring-1 ring-black/[0.06] hover:bg-black/[0.03] hover:ring-black/[0.12] text-neutral-700 text-[11px] font-bold transition cursor-pointer">{phone ? '更换' : '去绑定'}</button>
                       </div>
                     )}
                   </div>
@@ -1011,12 +1048,15 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                 </div>
 
                 {/* 性别 */}
-                <div className="flex items-center justify-between gap-4 py-3.5">
-                  <span className="text-xs font-bold text-neutral-900 shrink-0">性别称谓</span>
-                  <div className="inline-flex rounded-full bg-black/[0.05] p-0.5">
+                <div className="flex items-center justify-between gap-3 py-2.5">
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-neutral-900">性别称谓</span>
+                    <div className="text-[10px] text-neutral-400 mt-0.5">影响称呼与推荐</div>
+                  </div>
+                  <div className="inline-flex rounded-full bg-black/[0.03] ring-1 ring-black/[0.04] p-1 shrink-0">
                     {[{ val: 'secret', label: '保密' }, { val: 'male', label: '先生' }, { val: 'female', label: '女士' }].map((item) => (
                       <button key={item.val} type="button" onClick={() => setGender(item.val as any)}
-                        className={`h-7 px-3 rounded-full text-[11px] font-bold cursor-pointer transition ${gender === item.val ? 'bg-white text-neutral-900 shadow-xs' : 'text-neutral-500 hover:text-neutral-900'}`}>
+                        className={`h-7 px-3 rounded-full text-[11px] font-bold cursor-pointer transition ${gender === item.val ? 'bg-white text-neutral-900 shadow-[0_1px_2px_rgba(17,24,39,0.1)] ring-1 ring-black/[0.06]' : 'text-neutral-500 hover:text-neutral-900'}`}>
                         {item.label}
                       </button>
                     ))}
@@ -1024,47 +1064,50 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                 </div>
 
                 {/* 生日 */}
-                <div className="flex items-center justify-between gap-4 py-3.5">
-                  <label className="text-xs font-bold text-neutral-900 shrink-0" htmlFor="birthday">生日</label>
-                  <div className="relative w-full max-w-[220px]">
+                <div className="flex items-center justify-between gap-3 py-2.5">
+                  <div className="min-w-0">
+                    <label className="text-xs font-bold text-neutral-900" htmlFor="birthday">生日</label>
+                    <div className="text-[10px] text-neutral-400 mt-0.5">生日当月赠送甜品券</div>
+                  </div>
+                  <div className="relative w-full max-w-[200px] shrink-0">
                     <input id="birthday" type="text" value={birthday} onChange={(e) => setBirthday(e.target.value)} placeholder="YYYY/MM/DD"
-                      className="w-full h-8 px-3 pr-8 rounded-lg border border-neutral-200 bg-white/80 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none text-xs text-neutral-900 transition tabular-nums" />
+                      className="w-full h-9 px-3 pr-8 rounded-lg bg-white ring-1 ring-black/[0.06] focus:ring-2 focus:ring-emerald-600/35 focus:border-emerald-600 border border-transparent outline-none text-xs text-neutral-900 transition tabular-nums placeholder:text-neutral-300" />
                     <Calendar className="w-3.5 h-3.5 text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
-
-                {/* 签名 */}
-                <div className="flex items-start justify-between gap-4 py-3.5">
-                  <div className="shrink-0 pt-1.5">
-                    <label className="text-xs font-bold text-neutral-900" htmlFor="bio">个性签名</label>
-                    <div className="text-[10px] text-neutral-400 tabular-nums mt-1">{bio.length}/60</div>
-                  </div>
-                  <textarea id="bio" rows={3} value={bio} maxLength={60} onChange={(e) => setBio(e.target.value)} placeholder="写点什么..."
-                    className="w-full max-w-[280px] p-2.5 rounded-lg border border-neutral-200 bg-white/80 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none text-xs text-neutral-900 transition resize-none" />
                 </div>
+              </div>
               </div>
             </div>
           )}
 
           {/* TAB 2: 就餐偏好 */}
           {activeTab === 'tab-preference' && (
-            <div className="animate-in fade-in duration-normal" id="tab-panel-preference">
-              <div className="flex items-center justify-between pb-3 border-b border-black/[0.05]">
+            <div className="animate-in fade-in duration-normal space-y-2.5" id="tab-panel-preference">
+              <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-brand-emerald" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-brand-emerald" />
                   <h3 className="text-base font-black tracking-tight text-neutral-900">就餐偏好</h3>
                 </div>
-                <button type="button" onClick={handleResetToInitial} className="text-[11px] text-neutral-400 hover:text-neutral-700 cursor-pointer">恢复默认</button>
+                <button type="button" onClick={handleResetToInitial} className="h-7 px-2.5 rounded-lg bg-white ring-1 ring-black/[0.06] hover:bg-black/[0.03] hover:ring-black/[0.12] text-[11px] font-bold text-neutral-500 cursor-pointer transition">恢复默认</button>
               </div>
 
-              <div className="py-4 border-b border-black/[0.05]">
-                <div className="text-[11px] font-bold text-neutral-500 mb-2.5">默认辣度</div>
-                <div className="flex flex-wrap gap-2">
+              {/* 区块 1：默认辣度 */}
+              <div className="rounded-xl bg-black/[0.02] ring-1 ring-black/[0.04] p-3">
+                <div className="flex items-baseline justify-between mb-2.5">
+                  <span className="text-[11px] font-black text-neutral-500 tracking-wide">默认辣度</span>
+                  <span className="text-[10px] text-neutral-400">下单自动带入</span>
+                </div>
+                <div className="inline-flex flex-wrap gap-1.5 p-1 rounded-full bg-black/[0.03] ring-1 ring-black/[0.04]">
                   {[{ id: 'none', label: '免辣' }, { id: 'mild', label: '微辣' }, { id: 'medium', label: '中辣' }, { id: 'hot', label: '重辣' }].map((item) => {
                     const isSel = spiciness === item.id;
                     return (
                       <button key={item.id} type="button" onClick={() => setSpiciness(item.id as any)}
-                        className={`h-8 px-3.5 rounded-full text-[11px] font-bold cursor-pointer transition ${isSel ? 'bg-white text-emerald-700 border border-emerald-600 ring-1.5 ring-emerald-600/15' : 'bg-white text-neutral-600 border border-neutral-200 hover:border-neutral-300'}`}>
+                        className={`h-7 px-3.5 rounded-full text-[11px] font-bold cursor-pointer transition ${
+                          isSel
+                            ? 'bg-white text-emerald-700 ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(17,24,39,0.1)]'
+                            : 'text-neutral-500 hover:text-neutral-900'
+                        }`}>
                         {item.label}
                       </button>
                     );
@@ -1072,46 +1115,61 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                 </div>
               </div>
 
-              <div className="divide-y divide-black/[0.05]">
+              {/* 区块 2：下单开关 */}
+              <div className="rounded-xl bg-black/[0.02] ring-1 ring-black/[0.04] px-3 pb-1">
+                <div className="flex items-baseline justify-between pt-3">
+                  <span className="text-[11px] font-black text-neutral-500 tracking-wide">下单偏好</span>
+                  <span className="text-[10px] text-neutral-400 tabular-nums">已开启 {[ecoMode, autoCoupons, silentCall].filter(Boolean).length}/3</span>
+                </div>
+              <div className="divide-y divide-black/[0.04]">
                 {[
-                  { icon: Leaf, title: '低碳就餐（免一次性餐具）', sub: '每次点单 +5 积分', val: ecoMode, set: () => setEcoMode(!ecoMode) },
-                  { icon: Tag, title: '自动选用最优满减券', sub: '省心立减', val: autoCoupons, set: () => setAutoCoupons(!autoCoupons) },
-                  { icon: BellOff, title: '免电话打扰', sub: '仅短信或雷达提醒', val: silentCall, set: () => setSilentCall(!silentCall) }
+                  { icon: Leaf, title: '低碳就餐（免一次性餐具）', sub: '每次点单 +5 积分', val: ecoMode, set: () => setEcoMode(!ecoMode), tone: 'bg-emerald-50 text-emerald-700' },
+                  { icon: Tag, title: '自动选用最优满减券', sub: '省心立减', val: autoCoupons, set: () => setAutoCoupons(!autoCoupons), tone: 'bg-sky-50 text-sky-700' },
+                  { icon: BellOff, title: '免电话打扰', sub: '仅短信或雷达提醒', val: silentCall, set: () => setSilentCall(!silentCall), tone: 'bg-amber-50 text-amber-700' }
                 ].map((row) => {
                   const Icon = row.icon;
                   return (
-                    <div key={row.title} className="flex items-center justify-between gap-4 py-3.5">
+                    <div key={row.title} className="flex items-center justify-between gap-3 py-2.5">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-8 h-8 rounded-lg bg-black/[0.05] flex items-center justify-center text-neutral-700 flex-shrink-0"><Icon className="w-4 h-4" /></div>
+                        <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 ${row.tone}`}><Icon className="w-4 h-4" /></div>
                         <div className="min-w-0">
                           <div className="text-xs font-bold text-neutral-900 truncate">{row.title}</div>
-                          <div className="text-[11px] text-neutral-400 mt-0.5">{row.sub}</div>
+                          <div className="text-[10px] text-neutral-400 mt-0.5">{row.sub}</div>
                         </div>
                       </div>
-                      <button type="button" onClick={row.set} aria-label={row.title}
-                        className={`w-10 h-6 rounded-full p-0.5 transition-colors cursor-pointer shrink-0 ${row.val ? 'bg-emerald-600' : 'bg-neutral-300'}`}>
-                        <div className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${row.val ? 'translate-x-4' : 'translate-x-0'}`} />
+                      <button type="button" onClick={row.set} aria-label={row.title} aria-pressed={!!row.val}
+                        className={`relative w-9 h-5 rounded-full transition-colors cursor-pointer shrink-0 ${row.val ? 'bg-emerald-600' : 'bg-neutral-300'}`}>
+                        <span className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow-[0_1px_2px_rgba(17,24,39,0.25)] transition-transform ${row.val ? 'translate-x-4' : 'translate-x-0'}`} />
                       </button>
                     </div>
                   );
                 })}
               </div>
+              </div>
 
-              <div className="pt-4 border-t border-black/[0.05]">
-                <div className="text-[11px] font-bold text-neutral-500 mb-2.5">忌口标签</div>
-                <div className="flex flex-wrap gap-1.5 mb-3">
+              {/* 区块 3：忌口标签 */}
+              <div className="rounded-xl bg-black/[0.02] ring-1 ring-black/[0.04] p-3">
+                <div className="flex items-baseline justify-between mb-2.5">
+                  <span className="text-[11px] font-black text-neutral-500 tracking-wide">忌口标签</span>
+                  <span className="text-[10px] text-neutral-400 tabular-nums">已选 {dietaryPresets.filter((t) => dietaryNotes.includes(t)).length} 项</span>
+                </div>
+                <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-black/[0.03] ring-1 ring-black/[0.04] mb-2.5 max-w-full">
                   {dietaryPresets.map((tag) => {
                     const isIncluded = dietaryNotes.includes(tag);
                     return (
-                      <button key={tag} type="button" onClick={() => handleToggleDietaryTag(tag)}
-                        className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border cursor-pointer transition ${isIncluded ? 'bg-neutral-900 text-white border-neutral-900' : 'bg-white text-neutral-600 border-neutral-200 hover:border-neutral-300'}`}>
+                      <button key={tag} type="button" onClick={() => handleToggleDietaryTag(tag)} aria-pressed={isIncluded}
+                        className={`h-7 px-2.5 rounded-lg text-[11px] font-semibold cursor-pointer transition ${
+                          isIncluded
+                            ? 'bg-white text-neutral-900 ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(17,24,39,0.1)]'
+                            : 'text-neutral-500 hover:bg-white/70 hover:text-neutral-900'
+                        }`}>
                         {tag}
                       </button>
                     );
                   })}
                 </div>
                 <input id="dietary-notes" type="text" value={dietaryNotes} onChange={(e) => setDietaryNotes(e.target.value)} placeholder="其他过敏原或备注"
-                  className="w-full max-w-[320px] h-8 px-3 rounded-lg border border-neutral-200 bg-white/80 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none text-xs text-neutral-900 transition" />
+                  className="block w-full max-w-[320px] h-9 px-3 rounded-lg bg-white ring-1 ring-black/[0.06] focus:ring-2 focus:ring-emerald-600/35 focus:border-emerald-600 border border-transparent outline-none text-xs text-neutral-900 transition placeholder:text-neutral-300" />
               </div>
             </div>
           )}
@@ -1121,26 +1179,32 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
             <div className="animate-in fade-in duration-normal" id="tab-panel-address">
               <div className="flex items-center justify-between pb-3 border-b border-black/[0.05]">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-brand-emerald" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-brand-emerald" />
                   <h3 className="text-base font-black tracking-tight text-neutral-900">常用地址 · {addresses.length} 处</h3>
                 </div>
                 <button type="button" id="btn-add-address" onClick={() => { setIsAddingAddress(true); setEditingAddress(null); setAddrName(nickname); setAddrPhone(phone); setAddrLocation(''); setAddrHouseNumber(''); setAddrDetail(''); setAddrRemarks(''); setAddrLat(31.2435); setAddrLng(121.469); }}
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-black/[0.05] hover:bg-black/[0.09] ring-1 ring-black/[0.07] text-neutral-700 text-xs font-bold transition cursor-pointer"><Plus className="w-3.5 h-3.5" />新增地址</button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5 py-3">
-                {([
-                  { key: 'all', label: '全部' }, { key: '公司', label: '写字楼' }, { key: '家', label: '住宅' }, { key: '学校', label: '高校' }, { key: '其他', label: '临时' }
-                ] as const).map((item) => (
-                  <button key={item.key} type="button" onClick={() => setAddressTagFilter(item.key as any)}
-                    className={`h-8 px-3.5 rounded-full text-xs font-semibold transition cursor-pointer ${addressTagFilter === item.key ? 'bg-neutral-900/[0.07] text-neutral-950 ring-1 ring-neutral-900/10 font-bold' : 'text-neutral-500 hover:text-neutral-900 hover:bg-black/[0.03]'}`}>
-                    {item.label}
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-2 py-3">
+                <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-black/[0.03] ring-1 ring-black/[0.04]">
+                  {([
+                    { key: 'all', label: '全部' }, { key: '公司', label: '写字楼' }, { key: '家', label: '住宅' }, { key: '学校', label: '高校' }, { key: '其他', label: '临时' }
+                  ] as const).map((item) => (
+                    <button key={item.key} type="button" onClick={() => setAddressTagFilter(item.key as any)} aria-pressed={addressTagFilter === item.key}
+                      className={`h-7 px-2.5 rounded-lg text-[11px] cursor-pointer transition ${
+                        addressTagFilter === item.key
+                          ? 'bg-white text-neutral-900 font-bold ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(17,24,39,0.1)]'
+                          : 'text-neutral-500 font-semibold hover:bg-white/70 hover:text-neutral-900'
+                      }`}>
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
                 <div className="relative ml-auto w-40">
                   <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input type="text" value={addressSearchQuery} onChange={(e) => setAddressSearchQuery(e.target.value)} placeholder="搜索地址..."
-                    className="w-full h-8 pl-8 pr-3 rounded-lg bg-white/80 border border-neutral-200 text-xs outline-none focus:border-emerald-600" />
+                    className="w-full h-8 pl-8 pr-3 rounded-lg bg-white ring-1 ring-black/[0.06] border border-transparent text-xs outline-none focus:ring-2 focus:ring-emerald-600/35 focus:border-emerald-600 placeholder:text-neutral-300" />
                 </div>
               </div>
 
@@ -1171,9 +1235,12 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[11px] font-bold text-neutral-600">类别</span>
-                    {(['公司', '家', '学校', '其他'] as const).map((tag) => (
-                      <button key={tag} type="button" onClick={() => setAddrTag(tag)} className={`h-8 px-3 rounded-full text-xs font-bold border cursor-pointer ${addrTag === tag ? 'bg-neutral-900 text-white border-neutral-900' : 'bg-white text-neutral-600 border-neutral-200'}`}>{tag}</button>
-                    ))}
+                    <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-black/[0.03] ring-1 ring-black/[0.04]">
+                      {(['公司', '家', '学校', '其他'] as const).map((tag) => (
+                        <button key={tag} type="button" onClick={() => setAddrTag(tag)}
+                          className={`h-7 px-3 rounded-lg text-[11px] cursor-pointer transition ${addrTag === tag ? 'bg-white text-neutral-900 font-bold ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(17,24,39,0.1)]' : 'text-neutral-500 font-semibold hover:bg-white/70'}`}>{tag}</button>
+                      ))}
+                    </div>
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-[10px] text-neutral-400 flex items-center gap-1"><Compass className="w-3 h-3" />快速导入</span>
@@ -1244,7 +1311,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
             <div className="animate-in fade-in duration-normal" id="tab-panel-security">
               <div className="flex items-center justify-between pb-3 border-b border-black/[0.05]">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-brand-emerald" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-brand-emerald" />
                   <h3 className="text-base font-black tracking-tight text-neutral-900">安全凭据</h3>
                 </div>
                 <span className="text-[10px] font-bold text-emerald-700 flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />防御生效中</span>
@@ -1275,18 +1342,26 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
           {/* TAB 5: 财务对账 */}
           {activeTab === 'tab-finance' && (
             <div className="animate-in fade-in duration-normal" id="tab-panel-finance">
-              <div className="flex items-center gap-2 pb-3 border-b border-black/[0.05]">
-                <div className="w-2 h-2 rounded-full bg-brand-emerald" />
-                <h3 className="text-base font-black tracking-tight text-neutral-900">财务对账</h3>
+              <div className="flex items-center justify-between pb-2">
+                <div className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-brand-emerald" />
+                  <h3 className="text-base font-black tracking-tight text-neutral-900">财务对账</h3>
+                </div>
+                <span className="text-[10px] text-neutral-400">流水实时同步</span>
               </div>
-              <div className="grid grid-cols-3 gap-3 py-4">
-                <div className="text-center"><div className="text-[10px] text-neutral-400">可用余额</div><div className="text-xl font-extrabold text-neutral-900 leading-tight tabular-nums mt-1">¥{balance.toFixed(2)}</div></div>
-                <div className="text-center"><div className="text-[10px] text-neutral-400">尊享积分</div><div className="text-xl font-extrabold text-brand-emerald leading-tight tabular-nums mt-1">{points}</div></div>
-                <div className="text-center"><div className="text-[10px] text-neutral-400">待清算</div><div className="text-xl font-extrabold text-neutral-500 leading-tight tabular-nums mt-1">¥0.00</div></div>
+              <div className="grid grid-cols-3 divide-x divide-black/[0.05] rounded-xl bg-black/[0.02] ring-1 ring-black/[0.04] py-2.5 max-w-[560px]">
+                <div className="px-3"><div className="text-[10px] text-neutral-400">可用余额</div><div className="text-lg font-extrabold text-neutral-900 leading-tight tabular-nums mt-0.5">¥{balance.toFixed(2)}</div></div>
+                <div className="px-3"><div className="text-[10px] text-neutral-400">尊享积分</div><div className="text-lg font-extrabold text-brand-emerald leading-tight tabular-nums mt-0.5">{points}</div></div>
+                <div className="px-3"><div className="text-[10px] text-neutral-400">待清算</div><div className="text-lg font-extrabold text-neutral-400 leading-tight tabular-nums mt-0.5">¥0.00</div></div>
               </div>
-              <div className="flex flex-wrap gap-1.5 pb-3 border-b border-black/[0.05]">
+              <div className="flex flex-wrap gap-1 p-1 rounded-xl bg-black/[0.03] ring-1 ring-black/[0.04] my-3 w-fit max-w-full">
                 {[{ key: 'all', label: '全部' }, { key: 'recharge', label: '充值' }, { key: 'expense', label: '扣款' }, { key: 'points', label: '积分' }].map((f) => (
-                  <button key={f.key} type="button" onClick={() => setFinanceFilter(f.key as any)} className={`h-8 px-3.5 rounded-full text-xs font-semibold cursor-pointer ${financeFilter === f.key ? 'bg-neutral-900/[0.07] text-neutral-950 ring-1 ring-neutral-900/10 font-bold' : 'text-neutral-500 hover:text-neutral-900 hover:bg-black/[0.03]'}`}>{f.label}</button>
+                  <button key={f.key} type="button" onClick={() => setFinanceFilter(f.key as any)} aria-pressed={financeFilter === f.key}
+                    className={`h-7 px-3 rounded-lg text-[11px] cursor-pointer transition ${
+                      financeFilter === f.key
+                        ? 'bg-white text-neutral-900 font-bold ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(17,24,39,0.1)]'
+                        : 'text-neutral-500 font-semibold hover:bg-white/70 hover:text-neutral-900'
+                    }`}>{f.label}</button>
                 ))}
               </div>
               <div className="divide-y divide-black/[0.05]">
