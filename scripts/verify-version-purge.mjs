@@ -43,6 +43,11 @@ await page.evaluate(() => {
   }
   localStorage.setItem('obsidian_truck_dishes', JSON.stringify(dishes));
   localStorage.setItem('obsidian_dish_availability_overrides', JSON.stringify({ 'dish-3': false, 'dish-5': false }));
+  // 【2026-11-20】本地独有经营数据（无云端副本）：发版清理必须保留
+  localStorage.setItem('obsidian_cart_backup', JSON.stringify([{ id: 'dish-1', name: '未下完的单', quantity: 2 }]));
+  localStorage.setItem('obsidian_sold_out_map', JSON.stringify({ '炭烤五花': true }));
+  localStorage.setItem('obsidian_inventory_stock', JSON.stringify([{ sku: 'SKU-1', qty: 12 }]));
+  localStorage.setItem('obsidian_merchant_held_orders', JSON.stringify([{ id: 'held-1' }]));
   // 反向用例：文件缓存命名空间下的超大内联资源，应当照旧被清理
   localStorage.setItem('obsidian_file_tmp_upload', 'data:image/png;base64,' + 'B'.repeat(60000));
   // 制造一次“版本跨代”，触发 checkAndExecuteVersionPurge
@@ -63,7 +68,18 @@ const r = await page.evaluate(() => {
     dish5: pick('dish-5')?.available,
     dish1: pick('dish-1')?.available,
     fileCachePurged: localStorage.getItem('obsidian_file_tmp_upload') === null,
-    purgedKeys: audit.purgedStorageKeysCount ?? -1
+    purgedKeys: audit.purgedStorageKeysCount ?? -1,
+    auditKeyList: Array.isArray(audit.purgedStorageKeys),
+    cartKept: (() => {
+      try { return (JSON.parse(localStorage.getItem('obsidian_cart_backup') || '[]') || []).length === 1; }
+      catch { return false; }
+    })(),
+    soldOutMapKept: (() => {
+      try { return JSON.parse(localStorage.getItem('obsidian_sold_out_map') || '{}')['炭烤五花'] === true; }
+      catch { return false; }
+    })(),
+    inventoryKept: localStorage.getItem('obsidian_inventory_stock') !== null,
+    heldOrdersKept: localStorage.getItem('obsidian_merchant_held_orders') !== null
   };
 });
 
@@ -72,8 +88,13 @@ const checks = [
   ['沽清状态 dish-3 保持 false', r.dish3 === false],
   ['沽清状态 dish-5 保持 false', r.dish5 === false],
   ['在售菜品 dish-1 保持 true', r.dish1 === true],
+  ['购物车草稿发版后保留', r.cartKept === true],
+  ['盘点沽清映射发版后保留', r.soldOutMapKept === true],
+  ['库存快照发版后保留', r.inventoryKept === true],
+  ['挂单记录发版后保留', r.heldOrdersKept === true],
   ['缓存类超大内联资源仍被清理', r.fileCachePurged === true],
   ['清理审计已写入', typeof r.purgedKeys === 'number' && r.purgedKeys >= 0],
+  ['审计记录具体键名', r.auditKeyList === true],
   ['无运行时报错', errors.length === 0]
 ];
 
@@ -96,12 +117,16 @@ const manual = await page.evaluate(() => ({
     catch { return false; }
   })(),
   whitelistKept: localStorage.getItem('obsidian_truck_info') !== null,
-  versionStamped: !!localStorage.getItem('URBAN_RADAR_ACTIVE_BUILD_VERSION')
+  versionStamped: !!localStorage.getItem('URBAN_RADAR_ACTIVE_BUILD_VERSION'),
+  cartCleared: localStorage.getItem('obsidian_cart_backup') === null,
+  soldOutMapCleared: localStorage.getItem('obsidian_sold_out_map') === null
 }));
 
 checks.push(
   ['手动强刷清空沽清覆盖层', manual.overridesCleared === true],
   ['手动强刷清空本地菜单', manual.dishesCleared === true],
+  ['手动强刷清空购物车草稿（回到云端权威）', manual.cartCleared === true],
+  ['手动强刷清空盘点沽清', manual.soldOutMapCleared === true],
   ['手动强刷保留白名单配置', manual.whitelistKept === true],
   ['手动强刷后版本戳已更新', manual.versionStamped === true]
 );

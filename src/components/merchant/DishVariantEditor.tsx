@@ -25,6 +25,7 @@ import {
   X
 } from 'lucide-react';
 import { DishItem, DishVariant, DishVariantImageStyle } from '../../types';
+import { compressImageFile, formatBytes } from '../../utils/imageCompress';
 import { FOOD_PRESET_GALLERY } from './DishImageUploadModal';
 import {
   DEFAULT_VARIANT_IMAGE_STYLE,
@@ -328,7 +329,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
     onChange(copy);
   };
 
-  // 8. Process local file to base64 for variant image
+  // 8. 处理本地文件 → 压缩后的 base64（2026-11-20：统一走压缩，见 imageCompress 说明）
   const processVariantFile = (file: File, variantIndex: number) => {
     if (!file.type.startsWith('image/')) {
       if (showToast) showToast('请选择有效的图片文件 (JPG, PNG, WEBP 等)');
@@ -340,20 +341,19 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
     }
 
     const sizeInKb = (file.size / 1024).toFixed(1);
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const dataUrl = e.target?.result as string;
-      if (dataUrl) {
-        updateVariant(variantIndex, { imageUrl: dataUrl });
+    void compressImageFile(file)
+      .then((res) => {
+        updateVariant(variantIndex, { imageUrl: res.dataUrl });
         if (showToast) {
-          showToast(`已成功上传并替换【${variants[variantIndex].name}】独立图片 (${sizeInKb}KB)！`);
+          const tag = res.skipped || res.bytes >= res.originalBytes
+            ? `${sizeInKb}KB`
+            : `${formatBytes(res.originalBytes)}→${formatBytes(res.bytes)}`;
+          showToast(`已成功上传并替换【${variants[variantIndex].name}】独立图片 (${tag})！`);
         }
-      }
-    };
-    reader.onerror = () => {
-      if (showToast) showToast('读取图片文件失败，请重试');
-    };
-    reader.readAsDataURL(file);
+      })
+      .catch(() => {
+        if (showToast) showToast('读取图片文件失败，请重试');
+      });
   };
 
   // 9. Drag & drop handlers

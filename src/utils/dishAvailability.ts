@@ -1,6 +1,7 @@
 import { safeGetStorage, safeSetStorage } from './safeStorage';
 import { publishDomainChange } from './realtimeSync';
 import { wbDb } from './wbCloud';
+import { DOMAIN_CLOUD_ENABLED } from './domainCloudSync';
 
 /**
  * 商家端「沽清 / 上架」及各渠道（外卖 / 堂食 / 自提）持久化覆盖层。
@@ -58,28 +59,272 @@ export function setAvailabilityOverride(dishId: string, available: boolean): voi
   queueCloudAvailabilityPatch(dishId, available);
 }
 
-/* ---- 云端沽清 PATCH 防抖队列（2026-11-19）---- */
+/* ---- 云端沽清 PATCH 队列（2026-11-19 建；2026-11-20 加固）----
+ *
+ * 加固原因：原实现是纯 fire-and-forget —— `void update({available}).eq('id', id)`，
+ * 错误直接吞掉、也不看影响了多少行。实测云端（PostgREST）对**不存在的 id** 执行
+ * PATCH 会返回 HTTP 200 + `[]`，与「成功」在形状上无法区分，于是：
+ *   1. 新菜还没上行到云端时点沽清 → 更新 0 行 → 静默“成功” → 换设备一看仍是在售；
+ *   2. 网络抖动/超时 → 错误被吞 → 本地覆盖层正确、云端没变 → 游客端回退。
+ * 现改为三段式：
+ *   a. **意图先落盘**：任何一次沽清/上架先写进 `obsidian_dish_availability_pending`，
+ *      即便随后立刻关页/崩溃，下次启动也会补推（该键命中 `obsidian_dish_` 前缀，
+ *      发版清理会保留，只有手动强刷才清）；
+ *   b. **校验结果**：`.select('id')` 回读影响行，`error` 或 0 行都算失败，进待补推队列；
+ *   c. **加载期对账**：`reconcileAvailabilityToCloud()` 在拉到云端菜单后比一次，
+ *      本地覆盖层与云端 `available` 不一致就回推，覆盖「上次推送失败」的历史欠账。
+ */
+
+const PENDING_PATCH_KEY = 'obsidian_dish_availability_pending';
+/** 失败后的重试阶梯（ms）；每次 flush 最多前进一格 */
+const PATCH_RETRY_DELAYS = [1200, 4000, 12000];
+/** 单条意图最多尝试次数，超过即放弃，避免坏数据永久驻留 */
+const PATCH_MAX_TRIES = 6;
+
+interface PendingPatch {
+  available: boolean;
+  tries: number;
+  at: number;
+  lastError?: string;
+}
+type PendingPatchMap = Record<string, PendingPatch>;
+
+export interface AvailabilitySyncDiagnostics {
+  pendingCount: number;
+  pendingIds: string[];
+  pushedOk: number;
+  pushedFailed: number;
+  /** 本地覆盖与云端不一致、但**没有**待推意图的条数（只观察，不推送） */
+  divergentNotPushed: number;
+  lastError: string | null;
+  lastSuccessAt: string | null;
+}
+
 let cloudPatchQueue: Record<string, boolean> = {};
 let cloudPatchTimer: ReturnType<typeof setTimeout> | null = null;
+let patchRetryTimer: ReturnType<typeof setTimeout> | null = null;
+
+const patchStats = {
+  pushedOk: 0,
+  pushedFailed: 0,
+  divergentNotPushed: 0,
+  lastError: null as string | null,
+  lastSuccessAt: null as string | null
+};
+
+function readPendingPatches(): PendingPatchMap {
+  const raw = safeGetStorage<PendingPatchMap>(PENDING_PATCH_KEY, {});
+  return raw && typeof raw === 'object' ? raw : {};
+}
+
+function writePendingPatches(map: PendingPatchMap): void {
+  if (typeof window === 'undefined' || !window.localStorage) return;
+  if (Object.keys(map).length === 0) {
+    try { window.localStorage.removeItem(PENDING_PATCH_KEY); } catch {}
+    return;
+  }
+  safeSetStorage(PENDING_PATCH_KEY, map);
+}
+
+function describeCloudError(e: unknown): string {
+  if (!e) return 'UNKNOWN';
+  if (typeof e === 'string') return e;
+  if (typeof e === 'object') {
+    const o = e as { message?: string; code?: string; kind?: string };
+    return [o.kind, o.code, o.message].filter(Boolean).join('|') || 'UNKNOWN';
+  }
+  return String(e);
+}
+
+/** 单条沽清 PATCH：**必须**能区分「成功 / 失败 / 云端无此行」 */
+async function pushOneAvailability(
+  dishId: string,
+  available: boolean
+): Promise<{ ok: boolean; error?: string }> {
+  if (!DOMAIN_CLOUD_ENABLED) return { ok: false, error: 'DOMAIN_CLOUD_DISABLED' };
+  try {
+    // .select('id') 会让 SDK 带上 `Prefer: return=representation`，从而回读受影响行：
+    // 成功 → [{id}]；id 不存在 → []（HTTP 仍 200，这是必须显式识别的坑）
+    const { data, error } = await (wbDb.from('dishes') as any)
+      .update({ available })
+      .eq('id', dishId)
+      .select('id');
+    if (error) return { ok: false, error: describeCloudError(error) };
+    const rows = Array.isArray(data) ? data : [];
+    if (rows.length === 0) return { ok: false, error: 'ROW_NOT_FOUND' };
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: describeCloudError(e) };
+  }
+}
+
+/**
+ * 冲待补推队列。可安全重复调用（幂等，逐条 PATCH）。
+ *
+ * @param opts.includeParked 是否连「已连续失败到上限」的条目一起重试。
+ *   应用启动 / 联网恢复 / 加载期对账时传 true（机会难得，值得再试一次）；
+ *   短阶梯自动重试时传 false，避免对一条坏数据死循环。
+ * @returns 仍未同步成功的条数
+ */
+export async function flushPendingAvailabilityPatches(
+  opts: { includeParked?: boolean } = {}
+): Promise<number> {
+  const pending = readPendingPatches();
+  const ids = Object.keys(pending);
+  if (ids.length === 0) return 0;
+
+  for (const id of ids) {
+    const entry = pending[id];
+    if (!entry) continue;
+    // 已到尝试上限：暂停自动重试，但**不删除**——一删就等于永久放弃这个意图。
+    // 等下次启动/联网/对账（includeParked=true）再试。
+    if (!opts.includeParked && entry.tries >= PATCH_MAX_TRIES) continue;
+
+    const res = await pushOneAvailability(id, entry.available);
+    if (res.ok) {
+      delete pending[id];
+      patchStats.pushedOk += 1;
+      patchStats.lastSuccessAt = new Date().toISOString();
+    } else {
+      patchStats.pushedFailed += 1;
+      patchStats.lastError = res.error ?? null;
+      const tries = entry.tries + 1;
+      if (tries === PATCH_MAX_TRIES) {
+        console.warn(
+          `[DishAvailability] 沽清补推 ${id} 连续失败 ${tries} 次（最后错误 ${res.error}），暂停自动重试，` +
+            '保留意图等下次启动/联网/对账再试'
+        );
+      }
+      pending[id] = { ...entry, tries, at: Date.now(), lastError: res.error };
+    }
+  }
+
+  writePendingPatches(pending);
+  const left = Object.keys(pending).length;
+  const active = Object.values(pending).filter((p) => p.tries < PATCH_MAX_TRIES).length;
+  // 只有「还没到上限」的条目才值得继续自动重试；全被暂存的就静默等待下一次触发
+  if (active > 0) schedulePatchRetry(active > 10 ? 2 : 0);
+  return left;
+}
+
+/** 失败后按阶梯重试；最多推进到阶梯末端，之后交给下次启动/联网/对账 */
+function schedulePatchRetry(step: number): void {
+  if (patchRetryTimer) return;
+  const delay = PATCH_RETRY_DELAYS[Math.min(step, PATCH_RETRY_DELAYS.length - 1)];
+  patchRetryTimer = setTimeout(() => {
+    patchRetryTimer = null;
+    void flushPendingAvailabilityPatches();
+  }, delay);
+}
 
 function queueCloudAvailabilityPatch(dishId: string, available: boolean): void {
   cloudPatchQueue[dishId] = available;
+
+  // 意图先落盘：不等防抖、不等网络，先让「我要把它改成什么」有持久记录
+  const pending = readPendingPatches();
+  pending[dishId] = { available, tries: 0, at: Date.now() };
+  writePendingPatches(pending);
+
   if (cloudPatchTimer) return;
   cloudPatchTimer = setTimeout(() => {
-    const batch = cloudPatchQueue;
     cloudPatchQueue = {};
     cloudPatchTimer = null;
-    const ids = Object.keys(batch);
-    if (ids.length === 0) return;
-    // 逐条 fire-and-forget；失败不阻断（本地覆盖层仍生效，下次沽清会重写）
-    ids.forEach((id) => {
-      try {
-        void (wbDb.from('dishes') as any)
-          .update({ available: batch[id] })
-          .eq('id', id);
-      } catch { /* 云不可达静默，下次操作重试 */ }
-    });
+    void flushPendingAvailabilityPatches();
   }, 500);
+}
+
+/**
+ * 加载期对账：只**追讨已登记但没送达**的沽清意图，不擅自把本地状态推给云端。
+ *
+ * 为什么不是「本地优先一把梭」：
+ *   本地覆盖层与云端不一致时，我们**没有可信时间戳**判断谁更新。若一律本地优先，
+ *   会出现「手机刚把菜沽清 → 平板（旧覆盖层仍是 true）一开机就把它救活」——
+ *   正是这次要修的「沽清回退」的镜像版本。所以推送的唯一授权来源是
+ *   `obsidian_dish_availability_pending`：它只由真实的沽清/上架操作写入。
+ *
+ * 三种情形：
+ *   - 云端已等于意图 → 清掉 pending（说明上次其实成功了，只是没来得及记账）
+ *   - 云端仍是旧值   → 重置重试计数并立刻补推
+ *   - 云端还没这道菜 → 保留 pending，等主数据上行后再补（`pushes` 里会重试）
+ * 另有「无 pending 的不一致」只做**报告**，计入诊断，供排查而不改数据。
+ *
+ * @param cloudDishes 刚从云端拉到的原始菜品（**未叠加本地覆盖**的那份）
+ * @returns 本次重新排队补推的条数
+ */
+export function reconcileAvailabilityToCloud(
+  cloudDishes: Array<{ id: string; available?: boolean }>
+): number {
+  if (!DOMAIN_CLOUD_ENABLED) return 0;
+  if (!Array.isArray(cloudDishes) || cloudDishes.length === 0) return 0;
+
+  const cloudById = new Map<string, boolean>();
+  for (const dish of cloudDishes) {
+    if (!dish || !dish.id) continue;
+    cloudById.set(dish.id, Boolean(dish.available));
+  }
+
+  const pending = readPendingPatches();
+  const retried: string[] = [];
+  let healed = 0;
+
+  for (const [id, entry] of Object.entries(pending)) {
+    if (!cloudById.has(id)) continue; // 云端还没这道菜，留着等主数据
+    if (cloudById.get(id) === entry.available) {
+      delete pending[id];
+      healed += 1;
+      continue;
+    }
+    pending[id] = { ...entry, tries: 0, at: Date.now() };
+    retried.push(id);
+  }
+  writePendingPatches(pending);
+
+  // 无 pending 的不一致：只报告。这条数字是「有没有别的设备改过价/沽清」的观察窗口。
+  const override = getAvailabilityOverrides();
+  const channel = getChannelOverrides();
+  const divergentNoIntent: string[] = [];
+  for (const [id, cloudAvailable] of cloudById) {
+    let local: boolean | undefined;
+    const ch = channel[id];
+    if (ch) local = Boolean(ch.delivery || ch.dineIn || ch.pickup);
+    else if (Object.prototype.hasOwnProperty.call(override, id)) local = override[id];
+    if (local === undefined) continue;
+    if (local !== cloudAvailable && !retried.includes(id)) divergentNoIntent.push(id);
+  }
+  patchStats.divergentNotPushed = divergentNoIntent.length;
+
+  if (retried.length > 0) {
+    void flushPendingAvailabilityPatches({ includeParked: true });
+    console.info(
+      `[DishAvailability] 对账：${retried.length} 条沽清意图未送达，已重新排队补推`,
+      retried.slice(0, 10)
+    );
+  }
+  if (healed > 0) {
+    console.info(`[DishAvailability] 对账：${healed} 条意图云端已生效，清理本地待推记录`);
+  }
+  if (divergentNoIntent.length > 0) {
+    // 刻意不推：没有时间戳，本地不一定是新的
+    console.info(
+      `[DishAvailability] 观察：${divergentNoIntent.length} 条本地覆盖与云端不一致但没有待推意图，按云端为准`,
+      divergentNoIntent.slice(0, 10)
+    );
+  }
+
+  return retried.length;
+}
+
+export function getAvailabilitySyncDiagnostics(): AvailabilitySyncDiagnostics {
+  const pending = readPendingPatches();
+  return {
+    pendingCount: Object.keys(pending).length,
+    pendingIds: Object.keys(pending).slice(0, 20),
+    pushedOk: patchStats.pushedOk,
+    pushedFailed: patchStats.pushedFailed,
+    divergentNotPushed: patchStats.divergentNotPushed,
+    lastError: patchStats.lastError,
+    lastSuccessAt: patchStats.lastSuccessAt
+  };
 }
 
 export function getChannelOverrides(): Record<string, DishChannelStatus> {

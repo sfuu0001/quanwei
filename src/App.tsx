@@ -87,7 +87,8 @@ import { safeGetStorage, safeSetStorage } from './utils/safeStorage';
 import { validateDeviceToken } from './utils/smsService';
 import { DEVICE_TOKEN_KEY } from './components/user/UserAuthModal';
 import { getTruckBusinessStatus, mergeRemoteBusinessStatus } from './utils/businessStatusEngine';
-import { applyAvailabilityOverrides, setAvailabilityOverride, isDishAvailableInChannel, mergeRemoteOverrides } from './utils/dishAvailability';
+import { applyAvailabilityOverrides, setAvailabilityOverride, isDishAvailableInChannel, mergeRemoteOverrides, reconcileAvailabilityToCloud, flushPendingAvailabilityPatches } from './utils/dishAvailability';
+import { reportDishPersistFailure } from './utils/storageBudget';
 import { startRealtime, subscribeDomainChange, publishDomainChange } from './utils/realtimeSync';
 import { mergeRemoteOrders, mergeRemoteTables, mergeRemoteTickets, mergeRemoteSoldOutMap, mergeRemoteDishes, mergeRemoteTruckConfigs, applyGenericDomainPayload } from './utils/realtimeMerge';
 import { applyDishFieldOverrides } from './utils/dishFieldOverrides';
@@ -1354,6 +1355,13 @@ function MainAppContent() {
       });
     }
 
+    // 0.2 【2026-11-20】补推上次会话没送出去的沽清意图（关页/断网时残留的 pending），
+    //      并挂联网自动重试。沽清通道的失败不再依赖「商家再点一次」才恢复。
+    //      includeParked：启动与联网都是稀缺机会，连已暂停自动重试的条目也再试一次。
+    void flushPendingAvailabilityPatches({ includeParked: true }).catch(() => {});
+    const onOnline = () => { void flushPendingAvailabilityPatches({ includeParked: true }).catch(() => {}); };
+    window.addEventListener('online', onOnline);
+
     // 1. 匿名鉴权连接
     ensureCloudbaseAuth()
       .then((authRes) => {
@@ -1404,6 +1412,15 @@ function MainAppContent() {
         // 播种（或确认云端已有数据）结束才解放上行闸门，见 dishesSeedDoneRef 声明处注释
         dishesSeedDoneRef.current = true;
         dishesCloudReadyRef.current = true;
+
+        // 【2026-11-20】加载期对账：把本地沽清覆盖层与云端 available 比一遍。
+        // 只对账云端真有的菜（res.rows），本地多出来的菜不在此列——它们属于主数据问题。
+        // 这条是「上次 PATCH 静默失败」的历史欠账清理通道：换了设备/清了缓存也能自愈。
+        if (res.rows.length > 0) {
+          try { reconcileAvailabilityToCloud(res.rows); } catch (err) {
+            console.warn('[DishAvailability] 加载期对账异常（不影响菜单渲染）:', err);
+          }
+        }
       });
     } else {
       fetchDishesFromCloud()
@@ -1676,6 +1693,7 @@ function MainAppContent() {
 
     return () => {
       isMounted = false;
+      window.removeEventListener('online', onOnline);
       if (watcher) watcher.close();
       if (truckWatcher) truckWatcher.close();
       if (unsubSync) unsubSync();
@@ -1711,7 +1729,10 @@ function MainAppContent() {
   }
   useEffect(() => {
     if (IS_READONLY_EMBED) return;
-    safeSetStorage('obsidian_truck_dishes', dishes);
+    // 【2026-11-20】落盘结果不再丢弃：配额超限时 safeSetStorage 返回 false，
+    // 原实现忽略返回值 → 「改完刷新就回退」且控制台无任何提示。
+    const persisted = safeSetStorage('obsidian_truck_dishes', dishes);
+    if (!persisted) reportDishPersistFailure(dishes);
 
     // 【2026-11-09 实时同步】菜品「主数据」广播 —— 必须放在云计算早退之前，
     // 否则云拉取未定论（弱网下可能一直不 ready）时改价永远广播不出去。

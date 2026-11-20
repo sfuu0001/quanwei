@@ -22,6 +22,8 @@ export interface VersionPurgeAudit {
   newVersion: string;
   purgedAt: string;
   purgedStorageKeysCount: number;
+  /** 【2026-11-20】本次实际被清理的键名（上限 200 条），用于发版后取证 */
+  purgedStorageKeys?: string[];
   clearedIndexedDB: boolean;
   cloudSyncForced: boolean;
 }
@@ -48,7 +50,9 @@ const SENSITIVE_STORAGE_PATTERNS = [
   'obsidian_quick_call_history',
   'obsidian_table_sessions',
   'obsidian_table_link_requests',
-  'obsidian_cart_backup',
+  // 【2026-11-20 移出】obsidian_cart_backup 曾列在此处。它是购物车草稿，
+  // 在云端**没有任何副本**（桌台购物车走 table_carts 表 + sessionId，与此键无关），
+  // 属于「清掉即不可恢复」的本地独有业务数据，现改由 LOCAL_ONLY_BUSINESS_KEYS 分级处理。
   'obsidian_image_library',
   'obsidian_cached_images',
   'obsidian_cf_logs',
@@ -82,6 +86,30 @@ const CACHE_LIKE_PREFIXES = [
   'obsidian_draft_',
   'blob_cache_'
 ];
+
+/**
+ * 【2026-11-20】本地独有经营数据：**没有任何存活云端副本**的业务记录。
+ *
+ * 判定标准（逐条核对过，不是猜的）：
+ * - `domainCloudSync.ts` 只有 dishes / coupons / user_coupons / profile / truck_orders 五个域；
+ * - `cloudbase.ts` 的备份清单虽然登记了 loss_records / shift_records 等键，但整条链路由
+ *   `TCB_CLOUD_ENABLED=false` 短路，实际从不写云；
+ * - 下列键既不在前者，也没有别的云端写入点。
+ *
+ * 这些键一旦被版本清理删掉就是永久丢失，而它们不影响「换个版本就该重登/重拉」的语义
+ * （不是身份、不是缓存），所以与菜品域同一处理：发版保留，手动强刷才清。
+ *
+ * 特别注意 `obsidian_sold_out_map`：它是盘点沽清（按**品名**记录）的第二套真源，
+ * 与 `obsidian_dish_availability_overrides`（按 dishId 记录）并行存在，
+ * MerchantInventory 会把它同步进菜品覆盖层。此前它不在任何豁免清单里 →
+ * 每次发版清空 → 盘点页沽清记录归零、双键失配。与「发版后沽清回退」是同一类缺陷。
+ */
+const LOCAL_ONLY_BUSINESS_KEYS = new Set([
+  'obsidian_cart_backup',          // 购物车草稿
+  'obsidian_sold_out_map',         // 盘点沽清（按品名）
+  'obsidian_inventory_stock',      // 库存快照
+  'obsidian_merchant_held_orders'  // 挂单
+]);
 
 /**
  * 需严格保留的基础只读/UI配置键与商户租户核心策略（免打扰项）
@@ -183,11 +211,14 @@ export type PurgeScope = 'version' | 'manual';
 
 /**
  * 清理 LocalStorage 中所有敏感用户数据与文件残留
+ *
+ * @returns 清理条数与**具体键名**。键名会上报进审计记录——
+ * 下次发版后可从 `URBAN_RADAR_VERSION_PURGE_AUDIT` 直接看到「这次到底清掉了什么」，
+ * 不必再靠猜。
  */
-function purgeLocalStorageUserData(scope: PurgeScope = 'version'): number {
-  if (typeof window === 'undefined' || !window.localStorage) return 0;
+function purgeLocalStorageUserData(scope: PurgeScope = 'version'): { count: number; keys: string[] } {
+  if (typeof window === 'undefined' || !window.localStorage) return { count: 0, keys: [] };
 
-  let purgedCount = 0;
   const keysToRemove: string[] = [];
 
   try {
@@ -206,6 +237,15 @@ function purgeLocalStorageUserData(scope: PurgeScope = 'version'): number {
         keysToRemove.push(key);
         continue;
       }
+
+      // 【2026-11-20】本地独有经营数据：无云端副本 → 发版保留，手动才清。
+      // 必须早于敏感前缀判定（obsidian_cart_backup 若日后被人加回敏感清单，这里仍然拦得住）。
+      if (LOCAL_ONLY_BUSINESS_KEYS.has(key)) {
+        if (scope === 'version') continue;
+        keysToRemove.push(key);
+        continue;
+      }
+
       if (WHITELIST_STORAGE_KEYS.has(key)) {
         // 命中白名单则保留
         continue;
@@ -239,13 +279,12 @@ function purgeLocalStorageUserData(scope: PurgeScope = 'version'): number {
 
     for (const key of keysToRemove) {
       localStorage.removeItem(key);
-      purgedCount++;
     }
   } catch (err) {
     console.warn('[VersionPurge] LocalStorage purge error:', err);
   }
 
-  return purgedCount;
+  return { count: keysToRemove.length, keys: keysToRemove };
 }
 
 /**
@@ -275,7 +314,7 @@ export async function checkAndExecuteVersionPurge(): Promise<VersionPurgeAudit |
   );
 
   // 1. 清理 LocalStorage 用户数据与大文件
-  const purgedCount = purgeLocalStorageUserData();
+  const purged = purgeLocalStorageUserData();
 
   // 2. 清理 SessionStorage
   try {
@@ -297,7 +336,8 @@ export async function checkAndExecuteVersionPurge(): Promise<VersionPurgeAudit |
     oldVersion: recordedVersion,
     newVersion: ACTIVE_BUILD_VERSION,
     purgedAt: new Date().toISOString(),
-    purgedStorageKeysCount: purgedCount,
+    purgedStorageKeysCount: purged.count,
+    purgedStorageKeys: purged.keys.slice(0, 200),
     clearedIndexedDB: idbCleared,
     cloudSyncForced: true
   };
@@ -307,7 +347,7 @@ export async function checkAndExecuteVersionPurge(): Promise<VersionPurgeAudit |
   } catch {}
 
   console.info(
-    `[VersionPurgeGateway] ✅ 清理完毕! 共清理 ${purgedCount} 个本地用户数据项, IDB清除=${idbCleared}. 数据源已全面重定向至云端实时拉取.`
+    `[VersionPurgeGateway] ✅ 清理完毕! 共清理 ${purged.count} 个本地用户数据项, IDB清除=${idbCleared}. 数据源已全面重定向至云端实时拉取.`
   );
 
   // 广播全局清理完成事件，提示 UI 层从云端全新拉取

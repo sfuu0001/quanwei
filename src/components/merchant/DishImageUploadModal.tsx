@@ -14,6 +14,7 @@ import {
   FolderOpen
 } from 'lucide-react';
 import { DishItem } from '../../types';
+import { compressImageFile, formatBytes } from '../../utils/imageCompress';
 
 // 导入全套暗调 30° 商业摄影官方图库
 import lowkeyBurgerImg from '../../assets/images/lowkey_burger_1788031618331.webp';
@@ -233,7 +234,11 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
 
   if (!isOpen || (!dish && !initialImageUrl && !customTitle)) return null;
 
-  // Process File to Base64 Data URL
+  // 处理图片文件 → 压缩后的 Base64 Data URL
+  //
+  // 【2026-11-20】原来直接 readAsDataURL 原样入库：一张手机原图 4MB → base64 5.4MB，
+  // 单张就能顶满 localStorage 5MB 配额，随后菜单落盘静默失败、刷新回退。
+  // 现改为统一走 compressImageFile（长边 1280 + 质量自适应到 ~160KB）。
   const processImageFile = (file: File) => {
     if (!file.type.startsWith('image/')) {
       if (showToast) showToast('请选择有效的图片文件 (JPG, PNG, WEBP 等)');
@@ -252,23 +257,22 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
       size: `${sizeInKb} KB`
     });
 
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const dataUrl = event.target?.result as string;
-      if (dataUrl) {
-        setCurrentPreviewUrl(dataUrl);
-        setInputUrl(dataUrl);
+    void compressImageFile(file)
+      .then((res) => {
+        setCurrentPreviewUrl(res.dataUrl);
+        setInputUrl(res.dataUrl);
         setIsProcessing(false);
         if (showToast) {
-          showToast(`已成功载入本地图片【${file.name}】(${sizeInKb}KB)`);
+          const saved = res.skipped || res.bytes >= res.originalBytes
+            ? `已载入本地图片【${file.name}】(${sizeInKb}KB)`
+            : `已载入【${file.name}】并压缩 ${formatBytes(res.originalBytes)} → ${formatBytes(res.bytes)}`;
+          showToast(saved);
         }
-      }
-    };
-    reader.onerror = () => {
-      setIsProcessing(false);
-      if (showToast) showToast('图片读取失败，请重试');
-    };
-    reader.readAsDataURL(file);
+      })
+      .catch(() => {
+        setIsProcessing(false);
+        if (showToast) showToast('图片读取失败，请重试');
+      });
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
