@@ -1717,7 +1717,7 @@ export default function App({
                 setShowBaselinePicker(prev => !prev);
                 setShowSortPicker(false);
               }}
-              className="w-full h-8 bg-white border border-[#E2E2DF] rounded-full px-3 flex items-center justify-between text-left shadow-xs active:bg-gray-50 cursor-pointer"
+              className="w-full h-8 bg-white border border-[#E2E2DF] rounded-lg px-3 flex items-center justify-between text-left shadow-xs active:bg-gray-50 cursor-pointer"
               type="button"
             >
               <div className="flex items-center space-x-1.5 min-w-0">
