@@ -1,4 +1,5 @@
 import React, { useRef, useState, useCallback, useEffect } from 'react';
+import { ensureLeaflet } from '../utils/leafletLoader';
 import { Crosshair, Loader2, LocateFixed, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import {
   reverseGeocodeCoordinate,
@@ -82,6 +83,9 @@ export const CenterAnchorMap: React.FC<CenterAnchorMapProps> = ({
   useEffect(() => {
     let cancelled = false;
     const deadline = Date.now() + 8000;
+
+    // 【2026-11-21】Leaflet 已从 index.html 改为按需注入：进入地图视图时才拉取
+    void ensureLeaflet();
 
     const start = () => {
       if (cancelled) return;

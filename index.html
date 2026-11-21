@@ -91,41 +91,6 @@
          浏览器才继续解析 HTML，直接推迟首屏。defer 后不再阻塞解析。
          注意：本注释内严禁出现 head/body 闭合标签的字面量——Vite 会把它当作资源注入锚点，
          导致入口脚本被插进注释里（本行是踩坑记录）。 -->
-    <link
-      rel="stylesheet"
-      href="/leaflet/leaflet.min.css"
-    />
-    <script
-      defer
-      src="/leaflet/leaflet.min.js"
-    ></script>
-    <script>
-      // Defensive protection against Leaflet unmounted marker / animation _leaflet_pos access
-      // 2026-11-08：leaflet.min.js 已改 defer，本补丁随之改为 DOMContentLoaded 时挂载
-      // （defer 脚本按文档顺序在 DOMContentLoaded 之前执行完毕，此时 window.L 必然就绪）。
-      document.addEventListener('DOMContentLoaded', function () {
-        if (typeof window === 'undefined' || !window.L || !window.L.DomUtil) return;
-
-        var _origGetPos = window.L.DomUtil.getPosition;
-        window.L.DomUtil.getPosition = function(el) {
-          if (!el) return new window.L.Point(0, 0);
-          try {
-            return _origGetPos.call(window.L.DomUtil, el);
-          } catch (e) {
-            return (el && el._leaflet_pos) || new window.L.Point(0, 0);
-          }
-        };
-
-        var _origSetPos = window.L.DomUtil.setPosition;
-        window.L.DomUtil.setPosition = function(el, point) {
-          if (!el) return;
-          try {
-            el._leaflet_pos = point;
-            if (_origSetPos) _origSetPos.call(window.L.DomUtil, el, point);
-          } catch (e) {}
-        };
-      });
-    </script>
     <style>
       /* 避免 Leaflet 图片被 Tailwind 的 img{max-width:100%} 压缩变形 */
       .leaflet-container img { max-width: none !important; }
