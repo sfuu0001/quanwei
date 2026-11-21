@@ -765,8 +765,12 @@ function MainAppContent() {
       }
       return parsed.role;
     }
-    const saved = safeGetStorage<UserRole>('obsidian_user_role', 'customer');
-    return saved || 'customer';
+    /**
+     * 【2026-11-21 前后台入口分离】根地址 `/` 恒为客食端前台，不再继承上次的
+     * 商户角色：否则「后台登录过 → 打开前台链接却进了控制台」，两个入口就不独立了。
+     * 商户/骑手/平台都有各自路径（/merchant、/rider、/platform），从对应链接进即可。
+     */
+    return 'customer';
   });
 
   // 注入接收门控：仅「顾客界面」（CCTV 镜像 / 真实食客端）消费协助注入
@@ -921,7 +925,19 @@ function MainAppContent() {
   const [isPlatformAuthModalOpen, setIsPlatformAuthModalOpen] = useState(false);
   const [targetAuthRole, setTargetAuthRole] = useState<'merchant' | 'rider'>('merchant');
   // 统一路由登录门：全屏接管式登录（AuthGateView），替代旧的弹窗式登录入口
-  const [authGateRole, setAuthGateRole] = useState<AuthGateRole | null>(null);
+  /**
+   * 【2026-11-21 前后台入口分离】后台地址 /merchant 作为独立入口：
+   * 未登录时**直接呈现商户登录门**，而不是静默回落成客食端首页（旧行为会让
+   * 后台链接看起来"打开的是同一张点餐页"，等于没分开）。
+   * 前台地址 / 永远保持客食端，不受影响。
+   */
+  const [authGateRole, setAuthGateRole] = useState<AuthGateRole | null>(() => {
+    if (IS_READONLY_EMBED || IS_MIRROR_EMBED) return null;
+    const parsed = parseCurrentRoute();
+    if (parsed.role === 'merchant' && !isMerchantLoggedIn()) return 'merchant';
+    if (parsed.role === 'rider' && !isRiderLoggedIn()) return 'rider';
+    return null;
+  });
   const [merchantSession, setMerchantSession] = useState<MerchantSession | null>(() => getMerchantSession());
   const [riderSession, setRiderSession] = useState<RiderSession | null>(() => getRiderSession());
 
