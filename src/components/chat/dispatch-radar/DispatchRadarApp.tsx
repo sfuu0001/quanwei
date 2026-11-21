@@ -1515,7 +1515,7 @@ export default function App({
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.94 }}
                 onClick={() => { triggerVibrate(); setSearchExpanded(v => !v); }}
-                className={`flex items-center justify-center w-8 h-8 rounded-lg border shadow-xs transition-colors cursor-pointer ${
+                className={`flex items-center justify-center w-8 h-8 rounded-[3px] border shadow-xs transition-colors cursor-pointer ${
                   searchExpanded
                     ? 'bg-[#006494] text-white border-[#006494]'
                     : 'bg-white border-[#D3D1CB] text-[#64748b] hover:bg-gray-50'
@@ -1534,7 +1534,7 @@ export default function App({
                 }}
                 title={viewMode === 'radar' ? '切换到列表视图' : '切换到矩阵（全息）视图'}
                 aria-label="切换视图模式"
-                className={`w-8 h-8 flex items-center justify-center border rounded-lg shadow-xs transition-all cursor-pointer ${
+                className={`w-8 h-8 flex items-center justify-center border rounded-[3px] shadow-xs transition-all cursor-pointer ${
                   viewMode === 'radar' 
                     ? 'bg-[#006494] text-white border-[#006494]' 
                     : 'bg-white border-[#D3D1CB] text-[#64748b] hover:bg-gray-50'

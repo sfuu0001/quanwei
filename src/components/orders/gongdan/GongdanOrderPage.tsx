@@ -911,11 +911,11 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
               type="button"
               id="orders-header-back-btn"
               onClick={onGoToMenu}
-              className="w-8 h-8 rounded-[3px] bg-white border border-[#e2e3df] hover:bg-neutral-50 hover:border-neutral-300 active:scale-95 transition shadow-2xs flex items-center justify-center cursor-pointer group shrink-0"
+              className="w-8 h-8 rounded-[3px] bg-white border border-[#D3D1CB] hover:bg-neutral-50 hover:border-neutral-300 active:scale-95 transition shadow-2xs flex items-center justify-center cursor-pointer group shrink-0"
               title="返回点餐"
               aria-label="返回点餐"
             >
-              <ArrowLeft className="w-4 h-4 text-[#0284c7] stroke-[2.2] transition-transform group-hover:-translate-x-0.5" />
+              <ArrowLeft className="w-[18px] h-[18px] text-[#006494] stroke-[2.2] transition-transform group-hover:-translate-x-0.5" />
             </button>
           )}
           <div className="flex items-center gap-1.5 sm:gap-2">
@@ -976,10 +976,10 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
             whileHover={{ scale: 1.05, y: -0.5 }}
             whileTap={{ scale: 0.95 }}
             onClick={handleToggleTimelineMode}
-            className={`w-[34px] h-[34px] rounded-[6px] border transition-colors cursor-pointer flex items-center justify-center shadow-2xs shrink-0 relative overflow-hidden transform-gpu ${
+            className={`w-8 h-8 rounded-[3px] border transition-colors cursor-pointer flex items-center justify-center shadow-2xs shrink-0 relative overflow-hidden transform-gpu ${
               timelineMode === 'carousel'
                 ? 'bg-[#ecfdf5] text-[#059669] border-[#10b981] ring-1 ring-[#10b981]/25'
-                : 'bg-white text-[#334155] border-[#e2e3df] hover:bg-neutral-50 hover:border-neutral-300'
+                : 'bg-white text-[#334155] border-[#D3D1CB] hover:bg-neutral-50 hover:border-neutral-300'
             }`}
             title={timelineMode === 'carousel' ? '当前：木马时序（点击切换经典横滑）' : '当前：横滑时序（点击切换旋转木马）'}
             aria-label="切换履约时序流转视图样式"
@@ -1010,10 +1010,10 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
             whileTap={{ scale: 0.95 }}
             onClick={handlePullFromCloudFunction}
             disabled={isPullingCloud}
-            className={`w-[34px] h-[34px] rounded-[6px] border transition-colors cursor-pointer flex items-center justify-center shadow-2xs shrink-0 relative overflow-hidden disabled:opacity-75 transform-gpu ${
+            className={`w-8 h-8 rounded-[3px] border transition-colors cursor-pointer flex items-center justify-center shadow-2xs shrink-0 relative overflow-hidden disabled:opacity-75 transform-gpu ${
               isPullingCloud
                 ? 'bg-[#ecfdf5] border-[#10b981] text-[#059669] ring-2 ring-[#10b981]/20 shadow-xs'
-                : 'bg-white border-[#e2e3df] text-[#1e293b] hover:bg-neutral-50 hover:border-neutral-300'
+                : 'bg-white border-[#D3D1CB] text-[#1e293b] hover:bg-neutral-50 hover:border-neutral-300'
             }`}
             title={isPullingCloud ? '正在同步最新订单...' : '手动刷新同步最新订单'}
             aria-label="手动刷新同步最新订单"
@@ -1042,10 +1042,10 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
             whileHover={{ scale: 1.05, y: -0.5 }}
             whileTap={{ scale: 0.95 }}
             onClick={handleBellClick}
-            className={`w-[34px] h-[34px] rounded-[6px] border transition-colors cursor-pointer relative flex items-center justify-center shadow-2xs shrink-0 transform-gpu ${
+            className={`w-8 h-8 rounded-[3px] border transition-colors cursor-pointer relative flex items-center justify-center shadow-2xs shrink-0 transform-gpu ${
               notifyEnabled
                 ? 'bg-[#ecfdf5] border-[#10b981] text-[#059669] hover:bg-[#dcfce7]'
-                : 'bg-white border-[#e2e3df] text-[#1e293b] hover:bg-neutral-50 hover:border-neutral-300'
+                : 'bg-white border-[#D3D1CB] text-[#1e293b] hover:bg-neutral-50 hover:border-neutral-300'
             }`}
             title={notifyEnabled ? '订单通知已开启（点击关闭）' : '开启订单通知'}
             aria-label={notifyEnabled ? '订单通知已开启，点击关闭' : '开启订单通知'}
@@ -1081,7 +1081,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
               <span className="text-xs font-bold text-[#141413] truncate max-w-[80px] sm:max-w-[120px]">
                 {userProfile?.nickname || ''}
               </span>
-              <span className="text-[9.5px] px-1 py-0.2 rounded bg-[#f4f4f2] text-[#55544d] tabular-nums font-semibold border border-[#e2e3df] shrink-0">
+              <span className="text-[9.5px] px-1 py-0.2 rounded bg-[#f4f4f2] text-[#55544d] tabular-nums font-semibold border border-[#D3D1CB] shrink-0">
                 UID: {currentUid.slice(0, 8)}...
               </span>
             </div>

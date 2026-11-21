@@ -66,17 +66,18 @@ export const UnifiedPageHeader: React.FC<UnifiedPageHeaderProps> = ({
       className={`header-bar-enter w-full bg-white/95 backdrop-blur-md border-b border-black/[0.06] px-3 h-14 ${stickyClassName}`}
     >
       <div className="w-full max-w-5xl mx-auto h-full flex items-center justify-between gap-2">
-        {/* 左侧：独立返回按钮 + 标题 + 状态指示 + 可选等级徽章 */}
+        {/* 左侧：返回按钮 + 标题 + 状态指示 + 可选等级徽章
+            返回键统一采用「消息」页模板：32×32 / 3px 圆角 / 白底 + #D3D1CB 边框 / #006494 图标 */}
         <div className="flex items-center gap-2 min-w-0 flex-1">
           <button
             type="button"
             onClick={handleBack}
             aria-label={backLabel}
             title={backLabel}
-            className="w-10 h-10 rounded-xl bg-white border border-black/[0.08] shadow-[0_1px_2px_rgba(20,20,19,0.04)] flex items-center justify-center shrink-0 hover:bg-neutral-50 tap-feedback cursor-pointer group"
+            className="w-8 h-8 rounded-[3px] bg-white border border-[#D3D1CB] text-[#006494] hover:bg-slate-100 active:scale-95 transition-colors shadow-xs flex items-center justify-center shrink-0 cursor-pointer group"
           >
             <ArrowLeft
-              className="w-[18px] h-[18px] text-[#141413] transition-transform group-hover:-translate-x-0.5"
+              className="w-[18px] h-[18px] transition-transform group-hover:-translate-x-0.5"
               strokeWidth={2.1}
             />
           </button>
@@ -96,8 +97,9 @@ export const UnifiedPageHeader: React.FC<UnifiedPageHeaderProps> = ({
           </div>
         </div>
 
-        {/* 右侧：轻量去边框工具槽（≥40px 舒适触控热区） */}
-        <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xl bg-[#f4f4f5] border border-black/[0.05] shrink-0">
+        {/* 右侧工具栏：与左侧返回键同一套令牌（32×32 / 3px 圆角 / 白底 + #D3D1CB 边框），
+            原先是一个圆角药丸容器 + 40px 内嵌按钮，与另外三个页面的方角语言不统一 */}
+        <div className="flex items-center gap-1.5 shrink-0">
           {/* Slot 1: 同心雷达 / 实时联动按钮 */}
           <button
             type="button"
@@ -105,10 +107,10 @@ export const UnifiedPageHeader: React.FC<UnifiedPageHeaderProps> = ({
             aria-label={primaryTitle}
             title={primaryTitle}
             aria-pressed={primaryActive}
-            className={`w-9 h-9 rounded-[10px] flex items-center justify-center tap-feedback cursor-pointer ${
+            className={`w-8 h-8 rounded-[3px] border shadow-xs flex items-center justify-center active:scale-95 transition-colors cursor-pointer ${
               primaryActive
-                ? 'bg-white text-emerald-700 shadow-[0_1px_3px_rgba(20,20,19,0.08)]'
-                : 'text-neutral-600 hover:bg-white/70 hover:text-[#141413]'
+                ? 'bg-[#006494] border-[#006494] text-white'
+                : 'bg-white border-[#D3D1CB] text-[#64748b] hover:bg-gray-50'
             }`}
           >
             <svg
@@ -155,16 +157,16 @@ export const UnifiedPageHeader: React.FC<UnifiedPageHeaderProps> = ({
             disabled={isRefreshing}
             aria-label={refreshTitle}
             title={refreshTitle}
-            className="relative w-9 h-9 rounded-[10px] text-[#141413] hover:bg-white/80 flex items-center justify-center tap-feedback cursor-pointer disabled:opacity-60"
+            className="relative w-8 h-8 rounded-[3px] bg-white border border-[#D3D1CB] text-[#1e293b] hover:bg-gray-50 shadow-xs flex items-center justify-center active:scale-95 transition-colors cursor-pointer disabled:opacity-60"
           >
             <RefreshCw
-              className={`w-[15px] h-[15px] ${isRefreshing ? 'animate-spin text-emerald-600' : ''}`}
+              className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-emerald-600' : ''}`}
               strokeWidth={2}
             />
             {refreshBadge && !isRefreshing && (
               <span
                 aria-hidden="true"
-                className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-500 ring-2 ring-[#f4f4f5]"
+                className="absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-500 ring-2 ring-white"
               />
             )}
           </button>
@@ -178,12 +180,12 @@ export const UnifiedPageHeader: React.FC<UnifiedPageHeaderProps> = ({
               notificationTitle ||
               (notificationOn ? '通知已开启（点击关闭）' : '通知已关闭（点击开启）')
             }
-            className="relative w-9 h-9 rounded-[10px] hover:bg-white/80 flex items-center justify-center tap-feedback cursor-pointer"
+            className="relative w-8 h-8 rounded-[3px] bg-white border border-[#D3D1CB] text-[#1e293b] hover:bg-gray-50 shadow-xs flex items-center justify-center active:scale-95 transition-colors cursor-pointer"
           >
             {notificationOn ? (
-              <Bell className="w-[15px] h-[15px] text-[#141413]" strokeWidth={2} />
+              <Bell className="w-4 h-4" strokeWidth={2} />
             ) : (
-              <BellOff className="w-[15px] h-[15px] text-neutral-400" strokeWidth={2} />
+              <BellOff className="w-4 h-4 text-neutral-400" strokeWidth={2} />
             )}
           </button>
         </div>
