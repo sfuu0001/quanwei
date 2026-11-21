@@ -1222,12 +1222,12 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
 
                               {/* Bottom Label */}
                               <span
-                                className={`w-full text-center font-label-micro truncate transition-colors duration-150 relative z-10 ${
+                                className={`w-full text-center text-[11px] leading-[15px] tracking-[0.01em] truncate transition-colors duration-150 relative z-10 ${
                                   isSelected
-                                    ? 'font-bold text-[#006494]'
+                                    ? 'font-semibold text-[#006494]'
                                     : isRestricted
                                     ? 'font-normal text-[#8A9096]'
-                                    : 'font-semibold text-[#111827]'
+                                    : 'font-medium text-[#111827]'
                                 }`}
                               >
                                 {tab.label}
