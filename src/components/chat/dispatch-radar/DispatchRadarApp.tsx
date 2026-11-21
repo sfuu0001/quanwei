@@ -1500,7 +1500,7 @@ export default function App({
 
               <div className="flex flex-col min-w-0">
                 <div className="flex items-center space-x-1.5">
-                  <h1 className="text-[15px] font-bold tracking-tight text-[#0f172a] truncate">
+                  <h1 className="text-[16px] font-bold tracking-tight text-[#0f172a] truncate">
                     餐车
                   </h1>
                 </div>

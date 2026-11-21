@@ -919,8 +919,8 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
             </button>
           )}
           <div className="flex items-center gap-1.5 sm:gap-2">
-            <h2 className="text-base sm:text-lg font-black tracking-tight text-[#0f172a] flex items-center gap-2">
-              <span className="text-[17px] font-bold text-[#0f172a] tracking-tight">实时订单</span>
+            <h2 className="text-[16px] font-bold tracking-tight text-[#0f172a] flex items-center gap-2">
+              <span className="text-[16px] font-bold text-[#0f172a] tracking-tight">实时订单</span>
               <span className="relative flex h-2.5 w-2.5 items-center justify-center">
                 <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${isPullingCloud ? 'bg-amber-400' : 'bg-[#10b981]'} opacity-75`} />
                 <span className={`relative inline-flex rounded-full h-2 w-2 ${isPullingCloud ? 'bg-amber-500' : 'bg-[#10b981]'}`} />

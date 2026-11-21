@@ -38,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
           <div className="flex flex-col ml-1">
             <div className="flex items-center gap-1.5">
-              <h1 className="font-headline-sm text-[16px] font-bold text-slate-900 tracking-tight truncate max-w-[150px] sm:max-w-none">
+              <h1 className="text-[16px] font-bold text-slate-900 tracking-tight truncate max-w-[150px] sm:max-w-none">
                 消息
               </h1>
             </div>

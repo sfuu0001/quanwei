@@ -83,7 +83,7 @@ export const UnifiedPageHeader: React.FC<UnifiedPageHeaderProps> = ({
           </button>
 
           <div className="flex items-center gap-1.5 min-w-0">
-            <h1 className="text-[16px] sm:text-[17px] font-black tracking-tight text-[#141413] leading-none whitespace-nowrap shrink-0">
+            <h1 className="text-[16px] font-bold tracking-tight text-[#141413] leading-none whitespace-nowrap shrink-0">
               {title}
             </h1>
             <span
