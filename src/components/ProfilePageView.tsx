@@ -8,6 +8,7 @@ import {
   CreditCard,
   Shield,
   ChevronRight,
+  ChevronLeft,
   LogOut,
   Sparkles,
   Lock,
@@ -858,6 +859,717 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
       : isSignedOut
         ? '访'
         : (userProfile.nickname || 'U').trim().slice(0, 1).toUpperCase();
+
+  /**
+   * 【2026-11-21】账户与安全各入口改为独立整屏界面。
+   * 原实现是「嵌在卡片里的内嵌窗口」：点开后仍留在「我的」页面内，
+   * 上下压着会员卡与权益卡，滚动位置也会串味。现改为早返回一个独占
+   * 整屏的页面（自带页头与返回），交互与「资料设置 / 礼券中心」一致。
+   */
+  if (activeAccountWindow) {
+    const accountWindowPage = (() => {
+                const windowMetaMap: Record<
+                  Exclude<AccountWindowType, null>,
+                  {
+                    title: string;
+                    subtitle: string;
+                    icon: React.ComponentType<{ className?: string }>;
+                    footerHint: string;
+                  }
+                > = {
+                  auth: {
+                    title: '账号注册、登录与身份切换',
+                    subtitle: '支持短信免密、账密登录与设备指纹极速识别',
+                    icon: KeyRound,
+                    footerHint: '全链路 TLS 1.3 安全认证保护'
+                  },
+                  device: {
+                    title: '同桌设备身份',
+                    subtitle: '同台跨浏览器点餐对齐识别码',
+                    icon: Smartphone,
+                    footerHint: `本机识别码：${deviceCodeLabel || 'DEMO01'}`
+                  },
+                  payment: {
+                    title: '支付方式管理',
+                    subtitle: '管理默认快捷支付渠道与安全授权',
+                    icon: CreditCard,
+                    footerHint: `当前默认：${defaultPayment === 'wechat' ? '微信支付' : '支付宝'}`
+                  },
+                  security: {
+                    title: '隐私与安全中心',
+                    subtitle: '端到端加密通道与匿名隐私点单保护',
+                    icon: Shield,
+                    footerHint: anonymousOrderMode ? '匿名点单隐私保护已开启' : '标准实名保护'
+                  },
+                  dev: {
+                    title: isAdminDeveloper ? '开发者模拟与调试中枢' : '开发者账号登录认证',
+                    subtitle: isAdminDeveloper
+                      ? '网络延迟、离线与支付模拟参数控制'
+                      : '管理员与开发工程师身份核验',
+                    icon: isAdminDeveloper ? Sparkles : Lock,
+                    footerHint: isAdminDeveloper ? `已授权：${adminUser?.username || 'admin'}` : '未解锁开发者控制台'
+                  }
+                };
+
+                const meta = windowMetaMap[activeAccountWindow];
+                const WindowIcon = meta.icon;
+
+                return (
+                  <div
+                    data-purpose="account-page"
+                    className="w-full min-h-screen bg-white flex flex-col animate-in fade-in"
+                  >
+                    {/* Page Header（独立界面：吸顶页头 + 返回） */}
+                    <div className="sticky top-0 z-20 bg-white/92 backdrop-blur-xl px-4 py-3 border-b border-black/[0.06] flex items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <button
+                          type="button"
+                          onClick={() => setActiveAccountWindow(null)}
+                          aria-label="返回账户与安全管理"
+                          className="w-9 h-9 rounded-xl bg-[#f4f4f5] hover:bg-[#e8e8ea] text-[#141413] flex items-center justify-center shrink-0 transition cursor-pointer"
+                        >
+                          <ChevronLeft className="w-4 h-4" />
+                        </button>
+                        <div className="min-w-0">
+                          <h3 className="text-[13px] font-extrabold text-[#141413] truncate">
+                            {meta.title}
+                          </h3>
+                          <p className="text-[11px] text-neutral-400 truncate">
+                            {meta.subtitle}
+                          </p>
+                        </div>
+                      </div>
+                      <span className="w-8 h-8 rounded-xl bg-[#141413] text-emerald-400 flex items-center justify-center shrink-0">
+                        <WindowIcon className="w-4 h-4" />
+                      </span>
+                    </div>
+
+                    {/* Page Body（整屏页面主体，可独立滚动） */}
+                    <div className="flex-1 overflow-y-auto p-4 bg-white">
+
+                      {activeAccountWindow === 'device' && (
+                        <DeviceIdentityCard embedded onCodeChange={setDeviceCodeLabel} />
+                      )}
+
+                      {activeAccountWindow === 'payment' && (
+                        <div className="space-y-2.5 text-xs">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setDefaultPayment('wechat');
+                              safeSetStorage('obsidian_default_payment', 'wechat');
+                              toast.success('默认支付已切换', '已设为微信支付 (WeChat Pay) 免密支付');
+                            }}
+                            className={`w-full p-3.5 rounded-xl border flex items-center justify-between gap-2 text-left transition cursor-pointer min-h-[56px] ${
+                              defaultPayment === 'wechat'
+                                ? 'border-[#141413] bg-[#f5f5f5]'
+                                : 'border-black/[0.07] hover:bg-[#f5f5f5]/60'
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <span className="font-bold text-[#141413] block">微信支付 (WeChat Pay)</span>
+                              <span className="text-[11px] text-neutral-500">默认快捷免密支付</span>
+                            </div>
+                            <span
+                              className={`text-[11px] font-bold shrink-0 ${
+                                defaultPayment === 'wechat'
+                                  ? 'text-emerald-700'
+                                  : 'text-neutral-400'
+                              }`}
+                            >
+                              {defaultPayment === 'wechat' ? '当前默认' : '设为默认'}
+                            </span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setDefaultPayment('alipay');
+                              safeSetStorage('obsidian_default_payment', 'alipay');
+                              toast.success('默认支付已切换', '已设为支付宝 (Alipay) 安全支付');
+                            }}
+                            className={`w-full p-3.5 rounded-xl border flex items-center justify-between gap-2 text-left transition cursor-pointer min-h-[56px] ${
+                              defaultPayment === 'alipay'
+                                ? 'border-[#141413] bg-[#f5f5f5]'
+                                : 'border-black/[0.07] hover:bg-[#f5f5f5]/60'
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <span className="font-bold text-[#141413] block">支付宝 (Alipay)</span>
+                              <span className="text-[11px] text-neutral-500">花呗 / 余额宝安全支付</span>
+                            </div>
+                            <span
+                              className={`text-[11px] font-bold shrink-0 ${
+                                defaultPayment === 'alipay'
+                                  ? 'text-emerald-700'
+                                  : 'text-neutral-400'
+                              }`}
+                            >
+                              {defaultPayment === 'alipay' ? '当前默认' : '设为默认'}
+                            </span>
+                          </button>
+                        </div>
+                      )}
+
+                      {activeAccountWindow === 'security' && (
+                        <div className="divide-y divide-black/[0.06] text-xs -my-1">
+                          <div className="py-3 flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <span className="font-bold text-[#141413] block">数据端到端加密保护</span>
+                              <span className="text-[11px] text-neutral-500 mt-0.5 block">
+                                您的订单位置信息及支付凭证均受 TLS 1.3 协议加密保护。
+                              </span>
+                            </div>
+                            <span className="text-[11px] font-bold text-emerald-700 shrink-0">
+                              运行中
+                            </span>
+                          </div>
+
+                          <div className="py-3.5 flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <span className="font-bold text-[#141413] block">匿名点单隐私模式</span>
+                              <span className="text-[11px] text-neutral-500 mt-0.5 block">
+                                餐车骑手仅获取脱敏虚拟电话与地址末段编号。
+                              </span>
+                            </div>
+                            <button
+                              type="button"
+                              role="switch"
+                              aria-checked={anonymousOrderMode}
+                              onClick={() => {
+                                const next = !anonymousOrderMode;
+                                setAnonymousOrderMode(next);
+                                safeSetStorage('obsidian_anonymous_order_mode', next);
+                                toast.info(
+                                  next ? '已开启匿名点单隐私模式' : '已关闭匿名点单隐私模式',
+                                  next ? '配送过程将自动对号码脱敏' : '将展示完整联系信息以便联系'
+                                );
+                              }}
+                              className={`relative w-12 h-7 rounded-full transition-colors cursor-pointer shrink-0 ${
+                                anonymousOrderMode ? 'bg-emerald-600' : 'bg-neutral-300'
+                              }`}
+                            >
+                              <span
+                                className={`absolute top-1 left-1 w-5 h-5 rounded-full bg-white shadow transition-transform ${
+                                  anonymousOrderMode ? 'translate-x-5' : 'translate-x-0'
+                                }`}
+                              />
+                            </button>
+                          </div>
+
+                          <div className="py-3.5 space-y-2.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="min-w-0">
+                                <span className="font-bold text-[#141413] block">登录密码安全设置</span>
+                                <span className="text-[11px] text-neutral-500 mt-0.5 block">
+                                  {isGuestIdentity ? '登录后可设置或修改账号密码' : '定期更新密码保障账户资金安全'}
+                                </span>
+                              </div>
+                              <button
+                                type="button"
+                                disabled={isGuestIdentity}
+                                onClick={() => setIsPwdUpdateOpen((prev) => !prev)}
+                                className="h-9 px-3 rounded-xl bg-[#f5f5f5] hover:bg-neutral-200/70 disabled:opacity-45 text-xs font-bold text-[#141413] cursor-pointer shrink-0 transition"
+                              >
+                                {isPwdUpdateOpen ? '收起' : '修改密码'}
+                              </button>
+                            </div>
+
+                            {isPwdUpdateOpen && !isGuestIdentity && (
+                              <form
+                                onSubmit={(e) => {
+                                  e.preventDefault();
+                                  if (newAccountPwd.trim().length < 6) {
+                                    toast.error('密码长度不足', '请设置至少 6 位新密码');
+                                    return;
+                                  }
+                                  if (newAccountPwd !== confirmAccountPwd) {
+                                    toast.error('两次密码不一致', '请核对确认密码');
+                                    return;
+                                  }
+                                  const nextProfile: UserProfile = {
+                                    ...userProfile,
+                                    password: newAccountPwd,
+                                    cloudSyncedAt: new Date().toISOString()
+                                  };
+                                  onProfileUpdated?.(nextProfile);
+                                  setNewAccountPwd('');
+                                  setConfirmAccountPwd('');
+                                  setIsPwdUpdateOpen(false);
+                                  toast.success('登录密码已更新', '下次可使用新密码登录账号');
+                                }}
+                                className="pt-2 space-y-2 animate-in fade-in"
+                              >
+                                <input
+                                  type="password"
+                                  value={newAccountPwd}
+                                  onChange={(e) => setNewAccountPwd(e.target.value)}
+                                  placeholder="输入新密码（至少 6 位）"
+                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs outline-none focus:bg-white focus:border-emerald-600"
+                                />
+                                <input
+                                  type="password"
+                                  value={confirmAccountPwd}
+                                  onChange={(e) => setConfirmAccountPwd(e.target.value)}
+                                  placeholder="再次输入确认新密码"
+                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs outline-none focus:bg-white focus:border-emerald-600"
+                                />
+                                <button
+                                  type="submit"
+                                  className="w-full h-10 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-xs font-bold cursor-pointer transition"
+                                >
+                                  确认更新密码
+                                </button>
+                              </form>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {activeAccountWindow === 'auth' && (
+                        <div className="space-y-3 text-xs">
+                          {/* Sub-tabs */}
+                          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#f4f4f5]">
+                            {[
+                              { id: 'sms' as const, label: '短信免密' },
+                              { id: 'password' as const, label: '账密登录' },
+                              { id: 'auto' as const, label: '设备指纹' }
+                            ].map((t) => (
+                              <button
+                                key={t.id}
+                                type="button"
+                                onClick={() => setAuthTab(t.id)}
+                                className={`h-9 rounded-lg text-xs cursor-pointer transition ${
+                                  authTab === t.id
+                                    ? 'bg-white text-[#141413] font-bold shadow-xs'
+                                    : 'text-neutral-500 font-semibold hover:text-[#141413]'
+                                }`}
+                              >
+                                {t.label}
+                              </button>
+                            ))}
+                          </div>
+
+                          {authTab === 'sms' && (
+                            <form onSubmit={handleEmbeddedSmsLogin} className="space-y-2.5">
+                              <div>
+                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
+                                  手机号码
+                                </label>
+                                <input
+                                  type="tel"
+                                  maxLength={11}
+                                  value={smsPhone}
+                                  onChange={(e) => setSmsPhone(e.target.value.replace(/\D/g, '').slice(0, 11))}
+                                  placeholder="请输入 11 位手机号"
+                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600 tabular-nums"
+                                />
+                              </div>
+
+                              <div>
+                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
+                                  短信验证码
+                                </label>
+                                <div className="flex items-center gap-2">
+                                  <input
+                                    type="text"
+                                    maxLength={6}
+                                    value={smsCode}
+                                    onChange={(e) => setSmsCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                                    placeholder="6 位数字验证码"
+                                    className="flex-1 h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600 tracking-widest tabular-nums"
+                                  />
+                                  <button
+                                    type="button"
+                                    disabled={isSendingSms || smsCountdown > 0}
+                                    onClick={handleSendEmbeddedSms}
+                                    className="h-10 px-3 rounded-xl bg-[#f4f4f5] hover:bg-neutral-200/80 disabled:opacity-50 text-[#141413] text-xs font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer transition"
+                                  >
+                                    <Send className="w-3 h-3" />
+                                    <span>{smsCountdown > 0 ? `${smsCountdown}s` : isSendingSms ? '发送中' : '获取验证码'}</span>
+                                  </button>
+                                </div>
+                              </div>
+
+                              <div>
+                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
+                                  专属昵称（新用户选填）
+                                </label>
+                                <input
+                                  type="text"
+                                  maxLength={20}
+                                  value={smsNickname}
+                                  onChange={(e) => setSmsNickname(e.target.value)}
+                                  placeholder="首次登录将自动注册并应用此昵称"
+                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600"
+                                />
+                              </div>
+
+                              <button
+                                type="submit"
+                                disabled={isAuthBusy}
+                                className="w-full h-10 bg-[#141413] hover:bg-neutral-800 disabled:opacity-50 text-white rounded-xl text-xs font-bold cursor-pointer transition"
+                              >
+                                {isAuthBusy ? '验证登录中...' : '短信验证并登录 / 自动注册'}
+                              </button>
+                            </form>
+                          )}
+
+                          {authTab === 'password' && (
+                            <form onSubmit={handleEmbeddedPwdLogin} className="space-y-2.5">
+                              <div>
+                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
+                                  登录手机号
+                                </label>
+                                <input
+                                  type="tel"
+                                  maxLength={11}
+                                  value={pwdPhone}
+                                  onChange={(e) => setPwdPhone(e.target.value.replace(/\D/g, '').slice(0, 11))}
+                                  placeholder="请输入 11 位手机号"
+                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600 tabular-nums"
+                                />
+                              </div>
+
+                              <div>
+                                <div className="flex items-center justify-between mb-1">
+                                  <label className="text-[11px] font-semibold text-neutral-500 block">
+                                    账号密码
+                                  </label>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      if (pwdPhone.replace(/\D/g, '').length === 11) {
+                                        setSmsPhone(pwdPhone.replace(/\D/g, ''));
+                                      }
+                                      setAuthTab('sms');
+                                      toast.info('已切换短信验证登录', '通过验证码验证后即可在安全中心重设密码');
+                                    }}
+                                    className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer"
+                                  >
+                                    忘记密码？
+                                  </button>
+                                </div>
+                                <div className="relative">
+                                  <input
+                                    type={showPwd ? 'text' : 'password'}
+                                    value={pwdValue}
+                                    onChange={(e) => setPwdValue(e.target.value)}
+                                    placeholder="请输入登录密码"
+                                    className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl pl-3 pr-9 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600"
+                                  />
+                                  <button
+                                    type="button"
+                                    onClick={() => setShowPwd((v) => !v)}
+                                    aria-label={showPwd ? '隐藏密码' : '显示密码'}
+                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-[#141413] cursor-pointer"
+                                  >
+                                    {showPwd ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                                  </button>
+                                </div>
+                              </div>
+
+                              <button
+                                type="submit"
+                                className="w-full h-10 bg-[#141413] hover:bg-neutral-800 text-white rounded-xl text-xs font-bold cursor-pointer transition"
+                              >
+                                立即登录
+                              </button>
+                            </form>
+                          )}
+
+                          {authTab === 'auto' && (
+                            <div className="space-y-2.5">
+                              <div className="rounded-xl bg-[#141413] text-white p-3 space-y-2">
+                                <div className="flex items-center justify-between gap-2">
+                                  <div className="flex items-center gap-2">
+                                    <Fingerprint className="w-4 h-4 text-emerald-400" />
+                                    <span className="text-xs font-bold">硬件特征已就绪</span>
+                                  </div>
+                                  <span className="text-[11px] px-1.5 py-0.5 rounded bg-white/10 text-emerald-300 font-semibold">
+                                    高熵 99.8%
+                                  </span>
+                                </div>
+                                <div className="grid grid-cols-2 gap-2 text-[11px] bg-white/[0.06] rounded-lg p-2">
+                                  <div className="min-w-0">
+                                    <span className="text-neutral-400 block text-[11px]">硬件指纹码</span>
+                                    <span className="text-emerald-300 truncate block">
+                                      {hardwareDetails?.hardwareHash || 'HW-READY'}
+                                    </span>
+                                  </div>
+                                  <div className="min-w-0">
+                                    <span className="text-neutral-400 block text-[11px]">GPU 渲染器</span>
+                                    <span className="text-neutral-200 truncate block">
+                                      {hardwareDetails?.gpuRenderer || 'WebGL Device'}
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <button
+                                type="button"
+                                disabled={isAuthBusy}
+                                onClick={handleEmbeddedAutoLogin}
+                                className="w-full h-10 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
+                              >
+                                <Fingerprint className="w-3.5 h-3.5" />
+                                <span>{isAuthBusy ? '正在比对硬件特征...' : '一键免密识别并登录'}</span>
+                              </button>
+                            </div>
+                          )}
+
+                          {/* Quick Identity Switch —— 【2026-11-21】仅开发者可见。
+                              原版顾客可直接切到「林夕 · 黑曜石尝鲜」这类假身份（带 ¥88 余额/620 积分），
+                              生产环境等于允许凭空获得资产，这里用既有 isAdminDeveloper 收口。 */}
+                          {isAdminDeveloper && (
+                          <div className="pt-2.5 border-t border-black/[0.06]">
+                            <div className="text-[11px] font-semibold text-neutral-400 mb-2">
+                              快捷身份切换（演示 · 仅开发者）
+                            </div>
+                            <div className="grid grid-cols-2 gap-2">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleQuickSwitchPreset({
+                                    uid: INITIAL_USER_PROFILE.uid,
+                                    nickname: INITIAL_USER_PROFILE.nickname,
+                                    phone: INITIAL_USER_PROFILE.phone,
+                                    avatar: INITIAL_USER_PROFILE.avatar || '🧑‍💻',
+                                    balance: INITIAL_USER_PROFILE.balance,
+                                    points: INITIAL_USER_PROFILE.points
+                                  })
+                                }
+                                className="p-2.5 rounded-xl border border-black/[0.07] bg-[#f5f5f5] hover:bg-[#e5e5e5] text-left cursor-pointer transition"
+                              >
+                                <span className="font-bold text-[#141413] block truncate">
+                                  {INITIAL_USER_PROFILE.nickname}
+                                </span>
+                                <span className="text-[11px] text-neutral-500 tabular-nums">
+                                  VIP · ¥{INITIAL_USER_PROFILE.balance.toFixed(2)}
+                                </span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleQuickSwitchPreset({
+                                    uid: 'tcb_u_demo2',
+                                    nickname: '林夕 · 黑曜石尝鲜',
+                                    phone: '13912345678',
+                                    avatar: '👩‍🍳',
+                                    balance: 88.0,
+                                    points: 620
+                                  })
+                                }
+                                className="p-2.5 rounded-xl border border-black/[0.07] bg-[#f5f5f5] hover:bg-[#e5e5e5] text-left cursor-pointer transition"
+                              >
+                                <span className="font-bold text-[#141413] block truncate">
+                                  林夕 · 黑曜石尝鲜
+                                </span>
+                                <span className="text-[11px] text-neutral-500 tabular-nums">
+                                  139****5678 · ¥88.00
+                                </span>
+                              </button>
+                            </div>
+                          </div>
+                          )}
+                        </div>
+                      )}
+
+                      {activeAccountWindow === 'dev' && (
+                        <div className="space-y-3 text-xs">
+                          {!isAdminDeveloper ? (
+                            <form
+                              onSubmit={(e) => {
+                                e.preventDefault();
+                                const res = loginAdmin(devAccountInput, devPassInput);
+                                if (res.success) {
+                                  toast.success('开发者身份已解锁', res.message);
+                                } else {
+                                  toast.error('认证失败', res.message);
+                                }
+                              }}
+                              className="space-y-2.5"
+                            >
+                              <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+                                演示调试账号：<span className="font-bold">admin</span> / 密码：
+                                <span className="font-bold">admin888</span>
+                              </div>
+                              <div>
+                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
+                                  管理员账号
+                                </label>
+                                <input
+                                  type="text"
+                                  value={devAccountInput}
+                                  onChange={(e) => setDevAccountInput(e.target.value)}
+                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600"
+                                />
+                              </div>
+                              <div>
+                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
+                                  授权密钥
+                                </label>
+                                <input
+                                  type="password"
+                                  value={devPassInput}
+                                  onChange={(e) => setDevPassInput(e.target.value)}
+                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600"
+                                />
+                              </div>
+                              <button
+                                type="submit"
+                                className="w-full h-10 bg-[#141413] hover:bg-neutral-800 text-white rounded-xl text-xs font-bold cursor-pointer transition"
+                              >
+                                验证并解锁调试中枢
+                              </button>
+                            </form>
+                          ) : (
+                            <div className="divide-y divide-black/[0.06] -my-1">
+                              <div className="pb-3">
+                                <div className="p-3 rounded-xl bg-[#141413] text-white flex items-center justify-between gap-2">
+                                  <div className="min-w-0">
+                                    <span className="text-xs font-bold block truncate">
+                                      {adminUser?.name || '开发者模式已开启'}
+                                    </span>
+                                    <span className="text-[11px] text-emerald-300">
+                                      账号：{adminUser?.username || 'admin'} · 登录于 {adminUser?.loginTime}
+                                    </span>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      logoutAdmin();
+                                      toast.info('已退出开发者模式');
+                                    }}
+                                    className="h-8 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold cursor-pointer shrink-0"
+                                  >
+                                    退出授权
+                                  </button>
+                                </div>
+                              </div>
+
+                              <div className="py-3 flex items-center justify-between">
+                                <div>
+                                  <span className="font-bold text-[#141413] block">模拟离线断网</span>
+                                  <span className="text-[11px] text-neutral-500">测试离线兜底提示状态</span>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => setSimulateOffline(!simulateOffline)}
+                                  className={`h-8 px-3 rounded-lg text-[11px] font-bold cursor-pointer ${
+                                    simulateOffline
+                                      ? 'bg-rose-600 text-white'
+                                      : 'bg-[#f4f4f5] text-neutral-700'
+                                  }`}
+                                >
+                                  {simulateOffline ? '已开启' : '已关闭'}
+                                </button>
+                              </div>
+
+                              <div className="py-3 flex items-center justify-between">
+                                <div>
+                                  <span className="font-bold text-[#141413] block">消费者视角预览</span>
+                                  <span className="text-[11px] text-neutral-500">临时隐藏模拟态</span>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={togglePreviewAsConsumer}
+                                  className={`h-8 px-3 rounded-lg text-[11px] font-bold cursor-pointer ${
+                                    previewAsConsumer
+                                      ? 'bg-emerald-600 text-white'
+                                      : 'bg-[#f4f4f5] text-neutral-700'
+                                  }`}
+                                >
+                                  {previewAsConsumer ? '预览中' : '标准视图'}
+                                </button>
+                              </div>
+
+                              <div className="py-3 space-y-2">
+                                <span className="font-bold text-[#141413] block">模拟网络延迟（{networkDelayMs}ms）</span>
+                                <div className="grid grid-cols-3 gap-1.5">
+                                  {[0, 500, 1500].map((ms) => (
+                                    <button
+                                      key={ms}
+                                      type="button"
+                                      onClick={() => setNetworkDelayMs(ms)}
+                                      className={`h-9 rounded-lg text-[11px] font-bold cursor-pointer ${
+                                        networkDelayMs === ms
+                                          ? 'bg-[#141413] text-white'
+                                          : 'bg-[#f5f5f5] text-neutral-600 hover:bg-neutral-200/70'
+                                      }`}
+                                    >
+                                      {ms === 0 ? '无延迟' : `${ms}ms`}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <div className="py-3 space-y-2">
+                                <span className="font-bold text-[#141413] block">支付结果模拟</span>
+                                <div className="grid grid-cols-4 gap-1">
+                                  {(
+                                    [
+                                      { key: 'normal', label: '正常' },
+                                      { key: 'success', label: '必成' },
+                                      { key: 'timeout', label: '超时' },
+                                      { key: 'fail', label: '失败' }
+                                    ] as const
+                                  ).map((item) => (
+                                    <button
+                                      key={item.key}
+                                      type="button"
+                                      onClick={() => setSimulatePaymentOutcome(item.key)}
+                                      className={`h-9 rounded-lg text-[11px] font-bold cursor-pointer ${
+                                        simulatePaymentOutcome === item.key
+                                          ? 'bg-[#141413] text-white'
+                                          : 'bg-[#f5f5f5] text-neutral-600 hover:bg-neutral-200/70'
+                                      }`}
+                                    >
+                                      {item.label}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <div className="pt-3">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    clearAllSimulations();
+                                    toast.info('已重置所有模拟参数');
+                                  }}
+                                  className="w-full h-10 rounded-xl bg-[#f4f4f5] hover:bg-neutral-200/80 text-neutral-700 text-xs font-bold cursor-pointer transition"
+                                >
+                                  一键清除所有模拟参数
+                                </button>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Page Footer（贴底完成栏）—— data-purpose 让右下角缩放控件抬到它上方 */}
+                    <div
+                      data-purpose="checkout-bar"
+                      className="sticky bottom-0 bg-white/92 backdrop-blur-xl px-4 py-3 border-t border-black/[0.06] flex items-center justify-between gap-2"
+                    >
+                      <span className="text-[11px] font-semibold text-neutral-400 truncate">
+                        {meta.footerHint}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setActiveAccountWindow(null)}
+                        className="h-9 px-4 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-xs font-bold cursor-pointer transition shrink-0"
+                      >
+                        完成
+                      </button>
+                    </div>
+                  </div>
+                );
+              })()
+    return accountWindowPage;
+  }
 
   return (
     <div className="w-full min-h-screen bg-[#ffffff] text-[#141413] pb-10 select-none font-sans">
@@ -1937,11 +2649,10 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
           {/* Account & Security List Card / Embedded Window */}
           <div ref={accountSectionRef as any}>
-            {activeAccountWindow === null ? (
               <div className="card-hover-lift bg-white rounded-2xl border border-black/[0.06] shadow-[0_2px_10px_-6px_rgba(15,23,42,0.06)] px-4 divide-y divide-black/[0.05]">
                 <div className="py-3.5 flex items-center justify-between">
                   <h3 className="text-[13px] font-extrabold text-[#141413]">账户与安全管理</h3>
-                  <span className="text-[11px] text-neutral-400">点击打开内嵌窗口</span>
+                  <span className="text-[11px] text-neutral-400">点击进入独立页面</span>
                 </div>
 
                 {/* Coupons Banner Row (Opens Independent Coupons Window) */}
@@ -2006,8 +2717,11 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   </div>
                 </button>
 
-                {/* Auth Center Row */}
-                <div className="py-3.5 flex items-center justify-between gap-2">
+                {/* Auth Center Row（整行可点 → 独立登录页；右侧按钮直接落到短信登录） */}
+                <div
+                  onClick={() => setActiveAccountWindow('auth')}
+                  className="py-3.5 hover:bg-[#fafafa] transition flex items-center justify-between gap-2 cursor-pointer"
+                >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
                       <KeyRound className="w-4 h-4" />
@@ -2021,7 +2735,10 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleOpenAuth('sms')}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleOpenAuth('sms');
+                    }}
                     className="flex-shrink-0 h-9 px-3 inline-flex items-center gap-0.5 text-xs font-bold text-white bg-[#141413] hover:bg-neutral-800 rounded-xl active:scale-95 transition cursor-pointer"
                   >
                     <span>注册 / 登录</span>
@@ -2191,707 +2908,6 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   </button>
                 </div>
               </div>
-            ) : (
-              (() => {
-                const windowMetaMap: Record<
-                  Exclude<AccountWindowType, null>,
-                  {
-                    title: string;
-                    subtitle: string;
-                    icon: React.ComponentType<{ className?: string }>;
-                    footerHint: string;
-                  }
-                > = {
-                  auth: {
-                    title: '账号注册、登录与身份切换',
-                    subtitle: '支持短信免密、账密登录与设备指纹极速识别',
-                    icon: KeyRound,
-                    footerHint: '全链路 TLS 1.3 安全认证保护'
-                  },
-                  device: {
-                    title: '同桌设备身份',
-                    subtitle: '同台跨浏览器点餐对齐识别码',
-                    icon: Smartphone,
-                    footerHint: `本机识别码：${deviceCodeLabel || 'DEMO01'}`
-                  },
-                  payment: {
-                    title: '支付方式管理',
-                    subtitle: '管理默认快捷支付渠道与安全授权',
-                    icon: CreditCard,
-                    footerHint: `当前默认：${defaultPayment === 'wechat' ? '微信支付' : '支付宝'}`
-                  },
-                  security: {
-                    title: '隐私与安全中心',
-                    subtitle: '端到端加密通道与匿名隐私点单保护',
-                    icon: Shield,
-                    footerHint: anonymousOrderMode ? '匿名点单隐私保护已开启' : '标准实名保护'
-                  },
-                  dev: {
-                    title: isAdminDeveloper ? '开发者模拟与调试中枢' : '开发者账号登录认证',
-                    subtitle: isAdminDeveloper
-                      ? '网络延迟、离线与支付模拟参数控制'
-                      : '管理员与开发工程师身份核验',
-                    icon: isAdminDeveloper ? Sparkles : Lock,
-                    footerHint: isAdminDeveloper ? `已授权：${adminUser?.username || 'admin'}` : '未解锁开发者控制台'
-                  }
-                };
-
-                const meta = windowMetaMap[activeAccountWindow];
-                const WindowIcon = meta.icon;
-
-                return (
-                  <div
-                    data-purpose="account-embedded-window"
-                    className="w-full bg-white rounded-2xl border border-black/[0.08] shadow-[0_8px_28px_-12px_rgba(20,20,19,0.14)] overflow-hidden animate-in fade-in"
-                  >
-                    {/* Embedded Window Header */}
-                    <div className="bg-[#fafafa] px-4 py-3 border-b border-black/[0.06] flex items-center justify-between gap-2.5">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="w-8 h-8 rounded-xl bg-[#141413] text-emerald-400 flex items-center justify-center shrink-0">
-                          <WindowIcon className="w-4 h-4" />
-                        </span>
-                        <div className="min-w-0">
-                          <h3 className="text-[13px] font-extrabold text-[#141413] truncate">
-                            {meta.title}
-                          </h3>
-                          <p className="text-[11px] text-neutral-400 truncate">
-                            {meta.subtitle}
-                          </p>
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setActiveAccountWindow(null)}
-                        aria-label="关闭内嵌窗口"
-                        className="h-9 px-3 rounded-xl bg-white border border-black/[0.08] hover:bg-neutral-100 text-neutral-700 text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer shrink-0"
-                      >
-                        <X className="w-3.5 h-3.5" />
-                        <span>返回</span>
-                      </button>
-                    </div>
-
-                    {/* Embedded Window Body (Flattened single-surface canvas, zero nested border soup) */}
-                    <div className="p-4 bg-white">
-
-                      {activeAccountWindow === 'device' && (
-                        <DeviceIdentityCard embedded onCodeChange={setDeviceCodeLabel} />
-                      )}
-
-                      {activeAccountWindow === 'payment' && (
-                        <div className="space-y-2.5 text-xs">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setDefaultPayment('wechat');
-                              safeSetStorage('obsidian_default_payment', 'wechat');
-                              toast.success('默认支付已切换', '已设为微信支付 (WeChat Pay) 免密支付');
-                            }}
-                            className={`w-full p-3.5 rounded-xl border flex items-center justify-between gap-2 text-left transition cursor-pointer min-h-[56px] ${
-                              defaultPayment === 'wechat'
-                                ? 'border-[#141413] bg-[#f5f5f5]'
-                                : 'border-black/[0.07] hover:bg-[#f5f5f5]/60'
-                            }`}
-                          >
-                            <div className="min-w-0">
-                              <span className="font-bold text-[#141413] block">微信支付 (WeChat Pay)</span>
-                              <span className="text-[11px] text-neutral-500">默认快捷免密支付</span>
-                            </div>
-                            <span
-                              className={`text-[11px] font-bold shrink-0 ${
-                                defaultPayment === 'wechat'
-                                  ? 'text-emerald-700'
-                                  : 'text-neutral-400'
-                              }`}
-                            >
-                              {defaultPayment === 'wechat' ? '当前默认' : '设为默认'}
-                            </span>
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setDefaultPayment('alipay');
-                              safeSetStorage('obsidian_default_payment', 'alipay');
-                              toast.success('默认支付已切换', '已设为支付宝 (Alipay) 安全支付');
-                            }}
-                            className={`w-full p-3.5 rounded-xl border flex items-center justify-between gap-2 text-left transition cursor-pointer min-h-[56px] ${
-                              defaultPayment === 'alipay'
-                                ? 'border-[#141413] bg-[#f5f5f5]'
-                                : 'border-black/[0.07] hover:bg-[#f5f5f5]/60'
-                            }`}
-                          >
-                            <div className="min-w-0">
-                              <span className="font-bold text-[#141413] block">支付宝 (Alipay)</span>
-                              <span className="text-[11px] text-neutral-500">花呗 / 余额宝安全支付</span>
-                            </div>
-                            <span
-                              className={`text-[11px] font-bold shrink-0 ${
-                                defaultPayment === 'alipay'
-                                  ? 'text-emerald-700'
-                                  : 'text-neutral-400'
-                              }`}
-                            >
-                              {defaultPayment === 'alipay' ? '当前默认' : '设为默认'}
-                            </span>
-                          </button>
-                        </div>
-                      )}
-
-                      {activeAccountWindow === 'security' && (
-                        <div className="divide-y divide-black/[0.06] text-xs -my-1">
-                          <div className="py-3 flex items-start justify-between gap-2">
-                            <div className="min-w-0">
-                              <span className="font-bold text-[#141413] block">数据端到端加密保护</span>
-                              <span className="text-[11px] text-neutral-500 mt-0.5 block">
-                                您的订单位置信息及支付凭证均受 TLS 1.3 协议加密保护。
-                              </span>
-                            </div>
-                            <span className="text-[11px] font-bold text-emerald-700 shrink-0">
-                              运行中
-                            </span>
-                          </div>
-
-                          <div className="py-3.5 flex items-center justify-between gap-3">
-                            <div className="min-w-0">
-                              <span className="font-bold text-[#141413] block">匿名点单隐私模式</span>
-                              <span className="text-[11px] text-neutral-500 mt-0.5 block">
-                                餐车骑手仅获取脱敏虚拟电话与地址末段编号。
-                              </span>
-                            </div>
-                            <button
-                              type="button"
-                              role="switch"
-                              aria-checked={anonymousOrderMode}
-                              onClick={() => {
-                                const next = !anonymousOrderMode;
-                                setAnonymousOrderMode(next);
-                                safeSetStorage('obsidian_anonymous_order_mode', next);
-                                toast.info(
-                                  next ? '已开启匿名点单隐私模式' : '已关闭匿名点单隐私模式',
-                                  next ? '配送过程将自动对号码脱敏' : '将展示完整联系信息以便联系'
-                                );
-                              }}
-                              className={`relative w-12 h-7 rounded-full transition-colors cursor-pointer shrink-0 ${
-                                anonymousOrderMode ? 'bg-emerald-600' : 'bg-neutral-300'
-                              }`}
-                            >
-                              <span
-                                className={`absolute top-1 left-1 w-5 h-5 rounded-full bg-white shadow transition-transform ${
-                                  anonymousOrderMode ? 'translate-x-5' : 'translate-x-0'
-                                }`}
-                              />
-                            </button>
-                          </div>
-
-                          <div className="py-3.5 space-y-2.5">
-                            <div className="flex items-center justify-between gap-2">
-                              <div className="min-w-0">
-                                <span className="font-bold text-[#141413] block">登录密码安全设置</span>
-                                <span className="text-[11px] text-neutral-500 mt-0.5 block">
-                                  {isGuestIdentity ? '登录后可设置或修改账号密码' : '定期更新密码保障账户资金安全'}
-                                </span>
-                              </div>
-                              <button
-                                type="button"
-                                disabled={isGuestIdentity}
-                                onClick={() => setIsPwdUpdateOpen((prev) => !prev)}
-                                className="h-9 px-3 rounded-xl bg-[#f5f5f5] hover:bg-neutral-200/70 disabled:opacity-45 text-xs font-bold text-[#141413] cursor-pointer shrink-0 transition"
-                              >
-                                {isPwdUpdateOpen ? '收起' : '修改密码'}
-                              </button>
-                            </div>
-
-                            {isPwdUpdateOpen && !isGuestIdentity && (
-                              <form
-                                onSubmit={(e) => {
-                                  e.preventDefault();
-                                  if (newAccountPwd.trim().length < 6) {
-                                    toast.error('密码长度不足', '请设置至少 6 位新密码');
-                                    return;
-                                  }
-                                  if (newAccountPwd !== confirmAccountPwd) {
-                                    toast.error('两次密码不一致', '请核对确认密码');
-                                    return;
-                                  }
-                                  const nextProfile: UserProfile = {
-                                    ...userProfile,
-                                    password: newAccountPwd,
-                                    cloudSyncedAt: new Date().toISOString()
-                                  };
-                                  onProfileUpdated?.(nextProfile);
-                                  setNewAccountPwd('');
-                                  setConfirmAccountPwd('');
-                                  setIsPwdUpdateOpen(false);
-                                  toast.success('登录密码已更新', '下次可使用新密码登录账号');
-                                }}
-                                className="pt-2 space-y-2 animate-in fade-in"
-                              >
-                                <input
-                                  type="password"
-                                  value={newAccountPwd}
-                                  onChange={(e) => setNewAccountPwd(e.target.value)}
-                                  placeholder="输入新密码（至少 6 位）"
-                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs outline-none focus:bg-white focus:border-emerald-600"
-                                />
-                                <input
-                                  type="password"
-                                  value={confirmAccountPwd}
-                                  onChange={(e) => setConfirmAccountPwd(e.target.value)}
-                                  placeholder="再次输入确认新密码"
-                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs outline-none focus:bg-white focus:border-emerald-600"
-                                />
-                                <button
-                                  type="submit"
-                                  className="w-full h-10 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-xs font-bold cursor-pointer transition"
-                                >
-                                  确认更新密码
-                                </button>
-                              </form>
-                            )}
-                          </div>
-                        </div>
-                      )}
-
-                      {activeAccountWindow === 'auth' && (
-                        <div className="space-y-3 text-xs">
-                          {/* Sub-tabs */}
-                          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#f4f4f5]">
-                            {[
-                              { id: 'sms' as const, label: '短信免密' },
-                              { id: 'password' as const, label: '账密登录' },
-                              { id: 'auto' as const, label: '设备指纹' }
-                            ].map((t) => (
-                              <button
-                                key={t.id}
-                                type="button"
-                                onClick={() => setAuthTab(t.id)}
-                                className={`h-9 rounded-lg text-xs cursor-pointer transition ${
-                                  authTab === t.id
-                                    ? 'bg-white text-[#141413] font-bold shadow-xs'
-                                    : 'text-neutral-500 font-semibold hover:text-[#141413]'
-                                }`}
-                              >
-                                {t.label}
-                              </button>
-                            ))}
-                          </div>
-
-                          {authTab === 'sms' && (
-                            <form onSubmit={handleEmbeddedSmsLogin} className="space-y-2.5">
-                              <div>
-                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
-                                  手机号码
-                                </label>
-                                <input
-                                  type="tel"
-                                  maxLength={11}
-                                  value={smsPhone}
-                                  onChange={(e) => setSmsPhone(e.target.value.replace(/\D/g, '').slice(0, 11))}
-                                  placeholder="请输入 11 位手机号"
-                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600 tabular-nums"
-                                />
-                              </div>
-
-                              <div>
-                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
-                                  短信验证码
-                                </label>
-                                <div className="flex items-center gap-2">
-                                  <input
-                                    type="text"
-                                    maxLength={6}
-                                    value={smsCode}
-                                    onChange={(e) => setSmsCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                                    placeholder="6 位数字验证码"
-                                    className="flex-1 h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600 tracking-widest tabular-nums"
-                                  />
-                                  <button
-                                    type="button"
-                                    disabled={isSendingSms || smsCountdown > 0}
-                                    onClick={handleSendEmbeddedSms}
-                                    className="h-10 px-3 rounded-xl bg-[#f4f4f5] hover:bg-neutral-200/80 disabled:opacity-50 text-[#141413] text-xs font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer transition"
-                                  >
-                                    <Send className="w-3 h-3" />
-                                    <span>{smsCountdown > 0 ? `${smsCountdown}s` : isSendingSms ? '发送中' : '获取验证码'}</span>
-                                  </button>
-                                </div>
-                              </div>
-
-                              <div>
-                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
-                                  专属昵称（新用户选填）
-                                </label>
-                                <input
-                                  type="text"
-                                  maxLength={20}
-                                  value={smsNickname}
-                                  onChange={(e) => setSmsNickname(e.target.value)}
-                                  placeholder="首次登录将自动注册并应用此昵称"
-                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600"
-                                />
-                              </div>
-
-                              <button
-                                type="submit"
-                                disabled={isAuthBusy}
-                                className="w-full h-10 bg-[#141413] hover:bg-neutral-800 disabled:opacity-50 text-white rounded-xl text-xs font-bold cursor-pointer transition"
-                              >
-                                {isAuthBusy ? '验证登录中...' : '短信验证并登录 / 自动注册'}
-                              </button>
-                            </form>
-                          )}
-
-                          {authTab === 'password' && (
-                            <form onSubmit={handleEmbeddedPwdLogin} className="space-y-2.5">
-                              <div>
-                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
-                                  登录手机号
-                                </label>
-                                <input
-                                  type="tel"
-                                  maxLength={11}
-                                  value={pwdPhone}
-                                  onChange={(e) => setPwdPhone(e.target.value.replace(/\D/g, '').slice(0, 11))}
-                                  placeholder="请输入 11 位手机号"
-                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600 tabular-nums"
-                                />
-                              </div>
-
-                              <div>
-                                <div className="flex items-center justify-between mb-1">
-                                  <label className="text-[11px] font-semibold text-neutral-500 block">
-                                    账号密码
-                                  </label>
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      if (pwdPhone.replace(/\D/g, '').length === 11) {
-                                        setSmsPhone(pwdPhone.replace(/\D/g, ''));
-                                      }
-                                      setAuthTab('sms');
-                                      toast.info('已切换短信验证登录', '通过验证码验证后即可在安全中心重设密码');
-                                    }}
-                                    className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer"
-                                  >
-                                    忘记密码？
-                                  </button>
-                                </div>
-                                <div className="relative">
-                                  <input
-                                    type={showPwd ? 'text' : 'password'}
-                                    value={pwdValue}
-                                    onChange={(e) => setPwdValue(e.target.value)}
-                                    placeholder="请输入登录密码"
-                                    className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl pl-3 pr-9 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600"
-                                  />
-                                  <button
-                                    type="button"
-                                    onClick={() => setShowPwd((v) => !v)}
-                                    aria-label={showPwd ? '隐藏密码' : '显示密码'}
-                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-[#141413] cursor-pointer"
-                                  >
-                                    {showPwd ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                                  </button>
-                                </div>
-                              </div>
-
-                              <button
-                                type="submit"
-                                className="w-full h-10 bg-[#141413] hover:bg-neutral-800 text-white rounded-xl text-xs font-bold cursor-pointer transition"
-                              >
-                                立即登录
-                              </button>
-                            </form>
-                          )}
-
-                          {authTab === 'auto' && (
-                            <div className="space-y-2.5">
-                              <div className="rounded-xl bg-[#141413] text-white p-3 space-y-2">
-                                <div className="flex items-center justify-between gap-2">
-                                  <div className="flex items-center gap-2">
-                                    <Fingerprint className="w-4 h-4 text-emerald-400" />
-                                    <span className="text-xs font-bold">硬件特征已就绪</span>
-                                  </div>
-                                  <span className="text-[11px] px-1.5 py-0.5 rounded bg-white/10 text-emerald-300 font-semibold">
-                                    高熵 99.8%
-                                  </span>
-                                </div>
-                                <div className="grid grid-cols-2 gap-2 text-[11px] bg-white/[0.06] rounded-lg p-2">
-                                  <div className="min-w-0">
-                                    <span className="text-neutral-400 block text-[11px]">硬件指纹码</span>
-                                    <span className="text-emerald-300 truncate block">
-                                      {hardwareDetails?.hardwareHash || 'HW-READY'}
-                                    </span>
-                                  </div>
-                                  <div className="min-w-0">
-                                    <span className="text-neutral-400 block text-[11px]">GPU 渲染器</span>
-                                    <span className="text-neutral-200 truncate block">
-                                      {hardwareDetails?.gpuRenderer || 'WebGL Device'}
-                                    </span>
-                                  </div>
-                                </div>
-                              </div>
-
-                              <button
-                                type="button"
-                                disabled={isAuthBusy}
-                                onClick={handleEmbeddedAutoLogin}
-                                className="w-full h-10 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
-                              >
-                                <Fingerprint className="w-3.5 h-3.5" />
-                                <span>{isAuthBusy ? '正在比对硬件特征...' : '一键免密识别并登录'}</span>
-                              </button>
-                            </div>
-                          )}
-
-                          {/* Quick Identity Switch —— 【2026-11-21】仅开发者可见。
-                              原版顾客可直接切到「林夕 · 黑曜石尝鲜」这类假身份（带 ¥88 余额/620 积分），
-                              生产环境等于允许凭空获得资产，这里用既有 isAdminDeveloper 收口。 */}
-                          {isAdminDeveloper && (
-                          <div className="pt-2.5 border-t border-black/[0.06]">
-                            <div className="text-[11px] font-semibold text-neutral-400 mb-2">
-                              快捷身份切换（演示 · 仅开发者）
-                            </div>
-                            <div className="grid grid-cols-2 gap-2">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handleQuickSwitchPreset({
-                                    uid: INITIAL_USER_PROFILE.uid,
-                                    nickname: INITIAL_USER_PROFILE.nickname,
-                                    phone: INITIAL_USER_PROFILE.phone,
-                                    avatar: INITIAL_USER_PROFILE.avatar || '🧑‍💻',
-                                    balance: INITIAL_USER_PROFILE.balance,
-                                    points: INITIAL_USER_PROFILE.points
-                                  })
-                                }
-                                className="p-2.5 rounded-xl border border-black/[0.07] bg-[#f5f5f5] hover:bg-[#e5e5e5] text-left cursor-pointer transition"
-                              >
-                                <span className="font-bold text-[#141413] block truncate">
-                                  {INITIAL_USER_PROFILE.nickname}
-                                </span>
-                                <span className="text-[11px] text-neutral-500 tabular-nums">
-                                  VIP · ¥{INITIAL_USER_PROFILE.balance.toFixed(2)}
-                                </span>
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handleQuickSwitchPreset({
-                                    uid: 'tcb_u_demo2',
-                                    nickname: '林夕 · 黑曜石尝鲜',
-                                    phone: '13912345678',
-                                    avatar: '👩‍🍳',
-                                    balance: 88.0,
-                                    points: 620
-                                  })
-                                }
-                                className="p-2.5 rounded-xl border border-black/[0.07] bg-[#f5f5f5] hover:bg-[#e5e5e5] text-left cursor-pointer transition"
-                              >
-                                <span className="font-bold text-[#141413] block truncate">
-                                  林夕 · 黑曜石尝鲜
-                                </span>
-                                <span className="text-[11px] text-neutral-500 tabular-nums">
-                                  139****5678 · ¥88.00
-                                </span>
-                              </button>
-                            </div>
-                          </div>
-                          )}
-                        </div>
-                      )}
-
-                      {activeAccountWindow === 'dev' && (
-                        <div className="space-y-3 text-xs">
-                          {!isAdminDeveloper ? (
-                            <form
-                              onSubmit={(e) => {
-                                e.preventDefault();
-                                const res = loginAdmin(devAccountInput, devPassInput);
-                                if (res.success) {
-                                  toast.success('开发者身份已解锁', res.message);
-                                } else {
-                                  toast.error('认证失败', res.message);
-                                }
-                              }}
-                              className="space-y-2.5"
-                            >
-                              <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
-                                演示调试账号：<span className="font-bold">admin</span> / 密码：
-                                <span className="font-bold">admin888</span>
-                              </div>
-                              <div>
-                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
-                                  管理员账号
-                                </label>
-                                <input
-                                  type="text"
-                                  value={devAccountInput}
-                                  onChange={(e) => setDevAccountInput(e.target.value)}
-                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600"
-                                />
-                              </div>
-                              <div>
-                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
-                                  授权密钥
-                                </label>
-                                <input
-                                  type="password"
-                                  value={devPassInput}
-                                  onChange={(e) => setDevPassInput(e.target.value)}
-                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600"
-                                />
-                              </div>
-                              <button
-                                type="submit"
-                                className="w-full h-10 bg-[#141413] hover:bg-neutral-800 text-white rounded-xl text-xs font-bold cursor-pointer transition"
-                              >
-                                验证并解锁调试中枢
-                              </button>
-                            </form>
-                          ) : (
-                            <div className="divide-y divide-black/[0.06] -my-1">
-                              <div className="pb-3">
-                                <div className="p-3 rounded-xl bg-[#141413] text-white flex items-center justify-between gap-2">
-                                  <div className="min-w-0">
-                                    <span className="text-xs font-bold block truncate">
-                                      {adminUser?.name || '开发者模式已开启'}
-                                    </span>
-                                    <span className="text-[11px] text-emerald-300">
-                                      账号：{adminUser?.username || 'admin'} · 登录于 {adminUser?.loginTime}
-                                    </span>
-                                  </div>
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      logoutAdmin();
-                                      toast.info('已退出开发者模式');
-                                    }}
-                                    className="h-8 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold cursor-pointer shrink-0"
-                                  >
-                                    退出授权
-                                  </button>
-                                </div>
-                              </div>
-
-                              <div className="py-3 flex items-center justify-between">
-                                <div>
-                                  <span className="font-bold text-[#141413] block">模拟离线断网</span>
-                                  <span className="text-[11px] text-neutral-500">测试离线兜底提示状态</span>
-                                </div>
-                                <button
-                                  type="button"
-                                  onClick={() => setSimulateOffline(!simulateOffline)}
-                                  className={`h-8 px-3 rounded-lg text-[11px] font-bold cursor-pointer ${
-                                    simulateOffline
-                                      ? 'bg-rose-600 text-white'
-                                      : 'bg-[#f4f4f5] text-neutral-700'
-                                  }`}
-                                >
-                                  {simulateOffline ? '已开启' : '已关闭'}
-                                </button>
-                              </div>
-
-                              <div className="py-3 flex items-center justify-between">
-                                <div>
-                                  <span className="font-bold text-[#141413] block">消费者视角预览</span>
-                                  <span className="text-[11px] text-neutral-500">临时隐藏模拟态</span>
-                                </div>
-                                <button
-                                  type="button"
-                                  onClick={togglePreviewAsConsumer}
-                                  className={`h-8 px-3 rounded-lg text-[11px] font-bold cursor-pointer ${
-                                    previewAsConsumer
-                                      ? 'bg-emerald-600 text-white'
-                                      : 'bg-[#f4f4f5] text-neutral-700'
-                                  }`}
-                                >
-                                  {previewAsConsumer ? '预览中' : '标准视图'}
-                                </button>
-                              </div>
-
-                              <div className="py-3 space-y-2">
-                                <span className="font-bold text-[#141413] block">模拟网络延迟（{networkDelayMs}ms）</span>
-                                <div className="grid grid-cols-3 gap-1.5">
-                                  {[0, 500, 1500].map((ms) => (
-                                    <button
-                                      key={ms}
-                                      type="button"
-                                      onClick={() => setNetworkDelayMs(ms)}
-                                      className={`h-9 rounded-lg text-[11px] font-bold cursor-pointer ${
-                                        networkDelayMs === ms
-                                          ? 'bg-[#141413] text-white'
-                                          : 'bg-[#f5f5f5] text-neutral-600 hover:bg-neutral-200/70'
-                                      }`}
-                                    >
-                                      {ms === 0 ? '无延迟' : `${ms}ms`}
-                                    </button>
-                                  ))}
-                                </div>
-                              </div>
-
-                              <div className="py-3 space-y-2">
-                                <span className="font-bold text-[#141413] block">支付结果模拟</span>
-                                <div className="grid grid-cols-4 gap-1">
-                                  {(
-                                    [
-                                      { key: 'normal', label: '正常' },
-                                      { key: 'success', label: '必成' },
-                                      { key: 'timeout', label: '超时' },
-                                      { key: 'fail', label: '失败' }
-                                    ] as const
-                                  ).map((item) => (
-                                    <button
-                                      key={item.key}
-                                      type="button"
-                                      onClick={() => setSimulatePaymentOutcome(item.key)}
-                                      className={`h-9 rounded-lg text-[11px] font-bold cursor-pointer ${
-                                        simulatePaymentOutcome === item.key
-                                          ? 'bg-[#141413] text-white'
-                                          : 'bg-[#f5f5f5] text-neutral-600 hover:bg-neutral-200/70'
-                                      }`}
-                                    >
-                                      {item.label}
-                                    </button>
-                                  ))}
-                                </div>
-                              </div>
-
-                              <div className="pt-3">
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    clearAllSimulations();
-                                    toast.info('已重置所有模拟参数');
-                                  }}
-                                  className="w-full h-10 rounded-xl bg-[#f4f4f5] hover:bg-neutral-200/80 text-neutral-700 text-xs font-bold cursor-pointer transition"
-                                >
-                                  一键清除所有模拟参数
-                                </button>
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Embedded Window Footer */}
-                    <div className="bg-[#fafafa] px-4 py-3 border-t border-black/[0.06] flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-semibold text-neutral-400 truncate">
-                        {meta.footerHint}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setActiveAccountWindow(null)}
-                        className="h-9 px-4 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-xs font-bold cursor-pointer transition shrink-0"
-                      >
-                        完成
-                      </button>
-                    </div>
-                  </div>
-                );
-              })()
-            )}
           </div>
         </section>
         </OrganicCardReveal>
