@@ -612,14 +612,14 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                 className="min-w-0"
               >
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[13px] font-bold text-[#111827] leading-tight whitespace-nowrap">
+                  <span className="font-headline-sm text-[#111827] whitespace-nowrap">
                     功能导航
                   </span>
                   <span className="px-1.5 py-0.5 rounded-[2px] bg-[#006494] text-white text-[9.5px] font-bold leading-none tabular-nums whitespace-nowrap">
                     {tabsConfig.length}模块
                   </span>
                 </div>
-                <div className="text-[10px] text-[#71767B] truncate mt-0.5">
+                <div className="font-label-micro text-[#71767B] truncate mt-0.5">
                   {truckName ? truckName : 'NAV MATRIX'}
                 </div>
               </motion.div>
@@ -703,7 +703,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                   }
                 }}
                 placeholder="搜索模块名称 / 编码..."
-                className="w-full pl-8 pr-7 py-1.5 bg-[#F6F6F4] focus:bg-[#FCFCFB] border border-[#E2E2DF] focus:border-[#006494] rounded-[3px] text-[11px] text-[#111827] placeholder:text-[#8A9096] outline-none transition-colors"
+                className="w-full pl-8 pr-7 py-1.5 bg-[#F6F6F4] focus:bg-[#FCFCFB] border border-[#E2E2DF] focus:border-[#006494] rounded-[3px] font-label-micro text-[#111827] placeholder:text-[#8A9096] outline-none transition-colors"
               />
               {/* Bottom Search Focus Hairline Trace */}
               <span
@@ -782,7 +782,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                       });
                       handleSelectCategory(isActiveCat && !isAll ? 'all' : cat);
                     }}
-                    className={`relative px-2 py-1 rounded-[3px] text-[10.5px] font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
+                    className={`relative px-2 py-1 rounded-[3px] font-label-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
                       isActiveCat
                         ? 'text-white border-[#001020]'
                         : isScrollLinked
@@ -1032,10 +1032,10 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                         isPinnedCat ? 'bg-[#006494]' : 'bg-[#001020]'
                       }`}
                     />
-                    <span className="text-[11px] font-bold text-[#111827] truncate">
+                    <span className="font-label-sm text-[#111827] truncate">
                       {cat}
                     </span>
-                    <span className="text-[9.5px] uppercase text-[#71767B] truncate">
+                    <span className="font-label-micro uppercase text-[#71767B] truncate">
                       {CATEGORY_EN_SUBTITLES[cat] || 'MODULES'}
                     </span>
                   </div>
@@ -1222,7 +1222,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
 
                               {/* Bottom Label */}
                               <span
-                                className={`w-full text-center text-[11px] leading-tight truncate transition-colors duration-150 relative z-10 ${
+                                className={`w-full text-center font-label-micro truncate transition-colors duration-150 relative z-10 ${
                                   isSelected
                                     ? 'font-bold text-[#006494]'
                                     : isRestricted
