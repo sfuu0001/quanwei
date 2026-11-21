@@ -1,7 +1,16 @@
 // Universal Hardware Barcode Scanner Engine (支持 USB/2.4G无线/蓝牙/HID键盘协议任意扫码枪)
 import { DishItem, Order, TableItem } from '../types';
 import { dispatchPickupVerifiedEvent, getOrGeneratePickupCode, getPickupShelfCode } from './pickupCodeEngine';
-import { voiceAlerts } from './voiceAlertEngine';
+/**
+ * 【2026-11-21 首屏瘦身】voiceAlertEngine（53KB 源码）只有扫码核销的语音播报用得到，
+ * 却因为本文件的静态 import 被拖进客食端首屏包。改为调用时按需加载：
+ * 播报是纯副作用（TTS），异步到达不影响核销主流程。
+ */
+function speakScannerVerify(title: string, detail: string): void {
+  void import('./voiceAlertEngine')
+    .then((m) => m.voiceAlerts.scannerVerifySuccess(title, detail))
+    .catch(() => {});
+}
 import { merchantEventBus } from './merchantEventBus';
 import { parseQrScanResult, QrActionPayload } from './qrCodeEngine';
 import { getMerchantCoupons, validateCouponForTruck } from './couponEngine';
@@ -403,7 +412,7 @@ export function parseAndRouteBarcode(rawCode: string, options: ParseBarcodeOptio
           verifiedBy: '二维码扫码极速核销',
           channel: matchedOrderByPickup.channelType || 'delivery'
         });
-        voiceAlerts.scannerVerifySuccess(`提货码 ${pCode}`, `关联订单 #${matchedOrderByPickup.orderNo.replace(/^#/, '')} 核销通过`);
+        speakScannerVerify(`提货码 ${pCode}`, `关联订单 #${matchedOrderByPickup.orderNo.replace(/^#/, '')} 核销通过`);
       }
       const result: ScanResult = {
         code,
@@ -476,9 +485,9 @@ export function parseAndRouteBarcode(rawCode: string, options: ParseBarcodeOptio
         channel: orderObj.channelType || 'delivery'
       });
       // 📢 扫码核销成功外放语音通知
-      voiceAlerts.scannerVerifySuccess(`提货码 ${pCode}`, `关联订单 #${orderObj.orderNo.replace(/^#/, '')} 核销通过，请开柜取餐`);
+      speakScannerVerify(`提货码 ${pCode}`, `关联订单 #${orderObj.orderNo.replace(/^#/, '')} 核销通过，请开柜取餐`);
     } else {
-      voiceAlerts.scannerVerifySuccess(`取件码 ${cleanPickupCandidate}`, `已完成核验`);
+      speakScannerVerify(`取件码 ${cleanPickupCandidate}`, `已完成核验`);
     }
 
     const result: ScanResult = {

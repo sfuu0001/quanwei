@@ -197,7 +197,6 @@ const SHARED_UTILS_WHITELIST = [
   'src/utils/userJourneyTracker.ts',
   'src/utils/versionPointerEngine.ts',
   'src/utils/versionPurgeGateway.ts',
-  'src/utils/voiceAlertEngine.ts',
   'src/utils/wbCloud.ts',
   'src/utils/workspacePreferences.ts',
 ];
