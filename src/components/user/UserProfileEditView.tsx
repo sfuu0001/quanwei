@@ -260,9 +260,13 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
   );
 
   useEffect(() => {
-    if (initialTab && initialTab !== 'profile') {
-      setActiveWindowTab(resolvedInitialTab);
-    }
+    /**
+     * 【2026-11-21】initialTab 为 'profile' 表示「不指定分区」→ 必须落回索引页。
+     * 原实现只在 initialTab !== 'profile' 时赋值，若组件被复用（上次从
+     * 「储值余额与财务对账」进来停在 finance），再次从「个人资料与常用地址」
+     * 进入会沿用上次分区，看不到索引。
+     */
+    setActiveWindowTab(initialTab && initialTab !== 'profile' ? resolvedInitialTab : null);
   }, [initialTab, resolvedInitialTab]);
 
   // Baseline snapshot for dirty detection

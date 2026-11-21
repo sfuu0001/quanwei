@@ -2827,10 +2827,14 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                   </div>
                 </button>
 
-                {/* Personal Info & Addresses Row */}
+                {/* Personal Info & Addresses Row
+                    【2026-11-21 修复】原先传 'addresses'，进来直接落在「常用地址」分区，
+                    其它四个分区（基本资料/就餐偏好/安全凭据/财务对账）以及索引页都看不到，
+                    用户反馈「只显示常用地址」。'profile' 在 UserProfileEditView 里表示
+                    「不指定分区」，即打开资料设置索引页。 */}
                 <button
                   type="button"
-                  onClick={() => navigateToEditTab('addresses')}
+                  onClick={() => navigateToEditTab('profile')}
                   className="w-full py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between cursor-pointer text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
