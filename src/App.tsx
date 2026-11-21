@@ -610,6 +610,10 @@ function MainAppContent() {
   }, []);
 
   const [cart, setCart] = useState<CartItem[]>([]);
+  /** 【2026-11-21 性能】异步身份认领回调里需要读「此刻」的购物车长度，
+   *  用 ref 同步，避免闭包读到启动瞬间的空数组。 */
+  const cartLenRef = useRef(0);
+  cartLenRef.current = cart.length;
   // 购物车跨端同步：客户端为宿主、CCTV 为代操作端——任一端变更都广播给其他端。
   // 回声抑制（关键）：① 远端来源引发的 setCart 不再回播（cartFromRemoteRef）
   //                 ② 内容与上次广播相同则跳过（lastCartBroadcastRef）——双保险防振荡循环
@@ -887,8 +891,17 @@ function MainAppContent() {
         if (!r.cloudOk) return;
         if (r.adopted && !tableSession.activeSession && r.deviceUuid !== pid) {
           adoptServerDeviceUuid(r.deviceUuid);
-          // 身份已换，重载以用新身份重建会话（仅在未入桌时才会走到这里）
-          window.location.reload();
+          /**
+           * 【2026-11-21 性能审计】原先这里无条件整页重载以「用新身份重建会话」。
+           * 但该分支只在**未入桌**时才会走到：此时本地没有任何东西绑在旧 pid 上
+           * （购物车是纯 React 态、不按身份持久化；桌台会话尚未建立），重建等于空转。
+           * 代价却很大：冷启动整页重载 = 全部资源再走一遍，4G 实测 6.8s / 8.2s
+           * 各触发一次，首屏从 ~2s 变成 ~5s，正是「无本地缓存时特别慢」的主因之一。
+           *
+           * 现在：默认静默认领（新 uuid 已写入 storage，下次建会话自然采用）；
+           * 仅当购物车已有内容（订单归属需要跟随身份）才重载。
+           */
+          if (cartLenRef.current > 0) window.location.reload();
         }
       } catch {
         /* 身份认领失败静默：不登录、不断网的情况下行为与改造前一致 */
