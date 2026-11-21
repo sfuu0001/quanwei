@@ -945,14 +945,30 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                     </div>
 
                     {/* Page Body（整屏页面主体，可独立滚动） */}
-                    <div className="flex-1 overflow-y-auto p-4 bg-white">
+                    <div
+                      className={`flex-1 overflow-y-auto p-4 ${
+                        activeAccountWindow === 'payment' ? 'bg-page-bg' : 'bg-white'
+                      }`}
+                    >
 
                       {activeAccountWindow === 'device' && (
                         <DeviceIdentityCard embedded onCodeChange={setDeviceCodeLabel} />
                       )}
 
                       {activeAccountWindow === 'payment' && (
-                        <div className="space-y-2.5 text-xs">
+                        /* 【2026-11-21 试水】「支付方式管理」改用黑曜石商户操作台设计令牌：
+                           page-bg #F4F4F2 / card-bg #FFF / border-main #E5E5E5 /
+                           dark-container #111 / status-olive #1C834F / 圆角 4-6-8 / console-1 阴影 */
+                        <div className="space-y-2.5">
+                          <div className="flex items-center justify-between px-0.5">
+                            <span className="text-[11px] font-bold tracking-[0.08em] text-text-muted">
+                              支付渠道
+                            </span>
+                            <span className="text-[11px] text-text-light-mono">
+                              默认渠道自动免密
+                            </span>
+                          </div>
+
                           <button
                             type="button"
                             onClick={() => {
@@ -960,23 +976,34 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                               safeSetStorage('obsidian_default_payment', 'wechat');
                               toast.success('默认支付已切换', '已设为微信支付 (WeChat Pay) 免密支付');
                             }}
-                            className={`w-full p-3.5 rounded-xl border flex items-center justify-between gap-2 text-left transition cursor-pointer min-h-[56px] ${
+                            className={`w-full rounded-console-xl border px-3.5 py-3 flex items-center justify-between gap-3 text-left transition cursor-pointer min-h-[56px] shadow-console-1 ${
                               defaultPayment === 'wechat'
-                                ? 'border-[#141413] bg-[#f5f5f5]'
-                                : 'border-black/[0.07] hover:bg-[#f5f5f5]/60'
+                                ? 'border-dark-container bg-card-bg'
+                                : 'border-border-main bg-card-bg hover:bg-page-bg'
                             }`}
                           >
                             <div className="min-w-0">
-                              <span className="font-bold text-[#141413] block">微信支付 (WeChat Pay)</span>
-                              <span className="text-[11px] text-neutral-500">默认快捷免密支付</span>
+                              <span
+                                className={`block text-[13px] font-bold ${
+                                  defaultPayment === 'wechat'
+                                    ? 'text-text-prominent'
+                                    : 'text-text-secondary'
+                                }`}
+                              >
+                                微信支付 (WeChat Pay)
+                              </span>
+                              <span className="text-[11px] text-text-muted">默认快捷免密支付</span>
                             </div>
                             <span
-                              className={`text-[11px] font-bold shrink-0 ${
+                              className={`text-[11px] font-bold shrink-0 flex items-center gap-1.5 ${
                                 defaultPayment === 'wechat'
-                                  ? 'text-emerald-700'
-                                  : 'text-neutral-400'
+                                  ? 'text-status-olive'
+                                  : 'text-text-light-mono'
                               }`}
                             >
+                              {defaultPayment === 'wechat' && (
+                                <span className="w-1.5 h-1.5 rounded-full bg-status-olive shrink-0" />
+                              )}
                               {defaultPayment === 'wechat' ? '当前默认' : '设为默认'}
                             </span>
                           </button>
@@ -988,26 +1015,41 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                               safeSetStorage('obsidian_default_payment', 'alipay');
                               toast.success('默认支付已切换', '已设为支付宝 (Alipay) 安全支付');
                             }}
-                            className={`w-full p-3.5 rounded-xl border flex items-center justify-between gap-2 text-left transition cursor-pointer min-h-[56px] ${
+                            className={`w-full rounded-console-xl border px-3.5 py-3 flex items-center justify-between gap-3 text-left transition cursor-pointer min-h-[56px] shadow-console-1 ${
                               defaultPayment === 'alipay'
-                                ? 'border-[#141413] bg-[#f5f5f5]'
-                                : 'border-black/[0.07] hover:bg-[#f5f5f5]/60'
+                                ? 'border-dark-container bg-card-bg'
+                                : 'border-border-main bg-card-bg hover:bg-page-bg'
                             }`}
                           >
                             <div className="min-w-0">
-                              <span className="font-bold text-[#141413] block">支付宝 (Alipay)</span>
-                              <span className="text-[11px] text-neutral-500">花呗 / 余额宝安全支付</span>
+                              <span
+                                className={`block text-[13px] font-bold ${
+                                  defaultPayment === 'alipay'
+                                    ? 'text-text-prominent'
+                                    : 'text-text-secondary'
+                                }`}
+                              >
+                                支付宝 (Alipay)
+                              </span>
+                              <span className="text-[11px] text-text-muted">花呗 / 余额宝安全支付</span>
                             </div>
                             <span
-                              className={`text-[11px] font-bold shrink-0 ${
+                              className={`text-[11px] font-bold shrink-0 flex items-center gap-1.5 ${
                                 defaultPayment === 'alipay'
-                                  ? 'text-emerald-700'
-                                  : 'text-neutral-400'
+                                  ? 'text-status-olive'
+                                  : 'text-text-light-mono'
                               }`}
                             >
+                              {defaultPayment === 'alipay' && (
+                                <span className="w-1.5 h-1.5 rounded-full bg-status-olive shrink-0" />
+                              )}
                               {defaultPayment === 'alipay' ? '当前默认' : '设为默认'}
                             </span>
                           </button>
+
+                          <p className="text-[11px] leading-relaxed text-text-muted px-0.5 pt-0.5">
+                            免密支付仅在本设备生效；更换设备后需重新授权。扣款记录可在「储值余额与财务对账」核对。
+                          </p>
                         </div>
                       )}
 
