@@ -408,8 +408,15 @@ export default defineConfig(({ command }) => {
               return 'vendor-other';
             }
             if (id.includes('/components/merchant/')) {
-              const filename = path.basename(id, path.extname(id));
-              return `merchant-${filename}`;
+              /**
+               * 【2026-11-21 性能审计】原先这里按文件名把 merchant 目录拆成 205 个 chunk。
+               * 副作用：任何被客食端静态图偶然引到的 merchant 模块，会把「它所在 chunk」
+               * 变成入口的静态依赖，于是入口一解析就并发拉 199 个 merchant chunk
+               * （实测 319ms 起全部发出，冷启动共 239 个请求，4G 下 LCP 16.8s）。
+               * 细粒度拆分对商家端首开收益很小，对客食端却是灾难，故交还 Rollup
+               * 按真实引用关系决定：只被 MerchantSystemView 用到的模块自然留在懒 chunk 内。
+               */
+              return undefined;
             }
             if (id.includes('/components/chat/')) {
               const filename = path.basename(id, path.extname(id));
