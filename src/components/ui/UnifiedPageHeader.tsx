@@ -83,7 +83,9 @@ export const UnifiedPageHeader: React.FC<UnifiedPageHeaderProps> = ({
           </button>
 
           <div className="flex items-center gap-1.5 min-w-0">
-            <h1 className="text-[16px] font-bold tracking-tight text-[#141413] leading-none whitespace-nowrap shrink-0">
+            {/* 【2026-11-21】标题改为可压缩：原先 whitespace-nowrap + shrink-0 会把右侧
+                徽章顶到工具栏上（360 宽实测重叠 16px）。现在窄屏优先省略标题。 */}
+            <h1 className="text-[16px] font-bold tracking-tight text-[#141413] leading-none whitespace-nowrap truncate min-w-0">
               {title}
             </h1>
             <span

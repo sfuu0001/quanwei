@@ -1608,8 +1608,9 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             data-purpose="header-tier-badge"
             onClick={handleToggleTierWindow}
             aria-expanded={isTierWindowOpen}
+            aria-haspopup="dialog"
             title="点击查看会员阶梯与对应折扣权益"
-            className={`h-8 px-2.5 rounded-[3px] border text-[11px] font-bold inline-flex items-center gap-1 transition active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`h-8 px-2.5 rounded-[3px] border text-[11px] font-bold inline-flex items-center gap-1 transition active:scale-95 cursor-pointer whitespace-nowrap shrink min-w-0 max-w-[132px] ${
               isGuestIdentity
                 ? 'bg-[#f4f4f5] hover:bg-neutral-200/80 text-neutral-600 border-black/[0.08]'
                 : currentTier.badgeHeaderClass
@@ -1624,11 +1625,13 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                     : 'text-emerald-600'
               }`}
             />
-            <span>{isGuestIdentity ? 'L0 访客' : `${currentTier.code} ${currentTier.shortName}`}</span>
+            <span className="truncate">{isGuestIdentity ? 'L0 访客' : `${currentTier.code} ${currentTier.shortName}`}</span>
+            {/* 【2026-11-21】窄屏（<400px）先隐藏折扣数字：徽章总宽会把工具栏挤到一起，
+                360 宽实测右边缘超出工具栏 16px。折扣在会员卡与阶梯窗口里仍可见。 */}
             <span
-              className={`font-extrabold ${
+              className={`font-extrabold shrink-0 max-[399px]:hidden ${
                 isGuestIdentity
-                  ? 'text-neutral-400'
+                  ? 'text-neutral-500'
                   : currentTier.code === 'L3' || currentTier.code === 'L4'
                     ? 'text-emerald-300'
                     : 'text-emerald-700'
