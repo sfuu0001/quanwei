@@ -126,21 +126,21 @@ export const DeviceIdentityCard: React.FC<DeviceIdentityCardProps> = ({
             </div>
             <div>
               <h3 className="text-[13px] font-extrabold text-[#111111] leading-snug">同桌设备身份</h3>
-              <p className="text-[11px] text-neutral-400">同台跨浏览器点餐对齐识别码</p>
+              <p className="text-[11px] text-text-muted">同台跨浏览器点餐对齐识别码</p>
             </div>
           </div>
-          <span className="text-[11px] text-neutral-400 tabular-nums">{masked}</span>
+          <span className="text-[11px] text-text-muted tabular-nums">{masked}</span>
         </div>
       ) : (
         <div className="flex items-center justify-between gap-2 mb-2.5">
-          <span className="text-[11px] text-neutral-400">设备标识</span>
-          <span className="text-[11px] text-neutral-500 tabular-nums">{masked}</span>
+          <span className="text-[11px] text-text-muted">设备标识</span>
+          <span className="text-[11px] text-text-body tabular-nums">{masked}</span>
         </div>
       )}
 
       <div className="flex items-center gap-2 mb-2.5">
-        <div className="flex-1 bg-[#F4F4F2] border border-black/[0.06] rounded-console-xl px-3.5 py-2.5 flex items-center justify-between">
-          <span className="text-[11px] font-semibold text-neutral-400">本机码</span>
+        <div className="flex-1 bg-card-bg border border-border-main rounded-console-xl px-3.5 py-2.5 flex items-center justify-between">
+          <span className="text-[11px] font-semibold text-text-muted">本机码</span>
           <span className="text-sm font-black tracking-[0.26em] text-[#111111] tabular-nums">
             {deviceCode || 'DEMO01'}
           </span>
@@ -150,10 +150,10 @@ export const DeviceIdentityCard: React.FC<DeviceIdentityCardProps> = ({
           onClick={handleCopy}
           aria-label="复制设备码"
           title="复制设备码"
-          className="w-10 h-10 rounded-console-xl border border-black/[0.08] bg-white hover:bg-[#F4F4F2] text-neutral-700 flex items-center justify-center active:scale-95 transition cursor-pointer shrink-0"
+          className="w-10 h-10 rounded-console-lg border border-border-main bg-card-bg hover:bg-page-bg text-text-secondary flex items-center justify-center active:scale-95 transition cursor-pointer shrink-0"
         >
           {copied ? (
-            <Check className="w-4 h-4 text-emerald-600" />
+            <Check className="w-4 h-4 text-status-olive" />
           ) : (
             <Copy className="w-4 h-4" />
           )}
@@ -167,7 +167,7 @@ export const DeviceIdentityCard: React.FC<DeviceIdentityCardProps> = ({
             onChange={(e) => setInput(e.target.value.toUpperCase().slice(0, 6))}
             placeholder={inSession ? '就餐中不可对齐' : '输入另一台设备的 6 位码'}
             disabled={inSession}
-            className="flex-1 h-10 bg-[#F4F4F2] border border-black/[0.07] rounded-console-xl px-3 text-xs tracking-widest outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 disabled:bg-[#F4F4F2] disabled:text-neutral-400"
+            className="flex-1 h-10 bg-card-bg border border-border-main rounded-console-xl px-3 text-xs tracking-widest outline-none focus:border-status-olive focus:ring-2 focus:ring-status-olive-border disabled:bg-page-bg disabled:text-text-muted"
           />
           <button
             type="button"
@@ -175,7 +175,7 @@ export const DeviceIdentityCard: React.FC<DeviceIdentityCardProps> = ({
             disabled={busy || input.length !== 6 || inSession}
             className={`h-10 px-3.5 rounded-console-xl text-xs font-bold inline-flex items-center gap-1.5 transition shrink-0 ${
               busy || input.length !== 6 || inSession
-                ? 'bg-[#F4F4F2] text-neutral-400 cursor-not-allowed'
+                ? 'bg-[#F4F4F2] text-text-muted cursor-not-allowed'
                 : 'bg-[#111111] hover:bg-neutral-800 text-white cursor-pointer active:scale-95'
             }`}
           >
@@ -183,7 +183,7 @@ export const DeviceIdentityCard: React.FC<DeviceIdentityCardProps> = ({
             <span>{busy ? '对齐中' : '对齐'}</span>
           </button>
         </div>
-        {msg && <p className="text-[11px] text-emerald-700 font-medium mt-2">{msg}</p>}
+        {msg && <p className="text-[11px] text-status-olive font-medium mt-2">{msg}</p>}
       </div>
     </>
   );
@@ -199,7 +199,7 @@ export const DeviceIdentityCard: React.FC<DeviceIdentityCardProps> = ({
   return (
     <section
       data-purpose="device-identity"
-      className="w-full bg-white rounded-console-xl border border-black/[0.06] shadow-[0_2px_10px_-6px_rgba(20,20,19,0.06)] p-4"
+      className="w-full bg-white rounded-console-xl border border-border-main shadow-[0_2px_10px_-6px_rgba(20,20,19,0.06)] p-4"
     >
       {body}
     </section>
