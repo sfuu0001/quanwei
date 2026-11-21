@@ -37,6 +37,10 @@ function processBatch() {
     const staggerDelay = Math.min(idx * 75, 450);
     target.style.setProperty('--stagger-delay', `${staggerDelay}ms`);
     target.setAttribute('data-reveal', 'visible');
+    // 【2026-11-21】标记「已展示过」：入场动画对一个元素只播一次。
+    // 此前元素移出视口会被重置成 hidden-up/-down，再滑回来又淡入一遍；
+    // 在手机上（惯性滚动 + 回弹）这会反复触发，表现为「局部一块在抖」。
+    target.dataset.revealed = '1';
 
     (target as any).__onRevealChange?.(true);
   });
@@ -79,8 +83,9 @@ function initObservers(): boolean {
 
         if (entry.isIntersecting || entry.intersectionRatio > 0) {
           pendingVisibleEntries.push(entry);
-        } else {
-          // 移出视口：立刻根据离开方向重置为待入场状态（准备下一次滚动进入时重新阶梯渲染）
+        } else if (target.dataset.revealed !== '1') {
+          // 移出视口：仅「从未展示过」的元素才重置为待入场状态。
+          // 已展示过的保持 visible —— 否则滚回来会重复淡入，iOS/安卓惯性滚动下尤其明显。
           const rootTop = entry.rootBounds ? entry.rootBounds.top : 0;
           const isAbove = entry.boundingClientRect.top < rootTop;
           target.setAttribute('data-reveal', isAbove ? 'hidden-up' : 'hidden-down');
@@ -123,7 +128,7 @@ function initObservers(): boolean {
 
 export const organicCardScrollVariants = {};
 
-export function useCardScrollReveal(options?: { className?: string; lazyLoad?: boolean }) {
+export function useCardScrollReveal(options?: { className?: string; lazyLoad?: boolean; virtualize?: boolean }) {
   const elementRef = useRef<HTMLElement | null>(null);
   const revealClass = options?.className || 'organic-card-reveal';
   const [isNearViewport, setIsNearViewport] = useState(false);
@@ -188,7 +193,13 @@ export function useCardScrollReveal(options?: { className?: string; lazyLoad?: b
     elementRef,
     currentVariant: isVisible ? 'visible' : 'hidden',
     isVisible,
-    isNearViewport: options?.lazyLoad === false ? true : isNearViewport,
+    /**
+     * virtualize=false 时不卸载离屏内容（始终渲染真实子树）。
+     * 用于「整块高度远大于占位块」的场合：卸载会把 700~800px 的区块压成 144px 占位，
+     * 滚动时页面总高度跟着变，手机上就是整块上下抽动。长列表（菜品卡）仍保持默认开启。
+     */
+    isNearViewport:
+      options?.virtualize === false || options?.lazyLoad === false ? true : isNearViewport,
   };
 }
 
@@ -198,8 +209,10 @@ export const OrganicCardReveal: React.FC<{
   style?: React.CSSProperties;
   id?: string;
   onClick?: (e: React.MouseEvent<HTMLDivElement>) => void;
-}> = ({ children, className = '', style, id, onClick }) => {
-  const { elementRef, isNearViewport } = useCardScrollReveal();
+  /** 默认 true：离屏时卸载为轻量占位块。整块内容很高时传 false，避免滚动时高度跳变 */
+  virtualize?: boolean;
+}> = ({ children, className = '', style, id, onClick, virtualize = true }) => {
+  const { elementRef, isNearViewport } = useCardScrollReveal({ virtualize });
   return (
     <div
       ref={elementRef as any}

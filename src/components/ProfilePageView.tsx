@@ -1988,7 +1988,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
         })()}
 
         {/* BEGIN: UserProfileBar */}
-        <OrganicCardReveal className="w-full">
+        <OrganicCardReveal className="w-full" virtualize={false}>
           <section className="card-hover-lift bg-white rounded-2xl p-3.5 border border-black/[0.06] shadow-[0_2px_10px_-6px_rgba(15,23,42,0.08)] flex items-center justify-between gap-2.5" data-purpose="user-profile-summary">
           <div className="flex items-center gap-3 min-w-0 flex-1">
             {/* Avatar with verified check badge */}
@@ -2321,7 +2321,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             登录/注册仍可通过顶部「换号」、Account & Security 里的「注册 / 登录」进入 UserAuthModal。 */}
 
         {/* BEGIN: AccountAndSecurity */}
-        <OrganicCardReveal className="w-full">
+        <OrganicCardReveal className="w-full" virtualize={false}>
         <section data-purpose="account-and-security" className="space-y-3">
           {/* Exclusive Perks Card */}
           {(() => {
