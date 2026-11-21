@@ -891,8 +891,9 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
       transition={{ duration: 0.22, ease: 'easeOut' }}
       className="w-full max-w-5xl mx-auto min-h-full flex-1 bg-[#ffffff] text-[#1a1c1b] px-2.5 sm:px-4 pt-1.5 pb-20 sm:pb-24 flex flex-col font-sans select-none"
     >
-      {/* Header Bar */}
-      <div className="pt-2 pb-2.5 px-0.5 flex items-center justify-between gap-2 sticky top-0 z-20 bg-[#ffffff]/95 backdrop-blur-xs border-b border-[#e6e6e4]/70 relative">
+      {/* Header Bar —— 【2026-11-21】与「消息 / 餐车 / 我的」统一：整宽 430、高 56、左右 12px、底部 1px 细线。
+          原实现被父级 px-2.5 挤到 410 宽、靠 pt-2 pb-2.5 撑高，与其它三个页头对不齐，故用 -mx 归位并定高。 */}
+      <div className="-mx-2.5 sm:-mx-4 -mt-1.5 px-3 h-14 flex items-center justify-between gap-2 sticky top-0 z-20 bg-[#ffffff]/95 backdrop-blur-xs border-b border-black/[0.06] relative">
         {/* 顶部云端同步进度光束 (刷新时高保真动态光带) */}
         {isPullingCloud && (
           <div className="absolute bottom-0 left-0 right-0 h-[2.5px] overflow-hidden pointer-events-none z-30">

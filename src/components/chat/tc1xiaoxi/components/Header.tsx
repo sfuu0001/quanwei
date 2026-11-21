@@ -17,8 +17,15 @@ export const Header: React.FC<HeaderProps> = ({
   showEmergency = true,
 }) => {
   return (
-    <header className="fixed top-0 w-full z-50 hud-header pt-safe">
-      <div className="h-14 px-3 flex items-center justify-between max-w-2xl mx-auto">
+    /* 【2026-11-21】与「餐车 / 工单 / 我的」统一页头：整宽 430、高 56、左右 12px。
+       .hud-header 自带的 1px border-bottom 会让总高变成 57，故用 border-b-0 + 内阴影
+       画同一条 1px 细线（线在盒内），并把颜色统一到 rgba(0,0,0,.06)。
+       min-h 而非固定高：刘海屏下 pt-safe 仍要占位，内容不被压扁。 */
+    <header
+      className="fixed top-0 w-full z-50 hud-header pt-safe min-h-14"
+      style={{ borderBottom: 'none', boxShadow: 'inset 0 -1px 0 rgba(0,0,0,0.06)' }}
+    >
+      <div className="h-14 px-3 flex items-center justify-between max-w-5xl mx-auto">
         <div className="flex items-center gap-1.5">
           <button
             aria-label="返回点餐"

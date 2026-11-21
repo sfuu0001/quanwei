@@ -1478,11 +1478,11 @@ export default function App({
           initial={{ opacity: 0, y: -24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-          className="bg-white border-b border-[#D3D1CB] px-3.5 pt-3 pb-2.5 sticky top-0 z-40"
+          className="bg-white border-b border-black/[0.06] px-3 h-14 sticky top-0 z-40"
         >
           {/* 顶部橙色强调线：参考设计，贴 sticky header 顶端通栏 2px */}
           <div className="absolute inset-x-0 top-0 h-[2px] bg-[#F97316] pointer-events-none" />
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between h-full">
             {/* Logo and RTK Meta */}
             <div className="flex items-center space-x-2.5 min-w-0">
               {/* 返回键：样式对齐「消息」页 Header 的返回按钮（tc1xiaoxi/components/Header.tsx:20-30）

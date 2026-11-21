@@ -63,9 +63,9 @@ export const UnifiedPageHeader: React.FC<UnifiedPageHeaderProps> = ({
   return (
     <header
       data-purpose="page-header"
-      className={`header-bar-enter w-full bg-white/95 backdrop-blur-md border-b border-black/[0.06] px-3 py-2 ${stickyClassName}`}
+      className={`header-bar-enter w-full bg-white/95 backdrop-blur-md border-b border-black/[0.06] px-3 h-14 ${stickyClassName}`}
     >
-      <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <div className="w-full max-w-5xl mx-auto h-full flex items-center justify-between gap-2">
         {/* 左侧：独立返回按钮 + 标题 + 状态指示 + 可选等级徽章 */}
         <div className="flex items-center gap-2 min-w-0 flex-1">
           <button
