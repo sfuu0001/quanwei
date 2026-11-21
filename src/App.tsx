@@ -1310,7 +1310,8 @@ function MainAppContent() {
 
   // 角色端视图保活生命周期管理（Keep-Alive）：避免多端来回切换时 DOM 被销毁重挂载而导致视觉标签与滚动位置重置
   const [mountedRoles, setMountedRoles] = useState<Record<UserRole, boolean>>(() => ({
-    customer: true,
+    /** 【2026-11-21】后台入口不预挂客食端（详见客食端容器注释）。 */
+    customer: currentRole === 'customer',
     merchant: currentRole === 'merchant',
     rider: currentRole === 'rider',
     platform: currentRole === 'platform'
@@ -4575,6 +4576,11 @@ function MainAppContent() {
       )}
 
       {/* 4. 顾客端前台点餐体验区 (Keep-Alive 保活容器) */}
+      {/* 【2026-11-21 入口隔离】后台地址 /merchant 启动时 currentRole=merchant，
+          mountedRoles.customer 为 false → 客食端整棵树不再挂载。原先该容器无条件渲染，
+          导致后台首开要为客食端多付大量请求（实测 2161KB）。
+          切回前台时 Keep-Alive 的 effect 会把 customer 置 true 并按需挂载。 */}
+      {mountedRoles.customer && (
       <div
         id="role-container-customer"
         className={`w-full h-full ${currentRole === 'customer' ? 'block' : 'hidden'}`}
@@ -5485,6 +5491,7 @@ function MainAppContent() {
       </div>
         </CustomerPhoneFrame>
     </div>
+      )}
 
     {/* 全局公用弹窗与硬件/云端连接中心 */}
     {isCloudbaseModalOpen && (
