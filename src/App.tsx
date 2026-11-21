@@ -4432,6 +4432,12 @@ function MainAppContent() {
           onSuccess={(session, role) => {
             handleStaffRiderAuthSuccess(session, role);
           }}
+          onOpenPlatform={() => {
+            // 【2026-11-21】三端入口统一收在后台：从商户/骑手门禁可直接切到平台总控
+            setAuthGateRole(null);
+            setIsPlatformAuthModalOpen(true);
+            syncRouteToBrowser({ role: 'platform' });
+          }}
           onCancel={() => {
             setAuthGateRole(null);
             setCurrentRole('customer');

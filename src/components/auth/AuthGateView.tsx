@@ -155,6 +155,8 @@ interface AuthGateViewProps {
   onSuccess: (session: MerchantSession | RiderSession, authenticatedRole: AuthGateRole) => void;
   /** 端别切换（保留已输入手机号） */
   onSwitchRole: (role: AuthGateRole) => void;
+  /** 【2026-11-21】平台端入口：后台门禁里统一挂出「商户 / 骑手 / 平台」三端，客食端不放入口 */
+  onOpenPlatform?: () => void;
   onCancel: () => void;
 }
 
@@ -174,7 +176,13 @@ function hashDivergence(a: string, b: string): number {
   return Math.round((diff / len) * 1000) / 10;
 }
 
-export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, onSuccess, onCancel }) => {
+export const AuthGateView: React.FC<AuthGateViewProps> = ({
+  role,
+  onSwitchRole,
+  onSuccess,
+  onCancel,
+  onOpenPlatform
+}) => {
   const isMerchant = role === 'merchant';
   const roster: RosterEntry[] = useMemo(
     () =>
@@ -618,29 +626,44 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({ role, onSwitchRole, 
               </div>
             </div>
 
-            <nav aria-label="登录端别" className="ml-1 hidden items-center gap-4 border-l border-[#e6e5e1] pl-4 text-[11px] md:flex">
+            <nav
+              aria-label="登录端别"
+              className="ml-1 flex min-w-0 items-center gap-2.5 overflow-x-auto border-l border-[#e6e5e1] pl-2.5 text-[10px] md:gap-4 md:pl-4 md:text-[11px]"
+            >
               <button
                 type="button"
                 onClick={() => onSwitchRole('merchant')}
-                className={`border-b-2 pb-0.5 transition-colors cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap border-b-2 pb-0.5 transition-colors cursor-pointer ${
                   isMerchant
                     ? 'border-[#111312] font-semibold text-[#111312]'
                     : 'border-transparent text-[#9a9a96] hover:text-[#3f3f3b]'
                 }`}
               >
-                MERCHANT CONSOLE
+                <span className="md:hidden">商户</span>
+                <span className="hidden md:inline">MERCHANT CONSOLE</span>
               </button>
               <button
                 type="button"
                 onClick={() => onSwitchRole('rider')}
-                className={`border-b-2 pb-0.5 transition-colors cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap border-b-2 pb-0.5 transition-colors cursor-pointer ${
                   !isMerchant
                     ? 'border-[#111312] font-semibold text-[#111312]'
                     : 'border-transparent text-[#9a9a96] hover:text-[#3f3f3b]'
                 }`}
               >
-                RIDER DISPATCH
+                <span className="md:hidden">骑手</span>
+                <span className="hidden md:inline">RIDER DISPATCH</span>
               </button>
+              {onOpenPlatform && (
+                <button
+                  type="button"
+                  onClick={onOpenPlatform}
+                  className="shrink-0 whitespace-nowrap border-b-2 border-transparent pb-0.5 text-[#9a9a96] transition-colors hover:text-[#3f3f3b] cursor-pointer"
+                >
+                  <span className="md:hidden">平台</span>
+                  <span className="hidden md:inline">PLATFORM</span>
+                </button>
+              )}
             </nav>
           </div>
 
