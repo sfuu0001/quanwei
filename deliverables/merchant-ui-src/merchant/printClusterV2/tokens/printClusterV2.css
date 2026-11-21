@@ -1,0 +1,121 @@
+/* ===========================================================================
+   档口打印集群管理中枢 · V2 视觉令牌与工业动效（1:1 对齐源设计工程）
+   ---------------------------------------------------------------------------
+   为什么单独成文件：源工程的这批工业动效 keyframes 在主工程 index.css 中完全缺失，
+   导致所有 anim-* 类空转、动效全丢。此处按源工程 index.css 原样落地，
+   并刻意**不写进全局 index.css**，避免污染旧界面与并行会话的样式。
+
+   令牌计数（经逐行核对，勿再沿用「9 组 keyframes」的旧说法）：
+     · @keyframes  : **8 组** —— slidePaper / radarPing / laserScan / amberAlertGlow /
+                     warningShake / redBeaconPulse / radarSpin / pulseBadge
+     · .anim-* 类  : **9 个** —— 其中 `.anim-radar-ping` 与 `.anim-radar-wave`
+                     共用 `radarPing` 关键帧（仅时长与缓动不同），属设计而非遗漏。
+   =========================================================================== */
+
+/* ---------- 工业控制台精密动效 keyframes（源工程原样） ---------- */
+@keyframes slidePaper {
+  0% { transform: translateY(8px); opacity: 0; }
+  25% { opacity: 1; }
+  75% { transform: translateY(-7px); opacity: 1; }
+  100% { transform: translateY(-13px); opacity: 0; }
+}
+
+@keyframes radarPing {
+  0% { transform: scale(0.85); opacity: 0.85; }
+  50% { opacity: 0.35; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes laserScan {
+  0%, 100% { transform: translateY(-13px); opacity: 0.9; }
+  50% { transform: translateY(13px); opacity: 0.5; }
+}
+
+@keyframes amberAlertGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
+  50% { box-shadow: 0 0 14px 2px rgba(217, 119, 6, 0.25); }
+}
+
+@keyframes warningShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-1.5px) rotate(-0.5deg); }
+  40% { transform: translateX(1.5px) rotate(0.5deg); }
+  60% { transform: translateX(-1px); }
+  80% { transform: translateX(1px); }
+}
+
+@keyframes redBeaconPulse {
+  0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.6); }
+  50% { transform: scale(1.08); opacity: 0.75; box-shadow: 0 0 10px 3px rgba(186, 26, 26, 0.35); }
+}
+
+@keyframes radarSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseBadge {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* ---------- 动画工具类（源工程原样） ---------- */
+.anim-slide-paper { animation: slidePaper 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.anim-radar-ping { animation: radarPing 2.4s cubic-bezier(0, 0.2, 0.8, 1) infinite; }
+.anim-radar-wave { animation: radarPing 1.8s cubic-bezier(0, 0.2, 0.8, 1) infinite; }
+.anim-scan-laser { animation: laserScan 2s ease-in-out infinite; }
+.anim-amber-glow { animation: amberAlertGlow 2.2s ease-in-out infinite; }
+.anim-warning-shake { animation: warningShake 3.5s ease-in-out infinite; }
+.anim-red-beacon { animation: redBeaconPulse 1.4s ease-in-out infinite; }
+.anim-probe-spin { animation: radarSpin 5s linear infinite; }
+.anim-pulse-badge { animation: pulseBadge 1.8s ease-in-out infinite; }
+
+/* ---------- V2 控制台滚动条（源工程原样，深色终端风格） ---------- */
+.pcv2-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.pcv2-scroll::-webkit-scrollbar-track { background: #18191b; }
+.pcv2-scroll::-webkit-scrollbar-thumb { background: #3a3f45; border-radius: 3px; }
+.pcv2-scroll::-webkit-scrollbar-thumb:hover { background: #505760; }
+
+/* ===========================================================================
+   单机接管模式 · 多米诺退让动效（**本项目新增，非源工程令牌**）
+   ---------------------------------------------------------------------------
+   用途：接管开启的瞬间，被接管的卡片依次「向右退让 + 降饱和」，形成
+         「它们把出单权交出去了」的连续视觉叙事（PRD-PRT-2026-001 §5）。
+   实现说明：位移用 transform 而非 margin，避免触发布局重排；
+             与既有 9 个 anim-* 令牌互不冲突，故单列为 takeover-* 前缀。
+   =========================================================================== */
+@keyframes takeoverYield {
+  0%   { transform: translate3d(0, 0, 0);      filter: saturate(1); }
+  35%  { transform: translate3d(10px, 0, 0);   filter: saturate(0.35); }
+  100% { transform: translate3d(0, 0, 0);      filter: saturate(0.35); }
+}
+.anim-takeover-yield {
+  animation: takeoverYield 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* 被接管卡片的常驻降级态（动画结束后保持） */
+.takeover-yielded {
+  filter: saturate(0.35) opacity(0.86);
+  transition: filter 400ms ease;
+}
+
+/* ---------- 桌面端专属：本副本不在移动端渲染（隔离闸门在 PrintClusterV2.tsx） ---------- */
+.pcv2-root {
+  background-color: #f9f9f9;
+  color: #1a1c1c;
+  /* 字体沿用主项目令牌：不指定 font-family，继承全局比例无衬线栈（严禁等宽） */
+}
+
+/* 无障碍：尊重系统「减少动态效果」 */
+@media (prefers-reduced-motion: reduce) {
+  .anim-slide-paper,
+  .anim-radar-ping,
+  .anim-radar-wave,
+  .anim-scan-laser,
+  .anim-amber-glow,
+  .anim-warning-shake,
+  .anim-red-beacon,
+  .anim-probe-spin,
+  .anim-pulse-badge {
+    animation: none !important;
+  }
+}

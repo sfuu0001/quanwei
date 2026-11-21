@@ -39,5 +39,6 @@ scripts/*.html
 # 构建版本 sidecar（vite 构建时生成，部署脚本读取）
 .build-version
 
-# 对外交付包（源码切片/导出物，不入库，避免阻断 deploy-prod.sh 的"git 干净"检查）
-deliverables/
+# 交付包：源码切片与清单入库；压缩包不入库（二进制重复），
+# 也避免未跟踪文件阻断 deploy-prod.sh 的「git 干净」检查
+deliverables/*.zip
