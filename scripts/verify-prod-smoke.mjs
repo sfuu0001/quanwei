@@ -76,7 +76,14 @@ const checks = [
   ['入口 bundle 可下载', !!entry && js.length > 1000, entry],
   ['线上构建版本与部署一致', !!EXPECT && r.buildVersion === EXPECT, `expect=${EXPECT} actual=${r.buildVersion ?? 'n/a'}`],
   ['页面渲染出内容', r.bodyHasMenuText === true, ''],
-  ['版本清理已执行并记账', r.purgedCount >= 0 && !!r.auditVersion, `count=${r.purgedCount} v=${r.auditVersion}`],
+  /**
+   * 【2026-11-21】首次访问（本地无版本记录）不再执行全量清理，因此也不写清理台账 ——
+   * 这是刻意行为：新用户冷启动不该白清一遍并拖慢首屏。此处的契约改为：
+   * ① 必须写下当前构建版本戳（否则下次真升级时不会触发清理）
+   * ② 若存在台账（本机曾升级过），台账版本应与当前版本一致
+   */
+  ['版本戳已写入（升级可感知）', !!r.buildVersion, `stamp=${r.buildVersion || '(missing)'}`],
+  ['清理台账一致或首次访问', r.purgedCount === -1 || r.auditVersion === r.buildVersion, `count=${r.purgedCount} v=${r.auditVersion}`],
   ['清理未触碰菜品键', r.dishKeysPurged.length === 0, JSON.stringify(r.dishKeysPurged)],
   ['清理未触碰经营数据键', r.businessKeysPurged.length === 0, JSON.stringify(r.businessKeysPurged)],
   ['菜单已落盘（非空表）', r.dishCount > 0, `dishes=${r.dishCount}`],
