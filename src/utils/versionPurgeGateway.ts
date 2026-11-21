@@ -302,6 +302,20 @@ export async function checkAndExecuteVersionPurge(): Promise<VersionPurgeAudit |
     recordedVersion = localStorage.getItem(STORAGE_VERSION_KEY);
   } catch {}
 
+  /**
+   * 【2026-11-21 性能审计】首次访问（无版本记录）不是「版本升级」。
+   * 旧逻辑把 null 也判定为版本不匹配，于是新用户在冷启动时执行整套清理
+   * （LocalStorage / Session / Cookie / IndexedDB）并广播事件触发云端全量重拉 ——
+   * 实测 4G 下这段耗时 ~4.6s，且与首屏渲染争抢主线程与连接。
+   * 首次访问本地本来就没有数据可清，直接写入版本戳即可。
+   */
+  if (!recordedVersion) {
+    try {
+      localStorage.setItem(STORAGE_VERSION_KEY, ACTIVE_BUILD_VERSION);
+    } catch {}
+    return null;
+  }
+
   const isVersionMismatch = recordedVersion !== ACTIVE_BUILD_VERSION;
 
   if (!isVersionMismatch) {
