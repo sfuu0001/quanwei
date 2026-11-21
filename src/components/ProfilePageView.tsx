@@ -1610,7 +1610,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             aria-expanded={isTierWindowOpen}
             aria-haspopup="dialog"
             title="点击查看会员阶梯与对应折扣权益"
-            className={`h-8 px-2.5 rounded-[3px] border text-[11px] font-bold inline-flex items-center gap-1 transition active:scale-95 cursor-pointer whitespace-nowrap shrink min-w-0 max-w-[132px] ${
+            className={`h-8 px-2.5 rounded-xl border text-[11px] font-bold inline-flex items-center gap-1 transition active:scale-95 cursor-pointer whitespace-nowrap shrink min-w-0 max-w-[132px] ${
               isGuestIdentity
                 ? 'bg-[#f4f4f5] hover:bg-neutral-200/80 text-neutral-600 border-black/[0.08]'
                 : currentTier.badgeHeaderClass
