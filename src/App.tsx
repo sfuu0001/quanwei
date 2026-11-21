@@ -944,7 +944,15 @@ function MainAppContent() {
 
 
   // Staff & Rider Phone Authentication Gating States (强制手机号实名登录，设备硬件指纹保持绑定不变)
-  const [isPlatformAuthModalOpen, setIsPlatformAuthModalOpen] = useState(false);
+  /**
+   * 【2026-11-21 入口补齐】/platform 作为平台端独立入口：未授权时直接弹出总控门禁，
+   * 而不是静默回落成客食端首页（此前只有 /merchant 与 /rider 是有效入口）。
+   */
+  const [isPlatformAuthModalOpen, setIsPlatformAuthModalOpen] = useState(() => {
+    if (IS_READONLY_EMBED || IS_MIRROR_EMBED) return false;
+    const parsed = parseCurrentRoute();
+    return parsed.role === 'platform' && !isPlatformAuthorized();
+  });
   const [targetAuthRole, setTargetAuthRole] = useState<'merchant' | 'rider'>('merchant');
   // 统一路由登录门：全屏接管式登录（AuthGateView），替代旧的弹窗式登录入口
   /**
@@ -5477,7 +5485,11 @@ function MainAppContent() {
       {/* Platform Level-4 Security Access Gatekeeper */}
       <PlatformAuthModal
         isOpen={isPlatformAuthModalOpen}
-        onClose={() => setIsPlatformAuthModalOpen(false)}
+        onClose={() => {
+          setIsPlatformAuthModalOpen(false);
+          // 从 /platform 进来又放弃认证：把地址退回前台，避免 URL 与画面不一致
+          if (!isPlatformAuthorized()) syncRouteToBrowser({ role: 'customer', tab: 'home' });
+        }}
         onSuccess={() => {
           setCurrentRole('platform');
           switchTier('L1');
