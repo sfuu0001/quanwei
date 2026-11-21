@@ -110,7 +110,14 @@ import { rematchAllDishImages } from './utils/dishImageMatcher';
 import { safeVibrate } from './utils/haptics';
 import { merchantBackupEngine } from './utils/merchantBackupEngine';
 import { performAutoLogin } from './utils/autoAuthEngine';
-import { AuthGateView, type AuthGateRole } from './components/auth/AuthGateView';
+import type { AuthGateRole } from './components/auth/AuthGateView';
+/**
+ * 【2026-11-21 入口隔离】商户/骑手登录门只在需要核验身份时出现，客食端首屏不该带它。
+ * 原静态 import 把 AuthGateView（66KB 源码）整块拖进首屏闭包。
+ */
+const AuthGateView = lazy(() =>
+  import('./components/auth/AuthGateView').then((m) => ({ default: m.AuthGateView }))
+);
 import { syncCascadeIdentityFromSession } from './utils/cascadeMeshEngine';
 import { PlatformAuthModal } from './components/auth/PlatformAuthModal';
 import { isPlatformAuthorized } from './utils/platformAuthEngine';
@@ -180,7 +187,6 @@ import { SandboxStorageGuard } from './utils/sandbox/SandboxManager';
 let _dispatchAutoPrintForPaidOrder:
   | typeof import('./utils/autoPrintDispatcherEngine')['dispatchAutoPrintForPaidOrder']
   | null = null;
-import { installMerchantAutoPrintWatcher } from './utils/merchantAutoPrintWatcher';
 // 性能手术：切断首屏静态依赖，PrintChainControlFab 已独立成文件，不再静态拖入重型 PrintChainControlModal
 // 【2026-11-09 体积优化】改为按需加载：该组件是商家端浮窗，顾客端首屏不需要。
 // 原静态 import 会把整条 merchant 依赖链（实测 15 个 chunk / ~100KB gzip）拖进首屏。
@@ -529,10 +535,6 @@ function MainAppContent() {
   // 【2026-10-03 P0】店内出票执行端：本机打印桥在线（= 收银机）时，监听订单变化自动出票。
   // 解决「顾客手机点单 / 店外流量点单 → 店里打印机不出纸」的断链（详见 merchantAutoPrintWatcher 头注释）。
   // 只读订单快照，不改变任何通道语义（本机桥 → 接管机 → 档口集群 → 蓝牙 全部保留）。
-  useEffect(() => {
-    const dispose = installMerchantAutoPrintWatcher({ getOrders: () => ordersRef.current });
-    return dispose;
-  }, []);
   const [userProfile, setUserProfile] = useState<UserProfile>(() => {
     return safeGetStorage<UserProfile>('obsidian_user_profile', INITIAL_USER_PROFILE);
   });
@@ -772,6 +774,26 @@ function MainAppContent() {
      */
     return 'customer';
   });
+
+  useEffect(() => {
+    /**
+     * 【2026-11-21 入口隔离】自动出票监听仅商户端（收银机）需要，客食端首屏不加载：
+     * 改为进入商户角色时动态引入，并返回清理函数。
+     */
+    if (currentRole !== 'merchant') return;
+    let dispose: (() => void) | undefined;
+    let cancelled = false;
+    void import('./utils/merchantAutoPrintWatcher')
+      .then((m) => {
+        if (cancelled) return;
+        dispose = m.installMerchantAutoPrintWatcher({ getOrders: () => ordersRef.current });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      if (dispose) dispose();
+    };
+  }, [currentRole]);
 
   // 注入接收门控：仅「顾客界面」（CCTV 镜像 / 真实食客端）消费协助注入
   useEffect(() => {
@@ -4391,6 +4413,7 @@ function MainAppContent() {
     <MotionConfig reducedMotion={IS_READONLY_EMBED ? 'always' : 'user'}>
       {/* 统一路由登录门：需要核验身份时全屏接管（商户端 / 骑手端共用，保持 Hook 计数始终稳定） */}
       {authGateRole ? (
+        <Suspense fallback={<div className="h-screen w-full bg-[#0b0b0c]" />}>
         <AuthGateView
           role={authGateRole}
           onSwitchRole={(next) => {
@@ -4409,6 +4432,7 @@ function MainAppContent() {
             toast.info('已切回前台顾客点餐');
           }}
         />
+        </Suspense>
       ) : (
         <div className="h-screen w-full flex overflow-hidden">
       <div className="flex-1 min-w-0 h-full">
@@ -5361,6 +5385,9 @@ function MainAppContent() {
 
 
       {/* Mobile Responsive Bottom Navigation */}
+      {/* 【2026-11-21 入口隔离】下面这个导航不再传 onSelectRole：
+          那个「全域工作台」入口能从点餐端直接切进商户/骑手控制台。
+          前后台分离后，商户只能通过后台地址 https://urbradar.com/merchant 进入。 */}
       {activeNavTab !== 'checkout' && !(activeNavTab === 'order_messages' && synergySubViewMode === 'chat_room') && (
         <BottomNavBar
           activeTab={activeNavTab}
@@ -5381,7 +5408,6 @@ function MainAppContent() {
           deliveryAddress={deliveryAddress}
           onChangeAddress={() => setIsAddressModalOpen(true)}
           currentRole={currentRole}
-          onSelectRole={handleSelectRole}
           pendingOrdersCount={orders.filter((o) => o.status === 'cooking').length}
           onOpenAuthGate={(role) => setAuthGateRole(role)}
           onOpenCloudbase={() => setIsCloudbaseModalOpen(true)}

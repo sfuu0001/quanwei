@@ -99,7 +99,12 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
   deliveryAddress = '北京市朝阳区大悦城北座中庭',
   onChangeAddress = () => {},
   currentRole = 'customer',
-  onSelectRole = () => {},
+  /**
+   * 【2026-11-21 入口隔离】原先默认成空函数 `() => {}`，导致下方
+   * `{onSelectRole && ...}` 恒为真 —— 「工作台」入口永远渲染，外部不传也去不掉。
+   * 改为不设默认值：只有显式传入才渲染该入口（客食端已不再传）。
+   */
+  onSelectRole,
   pendingOrdersCount = 3,
   onOpenCloudbase,
   onOpenMessageHub,
