@@ -121,11 +121,11 @@ export const DeviceIdentityCard: React.FC<DeviceIdentityCardProps> = ({
       {!embedded ? (
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-[#f4f4f5] text-[#141413] flex items-center justify-center">
+            <div className="w-7 h-7 rounded-console-lg bg-[#F4F4F2] text-[#111111] flex items-center justify-center">
               <Smartphone className="w-3.5 h-3.5" />
             </div>
             <div>
-              <h3 className="text-[13px] font-extrabold text-[#141413] leading-snug">同桌设备身份</h3>
+              <h3 className="text-[13px] font-extrabold text-[#111111] leading-snug">同桌设备身份</h3>
               <p className="text-[11px] text-neutral-400">同台跨浏览器点餐对齐识别码</p>
             </div>
           </div>
@@ -139,9 +139,9 @@ export const DeviceIdentityCard: React.FC<DeviceIdentityCardProps> = ({
       )}
 
       <div className="flex items-center gap-2 mb-2.5">
-        <div className="flex-1 bg-[#f5f5f5] border border-black/[0.06] rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+        <div className="flex-1 bg-[#F4F4F2] border border-black/[0.06] rounded-console-xl px-3.5 py-2.5 flex items-center justify-between">
           <span className="text-[11px] font-semibold text-neutral-400">本机码</span>
-          <span className="text-sm font-black tracking-[0.26em] text-[#141413] tabular-nums">
+          <span className="text-sm font-black tracking-[0.26em] text-[#111111] tabular-nums">
             {deviceCode || 'DEMO01'}
           </span>
         </div>
@@ -150,7 +150,7 @@ export const DeviceIdentityCard: React.FC<DeviceIdentityCardProps> = ({
           onClick={handleCopy}
           aria-label="复制设备码"
           title="复制设备码"
-          className="w-10 h-10 rounded-xl border border-black/[0.08] bg-white hover:bg-[#f5f5f5] text-neutral-700 flex items-center justify-center active:scale-95 transition cursor-pointer shrink-0"
+          className="w-10 h-10 rounded-console-xl border border-black/[0.08] bg-white hover:bg-[#F4F4F2] text-neutral-700 flex items-center justify-center active:scale-95 transition cursor-pointer shrink-0"
         >
           {copied ? (
             <Check className="w-4 h-4 text-emerald-600" />
@@ -167,16 +167,16 @@ export const DeviceIdentityCard: React.FC<DeviceIdentityCardProps> = ({
             onChange={(e) => setInput(e.target.value.toUpperCase().slice(0, 6))}
             placeholder={inSession ? '就餐中不可对齐' : '输入另一台设备的 6 位码'}
             disabled={inSession}
-            className="flex-1 h-10 bg-[#f5f5f5] border border-black/[0.07] rounded-xl px-3 text-xs tracking-widest outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 disabled:bg-[#f4f4f5] disabled:text-neutral-400"
+            className="flex-1 h-10 bg-[#F4F4F2] border border-black/[0.07] rounded-console-xl px-3 text-xs tracking-widest outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 disabled:bg-[#F4F4F2] disabled:text-neutral-400"
           />
           <button
             type="button"
             onClick={handleBind}
             disabled={busy || input.length !== 6 || inSession}
-            className={`h-10 px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition shrink-0 ${
+            className={`h-10 px-3.5 rounded-console-xl text-xs font-bold inline-flex items-center gap-1.5 transition shrink-0 ${
               busy || input.length !== 6 || inSession
-                ? 'bg-[#f4f4f5] text-neutral-400 cursor-not-allowed'
-                : 'bg-[#141413] hover:bg-neutral-800 text-white cursor-pointer active:scale-95'
+                ? 'bg-[#F4F4F2] text-neutral-400 cursor-not-allowed'
+                : 'bg-[#111111] hover:bg-neutral-800 text-white cursor-pointer active:scale-95'
             }`}
           >
             <Link2 className="w-3.5 h-3.5" />
@@ -199,7 +199,7 @@ export const DeviceIdentityCard: React.FC<DeviceIdentityCardProps> = ({
   return (
     <section
       data-purpose="device-identity"
-      className="w-full bg-white rounded-2xl border border-black/[0.06] shadow-[0_2px_10px_-6px_rgba(20,20,19,0.06)] p-4"
+      className="w-full bg-white rounded-console-xl border border-black/[0.06] shadow-[0_2px_10px_-6px_rgba(20,20,19,0.06)] p-4"
     >
       {body}
     </section>

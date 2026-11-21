@@ -110,7 +110,7 @@ const MEMBERSHIP_TIERS: MembershipTierConfig[] = [
     pointsMultiplier: '1.1×',
     pointsRate: '¥1 = 1.1 成长积分',
     badgeHeaderClass:
-      'bg-emerald-50 hover:bg-emerald-100/80 text-emerald-800 border-emerald-300/80',
+      'bg-status-olive-bg hover:bg-status-olive-bg/80 text-status-olive border-status-olive-border/80',
     perks: ['全单 9.5 折专享折扣', '餐车到站优先微信/短信提醒', '每周赠 1 张专送免运费券']
   },
   {
@@ -127,7 +127,7 @@ const MEMBERSHIP_TIERS: MembershipTierConfig[] = [
     pointsMultiplier: '1.25×',
     pointsRate: '¥1 = 1.25 成长积分',
     badgeHeaderClass:
-      'bg-[#141413] hover:bg-neutral-800 text-amber-300 border-amber-400/45 shadow-[0_2px_8px_-3px_rgba(20,20,19,0.4)]',
+      'bg-[#111111] hover:bg-dark-container-hover text-amber-300 border-amber-400/45 shadow-[0_2px_8px_-3px_rgba(20,20,19,0.4)]',
     perks: ['全单 9 折无限次自动抵扣', '优先雷达出餐排位 (+30%)', '满 ¥30 免配送费 · 1v1 专属客服']
   },
   {
@@ -144,7 +144,7 @@ const MEMBERSHIP_TIERS: MembershipTierConfig[] = [
     pointsMultiplier: '1.5×',
     pointsRate: '¥1 = 1.5 成长积分',
     badgeHeaderClass:
-      'bg-gradient-to-r from-[#141413] via-[#262522] to-[#141413] hover:opacity-95 text-amber-200 border-emerald-400/60 shadow-[0_2px_10px_-3px_rgba(16,185,129,0.3)]',
+      'bg-gradient-to-r from-[#111111] via-[#262522] to-[#111111] hover:opacity-95 text-amber-200 border-[#6EE7B7]/60 shadow-[0_2px_10px_-3px_rgba(16,185,129,0.3)]',
     perks: ['顶格全单 8.5 折权益', '全城无门槛 0 元免配送费', '限定和牛/特调新品优先试吃权']
   }
 ];
@@ -160,7 +160,7 @@ const TierTreeStepIcon: React.FC<{
     : isSelected
       ? level >= 3
         ? '#d97706'
-        : '#141413'
+        : '#111111'
       : isUnlocked
         ? '#10b981'
         : '#737373';
@@ -369,6 +369,17 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
       cancelled = true;
     };
   }, [activeAccountWindow, hardwareDetails]);
+
+  /**
+   * 【2026-11-21】切换账户子页面时把外层滚动容器复位。
+   * 这些页面共用应用外壳的 main 滚动容器，若上一个页面滚到中段，
+   * 新页面会带着同样的偏移打开（实测「隐私与安全中心」顶部第一行被页头压住）。
+   */
+  useEffect(() => {
+    if (!activeAccountWindow) return;
+    const scroller = document.querySelector('main');
+    if (scroller) scroller.scrollTop = 0;
+  }, [activeAccountWindow]);
 
   useEffect(() => {
     if (!activeAccountWindow && !selectedPerk && !isTierWindowOpen) return;
@@ -821,7 +832,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
   // If user opened independent coupons window view
   if (isCouponsViewOpen) {
     return (
-      <div className="w-full min-h-screen bg-[#ffffff] text-[#141413] flex flex-col font-sans select-none animate-in fade-in">
+      <div className="w-full min-h-screen bg-[#ffffff] text-[#111111] flex flex-col font-sans select-none animate-in fade-in">
         <CouponsCenterView
           onBack={() => setIsCouponsViewOpen(false)}
           onGoToMenu={onGoToMenu}
@@ -834,7 +845,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
   // If user opened embedded profile/settings page
   if (isProfileEditOpen) {
     return (
-      <div className="w-full min-h-screen bg-[#ffffff] text-[#141413] flex flex-col font-sans select-none animate-in fade-in duration-normal">
+      <div className="w-full min-h-screen bg-[#ffffff] text-[#111111] flex flex-col font-sans select-none animate-in fade-in duration-normal">
         <UserProfileEditView
           userProfile={userProfile}
           onProfileUpdated={(updated) => {
@@ -920,39 +931,39 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                     className="w-full min-h-screen bg-white flex flex-col animate-in fade-in"
                   >
                     {/* Page Header（独立界面：吸顶页头 + 返回） */}
-                    <div className="sticky top-0 z-20 bg-white/92 backdrop-blur-xl px-4 py-3 border-b border-black/[0.06] flex items-center justify-between gap-2.5">
+                    <div className="sticky top-0 z-20 bg-card-bg/95 backdrop-blur-xl px-4 py-3 border-b border-border-main flex items-center justify-between gap-2.5">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <button
                           type="button"
                           onClick={() => setActiveAccountWindow(null)}
                           aria-label="返回账户与安全管理"
-                          className="w-9 h-9 rounded-xl bg-[#f4f4f5] hover:bg-[#e8e8ea] text-[#141413] flex items-center justify-center shrink-0 transition cursor-pointer"
+                          className="w-9 h-9 rounded-console-xl bg-[#F4F4F2] hover:bg-[#e8e8ea] text-[#111111] flex items-center justify-center shrink-0 transition cursor-pointer"
                         >
                           <ChevronLeft className="w-4 h-4" />
                         </button>
                         <div className="min-w-0">
-                          <h3 className="text-[13px] font-extrabold text-[#141413] truncate">
+                          <h3 className="text-[13px] font-extrabold text-[#111111] truncate">
                             {meta.title}
                           </h3>
-                          <p className="text-[11px] text-neutral-400 truncate">
+                          <p className="text-[11px] text-text-muted truncate">
                             {meta.subtitle}
                           </p>
                         </div>
                       </div>
-                      <span className="w-8 h-8 rounded-xl bg-[#141413] text-emerald-400 flex items-center justify-center shrink-0">
+                      <span className="w-8 h-8 rounded-console bg-dark-container text-signal-live flex items-center justify-center shrink-0">
                         <WindowIcon className="w-4 h-4" />
                       </span>
                     </div>
 
                     {/* Page Body（整屏页面主体，可独立滚动） */}
                     <div
-                      className={`flex-1 overflow-y-auto p-4 ${
-                        activeAccountWindow === 'payment' ? 'bg-page-bg' : 'bg-white'
-                      }`}
+className="flex-1 overflow-y-auto p-4 bg-page-bg"
                     >
 
                       {activeAccountWindow === 'device' && (
+                        <div className="bg-card-bg border border-border-main rounded-console-xl shadow-console-1 p-3">
                         <DeviceIdentityCard embedded onCodeChange={setDeviceCodeLabel} />
+                      </div>
                       )}
 
                       {activeAccountWindow === 'payment' && (
@@ -1054,23 +1065,23 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                       )}
 
                       {activeAccountWindow === 'security' && (
-                        <div className="divide-y divide-black/[0.06] text-xs -my-1">
+                        <div className="divide-y divide-border-main text-xs bg-card-bg border border-border-main rounded-console-xl shadow-console-1 px-3.5">
                           <div className="py-3 flex items-start justify-between gap-2">
                             <div className="min-w-0">
-                              <span className="font-bold text-[#141413] block">数据端到端加密保护</span>
-                              <span className="text-[11px] text-neutral-500 mt-0.5 block">
+                              <span className="font-bold text-[#111111] block">数据端到端加密保护</span>
+                              <span className="text-[11px] text-text-body mt-0.5 block">
                                 您的订单位置信息及支付凭证均受 TLS 1.3 协议加密保护。
                               </span>
                             </div>
-                            <span className="text-[11px] font-bold text-emerald-700 shrink-0">
+                            <span className="text-[11px] font-bold text-status-olive shrink-0">
                               运行中
                             </span>
                           </div>
 
                           <div className="py-3.5 flex items-center justify-between gap-3">
                             <div className="min-w-0">
-                              <span className="font-bold text-[#141413] block">匿名点单隐私模式</span>
-                              <span className="text-[11px] text-neutral-500 mt-0.5 block">
+                              <span className="font-bold text-[#111111] block">匿名点单隐私模式</span>
+                              <span className="text-[11px] text-text-body mt-0.5 block">
                                 餐车骑手仅获取脱敏虚拟电话与地址末段编号。
                               </span>
                             </div>
@@ -1088,7 +1099,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                 );
                               }}
                               className={`relative w-12 h-7 rounded-full transition-colors cursor-pointer shrink-0 ${
-                                anonymousOrderMode ? 'bg-emerald-600' : 'bg-neutral-300'
+                                anonymousOrderMode ? 'bg-status-olive' : 'bg-[#CCCCCC]'
                               }`}
                             >
                               <span
@@ -1102,8 +1113,8 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                           <div className="py-3.5 space-y-2.5">
                             <div className="flex items-center justify-between gap-2">
                               <div className="min-w-0">
-                                <span className="font-bold text-[#141413] block">登录密码安全设置</span>
-                                <span className="text-[11px] text-neutral-500 mt-0.5 block">
+                                <span className="font-bold text-[#111111] block">登录密码安全设置</span>
+                                <span className="text-[11px] text-text-body mt-0.5 block">
                                   {isGuestIdentity ? '登录后可设置或修改账号密码' : '定期更新密码保障账户资金安全'}
                                 </span>
                               </div>
@@ -1111,7 +1122,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                 type="button"
                                 disabled={isGuestIdentity}
                                 onClick={() => setIsPwdUpdateOpen((prev) => !prev)}
-                                className="h-9 px-3 rounded-xl bg-[#f5f5f5] hover:bg-neutral-200/70 disabled:opacity-45 text-xs font-bold text-[#141413] cursor-pointer shrink-0 transition"
+                                className="h-9 px-3 rounded-console-xl bg-[#F4F4F2] hover:bg-[#E5E5E5]/70 disabled:opacity-45 text-xs font-bold text-[#111111] cursor-pointer shrink-0 transition"
                               >
                                 {isPwdUpdateOpen ? '收起' : '修改密码'}
                               </button>
@@ -1147,18 +1158,18 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                   value={newAccountPwd}
                                   onChange={(e) => setNewAccountPwd(e.target.value)}
                                   placeholder="输入新密码（至少 6 位）"
-                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs outline-none focus:bg-white focus:border-emerald-600"
+                                  className="w-full h-10 bg-card-bg border border-border-main rounded-console-xl px-3 text-xs outline-none focus:bg-white focus:border-status-olive"
                                 />
                                 <input
                                   type="password"
                                   value={confirmAccountPwd}
                                   onChange={(e) => setConfirmAccountPwd(e.target.value)}
                                   placeholder="再次输入确认新密码"
-                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs outline-none focus:bg-white focus:border-emerald-600"
+                                  className="w-full h-10 bg-card-bg border border-border-main rounded-console-xl px-3 text-xs outline-none focus:bg-white focus:border-status-olive"
                                 />
                                 <button
                                   type="submit"
-                                  className="w-full h-10 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-xs font-bold cursor-pointer transition"
+                                  className="w-full h-10 rounded-console-xl bg-[#111111] hover:bg-dark-container-hover text-white text-xs font-bold cursor-pointer transition"
                                 >
                                   确认更新密码
                                 </button>
@@ -1169,9 +1180,9 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                       )}
 
                       {activeAccountWindow === 'auth' && (
-                        <div className="space-y-3 text-xs">
+                        <div className="space-y-3 text-xs bg-card-bg border border-border-main rounded-console-xl shadow-console-1 p-3.5">
                           {/* Sub-tabs */}
-                          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#f4f4f5]">
+                          <div className="grid grid-cols-3 gap-1 p-1 rounded-console-xl bg-[#F4F4F2]">
                             {[
                               { id: 'sms' as const, label: '短信免密' },
                               { id: 'password' as const, label: '账密登录' },
@@ -1181,10 +1192,10 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                 key={t.id}
                                 type="button"
                                 onClick={() => setAuthTab(t.id)}
-                                className={`h-9 rounded-lg text-xs cursor-pointer transition ${
+                                className={`h-9 rounded-console-lg text-xs cursor-pointer transition ${
                                   authTab === t.id
-                                    ? 'bg-white text-[#141413] font-bold shadow-xs'
-                                    : 'text-neutral-500 font-semibold hover:text-[#141413]'
+                                    ? 'bg-white text-[#111111] font-bold shadow-xs'
+                                    : 'text-text-body font-semibold hover:text-[#111111]'
                                 }`}
                               >
                                 {t.label}
@@ -1195,7 +1206,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                           {authTab === 'sms' && (
                             <form onSubmit={handleEmbeddedSmsLogin} className="space-y-2.5">
                               <div>
-                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
+                                <label className="text-[11px] font-semibold text-text-body block mb-1">
                                   手机号码
                                 </label>
                                 <input
@@ -1204,12 +1215,12 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                   value={smsPhone}
                                   onChange={(e) => setSmsPhone(e.target.value.replace(/\D/g, '').slice(0, 11))}
                                   placeholder="请输入 11 位手机号"
-                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600 tabular-nums"
+                                  className="w-full h-10 bg-card-bg border border-border-main rounded-console-xl px-3 text-xs font-medium text-[#111111] outline-none focus:bg-white focus:border-status-olive tabular-nums"
                                 />
                               </div>
 
                               <div>
-                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
+                                <label className="text-[11px] font-semibold text-text-body block mb-1">
                                   短信验证码
                                 </label>
                                 <div className="flex items-center gap-2">
@@ -1219,13 +1230,13 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                     value={smsCode}
                                     onChange={(e) => setSmsCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                                     placeholder="6 位数字验证码"
-                                    className="flex-1 h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600 tracking-widest tabular-nums"
+                                    className="flex-1 h-10 bg-card-bg border border-border-main rounded-console-xl px-3 text-xs font-medium text-[#111111] outline-none focus:bg-white focus:border-status-olive tracking-widest tabular-nums"
                                   />
                                   <button
                                     type="button"
                                     disabled={isSendingSms || smsCountdown > 0}
                                     onClick={handleSendEmbeddedSms}
-                                    className="h-10 px-3 rounded-xl bg-[#f4f4f5] hover:bg-neutral-200/80 disabled:opacity-50 text-[#141413] text-xs font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer transition"
+                                    className="h-10 px-3 rounded-console-xl bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 disabled:opacity-50 text-[#111111] text-xs font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer transition"
                                   >
                                     <Send className="w-3 h-3" />
                                     <span>{smsCountdown > 0 ? `${smsCountdown}s` : isSendingSms ? '发送中' : '获取验证码'}</span>
@@ -1234,7 +1245,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                               </div>
 
                               <div>
-                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
+                                <label className="text-[11px] font-semibold text-text-body block mb-1">
                                   专属昵称（新用户选填）
                                 </label>
                                 <input
@@ -1243,14 +1254,14 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                   value={smsNickname}
                                   onChange={(e) => setSmsNickname(e.target.value)}
                                   placeholder="首次登录将自动注册并应用此昵称"
-                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600"
+                                  className="w-full h-10 bg-card-bg border border-border-main rounded-console-xl px-3 text-xs font-medium text-[#111111] outline-none focus:bg-white focus:border-status-olive"
                                 />
                               </div>
 
                               <button
                                 type="submit"
                                 disabled={isAuthBusy}
-                                className="w-full h-10 bg-[#141413] hover:bg-neutral-800 disabled:opacity-50 text-white rounded-xl text-xs font-bold cursor-pointer transition"
+                                className="w-full h-10 bg-[#111111] hover:bg-dark-container-hover disabled:opacity-50 text-white rounded-console-xl text-xs font-bold cursor-pointer transition"
                               >
                                 {isAuthBusy ? '验证登录中...' : '短信验证并登录 / 自动注册'}
                               </button>
@@ -1260,7 +1271,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                           {authTab === 'password' && (
                             <form onSubmit={handleEmbeddedPwdLogin} className="space-y-2.5">
                               <div>
-                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
+                                <label className="text-[11px] font-semibold text-text-body block mb-1">
                                   登录手机号
                                 </label>
                                 <input
@@ -1269,13 +1280,13 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                   value={pwdPhone}
                                   onChange={(e) => setPwdPhone(e.target.value.replace(/\D/g, '').slice(0, 11))}
                                   placeholder="请输入 11 位手机号"
-                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600 tabular-nums"
+                                  className="w-full h-10 bg-card-bg border border-border-main rounded-console-xl px-3 text-xs font-medium text-[#111111] outline-none focus:bg-white focus:border-status-olive tabular-nums"
                                 />
                               </div>
 
                               <div>
                                 <div className="flex items-center justify-between mb-1">
-                                  <label className="text-[11px] font-semibold text-neutral-500 block">
+                                  <label className="text-[11px] font-semibold text-text-body block">
                                     账号密码
                                   </label>
                                   <button
@@ -1287,7 +1298,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                       setAuthTab('sms');
                                       toast.info('已切换短信验证登录', '通过验证码验证后即可在安全中心重设密码');
                                     }}
-                                    className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer"
+                                    className="text-[11px] font-semibold text-status-olive hover:text-status-olive cursor-pointer"
                                   >
                                     忘记密码？
                                   </button>
@@ -1298,13 +1309,13 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                     value={pwdValue}
                                     onChange={(e) => setPwdValue(e.target.value)}
                                     placeholder="请输入登录密码"
-                                    className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl pl-3 pr-9 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600"
+                                    className="w-full h-10 bg-card-bg border border-border-main rounded-console-xl pl-3 pr-9 text-xs font-medium text-[#111111] outline-none focus:bg-white focus:border-status-olive"
                                   />
                                   <button
                                     type="button"
                                     onClick={() => setShowPwd((v) => !v)}
                                     aria-label={showPwd ? '隐藏密码' : '显示密码'}
-                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-[#141413] cursor-pointer"
+                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-muted hover:text-[#111111] cursor-pointer"
                                   >
                                     {showPwd ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                                   </button>
@@ -1313,7 +1324,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
                               <button
                                 type="submit"
-                                className="w-full h-10 bg-[#141413] hover:bg-neutral-800 text-white rounded-xl text-xs font-bold cursor-pointer transition"
+                                className="w-full h-10 bg-[#111111] hover:bg-dark-container-hover text-white rounded-console-xl text-xs font-bold cursor-pointer transition"
                               >
                                 立即登录
                               </button>
@@ -1322,26 +1333,26 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
                           {authTab === 'auto' && (
                             <div className="space-y-2.5">
-                              <div className="rounded-xl bg-[#141413] text-white p-3 space-y-2">
+                              <div className="rounded-console-xl bg-[#111111] text-white p-3 space-y-2">
                                 <div className="flex items-center justify-between gap-2">
                                   <div className="flex items-center gap-2">
-                                    <Fingerprint className="w-4 h-4 text-emerald-400" />
+                                    <Fingerprint className="w-4 h-4 text-signal-live" />
                                     <span className="text-xs font-bold">硬件特征已就绪</span>
                                   </div>
-                                  <span className="text-[11px] px-1.5 py-0.5 rounded bg-white/10 text-emerald-300 font-semibold">
+                                  <span className="text-[11px] px-1.5 py-0.5 rounded bg-white/10 text-signal-live font-semibold">
                                     高熵 99.8%
                                   </span>
                                 </div>
-                                <div className="grid grid-cols-2 gap-2 text-[11px] bg-white/[0.06] rounded-lg p-2">
+                                <div className="grid grid-cols-2 gap-2 text-[11px] bg-white/[0.06] rounded-console-lg p-2">
                                   <div className="min-w-0">
-                                    <span className="text-neutral-400 block text-[11px]">硬件指纹码</span>
-                                    <span className="text-emerald-300 truncate block">
+                                    <span className="text-text-muted block text-[11px]">硬件指纹码</span>
+                                    <span className="text-signal-live truncate block">
                                       {hardwareDetails?.hardwareHash || 'HW-READY'}
                                     </span>
                                   </div>
                                   <div className="min-w-0">
-                                    <span className="text-neutral-400 block text-[11px]">GPU 渲染器</span>
-                                    <span className="text-neutral-200 truncate block">
+                                    <span className="text-text-muted block text-[11px]">GPU 渲染器</span>
+                                    <span className="text-white/75 truncate block">
                                       {hardwareDetails?.gpuRenderer || 'WebGL Device'}
                                     </span>
                                   </div>
@@ -1352,7 +1363,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                 type="button"
                                 disabled={isAuthBusy}
                                 onClick={handleEmbeddedAutoLogin}
-                                className="w-full h-10 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
+                                className="w-full h-10 bg-status-olive hover:bg-status-olive disabled:opacity-50 text-white rounded-console-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
                               >
                                 <Fingerprint className="w-3.5 h-3.5" />
                                 <span>{isAuthBusy ? '正在比对硬件特征...' : '一键免密识别并登录'}</span>
@@ -1365,7 +1376,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                               生产环境等于允许凭空获得资产，这里用既有 isAdminDeveloper 收口。 */}
                           {isAdminDeveloper && (
                           <div className="pt-2.5 border-t border-black/[0.06]">
-                            <div className="text-[11px] font-semibold text-neutral-400 mb-2">
+                            <div className="text-[11px] font-semibold text-text-muted mb-2">
                               快捷身份切换（演示 · 仅开发者）
                             </div>
                             <div className="grid grid-cols-2 gap-2">
@@ -1381,12 +1392,12 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                     points: INITIAL_USER_PROFILE.points
                                   })
                                 }
-                                className="p-2.5 rounded-xl border border-black/[0.07] bg-[#f5f5f5] hover:bg-[#e5e5e5] text-left cursor-pointer transition"
+                                className="p-2.5 rounded-console-xl border border-black/[0.07] bg-[#F4F4F2] hover:bg-[#e5e5e5] text-left cursor-pointer transition"
                               >
-                                <span className="font-bold text-[#141413] block truncate">
+                                <span className="font-bold text-[#111111] block truncate">
                                   {INITIAL_USER_PROFILE.nickname}
                                 </span>
-                                <span className="text-[11px] text-neutral-500 tabular-nums">
+                                <span className="text-[11px] text-text-body tabular-nums">
                                   VIP · ¥{INITIAL_USER_PROFILE.balance.toFixed(2)}
                                 </span>
                               </button>
@@ -1402,12 +1413,12 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                     points: 620
                                   })
                                 }
-                                className="p-2.5 rounded-xl border border-black/[0.07] bg-[#f5f5f5] hover:bg-[#e5e5e5] text-left cursor-pointer transition"
+                                className="p-2.5 rounded-console-xl border border-black/[0.07] bg-[#F4F4F2] hover:bg-[#e5e5e5] text-left cursor-pointer transition"
                               >
-                                <span className="font-bold text-[#141413] block truncate">
+                                <span className="font-bold text-[#111111] block truncate">
                                   林夕 · 黑曜石尝鲜
                                 </span>
-                                <span className="text-[11px] text-neutral-500 tabular-nums">
+                                <span className="text-[11px] text-text-body tabular-nums">
                                   139****5678 · ¥88.00
                                 </span>
                               </button>
@@ -1418,7 +1429,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                       )}
 
                       {activeAccountWindow === 'dev' && (
-                        <div className="space-y-3 text-xs">
+                        <div className="space-y-3 text-xs bg-card-bg border border-border-main rounded-console-xl shadow-console-1 p-3.5">
                           {!isAdminDeveloper ? (
                             <form
                               onSubmit={(e) => {
@@ -1432,35 +1443,35 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                               }}
                               className="space-y-2.5"
                             >
-                              <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+                              <div className="p-2.5 rounded-console-xl bg-status-terracotta-bg border border-status-terracotta-border text-[11px] text-amber-900">
                                 演示调试账号：<span className="font-bold">admin</span> / 密码：
                                 <span className="font-bold">admin888</span>
                               </div>
                               <div>
-                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
+                                <label className="text-[11px] font-semibold text-text-body block mb-1">
                                   管理员账号
                                 </label>
                                 <input
                                   type="text"
                                   value={devAccountInput}
                                   onChange={(e) => setDevAccountInput(e.target.value)}
-                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600"
+                                  className="w-full h-10 bg-card-bg border border-border-main rounded-console-xl px-3 text-xs font-medium text-[#111111] outline-none focus:bg-white focus:border-status-olive"
                                 />
                               </div>
                               <div>
-                                <label className="text-[11px] font-semibold text-neutral-500 block mb-1">
+                                <label className="text-[11px] font-semibold text-text-body block mb-1">
                                   授权密钥
                                 </label>
                                 <input
                                   type="password"
                                   value={devPassInput}
                                   onChange={(e) => setDevPassInput(e.target.value)}
-                                  className="w-full h-10 bg-[#f5f5f5] border border-black/[0.08] rounded-xl px-3 text-xs font-medium text-[#141413] outline-none focus:bg-white focus:border-emerald-600"
+                                  className="w-full h-10 bg-card-bg border border-border-main rounded-console-xl px-3 text-xs font-medium text-[#111111] outline-none focus:bg-white focus:border-status-olive"
                                 />
                               </div>
                               <button
                                 type="submit"
-                                className="w-full h-10 bg-[#141413] hover:bg-neutral-800 text-white rounded-xl text-xs font-bold cursor-pointer transition"
+                                className="w-full h-10 bg-[#111111] hover:bg-dark-container-hover text-white rounded-console-xl text-xs font-bold cursor-pointer transition"
                               >
                                 验证并解锁调试中枢
                               </button>
@@ -1468,12 +1479,12 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                           ) : (
                             <div className="divide-y divide-black/[0.06] -my-1">
                               <div className="pb-3">
-                                <div className="p-3 rounded-xl bg-[#141413] text-white flex items-center justify-between gap-2">
+                                <div className="p-3 rounded-console-xl bg-[#111111] text-white flex items-center justify-between gap-2">
                                   <div className="min-w-0">
                                     <span className="text-xs font-bold block truncate">
                                       {adminUser?.name || '开发者模式已开启'}
                                     </span>
-                                    <span className="text-[11px] text-emerald-300">
+                                    <span className="text-[11px] text-signal-live">
                                       账号：{adminUser?.username || 'admin'} · 登录于 {adminUser?.loginTime}
                                     </span>
                                   </div>
@@ -1483,7 +1494,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                       logoutAdmin();
                                       toast.info('已退出开发者模式');
                                     }}
-                                    className="h-8 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold cursor-pointer shrink-0"
+                                    className="h-8 px-2.5 rounded-console-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold cursor-pointer shrink-0"
                                   >
                                     退出授权
                                   </button>
@@ -1492,16 +1503,16 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
                               <div className="py-3 flex items-center justify-between">
                                 <div>
-                                  <span className="font-bold text-[#141413] block">模拟离线断网</span>
-                                  <span className="text-[11px] text-neutral-500">测试离线兜底提示状态</span>
+                                  <span className="font-bold text-[#111111] block">模拟离线断网</span>
+                                  <span className="text-[11px] text-text-body">测试离线兜底提示状态</span>
                                 </div>
                                 <button
                                   type="button"
                                   onClick={() => setSimulateOffline(!simulateOffline)}
-                                  className={`h-8 px-3 rounded-lg text-[11px] font-bold cursor-pointer ${
+                                  className={`h-8 px-3 rounded-console-lg text-[11px] font-bold cursor-pointer ${
                                     simulateOffline
                                       ? 'bg-rose-600 text-white'
-                                      : 'bg-[#f4f4f5] text-neutral-700'
+                                      : 'bg-[#F4F4F2] text-text-secondary'
                                   }`}
                                 >
                                   {simulateOffline ? '已开启' : '已关闭'}
@@ -1510,16 +1521,16 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
                               <div className="py-3 flex items-center justify-between">
                                 <div>
-                                  <span className="font-bold text-[#141413] block">消费者视角预览</span>
-                                  <span className="text-[11px] text-neutral-500">临时隐藏模拟态</span>
+                                  <span className="font-bold text-[#111111] block">消费者视角预览</span>
+                                  <span className="text-[11px] text-text-body">临时隐藏模拟态</span>
                                 </div>
                                 <button
                                   type="button"
                                   onClick={togglePreviewAsConsumer}
-                                  className={`h-8 px-3 rounded-lg text-[11px] font-bold cursor-pointer ${
+                                  className={`h-8 px-3 rounded-console-lg text-[11px] font-bold cursor-pointer ${
                                     previewAsConsumer
-                                      ? 'bg-emerald-600 text-white'
-                                      : 'bg-[#f4f4f5] text-neutral-700'
+                                      ? 'bg-status-olive text-white'
+                                      : 'bg-[#F4F4F2] text-text-secondary'
                                   }`}
                                 >
                                   {previewAsConsumer ? '预览中' : '标准视图'}
@@ -1527,17 +1538,17 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                               </div>
 
                               <div className="py-3 space-y-2">
-                                <span className="font-bold text-[#141413] block">模拟网络延迟（{networkDelayMs}ms）</span>
+                                <span className="font-bold text-[#111111] block">模拟网络延迟（{networkDelayMs}ms）</span>
                                 <div className="grid grid-cols-3 gap-1.5">
                                   {[0, 500, 1500].map((ms) => (
                                     <button
                                       key={ms}
                                       type="button"
                                       onClick={() => setNetworkDelayMs(ms)}
-                                      className={`h-9 rounded-lg text-[11px] font-bold cursor-pointer ${
+                                      className={`h-9 rounded-console-lg text-[11px] font-bold cursor-pointer ${
                                         networkDelayMs === ms
-                                          ? 'bg-[#141413] text-white'
-                                          : 'bg-[#f5f5f5] text-neutral-600 hover:bg-neutral-200/70'
+                                          ? 'bg-[#111111] text-white'
+                                          : 'bg-[#F4F4F2] text-text-secondary hover:bg-[#E5E5E5]/70'
                                       }`}
                                     >
                                       {ms === 0 ? '无延迟' : `${ms}ms`}
@@ -1547,7 +1558,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                               </div>
 
                               <div className="py-3 space-y-2">
-                                <span className="font-bold text-[#141413] block">支付结果模拟</span>
+                                <span className="font-bold text-[#111111] block">支付结果模拟</span>
                                 <div className="grid grid-cols-4 gap-1">
                                   {(
                                     [
@@ -1561,10 +1572,10 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                       key={item.key}
                                       type="button"
                                       onClick={() => setSimulatePaymentOutcome(item.key)}
-                                      className={`h-9 rounded-lg text-[11px] font-bold cursor-pointer ${
+                                      className={`h-9 rounded-console-lg text-[11px] font-bold cursor-pointer ${
                                         simulatePaymentOutcome === item.key
-                                          ? 'bg-[#141413] text-white'
-                                          : 'bg-[#f5f5f5] text-neutral-600 hover:bg-neutral-200/70'
+                                          ? 'bg-[#111111] text-white'
+                                          : 'bg-[#F4F4F2] text-text-secondary hover:bg-[#E5E5E5]/70'
                                       }`}
                                     >
                                       {item.label}
@@ -1580,7 +1591,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                     clearAllSimulations();
                                     toast.info('已重置所有模拟参数');
                                   }}
-                                  className="w-full h-10 rounded-xl bg-[#f4f4f5] hover:bg-neutral-200/80 text-neutral-700 text-xs font-bold cursor-pointer transition"
+                                  className="w-full h-10 rounded-console-xl bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 text-text-secondary text-xs font-bold cursor-pointer transition"
                                 >
                                   一键清除所有模拟参数
                                 </button>
@@ -1594,15 +1605,15 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                     {/* Page Footer（贴底完成栏）—— data-purpose 让右下角缩放控件抬到它上方 */}
                     <div
                       data-purpose="checkout-bar"
-                      className="sticky bottom-0 bg-white/92 backdrop-blur-xl px-4 py-3 border-t border-black/[0.06] flex items-center justify-between gap-2"
+                      className="sticky bottom-0 bg-card-bg/95 backdrop-blur-xl px-4 py-3 border-t border-border-main flex items-center justify-between gap-2"
                     >
-                      <span className="text-[11px] font-semibold text-neutral-400 truncate">
+                      <span className="text-[11px] font-semibold text-text-muted truncate">
                         {meta.footerHint}
                       </span>
                       <button
                         type="button"
                         onClick={() => setActiveAccountWindow(null)}
-                        className="h-9 px-4 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-xs font-bold cursor-pointer transition shrink-0"
+                        className="h-9 px-4 rounded-console-xl bg-[#111111] hover:bg-dark-container-hover text-white text-xs font-bold cursor-pointer transition shrink-0"
                       >
                         完成
                       </button>
@@ -1614,7 +1625,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
   }
 
   return (
-    <div className="w-full min-h-screen bg-[#ffffff] text-[#141413] pb-10 select-none font-sans">
+    <div className="w-full min-h-screen bg-page-bg text-[#111111] pb-10 select-none font-sans">
       {/* BEGIN: Unified HeaderSection */}
       <UnifiedPageHeader
         title="会员中心"
@@ -1652,19 +1663,19 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             aria-expanded={isTierWindowOpen}
             aria-haspopup="dialog"
             title="点击查看会员阶梯与对应折扣权益"
-            className={`h-8 px-2.5 rounded-xl border text-[11px] font-bold inline-flex items-center gap-1 transition active:scale-95 cursor-pointer whitespace-nowrap shrink min-w-0 max-w-[132px] ${
+            className={`h-8 px-2.5 rounded-console-xl border text-[11px] font-bold inline-flex items-center gap-1 transition active:scale-95 cursor-pointer whitespace-nowrap shrink min-w-0 max-w-[132px] ${
               isGuestIdentity
-                ? 'bg-[#f4f4f5] hover:bg-neutral-200/80 text-neutral-600 border-black/[0.08]'
+                ? 'bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 text-text-secondary border-black/[0.08]'
                 : currentTier.badgeHeaderClass
-            } ${isTierWindowOpen ? 'ring-2 ring-emerald-500/45' : ''}`}
+            } ${isTierWindowOpen ? 'ring-2 ring-status-olive-border' : ''}`}
           >
             <Crown
               className={`w-3 h-3 shrink-0 ${
                 isGuestIdentity
-                  ? 'text-neutral-400'
+                  ? 'text-text-muted'
                   : currentTier.code === 'L3' || currentTier.code === 'L4'
                     ? 'text-amber-400'
-                    : 'text-emerald-600'
+                    : 'text-status-olive'
               }`}
             />
             <span className="truncate">{isGuestIdentity ? 'L0 访客' : `${currentTier.code} ${currentTier.shortName}`}</span>
@@ -1673,10 +1684,10 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             <span
               className={`font-extrabold shrink-0 max-[399px]:hidden ${
                 isGuestIdentity
-                  ? 'text-neutral-500'
+                  ? 'text-text-body'
                   : currentTier.code === 'L3' || currentTier.code === 'L4'
-                    ? 'text-emerald-300'
-                    : 'text-emerald-700'
+                    ? 'text-signal-live'
+                    : 'text-status-olive'
               }`}
             >
               {isGuestIdentity ? '未激活' : currentTier.discountLabel}
@@ -1707,7 +1718,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
           return (
             <section
               data-purpose="tier-embedded-window"
-              className="accordion-panel-enter w-full bg-white rounded-3xl border border-black/[0.08] shadow-[0_14px_38px_-16px_rgba(15,23,42,0.2)] overflow-hidden"
+              className="accordion-panel-enter w-full bg-white rounded-console-xl border border-black/[0.08] shadow-[0_14px_38px_-16px_rgba(15,23,42,0.2)] overflow-hidden"
             >
               {/* Zone 1: Seamless Obsidian Hero Pass */}
               <div className="obsidian-mesh obsidian-sheen-container px-4 pt-3.5 pb-4 text-white relative">
@@ -1723,7 +1734,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                     type="button"
                     onClick={() => setIsTierWindowOpen(false)}
                     aria-label="收起会员等级说明"
-                    className="h-8 px-3 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-neutral-200 text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer shrink-0 whitespace-nowrap"
+                    className="h-8 px-3 rounded-console-lg bg-white/10 hover:bg-white/15 border border-white/15 text-white/75 text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer shrink-0 whitespace-nowrap"
                   >
                     <X className="w-3.5 h-3.5" />
                     <span>收起</span>
@@ -1739,7 +1750,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                     <h2 className="text-lg font-black tracking-tight text-white mt-0.5 truncate">
                       {isGuestIdentity ? 'L0 访客食客' : currentTier.fullName}
                     </h2>
-                    <p className="text-[11px] text-neutral-300 mt-1 tabular-nums">
+                    <p className="text-[11px] text-[#9C9C9C] mt-1 tabular-nums">
                       {isGuestIdentity
                         ? '登录后自动累积成长积分'
                         : `已累积 ${currentPoints.toLocaleString()} 成长积分`}
@@ -1748,14 +1759,14 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
                   <div className="text-right shrink-0">
                     <div className="flex items-baseline justify-end gap-0.5 leading-none">
-                      <span className="text-[32px] font-black tracking-tight text-emerald-300 tabular-nums">
+                      <span className="text-[32px] font-black tracking-tight text-signal-live tabular-nums">
                         {isGuestIdentity ? '原价' : currentTier.discountNum}
                       </span>
                       {!isGuestIdentity && (
-                        <span className="text-sm font-extrabold text-emerald-300/90">折</span>
+                        <span className="text-sm font-extrabold text-signal-live/90">折</span>
                       )}
                     </div>
-                    <div className="text-[11px] text-neutral-300/90 mt-1">
+                    <div className="text-[11px] text-[#9C9C9C] mt-1">
                       {isGuestIdentity ? '未享阶梯折扣' : '全单自动抵扣'}
                     </div>
                   </div>
@@ -1764,7 +1775,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 {/* Milestone Progress Track */}
                 <div className="mt-4 pt-3 border-t border-white/10 space-y-2">
                   <div className="flex items-center justify-between text-[11px] tabular-nums">
-                    <span className="text-neutral-300 truncate">
+                    <span className="text-[#9C9C9C] truncate">
                       {isGuestIdentity
                         ? '登录即可激活 L1–L4 阶梯成长'
                         : nextTier
@@ -1780,12 +1791,12 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
                   <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
                     <div
-                      className="progress-fill-animate h-full rounded-full bg-gradient-to-r from-emerald-400 via-emerald-300 to-amber-300 transition-all duration-500"
+                      className="progress-fill-animate h-full rounded-full bg-gradient-to-r from-[#10B981] via-[#6EE7B7] to-amber-300 transition-all duration-500"
                       style={{ width: `${tierProgressPercent}%` }}
                     />
                   </div>
 
-                  <div className="grid grid-cols-4 text-[11px] text-neutral-400 tabular-nums pt-0.5">
+                  <div className="grid grid-cols-4 text-[11px] text-text-muted tabular-nums pt-0.5">
                     {MEMBERSHIP_TIERS.map((tier, idx) => {
                       const reached = !isGuestIdentity && currentPoints >= tier.minPoints;
                       const alignClass =
@@ -1798,7 +1809,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                         <span
                           key={tier.code}
                           className={`${alignClass} ${
-                            reached ? 'text-emerald-300 font-bold' : 'text-neutral-400'
+                            reached ? 'text-signal-live font-bold' : 'text-text-muted'
                           }`}
                         >
                           {tier.code} · {tier.minPoints}
@@ -1814,11 +1825,11 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 {/* 4-Tier Segmented Selector with Tree-Branch Ladder */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold text-[#141413]">全阶梯权益对照</span>
-                    <span className="text-[11px] text-neutral-400">点击切换查看各阶梯详情</span>
+                    <span className="text-xs font-extrabold text-[#111111]">全阶梯权益对照</span>
+                    <span className="text-[11px] text-text-muted">点击切换查看各阶梯详情</span>
                   </div>
 
-                  <div className="rounded-2xl bg-[#f4f4f5] p-1.5 pt-2.5 space-y-1.5">
+                  <div className="rounded-console-xl bg-[#F4F4F2] p-1.5 pt-2.5 space-y-1.5">
                     {/* 树状阶梯主干连接轨 */}
                     <div className="relative grid grid-cols-4 items-center px-0.5">
                       {/* 水平主干底线 */}
@@ -1830,7 +1841,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                       {!isGuestIdentity && currentTierIndex > 0 && (
                         <div
                           aria-hidden="true"
-                          className="absolute left-[12.5%] top-1/2 -translate-y-1/2 h-[2px] rounded-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-300"
+                          className="absolute left-[12.5%] top-1/2 -translate-y-1/2 h-[2px] rounded-full bg-gradient-to-r from-[#1C834F] to-amber-400 transition-all duration-300"
                           style={{
                             width: `${(currentTierIndex / (MEMBERSHIP_TIERS.length - 1)) * 75}%`
                           }}
@@ -1845,12 +1856,12 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                             <span
                               className={`w-2.5 h-2.5 rounded-full border-2 transition ${
                                 isCurrent
-                                  ? 'bg-emerald-500 border-white ring-2 ring-emerald-500/30 scale-110'
+                                  ? 'bg-status-olive border-white ring-2 ring-status-olive-border scale-110'
                                   : isSelected
-                                    ? 'bg-[#141413] border-white ring-2 ring-[#141413]/20'
+                                    ? 'bg-[#111111] border-white ring-2 ring-[#111111]/20'
                                     : isUnlocked
-                                      ? 'bg-emerald-400 border-white'
-                                      : 'bg-neutral-300 border-[#f4f4f5]'
+                                      ? 'bg-signal-live border-white'
+                                      : 'bg-[#CCCCCC] border-[#F4F4F2]'
                               }`}
                             />
                           </div>
@@ -1872,10 +1883,10 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                             type="button"
                             onClick={() => setInspectedTierCode(tier.code)}
                             aria-pressed={isSelected}
-                            className={`rounded-xl py-2 px-1 text-center flex flex-col items-center gap-0.5 tap-feedback cursor-pointer ${
+                            className={`rounded-console-xl py-2 px-1 text-center flex flex-col items-center gap-0.5 tap-feedback cursor-pointer ${
                               isSelected
-                                ? 'bg-white text-[#141413] shadow-[0_2px_8px_-2px_rgba(20,20,19,0.12)] tab-switch-pop'
-                                : 'text-neutral-500 hover:text-[#141413]'
+                                ? 'bg-white text-[#111111] shadow-[0_2px_8px_-2px_rgba(20,20,19,0.12)] tab-switch-pop'
+                                : 'text-text-body hover:text-[#111111]'
                             }`}
                           >
                             <TierTreeStepIcon
@@ -1889,7 +1900,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                             </span>
                             <span
                               className={`text-xs font-black tabular-nums ${
-                                isSelected ? 'text-emerald-700' : 'text-neutral-700'
+                                isSelected ? 'text-status-olive' : 'text-text-secondary'
                               }`}
                             >
                               {tier.discountLabel}
@@ -1897,10 +1908,10 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                             <span
                               className={`text-[11px] font-semibold whitespace-nowrap ${
                                 isCurrent
-                                  ? 'text-emerald-600'
+                                  ? 'text-status-olive'
                                   : isSelected
-                                    ? 'text-neutral-400'
-                                    : 'text-neutral-400/80'
+                                    ? 'text-text-muted'
+                                    : 'text-text-muted/80'
                               }`}
                             >
                               {isCurrent ? '当前阶梯' : `${tier.minPoints}+分`}
@@ -1916,24 +1927,24 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-black text-[#141413] tracking-tight">
+                      <h3 className="text-sm font-black text-[#111111] tracking-tight">
                         {inspectedTier.fullName}
                       </h3>
-                      <span className="text-xs font-extrabold text-emerald-700 tabular-nums">
+                      <span className="text-xs font-extrabold text-status-olive tabular-nums">
                         {inspectedTier.discountLabel}
                       </span>
                     </div>
-                    <p className="text-[11px] text-neutral-500 mt-0.5 leading-relaxed">
+                    <p className="text-[11px] text-text-body mt-0.5 leading-relaxed">
                       {inspectedTier.discountSummary}
                     </p>
                   </div>
                   <span
                     className={`text-[11px] font-bold shrink-0 whitespace-nowrap tabular-nums pt-0.5 ${
                       isInspectedCurrent
-                        ? 'text-emerald-700'
+                        ? 'text-status-olive'
                         : isInspectedUnlocked
-                          ? 'text-neutral-500'
-                          : 'text-amber-700'
+                          ? 'text-text-body'
+                          : 'text-status-terracotta'
                     }`}
                   >
                     {isInspectedCurrent
@@ -1947,20 +1958,20 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 {/* 3-Column Clean Metric Strip (Hairline Dividers, Zero Nested Boxes) */}
                 <div className="grid grid-cols-3 divide-x divide-black/[0.07] py-3 border-y border-black/[0.06]">
                   <div className="pr-2.5">
-                    <div className="text-[11px] text-neutral-400 font-medium">全单折扣</div>
-                    <div className="text-sm font-black text-[#141413] mt-1 tabular-nums whitespace-nowrap">
+                    <div className="text-[11px] text-text-muted font-medium">全单折扣</div>
+                    <div className="text-sm font-black text-[#111111] mt-1 tabular-nums whitespace-nowrap">
                       {inspectedTier.discountLabel}
                     </div>
                   </div>
                   <div className="px-2.5">
-                    <div className="text-[11px] text-neutral-400 font-medium">免配送门槛</div>
-                    <div className="text-sm font-black text-[#141413] mt-1 tabular-nums whitespace-nowrap">
+                    <div className="text-[11px] text-text-muted font-medium">免配送门槛</div>
+                    <div className="text-sm font-black text-[#111111] mt-1 tabular-nums whitespace-nowrap">
                       {inspectedTier.deliveryShort}
                     </div>
                   </div>
                   <div className="pl-2.5">
-                    <div className="text-[11px] text-neutral-400 font-medium">积分返还</div>
-                    <div className="text-sm font-black text-[#141413] mt-1 tabular-nums whitespace-nowrap">
+                    <div className="text-[11px] text-text-muted font-medium">积分返还</div>
+                    <div className="text-sm font-black text-[#111111] mt-1 tabular-nums whitespace-nowrap">
                       {inspectedTier.pointsMultiplier}
                     </div>
                   </div>
@@ -1968,30 +1979,30 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
                 {/* Curated Perks Checklist */}
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between text-[11px] text-neutral-400">
-                    <span className="font-semibold text-neutral-600">阶梯专属礼遇</span>
+                  <div className="flex items-center justify-between text-[11px] text-text-muted">
+                    <span className="font-semibold text-text-secondary">阶梯专属礼遇</span>
                     <span className="tabular-nums">{inspectedTier.pointsRate}</span>
                   </div>
                   <div className="space-y-1.5">
                     {inspectedTier.perks.map((perkText) => (
                       <div
                         key={perkText}
-                        className="flex items-center gap-2 text-xs text-neutral-700 font-medium"
+                        className="flex items-center gap-2 text-xs text-text-secondary font-medium"
                       >
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" strokeWidth={2.6} />
+                        <Check className="w-3.5 h-3.5 text-status-olive shrink-0" strokeWidth={2.6} />
                         <span>{perkText}</span>
                       </div>
                     ))}
                   </div>
-                  <p className="text-[11px] text-neutral-400 pt-0.5">
+                  <p className="text-[11px] text-text-muted pt-0.5">
                     配送说明：{inspectedTier.deliveryBenefit}
                   </p>
                 </div>
               </div>
 
               {/* Zone 4: Quiet Footer Bar */}
-              <div className="bg-[#fafafa] px-4 py-3 border-t border-black/[0.06] flex items-center justify-between gap-2">
-                <span className="text-[11px] text-neutral-500 truncate">
+              <div className="bg-[#F4F4F2] px-4 py-3 border-t border-black/[0.06] flex items-center justify-between gap-2">
+                <span className="text-[11px] text-text-body truncate">
                   {isGuestIdentity
                     ? '登录后即可激活等级折扣'
                     : `结算自动应用 ${currentTier.code} ${currentTier.discountLabel}`}
@@ -2004,7 +2015,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                         setIsTierWindowOpen(false);
                         handleOpenAuth('sms');
                       }}
-                      className="h-9 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer transition whitespace-nowrap"
+                      className="h-9 px-4 rounded-console-xl bg-status-olive hover:bg-status-olive text-white text-xs font-bold cursor-pointer transition whitespace-nowrap"
                     >
                       立即登录激活
                     </button>
@@ -2013,7 +2024,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                       <button
                         type="button"
                         onClick={onGoToMenu}
-                        className="h-9 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer transition whitespace-nowrap"
+                        className="h-9 px-4 rounded-console-xl bg-status-olive hover:bg-status-olive text-white text-xs font-bold cursor-pointer transition whitespace-nowrap"
                       >
                         去点单享 {currentTier.discountLabel}
                       </button>
@@ -2022,7 +2033,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsTierWindowOpen(false)}
-                    className="h-9 px-4 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-xs font-bold cursor-pointer transition whitespace-nowrap"
+                    className="h-9 px-4 rounded-console-xl bg-[#111111] hover:bg-dark-container-hover text-white text-xs font-bold cursor-pointer transition whitespace-nowrap"
                   >
                     完成
                   </button>
@@ -2034,11 +2045,11 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
         {/* BEGIN: UserProfileBar */}
         <OrganicCardReveal className="w-full" virtualize={false}>
-          <section className="card-hover-lift bg-white rounded-2xl p-3.5 border border-black/[0.06] shadow-[0_2px_10px_-6px_rgba(15,23,42,0.08)] flex items-center justify-between gap-2.5" data-purpose="user-profile-summary">
+          <section className="card-hover-lift bg-white rounded-console-xl p-3.5 border border-black/[0.06] shadow-[0_2px_10px_-6px_rgba(15,23,42,0.08)] flex items-center justify-between gap-2.5" data-purpose="user-profile-summary">
           <div className="flex items-center gap-3 min-w-0 flex-1">
             {/* Avatar with verified check badge */}
             <div className="relative flex-shrink-0">
-              <div className="w-12 h-12 rounded-full overflow-hidden border border-black/[0.07] bg-neutral-100 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-full overflow-hidden border border-black/[0.07] bg-page-bg flex items-center justify-center">
                 {isAvatarUrl ? (
                   <img
                     loading="lazy"
@@ -2050,12 +2061,12 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <span className="text-xl font-bold text-neutral-700 leading-none">
+                  <span className="text-xl font-bold text-text-secondary leading-none">
                     {avatarFallbackText}
                   </span>
                 )}
               </div>
-              <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center text-white ring-2 ring-white">
+              <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-status-olive rounded-full flex items-center justify-center text-white ring-2 ring-white">
                 <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" />
                 </svg>
@@ -2065,25 +2076,25 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             {/* User Meta Info */}
             <div className="flex flex-col leading-tight min-w-0">
               <div className="flex items-center gap-1.5 min-w-0">
-                <span className="text-sm font-extrabold text-[#141413] tracking-tight truncate">
+                <span className="text-sm font-extrabold text-[#111111] tracking-tight truncate">
                   {isSignedOut ? '访客食客 (未登录)' : userProfile.nickname || '黑曜石先锋食客 #7F72E5'}
                 </span>
-                <span className="text-[11px] whitespace-nowrap shrink-0 text-neutral-400 font-medium tabular-nums">
+                <span className="text-[11px] whitespace-nowrap shrink-0 text-text-muted font-medium tabular-nums">
                   · UID {isGuestIdentity ? 'GUEST' : uidTail4}
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 text-[11px] text-neutral-500 mt-1 min-w-0">
+              <div className="flex items-center gap-1.5 text-[11px] text-text-body mt-1 min-w-0">
                 <span className="font-medium whitespace-nowrap tabular-nums">
                   {isSignedOut ? '未绑定手机号' : userProfile.phone || '138-0000-6357'}
                 </span>
-                <span className="text-neutral-300 shrink-0">·</span>
+                <span className="text-[#9C9C9C] shrink-0">·</span>
                 {TCB_CLOUD_ENABLED ? (
-                  <span className="inline-flex items-center gap-0.5 text-emerald-700 font-medium min-w-0">
+                  <span className="inline-flex items-center gap-0.5 text-status-olive font-medium min-w-0">
                     <Cloud className="w-3 h-3 shrink-0" />
                     <span className="truncate">云端已同步</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-0.5 text-neutral-400 font-medium min-w-0">
+                  <span className="inline-flex items-center gap-0.5 text-text-muted font-medium min-w-0">
                     <Cloud className="w-3 h-3 shrink-0" />
                     <span className="truncate">本地演示模式</span>
                   </span>
@@ -2098,12 +2109,12 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
               type="button"
               onClick={() => navigateToEditTab('finance')}
               title="查看储值余额与账单明细"
-              className="text-right px-1.5 py-1 -my-1 rounded-xl hover:bg-[#f5f5f5] transition cursor-pointer group"
+              className="text-right px-1.5 py-1 -my-1 rounded-console-xl hover:bg-[#F4F4F2] transition cursor-pointer group"
             >
-              <div className="text-base font-black text-[#141413] leading-none tabular-nums">
+              <div className="text-base font-black text-[#111111] leading-none tabular-nums">
                 ¥{isGuestIdentity ? '0.00' : userProfile.balance.toFixed(2)}
               </div>
-              <div className="text-[11px] text-neutral-400 group-hover:text-emerald-700 mt-1 inline-flex items-center justify-end gap-0.5 transition-colors">
+              <div className="text-[11px] text-text-muted group-hover:text-status-olive mt-1 inline-flex items-center justify-end gap-0.5 transition-colors">
                 <span>账户余额</span>
                 <ChevronRight className="w-3 h-3" />
               </div>
@@ -2111,9 +2122,9 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             <button
               type="button"
               onClick={() => handleOpenAuth('presets')}
-              className="h-9 inline-flex items-center gap-1 px-3 bg-[#f4f4f5] hover:bg-neutral-200/80 rounded-xl text-[#141413] text-xs font-bold tracking-tight transition active:scale-95 cursor-pointer"
+              className="h-9 inline-flex items-center gap-1 px-3 bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 rounded-console-xl text-[#111111] text-xs font-bold tracking-tight transition active:scale-95 cursor-pointer"
             >
-              <UserCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <UserCheck className="w-3.5 h-3.5 text-status-olive" />
               <span>换号</span>
             </button>
           </div>
@@ -2127,10 +2138,10 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             type="button"
             onClick={() => setIsVipCardExpanded(true)}
             data-purpose="obsidian-vip-collapsed-bar"
-            className="w-full obsidian-mesh obsidian-sheen-container tap-feedback rounded-2xl px-4 py-3 text-white border border-neutral-800 shadow-[0_8px_22px_-12px_rgba(20,20,19,0.42)] flex items-center justify-between gap-2.5 cursor-pointer text-left min-h-[52px]"
+            className="w-full obsidian-mesh obsidian-sheen-container tap-feedback rounded-console-xl px-4 py-3 text-white border border-dark-container-border shadow-[0_8px_22px_-12px_rgba(20,20,19,0.42)] flex items-center justify-between gap-2.5 cursor-pointer text-left min-h-[52px]"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-5 h-3.5 rounded-[3px] chip-gold p-[2px] border border-amber-300/80 flex flex-col justify-between shrink-0">
+              <div className="w-5 h-3.5 rounded-console chip-gold p-[2px] border border-amber-300/80 flex flex-col justify-between shrink-0">
                 <div className="w-full h-[1px] bg-black/25 rounded" />
                 <div className="w-full h-[1px] bg-black/25 rounded" />
               </div>
@@ -2141,15 +2152,15 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 <span className="text-[11px] font-bold text-amber-300 shrink-0 tabular-nums">
                   · {isGuestIdentity ? 'L0 访客' : `${currentTier.code} ${currentTier.discountLabel}`}
                 </span>
-                <span className="text-[11px] text-neutral-300/90 tabular-nums truncate">
+                <span className="text-[11px] text-[#9C9C9C] tabular-nums truncate">
                   · {currentPoints.toLocaleString()} / {(nextTier?.minPoints ?? 5000).toLocaleString()} 分
                 </span>
               </div>
             </div>
-            <div className="h-8 inline-flex items-center gap-1.5 text-[11px] font-semibold text-neutral-100 bg-white/10 border border-white/15 px-2.5 rounded-lg shrink-0">
-              <QrCode className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="h-8 inline-flex items-center gap-1.5 text-[11px] font-semibold text-white bg-white/10 border border-white/15 px-2.5 rounded-console-lg shrink-0">
+              <QrCode className="w-3.5 h-3.5 text-signal-live" />
               <span>展开黑卡</span>
-              <ChevronDown className="w-3 h-3 text-neutral-300" />
+              <ChevronDown className="w-3 h-3 text-[#9C9C9C]" />
             </div>
           </button>
         ) : (
@@ -2172,19 +2183,19 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
           <article
             id="vip-card"
             data-purpose="obsidian-vip-card"
-            className={`card-flipper relative w-full min-h-[204px] rounded-2xl shadow-black-card ${
+            className={`card-flipper relative w-full min-h-[204px] rounded-console-xl shadow-black-card ${
               isCardFlipped ? 'is-flipped' : ''
             }`}
           >
             {/* CARD FRONT */}
             <div
-              className="card-front absolute inset-0 obsidian-mesh rounded-2xl p-4 text-white border border-white/[0.1] flex flex-col justify-between select-none"
+              className="card-front absolute inset-0 obsidian-mesh rounded-console-xl p-4 text-white border border-white/[0.1] flex flex-col justify-between select-none"
               style={{
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden'
               }}
             >
-              <div className="glare-overlay absolute inset-0 rounded-2xl pointer-events-none" />
+              <div className="glare-overlay absolute inset-0 rounded-console-xl pointer-events-none" />
 
               {/* Top Row: Microchip, Tier Status, Flip & Collapse */}
               <div className="relative z-10 flex items-start justify-between gap-2">
@@ -2197,7 +2208,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                     <span className="text-[11px] font-semibold text-amber-300/95 leading-tight">
                       {isGuestIdentity ? '访客体验卡' : `${currentTier.fullName}`}
                     </span>
-                    <span className="text-[11px] font-bold text-neutral-200 flex items-center gap-1.5 leading-tight mt-0.5">
+                    <span className="text-[11px] font-bold text-white/75 flex items-center gap-1.5 leading-tight mt-0.5">
                       <span>{isGuestIdentity ? '未激活' : `全单自动 ${currentTier.discountLabel}`}</span>
                     </span>
                   </div>
@@ -2207,7 +2218,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   <button
                     type="button"
                     onClick={(e) => toggleCardFlip(e)}
-                    className="flip-trigger h-8 inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-100 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 rounded-lg transition active:scale-95 cursor-pointer"
+                    className="flip-trigger h-8 inline-flex items-center gap-1 text-[11px] font-semibold text-white hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 rounded-console-lg transition active:scale-95 cursor-pointer"
                   >
                     <RotateCw className="w-3 h-3 text-amber-300" />
                     <span className="leading-none">翻面扫码</span>
@@ -2219,7 +2230,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                       setIsVipCardExpanded(false);
                     }}
                     aria-label="收起黑卡"
-                    className="h-8 inline-flex items-center text-[11px] font-semibold text-neutral-300 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 rounded-lg transition active:scale-95 cursor-pointer"
+                    className="h-8 inline-flex items-center text-[11px] font-semibold text-[#9C9C9C] hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 rounded-console-lg transition active:scale-95 cursor-pointer"
                   >
                     <span className="leading-none">收起</span>
                   </button>
@@ -2235,7 +2246,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   <Crown className="w-4 h-4 text-amber-300 flex-shrink-0" />
                 </div>
 
-                <div className="mt-2 w-full max-w-[260px] bg-black/45 border border-white/10 rounded-xl px-3 py-2 flex items-center justify-between gap-2.5">
+                <div className="mt-2 w-full max-w-[260px] bg-black/45 border border-white/10 rounded-console-xl px-3 py-2 flex items-center justify-between gap-2.5">
                   <svg viewBox="0 0 88 20" className="w-24 h-5 text-white/90 shrink-0" aria-hidden="true">
                     <rect x="0" y="1" width="3" height="18" fill="currentColor" />
                     <rect x="5" y="1" width="1.5" height="18" fill="currentColor" />
@@ -2255,7 +2266,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                     <rect x="80" y="1" width="4" height="18" fill="currentColor" />
                     <rect x="86" y="1" width="2" height="18" fill="currentColor" />
                   </svg>
-                  <span className="text-[11px] tracking-wider text-neutral-200 font-bold leading-none tabular-nums">
+                  <span className="text-[11px] tracking-wider text-white/75 font-bold leading-none tabular-nums">
                     #{uidTail4} · 8892
                   </span>
                 </div>
@@ -2263,17 +2274,17 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
               {/* Bottom Row: Growth Points Progress */}
               <div className="relative z-10 pt-1">
-                <div className="flex justify-between items-end text-[11px] text-neutral-300 mb-1.5">
+                <div className="flex justify-between items-end text-[11px] text-[#9C9C9C] mb-1.5">
                   <span className="font-medium">
                     {nextTier ? `距 ${nextTier.code} ${nextTier.shortName}成长进度` : '已达最高传奇等级'}
                   </span>
-                  <span className="text-neutral-200 font-semibold tabular-nums">
+                  <span className="text-white/75 font-semibold tabular-nums">
                     <strong className="text-white font-bold">{currentPoints.toLocaleString()}</strong> / {(nextTier?.minPoints ?? 5000).toLocaleString()}
                   </span>
                 </div>
                 <div className="w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
                   <div
-                    className="progress-fill-animate bg-gradient-to-r from-emerald-400 to-amber-300 h-full rounded-full transition duration-700"
+                    className="progress-fill-animate bg-gradient-to-r from-[#10B981] to-amber-300 h-full rounded-full transition duration-700"
                     style={{
                       width: isGuestIdentity ? '0%' : `${tierProgressPercent}%`
                     }}
@@ -2284,13 +2295,13 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
             {/* CARD BACK */}
             <div
-              className="card-back absolute inset-0 obsidian-mesh rounded-2xl p-4 text-white border border-white/[0.1] flex flex-col justify-between select-none"
+              className="card-back absolute inset-0 obsidian-mesh rounded-console-xl p-4 text-white border border-white/[0.1] flex flex-col justify-between select-none"
               style={{
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden'
               }}
             >
-              <div className="glare-overlay absolute inset-0 rounded-2xl pointer-events-none" />
+              <div className="glare-overlay absolute inset-0 rounded-console-xl pointer-events-none" />
 
               <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-2">
                 <div className="flex items-center gap-2">
@@ -2306,7 +2317,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   <button
                     type="button"
                     onClick={(e) => toggleCardFlip(e)}
-                    className="flip-trigger h-8 inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-200 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 rounded-lg transition active:scale-95 cursor-pointer"
+                    className="flip-trigger h-8 inline-flex items-center gap-1 text-[11px] font-semibold text-white/75 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 rounded-console-lg transition active:scale-95 cursor-pointer"
                   >
                     <RotateCw className="w-3 h-3 text-amber-300" />
                     <span className="leading-none">翻回正面</span>
@@ -2318,7 +2329,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                       setIsVipCardExpanded(false);
                     }}
                     aria-label="收起黑卡"
-                    className="h-8 inline-flex items-center text-[11px] font-semibold text-neutral-300 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 rounded-lg transition active:scale-95 cursor-pointer"
+                    className="h-8 inline-flex items-center text-[11px] font-semibold text-[#9C9C9C] hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 rounded-console-lg transition active:scale-95 cursor-pointer"
                   >
                     <span className="leading-none">收起</span>
                   </button>
@@ -2328,14 +2339,14 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
               <div className="relative z-10 flex items-center justify-between gap-3 my-1">
                 <div className="flex flex-col gap-1 text-left">
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] text-neutral-400">会员编号</span>
+                    <span className="text-[11px] text-text-muted">会员编号</span>
                     <span className="text-xs font-bold text-amber-300 tabular-nums">
                       #{uidTail6}
                     </span>
                   </div>
-                  <div className="text-xs text-neutral-200 flex flex-col gap-0.5">
+                  <div className="text-xs text-white/75 flex flex-col gap-0.5">
                     <span className="font-bold text-white">到站出示自动核销权益</span>
-                    <span className="text-[11px] text-emerald-300 font-medium">
+                    <span className="text-[11px] text-signal-live font-medium">
                       {isGuestIdentity
                         ? '登录后解锁全单阶梯折扣'
                         : `全单 ${currentTier.discountLabel} · 极速出餐免排队`}
@@ -2343,16 +2354,16 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   </div>
                 </div>
 
-                <div className="w-16 h-16 bg-white rounded-xl p-1.5 flex items-center justify-center flex-shrink-0 shadow-sm">
-                  <QrCode className="w-full h-full text-[#141413]" />
+                <div className="w-16 h-16 bg-white rounded-console-xl p-1.5 flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <QrCode className="w-full h-full text-[#111111]" />
                 </div>
               </div>
 
-              <div className="pt-2 relative z-10 border-t border-white/10 flex items-center justify-between text-[11px] text-neutral-300">
+              <div className="pt-2 relative z-10 border-t border-white/10 flex items-center justify-between text-[11px] text-[#9C9C9C]">
                 <div>
                   有效期至 <span className="text-amber-300 font-bold tabular-nums">2026/12/31</span>
                 </div>
-                <div className="text-emerald-300 font-semibold">全城通用</div>
+                <div className="text-signal-live font-semibold">全城通用</div>
               </div>
             </div>
           </article>
@@ -2401,8 +2412,8 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   : perkStates.radar
                     ? '生效中'
                     : '已暂停',
-                iconBgActive: 'bg-amber-50',
-                iconColorActive: 'text-amber-600',
+                iconBgActive: 'bg-status-terracotta-bg',
+                iconColorActive: 'text-status-terracotta',
                 detailTitle: '优先雷达调度队列',
                 detailDesc: '靠近餐车 500m 自动触发优先出餐排位，高峰时段平均节省 6–8 分钟等待。',
                 benefitTag: '优先级 +30%'
@@ -2417,8 +2428,8 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   : perkStates.delivery
                     ? '生效中'
                     : '已暂停',
-                iconBgActive: 'bg-emerald-50',
-                iconColorActive: 'text-emerald-600',
+                iconBgActive: 'bg-status-olive-bg',
+                iconColorActive: 'text-status-olive',
                 detailTitle: '黑卡全城专送免运费',
                 detailDesc: '黑曜石全车队配送单笔满 ¥30 自动免除 ¥5 基础专送费，不限每月使用次数。',
                 benefitTag: '单笔省 ¥5'
@@ -2449,8 +2460,8 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                   : perkStates.giftClaimed
                     ? '已领取'
                     : '待领取',
-                iconBgActive: 'bg-amber-50',
-                iconColorActive: 'text-amber-600',
+                iconBgActive: 'bg-status-terracotta-bg',
+                iconColorActive: 'text-status-terracotta',
                 detailTitle: '11 月黑卡尊享礼遇包',
                 detailDesc: '本月可领取「100 会员成长积分 + ¥5 饮品加赠权益」，领取后即时生效。',
                 benefitTag: perkStates.giftClaimed ? '本月已领' : '限时可领'
@@ -2460,21 +2471,21 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             const activeDetail = perksConfig.find((p) => p.id === selectedPerk) || null;
 
             return (
-              <div className="card-hover-lift bg-white rounded-2xl border border-black/[0.06] shadow-[0_2px_10px_-6px_rgba(20,20,19,0.06)] p-4">
+              <div className="card-hover-lift bg-white rounded-console-xl border border-black/[0.06] shadow-[0_2px_10px_-6px_rgba(20,20,19,0.06)] p-4">
                 <div className="flex items-center justify-between mb-3 gap-2">
                   <div>
-                    <h3 className="text-[13px] font-extrabold text-[#141413]">黑卡尊享权益</h3>
-                    <p className="text-[11px] text-neutral-400 mt-0.5">
+                    <h3 className="text-[13px] font-extrabold text-[#111111]">黑卡尊享权益</h3>
+                    <p className="text-[11px] text-text-muted mt-0.5">
                       {isGuestIdentity ? '登录后解锁黑卡专属礼遇' : '点击图标查看详情或切换生效状态'}
                     </p>
                   </div>
                   <span
                     className={`text-[11px] font-semibold tabular-nums shrink-0 ${
                       isGuestIdentity
-                        ? 'text-neutral-400'
+                        ? 'text-text-muted'
                         : activeCount === 4
-                          ? 'text-emerald-700'
-                          : 'text-amber-700'
+                          ? 'text-status-olive'
+                          : 'text-status-terracotta'
                     }`}
                   >
                     {isGuestIdentity ? '访客未激活' : `${activeCount} / 4 生效中`}
@@ -2488,30 +2499,30 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                     const isPendingGift = !isGuestIdentity && perk.id === 'gift' && !perkStates.giftClaimed;
 
                     const tileClasses = isGuestIdentity
-                      ? 'bg-[#f5f5f5] border-transparent opacity-70 hover:opacity-100'
+                      ? 'bg-[#F4F4F2] border-transparent opacity-70 hover:opacity-100'
                       : isSelected
-                        ? 'bg-[#141413] border-[#141413] text-white shadow-sm'
-                        : 'bg-[#f5f5f5] border-transparent hover:bg-[#e5e5e5]';
+                        ? 'bg-[#111111] border-[#111111] text-white shadow-sm'
+                        : 'bg-[#F4F4F2] border-transparent hover:bg-[#e5e5e5]';
 
                     const iconWrapClasses = isGuestIdentity
-                      ? 'bg-black/[0.05] text-neutral-500'
+                      ? 'bg-black/[0.05] text-text-body'
                       : isSelected
-                        ? 'bg-white/15 text-emerald-300'
+                        ? 'bg-white/15 text-signal-live'
                         : perk.isActive
                           ? `${perk.iconBgActive} ${perk.iconColorActive}`
                           : isPendingGift
-                            ? 'bg-amber-100/90 text-amber-700'
-                            : 'bg-black/[0.05] text-neutral-400';
+                            ? 'bg-amber-100/90 text-status-terracotta'
+                            : 'bg-black/[0.05] text-text-muted';
 
                     const statusColor = isGuestIdentity
-                      ? 'text-neutral-400'
+                      ? 'text-text-muted'
                       : isSelected
-                        ? 'text-emerald-300'
+                        ? 'text-signal-live'
                         : perk.isActive
-                          ? 'text-emerald-700'
+                          ? 'text-status-olive'
                           : isPendingGift
-                            ? 'text-amber-700'
-                            : 'text-neutral-400';
+                            ? 'text-status-terracotta'
+                            : 'text-text-muted';
 
                     return (
                       <button
@@ -2519,22 +2530,22 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                         type="button"
                         aria-pressed={isSelected}
                         onClick={() => handlePerkClick(perk.id, perk.label)}
-                        className={`relative rounded-xl px-1.5 py-2.5 border text-center flex flex-col items-center justify-center gap-1 tap-feedback cursor-pointer min-h-[86px] ${tileClasses} ${isSelected ? 'tab-switch-pop' : ''}`}
+                        className={`relative rounded-console-xl px-1.5 py-2.5 border text-center flex flex-col items-center justify-center gap-1 tap-feedback cursor-pointer min-h-[86px] ${tileClasses} ${isSelected ? 'tab-switch-pop' : ''}`}
                       >
                         {isGuestIdentity && (
                           <span className="absolute top-1.5 right-1.5">
-                            <Lock className="w-2.5 h-2.5 text-neutral-400" />
+                            <Lock className="w-2.5 h-2.5 text-text-muted" />
                           </span>
                         )}
 
                         <div
-                          className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${iconWrapClasses}`}
+                          className={`w-8 h-8 rounded-console-lg flex items-center justify-center transition-colors ${iconWrapClasses}`}
                         >
                           <Icon className="w-4 h-4" />
                         </div>
                         <span
                           className={`text-[12px] font-bold leading-tight whitespace-nowrap ${
-                            isSelected ? 'text-white' : perk.isActive || isPendingGift ? 'text-[#141413]' : 'text-neutral-500'
+                            isSelected ? 'text-white' : perk.isActive || isPendingGift ? 'text-[#111111]' : 'text-text-body'
                           }`}
                         >
                           {perk.label}
@@ -2556,14 +2567,14 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-xs font-extrabold text-[#141413]">
+                          <span className="text-xs font-extrabold text-[#111111]">
                             {activeDetail.detailTitle}
                           </span>
-                          <span className="text-[11px] font-semibold text-emerald-700">
+                          <span className="text-[11px] font-semibold text-status-olive">
                             · {activeDetail.benefitTag}
                           </span>
                         </div>
-                        <p className="text-[11px] text-neutral-500 mt-1 leading-relaxed">
+                        <p className="text-[11px] text-text-body mt-1 leading-relaxed">
                           {activeDetail.detailDesc}
                         </p>
                       </div>
@@ -2571,7 +2582,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                         type="button"
                         onClick={() => setSelectedPerk(null)}
                         aria-label="收起权益详情"
-                        className="w-8 h-8 rounded-lg bg-[#f5f5f5] hover:bg-neutral-200/70 text-neutral-500 flex items-center justify-center shrink-0 cursor-pointer transition"
+                        className="w-8 h-8 rounded-console-lg bg-[#F4F4F2] hover:bg-[#E5E5E5]/70 text-text-body flex items-center justify-center shrink-0 cursor-pointer transition"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -2580,7 +2591,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                     <div className="pt-1 flex items-center justify-between gap-2">
                       {activeDetail.id === 'gift' ? (
                         <>
-                          <span className="text-[11px] text-neutral-500">
+                          <span className="text-[11px] text-text-body">
                             {perkStates.giftClaimed
                               ? '本月礼遇已发放至当前会员账户'
                               : '点击即可领取本月 100 会员积分'}
@@ -2598,10 +2609,10 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                               });
                               toast.success('月度礼遇已领取', '已到账 +100 黑卡成长积分');
                             }}
-                            className={`h-9 px-3.5 rounded-xl text-[11px] font-bold whitespace-nowrap shrink-0 transition ${
+                            className={`h-9 px-3.5 rounded-console-xl text-[11px] font-bold whitespace-nowrap shrink-0 transition ${
                               perkStates.giftClaimed
-                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-default'
-                                : 'bg-[#141413] hover:bg-neutral-800 text-white cursor-pointer active:scale-95'
+                                ? 'bg-status-olive-bg text-status-olive border border-status-olive-border cursor-default'
+                                : 'bg-[#111111] hover:bg-dark-container-hover text-white cursor-pointer active:scale-95'
                             }`}
                           >
                             {perkStates.giftClaimed ? '本月已领取' : '立即领取礼遇'}
@@ -2617,12 +2628,12 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                 setLastSupportPing(`已呼叫 VIP 专属座席（${now}）`);
                                 toast.success('VIP 专属客服已接入', '将在 15 秒内致电或推送服务工单');
                               }}
-                              className="h-9 px-3.5 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-[11px] font-bold cursor-pointer transition shrink-0"
+                              className="h-9 px-3.5 rounded-console-xl bg-[#111111] hover:bg-dark-container-hover text-white text-[11px] font-bold cursor-pointer transition shrink-0"
                             >
                               {lastSupportPing ? '再次呼叫客服' : '呼叫专属客服'}
                             </button>
                             {lastSupportPing && (
-                              <span className="text-[11px] text-emerald-700 font-medium truncate">
+                              <span className="text-[11px] text-status-olive font-medium truncate">
                                 {lastSupportPing}
                               </span>
                             )}
@@ -2634,10 +2645,10 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                               updatePerkStates((prev) => ({ ...prev, support: next }));
                               toast.info(next ? 'VIP 优先接线已启用' : 'VIP 优先接线已暂停');
                             }}
-                            className={`h-9 px-3 rounded-xl text-[11px] font-bold shrink-0 cursor-pointer transition ${
+                            className={`h-9 px-3 rounded-console-xl text-[11px] font-bold shrink-0 cursor-pointer transition ${
                               perkStates.support
-                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                : 'bg-[#f4f4f5] text-neutral-600'
+                                ? 'bg-status-olive-bg text-status-olive border border-status-olive-border'
+                                : 'bg-[#F4F4F2] text-text-secondary'
                             }`}
                           >
                             {perkStates.support ? '生效中 · 暂停' : '已暂停 · 开启'}
@@ -2652,12 +2663,12 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                 activeDetail.id === 'delivery' ? 'addresses' : 'preferences'
                               )
                             }
-                            className="h-9 px-3 rounded-xl bg-[#f5f5f5] border border-black/[0.08] hover:bg-[#e5e5e5] text-[#141413] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition"
+                            className="h-9 px-3 rounded-console-xl bg-[#F4F4F2] border border-black/[0.08] hover:bg-[#e5e5e5] text-[#111111] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition"
                           >
                             <span>
                               {activeDetail.id === 'delivery' ? '管理配送地址' : '设置雷达偏好'}
                             </span>
-                            <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
+                            <ChevronRight className="w-3.5 h-3.5 text-text-muted" />
                           </button>
 
                           <button
@@ -2673,10 +2684,10 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                                 toast.info(next ? '免配送费权益已开启' : '免配送费权益已暂停');
                               }
                             }}
-                            className={`h-9 px-3 rounded-xl text-[11px] font-bold shrink-0 cursor-pointer transition ${
+                            className={`h-9 px-3 rounded-console-xl text-[11px] font-bold shrink-0 cursor-pointer transition ${
                               (activeDetail.id === 'radar' ? perkStates.radar : perkStates.delivery)
-                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                : 'bg-[#141413] text-white'
+                                ? 'bg-status-olive-bg text-status-olive border border-status-olive-border'
+                                : 'bg-[#111111] text-white'
                             }`}
                           >
                             {(activeDetail.id === 'radar' ? perkStates.radar : perkStates.delivery)
@@ -2694,10 +2705,10 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
           {/* Account & Security List Card / Embedded Window */}
           <div ref={accountSectionRef as any}>
-              <div className="card-hover-lift bg-white rounded-2xl border border-black/[0.06] shadow-[0_2px_10px_-6px_rgba(15,23,42,0.06)] px-4 divide-y divide-black/[0.05]">
+              <div className="card-hover-lift bg-white rounded-console-xl border border-black/[0.06] shadow-[0_2px_10px_-6px_rgba(15,23,42,0.06)] px-4 divide-y divide-black/[0.05]">
                 <div className="py-3.5 flex items-center justify-between">
-                  <h3 className="text-[13px] font-extrabold text-[#141413]">账户与安全管理</h3>
-                  <span className="text-[11px] text-neutral-400">点击进入独立页面</span>
+                  <h3 className="text-[13px] font-extrabold text-[#111111]">账户与安全管理</h3>
+                  <span className="text-[11px] text-text-muted">点击进入独立页面</span>
                 </div>
 
                 {/* Coupons Banner Row (Opens Independent Coupons Window) */}
@@ -2710,27 +2721,27 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                       setIsCouponsViewOpen(true);
                     }
                   }}
-                  className="w-full py-3.5 hover:bg-[#fafafa] transition flex items-center justify-between cursor-pointer text-left"
+                  className="w-full py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between cursor-pointer text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0">
+                    <div className="w-9 h-9 rounded-console-xl bg-status-terracotta-bg text-status-terracotta flex items-center justify-center flex-shrink-0">
                       <Ticket className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-[#141413]">我的优惠券包</span>
-                        <span className="text-[11px] font-semibold text-amber-700 tabular-nums">
+                        <span className="text-xs font-bold text-[#111111]">我的优惠券包</span>
+                        <span className="text-[11px] font-semibold text-status-terracotta tabular-nums">
                           · {availableCouponsCount} 张可用
                         </span>
                       </div>
-                      <p className="text-[11px] text-neutral-400 mt-0.5 truncate">
+                      <p className="text-[11px] text-text-muted mt-0.5 truncate">
                         查看全品类通用券、时段专享券与兑换记录
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1 text-xs text-neutral-500 font-semibold flex-shrink-0 ml-2">
+                  <div className="flex items-center gap-1 text-xs text-text-body font-semibold flex-shrink-0 ml-2">
                     <span>管理</span>
-                    <ChevronRight className="w-4 h-4 text-neutral-400" />
+                    <ChevronRight className="w-4 h-4 text-text-muted" />
                   </div>
                 </button>
 
@@ -2738,42 +2749,42 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 <button
                   type="button"
                   onClick={() => navigateToEditTab('finance')}
-                  className="w-full py-3.5 hover:bg-[#fafafa] transition flex items-center justify-between cursor-pointer text-left"
+                  className="w-full py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between cursor-pointer text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
+                    <div className="w-9 h-9 rounded-console-xl bg-status-olive-bg text-status-olive flex items-center justify-center flex-shrink-0">
                       <Wallet className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-[#141413]">储值余额与财务对账</span>
-                        <span className="text-[11px] font-bold text-emerald-700 tabular-nums">
+                        <span className="text-xs font-bold text-[#111111]">储值余额与财务对账</span>
+                        <span className="text-[11px] font-bold text-status-olive tabular-nums">
                           · ¥{isGuestIdentity ? '0.00' : userProfile.balance.toFixed(2)}
                         </span>
                       </div>
-                      <p className="text-[11px] text-neutral-400 mt-0.5 truncate">
+                      <p className="text-[11px] text-text-muted mt-0.5 truncate">
                         支持在线快捷储值满赠、返现与账单流水核对
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1 text-xs text-neutral-500 font-semibold flex-shrink-0 ml-2">
+                  <div className="flex items-center gap-1 text-xs text-text-body font-semibold flex-shrink-0 ml-2">
                     <span>充值</span>
-                    <ChevronRight className="w-4 h-4 text-neutral-400" />
+                    <ChevronRight className="w-4 h-4 text-text-muted" />
                   </div>
                 </button>
 
                 {/* Auth Center Row（整行可点 → 独立登录页；右侧按钮直接落到短信登录） */}
                 <div
                   onClick={() => setActiveAccountWindow('auth')}
-                  className="py-3.5 hover:bg-[#fafafa] transition flex items-center justify-between gap-2 cursor-pointer"
+                  className="py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between gap-2 cursor-pointer"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
+                    <div className="w-9 h-9 rounded-console-xl bg-status-olive-bg text-status-olive flex items-center justify-center flex-shrink-0">
                       <KeyRound className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <span className="text-xs font-bold text-[#141413] block">账号注册、登录与身份切换</span>
-                      <p className="text-[11px] text-neutral-400 mt-0.5 truncate">
+                      <span className="text-xs font-bold text-[#111111] block">账号注册、登录与身份切换</span>
+                      <p className="text-[11px] text-text-muted mt-0.5 truncate">
                         支持短信验证码、密码登录与多身份极速切换
                       </p>
                     </div>
@@ -2784,7 +2795,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                       e.stopPropagation();
                       handleOpenAuth('sms');
                     }}
-                    className="flex-shrink-0 h-9 px-3 inline-flex items-center gap-0.5 text-xs font-bold text-white bg-[#141413] hover:bg-neutral-800 rounded-xl active:scale-95 transition cursor-pointer"
+                    className="flex-shrink-0 h-9 px-3 inline-flex items-center gap-0.5 text-xs font-bold text-white bg-[#111111] hover:bg-dark-container-hover rounded-console-xl active:scale-95 transition cursor-pointer"
                   >
                     <span>注册 / 登录</span>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -2795,24 +2806,24 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveAccountWindow('device')}
-                  className="w-full py-3.5 hover:bg-[#fafafa] transition flex items-center justify-between cursor-pointer text-left"
+                  className="w-full py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between cursor-pointer text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-[#f4f4f5] text-neutral-700 flex items-center justify-center flex-shrink-0">
+                    <div className="w-9 h-9 rounded-console-xl bg-[#F4F4F2] text-text-secondary flex items-center justify-center flex-shrink-0">
                       <Smartphone className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <span className="text-xs font-bold text-[#141413] block">同桌设备身份</span>
-                      <p className="text-[11px] text-neutral-400 mt-0.5 truncate">
+                      <span className="text-xs font-bold text-[#111111] block">同桌设备身份</span>
+                      <p className="text-[11px] text-text-muted mt-0.5 truncate">
                         同台跨浏览器点餐对齐识别码
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs text-neutral-500 font-semibold flex-shrink-0 ml-2">
-                    <span className="text-[11px] font-bold text-[#141413] bg-[#f4f4f5] px-2 py-0.5 rounded-md tabular-nums tracking-wider">
+                  <div className="flex items-center gap-1.5 text-xs text-text-body font-semibold flex-shrink-0 ml-2">
+                    <span className="text-[11px] font-bold text-[#111111] bg-[#F4F4F2] px-2 py-0.5 rounded-md tabular-nums tracking-wider">
                       {deviceCodeLabel || 'DEMO01'}
                     </span>
-                    <ChevronRight className="w-4 h-4 text-neutral-400" />
+                    <ChevronRight className="w-4 h-4 text-text-muted" />
                   </div>
                 </button>
 
@@ -2820,22 +2831,22 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 <button
                   type="button"
                   onClick={() => navigateToEditTab('addresses')}
-                  className="w-full py-3.5 hover:bg-[#fafafa] transition flex items-center justify-between cursor-pointer text-left"
+                  className="w-full py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between cursor-pointer text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-[#f4f4f5] flex items-center justify-center text-neutral-700 flex-shrink-0">
+                    <div className="w-9 h-9 rounded-console-xl bg-[#F4F4F2] flex items-center justify-center text-text-secondary flex-shrink-0">
                       <User className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <span className="text-xs font-bold text-[#141413] block">个人资料与常用地址</span>
-                      <p className="text-[11px] text-neutral-400 mt-0.5 truncate">
+                      <span className="text-xs font-bold text-[#111111] block">个人资料与常用地址</span>
+                      <p className="text-[11px] text-text-muted mt-0.5 truncate">
                         管理头像、昵称、常用地址簿与就餐偏好
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1 text-xs text-neutral-500 font-semibold flex-shrink-0 ml-2 tabular-nums">
+                  <div className="flex items-center gap-1 text-xs text-text-body font-semibold flex-shrink-0 ml-2 tabular-nums">
                     <span>{isGuestIdentity ? 0 : (userProfile.addresses?.length ?? 0)} 个地址</span>
-                    <ChevronRight className="w-4 h-4 text-neutral-400" />
+                    <ChevronRight className="w-4 h-4 text-text-muted" />
                   </div>
                 </button>
 
@@ -2843,66 +2854,66 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveAccountWindow('payment')}
-                  className="w-full py-3.5 hover:bg-[#fafafa] transition flex items-center justify-between cursor-pointer text-left"
+                  className="w-full py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between cursor-pointer text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-[#f4f4f5] flex items-center justify-center text-neutral-700 flex-shrink-0">
+                    <div className="w-9 h-9 rounded-console-xl bg-[#F4F4F2] flex items-center justify-center text-text-secondary flex-shrink-0">
                       <CreditCard className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <span className="text-xs font-bold text-[#141413] block">支付方式管理</span>
-                      <p className="text-[11px] text-neutral-400 mt-0.5 truncate">
+                      <span className="text-xs font-bold text-[#111111] block">支付方式管理</span>
+                      <p className="text-[11px] text-text-muted mt-0.5 truncate">
                         当前默认：{defaultPayment === 'wechat' ? '微信免密支付' : '支付宝安全支付'}
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
+                  <ChevronRight className="w-4 h-4 text-text-muted shrink-0" />
                 </button>
 
                 {/* Privacy & Security Row */}
                 <button
                   type="button"
                   onClick={() => setActiveAccountWindow('security')}
-                  className="w-full py-3.5 hover:bg-[#fafafa] transition flex items-center justify-between cursor-pointer text-left"
+                  className="w-full py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between cursor-pointer text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-[#f4f4f5] flex items-center justify-center text-neutral-700 flex-shrink-0">
+                    <div className="w-9 h-9 rounded-console-xl bg-[#F4F4F2] flex items-center justify-center text-text-secondary flex-shrink-0">
                       <Shield className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <span className="text-xs font-bold text-[#141413] block">隐私与安全中心</span>
-                      <p className="text-[11px] text-neutral-400 mt-0.5 truncate">
+                      <span className="text-xs font-bold text-[#111111] block">隐私与安全中心</span>
+                      <p className="text-[11px] text-text-muted mt-0.5 truncate">
                         {anonymousOrderMode ? 'TLS 1.3 加密 · 匿名点单隐私已开启' : 'TLS 1.3 端到端加密保护中'}
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
+                  <ChevronRight className="w-4 h-4 text-text-muted shrink-0" />
                 </button>
 
                 {/* Developer Auth & Center Row */}
                 <button
                   type="button"
                   onClick={() => setActiveAccountWindow('dev')}
-                  className="w-full py-3.5 hover:bg-[#fafafa] transition flex items-center justify-between cursor-pointer text-left"
+                  className="w-full py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between cursor-pointer text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-[#f4f4f5] flex items-center justify-center text-neutral-600 flex-shrink-0">
+                    <div className="w-9 h-9 rounded-console-xl bg-[#F4F4F2] flex items-center justify-center text-text-secondary flex-shrink-0">
                       {isAdminDeveloper ? <Sparkles className="w-4 h-4 text-amber-500" /> : <Lock className="w-4 h-4" />}
                     </div>
                     <div className="min-w-0">
-                      <span className="text-xs font-bold text-[#141413] block">
+                      <span className="text-xs font-bold text-[#111111] block">
                         {isAdminDeveloper ? '开发者模拟与调试中枢' : '开发者账号登录认证'}
                       </span>
-                      <p className="text-[11px] text-neutral-400 mt-0.5 truncate">
+                      <p className="text-[11px] text-text-muted mt-0.5 truncate">
                         {isAdminDeveloper
                           ? '悬浮调试入口与控制中枢已激活'
                           : '登录后可开启界面调试与模拟控制台'}
                       </p>
                     </div>
                   </div>
-                  <div className="flex-shrink-0 ml-2 inline-flex items-center gap-1 text-xs font-semibold text-neutral-700 bg-[#f4f4f5] px-2.5 py-1.5 rounded-lg">
+                  <div className="flex-shrink-0 ml-2 inline-flex items-center gap-1 text-xs font-semibold text-text-secondary bg-[#F4F4F2] px-2.5 py-1.5 rounded-console-lg">
                     <span>{isAdminDeveloper ? '配置中枢' : '登录'}</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
+                    <ChevronRight className="w-3.5 h-3.5 text-text-muted" />
                   </div>
                 </button>
 
@@ -2916,19 +2927,19 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                     title={onOpenCloudSync ? '查看云同步状态' : undefined}
                     className={`flex items-center gap-3 min-w-0 text-left bg-transparent p-0 ${onOpenCloudSync ? 'cursor-pointer' : 'cursor-default'}`}
                   >
-                    <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
+                    <div className="w-9 h-9 rounded-console-xl bg-status-olive-bg text-status-olive flex items-center justify-center flex-shrink-0">
                       <Cloud className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-[#141413] truncate">
+                        <span className="text-xs font-bold text-[#111111] truncate">
                           {TCB_CLOUD_ENABLED ? '云端实时拉取与版本自愈' : '本地数据与版本自愈'}
                         </span>
-                        <span className="text-[11px] font-semibold text-emerald-700 tabular-nums shrink-0">
+                        <span className="text-[11px] font-semibold text-status-olive tabular-nums shrink-0">
                           {ACTIVE_BUILD_VERSION}
                         </span>
                       </div>
-                      <p className="text-[11px] text-neutral-400 mt-0.5 truncate">
+                      <p className="text-[11px] text-text-muted mt-0.5 truncate">
                         {TCB_CLOUD_ENABLED
                           ? '直连云端，换版自动清理残留并实时同步'
                           : '本地演示模式，支持清理旧版缓存并刷新'}
@@ -2945,7 +2956,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                       );
                       manualForceCloudPurgeAndReload();
                     }}
-                    className="flex-shrink-0 h-9 px-3 inline-flex items-center gap-1 text-xs font-bold text-[#141413] bg-[#f4f4f5] hover:bg-neutral-200/80 rounded-xl transition active:scale-95 cursor-pointer"
+                    className="flex-shrink-0 h-9 px-3 inline-flex items-center gap-1 text-xs font-bold text-[#111111] bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 rounded-console-xl transition active:scale-95 cursor-pointer"
                     title={TCB_CLOUD_ENABLED ? '清空本地所有旧版本缓存并从云端拉取最新数据' : '清空本地所有旧版本缓存并刷新页面'}
                   >
                     <RotateCw className="w-3.5 h-3.5" />
@@ -2965,9 +2976,9 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             aria-label="切换用户"
             title="切换 / 注册新号"
             onClick={() => handleOpenAuth('presets')}
-            className="h-11 px-4 bg-white border border-black/[0.07] rounded-xl text-[#141413] text-xs font-bold shadow-[0_2px_10px_-6px_rgba(20,20,19,0.08)] hover:bg-[#f5f5f5] flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer"
+            className="h-11 px-4 bg-white border border-black/[0.07] rounded-console-xl text-[#111111] text-xs font-bold shadow-[0_2px_10px_-6px_rgba(20,20,19,0.08)] hover:bg-[#F4F4F2] flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer"
           >
-            <UserCheck className="w-4 h-4 text-emerald-600" />
+            <UserCheck className="w-4 h-4 text-status-olive" />
             <span>切换账号</span>
           </button>
 
@@ -2977,7 +2988,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
               aria-label="立即登录"
               title="登录会员账号"
               onClick={() => handleOpenAuth('sms')}
-              className="h-11 px-4 bg-emerald-600 hover:bg-emerald-700 rounded-xl text-white text-xs font-bold shadow-[0_2px_10px_-6px_rgba(16,185,129,0.45)] flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer"
+              className="h-11 px-4 bg-status-olive hover:bg-status-olive rounded-console-xl text-white text-xs font-bold shadow-[0_2px_10px_-6px_rgba(16,185,129,0.45)] flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer"
             >
               <LogIn className="w-4 h-4" />
               <span>立即登录</span>
@@ -2988,7 +2999,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
               aria-label="安全退出"
               title="安全退出登录"
               onClick={handleSignOut}
-              className="h-11 px-4 bg-white border border-rose-200 rounded-xl text-rose-600 text-xs font-bold shadow-[0_2px_10px_-6px_rgba(15,23,42,0.08)] hover:bg-rose-50/70 flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer"
+              className="h-11 px-4 bg-white border border-rose-200 rounded-console-xl text-rose-600 text-xs font-bold shadow-[0_2px_10px_-6px_rgba(15,23,42,0.08)] hover:bg-rose-50/70 flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer"
             >
               <LogOut className="w-4 h-4 text-rose-500" />
               <span>退出登录</span>

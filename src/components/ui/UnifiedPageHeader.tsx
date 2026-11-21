@@ -63,7 +63,7 @@ export const UnifiedPageHeader: React.FC<UnifiedPageHeaderProps> = ({
   return (
     <header
       data-purpose="page-header"
-      className={`header-bar-enter w-full bg-white/95 backdrop-blur-md border-b border-black/[0.06] px-3 h-14 ${stickyClassName}`}
+      className={`header-bar-enter w-full bg-card-bg/95 backdrop-blur-md border-b border-border-main px-3 h-14 ${stickyClassName}`}
     >
       <div className="w-full max-w-5xl mx-auto h-full flex items-center justify-between gap-2">
         {/* 左侧：返回按钮 + 标题 + 状态指示 + 可选等级徽章
@@ -85,7 +85,7 @@ export const UnifiedPageHeader: React.FC<UnifiedPageHeaderProps> = ({
           <div className="flex items-center gap-1.5 min-w-0">
             {/* 【2026-11-21】标题改为可压缩：原先 whitespace-nowrap + shrink-0 会把右侧
                 徽章顶到工具栏上（360 宽实测重叠 16px）。现在窄屏优先省略标题。 */}
-            <h1 className="text-[16px] font-bold tracking-tight text-[#141413] leading-none whitespace-nowrap truncate min-w-0">
+            <h1 className="text-[16px] font-bold tracking-tight text-text-prominent leading-none whitespace-nowrap truncate min-w-0">
               {title}
             </h1>
             <span
@@ -111,8 +111,8 @@ export const UnifiedPageHeader: React.FC<UnifiedPageHeaderProps> = ({
             aria-pressed={primaryActive}
             className={`w-8 h-8 rounded-[3px] border shadow-xs flex items-center justify-center active:scale-95 transition-colors cursor-pointer ${
               primaryActive
-                ? 'bg-[#006494] border-[#006494] text-white'
-                : 'bg-white border-[#D3D1CB] text-[#64748b] hover:bg-gray-50'
+                ? 'bg-dark-container border-dark-container text-white'
+                : 'bg-card-bg border-border-main text-text-muted hover:bg-page-bg'
             }`}
           >
             <svg
