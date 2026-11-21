@@ -373,6 +373,22 @@ export default defineConfig(({ command }) => {
     build: {
       // FIX(审计P2): 细化分包，将各子视图拆分为轻量 chunk，避免单个文件超出网络阈值
       chunkSizeWarningLimit: 1500,
+      /**
+       * 【2026-11-21 性能审计】客食端首屏曾注入 211 条 <link rel=modulepreload>，
+       * 其中 199 条是 merchant-*（205 个 chunk / 原始 4MB）。这些是商户操作台的
+       * 依赖图，被 Vite 当作入口依赖一并预载，客食端根本用不到。
+       * 结果：冷启动 239 个请求（叠加设备身份认领触发的二次加载后达 476 个），
+       * 4G 节流下 LCP 从 0.6s 恶化到 16.8s。
+       * 处理：入口 chunk 的依赖里剔除 merchant-* 预载提示；商户端懒加载时
+       * 仍会正常 fetch（只是少了 hint），不影响功能。
+       */
+      modulePreload: {
+        resolveDependencies(filename, deps, ctx) {
+          const host = (ctx && ctx.hostId) || filename || '';
+          if (/[\/]merchant-/.test(host)) return deps;
+          return deps.filter((d) => !/[\/]merchant-/.test(d));
+        }
+      },
       rollupOptions: {
         output: {
           manualChunks(id: string) {
