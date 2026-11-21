@@ -4,19 +4,17 @@ import {
   X,
   ChevronDown,
   LayoutGrid,
-  Truck,
   PanelLeftClose,
   PanelLeft,
   Lock,
   ChevronUp,
-  ChevronsUpDown,
-  MoveVertical,
   Pin
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { MerchantTab } from './MerchantSystemView';
 import { canAccessMerchantTab } from '../../utils/rbacEngine';
 import { MerchantSession } from '../../utils/staffAndRiderAuthEngine';
+import { LiveStrokeIcon } from '../common/LiveStrokeIcon';
 
 export interface TabItemConfig {
   id: MerchantTab;
@@ -42,14 +40,16 @@ interface MerchantSidebarProps {
   onTogglePinTab?: (tabId: string) => void;
 }
 
-const CATEGORY_STYLES: Record<string, { dot: string; text: string; bg: string; badge: string }> = {
-  '实时经营': { dot: 'bg-emerald-500', text: 'text-emerald-800', bg: 'bg-emerald-50', badge: 'bg-emerald-100 text-emerald-800' },
-  '菜品供应': { dot: 'bg-amber-500', text: 'text-amber-800', bg: 'bg-amber-50', badge: 'bg-amber-100 text-amber-800' },
-  '支付财务': { dot: 'bg-blue-500', text: 'text-blue-800', bg: 'bg-blue-50', badge: 'bg-blue-100 text-blue-800' },
-  '营销会员': { dot: 'bg-purple-500', text: 'text-purple-800', bg: 'bg-purple-50', badge: 'bg-purple-100 text-purple-800' },
-  '门店位置': { dot: 'bg-orange-500', text: 'text-orange-800', bg: 'bg-orange-50', badge: 'bg-orange-100 text-orange-800' },
-  '系统硬件': { dot: 'bg-slate-500', text: 'text-slate-800', bg: 'bg-slate-50', badge: 'bg-slate-100 text-slate-800' },
+const CATEGORY_EN_SUBTITLES: Record<string, string> = {
+  实时经营: 'LIVE OPERATIONS',
+  菜品供应: 'MENU & SUPPLY',
+  支付财务: 'FINANCE & AUDIT',
+  营销会员: 'MARKETING & CRM',
+  门店位置: 'STATION GPS',
+  系统硬件: 'HARDWARE & SYNC'
 };
+
+const PRECISION_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
   activeTab,
@@ -66,20 +66,54 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
   onTogglePinTab
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [collapsedCategories, setCollapsedCategories] = useState<Record<string, boolean>>({});
 
-  // Scroll Container Ref and Active Item Ref for automatic smooth scroll into view
-  const listContainerRef = useRef<HTMLDivElement>(null);
+  // Masonry & live SVG icon drawing state
+  const [animEpoch, setAnimEpoch] = useState(0);
+  const [revealedDelays, setRevealedDelays] = useState<Record<string, number>>({});
+  const [hoverRedrawCounts, setHoverRedrawCounts] = useState<Record<string, number>>({});
+  const [clickPulseCounts, setClickPulseCounts] = useState<Record<string, number>>({});
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [searchDrawKey, setSearchDrawKey] = useState(0);
+  const [hoveredRailItem, setHoveredRailItem] = useState<{
+    tab: TabItemConfig;
+    index: string;
+    top: number;
+    left: number;
+    isRestricted: boolean;
+    isPinned: boolean;
+  } | null>(null);
+
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const desktopListRef = useRef<HTMLDivElement>(null);
+  const mobileListRef = useRef<HTMLDivElement>(null);
+  const desktopCatRailRef = useRef<HTMLDivElement>(null);
+  const mobileCatRailRef = useRef<HTMLDivElement>(null);
   const activeItemRef = useRef<HTMLButtonElement>(null);
 
-  // Scroll interaction & animation states (mouse + touch gestures)
+  const getActiveContainer = useCallback(() => {
+    if (isOpenMobile && mobileListRef.current) {
+      return mobileListRef.current;
+    }
+    return desktopListRef.current;
+  }, [isOpenMobile]);
+
+  const getActiveCatRail = useCallback(() => {
+    if (isOpenMobile && mobileCatRailRef.current) {
+      return mobileCatRailRef.current;
+    }
+    return desktopCatRailRef.current;
+  }, [isOpenMobile]);
+
   const [canScrollUp, setCanScrollUp] = useState(false);
   const [canScrollDown, setCanScrollDown] = useState(false);
   const [isScrollingActive, setIsScrollingActive] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [scrollPercentage, setScrollPercentage] = useState(0);
+  const [scrollThumbMetrics, setScrollThumbMetrics] = useState({ heightPct: 28, topPct: 0 });
+  const [activeScrollCategory, setActiveScrollCategory] = useState<string | null>(null);
 
-  // Drag-to-scroll tracking refs
   const dragStartYRef = useRef(0);
   const dragStartScrollTopRef = useRef(0);
   const dragMovedRef = useRef(false);
@@ -87,66 +121,263 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
   const inertiaAnimationRef = useRef<number | null>(null);
   const lastClientYRef = useRef(0);
   const velocityYRef = useRef(0);
+  const lastScrollTopRef = useRef(0);
+  const scrollDirRef = useRef<'down' | 'up'>('down');
+  const revealedIdsRef = useRef<Set<string>>(new Set());
+  const wasOffscreenRef = useRef<Set<string>>(new Set());
+
+  const tabIndexMap = useMemo(() => {
+    const map = new Map<string, string>();
+    tabsConfig.forEach((tab, idx) => {
+      map.set(tab.id, String(idx + 1).padStart(2, '0'));
+    });
+    return map;
+  }, [tabsConfig]);
+
+  const replayMasonry = useCallback(() => {
+    revealedIdsRef.current.clear();
+    wasOffscreenRef.current.clear();
+    setRevealedDelays({});
+    setAnimEpoch((e) => e + 1);
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (isCollapsed) return;
+      const target = e.target as HTMLElement | null;
+      const isEditing =
+        target?.tagName === 'INPUT' ||
+        target?.tagName === 'TEXTAREA' ||
+        target?.tagName === 'SELECT' ||
+        target?.isContentEditable;
+
+      if (e.key === '/' && !isEditing) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      } else if (e.key === 'Escape' && document.activeElement === searchInputRef.current) {
+        setSearchQuery('');
+        searchInputRef.current?.blur();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isCollapsed]);
 
   const toggleCategory = (cat: string) => {
+    const willExpand = Boolean(collapsedCategories[cat]);
+    if (willExpand) {
+      const catIds = tabsConfig.filter((t) => t.category === cat).map((t) => t.id);
+      setRevealedDelays((prev) => {
+        const next = { ...prev };
+        catIds.forEach((id) => {
+          delete next[id];
+        });
+        return next;
+      });
+    }
     setCollapsedCategories((prev) => ({
       ...prev,
       [cat]: !prev[cat]
     }));
   };
 
+  const handleSelectCategory = (cat: string) => {
+    setSelectedCategory(cat);
+    replayMasonry();
+  };
+
   const filteredTabs = useMemo(() => {
-    if (!searchQuery.trim()) return tabsConfig;
     const q = searchQuery.toLowerCase().trim();
-    return tabsConfig.filter(
-      (t) =>
+    return tabsConfig.filter((t) => {
+      if (selectedCategory !== 'all' && !q && t.category !== selectedCategory) {
+        return false;
+      }
+      if (!q) return true;
+      return (
         t.label.toLowerCase().includes(q) ||
         t.category.toLowerCase().includes(q) ||
         t.id.toLowerCase().includes(q)
-    );
-  }, [tabsConfig, searchQuery]);
+      );
+    });
+  }, [tabsConfig, searchQuery, selectedCategory]);
 
-  // Flattened visible tabs in current layout order (for calculating distance-based diffusion opacity)
-  const visibleFlatTabs = useMemo(() => {
-    const list: string[] = [];
-    categories.forEach((cat) => {
-      const isCatCollapsed = !searchQuery && Boolean(collapsedCategories[cat]);
+  const visibleCategories = useMemo(() => {
+    if (selectedCategory !== 'all' && !searchQuery.trim()) {
+      return categories.filter((c) => c === selectedCategory);
+    }
+    return categories;
+  }, [categories, selectedCategory, searchQuery]);
+
+  // Global sequential order (1st -> 2nd -> 3rd -> 4th -> 5th -> 6th...)
+  const masonryOrderMap = useMemo(() => {
+    const map = new Map<string, number>();
+    let globalOrder = 0;
+    visibleCategories.forEach((cat) => {
+      const isCatCollapsed =
+        !searchQuery && selectedCategory === 'all' && Boolean(collapsedCategories[cat]);
       if (!isCatCollapsed) {
         const catTabs = filteredTabs.filter((t) => t.category === cat);
-        catTabs.forEach((tab) => list.push(tab.id));
+        catTabs.forEach((tab) => {
+          map.set(tab.id, globalOrder++);
+        });
       }
     });
-    return list;
-  }, [categories, collapsedCategories, filteredTabs, searchQuery]);
+    return map;
+  }, [visibleCategories, filteredTabs, collapsedCategories, searchQuery, selectedCategory]);
 
-  const activeIndex = useMemo(() => {
-    return visibleFlatTabs.indexOf(activeTab);
-  }, [visibleFlatTabs, activeTab]);
+  // Viewport-aware masonry brick observer: reveals visible bricks in strict horizontal order on load & scroll
+  useEffect(() => {
+    const container = getActiveContainer();
+    if (!container) return;
 
-  // Stepped diffusion opacity spreading upwards & downwards from the active highlight item
-  const getItemOpacity = useCallback((tabId: string): number => {
-    if (tabId === activeTab) return 1.0;
-    if (activeIndex === -1) return 0.85;
-    const itemIndex = visibleFlatTabs.indexOf(tabId);
-    if (itemIndex === -1) return 0.70;
-    const dist = Math.abs(itemIndex - activeIndex);
-    switch (dist) {
-      case 1:
-        return 0.88;
-      case 2:
-        return 0.72;
-      case 3:
-        return 0.56;
-      case 4:
-        return 0.42;
-      default:
-        return 0.30;
-    }
-  }, [activeTab, activeIndex, visibleFlatTabs]);
+    const brickEls = Array.from(container.querySelectorAll<HTMLElement>('[data-brick-id]'));
+    if (brickEls.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const intersecting = entries
+          .filter((entry) => entry.isIntersecting)
+          .map((entry) => ({
+            el: entry.target as HTMLElement,
+            id: (entry.target as HTMLElement).dataset.brickId || '',
+            order: Number((entry.target as HTMLElement).dataset.brickOrder || '0')
+          }))
+          .filter((item) => item.id)
+          .sort((a, b) => a.order - b.order);
+
+        if (intersecting.length === 0) return;
+
+        intersecting.forEach((item) => observer.unobserve(item.el));
+
+        setRevealedDelays((prev) => {
+          let changed = false;
+          const next = { ...prev };
+          let seq = 0;
+          intersecting.forEach((item) => {
+            revealedIdsRef.current.add(item.id);
+            if (next[item.id] === undefined) {
+              next[item.id] = 40 + seq * 60;
+              seq += 1;
+              changed = true;
+            }
+          });
+          return changed ? next : prev;
+        });
+      },
+      {
+        root: container,
+        rootMargin: '16px 0px',
+        threshold: 0.02
+      }
+    );
+
+    brickEls.forEach((el) => {
+      const id = el.dataset.brickId;
+      if (id && revealedDelays[id] === undefined) {
+        observer.observe(el);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [
+    animEpoch,
+    selectedCategory,
+    searchQuery,
+    collapsedCategories,
+    isCollapsed,
+    isOpenMobile,
+    getActiveContainer
+  ]);
+
+  // Directional bidirectional scroll glide: animates already-revealed cards as they re-enter top/bottom edges
+  useEffect(() => {
+    const container = getActiveContainer();
+    if (!container) return;
+
+    const brickEls = Array.from(container.querySelectorAll<HTMLElement>('[data-brick-id]'));
+    if (brickEls.length === 0) return;
+
+    const scrollObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const el = entry.target as HTMLElement;
+          const id = el.dataset.brickId || '';
+          if (!id || !revealedIdsRef.current.has(id)) return;
+
+          if (!entry.isIntersecting) {
+            wasOffscreenRef.current.add(id);
+            return;
+          }
+
+          if (wasOffscreenRef.current.has(id)) {
+            wasOffscreenRef.current.delete(id);
+            if (typeof el.animate === 'function') {
+              const order = Number(el.dataset.brickOrder || '0');
+              const colIdx = order % 3;
+              const offsetY = scrollDirRef.current === 'down' ? 14 : -14;
+              el.animate(
+                [
+                  { opacity: 0.45, transform: `translate3d(0, ${offsetY}px, 0) scale(0.96)` },
+                  { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
+                ],
+                {
+                  duration: 240,
+                  delay: colIdx * 26,
+                  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                  fill: 'none'
+                }
+              );
+            }
+          }
+        });
+      },
+      {
+        root: container,
+        rootMargin: '0px',
+        threshold: 0.06
+      }
+    );
+
+    brickEls.forEach((el) => scrollObserver.observe(el));
+    return () => scrollObserver.disconnect();
+  }, [
+    animEpoch,
+    selectedCategory,
+    searchQuery,
+    collapsedCategories,
+    isCollapsed,
+    isOpenMobile,
+    getActiveContainer
+  ]);
+
+  const triggerIconRedraw = (tabId: string) => {
+    setHoverRedrawCounts((prev) => ({
+      ...prev,
+      [tabId]: (prev[tabId] || 0) + 1
+    }));
+  };
+
+  const triggerClickPulse = (tabId: string) => {
+    setClickPulseCounts((prev) => ({
+      ...prev,
+      [tabId]: (prev[tabId] || 0) + 1
+    }));
+  };
+
+  const handleSpecularMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const pctX = Math.max(0, Math.min(100, ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100));
+    e.currentTarget.style.setProperty('--mx-pos', `${(85 - pctX * 0.7).toFixed(1)}%`);
+  };
 
   const activeTabConfig = useMemo(() => {
     return tabsConfig.find((t) => t.id === activeTab) || tabsConfig[0];
   }, [tabsConfig, activeTab]);
+
+  const activeAccessCheck = useMemo(() => {
+    return canAccessMerchantTab(activeTabConfig.id, merchantSession);
+  }, [activeTabConfig.id, merchantSession]);
 
   const totalUrgentBadges = useMemo(() => {
     return tabsConfig
@@ -154,29 +385,69 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
       .reduce((sum, t) => sum + (t.badge || 0), 0);
   }, [tabsConfig]);
 
-  // Update scroll boundaries & indicators
   const updateScrollState = useCallback(() => {
-    const el = listContainerRef.current;
+    const el = getActiveContainer();
     if (!el) return;
     const { scrollTop, scrollHeight, clientHeight } = el;
+    if (Math.abs(scrollTop - lastScrollTopRef.current) > 1) {
+      scrollDirRef.current = scrollTop >= lastScrollTopRef.current ? 'down' : 'up';
+      lastScrollTopRef.current = scrollTop;
+    }
+
     setCanScrollUp(scrollTop > 4);
     setCanScrollDown(scrollTop + clientHeight < scrollHeight - 6);
-    const maxScroll = scrollHeight - clientHeight;
-    setScrollPercentage(maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0);
-  }, []);
 
-  // Handle Scroll Event (Both Mousewheel and Touch)
+    const maxScroll = scrollHeight - clientHeight;
+    const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+    setScrollPercentage(pct);
+
+    const heightPct =
+      scrollHeight > 0 ? Math.max(14, Math.min(86, (clientHeight / scrollHeight) * 100)) : 100;
+    const topPct = maxScroll > 0 ? (pct / 100) * (100 - heightPct) : 0;
+    setScrollThumbMetrics({ heightPct, topPct });
+
+    const sectionEls = Array.from(el.querySelectorAll<HTMLElement>('[data-cat-section]'));
+    const elRect = el.getBoundingClientRect();
+    if (sectionEls.length > 0 && elRect.height > 0) {
+      const safeMaxScroll = Math.max(0, maxScroll);
+      const scrollRatio = safeMaxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / safeMaxScroll)) : 0;
+      const focalViewportY = elRect.top + 18 + scrollRatio * Math.max(0, clientHeight - 64);
+
+      let currentCat: string | null = sectionEls[0]?.dataset.catSection || null;
+      if (safeMaxScroll > 0 && scrollTop + clientHeight >= scrollHeight - 6) {
+        currentCat = sectionEls[sectionEls.length - 1]?.dataset.catSection || currentCat;
+      } else {
+        sectionEls.forEach((sec) => {
+          const secRect = sec.getBoundingClientRect();
+          if (secRect.top <= focalViewportY) {
+            currentCat = sec.dataset.catSection || currentCat;
+          }
+        });
+      }
+      setActiveScrollCategory(currentCat);
+    } else {
+      setActiveScrollCategory(null);
+    }
+  }, [getActiveContainer]);
+
   const handleScroll = useCallback(() => {
+    setHoveredRailItem(null);
     updateScrollState();
     setIsScrollingActive(true);
     if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
     scrollTimeoutRef.current = setTimeout(() => {
       setIsScrollingActive(false);
-    }, 600);
+    }, 550);
   }, [updateScrollState]);
 
   useEffect(() => {
-    const el = listContainerRef.current;
+    if (!isCollapsed) {
+      setHoveredRailItem(null);
+    }
+  }, [isCollapsed]);
+
+  useEffect(() => {
+    const el = getActiveContainer();
     if (!el) return;
     updateScrollState();
     window.addEventListener('resize', updateScrollState);
@@ -185,22 +456,49 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
       if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
       if (inertiaAnimationRef.current) cancelAnimationFrame(inertiaAnimationRef.current);
     };
-  }, [updateScrollState, filteredTabs, collapsedCategories]);
+  }, [updateScrollState, getActiveContainer, filteredTabs, collapsedCategories, selectedCategory]);
 
-  // Smooth scroll active capsule into view on tab change
+  const highlightedScrollCat = useMemo(() => {
+    if (selectedCategory !== 'all') return selectedCategory;
+    if (activeScrollCategory && visibleCategories.includes(activeScrollCategory)) {
+      return activeScrollCategory;
+    }
+    return visibleCategories[0] || null;
+  }, [selectedCategory, activeScrollCategory, visibleCategories]);
+
+  // Keep the active/scroll-linked category pill centered within the visible horizontal rail
+  useEffect(() => {
+    if (isCollapsed || !highlightedScrollCat) return;
+    const rail = getActiveCatRail();
+    if (!rail) return;
+
+    const pill = Array.from(rail.querySelectorAll<HTMLElement>('[data-cat-pill]')).find(
+      (node) => node.dataset.catPill === highlightedScrollCat
+    );
+    if (!pill) return;
+
+    const maxRailScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    const targetLeft = Math.max(
+      0,
+      Math.min(maxRailScroll, pill.offsetLeft - rail.clientWidth / 2 + pill.offsetWidth / 2)
+    );
+
+    if (Math.abs(rail.scrollLeft - targetLeft) > 4) {
+      rail.scrollTo({ left: targetLeft, behavior: 'smooth' });
+    }
+  }, [highlightedScrollCat, isCollapsed, isOpenMobile, getActiveCatRail]);
+
   useEffect(() => {
     if (activeItemRef.current) {
       activeItemRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   }, [activeTab]);
 
-  // Mouse Drag-to-Scroll Handlers with Inertia Kinetic Animation
   const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return; // Only primary left click
-    const el = listContainerRef.current;
+    if (e.button !== 0) return;
+    const el = getActiveContainer();
     if (!el) return;
 
-    // Check if clicking on an input
     const target = e.target as HTMLElement;
     if (target.closest('input') || target.closest('select')) return;
 
@@ -224,8 +522,9 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
       velocityYRef.current = moveEvent.clientY - lastClientYRef.current;
       lastClientYRef.current = moveEvent.clientY;
 
-      if (listContainerRef.current) {
-        listContainerRef.current.scrollTop = dragStartScrollTopRef.current - delta;
+      const activeEl = getActiveContainer();
+      if (activeEl) {
+        activeEl.scrollTop = dragStartScrollTopRef.current - delta;
       }
       setIsScrollingActive(true);
     };
@@ -235,17 +534,19 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseup', handleMouseUp);
 
-      // Inertia Glide Kinetic Animation
-      if (Math.abs(velocityYRef.current) > 1.5 && listContainerRef.current) {
-        let currentVelocity = velocityYRef.current * 1.5;
+      const activeEl = getActiveContainer();
+      if (Math.abs(velocityYRef.current) > 1.5 && activeEl) {
+        let currentVelocity = velocityYRef.current * 1.45;
         const glide = () => {
-          if (!listContainerRef.current || Math.abs(currentVelocity) < 0.3) {
+          const currentEl = getActiveContainer();
+          if (!currentEl || Math.abs(currentVelocity) < 0.3) {
             inertiaAnimationRef.current = null;
+            dragMovedRef.current = false;
             setIsScrollingActive(false);
             return;
           }
-          listContainerRef.current.scrollTop -= currentVelocity;
-          currentVelocity *= 0.92; // Damping decay
+          currentEl.scrollTop -= currentVelocity;
+          currentVelocity *= 0.92;
           inertiaAnimationRef.current = requestAnimationFrame(glide);
         };
         inertiaAnimationRef.current = requestAnimationFrame(glide);
@@ -253,7 +554,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
         setTimeout(() => {
           dragMovedRef.current = false;
           setIsScrollingActive(false);
-        }, 80);
+        }, 60);
       }
     };
 
@@ -261,361 +562,831 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
     window.addEventListener('mouseup', handleMouseUp);
   };
 
-  // Quick Smooth Scroll Buttons
   const scrollSmoothBy = (direction: 'up' | 'down') => {
-    if (!listContainerRef.current) return;
-    const delta = direction === 'up' ? -180 : 180;
-    listContainerRef.current.scrollBy({ top: delta, behavior: 'smooth' });
+    const el = getActiveContainer();
+    if (!el) return;
+    const delta = direction === 'up' ? -220 : 220;
+    el.scrollBy({ top: delta, behavior: 'smooth' });
   };
 
-  const sidebarContent = (
-    <div className="flex flex-col h-full bg-card-bg text-text-prominent select-none font-sans overflow-hidden relative">
-      {/* 1. Sidebar Header / Title bar */}
-      <div className="p-2.5 sm:p-3 border-b border-border-main flex items-center justify-between bg-page-bg gap-2 shrink-0">
-        <div className="flex items-center gap-2 min-w-0">
-          <div className="w-7 h-7 rounded-console bg-dark-container text-white flex items-center justify-center text-xs shrink-0 shadow-2xs">
-            <LayoutGrid className="w-4 h-4 text-emerald-400" />
-          </div>
-          {!isCollapsed && (
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="font-normal text-xs text-[#201f1d] tracking-tight">功能导航</span>
-                <span className="text-[10px] font-mono px-1.5 py-0.2 bg-[#efefed] text-[#5a5854] rounded-full font-normal">
-                  {tabsConfig.length}模块
-                </span>
-              </div>
-              {truckName && (
-                <div className="text-[10px] text-[#787774] truncate flex items-center gap-1 mt-0.5 font-light" title={truckName}>
-                  <Truck className="w-3 h-3 text-[#2b593f] shrink-0" />
-                  <span className="truncate max-w-[88px] xl:max-w-[100px] font-light">{truckName}</span>
+  const renderSidebarBody = (instanceKey: string) => (
+    <div className="flex flex-col h-full bg-[#FCFCFB] text-[#111827] select-none font-sans overflow-hidden relative">
+      {/* 1. Header */}
+      <div
+        className={`border-b border-[#E2E2DF] flex bg-[#FCFCFB] shrink-0 ${
+          isCollapsed
+            ? 'flex-col items-center gap-1.5 px-2 py-2.5'
+            : 'items-center justify-between px-3 py-2.5 gap-2'
+        }`}
+      >
+        <div className={`flex items-center min-w-0 ${isCollapsed ? 'justify-center' : 'gap-2.5'}`}>
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.92 }}
+            onClick={replayMasonry}
+            onMouseMove={handleSpecularMove}
+            title="点击重播砌筑与图标绘制动画"
+            className={`specular-card rounded-[3px] bg-[#001020] text-[#3BB4FE] flex items-center justify-center shrink-0 relative cursor-pointer ${
+              isCollapsed ? 'w-10 h-8' : 'w-8 h-8'
+            }`}
+          >
+            <span className="specular-sweep" aria-hidden="true" />
+            <LiveStrokeIcon
+              icon={LayoutGrid}
+              wrapperClassName="relative z-10"
+              className="w-4 h-4"
+              drawKey={animEpoch}
+              staggerMs={65}
+              durationMs={400}
+              accentTrace={false}
+            />
+          </motion.button>
+          <AnimatePresence initial={false} mode="popLayout">
+            {!isCollapsed && (
+              <motion.div
+                initial={{ opacity: 0, x: -6 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -6 }}
+                transition={{ duration: 0.16, ease: PRECISION_EASE }}
+                className="min-w-0"
+              >
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[13px] font-bold text-[#111827] leading-tight whitespace-nowrap">
+                    功能导航
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded-[2px] bg-[#006494] text-white text-[9.5px] font-bold leading-none tabular-nums whitespace-nowrap">
+                    {tabsConfig.length}模块
+                  </span>
                 </div>
-              )}
-            </div>
-          )}
+                <div className="text-[10px] text-[#71767B] truncate mt-0.5">
+                  {truckName ? truckName : 'NAV MATRIX'}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
-        {/* Desktop Collapse Button */}
-        <button
+        <motion.button
           type="button"
-          onClick={onToggleCollapse}
-          className="hidden md:flex p-1.5 hover:bg-page-bg rounded-console text-text-secondary hover:text-text-prominent transition cursor-pointer items-center justify-center border border-transparent hover:border-border-main"
-          title={isCollapsed ? '展开完整侧边栏' : '收起为精简图标栏'}
+          whileTap={{ scale: 0.92 }}
+          onMouseMove={handleSpecularMove}
+          onClick={() => {
+            onToggleCollapse();
+            replayMasonry();
+          }}
+          className={`specular-card hidden md:flex bg-[#FCFCFB] hover:bg-[#EAEAE8] rounded-[3px] text-[#71767B] hover:text-[#111827] transition-colors cursor-pointer items-center justify-center border border-[#CCCCCC] shrink-0 ${
+            isCollapsed ? 'w-10 h-7' : 'w-7 h-7'
+          }`}
+          title={isCollapsed ? '展开三列网格导航' : '收起为图标导轨'}
+          aria-label={isCollapsed ? '展开侧边栏' : '收起侧边栏'}
         >
-          {isCollapsed ? <PanelLeft className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
-        </button>
+          <span className="specular-sweep" aria-hidden="true" />
+          <LiveStrokeIcon
+            icon={isCollapsed ? PanelLeft : PanelLeftClose}
+            wrapperClassName="relative z-10"
+            className="w-3.5 h-3.5"
+            drawKey={String(isCollapsed)}
+            durationMs={340}
+            accentTrace={false}
+          />
+        </motion.button>
 
-        {/* Mobile Close Button */}
-        <button
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.92 }}
           onClick={onCloseMobile}
-          className="md:hidden p-1.5 hover:bg-page-bg rounded-console text-text-secondary hover:text-text-prominent transition cursor-pointer items-center justify-center"
+          className="md:hidden w-7 h-7 bg-[#FCFCFB] hover:bg-[#EAEAE8] rounded-[3px] text-[#71767B] hover:text-[#111827] transition-colors cursor-pointer items-center justify-center border border-[#CCCCCC] shrink-0"
           title="关闭导航栏"
+          aria-label="关闭导航栏"
         >
-          <X className="w-4 h-4" />
-        </button>
+          <X className="w-3.5 h-3.5" />
+        </motion.button>
       </div>
 
-      {/* 2. Search & Filter Bar (Only when expanded) */}
-      {!isCollapsed && (
-        <div className="p-2 border-b border-border-main bg-card-bg shrink-0">
-          <div className="relative flex items-center">
-            <Search className="w-3.5 h-3.5 text-text-muted absolute left-2.5 pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="搜索功能模块..."
-              className="w-full pl-7.5 pr-6 py-1 bg-[#f7f7f5] hover:bg-page-bg focus:bg-card-bg border border-border-main focus:border-[#201f1d] rounded-console text-xs font-normal text-text-prominent placeholder:text-text-muted placeholder:font-light outline-none transition"
-            />
-            {searchQuery ? (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="absolute right-2 text-text-muted hover:text-text-prominent p-0.5 cursor-pointer"
-              >
-                <X className="w-3 h-3" />
-              </button>
-            ) : (
-              <span className="absolute right-2 text-[10px] font-mono text-[#b0afa9] bg-page-bg px-1 py-0.2 rounded-console border border-[#e0dfdb] pointer-events-none font-light">
-                /
-              </span>
-            )}
-          </div>
-        </div>
-      )}
+      {/* 2. Search & Category Filter Strip */}
+      <AnimatePresence initial={false}>
+        {!isCollapsed && (
+          <motion.div
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: PRECISION_EASE }}
+            className="px-3 pt-2.5 pb-2 border-b border-[#E2E2DF] bg-[#FCFCFB] space-y-2 shrink-0"
+          >
+            <div className="relative flex items-center overflow-hidden rounded-[3px]">
+              <LiveStrokeIcon
+                icon={Search}
+                wrapperClassName="absolute left-2.5 pointer-events-none z-10"
+                className={`w-3.5 h-3.5 transition-colors duration-150 ${
+                  isSearchFocused ? 'text-[#006494]' : 'text-[#71767B]'
+                }`}
+                drawKey={searchDrawKey}
+                staggerMs={55}
+                durationMs={340}
+                accentTrace={isSearchFocused}
+              />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onFocus={() => {
+                  setIsSearchFocused(true);
+                  setSearchDrawKey((k) => k + 1);
+                }}
+                onBlur={() => setIsSearchFocused(false)}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSearchQuery(val);
+                  if (!val.trim()) {
+                    replayMasonry();
+                  }
+                }}
+                placeholder="搜索模块名称 / 编码..."
+                className="w-full pl-8 pr-7 py-1.5 bg-[#F6F6F4] focus:bg-[#FCFCFB] border border-[#E2E2DF] focus:border-[#006494] rounded-[3px] text-[11px] text-[#111827] placeholder:text-[#8A9096] outline-none transition-colors"
+              />
+              {/* Bottom Search Focus Hairline Trace */}
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#006494] origin-left transition-transform duration-200 ease-out ${
+                  isSearchFocused ? 'scale-x-100' : 'scale-x-0'
+                }`}
+              />
+              <AnimatePresence mode="wait" initial={false}>
+                {searchQuery ? (
+                  <motion.div
+                    key="clear-group"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.8 }}
+                    transition={{ duration: 0.14, ease: PRECISION_EASE }}
+                    className="absolute right-2 flex items-center gap-1"
+                  >
+                    <span className="text-[9.5px] tabular-nums text-[#006494] bg-[#E8F3FA] px-1 py-0.5 rounded-[2px] leading-none">
+                      {filteredTabs.length}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchQuery('');
+                        replayMasonry();
+                      }}
+                      className="text-[#71767B] hover:text-[#111827] p-0.5 cursor-pointer"
+                      aria-label="清空搜索"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </motion.div>
+                ) : (
+                  <motion.kbd
+                    key="slash-kbd"
+                    initial={{ opacity: 0, scale: 0.85 }}
+                    animate={{ opacity: isSearchFocused ? 0.4 : 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.85 }}
+                    transition={{ duration: 0.14 }}
+                    className="absolute right-2 text-[9.5px] text-[#71767B] bg-[#FCFCFB] px-1.5 py-0.5 rounded-[2px] border border-[#E2E2DF] pointer-events-none"
+                  >
+                    /
+                  </motion.kbd>
+                )}
+              </AnimatePresence>
+            </div>
 
-      {/* 3. Navigation List Container with Interactive Drag & Touch Scroll Physics + Animations */}
-      <div className="flex-1 relative min-h-0 overflow-hidden">
-        {/* Top Fade Edge with Micro Scroll-Up Animated Arrow */}
+            <div
+              ref={instanceKey === 'mobile' ? mobileCatRailRef : desktopCatRailRef}
+              onWheel={(e) => {
+                if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                  e.currentTarget.scrollLeft += e.deltaY;
+                }
+              }}
+              className="flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth"
+            >
+              {['all', ...categories].map((cat) => {
+                const isAll = cat === 'all';
+                const isActiveCat = selectedCategory === cat;
+                const isScrollLinked =
+                  selectedCategory === 'all' && !isAll && highlightedScrollCat === cat;
+                const label = isAll ? '全部' : cat;
+                return (
+                  <motion.button
+                    key={cat}
+                    type="button"
+                    data-cat-pill={cat}
+                    whileTap={{ scale: 0.94 }}
+                    onMouseMove={isActiveCat ? undefined : handleSpecularMove}
+                    onClick={(e) => {
+                      e.currentTarget.scrollIntoView({
+                        behavior: 'smooth',
+                        inline: 'center',
+                        block: 'nearest'
+                      });
+                      handleSelectCategory(isActiveCat && !isAll ? 'all' : cat);
+                    }}
+                    className={`relative px-2 py-1 rounded-[3px] text-[10.5px] font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
+                      isActiveCat
+                        ? 'text-white border-[#001020]'
+                        : isScrollLinked
+                        ? 'specular-card bg-[#E8F3FA] text-[#006494] border-[#006494]'
+                        : 'specular-card bg-[#F8F8F6] hover:bg-[#EAEAE8] text-[#71767B] hover:text-[#111827] border-[#E2E2DF]'
+                    }`}
+                  >
+                    {!isActiveCat && <span className="specular-sweep" aria-hidden="true" />}
+                    {isActiveCat && (
+                      <motion.span
+                        layoutId={`cat-pill-${instanceKey}`}
+                        transition={{ type: 'spring', stiffness: 520, damping: 38 }}
+                        className="absolute inset-0 bg-[#001020] rounded-[2px]"
+                      />
+                    )}
+                    {isScrollLinked && (
+                      <motion.span
+                        layoutId={`cat-spy-${instanceKey}`}
+                        transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                        className="absolute bottom-0 left-1 right-1 h-[2px] bg-[#006494] rounded-full z-10"
+                      />
+                    )}
+                    <span className="relative z-10 inline-flex items-center gap-1">
+                      {isScrollLinked && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#3BB4FE] shrink-0" />
+                      )}
+                      {label}
+                    </span>
+                  </motion.button>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* 3. Sequential Masonry Brick-Laying Grid */}
+      <div className="flex-1 relative min-h-0 overflow-hidden bg-[#FCFCFB]">
+        {/* Top Real-Time Scroll Progress Hairline */}
+        {(canScrollUp || canScrollDown) && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] bg-[#E2E2DF]/40 z-30"
+          >
+            <div
+              className="h-full origin-left bg-gradient-to-r from-[#006494] to-[#3BB4FE] transition-transform duration-100 ease-out"
+              style={{ transform: `scaleX(${Math.max(0.04, scrollPercentage / 100)})` }}
+            />
+          </div>
+        )}
+
         <AnimatePresence>
           {canScrollUp && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+            <motion.button
+              type="button"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.16, ease: PRECISION_EASE }}
               onClick={() => scrollSmoothBy('up')}
-              className="absolute top-0 left-0 right-0 h-6 bg-gradient-to-b from-white via-white/80 to-transparent z-20 flex items-center justify-center cursor-pointer pointer-events-auto hover:h-7 transition group"
-              title="点击平滑上滚"
+              className="absolute top-1.5 right-3 h-5 px-1.5 rounded-[2px] border border-[#CCCCCC] bg-[#FCFCFB]/95 hover:bg-[#EAEAE8] shadow-xs z-20 flex items-center justify-center cursor-pointer"
+              title="向上滚动"
+              aria-label="向上滚动"
             >
-              <motion.div
-                animate={{ y: [0, -2, 0] }}
-                transition={{ repeat: Infinity, duration: 1.2, ease: 'easeInOut' }}
-                className="w-5 h-3.5 rounded-full bg-neutral-100/90 border border-neutral-300/80 shadow-2xs flex items-center justify-center group-hover:bg-card-bg"
-              >
-                <ChevronUp className="w-3 h-3 text-neutral-600" />
-              </motion.div>
-            </motion.div>
+              <ChevronUp className="w-3 h-3 text-[#006494] scroll-hint-up" />
+            </motion.button>
           )}
         </AnimatePresence>
 
-        {/* Scrollable Items Container */}
         <div
-          ref={listContainerRef}
+          ref={instanceKey === 'mobile' ? mobileListRef : desktopListRef}
           onScroll={handleScroll}
           onMouseDown={handleMouseDown}
-          className={`h-full overflow-y-auto overflow-x-hidden p-1.5 space-y-2.5 custom-scrollbar touch-pan-y transition-colors ${
-            isDragging ? 'cursor-grabbing select-none' : 'cursor-grab'
-          }`}
-          style={{
-            WebkitOverflowScrolling: 'touch',
-            scrollBehavior: 'smooth'
-          }}
+          className={`h-full overflow-y-auto overflow-x-hidden custom-scrollbar touch-pan-y ${
+            isCollapsed ? 'p-1.5 space-y-2' : ''
+          } ${isDragging ? 'cursor-grabbing select-none' : 'cursor-grab'}`}
         >
-          {categories.map((cat) => {
+          {visibleCategories.map((cat, catIdx) => {
             const catTabs = filteredTabs.filter((t) => t.category === cat);
             if (catTabs.length === 0) return null;
-            const isCatCollapsed = !searchQuery && Boolean(collapsedCategories[cat]);
-            const catStyle = CATEGORY_STYLES[cat] || { dot: 'bg-neutral-400', text: 'text-neutral-700', bg: 'bg-neutral-100', badge: 'bg-neutral-100 text-neutral-700' };
 
-            return (
-              <div key={cat} className="space-y-0.5">
-                {/* Category Header */}
-                {!isCollapsed ? (
-                  <button
-                    type="button"
-                    onClick={() => toggleCategory(cat)}
-                    className={`w-full px-2 py-1 flex items-center justify-between text-[11px] font-normal ${catStyle.text} rounded-console transition cursor-pointer group tracking-tight hover:bg-neutral-100/60`}
-                  >
-                    <div className="flex items-center gap-1.5">
-                      <span className={`w-1.5 h-1.5 rounded-full ${catStyle.dot}`} />
-                      <span className="font-normal">{cat}</span>
-                      <span className="text-[10px] font-mono font-light opacity-70">({catTabs.length})</span>
-                    </div>
-                    <ChevronDown
-                      className={`w-3 h-3 text-text-muted group-hover:text-text-prominent transition-transform duration-fast ${
-                        isCatCollapsed ? '-rotate-90' : ''
-                      }`}
-                    />
-                  </button>
-                ) : (
-                  <div className="w-full border-t border-border-main my-2 pt-1 flex flex-col items-center">
-                    <span className={`w-1.5 h-1.5 rounded-full ${catStyle.dot} mb-0.5`} />
-                    <span className="text-[9px] text-text-muted text-center font-normal truncate">
-                      {cat.slice(0, 2)}
+            const catIndex = String(categories.indexOf(cat) + 1).padStart(2, '0');
+            const isCatCollapsed =
+              !searchQuery && selectedCategory === 'all' && Boolean(collapsedCategories[cat]);
+
+            if (isCollapsed) {
+              return (
+                <div key={cat} className="space-y-1">
+                  <div className="w-full border-t border-[#E2E2DF] pt-1.5 pb-0.5 flex flex-col items-center">
+                    <span className="text-[9.5px] text-[#71767B] tabular-nums">
+                      {catIndex}
                     </span>
                   </div>
-                )}
-
-                {/* Category Tab Items */}
-                {!isCatCollapsed && (
-                  <div className="space-y-0.5">
+                  <div className="flex flex-col items-center gap-1">
                     {catTabs.map((tab) => {
                       const Icon = tab.icon;
                       const isSelected = activeTab === tab.id;
-                      const itemOpacity = getItemOpacity(tab.id);
+                      const isPinned = pinnedTabs ? pinnedTabs.includes(tab.id) : false;
+                      const accessCheck = canAccessMerchantTab(tab.id, merchantSession);
+                      const isRestricted = !accessCheck.allowed;
+                      const globalOrder = masonryOrderMap.get(tab.id) ?? 0;
+                      const delayMs = revealedDelays[tab.id];
+                      const isRevealed = delayMs !== undefined;
+                      const redrawCount = hoverRedrawCounts[tab.id] || 0;
 
-                      if (isCollapsed) {
-                        // Compact Icon-only mode: Capsule outline with thin black line & diffusion opacity
+                      return (
+                        <button
+                          key={`${instanceKey}-rail-${animEpoch}-${tab.id}`}
+                          ref={isSelected ? activeItemRef : null}
+                          type="button"
+                          data-brick-id={tab.id}
+                          data-brick-order={globalOrder}
+                          onMouseEnter={(e) => {
+                            triggerIconRedraw(tab.id);
+                            const rect = e.currentTarget.getBoundingClientRect();
+                            setHoveredRailItem({
+                              tab,
+                              index: tabIndexMap.get(tab.id) || '00',
+                              top: rect.top + rect.height / 2,
+                              left: rect.right + 10,
+                              isRestricted,
+                              isPinned
+                            });
+                          }}
+                          onMouseLeave={() => {
+                            setHoveredRailItem((curr) => (curr?.tab.id === tab.id ? null : curr));
+                          }}
+                          onMouseMove={handleSpecularMove}
+                          onClick={() => {
+                            if (dragMovedRef.current) return;
+                            triggerIconRedraw(tab.id);
+                            triggerClickPulse(tab.id);
+                            onSelectTab(tab.id);
+                            onCloseMobile();
+                          }}
+                          style={
+                            isRevealed
+                              ? ({
+                                  '--brick-delay': `${delayMs}ms`,
+                                  '--icon-delay': `${delayMs + 100}ms`
+                                } as React.CSSProperties)
+                              : undefined
+                          }
+                          aria-label={`${tabIndexMap.get(tab.id)} · ${tab.label}`}
+                          className={`specular-card w-10 h-10 rounded-[3px] flex items-center justify-center relative transition-colors cursor-pointer select-none border ${
+                            isRevealed ? 'brick-enter' : 'brick-hidden'
+                          } ${
+                            isSelected
+                              ? 'bg-[#FCFCFB] border-transparent text-[#006494]'
+                              : isRestricted
+                              ? 'bg-[#F6F6F4] border-[#E2E2DF] text-[#8A9096] hover:border-[#CCCCCC]'
+                              : 'bg-[#FCFCFB] border-[#E2E2DF] text-[#111827] hover:border-[#006494] hover:bg-[#F5F8FA]'
+                          }`}
+                        >
+                          <span className="specular-sweep" aria-hidden="true" />
+                          {isSelected && (
+                            <motion.span
+                              layoutId={`rail-active-${instanceKey}`}
+                              transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                              className="absolute inset-0 rounded-[3px] pointer-events-none"
+                            >
+                              <svg
+                                key={`rail-trace-${activeTab}`}
+                                className="w-full h-full"
+                                viewBox="0 0 40 40"
+                                preserveAspectRatio="none"
+                                aria-hidden="true"
+                              >
+                                <rect
+                                  x="0.75"
+                                  y="0.75"
+                                  width="38.5"
+                                  height="38.5"
+                                  rx="2.5"
+                                  fill="none"
+                                  stroke="#006494"
+                                  strokeWidth="1.25"
+                                  pathLength={1}
+                                  className="svg-border-trace"
+                                />
+                              </svg>
+                            </motion.span>
+                          )}
+                          <LiveStrokeIcon
+                            icon={Icon}
+                            wrapperClassName="relative z-10"
+                            className="w-4 h-4"
+                            drawKey={`${animEpoch}-${redrawCount}`}
+                            paused={!isRevealed}
+                            delayMs={redrawCount > 0 ? 0 : (delayMs ?? 0) + 100}
+                            staggerMs={55}
+                            durationMs={390}
+                            breathe={isSelected}
+                          />
+                          {isRestricted && (
+                            <Lock className="w-2.5 h-2.5 text-[#C26D00] absolute top-1 left-1 z-10" />
+                          )}
+                          {tab.badge !== undefined && tab.badge > 0 && (
+                            <span
+                              className={`absolute -top-1 -right-1 min-w-[14px] h-[14px] px-1 rounded-[2px] text-[9.5px] font-bold tabular-nums flex items-center justify-center z-10 ${
+                                tab.badgeAlert
+                                  ? 'bg-[#D32F2F] text-white live-alert-pulse'
+                                  : 'bg-[#006494] text-white'
+                              }`}
+                            >
+                              {tab.badge}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            }
+
+            const isPinnedCat = canScrollUp && activeScrollCategory === cat;
+
+            return (
+              <section key={cat} data-cat-section={cat}>
+                {/* Sticky Category Header Strip with Bar & Line Trace */}
+                <button
+                  type="button"
+                  onClick={() => toggleCategory(cat)}
+                  disabled={selectedCategory !== 'all'}
+                  className={`sticky top-0 z-10 w-full px-3 py-1.5 bg-[#F4F4F2]/95 backdrop-blur-xs border-b border-[#E2E2DF] ${
+                    catIdx > 0 ? 'border-t' : ''
+                  } ${
+                    isPinnedCat ? 'sticky-header-shadow' : ''
+                  } flex items-center justify-between text-left transition-all duration-150 overflow-hidden ${
+                    selectedCategory === 'all' ? 'cursor-pointer hover:bg-[#EAEAE8]' : 'cursor-default'
+                  }`}
+                >
+                  <span
+                    key={`cat-line-${cat}-${animEpoch}`}
+                    aria-hidden="true"
+                    style={{ animationDelay: `${catIdx * 45}ms` }}
+                    className={`pointer-events-none absolute bottom-0 left-0 right-0 h-[1px] line-trace-x ${
+                      isPinnedCat ? 'bg-[#006494]/60' : 'bg-[#006494]/25'
+                    }`}
+                  />
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span
+                      key={`cat-bar-${cat}-${animEpoch}`}
+                      style={{ animationDelay: `${catIdx * 45}ms` }}
+                      className={`w-[3px] h-3.5 rounded-[2px] shrink-0 bar-trace-y transition-colors duration-150 ${
+                        isPinnedCat ? 'bg-[#006494]' : 'bg-[#001020]'
+                      }`}
+                    />
+                    <span className="text-[11px] font-bold text-[#111827] truncate">
+                      {cat}
+                    </span>
+                    <span className="text-[9.5px] uppercase text-[#71767B] truncate">
+                      {CATEGORY_EN_SUBTITLES[cat] || 'MODULES'}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="text-[10px] text-[#71767B] tabular-nums">
+                      {String(catTabs.length).padStart(2, '0')}
+                    </span>
+                    {selectedCategory === 'all' && (
+                      <motion.span
+                        animate={{ rotate: isCatCollapsed ? -90 : 0 }}
+                        transition={{ duration: 0.18, ease: PRECISION_EASE }}
+                        className="inline-flex items-center justify-center"
+                      >
+                        <ChevronDown className="w-3.5 h-3.5 text-[#71767B]" />
+                      </motion.span>
+                    )}
+                  </div>
+                </button>
+
+                {/* 3-Column Sequential Masonry Brick-Laying Grid with Smooth Accordion Height */}
+                <AnimatePresence initial={false}>
+                  {!isCatCollapsed && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.22, ease: PRECISION_EASE }}
+                      className="overflow-hidden bg-[#FCFCFB]"
+                    >
+                      <div className="p-2.5 grid grid-cols-3 gap-1.5">
+                        {catTabs.map((tab) => {
+                          const Icon = tab.icon;
+                          const isSelected = activeTab === tab.id;
+                          const accessCheck = canAccessMerchantTab(tab.id, merchantSession);
+                          const isRestricted = !accessCheck.allowed;
                         const isPinned = pinnedTabs ? pinnedTabs.includes(tab.id) : false;
+                        const hasBadge = tab.badge !== undefined && tab.badge > 0;
+                        const cellIndex = tabIndexMap.get(tab.id) || '00';
+                        const globalOrder = masonryOrderMap.get(tab.id) ?? 0;
+
+                        const delayMs = revealedDelays[tab.id];
+                        const isRevealed = delayMs !== undefined;
+                        const redrawCount = hoverRedrawCounts[tab.id] || 0;
+                        const pulseCount = clickPulseCounts[tab.id] || 0;
+
                         return (
                           <div
-                            key={tab.id}
-                            className="w-full flex items-center justify-center py-0.5 transition-opacity duration-normal ease-out hover:!opacity-100"
-                            style={{ opacity: isSelected ? 1 : itemOpacity }}
+                            key={`${instanceKey}-${animEpoch}-${selectedCategory}-${tab.id}`}
+                            data-brick-id={tab.id}
+                            data-brick-order={globalOrder}
+                            onMouseEnter={() => {
+                              if (!isDragging) triggerIconRedraw(tab.id);
+                            }}
+                            style={
+                              isRevealed
+                                ? ({
+                                    '--brick-delay': `${delayMs}ms`,
+                                    '--icon-delay': `${delayMs + 120}ms`
+                                  } as React.CSSProperties)
+                                : undefined
+                            }
+                            className={`relative group ${isRevealed ? 'brick-enter' : 'brick-hidden'}`}
                           >
-                            <button
+                            <motion.button
                               ref={isSelected ? activeItemRef : null}
                               type="button"
+                              whileHover={isDragging ? undefined : { y: -2 }}
+                              whileTap={isDragging ? undefined : { scale: 0.95 }}
+                              transition={{ duration: 0.14, ease: PRECISION_EASE }}
+                              onMouseMove={isDragging ? undefined : handleSpecularMove}
                               onClick={() => {
                                 if (dragMovedRef.current) return;
+                                triggerIconRedraw(tab.id);
+                                triggerClickPulse(tab.id);
                                 onSelectTab(tab.id);
                                 onCloseMobile();
                               }}
-                              title={`${tab.label} · ${tab.category}${isPinned ? ' (已固定至顶部)' : ''}`}
-                              className={`w-9 h-9 rounded-full flex items-center justify-center relative transition cursor-pointer select-none ${
+                              title={`${cellIndex} · ${tab.label} · ${tab.category}${
+                                isRestricted ? '（已锁定：需更高权限或店长放行）' : ''
+                              }`}
+                              className={`specular-card w-full h-[68px] rounded-[3px] border flex flex-col items-center justify-between px-1.5 pt-1.5 pb-2 transition-colors duration-150 cursor-pointer select-none relative overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#006494] ${
                                 isSelected
-                                  ? 'border border-[#1a1918] bg-white text-[#201f1d] shadow-2xs'
-                                  : 'border border-transparent text-[#6a6864] hover:border-[#e6e6e4] hover:bg-[#efefed] hover:text-[#1a1918]'
+                                  ? 'bg-[#FCFCFB] border-transparent'
+                                  : isRestricted
+                                  ? 'bg-[#F6F6F4] border-[#E2E2DF] hover:border-[#CCCCCC]'
+                                  : 'bg-[#FCFCFB] border-[#E2E2DF] hover:border-[#006494]/70 hover:bg-[#F5F8FA]'
                               }`}
                             >
-                              <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-[#1a1918]' : 'text-[#6a6864]'}`} />
+                              {/* Specular Diagonal Mirror Sheen */}
+                              <span className="specular-sweep" aria-hidden="true" />
+                              {/* Click Precision Confirmation Pulse */}
+                              {pulseCount > 0 && (
+                                <span
+                                  key={`pulse-${pulseCount}`}
+                                  aria-hidden="true"
+                                  className="pointer-events-none absolute inset-0 rounded-[3px] border border-[#3BB4FE] click-ripple-ring z-20"
+                                />
+                              )}
+                              {/* Hover Top Hairline Trace */}
+                              {!isSelected && (
+                                <span
+                                  aria-hidden="true"
+                                  className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] bg-[#006494]/65 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-200 ease-out"
+                                />
+                              )}
+
+                              {/* Shared Gliding Active Frame + Real-Time SVG Perimeter Path Trace */}
                               {isSelected && (
-                                <span className="absolute bottom-0.5 w-1 h-1 rounded-full bg-emerald-500" />
+                                <motion.span
+                                  layoutId={`active-card-ring-${instanceKey}`}
+                                  transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                                  className="absolute inset-0 rounded-[3px] pointer-events-none"
+                                  style={{ boxShadow: '0 2px 6px rgba(0, 100, 148, 0.14)' }}
+                                >
+                                  <svg
+                                    key={`card-trace-${activeTab}-${animEpoch}`}
+                                    className="w-full h-full"
+                                    viewBox="0 0 100 68"
+                                    preserveAspectRatio="none"
+                                    aria-hidden="true"
+                                  >
+                                    <rect
+                                      x="0.75"
+                                      y="0.75"
+                                      width="98.5"
+                                      height="66.5"
+                                      rx="2.5"
+                                      fill="none"
+                                      stroke="#006494"
+                                      strokeWidth="1.25"
+                                      vectorEffect="non-scaling-stroke"
+                                      pathLength={1}
+                                      className="svg-border-trace"
+                                    />
+                                  </svg>
+                                  <span className="absolute top-0 left-0 w-1/2 h-[1.5px] bg-gradient-to-r from-transparent via-[#3BB4FE] to-transparent live-scan-shimmer" />
+                                </motion.span>
                               )}
-                              {isPinned && !isSelected && (
+
+                              {/* Top Row: Index + Living Sky Beacon */}
+                              <div className="w-full flex items-center justify-between leading-none relative z-10">
                                 <span
-                                  className="absolute top-0.5 left-0.5 w-1.5 h-1.5 rounded-full bg-emerald-500 ring-1 ring-white"
-                                  title="已固定在顶部常用栏"
-                                />
-                              )}
-                              {tab.badge !== undefined && tab.badge > 0 && (
-                                <span
-                                  className={`absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full ${
-                                    tab.badgeAlert ? 'bg-rose-500 animate-pulse' : 'bg-emerald-600'
+                                  className={`px-1 py-0.5 rounded-[2px] text-[9.5px] font-bold leading-none tabular-nums transition-colors duration-150 ${
+                                    isSelected
+                                      ? 'bg-[#001020] text-white'
+                                      : isRestricted
+                                      ? 'text-[#8A9096]'
+                                      : 'text-[#71767B]'
                                   }`}
-                                />
-                              )}
-                            </button>
-                          </div>
-                        );
-                      }
+                                >
+                                  {cellIndex}
+                                </span>
 
-                      // Full Mode: Non-full-width capsule outline button wrapping text, black thin border & diffusion opacity
-                      const accessCheck = canAccessMerchantTab(tab.id, merchantSession);
-                      const isRestricted = !accessCheck.allowed;
-                      const isPinned = pinnedTabs ? pinnedTabs.includes(tab.id) : false;
+                                {isSelected && !hasBadge && !isPinned && (
+                                  <span className="relative flex items-center justify-center w-2 h-2 shrink-0 group-hover:opacity-0 transition-opacity">
+                                    <span className="absolute inset-0 rounded-full bg-[#3BB4FE] live-beacon-ring" />
+                                    <span
+                                      className="w-1.5 h-1.5 rounded-full bg-[#3BB4FE]"
+                                      style={{ boxShadow: '0 0 6px rgba(59, 180, 254, 0.7)' }}
+                                    />
+                                  </span>
+                                )}
+                              </div>
 
-                      return (
-                        <div
-                          key={tab.id}
-                          className="w-full flex items-center justify-between py-0.5 px-0.5 group transition-opacity duration-normal ease-out hover:!opacity-100"
-                          style={{ opacity: isSelected ? 1 : itemOpacity }}
-                        >
-                          {/* Snug Capsule Pill Button: Wraps Icon & Text, black thin border when selected */}
-                          <button
-                            ref={isSelected ? activeItemRef : null}
-                            type="button"
-                            onClick={() => {
-                              if (dragMovedRef.current) return;
-                              onSelectTab(tab.id);
-                              onCloseMobile();
-                            }}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs transition duration-fast cursor-pointer select-none max-w-[calc(100%-48px)] text-left ${
-                              isSelected
-                                ? 'border border-neutral-900 bg-white text-neutral-900 font-bold shadow-xs'
-                                : isRestricted
-                                ? 'border border-transparent text-neutral-400 hover:border-neutral-200 hover:bg-neutral-100/60 hover:text-neutral-600 font-normal'
-                                : 'border border-transparent text-neutral-600 hover:border-neutral-200 hover:bg-neutral-100/80 hover:text-neutral-900 font-medium'
-                            }`}
-                            title={`${tab.label} · ${tab.category}`}
-                          >
-                            <Icon
-                              className={`w-3.5 h-3.5 shrink-0 transition-colors ${
-                                isSelected
-                                  ? 'text-neutral-900'
-                                  : isRestricted
-                                  ? 'text-neutral-400'
-                                  : 'text-neutral-500'
-                              }`}
-                            />
-                            <span className="truncate tracking-tight">
-                              {tab.label}
-                            </span>
-                            {isSelected && (
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 animate-pulse" />
-                            )}
+                              {/* Center Live-Drawing Vector Stroke Icon */}
+                              <LiveStrokeIcon
+                                icon={Icon}
+                                wrapperClassName="relative z-10"
+                                className={`w-4 h-4 shrink-0 transition-colors duration-150 ${
+                                  isSelected
+                                    ? 'text-[#006494]'
+                                    : isRestricted
+                                    ? 'text-[#8A9096]'
+                                    : 'text-[#111827] group-hover:text-[#006494]'
+                                }`}
+                                drawKey={`${animEpoch}-${redrawCount}`}
+                                paused={!isRevealed}
+                                delayMs={redrawCount > 0 ? 0 : (delayMs ?? 0) + 110}
+                                staggerMs={58}
+                                durationMs={410}
+                                accentTrace={!isRestricted}
+                                breathe={isSelected}
+                              />
 
-                          </button>
+                              {/* Bottom Label */}
+                              <span
+                                className={`w-full text-center text-[11px] leading-tight truncate transition-colors duration-150 relative z-10 ${
+                                  isSelected
+                                    ? 'font-bold text-[#006494]'
+                                    : isRestricted
+                                    ? 'font-normal text-[#8A9096]'
+                                    : 'font-semibold text-[#111827]'
+                                }`}
+                              >
+                                {tab.label}
+                              </span>
+                            </motion.button>
 
-                          {/* Right Badges, Lock & Pin Button */}
-                          <div className="flex items-center gap-1 shrink-0 pl-1">
-                            {isRestricted && (
+                            {/* Lock Glyph */}
+                            {isRestricted && !hasBadge && !isPinned && (
                               <span
                                 title="岗位受限: 需更高权限或店长临时放行"
-                                className="p-0.5 rounded-full text-amber-600 bg-amber-50 border border-amber-200/60 shrink-0"
+                                className={`pointer-events-none absolute top-1.5 right-1.5 z-20 flex items-center justify-center ${
+                                  onTogglePinTab ? 'group-hover:opacity-0 transition-opacity' : ''
+                                } text-[#C26D00]`}
                               >
                                 <Lock className="w-2.5 h-2.5" />
                               </span>
                             )}
-                            {tab.badge !== undefined && tab.badge > 0 && (
+
+                            {isRestricted && (isPinned || hasBadge) && (
                               <span
-                                className={`font-label-micro font-bold px-1.5 py-0.5 rounded-console border shrink-0 tabular-nums ${
-                                  isSelected
-                                    ? 'bg-card-bg/15 text-white border-transparent'
-                                    : tab.badgeAlert
-                                    ? 'bg-signal-critical-surface text-signal-critical-text border-signal-critical-border'
-                                    : 'bg-page-bg text-text-secondary border-border-main'
+                                title="岗位受限"
+                                className="pointer-events-none absolute top-1.5 left-6 z-20 text-[#C26D00]"
+                              >
+                                <Lock className="w-2.5 h-2.5" />
+                              </span>
+                            )}
+
+                            {/* Numeric Badge */}
+                            {hasBadge && (
+                              <span
+                                className={`pointer-events-none absolute top-1.5 right-1.5 z-20 px-1 min-w-[15px] h-3.5 rounded-[2px] text-[9.5px] tabular-nums font-bold flex items-center justify-center transition-opacity ${
+                                  onTogglePinTab ? 'group-hover:opacity-0' : ''
+                                } ${
+                                  tab.badgeAlert
+                                    ? 'bg-[#D32F2F] text-white live-alert-pulse'
+                                    : isSelected
+                                    ? 'bg-[#006494] text-white'
+                                    : 'bg-[#EAEAE8] text-[#111827]'
                                 }`}
                               >
                                 {tab.badge}
                               </span>
                             )}
 
-                            {/* 就地图钉接线 (未固定鼠标悬停显极淡图钉，已固定常驻高亮显示翡翠绿图钉) */}
+                            {/* Pin Toggle with Spring Lock Rotation */}
                             {onTogglePinTab && (
-                              <button
+                              <motion.button
                                 type="button"
+                                whileTap={{ scale: 0.82 }}
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   onTogglePinTab(tab.id);
                                 }}
-                                className={`w-5 h-5 rounded-md flex items-center justify-center transition cursor-pointer ${
+                                className={`absolute top-1 right-1 z-20 w-4 h-4 rounded-[2px] flex items-center justify-center transition-opacity cursor-pointer ${
                                   isPinned
-                                    ? 'opacity-100 text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 shadow-2xs'
-                                    : 'opacity-0 group-hover:opacity-100 text-neutral-400 hover:text-neutral-800 hover:bg-neutral-100 border border-transparent hover:border-neutral-200'
+                                    ? hasBadge
+                                      ? 'opacity-0 group-hover:opacity-100'
+                                      : 'opacity-100'
+                                    : 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100'
+                                } ${
+                                  isPinned
+                                    ? 'text-[#006494] bg-[#E8F3FA] border border-[#006494]/40'
+                                    : 'text-[#71767B] hover:text-[#111827] hover:bg-[#EAEAE8]'
                                 }`}
-                                title={isPinned ? '已固定在顶部快捷栏（点击取消固定）' : '点击固定到顶部常用快捷栏并同步云端'}
-                                aria-label={isPinned ? '取消固定' : '固定到顶部常用栏'}
+                                title={isPinned ? '取消固定常用模块' : '固定到顶部快捷栏'}
+                                aria-label={isPinned ? '取消固定' : '固定到顶部快捷栏'}
                               >
-                                <Pin className={`w-3 h-3 ${isPinned ? 'fill-emerald-600 text-emerald-700 rotate-45' : 'rotate-45'}`} />
-                              </button>
+                                <motion.span
+                                  animate={{
+                                    rotate: isPinned ? 0 : 45,
+                                    scale: isPinned ? [1, 1.25, 1] : 1
+                                  }}
+                                  transition={{ type: 'spring', stiffness: 500, damping: 28 }}
+                                  className="inline-flex items-center justify-center"
+                                >
+                                  <Pin className={`w-2.5 h-2.5 ${isPinned ? 'fill-current' : ''}`} />
+                                </motion.span>
+                              </motion.button>
                             )}
                           </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
+                        );
+                      })}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </section>
             );
           })}
 
           {filteredTabs.length === 0 && (
-            <div className="p-4 text-center text-xs font-light text-text-muted">
-              未找到匹配「{searchQuery}」的功能模块
-            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.18, ease: PRECISION_EASE }}
+              className="m-3 py-8 px-3 text-center space-y-2 border border-[#E2E2DF] bg-[#F8F8F6] rounded-[3px] flex flex-col items-center"
+            >
+              <LiveStrokeIcon
+                icon={Search}
+                className="w-5 h-5 text-[#8A9096]"
+                drawKey={searchQuery}
+                durationMs={380}
+              />
+              <p className="text-[11px] text-[#71767B]">
+                未找到匹配「{searchQuery}」的功能模块
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  handleSelectCategory('all');
+                }}
+                className="text-[11px] font-bold text-[#006494] hover:underline underline-offset-2 cursor-pointer"
+              >
+                重置筛选
+              </button>
+            </motion.div>
           )}
         </div>
 
-        {/* Bottom Fade Edge with Micro Scroll-Down Animated Arrow */}
         <AnimatePresence>
           {canScrollDown && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={() => scrollSmoothBy('down')}
-              className="absolute bottom-0 left-0 right-0 h-6 bg-gradient-to-t from-white via-white/80 to-transparent z-20 flex items-center justify-center cursor-pointer pointer-events-auto hover:h-7 transition group"
-              title="点击平滑下滚"
-            >
-              <motion.div
-                animate={{ y: [0, 2, 0] }}
-                transition={{ repeat: Infinity, duration: 1.2, ease: 'easeInOut' }}
-                className="w-5 h-3.5 rounded-full bg-neutral-100/90 border border-neutral-300/80 shadow-2xs flex items-center justify-center group-hover:bg-card-bg"
+            <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 z-20">
+              <motion.button
+                type="button"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 6 }}
+                transition={{ duration: 0.16, ease: PRECISION_EASE }}
+                onClick={() => scrollSmoothBy('down')}
+                className="h-5 px-2.5 rounded-[2px] border border-[#CCCCCC] bg-[#FCFCFB]/95 hover:bg-[#EAEAE8] shadow-xs flex items-center justify-center gap-1 cursor-pointer"
+                title="向下滚动查看更多模块"
+                aria-label="向下滚动"
               >
-                <ChevronDown className="w-3 h-3 text-neutral-600" />
-              </motion.div>
-            </motion.div>
+                <ChevronDown className="w-3 h-3 text-[#006494] scroll-hint-down" />
+              </motion.button>
+            </div>
           )}
         </AnimatePresence>
 
-        {/* Floating Animated Scroll Progress Pill on Right Edge */}
+        {/* Precision Proportional Scroll Indicator Rail */}
         <AnimatePresence>
           {(isScrollingActive || isDragging) && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.8 }}
-              transition={{ duration: 0.2 }}
-              className="absolute right-1 top-2 bottom-2 w-1 bg-neutral-100 rounded-full overflow-hidden pointer-events-none z-30"
+              initial={{ opacity: 0, x: 3 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 3 }}
+              transition={{ duration: 0.16, ease: PRECISION_EASE }}
+              className="absolute right-1 top-2 bottom-2 w-[3px] bg-[#EAEAE8] rounded-full overflow-hidden pointer-events-none z-30"
             >
-              <motion.div
-                className="w-full bg-dark-container rounded-full transition duration-75"
+              <div
+                className={`absolute left-0 right-0 rounded-full transition-[top,background-color] duration-75 ${
+                  isDragging
+                    ? 'bg-[#3BB4FE] scroll-thumb-glow'
+                    : 'bg-[#006494] scroll-thumb-glow'
+                }`}
                 style={{
-                  height: '24%',
-                  transform: `translateY(${(scrollPercentage / 100) * (100 - 24)}%)`
+                  height: `${scrollThumbMetrics.heightPct}%`,
+                  top: `${scrollThumbMetrics.topPct}%`
                 }}
               />
             </motion.div>
@@ -623,32 +1394,98 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
         </AnimatePresence>
       </div>
 
-      {/* 4. Sidebar Footer - Current Active State Summary & Collapse trigger */}
-      <div className="p-2.5 border-t border-border-main bg-page-bg shrink-0">
+      {/* 4. Bottom Status Strip */}
+      <div className={`${isCollapsed ? 'px-2' : 'px-3'} py-2 border-t border-[#E2E2DF] bg-[#F8F8F6] shrink-0`}>
         {!isCollapsed ? (
-          <div className="flex items-center justify-between text-[11px] text-text-secondary">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-              <span className="truncate font-normal text-text-prominent">
-                {activeTabConfig.label}
-              </span>
-            </div>
-            {totalUrgentBadges > 0 && (
-              <span className="bg-rose-50 text-rose-600 border border-rose-200 font-normal text-[10px] px-1.5 py-0.2 rounded-console font-mono shrink-0">
-                {totalUrgentBadges} 待处理
-              </span>
-            )}
+          <div className="flex items-center justify-between gap-2 text-[11px]">
+            <AnimatePresence mode="wait">
+              <motion.button
+                key={activeTabConfig.id}
+                type="button"
+                whileTap={{ scale: 0.96 }}
+                onClick={() => {
+                  activeItemRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  triggerIconRedraw(activeTabConfig.id);
+                  triggerClickPulse(activeTabConfig.id);
+                }}
+                title="点击定位并聚焦当前激活模块"
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.14, ease: PRECISION_EASE }}
+                className="flex items-center gap-1.5 min-w-0 cursor-pointer hover:opacity-80 text-left"
+              >
+                <span className="px-1.5 py-0.5 rounded-[2px] bg-[#001020] text-white text-[9.5px] font-bold tabular-nums shrink-0">
+                  {tabIndexMap.get(activeTabConfig.id)}
+                </span>
+                <span className="truncate font-bold text-[#111827]">
+                  {activeTabConfig.label}
+                </span>
+              </motion.button>
+            </AnimatePresence>
+            <AnimatePresence mode="wait">
+              {totalUrgentBadges > 0 ? (
+                <motion.span
+                  key={`urgent-${totalUrgentBadges}`}
+                  initial={{ opacity: 0, y: 3 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -3 }}
+                  transition={{ duration: 0.14 }}
+                  className="text-[#D32F2F] text-[10px] font-bold tabular-nums shrink-0 inline-flex items-center gap-1"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D32F2F] live-alert-pulse" />
+                  {totalUrgentBadges} 待处理
+                </motion.span>
+              ) : (
+                <motion.span
+                  key={`${activeTabConfig.id}-${activeAccessCheck.allowed}`}
+                  initial={{ opacity: 0, y: 3 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -3 }}
+                  transition={{ duration: 0.14 }}
+                  className={` text-[10px] font-bold uppercase shrink-0 inline-flex items-center gap-1.5 ${
+                    activeAccessCheck.allowed ? 'text-[#006494]' : 'text-[#C26D00]'
+                  }`}
+                >
+                  <span className="relative flex items-center justify-center w-1.5 h-1.5">
+                    {activeAccessCheck.allowed && (
+                      <span className="absolute inset-0 rounded-full bg-[#3BB4FE] live-beacon-ring" />
+                    )}
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        activeAccessCheck.allowed ? 'bg-[#3BB4FE]' : 'bg-[#C26D00]'
+                      }`}
+                    />
+                  </span>
+                  {activeAccessCheck.allowed
+                    ? `ONLINE 0x${tabIndexMap.get(activeTabConfig.id)}`
+                    : `HALTED 0x00`}
+                </motion.span>
+              )}
+            </AnimatePresence>
           </div>
         ) : (
           <div className="flex justify-center">
-            <button
+            <motion.button
               type="button"
-              onClick={onToggleCollapse}
-              className="p-1 hover:bg-page-bg rounded-console text-text-secondary hover:text-text-prominent cursor-pointer"
-              title="展开完整侧边栏"
+              whileTap={{ scale: 0.92 }}
+              onClick={() => {
+                onToggleCollapse();
+                replayMasonry();
+              }}
+              className="w-10 h-7 bg-[#FCFCFB] hover:bg-[#EAEAE8] border border-[#E2E2DF] rounded-[3px] flex items-center justify-center gap-1 cursor-pointer"
+              title={`${tabIndexMap.get(activeTabConfig.id)} · ${activeTabConfig.label}（点击展开导航）`}
+              aria-label="展开侧边栏"
             >
-              <PanelLeft className="w-4 h-4" />
-            </button>
+              <span className="px-1 py-0.5 rounded-[2px] bg-[#001020] text-white text-[9.5px] font-bold leading-none tabular-nums">
+                {tabIndexMap.get(activeTabConfig.id)}
+              </span>
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  activeAccessCheck.allowed ? 'bg-[#3BB4FE]' : 'bg-[#C26D00]'
+                }`}
+              />
+            </motion.button>
           </div>
         )}
       </div>
@@ -656,30 +1493,82 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
   );
 
   return (
-    <>
-      {/* Desktop Sidebar (Full-height column) */}
-      <aside
-        className={`hidden md:flex flex-col shrink-0 h-full z-30 transition duration-normal border-r border-border-main bg-card-bg ${
-          isCollapsed ? 'w-16' : 'w-[216px]'
-        }`}
+    <MotionConfig reducedMotion="never">
+      {/* Desktop Sidebar */}
+      <motion.aside
+        initial={false}
+        animate={{ width: isCollapsed ? 64 : 300 }}
+        transition={{ duration: 0.22, ease: PRECISION_EASE }}
+        className="hidden md:flex flex-col shrink-0 h-full z-30 border-r border-[#CCCCCC] bg-[#FCFCFB] overflow-hidden"
       >
-        {sidebarContent}
-      </aside>
+        {renderSidebarBody('desktop')}
+      </motion.aside>
 
-      {/* Mobile Drawer Overlay */}
-      {isOpenMobile && (
-        <div className="fixed inset-0 z-50 md:hidden flex">
-          {/* Backdrop */}
+      {/* Collapsed Rail Precision Floating Tooltip */}
+      <AnimatePresence>
+        {isCollapsed && hoveredRailItem && (
           <div
-            className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity animate-in fade-in duration-normal"
-            onClick={onCloseMobile}
-          />
-          {/* Slide-out Drawer */}
-          <div className="relative w-[216px] max-w-[85vw] h-full shadow-2xl z-10 animate-in slide-in-from-left duration-normal bg-card-bg">
-            {sidebarContent}
+            style={{
+              top: hoveredRailItem.top,
+              left: hoveredRailItem.left,
+              transform: 'translateY(-50%)'
+            }}
+            className="hidden md:block fixed z-50 pointer-events-none"
+          >
+            <motion.div
+              key={hoveredRailItem.tab.id}
+              initial={{ opacity: 0, x: -6, scale: 0.96 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, x: -4, scale: 0.96 }}
+              transition={{ duration: 0.14, ease: PRECISION_EASE }}
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-[3px] border border-[#CCCCCC] bg-[#FCFCFB] shadow-sm whitespace-nowrap"
+            >
+              <span className="px-1 py-0.5 rounded-[2px] bg-[#001020] text-white text-[9.5px] font-bold leading-none tabular-nums">
+                {hoveredRailItem.index}
+              </span>
+              <div className="leading-tight">
+                <div className="text-[11px] font-bold text-[#111827] flex items-center gap-1.5">
+                  <span>{hoveredRailItem.tab.label}</span>
+                  {hoveredRailItem.isRestricted && (
+                    <span className="text-[9.5px] font-normal text-[#C26D00]">受限</span>
+                  )}
+                  {hoveredRailItem.isPinned && (
+                    <span className="text-[9.5px] font-normal text-[#006494]">已置顶</span>
+                  )}
+                </div>
+                <div className="text-[9.5px] text-[#71767B]">
+                  {hoveredRailItem.tab.category}
+                </div>
+              </div>
+            </motion.div>
           </div>
-        </div>
-      )}
-    </>
+        )}
+      </AnimatePresence>
+
+      {/* Mobile Slide-Out Drawer */}
+      <AnimatePresence>
+        {isOpenMobile && (
+          <div className="fixed inset-0 z-50 md:hidden flex">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 bg-black/40 backdrop-blur-xs"
+              onClick={onCloseMobile}
+            />
+            <motion.div
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'spring', stiffness: 420, damping: 38 }}
+              className="relative w-[300px] max-w-[90vw] h-full shadow-xl z-10 bg-[#FCFCFB]"
+            >
+              {renderSidebarBody('mobile')}
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </MotionConfig>
   );
 };

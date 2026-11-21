@@ -1,0 +1,77 @@
+/* ============================================================================
+   通用工业精密控制台规范 · 令牌桥接层
+   ----------------------------------------------------------------------------
+   把规范里的 --ui-* 语义名，映射到「供售打样 / 打烊盘点」两页的实测取值。
+   目的：命名对齐规范、色值保持原样（视觉零变化），后续再谈是否换色。
+
+   取值来源：design-tokens.json（从两页源码统计而来，2026-11-21）
+   注意：--ui-state-ok 在现有两页里**没有对应值**（这两页不含成功态），
+        暂用全局 --color-deck-success 兜底，接入前需设计确认。
+   ========================================================================== */
+
+:root {
+  /* —— 表面阶梯（Surface Ladder）—— 实测 L* 相邻差 0.4–1.0，视觉上极接近 */
+  --ui-surface-canvas: #FCFCFB; /* 主工作区基底 */
+  --ui-surface-panel: #F8F8F6;  /* 核心面板 / 常规卡片底 */
+  --ui-surface-raised: #F9F9F8; /* 次级表头 / 底部状态条 */
+  --ui-surface-alt: #F4F4F2;    /* 分组分割条 / 斑马纹交替行 */
+  --ui-surface-sunken: #F6F6F4; /* 输入框凹陷底 / 只读态 */
+  --ui-surface-chip: #EAEAE8;   /* 标签 / 胶囊底（规范未列，实际用量第 5） */
+
+  /* —— 线框阶梯（Border Ladder）—— 统一 1px solid */
+  --ui-line-soft: #E2E2DF;   /* 内部网格线 / 卡片常规边框 */
+  --ui-line-strong: #CCCCCC; /* 主面板外框 / 跨区物理分割线 */
+
+  /* —— 文字阶梯（Ink Ladder）—— */
+  --ui-ink-strong: #111827; /* 主标题、关键指标（600–700） */
+  --ui-ink-body: #71767B;   /* 说明文案、字段标签（400–500） */
+  --ui-ink-muted: #8A9096;  /* 禁用态、占位符、次要编码 */
+
+  /* —— 信号色（Signal & State）—— */
+  --ui-brand-primary: #006494; /* 选中边框、主图标、主 CTA */
+  --ui-brand-accent: #3BB4FE;  /* 极小面积脉冲点 */
+  --ui-brand-deep: #001020;    /* 高对比索引徽章、深色键底 */
+  --ui-brand-primary-soft: #E8F3FA; /* 选中态浅底（规范未列，实际用量 4） */
+
+  --ui-state-warn: #C26D00;
+  --ui-state-danger: #D32F2F;
+  --ui-state-ok: #0D7A4F; /* ⚠ 兜底值：两页内无成功态，取自全局 deck-success */
+
+  /* —— 光效（用于 box-shadow，非背景）—— */
+  --ui-glow-primary: rgba(0, 100, 148, 0.5);
+  --ui-glow-accent: rgba(59, 180, 254, 0.6);
+
+  /* —— 几何（强约束 2–4px）—— */
+  --ui-radius-xs: 2px;   /* 微角标 */
+  --ui-radius-sm: 3px;   /* 卡片 / 控件 */
+  --ui-radius-md: 4px;   /* 主开关 / 弹层 */
+  --ui-radius-dot: 9999px; /* 仅状态指示点 */
+
+  /* —— 动效（规范 §4.1）—— */
+  --ui-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ui-duration-press: 130ms;      /* 点击缩放 120–140ms，取中值 */
+  --ui-duration-sweep: 600ms;      /* 镜面扫光 550–650ms，取中值 */
+  --ui-duration-stagger: 55ms;     /* 网格逐项延迟 45–65ms，取中值 */
+  --ui-duration-draw-cap: 240ms;   /* 单图标内总交错跨度上限 */
+}
+
+/* 在局部作用域内把 --sc-* 指向 --ui-*，便于灰度替换：
+   等这套跑稳后，再把页面里的 hex 换成 var(--ui-*)。 */
+.spec-scope {
+  --sc-brand-primary: var(--ui-brand-primary);
+  --sc-brand-accent: var(--ui-brand-accent);
+  --sc-brand-deep: var(--ui-brand-deep);
+  --sc-ink-strong: var(--ui-ink-strong);
+  --sc-ink-body: var(--ui-ink-body);
+  --sc-ink-muted: var(--ui-ink-muted);
+  --sc-line-soft: var(--ui-line-soft);
+  --sc-line-strong: var(--ui-line-strong);
+  --sc-surface-base: var(--ui-surface-canvas);
+  --sc-surface-raised: var(--ui-surface-panel);
+  --sc-surface-high: var(--ui-surface-raised);
+  --sc-surface-alt: var(--ui-surface-alt);
+  --sc-surface-sunken: var(--ui-surface-sunken);
+  --sc-surface-chip: var(--ui-surface-chip);
+  --sc-state-warn: var(--ui-state-warn);
+  --sc-state-danger: var(--ui-state-danger);
+}
