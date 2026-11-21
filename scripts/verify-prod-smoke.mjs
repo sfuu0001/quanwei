@@ -30,7 +30,14 @@ page.on('requestfailed', (r) => {
   // 本机打印桥（收银电脑 127.0.0.1:17778）在无打印机的环境必然离线，
   // 这是应用刻意探测并降级的分支，不算线上故障。
   if (u.includes('127.0.0.1:17778') || u.includes('localhost:17778')) return;
-  failedReqs.push(`${r.method()} ${u.slice(0, 90)}`);
+  /**
+   * 【2026-11-21】ERR_ABORTED 不是故障：图片/分片在页面导航、视口外懒加载被浏览器
+   * 主动取消时都会抛这个错。实测同一张图直接 curl 返回 200，只是被取消过一次。
+   * 真正的故障是 ERR_CONNECTION_*、ERR_FAILED、404/500 这类有服务端语义的失败。
+   */
+  const reason = (r.failure() && r.failure().errorText) || '';
+  if (/ERR_ABORTED|NS_BINDING_ABORTED/.test(reason)) return;
+  failedReqs.push(`${r.method()} ${u.slice(0, 90)} (${reason || 'unknown'})`);
 });
 
 const resp = await page.goto(URL, { waitUntil: 'domcontentloaded' });
