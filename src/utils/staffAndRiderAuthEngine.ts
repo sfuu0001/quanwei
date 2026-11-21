@@ -165,6 +165,16 @@ export function normalizePhoneNumber(raw: string): string {
 }
 
 // Helper: Format phone for display (138****8000)
+/**
+ * 解析员工头像地址（2026-11-22 新顶栏 StaffAvatar 依赖）
+ * 主工程暂无演示头像资源，因此只回传会话自带 avatarUrl；
+ * 为空时由 StaffAvatar 退化为姓名首字圆形徽标。
+ */
+export function resolveSessionAvatar(session?: MerchantSession | null): string | undefined {
+  const url = (session as { avatarUrl?: string } | null | undefined)?.avatarUrl;
+  return url || undefined;
+}
+
 export function maskPhoneNumber(phone: string): string {
   const clean = normalizePhoneNumber(phone);
   if (clean.length === 11) {

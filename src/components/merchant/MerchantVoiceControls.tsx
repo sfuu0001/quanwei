@@ -86,6 +86,10 @@ import { BluetoothSpeakerModal } from './BluetoothSpeakerModal';
 
 interface MerchantVoiceControlsProps {
   showToast: (msg: string) => void;
+  /** 新顶栏传入：按钮展示模式（本组件暂不消费，保留以兼容调用方） */
+  buttonDisplayMode?: 'always' | 'icon_only';
+  /** 新顶栏传入：窄屏隐藏（本组件暂不消费） */
+  compactHiddenBelowLg?: boolean;
 }
 
 export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ showToast }) => {
