@@ -1,0 +1,584 @@
+import React, { useCallback, useMemo, useState } from 'react';
+import { Maximize2, Minimize2, RefreshCw, AlertTriangle, ChevronDown, ChevronUp, ArrowRight } from 'lucide-react';
+import type { Order, TableItem, DishItem } from '../../../types';
+import './opsDeckTheme.css';
+import {
+  useOpsTicker,
+  useOpsMetrics,
+  useOpsAnomalies,
+  useOpsEvents,
+  useRevenueSeries,
+  useChannelSplit,
+  usePaymentSplit,
+  OPS_THRESHOLDS,
+  type OpsAnomaly
+} from './useOpsDeckData';
+import { RollingNumber, Sparkline } from './OpsDeckPrimitives';
+import { RevenueChart } from './RevenueChart';
+
+/* ============================================================================
+ * 运营总控 · 动态数据大屏（v2）
+ * ----------------------------------------------------------------------------
+ * 复刻 deliverables/ops-deck-redesign/DESIGN.md：
+ *   ① 指挥条 → ② 巨指标带 → ③ 主图表区 + ④ 异常带 → ⑤ 事件流
+ *
+ * 与旧版（MerchantOperationsDeck，2036 行卡片平铺）的差别：
+ *   · 信息分层：一眼健康度（巨指标）→ 二眼异常（右侧异常带）→ 三眼细节（图表/事件）
+ *   · 视觉：切换到 --gd-* 沽清色板，作用域隔离，不影响其它页
+ *   · 动效：数字逐位滚动、异常脉冲、分层刷新（1s/5s/30s）
+ *   · 闭环：每个指标与异常都能一键跳到处理页
+ * ========================================================================== */
+
+interface OpsDeckV2Props {
+  orders: Order[];
+  tables: TableItem[];
+  dishes: DishItem[];
+  selectedTruckId: string;
+  onSelectTruckId: (tid: string) => void;
+  showToast: (msg: string) => void;
+  /** 跳转到其它页签（营收分析 / 订单中心 / 台位矩阵 / 退款审核 / 菜品管理） */
+  onNavigate?: (tab: string) => void;
+}
+
+type Cadence = 'live' | 'slow' | 'paused';
+
+const ZONE_LABEL: Record<string, string> = { hall: '散座', booth: '卡座', patio: '外摆' };
+
+const fmtMoney = (n: number) =>
+  n.toLocaleString('zh-CN', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+
+const fmtMinutes = (m: number | null) => {
+  if (m === null || !Number.isFinite(m)) return '—';
+  const mm = Math.floor(m);
+  const ss = Math.round((m - mm) * 60);
+  return `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+};
+
+const periodOf = (d: Date) => {
+  const h = d.getHours();
+  if (h < 10) return '早市备货';
+  if (h < 14) return '午市高峰';
+  if (h < 17) return '下午茶';
+  if (h < 21) return '晚市高峰';
+  return '打烊收尾';
+};
+
+/* ---------------------------- 卡片外壳 ---------------------------- */
+
+const Card: React.FC<{
+  title: string;
+  meta?: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+  onClick?: () => void;
+}> = ({ title, meta, children, className = '', onClick }) => (
+  <section
+    className={`ops-card flex flex-col ${onClick ? 'cursor-pointer hover:border-[var(--gd-ink-muted)] transition-colors' : ''} ${className}`}
+    onClick={onClick}
+  >
+    <header className="flex items-center justify-between gap-2 px-3 h-8 border-b border-[var(--gd-line-main)] shrink-0">
+      <span className="ops-card-title">{title}</span>
+      {meta && <span className="text-[10.5px] text-[var(--gd-ink-muted)] ops-num">{meta}</span>}
+    </header>
+    <div className="flex-1 min-h-0">{children}</div>
+  </section>
+);
+
+/* ---------------------------- 巨指标 ---------------------------- */
+
+const Kpi: React.FC<{
+  label: string;
+  value: React.ReactNode;
+  suffix?: React.ReactNode;
+  hint?: React.ReactNode;
+  trend?: number[];
+  trendColor?: string;
+  onClick?: () => void;
+  muted?: boolean;
+}> = ({ label, value, suffix, hint, trend, trendColor, onClick, muted }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    disabled={!onClick}
+    className={`ops-card text-left px-3 pt-2.5 pb-2 flex flex-col justify-between h-[132px] w-full ${
+      onClick ? 'cursor-pointer hover:border-[var(--gd-ink-muted)]' : 'cursor-default'
+    } transition-colors`}
+  >
+    <span className="ops-card-title">{label}</span>
+    <div className={`ops-kpi-value flex items-baseline gap-1 ${muted ? 'text-[var(--gd-ink-muted)]' : ''}`}>
+      {value}
+      {suffix}
+    </div>
+    <div className="flex items-end justify-between gap-2">
+      <span className="text-[10.5px] leading-[1.4] text-[var(--gd-ink-muted)] truncate min-w-0 flex-1">{hint}</span>
+      {trend && trend.length > 0 && <Sparkline data={trend} width={104} height={32} color={trendColor} />}
+    </div>
+  </button>
+);
+
+/* ---------------------------- 异常带 ---------------------------- */
+
+const SEVERITY_STYLE: Record<OpsAnomaly['severity'], { dot: string; text: string; label: string }> = {
+  danger: { dot: 'bg-[var(--gd-danger)]', text: 'text-[var(--gd-danger)]', label: '严重' },
+  warn: { dot: 'bg-[var(--gd-amber)]', text: 'text-[var(--gd-amber)]', label: '警告' },
+  info: { dot: 'bg-[var(--gd-ink-muted)]', text: 'text-[var(--gd-ink-muted)]', label: '提示' }
+};
+
+const AnomalyBand: React.FC<{
+  items: OpsAnomaly[];
+  collapsed: boolean;
+  onToggle: () => void;
+  onJump?: (tab: string) => void;
+}> = ({ items, collapsed, onToggle, onJump }) => {
+  if (collapsed) {
+    return (
+      <aside className="w-14 shrink-0 border-l border-[var(--gd-line-main)] flex flex-col items-center py-2 gap-2">
+        <button
+          type="button"
+          onClick={onToggle}
+          className="w-9 h-9 grid place-items-center rounded-[2px] border border-[var(--gd-line-main)] cursor-pointer hover:bg-[var(--gd-surface)]"
+          title="展开异常带"
+        >
+          <AlertTriangle className="w-3.5 h-3.5 text-[var(--gd-ink-muted)]" />
+        </button>
+        <span className="ops-num text-[11px] text-[var(--gd-danger)] font-semibold">{items.length}</span>
+      </aside>
+    );
+  }
+
+  return (
+    <aside className="w-[280px] min-[1600px]:w-[320px] shrink-0 border-l border-[var(--gd-line-main)] flex flex-col">
+      <header className="h-8 px-3 flex items-center justify-between border-b border-[var(--gd-line-main)]">
+        <span className="ops-card-title">异常带</span>
+        <div className="flex items-center gap-2">
+          <span className="ops-num text-[10.5px] text-[var(--gd-danger)] font-semibold">{items.length}</span>
+          <button
+            type="button"
+            onClick={onToggle}
+            className="cursor-pointer text-[var(--gd-ink-muted)] hover:text-[var(--gd-ink-strong)]"
+            title="折叠"
+          >
+            <ChevronDown className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </header>
+
+      <div className="flex-1 overflow-y-auto p-2 space-y-2">
+        {items.length === 0 ? (
+          <div className="h-full grid place-items-center text-center">
+            <div>
+              <div className="text-[11px] text-[var(--gd-brand)]">当前无异常</div>
+              <div className="mt-1 text-[10.5px] text-[var(--gd-ink-muted)]">出餐、退款、台位均在阈值内</div>
+            </div>
+          </div>
+        ) : (
+          items.map((it) => {
+            const s = SEVERITY_STYLE[it.severity];
+            return (
+              <button
+                key={it.id}
+                type="button"
+                onClick={() => it.tab && onJump?.(it.tab)}
+                className={`relative w-full text-left pl-3.5 pr-2 py-2 rounded-[var(--gd-radius-card)] border border-[var(--gd-line-main)] bg-white ${
+                  it.severity === 'danger' ? 'ops-anomaly-danger' : ''
+                } ${it.tab ? 'cursor-pointer hover:border-[var(--gd-ink-muted)]' : 'cursor-default'} transition-colors`}
+              >
+                <div className="flex items-center gap-1.5">
+                  <span className={`w-1.5 h-1.5 rounded-full ${s.dot} ${it.severity === 'danger' ? 'ops-dot-danger' : ''}`} />
+                  <span className="text-[11px] font-semibold text-[var(--gd-ink-strong)]">{it.title}</span>
+                  <span className={`ops-num text-[11px] font-semibold ${s.text}`}>{it.count}</span>
+                  <span className="flex-1" />
+                  {it.tab && <ArrowRight className="w-3 h-3 text-[var(--gd-ink-muted)]" />}
+                </div>
+                <div className="mt-1 text-[10.5px] leading-[1.4] text-[var(--gd-ink-muted)] truncate">{it.detail}</div>
+              </button>
+            );
+          })
+        )}
+      </div>
+
+      <footer className="px-3 py-2 border-t border-[var(--gd-line-main)] text-[9.5px] leading-[1.4] text-[var(--gd-ink-muted)]">
+        阈值：出餐 &gt;{OPS_THRESHOLDS.serveTimeoutMin}min · 待接单 &gt;{OPS_THRESHOLDS.pendingTimeoutMin}min · 久坐 &gt;
+        {OPS_THRESHOLDS.longStayMin}min
+      </footer>
+    </aside>
+  );
+};
+
+/* ---------------------------- 主组件 ---------------------------- */
+
+export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
+  orders,
+  tables,
+  dishes,
+  selectedTruckId,
+  onSelectTruckId,
+  showToast,
+  onNavigate
+}) => {
+  const [cadence, setCadence] = useState<Cadence>('live');
+  // 设计稿 §8：<1366 时异常带默认折叠为图标条，避免挤压主图区
+  const [bandCollapsed, setBandCollapsed] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 1366
+  );
+  const [eventsExpanded, setEventsExpanded] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
+
+  const ticker = useOpsTicker();
+  // 暂停：冻结 now，所有派生不再随时间推进（数据变更仍会触发重算）
+  const frozenNow = useMemo(() => Date.now(), [cadence === 'paused' ? 1 : 0]);
+  const now = cadence === 'paused' ? frozenNow : ticker.now;
+
+  const metrics = useOpsMetrics(orders, tables, now, ticker.aggTick);
+  const anomalies = useOpsAnomalies(orders, tables, dishes, now, ticker.aggTick);
+  const events = useOpsEvents(orders, now, ticker.aggTick);
+  const revenueSeries = useRevenueSeries(orders, now, ticker.slowTick);
+  const channels = useChannelSplit(orders, now, ticker.slowTick);
+  const payments = usePaymentSplit(orders, now, ticker.slowTick);
+
+  const clock = useMemo(() => {
+    const d = new Date(now);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return { hhmm: `${pad(d.getHours())}:${pad(d.getMinutes())}`, ss: pad(d.getSeconds()), period: periodOf(d) };
+  }, [now]);
+
+  const dangerCount = anomalies.filter((a) => a.severity === 'danger').length;
+  const totalAnomaly = anomalies.length;
+
+  const toggleFullscreen = useCallback(() => {
+    if (!document.fullscreenElement) {
+      void document.documentElement.requestFullscreen?.();
+      setFullscreen(true);
+    } else {
+      void document.exitFullscreen?.();
+      setFullscreen(false);
+    }
+  }, []);
+
+  const cycCadence = () => {
+    setCadence((c) => (c === 'live' ? 'slow' : c === 'slow' ? 'paused' : 'live'));
+  };
+
+  const jump = (tab: string) => {
+    if (onNavigate) onNavigate(tab);
+    else showToast('该指标暂未配置跳转目标');
+  };
+
+  const totalChannelAmount = channels.reduce((s, c) => s + c.amount, 0) || 1;
+  const totalPaymentAmount = payments.reduce((s, p) => s + p.amount, 0) || 1;
+
+  // 台位按区聚合（散座/卡座/外摆）
+  const tableGroups = useMemo(() => {
+    const map = new Map<string, TableItem[]>();
+    for (const t of tables) {
+      const k = t.zone || 'hall';
+      if (!map.has(k)) map.set(k, []);
+      map.get(k)!.push(t);
+    }
+    return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  }, [tables]);
+
+  return (
+    <div className="ops-deck-scope min-h-screen w-full flex flex-col" style={{ background: '#ffffff' }}>
+      {/* ① 指挥条 */}
+      <header className="ops-bar px-3 flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="w-1.5 h-1.5 rounded-full" style={{ background: 'var(--gd-brand)' }} />
+          <select
+            value={selectedTruckId}
+            onChange={(e) => onSelectTruckId(e.target.value)}
+            className="bg-transparent text-[11px] text-[var(--gd-ink-strong)] outline-none cursor-pointer max-w-[180px]"
+            aria-label="门店切换"
+          >
+            <option value={selectedTruckId}>{selectedTruckId.replace('truck-', '')} 号车 · 本店</option>
+          </select>
+          <span className="text-[10.5px] px-1.5 py-0.5 rounded-[2px]" style={{ background: 'var(--gd-brand-soft)', color: 'var(--gd-brand)', border: '1px solid var(--gd-brand-line)' }}>
+            营业中
+          </span>
+          <span className="text-[10.5px] text-[var(--gd-ink-muted)]">{clock.period}</span>
+        </div>
+
+        <span className="flex-1" />
+
+        <div className="flex items-center gap-1 text-[var(--gd-ink-body)]">
+          <span className="ops-num text-[13px] font-semibold">{clock.hhmm}</span>
+          <span className="ops-num text-[10.5px] text-[var(--gd-ink-muted)]">:{clock.ss}</span>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => jump('contingency')}
+          className="flex items-center gap-1 px-2 h-6 rounded-[2px] border cursor-pointer transition-colors"
+          style={{
+            borderColor: totalAnomaly ? 'rgba(212,67,51,0.35)' : 'var(--gd-line-main)',
+            background: totalAnomaly ? 'rgba(212,67,51,0.06)' : 'transparent',
+            color: totalAnomaly ? 'var(--gd-danger)' : 'var(--gd-ink-muted)'
+          }}
+          title="查看异常"
+        >
+          <AlertTriangle className="w-3 h-3" />
+          <span className="ops-num text-[10.5px] font-semibold">{totalAnomaly}</span>
+          {dangerCount > 0 && <span className="text-[9.5px]">严重 {dangerCount}</span>}
+        </button>
+
+        <button
+          type="button"
+          onClick={cycCadence}
+          className="flex items-center gap-1 h-6 px-2 rounded-[2px] border border-[var(--gd-line-main)] cursor-pointer text-[10.5px] text-[var(--gd-ink-muted)] hover:text-[var(--gd-ink-strong)]"
+          title="刷新节奏：实时 / 降频 / 暂停"
+        >
+          <RefreshCw className="w-3 h-3" />
+          {cadence === 'live' ? '实时 5s' : cadence === 'slow' ? '降频 30s' : '已暂停'}
+        </button>
+
+        <button
+          type="button"
+          onClick={toggleFullscreen}
+          className="w-6 h-6 grid place-items-center rounded-[2px] border border-[var(--gd-line-main)] cursor-pointer text-[var(--gd-ink-muted)] hover:text-[var(--gd-ink-strong)]"
+          title="全屏"
+        >
+          {fullscreen ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
+        </button>
+      </header>
+
+      {/* 主体：左内容 + 右异常带 */}
+      <div className="flex-1 flex min-h-0">
+        <div className="flex-1 min-w-0 overflow-y-auto">
+          {/* ② 巨指标带 */}
+          <div className="grid grid-cols-2 min-[1560px]:grid-cols-4 gap-3 p-4 pb-3">
+            <Kpi
+              label="今日营收"
+              value={<RollingNumber value={`¥${fmtMoney(metrics.revenue)}`} />}
+              hint={
+                metrics.deltaPct === null ? (
+                  <span>昨日同时段无数据</span>
+                ) : (
+                  <span className="ops-num" style={{ color: metrics.deltaPct >= 0 ? 'var(--gd-brand)' : 'var(--gd-danger)' }}>
+                    {metrics.deltaPct >= 0 ? '▲' : '▼'} {Math.abs(metrics.deltaPct).toFixed(1)}% · 昨日 ¥{fmtMoney(metrics.prevRevenue)}
+                  </span>
+                )
+              }
+              trend={metrics.revenueTrend}
+              onClick={() => jump('analytics')}
+            />
+            <Kpi
+              label="在制订单"
+              value={<RollingNumber value={String(metrics.inProgress)} />}
+              suffix={<span className="text-[13px] font-normal text-[var(--gd-ink-muted)]">单</span>}
+              hint={<span>待接单 / 制作中 / 待取餐</span>}
+              trend={metrics.orderTrend}
+              trendColor="var(--gd-info)"
+              onClick={() => jump('orders')}
+            />
+            <Kpi
+              label="平均出餐"
+              value={<RollingNumber value={fmtMinutes(metrics.avgServeMin)} />}
+              hint={
+                <span className="ops-num">
+                  P50 {fmtMinutes(metrics.p50)} · P90 {fmtMinutes(metrics.p90)}
+                </span>
+              }
+              onClick={() => jump('kds')}
+            />
+            <Kpi
+              label="上座率"
+              value={<RollingNumber value={String(metrics.occupancyPct)} />}
+              suffix={<span className="text-[15px] font-normal text-[var(--gd-ink-muted)]">%</span>}
+              hint={
+                <span className="ops-num">
+                  {metrics.occupied} / {metrics.totalTables} 台
+                </span>
+              }
+              onClick={() => jump('tables')}
+            />
+          </div>
+
+          {/* ③ 主图表区 */}
+          <div className="px-4 grid grid-cols-1 2xl:grid-cols-2 gap-3">
+            <Card
+              title="营收曲线 · 5 分钟"
+              meta={`近 8 小时 · 累计 ¥${fmtMoney(revenueSeries[revenueSeries.length - 1]?.cum || 0)}`}
+              className="h-[320px]"
+            >
+              {metrics.revenue === 0 ? (
+                <div className="h-full grid place-items-center text-[10.5px] text-[var(--gd-ink-muted)]">今日暂无订单</div>
+              ) : (
+                <RevenueChart points={revenueSeries} height={286} />
+              )}
+            </Card>
+
+            <Card
+              title="台位热区"
+              meta={`${metrics.occupied} 桌在席`}
+              className="h-[320px]"
+              onClick={() => jump('tables')}
+            >
+              <div className="p-3 space-y-3 h-full overflow-y-auto">
+                {tableGroups.length === 0 && (
+                  <div className="text-[10.5px] text-[var(--gd-ink-muted)]">暂无台位数据</div>
+                )}
+                {tableGroups.map(([zone, list]) => (
+                  <div key={zone}>
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <span className="text-[10.5px] text-[var(--gd-ink-body)]">{ZONE_LABEL[zone] || zone}</span>
+                      <span className="ops-num text-[10.5px] text-[var(--gd-ink-muted)]">
+                        {list.filter((t) => t.status === 'dining').length}/{list.length}
+                      </span>
+                    </div>
+                    <div className="grid gap-1" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(34px, 1fr))' }}>
+                      {list.map((t) => {
+                        const dining = t.status === 'dining';
+                        const long = dining && (t.elapsedMinutes || 0) >= OPS_THRESHOLDS.longStayMin;
+                        return (
+                          <div
+                            key={t.id}
+                            className="ops-heat-cell h-[30px] grid place-items-center"
+                            title={`${t.code} · ${t.status === 'dining' ? '在席' : t.status === 'cleaning' ? '清台' : t.status === 'reserved' ? '预留' : '空闲'}${t.elapsedMinutes ? ` · ${t.elapsedMinutes}min` : ''}`}
+                            style={{
+                              background: dining
+                                ? long
+                                  ? 'rgba(212,67,51,0.10)'
+                                  : 'var(--gd-brand-soft)'
+                                : t.status === 'cleaning'
+                                ? 'var(--gd-amber-soft)'
+                                : t.status === 'reserved'
+                                ? 'rgba(28,85,152,0.06)'
+                                : '#fff',
+                              borderColor: dining
+                                ? long
+                                  ? 'rgba(212,67,51,0.45)'
+                                  : 'var(--gd-brand-line)'
+                                : 'var(--gd-line-soft)'
+                            }}
+                          >
+                            <span className="ops-num text-[10px] text-[var(--gd-ink-body)]">{t.code}</span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            <Card title="渠道结构 · 今日" meta={`${channels.reduce((s, c) => s + c.count, 0)} 单`} className="h-[220px]">
+              <div className="p-3">
+                <div className="flex h-2.5 w-full overflow-hidden rounded-[1px]">
+                  {channels.map((c) => (
+                    <div
+                      key={c.key}
+                      style={{ width: `${(c.amount / totalChannelAmount) * 100}%`, background: c.color }}
+                      title={`${c.label} ¥${fmtMoney(c.amount)}`}
+                    />
+                  ))}
+                </div>
+                <div className="mt-3 space-y-2">
+                  {channels.map((c) => (
+                    <button
+                      key={c.key}
+                      type="button"
+                      onClick={() => jump('orders')}
+                      className="w-full flex items-center gap-2 text-left cursor-pointer group"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: c.color }} />
+                      <span className="text-[10.5px] text-[var(--gd-ink-body)] group-hover:text-[var(--gd-ink-strong)]">{c.label}</span>
+                      <span className="ops-num text-[10.5px] text-[var(--gd-ink-muted)]">{c.count} 单</span>
+                      <span className="flex-1" />
+                      <span className="ops-num text-[11px] text-[var(--gd-ink-strong)]">¥{fmtMoney(c.amount)}</span>
+                      <span className="ops-num text-[10px] text-[var(--gd-ink-muted)] w-10 text-right">
+                        {((c.amount / totalChannelAmount) * 100).toFixed(0)}%
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </Card>
+
+            <Card title="支付方式 · 今日" meta={`${payments.reduce((s, p) => s + p.count, 0)} 笔`} className="h-[220px]">
+              <div className="p-3 flex items-center gap-4">
+                {(() => {
+                  const palette = ['#2b593f', '#1c5598', '#c26d00', '#8a8a82', '#c4dcbc'];
+                  let acc = 0;
+                  const stops = payments.map((p, i) => {
+                    const from = (acc / totalPaymentAmount) * 360;
+                    acc += p.amount;
+                    const to = (acc / totalPaymentAmount) * 360;
+                    return `${palette[i % palette.length]} ${from}deg ${to}deg`;
+                  });
+                  return (
+                    <div
+                      className="w-[92px] h-[92px] rounded-full shrink-0"
+                      style={{
+                        background: payments.length ? `conic-gradient(${stops.join(',')})` : 'var(--gd-line-soft)',
+                        mask: 'radial-gradient(circle at center, transparent 52%, #000 53%)',
+                        WebkitMask: 'radial-gradient(circle at center, transparent 52%, #000 53%)'
+                      }}
+                      aria-hidden="true"
+                    />
+                  );
+                })()}
+                <div className="flex-1 space-y-2">
+                  {payments.length === 0 && <div className="text-[10.5px] text-[var(--gd-ink-muted)]">今日暂无支付记录</div>}
+                  {payments.map((p) => (
+                    <div key={p.key} className="flex items-center gap-2">
+                      <span className="text-[10.5px] text-[var(--gd-ink-body)] flex-1">{p.label}</span>
+                      <span className="ops-num text-[10.5px] text-[var(--gd-ink-muted)]">{p.count} 笔</span>
+                      <span className="ops-num text-[11px] text-[var(--gd-ink-strong)] w-16 text-right">¥{fmtMoney(p.amount)}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          {/* ⑤ 事件流 */}
+          <div className="p-4 pt-3">
+            <Card
+              title="事件流"
+              meta={
+                <button type="button" onClick={() => setEventsExpanded((v) => !v)} className="inline-flex items-center gap-1 cursor-pointer">
+                  {eventsExpanded ? '收起' : '展开'}
+                  {eventsExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+                </button>
+              }
+            >
+              <ul className="overflow-y-auto divide-y divide-[var(--gd-line-soft)]" style={{ height: eventsExpanded ? 240 : 96 }}>
+                {events.length === 0 && (
+                  <li className="px-3 py-3 text-[10.5px] text-[var(--gd-ink-muted)]">暂无事件</li>
+                )}
+                {events.map((e) => {
+                  const d = new Date(e.at);
+                  const hhmmss = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(
+                    d.getSeconds()
+                  ).padStart(2, '0')}`;
+                  const tone =
+                    e.tone === 'danger'
+                      ? 'var(--gd-danger)'
+                      : e.tone === 'warn'
+                      ? 'var(--gd-amber)'
+                      : e.tone === 'ok'
+                      ? 'var(--gd-brand)'
+                      : 'var(--gd-ink-body)';
+                  return (
+                    <li key={`${e.id}-${e.at}`} className="px-3 py-1.5 flex items-center gap-2">
+                      <span className="ops-num text-[10px] text-[var(--gd-ink-muted)] shrink-0 w-[52px]">{hhmmss}</span>
+                      <span className="w-1 h-1 rounded-full shrink-0" style={{ background: tone }} />
+                      <span className="text-[10.5px] truncate" style={{ color: tone }}>
+                        {e.text}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </Card>
+          </div>
+        </div>
+
+        {/* ④ 异常带 */}
+        <AnomalyBand items={anomalies} collapsed={bandCollapsed} onToggle={() => setBandCollapsed((v) => !v)} onJump={jump} />
+      </div>
+    </div>
+  );
+};
+
+export default OpsDeckV2;

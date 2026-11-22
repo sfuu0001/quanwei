@@ -55,7 +55,6 @@ import {
   Command
 } from 'lucide-react';
 import { GlobalTacticalCommandPalette } from '../common/GlobalTacticalCommandPalette';
-import { MerchantOperationsDeck } from './MerchantOperationsDeck';
 // 【2026-11-19 归一批次三】operations_deck+master_control、materials+sku_params 合并壳
 import { MaterialSkuHub } from './MaterialSkuHub';
 import { MerchantOperationsConsoleReplica } from './console/MerchantOperationsConsoleReplica';
@@ -2159,6 +2158,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
             }}
             showToast={showToast}
             initialView={operationsInitialView}
+            onNavigate={(tab) => setActiveTab(tab as MerchantTab)}
           />
           </Suspense>
         )}

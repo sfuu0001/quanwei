@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { LayoutDashboard, Activity, Radar, ExternalLink } from 'lucide-react';
-import { MerchantOperationsDeck } from './MerchantOperationsDeck';
+import { OpsDeckV2 } from './opsDeck/OpsDeckV2';
 import { MerchantMasterControlCenter } from './MerchantMasterControlCenter';
 import type { Order, TableItem, DishItem } from '../../types';
 
@@ -9,7 +9,7 @@ import type { Order, TableItem, DishItem } from '../../types';
  * ----------------------------------------------------------------------------
  * 原 operations_deck（运营总控）+ master_control（实时漏斗）两个独立 tab 合并为
  * 单一「运营总控」入口，内部双子页签：
- *   · 总览台      → MerchantOperationsDeck（订单/台位总览仪表盘）
+ *   · 总览台      → OpsDeckV2（动态数据大屏，见 deliverables/ops-deck-redesign/DESIGN.md）
  *   · 漏斗与容灾  → MerchantMasterControlCenter（实时漏斗 + 快照恢复入口）
  * 仅收敛 UI 入口，两组件数据通道一字未改（方案 7.4 铁律）。
  * ========================================================================== */
@@ -26,6 +26,8 @@ interface OperationsControlHubProps {
   showToast: (msg: string) => void;
   /** 外部跳转初始视图（如 analytics 页「实时漏斗」按钮） */
   initialView?: OperationsControlView;
+  /** 大屏内指标/异常点击后跳转到对应页签 */
+  onNavigate?: (tab: string) => void;
 }
 
 export const OperationsControlHub: React.FC<OperationsControlHubProps> = ({
@@ -36,7 +38,8 @@ export const OperationsControlHub: React.FC<OperationsControlHubProps> = ({
   onSelectTruckId,
   onDataRestored,
   showToast,
-  initialView = 'deck'
+  initialView = 'deck',
+  onNavigate
 }) => {
   const [subTab, setSubTab] = useState<OperationsControlView>(initialView);
   // 外部跳转（initialView 变化）时跟随切换
@@ -98,12 +101,14 @@ export const OperationsControlHub: React.FC<OperationsControlHubProps> = ({
       </div>
 
       {subTab === 'deck' && (
-        <MerchantOperationsDeck
+        <OpsDeckV2
           orders={orders}
           tables={tables}
+          dishes={dishes}
           selectedTruckId={selectedTruckId}
           onSelectTruckId={onSelectTruckId}
           showToast={showToast}
+          onNavigate={onNavigate}
         />
       )}
       {subTab === 'funnel' && (

@@ -1,0 +1,179 @@
+/* ============================================================================
+ * 运营总控 · 动态数据大屏 —— 令牌与作用域样式
+ * ----------------------------------------------------------------------------
+ * 设计稿：deliverables/ops-deck-redesign/DESIGN.md
+ *
+ * 为什么单独一个命名空间（--gd-*）：
+ * 全站是冷蓝 --sc-*（#006494），而运营总控要与「菜品沽清」页的暖中性 + 深绿对齐。
+ * 两套色板不能混，所以在根节点注入 --gd-*，只影响本页，不污染全局。
+ * ========================================================================== */
+
+.ops-deck-scope {
+  --gd-ink-strong: #37352f;
+  --gd-ink-body: #5a5854;
+  --gd-ink-muted: #787774;
+  --gd-line-main: #e6e6e4;
+  --gd-line-soft: #efefed;
+  --gd-surface: #fbfbfa;
+  --gd-brand: #2b593f;
+  --gd-brand-soft: #edf3ec;
+  --gd-brand-line: #c4dcbc;
+  --gd-danger: #d44333;
+  --gd-info: #1c5598;
+  --gd-amber: #c26d00;
+  --gd-amber-soft: #fdf6e3;
+  --gd-radius-card: 4px;
+  --gd-radius-chip: 2px;
+
+  color: var(--gd-ink-strong);
+  background: #ffffff;
+}
+
+/* ---------- 指挥条 ---------- */
+.ops-bar {
+  height: 52px;
+  border-bottom: 1px solid var(--gd-line-main);
+  background: var(--gd-surface);
+}
+
+/* ---------- 卡片 ---------- */
+.ops-card {
+  border: 1px solid var(--gd-line-main);
+  background: #ffffff;
+  border-radius: var(--gd-radius-card);
+}
+
+.ops-card-title {
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gd-ink-muted);
+  font-weight: 500;
+}
+
+/* ---------- 巨指标 ---------- */
+.ops-kpi-value {
+  /* 1280 以下内容区只有 ~1000px，4 列时单卡不足 260px，40px 会溢出 */
+  font-size: clamp(28px, 2.3vw, 40px);
+  line-height: 1.05;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--gd-ink-strong);
+}
+
+.ops-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 数字滚动 ----------
+ * 结构：每个字符一列，列内「旧值在上、新值在下」，变化时整列上移一屏。
+ * 关键约束：列宽固定为 1ch，容器宽度不随位数变化，避免横向抖动。 */
+.rn-col {
+  display: inline-block;
+  position: relative;
+  width: 1ch;
+  height: 1em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.rn-stack {
+  display: block;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.rn-stack.rn-anim {
+  transform: translateY(-1em);
+}
+
+.rn-cell {
+  display: block;
+  height: 1em;
+  line-height: 1em;
+  text-align: center;
+}
+
+/* 非数字字符（¥ , . : 空格）不做滚动，保持静止 */
+.rn-static {
+  display: inline-block;
+  width: 1ch;
+  text-align: center;
+}
+
+/* ---------- 异常脉冲 ----------
+ * 红线：动效只作用于描边与圆点，绝不作用于文字（文字闪烁不可读） */
+@keyframes ops-pulse-danger {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(212, 67, 51, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(212, 67, 51, 0.55);
+  }
+}
+
+.ops-anomaly-danger {
+  border-color: rgba(212, 67, 51, 0.45);
+  animation: ops-pulse-danger 2s ease-in-out infinite;
+}
+
+.ops-anomaly-danger::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--gd-danger);
+}
+
+@keyframes ops-dot-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ops-dot-danger {
+  animation: ops-dot-breathe 2s ease-in-out infinite;
+}
+
+/* ---------- 热区格子 ---------- */
+.ops-heat-cell {
+  border-radius: 2px;
+  border: 1px solid var(--gd-line-soft);
+  transition: background-color 200ms linear;
+}
+
+/* ---------- 骨架 ---------- */
+@keyframes ops-skeleton {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.ops-skeleton {
+  background-image: linear-gradient(90deg, #efefed 0%, #f7f7f5 50%, #efefed 100%);
+  background-size: 200% 100%;
+  animation: ops-skeleton 1.4s ease-in-out infinite;
+}
+
+/* ---------- 降级：尊重系统「减少动态效果」 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ops-deck-scope *,
+  .ops-deck-scope *::before,
+  .ops-deck-scope *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
