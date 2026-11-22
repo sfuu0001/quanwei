@@ -68,6 +68,21 @@ import { voiceAlerts } from '../../utils/voiceAlertEngine';
 import { businessTransactionEngine } from '../../utils/businessTransactionEngine';
 import { safeGetStorage, safeSetStorage } from '../../utils/safeStorage';
 import { merchantEventBus } from '../../utils/merchantEventBus';
+import { useBodyScrollLock } from '../../styles/scTokens';
+import {
+  DESKTOP_EASE,
+  DESKTOP_SPRING_SNAPPY,
+  DESKTOP_SPRING_PANEL,
+  AnimatedCounter,
+  DesktopModalBackdrop,
+  DesktopModalPanel,
+  DesktopPopover,
+  DesktopCollapse
+} from '../motion/DesktopMotionPrimitives';
+import {
+  useHoverDropdown,
+  DesktopHoverSelect
+} from '../motion/DesktopHoverDropdown';
 import {
   getWaitingQueue,
   saveWaitingQueue,
@@ -91,6 +106,9 @@ export interface MerchantTablesV2Props {
   onSyncOrderItems?: (orderNo: string, items: TableDishItem[]) => void;
   onVoidTableOrder?: (tableId: string, reason: string, targetStatus?: 'idle' | 'cleaning') => void;
   showToast: (msg: string, detail?: string) => void;
+  onOpenCommandPalette?: () => void;
+  onBroadcastCall?: () => void;
+  focusedTableSignal?: { code: string; seq: number } | null;
 }
 
 export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
@@ -104,52 +122,159 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
   onUpdateTable,
   onSyncOrderItems,
   onVoidTableOrder,
-  showToast
+  showToast,
+  onOpenCommandPalette,
+  onBroadcastCall,
+  focusedTableSignal
 }) => {
   // 区域筛选
   const [selectedZone, setSelectedZone] = useState<TableZone>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // 顶栏条件筛选下拉菜单控制 (超过3个条件时自动生成)
+  // 顶栏条件筛选下拉菜单控制 (同级浮层互斥关闭)
   const [isZoneDropdownOpen, setIsZoneDropdownOpen] = useState<boolean>(false);
   const zoneDropdownRef = useRef<HTMLDivElement>(null);
 
-  // 卡片操作快捷菜单控制 (超过3个动作按键时自动生成)
+  // 小屏隐藏项统一收敛至「协同工具」下拉菜单
+  const [isSynergyToolsOpen, setIsSynergyToolsOpen] = useState<boolean>(false);
+  const synergyToolsRef = useRef<HTMLDivElement>(null);
+
+  // 卡片操作快捷菜单控制
   const [openCardMenuTableId, setOpenCardMenuTableId] = useState<string | null>(null);
   const cardMenuRef = useRef<HTMLDivElement>(null);
 
-  // 监听外部点击与 Esc 关闭下拉菜单
-  useEffect(() => {
-    const handleOutsideClick = (e: MouseEvent) => {
-      if (zoneDropdownRef.current && !zoneDropdownRef.current.contains(e.target as Node)) {
-        setIsZoneDropdownOpen(false);
-      }
-      if (cardMenuRef.current && !cardMenuRef.current.contains(e.target as Node)) {
-        setOpenCardMenuTableId(null);
-      }
-    };
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setIsZoneDropdownOpen(false);
-        setOpenCardMenuTableId(null);
-      }
-    };
-    document.addEventListener('mousedown', handleOutsideClick);
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', handleOutsideClick);
-      window.removeEventListener('keydown', handleKeyDown);
-    };
+  // 桌面端悬停展开下拉菜单控制器（分区更多 / 协同工具 / 卡片更多）
+  const zoneDropdownHover = useHoverDropdown({
+    isOpen: isZoneDropdownOpen,
+    onOpenChange: setIsZoneDropdownOpen,
+    onBeforeOpen: () => {
+      setIsSynergyToolsOpen(false);
+      setOpenCardMenuTableId(null);
+    },
+  });
+
+  const synergyToolsHover = useHoverDropdown({
+    isOpen: isSynergyToolsOpen,
+    onOpenChange: setIsSynergyToolsOpen,
+    onBeforeOpen: () => {
+      setIsZoneDropdownOpen(false);
+      setOpenCardMenuTableId(null);
+    },
+  });
+
+  const cardMenuOpenTimerRef = useRef<number | null>(null);
+  const cardMenuCloseTimerRef = useRef<number | null>(null);
+  const cardMenuOpenedByHoverRef = useRef<{ tableId: string; at: number } | null>(null);
+
+  const clearCardMenuTimers = useCallback(() => {
+    if (cardMenuOpenTimerRef.current !== null) {
+      window.clearTimeout(cardMenuOpenTimerRef.current);
+      cardMenuOpenTimerRef.current = null;
+    }
+    if (cardMenuCloseTimerRef.current !== null) {
+      window.clearTimeout(cardMenuCloseTimerRef.current);
+      cardMenuCloseTimerRef.current = null;
+    }
   }, []);
 
-  // 等位队列展开收起控制面板
-  const [isWaitingQueueOpen, setIsWaitingQueueOpen] = useState<boolean>(true);
+  useEffect(() => clearCardMenuTimers, [clearCardMenuTimers]);
+
+  const canHoverOpenMenu = () =>
+    typeof window === 'undefined' ||
+    !window.matchMedia ||
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  const handleCardMenuEnter = useCallback(
+    (tableId: string) => {
+      if (!canHoverOpenMenu()) return;
+      if (cardMenuCloseTimerRef.current !== null) {
+        window.clearTimeout(cardMenuCloseTimerRef.current);
+        cardMenuCloseTimerRef.current = null;
+      }
+      if (openCardMenuTableId === tableId) return;
+      if (cardMenuOpenTimerRef.current !== null) {
+        window.clearTimeout(cardMenuOpenTimerRef.current);
+      }
+      cardMenuOpenTimerRef.current = window.setTimeout(() => {
+        cardMenuOpenTimerRef.current = null;
+        setIsZoneDropdownOpen(false);
+        setIsSynergyToolsOpen(false);
+        cardMenuOpenedByHoverRef.current = { tableId, at: performance.now() };
+        setOpenCardMenuTableId(tableId);
+      }, 65);
+    },
+    [openCardMenuTableId]
+  );
+
+  const handleCardMenuLeave = useCallback(
+    (tableId: string) => {
+      if (cardMenuOpenTimerRef.current !== null) {
+        window.clearTimeout(cardMenuOpenTimerRef.current);
+        cardMenuOpenTimerRef.current = null;
+      }
+      if (openCardMenuTableId !== tableId || !canHoverOpenMenu()) return;
+      if (cardMenuCloseTimerRef.current !== null) {
+        window.clearTimeout(cardMenuCloseTimerRef.current);
+      }
+      cardMenuCloseTimerRef.current = window.setTimeout(() => {
+        cardMenuCloseTimerRef.current = null;
+        setOpenCardMenuTableId((prev) => (prev === tableId ? null : prev));
+      }, 160);
+    },
+    [openCardMenuTableId]
+  );
+
+  const handleCardMenuClick = useCallback(
+    (tableId: string, e: React.MouseEvent) => {
+      e.stopPropagation();
+      if (openCardMenuTableId !== tableId) {
+        clearCardMenuTimers();
+        setIsZoneDropdownOpen(false);
+        setIsSynergyToolsOpen(false);
+        setOpenCardMenuTableId(tableId);
+        return;
+      }
+      const hoverMeta = cardMenuOpenedByHoverRef.current;
+      if (hoverMeta && hoverMeta.tableId === tableId && performance.now() - hoverMeta.at < 320) {
+        cardMenuOpenedByHoverRef.current = null;
+        clearCardMenuTimers();
+        return;
+      }
+      clearCardMenuTimers();
+      setOpenCardMenuTableId(null);
+    },
+    [clearCardMenuTimers, openCardMenuTableId]
+  );
+
+  // 等位队列、遥测态势、智能撮合可收拢控制（默认收拢，优先呈现台位矩阵）
+  const [isWaitingQueueOpen, setIsWaitingQueueOpen] = useState<boolean>(false);
+  const [isTelemetryExpanded, setIsTelemetryExpanded] = useState<boolean>(false);
+  const [isSmartMatchExpanded, setIsSmartMatchExpanded] = useState<boolean>(false);
 
   // 展开菜品列表状态管理 (各桌单独展开)
   const [expandedTableDishes, setExpandedTableDishes] = useState<Record<string, boolean>>({});
 
   // 订单号已复制高亮反馈
   const [copiedOrderMap, setCopiedOrderMap] = useState<Record<string, boolean>>({});
+
+  // 桌台聚焦信号与状态变更闪光灯信标
+  const [focusedTableId, setFocusedTableId] = useState<string | null>(null);
+  const [mutatedTableMap, setMutatedTableMap] = useState<Record<string, number>>({});
+  const tableCardRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  const triggerTableMutationBeacon = useCallback((tableId: string) => {
+    if (!tableId) return;
+    const stamp = Date.now();
+    setMutatedTableMap((prev) => ({ ...prev, [tableId]: stamp }));
+    setTimeout(() => {
+      setMutatedTableMap((prev) => {
+        if (prev[tableId] !== stamp) return prev;
+        const next = { ...prev };
+        delete next[tableId];
+        return next;
+      });
+    }, 1800);
+  }, []);
 
   // 选中用于出餐大屏 / 详情下钻的桌台
   const [selectedTableForDetail, setSelectedTableForDetail] = useState<TableItem | null>(null);
@@ -162,8 +287,94 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
   const [isBatchPrintModalOpen, setIsBatchPrintModalOpen] = useState<boolean>(false);
   const [selectedTable, setSelectedTable] = useState<TableItem | null>(null);
   const [activeSynergySession, setActiveSynergySession] = useState<TableSession | null>(null);
+  const lastSynergySessionRef = useRef<TableSession | null>(null);
+  if (activeSynergySession) {
+    lastSynergySessionRef.current = activeSynergySession;
+  }
   const [isCctvModalOpen, setIsCctvModalOpen] = useState<boolean>(false);
   const [cctvTargetTable, setCctvTargetTable] = useState<TableItem | null>(null);
+
+  // 作废原因状态提前声明以便 Esc 逐级关闭内联自定义表单
+  const [voidTargetTable, setVoidTargetTable] = useState<TableItem | null>(null);
+  const [voidReason, setVoidReason] = useState<string>('顾客退单/未就餐离店');
+  const [customVoidReason, setCustomVoidReason] = useState<string>('');
+  const [voidTargetStatus, setVoidTargetStatus] = useState<'idle' | 'cleaning'>('idle');
+
+  // 弹窗开启时锁定背景滚动
+  useBodyScrollLock(
+    Boolean(activeModal || isBatchPrintModalOpen || activeSynergySession || isCctvModalOpen)
+  );
+
+  // 来自全局指令台的桌台跳转信号
+  useEffect(() => {
+    if (!focusedTableSignal?.code) return;
+    setSelectedZone('all');
+    setSearchQuery(focusedTableSignal.code);
+    setIsZoneDropdownOpen(false);
+    setIsSynergyToolsOpen(false);
+    setOpenCardMenuTableId(null);
+    const matched = tables.find(
+      (t) => t.code.toLowerCase() === focusedTableSignal.code.toLowerCase()
+    );
+    if (matched) {
+      setFocusedTableId(matched.id);
+      if (matched.status === 'dining') {
+        setSelectedTableForDetail(matched);
+      }
+      requestAnimationFrame(() => {
+        tableCardRefs.current[matched.id]?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest'
+        });
+      });
+      const timer = setTimeout(() => {
+        setFocusedTableId((prev) => (prev === matched.id ? null : prev));
+      }, 2200);
+      return () => clearTimeout(timer);
+    }
+  }, [focusedTableSignal, tables]);
+
+  // 监听外部点击与 Esc 逐级关闭 (内联表单 -> 同级浮层 -> 弹窗 -> 分栏详情)
+  useEffect(() => {
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (zoneDropdownRef.current && !zoneDropdownRef.current.contains(e.target as Node)) {
+        setIsZoneDropdownOpen(false);
+      }
+      if (synergyToolsRef.current && !synergyToolsRef.current.contains(e.target as Node)) {
+        setIsSynergyToolsOpen(false);
+      }
+      if (cardMenuRef.current && !cardMenuRef.current.contains(e.target as Node)) {
+        setOpenCardMenuTableId(null);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (isZoneDropdownOpen || isSynergyToolsOpen || openCardMenuTableId) {
+        setIsZoneDropdownOpen(false);
+        setIsSynergyToolsOpen(false);
+        setOpenCardMenuTableId(null);
+        return;
+      }
+      if (activeModal === 'voidOrder' && voidReason === '自定义输入') {
+        setVoidReason('顾客退单/未就餐离店');
+        setCustomVoidReason('');
+        return;
+      }
+      if (activeModal) {
+        setActiveModal(null);
+        return;
+      }
+      if (selectedTableForDetail) {
+        setSelectedTableForDetail(null);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isZoneDropdownOpen, isSynergyToolsOpen, openCardMenuTableId, activeModal, voidReason, selectedTableForDetail]);
 
   /**
    * 监控台统一入口（S3 权限门禁）：
@@ -186,12 +397,6 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
     },
     [showToast]
   );
-
-  // 作废弹窗
-  const [voidTargetTable, setVoidTargetTable] = useState<TableItem | null>(null);
-  const [voidReason, setVoidReason] = useState<string>('顾客退单/未就餐离店');
-  const [customVoidReason, setCustomVoidReason] = useState<string>('');
-  const [voidTargetStatus, setVoidTargetStatus] = useState<'idle' | 'cleaning'>('idle');
 
   // 等位与自动流转
   const [waitingQueue, setWaitingQueue] = useState<WaitingTableItem[]>(() => getWaitingQueue());
@@ -315,6 +520,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
     const activeWaitings = waitingQueue.filter((w) => w.status === 'waiting');
     if (autoTransferOnClean && activeWaitings.length > 0) {
       const res = onTableCleanedRelease(tbl.id);
+      triggerTableMutationBeacon(tbl.id);
       if (res.transferred && res.waitingItem && res.updatedTable) {
         voiceAlerts.speakText(
           `请等位单号 ${res.waitingItem.code}，${res.waitingItem.guests}位贵宾，到 ${res.updatedTable.code} 号桌就座用餐！`,
@@ -333,6 +539,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
       setActiveModal('cleanPrompt');
     } else {
       onReleaseTable(tbl.id);
+      triggerTableMutationBeacon(tbl.id);
       showToast(`桌台 ${tbl.code} 保洁归位，已恢复空闲就绪！`);
     }
   };
@@ -375,18 +582,20 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
 
   const handleConfirmVoidOrder = () => {
     if (!voidTargetTable) return;
+    const targetId = voidTargetTable.id;
     const finalReason = voidReason === '自定义输入' ? customVoidReason.trim() || '前台手动作废' : voidReason;
     if (onVoidTableOrder) {
-      onVoidTableOrder(voidTargetTable.id, finalReason, voidTargetStatus);
+      onVoidTableOrder(targetId, finalReason, voidTargetStatus);
     } else {
       businessTransactionEngine.executeVoidTableOrder({
-        tableId: voidTargetTable.id,
+        tableId: targetId,
         reason: finalReason,
         targetStatus: voidTargetStatus,
         operatorName: '工控前台值班领班',
         showToast
       });
     }
+    triggerTableMutationBeacon(targetId);
     setActiveModal(null);
     setVoidTargetTable(null);
   };
@@ -429,10 +638,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
 
   // 区域定义 (条件筛选选项)
   const zoneOptions: { id: TableZone; label: string; count: number }[] = [
-    { id: 'all', label: '全部台位', count: tables.length },
-    { id: 'patio', label: '餐车外摆区', count: tables.filter((t) => t.zone === 'patio').length },
-    { id: 'hall', label: '室内散座', count: tables.filter((t) => t.zone === 'hall').length },
-    { id: 'booth', label: '雅致卡座', count: tables.filter((t) => t.zone === 'booth').length }
+    { id: 'all', label: '全部', count: tables.length },
+    { id: 'patio', label: '外摆', count: tables.filter((t) => t.zone === 'patio').length },
+    { id: 'hall', label: '散座', count: tables.filter((t) => t.zone === 'hall').length },
+    { id: 'booth', label: '卡座', count: tables.filter((t) => t.zone === 'booth').length }
   ];
 
   // 条件按钮超过3个时自动创建下拉菜单栏
@@ -517,22 +726,28 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
     const freshTable =
       tables.find((t) => t.id === selectedTableForDetail.id) || selectedTableForDetail;
     return (
-      <div className="space-y-2">
-        <div className="flex items-center justify-between bg-white border border-[var(--sc-line-strong)] px-3.5 py-2.5 rounded-[var(--sc-radius-sm)] shadow-2xs">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.985 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.22, ease: DESKTOP_EASE }}
+        className="space-y-2"
+      >
+        <div className="flex items-center justify-between bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] px-3.5 py-2.5 rounded-[var(--sc-radius-sm)] shadow-2xs">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-xs bg-neutral-900 text-white px-2 py-0.5 rounded-[var(--sc-radius-sm)]">
+            <span className="font-bold text-xs bg-[var(--sc-brand-deep)] text-white px-2 py-0.5 rounded-[var(--sc-radius-xs)] tabular-nums">
               {freshTable.code} 桌
             </span>
-            <span className="text-xs text-neutral-800 font-bold">全屏传菜与出餐大屏模式</span>
+            <span className="text-xs text-[var(--sc-ink-strong)] font-bold">全屏传菜与出餐大屏模式</span>
           </div>
-          <button
+          <motion.button
+            whileTap={{ scale: 0.96 }}
             type="button"
             onClick={() => setDetailViewMode('split')}
-            className="px-3 py-1.5 text-xs font-bold bg-neutral-900 text-white rounded-[var(--sc-radius-sm)] hover:bg-black transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
+            className="sc-btn-press px-3 py-1.5 text-xs font-bold bg-[var(--sc-brand-deep)] text-white rounded-[var(--sc-radius-sm)] hover:bg-neutral-900 flex items-center gap-1.5 cursor-pointer shadow-2xs"
           >
             <Minimize2 className="w-3.5 h-3.5" />
             <span>还原右侧画中画分栏</span>
-          </button>
+          </motion.button>
         </div>
         <TableDishProgressView
           table={freshTable}
@@ -554,508 +769,882 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
           }}
           showToast={showToast}
         />
-      </div>
+      </motion.div>
     );
   }
 
   return (
-    <div className="w-full space-y-3 font-sans text-neutral-900 selection:bg-[var(--sc-brand-primary)]/15">
-
-
+    <div className="w-full space-y-3 font-sans text-[var(--sc-ink-strong)] selection:bg-[#006494]/15">
       {/* ========================================================================= */}
       {/* 2. 全端自适应工业精密台位矩阵 (Responsive Precision Matrix)               */}
       {/* ========================================================================= */}
       <div className="space-y-3">
-        {/* 单排一体化调度顶栏 */}
-        <div className="bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] p-2.5 shadow-2xs flex items-center justify-between gap-3 overflow-x-auto scrollbar-none flex-nowrap">
-          {/* 左侧：主控胶囊 + 区域胶囊按钮组 */}
-          <div className="flex items-center gap-2 shrink-0">
-            {/* 标志性主控胶囊 */}
-            <div className="h-8 px-3 rounded-full border border-neutral-900 bg-white flex items-center gap-2 shadow-2xs shrink-0">
-              <UtensilsCrossed className="w-3.5 h-3.5 text-neutral-950" />
-              <span className="text-xs font-bold tracking-tight text-neutral-950 whitespace-nowrap">
-                堂食台位精密矩阵 V2
-              </span>
-              <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0 animate-pulse" />
+        {/* 一体化台位调度中枢（顶栏筛选/操作 + 遥测态势 + 智能撮合收拢为单卡） */}
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.24, ease: DESKTOP_EASE }}
+          className="bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-md)] shadow-2xs divide-y divide-[var(--sc-line-soft)]"
+        >
+          {/* Row 1: 标题、分段分区、搜索与紧凑动作组 */}
+          <div className="px-3 py-2 flex items-center justify-between gap-2 flex-wrap xl:flex-nowrap">
+            <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+              <div className="flex items-center gap-1.5 pr-2.5 border-r border-[var(--sc-line-soft)] shrink-0">
+                <UtensilsCrossed className="w-4 h-4 text-[var(--sc-brand-primary)] shrink-0" />
+                <span className="text-[13px] font-extrabold tracking-tight text-[var(--sc-ink-strong)] whitespace-nowrap">
+                  台位矩阵
+                </span>
+              </div>
+
+              {/* 锐利分段分区控件 */}
+              <div
+                className="inline-flex items-center gap-0.5 bg-[var(--sc-surface-sunken)] p-0.5 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-soft)] shrink-0 relative"
+                ref={zoneDropdownRef}
+              >
+                {visibleZoneOptions.map((zone) => {
+                  const isSelected = selectedZone === zone.id;
+                  return (
+                    <button
+                      key={zone.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedZone(zone.id);
+                        setIsZoneDropdownOpen(false);
+                        setIsSynergyToolsOpen(false);
+                        setOpenCardMenuTableId(null);
+                      }}
+                      className={`sc-tab-hover relative h-7 px-2 rounded-[var(--sc-radius-xs)] text-[11.5px] flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors duration-150 ${
+                        isSelected
+                          ? 'text-[var(--sc-brand-primary)] font-bold'
+                          : 'text-[var(--sc-ink-body)] font-medium hover:text-[var(--sc-ink-strong)] hover:bg-[var(--sc-surface-high)]'
+                      }`}
+                    >
+                      {isSelected && (
+                        <motion.span
+                          layoutId="matrix-zone-pill"
+                          transition={DESKTOP_SPRING_SNAPPY}
+                          className="absolute inset-0 bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-xs)] shadow-2xs"
+                        />
+                      )}
+                      <span className="relative z-10">{zone.label}</span>
+                      <span
+                        className={`relative z-10 text-[10px] px-1 py-0.2 rounded-[var(--sc-radius-xs)] tabular-nums font-bold ${
+                          isSelected
+                            ? 'bg-[var(--sc-brand-primary-soft)] text-[var(--sc-brand-primary)]'
+                            : 'bg-[var(--sc-surface-chip)] text-[var(--sc-ink-muted)]'
+                        }`}
+                      >
+                        {zone.count}
+                      </span>
+                    </button>
+                  );
+                })}
+
+                {isZoneDropdownNeeded && (
+                  <div
+                    className="relative"
+                    onMouseEnter={zoneDropdownHover.handleMouseEnter}
+                    onMouseLeave={zoneDropdownHover.handleMouseLeave}
+                  >
+                    <button
+                      type="button"
+                      onClick={zoneDropdownHover.handleTriggerClick}
+                      className={`sc-tab-hover relative h-7 px-2 rounded-[var(--sc-radius-xs)] text-[11.5px] flex items-center gap-1 whitespace-nowrap cursor-pointer transition-colors duration-150 ${
+                        isOverflowZoneSelected
+                          ? 'text-[var(--sc-brand-primary)] font-bold'
+                          : 'text-[var(--sc-ink-body)] font-medium hover:text-[var(--sc-ink-strong)] hover:bg-[var(--sc-surface-high)]'
+                      }`}
+                      title="更多分区"
+                    >
+                      {isOverflowZoneSelected && (
+                        <motion.span
+                          layoutId="matrix-zone-pill"
+                          transition={DESKTOP_SPRING_SNAPPY}
+                          className="absolute inset-0 bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-xs)] shadow-2xs"
+                        />
+                      )}
+                      <span className="relative z-10">
+                        {isOverflowZoneSelected && selectedOverflowZone
+                          ? selectedOverflowZone.label
+                          : '更多'}
+                      </span>
+                      <span
+                        className={`relative z-10 text-[10px] px-1 py-0.2 rounded-[var(--sc-radius-xs)] tabular-nums font-bold ${
+                          isOverflowZoneSelected
+                            ? 'bg-[var(--sc-brand-primary-soft)] text-[var(--sc-brand-primary)]'
+                            : 'bg-[var(--sc-surface-chip)] text-[var(--sc-ink-muted)]'
+                        }`}
+                      >
+                        {isOverflowZoneSelected && selectedOverflowZone
+                          ? selectedOverflowZone.count
+                          : `+${overflowZoneOptions.length}`}
+                      </span>
+                      <motion.span
+                        animate={{ rotate: isZoneDropdownOpen ? 180 : 0 }}
+                        transition={{ duration: 0.18, ease: DESKTOP_EASE }}
+                        className="relative z-10 inline-flex"
+                      >
+                        <ChevronDown
+                          className={`w-3 h-3 ${
+                            isZoneDropdownOpen ? 'text-[var(--sc-brand-primary)]' : 'text-[var(--sc-ink-muted)]'
+                          }`}
+                        />
+                      </motion.span>
+                    </button>
+
+                    <AnimatePresence>
+                      {isZoneDropdownOpen && (
+                        <DesktopPopover
+                          origin="top"
+                          onPointerDown={zoneDropdownHover.handlePopoverPointerDown}
+                          className="absolute left-0 top-full mt-1.5 min-w-[168px] rounded-[var(--sc-radius-md)] bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] shadow-xl p-1.5 z-50 space-y-0.5 before:content-[''] before:absolute before:-top-2 before:left-0 before:right-0 before:h-2"
+                        >
+                          <div className="px-2 py-1 text-[10px] font-bold text-[var(--sc-ink-muted)] border-b border-[var(--sc-line-soft)] mb-1 flex items-center justify-between">
+                            <span>分区筛选</span>
+                            <span className=" tabular-nums">{overflowZoneOptions.length}项</span>
+                          </div>
+                          {overflowZoneOptions.map((zone) => {
+                            const isSelected = selectedZone === zone.id;
+                            return (
+                              <button
+                                key={zone.id}
+                                type="button"
+                                onClick={() => {
+                                  setSelectedZone(zone.id);
+                                  zoneDropdownHover.closeNow();
+                                }}
+                                className={`sc-row-hover w-full flex items-center justify-between px-2.5 py-1.5 rounded-[var(--sc-radius-sm)] text-xs cursor-pointer ${
+                                  isSelected
+                                    ? 'bg-[var(--sc-brand-primary-soft)] text-[var(--sc-brand-primary)] font-bold'
+                                    : 'text-[var(--sc-ink-strong)] font-medium'
+                                }`}
+                              >
+                                <span>{zone.label}</span>
+                                <div className="flex items-center gap-1.5">
+                                  <span
+                                    className={`text-[10px] px-1.5 py-0.2 rounded-[var(--sc-radius-xs)] font-bold tabular-nums ${
+                                      isSelected
+                                        ? 'bg-[var(--sc-brand-primary)] text-white'
+                                        : 'bg-[var(--sc-surface-chip)] text-[var(--sc-ink-body)]'
+                                    }`}
+                                  >
+                                    {zone.count}
+                                  </span>
+                                  {isSelected && <Check className="w-3.5 h-3.5 text-[var(--sc-brand-primary)]" />}
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </DesktopPopover>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                )}
+              </div>
             </div>
 
-            {/* 分区胶囊筛选 (条件按钮超过3个时自动创建下拉菜单栏) */}
-            <div className="flex items-center gap-1.5 shrink-0 relative" ref={zoneDropdownRef}>
-              {visibleZoneOptions.map((zone) => {
-                const isSelected = selectedZone === zone.id;
-                return (
-                  <button
-                    key={zone.id}
+            {/* 右侧：搜索框 + 主开台 + 合并分段工具条 */}
+            <div className="flex items-center gap-2 min-w-0 ml-auto">
+              <div className="relative w-32 sm:w-40 lg:w-44 shrink-0">
+                <Search className="w-3.5 h-3.5 text-[var(--sc-ink-muted)] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="桌号/单号/菜品"
+                  className="sc-input w-full h-8 pl-8 pr-7 text-[16px] md:text-xs touch-manipulation"
+                />
+                <AnimatePresence>
+                  {searchQuery && (
+                    <motion.button
+                      initial={{ opacity: 0, scale: 0.7 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.7 }}
+                      whileHover={{ scale: 1.12 }}
+                      whileTap={{ scale: 0.9 }}
+                      transition={{ duration: 0.14, ease: DESKTOP_EASE }}
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      className="sc-icon-btn-press sc-icon-close absolute right-2 top-1/2 -translate-y-1/2 text-[var(--sc-ink-muted)] hover:text-[var(--sc-ink-strong)] cursor-pointer"
+                    >
+                      <X className="w-3 h-3" />
+                    </motion.button>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* 主操作：开台 */}
+              <motion.button
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ duration: 0.14, ease: DESKTOP_EASE }}
+                type="button"
+                onClick={handleQuickOpenTable}
+                className="sc-btn-press sc-btn-sheen sc-icon-plus-spin h-8 px-3 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] hover:bg-[#00537a] text-white text-xs font-bold flex items-center gap-1 cursor-pointer shrink-0 shadow-2xs"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>开台</span>
+              </motion.button>
+
+              {/* 合并次级操作分段组：等位 / CCTV / 工具 */}
+              <div className="relative shrink-0" ref={synergyToolsRef}>
+                <div className="inline-flex items-center h-8 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] bg-[var(--sc-surface-base)] divide-x divide-[var(--sc-line-soft)] overflow-hidden shadow-2xs">
+                  <motion.button
+                    whileTap={{ scale: 0.96 }}
+                    type="button"
+                    onClick={() => setIsWaitingQueueOpen((prev) => !prev)}
+                    className={`sc-seg-btn h-full px-2.5 text-xs font-semibold hidden sm:flex items-center gap-1.5 cursor-pointer ${
+                      isWaitingQueueOpen
+                        ? 'bg-[var(--sc-brand-primary-soft)] text-[var(--sc-brand-primary)]'
+                        : 'bg-[var(--sc-surface-base)] hover:bg-[var(--sc-surface-high)] text-[var(--sc-ink-strong)]'
+                    }`}
+                    title="等位队列"
+                  >
+                    <ListOrdered className="w-3.5 h-3.5" />
+                    <span>等位</span>
+                    {waitingGuestsCount > 0 && (
+                      <span className="bg-[var(--sc-state-warn)] text-white text-[10px] font-bold tabular-nums px-1 py-0.2 rounded-[var(--sc-radius-xs)] leading-none">
+                        {waitingGuestsCount}
+                      </span>
+                    )}
+                  </motion.button>
+
+                  <motion.button
+                    whileTap={{ scale: 0.96 }}
                     type="button"
                     onClick={() => {
-                      setSelectedZone(zone.id);
-                      setIsZoneDropdownOpen(false);
+                      const defaultTbl =
+                        tables.find((t) => t.code === 'A2') ||
+                        tables.find((t) => t.status === 'dining') ||
+                        tables[0];
+                      openCctvMonitor(defaultTbl);
                     }}
-                    className={`h-8 px-3 rounded-full text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap cursor-pointer shadow-2xs ${
-                      isSelected
-                        ? 'bg-white border border-emerald-600 text-emerald-700 ring-1.5 ring-emerald-600/15 shadow-xs'
-                        : 'bg-white text-neutral-600 border border-[var(--sc-line-soft)] hover:bg-neutral-50 hover:text-neutral-900 hover:border-neutral-300'
-                    }`}
+                    className="sc-seg-btn sc-btn-dark-glow h-full px-2.5 bg-[var(--sc-brand-deep)] hover:bg-[#001a33] text-white text-xs font-bold hidden xl:flex items-center gap-1.5 cursor-pointer"
+                    title="全景CCTV"
                   >
-                    <span>{zone.label}</span>
-                    <span
-                      className={`text-[11px] px-1.5 py-0.2 rounded-full font-semibold ${
-                        isSelected
-                          ? 'bg-emerald-50 text-emerald-700'
-                          : 'bg-neutral-100 text-neutral-500'
-                      }`}
-                    >
-                      {zone.count}
-                    </span>
-                  </button>
-                );
-              })}
+                    <Radio className="w-3.5 h-3.5 text-[var(--sc-brand-accent)]" />
+                    <span>CCTV</span>
+                  </motion.button>
 
-              {/* 条件按钮超过3个时自动生成的下拉菜单栏 */}
-              {isZoneDropdownNeeded && (
-                <div className="relative">
-                  <button
+                  <motion.button
+                    whileTap={{ scale: 0.96 }}
                     type="button"
-                    onClick={() => setIsZoneDropdownOpen((prev) => !prev)}
-                    className={`h-8 px-3 rounded-full text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap cursor-pointer shadow-2xs ${
-                      isOverflowZoneSelected
-                        ? 'bg-white border border-emerald-600 text-emerald-700 ring-1.5 ring-emerald-600/15 shadow-xs'
-                        : 'bg-white text-neutral-600 border border-[var(--sc-line-soft)] hover:bg-neutral-50 hover:text-neutral-900 hover:border-neutral-300'
+                    onMouseEnter={synergyToolsHover.handleMouseEnter}
+                    onMouseLeave={synergyToolsHover.handleMouseLeave}
+                    onClick={synergyToolsHover.handleTriggerClick}
+                    className={`sc-seg-btn h-full px-2.5 text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
+                      isSynergyToolsOpen
+                        ? 'bg-[var(--sc-brand-deep)] text-white'
+                        : 'bg-[var(--sc-surface-raised)] text-[var(--sc-ink-strong)] hover:bg-[var(--sc-surface-alt)]'
                     }`}
-                    title="展开更多分区条件"
+                    title="更多工具"
                   >
-                    <span>
-                      {isOverflowZoneSelected && selectedOverflowZone
-                        ? selectedOverflowZone.label
-                        : '更多分区'}
-                    </span>
-                    <span
-                      className={`text-[11px] px-1.5 py-0.2 rounded-full font-semibold ${
-                        isOverflowZoneSelected
-                          ? 'bg-emerald-50 text-emerald-700'
-                          : 'bg-neutral-100 text-neutral-500'
-                      }`}
-                    >
-                      {isOverflowZoneSelected && selectedOverflowZone
-                        ? selectedOverflowZone.count
-                        : `+${overflowZoneOptions.length}`}
-                    </span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-normal ${
-                        isZoneDropdownOpen ? 'rotate-180 text-emerald-700' : 'text-neutral-400'
-                      }`}
-                    />
-                  </button>
-
-                  <AnimatePresence>
-                    {isZoneDropdownOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -4, scale: 0.96 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -4, scale: 0.96 }}
-                        transition={{ duration: 0.15, ease: 'easeOut' }}
-                        className="absolute left-0 top-full mt-1.5 min-w-[200px] rounded-xl backdrop-blur-xl bg-white/95 border border-neutral-200/90 shadow-xl shadow-neutral-950/10 p-1.5 z-50 space-y-0.5"
-                      >
-                        <div className="px-2.5 py-1 text-[11px] font-semibold text-neutral-400 uppercase tracking-wider border-b border-neutral-100 mb-1 flex items-center justify-between">
-                          <span>扩展条件筛选</span>
-                          <span className="text-[11px] text-neutral-400">{overflowZoneOptions.length} 个条件</span>
-                        </div>
-                        {overflowZoneOptions.map((zone) => {
-                          const isSelected = selectedZone === zone.id;
-                          return (
-                            <button
-                              key={zone.id}
-                              type="button"
-                              onClick={() => {
-                                setSelectedZone(zone.id);
-                                setIsZoneDropdownOpen(false);
-                              }}
-                              className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs transition-colors cursor-pointer ${
-                                isSelected
-                                  ? 'bg-neutral-900/[0.07] text-neutral-950 font-bold'
-                                  : 'text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950 font-medium'
-                              }`}
-                            >
-                              <div className="flex items-center gap-2">
-                                <span
-                                  className={`w-1.5 h-1.5 rounded-full ${
-                                    isSelected ? 'bg-emerald-600' : 'bg-neutral-300'
-                                  }`}
-                                />
-                                <span>{zone.label}</span>
-                              </div>
-                              <div className="flex items-center gap-1.5">
-                                <span
-                                  className={`text-[11px] px-1.5 py-0.2 rounded-full font-semibold ${
-                                    isSelected
-                                      ? 'bg-emerald-50 text-emerald-700'
-                                      : 'bg-neutral-100 text-neutral-500'
-                                  }`}
-                                >
-                                  {zone.count}
-                                </span>
-                                {isSelected && <Check className="w-3.5 h-3.5 text-emerald-600" />}
-                              </div>
-                            </button>
-                          );
-                        })}
-                      </motion.div>
+                    <Layers className={`w-3.5 h-3.5 ${isSynergyToolsOpen ? 'text-[var(--sc-brand-accent)]' : 'text-[var(--sc-brand-primary)]'}`} />
+                    <span>工具</span>
+                    {cleaningCount > 0 && (
+                      <span className="bg-[var(--sc-state-warn)] text-white text-[10px] font-bold tabular-nums px-1 py-0.2 rounded-[var(--sc-radius-xs)] leading-none">
+                        {cleaningCount}
+                      </span>
                     )}
-                  </AnimatePresence>
+                    <motion.span
+                      animate={{ rotate: isSynergyToolsOpen ? 180 : 0 }}
+                      transition={{ duration: 0.18, ease: DESKTOP_EASE }}
+                      className="inline-flex"
+                    >
+                      <ChevronDown className="w-3 h-3" />
+                    </motion.span>
+                  </motion.button>
                 </div>
-              )}
-            </div>
-          </div>
 
-          {/* 右侧：搜索栏 + 工控操作按钮组 */}
-          <div className="flex items-center gap-2 min-w-0">
-            {/* 搜索框 */}
-            <div className="relative w-40 lg:w-52 shrink-0">
-              <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="桌号/单号/菜品/服务员..."
-                className="w-full h-8 pl-8 pr-7 text-[16px] md:text-xs bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] focus:bg-white focus:border-[var(--sc-brand-primary)] focus:outline-none transition-colors touch-manipulation"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700"
-                >
-                  <X className="w-3 h-3" />
-                </button>
-              )}
-            </div>
+                <AnimatePresence>
+                  {isSynergyToolsOpen && (
+                    <DesktopPopover
+                      origin="top"
+                      onMouseEnter={synergyToolsHover.handleMouseEnter}
+                      onMouseLeave={synergyToolsHover.handleMouseLeave}
+                      onPointerDown={synergyToolsHover.handlePopoverPointerDown}
+                      className="absolute right-0 top-full mt-1.5 w-48 rounded-[var(--sc-radius-md)] bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] shadow-xl p-1.5 z-50 space-y-0.5 before:content-[''] before:absolute before:-top-2 before:left-0 before:right-0 before:h-2"
+                    >
+                      <div className="px-2 py-1 text-[10px] font-bold text-[var(--sc-ink-muted)] border-b border-[var(--sc-line-soft)] mb-1 flex items-center justify-between">
+                        <span>协同工具</span>
+                        <span className=" text-[9.5px] text-[var(--sc-brand-primary)]">TOOLS</span>
+                      </div>
 
-            {/* 一键开台 */}
-            <button
-              type="button"
-              onClick={handleQuickOpenTable}
-              className="h-8 px-3 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-2xs"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>一键开台</span>
-            </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          synergyToolsHover.closeNow();
+                          setIsWaitingQueueOpen((prev) => !prev);
+                        }}
+                        className="sc-row-hover w-full flex items-center justify-between px-2.5 py-2 rounded-[var(--sc-radius-sm)] text-xs font-semibold text-[var(--sc-ink-strong)] cursor-pointer sm:hidden"
+                      >
+                        <span className="flex items-center gap-2">
+                          <ListOrdered className="w-3.5 h-3.5 text-[var(--sc-brand-primary)]" />
+                          <span>{isWaitingQueueOpen ? '收起等位' : '等位队列'}</span>
+                        </span>
+                        {waitingGuestsCount > 0 && (
+                          <span className="text-[10px] tabular-nums font-bold px-1 rounded-[var(--sc-radius-xs)] bg-[var(--sc-state-warn)] text-white">
+                            {waitingGuestsCount}
+                          </span>
+                        )}
+                      </button>
 
-            {/* 一键保洁 */}
-            <button
-              type="button"
-              onClick={handleCleanAllTables}
-              className="h-8 px-2.5 rounded-[var(--sc-radius-sm)] bg-white border border-[var(--sc-line-strong)] hover:border-neutral-400 text-neutral-800 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer shrink-0"
-              title="一键将所有清洁中的桌台归位"
-            >
-              <Brush className="w-3.5 h-3.5 text-[var(--sc-state-warn)]" />
-              <span className="hidden xl:inline">一键保洁</span>
-            </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          synergyToolsHover.closeNow();
+                          handleCleanAllTables();
+                        }}
+                        className="sc-row-hover w-full flex items-center justify-between px-2.5 py-2 rounded-[var(--sc-radius-sm)] text-xs font-semibold text-[var(--sc-ink-strong)] cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2">
+                          <Brush className="w-3.5 h-3.5 text-[var(--sc-state-warn)]" />
+                          <span>一键保洁</span>
+                        </span>
+                        <span className="text-[10px] tabular-nums text-[var(--sc-ink-muted)]">
+                          {cleaningCount}桌
+                        </span>
+                      </button>
 
-            {/* 等位队列面板折叠切换键 */}
-            <button
-              type="button"
-              onClick={() => setIsWaitingQueueOpen((prev) => !prev)}
-              className={`h-8 px-2.5 rounded-[var(--sc-radius-sm)] border text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
-                isWaitingQueueOpen
-                  ? 'bg-[var(--sc-brand-primary)]/10 border-[var(--sc-brand-primary)] text-[var(--sc-brand-primary)]'
-                  : 'bg-white border-[var(--sc-line-strong)] hover:border-neutral-400 text-neutral-800'
-              }`}
-              title="展开/折叠等位候补队列总线"
-            >
-              <ListOrdered className="w-3.5 h-3.5" />
-              <span>等位队列</span>
-              {waitingGuestsCount > 0 && (
-                <span className="bg-[var(--sc-state-warn)] text-white text-[11px] font-semibold px-1.5 py-0.2 rounded-full leading-none">
-                  {waitingGuestsCount}
-                </span>
-              )}
-            </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          synergyToolsHover.closeNow();
+                          setIsBatchPrintModalOpen(true);
+                        }}
+                        className="sc-row-hover w-full flex items-center justify-between px-2.5 py-2 rounded-[var(--sc-radius-sm)] text-xs font-semibold text-[var(--sc-ink-strong)] cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2">
+                          <QrCode className="w-3.5 h-3.5 text-[var(--sc-ink-body)]" />
+                          <span>桌码立牌</span>
+                        </span>
+                        <span className="text-[10px] text-[var(--sc-ink-muted)]">打印</span>
+                      </button>
 
-            {/* 桌码立牌与批量打印中心 */}
-            <button
-              type="button"
-              onClick={() => setIsBatchPrintModalOpen(true)}
-              className="h-8 px-2.5 rounded-[var(--sc-radius-sm)] bg-white border border-[var(--sc-line-strong)] hover:border-neutral-400 text-neutral-800 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer shrink-0"
-              title="生成并打印全场桌台亚克力立牌点餐二维码"
-            >
-              <QrCode className="w-3.5 h-3.5 text-neutral-700" />
-              <span className="hidden xl:inline">桌码立牌</span>
-            </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          synergyToolsHover.closeNow();
+                          const defaultTbl =
+                            tables.find((t) => t.code === 'A2') ||
+                            tables.find((t) => t.status === 'dining') ||
+                            tables[0];
+                          openCctvMonitor(defaultTbl);
+                        }}
+                        className="sc-row-hover w-full flex xl:hidden items-center justify-between px-2.5 py-2 rounded-[var(--sc-radius-sm)] text-xs font-bold text-[var(--sc-brand-primary)] cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2">
+                          <Radio className="w-3.5 h-3.5 text-[var(--sc-brand-primary)]" />
+                          <span>全景CCTV</span>
+                        </span>
+                        <span className="text-[9.5px] px-1 rounded-[var(--sc-radius-xs)] bg-[var(--sc-brand-deep)] text-[var(--sc-brand-accent)]">
+                          LIVE
+                        </span>
+                      </button>
 
-            {/* 全景 CCTV 点餐监控大屏 */}
-            <button
-              type="button"
-              onClick={() => {
-                const defaultTbl = tables.find((t) => t.code === 'A2') || tables.find((t) => t.status === 'dining') || tables[0];
-                openCctvMonitor(defaultTbl);
-              }}
-              className="h-8 px-2.5 rounded-[var(--sc-radius-sm)] bg-[var(--sc-surface-inverse)] hover:bg-neutral-800 text-white border border-[var(--sc-line-inverse)] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-2xs"
-              title="开启桌台全景全链路点餐监控与时序回放大屏"
-            >
-              <div className="relative flex items-center justify-center">
-                <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-                <span className="absolute w-3.5 h-3.5 rounded-full bg-rose-500/30 animate-ping" />
+                      {(onBroadcastCall || onOpenCommandPalette) && (
+                        <div className="my-1 border-t border-[var(--sc-line-soft)]" />
+                      )}
+
+                      {onBroadcastCall && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            synergyToolsHover.closeNow();
+                            onBroadcastCall();
+                          }}
+                          className="sc-row-hover w-full flex items-center justify-between px-2.5 py-2 rounded-[var(--sc-radius-sm)] text-xs font-semibold text-[var(--sc-ink-strong)] cursor-pointer"
+                        >
+                          <span className="flex items-center gap-2">
+                            <Megaphone className="w-3.5 h-3.5 text-[var(--sc-brand-primary)]" />
+                            <span>语音广播</span>
+                          </span>
+                          <kbd className="text-[10px] px-1 rounded-[var(--sc-radius-xs)] bg-[var(--sc-surface-chip)] text-[var(--sc-ink-body)]">
+                            Alt+C
+                          </kbd>
+                        </button>
+                      )}
+
+                      {onOpenCommandPalette && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            synergyToolsHover.closeNow();
+                            onOpenCommandPalette();
+                          }}
+                          className="sc-row-hover w-full flex items-center justify-between px-2.5 py-2 rounded-[var(--sc-radius-sm)] text-xs font-semibold text-[var(--sc-ink-strong)] cursor-pointer"
+                        >
+                          <span className="flex items-center gap-2">
+                            <Terminal className="w-3.5 h-3.5 text-[var(--sc-brand-primary)]" />
+                            <span>指令台</span>
+                          </span>
+                          <kbd className="text-[10px] px-1 rounded-[var(--sc-radius-xs)] bg-[var(--sc-surface-chip)] text-[var(--sc-ink-body)]">
+                            ⌘K
+                          </kbd>
+                        </button>
+                      )}
+                    </DesktopPopover>
+                  )}
+                </AnimatePresence>
               </div>
-              <Radio className="w-3.5 h-3.5 text-[var(--sc-brand-accent)]" />
-              <span>全景CCTV大屏</span>
-            </button>
+            </div>
           </div>
-        </div>
 
-        {/* 遥测状态总线：1px 发丝线分隔的指标带；数值统一中性墨色，状态只由 6px 圆点承载，
-            不再整块铺色 —— 与打烊盘点的「语义色即状态、品牌色即指针」保持一致 */}
-        <div className="bg-white border border-[var(--sc-line-soft)] rounded-[var(--sc-radius-sm)] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-[var(--sc-line-soft)]">
-          {[
-            { label: '总台位数', value: totalTablesCount, dot: '' },
-            { label: '空闲待客', value: idleCount, dot: 'var(--sc-state-ok)' },
-            { label: '在席就餐', value: diningCount, dot: 'var(--sc-brand-primary)' },
-            { label: '保洁翻台', value: cleaningCount, dot: 'var(--sc-state-warn)' },
-            { label: '预约锁定', value: reservedCount, dot: 'var(--sc-state-reserved)' }
-          ].map((metric) => (
-            <div key={metric.label} className="px-3 py-2">
-              <div className="flex items-center gap-1.5 text-[11px] leading-[15px] text-[var(--sc-ink-body)]">
-                {metric.dot && (
-                  <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: metric.dot }} />
+          {/* Row 2: 融合态遥测与智能撮合条（同一卡片内，告别多条分散横幅） */}
+          <AnimatePresence mode="wait" initial={false}>
+            {isTelemetryExpanded ? (
+              <motion.div
+                key="telemetry-expanded"
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18, ease: DESKTOP_EASE }}
+                className="py-3 px-2.5 bg-[var(--sc-surface-base)] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--sc-line-soft)]"
+              >
+                <div className="px-3 first:pl-1.5">
+                  <div className="text-[11px] text-[var(--sc-ink-body)] font-medium">总台位</div>
+                  <div className="text-[24px] leading-none font-extrabold text-[var(--sc-ink-strong)] mt-1.5 tracking-tight flex items-baseline gap-1 tabular-nums">
+                    <AnimatedCounter value={totalTablesCount} />
+                    <span className="text-[11px] text-[var(--sc-ink-muted)] font-sans font-medium">桌</span>
+                  </div>
+                </div>
+                <div className="px-3">
+                  <div className="text-[11px] text-[#047857] font-semibold">空闲</div>
+                  <div className="text-[24px] leading-none font-extrabold text-[#047857] mt-1.5 tracking-tight flex items-baseline gap-1 tabular-nums">
+                    <AnimatedCounter value={idleCount} />
+                    <span className="text-[11px] text-[#047857]/70 font-sans font-medium">桌</span>
+                  </div>
+                </div>
+                <div className="px-3 pt-2.5 sm:pt-0">
+                  <div className="text-[11px] text-[var(--sc-brand-primary)] font-semibold">在席</div>
+                  <div className="text-[24px] leading-none font-extrabold text-[var(--sc-brand-primary)] mt-1.5 tracking-tight flex items-baseline gap-1 tabular-nums">
+                    <AnimatedCounter value={diningCount} />
+                    <span className="text-[11px] text-[var(--sc-brand-primary)]/70 font-sans font-medium">桌</span>
+                  </div>
+                </div>
+                <div className="px-3 pt-2.5 sm:pt-0">
+                  <div className="text-[11px] text-[var(--sc-state-warn)] font-semibold">保洁</div>
+                  <div className="text-[24px] leading-none font-extrabold text-[var(--sc-state-warn)] mt-1.5 tracking-tight flex items-baseline gap-1 tabular-nums">
+                    <AnimatedCounter value={cleaningCount} />
+                    <span className="text-[11px] text-[var(--sc-state-warn)]/70 font-sans font-medium">桌</span>
+                  </div>
+                </div>
+                <div className="px-3 pt-2.5 sm:pt-0">
+                  <div className="text-[11px] text-[var(--sc-brand-deep)] font-semibold">预约</div>
+                  <div className="text-[24px] leading-none font-extrabold text-[var(--sc-brand-deep)] mt-1.5 tracking-tight flex items-baseline gap-1 tabular-nums">
+                    <AnimatedCounter value={reservedCount} />
+                    <span className="text-[11px] text-[var(--sc-ink-muted)] font-sans font-medium">桌</span>
+                  </div>
+                </div>
+                <div className="px-3 pt-2.5 sm:pt-0 flex flex-col justify-between">
+                  <div className="text-[11px] text-[var(--sc-ink-body)] font-medium flex items-center justify-between gap-1.5">
+                    <span>上座率</span>
+                    <motion.button
+                      whileHover={{ y: -1 }}
+                      whileTap={{ scale: 0.94 }}
+                      transition={{ duration: 0.14, ease: DESKTOP_EASE }}
+                      type="button"
+                      onClick={() => setIsTelemetryExpanded(false)}
+                      className="sc-btn-press px-1.5 py-0.5 rounded-[var(--sc-radius-xs)] border border-[var(--sc-line-soft)] bg-[var(--sc-surface-raised)] hover:bg-[var(--sc-surface-alt)] text-[10px] font-semibold text-[var(--sc-ink-body)] hover:text-[var(--sc-ink-strong)] flex items-center gap-0.5 cursor-pointer"
+                      title="收起"
+                    >
+                      <span>收起</span>
+                      <ChevronUp className="w-3 h-3" />
+                    </motion.button>
+                  </div>
+                  <div className="mt-1.5 flex items-center gap-2">
+                    <span className="text-[20px] leading-none font-extrabold tabular-nums text-[var(--sc-ink-strong)]">
+                      <AnimatedCounter value={activeOccupancyRate} suffix="%" />
+                    </span>
+                    <div className="flex-1 bg-[var(--sc-surface-chip)] h-1.5 rounded-[var(--sc-radius-full)] overflow-hidden">
+                      <motion.div
+                        initial={false}
+                        animate={{ width: `${Math.min(100, activeOccupancyRate)}%` }}
+                        transition={{ duration: 0.4, ease: DESKTOP_EASE }}
+                        className="bg-[var(--sc-brand-primary)] h-full rounded-[var(--sc-radius-full)]"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="telemetry-compact"
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 4 }}
+                transition={{ duration: 0.16, ease: DESKTOP_EASE }}
+                className="px-3 py-1.5 bg-[var(--sc-surface-raised)] flex items-center justify-between gap-3 flex-wrap"
+              >
+                {/* 左：紧凑态势统计 + 上座率 */}
+                <div className="flex items-center gap-2.5 text-[11.5px] flex-wrap tabular-nums">
+                  <span className="font-sans font-bold text-[var(--sc-ink-strong)] flex items-center gap-1">
+                    <span>总计</span>
+                    <AnimatedCounter value={totalTablesCount} className="" />
+                  </span>
+                  <span className="text-[var(--sc-line-strong)]">|</span>
+                  <span className="text-[#047857] font-semibold">
+                    <span className="font-sans">空闲</span> <AnimatedCounter value={idleCount} />
+                  </span>
+                  <span className="text-[var(--sc-brand-primary)] font-semibold">
+                    <span className="font-sans">在席</span> <AnimatedCounter value={diningCount} />
+                  </span>
+                  <span className="text-[var(--sc-state-warn)] font-semibold">
+                    <span className="font-sans">保洁</span> <AnimatedCounter value={cleaningCount} />
+                  </span>
+                  <span className="text-[var(--sc-brand-deep)] font-semibold">
+                    <span className="font-sans">预约</span> <AnimatedCounter value={reservedCount} />
+                  </span>
+                  <span className="text-[var(--sc-line-strong)] hidden sm:inline">|</span>
+                  <div className="flex items-center gap-1.5 text-[11px]">
+                    <span className="text-[var(--sc-ink-body)] font-sans font-medium hidden sm:inline">上座</span>
+                    <div className="w-14 bg-[var(--sc-surface-chip)] h-1.5 rounded-[var(--sc-radius-full)] overflow-hidden hidden sm:block">
+                      <motion.div
+                        initial={false}
+                        animate={{ width: `${Math.min(100, activeOccupancyRate)}%` }}
+                        transition={{ duration: 0.4, ease: DESKTOP_EASE }}
+                        className="bg-[var(--sc-brand-primary)] h-full rounded-[var(--sc-radius-full)]"
+                      />
+                    </div>
+                    <span className="font-bold tabular-nums text-[var(--sc-ink-strong)]">
+                      <AnimatedCounter value={activeOccupancyRate} suffix="%" />
+                    </span>
+                  </div>
+                  <motion.button
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.94 }}
+                    transition={{ duration: 0.14, ease: DESKTOP_EASE }}
+                    type="button"
+                    onClick={() => setIsTelemetryExpanded(true)}
+                    className="sc-btn-press h-5.5 px-1.5 rounded-[var(--sc-radius-xs)] border border-[var(--sc-line-soft)] bg-[var(--sc-surface-base)] hover:border-[var(--sc-line-strong)] text-[10.5px] font-sans font-semibold text-[var(--sc-ink-body)] hover:text-[var(--sc-ink-strong)] flex items-center gap-0.5 cursor-pointer"
+                    title="展开态势"
+                  >
+                    <span>态势</span>
+                    <ChevronDown className="w-3 h-3" />
+                  </motion.button>
+                </div>
+
+                {/* 右：内联智能撮合推荐（收拢至同一行右侧） */}
+                {smartMatch && !isSmartMatchExpanded && (
+                  <div className="flex items-center gap-2 ml-auto shrink-0 pl-2.5 lg:border-l lg:border-[var(--sc-line-soft)]">
+                    <span className="text-[10.5px] font-bold text-[var(--sc-brand-primary)] bg-[var(--sc-brand-primary-soft)] px-1.5 py-0.5 rounded-[var(--sc-radius-xs)] flex items-center gap-1">
+                      <Zap className="w-3 h-3 fill-current" />
+                      <span>撮合</span>
+                    </span>
+                    <span className="text-[11.5px] text-[var(--sc-ink-strong)] tabular-nums">
+                      <strong>{smartMatch.wait.code}</strong>
+                      <span className="text-[var(--sc-ink-muted)] font-sans ml-1">({smartMatch.wait.guests}人·{smartMatch.wait.elapsedMinutes || 1}m)</span>
+                      <span className="mx-1 text-[var(--sc-ink-muted)]">→</span>
+                      <strong className="text-[var(--sc-brand-primary)]">{smartMatch.table.code}</strong>
+                    </span>
+                    <div className="inline-flex items-center rounded-[var(--sc-radius-xs)] border border-[var(--sc-line-strong)] overflow-hidden divide-x divide-[var(--sc-line-soft)]">
+                      <motion.button
+                        whileTap={{ scale: 0.94 }}
+                        type="button"
+                        onClick={() => {
+                          const res = businessTransactionEngine.executeMatchQueueToTable({
+                            queueItemId: smartMatch.wait.id,
+                            tableId: smartMatch.table.id,
+                            guestCount: smartMatch.wait.guests,
+                            showToast
+                          });
+                          if (res.success && res.table) {
+                            onUpdateTable?.(res.table);
+                            triggerTableMutationBeacon(res.table.id);
+                          }
+                        }}
+                        className="sc-seg-btn sc-btn-sheen h-6 px-2 bg-[var(--sc-brand-primary)] hover:bg-[#00537a] text-white font-bold text-[10.5px] flex items-center gap-1 cursor-pointer"
+                        title="叫号并直接入座"
+                      >
+                        <span>入座</span>
+                      </motion.button>
+                      <motion.button
+                        whileTap={{ scale: 0.92 }}
+                        type="button"
+                        onClick={() => setIsSmartMatchExpanded(true)}
+                        className="sc-seg-btn h-6 px-1.5 bg-[var(--sc-surface-base)] hover:bg-[var(--sc-surface-alt)] text-[10.5px] font-semibold text-[var(--sc-ink-body)] hover:text-[var(--sc-ink-strong)] flex items-center cursor-pointer"
+                        title="展开详情"
+                      >
+                        <ChevronDown className="w-3 h-3" />
+                      </motion.button>
+                    </div>
+                  </div>
                 )}
-                <span className="truncate">{metric.label}</span>
-              </div>
-              <div className="mt-0.5 flex items-baseline gap-1">
-                <span className="text-[20px] leading-[24px] font-semibold text-[var(--sc-ink-strong)] tabular-nums">
-                  {metric.value}
-                </span>
-                <span className="text-[11px] text-[var(--sc-ink-muted)]">桌</span>
-              </div>
-            </div>
-          ))}
-          <div className="px-3 py-2">
-            <div className="flex items-center justify-between gap-2 text-[11px] leading-[15px] text-[var(--sc-ink-body)]">
-              <span className="truncate">实时上座率</span>
-              <span className="font-semibold text-[var(--sc-ink-strong)] tabular-nums">{activeOccupancyRate}%</span>
-            </div>
-            <div className="w-full bg-[var(--sc-line-soft)] h-1 rounded-full mt-2 overflow-hidden">
-              <div
-                className="bg-[var(--sc-brand-primary)] h-full rounded-full"
-                style={{ width: `${Math.min(100, activeOccupancyRate)}%` }}
-              />
-            </div>
-          </div>
-        </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-        {/* 智能排队叫号与空闲台位敏捷撮合中心 (Smart Queue Match Strip) */}
-        {smartMatch && (
-          <div className="bg-[var(--sc-surface-warm)] border border-[var(--sc-brand-primary)]/40 rounded-[var(--sc-radius-sm)] p-2.5 shadow-2xs flex items-center justify-between gap-3 flex-wrap">
-            <div className="flex items-center gap-2 flex-wrap text-xs">
-              <div className="h-6 px-2 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] text-white font-semibold flex items-center gap-1 text-[11px] shadow-2xs">
-                <Zap className="w-3.5 h-3.5 fill-white" />
-                <span>智能等位撮合推荐</span>
+          {/* 展开态：智能撮合详情行（内嵌同一控制卡） */}
+          <DesktopCollapse isOpen={Boolean(smartMatch && (isSmartMatchExpanded || isTelemetryExpanded))}>
+            {smartMatch && (
+              <div className="bg-[var(--sc-brand-primary-soft)]/70 px-3 py-2 flex items-center justify-between gap-2.5 flex-wrap">
+                <div className="flex items-center gap-2 flex-wrap text-xs">
+                  <span className="px-1.5 py-0.5 rounded-[var(--sc-radius-xs)] bg-[var(--sc-brand-primary)] text-white font-bold flex items-center gap-1 text-[10.5px]">
+                    <Zap className="w-3 h-3 fill-white" />
+                    <span>智能撮合</span>
+                  </span>
+                  <span className="text-[var(--sc-ink-strong)]">
+                    等位 <strong className=" font-bold">{smartMatch.wait.code}</strong>
+                    （<span className=" tabular-nums">{smartMatch.wait.guests}人 · 等{smartMatch.wait.elapsedMinutes || 1}m</span>）➔ 空桌
+                    <strong className="text-[var(--sc-brand-primary)] font-bold ml-1">
+                      {smartMatch.table.code}
+                    </strong>{' '}
+                    <span className="text-[var(--sc-ink-body)]">({smartMatch.table.capacity}人位)</span>
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+                  <motion.button
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ duration: 0.14, ease: DESKTOP_EASE }}
+                    type="button"
+                    onClick={() => {
+                      const res = businessTransactionEngine.executeMatchQueueToTable({
+                        queueItemId: smartMatch.wait.id,
+                        tableId: smartMatch.table.id,
+                        guestCount: smartMatch.wait.guests,
+                        showToast
+                      });
+                      if (res.success && res.table) {
+                        onUpdateTable?.(res.table);
+                        triggerTableMutationBeacon(res.table.id);
+                      }
+                    }}
+                    className="sc-btn-press sc-btn-sheen sc-icon-tilt h-6.5 px-2.5 bg-[var(--sc-brand-primary)] hover:bg-[#00537a] text-white font-bold text-[11px] rounded-[var(--sc-radius-xs)] flex items-center gap-1 cursor-pointer"
+                  >
+                    <Megaphone className="w-3 h-3" />
+                    <span>叫号入座</span>
+                  </motion.button>
+                  {isSmartMatchExpanded && (
+                    <motion.button
+                      whileHover={{ y: -1 }}
+                      whileTap={{ scale: 0.94 }}
+                      transition={{ duration: 0.14, ease: DESKTOP_EASE }}
+                      type="button"
+                      onClick={() => setIsSmartMatchExpanded(false)}
+                      className="sc-btn-press h-6.5 px-2 rounded-[var(--sc-radius-xs)] border border-[var(--sc-brand-primary)]/30 bg-[var(--sc-surface-base)] hover:bg-[var(--sc-surface-high)] text-[10.5px] font-semibold text-[var(--sc-ink-body)] hover:text-[var(--sc-ink-strong)] flex items-center gap-0.5 cursor-pointer"
+                    >
+                      <span>收起</span>
+                      <ChevronUp className="w-3 h-3" />
+                    </motion.button>
+                  )}
+                </div>
               </div>
-              <span className="text-neutral-700">
-                等位 <strong className="text-neutral-950 font-bold">{smartMatch.wait.code} 号</strong>
-                （{smartMatch.wait.guests}人 · 已候补 {smartMatch.wait.elapsedMinutes || 1}m）匹配最适空闲桌台
-                <strong className="text-[var(--sc-brand-primary)] font-bold ml-1">{smartMatch.table.code} 桌</strong> ({smartMatch.table.name} · {smartMatch.table.capacity}人位)
-              </span>
-            </div>
+            )}
+          </DesktopCollapse>
+        </motion.div>
 
-            <button
-              type="button"
-              onClick={() => {
-                const res = businessTransactionEngine.executeMatchQueueToTable({
-                  queueItemId: smartMatch.wait.id,
-                  tableId: smartMatch.table.id,
-                  guestCount: smartMatch.wait.guests,
-                  showToast
-                });
-                if (res.success && res.table) {
-                  onUpdateTable?.(res.table);
-                }
-              }}
-              className="h-7 px-3 bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white font-bold text-xs rounded-[var(--sc-radius-sm)] shadow-2xs flex items-center gap-1.5 cursor-pointer transition-colors"
-              title="呼叫该等位顾客并直接开台安排就座"
-            >
-              <Megaphone className="w-3.5 h-3.5" />
-              <span>一键叫号 · 入座开台</span>
-            </button>
-          </div>
-        )}
-
-        {/* 等位桌号队列与自动转移总线面板 (可折叠) */}
-        {isWaitingQueueOpen && (
-          <div className="bg-white p-3 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] shadow-2xs space-y-3">
-            <div className="flex items-center justify-between gap-3 flex-wrap border-b border-[var(--sc-line-soft)] pb-2.5">
+        {/* 等位桌号队列与自动转移总线面板 (可折叠，默认收拢) */}
+        <DesktopCollapse isOpen={isWaitingQueueOpen}>
+          <div className="bg-[var(--sc-surface-base)] p-3 rounded-[var(--sc-radius-md)] border border-[var(--sc-line-strong)] shadow-2xs space-y-2.5">
+            <div className="flex items-center justify-between gap-3 flex-wrap border-b border-[var(--sc-line-soft)] pb-2">
               <div className="flex items-center gap-2">
                 <ListOrdered className="w-4 h-4 text-[var(--sc-brand-primary)]" />
-                <span className="font-bold text-xs text-neutral-900">等位桌号队列总线</span>
+                <span className="font-bold text-xs text-[var(--sc-ink-strong)]">等位队列</span>
                 <span
-                  className={`text-[11px] font-semibold px-1.5 py-0.2 rounded-[var(--sc-radius-xs)] ${
+                  className={`text-[10px] font-bold tabular-nums px-1.5 py-0.2 rounded-[var(--sc-radius-xs)] ${
                     activeWaitings.length > 0
                       ? 'bg-[var(--sc-state-warn)] text-white'
-                      : 'bg-neutral-100 text-neutral-600 border border-neutral-200'
+                      : 'bg-[var(--sc-surface-raised)] text-[var(--sc-ink-body)] border border-[var(--sc-line-soft)]'
                   }`}
                 >
-                  {activeWaitings.length > 0 ? `${activeWaitings.length} 组排队` : '暂无排队'}
-                </span>
-                <span className="text-[11px] text-neutral-400 hidden xl:inline">
-                  支持食客先取等位号先行点单备餐，桌台清理后自动或手动转移入座
+                  {activeWaitings.length > 0 ? `${activeWaitings.length}组` : '空闲'}
                 </span>
               </div>
 
-              {/* 自动转移工控开关 + 取号登记按键 */}
-              <div className="flex items-center gap-3">
-                <div
-                  className="flex items-center gap-2 px-2.5 py-1 bg-[var(--sc-surface-warm)] hover:bg-neutral-100 border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] cursor-pointer transition-colors"
+              {/* 自动转移工控开关 + 取号登记按键 + 收起面板 */}
+              <div className="flex items-center gap-2">
+                <motion.button
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.96 }}
+                  transition={{ duration: 0.14, ease: DESKTOP_EASE }}
+                  type="button"
+                  className="sc-btn-press flex items-center gap-1.5 px-2 py-1 bg-[var(--sc-surface-raised)] hover:bg-[var(--sc-surface-alt)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] cursor-pointer"
                   onClick={() => {
                     const nextVal = !autoTransferOnClean;
                     setAutoTransferOnClean(nextVal);
                     setAutoTransferConfig(nextVal);
                     showToast(
                       nextVal
-                        ? '已开启【保洁后自动转移】：桌台保洁完成后将自动为等位客人分配入座并语音叫号！'
-                        : '已切换为【手动确认模式】：桌台保洁完成后将弹出候选名单供手动确认。'
+                        ? '已开启自动流转：保洁完成后自动分配入座并叫号'
+                        : '已切换手动模式：保洁完成后需手动确认入座'
                     );
                   }}
-                  title="点击切换：桌台保洁完成后是否自动纳入等待队列的食客"
+                  title="保洁完成后自动流转"
                 >
-                  <span className="text-[11px] font-medium text-neutral-600">保洁后自动流转:</span>
-                  <div className="flex items-center gap-1.5">
-                    <span
-                      className={`w-2 h-2 rounded-full ${
-                        autoTransferOnClean ? 'bg-[var(--sc-state-ok)]' : 'bg-neutral-300'
-                      }`}
-                    />
-                    <span
-                      className={`text-xs font-bold ${
-                        autoTransferOnClean ? 'text-[var(--sc-state-ok)]' : 'text-neutral-500'
-                      }`}
-                    >
-                      {autoTransferOnClean ? '自动流转 (开)' : '手动确认 (关)'}
-                    </span>
-                  </div>
+                  <span className="text-[11px] font-medium text-[var(--sc-ink-body)]">自动流转</span>
+                  <span
+                    className={`text-[11px] font-bold ${
+                      autoTransferOnClean ? 'text-[#047857]' : 'text-[var(--sc-ink-body)]'
+                    }`}
+                  >
+                    {autoTransferOnClean ? '开' : '关'}
+                  </span>
                   {autoTransferOnClean ? (
-                    <ToggleRight className="w-4 h-4 text-[var(--sc-state-ok)]" />
+                    <ToggleRight className="w-4 h-4 text-[#047857]" />
                   ) : (
-                    <ToggleLeft className="w-4 h-4 text-neutral-400" />
+                    <ToggleLeft className="w-4 h-4 text-[var(--sc-ink-muted)]" />
                   )}
-                </div>
+                </motion.button>
 
-                <button
+                <motion.button
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.96 }}
+                  transition={{ duration: 0.14, ease: DESKTOP_EASE }}
                   type="button"
                   onClick={() => setActiveModal('addWaiting')}
-                  className="h-7 px-2.5 bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white rounded-[var(--sc-radius-sm)] font-bold text-xs flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
+                  className="sc-btn-press sc-btn-sheen h-7 px-2.5 bg-[var(--sc-brand-primary)] hover:bg-[#00537a] text-white rounded-[var(--sc-radius-sm)] font-bold text-xs flex items-center gap-1 cursor-pointer shadow-2xs"
                 >
                   <UserPlus className="w-3.5 h-3.5" />
-                  <span>+ 登记等位</span>
-                </button>
+                  <span>登记</span>
+                </motion.button>
+
+                <motion.button
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.96 }}
+                  transition={{ duration: 0.14, ease: DESKTOP_EASE }}
+                  type="button"
+                  onClick={() => setIsWaitingQueueOpen(false)}
+                  className="sc-btn-press h-7 px-2 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] bg-[var(--sc-surface-base)] hover:bg-[var(--sc-surface-high)] text-[11px] font-semibold text-[var(--sc-ink-body)] hover:text-[var(--sc-ink-strong)] flex items-center gap-0.5 cursor-pointer"
+                  title="收起"
+                >
+                  <span>收起</span>
+                  <ChevronUp className="w-3.5 h-3.5" />
+                </motion.button>
               </div>
             </div>
 
             {/* 等位卡片流或空状态 */}
             {activeWaitings.length === 0 ? (
-              <div className="py-3 px-3 bg-[var(--sc-surface-warm)] rounded-[var(--sc-radius-sm)] border border-dashed border-[var(--sc-line-strong)] flex items-center justify-between text-xs text-neutral-500">
+              <div className="py-2.5 px-3 bg-[var(--sc-surface-raised)] rounded-[var(--sc-radius-sm)] border border-dashed border-[var(--sc-line-strong)] flex items-center justify-between text-xs text-[var(--sc-ink-body)]">
                 <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-state-ok)]" />
-                  <span>当前无等位排队客单。现有桌台翻台与就餐流转正常。</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#047857] shrink-0" />
+                  <span>暂无等位排队，台位流转正常</span>
                 </div>
-                <span className="text-[11px] text-neutral-400">
-                  新顾客扫码取号或前台登记后，将在此实时呈现排队与提前备餐状态
-                </span>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {activeWaitings.map((w) => {
-                  const hasOrder = Boolean(w.orderNo || (w.orderItems && w.orderItems.length > 0));
-                  return (
-                    <div
-                      key={w.id}
-                      className="p-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] hover:border-[var(--sc-brand-primary)] rounded-[var(--sc-radius-sm)] shadow-2xs flex flex-col justify-between gap-2 transition-colors"
-                    >
-                      {/* 卡片头部 */}
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold text-xs bg-neutral-900 text-white px-1.5 py-0.2 rounded-[var(--sc-radius-xs)]">
-                            {w.code}
-                          </span>
-                          <span className="font-bold text-xs text-neutral-900 truncate max-w-[120px]">
-                            {w.guestName || '等位客人'}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-1.5 text-[11px] text-neutral-500">
-                          <span className="font-semibold text-neutral-700">{w.guests}人</span>
-                          <span>·</span>
-                          <span className="flex items-center gap-0.5 text-neutral-700 font-semibold">
-                            <Clock className="w-3 h-3 text-neutral-400" />
-                            <span>{w.elapsedMinutes || 1}m</span>
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* 卡片内容 */}
-                      <div className="space-y-1 text-[11px] text-neutral-600">
-                        <div className="flex items-center justify-between text-[11px] text-neutral-500">
-                          <span>{w.phone || '现场取号'} · 意向: {w.preferredZone || '外摆区'}</span>
-                          <span>取号 {w.createdAt}</span>
-                        </div>
-
-                        {hasOrder ? (
-                          <div className="bg-white p-1.5 rounded-[var(--sc-radius-xs)] border border-[var(--sc-line-soft)] text-neutral-800 flex items-center justify-between">
-                            <div className="flex items-center gap-1 font-semibold text-[11px] text-[var(--sc-brand-primary)]">
-                              <ChefHat className="w-3 h-3 text-[var(--sc-brand-primary)]" />
-                              <span>提前备餐中 ({w.orderItems?.length || 1}道菜)</span>
-                            </div>
-                            <span className="font-semibold text-neutral-900 text-[11px]">
-                              ¥{(w.totalAmount || 0).toFixed(2)}
+                <AnimatePresence mode="popLayout">
+                  {activeWaitings.map((w, wIdx) => {
+                    const hasOrder = Boolean(w.orderNo || (w.orderItems && w.orderItems.length > 0));
+                    return (
+                      <motion.div
+                        layout="position"
+                        key={w.id}
+                        initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.94, y: -4 }}
+                        transition={{
+                          duration: 0.2,
+                          delay: Math.min(wIdx * 0.03, 0.18),
+                          ease: DESKTOP_EASE,
+                          layout: { duration: 0.2, ease: DESKTOP_EASE }
+                        }}
+                        whileHover={{ y: -2 }}
+                        className="p-2.5 bg-[var(--sc-surface-raised)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-md)] shadow-2xs flex flex-col justify-between gap-2 transition-shadow hover:shadow-md"
+                      >
+                        {/* 卡片头部 */}
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-xs bg-[var(--sc-brand-deep)] text-white px-1.5 py-0.2 rounded-[var(--sc-radius-xs)]">
+                              {w.code}
+                            </span>
+                            <span className="font-bold text-xs text-[var(--sc-ink-strong)] truncate max-w-[120px]">
+                              {w.guestName || '宾客'}
                             </span>
                           </div>
-                        ) : (
-                          <div className="bg-white p-1 rounded-[var(--sc-radius-xs)] border border-[var(--sc-line-soft)] text-neutral-400 text-[11px]">
-                            未提前点单 · 等待分配就座
+                          <div className="flex items-center gap-1.5 text-[11px] text-[var(--sc-ink-body)] tabular-nums">
+                            <span className="font-semibold text-[var(--sc-ink-strong)]">{w.guests}人</span>
+                            <span>·</span>
+                            <span className="flex items-center gap-0.5 text-[var(--sc-ink-strong)] font-semibold">
+                              <Clock className="w-3 h-3 text-[var(--sc-ink-muted)]" />
+                              <span>{w.elapsedMinutes || 1}m</span>
+                            </span>
                           </div>
-                        )}
-                      </div>
+                        </div>
 
-                      {/* 卡片底部操作 */}
-                      <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-[var(--sc-line-soft)]">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            cancelWaitingTable(w.id);
-                            showToast(`等位号 ${w.code} 已取消！`);
-                          }}
-                          className="h-6.5 px-2 bg-white hover:bg-rose-50 text-neutral-600 hover:text-rose-600 border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-xs)] text-[11px] font-semibold cursor-pointer transition-colors w-auto"
-                        >
-                          取消
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleOpenManualTransfer(w)}
-                          className="h-6.5 px-2.5 bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white rounded-[var(--sc-radius-xs)] font-semibold text-[11px] flex items-center justify-center gap-1 cursor-pointer transition-colors shadow-2xs w-auto"
-                        >
-                          <ArrowRightLeft className="w-3 h-3" />
-                          <span>手动转移入座</span>
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
+                        {/* 卡片内容 */}
+                        <div className="space-y-1 text-[11px] text-[var(--sc-ink-body)]">
+                          <div className="flex items-center justify-between text-[10.5px] text-[var(--sc-ink-muted)]">
+                            <span>{w.phone || '现场'} · {w.preferredZone || '外摆'}</span>
+                            <span className=" tabular-nums">{w.createdAt}</span>
+                          </div>
+
+                          {hasOrder ? (
+                            <div className="bg-[var(--sc-surface-base)] p-1.5 rounded-[var(--sc-radius-xs)] border border-[var(--sc-line-soft)] text-[var(--sc-ink-strong)] flex items-center justify-between">
+                              <div className="flex items-center gap-1 font-semibold text-[11px] text-[var(--sc-brand-primary)]">
+                                <ChefHat className="w-3 h-3 text-[var(--sc-brand-primary)]" />
+                                <span>预点 {w.orderItems?.length || 1}道</span>
+                              </div>
+                              <span className="font-bold tabular-nums text-[var(--sc-ink-strong)] text-[11px]">
+                                ¥{(w.totalAmount || 0).toFixed(2)}
+                              </span>
+                            </div>
+                          ) : (
+                            <div className="bg-[var(--sc-surface-base)] p-1 rounded-[var(--sc-radius-xs)] border border-[var(--sc-line-soft)] text-[var(--sc-ink-muted)] text-[10.5px]">
+                              未预点 · 待排桌
+                            </div>
+                          )}
+                        </div>
+
+                        {/* 卡片底部操作 */}
+                        <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-[var(--sc-line-soft)]">
+                          <motion.button
+                            whileHover={{ y: -1 }}
+                            whileTap={{ scale: 0.94 }}
+                            transition={{ duration: 0.14, ease: DESKTOP_EASE }}
+                            type="button"
+                            onClick={() => {
+                              cancelWaitingTable(w.id);
+                              showToast(`已取消等位 ${w.code}`);
+                            }}
+                            className="sc-btn-press sc-btn-danger-glow h-6.5 px-2 bg-[var(--sc-surface-base)] hover:bg-rose-50 text-[var(--sc-ink-body)] hover:text-[var(--sc-state-danger)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-xs)] text-[11px] font-semibold cursor-pointer w-auto"
+                          >
+                            取消
+                          </motion.button>
+                          <motion.button
+                            whileHover={{ y: -1 }}
+                            whileTap={{ scale: 0.94 }}
+                            transition={{ duration: 0.14, ease: DESKTOP_EASE }}
+                            type="button"
+                            onClick={() => handleOpenManualTransfer(w)}
+                            className="sc-btn-press sc-btn-sheen sc-icon-nudge-right h-6.5 px-2.5 bg-[var(--sc-brand-primary)] hover:bg-[#00537a] text-white rounded-[var(--sc-radius-xs)] font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer shadow-2xs w-auto"
+                          >
+                            <ArrowRightLeft className="w-3 h-3" />
+                            <span>入座</span>
+                          </motion.button>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </AnimatePresence>
               </div>
             )}
           </div>
-        )}
+        </DesktopCollapse>
 
         {/* 主体分栏：台位矩阵 + (可选) 右侧画中画出餐时序大屏 */}
         <div className="flex flex-col lg:flex-row items-start gap-3 w-full">
           {/* 左侧：高密度工业台位矩阵卡片流 */}
           <div className={selectedTableForDetail && detailViewMode === 'split' ? 'w-full lg:w-[62%] xl:w-[64%] min-w-0 transition' : 'w-full min-w-0 transition'}>
             {filteredTables.length === 0 ? (
-              <div className="bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] p-12 text-center shadow-2xs space-y-3">
-                <UtensilsCrossed className="w-8 h-8 text-neutral-300 mx-auto" />
-                <div className="text-sm font-bold text-neutral-700">未检索到匹配的台位</div>
-                <p className="text-xs text-neutral-400">
-                  可更换分区选项或清除检索关键字重新扫描。
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, ease: DESKTOP_EASE }}
+                className="bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-md)] p-10 text-center shadow-2xs space-y-2"
+              >
+                <UtensilsCrossed className="w-7 h-7 text-[var(--sc-ink-muted)] mx-auto" />
+                <div className="text-[13.5px] font-bold text-[var(--sc-ink-strong)]">暂无匹配台位</div>
+                <p className="text-xs text-[var(--sc-ink-body)]">
+                  请切换分区或清空搜索关键词
                 </p>
-              </div>
+              </motion.div>
             ) : (
               <div className={`grid gap-3.5 ${selectedTableForDetail && detailViewMode === 'split' ? 'grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'}`}>
-                {filteredTables.map((tbl) => {
+                <AnimatePresence mode="popLayout">
+                  {filteredTables.map((tbl, tblIdx) => {
                   // 匹配订单项与出餐状态
                   const matchedDineInOrder = orders.find((o) => {
                     const ch = resolveOrderChannelType(o);
@@ -1108,8 +1697,9 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
 
                   const orderNo = tbl.orderNo || matchedDineInOrder?.orderNo || '';
                   const isDishesExpanded = Boolean(expandedTableDishes[tbl.id]);
-                  const displayedDishes = isDishesExpanded ? orderItems : orderItems.slice(0, 3);
                   const isSelectedInDetail = selectedTableForDetail?.id === tbl.id;
+                  const isFocusedOrMutated =
+                    focusedTableId === tbl.id || Boolean(mutatedTableMap[tbl.id]);
 
                   const zoneLabel =
                     tbl.zone === 'patio'
@@ -1121,41 +1711,51 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                       : '堂食区';
 
                   return (
-                    <div
+                    <motion.div
                       key={tbl.id}
-                      className={`group/table bg-white border border-l-[3px] rounded-[var(--sc-radius-sm)] transition-colors flex flex-col justify-between ${(() => {
-                        if (isSelectedInDetail) return 'border-[var(--sc-brand-primary)] border-l-[var(--sc-brand-primary)]';
-                        const rail = isDining
-                          ? 'border-l-[var(--sc-brand-primary)]'
-                          : isIdle
-                          ? 'border-l-[var(--sc-state-ok)]'
-                          : isCleaning
-                          ? 'border-l-[var(--sc-state-warn)]'
-                          : 'border-l-[var(--sc-state-reserved)]';
-                        return `border-[var(--sc-line-soft)] hover:border-[var(--sc-line-strong)] ${rail}`;
-                      })()}`}
+                      layout="position"
+                      ref={(el) => {
+                        tableCardRefs.current[tbl.id] = el;
+                      }}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{
+                        duration: 0.22,
+                        delay: Math.min(tblIdx * 0.025, 0.24),
+                        ease: DESKTOP_EASE,
+                        layout: { duration: 0.22, ease: DESKTOP_EASE }
+                      }}
+                      whileHover={{ y: -2 }}
+                      className={`relative sc-card-hover bg-[var(--sc-surface-base)] border rounded-[var(--sc-radius-md)] flex flex-col justify-between shadow-2xs ${
+                        isSelectedInDetail
+                          ? 'border-[var(--sc-brand-primary)] ring-1.5 ring-[var(--sc-brand-primary)]/20'
+                          : 'border-[var(--sc-line-soft)]'
+                      } ${isFocusedOrMutated ? 'sc-beacon-highlight' : ''}`}
                     >
+                      {isFocusedOrMutated && (
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[var(--sc-radius-md)] sc-shimmer-once z-10"
+                        />
+                      )}
                       {/* 卡片头部 */}
-                      <div className="p-3 border-b border-[var(--sc-line-soft)] space-y-2">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
+                      <div className="p-3 border-b border-[var(--sc-line-soft)] space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5 min-w-0">
                             {/* 桌号 */}
-                            <span className="text-[18px] leading-[22px] font-semibold text-[var(--sc-ink-strong)] tabular-nums">
+                            <span className="text-[16px] font-extrabold text-[var(--sc-ink-strong)] tracking-tight tabular-nums leading-none">
                               {tbl.code}
                             </span>
-                            {/* 分区微标 */}
-                            <span className="text-[11px] text-[var(--sc-ink-muted)]">
-                              · {zoneLabel}
+                            <span className="text-[var(--sc-line-strong)]">·</span>
+                            {/* 无框分区标识 */}
+                            <span className="text-[11px] font-medium text-[var(--sc-ink-muted)] truncate">
+                              {zoneLabel}
                             </span>
-
-                            {/* 协同审批与状态胶囊 (TableSynergyHeaderPill) */}
-                            {/* 修复：该胶囊为自足展示件（内部 useTableSynergyBadge 自取桌态），
-                                只接受 tableCode；原多余传参 tableId/isDining/onOpenSynergyDrawer 为历史残留 */}
-                            <TableSynergyHeaderPill tableCode={tbl.code} />
                           </div>
 
-                          {/* 状态徽记与快捷工具组 */}
-                          <div className="flex items-center gap-1.5 shrink-0">
+                          {/* 状态微标与快捷工具组 */}
+                          <div className="flex items-center gap-1 shrink-0">
                             {/* 单桌专属二维码立牌查看/打印按钮 */}
                             <button
                               type="button"
@@ -1163,7 +1763,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                 e.stopPropagation();
                                 setIsBatchPrintModalOpen(true);
                               }}
-                              className="p-1 hover:bg-neutral-100 rounded text-neutral-500 hover:text-neutral-900 transition-colors cursor-pointer"
+                              className="sc-icon-btn-press p-1 hover:bg-[var(--sc-brand-primary-soft)] rounded-[var(--sc-radius-xs)] text-[var(--sc-ink-muted)] hover:text-[var(--sc-brand-primary)] cursor-pointer"
                               title={`查看/打印 ${tbl.code} 桌台二维码立牌`}
                             >
                               <QrCode className="w-3.5 h-3.5" />
@@ -1176,57 +1776,58 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                 e.stopPropagation();
                                 handleVoidOrderModal(tbl);
                               }}
-                              className="p-1 hover:bg-rose-50 rounded text-neutral-400 hover:text-rose-600 transition-colors cursor-pointer"
+                              className="sc-icon-btn-press sc-btn-danger-glow p-1 hover:bg-rose-50 rounded-[var(--sc-radius-xs)] text-[var(--sc-ink-muted)] hover:text-[var(--sc-state-danger)] cursor-pointer"
                               title={`作废/撤销 ${tbl.code} 桌台订单`}
                             >
                               <Ban className="w-3.5 h-3.5" />
                             </button>
 
                             {isDining && (
-                              <span className="text-[11px] leading-[15px] text-[var(--sc-ink-body)] flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-brand-primary)] animate-pulse" />
-                                <span>在席就餐</span>
+                              <span className="text-[10.5px] font-bold text-[var(--sc-brand-primary)] bg-[var(--sc-brand-primary-soft)] border border-[var(--sc-brand-primary)]/30 px-1.5 py-0.5 rounded-[var(--sc-radius-xs)] leading-none">
+                                在席
                               </span>
                             )}
                             {isIdle && (
-                              <span className="text-[11px] leading-[15px] text-[var(--sc-ink-body)] flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-state-ok)]" />
-                                <span>空闲待客</span>
+                              <span className="text-[10.5px] font-bold text-[#047857] bg-[#ECFDF5] border border-[#047857]/25 px-1.5 py-0.5 rounded-[var(--sc-radius-xs)] leading-none">
+                                空闲
                               </span>
                             )}
                             {isCleaning && (
-                              <span className="text-[11px] leading-[15px] text-[var(--sc-ink-body)] flex items-center gap-1">
-                                <Brush className="w-3 h-3 text-[var(--sc-state-warn)]" />
-                                <span>待保洁 {tbl.elapsedMinutes ? `${tbl.elapsedMinutes}m` : '4m'}</span>
+                              <span className="text-[10.5px] font-bold text-[var(--sc-state-warn)] bg-[#FFF7ED] border border-[var(--sc-state-warn)]/30 px-1.5 py-0.5 rounded-[var(--sc-radius-xs)] flex items-center gap-1 tabular-nums leading-none">
+                                <Brush className="w-2.5 h-2.5 text-[var(--sc-state-warn)]" />
+                                <span>保洁 {tbl.elapsedMinutes ? `${tbl.elapsedMinutes}m` : '4m'}</span>
                               </span>
                             )}
                             {isReserved && (
-                              <span className="text-[11px] leading-[15px] text-[var(--sc-ink-body)] flex items-center gap-1">
-                                <span>已预约 {tbl.reservation ? `${tbl.reservation.countdownMinutes}m到店` : '15m到店'}</span>
+                              <span className="text-[10.5px] font-bold text-[var(--sc-ink-strong)] bg-[var(--sc-surface-chip)] border border-[var(--sc-line-strong)] px-1.5 py-0.5 rounded-[var(--sc-radius-xs)] tabular-nums leading-none">
+                                预约 {tbl.reservation ? `${tbl.reservation.countdownMinutes}m` : '15m'}
                               </span>
                             )}
                           </div>
                         </div>
 
                         {/* 次级元数据行 */}
-                        <div className="flex items-center justify-between text-[11px] text-neutral-500">
-                          <div className="flex items-center gap-2">
-                            <span className="flex items-center gap-1">
-                              <Users className="w-3 h-3 text-neutral-400" />
-                              <span className="font-semibold text-neutral-700">
+                        <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--sc-ink-body)]">
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <span className="flex items-center gap-1 shrink-0">
+                              <Users className="w-3 h-3 text-[var(--sc-ink-muted)]" />
+                              <span className="font-semibold text-[var(--sc-ink-strong)] tabular-nums">
                                 {tbl.currentGuests || (isDining ? 2 : tbl.capacity)}/{tbl.capacity}人
                               </span>
                             </span>
                             <span>·</span>
-                            <span>{tbl.serverName || '服务: 小林'}</span>
+                            <span className="truncate">{tbl.serverName || '小林'}</span>
                           </div>
 
-                          {isDining && (
-                            <span className="flex items-center gap-1 text-neutral-600 font-medium">
-                              <Clock className="w-3 h-3 text-neutral-400" />
-                              <span>{tbl.elapsedMinutes || 24}m</span>
-                            </span>
-                          )}
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <TableSynergyHeaderPill tableCode={tbl.code} />
+                            {isDining && (
+                              <span className="flex items-center gap-1 text-[var(--sc-ink-body)] font-medium tabular-nums">
+                                <Clock className="w-3 h-3 text-[var(--sc-ink-muted)]" />
+                                <span>{tbl.elapsedMinutes || 24}m</span>
+                              </span>
+                            )}
+                          </div>
                         </div>
                       </div>
 
@@ -1237,26 +1838,28 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                             {/* 出餐制作进度条 */}
                             <div className="space-y-1">
                               <div className="flex items-center justify-between text-[11px]">
-                                <span className="text-neutral-600 font-medium flex items-center gap-1">
+                                <span className="text-[var(--sc-ink-body)] font-medium flex items-center gap-1">
                                   <Flame className={`w-3 h-3 ${hasUrged ? 'text-[var(--sc-state-danger)]' : 'text-[var(--sc-brand-primary)]'}`} />
                                   <span className={hasUrged ? 'text-[var(--sc-state-danger)] font-bold' : ''}>
-                                    {hasUrged ? '加急催单排产中' : '出餐制作进度'}
+                                    {hasUrged ? '催单排产' : '出餐进度'}
                                   </span>
                                 </span>
-                                <span className="font-bold text-neutral-900">
-                                  {servedDishes}/{totalDishes} 道 ({servePercent}%)
+                                <span className="font-bold text-[var(--sc-ink-strong)] tabular-nums">
+                                  {servedDishes}/{totalDishes} ({servePercent}%)
                                 </span>
                               </div>
-                              <div className="w-full bg-[var(--sc-line-soft)] h-1.5 rounded-full overflow-hidden">
-                                <div
-                                  className={`h-full transition duration-slow rounded-full ${
+                              <div className="w-full bg-[var(--sc-surface-chip)] h-1.5 rounded-[var(--sc-radius-full)] overflow-hidden">
+                                <motion.div
+                                  initial={false}
+                                  animate={{ width: `${servePercent}%` }}
+                                  transition={{ duration: 0.35, ease: DESKTOP_EASE }}
+                                  className={`h-full rounded-[var(--sc-radius-full)] ${
                                     hasUrged
-                                      ? 'bg-[var(--sc-state-danger)] animate-pulse'
+                                      ? 'bg-[var(--sc-state-danger)]'
                                       : servePercent === 100
-                                      ? 'bg-[var(--sc-state-ok)]'
+                                      ? 'bg-[#047857]'
                                       : 'bg-[var(--sc-brand-primary)]'
                                   }`}
-                                  style={{ width: `${servePercent}%` }}
                                 />
                               </div>
                             </div>
@@ -1264,64 +1867,103 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                             {/* 菜品单项清单 */}
                             {orderItems.length > 0 ? (
                               <div className="space-y-1.5 pt-1">
-                                <div className="space-y-1">
-                                  {displayedDishes.map((it, idx) => (
+                                <div className="space-y-0.5">
+                                  {orderItems.slice(0, 3).map((it, idx) => (
                                     <div
                                       key={idx}
-                                      className="flex items-center justify-between text-xs py-0.5 border-b border-neutral-100 last:border-0"
+                                      className="sc-row-hover flex items-center justify-between text-[12px] py-0.5 px-1 -mx-1 rounded-[var(--sc-radius-xs)] border-b border-[var(--sc-line-soft)]/70 last:border-0"
                                     >
                                       <div className="flex items-center gap-1.5 min-w-0">
-                                        <span className="font-semibold text-neutral-800 truncate">
+                                        <span className="font-semibold text-[var(--sc-ink-strong)] truncate">
                                           {it.name}
                                         </span>
-                                        <span className="text-[11px] text-neutral-400 shrink-0">
-                                          x{it.quantity}
+                                        <span className="text-[10.5px] text-[var(--sc-ink-muted)] shrink-0 tabular-nums">
+                                          ×{it.quantity}
                                         </span>
                                       </div>
                                       <div className="flex items-center gap-1.5 shrink-0">
-                                        <span className="text-[11px] text-neutral-500">
+                                        <span className="text-[11px] text-[var(--sc-ink-body)] tabular-nums">
                                           ¥{(it.price * it.quantity).toFixed(2)}
                                         </span>
                                         {it.serveStatus === 'served' ? (
-                                          <span className="text-[11px] text-[var(--sc-ink-muted)]">
-                                            已上齐
+                                          <span className="text-[10px] font-bold text-[#047857] bg-[#ECFDF5] px-1 py-0.2 rounded-[var(--sc-radius-xs)]">
+                                            已齐
                                           </span>
                                         ) : it.serveStatus === 'urged' ? (
-                                          <span className="text-[11px] font-semibold text-[var(--sc-state-danger)] animate-pulse">
+                                          <span className="text-[10px] font-bold text-white bg-[var(--sc-state-danger)] px-1 py-0.2 rounded-[var(--sc-radius-xs)]">
                                             催单
                                           </span>
                                         ) : (
-                                          <span className="text-[11px] text-[var(--sc-brand-primary)]">
+                                          <span className="text-[10px] font-bold text-[var(--sc-brand-primary)] bg-[var(--sc-brand-primary-soft)] px-1 py-0.2 rounded-[var(--sc-radius-xs)]">
                                             制作中
                                           </span>
                                         )}
                                       </div>
                                     </div>
                                   ))}
+                                  <DesktopCollapse isOpen={isDishesExpanded}>
+                                    <div className="space-y-0.5 pt-0.5">
+                                      {orderItems.slice(3).map((it, idx) => (
+                                        <div
+                                          key={`extra-${idx}`}
+                                          className="sc-row-hover flex items-center justify-between text-[12px] py-0.5 px-1 -mx-1 rounded-[var(--sc-radius-xs)] border-b border-[var(--sc-line-soft)]/70 last:border-0"
+                                        >
+                                          <div className="flex items-center gap-1.5 min-w-0">
+                                            <span className="font-semibold text-[var(--sc-ink-strong)] truncate">
+                                              {it.name}
+                                            </span>
+                                            <span className="text-[10.5px] text-[var(--sc-ink-muted)] shrink-0 tabular-nums">
+                                              ×{it.quantity}
+                                            </span>
+                                          </div>
+                                          <div className="flex items-center gap-1.5 shrink-0">
+                                            <span className="text-[11px] text-[var(--sc-ink-body)] tabular-nums">
+                                              ¥{(it.price * it.quantity).toFixed(2)}
+                                            </span>
+                                            {it.serveStatus === 'served' ? (
+                                              <span className="text-[10px] font-bold text-[#047857] bg-[#ECFDF5] px-1 py-0.2 rounded-[var(--sc-radius-xs)]">
+                                                已齐
+                                              </span>
+                                            ) : it.serveStatus === 'urged' ? (
+                                              <span className="text-[10px] font-bold text-white bg-[var(--sc-state-danger)] px-1 py-0.2 rounded-[var(--sc-radius-xs)]">
+                                                催单
+                                              </span>
+                                            ) : (
+                                              <span className="text-[10px] font-bold text-[var(--sc-brand-primary)] bg-[var(--sc-brand-primary-soft)] px-1 py-0.2 rounded-[var(--sc-radius-xs)]">
+                                                制作中
+                                              </span>
+                                            )}
+                                          </div>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </DesktopCollapse>
                                 </div>
 
                                 {orderItems.length > 3 && (
                                   <button
                                     type="button"
                                     onClick={() => toggleTableDishesExpand(tbl.id)}
-                                    className="w-full text-center text-[11px] text-[var(--sc-brand-primary)] hover:text-[var(--sc-brand-primary-deep)] font-semibold py-0.5 flex items-center justify-center gap-1 cursor-pointer"
+                                    className="sc-btn-press w-full text-center text-[11px] text-[var(--sc-brand-primary)] hover:text-[#004B70] hover:bg-[var(--sc-surface-raised)] rounded-[var(--sc-radius-xs)] font-semibold py-0.5 flex items-center justify-center gap-1 cursor-pointer"
                                   >
                                     <span>
                                       {isDishesExpanded
-                                        ? '收起菜品明细'
-                                        : `查看剩余 ${orderItems.length - 3} 道菜品`}
+                                        ? '收起'
+                                        : `展开其余 ${orderItems.length - 3} 道`}
                                     </span>
-                                    {isDishesExpanded ? (
-                                      <ChevronUp className="w-3 h-3" />
-                                    ) : (
+                                    <motion.span
+                                      animate={{ rotate: isDishesExpanded ? 180 : 0 }}
+                                      transition={{ duration: 0.18, ease: DESKTOP_EASE }}
+                                      className="inline-flex"
+                                    >
                                       <ChevronDown className="w-3 h-3" />
-                                    )}
+                                    </motion.span>
                                   </button>
                                 )}
                               </div>
                             ) : (
-                              <div className="text-center py-3 text-neutral-400 text-xs">
-                                刚开台，宾客正在点单中...
+                              <div className="text-center py-3 text-[var(--sc-ink-muted)] text-xs">
+                                宾客点单中...
                               </div>
                             )}
 
@@ -1337,16 +1979,19 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                             </div>
                           </>
                         ) : isIdle ? (
-                          <div className="py-4 text-center space-y-2">
-                            <div className="w-8 h-8 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-soft)] text-[var(--sc-ink-muted)] mx-auto flex items-center justify-center">
-                              <CheckCircle2 className="w-4 h-4" />
+                          <div className="rounded-[var(--sc-radius-sm)] bg-[var(--sc-surface-raised)] border border-[var(--sc-line-soft)] p-3 space-y-2">
+                            <div className="flex items-center gap-2 text-xs font-bold text-[#047857]">
+                              <CheckCircle2 className="w-4 h-4 shrink-0" />
+                              <span>空闲待客</span>
                             </div>
-                            <div className="text-[12px] leading-[16px] font-semibold text-[var(--sc-ink-strong)]">台位空闲就绪</div>
-                            <p className="text-[11px] text-neutral-400">
-                              可容纳 {tbl.capacity} 位宾客，支持即时扫码或前台开台
+                            <p className="text-[11px] text-[var(--sc-ink-body)]">
+                              <span className=" font-bold text-[var(--sc-ink-strong)] tabular-nums">{tbl.capacity}</span>人位 · 可扫码或前台开台
                             </p>
                             {activeWaitings.length > 0 && (
-                              <button
+                              <motion.button
+                                whileHover={{ y: -1 }}
+                                whileTap={{ scale: 0.95 }}
+                                transition={{ duration: 0.14, ease: DESKTOP_EASE }}
                                 type="button"
                                 onClick={() => {
                                   const targetWait = activeWaitings.find((w) => w.guests <= tbl.capacity) || activeWaitings[0];
@@ -1359,50 +2004,49 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                     });
                                     if (res.success && res.table) {
                                       onUpdateTable?.(res.table);
+                                      triggerTableMutationBeacon(res.table.id);
                                     }
                                   }
                                 }}
-                                className="mt-1 h-6 px-2.5 rounded-[var(--sc-radius-xs)] bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white text-[11px] font-semibold inline-flex items-center gap-1 shadow-2xs cursor-pointer"
+                                className="sc-btn-press sc-btn-sheen h-6.5 px-2.5 rounded-[var(--sc-radius-xs)] bg-[var(--sc-brand-primary)] hover:bg-[#00537A] text-white text-[11px] font-bold inline-flex items-center gap-1 shadow-2xs cursor-pointer"
                               >
                                 <Zap className="w-3 h-3 fill-white" />
-                                <span>撮合等位 {activeWaitings[0]?.code} 入座</span>
-                              </button>
+                                <span>撮合 {activeWaitings[0]?.code} 入座</span>
+                              </motion.button>
                             )}
                           </div>
                         ) : isCleaning ? (
-                          <div className="py-4 text-center space-y-2">
-                            <div className="w-8 h-8 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-soft)] text-[var(--sc-ink-muted)] mx-auto flex items-center justify-center">
-                              <Brush className="w-4 h-4" />
+                          <div className="rounded-[var(--sc-radius-sm)] bg-[var(--sc-surface-raised)] border border-[var(--sc-state-warn)]/30 p-3 space-y-1.5">
+                            <div className="flex items-center gap-2 text-xs font-bold text-[var(--sc-state-warn)]">
+                              <Brush className="w-4 h-4 shrink-0" />
+                              <span>待保洁消杀</span>
                             </div>
-                            <div className="text-[12px] leading-[16px] font-semibold text-[var(--sc-ink-strong)]">等待保洁消毒归位</div>
-                            <p className="text-[11px] text-neutral-500">
-                              保洁完成后可一键归位或自动纳入等位宾客
+                            <p className="text-[11px] text-[var(--sc-ink-body)]">
+                              完成后自动或手动复位
                             </p>
                           </div>
                         ) : (
-                          <div className="py-2.5 px-1 space-y-2">
-                            <div className="text-center">
-                              <div className="w-7 h-7 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-soft)] text-[var(--sc-ink-muted)] mx-auto flex items-center justify-center">
-                                <Clock className="w-3.5 h-3.5" />
-                              </div>
-                              <div className="text-[12px] leading-[16px] font-semibold text-[var(--sc-ink-strong)] mt-1">宾客已预订锁定</div>
+                          <div className="rounded-[var(--sc-radius-sm)] bg-[var(--sc-surface-raised)] border border-[var(--sc-line-soft)] p-3 space-y-2">
+                            <div className="flex items-center gap-2 text-xs font-bold text-[var(--sc-brand-deep)]">
+                              <Clock className="w-3.5 h-3.5 text-[var(--sc-brand-primary)] shrink-0" />
+                              <span>已预订锁定</span>
                             </div>
                             {tbl.reservation ? (
-                              <div className="bg-[var(--sc-surface-warm)] p-2 rounded-[var(--sc-radius-xs)] border border-[var(--sc-line-soft)] text-[11px] space-y-1">
-                                <div className="flex items-center justify-between font-bold text-neutral-900">
-                                  <span>宾客: {tbl.reservation.guestName}</span>
-                                  <span className="text-[11px] bg-[var(--sc-state-reserved)] text-white px-1.5 py-0.2 rounded-full">
-                                    {tbl.reservation.countdownMinutes}m后到店
+                              <div className="space-y-1 pt-1 border-t border-[var(--sc-line-soft)] text-[11px]">
+                                <div className="flex items-center justify-between font-bold text-[var(--sc-ink-strong)]">
+                                  <span>{tbl.reservation.guestName}</span>
+                                  <span className="text-[10px] bg-[var(--sc-brand-deep)] text-white px-1.5 py-0.5 rounded-[var(--sc-radius-xs)] tabular-nums leading-none">
+                                    {tbl.reservation.countdownMinutes}m后到
                                   </span>
                                 </div>
-                                <div className="text-neutral-500 flex items-center justify-between text-[11px]">
-                                  <span>到店时间: {tbl.reservation.timeText}</span>
-                                  <span>电话: {tbl.reservation.phone}</span>
+                                <div className="text-[var(--sc-ink-body)] flex items-center justify-between text-[10.5px] tabular-nums">
+                                  <span>{tbl.reservation.timeText}</span>
+                                  <span>{tbl.reservation.phone}</span>
                                 </div>
                               </div>
                             ) : (
-                              <p className="text-[11px] text-neutral-400 text-center">
-                                预订客户到店后，可直接点击下方按键一键转入开台就餐
+                              <p className="text-[11px] text-[var(--sc-ink-body)]">
+                                客到后一键转入开台
                               </p>
                             )}
                           </div>
@@ -1410,203 +2054,230 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                       </div>
 
                       {/* 卡片底栏：操作行动键区域 */}
-                      <div className="p-2.5 bg-[var(--sc-surface-warm)] border-t border-[var(--sc-line-soft)] space-y-2">
-                        {/* 消费总额与单号 (在就餐态展示) / 空闲与保洁态状态指示 */}
+                      <div className="p-2.5 bg-[var(--sc-surface-raised)] border-t border-[var(--sc-line-soft)] space-y-2 rounded-b-[var(--sc-radius-md)]">
+                        {/* 消费总额与单号 */}
                         {isDining ? (
                           <div className="flex items-center justify-between text-xs">
                             <div className="flex items-center gap-1">
-                              <span className="text-neutral-500 text-[11px]">
+                              <span className="text-[var(--sc-ink-body)] text-[11px]">
                                 {orderNo ? `#${orderNo.replace(/^#/, '')}` : '未开单'}
                               </span>
                               {orderNo && (
                                 <button
                                   type="button"
                                   onClick={() => handleCopyOrderNo(orderNo)}
-                                  className="text-neutral-400 hover:text-neutral-700 cursor-pointer"
+                                  className="sc-icon-btn-press text-[var(--sc-ink-muted)] hover:text-[var(--sc-ink-strong)] hover:bg-[var(--sc-surface-alt)] cursor-pointer p-0.5 rounded-[var(--sc-radius-xs)]"
                                   title="复制单号"
                                 >
-                                  {copiedOrderMap[orderNo] ? (
-                                    <CheckCheck className="w-3 h-3 text-[var(--sc-state-ok)]" />
-                                  ) : (
-                                    <Copy className="w-3 h-3" />
-                                  )}
+                                  <AnimatePresence mode="wait" initial={false}>
+                                    {copiedOrderMap[orderNo] ? (
+                                      <motion.span
+                                        key="copied"
+                                        initial={{ scale: 0.6, opacity: 0 }}
+                                        animate={{ scale: 1, opacity: 1 }}
+                                        exit={{ scale: 0.6, opacity: 0 }}
+                                        transition={{ duration: 0.14, ease: DESKTOP_EASE }}
+                                        className="inline-flex"
+                                      >
+                                        <CheckCheck className="w-3 h-3 text-[#047857]" />
+                                      </motion.span>
+                                    ) : (
+                                      <motion.span
+                                        key="copy"
+                                        initial={{ scale: 0.6, opacity: 0 }}
+                                        animate={{ scale: 1, opacity: 1 }}
+                                        exit={{ scale: 0.6, opacity: 0 }}
+                                        transition={{ duration: 0.14, ease: DESKTOP_EASE }}
+                                        className="inline-flex"
+                                      >
+                                        <Copy className="w-3 h-3" />
+                                      </motion.span>
+                                    )}
+                                  </AnimatePresence>
                                 </button>
                               )}
                             </div>
-                            <span className="font-semibold text-[var(--sc-ink-strong)] text-[13px] tabular-nums">
-                              消费: ¥{Number(totalAmount || 0).toFixed(2)}
+                            <span className="font-extrabold text-[var(--sc-ink-strong)] tabular-nums">
+                              ¥{Number(totalAmount || 0).toFixed(2)}
                             </span>
                           </div>
                         ) : (
                           <div className="flex items-center justify-between text-xs">
-                            <div className="flex items-center gap-1.5 text-neutral-500 text-[11px]">
+                            <div className="flex items-center gap-1.5 text-[var(--sc-ink-body)] text-[11px]">
                               {isCleaning ? (
                                 <>
                                   <Clock className="w-3 h-3 text-[var(--sc-state-warn)]" />
-                                  <span>保洁翻台中 ({tbl.elapsedMinutes || 1}m)</span>
+                                  <span className=" tabular-nums">保洁 {tbl.elapsedMinutes || 1}m</span>
                                 </>
                               ) : isReserved ? (
                                 <>
-                                  <UtensilsCrossed className="w-3 h-3 text-[var(--sc-state-reserved)]" />
-                                  <span>预约席位待到店</span>
+                                  <UtensilsCrossed className="w-3 h-3 text-[var(--sc-brand-primary)]" />
+                                  <span>待到店</span>
                                 </>
                               ) : (
-                                <>
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-state-ok)]" />
-                                  <span>标准 {tbl.capacity} 人位 · 台位就绪</span>
-                                </>
+                                <span className="tabular-nums">{tbl.capacity}人位 · 就绪</span>
                               )}
                             </div>
-                            <span className="text-[11px] text-neutral-400">
-                              {isCleaning ? '待复位' : isReserved ? '预订中' : '可直接开台'}
+                            <span className="text-[11px] text-[var(--sc-ink-muted)]">
+                              {isCleaning ? '待复位' : isReserved ? '预订中' : '可开台'}
                             </span>
                           </div>
                         )}
 
-                        {/* 动作按键组：统一不全宽，根据文字自动计算，右侧对齐；超过3个时自动折叠下拉菜单 */}
+                        {/* 动作按键组 */}
                         <div className="flex items-center justify-end flex-wrap gap-1.5 text-xs relative">
                           {isDining ? (
                             <>
-                              <button
+                              <motion.button
+                                whileHover={{ y: -1 }}
+                                whileTap={{ scale: 0.95 }}
+                                transition={{ duration: 0.14, ease: DESKTOP_EASE }}
                                 type="button"
                                 onClick={() => {
                                   setSelectedTableForDetail(tbl);
                                 }}
-                                className="h-7.5 px-2.5 rounded-[var(--sc-radius-sm)] bg-white border border-[var(--sc-line-strong)] hover:border-neutral-400 text-neutral-800 font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer w-auto shadow-2xs"
+                                className="sc-btn-press h-7.5 px-2.5 rounded-[var(--sc-radius-sm)] bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] hover:bg-[var(--sc-surface-high)] text-[var(--sc-ink-strong)] font-semibold flex items-center justify-center gap-1 cursor-pointer w-auto shadow-2xs"
                               >
                                 <Activity className="w-3.5 h-3.5 text-[var(--sc-brand-primary)]" />
-                                <span>出餐时序</span>
-                              </button>
-                              <button
+                                <span>时序</span>
+                              </motion.button>
+                              <motion.button
+                                whileHover={{ y: -1 }}
+                                whileTap={{ scale: 0.95 }}
+                                transition={{ duration: 0.14, ease: DESKTOP_EASE }}
                                 type="button"
                                 onClick={() => {
                                   openCctvMonitor(tbl);
                                 }}
-                                className="h-7.5 px-2 rounded-[var(--sc-radius-sm)] bg-[var(--sc-surface-inverse)] hover:bg-neutral-800 text-[var(--sc-brand-accent)] border border-[var(--sc-line-inverse)] font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer w-auto shadow-2xs"
-                                title="打开桌台全景全链路 CCTV 点餐监控与时序回放"
+                                className="sc-btn-press sc-btn-dark-glow h-7.5 px-2 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-deep)] hover:bg-[#001a33] text-[var(--sc-brand-accent)] border border-[var(--sc-brand-deep)] font-bold flex items-center justify-center gap-1 cursor-pointer w-auto shadow-2xs"
+                                title="CCTV监控"
                               >
-                                <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
                                 <Radio className="w-3 h-3 text-[var(--sc-brand-accent)]" />
                                 <span>CCTV</span>
-                              </button>
-                              <button
+                              </motion.button>
+                              <motion.button
+                                whileHover={{ y: -1 }}
+                                whileTap={{ scale: 0.95 }}
+                                transition={{ duration: 0.14, ease: DESKTOP_EASE }}
                                 type="button"
                                 onClick={() => handleBillModal(tbl)}
-                                className="h-7.5 px-3 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer w-auto shadow-2xs"
+                                className="sc-btn-press sc-btn-sheen h-7.5 px-3 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] hover:bg-[#00537A] text-white font-bold flex items-center justify-center gap-1 cursor-pointer w-auto shadow-2xs"
                               >
                                 <ReceiptText className="w-3.5 h-3.5" />
-                                <span>结账打单</span>
-                              </button>
+                                <span>结账</span>
+                              </motion.button>
 
-                              {/* 超过3个动作按键时自动生成的下拉菜单栏 */}
-                              <div className="relative" ref={openCardMenuTableId === tbl.id ? cardMenuRef : undefined}>
+                              {/* 超过3个动作按键时自动折叠菜单 (悬停展开 + 同级浮层互斥关闭) */}
+                              <div
+                                className="relative"
+                                ref={openCardMenuTableId === tbl.id ? cardMenuRef : undefined}
+                                onMouseEnter={() => handleCardMenuEnter(tbl.id)}
+                                onMouseLeave={() => handleCardMenuLeave(tbl.id)}
+                              >
                                 <button
                                   type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setOpenCardMenuTableId(openCardMenuTableId === tbl.id ? null : tbl.id);
-                                  }}
-                                  className={`h-7.5 px-2 rounded-[var(--sc-radius-sm)] border text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer w-auto shadow-2xs ${
+                                  onClick={(e) => handleCardMenuClick(tbl.id, e)}
+                                  className={`sc-btn-press sc-tab-hover h-7.5 px-2 rounded-[var(--sc-radius-sm)] border text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer w-auto shadow-2xs ${
                                     openCardMenuTableId === tbl.id
-                                      ? 'bg-neutral-900 text-white border-neutral-900'
-                                      : 'bg-white border-[var(--sc-line-strong)] hover:border-neutral-400 text-neutral-700 hover:text-neutral-900'
+                                      ? 'bg-[var(--sc-brand-deep)] text-white border-[var(--sc-brand-deep)]'
+                                      : 'bg-[var(--sc-surface-base)] border-[var(--sc-line-strong)] hover:bg-[var(--sc-surface-high)] text-[var(--sc-ink-body)] hover:text-[var(--sc-ink-strong)]'
                                   }`}
-                                  title="更多桌台操作"
+                                  title="更多"
                                 >
                                   <MoreHorizontal className="w-3.5 h-3.5" />
                                   <span>更多</span>
-                                  <ChevronDown
-                                    className={`w-3 h-3 transition-transform duration-normal ${
-                                      openCardMenuTableId === tbl.id ? 'rotate-180' : ''
-                                    }`}
-                                  />
+                                  <motion.span
+                                    animate={{ rotate: openCardMenuTableId === tbl.id ? 180 : 0 }}
+                                    transition={{ duration: 0.16, ease: DESKTOP_EASE }}
+                                    className="inline-flex"
+                                  >
+                                    <ChevronDown className="w-3 h-3" />
+                                  </motion.span>
                                 </button>
 
                                 <AnimatePresence>
                                   {openCardMenuTableId === tbl.id && (
-                                    <motion.div
-                                      initial={{ opacity: 0, y: -4, scale: 0.95 }}
-                                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                                      exit={{ opacity: 0, y: -4, scale: 0.95 }}
-                                      transition={{ duration: 0.12 }}
-                                      className="absolute right-0 bottom-full mb-1.5 w-44 rounded-xl backdrop-blur-xl bg-white/95 border border-neutral-200/90 shadow-xl shadow-neutral-950/10 p-1.5 z-50 space-y-0.5"
+                                    <DesktopPopover
+                                      origin="bottom"
+                                      className="absolute right-0 bottom-full mb-1.5 w-40 rounded-[var(--sc-radius-md)] bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] shadow-xl p-1.5 z-50 space-y-0.5 before:content-[''] before:absolute before:-bottom-2 before:left-0 before:right-0 before:h-2"
                                       onClick={(e) => e.stopPropagation()}
                                     >
-                                      <div className="px-2.5 py-1 text-[11px] font-semibold text-neutral-400 uppercase tracking-wider border-b border-neutral-100 mb-1 flex items-center justify-between">
-                                        <span>桌台更多调度</span>
-                                        <span className="font-bold text-neutral-700">{tbl.code} 桌</span>
+                                      <div className="px-2 py-1 text-[10px] font-bold text-[var(--sc-ink-muted)] border-b border-[var(--sc-line-soft)] mb-1 flex items-center justify-between">
+                                        <span>桌台操作</span>
+                                        <span className="font-bold text-[var(--sc-ink-strong)]">{tbl.code}</span>
                                       </div>
 
                                       <button
                                         type="button"
                                         onClick={() => {
+                                          clearCardMenuTimers();
                                           setOpenCardMenuTableId(null);
                                           openCctvMonitor(tbl);
                                         }}
-                                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--sc-brand-primary)] hover:bg-sky-50 transition-colors cursor-pointer"
+                                        className="sc-row-hover sc-btn-press w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[var(--sc-radius-sm)] text-xs font-medium text-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-soft)] cursor-pointer"
                                       >
-                                        <Radio className="w-3.5 h-3.5 text-rose-500 animate-pulse" />
-                                        <span>全景 CCTV 监控</span>
+                                        <Radio className="w-3.5 h-3.5 text-[var(--sc-brand-primary)]" />
+                                        <span>全景监控</span>
                                       </button>
 
                                       <button
                                         type="button"
                                         onClick={() => {
+                                          clearCardMenuTimers();
                                           setOpenCardMenuTableId(null);
                                           handleTransferModal(tbl);
                                         }}
-                                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition-colors cursor-pointer"
+                                        className="sc-row-hover sc-btn-press w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[var(--sc-radius-sm)] text-xs font-medium text-[var(--sc-ink-strong)] cursor-pointer"
                                       >
-                                        <ArrowRightLeft className="w-3.5 h-3.5 text-neutral-500" />
-                                        <span>转台换桌</span>
+                                        <ArrowRightLeft className="w-3.5 h-3.5 text-[var(--sc-ink-body)]" />
+                                        <span>换桌</span>
                                       </button>
 
                                       <button
                                         type="button"
                                         onClick={() => {
+                                          clearCardMenuTimers();
                                           setOpenCardMenuTableId(null);
-                                          // 修复(P0)：原代码调用不存在的 setInspectTableForBatchPrint(tbl)
-                                          // → 点击即 ReferenceError，立牌弹窗永不打开。
-                                          // 立牌中心本身按桌台列出全部桌码并支持逐桌打印/下载，
-                                          // 故直接打开中心即可达成「查看该桌二维码立牌」意图。
                                           setIsBatchPrintModalOpen(true);
                                         }}
-                                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 transition-colors cursor-pointer"
+                                        className="sc-row-hover sc-btn-press w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[var(--sc-radius-sm)] text-xs font-medium text-[var(--sc-ink-strong)] cursor-pointer"
                                       >
-                                        <QrCode className="w-3.5 h-3.5 text-neutral-500" />
-                                        <span>桌码立牌</span>
+                                        <QrCode className="w-3.5 h-3.5 text-[var(--sc-ink-body)]" />
+                                        <span>立牌</span>
                                       </button>
 
-                                      <div className="h-[1px] bg-neutral-100 my-1" />
+                                      <div className="h-[1px] bg-[var(--sc-line-soft)] my-1" />
 
                                       <button
                                         type="button"
                                         onClick={() => {
+                                          clearCardMenuTimers();
                                           setOpenCardMenuTableId(null);
                                           handleVoidOrderModal(tbl);
                                         }}
-                                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                                        className="sc-row-hover sc-btn-press w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[var(--sc-radius-sm)] text-xs font-medium text-[var(--sc-state-danger)] hover:bg-rose-50 cursor-pointer"
                                       >
-                                        <Ban className="w-3.5 h-3.5 text-rose-500" />
-                                        <span>退单作废</span>
+                                        <Ban className="w-3.5 h-3.5 text-[var(--sc-state-danger)]" />
+                                        <span>退单</span>
                                       </button>
-                                    </motion.div>
+                                    </DesktopPopover>
                                   )}
                                 </AnimatePresence>
                               </div>
 
-                              {/* 协同联络室监管触发器 (若存在活动会话) */}
-                              <div className="w-full flex justify-end">
-                                <TableCardSynergyFooterAction
-                                  tableCode={tbl.code}
-                                  onOpenSynergyDrawer={(sess) => setActiveSynergySession(sess)}
-                                />
-                              </div>
+                              {/* 协同联络室监管触发器 */}
+                              <TableCardSynergyFooterAction
+                                tableCode={tbl.code}
+                                onOpenSynergyDrawer={(sess) => setActiveSynergySession(sess)}
+                              />
                             </>
                           ) : isIdle ? (
                             <>
                               {waitingQueue.filter((w) => w.status === 'waiting').length > 0 && (
-                                <button
+                                <motion.button
+                                  whileHover={{ y: -1 }}
+                                  whileTap={{ scale: 0.95 }}
+                                  transition={{ duration: 0.14, ease: DESKTOP_EASE }}
                                   type="button"
                                   onClick={() => {
                                     const targetWait = waitingQueue.find((w) => w.status === 'waiting');
@@ -1619,112 +2290,135 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                       });
                                       if (res.success && res.table) {
                                         onUpdateTable?.(res.table);
+                                        triggerTableMutationBeacon(res.table.id);
                                       }
                                     }
                                   }}
-                                  className="h-7.5 px-2.5 rounded-[var(--sc-radius-sm)] bg-white border border-[var(--sc-line-strong)] hover:border-neutral-400 text-neutral-800 text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer w-auto shadow-2xs"
-                                  title="撮合排队首位顾客入座"
+                                  className="sc-btn-press h-7.5 px-2.5 rounded-[var(--sc-radius-sm)] bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] hover:bg-[var(--sc-surface-high)] text-[var(--sc-ink-strong)] text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer w-auto shadow-2xs"
+                                  title="撮合排队入座"
                                 >
-                                  <Zap className="w-3.5 h-3.5 text-amber-500 fill-current" />
-                                  <span>撮合入座</span>
-                                </button>
+                                  <Zap className="w-3.5 h-3.5 text-[var(--sc-state-warn)] fill-current" />
+                                  <span>撮合</span>
+                                </motion.button>
                               )}
-                              <button
+                              <motion.button
+                                whileHover={{ y: -1 }}
+                                whileTap={{ scale: 0.95 }}
+                                transition={{ duration: 0.14, ease: DESKTOP_EASE }}
                                 type="button"
                                 onClick={() => handleOpenModal(tbl)}
-                                className="h-7.5 px-3 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer w-auto shadow-2xs"
+                                className="sc-btn-press sc-btn-sheen sc-icon-plus-spin h-7.5 px-3 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] hover:bg-[#00537A] text-white font-bold flex items-center justify-center gap-1.5 cursor-pointer w-auto shadow-2xs"
                               >
                                 <Plus className="w-3.5 h-3.5" />
-                                <span>开台入座</span>
-                              </button>
+                                <span>开台</span>
+                              </motion.button>
                             </>
                           ) : isCleaning ? (
                             <>
-                              <button
+                              <motion.button
+                                whileHover={{ y: -1 }}
+                                whileTap={{ scale: 0.95 }}
+                                transition={{ duration: 0.14, ease: DESKTOP_EASE }}
                                 type="button"
                                 onClick={() => handleCleanComplete(tbl)}
-                                className="h-7.5 px-3 rounded-[var(--sc-radius-sm)] bg-[var(--sc-state-ok)] hover:bg-[var(--sc-state-ok-strong)] text-white font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer w-auto shadow-2xs"
+                                className="sc-btn-press sc-btn-sheen sc-btn-emerald-glow h-7.5 px-3 rounded-[var(--sc-radius-sm)] bg-[#047857] hover:bg-[#065f46] text-white font-bold flex items-center justify-center gap-1.5 cursor-pointer w-auto shadow-2xs"
                               >
                                 <CheckCircle2 className="w-3.5 h-3.5" />
-                                <span>保洁完成 · 恢复空闲</span>
-                              </button>
+                                <span>保洁完成</span>
+                              </motion.button>
                             </>
                           ) : (
                             <>
-                              <button
+                              <motion.button
+                                whileHover={{ y: -1 }}
+                                whileTap={{ scale: 0.95 }}
+                                transition={{ duration: 0.14, ease: DESKTOP_EASE }}
                                 type="button"
-                                onClick={() => onOpenTable(tbl.id, tbl.currentGuests || tbl.capacity || 2, tbl.serverName || '小林')}
-                                className="h-7.5 px-3 rounded-[var(--sc-radius-sm)] bg-[var(--sc-state-reserved)] hover:bg-[var(--sc-state-reserved-strong)] text-white font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer w-auto shadow-2xs"
+                                onClick={() => {
+                                  onOpenTable(tbl.id, tbl.currentGuests || tbl.capacity || 2, tbl.serverName || '小林');
+                                  triggerTableMutationBeacon(tbl.id);
+                                }}
+                                className="sc-btn-press sc-btn-sheen sc-icon-tilt h-7.5 px-3 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] hover:bg-[#00537A] text-white font-bold flex items-center justify-center gap-1.5 cursor-pointer w-auto shadow-2xs"
                               >
                                 <UtensilsCrossed className="w-3.5 h-3.5" />
-                                <span>预约转入座开台</span>
-                              </button>
+                                <span>预约开台</span>
+                              </motion.button>
                             </>
                           )}
                         </div>
                       </div>
-                    </div>
+                    </motion.div>
                   );
                 })}
+                </AnimatePresence>
               </div>
             )}
           </div>
 
-          {/* 右侧：画中画出餐时序分栏 (选中有就餐桌台时展开) */}
-          {selectedTableForDetail && detailViewMode === 'split' && (
-            <div className="w-full lg:w-[38%] xl:w-[36%] shrink-0 bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] p-3 shadow-2xs space-y-3 sticky top-4">
-              <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2.5">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-bold text-xs text-neutral-900 bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded-[var(--sc-radius-xs)]">
-                    {selectedTableForDetail.code}
-                  </span>
-                  <span className="text-xs font-bold text-neutral-800">出餐与时序节点监视</span>
+          {/* 右侧：画中画出餐时序分栏 */}
+          <AnimatePresence>
+            {selectedTableForDetail && detailViewMode === 'split' && (
+              <motion.div
+                key="split-detail-pane"
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 24 }}
+                transition={DESKTOP_SPRING_PANEL}
+                className="w-full lg:w-[38%] xl:w-[36%] shrink-0 bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-md)] p-3 shadow-2xs space-y-3 sticky top-4"
+              >
+                <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2.5">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-extrabold text-xs text-[var(--sc-ink-strong)] bg-[var(--sc-surface-chip)] border border-[var(--sc-line-strong)] px-2 py-0.5 rounded-[var(--sc-radius-xs)]">
+                      {selectedTableForDetail.code}
+                    </span>
+                    <span className="text-[13px] font-bold text-[var(--sc-ink-strong)]">出餐监视</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setDetailViewMode('fullscreen')}
+                      className="sc-icon-btn-press p-1 hover:bg-[var(--sc-surface-alt)] rounded-[var(--sc-radius-xs)] text-[var(--sc-ink-body)] hover:text-[var(--sc-ink-strong)] cursor-pointer"
+                      title="全屏传菜大屏"
+                    >
+                      <Maximize2 className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedTableForDetail(null)}
+                      className="sc-icon-btn-press sc-icon-close p-1 hover:bg-[var(--sc-surface-alt)] rounded-[var(--sc-radius-xs)] text-[var(--sc-ink-body)] hover:text-[var(--sc-ink-strong)] cursor-pointer"
+                      title="关闭分栏 (Esc)"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
-                <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={() => setDetailViewMode('fullscreen')}
-                    className="p-1 hover:bg-neutral-100 rounded text-neutral-500 hover:text-neutral-800"
-                    title="全屏传菜大屏"
-                  >
-                    <Maximize2 className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedTableForDetail(null)}
-                    className="p-1 hover:bg-neutral-100 rounded text-neutral-500 hover:text-neutral-800"
-                    title="关闭分栏"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
 
-              <TableDishProgressView
-                table={
-                  tables.find((t) => t.id === selectedTableForDetail.id) || selectedTableForDetail
-                }
-                onBack={() => setSelectedTableForDetail(null)}
-                onUpdateTable={(updated) => {
-                  onUpdateTable?.(updated);
-                  setSelectedTableForDetail(updated);
-                  if (updated.orderNo && updated.orderItems && onSyncOrderItems) {
-                    onSyncOrderItems(updated.orderNo, updated.orderItems);
+                <TableDishProgressView
+                  table={
+                    tables.find((t) => t.id === selectedTableForDetail.id) || selectedTableForDetail
                   }
-                }}
-                onOpenBillModal={(tbl) => {
-                  setSelectedTableForDetail(null);
-                  handleBillModal(tbl);
-                }}
-                onVoidOrder={(tbl) => {
-                  setSelectedTableForDetail(null);
-                  handleVoidOrderModal(tbl);
-                }}
-                showToast={showToast}
-                isEmbedded={true}
-              />
-            </div>
-          )}
+                  onBack={() => setSelectedTableForDetail(null)}
+                  onUpdateTable={(updated) => {
+                    onUpdateTable?.(updated);
+                    setSelectedTableForDetail(updated);
+                    if (updated.orderNo && updated.orderItems && onSyncOrderItems) {
+                      onSyncOrderItems(updated.orderNo, updated.orderItems);
+                    }
+                  }}
+                  onOpenBillModal={(tbl) => {
+                    setSelectedTableForDetail(null);
+                    handleBillModal(tbl);
+                  }}
+                  onVoidOrder={(tbl) => {
+                    setSelectedTableForDetail(null);
+                    handleVoidOrderModal(tbl);
+                  }}
+                  showToast={showToast}
+                  isEmbedded={true}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
 
@@ -1733,597 +2427,571 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
       {/* ========================================================================= */}
 
       {/* 1. 开台就座弹窗 */}
-      {activeModal === 'open' && selectedTable && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] shadow-xl w-full max-w-sm p-4 space-y-4">
-            <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2.5">
-              <div className="flex items-center gap-2">
-                <UtensilsCrossed className="w-4 h-4 text-[var(--sc-brand-primary)]" />
-                <span className="font-bold text-sm text-neutral-900">
-                  开台就座 · {selectedTable.code} 桌
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveModal(null)}
-                className="text-neutral-400 hover:text-neutral-700"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="space-y-3 text-xs">
-              <div>
-                <label className="block text-neutral-600 font-semibold mb-1">用餐宾客人数</label>
-                <div className="flex items-center gap-2">
-                  {[1, 2, 3, 4, 6, 8].map((num) => (
-                    <button
-                      key={num}
-                      type="button"
-                      onClick={() => setOpenGuests(num)}
-                      className={`flex-1 h-8 rounded-[var(--sc-radius-sm)] border font-bold transition-colors cursor-pointer ${
-                        openGuests === num
-                          ? 'border-[var(--sc-brand-primary)] bg-[var(--sc-state-info-bg)] text-[var(--sc-brand-primary)]'
-                          : 'border-[var(--sc-line-strong)] bg-white text-neutral-700 hover:bg-neutral-50'
-                      }`}
-                    >
-                      {num}人
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-neutral-600 font-semibold mb-1">值班服务员</label>
-                <select
-                  value={openServer}
-                  onChange={(e) => setOpenServer(e.target.value)}
-                  className="w-full h-8 px-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-xs focus:outline-none focus:border-[var(--sc-brand-primary)]"
-                >
-                  <option value="小林 (No.04)">小林 (No.04)</option>
-                  <option value="阿强 (No.07)">阿强 (No.07)</option>
-                  <option value="陈领班 (No.01)">陈领班 (No.01)</option>
-                  <option value="前台自助开台">前台自助开台</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="pt-2 flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setActiveModal(null)}
-                className="flex-1 h-8 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] text-neutral-700 font-semibold hover:bg-neutral-50 cursor-pointer"
-              >
-                取消
-              </button>
-              <button
-                type="button"
-                onClick={() => {
+      <AnimatePresence>
+        {activeModal === 'open' && selectedTable && (
+          <DesktopModalBackdrop onClose={() => setActiveModal(null)}>
+            <DesktopModalPanel className="bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-md)] shadow-xl w-full max-w-sm">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
                   onOpenTable(selectedTable.id, openGuests, openServer);
+                  triggerTableMutationBeacon(selectedTable.id);
                   setActiveModal(null);
                   showToast(`桌台 ${selectedTable.code} 开台成功！人数: ${openGuests} 人`);
                 }}
-                className="flex-1 h-8 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white font-bold cursor-pointer"
+                className="p-4 space-y-4"
               >
-                确认开台
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* 2. 结账打单弹窗 (含 AA 均摊与折扣体系) */}
-      {activeModal === 'bill' && selectedTable && (() => {
-        const rawTotal =
-          selectedTable.totalAmount ||
-          selectedTable.orderItems?.reduce((acc, cur) => acc + cur.price * cur.quantity, 0) ||
-          0;
-        const discountedTotal = rawTotal * billDiscount;
-        const savedAmount = rawTotal - discountedTotal;
-        const aaPerGuest = aaGuestCount > 0 ? (discountedTotal / aaGuestCount).toFixed(2) : '0.00';
-
-        return (
-          <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] shadow-xl w-full max-w-md p-4 space-y-4">
-              <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2.5">
-                <div className="flex items-center gap-2">
-                  <ReceiptText className="w-4 h-4 text-[var(--sc-brand-primary)]" />
-                  <span className="font-bold text-sm text-neutral-900">
-                    结账打单 · {selectedTable.code} 桌
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveModal(null)}
-                  className="text-neutral-400 hover:text-neutral-700"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* 账单清单摘要 */}
-              <div className="space-y-3 text-xs">
-                <div className="bg-[var(--sc-surface-warm)] border border-[var(--sc-line-soft)] rounded-[var(--sc-radius-sm)] p-3 space-y-1.5 max-h-36 overflow-y-auto">
-                  {selectedTable.orderItems && selectedTable.orderItems.length > 0 ? (
-                    selectedTable.orderItems.map((it, i) => (
-                      <div key={i} className="flex justify-between items-center text-neutral-700">
-                        <span>
-                          {it.name} x{it.quantity}
-                        </span>
-                        <span className="font-semibold">¥{(it.price * it.quantity).toFixed(2)}</span>
-                      </div>
-                    ))
-                  ) : (
-                    <div className="text-center text-neutral-400 py-2">暂无已出菜品明细</div>
-                  )}
-                </div>
-
-                {/* 优惠折扣选择 */}
-                <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <label className="text-neutral-600 font-semibold">折扣优惠选择</label>
-                    {savedAmount > 0 && (
-                      <span className="text-[11px] text-[var(--sc-state-ok)] font-semibold">
-                        已减免: -¥{savedAmount.toFixed(2)}
-                      </span>
-                    )}
+                <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2.5">
+                  <div className="flex items-center gap-2">
+                    <UtensilsCrossed className="w-4 h-4 text-[var(--sc-brand-primary)]" />
+                    <span className="font-bold text-[14px] text-[var(--sc-ink-strong)]">
+                      开台 · {selectedTable.code}
+                    </span>
                   </div>
-                  <div className="grid grid-cols-4 gap-1.5">
-                    {[
-                      { label: '无折扣', val: 1.0 },
-                      { label: '9.5 折', val: 0.95 },
-                      { label: '9.0 折', val: 0.9 },
-                      { label: '8.8折VIP', val: 0.88 }
-                    ].map((item) => (
-                      <button
-                        key={item.label}
-                        type="button"
-                        onClick={() => setBillDiscount(item.val)}
-                        className={`h-7.5 rounded-[var(--sc-radius-sm)] border font-bold text-xs transition-colors cursor-pointer ${
-                          billDiscount === item.val
-                            ? 'border-[var(--sc-brand-primary)] bg-[var(--sc-state-info-bg)] text-[var(--sc-brand-primary)]'
-                            : 'border-[var(--sc-line-strong)] bg-white text-neutral-700 hover:bg-neutral-50'
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    ))}
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal(null)}
+                    className="sc-icon-btn-press sc-icon-close p-1 rounded-[var(--sc-radius-xs)] text-[var(--sc-ink-muted)] hover:text-[var(--sc-ink-strong)] hover:bg-[var(--sc-surface-alt)] cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
 
-                {/* AA 均摊计算器 */}
-                <div className="bg-[var(--sc-surface-warm)] border border-[var(--sc-line-soft)] rounded-[var(--sc-radius-sm)] p-2.5 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-neutral-700 font-semibold text-xs">启用 AA 均摊计算器</span>
-                    <input
-                      type="checkbox"
-                      checked={isAaSplit}
-                      onChange={(e) => setIsAaSplit(e.target.checked)}
-                      className="rounded cursor-pointer"
+                <div className="space-y-3 text-xs">
+                  <div>
+                    <label className="block text-[var(--sc-ink-body)] font-semibold mb-1">人数</label>
+                    <div className="flex items-center gap-1.5">
+                      {[1, 2, 3, 4, 6, 8].map((num) => (
+                        <button
+                          key={num}
+                          type="button"
+                          onClick={() => setOpenGuests(num)}
+                          className={`sc-btn-press flex-1 h-8 rounded-[var(--sc-radius-sm)] border font-bold cursor-pointer tabular-nums ${
+                            openGuests === num
+                              ? 'border-[var(--sc-brand-primary)] bg-[var(--sc-brand-primary-soft)] text-[var(--sc-brand-primary)]'
+                              : 'border-[var(--sc-line-strong)] bg-[var(--sc-surface-base)] text-[var(--sc-ink-strong)] hover:bg-[var(--sc-surface-high)]'
+                          }`}
+                        >
+                          {num}人
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[var(--sc-ink-body)] font-semibold mb-1">服务员</label>
+                    <DesktopHoverSelect
+                      autoFocus
+                      value={openServer}
+                      onChange={setOpenServer}
+                      ariaLabel="选择服务员"
+                      options={[
+                        { value: '小林 (No.04)', label: '小林 (No.04)' },
+                        { value: '阿强 (No.07)', label: '阿强 (No.07)' },
+                        { value: '陈领班 (No.01)', label: '陈领班 (No.01)' },
+                        { value: '自助开台', label: '自助开台' },
+                      ]}
                     />
                   </div>
-
-                  {isAaSplit && (
-                    <div className="pt-1.5 border-t border-[var(--sc-line-soft)] space-y-1.5 animate-in fade-in duration-fast">
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="text-neutral-500 font-medium">均摊人数:</span>
-                        <div className="flex items-center gap-1">
-                          {[2, 3, 4, 5, 6, 8].map((n) => (
-                            <button
-                              key={n}
-                              type="button"
-                              onClick={() => setAaGuestCount(n)}
-                              className={`h-6 px-2 rounded-[var(--sc-radius-xs)] border text-[11px] font-semibold cursor-pointer ${
-                                aaGuestCount === n
-                                  ? 'bg-[var(--sc-brand-primary)] text-white border-[var(--sc-brand-primary)]'
-                                  : 'bg-white border-[var(--sc-line-strong)] text-neutral-700'
-                              }`}
-                            >
-                              {n}人
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-between text-xs pt-0.5">
-                        <span className="text-neutral-700 font-bold">AA 人均应付:</span>
-                        <span className="text-[var(--sc-brand-primary)] font-bold text-sm">
-                          ¥{aaPerGuest} /人
-                        </span>
-                      </div>
-                    </div>
-                  )}
                 </div>
 
-                {/* 应收总额 */}
-                <div className="border-t border-[var(--sc-line-soft)] pt-2 flex items-center justify-between text-sm">
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-semibold text-neutral-600">应付折后总额:</span>
-                    {rawTotal > discountedTotal && (
-                      <span className="line-through text-neutral-400 text-xs">
-                        ¥{rawTotal.toFixed(2)}
-                      </span>
-                    )}
-                  </div>
-                  <span className="font-bold text-[var(--sc-state-danger)] text-base">
-                    ¥{discountedTotal.toFixed(2)}
-                  </span>
+                <div className="pt-2 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal(null)}
+                    className="sc-btn-press flex-1 h-8 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] bg-[var(--sc-surface-base)] text-[var(--sc-ink-strong)] font-semibold hover:bg-[var(--sc-surface-alt)] cursor-pointer"
+                  >
+                    取消
+                  </button>
+                  <button
+                    type="submit"
+                    className="sc-btn-press sc-btn-sheen flex-1 h-8 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] hover:bg-[#00537A] text-white font-bold cursor-pointer"
+                  >
+                    确认开台
+                  </button>
                 </div>
-              </div>
+              </form>
+            </DesktopModalPanel>
+          </DesktopModalBackdrop>
+        )}
+      </AnimatePresence>
 
-              <div className="pt-2 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setActiveModal(null)}
-                  className="flex-1 h-8 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] text-neutral-700 font-semibold hover:bg-neutral-50 cursor-pointer"
-                >
-                  取消
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
+      {/* 2. 结账打单弹窗 (含 AA 均摊与折扣体系) */}
+      <AnimatePresence>
+        {activeModal === 'bill' && selectedTable && (() => {
+          const rawTotal =
+            selectedTable.totalAmount ||
+            selectedTable.orderItems?.reduce((acc, cur) => acc + cur.price * cur.quantity, 0) ||
+            0;
+          const discountedTotal = rawTotal * billDiscount;
+          const savedAmount = rawTotal - discountedTotal;
+          const aaPerGuest = aaGuestCount > 0 ? discountedTotal / aaGuestCount : 0;
+
+          return (
+            <DesktopModalBackdrop onClose={() => setActiveModal(null)}>
+              <DesktopModalPanel className="bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-md)] shadow-xl w-full max-w-md">
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
                     onCheckoutTable(selectedTable.id, billDiscount, isAaSplit);
+                    triggerTableMutationBeacon(selectedTable.id);
                     setActiveModal(null);
                     showToast(`桌台 ${selectedTable.code} 结账完成，已转入保洁清洁状态！`);
                   }}
-                  className="flex-1 h-8 rounded-[var(--sc-radius-sm)] bg-[var(--sc-state-ok)] hover:bg-[var(--sc-state-ok-strong)] text-white font-bold cursor-pointer"
+                  className="p-4 space-y-4"
                 >
-                  完成结算打单
-                </button>
-              </div>
-            </div>
-          </div>
-        );
-      })()}
-
-      {/* 3. 转台换桌弹窗 */}
-      {activeModal === 'transfer' && selectedTable && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] shadow-xl w-full max-w-sm p-4 space-y-4">
-            <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2.5">
-              <div className="flex items-center gap-2">
-                <ArrowRightLeft className="w-4 h-4 text-[var(--sc-brand-primary)]" />
-                <span className="font-bold text-sm text-neutral-900">
-                  转台换桌 · 当前 {selectedTable.code} 桌
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveModal(null)}
-                className="text-neutral-400 hover:text-neutral-700"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="space-y-3 text-xs">
-              <div>
-                <label className="block text-neutral-600 font-semibold mb-1">选择目标空闲桌台</label>
-                <select
-                  value={targetTableId}
-                  onChange={(e) => setTargetTableId(e.target.value)}
-                  className="w-full h-8 px-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-xs focus:outline-none focus:border-[var(--sc-brand-primary)]"
-                >
-                  <option value="">-- 请选择目标桌台 --</option>
-                  {tables
-                    .filter((t) => t.id !== selectedTable.id && t.status === 'idle')
-                    .map((t) => (
-                      <option key={t.id} value={t.id}>
-                        {t.code} 桌 ({t.name} · {t.capacity}人)
-                      </option>
-                    ))}
-                </select>
-              </div>
-            </div>
-
-            <div className="pt-2 flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setActiveModal(null)}
-                className="flex-1 h-8 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] text-neutral-700 font-semibold hover:bg-neutral-50 cursor-pointer"
-              >
-                取消
-              </button>
-              <button
-                type="button"
-                disabled={!targetTableId}
-                onClick={() => {
-                  onTransferTable(selectedTable.id, targetTableId);
-                  setActiveModal(null);
-                  showToast(`已成功将 ${selectedTable.code} 转入目标桌台！`);
-                }}
-                className={`flex-1 h-8 rounded-[var(--sc-radius-sm)] font-bold text-white transition-colors cursor-pointer ${
-                  targetTableId
-                    ? 'bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)]'
-                    : 'bg-neutral-300 cursor-not-allowed'
-                }`}
-              >
-                确认转台
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* 4. 退单作废与清台确认弹窗 (全息核验升级版) */}
-      {activeModal === 'voidOrder' && voidTargetTable && (() => {
-        const matchedDineInOrder = orders.find((o) => {
-          const ch = resolveOrderChannelType(o);
-          if (ch !== 'dine_in') return false;
-          return (
-            (o.tableCode && o.tableCode.toLowerCase() === voidTargetTable.code.toLowerCase()) ||
-            (o.tableId && o.tableId === voidTargetTable.id) ||
-            (voidTargetTable.code === 'A2' &&
-              (normalizeOrderKey(o.orderNo) === '7078' || normalizeOrderKey(o.id) === '7078'))
-          );
-        });
-
-        const orderItems =
-          voidTargetTable.orderItems && voidTargetTable.orderItems.length > 0
-            ? voidTargetTable.orderItems
-            : matchedDineInOrder?.items
-            ? matchedDineInOrder.items.map((it, idx) => ({
-                dishId: it.dishId || `dish-${idx}`,
-                name: it.name,
-                price: it.price,
-                quantity: it.quantity,
-                kitchenStation: 'charcoal' as const,
-                serveStatus:
-                  matchedDineInOrder.stepIndex && matchedDineInOrder.stepIndex >= 3
-                    ? ('served' as const)
-                    : ('cooking' as const)
-              }))
-            : [];
-
-        const totalAmount =
-          voidTargetTable.totalAmount ||
-          matchedDineInOrder?.totalAmount ||
-          orderItems.reduce((acc, cur) => acc + cur.price * cur.quantity, 0);
-
-        const orderNo = voidTargetTable.orderNo || matchedDineInOrder?.orderNo || `UR-DIN-${voidTargetTable.code}-01`;
-        const totalQuantity = orderItems.reduce((acc, it) => acc + it.quantity, 0);
-
-        return (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-fast">
-            <div className="bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] shadow-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[92vh]">
-              {/* 顶部警告色工控标题 */}
-              <div className="p-3.5 bg-neutral-900 text-white border-b border-neutral-800 flex items-center justify-between shrink-0">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-[var(--sc-radius-sm)] bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0 border border-rose-500/40">
-                    <AlertTriangle className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-bold text-xs bg-white text-neutral-950 px-1.5 py-0.2 rounded-[var(--sc-radius-xs)]">
-                        {voidTargetTable.code} 桌
-                      </span>
-                      <span className="font-bold text-sm text-white">作废堂食订单与清台核验</span>
-                    </div>
-                    <p className="text-[11px] text-neutral-400 mt-0.5">撤销此桌在席消费、注销制作工单并重置释放台位</p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveModal(null)}
-                  className="text-neutral-400 hover:text-white p-1 hover:bg-neutral-800 rounded transition-colors"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* 弹窗主体内容：订单概览与菜品明细核验 */}
-              <div className="p-4 space-y-3.5 overflow-y-auto text-xs">
-                {/* 待作废台位与消费概览卡片 */}
-                <div className="bg-[var(--sc-surface-warm)] p-3 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-soft)] space-y-2">
-                  <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2">
-                    <span className="font-bold text-neutral-900 flex items-center gap-1.5">
-                      <UtensilsCrossed className="w-3.5 h-3.5 text-neutral-600" />
-                      <span>{voidTargetTable.name} ({voidTargetTable.zoneLabel || '外摆区'})</span>
-                    </span>
-                    <span className="text-[11px] text-neutral-500">
-                      容量 {voidTargetTable.capacity} 位 · 服务员: {voidTargetTable.serverName || '小林'}
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2 text-[11px]">
-                    <div>
-                      <span className="text-neutral-500 block">关联单号:</span>
-                      <span className="font-bold text-neutral-900 break-all">
-                        {orderNo}
+                  <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2.5">
+                    <div className="flex items-center gap-2">
+                      <ReceiptText className="w-4 h-4 text-[var(--sc-brand-primary)]" />
+                      <span className="font-bold text-[14px] text-[var(--sc-ink-strong)]">
+                        结账 · {selectedTable.code}
                       </span>
                     </div>
-                    <div>
-                      <span className="text-neutral-500 block">待作废消费金额:</span>
-                      <span className="font-bold text-rose-600 text-sm">
-                        ¥{Number(totalAmount || 0).toFixed(2)}
-                      </span>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveModal(null)}
+                      className="sc-icon-btn-press sc-icon-close p-1 rounded-[var(--sc-radius-xs)] text-[var(--sc-ink-muted)] hover:text-[var(--sc-ink-strong)] hover:bg-[var(--sc-surface-alt)] cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
                   </div>
 
-                  {/* 菜品全息清单预览 */}
-                  {orderItems.length > 0 ? (
-                    <div className="pt-2 border-t border-[var(--sc-line-soft)] space-y-1">
-                      <div className="flex items-center justify-between text-[11px] text-neutral-500">
-                        <span>已点菜品明细 ({orderItems.length} 项):</span>
-                        <span>共 {totalQuantity} 件</span>
-                      </div>
-                      <div className="max-h-28 overflow-y-auto bg-white p-2 rounded-[var(--sc-radius-xs)] border border-[var(--sc-line-soft)] space-y-1 divide-y divide-neutral-100">
-                        {orderItems.map((item, idx) => (
-                          <div key={idx} className="flex items-center justify-between text-[11px] pt-1 first:pt-0">
-                            <span className="text-neutral-900 truncate max-w-[210px] font-medium">{item.name}</span>
-                            <span className="text-neutral-500 shrink-0 font-semibold">
-                              x{item.quantity} · ¥{(item.price * item.quantity).toFixed(1)}
+                  {/* 账单清单摘要 */}
+                  <div className="space-y-3 text-xs">
+                    <div className="bg-[var(--sc-surface-raised)] border border-[var(--sc-line-soft)] rounded-[var(--sc-radius-sm)] p-3 space-y-1.5 max-h-36 overflow-y-auto custom-scrollbar">
+                      {selectedTable.orderItems && selectedTable.orderItems.length > 0 ? (
+                        selectedTable.orderItems.map((it, i) => (
+                          <div key={i} className="flex justify-between items-center text-[var(--sc-ink-strong)]">
+                            <span>
+                              {it.name} x{it.quantity}
                             </span>
+                            <span className="font-semibold tabular-nums">¥{(it.price * it.quantity).toFixed(2)}</span>
                           </div>
+                        ))
+                      ) : (
+                        <div className="text-center text-[var(--sc-ink-muted)] py-2">暂无菜品</div>
+                      )}
+                    </div>
+
+                    {/* 优惠折扣选择 */}
+                    <div>
+                      <div className="flex items-center justify-between mb-1">
+                        <label className="text-[var(--sc-ink-body)] font-semibold">折扣</label>
+                        {savedAmount > 0 && (
+                          <span className="text-[11px] text-[#00875A] font-bold tabular-nums">
+                            减 <AnimatedCounter value={savedAmount} decimals={2} prefix="-¥" />
+                          </span>
+                        )}
+                      </div>
+                      <div className="grid grid-cols-4 gap-1.5">
+                        {[
+                          { label: '无折扣', val: 1.0 },
+                          { label: '9.5 折', val: 0.95 },
+                          { label: '9.0 折', val: 0.9 },
+                          { label: '8.8折VIP', val: 0.88 }
+                        ].map((item) => (
+                          <button
+                            key={item.label}
+                            type="button"
+                            onClick={() => setBillDiscount(item.val)}
+                            className={`sc-btn-press h-7.5 rounded-[var(--sc-radius-sm)] border font-bold text-xs cursor-pointer tabular-nums ${
+                              billDiscount === item.val
+                                ? 'border-[var(--sc-brand-primary)] bg-[var(--sc-brand-primary-soft)] text-[var(--sc-brand-primary)]'
+                                : 'border-[var(--sc-line-strong)] bg-[var(--sc-surface-base)] text-[var(--sc-ink-strong)] hover:bg-[var(--sc-surface-high)]'
+                            }`}
+                          >
+                            {item.label}
+                          </button>
                         ))}
                       </div>
                     </div>
-                  ) : (
-                    <div className="pt-2 border-t border-[var(--sc-line-soft)] text-neutral-400 text-[11px]">
-                      当前桌台未录入菜品或处于预开台阶段。
+
+                    {/* AA 均摊计算器 */}
+                    <div className="bg-[var(--sc-surface-raised)] border border-[var(--sc-line-soft)] rounded-[var(--sc-radius-sm)] p-2.5 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[var(--sc-ink-strong)] font-semibold text-xs">AA 均摊</span>
+                        <input
+                          type="checkbox"
+                          checked={isAaSplit}
+                          onChange={(e) => setIsAaSplit(e.target.checked)}
+                          className="rounded-[var(--sc-radius-xs)] cursor-pointer accent-[var(--sc-brand-primary)]"
+                        />
+                      </div>
+
+                      <DesktopCollapse isOpen={isAaSplit}>
+                        <div className="pt-1.5 border-t border-[var(--sc-line-soft)] space-y-1.5">
+                          <div className="flex items-center justify-between text-[11px]">
+                            <span className="text-[var(--sc-ink-body)] font-medium">人数</span>
+                            <div className="flex items-center gap-1">
+                              {[2, 3, 4, 5, 6, 8].map((n) => (
+                                <button
+                                  key={n}
+                                  type="button"
+                                  onClick={() => setAaGuestCount(n)}
+                                  className={`sc-btn-press h-6 px-2 rounded-[var(--sc-radius-xs)] border text-[11px] font-bold cursor-pointer tabular-nums ${
+                                    aaGuestCount === n
+                                      ? 'bg-[var(--sc-brand-primary)] text-white border-[var(--sc-brand-primary)]'
+                                      : 'bg-[var(--sc-surface-base)] border-[var(--sc-line-strong)] text-[var(--sc-ink-strong)]'
+                                  }`}
+                                >
+                                  {n}人
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-xs pt-0.5">
+                            <span className="text-[var(--sc-ink-strong)] font-bold">人均</span>
+                            <span className="text-[var(--sc-brand-primary)] font-extrabold text-[14px] tabular-nums">
+                              <AnimatedCounter value={aaPerGuest} decimals={2} prefix="¥" suffix=" /人" />
+                            </span>
+                          </div>
+                        </div>
+                      </DesktopCollapse>
                     </div>
-                  )}
-                </div>
 
-                {/* 作废原因选择 */}
-                <div>
-                  <label className="block text-neutral-700 font-semibold mb-1">选择作废退单原因</label>
-                  <select
-                    value={voidReason}
-                    onChange={(e) => setVoidReason(e.target.value)}
-                    className="w-full h-8 px-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-xs focus:outline-none focus:border-rose-500"
-                  >
-                    <option value="顾客退单/未就餐离店">顾客退单/未就餐离店</option>
-                    <option value="错开桌台/重复录入">错开桌台/重复录入</option>
-                    <option value="顾客换桌/重新点餐">顾客换桌/重新点餐</option>
-                    <option value="菜品售罄/顾客取消">菜品售罄/顾客取消</option>
-                    <option value="系统测试/演练订单">系统测试/演练订单</option>
-                    <option value="自定义输入">其他原因 (手动输入)</option>
-                  </select>
-                </div>
+                    {/* 应收总额 */}
+                    <div className="border-t border-[var(--sc-line-soft)] pt-2 flex items-center justify-between text-sm">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-semibold text-[var(--sc-ink-body)] text-[13px]">实付</span>
+                        {rawTotal > discountedTotal && (
+                          <span className="line-through text-[var(--sc-ink-muted)] text-xs tabular-nums">
+                            ¥{rawTotal.toFixed(2)}
+                          </span>
+                        )}
+                      </div>
+                      <span className="font-extrabold text-[var(--sc-state-danger)] text-[16px] tabular-nums">
+                        <AnimatedCounter value={discountedTotal} decimals={2} prefix="¥" />
+                      </span>
+                    </div>
+                  </div>
 
-                {voidReason === '自定义输入' && (
-                  <input
-                    type="text"
-                    value={customVoidReason}
-                    onChange={(e) => setCustomVoidReason(e.target.value)}
-                    placeholder="请输入具体作废退单原因..."
-                    className="w-full h-8 px-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-[16px] md:text-xs focus:outline-none focus:border-rose-500 touch-manipulation"
-                  />
-                )}
+                  <div className="pt-2 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setActiveModal(null)}
+                      className="sc-btn-press flex-1 h-8 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] bg-[var(--sc-surface-base)] text-[var(--sc-ink-strong)] font-semibold hover:bg-[var(--sc-surface-alt)] cursor-pointer"
+                    >
+                      取消
+                    </button>
+                    <button
+                      type="submit"
+                      autoFocus
+                      className="sc-btn-press sc-btn-sheen sc-btn-emerald-glow flex-1 h-8 rounded-[var(--sc-radius-sm)] bg-[#00875A] hover:bg-[#00704A] text-white font-bold cursor-pointer"
+                    >
+                      确认结账
+                    </button>
+                  </div>
+                </form>
+              </DesktopModalPanel>
+            </DesktopModalBackdrop>
+          );
+        })()}
+      </AnimatePresence>
 
-                {/* 作废后桌台状态 */}
-                <div>
-                  <label className="block text-neutral-700 font-semibold mb-1">作废后桌台状态恢复为</label>
+      {/* 3. 转台换桌弹窗 */}
+      <AnimatePresence>
+        {activeModal === 'transfer' && selectedTable && (
+          <DesktopModalBackdrop onClose={() => setActiveModal(null)}>
+            <DesktopModalPanel className="bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-md)] shadow-xl w-full max-w-sm">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!targetTableId) return;
+                  onTransferTable(selectedTable.id, targetTableId);
+                  triggerTableMutationBeacon(targetTableId);
+                  setActiveModal(null);
+                  showToast(`已成功将 ${selectedTable.code} 转入目标桌台！`);
+                }}
+                className="p-4 space-y-4"
+              >
+                <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2.5">
                   <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setVoidTargetStatus('idle')}
-                      className={`flex-1 h-7.5 rounded-[var(--sc-radius-sm)] border font-semibold cursor-pointer transition-colors ${
-                        voidTargetStatus === 'idle'
-                          ? 'border-[var(--sc-state-ok)] bg-[var(--sc-state-ok-bg)] text-[var(--sc-state-ok)]'
-                          : 'border-[var(--sc-line-strong)] bg-white text-neutral-600 hover:bg-neutral-50'
-                      }`}
-                    >
-                      直接空闲待客
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setVoidTargetStatus('cleaning')}
-                      className={`flex-1 h-7.5 rounded-[var(--sc-radius-sm)] border font-semibold cursor-pointer transition-colors ${
-                        voidTargetStatus === 'cleaning'
-                          ? 'border-[var(--sc-state-warn)] bg-[var(--sc-state-warn-bg)] text-[var(--sc-state-warn)]'
-                          : 'border-[var(--sc-line-strong)] bg-white text-neutral-600 hover:bg-neutral-50'
-                      }`}
-                    >
-                      转入保洁消毒
-                    </button>
+                    <ArrowRightLeft className="w-4 h-4 text-[var(--sc-brand-primary)]" />
+                    <span className="font-bold text-[14px] text-[var(--sc-ink-strong)]">
+                      换桌 · {selectedTable.code}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal(null)}
+                    className="sc-icon-btn-press sc-icon-close p-1 rounded-[var(--sc-radius-xs)] text-[var(--sc-ink-muted)] hover:text-[var(--sc-ink-strong)] hover:bg-[var(--sc-surface-alt)] cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="space-y-3 text-xs">
+                  <div>
+                    <label className="block text-[var(--sc-ink-body)] font-semibold mb-1">目标空闲桌</label>
+                    <DesktopHoverSelect
+                      autoFocus
+                      value={targetTableId}
+                      onChange={setTargetTableId}
+                      placeholder="选择目标桌台"
+                      emptyText="暂无空闲桌台"
+                      ariaLabel="选择目标空闲桌"
+                      options={tables
+                        .filter((t) => t.id !== selectedTable.id && t.status === 'idle')
+                        .map((t) => ({
+                          value: t.id,
+                          label: `${t.code} (${t.name} · ${t.capacity}人)`,
+                        }))}
+                    />
                   </div>
                 </div>
 
-                <div className="bg-[var(--sc-surface-warm)] p-2.5 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-soft)] text-[11px] text-neutral-500 leading-relaxed">
-                  作废操作将级联注销后厨 KDS 制作工单，并永久记入前台审计日志。若有误操作，随时可在右侧「审计恢复抽屉」中一键无损撤销回滚。
+                <div className="pt-2 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal(null)}
+                    className="sc-btn-press flex-1 h-8 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] bg-[var(--sc-surface-base)] text-[var(--sc-ink-strong)] font-semibold hover:bg-[var(--sc-surface-alt)] cursor-pointer"
+                  >
+                    取消
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={!targetTableId}
+                    className={`sc-btn-press flex-1 h-8 rounded-[var(--sc-radius-sm)] font-bold text-white ${
+                      targetTableId
+                        ? 'sc-btn-sheen bg-[var(--sc-brand-primary)] hover:bg-[#00537A] cursor-pointer'
+                        : 'bg-[var(--sc-surface-chip-strong)] text-[var(--sc-ink-muted)] cursor-not-allowed'
+                    }`}
+                  >
+                    确认转台
+                  </button>
                 </div>
-              </div>
+              </form>
+            </DesktopModalPanel>
+          </DesktopModalBackdrop>
+        )}
+      </AnimatePresence>
 
-              {/* 弹窗底栏操作 */}
-              <div className="p-3 bg-[var(--sc-surface-warm)] border-t border-[var(--sc-line-soft)] flex items-center justify-end gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setActiveModal(null)}
-                  className="px-3.5 py-1.5 bg-white border border-[var(--sc-line-strong)] text-neutral-700 font-semibold hover:bg-neutral-50 rounded-[var(--sc-radius-sm)] cursor-pointer text-xs"
+      {/* 4. 退单作废与清台确认弹窗 (全息核验升级版) */}
+      <AnimatePresence>
+        {activeModal === 'voidOrder' && voidTargetTable && (() => {
+          const matchedDineInOrder = orders.find((o) => {
+            const ch = resolveOrderChannelType(o);
+            if (ch !== 'dine_in') return false;
+            return (
+              (o.tableCode && o.tableCode.toLowerCase() === voidTargetTable.code.toLowerCase()) ||
+              (o.tableId && o.tableId === voidTargetTable.id) ||
+              (voidTargetTable.code === 'A2' &&
+                (normalizeOrderKey(o.orderNo) === '7078' || normalizeOrderKey(o.id) === '7078'))
+            );
+          });
+
+          const orderItems =
+            voidTargetTable.orderItems && voidTargetTable.orderItems.length > 0
+              ? voidTargetTable.orderItems
+              : matchedDineInOrder?.items
+              ? matchedDineInOrder.items.map((it, idx) => ({
+                  dishId: it.dishId || `dish-${idx}`,
+                  name: it.name,
+                  price: it.price,
+                  quantity: it.quantity,
+                  kitchenStation: 'charcoal' as const,
+                  serveStatus:
+                    matchedDineInOrder.stepIndex && matchedDineInOrder.stepIndex >= 3
+                      ? ('served' as const)
+                      : ('cooking' as const)
+                }))
+              : [];
+
+          const totalAmount =
+            voidTargetTable.totalAmount ||
+            matchedDineInOrder?.totalAmount ||
+            orderItems.reduce((acc, cur) => acc + cur.price * cur.quantity, 0);
+
+          const orderNo = voidTargetTable.orderNo || matchedDineInOrder?.orderNo || `UR-DIN-${voidTargetTable.code}-01`;
+          const totalQuantity = orderItems.reduce((acc, it) => acc + it.quantity, 0);
+
+          return (
+            <DesktopModalBackdrop
+              onClose={() => setActiveModal(null)}
+              alignClass="items-center justify-center p-3"
+              backdropClass="bg-black/60 backdrop-blur-xs"
+            >
+              <DesktopModalPanel className="bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-md)] shadow-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[92vh]">
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    handleConfirmVoidOrder();
+                  }}
+                  className="flex flex-col overflow-hidden max-h-[92vh]"
                 >
-                  取消
-                </button>
-                <button
-                  type="button"
-                  onClick={handleConfirmVoidOrder}
-                  className="px-4 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-[var(--sc-radius-sm)] cursor-pointer text-xs shadow-2xs transition-colors flex items-center gap-1.5"
-                >
-                  <Ban className="w-3.5 h-3.5" />
-                  <span>确认作废整单并清台</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        );
-      })()}
+                  {/* 顶部工控标题 */}
+                  <div className="p-3.5 bg-[var(--sc-brand-deep)] text-white border-b border-white/10 flex items-center justify-between shrink-0">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-7 h-7 rounded-[var(--sc-radius-sm)] bg-[var(--sc-state-danger)]/20 text-rose-400 flex items-center justify-center shrink-0 border border-[var(--sc-state-danger)]/40">
+                        <AlertTriangle className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-extrabold text-xs bg-[var(--sc-surface-base)] text-[var(--sc-ink-strong)] px-1.5 py-0.2 rounded-[var(--sc-radius-xs)]">
+                            {voidTargetTable.code}
+                          </span>
+                          <span className="font-bold text-[14px] text-white">退单清台</span>
+                        </div>
+                        <p className="text-[10.5px] text-white/65 mt-0.5">作废在席消费并释放台位</p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveModal(null)}
+                      className="sc-icon-btn-press sc-icon-close text-white/70 hover:text-white p-1 hover:bg-white/10 rounded-[var(--sc-radius-xs)] cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  {/* 弹窗主体内容 */}
+                  <div className="p-4 space-y-3.5 overflow-y-auto text-xs custom-scrollbar">
+                    <div className="bg-[var(--sc-surface-raised)] p-3 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-soft)] space-y-2">
+                      <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2">
+                        <span className="font-bold text-[var(--sc-ink-strong)] flex items-center gap-1.5">
+                          <UtensilsCrossed className="w-3.5 h-3.5 text-[var(--sc-ink-body)]" />
+                          <span>{voidTargetTable.name} ({voidTargetTable.zoneLabel || '外摆'})</span>
+                        </span>
+                        <span className="text-[11px] text-[var(--sc-ink-body)] tabular-nums">
+                          {voidTargetTable.capacity}人 · {voidTargetTable.serverName || '小林'}
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2 text-[11px]">
+                        <div>
+                          <span className="text-[var(--sc-ink-body)] block">关联单号</span>
+                          <span className="font-bold text-[var(--sc-ink-strong)] break-all">
+                            {orderNo}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-[var(--sc-ink-body)] block">退单金额</span>
+                          <span className="font-extrabold text-[var(--sc-state-danger)] text-[14px] tabular-nums">
+                            ¥{Number(totalAmount || 0).toFixed(2)}
+                          </span>
+                        </div>
+                      </div>
+
+                      {orderItems.length > 0 ? (
+                        <div className="pt-2 border-t border-[var(--sc-line-soft)] space-y-1">
+                          <div className="flex items-center justify-between text-[10.5px] text-[var(--sc-ink-body)] tabular-nums">
+                            <span>菜品 ({orderItems.length}项)</span>
+                            <span>共 {totalQuantity} 件</span>
+                          </div>
+                          <div className="max-h-28 overflow-y-auto bg-[var(--sc-surface-base)] p-2 rounded-[var(--sc-radius-xs)] border border-[var(--sc-line-soft)] space-y-1 divide-y divide-[var(--sc-line-soft)]">
+                            {orderItems.map((item, idx) => (
+                              <div key={idx} className="flex items-center justify-between text-[11px] pt-1 first:pt-0">
+                                <span className="text-[var(--sc-ink-strong)] truncate max-w-[210px] font-medium">{item.name}</span>
+                                <span className="text-[var(--sc-ink-body)] shrink-0 font-semibold tabular-nums">
+                                  x{item.quantity} · ¥{(item.price * item.quantity).toFixed(1)}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="pt-2 border-t border-[var(--sc-line-soft)] text-[var(--sc-ink-muted)] text-[10.5px]">
+                          暂无菜品记录
+                        </div>
+                      )}
+                    </div>
+
+                    {/* 作废原因选择 */}
+                    <div>
+                      <label className="block text-[var(--sc-ink-strong)] font-semibold mb-1">退单原因</label>
+                      <DesktopHoverSelect
+                        autoFocus={voidReason !== '自定义输入'}
+                        value={voidReason}
+                        onChange={setVoidReason}
+                        ariaLabel="选择退单原因"
+                        options={[
+                          { value: '顾客退单/未就餐离店', label: '顾客退单 / 未就餐' },
+                          { value: '错开桌台/重复录入', label: '错开桌台 / 重复' },
+                          { value: '顾客换桌/重新点餐', label: '顾客换桌重开' },
+                          { value: '菜品售罄/顾客取消', label: '菜品售罄取消' },
+                          { value: '系统测试/演练订单', label: '系统测试单' },
+                          { value: '自定义输入', label: '其他 (手动输入)' },
+                        ]}
+                      />
+                    </div>
+
+                    <DesktopCollapse isOpen={voidReason === '自定义输入'}>
+                      <input
+                        autoFocus
+                        type="text"
+                        value={customVoidReason}
+                        onChange={(e) => setCustomVoidReason(e.target.value)}
+                        placeholder="输入退单原因 (Esc 返回)"
+                        className="sc-input w-full h-8 px-2.5 text-[16px] md:text-xs touch-manipulation"
+                      />
+                    </DesktopCollapse>
+
+                    {/* 作废后桌台状态 */}
+                    <div>
+                      <label className="block text-[var(--sc-ink-strong)] font-semibold mb-1">清台后状态</label>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setVoidTargetStatus('idle')}
+                          className={`sc-btn-press flex-1 h-7.5 rounded-[var(--sc-radius-sm)] border font-semibold cursor-pointer ${
+                            voidTargetStatus === 'idle'
+                              ? 'border-[#00875A] bg-[#E8F5E9] text-[#00875A]'
+                              : 'border-[var(--sc-line-strong)] bg-[var(--sc-surface-base)] text-[var(--sc-ink-body)] hover:bg-[var(--sc-surface-high)]'
+                          }`}
+                        >
+                          恢复空闲
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setVoidTargetStatus('cleaning')}
+                          className={`sc-btn-press flex-1 h-7.5 rounded-[var(--sc-radius-sm)] border font-semibold cursor-pointer ${
+                            voidTargetStatus === 'cleaning'
+                              ? 'border-[var(--sc-state-warn)] bg-[#FFF3E0] text-[var(--sc-state-warn)]'
+                              : 'border-[var(--sc-line-strong)] bg-[var(--sc-surface-base)] text-[var(--sc-ink-body)] hover:bg-[var(--sc-surface-high)]'
+                          }`}
+                        >
+                          转入保洁
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="bg-[var(--sc-surface-raised)] p-2.5 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-soft)] text-[11px] text-[var(--sc-ink-body)] leading-relaxed">
+                      退单将同步注销后厨工单并记入审计，可在右侧「审计」抽屉一键回滚。
+                    </div>
+                  </div>
+
+                  {/* 弹窗底栏操作 */}
+                  <div className="p-3 bg-[var(--sc-surface-raised)] border-t border-[var(--sc-line-soft)] flex items-center justify-end gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setActiveModal(null)}
+                      className="sc-btn-press px-3.5 py-1.5 bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] text-[var(--sc-ink-strong)] font-semibold hover:bg-[var(--sc-surface-alt)] rounded-[var(--sc-radius-sm)] cursor-pointer text-xs"
+                    >
+                      取消
+                    </button>
+                    <button
+                      type="submit"
+                      className="sc-btn-press sc-btn-sheen sc-btn-danger-glow px-4 py-1.5 bg-[var(--sc-state-danger)] hover:bg-[#b71c1c] text-white font-bold rounded-[var(--sc-radius-sm)] cursor-pointer text-xs shadow-2xs flex items-center gap-1.5"
+                    >
+                      <Ban className="w-3.5 h-3.5" />
+                      <span>确认退单</span>
+                    </button>
+                  </div>
+                </form>
+              </DesktopModalPanel>
+            </DesktopModalBackdrop>
+          );
+        })()}
+      </AnimatePresence>
 
       {/* 5. 取号等位弹窗 */}
-      {activeModal === 'addWaiting' && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] shadow-xl w-full max-w-sm p-4 space-y-4">
-            <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2.5">
-              <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-[var(--sc-brand-primary)]" />
-                <span className="font-bold text-sm text-neutral-900">登记等位候补桌号</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveModal(null)}
-                className="text-neutral-400 hover:text-neutral-700"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="space-y-3 text-xs">
-              <div>
-                <label className="block text-neutral-600 font-semibold mb-1">用餐宾客人数</label>
-                <input
-                  type="number"
-                  min={1}
-                  max={20}
-                  value={waitGuests}
-                  onChange={(e) => setWaitGuests(Number(e.target.value) || 2)}
-                  className="w-full h-8 px-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-[16px] md:text-xs focus:outline-none focus:border-[var(--sc-brand-primary)] touch-manipulation"
-                />
-              </div>
-              <div>
-                <label className="block text-neutral-600 font-semibold mb-1">贵宾尊称 (选填)</label>
-                <input
-                  type="text"
-                  value={waitGuestName}
-                  onChange={(e) => setWaitGuestName(e.target.value)}
-                  placeholder="例: 林女士 / 2位"
-                  className="w-full h-8 px-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-[16px] md:text-xs focus:outline-none focus:border-[var(--sc-brand-primary)] touch-manipulation"
-                />
-              </div>
-              <div>
-                <label className="block text-neutral-600 font-semibold mb-1">联系电话 (选填)</label>
-                <input
-                  type="text"
-                  value={waitPhone}
-                  onChange={(e) => setWaitPhone(e.target.value)}
-                  placeholder="例: 138****6621"
-                  className="w-full h-8 px-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-[16px] md:text-xs focus:outline-none focus:border-[var(--sc-brand-primary)] touch-manipulation"
-                />
-              </div>
-              <div>
-                <label className="block text-neutral-600 font-semibold mb-1">意向就餐区域</label>
-                <select
-                  value={waitZone}
-                  onChange={(e) => setWaitZone(e.target.value)}
-                  className="w-full h-8 px-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-[16px] md:text-xs focus:outline-none focus:border-[var(--sc-brand-primary)] touch-manipulation"
-                >
-                  <option value="餐车外摆区">餐车外摆休闲区</option>
-                  <option value="室内大厅散座">室内大厅散座</option>
-                  <option value="舒适卡座区">舒适卡座区</option>
-                  <option value="不限，任意有空位即入">不限，任意有空位即入</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="pt-2 flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setActiveModal(null)}
-                className="flex-1 h-8 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] text-neutral-700 font-semibold hover:bg-neutral-50 cursor-pointer"
-              >
-                取消
-              </button>
-              <button
-                type="button"
-                onClick={() => {
+      <AnimatePresence>
+        {activeModal === 'addWaiting' && (
+          <DesktopModalBackdrop onClose={() => setActiveModal(null)}>
+            <DesktopModalPanel className="bg-[var(--sc-surface-base)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-md)] shadow-xl w-full max-w-sm">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
                   const newItem = addWaitingTable({
                     guests: waitGuests,
                     guestName: waitGuestName.trim() || `候补贵宾(${waitGuests}人)`,
@@ -2333,207 +3001,308 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   setActiveModal(null);
                   showToast(`等位成功！排队单号: ${newItem.code}，请稍候叫号。`);
                 }}
-                className="flex-1 h-8 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white font-bold cursor-pointer"
+                className="p-4 space-y-4"
               >
-                确认登记
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+                <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2.5">
+                  <div className="flex items-center gap-2">
+                    <Users className="w-4 h-4 text-[var(--sc-brand-primary)]" />
+                    <span className="font-bold text-[14px] text-[var(--sc-ink-strong)]">登记等位</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal(null)}
+                    className="sc-icon-btn-press sc-icon-close p-1 rounded-[var(--sc-radius-xs)] text-[var(--sc-ink-muted)] hover:text-[var(--sc-ink-strong)] hover:bg-[var(--sc-surface-alt)] cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="space-y-3 text-xs">
+                  <div>
+                    <label className="block text-[var(--sc-ink-body)] font-semibold mb-1">人数</label>
+                    <input
+                      autoFocus
+                      type="number"
+                      min={1}
+                      max={20}
+                      value={waitGuests}
+                      onChange={(e) => setWaitGuests(Number(e.target.value) || 2)}
+                      className="sc-input w-full h-8 px-2.5 text-[16px] md:text-xs tabular-nums touch-manipulation"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[var(--sc-ink-body)] font-semibold mb-1">称呼 (选填)</label>
+                    <input
+                      type="text"
+                      value={waitGuestName}
+                      onChange={(e) => setWaitGuestName(e.target.value)}
+                      placeholder="例: 林女士"
+                      className="sc-input w-full h-8 px-2.5 text-[16px] md:text-xs touch-manipulation"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[var(--sc-ink-body)] font-semibold mb-1">电话 (选填)</label>
+                    <input
+                      type="text"
+                      value={waitPhone}
+                      onChange={(e) => setWaitPhone(e.target.value)}
+                      placeholder="例: 138****6621"
+                      className="sc-input w-full h-8 px-2.5 text-[16px] md:text-xs touch-manipulation"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[var(--sc-ink-body)] font-semibold mb-1">意向区域</label>
+                    <DesktopHoverSelect
+                      value={waitZone}
+                      onChange={setWaitZone}
+                      ariaLabel="选择意向区域"
+                      options={[
+                        { value: '餐车外摆区', label: '外摆区' },
+                        { value: '室内大厅散座', label: '室内散座' },
+                        { value: '舒适卡座区', label: '卡座区' },
+                        { value: '不限，任意有空位即入', label: '不限区域' },
+                      ]}
+                    />
+                  </div>
+                </div>
+
+                <div className="pt-2 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal(null)}
+                    className="sc-btn-press flex-1 h-8 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] bg-[var(--sc-surface-base)] text-[var(--sc-ink-strong)] font-semibold hover:bg-[var(--sc-surface-alt)] cursor-pointer"
+                  >
+                    取消
+                  </button>
+                  <button
+                    type="submit"
+                    className="sc-btn-press sc-btn-sheen flex-1 h-8 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] hover:bg-[#00537A] text-white font-bold cursor-pointer"
+                  >
+                    确认登记
+                  </button>
+                </div>
+              </form>
+            </DesktopModalPanel>
+          </DesktopModalBackdrop>
+        )}
+      </AnimatePresence>
 
       {/* 6. 手动将等位桌号纳入转移弹窗 */}
-      {activeModal === 'manualTransfer' && waitingToTransfer && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3">
-          <div className="bg-white w-full max-w-sm rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-fast">
-            <div className="p-3.5 bg-[var(--sc-surface-warm)] border-b border-[var(--sc-line-soft)] flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-xs bg-neutral-900 text-white px-2 py-0.5 rounded-[var(--sc-radius-xs)]">
-                  {waitingToTransfer.code}
-                </span>
-                <span className="font-bold text-sm text-neutral-900">手动转移等位入座</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveModal(null)}
-                className="text-neutral-400 hover:text-neutral-900"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-4 space-y-3 text-xs text-neutral-800">
-              <div className="p-2.5 bg-[var(--sc-surface-warm)] rounded-[var(--sc-radius-xs)] border border-[var(--sc-line-soft)] space-y-1">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-neutral-900">
-                    {waitingToTransfer.guestName || '等位客人'}
-                  </span>
-                  <span className="font-bold text-neutral-900">{waitingToTransfer.guests}人就餐</span>
-                </div>
-                <div className="text-[11px] text-neutral-500 flex items-center justify-between">
-                  <span>取号时间: {waitingToTransfer.createdAt}</span>
-                  <span>已等待: {waitingToTransfer.elapsedMinutes || 1} 分钟</span>
-                </div>
-                {waitingToTransfer.orderNo && (
-                  <div className="text-[11px] font-semibold text-[var(--sc-brand-primary)] pt-1 border-t border-[var(--sc-line-soft)]">
-                    已提前点餐: {waitingToTransfer.orderNo} (¥{(waitingToTransfer.totalAmount || 0).toFixed(2)})
-                  </div>
-                )}
-              </div>
-
-              <div className="space-y-1">
-                <label className="font-semibold text-neutral-700 block">选择目标就座桌台:</label>
-                <select
-                  value={transferTargetTableId}
-                  onChange={(e) => setTransferTargetTableId(e.target.value)}
-                  className="w-full h-8 px-2 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-xs focus:outline-none focus:border-[var(--sc-brand-primary)]"
-                >
-                  <optgroup label="✅ 推荐: 当前空闲就绪桌台">
-                    {tables
-                      .filter((t) => t.status === 'idle')
-                      .map((t) => (
-                        <option key={t.id} value={t.id}>
-                          {t.code} 桌 - {t.name} (容量{t.capacity}人)
-                        </option>
-                      ))}
-                  </optgroup>
-                  <optgroup label="其它桌台 (需确认覆盖)">
-                    {tables
-                      .filter((t) => t.status !== 'idle')
-                      .map((t) => (
-                        <option key={t.id} value={t.id}>
-                          {t.code} 桌 - {t.name} ({t.status === 'cleaning' ? '清洁中' : '就餐中'})
-                        </option>
-                      ))}
-                  </optgroup>
-                </select>
-              </div>
-
-              <div className="text-[11px] text-neutral-500 leading-relaxed">
-                确认转移后，等位订单菜品将无缝同步至目标桌台，目标桌台状态自动更新为在席就餐！
-              </div>
-            </div>
-
-            <div className="p-3 bg-[var(--sc-surface-warm)] border-t border-[var(--sc-line-soft)] flex items-center justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setActiveModal(null)}
-                className="px-3.5 py-1.5 bg-white text-neutral-700 border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] font-bold cursor-pointer text-xs"
-              >
-                取消
-              </button>
-              <button
-                type="button"
-                disabled={!transferTargetTableId}
-                onClick={() => {
+      <AnimatePresence>
+        {activeModal === 'manualTransfer' && waitingToTransfer && (
+          <DesktopModalBackdrop
+            onClose={() => setActiveModal(null)}
+            alignClass="items-center justify-center p-3"
+            backdropClass="bg-black/60 backdrop-blur-xs"
+          >
+            <DesktopModalPanel className="bg-[var(--sc-surface-base)] w-full max-w-sm rounded-[var(--sc-radius-md)] border border-[var(--sc-line-strong)] shadow-2xl overflow-hidden">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!transferTargetTableId) return;
                   const res = transferWaitingToTable(waitingToTransfer.id, transferTargetTableId);
                   setActiveModal(null);
                   if (res.success) {
+                    triggerTableMutationBeacon(transferTargetTableId);
                     showToast(res.message);
                   } else {
                     showToast(res.message || '转移失败，请重试');
                   }
                 }}
-                className="px-4 py-1.5 bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white rounded-[var(--sc-radius-sm)] font-bold text-xs cursor-pointer shadow-2xs"
               >
-                确认转移入座
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+                <div className="p-3.5 bg-[var(--sc-surface-raised)] border-b border-[var(--sc-line-soft)] flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="font-bold text-xs bg-[var(--sc-brand-deep)] text-white px-2 py-0.5 rounded-[var(--sc-radius-xs)]">
+                      {waitingToTransfer.code}
+                    </span>
+                    <span className="font-bold text-[14px] text-[var(--sc-ink-strong)]">等位入座</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal(null)}
+                    className="sc-icon-btn-press sc-icon-close p-1 rounded-[var(--sc-radius-xs)] text-[var(--sc-ink-muted)] hover:text-[var(--sc-ink-strong)] hover:bg-[var(--sc-surface-alt)] cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="p-4 space-y-3 text-xs text-[var(--sc-ink-strong)]">
+                  <div className="p-2.5 bg-[var(--sc-surface-raised)] rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-soft)] space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-[var(--sc-ink-strong)]">
+                        {waitingToTransfer.guestName || '等位客人'}
+                      </span>
+                      <span className="font-bold text-[var(--sc-ink-strong)] tabular-nums">{waitingToTransfer.guests}人</span>
+                    </div>
+                    <div className="text-[11px] text-[var(--sc-ink-body)] flex items-center justify-between tabular-nums">
+                      <span>取号 {waitingToTransfer.createdAt}</span>
+                      <span>已候 {waitingToTransfer.elapsedMinutes || 1}m</span>
+                    </div>
+                    {waitingToTransfer.orderNo && (
+                      <div className="text-[11px] font-bold text-[var(--sc-brand-primary)] pt-1 border-t border-[var(--sc-line-soft)] tabular-nums">
+                        预点 {waitingToTransfer.orderNo} (¥{(waitingToTransfer.totalAmount || 0).toFixed(2)})
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="font-semibold text-[var(--sc-ink-strong)] block">目标桌台</label>
+                    <DesktopHoverSelect
+                      autoFocus
+                      value={transferTargetTableId}
+                      onChange={setTransferTargetTableId}
+                      placeholder="选择目标桌台"
+                      emptyText="暂无可选桌台"
+                      ariaLabel="选择等位入座目标桌台"
+                      options={[
+                        ...tables
+                          .filter((t) => t.status === 'idle')
+                          .map((t) => ({
+                            value: t.id,
+                            label: `${t.code} - ${t.name} (${t.capacity}人)`,
+                            group: '空闲桌台',
+                          })),
+                        ...tables
+                          .filter((t) => t.status !== 'idle')
+                          .map((t) => ({
+                            value: t.id,
+                            label: `${t.code} - ${t.name} (${t.status === 'cleaning' ? '保洁' : '在席'})`,
+                            group: '其他桌台',
+                          })),
+                      ]}
+                    />
+                  </div>
+
+                  <div className="text-[11px] text-[var(--sc-ink-body)] leading-relaxed">
+                    入座后预点菜品将自动同步至目标桌台。
+                  </div>
+                </div>
+
+                <div className="p-3 bg-[var(--sc-surface-raised)] border-t border-[var(--sc-line-soft)] flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal(null)}
+                    className="sc-btn-press px-3.5 py-1.5 bg-[var(--sc-surface-base)] text-[var(--sc-ink-strong)] border border-[var(--sc-line-strong)] hover:bg-[var(--sc-surface-alt)] rounded-[var(--sc-radius-sm)] font-bold cursor-pointer text-xs"
+                  >
+                    取消
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={!transferTargetTableId}
+                    className={`sc-btn-press px-4 py-1.5 rounded-[var(--sc-radius-sm)] font-bold text-xs shadow-2xs ${
+                      transferTargetTableId
+                        ? 'sc-btn-sheen bg-[var(--sc-brand-primary)] hover:bg-[#00537A] text-white cursor-pointer'
+                        : 'bg-[var(--sc-surface-chip-strong)] text-[var(--sc-ink-muted)] cursor-not-allowed'
+                    }`}
+                  >
+                    确认入座
+                  </button>
+                </div>
+              </form>
+            </DesktopModalPanel>
+          </DesktopModalBackdrop>
+        )}
+      </AnimatePresence>
 
       {/* 7. 保洁完成手动转移引导提示 (Clean Prompt Modal) */}
-      {activeModal === 'cleanPrompt' && cleanPromptTable && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3">
-          <div className="bg-white w-full max-w-md rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-fast">
-            <div className="p-3.5 bg-[var(--sc-surface-warm)] border-b border-[var(--sc-line-soft)] flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-xs bg-[var(--sc-state-ok)] text-white px-2 py-0.5 rounded-[var(--sc-radius-xs)]">
-                  {cleanPromptTable.code} 桌保洁归位
-                </span>
-                <span className="font-bold text-sm text-neutral-900">是否立即指派等位宾客入座？</span>
+      <AnimatePresence>
+        {activeModal === 'cleanPrompt' && cleanPromptTable && (
+          <DesktopModalBackdrop
+            onClose={() => setActiveModal(null)}
+            alignClass="items-center justify-center p-3"
+            backdropClass="bg-black/60 backdrop-blur-xs"
+          >
+            <DesktopModalPanel className="bg-[var(--sc-surface-base)] w-full max-w-md rounded-[var(--sc-radius-md)] border border-[var(--sc-line-strong)] shadow-2xl overflow-hidden">
+              <div className="p-3.5 bg-[var(--sc-surface-raised)] border-b border-[var(--sc-line-soft)] flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="font-bold text-xs bg-[#00875A] text-white px-2 py-0.5 rounded-[var(--sc-radius-xs)]">
+                    {cleanPromptTable.code} 已保洁
+                  </span>
+                  <span className="font-bold text-[14px] text-[var(--sc-ink-strong)]">安排等位入座？</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveModal(null)}
+                  className="sc-icon-btn-press sc-icon-close p-1 rounded-[var(--sc-radius-xs)] text-[var(--sc-ink-muted)] hover:text-[var(--sc-ink-strong)] hover:bg-[var(--sc-surface-alt)] cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setActiveModal(null)}
-                className="text-neutral-400 hover:text-neutral-900"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
 
-            <div className="p-4 space-y-3 text-xs text-neutral-800">
-              <p className="text-neutral-600 leading-relaxed">
-                桌台 <strong className="text-neutral-900">{cleanPromptTable.code}</strong> 已保洁归位。当前处于手动确认模式，候补队列中有{' '}
-                <strong className="text-[var(--sc-state-warn)]">{cleanPromptCandidates.length}</strong> 组客人等待就座。
-              </p>
+              <div className="p-4 space-y-3 text-xs text-[var(--sc-ink-strong)]">
+                <p className="text-[var(--sc-ink-body)] leading-relaxed">
+                  <strong className="text-[var(--sc-ink-strong)]">{cleanPromptTable.code}</strong> 已清洁就绪，当前{' '}
+                  <strong className="text-[var(--sc-state-warn)] tabular-nums">{cleanPromptCandidates.length}</strong> 组等位中。
+                </p>
 
-              <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
-                {cleanPromptCandidates.map((c) => (
-                  <div
-                    key={c.id}
-                    className="p-2 bg-[var(--sc-surface-warm)] hover:bg-neutral-100 border border-[var(--sc-line-soft)] rounded-[var(--sc-radius-sm)] flex items-center justify-between gap-2 transition-colors"
-                  >
-                    <div>
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-xs bg-neutral-900 text-white px-1.5 py-0.2 rounded-[var(--sc-radius-xs)]">
-                          {c.code}
-                        </span>
-                        <span className="font-bold text-neutral-900">
-                          {c.guestName || '等位客人'} ({c.guests}人)
-                        </span>
-                      </div>
-                      <div className="text-[11px] text-neutral-400 mt-0.5">
-                        等待 {c.elapsedMinutes || 1}分钟 · {c.phone || '现场取号'} · 意向: {c.preferredZone || '外摆区'}
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const res = transferWaitingToTable(c.id, cleanPromptTable.id);
-                        setActiveModal(null);
-                        if (res.success) {
-                          voiceAlerts.speakText(
-                            `请等位单号 ${c.code}，${c.guests}位贵宾，到 ${cleanPromptTable.code} 号桌就座用餐！`,
-                            { chimeType: 'call' }
-                          );
-                          showToast(`已安排 ${c.code} 贵宾入座 ${cleanPromptTable.code} 桌并叫号！`);
-                        }
-                      }}
-                      className="h-6.5 px-2.5 bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white text-[11px] font-semibold rounded-[var(--sc-radius-xs)] cursor-pointer shrink-0"
+                <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1 custom-scrollbar">
+                  {cleanPromptCandidates.map((c) => (
+                    <div
+                      key={c.id}
+                      className="sc-row-hover p-2 bg-[var(--sc-surface-raised)] border border-[var(--sc-line-soft)] rounded-[var(--sc-radius-sm)] flex items-center justify-between gap-2"
                     >
-                      指派此单
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
+                      <div>
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-bold text-xs bg-[var(--sc-brand-deep)] text-white px-1.5 py-0.2 rounded-[var(--sc-radius-xs)]">
+                            {c.code}
+                          </span>
+                          <span className="font-bold text-[var(--sc-ink-strong)] tabular-nums">
+                            {c.guestName || '等位客人'} ({c.guests}人)
+                          </span>
+                        </div>
+                        <div className="text-[10.5px] text-[var(--sc-ink-muted)] mt-0.5 tabular-nums">
+                          候 {c.elapsedMinutes || 1}m · {c.phone || '现场取号'} · {c.preferredZone || '外摆'}
+                        </div>
+                      </div>
 
-            <div className="p-3 bg-[var(--sc-surface-warm)] border-t border-[var(--sc-line-soft)] flex items-center justify-between">
-              <button
-                type="button"
-                onClick={() => {
-                  onReleaseTable(cleanPromptTable.id);
-                  setActiveModal(null);
-                  showToast(`桌台 ${cleanPromptTable.code} 已仅恢复为空闲就绪状态。`);
-                }}
-                className="px-3 py-1.5 bg-white text-neutral-700 border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] font-semibold text-xs cursor-pointer hover:bg-neutral-50"
-              >
-                仅恢复空闲待客
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveModal(null)}
-                className="px-3.5 py-1.5 bg-neutral-900 text-white rounded-[var(--sc-radius-sm)] font-bold text-xs cursor-pointer"
-              >
-                关闭稍后处理
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const res = transferWaitingToTable(c.id, cleanPromptTable.id);
+                          setActiveModal(null);
+                          if (res.success) {
+                            triggerTableMutationBeacon(cleanPromptTable.id);
+                            voiceAlerts.speakText(
+                              `请等位单号 ${c.code}，${c.guests}位贵宾，到 ${cleanPromptTable.code} 号桌就座用餐！`,
+                              { chimeType: 'call' }
+                            );
+                            showToast(`已安排 ${c.code} 贵宾入座 ${cleanPromptTable.code} 桌并叫号！`);
+                          }
+                        }}
+                        className="sc-btn-press sc-btn-sheen h-6.5 px-2.5 bg-[var(--sc-brand-primary)] hover:bg-[#00537A] text-white text-[11px] font-bold rounded-[var(--sc-radius-xs)] cursor-pointer shrink-0"
+                      >
+                        入座
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="p-3 bg-[var(--sc-surface-raised)] border-t border-[var(--sc-line-soft)] flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onReleaseTable(cleanPromptTable.id);
+                    triggerTableMutationBeacon(cleanPromptTable.id);
+                    setActiveModal(null);
+                    showToast(`桌台 ${cleanPromptTable.code} 已恢复空闲`);
+                  }}
+                  className="sc-btn-press px-3 py-1.5 bg-[var(--sc-surface-base)] text-[var(--sc-ink-strong)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] font-semibold text-xs cursor-pointer hover:bg-[var(--sc-surface-alt)]"
+                >
+                  恢复空闲
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveModal(null)}
+                  className="sc-btn-press sc-btn-dark-glow px-3.5 py-1.5 bg-[var(--sc-brand-deep)] text-white rounded-[var(--sc-radius-sm)] font-bold text-xs cursor-pointer hover:opacity-95"
+                >
+                  稍后处理
+                </button>
+              </div>
+            </DesktopModalPanel>
+          </DesktopModalBackdrop>
+        )}
+      </AnimatePresence>
 
       {/* 8. 批量立牌打印模态弹窗 */}
       <TableBatchPrintModal
@@ -2543,22 +3312,21 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
       />
 
       {/* 9. 协同会话全景监管抽屉 */}
-      {activeSynergySession && (
-        <TableCardSynergyDrawer
-          session={activeSynergySession}
-          onClose={() => setActiveSynergySession(null)}
-          showToast={showToast}
-          onOpenCctvModal={(sess) => {
-            const matchTable = tables.find((t) => t.code === sess.tableCode) || tables[0];
-            openCctvMonitor(matchTable);
-          }}
-        />
-      )}
+      <TableCardSynergyDrawer
+        isOpen={Boolean(activeSynergySession)}
+        session={activeSynergySession || lastSynergySessionRef.current}
+        onClose={() => setActiveSynergySession(null)}
+        showToast={showToast}
+        onOpenCctvModal={(sess) => {
+          const matchTable = tables.find((t) => t.code === sess.tableCode) || tables[0];
+          openCctvMonitor(matchTable);
+        }}
+      />
 
       {/* 10. 操作审计与版本回滚抽屉 */}
       <AccountAuditDrawer
         currentModule="tables"
-        title="堂食桌台操作审计与快照"
+        title="操作审计与快照"
         showToast={showToast}
       />
 

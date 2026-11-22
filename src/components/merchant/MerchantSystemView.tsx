@@ -1804,6 +1804,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
                 onSyncOrderItems={onSyncOrderItems}
                 onVoidTableOrder={handleVoidTableOrder}
                 showToast={showToast}
+                onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
               />
             </div>
             {/* T3：桌台会话监测台（L1/L2/L3 三层下钻 + 商家兜底队列） */}
