@@ -89,7 +89,6 @@ import { fetchOpenTables, fetchDiningTableRegistry, mergeTableRegistry } from '.
 import { MerchantTableSessionMonitor } from './table/MerchantTableSessionMonitor';
 import { MerchantQrManageModal } from './table/MerchantQrManageModal';
 import { MerchantKDS } from './MerchantKDS';
-import { MerchantKDSV2 } from './MerchantKDSV2';
 import { MerchantHeldOrders } from './MerchantHeldOrders';
 import { MerchantStallGPS } from './MerchantStallGPS';
 import { publishDomainChange, subscribeDomainChange } from '../../utils/realtimeSync';
@@ -98,14 +97,11 @@ import { MerchantLossHub } from './MerchantLossHub';
 import { MerchantInventory } from './MerchantInventory';
 import { MerchantCraftSOP } from './MerchantCraftSOP';
 import { MerchantAuditLog } from './MerchantAuditLog';
-import { MerchantVersionTrackingView } from './MerchantVersionTrackingView';
 import { setAvailabilityOverride, setChannelOverride } from '../../utils/dishAvailability';
 import { setDishFieldOverride } from '../../utils/dishFieldOverrides';
 import { MerchantCloudSyncView } from './MerchantCloudSyncView';
 // 【2026-11-19 归一批次二】CraftStandardView（纯展示）降级为菜品页「配方」弹窗，ProcessingLossView 并入 loss 页初加工通道，独立 tab 下线。
-import { MerchantMarketingHub } from './MerchantMarketingHub';
 import { InventoryView } from './InventoryView';
-import { SkuManagementView } from './SkuManagementView';
 import { MerchantVoiceControls } from './MerchantVoiceControls';
 import { PrintClusterV2 } from './printClusterV2/PrintClusterV2';
 import { FranchiseHQModal } from './FranchiseHQModal';
@@ -115,12 +111,10 @@ import {
 } from '../../utils/franchiseTenantEngine';
 import { FranchiseTenantContext } from '../../types/franchise';
 import { MerchantMemberCRM } from './MerchantMemberCRM';
-import { MerchantUserDataCenter } from './MerchantUserDataCenter';
 import { getUserDataRecords } from '../../utils/userDataRegistry';
 import { MerchantStaffCenter } from './MerchantStaffCenter';
 import { MerchantCategoryBrandSettings } from './MerchantCategoryBrandSettings';
 import { MerchantMasterControlCenter } from './MerchantMasterControlCenter';
-import { MerchantDataFallbackCenter } from './MerchantDataFallbackCenter';
 import { automatedSentinel, SentinelSystemState } from '../../utils/automatedSentinelEngine';
 import { reactiveSyncBus } from '../../utils/reactiveSyncBus';
 import { MerchantSidebar, TabItemConfig } from './MerchantSidebar';
@@ -200,6 +194,24 @@ const MerchantPaymentChannels = lazy(() =>
 );
 const MerchantAnalytics = lazy(() =>
   import('./MerchantAnalytics').then((m) => ({ default: m.MerchantAnalytics }))
+);
+const MerchantKDSV2 = lazy(() =>
+  import('./MerchantKDSV2').then((m) => ({ default: m.MerchantKDSV2 }))
+);
+const SkuManagementView = lazy(() =>
+  import('./SkuManagementView').then((m) => ({ default: m.SkuManagementView }))
+);
+const MerchantVersionTrackingView = lazy(() =>
+  import('./MerchantVersionTrackingView').then((m) => ({ default: m.MerchantVersionTrackingView }))
+);
+const MerchantMarketingHub = lazy(() =>
+  import('./MerchantMarketingHub').then((m) => ({ default: m.MerchantMarketingHub }))
+);
+const MerchantDataFallbackCenter = lazy(() =>
+  import('./MerchantDataFallbackCenter').then((m) => ({ default: m.MerchantDataFallbackCenter }))
+);
+const MerchantUserDataCenter = lazy(() =>
+  import('./MerchantUserDataCenter').then((m) => ({ default: m.MerchantUserDataCenter }))
 );
 const MerchantTablesV2 = lazy(() =>
   import('./MerchantTablesV2').then((m) => ({ default: m.MerchantTablesV2 }))
