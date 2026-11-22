@@ -33,7 +33,10 @@ import {
   MerchantSession,
   RiderSession,
   maskPhoneNumber,
-  STORAGE_KEY_MERCHANT_AUTH
+  STORAGE_KEY_MERCHANT_AUTH,
+  consumeNewDeviceFlag,
+  isSessionRevoked,
+  clearSessionRevocation
 } from '../../utils/staffAndRiderAuthEngine';
 import { collectDeviceHardwareDetails, DeviceHardwareDetails } from '../../utils/deviceFingerprint';
 import {
@@ -242,6 +245,25 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
     | { title: string; prodHash: string; currHash: string; match: boolean; divergence: number }
   >(null);
 
+  /* ---- 会话安全提示：强制下线 > 新设备登录，两者都无则不渲染 ---- */
+  const [sessionNotice, setSessionNotice] = useState<{ tone: 'revoked' | 'newDevice'; text: string } | null>(
+    null
+  );
+  useEffect(() => {
+    // 放在 effect 里消费「新设备」标记：避免渲染期副作用被 StrictMode 双调用吃掉
+    const revoked = isSessionRevoked();
+    if (revoked.revoked) {
+      setSessionNotice({
+        tone: 'revoked',
+        text: `当前会话已失效：${revoked.reason || '会话已被管理员强制下线'}，请重新登录`
+      });
+      return;
+    }
+    if (consumeNewDeviceFlag()) {
+      setSessionNotice({ tone: 'newDevice', text: '检测到新设备，本次登录已记录' });
+    }
+  }, []);
+
   /* ---- 次级折叠模块：三态子面板（遥测 / RBAC 提权 / 交接班矩阵）---- */
   const [subPanel, setSubPanel] = useState<'telemetry' | 'rbac' | 'shift'>('telemetry');
   const [overridePin, setOverridePin] = useState('');
@@ -422,6 +444,8 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
           truckId: '*',
           scope: 'all'
         };
+        // 主控密钥通道同样是「重新登录」，需清掉上一次的强制下线标记，否则会话会被持续判为失效
+        clearSessionRevocation();
         safeSetStorage(STORAGE_KEY_MERCHANT_AUTH, session);
         setMasterMsg('已通过主控密钥进入最高权限');
         // 不调用 reportStaffLogin（避免混入员工考勤），也不签发设备令牌
@@ -1100,6 +1124,16 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                 </div>
                 <span className="shrink-0 tabular-nums text-[9.5px] font-bold text-[#0f7a4f]">VALID</span>
               </div>
+
+              {sessionNotice && (
+                <div
+                  className={`text-[11px] leading-relaxed ${
+                    sessionNotice.tone === 'revoked' ? 'text-[#D32F2F]' : 'text-[#8a5a12]'
+                  }`}
+                >
+                  {sessionNotice.text}
+                </div>
+              )}
 
               {errorMessage && (
                 <div className="flex items-start gap-1.5 rounded-[6px] border border-[#f3d3d0] bg-[#fdf1f0] p-2 text-[11px] text-[#b42318]">

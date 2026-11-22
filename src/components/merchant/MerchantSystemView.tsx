@@ -69,6 +69,7 @@ import type { SystemAlert, ThermalLocker, WaitingQueueItem } from './console/mob
 import type { AuditLogItem } from './console/mobile/node04-rtk/types/audit';
 import { MerchantSession, getMerchantSession, maskPhoneNumber } from '../../utils/staffAndRiderAuthEngine';
 import { canAccessMerchantTab, getActiveManagerOverride, ROLE_LEVEL_META } from '../../utils/rbacEngine';
+import { guardAction } from '../../utils/actionGuard';
 import { PermissionDeniedGuard } from '../auth/PermissionDeniedGuard';
 import { StaffShiftHandoverModal } from '../auth/StaffShiftHandoverModal';
 import { DishItem, Order, TruckInfo, TableItem, KdsTicket, HeldOrder, TableDishItem } from '../../types';
@@ -1080,6 +1081,9 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
   };
 
   const handleVoidTableOrder = (tableId: string, reason: string, targetStatus: 'idle' | 'cleaning' = 'idle') => {
+    // 动作级授权：桌台开台/清台/作废属 table:manage，仅收银及以上
+    const guard = guardAction({ action: 'table:manage', session: merchantSession, label: '作废桌台订单', target: tableId, onDenied: (m) => showToast(m) });
+    if (!guard.allowed) return;
     const targetTable = tables.find((t) => t.id === tableId);
     if (!targetTable) return;
 
@@ -1249,6 +1253,10 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
   };
 
   const handleVoidOrder = (orderId: string) => {
+    // 动作级授权（修正）：这是「挂单作废冲正」，不是整单退款 —— 用收银开单权限 pos:order，
+    // 拿 order:refund 挡会让收银无法撤销自己开的挂单。
+    const guard = guardAction({ action: 'pos:order', session: merchantSession, label: '挂单作废冲正', target: orderId, onDenied: (m) => showToast(m) });
+    if (!guard.allowed) return;
     // 真实作废冲正：取消该笔挂账账单（从风控列表移除）
     setHeldOrders((prev) => prev.filter((h) => h.id !== orderId));
     showToast('挂单已作废冲正，相关账单与库存占用已取消！');
@@ -1334,6 +1342,12 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
   };
 
   const handleUpdateDish = (updatedDish: DishItem) => {
+    // 动作级授权：含价格/划线价/立减变更（或未知菜品）→ menu:price_edit（店长）；仅状态/资料变更 → menu:status_toggle（收银及以上）
+    const prevDish = dishes.find((d) => d.id === updatedDish.id);
+    const priceFields = ['price', 'originalPrice', 'prevPrice', 'deliveryDiscount', 'dineInDiscount'] as const;
+    const priceChanged = !prevDish || priceFields.some((k) => (prevDish[k] ?? 0) !== (updatedDish[k] ?? 0));
+    const guard = guardAction({ action: priceChanged ? 'menu:price_edit' : 'menu:status_toggle', session: merchantSession, label: priceChanged ? '修改菜品价格与优惠' : '修改菜品状态与资料', target: updatedDish.id, onDenied: (m) => showToast(m) });
+    if (!guard.allowed) return;
     if (onUpdateDishes) {
       const oldDish = dishes.find((d) => d.id === updatedDish.id);
       if (oldDish) {
@@ -1379,6 +1393,9 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
 
   const handleAddNewDish = (newDish: Partial<DishItem>) => {
     if (onUpdateDishes) {
+      // 动作级授权：新建菜含定价，与改价同级
+      const guard = guardAction({ action: 'menu:price_edit', session: merchantSession, label: '新建菜品（含定价）', target: newDish.name || '新品', onDenied: (m) => showToast(m) });
+      if (!guard.allowed) return;
       const fullDish: DishItem = {
         id: newDish.id || `dish-${Date.now()}`,
         name: newDish.name || '新品',

@@ -17,6 +17,7 @@ import {
 import { hydrateTruckOverrides, renameTruck } from '../../utils/truckRegistry';
 import { getMerchantSession } from '../../utils/staffAndRiderAuthEngine';
 import { getAuthSettings, saveAuthSettings, guardedWrite, type AuthSettings } from '../../utils/smsService';
+import { RolePermissionMatrix } from './RolePermissionMatrix';
 
 interface Props {
   showToast?: (msg: string, detail?: string) => void;
@@ -476,7 +477,10 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
         )}
       </div>
 
-      {/* 门店与名称：总部统一维护门店显示名/地址，改名后顾客端与商家端全端生效 */}
+            {/* 权限矩阵：岗位授权基线 + 店长覆盖 + 变更留痕（2026-11-22 接入） */}
+      <RolePermissionMatrix session={getMerchantSession()} showToast={showToast} />
+
+{/* 门店与名称：总部统一维护门店显示名/地址，改名后顾客端与商家端全端生效 */}
       <div className="bg-white rounded-[3px] border border-[#e6e6e4] p-3 shadow-2xs">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">

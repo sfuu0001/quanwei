@@ -1116,11 +1116,11 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                               title={`${cellIndex} · ${tab.label} · ${tab.category}${
                                 isRestricted ? '（已锁定：需更高权限或店长放行）' : ''
                               }`}
-                              className={`specular-card w-full h-[68px] rounded-[3px] border flex flex-col items-center justify-between px-1.5 pt-1.5 pb-2 transition-colors duration-150 cursor-pointer select-none relative overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#006494] ${
+                              className={`specular-card w-full h-[68px] rounded-[3px] border flex flex-col items-center justify-between px-1.5 pt-1.5 pb-2 transition-colors duration-150 select-none relative overflow-hidden ${isRestricted ? 'cursor-not-allowed' : 'cursor-pointer'} focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#006494] ${
                                 isSelected
                                   ? 'bg-[#FCFCFB] border-transparent'
                                   : isRestricted
-                                  ? 'bg-[#F6F6F4] border-[#E2E2DF] hover:border-[#CCCCCC]'
+                                  ? 'bg-[#F6F6F4] border-[#E2E2DF] hover:border-[#CCCCCC] opacity-70'
                                   : 'bg-[#FCFCFB] border-[#E2E2DF] hover:border-[#006494]/70 hover:bg-[#F5F8FA]'
                               }`}
                             >

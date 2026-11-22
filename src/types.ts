@@ -1339,7 +1339,7 @@ export interface MemberPointsRecord {
 }
 
 // ---- Staff & RBAC Types ----
-export type StaffRole = 'manager' | 'cashier' | 'grill_chef' | 'barista' | 'rider';
+export type StaffRole = 'manager' | 'cashier' | 'grill_chef' | 'barista' | 'rider' | 'hq_admin' | 'hq_finance' | 'franchisee_owner';
 
 export interface StaffMember {
   id: string;

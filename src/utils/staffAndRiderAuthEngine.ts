@@ -21,6 +21,10 @@ export const STORAGE_KEY_RIDER_AUTH = 'obsidian_rider_auth';
 export const EVENT_MERCHANT_AUTH_CHANGED = 'obsidian_merchant_auth_changed';
 export const EVENT_RIDER_AUTH_CHANGED = 'obsidian_rider_auth_changed';
 
+// 会话安全存储键（设备绑定 / 强制下线标记）
+export const STORAGE_KEY_DEVICE_BINDING = 'obsidian_device_binding_v1';
+export const STORAGE_KEY_SESSION_REVOKED = 'obsidian_session_revoked_v1';
+
 // 演示环境固定凭证（非真实短信/实名核验）
 // 与 UI 层 StaffRiderPhoneAuthModal 的 mockCode='888888' 一致。
 // 仅用于演示型 POS：演示系统未接入真实短信网关与实名核验，固定验证码/密码占位。
@@ -183,10 +187,148 @@ export function maskPhoneNumber(phone: string): string {
   return phone;
 }
 
+/* ============================================================================
+ * 会话安全：设备指纹绑定 / 新设备感知 / 强制下线
+ * ----------------------------------------------------------------------------
+ * 与硬件指纹（deviceFingerprint.ts 的 Canvas/WebGL/Audio 采集）不同，这一层是
+ * 轻量的「终端环境指纹」：UA + 屏幕尺寸 + 时区 + 语言，djb2 短哈希即可，
+ * 目标是识别「换了一台设备」，不承担加密强度。
+ * 所有读写都吞异常并回落安全默认值 —— 存储不可用（隐身模式 / 配额超限）
+ * 不得阻断登录，也不得误判为已撤销。
+ * ========================================================================== */
+
+export interface DeviceBinding {
+  deviceId: string;
+  firstSeenAt: string;
+  lastSeenAt: string;
+  label: string;
+}
+
+/** 本次登录是否来自新设备：由登录成功路径写入，登录门读取一次即清空 */
+let pendingNewDeviceFlag = false;
+
+/** djb2 字符串散列 → 36 进制短串（仅用于设备标识，无需抗碰撞强度） */
+function djb2ShortHash(input: string): string {
+  let hash = 5381;
+  for (let i = 0; i < input.length; i += 1) {
+    hash = (((hash << 5) + hash) ^ input.charCodeAt(i)) >>> 0;
+  }
+  return hash.toString(36).padStart(7, '0');
+}
+
+/** 当前终端环境指纹：UA + 屏幕尺寸/色深 + 时区 + 语言；异常时返回固定占位值 */
+export function getDeviceFingerprint(): string {
+  try {
+    const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
+    let screenSig = '';
+    if (typeof window !== 'undefined' && window.screen) {
+      const s = window.screen;
+      screenSig = `${s.width}x${s.height}x${s.colorDepth}`;
+    }
+    let timeZone = '';
+    try {
+      timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    } catch {
+      timeZone = '';
+    }
+    const language = typeof navigator !== 'undefined' ? navigator.language || '' : '';
+    return djb2ShortHash([ua, screenSig, timeZone, language].join('|'));
+  } catch {
+    return 'fp-unavailable';
+  }
+}
+
+/** 读取当前设备绑定记录；无记录或结构非法时返回 null */
+export function getDeviceBinding(): DeviceBinding | null {
+  try {
+    const raw = safeGetStorage<DeviceBinding | null>(STORAGE_KEY_DEVICE_BINDING, null);
+    if (!raw || typeof raw !== 'object') return null;
+    if (typeof raw.deviceId !== 'string' || !raw.deviceId) return null;
+    return {
+      deviceId: raw.deviceId,
+      firstSeenAt: typeof raw.firstSeenAt === 'string' ? raw.firstSeenAt : '',
+      lastSeenAt: typeof raw.lastSeenAt === 'string' ? raw.lastSeenAt : '',
+      label: typeof raw.label === 'string' ? raw.label : ''
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * 绑定（或更新）当前设备。
+ * - 无绑定：写入并返回 isNewDevice=true（首次见到该终端）
+ * - deviceId 变化：覆盖原绑定并返回 true（换了一台设备）
+ * - deviceId 一致：仅刷新 lastSeenAt / label，返回 false
+ */
+export function bindCurrentDevice(actorLabel: string): { isNewDevice: boolean; binding: DeviceBinding } {
+  const now = new Date().toISOString();
+  const deviceId = getDeviceFingerprint();
+  const label = (actorLabel || '').trim().slice(0, 64) || '未命名终端';
+  const current = getDeviceBinding();
+
+  if (current && current.deviceId === deviceId) {
+    const binding: DeviceBinding = { ...current, lastSeenAt: now, label: label || current.label };
+    safeSetStorage(STORAGE_KEY_DEVICE_BINDING, binding);
+    return { isNewDevice: false, binding };
+  }
+
+  const binding: DeviceBinding = { deviceId, firstSeenAt: now, lastSeenAt: now, label };
+  safeSetStorage(STORAGE_KEY_DEVICE_BINDING, binding);
+  return { isNewDevice: true, binding };
+}
+
+/** 标记当前会话被强制下线（踢人）。写入失败时静默忽略，不阻断调用方 */
+export function revokeCurrentSession(reason: string): void {
+  try {
+    safeSetStorage<{ reason: string; at: string }>(STORAGE_KEY_SESSION_REVOKED, {
+      reason: reason || '会话已被管理员强制下线',
+      at: new Date().toISOString()
+    });
+  } catch {
+    /* 存储不可用：不改动原会话 */
+  }
+}
+
+/** 查询会话是否已被强制下线；任何异常按「未撤销」处理，避免误踢 */
+export function isSessionRevoked(): { revoked: boolean; reason?: string; at?: string } {
+  try {
+    const raw = safeGetStorage<{ reason?: string; at?: string } | null>(STORAGE_KEY_SESSION_REVOKED, null);
+    if (!raw || typeof raw !== 'object') return { revoked: false };
+    return {
+      revoked: true,
+      reason: typeof raw.reason === 'string' && raw.reason ? raw.reason : '会话已被管理员强制下线',
+      at: typeof raw.at === 'string' ? raw.at : undefined
+    };
+  } catch {
+    return { revoked: false };
+  }
+}
+
+/** 清除强制下线标记（重新登录时调用） */
+export function clearSessionRevocation(): void {
+  try {
+    safeSetStorage(STORAGE_KEY_SESSION_REVOKED, null);
+  } catch {
+    /* 忽略：无标记可清 */
+  }
+}
+
+/** 读取并立即清空「新设备登录」标记，保证登录门只提示一次 */
+export function consumeNewDeviceFlag(): boolean {
+  const flag = pendingNewDeviceFlag;
+  pendingNewDeviceFlag = false;
+  return flag;
+}
+
 /**
  * 获取当前已登录的商家员工会话
  */
 export function getMerchantSession(): MerchantSession | null {
+  // 强制下线：会话被撤销后一律视为未登录；撤销原因保留在 obsidian_session_revoked_v1 供门禁页展示
+  if (isSessionRevoked().revoked) {
+    return null;
+  }
   const session = safeGetStorage<MerchantSession | null>(STORAGE_KEY_MERCHANT_AUTH, null);
   if (session && session.isLoggedIn && session.phone) {
     return session;
@@ -311,8 +453,18 @@ export async function loginMerchantWithPhone(params: {
     ...(member?.truckId ? { truckId: member.truckId } : {})
   } as any);
 
-  // 6. 持久化存储商家手机号鉴权信息
+  // 6. 持久化存储商家手机号鉴权信息（重新登录即清掉上一次的强制下线标记）
+  clearSessionRevocation();
   safeSetStorage(STORAGE_KEY_MERCHANT_AUTH, session);
+
+  // 6.1 设备指纹绑定：首次 / 换机返回 isNewDevice，结果留给登录门提示一次
+  try {
+    const bound = bindCurrentDevice(`${session.name} / ${session.staffNo}`);
+    pendingNewDeviceFlag = bound.isNewDevice;
+  } catch (err) {
+    pendingNewDeviceFlag = false;
+    console.warn('[StaffAuth] 设备绑定写入告警 (无阻塞):', err);
+  }
 
   // 7. 将手机号与当前硬件指纹安全注册，确保底层指纹注册表信息完整不变
   try {

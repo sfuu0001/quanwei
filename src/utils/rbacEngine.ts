@@ -84,7 +84,12 @@ export type PermissionCode =
   | 'platform:access'             // 进入平台监管总控
   | 'platform:commission_edit'    // 调整商家抽佣比例 (平台敏感)
   | 'platform:arbitration'        // 裁决客商争议 (平台敏感)
-  | 'platform:truck_matrix';      // 调度全域餐车网格
+  | 'platform:truck_matrix'       // 调度全域餐车网格
+
+  // 门店配置与外设（2026-11-22 权限归位：从 POS / 收银类权限中拆分独立）
+  | 'gps:config'                  // 餐车停靠坐标与配送半径广播配置
+  | 'device:pair'                 // 智能扫码枪等外设配对与指令下发
+  | 'member:view';                // 查看会员统一档案与消费画像
 
 // ==================== 2. 角色默认基线权限映射 ====================
 export const ROLE_DEFAULT_PERMISSIONS: Record<StaffRole, PermissionCode[]> = {
@@ -98,7 +103,7 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<StaffRole, PermissionCode[]> = {
     'finance:data_correct', 'marketing:data_correct',
     'staff:view_roster', 'staff:clockin', 'staff:manage_members', 'staff:edit_rbac',
     'contingency:view', 'contingency:rollback', 'contingency:wipe_db',
-    'franchise:view', 'franchise:order_supply'
+    'franchise:view', 'franchise:order_supply', 'gps:config', 'device:pair', 'member:view'
   ],
   cashier: [
     'order:view', 'order:operate',
@@ -107,7 +112,7 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<StaffRole, PermissionCode[]> = {
     'finance:view_basic',
     'staff:view_roster', 'staff:clockin',
     'inventory:close',
-    'franchise:view'
+    'franchise:view', 'gps:config', 'device:pair', 'member:view'
   ],
   grill_chef: [
     'order:view',
@@ -120,6 +125,23 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<StaffRole, PermissionCode[]> = {
     'kds:barista_view', 'kds:finish_dish',
     'sop:view', 'loss:record', 'inventory:close',
     'staff:clockin'
+  ],
+  hq_admin: [
+    // 总部超管：加盟联邦全量管控 + 全网财务透视 + 平台监管入口
+    'franchise:view', 'franchise:hq_policy_lock', 'franchise:settle_payout', 'franchise:audit_store', 'franchise:order_supply',
+    'finance:view_basic', 'finance:view_profit',
+    'platform:access'
+  ],
+  hq_finance: [
+    // 总部财务：分账划付、财务导出与结算确认
+    'franchise:view', 'franchise:settle_payout',
+    'finance:view_basic', 'finance:view_profit', 'finance:export', 'finance:settle'
+  ],
+  franchisee_owner: [
+    // 加盟商主账号：查看辖下门店经营与订货，不含改价与人事权限
+    'franchise:view', 'franchise:order_supply',
+    'finance:view_basic', 'finance:view_profit',
+    'menu:view', 'order:view', 'staff:view_roster'
   ],
   rider: [
     'order:view_assigned',
@@ -154,6 +176,24 @@ export const ROLE_LEVEL_META: Record<StaffRole, { name: string; tier: string; ba
     badgeColor: 'bg-cyan-50 text-cyan-900 border-cyan-200',
     description: '负责冷萃咖啡、特调气泡水制作划单，管理水吧工器具与原料损耗。'
   },
+  hq_admin: {
+    name: '总部超级管理员',
+    tier: 'Tier 5 · 总部联邦',
+    badgeColor: 'bg-emerald-50 text-emerald-900 border-emerald-300',
+    description: '掌控特许加盟联邦：全国爆品配方与价格强锁定、分账提成费率、督导巡检扣罚及全网经营透视。'
+  },
+  hq_finance: {
+    name: '总部财务专员',
+    tier: 'Tier 5 · 总部财务',
+    badgeColor: 'bg-violet-50 text-violet-900 border-violet-300',
+    description: '负责周期结算单划付、加盟商分账打款确认、财务损益审计与报表导出，不参与门店运营调度。'
+  },
+  franchisee_owner: {
+    name: '加盟商主账号',
+    tier: 'Tier 6 · 加盟经营',
+    badgeColor: 'bg-teal-50 text-teal-900 border-teal-300',
+    description: '查看辖下多车经营流水与利润、提交供应链订货单、核对总部对账单；不含改价、退款与人事权限。'
+  },
   rider: {
     name: '流动专送骑士',
     tier: 'Tier 4 · 物流履约',
@@ -162,7 +202,31 @@ export const ROLE_LEVEL_META: Record<StaffRole, { name: string; tier: string; ba
   }
 };
 
-// ==================== 3. 商家工作台 25 项 Tab 权限需求矩阵 ====================
+// ==================== 2.1 岗位权限矩阵覆盖（店长在「员工与权限」中可编辑） ====================
+/**
+ * 岗位权限覆盖值的持久化键。
+ * 写入方：MerchantStaffHub 的权限矩阵编辑区；读取方：checkStaffPermission / 审计面板。
+ * 两侧必须共用本常量，禁止在别处硬编码字符串。
+ */
+export const ROLE_PERMISSION_OVERRIDES_KEY = 'obsidian_role_permission_overrides_v1';
+
+/**
+ * 覆盖结构：只有显式出现的权限码才生效，未出现的回退 ROLE_DEFAULT_PERMISSIONS。
+ * 例：{ cashier: { 'order:refund': true, 'pos:checkout': false } }
+ */
+export type RolePermissionOverrides = Partial<Record<StaffRole, Partial<Record<PermissionCode, boolean>>>>;
+
+/**
+ * 读取岗位权限覆盖值。任何脏数据（null / 数组 / 字符串 / 手改 JSON）一律回落空对象，
+ * 保证覆盖失效时行为与「无覆盖」完全一致。
+ */
+export function readRolePermissionOverrides(): RolePermissionOverrides {
+  const raw = safeGetStorage<unknown>(ROLE_PERMISSION_OVERRIDES_KEY, {});
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return {};
+  return raw as RolePermissionOverrides;
+}
+
+// ==================== 3. 商家工作台 Tab 权限需求矩阵 ====================
 export interface TabPermissionRequirement {
   tabId: string;
   tabLabel: string;
@@ -212,6 +276,63 @@ export const MERCHANT_TAB_PERMISSIONS: Record<string, TabPermissionRequirement> 
     helpTip: '前台收银负责叫号呼叫、过号处理与桌号绑定。'
   },
 
+  // 【2026-11-22 权限收口】以下 6 个模块此前未在矩阵中声明，走 canAccessMerchantTab 的默认放行；
+  // 现按最小权限原则补齐，兜底默认拒绝生效后仍可正常授权访问。
+  operations_deck: {
+    tabId: 'operations_deck',
+    tabLabel: '运营总控',
+    requiredPermission: 'finance:view_basic',
+    minimumRole: 'cashier',
+    category: '实时经营',
+    isSensitive: false,
+    helpTip: '运营漏斗与容灾入口，涉及基础营收流水，收银及以上可查看。'
+  },
+  precision_console: {
+    tabId: 'precision_console',
+    tabLabel: '供售打样',
+    requiredPermission: 'menu:view',
+    minimumRole: 'cashier',
+    category: '实时经营',
+    isSensitive: false,
+    helpTip: '供售配比与打样试算，需要能读取菜单与出品结构。'
+  },
+  tables: {
+    tabId: 'tables',
+    tabLabel: '台位矩阵',
+    requiredPermission: 'table:manage',
+    minimumRole: 'cashier',
+    category: '实时经营',
+    isSensitive: false,
+    helpTip: '堂食桌台开台、拼桌、转台与清台操作，前台收银与店长可操作。'
+  },
+  printing_v2: {
+    tabId: 'printing_v2',
+    tabLabel: '打印新版',
+    requiredPermission: 'receipt:print',
+    minimumRole: 'cashier',
+    category: '实时经营',
+    isSensitive: false,
+    helpTip: '新版打印链路调试与补打重打，需具备小票打印权限。'
+  },
+  held: {
+    tabId: 'held',
+    tabLabel: '挂账风控',
+    requiredPermission: 'finance:view_basic',
+    minimumRole: 'manager',
+    category: '实时经营',
+    isSensitive: true,
+    helpTip: '挂账（赊账）余额与逾期风险名单涉及应收款项，仅店长可查。'
+  },
+  contingency: {
+    tabId: 'contingency',
+    tabLabel: '退款审核',
+    requiredPermission: 'order:refund',
+    minimumRole: 'manager',
+    category: '实时经营',
+    isSensitive: true,
+    helpTip: '审批整单退款与驳回重提，涉及资金回收，仅店长可裁决。'
+  },
+
   // 支付财务
   finance: {
     tabId: 'finance',
@@ -239,6 +360,26 @@ export const MERCHANT_TAB_PERMISSIONS: Record<string, TabPermissionRequirement> 
     category: '支付财务',
     isSensitive: true,
     helpTip: '全维度毛利走势与畅销客流模型仅向店长开放。'
+  },
+
+  // 【2026-11-22 权限收口】收款渠道与交班对账此前未声明，默认放行；现纳入财务敏感区。
+  payment_channels: {
+    tabId: 'payment_channels',
+    tabLabel: '收款渠道',
+    requiredPermission: 'finance:view_basic',
+    minimumRole: 'manager',
+    category: '支付财务',
+    isSensitive: true,
+    helpTip: '微信/支付宝/聚合支付渠道开关与费率绑定涉及资金通道，仅店长可改。'
+  },
+  shifts: {
+    tabId: 'shifts',
+    tabLabel: '交班对账',
+    requiredPermission: 'finance:settle',
+    minimumRole: 'cashier',
+    category: '支付财务',
+    isSensitive: true,
+    helpTip: '当班现金盘点与交接班对账，收银需在结算确认权限下完成封账。'
   },
 
   // 菜品供应
@@ -319,7 +460,7 @@ export const MERCHANT_TAB_PERMISSIONS: Record<string, TabPermissionRequirement> 
   user_data_mgmt: {
     tabId: 'user_data_mgmt',
     tabLabel: '用户数据中心 (统一档案)',
-    requiredPermission: 'finance:view_profit',
+    requiredPermission: 'member:view',
     minimumRole: 'manager',
     category: '营销会员',
     isSensitive: true,
@@ -329,7 +470,7 @@ export const MERCHANT_TAB_PERMISSIONS: Record<string, TabPermissionRequirement> 
   gps: {
     tabId: 'gps',
     tabLabel: '餐车停靠与 GPS 广播',
-    requiredPermission: 'pos:order',
+    requiredPermission: 'gps:config',
     minimumRole: 'cashier',
     category: '门店位置',
     isSensitive: false,
@@ -379,7 +520,7 @@ export const MERCHANT_TAB_PERMISSIONS: Record<string, TabPermissionRequirement> 
   scanner: {
     tabId: 'scanner',
     tabLabel: '智能扫码枪硬件控制台',
-    requiredPermission: 'pos:checkout',
+    requiredPermission: 'device:pair',
     minimumRole: 'cashier',
     category: '系统硬件',
     isSensitive: false,
@@ -493,17 +634,35 @@ export function checkStaffPermission(
     return { allowed: true, reason: `已获得店长临时放行授权 (有效期至 ${new Date(activeOverride.expiresAt).toLocaleTimeString()})` };
   }
 
-  // 4. 检查用户个性化显式权限或所属岗位基线权限
-  const roleDefaultPermissions = ROLE_DEFAULT_PERMISSIONS[session.role] || [];
+  // 4. 个人级显式授权（session.permissions 由该员工档案单独下发）优先于岗位级配置
   const customPermissions = (session.permissions || []) as PermissionCode[];
-
-  const hasDirect = customPermissions.includes(requiredPermission);
-  const hasRoleDefault = roleDefaultPermissions.includes(requiredPermission);
-
-  if (hasDirect || hasRoleDefault) {
+  if (customPermissions.includes(requiredPermission)) {
     return { allowed: true };
   }
 
+  // 5. 岗位权限矩阵覆盖（店长在【员工与权限】中勾选，本地持久化）
+  // 必须早于基线判定：矩阵里被显式关闭（false）的权限，若放在基线之后判断，
+  // 会被 ROLE_DEFAULT_PERMISSIONS 里的 true 重新放行，导致「勾掉无效」。
+  const roleOverrides = readRolePermissionOverrides()[session.role];
+  const override = roleOverrides ? roleOverrides[requiredPermission] : undefined;
+  if (override === false) {
+    const roleLabelForOverride = ROLE_LEVEL_META[session.role]?.name || session.roleTitle || session.role || '未知岗位';
+    return {
+      allowed: false,
+      reason: `该功能已被店长在权限矩阵中显式关闭，如需开启请到【员工与权限】重新勾选（当前岗位：${roleLabelForOverride}）。`
+    };
+  }
+  if (override === true) {
+    return { allowed: true };
+  }
+
+  // 6. 回退到所属岗位的基线权限（覆盖值未显式声明该权限码时）
+  const roleDefaultPermissions = ROLE_DEFAULT_PERMISSIONS[session.role] || [];
+  if (roleDefaultPermissions.includes(requiredPermission)) {
+    return { allowed: true };
+  }
+
+  // 7. 全部未命中：拒绝并给出岗位友好提示
   // 2026-11-18 修复：ROLE_LEVEL_META 可能不含 session.role（历史会话 / 自定义角色 /
   // 旧版 localStorage），此前直接 roleMeta.name 会抛
   // "Cannot read properties of undefined (reading 'name')"，把整个商家端打进错误边界。
@@ -524,8 +683,13 @@ export function canAccessMerchantTab(
 ): { allowed: boolean; requirement?: TabPermissionRequirement; reason?: string } {
   const req = MERCHANT_TAB_PERMISSIONS[tabId];
   if (!req) {
-    // 未特别声明的 Tab 默认允许访问
-    return { allowed: true };
+    // 2026-11-22 安全收口：未声明的 Tab 一律默认拒绝。
+    // 原逻辑为「未特别声明即默认允许」，导致任何新上线页面在未登记权限前对全体员工裸奔。
+    return {
+      allowed: false,
+      requirement: undefined,
+      reason: '该功能未对当前岗位开放，如需使用请联系店长'
+    };
   }
 
   const check = checkStaffPermission(session, req.requiredPermission);
@@ -536,6 +700,28 @@ export function canAccessMerchantTab(
   };
 }
 
+// ==================== 5.5 会话作用域（Merchant Scope） ====================
+/**
+ * 会话数据作用域：
+ * - truck     ：单台餐车（默认，门店级员工）
+ * - franchise ：加盟商辖下多车
+ * - network   ：总部全网（跨店）
+ */
+export type MerchantScope = 'truck' | 'franchise' | 'network';
+
+/**
+ * 解析当前会话的数据可见范围。
+ * 仅用于数据过滤与展示分级，不参与 checkStaffPermission 的放行判定（保持原行为不变）。
+ */
+export function resolveSessionScope(session?: MerchantSession | null): MerchantScope {
+  if (!session) return 'truck';
+  if (session.scope === 'all' || session.truckId === '*') return 'network';
+  // franchiseId 尚未写入 MerchantSession 契约（由总部/加盟会话注入），按可选字段读取
+  const franchiseId = (session as MerchantSession & { franchiseId?: string }).franchiseId;
+  if (franchiseId) return 'franchise';
+  return 'truck';
+}
+
 // ==================== 6. 安全审计日志系统 (Security Audit Logger) ====================
 export interface SecurityAuditEvent {
   id: string;
@@ -544,6 +730,7 @@ export interface SecurityAuditEvent {
     | 'auth_login'
     | 'auth_logout'
     | 'tab_access_denied'
+    | 'action_denied'               // 页面内敏感动作被权限守卫拦截（actionGuard 写入）
     | 'sensitive_price_override'
     | 'sensitive_refund'
     | 'sensitive_staff_modify'

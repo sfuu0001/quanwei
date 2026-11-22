@@ -1,20 +1,9 @@
 import { publishDomainChange } from '../../utils/realtimeSync';
 import React, { useEffect, useState } from 'react';
-import { 
-  UserCheck, 
-  Shield, 
-  Key, 
-  Clock, 
-  DollarSign, 
-  Plus, 
-  CheckCircle2, 
-  XCircle, 
-  Phone, 
-  Briefcase, 
-  Award,
-  Sparkles,
-  Sliders,
-  ChevronRight,
+import {
+  UserCheck,
+  Shield,
+  Plus,
   ShieldAlert,
   RefreshCw,
   UserMinus
@@ -23,6 +12,7 @@ import { StaffMember, StaffRole } from '../../types';
 import { INITIAL_STAFF_MEMBERS } from '../../data/merchantExtendedMockData';
 import { playChimeSound } from '../../utils/voiceAlertEngine';
 import { getSecurityAuditLogs, SecurityAuditEvent } from '../../utils/rbacEngine';
+import { RolePermissionMatrix } from './RolePermissionMatrix';
 import { softDeleteToRecycleBin } from '../../utils/recycleBinEngine';
 
 interface MerchantStaffHubProps {
@@ -90,7 +80,8 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
     e.preventDefault();
     if (!newName || !newPhone) return;
 
-    const roleTitles: Record<StaffRole, string> = {
+    // 门店录用只开放五个一线岗位；总部/加盟角色为预留，走 Partial 兜底避免 StaffRole 扩展后类型崩
+    const roleTitles: Partial<Record<StaffRole, string>> = {
       manager: '店长 / 运营主管',
       cashier: '前台收银员 / 领班',
       grill_chef: '炭烤档口主厨',
@@ -104,7 +95,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
       name: newName,
       phone: newPhone,
       role: newRole,
-      roleTitle: roleTitles[newRole],
+      roleTitle: roleTitles[newRole] || newRole,
       permissions: newRole === 'manager' ? ['all'] : ['pos_order', 'table_manage'],
       status: 'active',
       shiftStart: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -429,98 +420,8 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
           </div>
         )}
 
-        {/* 2. RBAC Permission Matrix */}
-        {activeTab === 'rbac' && (
-          <div className="space-y-3">
-            <p className="text-xs text-[#787774] font-normal">
-              精细化权限矩阵：不同角色仅可访问授权范围内的功能模块，敏感财务数据（如毛利成本、折扣审批、退款审核）仅店长可支配。
-            </p>
-
-            {/* Mobile / Tablet Accordion Card View (< md) */}
-            <div className="md:hidden space-y-2">
-              {[
-                { name: '堂食台位开台 / 加菜点单', mgr: true, pos: true, grill: false, bar: false, rider: false },
-                { name: '收银结账 / 储值扣减 / 小票打印', mgr: true, pos: true, grill: false, bar: false, rider: false },
-                { name: 'KDS 后厨出品看板与划单', mgr: true, pos: false, grill: true, bar: true, rider: false },
-                { name: '菜品价格与外卖折扣调整', mgr: true, pos: false, grill: false, bar: false, rider: false },
-                { name: '整单退款与非退款风控审批', mgr: true, pos: false, grill: false, bar: false, rider: false },
-                { name: '配方标准 SOP 与物料初加工', mgr: true, pos: false, grill: true, bar: true, rider: false },
-                { name: '每日打烊盘点与损耗登记', mgr: true, pos: true, grill: true, bar: false, rider: false },
-                { name: '查看经营净利润与数据报表导出', mgr: true, pos: false, grill: false, bar: false, rider: false },
-                { name: '专送骑手接单与配送轨迹同步', mgr: true, pos: false, grill: false, bar: false, rider: true }
-              ].map((row, idx) => (
-                <div key={idx} className="p-3 bg-white border border-[#e6e6e4] rounded-[3px] space-y-2 shadow-2xs">
-                  <div className="font-medium text-xs text-[#37352f]">{row.name}</div>
-                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                    <span className={`px-1.5 py-0.5 rounded-[2px] border font-medium ${row.mgr ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-neutral-50 text-neutral-400 border-neutral-200 line-through'}`}>
-                      店长
-                    </span>
-                    <span className={`px-1.5 py-0.5 rounded-[2px] border font-medium ${row.pos ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-neutral-50 text-neutral-400 border-neutral-200 line-through'}`}>
-                      前台收银
-                    </span>
-                    <span className={`px-1.5 py-0.5 rounded-[2px] border font-medium ${row.grill ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-neutral-50 text-neutral-400 border-neutral-200 line-through'}`}>
-                      炭烤主厨
-                    </span>
-                    <span className={`px-1.5 py-0.5 rounded-[2px] border font-medium ${row.bar ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-neutral-50 text-neutral-400 border-neutral-200 line-through'}`}>
-                      水吧
-                    </span>
-                    <span className={`px-1.5 py-0.5 rounded-[2px] border font-medium ${row.rider ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-neutral-50 text-neutral-400 border-neutral-200 line-through'}`}>
-                      专送骑手
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Desktop Table (>= md) */}
-            <div className="hidden md:block overflow-x-auto border border-[#e6e6e4] rounded-[3px]">
-              <table className="w-full text-xs text-left min-w-[580px]">
-                <thead className="bg-[#f7f7f5] text-[#787774] font-medium border-b border-[#e6e6e4]">
-                  <tr>
-                    <th className="py-2.5 px-3 sticky left-0 bg-[#f7f7f5] z-10">功能模块 / 权限项目</th>
-                    <th className="py-2.5 px-3 text-center">店长 / 运营主管</th>
-                    <th className="py-2.5 px-3 text-center">前台领班 / 收银</th>
-                    <th className="py-2.5 px-3 text-center">后厨炭烤主厨</th>
-                    <th className="py-2.5 px-3 text-center">水吧调饮师</th>
-                    <th className="py-2.5 px-3 text-center">专送配送员</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#f1f1ef]">
-                  {[
-                    { name: '堂食台位开台 / 加菜点单', mgr: true, pos: true, grill: false, bar: false, rider: false },
-                    { name: '收银结账 / 储值扣减 / 小票打印', mgr: true, pos: true, grill: false, bar: false, rider: false },
-                    { name: 'KDS 后厨出品看板与划单', mgr: true, pos: false, grill: true, bar: true, rider: false },
-                    { name: '菜品价格与外卖折扣调整', mgr: true, pos: false, grill: false, bar: false, rider: false },
-                    { name: '整单退款与非退款风控审批', mgr: true, pos: false, grill: false, bar: false, rider: false },
-                    { name: '配方标准 SOP 与物料初加工', mgr: true, pos: false, grill: true, bar: true, rider: false },
-                    { name: '每日打烊盘点与损耗登记', mgr: true, pos: true, grill: true, bar: false, rider: false },
-                    { name: '查看经营净利润与数据报表导出', mgr: true, pos: false, grill: false, bar: false, rider: false },
-                    { name: '专送骑手接单与配送轨迹同步', mgr: true, pos: false, grill: false, bar: false, rider: true }
-                  ].map((row, idx) => (
-                    <tr key={idx} className="hover:bg-[#fbfbfa]">
-                      <td className="py-2 px-3 font-normal text-slate-700 sticky left-0 bg-white z-10 border-r border-[#f1f1ef]">{row.name}</td>
-                      <td className="py-2 px-3 text-center">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 inline" />
-                      </td>
-                      <td className="py-2 px-3 text-center">
-                        {row.pos ? <CheckCircle2 className="w-4 h-4 text-emerald-600 inline" /> : <XCircle className="w-4 h-4 text-neutral-300 inline" />}
-                      </td>
-                      <td className="py-2 px-3 text-center">
-                        {row.grill ? <CheckCircle2 className="w-4 h-4 text-emerald-600 inline" /> : <XCircle className="w-4 h-4 text-neutral-300 inline" />}
-                      </td>
-                      <td className="py-2 px-3 text-center">
-                        {row.bar ? <CheckCircle2 className="w-4 h-4 text-emerald-600 inline" /> : <XCircle className="w-4 h-4 text-neutral-300 inline" />}
-                      </td>
-                      <td className="py-2 px-3 text-center">
-                        {row.rider ? <CheckCircle2 className="w-4 h-4 text-emerald-600 inline" /> : <XCircle className="w-4 h-4 text-neutral-300 inline" />}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
+        {/* 2. RBAC 权限矩阵 + 最近变更留痕（状态与存储都封装在组件内） */}
+        {activeTab === 'rbac' && <RolePermissionMatrix showToast={showToast} />}
 
         {/* 3. Security Audit & Permission Log Trace */}
         {activeTab === 'audit' && (
@@ -586,6 +487,9 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                           )}
                           {log.action === 'auth_logout' && (
                             <span className="text-neutral-500 font-normal">安全注销退出</span>
+                          )}
+                          {log.action === 'sensitive_staff_modify' && (
+                            <span className="text-amber-700 font-medium">岗位权限调整</span>
                           )}
                         </td>
                         <td className="py-2.5 px-3 font-medium text-[#37352f] whitespace-nowrap">
