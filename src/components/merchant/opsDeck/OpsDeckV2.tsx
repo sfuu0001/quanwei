@@ -1,5 +1,15 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { Maximize2, Minimize2, RefreshCw, AlertTriangle, ChevronDown, ChevronUp, ArrowRight } from 'lucide-react';
+import {
+  Maximize2,
+  Minimize2,
+  RefreshCw,
+  AlertTriangle,
+  ChevronDown,
+  ChevronUp,
+  ArrowRight,
+  CheckCircle2,
+  BarChart3
+} from 'lucide-react';
 import type { Order, TableItem, DishItem } from '../../../types';
 import './opsDeckTheme.css';
 import {
@@ -76,7 +86,7 @@ const Card: React.FC<{
     className={`ops-card flex flex-col ${onClick ? 'cursor-pointer hover:border-[var(--gd-ink-muted)] transition-colors' : ''} ${className}`}
     onClick={onClick}
   >
-    <header className="flex items-center justify-between gap-2 px-3 h-8 border-b border-[var(--gd-line-main)] shrink-0">
+    <header className="ops-card-head flex items-center justify-between gap-2 px-3 h-8 shrink-0">
       <span className="ops-card-title">{title}</span>
       {meta && <span className="text-[10.5px] text-[var(--gd-ink-muted)] ops-num">{meta}</span>}
     </header>
@@ -89,31 +99,75 @@ const Card: React.FC<{
 const Kpi: React.FC<{
   label: string;
   value: React.ReactNode;
-  suffix?: React.ReactNode;
+  unit?: React.ReactNode;
+  badge?: { text: string; tone: 'up' | 'down' | 'flat' };
   hint?: React.ReactNode;
   trend?: number[];
   trendColor?: string;
+  /** 底部进度条（0-100）；undefined 时不显示 */
+  meter?: number;
   onClick?: () => void;
   muted?: boolean;
-}> = ({ label, value, suffix, hint, trend, trendColor, onClick, muted }) => (
+  warn?: boolean;
+}> = ({ label, value, unit, badge, hint, trend, trendColor, meter, onClick, muted, warn }) => (
   <button
     type="button"
     onClick={onClick}
     disabled={!onClick}
-    className={`ops-card text-left px-3 pt-2.5 pb-2 flex flex-col justify-between h-[132px] w-full ${
+    className={`ops-card ops-kpi ${warn ? 'ops-kpi-warn' : ''} relative text-left pl-4 pr-3 pt-2.5 pb-2 flex flex-col justify-between h-[132px] w-full ${
       onClick ? 'cursor-pointer hover:border-[var(--gd-ink-muted)]' : 'cursor-default'
     } transition-colors`}
   >
-    <span className="ops-card-title">{label}</span>
+    <div className="flex items-center justify-between gap-2">
+      <span className="ops-card-title">{label}</span>
+      {badge && (
+        <span
+          className="ops-num text-[9.5px] font-medium px-1.5 py-0.5 rounded-[2px]"
+          style={
+            badge.tone === 'up'
+              ? { background: 'var(--gd-brand-soft)', color: 'var(--gd-brand)', border: '1px solid var(--gd-brand-line)' }
+              : badge.tone === 'down'
+              ? { background: 'rgba(212,67,51,0.07)', color: 'var(--gd-danger)', border: '1px solid rgba(212,67,51,0.25)' }
+              : { background: 'var(--gd-surface)', color: 'var(--gd-ink-muted)', border: '1px solid var(--gd-line-main)' }
+          }
+        >
+          {badge.text}
+        </span>
+      )}
+    </div>
+
     <div className={`ops-kpi-value flex items-baseline gap-1 ${muted ? 'text-[var(--gd-ink-muted)]' : ''}`}>
       {value}
-      {suffix}
+      {unit && <span className="text-[13px] font-normal text-[var(--gd-ink-muted)]">{unit}</span>}
     </div>
-    <div className="flex items-end justify-between gap-2">
-      <span className="text-[10.5px] leading-[1.4] text-[var(--gd-ink-muted)] truncate min-w-0 flex-1">{hint}</span>
-      {trend && trend.length > 0 && <Sparkline data={trend} width={104} height={32} color={trendColor} />}
+
+    <div>
+      <div className="flex items-end justify-between gap-2 h-[30px]">
+        <span className="text-[10.5px] leading-[1.4] text-[var(--gd-ink-muted)] truncate min-w-0 flex-1">{hint}</span>
+        {trend && trend.length > 0 && <Sparkline data={trend} width={92} height={28} color={trendColor} />}
+      </div>
+      <div className="h-[3px] mt-1.5 rounded-[2px]" style={{ background: '#f0f0ee' }}>
+        <div
+          className="h-full rounded-[1px] transition-[width] duration-500"
+          style={{
+            width: `${Math.max(0, Math.min(100, meter ?? 0))}%`,
+            background: warn ? 'var(--gd-danger)' : 'var(--gd-brand)',
+            opacity: meter === undefined ? 0 : 1
+          }}
+        />
+      </div>
     </div>
   </button>
+);
+
+/* ---------------------------- 空态 ---------------------------- */
+
+const Empty: React.FC<{ icon?: React.ReactNode; title: string; desc?: string }> = ({ icon, title, desc }) => (
+  <div className="ops-empty">
+    <span className="ops-empty-icon">{icon}</span>
+    <span className="ops-empty-title">{title}</span>
+    {desc && <span className="ops-empty-desc">{desc}</span>}
+  </div>
 );
 
 /* ---------------------------- 异常带 ---------------------------- */
@@ -242,6 +296,13 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
     return { hhmm: `${pad(d.getHours())}:${pad(d.getMinutes())}`, ss: pad(d.getSeconds()), period: periodOf(d) };
   }, [now]);
 
+  // 营业时段 10:00–22:00 的进行比例（指挥条中间那段进度）
+  const dayPct = useMemo(() => {
+    const d = new Date(now);
+    const mins = d.getHours() * 60 + d.getMinutes();
+    return Math.max(0, Math.min(100, ((mins - 600) / (1320 - 600)) * 100));
+  }, [now]);
+
   const dangerCount = anomalies.filter((a) => a.severity === 'danger').length;
   const totalAnomaly = anomalies.length;
 
@@ -296,6 +357,15 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
             营业中
           </span>
           <span className="text-[10.5px] text-[var(--gd-ink-muted)]">{clock.period}</span>
+          <div className="hidden lg:flex items-center gap-2 w-[200px] ml-1" title="营业时段 10:00–22:00 进度">
+            <span className="ops-num text-[9.5px] text-[var(--gd-ink-muted)] shrink-0">10:00</span>
+            <div className="ops-period-track flex-1">
+              <div className="ops-period-fill" style={{ width: `${dayPct}%` }} />
+            </div>
+            <span className="ops-num text-[9.5px] text-[var(--gd-ink-muted)] shrink-0">
+              {dayPct <= 0 ? '未开始' : dayPct >= 100 ? '已结束' : '22:00'}
+            </span>
+          </div>
         </div>
 
         <span className="flex-1" />
@@ -349,46 +419,70 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
             <Kpi
               label="今日营收"
               value={<RollingNumber value={`¥${fmtMoney(metrics.revenue)}`} />}
-              hint={
-                metrics.deltaPct === null ? (
-                  <span>昨日同时段无数据</span>
-                ) : (
-                  <span className="ops-num" style={{ color: metrics.deltaPct >= 0 ? 'var(--gd-brand)' : 'var(--gd-danger)' }}>
-                    {metrics.deltaPct >= 0 ? '▲' : '▼'} {Math.abs(metrics.deltaPct).toFixed(1)}% · 昨日 ¥{fmtMoney(metrics.prevRevenue)}
-                  </span>
-                )
+              badge={
+                metrics.deltaPct === null
+                  ? { text: '昨日无对比', tone: 'flat' as const }
+                  : {
+                      text: `${metrics.deltaPct >= 0 ? '▲' : '▼'} ${Math.abs(metrics.deltaPct).toFixed(1)}%`,
+                      tone: metrics.deltaPct >= 0 ? ('up' as const) : ('down' as const)
+                    }
               }
+              hint={<span className="ops-num">昨日同时段 ¥{fmtMoney(metrics.prevRevenue)}</span>}
               trend={metrics.revenueTrend}
+              meter={metrics.prevRevenue > 0 ? (metrics.revenue / (metrics.prevRevenue * 1.2)) * 100 : 0}
               onClick={() => jump('analytics')}
             />
             <Kpi
               label="在制订单"
               value={<RollingNumber value={String(metrics.inProgress)} />}
-              suffix={<span className="text-[13px] font-normal text-[var(--gd-ink-muted)]">单</span>}
-              hint={<span>待接单 / 制作中 / 待取餐</span>}
+              unit="单"
+              badge={
+                metrics.inProgress === 0
+                  ? { text: '空闲', tone: 'flat' as const }
+                  : { text: `${metrics.inProgress} 单在手`, tone: 'up' as const }
+              }
+              hint={<span>待接单 · 制作中 · 待取餐</span>}
               trend={metrics.orderTrend}
               trendColor="var(--gd-info)"
+              meter={metrics.totalTables ? Math.min(100, (metrics.inProgress / Math.max(1, metrics.totalTables)) * 100) : 0}
               onClick={() => jump('orders')}
             />
             <Kpi
               label="平均出餐"
               value={<RollingNumber value={fmtMinutes(metrics.avgServeMin)} />}
+              badge={
+                metrics.avgServeMin === null
+                  ? { text: '无完成单', tone: 'flat' as const }
+                  : metrics.avgServeMin >= OPS_THRESHOLDS.serveTimeoutMin
+                  ? { text: '超阈值', tone: 'down' as const }
+                  : { text: '正常', tone: 'up' as const }
+              }
               hint={
                 <span className="ops-num">
                   P50 {fmtMinutes(metrics.p50)} · P90 {fmtMinutes(metrics.p90)}
                 </span>
               }
+              meter={metrics.avgServeMin === null ? 0 : (metrics.avgServeMin / OPS_THRESHOLDS.serveCriticalMin) * 100}
+              warn={metrics.avgServeMin !== null && metrics.avgServeMin >= OPS_THRESHOLDS.serveTimeoutMin}
               onClick={() => jump('kds')}
             />
             <Kpi
               label="上座率"
               value={<RollingNumber value={String(metrics.occupancyPct)} />}
-              suffix={<span className="text-[15px] font-normal text-[var(--gd-ink-muted)]">%</span>}
+              unit="%"
+              badge={
+                metrics.occupancyPct >= 80
+                  ? { text: '接近满座', tone: 'down' as const }
+                  : metrics.occupancyPct >= 40
+                  ? { text: '正常', tone: 'up' as const }
+                  : { text: '空座偏多', tone: 'flat' as const }
+              }
               hint={
                 <span className="ops-num">
-                  {metrics.occupied} / {metrics.totalTables} 台
+                  {metrics.occupied} 桌在席 / 共 {metrics.totalTables} 桌
                 </span>
               }
+              meter={metrics.occupancyPct}
               onClick={() => jump('tables')}
             />
           </div>
@@ -401,7 +495,13 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
               className="h-[320px]"
             >
               {metrics.revenue === 0 ? (
-                <div className="h-full grid place-items-center text-[10.5px] text-[var(--gd-ink-muted)]">今日暂无订单</div>
+                <div className="ops-chart-grid h-full">
+                  <Empty
+                    icon={<BarChart3 className="w-4 h-4" />}
+                    title="今日暂无订单"
+                    desc="有订单后这里会按 5 分钟粒度绘制营收柱与累计曲线"
+                  />
+                </div>
               ) : (
                 <RevenueChart points={revenueSeries} height={286} />
               )}
@@ -414,6 +514,13 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
               onClick={() => jump('tables')}
             >
               <div className="p-3 space-y-3 h-full overflow-y-auto">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="ops-legend"><i style={{ background: 'var(--gd-brand-soft)', borderColor: 'var(--gd-brand-line)' }} />在席</span>
+                  <span className="ops-legend"><i style={{ background: 'rgba(212,67,51,0.10)', borderColor: 'rgba(212,67,51,0.45)' }} />久坐</span>
+                  <span className="ops-legend"><i style={{ background: 'var(--gd-amber-soft)' }} />清台</span>
+                  <span className="ops-legend"><i style={{ background: 'rgba(28,85,152,0.06)' }} />预留</span>
+                  <span className="ops-legend"><i style={{ background: '#fff' }} />空闲</span>
+                </div>
                 {tableGroups.length === 0 && (
                   <div className="text-[10.5px] text-[var(--gd-ink-muted)]">暂无台位数据</div>
                 )}
@@ -495,6 +602,9 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
             </Card>
 
             <Card title="支付方式 · 今日" meta={`${payments.reduce((s, p) => s + p.count, 0)} 笔`} className="h-[220px]">
+              {payments.length === 0 ? (
+                <Empty icon={<BarChart3 className="w-4 h-4" />} title="今日暂无支付记录" desc="完成第一笔收款后会展示渠道占比" />
+              ) : (
               <div className="p-3 flex items-center gap-4">
                 {(() => {
                   const palette = ['#2b593f', '#1c5598', '#c26d00', '#8a8a82', '#c4dcbc'];
@@ -528,6 +638,7 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
                   ))}
                 </div>
               </div>
+              )}
             </Card>
           </div>
 

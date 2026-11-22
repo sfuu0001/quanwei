@@ -26,7 +26,8 @@
   --gd-radius-chip: 2px;
 
   color: var(--gd-ink-strong);
-  background: #ffffff;
+  /* 画布比卡片深半阶：卡片靠 1px 描边 + 底色差浮起来，不用阴影 */
+  background: #f6f6f4;
 }
 
 /* ---------- 指挥条 ---------- */
@@ -41,10 +42,36 @@
   border: 1px solid var(--gd-line-main);
   background: #ffffff;
   border-radius: var(--gd-radius-card);
+  /* 卡片底部一条 1px 内阴影替代投影，让卡片在灰底上有"压住"的实感 */
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.02);
+}
+
+/* 卡片标题栏：比正文区浅一阶，形成纵向分区，避免整块白 */
+.ops-card-head {
+  background: #fcfcfb;
+  border-bottom: 1px solid var(--gd-line-main);
+}
+
+/* 主指标卡：左侧 2px 品牌竖条，与次级卡片区分主次 */
+.ops-kpi::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--gd-brand);
+  opacity: 0.55;
+}
+
+.ops-kpi-warn::before {
+  background: var(--gd-danger);
+  opacity: 0.7;
 }
 
 .ops-card-title {
-  font-size: 9.5px;
+  font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--gd-ink-muted);
@@ -150,6 +177,94 @@
   border-radius: 2px;
   border: 1px solid var(--gd-line-soft);
   transition: background-color 200ms linear;
+}
+
+/* 图表空态底纹：极淡的 5 分钟网格，让空白区仍然读作「坐标系」而不是白块 */
+.ops-chart-grid {
+  background-image: repeating-linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.028) 0,
+      rgba(0, 0, 0, 0.028) 1px,
+      transparent 1px,
+      transparent 40px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.028) 0,
+      rgba(0, 0, 0, 0.028) 1px,
+      transparent 1px,
+      transparent 40px
+    );
+}
+
+/* ---------- 空态 ---------- */
+.ops-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  padding: 12px;
+}
+
+.ops-empty-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--gd-line-main);
+  color: var(--gd-ink-muted);
+}
+
+.ops-empty-title {
+  font-size: 11px;
+  color: var(--gd-ink-body);
+  font-weight: 500;
+}
+
+.ops-empty-desc {
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--gd-ink-muted);
+  max-width: 240px;
+}
+
+/* ---------- 图例 ---------- */
+.ops-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9.5px;
+  color: var(--gd-ink-muted);
+}
+
+.ops-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  border: 1px solid var(--gd-line-main);
+  display: inline-block;
+}
+
+/* ---------- 营业时段进度 ---------- */
+.ops-period-track {
+  position: relative;
+  height: 4px;
+  background: var(--gd-line-soft);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.ops-period-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, var(--gd-brand-line), var(--gd-brand));
+  border-radius: 2px;
 }
 
 /* ---------- 骨架 ---------- */
