@@ -518,9 +518,9 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
       tables.find((t) => t.id === selectedTableForDetail.id) || selectedTableForDetail;
     return (
       <div className="space-y-2">
-        <div className="flex items-center justify-between bg-white border border-[#CCCCCC] px-3.5 py-2.5 rounded-[3px] shadow-2xs">
+        <div className="flex items-center justify-between bg-white border border-[var(--sc-line-strong)] px-3.5 py-2.5 rounded-[var(--sc-radius-sm)] shadow-2xs">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-xs bg-neutral-900 text-white px-2 py-0.5 rounded-[3px]">
+            <span className="font-bold text-xs bg-neutral-900 text-white px-2 py-0.5 rounded-[var(--sc-radius-sm)]">
               {freshTable.code} 桌
             </span>
             <span className="text-xs text-neutral-800 font-bold">全屏传菜与出餐大屏模式</span>
@@ -528,7 +528,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
           <button
             type="button"
             onClick={() => setDetailViewMode('split')}
-            className="px-3 py-1.5 text-xs font-bold bg-neutral-900 text-white rounded-[3px] hover:bg-black transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
+            className="px-3 py-1.5 text-xs font-bold bg-neutral-900 text-white rounded-[var(--sc-radius-sm)] hover:bg-black transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
           >
             <Minimize2 className="w-3.5 h-3.5" />
             <span>还原右侧画中画分栏</span>
@@ -559,7 +559,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
   }
 
   return (
-    <div className="w-full space-y-3 font-sans text-neutral-900 selection:bg-[#006494]/15">
+    <div className="w-full space-y-3 font-sans text-neutral-900 selection:bg-[var(--sc-brand-primary)]/15">
 
 
       {/* ========================================================================= */}
@@ -567,7 +567,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
       {/* ========================================================================= */}
       <div className="space-y-3">
         {/* 单排一体化调度顶栏 */}
-        <div className="bg-white border border-[#CCCCCC] rounded-[3px] p-2.5 shadow-2xs flex items-center justify-between gap-3 overflow-x-auto scrollbar-none flex-nowrap">
+        <div className="bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] p-2.5 shadow-2xs flex items-center justify-between gap-3 overflow-x-auto scrollbar-none flex-nowrap">
           {/* 左侧：主控胶囊 + 区域胶囊按钮组 */}
           <div className="flex items-center gap-2 shrink-0">
             {/* 标志性主控胶囊 */}
@@ -594,12 +594,12 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                     className={`h-8 px-3 rounded-full text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap cursor-pointer shadow-2xs ${
                       isSelected
                         ? 'bg-white border border-emerald-600 text-emerald-700 ring-1.5 ring-emerald-600/15 shadow-xs'
-                        : 'bg-white text-neutral-600 border border-[#E2E2DF] hover:bg-neutral-50 hover:text-neutral-900 hover:border-neutral-300'
+                        : 'bg-white text-neutral-600 border border-[var(--sc-line-soft)] hover:bg-neutral-50 hover:text-neutral-900 hover:border-neutral-300'
                     }`}
                   >
                     <span>{zone.label}</span>
                     <span
-                      className={`text-[11px] px-1.5 py-0.2 rounded-full font-bold ${
+                      className={`text-[11px] px-1.5 py-0.2 rounded-full font-semibold ${
                         isSelected
                           ? 'bg-emerald-50 text-emerald-700'
                           : 'bg-neutral-100 text-neutral-500'
@@ -620,7 +620,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                     className={`h-8 px-3 rounded-full text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap cursor-pointer shadow-2xs ${
                       isOverflowZoneSelected
                         ? 'bg-white border border-emerald-600 text-emerald-700 ring-1.5 ring-emerald-600/15 shadow-xs'
-                        : 'bg-white text-neutral-600 border border-[#E2E2DF] hover:bg-neutral-50 hover:text-neutral-900 hover:border-neutral-300'
+                        : 'bg-white text-neutral-600 border border-[var(--sc-line-soft)] hover:bg-neutral-50 hover:text-neutral-900 hover:border-neutral-300'
                     }`}
                     title="展开更多分区条件"
                   >
@@ -630,7 +630,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                         : '更多分区'}
                     </span>
                     <span
-                      className={`text-[11px] px-1.5 py-0.2 rounded-full font-bold ${
+                      className={`text-[11px] px-1.5 py-0.2 rounded-full font-semibold ${
                         isOverflowZoneSelected
                           ? 'bg-emerald-50 text-emerald-700'
                           : 'bg-neutral-100 text-neutral-500'
@@ -656,9 +656,9 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                         transition={{ duration: 0.15, ease: 'easeOut' }}
                         className="absolute left-0 top-full mt-1.5 min-w-[200px] rounded-xl backdrop-blur-xl bg-white/95 border border-neutral-200/90 shadow-xl shadow-neutral-950/10 p-1.5 z-50 space-y-0.5"
                       >
-                        <div className="px-2.5 py-1 text-[10.5px] font-bold text-neutral-400 uppercase tracking-wider border-b border-neutral-100 mb-1 flex items-center justify-between">
+                        <div className="px-2.5 py-1 text-[11px] font-semibold text-neutral-400 uppercase tracking-wider border-b border-neutral-100 mb-1 flex items-center justify-between">
                           <span>扩展条件筛选</span>
-                          <span className="text-[10px] text-neutral-400">{overflowZoneOptions.length} 个条件</span>
+                          <span className="text-[11px] text-neutral-400">{overflowZoneOptions.length} 个条件</span>
                         </div>
                         {overflowZoneOptions.map((zone) => {
                           const isSelected = selectedZone === zone.id;
@@ -686,7 +686,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                               </div>
                               <div className="flex items-center gap-1.5">
                                 <span
-                                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                                  className={`text-[11px] px-1.5 py-0.2 rounded-full font-semibold ${
                                     isSelected
                                       ? 'bg-emerald-50 text-emerald-700'
                                       : 'bg-neutral-100 text-neutral-500'
@@ -717,7 +717,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="桌号/单号/菜品/服务员..."
-                className="w-full h-8 pl-8 pr-7 text-[16px] md:text-xs bg-[#FAF9F7] border border-[#CCCCCC] rounded-[3px] focus:bg-white focus:border-[#006494] focus:outline-none transition-colors touch-manipulation"
+                className="w-full h-8 pl-8 pr-7 text-[16px] md:text-xs bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] focus:bg-white focus:border-[var(--sc-brand-primary)] focus:outline-none transition-colors touch-manipulation"
               />
               {searchQuery && (
                 <button
@@ -734,7 +734,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
             <button
               type="button"
               onClick={handleQuickOpenTable}
-              className="h-8 px-3 rounded-[3px] bg-[#006494] hover:bg-[#00537A] text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-2xs"
+              className="h-8 px-3 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-2xs"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>一键开台</span>
@@ -744,10 +744,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
             <button
               type="button"
               onClick={handleCleanAllTables}
-              className="h-8 px-2.5 rounded-[3px] bg-white border border-[#CCCCCC] hover:border-neutral-400 text-neutral-800 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+              className="h-8 px-2.5 rounded-[var(--sc-radius-sm)] bg-white border border-[var(--sc-line-strong)] hover:border-neutral-400 text-neutral-800 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer shrink-0"
               title="一键将所有清洁中的桌台归位"
             >
-              <Brush className="w-3.5 h-3.5 text-[#C26D00]" />
+              <Brush className="w-3.5 h-3.5 text-[var(--sc-state-warn)]" />
               <span className="hidden xl:inline">一键保洁</span>
             </button>
 
@@ -755,17 +755,17 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
             <button
               type="button"
               onClick={() => setIsWaitingQueueOpen((prev) => !prev)}
-              className={`h-8 px-2.5 rounded-[3px] border text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
+              className={`h-8 px-2.5 rounded-[var(--sc-radius-sm)] border text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
                 isWaitingQueueOpen
-                  ? 'bg-[#006494]/10 border-[#006494] text-[#006494]'
-                  : 'bg-white border-[#CCCCCC] hover:border-neutral-400 text-neutral-800'
+                  ? 'bg-[var(--sc-brand-primary)]/10 border-[var(--sc-brand-primary)] text-[var(--sc-brand-primary)]'
+                  : 'bg-white border-[var(--sc-line-strong)] hover:border-neutral-400 text-neutral-800'
               }`}
               title="展开/折叠等位候补队列总线"
             >
               <ListOrdered className="w-3.5 h-3.5" />
               <span>等位队列</span>
               {waitingGuestsCount > 0 && (
-                <span className="bg-[#C26D00] text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full leading-none">
+                <span className="bg-[var(--sc-state-warn)] text-white text-[11px] font-semibold px-1.5 py-0.2 rounded-full leading-none">
                   {waitingGuestsCount}
                 </span>
               )}
@@ -775,7 +775,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
             <button
               type="button"
               onClick={() => setIsBatchPrintModalOpen(true)}
-              className="h-8 px-2.5 rounded-[3px] bg-white border border-[#CCCCCC] hover:border-neutral-400 text-neutral-800 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+              className="h-8 px-2.5 rounded-[var(--sc-radius-sm)] bg-white border border-[var(--sc-line-strong)] hover:border-neutral-400 text-neutral-800 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer shrink-0"
               title="生成并打印全场桌台亚克力立牌点餐二维码"
             >
               <QrCode className="w-3.5 h-3.5 text-neutral-700" />
@@ -789,66 +789,66 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                 const defaultTbl = tables.find((t) => t.code === 'A2') || tables.find((t) => t.status === 'dining') || tables[0];
                 openCctvMonitor(defaultTbl);
               }}
-              className="h-8 px-2.5 rounded-[3px] bg-[#121316] hover:bg-neutral-800 text-white border border-[#2B303C] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-2xs"
+              className="h-8 px-2.5 rounded-[var(--sc-radius-sm)] bg-[var(--sc-surface-inverse)] hover:bg-neutral-800 text-white border border-[var(--sc-line-inverse)] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-2xs"
               title="开启桌台全景全链路点餐监控与时序回放大屏"
             >
               <div className="relative flex items-center justify-center">
                 <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
                 <span className="absolute w-3.5 h-3.5 rounded-full bg-rose-500/30 animate-ping" />
               </div>
-              <Radio className="w-3.5 h-3.5 text-[#3BB4FE]" />
+              <Radio className="w-3.5 h-3.5 text-[var(--sc-brand-accent)]" />
               <span>全景CCTV大屏</span>
             </button>
           </div>
         </div>
 
         {/* 遥测状态总线 (全端自适应精密发丝线指标带: 手机2列/平板3列/电脑6列) */}
-        <div className="bg-white border border-[#CCCCCC] rounded-[3px] p-2.5 shadow-2xs grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-2 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E2DF]">
+        <div className="bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] p-2.5 shadow-2xs grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--sc-line-soft)]">
           <div className="px-3 first:pl-1">
             <div className="text-[11px] text-neutral-500 font-medium">总台位数</div>
             <div className="text-base font-bold text-neutral-900 mt-0.5 tracking-tight flex items-baseline gap-1">
               <span>{totalTablesCount}</span>
-              <span className="text-[10px] text-neutral-400 font-normal">桌</span>
+              <span className="text-[11px] text-neutral-400 font-normal">桌</span>
             </div>
           </div>
           <div className="px-3">
-            <div className="text-[11px] text-[#00875A] font-medium flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00875A]" />
+            <div className="text-[11px] text-[var(--sc-state-ok)] font-medium flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-state-ok)]" />
               <span>空闲待客</span>
             </div>
-            <div className="text-base font-bold text-[#00875A] mt-0.5 tracking-tight flex items-baseline gap-1">
+            <div className="text-base font-bold text-[var(--sc-state-ok)] mt-0.5 tracking-tight flex items-baseline gap-1">
               <span>{idleCount}</span>
-              <span className="text-[10px] text-[#00875A]/60 font-normal">桌</span>
+              <span className="text-[11px] text-[var(--sc-state-ok)]/60 font-normal">桌</span>
             </div>
           </div>
           <div className="px-3 pt-2 sm:pt-0">
-            <div className="text-[11px] text-[#006494] font-medium flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#006494]" />
+            <div className="text-[11px] text-[var(--sc-brand-primary)] font-medium flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-brand-primary)]" />
               <span>在席就餐</span>
             </div>
-            <div className="text-base font-bold text-[#006494] mt-0.5 tracking-tight flex items-baseline gap-1">
+            <div className="text-base font-bold text-[var(--sc-brand-primary)] mt-0.5 tracking-tight flex items-baseline gap-1">
               <span>{diningCount}</span>
-              <span className="text-[10px] text-[#006494]/60 font-normal">桌</span>
+              <span className="text-[11px] text-[var(--sc-brand-primary)]/60 font-normal">桌</span>
             </div>
           </div>
           <div className="px-3 pt-2 sm:pt-0">
-            <div className="text-[11px] text-[#C26D00] font-medium flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C26D00]" />
+            <div className="text-[11px] text-[var(--sc-state-warn)] font-medium flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-state-warn)]" />
               <span>保洁翻台</span>
             </div>
-            <div className="text-base font-bold text-[#C26D00] mt-0.5 tracking-tight flex items-baseline gap-1">
+            <div className="text-base font-bold text-[var(--sc-state-warn)] mt-0.5 tracking-tight flex items-baseline gap-1">
               <span>{cleaningCount}</span>
-              <span className="text-[10px] text-[#C26D00]/60 font-normal">桌</span>
+              <span className="text-[11px] text-[var(--sc-state-warn)]/60 font-normal">桌</span>
             </div>
           </div>
           <div className="px-3 pt-2 sm:pt-0">
-            <div className="text-[11px] text-[#7B1FA2] font-medium flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7B1FA2]" />
+            <div className="text-[11px] text-[var(--sc-state-reserved)] font-medium flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-state-reserved)]" />
               <span>预约锁定</span>
             </div>
-            <div className="text-base font-bold text-[#7B1FA2] mt-0.5 tracking-tight flex items-baseline gap-1">
+            <div className="text-base font-bold text-[var(--sc-state-reserved)] mt-0.5 tracking-tight flex items-baseline gap-1">
               <span>{reservedCount}</span>
-              <span className="text-[10px] text-[#7B1FA2]/60 font-normal">桌</span>
+              <span className="text-[11px] text-[var(--sc-state-reserved)]/60 font-normal">桌</span>
             </div>
           </div>
           <div className="px-3 pt-2 sm:pt-0">
@@ -856,9 +856,9 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
               <span>实时上座率</span>
               <span className="font-bold text-neutral-900">{activeOccupancyRate}%</span>
             </div>
-            <div className="w-full bg-[#E2E2DF] h-1.5 rounded-full mt-1.5 overflow-hidden">
+            <div className="w-full bg-[var(--sc-line-soft)] h-1.5 rounded-full mt-1.5 overflow-hidden">
               <div
-                className="bg-[#006494] h-full transition duration-slow rounded-full"
+                className="bg-[var(--sc-brand-primary)] h-full transition duration-slow rounded-full"
                 style={{ width: `${Math.min(100, activeOccupancyRate)}%` }}
               />
             </div>
@@ -867,16 +867,16 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
 
         {/* 智能排队叫号与空闲台位敏捷撮合中心 (Smart Queue Match Strip) */}
         {smartMatch && (
-          <div className="bg-[#FAF9F7] border border-[#006494]/40 rounded-[3px] p-2.5 shadow-2xs flex items-center justify-between gap-3 flex-wrap">
+          <div className="bg-[var(--sc-surface-warm)] border border-[var(--sc-brand-primary)]/40 rounded-[var(--sc-radius-sm)] p-2.5 shadow-2xs flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center gap-2 flex-wrap text-xs">
-              <div className="h-6 px-2 rounded-[3px] bg-[#006494] text-white font-bold flex items-center gap-1 text-[11px] shadow-2xs">
+              <div className="h-6 px-2 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] text-white font-semibold flex items-center gap-1 text-[11px] shadow-2xs">
                 <Zap className="w-3.5 h-3.5 fill-white" />
                 <span>智能等位撮合推荐</span>
               </div>
               <span className="text-neutral-700">
                 等位 <strong className="text-neutral-950 font-bold">{smartMatch.wait.code} 号</strong>
                 （{smartMatch.wait.guests}人 · 已候补 {smartMatch.wait.elapsedMinutes || 1}m）匹配最适空闲桌台
-                <strong className="text-[#006494] font-bold ml-1">{smartMatch.table.code} 桌</strong> ({smartMatch.table.name} · {smartMatch.table.capacity}人位)
+                <strong className="text-[var(--sc-brand-primary)] font-bold ml-1">{smartMatch.table.code} 桌</strong> ({smartMatch.table.name} · {smartMatch.table.capacity}人位)
               </span>
             </div>
 
@@ -893,7 +893,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   onUpdateTable?.(res.table);
                 }
               }}
-              className="h-7 px-3 bg-[#006494] hover:bg-[#00537A] text-white font-bold text-xs rounded-[3px] shadow-2xs flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="h-7 px-3 bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white font-bold text-xs rounded-[var(--sc-radius-sm)] shadow-2xs flex items-center gap-1.5 cursor-pointer transition-colors"
               title="呼叫该等位顾客并直接开台安排就座"
             >
               <Megaphone className="w-3.5 h-3.5" />
@@ -904,15 +904,15 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
 
         {/* 等位桌号队列与自动转移总线面板 (可折叠) */}
         {isWaitingQueueOpen && (
-          <div className="bg-white p-3 rounded-[3px] border border-[#CCCCCC] shadow-2xs space-y-3">
-            <div className="flex items-center justify-between gap-3 flex-wrap border-b border-[#E2E2DF] pb-2.5">
+          <div className="bg-white p-3 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] shadow-2xs space-y-3">
+            <div className="flex items-center justify-between gap-3 flex-wrap border-b border-[var(--sc-line-soft)] pb-2.5">
               <div className="flex items-center gap-2">
-                <ListOrdered className="w-4 h-4 text-[#006494]" />
+                <ListOrdered className="w-4 h-4 text-[var(--sc-brand-primary)]" />
                 <span className="font-bold text-xs text-neutral-900">等位桌号队列总线</span>
                 <span
-                  className={`text-[10px] font-bold px-1.5 py-0.2 rounded-[2px] ${
+                  className={`text-[11px] font-semibold px-1.5 py-0.2 rounded-[var(--sc-radius-xs)] ${
                     activeWaitings.length > 0
-                      ? 'bg-[#C26D00] text-white'
+                      ? 'bg-[var(--sc-state-warn)] text-white'
                       : 'bg-neutral-100 text-neutral-600 border border-neutral-200'
                   }`}
                 >
@@ -926,7 +926,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
               {/* 自动转移工控开关 + 取号登记按键 */}
               <div className="flex items-center gap-3">
                 <div
-                  className="flex items-center gap-2 px-2.5 py-1 bg-[#FAF9F7] hover:bg-neutral-100 border border-[#CCCCCC] rounded-[3px] cursor-pointer transition-colors"
+                  className="flex items-center gap-2 px-2.5 py-1 bg-[var(--sc-surface-warm)] hover:bg-neutral-100 border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] cursor-pointer transition-colors"
                   onClick={() => {
                     const nextVal = !autoTransferOnClean;
                     setAutoTransferOnClean(nextVal);
@@ -943,19 +943,19 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   <div className="flex items-center gap-1.5">
                     <span
                       className={`w-2 h-2 rounded-full ${
-                        autoTransferOnClean ? 'bg-[#00875A]' : 'bg-neutral-300'
+                        autoTransferOnClean ? 'bg-[var(--sc-state-ok)]' : 'bg-neutral-300'
                       }`}
                     />
                     <span
                       className={`text-xs font-bold ${
-                        autoTransferOnClean ? 'text-[#00875A]' : 'text-neutral-500'
+                        autoTransferOnClean ? 'text-[var(--sc-state-ok)]' : 'text-neutral-500'
                       }`}
                     >
                       {autoTransferOnClean ? '自动流转 (开)' : '手动确认 (关)'}
                     </span>
                   </div>
                   {autoTransferOnClean ? (
-                    <ToggleRight className="w-4 h-4 text-[#00875A]" />
+                    <ToggleRight className="w-4 h-4 text-[var(--sc-state-ok)]" />
                   ) : (
                     <ToggleLeft className="w-4 h-4 text-neutral-400" />
                   )}
@@ -964,7 +964,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                 <button
                   type="button"
                   onClick={() => setActiveModal('addWaiting')}
-                  className="h-7 px-2.5 bg-[#006494] hover:bg-[#00537A] text-white rounded-[3px] font-bold text-xs flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
+                  className="h-7 px-2.5 bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white rounded-[var(--sc-radius-sm)] font-bold text-xs flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
                 >
                   <UserPlus className="w-3.5 h-3.5" />
                   <span>+ 登记等位</span>
@@ -974,9 +974,9 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
 
             {/* 等位卡片流或空状态 */}
             {activeWaitings.length === 0 ? (
-              <div className="py-3 px-3 bg-[#FAF9F7] rounded-[3px] border border-dashed border-[#CCCCCC] flex items-center justify-between text-xs text-neutral-500">
+              <div className="py-3 px-3 bg-[var(--sc-surface-warm)] rounded-[var(--sc-radius-sm)] border border-dashed border-[var(--sc-line-strong)] flex items-center justify-between text-xs text-neutral-500">
                 <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#00875A]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-state-ok)]" />
                   <span>当前无等位排队客单。现有桌台翻台与就餐流转正常。</span>
                 </div>
                 <span className="text-[11px] text-neutral-400">
@@ -990,12 +990,12 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   return (
                     <div
                       key={w.id}
-                      className="p-2.5 bg-[#FAF9F7] border border-[#CCCCCC] hover:border-[#006494] rounded-[3px] shadow-2xs flex flex-col justify-between gap-2 transition-colors"
+                      className="p-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] hover:border-[var(--sc-brand-primary)] rounded-[var(--sc-radius-sm)] shadow-2xs flex flex-col justify-between gap-2 transition-colors"
                     >
                       {/* 卡片头部 */}
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-xs bg-neutral-900 text-white px-1.5 py-0.2 rounded-[2px]">
+                          <span className="font-bold text-xs bg-neutral-900 text-white px-1.5 py-0.2 rounded-[var(--sc-radius-xs)]">
                             {w.code}
                           </span>
                           <span className="font-bold text-xs text-neutral-900 truncate max-w-[120px]">
@@ -1014,44 +1014,44 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
 
                       {/* 卡片内容 */}
                       <div className="space-y-1 text-[11px] text-neutral-600">
-                        <div className="flex items-center justify-between text-[10.5px] text-neutral-500">
+                        <div className="flex items-center justify-between text-[11px] text-neutral-500">
                           <span>{w.phone || '现场取号'} · 意向: {w.preferredZone || '外摆区'}</span>
                           <span>取号 {w.createdAt}</span>
                         </div>
 
                         {hasOrder ? (
-                          <div className="bg-white p-1.5 rounded-[2px] border border-[#E2E2DF] text-neutral-800 flex items-center justify-between">
-                            <div className="flex items-center gap-1 font-semibold text-[11px] text-[#006494]">
-                              <ChefHat className="w-3 h-3 text-[#006494]" />
+                          <div className="bg-white p-1.5 rounded-[var(--sc-radius-xs)] border border-[var(--sc-line-soft)] text-neutral-800 flex items-center justify-between">
+                            <div className="flex items-center gap-1 font-semibold text-[11px] text-[var(--sc-brand-primary)]">
+                              <ChefHat className="w-3 h-3 text-[var(--sc-brand-primary)]" />
                               <span>提前备餐中 ({w.orderItems?.length || 1}道菜)</span>
                             </div>
-                            <span className="font-bold text-neutral-900 text-[11px]">
+                            <span className="font-semibold text-neutral-900 text-[11px]">
                               ¥{(w.totalAmount || 0).toFixed(2)}
                             </span>
                           </div>
                         ) : (
-                          <div className="bg-white p-1 rounded-[2px] border border-[#E2E2DF] text-neutral-400 text-[10.5px]">
+                          <div className="bg-white p-1 rounded-[var(--sc-radius-xs)] border border-[var(--sc-line-soft)] text-neutral-400 text-[11px]">
                             未提前点单 · 等待分配就座
                           </div>
                         )}
                       </div>
 
                       {/* 卡片底部操作 */}
-                      <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-[#E2E2DF]">
+                      <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-[var(--sc-line-soft)]">
                         <button
                           type="button"
                           onClick={() => {
                             cancelWaitingTable(w.id);
                             showToast(`等位号 ${w.code} 已取消！`);
                           }}
-                          className="h-6.5 px-2 bg-white hover:bg-rose-50 text-neutral-600 hover:text-rose-600 border border-[#CCCCCC] rounded-[2px] text-[11px] font-semibold cursor-pointer transition-colors w-auto"
+                          className="h-6.5 px-2 bg-white hover:bg-rose-50 text-neutral-600 hover:text-rose-600 border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-xs)] text-[11px] font-semibold cursor-pointer transition-colors w-auto"
                         >
                           取消
                         </button>
                         <button
                           type="button"
                           onClick={() => handleOpenManualTransfer(w)}
-                          className="h-6.5 px-2.5 bg-[#006494] hover:bg-[#00537A] text-white rounded-[2px] font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer transition-colors shadow-2xs w-auto"
+                          className="h-6.5 px-2.5 bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white rounded-[var(--sc-radius-xs)] font-semibold text-[11px] flex items-center justify-center gap-1 cursor-pointer transition-colors shadow-2xs w-auto"
                         >
                           <ArrowRightLeft className="w-3 h-3" />
                           <span>手动转移入座</span>
@@ -1070,7 +1070,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
           {/* 左侧：高密度工业台位矩阵卡片流 */}
           <div className={selectedTableForDetail && detailViewMode === 'split' ? 'w-full lg:w-[62%] xl:w-[64%] min-w-0 transition' : 'w-full min-w-0 transition'}>
             {filteredTables.length === 0 ? (
-              <div className="bg-white border border-[#CCCCCC] rounded-[3px] p-12 text-center shadow-2xs space-y-3">
+              <div className="bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] p-12 text-center shadow-2xs space-y-3">
                 <UtensilsCrossed className="w-8 h-8 text-neutral-300 mx-auto" />
                 <div className="text-sm font-bold text-neutral-700">未检索到匹配的台位</div>
                 <p className="text-xs text-neutral-400">
@@ -1147,22 +1147,22 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   return (
                     <div
                       key={tbl.id}
-                      className={`bg-white border rounded-[3px] transition flex flex-col justify-between shadow-2xs hover:shadow-xs ${
+                      className={`bg-white border rounded-[var(--sc-radius-sm)] transition flex flex-col justify-between shadow-2xs hover:shadow-xs ${
                         isSelectedInDetail
-                          ? 'border-[#006494] ring-1.5 ring-[#006494]/20'
-                          : 'border-[#CCCCCC] hover:border-neutral-400'
+                          ? 'border-[var(--sc-brand-primary)] ring-1.5 ring-[var(--sc-brand-primary)]/20'
+                          : 'border-[var(--sc-line-strong)] hover:border-neutral-400'
                       }`}
                     >
                       {/* 卡片头部 */}
-                      <div className="p-3 border-b border-[#E2E2DF] space-y-2">
+                      <div className="p-3 border-b border-[var(--sc-line-soft)] space-y-2">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             {/* 桌号 */}
-                            <span className="text-base font-extrabold text-neutral-950 tracking-tight">
+                            <span className="text-base font-bold text-neutral-950 tracking-tight">
                               {tbl.code}
                             </span>
                             {/* 分区微标 */}
-                            <span className="text-[10px] font-semibold text-neutral-500 bg-[#F4F4F2] border border-[#E2E2DF] px-1.5 py-0.2 rounded-[3px]">
+                            <span className="text-[11px] font-semibold text-neutral-500 bg-[var(--sc-surface-alt)] border border-[var(--sc-line-soft)] px-1.5 py-0.2 rounded-[var(--sc-radius-sm)]">
                               {zoneLabel}
                             </span>
 
@@ -1201,25 +1201,25 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                             </button>
 
                             {isDining && (
-                              <span className="text-[11px] font-bold text-[#006494] bg-[#E1F5FE] border border-[#006494]/30 px-2 py-0.5 rounded-[3px] flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#006494] animate-pulse" />
+                              <span className="text-[11px] font-semibold text-[var(--sc-brand-primary)] bg-[var(--sc-state-info-bg)] border border-[var(--sc-brand-primary)]/30 px-2 py-0.5 rounded-[var(--sc-radius-sm)] flex items-center gap-1">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-brand-primary)] animate-pulse" />
                                 <span>在席就餐</span>
                               </span>
                             )}
                             {isIdle && (
-                              <span className="text-[11px] font-bold text-[#00875A] bg-[#E8F5E9] border border-[#00875A]/30 px-2 py-0.5 rounded-[3px] flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#00875A]" />
+                              <span className="text-[11px] font-semibold text-[var(--sc-state-ok)] bg-[var(--sc-state-ok-bg)] border border-[var(--sc-state-ok)]/30 px-2 py-0.5 rounded-[var(--sc-radius-sm)] flex items-center gap-1">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-state-ok)]" />
                                 <span>空闲待客</span>
                               </span>
                             )}
                             {isCleaning && (
-                              <span className="text-[11px] font-bold text-[#C26D00] bg-[#FFF3E0] border border-[#C26D00]/30 px-2 py-0.5 rounded-[3px] flex items-center gap-1">
-                                <Brush className="w-3 h-3 text-[#C26D00]" />
+                              <span className="text-[11px] font-semibold text-[var(--sc-state-warn)] bg-[var(--sc-state-warn-bg)] border border-[var(--sc-state-warn)]/30 px-2 py-0.5 rounded-[var(--sc-radius-sm)] flex items-center gap-1">
+                                <Brush className="w-3 h-3 text-[var(--sc-state-warn)]" />
                                 <span>待保洁 {tbl.elapsedMinutes ? `${tbl.elapsedMinutes}m` : '4m'}</span>
                               </span>
                             )}
                             {isReserved && (
-                              <span className="text-[11px] font-bold text-[#7B1FA2] bg-[#F3E5F5] border border-[#7B1FA2]/30 px-2 py-0.5 rounded-[3px] flex items-center gap-1">
+                              <span className="text-[11px] font-semibold text-[var(--sc-state-reserved)] bg-[var(--sc-state-reserved-bg)] border border-[var(--sc-state-reserved)]/30 px-2 py-0.5 rounded-[var(--sc-radius-sm)] flex items-center gap-1">
                                 <span>已预约 {tbl.reservation ? `${tbl.reservation.countdownMinutes}m到店` : '15m到店'}</span>
                               </span>
                             )}
@@ -1256,8 +1256,8 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                             <div className="space-y-1">
                               <div className="flex items-center justify-between text-[11px]">
                                 <span className="text-neutral-600 font-medium flex items-center gap-1">
-                                  <Flame className={`w-3 h-3 ${hasUrged ? 'text-[#D32F2F]' : 'text-[#006494]'}`} />
-                                  <span className={hasUrged ? 'text-[#D32F2F] font-bold' : ''}>
+                                  <Flame className={`w-3 h-3 ${hasUrged ? 'text-[var(--sc-state-danger)]' : 'text-[var(--sc-brand-primary)]'}`} />
+                                  <span className={hasUrged ? 'text-[var(--sc-state-danger)] font-bold' : ''}>
                                     {hasUrged ? '加急催单排产中' : '出餐制作进度'}
                                   </span>
                                 </span>
@@ -1265,14 +1265,14 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                   {servedDishes}/{totalDishes} 道 ({servePercent}%)
                                 </span>
                               </div>
-                              <div className="w-full bg-[#E2E2DF] h-1.5 rounded-full overflow-hidden">
+                              <div className="w-full bg-[var(--sc-line-soft)] h-1.5 rounded-full overflow-hidden">
                                 <div
                                   className={`h-full transition duration-slow rounded-full ${
                                     hasUrged
-                                      ? 'bg-[#D32F2F] animate-pulse'
+                                      ? 'bg-[var(--sc-state-danger)] animate-pulse'
                                       : servePercent === 100
-                                      ? 'bg-[#00875A]'
-                                      : 'bg-[#006494]'
+                                      ? 'bg-[var(--sc-state-ok)]'
+                                      : 'bg-[var(--sc-brand-primary)]'
                                   }`}
                                   style={{ width: `${servePercent}%` }}
                                 />
@@ -1301,15 +1301,15 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                           ¥{(it.price * it.quantity).toFixed(2)}
                                         </span>
                                         {it.serveStatus === 'served' ? (
-                                          <span className="text-[10px] font-bold text-[#00875A] bg-[#E8F5E9] px-1 py-0.2 rounded-[2px]">
+                                          <span className="text-[11px] font-semibold text-[var(--sc-state-ok)] bg-[var(--sc-state-ok-bg)] px-1 py-0.2 rounded-[var(--sc-radius-xs)]">
                                             已上齐
                                           </span>
                                         ) : it.serveStatus === 'urged' ? (
-                                          <span className="text-[10px] font-bold text-white bg-[#D32F2F] px-1 py-0.2 rounded-[2px] animate-pulse">
+                                          <span className="text-[11px] font-semibold text-white bg-[var(--sc-state-danger)] px-1 py-0.2 rounded-[var(--sc-radius-xs)] animate-pulse">
                                             催单
                                           </span>
                                         ) : (
-                                          <span className="text-[10px] font-bold text-[#006494] bg-[#E1F5FE] px-1 py-0.2 rounded-[2px]">
+                                          <span className="text-[11px] font-semibold text-[var(--sc-brand-primary)] bg-[var(--sc-state-info-bg)] px-1 py-0.2 rounded-[var(--sc-radius-xs)]">
                                             制作中
                                           </span>
                                         )}
@@ -1322,7 +1322,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                   <button
                                     type="button"
                                     onClick={() => toggleTableDishesExpand(tbl.id)}
-                                    className="w-full text-center text-[11px] text-[#006494] hover:text-[#004B70] font-semibold py-0.5 flex items-center justify-center gap-1 cursor-pointer"
+                                    className="w-full text-center text-[11px] text-[var(--sc-brand-primary)] hover:text-[var(--sc-brand-primary-deep)] font-semibold py-0.5 flex items-center justify-center gap-1 cursor-pointer"
                                   >
                                     <span>
                                       {isDishesExpanded
@@ -1344,7 +1344,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                             )}
 
                             {/* 协同监管指标注入 */}
-                            <div className="pt-1 border-t border-[#E2E2DF]">
+                            <div className="pt-1 border-t border-[var(--sc-line-soft)]">
                               <TableCardSynergyMonitor
                                 tableCode={tbl.code}
                                 tableId={tbl.id}
@@ -1356,7 +1356,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                           </>
                         ) : isIdle ? (
                           <div className="py-4 text-center space-y-2">
-                            <div className="w-8 h-8 rounded-full bg-[#E8F5E9] text-[#00875A] mx-auto flex items-center justify-center">
+                            <div className="w-8 h-8 rounded-full bg-[var(--sc-state-ok-bg)] text-[var(--sc-state-ok)] mx-auto flex items-center justify-center">
                               <CheckCircle2 className="w-4 h-4" />
                             </div>
                             <div className="text-xs font-bold text-neutral-700">台位空闲就绪</div>
@@ -1380,7 +1380,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                     }
                                   }
                                 }}
-                                className="mt-1 h-6 px-2.5 rounded-[2px] bg-[#006494] hover:bg-[#00537A] text-white text-[11px] font-bold inline-flex items-center gap-1 shadow-2xs cursor-pointer"
+                                className="mt-1 h-6 px-2.5 rounded-[var(--sc-radius-xs)] bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white text-[11px] font-semibold inline-flex items-center gap-1 shadow-2xs cursor-pointer"
                               >
                                 <Zap className="w-3 h-3 fill-white" />
                                 <span>撮合等位 {activeWaitings[0]?.code} 入座</span>
@@ -1389,10 +1389,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                           </div>
                         ) : isCleaning ? (
                           <div className="py-4 text-center space-y-2">
-                            <div className="w-8 h-8 rounded-full bg-[#FFF3E0] text-[#C26D00] mx-auto flex items-center justify-center">
+                            <div className="w-8 h-8 rounded-full bg-[var(--sc-state-warn-bg)] text-[var(--sc-state-warn)] mx-auto flex items-center justify-center">
                               <Brush className="w-4 h-4" />
                             </div>
-                            <div className="text-xs font-bold text-[#C26D00]">等待保洁消毒归位</div>
+                            <div className="text-xs font-bold text-[var(--sc-state-warn)]">等待保洁消毒归位</div>
                             <p className="text-[11px] text-neutral-500">
                               保洁完成后可一键归位或自动纳入等位宾客
                             </p>
@@ -1400,20 +1400,20 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                         ) : (
                           <div className="py-2.5 px-1 space-y-2">
                             <div className="text-center">
-                              <div className="w-7 h-7 rounded-full bg-[#F3E5F5] text-[#7B1FA2] mx-auto flex items-center justify-center">
+                              <div className="w-7 h-7 rounded-full bg-[var(--sc-state-reserved-bg)] text-[var(--sc-state-reserved)] mx-auto flex items-center justify-center">
                                 <Clock className="w-3.5 h-3.5" />
                               </div>
-                              <div className="text-xs font-bold text-[#7B1FA2] mt-1">宾客已预订锁定</div>
+                              <div className="text-xs font-bold text-[var(--sc-state-reserved)] mt-1">宾客已预订锁定</div>
                             </div>
                             {tbl.reservation ? (
-                              <div className="bg-[#FAF9F7] p-2 rounded-[2px] border border-[#E2E2DF] text-[11px] space-y-1">
+                              <div className="bg-[var(--sc-surface-warm)] p-2 rounded-[var(--sc-radius-xs)] border border-[var(--sc-line-soft)] text-[11px] space-y-1">
                                 <div className="flex items-center justify-between font-bold text-neutral-900">
                                   <span>宾客: {tbl.reservation.guestName}</span>
-                                  <span className="text-[10px] bg-[#7B1FA2] text-white px-1.5 py-0.2 rounded-full">
+                                  <span className="text-[11px] bg-[var(--sc-state-reserved)] text-white px-1.5 py-0.2 rounded-full">
                                     {tbl.reservation.countdownMinutes}m后到店
                                   </span>
                                 </div>
-                                <div className="text-neutral-500 flex items-center justify-between text-[10.5px]">
+                                <div className="text-neutral-500 flex items-center justify-between text-[11px]">
                                   <span>到店时间: {tbl.reservation.timeText}</span>
                                   <span>电话: {tbl.reservation.phone}</span>
                                 </div>
@@ -1428,7 +1428,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                       </div>
 
                       {/* 卡片底栏：操作行动键区域 */}
-                      <div className="p-2.5 bg-[#FAF9F7] border-t border-[#E2E2DF] space-y-2">
+                      <div className="p-2.5 bg-[var(--sc-surface-warm)] border-t border-[var(--sc-line-soft)] space-y-2">
                         {/* 消费总额与单号 (在就餐态展示) / 空闲与保洁态状态指示 */}
                         {isDining ? (
                           <div className="flex items-center justify-between text-xs">
@@ -1444,7 +1444,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                   title="复制单号"
                                 >
                                   {copiedOrderMap[orderNo] ? (
-                                    <CheckCheck className="w-3 h-3 text-[#00875A]" />
+                                    <CheckCheck className="w-3 h-3 text-[var(--sc-state-ok)]" />
                                   ) : (
                                     <Copy className="w-3 h-3" />
                                   )}
@@ -1460,17 +1460,17 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                             <div className="flex items-center gap-1.5 text-neutral-500 text-[11px]">
                               {isCleaning ? (
                                 <>
-                                  <Clock className="w-3 h-3 text-[#C26D00]" />
+                                  <Clock className="w-3 h-3 text-[var(--sc-state-warn)]" />
                                   <span>保洁翻台中 ({tbl.elapsedMinutes || 1}m)</span>
                                 </>
                               ) : isReserved ? (
                                 <>
-                                  <UtensilsCrossed className="w-3 h-3 text-[#7B1FA2]" />
+                                  <UtensilsCrossed className="w-3 h-3 text-[var(--sc-state-reserved)]" />
                                   <span>预约席位待到店</span>
                                 </>
                               ) : (
                                 <>
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#00875A]" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-state-ok)]" />
                                   <span>标准 {tbl.capacity} 人位 · 台位就绪</span>
                                 </>
                               )}
@@ -1490,9 +1490,9 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                 onClick={() => {
                                   setSelectedTableForDetail(tbl);
                                 }}
-                                className="h-7.5 px-2.5 rounded-[3px] bg-white border border-[#CCCCCC] hover:border-neutral-400 text-neutral-800 font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer w-auto shadow-2xs"
+                                className="h-7.5 px-2.5 rounded-[var(--sc-radius-sm)] bg-white border border-[var(--sc-line-strong)] hover:border-neutral-400 text-neutral-800 font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer w-auto shadow-2xs"
                               >
-                                <Activity className="w-3.5 h-3.5 text-[#006494]" />
+                                <Activity className="w-3.5 h-3.5 text-[var(--sc-brand-primary)]" />
                                 <span>出餐时序</span>
                               </button>
                               <button
@@ -1500,17 +1500,17 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                 onClick={() => {
                                   openCctvMonitor(tbl);
                                 }}
-                                className="h-7.5 px-2 rounded-[3px] bg-[#121316] hover:bg-neutral-800 text-[#3BB4FE] border border-[#2E333D] font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer w-auto shadow-2xs"
+                                className="h-7.5 px-2 rounded-[var(--sc-radius-sm)] bg-[var(--sc-surface-inverse)] hover:bg-neutral-800 text-[var(--sc-brand-accent)] border border-[var(--sc-line-inverse)] font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer w-auto shadow-2xs"
                                 title="打开桌台全景全链路 CCTV 点餐监控与时序回放"
                               >
                                 <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
-                                <Radio className="w-3 h-3 text-[#3BB4FE]" />
+                                <Radio className="w-3 h-3 text-[var(--sc-brand-accent)]" />
                                 <span>CCTV</span>
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleBillModal(tbl)}
-                                className="h-7.5 px-3 rounded-[3px] bg-[#006494] hover:bg-[#00537A] text-white font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer w-auto shadow-2xs"
+                                className="h-7.5 px-3 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer w-auto shadow-2xs"
                               >
                                 <ReceiptText className="w-3.5 h-3.5" />
                                 <span>结账打单</span>
@@ -1524,10 +1524,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                     e.stopPropagation();
                                     setOpenCardMenuTableId(openCardMenuTableId === tbl.id ? null : tbl.id);
                                   }}
-                                  className={`h-7.5 px-2 rounded-[3px] border text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer w-auto shadow-2xs ${
+                                  className={`h-7.5 px-2 rounded-[var(--sc-radius-sm)] border text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer w-auto shadow-2xs ${
                                     openCardMenuTableId === tbl.id
                                       ? 'bg-neutral-900 text-white border-neutral-900'
-                                      : 'bg-white border-[#CCCCCC] hover:border-neutral-400 text-neutral-700 hover:text-neutral-900'
+                                      : 'bg-white border-[var(--sc-line-strong)] hover:border-neutral-400 text-neutral-700 hover:text-neutral-900'
                                   }`}
                                   title="更多桌台操作"
                                 >
@@ -1550,7 +1550,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                       className="absolute right-0 bottom-full mb-1.5 w-44 rounded-xl backdrop-blur-xl bg-white/95 border border-neutral-200/90 shadow-xl shadow-neutral-950/10 p-1.5 z-50 space-y-0.5"
                                       onClick={(e) => e.stopPropagation()}
                                     >
-                                      <div className="px-2.5 py-1 text-[10px] font-bold text-neutral-400 uppercase tracking-wider border-b border-neutral-100 mb-1 flex items-center justify-between">
+                                      <div className="px-2.5 py-1 text-[11px] font-semibold text-neutral-400 uppercase tracking-wider border-b border-neutral-100 mb-1 flex items-center justify-between">
                                         <span>桌台更多调度</span>
                                         <span className="font-bold text-neutral-700">{tbl.code} 桌</span>
                                       </div>
@@ -1561,7 +1561,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                           setOpenCardMenuTableId(null);
                                           openCctvMonitor(tbl);
                                         }}
-                                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#006494] hover:bg-sky-50 transition-colors cursor-pointer"
+                                        className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--sc-brand-primary)] hover:bg-sky-50 transition-colors cursor-pointer"
                                       >
                                         <Radio className="w-3.5 h-3.5 text-rose-500 animate-pulse" />
                                         <span>全景 CCTV 监控</span>
@@ -1640,7 +1640,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                       }
                                     }
                                   }}
-                                  className="h-7.5 px-2.5 rounded-[3px] bg-white border border-[#CCCCCC] hover:border-neutral-400 text-neutral-800 text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer w-auto shadow-2xs"
+                                  className="h-7.5 px-2.5 rounded-[var(--sc-radius-sm)] bg-white border border-[var(--sc-line-strong)] hover:border-neutral-400 text-neutral-800 text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer w-auto shadow-2xs"
                                   title="撮合排队首位顾客入座"
                                 >
                                   <Zap className="w-3.5 h-3.5 text-amber-500 fill-current" />
@@ -1650,7 +1650,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                               <button
                                 type="button"
                                 onClick={() => handleOpenModal(tbl)}
-                                className="h-7.5 px-3 rounded-[3px] bg-[#006494] hover:bg-[#00537A] text-white font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer w-auto shadow-2xs"
+                                className="h-7.5 px-3 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer w-auto shadow-2xs"
                               >
                                 <Plus className="w-3.5 h-3.5" />
                                 <span>开台入座</span>
@@ -1661,7 +1661,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                               <button
                                 type="button"
                                 onClick={() => handleCleanComplete(tbl)}
-                                className="h-7.5 px-3 rounded-[3px] bg-[#00875A] hover:bg-[#00704A] text-white font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer w-auto shadow-2xs"
+                                className="h-7.5 px-3 rounded-[var(--sc-radius-sm)] bg-[var(--sc-state-ok)] hover:bg-[var(--sc-state-ok-strong)] text-white font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer w-auto shadow-2xs"
                               >
                                 <CheckCircle2 className="w-3.5 h-3.5" />
                                 <span>保洁完成 · 恢复空闲</span>
@@ -1672,7 +1672,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                               <button
                                 type="button"
                                 onClick={() => onOpenTable(tbl.id, tbl.currentGuests || tbl.capacity || 2, tbl.serverName || '小林')}
-                                className="h-7.5 px-3 rounded-[3px] bg-[#7B1FA2] hover:bg-[#6A1B9A] text-white font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer w-auto shadow-2xs"
+                                className="h-7.5 px-3 rounded-[var(--sc-radius-sm)] bg-[var(--sc-state-reserved)] hover:bg-[var(--sc-state-reserved-strong)] text-white font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer w-auto shadow-2xs"
                               >
                                 <UtensilsCrossed className="w-3.5 h-3.5" />
                                 <span>预约转入座开台</span>
@@ -1690,10 +1690,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
 
           {/* 右侧：画中画出餐时序分栏 (选中有就餐桌台时展开) */}
           {selectedTableForDetail && detailViewMode === 'split' && (
-            <div className="w-full lg:w-[38%] xl:w-[36%] shrink-0 bg-white border border-[#CCCCCC] rounded-[3px] p-3 shadow-2xs space-y-3 sticky top-4">
-              <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2.5">
+            <div className="w-full lg:w-[38%] xl:w-[36%] shrink-0 bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] p-3 shadow-2xs space-y-3 sticky top-4">
+              <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2.5">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-extrabold text-xs text-neutral-900 bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded-[2px]">
+                  <span className="font-bold text-xs text-neutral-900 bg-neutral-100 border border-neutral-300 px-2 py-0.5 rounded-[var(--sc-radius-xs)]">
                     {selectedTableForDetail.code}
                   </span>
                   <span className="text-xs font-bold text-neutral-800">出餐与时序节点监视</span>
@@ -1753,10 +1753,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
       {/* 1. 开台就座弹窗 */}
       {activeModal === 'open' && selectedTable && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-[#CCCCCC] rounded-[3px] shadow-xl w-full max-w-sm p-4 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2.5">
+          <div className="bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] shadow-xl w-full max-w-sm p-4 space-y-4">
+            <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2.5">
               <div className="flex items-center gap-2">
-                <UtensilsCrossed className="w-4 h-4 text-[#006494]" />
+                <UtensilsCrossed className="w-4 h-4 text-[var(--sc-brand-primary)]" />
                 <span className="font-bold text-sm text-neutral-900">
                   开台就座 · {selectedTable.code} 桌
                 </span>
@@ -1779,10 +1779,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                       key={num}
                       type="button"
                       onClick={() => setOpenGuests(num)}
-                      className={`flex-1 h-8 rounded-[3px] border font-bold transition-colors cursor-pointer ${
+                      className={`flex-1 h-8 rounded-[var(--sc-radius-sm)] border font-bold transition-colors cursor-pointer ${
                         openGuests === num
-                          ? 'border-[#006494] bg-[#E1F5FE] text-[#006494]'
-                          : 'border-[#CCCCCC] bg-white text-neutral-700 hover:bg-neutral-50'
+                          ? 'border-[var(--sc-brand-primary)] bg-[var(--sc-state-info-bg)] text-[var(--sc-brand-primary)]'
+                          : 'border-[var(--sc-line-strong)] bg-white text-neutral-700 hover:bg-neutral-50'
                       }`}
                     >
                       {num}人
@@ -1796,7 +1796,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                 <select
                   value={openServer}
                   onChange={(e) => setOpenServer(e.target.value)}
-                  className="w-full h-8 px-2.5 bg-[#FAF9F7] border border-[#CCCCCC] rounded-[3px] text-xs focus:outline-none focus:border-[#006494]"
+                  className="w-full h-8 px-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-xs focus:outline-none focus:border-[var(--sc-brand-primary)]"
                 >
                   <option value="小林 (No.04)">小林 (No.04)</option>
                   <option value="阿强 (No.07)">阿强 (No.07)</option>
@@ -1810,7 +1810,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
               <button
                 type="button"
                 onClick={() => setActiveModal(null)}
-                className="flex-1 h-8 rounded-[3px] border border-[#CCCCCC] text-neutral-700 font-semibold hover:bg-neutral-50 cursor-pointer"
+                className="flex-1 h-8 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] text-neutral-700 font-semibold hover:bg-neutral-50 cursor-pointer"
               >
                 取消
               </button>
@@ -1821,7 +1821,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   setActiveModal(null);
                   showToast(`桌台 ${selectedTable.code} 开台成功！人数: ${openGuests} 人`);
                 }}
-                className="flex-1 h-8 rounded-[3px] bg-[#006494] hover:bg-[#00537A] text-white font-bold cursor-pointer"
+                className="flex-1 h-8 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white font-bold cursor-pointer"
               >
                 确认开台
               </button>
@@ -1842,10 +1842,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
 
         return (
           <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white border border-[#CCCCCC] rounded-[3px] shadow-xl w-full max-w-md p-4 space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2.5">
+            <div className="bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] shadow-xl w-full max-w-md p-4 space-y-4">
+              <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2.5">
                 <div className="flex items-center gap-2">
-                  <ReceiptText className="w-4 h-4 text-[#006494]" />
+                  <ReceiptText className="w-4 h-4 text-[var(--sc-brand-primary)]" />
                   <span className="font-bold text-sm text-neutral-900">
                     结账打单 · {selectedTable.code} 桌
                   </span>
@@ -1861,7 +1861,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
 
               {/* 账单清单摘要 */}
               <div className="space-y-3 text-xs">
-                <div className="bg-[#FAF9F7] border border-[#E2E2DF] rounded-[3px] p-3 space-y-1.5 max-h-36 overflow-y-auto">
+                <div className="bg-[var(--sc-surface-warm)] border border-[var(--sc-line-soft)] rounded-[var(--sc-radius-sm)] p-3 space-y-1.5 max-h-36 overflow-y-auto">
                   {selectedTable.orderItems && selectedTable.orderItems.length > 0 ? (
                     selectedTable.orderItems.map((it, i) => (
                       <div key={i} className="flex justify-between items-center text-neutral-700">
@@ -1881,7 +1881,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   <div className="flex items-center justify-between mb-1">
                     <label className="text-neutral-600 font-semibold">折扣优惠选择</label>
                     {savedAmount > 0 && (
-                      <span className="text-[11px] text-[#00875A] font-bold">
+                      <span className="text-[11px] text-[var(--sc-state-ok)] font-semibold">
                         已减免: -¥{savedAmount.toFixed(2)}
                       </span>
                     )}
@@ -1897,10 +1897,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                         key={item.label}
                         type="button"
                         onClick={() => setBillDiscount(item.val)}
-                        className={`h-7.5 rounded-[3px] border font-bold text-xs transition-colors cursor-pointer ${
+                        className={`h-7.5 rounded-[var(--sc-radius-sm)] border font-bold text-xs transition-colors cursor-pointer ${
                           billDiscount === item.val
-                            ? 'border-[#006494] bg-[#E1F5FE] text-[#006494]'
-                            : 'border-[#CCCCCC] bg-white text-neutral-700 hover:bg-neutral-50'
+                            ? 'border-[var(--sc-brand-primary)] bg-[var(--sc-state-info-bg)] text-[var(--sc-brand-primary)]'
+                            : 'border-[var(--sc-line-strong)] bg-white text-neutral-700 hover:bg-neutral-50'
                         }`}
                       >
                         {item.label}
@@ -1910,7 +1910,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                 </div>
 
                 {/* AA 均摊计算器 */}
-                <div className="bg-[#FAF9F7] border border-[#E2E2DF] rounded-[3px] p-2.5 space-y-2">
+                <div className="bg-[var(--sc-surface-warm)] border border-[var(--sc-line-soft)] rounded-[var(--sc-radius-sm)] p-2.5 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-neutral-700 font-semibold text-xs">启用 AA 均摊计算器</span>
                     <input
@@ -1922,7 +1922,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   </div>
 
                   {isAaSplit && (
-                    <div className="pt-1.5 border-t border-[#E2E2DF] space-y-1.5 animate-in fade-in duration-fast">
+                    <div className="pt-1.5 border-t border-[var(--sc-line-soft)] space-y-1.5 animate-in fade-in duration-fast">
                       <div className="flex items-center justify-between text-[11px]">
                         <span className="text-neutral-500 font-medium">均摊人数:</span>
                         <div className="flex items-center gap-1">
@@ -1931,10 +1931,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                               key={n}
                               type="button"
                               onClick={() => setAaGuestCount(n)}
-                              className={`h-6 px-2 rounded-[2px] border text-[11px] font-bold cursor-pointer ${
+                              className={`h-6 px-2 rounded-[var(--sc-radius-xs)] border text-[11px] font-semibold cursor-pointer ${
                                 aaGuestCount === n
-                                  ? 'bg-[#006494] text-white border-[#006494]'
-                                  : 'bg-white border-[#CCCCCC] text-neutral-700'
+                                  ? 'bg-[var(--sc-brand-primary)] text-white border-[var(--sc-brand-primary)]'
+                                  : 'bg-white border-[var(--sc-line-strong)] text-neutral-700'
                               }`}
                             >
                               {n}人
@@ -1944,7 +1944,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                       </div>
                       <div className="flex items-center justify-between text-xs pt-0.5">
                         <span className="text-neutral-700 font-bold">AA 人均应付:</span>
-                        <span className="text-[#006494] font-extrabold text-sm">
+                        <span className="text-[var(--sc-brand-primary)] font-bold text-sm">
                           ¥{aaPerGuest} /人
                         </span>
                       </div>
@@ -1953,7 +1953,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                 </div>
 
                 {/* 应收总额 */}
-                <div className="border-t border-[#E2E2DF] pt-2 flex items-center justify-between text-sm">
+                <div className="border-t border-[var(--sc-line-soft)] pt-2 flex items-center justify-between text-sm">
                   <div className="flex items-center gap-1.5">
                     <span className="font-semibold text-neutral-600">应付折后总额:</span>
                     {rawTotal > discountedTotal && (
@@ -1962,7 +1962,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                       </span>
                     )}
                   </div>
-                  <span className="font-extrabold text-[#D32F2F] text-base">
+                  <span className="font-bold text-[var(--sc-state-danger)] text-base">
                     ¥{discountedTotal.toFixed(2)}
                   </span>
                 </div>
@@ -1972,7 +1972,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="flex-1 h-8 rounded-[3px] border border-[#CCCCCC] text-neutral-700 font-semibold hover:bg-neutral-50 cursor-pointer"
+                  className="flex-1 h-8 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] text-neutral-700 font-semibold hover:bg-neutral-50 cursor-pointer"
                 >
                   取消
                 </button>
@@ -1983,7 +1983,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                     setActiveModal(null);
                     showToast(`桌台 ${selectedTable.code} 结账完成，已转入保洁清洁状态！`);
                   }}
-                  className="flex-1 h-8 rounded-[3px] bg-[#00875A] hover:bg-[#00704A] text-white font-bold cursor-pointer"
+                  className="flex-1 h-8 rounded-[var(--sc-radius-sm)] bg-[var(--sc-state-ok)] hover:bg-[var(--sc-state-ok-strong)] text-white font-bold cursor-pointer"
                 >
                   完成结算打单
                 </button>
@@ -1996,10 +1996,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
       {/* 3. 转台换桌弹窗 */}
       {activeModal === 'transfer' && selectedTable && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-[#CCCCCC] rounded-[3px] shadow-xl w-full max-w-sm p-4 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2.5">
+          <div className="bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] shadow-xl w-full max-w-sm p-4 space-y-4">
+            <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2.5">
               <div className="flex items-center gap-2">
-                <ArrowRightLeft className="w-4 h-4 text-[#006494]" />
+                <ArrowRightLeft className="w-4 h-4 text-[var(--sc-brand-primary)]" />
                 <span className="font-bold text-sm text-neutral-900">
                   转台换桌 · 当前 {selectedTable.code} 桌
                 </span>
@@ -2019,7 +2019,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                 <select
                   value={targetTableId}
                   onChange={(e) => setTargetTableId(e.target.value)}
-                  className="w-full h-8 px-2.5 bg-[#FAF9F7] border border-[#CCCCCC] rounded-[3px] text-xs focus:outline-none focus:border-[#006494]"
+                  className="w-full h-8 px-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-xs focus:outline-none focus:border-[var(--sc-brand-primary)]"
                 >
                   <option value="">-- 请选择目标桌台 --</option>
                   {tables
@@ -2037,7 +2037,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
               <button
                 type="button"
                 onClick={() => setActiveModal(null)}
-                className="flex-1 h-8 rounded-[3px] border border-[#CCCCCC] text-neutral-700 font-semibold hover:bg-neutral-50 cursor-pointer"
+                className="flex-1 h-8 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] text-neutral-700 font-semibold hover:bg-neutral-50 cursor-pointer"
               >
                 取消
               </button>
@@ -2049,9 +2049,9 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   setActiveModal(null);
                   showToast(`已成功将 ${selectedTable.code} 转入目标桌台！`);
                 }}
-                className={`flex-1 h-8 rounded-[3px] font-bold text-white transition-colors cursor-pointer ${
+                className={`flex-1 h-8 rounded-[var(--sc-radius-sm)] font-bold text-white transition-colors cursor-pointer ${
                   targetTableId
-                    ? 'bg-[#006494] hover:bg-[#00537A]'
+                    ? 'bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)]'
                     : 'bg-neutral-300 cursor-not-allowed'
                 }`}
               >
@@ -2102,21 +2102,21 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
 
         return (
           <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in duration-fast">
-            <div className="bg-white border border-[#CCCCCC] rounded-[3px] shadow-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[92vh]">
+            <div className="bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] shadow-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[92vh]">
               {/* 顶部警告色工控标题 */}
               <div className="p-3.5 bg-neutral-900 text-white border-b border-neutral-800 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-[3px] bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0 border border-rose-500/40">
+                  <div className="w-7 h-7 rounded-[var(--sc-radius-sm)] bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0 border border-rose-500/40">
                     <AlertTriangle className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-extrabold text-xs bg-white text-neutral-950 px-1.5 py-0.2 rounded-[2px]">
+                      <span className="font-bold text-xs bg-white text-neutral-950 px-1.5 py-0.2 rounded-[var(--sc-radius-xs)]">
                         {voidTargetTable.code} 桌
                       </span>
                       <span className="font-bold text-sm text-white">作废堂食订单与清台核验</span>
                     </div>
-                    <p className="text-[10.5px] text-neutral-400 mt-0.5">撤销此桌在席消费、注销制作工单并重置释放台位</p>
+                    <p className="text-[11px] text-neutral-400 mt-0.5">撤销此桌在席消费、注销制作工单并重置释放台位</p>
                   </div>
                 </div>
                 <button
@@ -2131,8 +2131,8 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
               {/* 弹窗主体内容：订单概览与菜品明细核验 */}
               <div className="p-4 space-y-3.5 overflow-y-auto text-xs">
                 {/* 待作废台位与消费概览卡片 */}
-                <div className="bg-[#FAF9F7] p-3 rounded-[3px] border border-[#E2E2DF] space-y-2">
-                  <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2">
+                <div className="bg-[var(--sc-surface-warm)] p-3 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-soft)] space-y-2">
+                  <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2">
                     <span className="font-bold text-neutral-900 flex items-center gap-1.5">
                       <UtensilsCrossed className="w-3.5 h-3.5 text-neutral-600" />
                       <span>{voidTargetTable.name} ({voidTargetTable.zoneLabel || '外摆区'})</span>
@@ -2151,7 +2151,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                     </div>
                     <div>
                       <span className="text-neutral-500 block">待作废消费金额:</span>
-                      <span className="font-extrabold text-rose-600 text-sm">
+                      <span className="font-bold text-rose-600 text-sm">
                         ¥{Number(totalAmount || 0).toFixed(2)}
                       </span>
                     </div>
@@ -2159,12 +2159,12 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
 
                   {/* 菜品全息清单预览 */}
                   {orderItems.length > 0 ? (
-                    <div className="pt-2 border-t border-[#E2E2DF] space-y-1">
-                      <div className="flex items-center justify-between text-[10.5px] text-neutral-500">
+                    <div className="pt-2 border-t border-[var(--sc-line-soft)] space-y-1">
+                      <div className="flex items-center justify-between text-[11px] text-neutral-500">
                         <span>已点菜品明细 ({orderItems.length} 项):</span>
                         <span>共 {totalQuantity} 件</span>
                       </div>
-                      <div className="max-h-28 overflow-y-auto bg-white p-2 rounded-[2px] border border-[#E2E2DF] space-y-1 divide-y divide-neutral-100">
+                      <div className="max-h-28 overflow-y-auto bg-white p-2 rounded-[var(--sc-radius-xs)] border border-[var(--sc-line-soft)] space-y-1 divide-y divide-neutral-100">
                         {orderItems.map((item, idx) => (
                           <div key={idx} className="flex items-center justify-between text-[11px] pt-1 first:pt-0">
                             <span className="text-neutral-900 truncate max-w-[210px] font-medium">{item.name}</span>
@@ -2176,7 +2176,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                       </div>
                     </div>
                   ) : (
-                    <div className="pt-2 border-t border-[#E2E2DF] text-neutral-400 text-[10.5px]">
+                    <div className="pt-2 border-t border-[var(--sc-line-soft)] text-neutral-400 text-[11px]">
                       当前桌台未录入菜品或处于预开台阶段。
                     </div>
                   )}
@@ -2188,7 +2188,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   <select
                     value={voidReason}
                     onChange={(e) => setVoidReason(e.target.value)}
-                    className="w-full h-8 px-2.5 bg-[#FAF9F7] border border-[#CCCCCC] rounded-[3px] text-xs focus:outline-none focus:border-rose-500"
+                    className="w-full h-8 px-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-xs focus:outline-none focus:border-rose-500"
                   >
                     <option value="顾客退单/未就餐离店">顾客退单/未就餐离店</option>
                     <option value="错开桌台/重复录入">错开桌台/重复录入</option>
@@ -2205,7 +2205,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                     value={customVoidReason}
                     onChange={(e) => setCustomVoidReason(e.target.value)}
                     placeholder="请输入具体作废退单原因..."
-                    className="w-full h-8 px-2.5 bg-[#FAF9F7] border border-[#CCCCCC] rounded-[3px] text-[16px] md:text-xs focus:outline-none focus:border-rose-500 touch-manipulation"
+                    className="w-full h-8 px-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-[16px] md:text-xs focus:outline-none focus:border-rose-500 touch-manipulation"
                   />
                 )}
 
@@ -2216,10 +2216,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                     <button
                       type="button"
                       onClick={() => setVoidTargetStatus('idle')}
-                      className={`flex-1 h-7.5 rounded-[3px] border font-semibold cursor-pointer transition-colors ${
+                      className={`flex-1 h-7.5 rounded-[var(--sc-radius-sm)] border font-semibold cursor-pointer transition-colors ${
                         voidTargetStatus === 'idle'
-                          ? 'border-[#00875A] bg-[#E8F5E9] text-[#00875A]'
-                          : 'border-[#CCCCCC] bg-white text-neutral-600 hover:bg-neutral-50'
+                          ? 'border-[var(--sc-state-ok)] bg-[var(--sc-state-ok-bg)] text-[var(--sc-state-ok)]'
+                          : 'border-[var(--sc-line-strong)] bg-white text-neutral-600 hover:bg-neutral-50'
                       }`}
                     >
                       直接空闲待客
@@ -2227,10 +2227,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                     <button
                       type="button"
                       onClick={() => setVoidTargetStatus('cleaning')}
-                      className={`flex-1 h-7.5 rounded-[3px] border font-semibold cursor-pointer transition-colors ${
+                      className={`flex-1 h-7.5 rounded-[var(--sc-radius-sm)] border font-semibold cursor-pointer transition-colors ${
                         voidTargetStatus === 'cleaning'
-                          ? 'border-[#C26D00] bg-[#FFF3E0] text-[#C26D00]'
-                          : 'border-[#CCCCCC] bg-white text-neutral-600 hover:bg-neutral-50'
+                          ? 'border-[var(--sc-state-warn)] bg-[var(--sc-state-warn-bg)] text-[var(--sc-state-warn)]'
+                          : 'border-[var(--sc-line-strong)] bg-white text-neutral-600 hover:bg-neutral-50'
                       }`}
                     >
                       转入保洁消毒
@@ -2238,24 +2238,24 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   </div>
                 </div>
 
-                <div className="bg-[#FAF9F7] p-2.5 rounded-[3px] border border-[#E2E2DF] text-[11px] text-neutral-500 leading-relaxed">
+                <div className="bg-[var(--sc-surface-warm)] p-2.5 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-soft)] text-[11px] text-neutral-500 leading-relaxed">
                   作废操作将级联注销后厨 KDS 制作工单，并永久记入前台审计日志。若有误操作，随时可在右侧「审计恢复抽屉」中一键无损撤销回滚。
                 </div>
               </div>
 
               {/* 弹窗底栏操作 */}
-              <div className="p-3 bg-[#FAF9F7] border-t border-[#E2E2DF] flex items-center justify-end gap-2 shrink-0">
+              <div className="p-3 bg-[var(--sc-surface-warm)] border-t border-[var(--sc-line-soft)] flex items-center justify-end gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="px-3.5 py-1.5 bg-white border border-[#CCCCCC] text-neutral-700 font-semibold hover:bg-neutral-50 rounded-[3px] cursor-pointer text-xs"
+                  className="px-3.5 py-1.5 bg-white border border-[var(--sc-line-strong)] text-neutral-700 font-semibold hover:bg-neutral-50 rounded-[var(--sc-radius-sm)] cursor-pointer text-xs"
                 >
                   取消
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmVoidOrder}
-                  className="px-4 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-[3px] cursor-pointer text-xs shadow-2xs transition-colors flex items-center gap-1.5"
+                  className="px-4 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-[var(--sc-radius-sm)] cursor-pointer text-xs shadow-2xs transition-colors flex items-center gap-1.5"
                 >
                   <Ban className="w-3.5 h-3.5" />
                   <span>确认作废整单并清台</span>
@@ -2269,10 +2269,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
       {/* 5. 取号等位弹窗 */}
       {activeModal === 'addWaiting' && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-[#CCCCCC] rounded-[3px] shadow-xl w-full max-w-sm p-4 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2.5">
+          <div className="bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] shadow-xl w-full max-w-sm p-4 space-y-4">
+            <div className="flex items-center justify-between border-b border-[var(--sc-line-soft)] pb-2.5">
               <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-[#006494]" />
+                <Users className="w-4 h-4 text-[var(--sc-brand-primary)]" />
                 <span className="font-bold text-sm text-neutral-900">登记等位候补桌号</span>
               </div>
               <button
@@ -2293,7 +2293,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   max={20}
                   value={waitGuests}
                   onChange={(e) => setWaitGuests(Number(e.target.value) || 2)}
-                  className="w-full h-8 px-2.5 bg-[#FAF9F7] border border-[#CCCCCC] rounded-[3px] text-[16px] md:text-xs focus:outline-none focus:border-[#006494] touch-manipulation"
+                  className="w-full h-8 px-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-[16px] md:text-xs focus:outline-none focus:border-[var(--sc-brand-primary)] touch-manipulation"
                 />
               </div>
               <div>
@@ -2303,7 +2303,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   value={waitGuestName}
                   onChange={(e) => setWaitGuestName(e.target.value)}
                   placeholder="例: 林女士 / 2位"
-                  className="w-full h-8 px-2.5 bg-[#FAF9F7] border border-[#CCCCCC] rounded-[3px] text-[16px] md:text-xs focus:outline-none focus:border-[#006494] touch-manipulation"
+                  className="w-full h-8 px-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-[16px] md:text-xs focus:outline-none focus:border-[var(--sc-brand-primary)] touch-manipulation"
                 />
               </div>
               <div>
@@ -2313,7 +2313,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   value={waitPhone}
                   onChange={(e) => setWaitPhone(e.target.value)}
                   placeholder="例: 138****6621"
-                  className="w-full h-8 px-2.5 bg-[#FAF9F7] border border-[#CCCCCC] rounded-[3px] text-[16px] md:text-xs focus:outline-none focus:border-[#006494] touch-manipulation"
+                  className="w-full h-8 px-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-[16px] md:text-xs focus:outline-none focus:border-[var(--sc-brand-primary)] touch-manipulation"
                 />
               </div>
               <div>
@@ -2321,7 +2321,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                 <select
                   value={waitZone}
                   onChange={(e) => setWaitZone(e.target.value)}
-                  className="w-full h-8 px-2.5 bg-[#FAF9F7] border border-[#CCCCCC] rounded-[3px] text-[16px] md:text-xs focus:outline-none focus:border-[#006494] touch-manipulation"
+                  className="w-full h-8 px-2.5 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-[16px] md:text-xs focus:outline-none focus:border-[var(--sc-brand-primary)] touch-manipulation"
                 >
                   <option value="餐车外摆区">餐车外摆休闲区</option>
                   <option value="室内大厅散座">室内大厅散座</option>
@@ -2335,7 +2335,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
               <button
                 type="button"
                 onClick={() => setActiveModal(null)}
-                className="flex-1 h-8 rounded-[3px] border border-[#CCCCCC] text-neutral-700 font-semibold hover:bg-neutral-50 cursor-pointer"
+                className="flex-1 h-8 rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] text-neutral-700 font-semibold hover:bg-neutral-50 cursor-pointer"
               >
                 取消
               </button>
@@ -2351,7 +2351,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   setActiveModal(null);
                   showToast(`等位成功！排队单号: ${newItem.code}，请稍候叫号。`);
                 }}
-                className="flex-1 h-8 rounded-[3px] bg-[#006494] hover:bg-[#00537A] text-white font-bold cursor-pointer"
+                className="flex-1 h-8 rounded-[var(--sc-radius-sm)] bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white font-bold cursor-pointer"
               >
                 确认登记
               </button>
@@ -2363,10 +2363,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
       {/* 6. 手动将等位桌号纳入转移弹窗 */}
       {activeModal === 'manualTransfer' && waitingToTransfer && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3">
-          <div className="bg-white w-full max-w-sm rounded-[3px] border border-[#CCCCCC] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-fast">
-            <div className="p-3.5 bg-[#FAF9F7] border-b border-[#E2E2DF] flex items-center justify-between">
+          <div className="bg-white w-full max-w-sm rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-fast">
+            <div className="p-3.5 bg-[var(--sc-surface-warm)] border-b border-[var(--sc-line-soft)] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-xs bg-neutral-900 text-white px-2 py-0.5 rounded-[2px]">
+                <span className="font-bold text-xs bg-neutral-900 text-white px-2 py-0.5 rounded-[var(--sc-radius-xs)]">
                   {waitingToTransfer.code}
                 </span>
                 <span className="font-bold text-sm text-neutral-900">手动转移等位入座</span>
@@ -2381,7 +2381,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
             </div>
 
             <div className="p-4 space-y-3 text-xs text-neutral-800">
-              <div className="p-2.5 bg-[#FAF9F7] rounded-[2px] border border-[#E2E2DF] space-y-1">
+              <div className="p-2.5 bg-[var(--sc-surface-warm)] rounded-[var(--sc-radius-xs)] border border-[var(--sc-line-soft)] space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-neutral-900">
                     {waitingToTransfer.guestName || '等位客人'}
@@ -2393,7 +2393,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   <span>已等待: {waitingToTransfer.elapsedMinutes || 1} 分钟</span>
                 </div>
                 {waitingToTransfer.orderNo && (
-                  <div className="text-[11px] font-bold text-[#006494] pt-1 border-t border-[#E2E2DF]">
+                  <div className="text-[11px] font-semibold text-[var(--sc-brand-primary)] pt-1 border-t border-[var(--sc-line-soft)]">
                     已提前点餐: {waitingToTransfer.orderNo} (¥{(waitingToTransfer.totalAmount || 0).toFixed(2)})
                   </div>
                 )}
@@ -2404,7 +2404,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                 <select
                   value={transferTargetTableId}
                   onChange={(e) => setTransferTargetTableId(e.target.value)}
-                  className="w-full h-8 px-2 bg-[#FAF9F7] border border-[#CCCCCC] rounded-[3px] text-xs focus:outline-none focus:border-[#006494]"
+                  className="w-full h-8 px-2 bg-[var(--sc-surface-warm)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] text-xs focus:outline-none focus:border-[var(--sc-brand-primary)]"
                 >
                   <optgroup label="✅ 推荐: 当前空闲就绪桌台">
                     {tables
@@ -2432,11 +2432,11 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
               </div>
             </div>
 
-            <div className="p-3 bg-[#FAF9F7] border-t border-[#E2E2DF] flex items-center justify-end gap-2">
+            <div className="p-3 bg-[var(--sc-surface-warm)] border-t border-[var(--sc-line-soft)] flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setActiveModal(null)}
-                className="px-3.5 py-1.5 bg-white text-neutral-700 border border-[#CCCCCC] rounded-[3px] font-bold cursor-pointer text-xs"
+                className="px-3.5 py-1.5 bg-white text-neutral-700 border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] font-bold cursor-pointer text-xs"
               >
                 取消
               </button>
@@ -2452,7 +2452,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                     showToast(res.message || '转移失败，请重试');
                   }
                 }}
-                className="px-4 py-1.5 bg-[#006494] hover:bg-[#00537A] text-white rounded-[3px] font-bold text-xs cursor-pointer shadow-2xs"
+                className="px-4 py-1.5 bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white rounded-[var(--sc-radius-sm)] font-bold text-xs cursor-pointer shadow-2xs"
               >
                 确认转移入座
               </button>
@@ -2464,10 +2464,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
       {/* 7. 保洁完成手动转移引导提示 (Clean Prompt Modal) */}
       {activeModal === 'cleanPrompt' && cleanPromptTable && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3">
-          <div className="bg-white w-full max-w-md rounded-[3px] border border-[#CCCCCC] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-fast">
-            <div className="p-3.5 bg-[#FAF9F7] border-b border-[#E2E2DF] flex items-center justify-between">
+          <div className="bg-white w-full max-w-md rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-strong)] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-fast">
+            <div className="p-3.5 bg-[var(--sc-surface-warm)] border-b border-[var(--sc-line-soft)] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-xs bg-[#00875A] text-white px-2 py-0.5 rounded-[2px]">
+                <span className="font-bold text-xs bg-[var(--sc-state-ok)] text-white px-2 py-0.5 rounded-[var(--sc-radius-xs)]">
                   {cleanPromptTable.code} 桌保洁归位
                 </span>
                 <span className="font-bold text-sm text-neutral-900">是否立即指派等位宾客入座？</span>
@@ -2484,25 +2484,25 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
             <div className="p-4 space-y-3 text-xs text-neutral-800">
               <p className="text-neutral-600 leading-relaxed">
                 桌台 <strong className="text-neutral-900">{cleanPromptTable.code}</strong> 已保洁归位。当前处于手动确认模式，候补队列中有{' '}
-                <strong className="text-[#C26D00]">{cleanPromptCandidates.length}</strong> 组客人等待就座。
+                <strong className="text-[var(--sc-state-warn)]">{cleanPromptCandidates.length}</strong> 组客人等待就座。
               </p>
 
               <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
                 {cleanPromptCandidates.map((c) => (
                   <div
                     key={c.id}
-                    className="p-2 bg-[#FAF9F7] hover:bg-neutral-100 border border-[#E2E2DF] rounded-[3px] flex items-center justify-between gap-2 transition-colors"
+                    className="p-2 bg-[var(--sc-surface-warm)] hover:bg-neutral-100 border border-[var(--sc-line-soft)] rounded-[var(--sc-radius-sm)] flex items-center justify-between gap-2 transition-colors"
                   >
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-xs bg-neutral-900 text-white px-1.5 py-0.2 rounded-[2px]">
+                        <span className="font-bold text-xs bg-neutral-900 text-white px-1.5 py-0.2 rounded-[var(--sc-radius-xs)]">
                           {c.code}
                         </span>
                         <span className="font-bold text-neutral-900">
                           {c.guestName || '等位客人'} ({c.guests}人)
                         </span>
                       </div>
-                      <div className="text-[10.5px] text-neutral-400 mt-0.5">
+                      <div className="text-[11px] text-neutral-400 mt-0.5">
                         等待 {c.elapsedMinutes || 1}分钟 · {c.phone || '现场取号'} · 意向: {c.preferredZone || '外摆区'}
                       </div>
                     </div>
@@ -2520,7 +2520,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                           showToast(`已安排 ${c.code} 贵宾入座 ${cleanPromptTable.code} 桌并叫号！`);
                         }
                       }}
-                      className="h-6.5 px-2.5 bg-[#006494] hover:bg-[#00537A] text-white text-[11px] font-bold rounded-[2px] cursor-pointer shrink-0"
+                      className="h-6.5 px-2.5 bg-[var(--sc-brand-primary)] hover:bg-[var(--sc-brand-primary-hover)] text-white text-[11px] font-semibold rounded-[var(--sc-radius-xs)] cursor-pointer shrink-0"
                     >
                       指派此单
                     </button>
@@ -2529,7 +2529,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
               </div>
             </div>
 
-            <div className="p-3 bg-[#FAF9F7] border-t border-[#E2E2DF] flex items-center justify-between">
+            <div className="p-3 bg-[var(--sc-surface-warm)] border-t border-[var(--sc-line-soft)] flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => {
@@ -2537,14 +2537,14 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   setActiveModal(null);
                   showToast(`桌台 ${cleanPromptTable.code} 已仅恢复为空闲就绪状态。`);
                 }}
-                className="px-3 py-1.5 bg-white text-neutral-700 border border-[#CCCCCC] rounded-[3px] font-semibold text-xs cursor-pointer hover:bg-neutral-50"
+                className="px-3 py-1.5 bg-white text-neutral-700 border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] font-semibold text-xs cursor-pointer hover:bg-neutral-50"
               >
                 仅恢复空闲待客
               </button>
               <button
                 type="button"
                 onClick={() => setActiveModal(null)}
-                className="px-3.5 py-1.5 bg-neutral-900 text-white rounded-[3px] font-bold text-xs cursor-pointer"
+                className="px-3.5 py-1.5 bg-neutral-900 text-white rounded-[var(--sc-radius-sm)] font-bold text-xs cursor-pointer"
               >
                 关闭稍后处理
               </button>

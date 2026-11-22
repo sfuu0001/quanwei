@@ -3173,3 +3173,24 @@ input, textarea, select {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 台位矩阵重构补充令牌（2026-11-22）：这几色在打烊盘点令牌里没有对应项，
+   按其业务语义补齐，命名沿用 --sc-* 体系 */
+:root {
+  --sc-state-ok: #00875A;          /* 空闲 / 可入座 / 正常 */
+  --sc-state-ok-bg: #E8F5E9;       /* 成功态浅底 */
+  --sc-state-reserved: #7B1FA2;    /* 预约锁定 */
+  --sc-state-info-bg: #E1F5FE;     /* 信息态浅底 */
+  --sc-brand-primary-hover: #00537A; /* 主色按下/悬停 */
+  --sc-surface-warm: #FAF9F7;      /* 台位矩阵卡片底（比 canvas 略暖） */
+}
+
+:root {
+  --sc-state-warn-bg: #FFF3E0;
+  --sc-state-reserved-bg: #F3E5F5;
+  --sc-state-ok-strong: #00704A;
+  --sc-state-reserved-strong: #6A1B9A;
+  --sc-brand-primary-deep: #004B70;
+  --sc-surface-inverse: #121316;   /* 深色主按钮底 */
+  --sc-line-inverse: #2B303C;      /* 深色描边 */
+}
