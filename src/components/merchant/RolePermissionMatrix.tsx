@@ -523,7 +523,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                         </td>
                       );
                     })}
-                </tr>
+                  </tr>
                 </React.Fragment>
               );
             })}
