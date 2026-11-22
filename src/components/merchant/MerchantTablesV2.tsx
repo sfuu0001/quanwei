@@ -802,63 +802,39 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
           </div>
         </div>
 
-        {/* 遥测状态总线 (全端自适应精密发丝线指标带: 手机2列/平板3列/电脑6列) */}
-        <div className="bg-white border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-sm)] p-2.5 shadow-2xs grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--sc-line-soft)]">
-          <div className="px-3 first:pl-1">
-            <div className="text-[11px] text-neutral-500 font-medium">总台位数</div>
-            <div className="text-base font-bold text-neutral-900 mt-0.5 tracking-tight flex items-baseline gap-1">
-              <span>{totalTablesCount}</span>
-              <span className="text-[11px] text-neutral-400 font-normal">桌</span>
+        {/* 遥测状态总线：1px 发丝线分隔的指标带；数值统一中性墨色，状态只由 6px 圆点承载，
+            不再整块铺色 —— 与打烊盘点的「语义色即状态、品牌色即指针」保持一致 */}
+        <div className="bg-white border border-[var(--sc-line-soft)] rounded-[var(--sc-radius-sm)] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-[var(--sc-line-soft)]">
+          {[
+            { label: '总台位数', value: totalTablesCount, dot: '' },
+            { label: '空闲待客', value: idleCount, dot: 'var(--sc-state-ok)' },
+            { label: '在席就餐', value: diningCount, dot: 'var(--sc-brand-primary)' },
+            { label: '保洁翻台', value: cleaningCount, dot: 'var(--sc-state-warn)' },
+            { label: '预约锁定', value: reservedCount, dot: 'var(--sc-state-reserved)' }
+          ].map((metric) => (
+            <div key={metric.label} className="px-3 py-2">
+              <div className="flex items-center gap-1.5 text-[11px] leading-[15px] text-[var(--sc-ink-body)]">
+                {metric.dot && (
+                  <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: metric.dot }} />
+                )}
+                <span className="truncate">{metric.label}</span>
+              </div>
+              <div className="mt-0.5 flex items-baseline gap-1">
+                <span className="text-[20px] leading-[24px] font-semibold text-[var(--sc-ink-strong)] tabular-nums">
+                  {metric.value}
+                </span>
+                <span className="text-[11px] text-[var(--sc-ink-muted)]">桌</span>
+              </div>
             </div>
-          </div>
-          <div className="px-3">
-            <div className="text-[11px] text-[var(--sc-state-ok)] font-medium flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-state-ok)]" />
-              <span>空闲待客</span>
+          ))}
+          <div className="px-3 py-2">
+            <div className="flex items-center justify-between gap-2 text-[11px] leading-[15px] text-[var(--sc-ink-body)]">
+              <span className="truncate">实时上座率</span>
+              <span className="font-semibold text-[var(--sc-ink-strong)] tabular-nums">{activeOccupancyRate}%</span>
             </div>
-            <div className="text-base font-bold text-[var(--sc-state-ok)] mt-0.5 tracking-tight flex items-baseline gap-1">
-              <span>{idleCount}</span>
-              <span className="text-[11px] text-[var(--sc-state-ok)]/60 font-normal">桌</span>
-            </div>
-          </div>
-          <div className="px-3 pt-2 sm:pt-0">
-            <div className="text-[11px] text-[var(--sc-brand-primary)] font-medium flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-brand-primary)]" />
-              <span>在席就餐</span>
-            </div>
-            <div className="text-base font-bold text-[var(--sc-brand-primary)] mt-0.5 tracking-tight flex items-baseline gap-1">
-              <span>{diningCount}</span>
-              <span className="text-[11px] text-[var(--sc-brand-primary)]/60 font-normal">桌</span>
-            </div>
-          </div>
-          <div className="px-3 pt-2 sm:pt-0">
-            <div className="text-[11px] text-[var(--sc-state-warn)] font-medium flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-state-warn)]" />
-              <span>保洁翻台</span>
-            </div>
-            <div className="text-base font-bold text-[var(--sc-state-warn)] mt-0.5 tracking-tight flex items-baseline gap-1">
-              <span>{cleaningCount}</span>
-              <span className="text-[11px] text-[var(--sc-state-warn)]/60 font-normal">桌</span>
-            </div>
-          </div>
-          <div className="px-3 pt-2 sm:pt-0">
-            <div className="text-[11px] text-[var(--sc-state-reserved)] font-medium flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-state-reserved)]" />
-              <span>预约锁定</span>
-            </div>
-            <div className="text-base font-bold text-[var(--sc-state-reserved)] mt-0.5 tracking-tight flex items-baseline gap-1">
-              <span>{reservedCount}</span>
-              <span className="text-[11px] text-[var(--sc-state-reserved)]/60 font-normal">桌</span>
-            </div>
-          </div>
-          <div className="px-3 pt-2 sm:pt-0">
-            <div className="text-[11px] text-neutral-600 font-medium flex items-center justify-between">
-              <span>实时上座率</span>
-              <span className="font-bold text-neutral-900">{activeOccupancyRate}%</span>
-            </div>
-            <div className="w-full bg-[var(--sc-line-soft)] h-1.5 rounded-full mt-1.5 overflow-hidden">
+            <div className="w-full bg-[var(--sc-line-soft)] h-1 rounded-full mt-2 overflow-hidden">
               <div
-                className="bg-[var(--sc-brand-primary)] h-full transition duration-slow rounded-full"
+                className="bg-[var(--sc-brand-primary)] h-full rounded-full"
                 style={{ width: `${Math.min(100, activeOccupancyRate)}%` }}
               />
             </div>
@@ -1147,10 +1123,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   return (
                     <div
                       key={tbl.id}
-                      className={`bg-white border rounded-[var(--sc-radius-sm)] transition flex flex-col justify-between shadow-2xs hover:shadow-xs ${
+                      className={`bg-white border rounded-[var(--sc-radius-sm)] transition-colors flex flex-col justify-between ${
                         isSelectedInDetail
                           ? 'border-[var(--sc-brand-primary)] ring-1.5 ring-[var(--sc-brand-primary)]/20'
-                          : 'border-[var(--sc-line-strong)] hover:border-neutral-400'
+                          : 'border-[var(--sc-line-soft)] hover:border-[var(--sc-line-strong)]'
                       }`}
                     >
                       {/* 卡片头部 */}
@@ -1158,7 +1134,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             {/* 桌号 */}
-                            <span className="text-base font-bold text-neutral-950 tracking-tight">
+                            <span className="text-[18px] leading-[22px] font-semibold text-[var(--sc-ink-strong)] tabular-nums">
                               {tbl.code}
                             </span>
                             {/* 分区微标 */}
@@ -1201,25 +1177,25 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                             </button>
 
                             {isDining && (
-                              <span className="text-[11px] font-semibold text-[var(--sc-brand-primary)] bg-[var(--sc-state-info-bg)] border border-[var(--sc-brand-primary)]/30 px-2 py-0.5 rounded-[var(--sc-radius-sm)] flex items-center gap-1">
+                              <span className="text-[11px] leading-[15px] text-[var(--sc-ink-body)] bg-white border border-[var(--sc-line-soft)] px-2 py-0.5 rounded-[var(--sc-radius-sm)] flex items-center gap-1">
                                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-brand-primary)] animate-pulse" />
                                 <span>在席就餐</span>
                               </span>
                             )}
                             {isIdle && (
-                              <span className="text-[11px] font-semibold text-[var(--sc-state-ok)] bg-[var(--sc-state-ok-bg)] border border-[var(--sc-state-ok)]/30 px-2 py-0.5 rounded-[var(--sc-radius-sm)] flex items-center gap-1">
+                              <span className="text-[11px] leading-[15px] text-[var(--sc-ink-body)] bg-white border border-[var(--sc-line-soft)] px-2 py-0.5 rounded-[var(--sc-radius-sm)] flex items-center gap-1">
                                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-state-ok)]" />
                                 <span>空闲待客</span>
                               </span>
                             )}
                             {isCleaning && (
-                              <span className="text-[11px] font-semibold text-[var(--sc-state-warn)] bg-[var(--sc-state-warn-bg)] border border-[var(--sc-state-warn)]/30 px-2 py-0.5 rounded-[var(--sc-radius-sm)] flex items-center gap-1">
+                              <span className="text-[11px] leading-[15px] text-[var(--sc-ink-body)] bg-white border border-[var(--sc-line-soft)] px-2 py-0.5 rounded-[var(--sc-radius-sm)] flex items-center gap-1">
                                 <Brush className="w-3 h-3 text-[var(--sc-state-warn)]" />
                                 <span>待保洁 {tbl.elapsedMinutes ? `${tbl.elapsedMinutes}m` : '4m'}</span>
                               </span>
                             )}
                             {isReserved && (
-                              <span className="text-[11px] font-semibold text-[var(--sc-state-reserved)] bg-[var(--sc-state-reserved-bg)] border border-[var(--sc-state-reserved)]/30 px-2 py-0.5 rounded-[var(--sc-radius-sm)] flex items-center gap-1">
+                              <span className="text-[11px] leading-[15px] text-[var(--sc-ink-body)] bg-white border border-[var(--sc-line-soft)] px-2 py-0.5 rounded-[var(--sc-radius-sm)] flex items-center gap-1">
                                 <span>已预约 {tbl.reservation ? `${tbl.reservation.countdownMinutes}m到店` : '15m到店'}</span>
                               </span>
                             )}
