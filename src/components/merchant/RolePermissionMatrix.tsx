@@ -19,6 +19,7 @@ import React, { useState } from 'react';
 import { CheckCircle2, XCircle, Clock, ChevronRight, RotateCcw } from 'lucide-react';
 import {
   recordSecurityAuditLog,
+  MERCHANT_TAB_PERMISSIONS,
   ROLE_DEFAULT_PERMISSIONS,
   ROLE_LEVEL_META,
   readRolePermissionOverrides,
@@ -111,6 +112,9 @@ const RBAC_MATRIX_ROWS: RbacMatrixRow[] = [
   { code: 'finance:view_profit', label: '查看净利润与毛利成本', category: '财务核算', sensitive: true },
   { code: 'finance:export', label: '导出财务与销售报表', category: '财务核算', sensitive: true },
   { code: 'finance:settle', label: '结算打款确认', category: '财务核算' },
+  { code: 'finance:view_risk', label: '查看挂账余额与逾期风险', category: '财务核算', sensitive: true },
+  { code: 'channel:manage', label: '收款渠道开关与费率绑定', category: '财务核算', sensitive: true },
+  { code: 'shift:settle', label: '交班对账与当班封账', category: '财务核算', sensitive: true },
 
   // 团队与组织
   { code: 'staff:manage_members', label: '员工档案 / 薪资提成设定', category: '团队与组织', sensitive: true },
@@ -126,6 +130,66 @@ const RBAC_MATRIX_ROWS: RbacMatrixRow[] = [
   // 履约专送
   { code: 'order:delivery_operate', label: '骑手接单与配送轨迹同步', category: '履约专送' }
 ];
+
+/** 角色短名：仅用于「守护页签」副标题里的等级标注，避免长岗位名把一行撑爆 */
+const RBAC_ROLE_SHORT_LABEL: Partial<Record<StaffRole, string>> = {
+  manager: '店长',
+  cashier: '收银',
+  grill_chef: '烤师',
+  barista: '水吧',
+  rider: '骑手',
+  hq_admin: '总部',
+  hq_finance: '总部财务',
+  franchisee_owner: '加盟商'
+};
+
+/**
+ * 由 MERCHANT_TAB_PERMISSIONS 反查：每个权限码实际守着哪些页签。
+ * 唯一真相留在 rbacEngine —— 那边拆码或改页签名，这里自动跟随，禁止硬编码页签名。
+ */
+const RBAC_TAB_GUARDS: Record<string, { label: string; minimumRole: StaffRole; isSensitive: boolean }[]> = (() => {
+  const map: Record<string, { label: string; minimumRole: StaffRole; isSensitive: boolean }[]> = {};
+  Object.values(MERCHANT_TAB_PERMISSIONS).forEach((requirement) => {
+    const list = map[requirement.requiredPermission] || (map[requirement.requiredPermission] = []);
+    list.push({
+      label: requirement.tabLabel,
+      minimumRole: requirement.minimumRole,
+      isSensitive: requirement.isSensitive
+    });
+  });
+  return map;
+})();
+
+/** 一个码同时守多个岗位等级的页签（如 cashier 级码连带 manager 敏感页）→ 需要琥珀警示 */
+function isRbacCrossLevelCode(code: PermissionCode): boolean {
+  const guards = RBAC_TAB_GUARDS[code] || [];
+  return new Set(guards.map((guard) => guard.minimumRole)).size > 1;
+}
+
+/** 该码是否真的控制页签入口；false 即「未接线」（预留或历史兼容串） */
+function hasRbacTabGuards(code: PermissionCode): boolean {
+  return (RBAC_TAB_GUARDS[code] || []).length > 0;
+}
+
+/**
+ * 0 页签的码一律标「未接线」：勾选它不改变任何页签或操作，避免给店长「我已经管住了」的错觉。
+ * 判定只看 MERCHANT_TAB_PERMISSIONS；2026-11-22 用 grep 核验：sop:view / finance:export /
+ * staff:edit_rbac / order:delivery_operate / finance:settle 在 rbacEngine 之外零引用。
+ * 将来若给它们接入 guardAction 之类的手动守卫，需同步改这里的文案。
+ */
+function rbacTabGuardSummary(code: PermissionCode): string {
+  const guards = RBAC_TAB_GUARDS[code] || [];
+  if (guards.length === 0) return '未接入门禁：预留 / 历史兼容权限串，勾选不改变页签与操作';
+  const detail = guards
+    .map(
+      (guard) =>
+        `${guard.label}(${RBAC_ROLE_SHORT_LABEL[guard.minimumRole] || rbacRoleLabelOf(guard.minimumRole)}${
+          guard.isSensitive ? '·敏感' : ''
+        })`
+    )
+    .join(' · ');
+  return `守护 ${guards.length} 个页签：${detail}`;
+}
 
 function readRbacChangeLog(): RbacChangeRecord[] {
   try {
@@ -349,6 +413,9 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
   const rowHasOverride = (code: PermissionCode) =>
     RBAC_MATRIX_ROLES.some((role) => hasRbacOverride(role, code, overrides));
 
+  /** 当前有多少权限码同时守着不同岗位等级的页签（拆码完成后应为 0） */
+  const crossLevelCount = RBAC_MATRIX_ROWS.filter((row) => isRbacCrossLevelCode(row.code)).length;
+
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -362,6 +429,18 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
           <span className="inline-block w-0.5 h-0.5 bg-amber-500" />
           左上角标 = 与岗位基线不同
         </span>
+        {/* 跨级连带状态：由数据派生，0 项也要明示，否则店长会以为漏了警示 */}
+        {crossLevelCount === 0 ? (
+          <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 font-normal">
+            <CheckCircle2 className="w-3 h-3" />
+            无跨级连带
+          </span>
+        ) : (
+          <span className="inline-flex items-center gap-1 text-[11px] text-amber-700 font-normal">
+            <XCircle className="w-3 h-3" />
+            {crossLevelCount} 项跨级连带（同一权限码连带高等级页签）
+          </span>
+        )}
       </div>
 
       {/* Mobile / Tablet Card View (< md) */}
@@ -377,6 +456,11 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                 <div className="flex items-center justify-between gap-2">
                   <div className="font-medium text-xs text-[#37352f]">{row.label}</div>
                   <div className="flex items-center gap-1.5 shrink-0">
+                    {!hasRbacTabGuards(row.code) && (
+                      <span className="px-1 py-0.5 rounded-[2px] border border-neutral-300 bg-neutral-50 text-neutral-600 text-[10px] font-normal">
+                        未接线
+                      </span>
+                    )}
                     {row.sensitive && (
                       <span className="px-1 py-0.5 rounded-[2px] border border-amber-200 bg-amber-50 text-amber-800 text-[10px] font-medium">
                         敏感
@@ -393,6 +477,13 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                       </button>
                     )}
                   </div>
+                </div>
+                <div
+                  className={`text-[10px] font-normal leading-relaxed ${
+                    isRbacCrossLevelCode(row.code) ? 'text-amber-700' : 'text-[#a8a6a1]'
+                  }`}
+                >
+                  {rbacTabGuardSummary(row.code)}
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
                   {RBAC_MATRIX_ROLES.map((role) => {
@@ -472,6 +563,11 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                     <td className="py-2 px-3 font-normal text-slate-700 sticky left-0 bg-white z-10 border-r border-[#f1f1ef]">
                       <div className="flex items-center gap-1.5">
                         <span>{row.label}</span>
+                        {!hasRbacTabGuards(row.code) && (
+                          <span className="px-1 py-0.5 rounded-[2px] border border-neutral-300 bg-neutral-50 text-neutral-600 text-[10px] font-normal shrink-0">
+                            未接线
+                          </span>
+                        )}
                         {row.sensitive && (
                           <span className="px-1 py-0.5 rounded-[2px] border border-amber-200 bg-amber-50 text-amber-800 text-[10px] font-medium">
                             敏感
@@ -488,6 +584,13 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                             恢复默认
                           </button>
                         )}
+                      </div>
+                      <div
+                        className={`text-[10px] font-normal leading-relaxed mt-0.5 max-w-[380px] ${
+                          isRbacCrossLevelCode(row.code) ? 'text-amber-700' : 'text-[#a8a6a1]'
+                        }`}
+                      >
+                        {rbacTabGuardSummary(row.code)}
                       </div>
                     </td>
                     {RBAC_MATRIX_ROLES.map((role) => {

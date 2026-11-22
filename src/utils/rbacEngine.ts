@@ -60,7 +60,12 @@ export type PermissionCode =
   | 'finance:export'              // 导出财务与销售 CSV 报表 (敏感)
   | 'finance:data_correct'        // 收款台账/流水数据删除与更正 (敏感)
   | 'marketing:data_correct'      // 优惠券与营销统计数据删改/废弃 (敏感)
-  | 'finance:settle'              // 结算打款确认
+  | 'finance:settle'              // 结算打款确认（对公划付）
+
+  // 门店经营风控（2026-11-22 拆码：原来由 finance:view_basic 兼管，导致收银越权进 manager 敏感页）
+  | 'finance:view_risk'           // 挂账风控：授信额度、账期与应收余额 (敏感)
+  | 'channel:manage'              // 收款渠道与费率配置 (敏感)
+  | 'shift:settle'                // 交班对账与现金封账 (敏感)
 
   // 团队与组织权限
   | 'staff:view_roster'           // 查看员工花名册
@@ -100,6 +105,7 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<StaffRole, PermissionCode[]> = {
     'kds:grill_view', 'kds:barista_view', 'kds:finish_dish',
     'menu:view', 'menu:status_toggle', 'menu:price_edit', 'sop:view', 'supply:order', 'loss:record', 'inventory:close',
     'finance:view_basic', 'finance:view_profit', 'finance:export', 'finance:settle',
+    'finance:view_risk', 'channel:manage', 'shift:settle',
     'finance:data_correct', 'marketing:data_correct',
     'staff:view_roster', 'staff:clockin', 'staff:manage_members', 'staff:edit_rbac',
     'contingency:view', 'contingency:rollback', 'contingency:wipe_db',
@@ -112,7 +118,7 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<StaffRole, PermissionCode[]> = {
     'finance:view_basic',
     'staff:view_roster', 'staff:clockin',
     'inventory:close',
-    'franchise:view', 'gps:config', 'device:pair', 'member:view'
+    'franchise:view', 'gps:config', 'device:pair', 'supply:order', 'shift:settle'
   ],
   grill_chef: [
     'order:view',
@@ -129,13 +135,13 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<StaffRole, PermissionCode[]> = {
   hq_admin: [
     // 总部超管：加盟联邦全量管控 + 全网财务透视 + 平台监管入口
     'franchise:view', 'franchise:hq_policy_lock', 'franchise:settle_payout', 'franchise:audit_store', 'franchise:order_supply',
-    'finance:view_basic', 'finance:view_profit',
+    'finance:view_basic', 'finance:view_profit', 'finance:view_risk', 'channel:manage',
     'platform:access'
   ],
   hq_finance: [
-    // 总部财务：分账划付、财务导出与结算确认
+    // 总部财务：分账划付、财务导出与结算确认、应收挂账审计
     'franchise:view', 'franchise:settle_payout',
-    'finance:view_basic', 'finance:view_profit', 'finance:export', 'finance:settle'
+    'finance:view_basic', 'finance:view_profit', 'finance:export', 'finance:settle', 'finance:view_risk'
   ],
   franchisee_owner: [
     // 加盟商主账号：查看辖下门店经营与订货，不含改价与人事权限
@@ -317,7 +323,7 @@ export const MERCHANT_TAB_PERMISSIONS: Record<string, TabPermissionRequirement> 
   held: {
     tabId: 'held',
     tabLabel: '挂账风控',
-    requiredPermission: 'finance:view_basic',
+    requiredPermission: 'finance:view_risk',
     minimumRole: 'manager',
     category: '实时经营',
     isSensitive: true,
@@ -366,7 +372,7 @@ export const MERCHANT_TAB_PERMISSIONS: Record<string, TabPermissionRequirement> 
   payment_channels: {
     tabId: 'payment_channels',
     tabLabel: '收款渠道',
-    requiredPermission: 'finance:view_basic',
+    requiredPermission: 'channel:manage',
     minimumRole: 'manager',
     category: '支付财务',
     isSensitive: true,
@@ -375,7 +381,7 @@ export const MERCHANT_TAB_PERMISSIONS: Record<string, TabPermissionRequirement> 
   shifts: {
     tabId: 'shifts',
     tabLabel: '交班对账',
-    requiredPermission: 'finance:settle',
+    requiredPermission: 'shift:settle',
     minimumRole: 'cashier',
     category: '支付财务',
     isSensitive: true,
@@ -512,7 +518,7 @@ export const MERCHANT_TAB_PERMISSIONS: Record<string, TabPermissionRequirement> 
     tabId: 'data_fallback',
     tabLabel: '数据容灾与安全防护',
     requiredPermission: 'contingency:view',
-    minimumRole: 'barista',
+    minimumRole: 'manager',
     category: '实时经营',
     isSensitive: false,
     helpTip: '实时监听后厨超载、网络中断、围栏脱圈与自适应熔断执行（安全态势并入容灾中心）。'

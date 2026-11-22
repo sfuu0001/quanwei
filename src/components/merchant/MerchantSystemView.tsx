@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useMemo, useCallback, lazy, Suspense } from 'react';
 import {
   UtensilsCrossed,
   ShoppingBag,
@@ -55,10 +55,8 @@ import {
   Command
 } from 'lucide-react';
 import { GlobalTacticalCommandPalette } from '../common/GlobalTacticalCommandPalette';
-import { MerchantPrecisionConsoleV2 } from './MerchantPrecisionConsoleV2';
 import { MerchantOperationsDeck } from './MerchantOperationsDeck';
 // 【2026-11-19 归一批次三】operations_deck+master_control、materials+sku_params 合并壳
-import { OperationsControlHub } from './OperationsControlHub';
 import { MaterialSkuHub } from './MaterialSkuHub';
 import { MerchantOperationsConsoleReplica } from './console/MerchantOperationsConsoleReplica';
 // 档3-lite：RTK 中枢演示域的种子数据与状态契约（宿主持有单一数据源，见 scopedTables 下方状态块）
@@ -88,21 +86,17 @@ import { voiceAlerts, hydrateVoiceFromCloudSubset } from '../../utils/voiceAlert
 import { onTableCleanedRelease } from '../../utils/tableStorage';
 import { fetchOpenTables, fetchDiningTableRegistry, mergeTableRegistry } from '../../utils/tableOccupancy';
 
-import { MerchantTablesV2 } from './MerchantTablesV2';
 import { MerchantTableSessionMonitor } from './table/MerchantTableSessionMonitor';
 import { MerchantQrManageModal } from './table/MerchantQrManageModal';
 import { MerchantKDS } from './MerchantKDS';
 import { MerchantKDSV2 } from './MerchantKDSV2';
 import { MerchantHeldOrders } from './MerchantHeldOrders';
 import { MerchantStallGPS } from './MerchantStallGPS';
-import { MerchantMenuChannel } from './MerchantMenuChannel';
 import { publishDomainChange, subscribeDomainChange } from '../../utils/realtimeSync';
 import { mergeRemoteTables, mergeRemoteTickets } from '../../utils/realtimeMerge';
-import { MerchantAnalytics } from './MerchantAnalytics';
 import { MerchantLossHub } from './MerchantLossHub';
 import { MerchantInventory } from './MerchantInventory';
 import { MerchantCraftSOP } from './MerchantCraftSOP';
-import { MerchantShiftRefund } from './MerchantShiftRefund';
 import { MerchantAuditLog } from './MerchantAuditLog';
 import { MerchantVersionTrackingView } from './MerchantVersionTrackingView';
 import { setAvailabilityOverride, setChannelOverride } from '../../utils/dishAvailability';
@@ -110,12 +104,10 @@ import { setDishFieldOverride } from '../../utils/dishFieldOverrides';
 import { MerchantCloudSyncView } from './MerchantCloudSyncView';
 // 【2026-11-19 归一批次二】CraftStandardView（纯展示）降级为菜品页「配方」弹窗，ProcessingLossView 并入 loss 页初加工通道，独立 tab 下线。
 import { MerchantMarketingHub } from './MerchantMarketingHub';
-import { MaterialView } from './MaterialView';
 import { InventoryView } from './InventoryView';
 import { SkuManagementView } from './SkuManagementView';
 import { MerchantVoiceControls } from './MerchantVoiceControls';
 import { PrintClusterV2 } from './printClusterV2/PrintClusterV2';
-import { MerchantContingencyHub } from './MerchantContingencyHub';
 import { FranchiseHQModal } from './FranchiseHQModal';
 import {
   globalFranchiseEngine,
@@ -127,7 +119,6 @@ import { MerchantUserDataCenter } from './MerchantUserDataCenter';
 import { getUserDataRecords } from '../../utils/userDataRegistry';
 import { MerchantStaffCenter } from './MerchantStaffCenter';
 import { MerchantCategoryBrandSettings } from './MerchantCategoryBrandSettings';
-import { MerchantPaymentChannels } from './MerchantPaymentChannels';
 import { MerchantMasterControlCenter } from './MerchantMasterControlCenter';
 import { MerchantDataFallbackCenter } from './MerchantDataFallbackCenter';
 import { automatedSentinel, SentinelSystemState } from '../../utils/automatedSentinelEngine';
@@ -187,6 +178,50 @@ interface MerchantSystemViewProps {
   onOpenPhoneAuth?: () => void;
   onLogoutMerchant?: () => void;
 }
+
+
+/* 2026-11-22 代码分割：商户端主分片曾达 4.18MB，线上下载约 40s，
+   浏览器长时间停在 Suspense 占位（用户视角＝页面打不开）。
+   把三个最重的页签视图改为按需加载，主分片体积下降，首屏可交互时间显著前移。 */
+const MerchantMenuChannel = lazy(() =>
+  import('./MerchantMenuChannel').then((m) => ({ default: m.MerchantMenuChannel }))
+);
+const MaterialView = lazy(() =>
+  import('./MaterialView').then((m) => ({ default: m.MaterialView }))
+);
+const MerchantContingencyHub = lazy(() =>
+  import('./MerchantContingencyHub').then((m) => ({ default: m.MerchantContingencyHub }))
+);
+const MerchantShiftRefund = lazy(() =>
+  import('./MerchantShiftRefund').then((m) => ({ default: m.MerchantShiftRefund }))
+);
+const MerchantPaymentChannels = lazy(() =>
+  import('./MerchantPaymentChannels').then((m) => ({ default: m.MerchantPaymentChannels }))
+);
+const MerchantAnalytics = lazy(() =>
+  import('./MerchantAnalytics').then((m) => ({ default: m.MerchantAnalytics }))
+);
+const MerchantTablesV2 = lazy(() =>
+  import('./MerchantTablesV2').then((m) => ({ default: m.MerchantTablesV2 }))
+);
+const OperationsControlHub = lazy(() =>
+  import('./OperationsControlHub').then((m) => ({ default: m.OperationsControlHub }))
+);
+const MerchantPrecisionConsoleV2 = lazy(() =>
+  import('./MerchantPrecisionConsoleV2').then((m) => ({ default: m.MerchantPrecisionConsoleV2 }))
+);
+
+/** 页签级骨架：只在懒加载分片下载期间出现，结构与卡片网格接近，避免布局跳动 */
+const MerchantTabSkeleton = (
+  <div className="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
+    {Array.from({ length: 6 }).map((_, i) => (
+      <div
+        key={i}
+        className="h-[132px] rounded-[var(--sc-radius-sm)] border border-[var(--sc-line-soft)] bg-white/60 animate-pulse"
+      />
+    ))}
+  </div>
+);
 
 export type MerchantTab =
   | 'printing_v2'
@@ -1773,6 +1808,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
             } pb-3 md:pb-8 custom-scrollbar`}
           >
           <div className="w-full">
+          <Suspense fallback={MerchantTabSkeleton}>
         {(() => {
           const accessCheck = canAccessMerchantTab(activeTab, merchantSession);
           if (!accessCheck.allowed) {
@@ -1807,6 +1843,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
         )}
 
         {activeTab === 'tables' && (
+          <Suspense fallback={MerchantTabSkeleton}>
           <>
             <div className="space-y-3">
               <MerchantTablesV2
@@ -1845,6 +1882,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
               showToast={showToast}
             />
           </>
+          </Suspense>
         )}
 
         {activeTab === 'orders' && (
@@ -2097,6 +2135,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
         )}
 
         {activeTab === 'operations_deck' && (
+          <Suspense fallback={MerchantTabSkeleton}>
           <OperationsControlHub
             orders={scopedOrders}
             tables={tables}
@@ -2109,17 +2148,21 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
             showToast={showToast}
             initialView={operationsInitialView}
           />
+          </Suspense>
         )}
 
         {activeTab === 'precision_console' && (
+          <Suspense fallback={MerchantTabSkeleton}>
           <MerchantPrecisionConsoleV2
             selectedTruckId={selectedTruckId}
             onStationSelect={(stNum) => setSelectedTruckId(`truck-0${stNum}`)}
           />
+          </Suspense>
         )}
       </>
           );
         })()}
+          </Suspense>
           </div>
           </main>
 
