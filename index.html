@@ -22,7 +22,26 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23151a20'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ff7a1a' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23ff7a1a'/%3E%3C/svg%3E"
     />
-    <title>Urban Radar 流动餐车</title>
+
+    <!-- 商户端首屏骨架（2026-11-22）：主分片 2.55MB 在弱网下要 30s+，
+         先画结构再等 JS。纯内联样式，不依赖任何 CSS 文件与 JS 框架。 -->
+    <style>
+      #ur-merchant-skeleton { display: none; }
+      .ur-mk { min-height: 100vh; background: #f7f7f5; font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+      .ur-mk-bar { height: 52px; background: #FCFCFB; border-bottom: 1px solid #E2E2DF; display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+      .ur-mk-pill { height: 24px; border-radius: 3px; background: #EFEFED; }
+      .ur-mk-body { display: flex; height: calc(100vh - 52px); }
+      .ur-mk-side { width: 300px; background: #FCFCFB; border-right: 1px solid #E2E2DF; padding: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-content: start; }
+      .ur-mk-tile { height: 68px; border-radius: 3px; border: 1px solid #E2E2DF; background: #fff; }
+      .ur-mk-main { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+      .ur-mk-kpi { height: 56px; border-radius: 3px; border: 1px solid #E2E2DF; background: #fff; }
+      .ur-mk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+      .ur-mk-card { height: 168px; border-radius: 3px; border: 1px solid #E2E2DF; background: #fff; }
+      .ur-mk-shimmer { background-image: linear-gradient(90deg, #EFEFED 0%, #F7F7F5 50%, #EFEFED 100%); background-size: 200% 100%; animation: ur-mk-wave 1.4s ease-in-out infinite; }
+      @keyframes ur-mk-wave { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+      @media (prefers-reduced-motion: reduce) { .ur-mk-shimmer { animation: none; } }
+    </style>
+        <title>Urban Radar 流动餐车</title>
     <meta name="description" content="流动餐车 GPS 极速专送平台与黑曜石协同中枢，配备版本自愈清理与腾讯云端实时拉取数据引擎" />
     <meta property="og:title" content="Urban Radar 流动餐车" />
     <meta property="og:description" content="流动餐车 GPS 极速专送平台与黑曜石协同中枢，配备版本自愈清理与腾讯云端实时拉取数据引擎" />
@@ -122,7 +141,49 @@
          无障碍：aria-hidden + pointer-events:none，读屏与点击均穿透。
          ============================================================================ -->
     <div id="root"
-      ><div id="ur-boot-skeleton" aria-hidden="true">
+      ><div id="ur-merchant-skeleton" aria-hidden="true">
+        <div class="ur-mk">
+          <div class="ur-mk-bar">
+            <span class="ur-mk-pill ur-mk-shimmer" style="width:180px"></span>
+            <span class="ur-mk-pill ur-mk-shimmer" style="width:96px"></span>
+            <span style="flex:1 1 auto"></span>
+            <span class="ur-mk-pill ur-mk-shimmer" style="width:34px"></span>
+            <span class="ur-mk-pill ur-mk-shimmer" style="width:34px"></span>
+            <span class="ur-mk-pill ur-mk-shimmer" style="width:60px"></span>
+            <span class="ur-mk-pill ur-mk-shimmer" style="width:60px"></span>
+          </div>
+          <div class="ur-mk-body">
+            <div class="ur-mk-side">
+              <span class="ur-mk-pill ur-mk-shimmer" style="grid-column:1 / -1;height:30px"></span>
+            </div>
+            <div class="ur-mk-main">
+              <div class="ur-mk-kpi ur-mk-shimmer"></div>
+              <div class="ur-mk-grid">
+                <div class="ur-mk-card ur-mk-shimmer"></div>
+                <div class="ur-mk-card ur-mk-shimmer"></div>
+                <div class="ur-mk-card ur-mk-shimmer"></div>
+                <div class="ur-mk-card ur-mk-shimmer"></div>
+                <div class="ur-mk-card ur-mk-shimmer"></div>
+                <div class="ur-mk-card ur-mk-shimmer"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        // 只有商户端路径展示商户骨架；其余路径沿用食客端骨架
+        (function () {
+          try {
+            var isMerchant = /^\/merchant(\/|$)/.test(location.pathname);
+            if (!isMerchant) return;
+            var mk = document.getElementById('ur-merchant-skeleton');
+            var cust = document.getElementById('ur-boot-skeleton');
+            if (cust) cust.style.display = 'none';
+            if (mk) mk.style.display = 'block';
+          } catch (e) {}
+        })();
+      </script>
+<div id="ur-boot-skeleton" aria-hidden="true">
         <div class="ur-sk-phone">
           <div class="ur-sk-card">
             <!-- 顶栏 74px：上排=服务方式胶囊 + 地址 + 右侧功能方块；下排=视图切换 + 搜索 -->
