@@ -166,29 +166,47 @@ function isRbacCrossLevelCode(code: PermissionCode): boolean {
   return new Set(guards.map((guard) => guard.minimumRole)).size > 1;
 }
 
-/** 该码是否真的控制页签入口；false 即「未接线」（预留或历史兼容串） */
+/** 该码是否真的控制页签入口；false 即「不控页签」 */
 function hasRbacTabGuards(code: PermissionCode): boolean {
   return (RBAC_TAB_GUARDS[code] || []).length > 0;
 }
 
 /**
- * 0 页签的码一律标「未接线」：勾选它不改变任何页签或操作，避免给店长「我已经管住了」的错觉。
- * 判定只看 MERCHANT_TAB_PERMISSIONS；2026-11-22 用 grep 核验：sop:view / finance:export /
- * staff:edit_rbac / order:delivery_operate / finance:settle 在 rbacEngine 之外零引用。
- * 将来若给它们接入 guardAction 之类的手动守卫，需同步改这里的文案。
+ * 已在「动作级门禁」真实接线的权限码（不控页签，但勾选会影响操作）。
+ * 目前这两个码尚未进入矩阵行，登记在此是为了让判定语义成立：将来把它们加进矩阵时
+ * 不会被误标「未接线」。核验方式：grep 全仓库 `usePermissionGate('code')` /
+ * `executeSensitiveAction('code')`（见 src/utils/sensitiveAction.ts）。
+ * 判定只看「页签表 + 本集合」，无法自动感知 handler，新接线的码需手动补进来。
+ */
+const RBAC_HANDLER_WIRED_CODES = new Set<PermissionCode>(['finance:data_correct', 'marketing:data_correct']);
+
+function isRbacHandlerWired(code: PermissionCode): boolean {
+  return RBAC_HANDLER_WIRED_CODES.has(code);
+}
+
+/**
+ * 0 页签的码分两种，不能混为一谈：
+ * - 已接线（handler 有校验）→「操作级权限」；
+ * - 未接线（预留 / 历史兼容串）→ 明确告知勾选不改变任何行为，
+ *   避免给店长「我已经管住了」的错觉。
+ * 2026-11-22 用 grep 核验：sop:view / finance:export / staff:edit_rbac /
+ * order:delivery_operate / finance:settle 在 rbacEngine 之外零引用。
  */
 function rbacTabGuardSummary(code: PermissionCode): string {
   const guards = RBAC_TAB_GUARDS[code] || [];
-  if (guards.length === 0) return '未接入门禁：预留 / 历史兼容权限串，勾选不改变页签与操作';
-  const detail = guards
-    .map(
-      (guard) =>
-        `${guard.label}(${RBAC_ROLE_SHORT_LABEL[guard.minimumRole] || rbacRoleLabelOf(guard.minimumRole)}${
-          guard.isSensitive ? '·敏感' : ''
-        })`
-    )
-    .join(' · ');
-  return `守护 ${guards.length} 个页签：${detail}`;
+  if (guards.length > 0) {
+    const detail = guards
+      .map(
+        (guard) =>
+          `${guard.label}(${RBAC_ROLE_SHORT_LABEL[guard.minimumRole] || rbacRoleLabelOf(guard.minimumRole)}${
+            guard.isSensitive ? '·敏感' : ''
+          })`
+      )
+      .join(' · ');
+    return `守护 ${guards.length} 个页签：${detail}`;
+  }
+  if (isRbacHandlerWired(code)) return '操作级权限：不控制页签入口，但在敏感动作上有校验';
+  return '未接入门禁：预留 / 历史兼容权限串，勾选不改变页签与操作';
 }
 
 function readRbacChangeLog(): RbacChangeRecord[] {
@@ -456,7 +474,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                 <div className="flex items-center justify-between gap-2">
                   <div className="font-medium text-xs text-[#37352f]">{row.label}</div>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    {!hasRbacTabGuards(row.code) && (
+                    {!hasRbacTabGuards(row.code) && !isRbacHandlerWired(row.code) && (
                       <span className="px-1 py-0.5 rounded-[2px] border border-neutral-300 bg-neutral-50 text-neutral-600 text-[10px] font-normal">
                         未接线
                       </span>
@@ -563,7 +581,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                     <td className="py-2 px-3 font-normal text-slate-700 sticky left-0 bg-white z-10 border-r border-[#f1f1ef]">
                       <div className="flex items-center gap-1.5">
                         <span>{row.label}</span>
-                        {!hasRbacTabGuards(row.code) && (
+                        {!hasRbacTabGuards(row.code) && !isRbacHandlerWired(row.code) && (
                           <span className="px-1 py-0.5 rounded-[2px] border border-neutral-300 bg-neutral-50 text-neutral-600 text-[10px] font-normal shrink-0">
                             未接线
                           </span>
