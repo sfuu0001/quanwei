@@ -72,20 +72,59 @@ const RBAC_MATRIX_ROLE_LABEL: Partial<Record<StaffRole, string>> = {
 /**
  * 矩阵行 = 真实权限码：业务口径的中文名做展示，code 落到 rbacEngine，
  * 这样留痕里的每一条变更都能直接对上后端的权限判定。
+ *
+ * 覆盖范围必须包含 MERCHANT_TAB_PERMISSIONS 全部 22 个 requiredPermission，
+ * 否则默认拒绝的提示「请到【员工与权限】授权」会指向一个矩阵里不存在的格子。
+ * 另保留 4 个 handler 级守卫码（sop:view / finance:export / staff:edit_rbac / order:delivery_operate），
+ * 它们不守 Tab 入口，但同样会被 checkStaffPermission 判定。
  */
-const RBAC_MATRIX_ROWS: { code: PermissionCode; label: string; sensitive?: boolean }[] = [
-  { code: 'table:manage', label: '堂食台位开台 / 加菜点单' },
-  { code: 'pos:checkout', label: '收银结账 / 储值扣减 / 小票打印' },
-  { code: 'kds:finish_dish', label: 'KDS 后厨出品看板与划单' },
-  { code: 'menu:price_edit', label: '菜品价格与外卖折扣调整', sensitive: true },
-  { code: 'order:refund', label: '整单退款与非退款风控审批', sensitive: true },
-  { code: 'sop:view', label: '配方标准 SOP 与物料初加工' },
-  { code: 'inventory:close', label: '每日打烊盘点与损耗登记' },
-  { code: 'loss:record', label: '损耗与出肉率登记' },
-  { code: 'finance:view_profit', label: '查看经营净利润与毛利成本', sensitive: true },
-  { code: 'finance:export', label: '导出财务与销售报表', sensitive: true },
-  { code: 'staff:edit_rbac', label: '调整岗位权限矩阵', sensitive: true },
-  { code: 'order:delivery_operate', label: '专送骑手接单与配送轨迹同步' }
+interface RbacMatrixRow {
+  code: PermissionCode;
+  label: string;
+  category: string;
+  sensitive?: boolean;
+}
+
+const RBAC_MATRIX_ROWS: RbacMatrixRow[] = [
+  // 订单与收银
+  { code: 'order:view', label: '查看实时出餐订单流水', category: '订单与收银' },
+  { code: 'table:manage', label: '堂食台位开台 / 加菜点单', category: '订单与收银' },
+  { code: 'pos:checkout', label: '收银结账 / 储值扣减 / 小票打印', category: '订单与收银' },
+  { code: 'receipt:print', label: '补打 / 重打消费小票', category: '订单与收银' },
+  { code: 'queue:call', label: '等位叫号与号单作废', category: '订单与收银' },
+  { code: 'order:refund', label: '整单退款与退款风控审批', category: '订单与收银', sensitive: true },
+
+  // 后厨出品与盘点
+  { code: 'kds:finish_dish', label: 'KDS 出品看板与划单推进', category: '后厨出品与盘点' },
+  { code: 'sop:view', label: '配方标准 SOP 与物料初加工', category: '后厨出品与盘点' },
+  { code: 'loss:record', label: '损耗与出肉率登记', category: '后厨出品与盘点' },
+  { code: 'inventory:close', label: '每日打烊盘点确认', category: '后厨出品与盘点' },
+
+  // 菜品与供应链
+  { code: 'menu:view', label: '查看菜单列表', category: '菜品与供应链' },
+  { code: 'menu:status_toggle', label: '菜品临时沽清 / 重新上架', category: '菜品与供应链' },
+  { code: 'menu:price_edit', label: '菜品价格与外卖折扣调整', category: '菜品与供应链', sensitive: true },
+  { code: 'supply:order', label: '供应链采购 / 订货申请', category: '菜品与供应链' },
+
+  // 财务核算
+  { code: 'finance:view_basic', label: '查看基础营收流水', category: '财务核算' },
+  { code: 'finance:view_profit', label: '查看净利润与毛利成本', category: '财务核算', sensitive: true },
+  { code: 'finance:export', label: '导出财务与销售报表', category: '财务核算', sensitive: true },
+  { code: 'finance:settle', label: '结算打款确认', category: '财务核算' },
+
+  // 团队与组织
+  { code: 'staff:manage_members', label: '员工档案 / 薪资提成设定', category: '团队与组织', sensitive: true },
+  { code: 'staff:edit_rbac', label: '调整岗位权限矩阵', category: '团队与组织', sensitive: true },
+
+  // 应急、门店配置与会员
+  { code: 'contingency:view', label: '查看数据修改记录', category: '应急与门店配置' },
+  { code: 'contingency:rollback', label: '执行版本指针回滚', category: '应急与门店配置', sensitive: true },
+  { code: 'gps:config', label: '餐车停靠坐标与配送半径配置', category: '应急与门店配置' },
+  { code: 'device:pair', label: '扫码枪等外设配对与指令下发', category: '应急与门店配置' },
+  { code: 'member:view', label: '查看会员档案与消费画像', category: '应急与门店配置' },
+
+  // 履约专送
+  { code: 'order:delivery_operate', label: '骑手接单与配送轨迹同步', category: '履约专送' }
 ];
 
 function readRbacChangeLog(): RbacChangeRecord[] {
@@ -327,58 +366,66 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
 
       {/* Mobile / Tablet Card View (< md) */}
       <div className="md:hidden space-y-2">
-        {RBAC_MATRIX_ROWS.map((row) => (
-          <div key={row.code} className="p-3 bg-white border border-[#e6e6e4] rounded-[3px] space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <div className="font-medium text-xs text-[#37352f]">{row.label}</div>
-              <div className="flex items-center gap-1.5 shrink-0">
-                {row.sensitive && (
-                  <span className="px-1 py-0.5 rounded-[2px] border border-amber-200 bg-amber-50 text-amber-800 text-[10px] font-medium">
-                    敏感
-                  </span>
-                )}
-                {canManage && rowHasOverride(row.code) && (
-                  <button
-                    type="button"
-                    onClick={() => handleResetRow(row.code)}
-                    className="inline-flex items-center gap-0.5 text-[10px] text-[#787774] hover:text-[#37352f] cursor-pointer"
-                  >
-                    <RotateCcw className="w-2.5 h-2.5" />
-                    恢复默认
-                  </button>
-                )}
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-              {RBAC_MATRIX_ROLES.map((role) => {
-                const granted = isRbacPermissionGranted(role, row.code, overrides);
-                const overridden = hasRbacOverride(role, row.code, overrides);
-                const locked = !canManage || role === 'manager';
-                return (
-                  <button
-                    key={role}
-                    type="button"
-                    onClick={() => handleTogglePermission(role, row.code)}
-                    disabled={locked}
-                    title={`${rbacRoleLabelOf(role)} · ${granted ? '已授予' : '未授予'}${
-                      overridden ? ' · 已修改' : ''
-                    }${role === 'manager' ? '（店长恒有全部权限）' : ''}`}
-                    className={`relative px-1.5 py-0.5 rounded-[2px] border font-medium transition-colors ${
-                      granted
-                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                        : 'bg-neutral-50 text-neutral-400 border-neutral-200 line-through'
-                    } ${locked ? 'cursor-default' : 'cursor-pointer hover:border-neutral-400'}`}
-                  >
-                    {overridden && (
-                      <span className="absolute top-0 left-0 w-0.5 h-0.5 bg-amber-500" aria-hidden="true" />
+        {RBAC_MATRIX_ROWS.map((row, idx) => {
+          const showCategory = idx === 0 || RBAC_MATRIX_ROWS[idx - 1].category !== row.category;
+          return (
+            <React.Fragment key={row.code}>
+              {showCategory && (
+                <div className="pt-1 text-[11px] font-medium text-[#787774]">{row.category}</div>
+              )}
+              <div className="p-3 bg-white border border-[#e6e6e4] rounded-[3px] space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="font-medium text-xs text-[#37352f]">{row.label}</div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {row.sensitive && (
+                      <span className="px-1 py-0.5 rounded-[2px] border border-amber-200 bg-amber-50 text-amber-800 text-[10px] font-medium">
+                        敏感
+                      </span>
                     )}
-                    {rbacRoleLabelOf(role)}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+                    {canManage && rowHasOverride(row.code) && (
+                      <button
+                        type="button"
+                        onClick={() => handleResetRow(row.code)}
+                        className="inline-flex items-center gap-0.5 text-[10px] text-[#787774] hover:text-[#37352f] cursor-pointer"
+                      >
+                        <RotateCcw className="w-2.5 h-2.5" />
+                        恢复默认
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  {RBAC_MATRIX_ROLES.map((role) => {
+                    const granted = isRbacPermissionGranted(role, row.code, overrides);
+                    const overridden = hasRbacOverride(role, row.code, overrides);
+                    const locked = !canManage || role === 'manager';
+                    return (
+                      <button
+                        key={role}
+                        type="button"
+                        onClick={() => handleTogglePermission(role, row.code)}
+                        disabled={locked}
+                        title={`${rbacRoleLabelOf(role)} · ${granted ? '已授予' : '未授予'}${
+                          overridden ? ' · 已修改' : ''
+                        }${role === 'manager' ? '（店长恒有全部权限）' : ''}`}
+                        className={`relative px-1.5 py-0.5 rounded-[2px] border font-medium transition-colors ${
+                          granted
+                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                            : 'bg-neutral-50 text-neutral-400 border-neutral-200 line-through'
+                        } ${locked ? 'cursor-default' : 'cursor-pointer hover:border-neutral-400'}`}
+                      >
+                        {overridden && (
+                          <span className="absolute top-0 left-0 w-0.5 h-0.5 bg-amber-500" aria-hidden="true" />
+                        )}
+                        {rbacRoleLabelOf(role)}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </React.Fragment>
+          );
+        })}
       </div>
 
       {/* Desktop Table (>= md) */}
@@ -407,64 +454,79 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
             </tr>
           </thead>
           <tbody className="divide-y divide-[#f1f1ef]">
-            {RBAC_MATRIX_ROWS.map((row) => (
-              <tr key={row.code} className="hover:bg-[#fbfbfa]">
-                <td className="py-2 px-3 font-normal text-slate-700 sticky left-0 bg-white z-10 border-r border-[#f1f1ef]">
-                  <div className="flex items-center gap-1.5">
-                    <span>{row.label}</span>
-                    {row.sensitive && (
-                      <span className="px-1 py-0.5 rounded-[2px] border border-amber-200 bg-amber-50 text-amber-800 text-[10px] font-medium">
-                        敏感
-                      </span>
-                    )}
-                    {canManage && rowHasOverride(row.code) && (
-                      <button
-                        type="button"
-                        onClick={() => handleResetRow(row.code)}
-                        title="把这一行所有岗位恢复为岗位基线"
-                        className="inline-flex items-center gap-0.5 text-[10px] font-normal text-[#787774] hover:text-[#37352f] cursor-pointer"
+            {RBAC_MATRIX_ROWS.map((row, idx) => {
+              const showCategory = idx === 0 || RBAC_MATRIX_ROWS[idx - 1].category !== row.category;
+              return (
+                <React.Fragment key={row.code}>
+                  {showCategory && (
+                    <tr className="bg-[#fbfbfa]">
+                      <td
+                        colSpan={RBAC_MATRIX_ROLES.length + 1}
+                        className="py-1.5 px-3 text-[11px] font-medium text-[#787774]"
                       >
-                        <RotateCcw className="w-2.5 h-2.5" />
-                        恢复默认
-                      </button>
-                    )}
-                  </div>
-                </td>
-                {RBAC_MATRIX_ROLES.map((role) => {
-                  const granted = isRbacPermissionGranted(role, row.code, overrides);
-                  const overridden = hasRbacOverride(role, row.code, overrides);
-                  const locked = !canManage || role === 'manager';
-                  return (
-                    <td key={role} className="py-2 px-3 text-center">
-                      <button
-                        type="button"
-                        onClick={() => handleTogglePermission(role, row.code)}
-                        disabled={locked}
-                        title={`${rbacPermissionLabelOf(row.code)} · ${rbacRoleLabelOf(role)} · ${
-                          granted ? '已授予' : '未授予'
-                        }${overridden ? ' · 已修改（与岗位基线不同）' : ''}${
-                          role === 'manager' ? '（店长恒有全部权限）' : ''
-                        }`}
-                        className={`relative inline-flex items-center justify-center w-6 h-6 rounded-[2px] border transition-colors ${
-                          granted
-                            ? 'bg-emerald-50 text-emerald-600 border-emerald-200'
-                            : 'bg-white text-neutral-300 border-[#e6e6e4]'
-                        } ${locked ? 'cursor-default' : 'cursor-pointer hover:border-neutral-400'}`}
-                      >
-                        {overridden && (
-                          <span className="absolute top-0 left-0 w-0.5 h-0.5 bg-amber-500" aria-hidden="true" />
+                        {row.category}
+                      </td>
+                    </tr>
+                  )}
+                  <tr className="hover:bg-[#fbfbfa]">
+                    <td className="py-2 px-3 font-normal text-slate-700 sticky left-0 bg-white z-10 border-r border-[#f1f1ef]">
+                      <div className="flex items-center gap-1.5">
+                        <span>{row.label}</span>
+                        {row.sensitive && (
+                          <span className="px-1 py-0.5 rounded-[2px] border border-amber-200 bg-amber-50 text-amber-800 text-[10px] font-medium">
+                            敏感
+                          </span>
                         )}
-                        {granted ? (
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                        ) : (
-                          <XCircle className="w-3.5 h-3.5" />
+                        {canManage && rowHasOverride(row.code) && (
+                          <button
+                            type="button"
+                            onClick={() => handleResetRow(row.code)}
+                            title="把这一行所有岗位恢复为岗位基线"
+                            className="inline-flex items-center gap-0.5 text-[10px] font-normal text-[#787774] hover:text-[#37352f] cursor-pointer"
+                          >
+                            <RotateCcw className="w-2.5 h-2.5" />
+                            恢复默认
+                          </button>
                         )}
-                      </button>
+                      </div>
                     </td>
-                  );
-                })}
-              </tr>
-            ))}
+                    {RBAC_MATRIX_ROLES.map((role) => {
+                      const granted = isRbacPermissionGranted(role, row.code, overrides);
+                      const overridden = hasRbacOverride(role, row.code, overrides);
+                      const locked = !canManage || role === 'manager';
+                      return (
+                        <td key={role} className="py-2 px-3 text-center">
+                          <button
+                            type="button"
+                            onClick={() => handleTogglePermission(role, row.code)}
+                            disabled={locked}
+                            title={`${rbacPermissionLabelOf(row.code)} · ${rbacRoleLabelOf(role)} · ${
+                              granted ? '已授予' : '未授予'
+                            }${overridden ? ' · 已修改（与岗位基线不同）' : ''}${
+                              role === 'manager' ? '（店长恒有全部权限）' : ''
+                            }`}
+                            className={`relative inline-flex items-center justify-center w-6 h-6 rounded-[2px] border transition-colors ${
+                              granted
+                                ? 'bg-emerald-50 text-emerald-600 border-emerald-200'
+                                : 'bg-white text-neutral-300 border-[#e6e6e4]'
+                            } ${locked ? 'cursor-default' : 'cursor-pointer hover:border-neutral-400'}`}
+                          >
+                            {overridden && (
+                              <span className="absolute top-0 left-0 w-0.5 h-0.5 bg-amber-500" aria-hidden="true" />
+                            )}
+                            {granted ? (
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                            ) : (
+                              <XCircle className="w-3.5 h-3.5" />
+                            )}
+                          </button>
+                        </td>
+                      );
+                    })}
+                </tr>
+                </React.Fragment>
+              );
+            })}
           </tbody>
         </table>
       </div>
