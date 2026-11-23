@@ -194,6 +194,12 @@ export async function flushPendingAvailabilityPatches(
           `[DishAvailability] 沽清补推 ${id} 连续失败 ${tries} 次（最后错误 ${res.error}），暂停自动重试，` +
             '保留意图等下次启动/联网/对账再试'
         );
+        // 【2026-11-23 告警】进入「停车」状态时通知 UI（App 监听后 toast，5 分钟节流由监听方控制）
+        try {
+          window.dispatchEvent(new CustomEvent('obsidian_dish_patch_parked', {
+            detail: { dishId: id, tries, lastError: res.error ?? null, pendingCount: Object.keys(pending).length }
+          }));
+        } catch { /* ignore */ }
       }
       pending[id] = { ...entry, tries, at: Date.now(), lastError: res.error };
     }

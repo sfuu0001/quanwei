@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { isRealtimeConnected, getRealtimeDiag, getLastRev } from '../../utils/realtimeSync';
+import { getAvailabilitySyncDiagnostics } from '../../utils/dishAvailability';
 import {
   ShieldAlert,
   Activity,
@@ -165,6 +167,23 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
   const selectedSession = useMemo(() => {
     return sessions.find((s) => s.sessionId === selectedSessionId) || sessions[0] || null;
   }, [sessions, selectedSessionId]);
+
+  // 实时通道诊断（2026-11-23）：3s 轮询引擎诊断 + 沽清云端同步状态
+  const [rtTick, setRtTick] = useState(0);
+  useEffect(() => {
+    const iv = setInterval(() => setRtTick((v) => v + 1), 3000);
+    return () => clearInterval(iv);
+  }, []);
+  const diag = getRealtimeDiag();
+  const rtHealthy = isRealtimeConnected() && !(diag.lastPublishAt > diag.lastEchoAt);
+  const rtDiag = {
+    ...diag,
+    revDishes: getLastRev('dishes'),
+    revOrders: getLastRev('orders'),
+    revTables: getLastRev('tables'),
+    lastError: getAvailabilitySyncDiagnostics().lastError
+  };
+  void rtTick; // 仅用于驱动重渲染，让上面的快照每 3s 刷新
 
   // 手动触发创建快照
   const handleCreateSnapshotSubmit = (e: React.FormEvent) => {
@@ -340,7 +359,65 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
             <RefreshCw className="w-3.5 h-3.5" />
           </button>
 
-          {/* 时间区间筛选：会话/快照/审计三子页统一生效 */}
+          {/* 实时通道诊断（2026-11-23）：广播引擎健康 + 沽清云端同步兜底状态 */}
+      <div className="bg-white p-4 rounded-lg border border-[#e6e6e4] shadow-2xs space-y-3">
+        <div className="flex items-center justify-between">
+          <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full" style={{ background: rtHealthy ? '#2b593f' : '#ba1a1a' }} />
+            <span>实时通道诊断</span>
+            <span className="text-[10px] font-medium" style={{ color: rtHealthy ? '#2b593f' : '#ba1a1a' }}>
+              {rtHealthy ? '已连接 · 回执正常' : '通道异常 · 云端对账兜底中'}
+            </span>
+          </h4>
+          <button
+            type="button"
+            onClick={() => { window.dispatchEvent(new CustomEvent('obsidian_rt_reconcile')); showToast('已触发云端对账，正在比对菜品数据…'); }}
+            className="px-2.5 py-1 rounded-[2px] border border-[#d3d1cb] bg-white hover:bg-[#f7f7f5] text-[11px] text-[#37352f] font-medium cursor-pointer transition-colors"
+          >
+            立即对账
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+          {([
+            ['最近广播', rtDiag.lastPublishAt ? new Date(rtDiag.lastPublishAt).toLocaleTimeString('zh-CN', { hour12: false }) : '—'],
+            ['最近回执', rtDiag.lastEchoAt ? new Date(rtDiag.lastEchoAt).toLocaleTimeString('zh-CN', { hour12: false }) : '—'],
+            ['丢回执次数', String(rtDiag.missedEchoCount)],
+            ['远端事件数', String(rtDiag.remoteDispatchCount)]
+          ] as [string, string][]).map(([k, v]) => (
+            <div key={k} className="border border-[#efefed] rounded-[4px] p-2">
+              <div className="text-[9.5px] uppercase tracking-[0.06em] text-[#787774]">{k}</div>
+              <div className="text-[13px] font-semibold text-[#37352f] tabular-nums">{v}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+          {(() => {
+            const d = getAvailabilitySyncDiagnostics();
+            return ([
+              ['沽清待补推', `${d.pendingCount} 条`],
+              ['补推成功', `${d.pushedOk} 次`],
+              ['补推失败', `${d.pushedFailed} 次`],
+              ['最近成功', d.lastSuccessAt ? new Date(d.lastSuccessAt).toLocaleTimeString('zh-CN', { hour12: false }) : '—']
+            ] as [string, string][]).map(([k, v]) => (
+              <div key={k} className="border border-[#efefed] rounded-[4px] p-2">
+                <div className="text-[9.5px] uppercase tracking-[0.06em] text-[#787774]">{k}</div>
+                <div className={`text-[13px] font-semibold tabular-nums ${k === '补推失败' && v !== '0 次' ? 'text-[#ba1a1a]' : 'text-[#37352f]'}`}>
+                  {v}
+                </div>
+              </div>
+            ));
+          })()}
+        </div>
+
+        <div className="text-[9.5px] text-[#787774] leading-[1.6]">
+          本地 rev 基线：dishes {rtDiag.revDishes} · orders {rtDiag.revOrders} · tables {rtDiag.revTables}
+          {rtDiag.lastError && <span className="text-[#ba1a1a]"> · 最近云端错误：{rtDiag.lastError}</span>}
+        </div>
+      </div>
+
+      {/* 时间区间筛选：会话/快照/审计三子页统一生效 */}
           <DateRangeFilter value={dateFilter} onChange={setDateFilter} className="ml-1" />
         </div>
       </div>

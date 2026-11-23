@@ -218,7 +218,8 @@ function connectWs() {
     reconnectDelay = 1000;
     // 订阅全部业务域（服务端按 "@域" 匹配）
     for (const d of SUBSCRIBED_TOPICS) {
-      try { ws?.send(JSON.stringify({ subscribe: `@${d}` })); } catch { /* ignore */ }
+      // 断线补发：声明本地已收到的最大 rev，网关回放其后的事件（v3 网关）
+      try { ws?.send(JSON.stringify({ subscribe: `@${d}`, sinceRev: getLastRev(d) })); } catch { /* ignore */ }
     }
     if (heartbeatTimer) clearInterval(heartbeatTimer);
     heartbeatTimer = setInterval(() => {

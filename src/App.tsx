@@ -1902,10 +1902,30 @@ function MainAppContent() {
     const onOnline = () => { void reconcileDishesFromCloud('网络恢复'); };
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('online', onOnline);
+
+    // 沽清云端补推「停车」告警：5 分钟节流，避免批量失败时连环弹窗
+    let lastParkedToastAt = 0;
+    const onParked = (e: Event) => {
+      const now = Date.now();
+      if (now - lastParkedToastAt < 300000) return;
+      lastParkedToastAt = now;
+      const detail = (e as CustomEvent<{ pendingCount?: number; lastError?: string | null }>).detail || {};
+      toast.warning(
+        `沽清/上架有 ${detail.pendingCount ?? '?'} 条改动暂未保存到云端（网络原因），已保留本地并在恢复后自动补推`
+      );
+    };
+    window.addEventListener('obsidian_dish_patch_parked', onParked);
+
+    // 诊断面板「立即对账」按钮 → 触发云端补拉
+    const onManualReconcile = () => { void reconcileDishesFromCloud('手动触发'); };
+    window.addEventListener('obsidian_rt_reconcile', onManualReconcile);
+
     return () => {
       clearInterval(iv);
       document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('online', onOnline);
+      window.removeEventListener('obsidian_dish_patch_parked', onParked);
+      window.removeEventListener('obsidian_rt_reconcile', onManualReconcile);
     };
   }, [reconcileDishesFromCloud]);
 
