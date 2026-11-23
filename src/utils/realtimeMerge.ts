@@ -77,6 +77,13 @@ export function mergeRemoteDishes(payload: unknown): DishItem[] | null {
  * 用于「结构简单、整表覆盖即可」的域（会员/营销/库存/交班），避免为每个域写一个 merge 函数。
  */
 const GENERIC_RULES: Record<string, Array<{ payload: string; storage: string }>> = {
+  // 2026-11-23 补 dishes 域：第三方 useDomainReload(['dishes']) 依赖此规则落地，
+  // 此前缺失导致「订阅 dishes 的组件收到广播后 storage 未写、reload 读到旧值」
+  dishes: [
+    { payload: 'dishes', storage: 'obsidian_truck_dishes' },
+    { payload: 'availability', storage: 'obsidian_dish_availability_overrides' },
+    { payload: 'channel', storage: 'obsidian_dish_channel_overrides' },
+  ],
   members: [
     { payload: 'members', storage: 'obsidian_members_crm' },
     { payload: 'recharges', storage: 'obsidian_member_recharges' },

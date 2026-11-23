@@ -11,6 +11,7 @@ import {
   BarChart3,
   X
 } from 'lucide-react';
+import { isRealtimeConnected, getRealtimeDiag } from '../../../utils/realtimeSync';
 import type { Order, TableItem, DishItem } from '../../../types';
 import './opsDeckTheme.css';
 import {
@@ -313,6 +314,17 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
     return () => window.clearTimeout(t);
   }, []);
 
+  // 实时通道健康：WS 连接 + 最近一次广播有回执（丢回执=跨设备广播没出去）
+  const [rtHealthy, setRtHealthy] = useState(() => isRealtimeConnected());
+  useEffect(() => {
+    const iv = setInterval(() => {
+      const d = getRealtimeDiag();
+      const okNow = isRealtimeConnected() && !(d.lastPublishAt > d.lastEchoAt);
+      setRtHealthy(okNow);
+    }, 3000);
+    return () => clearInterval(iv);
+  }, []);
+
   // 断点变化时自动折叠/展开异常带（原实现只在挂载时判定一次）
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 1365px)');
@@ -424,6 +436,13 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
           <span className="ops-num text-[13px] font-semibold">{clock.hhmm}</span>
           <span className="ops-num text-[10.5px] text-[var(--gd-ink-muted)]">:{clock.ss}</span>
         </div>
+
+        <span
+          className="w-1.5 h-1.5 rounded-full shrink-0"
+          style={{ background: rtHealthy ? 'var(--gd-brand)' : 'var(--gd-danger)' }}
+          title={rtHealthy ? '实时通道已连接' : '实时通道异常：已启用云端对账兜底'}
+          aria-label={rtHealthy ? '实时通道已连接' : '实时通道异常'}
+        />
 
         <button
           type="button"

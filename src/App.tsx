@@ -91,7 +91,7 @@ import { DEVICE_TOKEN_KEY } from './components/user/UserAuthModal';
 import { getTruckBusinessStatus, mergeRemoteBusinessStatus } from './utils/businessStatusEngine';
 import { applyAvailabilityOverrides, setAvailabilityOverride, isDishAvailableInChannel, mergeRemoteOverrides, reconcileAvailabilityToCloud, flushPendingAvailabilityPatches } from './utils/dishAvailability';
 import { reportDishPersistFailure } from './utils/storageBudget';
-import { startRealtime, subscribeDomainChange, publishDomainChange } from './utils/realtimeSync';
+import { startRealtime, subscribeDomainChange, publishDomainChange, isRealtimeConnected, getRealtimeDiag } from './utils/realtimeSync';
 import { mergeRemoteOrders, mergeRemoteTables, mergeRemoteTickets, mergeRemoteSoldOutMap, mergeRemoteDishes, mergeRemoteTruckConfigs, applyGenericDomainPayload } from './utils/realtimeMerge';
 import { applyDishFieldOverrides } from './utils/dishFieldOverrides';
 import { resolveCouponByCode, markCouponUsed, claimCouponByCode, getAvailableUserCoupons } from './utils/couponEngine';
@@ -1869,6 +1869,45 @@ function MainAppContent() {
     if (IS_READONLY_EMBED) return;
     saveTruckInfo(truck);
   }, [truck]);
+
+  // 【2026-11-23 实时兜底·第三道保险】WS 断连或广播丢回执期间，任何本地手段都收不到
+  // 跨设备事件 → 定时/回页/网络恢复时从云端拉一次菜品做对账（15s 节流，仅前台可见时执行）。
+  // 这是「任何操作立即更新」的最终防线：三通道全失效时，最多滞后一个对账周期。
+  const lastReconcileAtRef = useRef(0);
+  const reconcileDishesFromCloud = useCallback(async (reason: string) => {
+    if (IS_READONLY_EMBED) return;
+    if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;
+    const now = Date.now();
+    if (now - lastReconcileAtRef.current < 15000) return;
+    lastReconcileAtRef.current = now;
+    try {
+      const res = await pullDishes();
+      if (!res.ok || res.rows.length === 0) return;
+      setDishes(applyAvailabilityOverrides(res.rows));
+      try { console.info(`[realtime] 云端对账完成(${reason})：${res.rows.length} 道菜品`); } catch { /* ignore */ }
+    } catch { /* 静默：下一周期再试 */ }
+  }, []);
+
+  useEffect(() => {
+    const iv = setInterval(() => {
+      const d = getRealtimeDiag();
+      const broken = !isRealtimeConnected() || d.lastPublishAt > d.lastEchoAt;
+      if (broken) void reconcileDishesFromCloud(broken ? 'ws异常' : '定时对账');
+    }, 30000);
+    const onVis = () => {
+      if (document.visibilityState === 'visible' && !isRealtimeConnected()) {
+        void reconcileDishesFromCloud('回页补拉');
+      }
+    };
+    const onOnline = () => { void reconcileDishesFromCloud('网络恢复'); };
+    document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('online', onOnline);
+    return () => {
+      clearInterval(iv);
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('online', onOnline);
+    };
+  }, [reconcileDishesFromCloud]);
 
   // 监听版本回滚引擎:菜单/订单数据被回滚到历史版本后，从本地权威键重载进 React state
   useEffect(() => {

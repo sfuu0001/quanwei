@@ -59,6 +59,47 @@ let flushTimer: ReturnType<typeof setTimeout> | null = null;
 /** 各域最近一次广播的 payload 签名 —— 内容相同就不再广播，天然切断「应用远端后回播」的环路 */
 const lastSignedAt = new Map<RealtimeDomain, string>();
 
+/** 回执自证（2026-11-23）：publish → 期待网关回发同 rev；超时未回 = 广播未出本机 */
+const RT_REV_KEY = 'obsidian_rt_rev_v1';
+const pendingEcho: Map<number, { domain: RealtimeDomain; at: number }> = new Map();
+const diag = {
+  wsReadyAt: 0,
+  lastPublishAt: 0,
+  lastPublishDomain: '' as RealtimeDomain | '',
+  lastEchoAt: 0,
+  missedEchoCount: 0,
+  remoteDispatchCount: 0
+};
+
+export function getRealtimeDiag(): {
+  wsReady: boolean;
+  lastPublishAt: number;
+  lastPublishDomain: string;
+  lastEchoAt: number;
+  missedEchoCount: number;
+  remoteDispatchCount: number;
+} {
+  return { wsReady, lastPublishAt: diag.lastPublishAt, lastPublishDomain: diag.lastPublishDomain, lastEchoAt: diag.lastEchoAt, missedEchoCount: diag.missedEchoCount, remoteDispatchCount: diag.remoteDispatchCount };
+}
+
+/** 各域最近一次收到的远端 rev（持久化）：重连/回页时比对，落后即触发云端对账 */
+export function getLastRev(domain: RealtimeDomain): number {
+  try {
+    const m = JSON.parse(localStorage.getItem(RT_REV_KEY) || '{}');
+    return Number(m[domain]) || 0;
+  } catch { return 0; }
+}
+
+export function setLastRev(domain: RealtimeDomain, rev: number): void {
+  try {
+    const m = JSON.parse(localStorage.getItem(RT_REV_KEY) || '{}');
+    if ((Number(m[domain]) || 0) < rev) {
+      m[domain] = rev;
+      localStorage.setItem(RT_REV_KEY, JSON.stringify(m));
+    }
+  } catch { /* ignore */ }
+}
+
 function signatureOf(payload: unknown): string {
   if (payload === undefined || payload === null) return '';
   try {
@@ -173,6 +214,7 @@ function connectWs() {
 
   ws.onopen = () => {
     wsReady = true;
+    diag.wsReadyAt = Date.now();
     reconnectDelay = 1000;
     // 订阅全部业务域（服务端按 "@域" 匹配）
     for (const d of SUBSCRIBED_TOPICS) {
@@ -191,7 +233,12 @@ function connectWs() {
     if (m.kind === 'topic' && typeof m.topic === 'string') {
       const domain = m.topic.replace(/^@/, '') as RealtimeDomain;
       if (!SUBSCRIBED_TOPICS.includes(domain)) return;
-      scheduleDispatch({ domain, rev: Number(m.rev) || 0, at: Number(m.at) || Date.now(), source: 'remote', payload: m.payload });
+      const rrev = Number(m.rev) || 0;
+      if (pendingEcho.has(rrev)) pendingEcho.delete(rrev);
+      if (rrev > 0) setLastRev(domain, rrev);
+      diag.lastEchoAt = Date.now();
+      diag.remoteDispatchCount += 1;
+      scheduleDispatch({ domain, rev: rrev, at: Number(m.at) || Date.now(), source: 'remote', payload: m.payload });
     }
   };
 
@@ -243,6 +290,17 @@ export function publishDomainChange(domain: RealtimeDomain, payload?: unknown): 
   if (sig) lastSignedAt.set(domain, sig);
 
   const e: RealtimeEvent = { domain, rev: ++rev, at: Date.now(), source: 'local', payload };
+  // 回执自证登记：2.5s 内没收到网关回发同 rev 视为「未出本机」（WS 断/网关丢包）
+  pendingEcho.set(e.rev, { domain, at: e.at });
+  diag.lastPublishAt = e.at;
+  diag.lastPublishDomain = domain;
+  setTimeout(() => {
+    if (pendingEcho.has(e.rev)) {
+      pendingEcho.delete(e.rev);
+      diag.missedEchoCount += 1;
+      try { console.warn(`[realtime] 广播未出本机(${domain} rev=${e.rev})，将触发云端对账`); } catch { /* ignore */ }
+    }
+  }, 2500);
   // ① 同页派发（16ms 合并窗口：一次批量写只重算一次，仍在单帧内）
   scheduleDispatch(e);
   // ② 同浏览器其它标签
