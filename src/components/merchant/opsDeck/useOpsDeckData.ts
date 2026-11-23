@@ -119,7 +119,9 @@ export interface OpsAnomaly {
   detail: string;
   /** 点击跳转的页签 id */
   tab?: string;
-  kind: 'serve_timeout' | 'pending_timeout' | 'refund' | 'soldout' | 'table_long_stay';
+  kind: 'serve_timeout' | 'pending_timeout' | 'refund' | 'soldout' | 'table_long_stay' | 'low_stock' | 'printer_offline' | 'shift_diff';
+  /** 30 分钟内被值班经理确认过：不再脉冲，视觉降级 */
+  acked?: boolean;
 }
 
 export interface OpsEventItem {
@@ -276,7 +278,16 @@ export function useOpsAnomalies(
   tables: TableItem[],
   dishes: DishItem[],
   now: number,
-  aggTick: number
+  aggTick: number,
+  /** 2026-11-23 扩展：低库存/打印/交班差异 来自本地兜底数据源 */
+  extra?: {
+    lowStock?: { id: string; name: string; current: number; safety: number; unit: string }[];
+    printerOffline?: number;
+    printerTotal?: number;
+    lastShiftCashDiff?: number;
+    lastShiftReason?: string;
+  },
+  acks?: Record<string, number>
 ): OpsAnomaly[] {
   return useMemo(() => {
     void aggTick;
@@ -355,6 +366,45 @@ export function useOpsAnomalies(
       });
     }
 
+    // 4.5) 低库存（物料低于安全库存）
+    if (extra?.lowStock?.length) {
+      list.push({
+        id: 'low_stock',
+        kind: 'low_stock',
+        severity: 'warn',
+        title: '低库存',
+        count: extra.lowStock.length,
+        detail: extra.lowStock.slice(0, 3).map((m) => `${m.name} ${m.current}/${m.safety}${m.unit}`).join(' · '),
+        tab: 'materials'
+      });
+    }
+
+    // 4.6) 打印设备未连接（linked 但本会话不可用）
+    if (extra?.printerOffline && extra.printerOffline > 0) {
+      list.push({
+        id: 'printer_offline',
+        kind: 'printer_offline',
+        severity: 'warn',
+        title: '打印设备未连接',
+        count: extra.printerOffline,
+        detail: `${extra.printerOffline}/${extra.printerTotal} 台本会话未连接，出票可能失败`,
+        tab: 'printing_v2'
+      });
+    }
+
+    // 4.7) 交接班现金差异
+    if (extra?.lastShiftCashDiff && extra.lastShiftCashDiff !== 0) {
+      list.push({
+        id: 'shift_diff',
+        kind: 'shift_diff',
+        severity: 'info',
+        title: '交班现金差异',
+        count: 1,
+        detail: `上次交班差异 ¥${Math.abs(extra.lastShiftCashDiff).toFixed(2)}${extra.lastShiftReason ? ' · ' + extra.lastShiftReason : ''}`,
+        tab: 'shifts'
+      });
+    }
+
     // 5) 台位久坐（无排队数据，用久坐替代「等位超时」）
     const longStay = tables
       .filter((t) => t.status === 'dining' && (t.elapsedMinutes || 0) >= OPS_THRESHOLDS.longStayMin)
@@ -373,8 +423,12 @@ export function useOpsAnomalies(
     }
 
     const order: Record<AnomalySeverity, number> = { danger: 0, warn: 1, info: 2 };
-    return list.sort((a, b) => order[a.severity] - order[b.severity] || b.count - a.count);
-  }, [orders, tables, dishes, now, aggTick]);
+    const withAck = list.map((it) => ({ ...it, acked: Boolean(acks && acks[it.id]) }));
+    // 已确认的排在同严重度末尾，未确认优先
+    return withAck.sort(
+      (a, b) => order[a.severity] - order[b.severity] || (Number(a.acked) - Number(b.acked)) || b.count - a.count
+    );
+  }, [orders, tables, dishes, now, aggTick, extra, acks]);
 }
 
 /* ============================ 事件流 ============================ */

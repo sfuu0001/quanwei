@@ -26,6 +26,7 @@ import {
   type OpsAnomaly
 } from './useOpsDeckData';
 import { RollingNumber, Sparkline } from './OpsDeckPrimitives';
+import { useOpsLocalData, ackAnomaly, type LowStockItem } from './useOpsLocalData';
 import { RevenueChart } from './RevenueChart';
 
 /* ============================================================================
@@ -203,7 +204,11 @@ const AnomalyBand: React.FC<{
   collapsed: boolean;
   onToggle: () => void;
   onJump?: (tab: string) => void;
-}> = ({ items, collapsed, onToggle, onJump }) => {
+  /** 首帧：显示骨架而不是「全部正常」，避免冷启动误读为无异常 */
+  booting?: boolean;
+  /** 确认回调：写 sessionStorage 并触发父组件刷新 acks */
+  onAck?: (id: string) => void;
+}> = ({ items, collapsed, onToggle, onJump, booting, onAck }) => {
   if (collapsed) {
     return (
       <aside className="w-14 shrink-0 border-l border-[var(--gd-line-section)] flex flex-col items-center py-2 gap-2">
@@ -238,7 +243,13 @@ const AnomalyBand: React.FC<{
       </header>
 
       <div className="flex-1 overflow-y-auto p-2 space-y-2">
-        {items.length === 0 ? (
+        {booting ? (
+          <>
+            <div className="ops-skeleton h-12 w-full rounded-[2px]" />
+            <div className="ops-skeleton h-12 w-5/6 rounded-[2px]" />
+            <div className="ops-skeleton h-12 w-4/6 rounded-[2px]" />
+          </>
+        ) : items.length === 0 ? (
           <Empty
             icon={<CheckCircle2 className="w-4 h-4" style={{ color: 'var(--gd-brand)' }} />}
             title="全部正常"
@@ -253,8 +264,8 @@ const AnomalyBand: React.FC<{
                 type="button"
                 onClick={() => it.tab && onJump?.(it.tab)}
                 className={`relative w-full text-left pl-3.5 pr-2 py-2 rounded-[var(--gd-radius-card)] border border-[var(--gd-line-main)] bg-white ${
-                  it.severity === 'danger' ? 'ops-anomaly-danger' : ''
-                } ${it.tab ? 'cursor-pointer hover:border-[var(--gd-ink-muted)]' : 'cursor-default'} transition-colors`}
+                  it.severity === 'danger' && !it.acked ? 'ops-anomaly-danger' : ''
+                } ${it.acked ? 'opacity-70' : ''} ${it.tab ? 'cursor-pointer hover:border-[var(--gd-ink-muted)]' : 'cursor-default'} transition-colors`}
               >
                 <div className="flex items-center gap-1.5">
                   <span
@@ -264,6 +275,18 @@ const AnomalyBand: React.FC<{
                   <span className="text-[11px] font-semibold text-[var(--gd-ink-strong)]">{it.title}</span>
                   <span className={`ops-num text-[11px] font-semibold ${s.text}`}>{it.count}</span>
                   <span className="flex-1" />
+                  {it.acked ? (
+                    <span className="text-[9px] text-[var(--gd-ink-muted)] border border-[var(--gd-line-soft)] px-1 rounded-[2px]">已消音</span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); onAck?.(it.id); }}
+                      className="text-[9px] px-1 py-0.5 rounded-[2px] border border-[var(--gd-line-main)] text-[var(--gd-ink-muted)] hover:text-[var(--gd-ink-strong)] cursor-pointer"
+                      title="确认收到：30 分钟内不再脉冲提醒"
+                    >
+                      知道了
+                    </button>
+                  )}
                   {it.tab && <ArrowRight className="w-3 h-3 text-[var(--gd-ink-muted)]" />}
                 </div>
                 <div className="mt-1 text-[10.5px] leading-[1.4] text-[var(--gd-ink-muted)] truncate">{it.detail}</div>
@@ -346,7 +369,14 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
   const now = cadence === 'paused' ? frozenNow : ticker.now;
 
   const metrics = useOpsMetrics(orders, tables, now, ticker.aggTick);
-  const anomalies = useOpsAnomalies(orders, tables, dishes, now, ticker.aggTick);
+  const [ackBump, setAckBump] = useState(0);
+  const local = useOpsLocalData(ticker.aggTick, ackBump);
+  const anomalies = useOpsAnomalies(
+    orders, tables, dishes, now, ticker.aggTick,
+    { lowStock: local.lowStock, printerOffline: local.printerOffline, printerTotal: local.printerTotal,
+      lastShiftCashDiff: local.lastShift?.cashDiff, lastShiftReason: local.lastShift?.diffReasonText },
+    local.acks
+  );
   const events = useOpsEvents(orders, now, ticker.aggTick);
   const revenueSeries = useRevenueSeries(orders, now, ticker.slowTick);
   const channels = useChannelSplit(orders, now, ticker.slowTick);
@@ -403,6 +433,18 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
 
   return (
     <div className="ops-deck-scope min-h-screen w-full flex flex-col" style={{ background: '#ffffff' }}>
+      {/* 数据通道异常顶条（H2）：WS 断/丢回执时提示，恢复正常自动消失 */}
+      {!rtHealthy && (
+        <button
+          type="button"
+          onClick={() => { window.dispatchEvent(new CustomEvent('obsidian_rt_reconcile')); showToast('已触发云端对账…'); }}
+          className="w-full h-6 text-[10.5px] flex items-center justify-center gap-1 cursor-pointer"
+          style={{ background: 'var(--gd-danger-soft, #fdf0ef)', color: 'var(--gd-danger)' }}
+        >
+          数据通道异常 · 已启用云端对账兜底（点击立即对账）
+        </button>
+      )}
+
       {/* ① 指挥条 */}
       <header className="ops-bar px-3 flex items-center gap-3 shrink-0">
         <div className="flex items-center gap-2 min-w-0">
@@ -419,6 +461,15 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
             营业中
           </span>
           <span className="text-[10.5px] text-[var(--gd-ink-muted)]">{clock.period}</span>
+          {local.lastShift && (
+            <span
+              className="text-[10.5px] text-[var(--gd-ink-muted)] truncate max-w-[180px]"
+              title={`上次交班 ${local.lastShift.closedBy} → ${local.lastShift.successor}${local.lastShift.cashDiff !== 0 ? ` · 现金差异 ¥${Math.abs(local.lastShift.cashDiff).toFixed(2)}` : ''}`}
+            >
+              上次交班 {new Date(local.lastShift.endTime).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false })}
+              {local.lastShift.cashDiff !== 0 && <span className="text-[var(--gd-danger)]"> · 差 ¥{Math.abs(local.lastShift.cashDiff).toFixed(0)}</span>}
+            </span>
+          )}
           <div className="hidden lg:flex items-center gap-2 w-[200px] ml-1" title="营业时段 10:00–22:00 进度">
             <span className="ops-num text-[9.5px] text-[var(--gd-ink-muted)] shrink-0">10:00</span>
             <div className="ops-period-track flex-1">
@@ -497,9 +548,17 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
                       tone: metrics.deltaPct >= 0 ? ('up' as const) : ('down' as const)
                     }
               }
-              hint={<span className="ops-num">昨日同时段 ¥{fmtMoney(metrics.prevRevenue)}</span>}
+              hint={
+                local.revenueTarget > 0 ? (
+                  <span className="ops-num">
+                    目标 ¥{fmtMoney(local.revenueTarget)} · 还差 ¥{fmtMoney(Math.max(0, local.revenueTarget - metrics.revenue))}
+                  </span>
+                ) : (
+                  <span className="ops-num">昨日同时段 ¥{fmtMoney(metrics.prevRevenue)}</span>
+                )
+              }
               trend={metrics.revenueTrend}
-              meter={metrics.prevRevenue > 0 ? (metrics.revenue / (metrics.prevRevenue * 1.2)) * 100 : 0}
+              meter={local.revenueTarget > 0 ? (metrics.revenue / local.revenueTarget) * 100 : metrics.prevRevenue > 0 ? (metrics.revenue / (metrics.prevRevenue * 1.2)) * 100 : 0}
               onClick={() => jump('analytics')}
             />
             <Kpi
@@ -747,6 +806,14 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
                 className="ops-scroll overflow-y-auto divide-y divide-[var(--gd-line-soft)]"
                 style={{ height: eventsExpanded ? 'min(32vh, 240px)' : 'clamp(96px, 12vh, 132px)' }}
               >
+                {booting && orders.length === 0 ? (
+                  <>
+                    <li className="px-3 py-1.5"><div className="ops-skeleton h-3 w-2/3" /></li>
+                    <li className="px-3 py-1.5"><div className="ops-skeleton h-3 w-1/2" /></li>
+                    <li className="px-3 py-1.5"><div className="ops-skeleton h-3 w-3/4" /></li>
+                  </>
+                ) : (
+                <>
                 {events.length === 0 && (
                   <li className="px-3 py-3 text-[10.5px] text-[var(--gd-ink-muted)]">暂无事件</li>
                 )}
@@ -773,13 +840,15 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
                     </li>
                   );
                 })}
+                </>
+                )}
               </ul>
             </Card>
           </div>
         </div>
 
         {/* ④ 异常带 */}
-        <AnomalyBand items={anomalies} collapsed={bandCollapsed} onToggle={() => setBandCollapsed((v) => !v)} onJump={jump} />
+        <AnomalyBand items={anomalies} collapsed={bandCollapsed} onToggle={() => setBandCollapsed((v) => !v)} onJump={jump} booting={booting && orders.length === 0} onAck={(id) => { ackAnomaly(id); setAckBump((v) => v + 1); }} />
 
       {/* 台位详情浮层：热区格子可点，避免"只能跳页"；fixed 定位不占布局 */}
       {inspectedTable && (
