@@ -394,6 +394,12 @@ export interface Order {
   payMethod?: 'wechat' | 'alipay' | 'cash' | 'member'; // 支付方式
   payTransactionId?: string; // 支付流水号
   paidAt?: string; // 支付完成时间
+
+  /** 履约环节时间戳（2026-11-23 三端漏斗与时效用；ISO 字符串） */
+  acceptedAt?: string;
+  readyAt?: string;
+  pickedAt?: string;
+  deliveredAt?: string;
   /** 结算状态：线上已支付 / 线下待商家核对收款 / 线下已核对（2026-11-12 渠道不可用线下单） */
   paymentSettlement?: 'online_paid' | 'offline_pending' | 'offline_confirmed';
   // 优惠域 (票联优惠明细用) — 批次二新增

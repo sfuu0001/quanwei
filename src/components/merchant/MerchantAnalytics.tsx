@@ -704,6 +704,9 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
     return Array.from(set);
   }, [dishes]);
 
+
+
+
   // -------------------------------------------------------------
   // 核心功能 3：每日订单列表与订单号码明细流水
   // -------------------------------------------------------------
@@ -852,8 +855,59 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
     showToast(`订单号 ${no} 已复制到剪贴板！`);
   };
 
+  // -------------------------------------------------------------
+  // 履约漏斗（2026-11-23）：环节时间戳优先，历史单按状态推断
+  // -------------------------------------------------------------
+  const fulfillmentFunnel = useMemo(() => {
+    const inStatus = (o: Order, list: Order['status'][]) => list.includes(o.status);
+    const stages = [
+      { key: 'placed', label: '下单', count: filteredOrderList.length },
+      {
+        key: 'accepted',
+        label: '接单',
+        count: filteredOrderList.filter((o) => o.acceptedAt || inStatus(o, ['cooking', 'ready', 'rider_heading', 'waiting_pickup', 'picked_up', 'delivering', 'completed'])).length
+      },
+      {
+        key: 'ready',
+        label: '出餐',
+        count: filteredOrderList.filter((o) => o.readyAt || inStatus(o, ['ready', 'waiting_pickup', 'picked_up', 'delivering', 'completed'])).length
+      },
+      {
+        key: 'picked',
+        label: '取餐/上桌',
+        count: filteredOrderList.filter((o) => (o.pickedAt || inStatus(o, ['picked_up', 'delivering', 'completed'])) && o.channelType !== 'dine_in').length
+      },
+      {
+        key: 'delivered',
+        label: '送达',
+        count: filteredOrderList.filter((o) => o.deliveredAt || (o.status === 'completed' && o.channelType === 'delivery')).length
+      }
+    ];
+    const dur = (a?: string, b?: string): number | null => {
+      if (!a || !b) return null;
+      const sec = (new Date(b).getTime() - new Date(a).getTime()) / 1000;
+      return sec >= 0 ? sec : null;
+    };
+    const collect = (f: (o: Order) => number | null) =>
+      filteredOrderList.map(f).filter((x): x is number => x !== null);
+    const avg = (arr: number[]) => (arr.length ? arr.reduce((x, y) => x + y, 0) / arr.length : null);
+    const fmt = (sec: number | null) =>
+      sec === null ? '—' : sec < 60 ? `${Math.round(sec)}s` : `${Math.floor(sec / 60)}m${Math.round(sec % 60)}s`;
+    return {
+      stages,
+      avgs: {
+        accepted: fmt(avg(collect((o) => dur(o.createdTime, o.acceptedAt)))),
+        ready: fmt(avg(collect((o) => dur(o.acceptedAt, o.readyAt)))),
+        picked: fmt(avg(collect((o) => dur(o.readyAt, o.pickedAt)))),
+        delivered: fmt(avg(collect((o) => dur(o.pickedAt, o.deliveredAt))))
+      }
+    };
+  }, [filteredOrderList]);
+
   // 导出报表
   const handleExportOrdersCsv = () => {
+
+
     const exportData = filteredOrderList.map((o) => ({
       orderNo: o.orderNo,
       customerName: o.customerName || '顾客',
@@ -1394,6 +1448,53 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
       )}
 
       {/* ------------------------------------------------------------- */}
+      {/* 履约漏斗：三端各自的环节留存与耗时 */}
+      <div className="bg-white p-4 rounded-[4px] border border-[#e6e6e4]">
+        <div className="flex items-center justify-between border-b border-[#efefed] pb-2 mb-3">
+          <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1">
+            <Activity className="w-3.5 h-3.5 text-[#2b593f]" />
+            <span>履约漏斗 · 环节留存与耗时</span>
+          </h4>
+          <span className="text-[10px] text-[#787774]">
+            接单/出餐/取餐/送达有时刻的按时刻算；历史单按状态推断
+          </span>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          {fulfillmentFunnel.stages.map((st, i) => {
+            const prev = i === 0 ? st.count : fulfillmentFunnel.stages[i - 1].count;
+            const drop = i === 0 ? 0 : prev - st.count;
+            const width = fulfillmentFunnel.stages[0].count ? (st.count / fulfillmentFunnel.stages[0].count) * 100 : 0;
+            const avgMap: Record<string, string> = {
+              accepted: fulfillmentFunnel.avgs.accepted,
+              ready: fulfillmentFunnel.avgs.ready,
+              picked: fulfillmentFunnel.avgs.picked,
+              delivered: fulfillmentFunnel.avgs.delivered,
+              placed: '—'
+            };
+            return (
+              <div key={st.key} className="border border-[#e6e6e4] rounded-[4px] p-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] text-[#787774]">{st.label}</span>
+                  {i > 0 && drop > 0 && (
+                    <span className="text-[9.5px] text-[#ba1a1a] tabular-nums" title="与上一环节的差值">
+                      流失 {drop}
+                    </span>
+                  )}
+                </div>
+                <div className="text-[20px] font-semibold text-[#37352f] tabular-nums leading-tight">{st.count}</div>
+                <div className="w-full bg-[#f1f1ef] h-1.5 rounded-[1px] overflow-hidden mt-1">
+                  <div className="h-full bg-[#2b593f]" style={{ width: `${width}%` }} />
+                </div>
+                <div className="text-[9.5px] text-[#787774] mt-1 tabular-nums">
+                  均耗时 {avgMap[st.key]}
+                  {st.key === 'delivered' && <span className="ml-1">（仅外卖）</span>}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
       {/* 核心功能 3：每日订单列表与订单号码明细看板 (含修改与删除) */}
       {/* ------------------------------------------------------------- */}
       <div className="bg-white p-4 rounded-[4px] border border-[#e6e6e4] shadow-2xs space-y-3">

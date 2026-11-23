@@ -2205,12 +2205,15 @@ function MainAppContent() {
     const nextStatus = targetStatus || (targetOrder.status === 'cooking' ? 'delivering' : 'completed');
     const targetId = targetOrder.id;
     const targetNo = targetOrder.orderNo;
+    // 履约环节时间戳（漏斗/时效用）：进入各分支时按需写入，已有的不覆盖
+    const nowIso = new Date().toISOString();
 
     let updateData: Partial<Order> = {};
     if (nextStatus === 'cooking') {
       toast.success(`订单 ${targetNo} 状态已同步：餐车已接单`, '餐车主理人已确认接单，后厨炭火现制中');
       updateData = {
         status: 'cooking',
+        acceptedAt: targetOrder.acceptedAt || nowIso,
         statusText: '餐车已接单 · 现制中',
         merchantAccepted: true,
         progressPercent: 20,
@@ -2228,6 +2231,8 @@ function MainAppContent() {
       toast.success(`订单 ${targetNo} 状态已同步：已制作完成`, '餐品已封装完毕并置于餐车恒温取餐格，等待骑手取餐');
       updateData = {
         status: 'ready',
+        acceptedAt: targetOrder.acceptedAt || nowIso,
+        readyAt: targetOrder.readyAt || nowIso,
         statusText: '已制作完成 · 待取餐',
         merchantAccepted: true,
         progressPercent: 40,
@@ -2281,6 +2286,7 @@ function MainAppContent() {
       toast.success(`订单 ${targetNo} 状态已同步：骑手已取餐`, '骑手已完成核验与装箱，贴上锁鲜封签');
       updateData = {
         status: 'picked_up',
+        pickedAt: targetOrder.pickedAt || nowIso,
         statusText: '骑手已取餐 · 装箱封签',
         merchantAccepted: true,
         riderAccepted: true,
@@ -2325,6 +2331,12 @@ function MainAppContent() {
       );
       updateData = {
         status: 'completed',
+        // 送达仅外卖有；自提在「取走」时若漏了 pickedAt，此处兜底
+        ...(targetOrder.channelType === 'delivery'
+          ? { deliveredAt: targetOrder.deliveredAt || nowIso, pickedAt: targetOrder.pickedAt || nowIso }
+          : targetOrder.channelType === 'pickup'
+          ? { pickedAt: targetOrder.pickedAt || nowIso }
+          : {}),
         statusText: '已妥投送达',
         progressPercent: 100,
         stepIndex: 7,
