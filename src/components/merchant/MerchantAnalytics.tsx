@@ -481,9 +481,11 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
     (o) => o.channelType === 'dine_in' || o.channelType === 'pickup'
   ).length;
   const deliverySideCount = currentRangeOrders.filter((o) => o.channelType === 'delivery').length;
-  const dineVsDeliveryTotal = storeSideCount + deliverySideCount;
+  const pickupSideCount = currentRangeOrders.filter((o) => o.channelType === 'pickup').length;
+  const dineVsDeliveryTotal = storeSideCount + deliverySideCount + pickupSideCount;
   const dineShare = dineVsDeliveryTotal > 0 ? Math.round((storeSideCount / dineVsDeliveryTotal) * 100) : 0;
-  const deliveryShare = dineVsDeliveryTotal > 0 ? 100 - dineShare : 0;
+  const deliveryShare = dineVsDeliveryTotal > 0 ? Math.round((deliverySideCount / dineVsDeliveryTotal) * 100) : 0;
+  const pickupShare = dineVsDeliveryTotal > 0 ? 100 - dineShare - deliveryShare : 0;
 
   // 各时段出单分布
   const hourlyHours = ['11:00', '12:00', '13:00', '14:00', '17:00', '18:00', '19:00', '20:00'];
@@ -511,7 +513,10 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
   // 核心功能 2：每日菜品销售数据完整榜单 (按选定日期聚合)
   // -------------------------------------------------------------
   const allDishesRankList = useMemo(() => {
-    const map: Record<string, { name: string; category: string; qty: number; revenue: number; price: number }> = {};
+    // 2026-11-23 三端口径：外卖/堂食/自提（按订单 channelType 归属；缺失不计入任何端，避免虚增堂食）
+    type ChanAgg = { dine_in: { qty: number; revenue: number }; delivery: { qty: number; revenue: number }; pickup: { qty: number; revenue: number }; unknownQty: number };
+    const zeroChan = (): ChanAgg => ({ dine_in: { qty: 0, revenue: 0 }, delivery: { qty: 0, revenue: 0 }, pickup: { qty: 0, revenue: 0 }, unknownQty: 0 });
+    const map: Record<string, { name: string; category: string; qty: number; revenue: number; price: number; byChannel: ChanAgg }> = {};
 
     // 默认以菜单中的基础菜品打底，确保没出单的菜品也可见
     dishes.forEach((d) => {
@@ -520,7 +525,8 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
         category: d.category || '特色餐品',
         qty: 0,
         revenue: 0,
-        price: d.price
+        price: d.price,
+        byChannel: zeroChan()
       };
     });
 
@@ -533,11 +539,21 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
             category: '现制料理',
             qty: 0,
             revenue: 0,
-            price: it.price
+            price: it.price,
+            byChannel: zeroChan()
           };
         }
         map[it.name].qty += it.quantity;
         map[it.name].revenue += it.price * it.quantity;
+        // 三端归属：外卖(delivery) / 堂食(dine_in) / 自提(pickup)；缺失渠道不归端
+        const ch = o.channelType;
+        if (ch === 'dine_in' || ch === 'delivery' || ch === 'pickup') {
+          const slot = map[it.name].byChannel[ch];
+          slot.qty += it.quantity;
+          slot.revenue += it.price * it.quantity;
+        } else {
+          map[it.name].byChannel.unknownQty += it.quantity;
+        }
       }
     }
 
@@ -1009,14 +1025,14 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
 
         <div className="bg-white p-3.5 rounded-[4px] border border-[#e6e6e4] space-y-1 shadow-2xs">
           <div className="flex items-center justify-between text-[#787774]">
-            <span className="text-[11px]">堂食 vs 外卖占比</span>
+            <span className="text-[11px]">三端占比（外卖 : 堂食 : 自提）</span>
             <PieChartIcon className="w-4 h-4 text-[#37352f]" />
           </div>
           <p className="text-xl font-mono font-semibold text-[#37352f]">
-            {dineVsDeliveryTotal > 0 ? `${dineShare}% : ${deliveryShare}%` : '—'}
+            {dineVsDeliveryTotal > 0 ? `${deliveryShare}% : ${dineShare}% : ${pickupShare}%` : '—'}
           </p>
           <span className="text-[10px] text-[#787774]">
-            堂食外摆 {storeSideCount} 单 · 专送 {deliverySideCount} 单
+            专送 {deliverySideCount} 单 · 堂食外摆 {storeSideCount} 单 · 自提 {pickupSideCount} 单
           </span>
         </div>
       </div>
@@ -1158,6 +1174,12 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                       </div>
 
                       <div className="flex items-center gap-3">
+                        <span
+                          className="text-[9.5px] text-[#787774] tabular-nums whitespace-nowrap"
+                          title={`外卖 ${dish.byChannel.delivery.qty} · 堂食 ${dish.byChannel.dine_in.qty} · 自提 ${dish.byChannel.pickup.qty}${dish.byChannel.unknownQty ? ` · 未标记 ${dish.byChannel.unknownQty}` : ''}`}
+                        >
+                          外{dish.byChannel.delivery.qty} · 堂{dish.byChannel.dine_in.qty} · 提{dish.byChannel.pickup.qty}
+                        </span>
                         <span className="text-[#787774] font-mono">
                           <strong className="text-[#37352f] font-semibold">{dish.qty}</strong> 份
                         </span>
