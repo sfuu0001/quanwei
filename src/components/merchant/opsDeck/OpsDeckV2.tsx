@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Maximize2,
   Minimize2,
@@ -9,7 +9,10 @@ import {
   ArrowRight,
   CheckCircle2,
   BarChart3,
-  X
+  X,
+  Volume2,
+  VolumeX,
+  Download
 } from 'lucide-react';
 import { isRealtimeConnected, getRealtimeDiag } from '../../../utils/realtimeSync';
 import type { Order, TableItem, DishItem } from '../../../types';
@@ -26,7 +29,7 @@ import {
   type OpsAnomaly
 } from './useOpsDeckData';
 import { RollingNumber, Sparkline } from './OpsDeckPrimitives';
-import { useOpsLocalData, ackAnomaly, type LowStockItem } from './useOpsLocalData';
+import { useOpsLocalData, ackAnomaly, ackAllCurrent, type LowStockItem } from './useOpsLocalData';
 import { RevenueChart } from './RevenueChart';
 
 /* ============================================================================
@@ -208,7 +211,13 @@ const AnomalyBand: React.FC<{
   booting?: boolean;
   /** 确认回调：写 sessionStorage 并触发父组件刷新 acks */
   onAck?: (id: string) => void;
-}> = ({ items, collapsed, onToggle, onJump, booting, onAck }) => {
+  /** 展开明细的条目 id 集合 */
+  expandedIds?: Set<string>;
+  /** 切换展开/收起 */
+  onToggleExpand?: (id: string) => void;
+  /** 导出异常清单 */
+  onExport?: () => void;
+}> = ({ items, collapsed, onToggle, onJump, booting, onAck, expandedIds, onToggleExpand, onExport }) => {
   if (collapsed) {
     return (
       <aside className="w-14 shrink-0 border-l border-[var(--gd-line-section)] flex flex-col items-center py-2 gap-2">
@@ -259,10 +268,13 @@ const AnomalyBand: React.FC<{
           items.map((it) => {
             const s = SEVERITY_STYLE[it.severity];
             return (
-              <button
+              <div
                 key={it.id}
-                type="button"
+                role="button"
+                tabIndex={0}
+                aria-label={`${it.title} ${it.count} 项${it.tab ? '，点击处理' : ''}`}
                 onClick={() => it.tab && onJump?.(it.tab)}
+                onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && it.tab) { e.preventDefault(); onJump?.(it.tab); } }}
                 className={`relative w-full text-left pl-3.5 pr-2 py-2 rounded-[var(--gd-radius-card)] border border-[var(--gd-line-main)] bg-white ${
                   it.severity === 'danger' && !it.acked ? 'ops-anomaly-danger' : ''
                 } ${it.acked ? 'opacity-70' : ''} ${it.tab ? 'cursor-pointer hover:border-[var(--gd-ink-muted)]' : 'cursor-default'} transition-colors`}
@@ -289,8 +301,29 @@ const AnomalyBand: React.FC<{
                   )}
                   {it.tab && <ArrowRight className="w-3 h-3 text-[var(--gd-ink-muted)]" />}
                 </div>
-                <div className="mt-1 text-[10.5px] leading-[1.4] text-[var(--gd-ink-muted)] truncate">{it.detail}</div>
-              </button>
+                <div className="flex items-center gap-1 mt-1">
+                  <div className={`text-[10.5px] leading-[1.4] text-[var(--gd-ink-muted)] truncate flex-1 ${expandedIds?.has(it.id) ? '' : ''}`}>{it.detail}</div>
+                  {it.items && it.items.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); onToggleExpand?.(it.id); }}
+                      className="text-[9px] px-1 rounded-[2px] border border-[var(--gd-line-soft)] text-[var(--gd-ink-muted)] hover:text-[var(--gd-ink-strong)] cursor-pointer shrink-0"
+                      aria-label={expandedIds?.has(it.id) ? '收起明细' : '展开明细'}
+                    >
+                      {expandedIds?.has(it.id) ? '收起' : '明细'}
+                    </button>
+                  )}
+                </div>
+                {expandedIds?.has(it.id) && it.items && it.items.length > 0 && (
+                  <ul className="mt-1 space-y-0.5 pl-1 border-l-2 border-[var(--gd-line-soft)]">
+                    {it.items.map((line, li) => (
+                      <li key={li} className="text-[10px] text-[var(--gd-ink-body)] leading-[1.5] list-none">
+                        {line}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             );
           })
         )}
@@ -304,6 +337,15 @@ const AnomalyBand: React.FC<{
         </div>
         阈值：出餐 &gt;{OPS_THRESHOLDS.serveTimeoutMin}min · 待接单 &gt;{OPS_THRESHOLDS.pendingTimeoutMin}min · 久坐 &gt;
         {OPS_THRESHOLDS.longStayMin}min
+        <button
+          type="button"
+          onClick={() => onExport?.()}
+          className="ml-2 inline-flex items-center gap-0.5 cursor-pointer hover:text-[var(--gd-ink-strong)] underline underline-offset-2"
+          title="导出异常清单 CSV"
+        >
+          <Download className="w-2.5 h-2.5" />
+          导出
+        </button>
       </footer>
     </aside>
   );
@@ -331,7 +373,13 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
   const [booting, setBooting] = useState(true);
   /** 热区格子的详情浮层（桌号/人数/时长/金额） */
   const [inspectedTable, setInspectedTable] = useState<TableItem | null>(null);
-
+  /** G5 声音告警：新严重异常出现时短促提示音（默认关，M6 免打扰=直接关掉） */
+  const [soundOn, setSoundOn] = useState(() => localStorage.getItem('obsidian_ops_sound') === '1');
+  /** A1 营收目标设置弹层 */
+  const [targetOpen, setTargetOpen] = useState(false);
+  const [targetInput, setTargetInput] = useState('');
+  /** 异常条目展开明细（id 集合） */
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
   useEffect(() => {
     const t = window.setTimeout(() => setBooting(false), 600);
     return () => window.clearTimeout(t);
@@ -396,6 +444,118 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
   }, [now]);
 
   const dangerCount = anomalies.filter((a) => a.severity === 'danger').length;
+
+  /** E4 盘点进度：actualQty>0 视为已盘（0 视为未盘；差异项计数） */
+  const stocktake = useMemo(() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem('obsidian_inventory_stock') || '[]') as {
+        actualQty?: number; systemQty?: number; variance?: number; name?: string;
+      }[];
+      const total = raw.length;
+      if (!total) return null;
+      const done = raw.filter((i) => typeof i.actualQty === 'number' && i.actualQty > 0).length;
+      const diff = raw.filter((i) => typeof i.variance === 'number' && i.variance !== 0).length;
+      return { total, done, diff };
+    } catch { return null; }
+  }, [ticker.slowTick]);
+
+
+
+  // G5 声音告警：danger 集合变化（新增）且开关打开且页面可见 → beep 一声
+  const lastDangerKeyRef = useRef('');
+  useEffect(() => {
+    const key = anomalies.filter((a) => a.severity === 'danger').map((a) => a.id + ':' + a.count).join('|');
+    const prev = lastDangerKeyRef.current;
+    lastDangerKeyRef.current = key;
+    if (!soundOn || document.visibilityState !== 'visible') return;
+    if (prev && key && key !== prev && dangerCount > 0) {
+      try {
+        const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        const ctx = new Ctx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = 880;
+        gain.gain.value = 0.07;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.15);
+        setTimeout(() => { try { ctx.close(); } catch { /* ignore */ } }, 300);
+      } catch { /* ignore */ }
+    }
+  }, [anomalies, soundOn, dangerCount]);
+
+  const toggleSound = () => {
+    setSoundOn((v) => {
+      try { localStorage.setItem('obsidian_ops_sound', v ? '0' : '1'); } catch { /* ignore */ }
+      return !v;
+    });
+  };
+
+  // M7 键盘快捷键：F 全屏 · P 节奏 · A 全部消音 · R 立即对账（输入框内不触发）
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (el && /INPUT|SELECT|TEXTAREA/.test(el.tagName)) return;
+      if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+      else if (e.key === 'p' || e.key === 'P') cycCadenceRef.current();
+      else if (e.key === 'a' || e.key === 'A') {
+        ackAllCurrent(anomalies.map((a) => a.id));
+        setAckBump((v) => v + 1);
+      } else if (e.key === 'r' || e.key === 'R') {
+        window.dispatchEvent(new CustomEvent('obsidian_rt_reconcile'));
+        showToast('已触发云端对账…');
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [anomalies]);
+
+  // 保存营收目标
+  const saveTarget = () => {
+    const v = Number(targetInput);
+    if (Number.isFinite(v) && v > 0) {
+      try { localStorage.setItem('obsidian_revenue_target_daily', String(v)); } catch { /* ignore */ }
+    } else {
+      try { localStorage.removeItem('obsidian_revenue_target_daily'); } catch { /* ignore */ }
+    }
+    setTargetOpen(false);
+    setAckBump((v) => v + 1); // 复用 bump 通道刷新 local 数据
+  };
+
+  // H4 导出异常清单 CSV
+  const exportAnomaliesCsv = () => {
+    const rows = [['严重度', '类型', '数量', '明细'], ...anomalies.map((a) => [
+      a.severity === 'danger' ? '严重' : a.severity === 'warn' ? '警告' : '提示',
+      a.title, String(a.count), a.detail
+    ])];
+    const csv = '\uFEFF' + rows.map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(',')).join('\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `异常清单-${new Date().toISOString().slice(0, 16).replace('T', '_')}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  // TOP3 销量（今日，含分端）
+  const top3Dishes = useMemo(() => {
+    const m = new Map<string, { name: string; qty: number; delivery: number; dine_in: number; pickup: number }>();
+    const nowDate = new Date(now);
+    const startOfToday = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
+    for (const o of orders) {
+      const t = new Date(o.createdTime).getTime();
+      if (!Number.isFinite(t) || t < startOfToday) continue;
+      const ch = o.channelType;
+      for (const it of o.items) {
+        const e = m.get(it.name) || { name: it.name, qty: 0, delivery: 0, dine_in: 0, pickup: 0 };
+        e.qty += it.quantity;
+        if (ch === 'delivery' || ch === 'dine_in' || ch === 'pickup') e[ch] += it.quantity;
+        m.set(it.name, e);
+      }
+    }
+    return [...m.values()].sort((a, b) => b.qty - a.qty).slice(0, 3);
+  }, [orders, now]);
   const totalAnomaly = anomalies.length;
 
   const toggleFullscreen = useCallback(() => {
@@ -408,10 +568,12 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
     }
   }, []);
 
+  const cycCadenceRef = useRef(() => {});
   const cycCadence = () => {
     setCadence((c) => (c === 'live' ? 'slow' : c === 'slow' ? 'paused' : 'live'));
   };
 
+  cycCadenceRef.current = cycCadence;
   const jump = (tab: string) => {
     if (onNavigate) onNavigate(tab);
     else showToast('该指标暂未配置跳转目标');
@@ -487,6 +649,40 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
           <span className="ops-num text-[13px] font-semibold">{clock.hhmm}</span>
           <span className="ops-num text-[10.5px] text-[var(--gd-ink-muted)]">:{clock.ss}</span>
         </div>
+
+        {stocktake && (
+          <span
+            className="text-[10.5px] px-1.5 py-0.5 rounded-[2px] tabular-nums"
+            style={{
+              border: '1px solid var(--gd-line-section)',
+              background: stocktake.diff > 0 ? 'var(--gd-amber-soft, #fdf6e3)' : 'var(--gd-surface)',
+              color: stocktake.diff > 0 ? 'var(--gd-amber)' : 'var(--gd-ink-muted)'
+            }}
+            title={`打烊盘点：已盘 ${stocktake.done}/${stocktake.total}，差异 ${stocktake.diff} 项`}
+          >
+            盘点 {stocktake.done}/{stocktake.total}{stocktake.diff > 0 ? ` · 差异 ${stocktake.diff}` : ''}
+          </span>
+        )}
+
+        <button
+          type="button"
+          onClick={toggleSound}
+          className="w-7 h-7 grid place-items-center rounded-[2px] border border-[var(--gd-line-main)] cursor-pointer"
+          style={{ color: soundOn ? 'var(--gd-brand)' : 'var(--gd-ink-muted)' }}
+          title={soundOn ? '声音告警：开（新严重异常时提示音）' : '声音告警：关（免打扰）'}
+          aria-label={soundOn ? '关闭声音告警' : '开启声音告警'}
+        >
+          {soundOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => { setTargetInput(local.revenueTarget > 0 ? String(local.revenueTarget) : ''); setTargetOpen((v) => !v); }}
+          className="h-7 px-2 rounded-[2px] border border-[var(--gd-line-main)] cursor-pointer text-[10.5px] text-[var(--gd-ink-muted)] hover:text-[var(--gd-ink-strong)]"
+          title="设置今日营收目标"
+        >
+          目标
+        </button>
 
         <span
           className="w-1.5 h-1.5 rounded-full shrink-0"
@@ -729,6 +925,16 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
                   ))}
                 </div>
                 <div className="mt-3 space-y-2">
+                  {top3Dishes.length > 0 && (
+                    <div className="mt-2 pt-2 border-t border-[var(--gd-line-soft)] flex items-center gap-1.5 flex-wrap">
+                      <span className="text-[9.5px] text-[var(--gd-ink-muted)] shrink-0">TOP3</span>
+                      {top3Dishes.map((d, i) => (
+                        <span key={d.name} className="text-[9.5px] px-1 py-0.5 rounded-[2px] bg-[var(--gd-brand-soft)] text-[var(--gd-brand)] border border-[var(--gd-brand-line)] tabular-nums truncate max-w-[110px]" title={`${d.name}：${d.qty} 份（外${d.delivery}/堂${d.dine_in}/提${d.pickup}）`}>
+                          {i + 1}. {d.name} ×{d.qty}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                   {channels.map((c) => (
                     <button
                       key={c.key}
@@ -848,7 +1054,51 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
         </div>
 
         {/* ④ 异常带 */}
-        <AnomalyBand items={anomalies} collapsed={bandCollapsed} onToggle={() => setBandCollapsed((v) => !v)} onJump={jump} booting={booting && orders.length === 0} onAck={(id) => { ackAnomaly(id); setAckBump((v) => v + 1); }} />
+        <AnomalyBand items={anomalies} collapsed={bandCollapsed} onToggle={() => setBandCollapsed((v) => !v)} onJump={jump} booting={booting && orders.length === 0}
+          onAck={(id) => { ackAnomaly(id); setAckBump((v) => v + 1); }}
+          expandedIds={expandedIds}
+          onToggleExpand={(id) => setExpandedIds((prev) => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; })}
+          onExport={exportAnomaliesCsv}
+        />
+
+      {/* 营收目标设置弹层（A1 的配置入口） */}
+      {targetOpen && (
+        <div className="fixed right-4 top-14 z-50 w-[220px] ops-card p-3" role="dialog" aria-label="设置营收目标">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[11px] font-semibold text-[var(--gd-ink-strong)]">今日营收目标</span>
+            <button
+              type="button"
+              onClick={() => setTargetOpen(false)}
+              className="w-5 h-5 grid place-items-center rounded-[2px] cursor-pointer text-[var(--gd-ink-muted)] hover:text-[var(--gd-ink-strong)]"
+              aria-label="关闭目标设置"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <input
+            type="number"
+            min={0}
+            value={targetInput}
+            onChange={(e) => setTargetInput(e.target.value)}
+            placeholder="例如 8000"
+            className="w-full h-7 px-2 border border-[var(--gd-line-main)] rounded-[2px] text-[11px] text-[var(--gd-ink-strong)] focus:outline-hidden focus:border-[var(--gd-brand)]"
+            aria-label="目标金额"
+          />
+          <div className="flex gap-1.5 mt-2">
+            <button type="button" onClick={saveTarget} className="ds-btn ds-btn--primary flex-1">保存</button>
+            <button
+              type="button"
+              onClick={() => { try { localStorage.removeItem('obsidian_revenue_target_daily'); } catch { /* ignore */ } setTargetInput(''); setAckBump((v) => v + 1); setTargetOpen(false); }}
+              className="ds-btn"
+            >
+              清除
+            </button>
+          </div>
+          <p className="text-[9.5px] text-[var(--gd-ink-muted)] mt-2 leading-[1.5]">
+            未配置时进度条按「对比昨日」口径显示
+          </p>
+        </div>
+      )}
 
       {/* 台位详情浮层：热区格子可点，避免"只能跳页"；fixed 定位不占布局 */}
       {inspectedTable && (

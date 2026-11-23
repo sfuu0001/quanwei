@@ -122,6 +122,8 @@ export interface OpsAnomaly {
   kind: 'serve_timeout' | 'pending_timeout' | 'refund' | 'soldout' | 'table_long_stay' | 'low_stock' | 'printer_offline' | 'shift_diff';
   /** 30 分钟内被值班经理确认过：不再脉冲，视觉降级 */
   acked?: boolean;
+  /** 展开明细（最多 3 条）：spec §10「每条可展开首 3 条明细」 */
+  items?: string[];
 }
 
 export interface OpsEventItem {
@@ -313,6 +315,7 @@ export function useOpsAnomalies(
         title: isCritical ? '出餐严重超时' : '出餐超时',
         count: overServed.length,
         detail: `${top.o.tableCode || top.o.orderNo} · 已超 ${top.min} 分钟`,
+        items: overServed.slice(0, 3).map((x) => `${x.o.tableCode || x.o.orderNo} · ${x.min} 分钟`),
         tab: 'kds'
       });
     }
@@ -331,6 +334,7 @@ export function useOpsAnomalies(
         title: '待接单超时',
         count: pending.length,
         detail: `${pending[0].o.orderNo} · 等待 ${pending[0].min} 分钟`,
+        items: pending.slice(0, 3).map((x) => `${x.o.orderNo} · ${x.min} 分钟`),
         tab: 'orders'
       });
     }
@@ -345,6 +349,7 @@ export function useOpsAnomalies(
         title: '退款待审',
         count: refunds.length,
         detail: `${refunds[0].orderNo} · ¥${(Number(refunds[0].totalAmount) || 0).toFixed(2)}`,
+        items: refunds.slice(0, 3).map((o) => `${o.orderNo} · ¥${(Number(o.totalAmount) || 0).toFixed(2)}`),
         tab: 'contingency'
       });
     }
@@ -362,6 +367,7 @@ export function useOpsAnomalies(
           .slice(0, 3)
           .map((d) => d.name)
           .join(' · '),
+        items: soldOut.slice(0, 3).map((d) => d.name),
         tab: 'menu'
       });
     }
@@ -375,6 +381,7 @@ export function useOpsAnomalies(
         title: '低库存',
         count: extra.lowStock.length,
         detail: extra.lowStock.slice(0, 3).map((m) => `${m.name} ${m.current}/${m.safety}${m.unit}`).join(' · '),
+        items: extra.lowStock.slice(0, 3).map((m) => `${m.name} ${m.current}/${m.safety}${m.unit}`),
         tab: 'materials'
       });
     }
