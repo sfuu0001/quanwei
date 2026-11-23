@@ -237,12 +237,11 @@ const AnomalyBand: React.FC<{
 
       <div className="flex-1 overflow-y-auto p-2 space-y-2">
         {items.length === 0 ? (
-          <div className="h-full grid place-items-center text-center">
-            <div>
-              <div className="text-[11px] text-[var(--gd-brand)]">当前无异常</div>
-              <div className="mt-1 text-[10.5px] text-[var(--gd-ink-muted)]">出餐、退款、台位均在阈值内</div>
-            </div>
-          </div>
+          <Empty
+            icon={<CheckCircle2 className="w-4 h-4" style={{ color: 'var(--gd-brand)' }} />}
+            title="全部正常"
+            desc="出餐、退款、台位均在阈值内，无需干预"
+          />
         ) : (
           items.map((it) => {
             const s = SEVERITY_STYLE[it.severity];
@@ -272,7 +271,12 @@ const AnomalyBand: React.FC<{
         )}
       </div>
 
-      <footer className="px-3 py-2 border-t border-[var(--gd-line-section)] text-[9.5px] leading-[1.4] text-[var(--gd-ink-muted)]">
+      <footer className="px-3 py-2 border-t border-[var(--gd-line-section)] text-[9.5px] leading-[1.6] text-[var(--gd-ink-muted)]">
+        <div className="flex items-center gap-3 mb-1">
+          <span className="inline-flex items-center gap-1"><i className="ops-sev ops-sev--danger" />严重</span>
+          <span className="inline-flex items-center gap-1"><i className="ops-sev ops-sev--warn" />警告</span>
+          <span className="inline-flex items-center gap-1"><i className="ops-sev ops-sev--info" />提示</span>
+        </div>
         阈值：出餐 &gt;{OPS_THRESHOLDS.serveTimeoutMin}min · 待接单 &gt;{OPS_THRESHOLDS.pendingTimeoutMin}min · 久坐 &gt;
         {OPS_THRESHOLDS.longStayMin}min
       </footer>
@@ -549,6 +553,7 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
                     icon={<BarChart3 className="w-4 h-4" />}
                     title="今日暂无订单"
                     desc="有订单后这里会按 5 分钟粒度绘制营收柱与累计曲线"
+                    action={<button type="button" onClick={() => jump('orders')} className="ds-btn mt-1">去订单中心</button>}
                   />
                 </div>
               ) : (
