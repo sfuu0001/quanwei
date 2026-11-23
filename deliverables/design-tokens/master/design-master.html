@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>设计母版 · 视觉画廊</title>
+<link rel="stylesheet" href="./design-master.css" />
+<style>
+  /* 画廊自身的排版，不属于母版 */
+  body { margin: 0; }
+  .gallery { max-width: 1080px; margin: 0 auto; padding: 28px 20px 72px; }
+  .g-head { margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #37352f; }
+  .g-sub { font-size: 10.5px; color: #787774; margin-bottom: 26px; }
+  .g-sec { margin-top: 28px; }
+  .g-sec > h2 {
+    font-size: 9.5px; text-transform: uppercase; letter-spacing: .06em;
+    color: #787774; font-weight: 500; margin: 0 0 10px;
+    padding-bottom: 6px; border-bottom: 1px solid #e6e6e4;
+  }
+  .g-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .g-stage { background: #f7f7f5; border: 1px dashed #d3d1cb; border-radius: 4px; padding: 16px; }
+  .g-note { font-size: 10px; color: #787774; margin-top: 8px; line-height: 1.5; }
+  .g-spec { font-size: 9.5px; color: #a8a6a1; margin-top: 6px; }
+  .g-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .g-bad { background: #fff; border-radius: 8px; box-shadow: 0 6px 16px rgba(0,0,0,.14); padding: 12px; }
+  @media (max-width: 720px) { .g-grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="dm-scope">
+  <div class="gallery">
+
+    <div class="g-head">设计母版 · 视觉画廊</div>
+    <div class="g-sub">
+      这里展示的是「材质与比例」，不含任何页面布局。左侧正确 / 右侧错误对照见第一段。
+      对应文件：design-master.css（单文件母版）、DESIGN-MASTER.md（说明书）
+    </div>
+
+    <!-- 1. 材质对照 -->
+    <section class="g-sec">
+      <h2>1. 材质：正确 vs 错误</h2>
+      <div class="g-grid2">
+        <div>
+          <div class="g-stage">
+            <section class="dm-card" style="max-width:320px">
+              <header class="dm-card-head">
+                <span class="dm-label">今日沽清</span>
+                <span class="dm-chip dm-chip--danger">缺货 <b>3</b></span>
+              </header>
+              <div class="dm-card-body">
+                <div class="dm-kpi dm-num">1,284<small>份</small></div>
+                <div class="dm-text-meta" style="margin-top:2px">较昨日 +8.2%</div>
+              </div>
+            </section>
+          </div>
+          <div class="g-spec">✓ 白底 · 1px #d3d1cb · 4px 圆角 · 无阴影 · 标题栏 #fbfbfa</div>
+        </div>
+        <div>
+          <div class="g-stage">
+            <div class="g-bad" style="max-width:320px">
+              <div style="font-size:13px;font-weight:700;color:#111">今日沽清</div>
+              <div style="font-family:ui-monospace,monospace;font-size:30px;font-weight:800;color:#16a34a;margin-top:4px">1,284</div>
+              <div style="font-size:12px;color:#999">较昨日 +8.2%</div>
+            </div>
+          </div>
+          <div class="g-spec">✗ 阴影 + 8px 圆角 + 700 字重 + 绿色数字 + font-mono</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 文字 -->
+    <section class="g-sec">
+      <h2>2. 文字规格</h2>
+      <div class="g-stage">
+        <div class="dm-label">区块小标题 / LABEL 9.5px 大写 +0.06em</div>
+        <h3 class="dm-title" style="margin-top:8px">页面标题 14px / 600</h3>
+        <p class="dm-subtitle">副标题 10px / #787774</p>
+        <p class="dm-text-body" style="margin:8px 0 0">正文 11px / #5a5854 —— 这是最常用的密度，再大就失去面板感。</p>
+        <p class="dm-text-meta" style="margin:6px 0 0">辅助说明 10px / #787774，用于时间、来源、单位。</p>
+        <div class="dm-kpi dm-num" style="margin-top:12px">08:42<small>平均出餐</small></div>
+      </div>
+      <div class="g-note">字重只有 400 / 500 / 600；<b>禁 700</b>。数字统一 tabular-nums，禁止 font-mono。</div>
+    </section>
+
+    <!-- 3. 胶囊 -->
+    <section class="g-sec">
+      <h2>3. 状态胶囊</h2>
+      <div class="g-stage g-row">
+        <span class="dm-chip">默认 <b>12</b></span>
+        <span class="dm-chip dm-chip--brand">在售 <b>42</b></span>
+        <span class="dm-chip dm-chip--danger">缺货 <b>3</b></span>
+        <span class="dm-chip dm-chip--warn">待补货 <b>5</b></span>
+        <span class="dm-chip dm-chip--info">外卖 <b>8</b></span>
+        <span class="dm-chip dm-chip--muted">已下架 <b>7</b></span>
+      </div>
+      <div class="g-spec">高 20 · 圆角 2 · 字号 10 · 浅底 + 1px 描边 + 深字 · 计数 600 等宽</div>
+      <div class="g-note">状态永远不用饱和色填充，否则一屏十行状态会把主次压没。</div>
+    </section>
+
+    <!-- 4. 按钮 -->
+    <section class="g-sec">
+      <h2>4. 按钮</h2>
+      <div class="g-stage g-row">
+        <button class="dm-btn dm-btn--primary">保存并沽清</button>
+        <button class="dm-btn dm-btn--brand">恢复售卖</button>
+        <button class="dm-btn">取消</button>
+        <button class="dm-btn dm-btn--danger">作废</button>
+        <button class="dm-btn dm-btn--ghost">查看详情</button>
+        <button class="dm-btn" disabled>不可用</button>
+      </div>
+      <div class="g-row" style="margin-top:10px">
+        <button class="dm-btn dm-btn--primary dm-btn--sm">小号主操作</button>
+        <button class="dm-btn dm-btn--sm">小号次操作</button>
+      </div>
+      <div class="g-spec">高 28（小号 24） · 圆角 3 · 11px / 500 · 主操作墨黑 · 危险白底红字</div>
+      <div class="g-note">页面上主操作只能有一个；绿色只用于「恢复 / 通过」这类正向动作。</div>
+    </section>
+
+    <!-- 5. 输入 -->
+    <section class="g-sec">
+      <h2>5. 输入类</h2>
+      <div class="g-stage g-row" style="align-items:flex-start">
+        <div class="dm-field">
+          <label>菜品名称</label>
+          <input class="dm-input" placeholder="输入名称" style="width:180px" />
+        </div>
+        <div class="dm-field">
+          <label>分类</label>
+          <select class="dm-select" style="width:140px">
+            <option>烤物</option>
+            <option>面食</option>
+          </select>
+        </div>
+        <div class="dm-field">
+          <label>禁用态</label>
+          <input class="dm-input" value="不可编辑" disabled style="width:140px" />
+        </div>
+        <div class="dm-field">
+          <label>上架开关</label>
+          <button class="dm-switch" data-on="true" aria-label="上架"></button>
+        </div>
+        <div class="dm-field">
+          <label>备注</label>
+          <textarea class="dm-textarea" placeholder="选填" style="width:180px"></textarea>
+        </div>
+      </div>
+      <div class="g-spec">高 28 · 圆角 2 · 10px · 聚焦只换描边为 #1a1a17（不加蓝色外发光）</div>
+    </section>
+
+    <!-- 6. 表格 -->
+    <section class="g-sec">
+      <h2>6. 表格</h2>
+      <div class="dm-card">
+        <table class="dm-table">
+          <thead>
+            <tr><th>菜品</th><th>分类</th><th style="text-align:right">价格</th><th>状态</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="dm-cell-strong">红烧牛肉面</td>
+              <td>面食</td>
+              <td class="dm-cell-num">¥38.00</td>
+              <td><span class="dm-chip dm-chip--brand">在售</span></td>
+            </tr>
+            <tr>
+              <td class="dm-cell-strong">极炙和牛拼盘（双人份）</td>
+              <td>烤物</td>
+              <td class="dm-cell-num">¥168.00</td>
+              <td><span class="dm-chip dm-chip--danger">缺货</span></td>
+            </tr>
+            <tr>
+              <td class="dm-cell-strong">椒盐鸡软骨</td>
+              <td>烤物</td>
+              <td class="dm-cell-num">¥28.00</td>
+              <td><span class="dm-chip dm-chip--warn">待补货</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="g-spec">表头 32 大写 · 行 40 · 行线 #efefed（不是 #d3d1cb）· 数值右对齐等宽</div>
+    </section>
+
+    <!-- 7. 页签 -->
+    <section class="g-sec">
+      <h2>7. 页签</h2>
+      <div class="g-stage">
+        <div class="dm-tabs" style="max-width:420px">
+          <button class="dm-tab" data-active="true">全部 42</button>
+          <button class="dm-tab">缺货 3</button>
+          <button class="dm-tab">已下架 7</button>
+        </div>
+        <div class="g-row" style="margin-top:14px">
+          <div class="dm-seg">
+            <button data-active="true">列表</button>
+            <button>卡片</button>
+          </div>
+        </div>
+      </div>
+      <div class="g-spec">下划线式：选中 2px 墨黑下边 · 分段式：选中白底 + 内描边</div>
+    </section>
+
+    <!-- 8. 弹层 -->
+    <section class="g-sec">
+      <h2>8. 弹层</h2>
+      <div class="g-stage">
+        <div class="dm-modal" style="max-width:460px;max-height:none">
+          <div class="dm-modal-head">
+            <span class="dm-title" style="font-size:12px">批量沽清确认</span>
+            <button class="dm-btn dm-btn--ghost dm-btn--sm">关闭</button>
+          </div>
+          <div class="dm-modal-body">
+            <p class="dm-text-body" style="margin:0">将对选中的 <b class="dm-num">12</b> 道菜品执行沽清，顾客端立即不可下单。</p>
+            <div class="dm-alert dm-alert--warn" style="margin-top:10px">
+              沽清后需手动恢复，晚市高峰前请确认备料情况。
+            </div>
+          </div>
+          <div class="dm-modal-foot">
+            <button class="dm-btn">取消</button>
+            <button class="dm-btn dm-btn--primary">确认沽清</button>
+          </div>
+        </div>
+      </div>
+      <div class="g-spec">面板 4px 圆角 · 头 48 · 底 52 · 遮罩 rgba(26,26,23,.32)</div>
+    </section>
+
+    <!-- 9. 反馈 -->
+    <section class="g-sec">
+      <h2>9. 反馈与状态</h2>
+      <div class="g-stage">
+        <div class="g-row">
+          <span class="dm-toast">已保存 3 项变更</span>
+          <span class="dm-toast dm-toast--brand">沽清已生效</span>
+          <span class="dm-toast dm-toast--danger">同步失败，请重试</span>
+        </div>
+        <div class="g-row" style="margin-top:12px">
+          <div class="dm-alert dm-alert--brand" style="max-width:220px">正向提示：库存充足</div>
+          <div class="dm-alert dm-alert--warn" style="max-width:220px">预警：低于安全库存</div>
+          <div class="dm-alert dm-alert--danger" style="max-width:220px">危险：同步中断 2 分钟</div>
+        </div>
+        <div style="max-width:320px;margin-top:14px">
+          <div class="dm-text-meta" style="margin-bottom:6px">打烊盘点进度 <span class="dm-num">62%</span></div>
+          <div class="dm-progress"><i style="width:62%"></i></div>
+          <div class="dm-text-meta" style="margin:12px 0 6px">缺货占比 <span class="dm-num" style="color:#ba1a1a">18%</span></div>
+          <div class="dm-progress dm-progress--danger"><i style="width:18%"></i></div>
+        </div>
+        <div class="g-row" style="margin-top:16px;align-items:flex-start">
+          <div style="flex:1;min-width:200px">
+            <div class="dm-skeleton" style="height:10px;width:70%"></div>
+            <div class="dm-skeleton" style="height:10px;width:45%;margin-top:6px"></div>
+            <div class="dm-skeleton" style="height:10px;width:85%;margin-top:6px"></div>
+            <div class="g-spec">骨架：1.4s 波浪，不用 spinner</div>
+          </div>
+          <div style="flex:1;min-width:220px">
+            <div class="dm-empty">
+              <span class="dm-empty-icon">＋</span>
+              <span class="dm-empty-title">暂无沽清记录</span>
+              <span class="dm-empty-desc">今日还没有菜品沽清，售罄时可在此快速操作</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. 图标 -->
+    <section class="g-sec">
+      <h2>10. 图标规格</h2>
+      <div class="g-stage g-row">
+        <svg class="dm-icon dm-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <svg class="dm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18M3 12h18"/></svg>
+        <svg class="dm-icon dm-icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span class="dm-text-meta">12 / 14 / 16 · 线宽 1.6 · 颜色继承文字</span>
+      </div>
+    </section>
+
+    <!-- 11. 色卡 -->
+    <section class="g-sec">
+      <h2>11. 颜色（视觉层）</h2>
+      <div class="g-row">
+        <span class="dm-chip" style="background:#1a1a17;border-color:#1a1a17;color:#fff">#1a1a17</span>
+        <span class="dm-chip" style="background:#37352f;border-color:#37352f;color:#fff">#37352f</span>
+        <span class="dm-chip" style="background:#5a5854;border-color:#5a5854;color:#fff">#5a5854</span>
+        <span class="dm-chip" style="background:#787774;border-color:#787774;color:#fff">#787774</span>
+        <span class="dm-chip" style="background:#d3d1cb;border-color:#d3d1cb">#d3d1cb</span>
+        <span class="dm-chip" style="background:#e6e6e4;border-color:#e6e6e4">#e6e6e4</span>
+        <span class="dm-chip" style="background:#efefed;border-color:#efefed">#efefed</span>
+        <span class="dm-chip" style="background:#fbfbfa">#fbfbfa</span>
+        <span class="dm-chip" style="background:#f7f7f5">#f7f7f5</span>
+      </div>
+      <div class="g-row" style="margin-top:8px">
+        <span class="dm-chip dm-chip--brand">#2b593f</span>
+        <span class="dm-chip dm-chip--danger">#ba1a1a</span>
+        <span class="dm-chip dm-chip--warn">#c26d00</span>
+        <span class="dm-chip dm-chip--info">#1c5598</span>
+      </div>
+      <div class="g-spec">状态色只做「浅底 + 描边 + 深字」，禁止大面积填充</div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

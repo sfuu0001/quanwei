@@ -1,0 +1,793 @@
+/* ============================================================================
+ * 设计母版（Visual Master）· v1
+ * 依据：菜品沽清界面的实际视觉特征（源码统计，非设计稿推导）
+ * ----------------------------------------------------------------------------
+ * 这是一个「单文件视觉母版」：引它一次，新界面的材质、比例、状态就与沽清同族。
+ * 它不含任何布局（没有栅格、没有页面分区），只管「长什么样」。
+ *
+ * 用法：
+ *   <link rel="stylesheet" href="design-master.css" />
+ *   <body class="dm-scope"> ... </body>
+ *
+ *   React：import './design-master.css';  →  <div className="dm-scope">
+ *
+ * 变量自带字面值，不依赖其它 CSS 文件即可单独工作。
+ * ========================================================================== */
+
+.dm-scope {
+  /* ---- 墨色：文字与深色面 ---- */
+  --dm-ink-max: #1a1a17;      /* 主按钮底、最深文字 */
+  --dm-ink-strong: #37352f;   /* 标题、关键数值 */
+  --dm-ink: #5a5854;          /* 正文 */
+  --dm-ink-muted: #787774;    /* 标签、单位、辅助 */
+  --dm-ink-disabled: #a8a6a1; /* 禁用、占位 */
+
+  /* ---- 线与面 ---- */
+  --dm-hairline: #d3d1cb;     /* 外框：卡片、输入框、表格容器 */
+  --dm-line: #e6e6e4;         /* 区块分隔线 */
+  --dm-line-soft: #efefed;    /* 行内分隔线（表格行） */
+  --dm-surface: #ffffff;      /* 卡片、弹层、输入框底 */
+  --dm-surface-sub: #fbfbfa;  /* 卡片标题栏、表头 */
+  --dm-canvas: #f7f7f5;       /* 页面底、hover 底 */
+  --dm-canvas-deep: #f0efeb;  /* 内嵌区块底 */
+
+  /* ---- 品牌与状态（全部「浅底 + 描边 + 深字」三件套）---- */
+  --dm-brand: #2b593f;
+  --dm-brand-hover: #204430;
+  --dm-brand-bg: #edf3ec;
+  --dm-brand-line: #c4dcbc;
+
+  --dm-danger: #ba1a1a;
+  --dm-danger-bg: #fdf0ef;
+  --dm-danger-line: #f0c9c6;
+
+  --dm-warn: #c26d00;
+  --dm-warn-bg: #fdf6e3;
+  --dm-warn-line: #ecd9a8;
+
+  --dm-info: #1c5598;
+  --dm-info-bg: #eef3fa;
+  --dm-info-line: #c9d8ec;
+
+  /* ---- 几何：只有三档圆角 ---- */
+  --dm-radius-chip: 2px;
+  --dm-radius-control: 3px;
+  --dm-radius-card: 4px;
+
+  /* ---- 字号与字重 ---- */
+  --dm-font: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --dm-text-2xs: 9px;
+  --dm-text-xs: 10px;
+  --dm-text-sm: 11px;
+  --dm-text-md: 12px;
+  --dm-text-lg: 14px;
+  --dm-text-kpi: 32px;
+  --dm-weight-normal: 400;
+  --dm-weight-medium: 500;
+  --dm-weight-semibold: 600;
+
+  /* ---- 动效：短、线性、不弹 ---- */
+  --dm-duration: 150ms;
+  --dm-ease: cubic-bezier(0.2, 0, 0.2, 1);
+
+  font-family: var(--dm-font);
+  font-size: var(--dm-text-sm);
+  line-height: 1.5;
+  color: var(--dm-ink);
+  background: var(--dm-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 全局视觉母版同样只作用于 .dm-scope 内部，避免污染既有页面 */
+.dm-scope *,
+.dm-scope *::before,
+.dm-scope *::after {
+  box-sizing: border-box;
+}
+
+.dm-scope ::selection {
+  background: var(--dm-brand-bg);
+  color: var(--dm-brand);
+}
+
+/* 自定义滚动条：细、无圆角、hover 才显色 */
+.dm-scope ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dm-scope ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dm-scope ::-webkit-scrollbar-thumb {
+  background: #dcdad5;
+  border-radius: 0;
+}
+
+.dm-scope ::-webkit-scrollbar-thumb:hover {
+  background: var(--dm-hairline);
+}
+
+/* ============================================================================
+ * 1. 文字规格
+ * ========================================================================== */
+
+/* 区块小标题：大写 + 字距，是这套视觉最强的识别点 */
+.dm-label {
+  font-size: 9.5px;
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: var(--dm-weight-medium);
+  color: var(--dm-ink-muted);
+}
+
+.dm-title {
+  font-size: var(--dm-text-lg);
+  font-weight: var(--dm-weight-semibold);
+  letter-spacing: -0.01em;
+  color: var(--dm-ink-strong);
+  margin: 0;
+}
+
+.dm-subtitle {
+  font-size: var(--dm-text-xs);
+  color: var(--dm-ink-muted);
+  margin: 0;
+}
+
+.dm-text-body {
+  font-size: var(--dm-text-sm);
+  color: var(--dm-ink);
+}
+
+.dm-text-meta {
+  font-size: var(--dm-text-xs);
+  color: var(--dm-ink-muted);
+}
+
+/* 数字：等宽数字，绝不是等宽字体 */
+.dm-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* 大数字（指标）：32px/600，单位降级 */
+.dm-kpi {
+  font-size: var(--dm-text-kpi);
+  line-height: 1.05;
+  font-weight: var(--dm-weight-semibold);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--dm-ink-strong);
+}
+
+.dm-kpi small {
+  font-size: var(--dm-text-sm);
+  font-weight: var(--dm-weight-normal);
+  color: var(--dm-ink-muted);
+  margin-left: 3px;
+  letter-spacing: 0;
+}
+
+/* ============================================================================
+ * 2. 面：卡片与容器
+ *    材质三要素：1px 硬描边 + 白底 + 4px 圆角；无阴影。
+ * ========================================================================== */
+
+.dm-card {
+  background: var(--dm-surface);
+  border: 1px solid var(--dm-hairline);
+  border-radius: var(--dm-radius-card);
+}
+
+.dm-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 12px;
+  background: var(--dm-surface-sub);
+  border-bottom: 1px solid var(--dm-line);
+  border-radius: var(--dm-radius-card) var(--dm-radius-card) 0 0;
+}
+
+.dm-card-body {
+  padding: 12px;
+}
+
+.dm-divider {
+  height: 1px;
+  background: var(--dm-line);
+  border: 0;
+  margin: 12px 0;
+}
+
+/* 内嵌区块：比卡片再深半阶，用于卡片内部的分组 */
+.dm-inset {
+  background: var(--dm-canvas);
+  border: 1px solid var(--dm-line);
+  border-radius: var(--dm-radius-chip);
+  padding: 8px 10px;
+}
+
+/* ============================================================================
+ * 3. 状态胶囊（全站最高频的视觉元素）
+ * ========================================================================== */
+
+.dm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--dm-hairline);
+  border-radius: var(--dm-radius-chip);
+  background: var(--dm-surface);
+  color: var(--dm-ink);
+  font-size: var(--dm-text-xs);
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.dm-chip--brand {
+  background: var(--dm-brand-bg);
+  border-color: var(--dm-brand-line);
+  color: var(--dm-brand);
+}
+
+.dm-chip--danger {
+  background: var(--dm-danger-bg);
+  border-color: var(--dm-danger-line);
+  color: var(--dm-danger);
+}
+
+.dm-chip--warn {
+  background: var(--dm-warn-bg);
+  border-color: var(--dm-warn-line);
+  color: var(--dm-warn);
+}
+
+.dm-chip--info {
+  background: var(--dm-info-bg);
+  border-color: var(--dm-info-line);
+  color: var(--dm-info);
+}
+
+.dm-chip--muted {
+  background: var(--dm-surface-sub);
+  border-color: var(--dm-line);
+  color: var(--dm-ink-muted);
+}
+
+/* 胶囊里的计数：加粗等宽，与文字拉开层次 */
+.dm-chip b {
+  font-weight: var(--dm-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 状态点：8px，用在标题前或列表项前 */
+.dm-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dm-ink-muted);
+  flex: none;
+}
+
+.dm-dot--brand { background: var(--dm-brand); }
+.dm-dot--danger { background: var(--dm-danger); }
+.dm-dot--warn { background: var(--dm-warn); }
+.dm-dot--info { background: var(--dm-info); }
+
+/* ============================================================================
+ * 4. 按钮：主操作墨黑，品牌绿只做「确认/恢复」这类正向动作
+ * ========================================================================== */
+
+.dm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--dm-hairline);
+  border-radius: var(--dm-radius-control);
+  background: var(--dm-surface);
+  color: var(--dm-ink-strong);
+  font-family: inherit;
+  font-size: var(--dm-text-sm);
+  font-weight: var(--dm-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dm-duration) var(--dm-ease),
+    border-color var(--dm-duration) var(--dm-ease),
+    color var(--dm-duration) var(--dm-ease);
+}
+
+.dm-btn:hover {
+  background: var(--dm-canvas);
+  border-color: var(--dm-hairline);
+}
+
+.dm-btn:active {
+  background: var(--dm-canvas-deep);
+}
+
+.dm-btn:focus-visible {
+  outline: 1px solid var(--dm-ink-max);
+  outline-offset: 1px;
+}
+
+.dm-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.dm-btn:disabled:hover {
+  background: var(--dm-surface);
+}
+
+/* 主操作：墨黑底、白字 */
+.dm-btn--primary {
+  background: var(--dm-ink-max);
+  border-color: var(--dm-ink-max);
+  color: #fff;
+}
+
+.dm-btn--primary:hover {
+  background: #000;
+  border-color: #000;
+}
+
+/* 品牌确认：只用于「恢复/通过/启用」这类正向动作 */
+.dm-btn--brand {
+  background: var(--dm-brand);
+  border-color: var(--dm-brand);
+  color: #fff;
+}
+
+.dm-btn--brand:hover {
+  background: var(--dm-brand-hover);
+  border-color: var(--dm-brand-hover);
+}
+
+/* 危险：描边红 + 白底，不做红底（红底会让整屏噪点过多） */
+.dm-btn--danger {
+  background: var(--dm-surface);
+  border-color: var(--dm-danger-line);
+  color: var(--dm-danger);
+}
+
+.dm-btn--danger:hover {
+  background: var(--dm-danger-bg);
+  border-color: var(--dm-danger);
+}
+
+/* 文字按钮 */
+.dm-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--dm-ink);
+}
+
+.dm-btn--ghost:hover {
+  background: var(--dm-canvas);
+  border-color: transparent;
+}
+
+.dm-btn--sm {
+  height: 24px;
+  padding: 0 8px;
+  font-size: var(--dm-text-xs);
+}
+
+.dm-btn--block {
+  width: 100%;
+}
+
+/* ============================================================================
+ * 5. 输入类：2px 圆角，聚焦转墨色描边（不用蓝色 focus ring）
+ * ========================================================================== */
+
+.dm-input,
+.dm-select,
+.dm-textarea {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--dm-hairline);
+  border-radius: var(--dm-radius-chip);
+  background: var(--dm-surface);
+  color: var(--dm-ink-strong);
+  font-family: inherit;
+  font-size: var(--dm-text-xs);
+  line-height: 26px;
+  outline: none;
+  transition: border-color var(--dm-duration) var(--dm-ease);
+}
+
+.dm-textarea {
+  height: auto;
+  min-height: 64px;
+  padding: 6px 8px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.dm-input::placeholder,
+.dm-textarea::placeholder {
+  color: var(--dm-ink-disabled);
+}
+
+.dm-input:hover,
+.dm-select:hover,
+.dm-textarea:hover {
+  border-color: #c4c1ba;
+}
+
+.dm-input:focus,
+.dm-select:focus,
+.dm-textarea:focus {
+  border-color: var(--dm-ink-max);
+}
+
+.dm-input:disabled,
+.dm-select:disabled {
+  background: var(--dm-canvas);
+  color: var(--dm-ink-disabled);
+  cursor: not-allowed;
+}
+
+/* 字段标签：10px，与输入框间距 4px */
+.dm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dm-field > label {
+  font-size: var(--dm-text-xs);
+  color: var(--dm-ink-muted);
+}
+
+/* 开关（视觉态） */
+.dm-switch {
+  position: relative;
+  width: 30px;
+  height: 16px;
+  border-radius: 8px;
+  background: #dcdad5;
+  border: 0;
+  cursor: pointer;
+  transition: background-color var(--dm-duration) var(--dm-ease);
+  padding: 0;
+}
+
+.dm-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--dm-duration) var(--dm-ease);
+}
+
+.dm-switch[data-on='true'] {
+  background: var(--dm-brand);
+}
+
+.dm-switch[data-on='true']::after {
+  transform: translateX(14px);
+}
+
+/* ============================================================================
+ * 6. 表格：表头 32px 大写，行 40px，行线只用 line-soft
+ * ========================================================================== */
+
+.dm-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--dm-text-xs);
+}
+
+.dm-table thead th {
+  height: 32px;
+  padding: 0 12px;
+  background: var(--dm-surface-sub);
+  border-bottom: 1px solid var(--dm-line);
+  font-size: 9.5px;
+  font-weight: var(--dm-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dm-ink-muted);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.dm-table tbody td {
+  height: 40px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--dm-line-soft);
+  color: var(--dm-ink);
+  vertical-align: middle;
+}
+
+.dm-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.dm-table tbody tr:hover td {
+  background: var(--dm-canvas);
+}
+
+.dm-table .dm-cell-strong {
+  color: var(--dm-ink-strong);
+  font-weight: var(--dm-weight-medium);
+}
+
+.dm-table .dm-cell-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+ * 7. 页签：下划线式（主）/ 分段式（次）
+ * ========================================================================== */
+
+.dm-tabs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--dm-line);
+}
+
+.dm-tab {
+  position: relative;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: var(--dm-text-sm);
+  color: var(--dm-ink-muted);
+  cursor: pointer;
+  transition: color var(--dm-duration) var(--dm-ease);
+}
+
+.dm-tab[data-active='true'] {
+  color: var(--dm-ink-strong);
+  font-weight: var(--dm-weight-medium);
+}
+
+.dm-tab[data-active='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--dm-ink-max);
+}
+
+.dm-seg {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--dm-canvas);
+  border: 1px solid var(--dm-line);
+  border-radius: var(--dm-radius-control);
+}
+
+.dm-seg button {
+  height: 22px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  border-radius: var(--dm-radius-chip);
+  font-family: inherit;
+  font-size: var(--dm-text-xs);
+  color: var(--dm-ink-muted);
+  cursor: pointer;
+}
+
+.dm-seg button[data-active='true'] {
+  background: var(--dm-surface);
+  color: var(--dm-ink-strong);
+  box-shadow: inset 0 0 0 1px var(--dm-line);
+}
+
+/* ============================================================================
+ * 8. 弹层：遮罩 + 白面板，头部 48px，底部操作条 52px
+ * ========================================================================== */
+
+.dm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 23, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 60;
+}
+
+.dm-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--dm-surface);
+  border: 1px solid var(--dm-hairline);
+  border-radius: var(--dm-radius-card);
+  overflow: hidden;
+}
+
+.dm-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px;
+  background: var(--dm-surface-sub);
+  border-bottom: 1px solid var(--dm-line);
+  flex: none;
+}
+
+.dm-modal-body {
+  padding: 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.dm-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 16px;
+  border-top: 1px solid var(--dm-line);
+  background: var(--dm-surface);
+  flex: none;
+}
+
+/* ============================================================================
+ * 9. 反馈：Toast / 提示条 / 进度 / 骨架 / 空态
+ * ========================================================================== */
+
+.dm-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  background: var(--dm-ink-max);
+  color: #fff;
+  border-radius: var(--dm-radius-control);
+  font-size: var(--dm-text-sm);
+}
+
+.dm-toast--brand { background: var(--dm-brand); }
+.dm-toast--danger { background: var(--dm-danger); }
+
+.dm-alert {
+  display: flex;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--dm-line);
+  border-radius: var(--dm-radius-chip);
+  background: var(--dm-surface-sub);
+  font-size: var(--dm-text-xs);
+  color: var(--dm-ink);
+}
+
+.dm-alert--brand { background: var(--dm-brand-bg); border-color: var(--dm-brand-line); color: var(--dm-brand); }
+.dm-alert--danger { background: var(--dm-danger-bg); border-color: var(--dm-danger-line); color: var(--dm-danger); }
+.dm-alert--warn { background: var(--dm-warn-bg); border-color: var(--dm-warn-line); color: var(--dm-warn); }
+
+.dm-progress {
+  height: 3px;
+  background: var(--dm-line-soft);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dm-progress > i {
+  display: block;
+  height: 100%;
+  background: var(--dm-brand);
+  border-radius: 2px;
+  transition: width 300ms var(--dm-ease);
+}
+
+.dm-progress--danger > i { background: var(--dm-danger); }
+
+.dm-skeleton {
+  background-image: linear-gradient(90deg, #efefed 0%, #f7f7f5 50%, #efefed 100%);
+  background-size: 200% 100%;
+  animation: dm-wave 1.4s ease-in-out infinite;
+  border-radius: var(--dm-radius-chip);
+}
+
+@keyframes dm-wave {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.dm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 28px 16px;
+  text-align: center;
+}
+
+.dm-empty-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px dashed var(--dm-hairline);
+  display: grid;
+  place-items: center;
+  color: var(--dm-ink-muted);
+}
+
+.dm-empty-title {
+  font-size: var(--dm-text-sm);
+  font-weight: var(--dm-weight-medium);
+  color: var(--dm-ink);
+}
+
+.dm-empty-desc {
+  font-size: 10.5px;
+  color: var(--dm-ink-muted);
+  max-width: 280px;
+}
+
+/* ============================================================================
+ * 10. 图标规格（lucide / svg 通用约定）
+ * ========================================================================== */
+
+.dm-scope svg.dm-icon {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.6;
+  color: var(--dm-ink-muted);
+  flex: none;
+}
+
+.dm-scope svg.dm-icon--sm {
+  width: 12px;
+  height: 12px;
+}
+
+.dm-scope svg.dm-icon--lg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ============================================================================
+ * 11. 降级：尊重系统「减少动态效果」
+ * ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-scope *,
+  .dm-scope *::before,
+  .dm-scope *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
