@@ -19,7 +19,7 @@ interface RevenueChartProps {
   height?: number;
 }
 
-const PADDING = { top: 12, right: 8, bottom: 20, left: 40 };
+const PADDING = { top: 12, right: 34, bottom: 20, left: 44 };
 
 export const RevenueChart: React.FC<RevenueChartProps> = ({ points, height = 320 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -95,7 +95,7 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({ points, height = 320
     for (const ratio of [0, 0.5, 1]) {
       const y = PADDING.top + plotH * (1 - ratio);
       const v = maxAmount * ratio;
-      ctx.fillText(v >= 1000 ? `${(v / 1000).toFixed(1)}k` : v.toFixed(0), PADDING.left - 6, y);
+      ctx.fillText(`¥${v >= 1000 ? `${(v / 1000).toFixed(1)}k` : v.toFixed(0)}`, PADDING.left - 6, y);
     }
 
     // ---- 柱状 ----
@@ -137,6 +137,20 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({ points, height = 320
     ctx.stroke();
     ctx.restore();
 
+    // ---- 右轴：累计金额（双系列必须各自标轴，否则读者会读错）----
+    ctx.save();
+    ctx.fillStyle = inkMuted;
+    ctx.font = '9.5px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    for (const ratio of [0, 0.5, 1]) {
+      const y = PADDING.top + plotH * (1 - ratio);
+      const v = maxCum * ratio;
+      ctx.fillText(v >= 1000 ? `${(v / 1000).toFixed(1)}k` : v.toFixed(0), PADDING.left + plotW + 6, y);
+    }
+    ctx.fillText('累计', PADDING.left + plotW + 6, PADDING.top - 6);
+    ctx.restore();
+
     // ---- X 轴时间标签（首/中/尾）----
     if (points.length > 1) {
       const labelIdx = [0, Math.floor(points.length / 2), points.length - 1];
@@ -172,7 +186,14 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({ points, height = 320
       onMouseMove={onMove}
       onMouseLeave={() => setHover(null)}
     >
-      <canvas ref={canvasRef} className="block" />
+      <canvas
+        ref={canvasRef}
+        className="block"
+        role="img"
+        aria-label={`近 8 小时营收趋势：柱状为每 5 分钟金额，折线为累计金额，当前累计约 ${Math.round(
+          points[points.length - 1]?.cum || 0
+        )} 元`}
+      />
       {hover && hoverPoint && (
         <div
           className="pointer-events-none absolute z-10 rounded-[2px] border px-2 py-1 text-[10.5px] leading-[1.5]"

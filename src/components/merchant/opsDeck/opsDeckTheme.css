@@ -11,8 +11,11 @@
 .ops-deck-scope {
   --gd-ink-strong: #37352f;
   --gd-ink-body: #5a5854;
-  --gd-ink-muted: #787774;
-  --gd-line-main: #e6e6e4;
+  /* 标签色：原 #787774 在 #fbfbfa 上仅 4.32，低于 AA 4.5，改深一档（实测 5.78–5.98） */
+  --gd-ink-muted: #66635e;
+  /* 外框改用沽清母版 #d3d1cb；原 #e6e6e4 降级为分区线，行线仍用 line-soft */
+  --gd-line-main: #d3d1cb;
+  --gd-line-section: #e6e6e4;
   --gd-line-soft: #efefed;
   --gd-surface: #fbfbfa;
   --gd-brand: #2b593f;
@@ -20,7 +23,8 @@
   --gd-brand-line: #c4dcbc;
   --gd-danger: #d44333;
   --gd-info: #1c5598;
-  --gd-amber: #c26d00;
+  /* 预警色：原 #c26d00 在 #fdf6e3 上仅 3.55，改深（实测 5.46） */
+  --gd-amber: #965400;
   --gd-amber-soft: #fdf6e3;
   --gd-radius-card: 4px;
   --gd-radius-chip: 2px;
@@ -33,8 +37,42 @@
 /* ---------- 指挥条 ---------- */
 .ops-bar {
   height: 52px;
-  border-bottom: 1px solid var(--gd-line-main);
+  border-bottom: 1px solid var(--gd-line-section);
   background: var(--gd-surface);
+}
+
+/* ---------- 焦点：键盘可达 ----------
+ * 之前全页 0 个 focus 样式，Tab 走一圈看不见落点。
+ * 统一 1px 墨色描边 + 1px 外扩，不用蓝色 ring（与母版一致）。 */
+.ops-deck-scope :focus-visible {
+  outline: 1px solid var(--gd-brand);
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+
+/* 深色底上的焦点用白描边 */
+.ops-deck-scope .ops-hud :focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- 滚动条：与全站一致 ---------- */
+.ops-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.ops-scroll::-webkit-scrollbar-thumb {
+  background: #dcdad5;
+  border-radius: 0;
+}
+
+.ops-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--gd-line-main);
+}
+
+.ops-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #dcdad5 transparent;
 }
 
 /* ---------- 卡片 ---------- */
@@ -49,7 +87,7 @@
 /* 卡片标题栏：比正文区浅一阶，形成纵向分区，避免整块白 */
 .ops-card-head {
   background: #fcfcfb;
-  border-bottom: 1px solid var(--gd-line-main);
+  border-bottom: 1px solid var(--gd-line-section);
 }
 
 /* 主指标卡：左侧 2px 品牌竖条，与次级卡片区分主次 */
@@ -170,6 +208,32 @@
 
 .ops-dot-danger {
   animation: ops-dot-breathe 2s ease-in-out infinite;
+}
+
+/* ---------- 严重度标记：形状 + 颜色双编码（色弱可辨） ---------- */
+.ops-sev {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  display: inline-block;
+}
+
+.ops-sev--danger {
+  border-radius: 50%;
+  background: var(--gd-danger);
+}
+
+.ops-sev--warn {
+  /* 三角：用 clip-path 画，避免额外图标资源 */
+  background: var(--gd-amber);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  border-radius: 0;
+}
+
+.ops-sev--info {
+  border-radius: 50%;
+  border: 1.5px solid var(--gd-ink-muted);
+  background: transparent;
 }
 
 /* ---------- 热区格子 ---------- */
