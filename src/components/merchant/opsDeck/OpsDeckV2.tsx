@@ -185,6 +185,7 @@ const Empty: React.FC<{ icon?: React.ReactNode; title: string; desc?: string; ac
     <span className="ops-empty-icon">{icon}</span>
     <span className="ops-empty-title">{title}</span>
     {desc && <span className="ops-empty-desc">{desc}</span>}
+    {action}
   </div>
 );
 
