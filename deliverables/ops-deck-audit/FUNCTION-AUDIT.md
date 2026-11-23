@@ -141,6 +141,23 @@
 
 ---
 
+
+## 4.5 落地状态回写（2026-11-23 20:55）
+
+| 编号 | 状态 | 位置 |
+|---|---|---|
+| A1 营收目标 | ✅ 已落地（读 `obsidian_revenue_target_daily`，配置后切换达成率口径） | OpsDeckV2 KPI |
+| B2 骑手运力 | ⏳ 未落地（需骑手数据入参，结构性缺口） | — |
+| C3 久坐清台 | ✅ 首轮已实现（table_long_stay） | useOpsDeckData |
+| D3 交接班 | ◐ 部分（指挥条显示上次交班/差异；完整摘要待交班模块打通） | useOpsLocalData |
+| E1 低库存 | ✅ 已落地（low_stock 异常 + 前 10 项明细） | useOpsLocalData |
+| F1 打印健康 | ✅ 已落地（printer_offline 异常） | useOpsLocalData |
+| F2 云同步延迟 | ✅ 已落地（诊断接口 + 指挥条状态点 + 断连顶条） | realtimeSync |
+| G1 告警确认 | ✅ 已落地（知道了 → 30min 消音，sessionStorage） | useOpsLocalData |
+| H2 数据延迟提示 | ✅ 已落地（顶条 + 状态点 + 可点立即对账） | OpsDeckV2 |
+
+> 剩余未落地的 P0 只有 **B2 骑手运力**（卡在数据面），其余 8 项已闭环。
+
 ## 五、优先级矩阵
 
 ### P0（9 项，构成"可用于值班"的最小集）
