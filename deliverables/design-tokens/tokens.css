@@ -1,0 +1,314 @@
+/* ============================================================================
+ * 设计令牌模板 · v1
+ * 来源：菜品沽清（MerchantMenuChannel）+ 打烊盘点（InventoryView）实测提取
+ * 用途：新组件「视觉仿制」时的唯一取值来源；禁止在组件里再写十六进制
+ * ----------------------------------------------------------------------------
+ * 三层结构：
+ *   L1 原始值（--p-*）   只在本文件出现，业务代码不直接引用
+ *   L2 语义令牌（--ds-*） 业务代码只用这一层
+ *   L3 兼容桥（可选）     把项目既有的 @theme 名（--color-*）与页面作用域名（--gd-*）
+ *                        映射到 L2，便于渐进迁移，不必一次性重写
+ * ========================================================================== */
+
+:root {
+  /* ==========================================================================
+   * L1 原始值
+   * 括号里是「实测出现次数」，来自菜品沽清页的 class 统计，
+   * 出现次数高 = 该色是这一族的实际主色，不是拍脑袋定的。
+   * ======================================================================== */
+
+  /* ---- 暖中性墨色（沽清主族）---- */
+  --p-ink-900: #1a1a17;   /* 近黑：主按钮底、强调描边（text 10 / border 7 / bg 6） */
+  --p-ink-800: #37352f;   /* 一级文字（text 12） */
+  --p-ink-700: #5a5854;   /* 二级文字（text 11） */
+  --p-ink-500: #787774;   /* 三级文字 / 单位 / 辅助（text 4） */
+  --p-ink-300: #a8a6a1;   /* 占位符、禁用文字（低频，需对比度校验） */
+
+  /* ---- 线条与面 ---- */
+  --p-line-strong: #d3d1cb; /* 卡片描边主色（border 64，绝对主力） */
+  --p-line: #e6e6e4;        /* 分隔线（border 9） */
+  --p-line-soft: #efefed;   /* 表格内部行线、极淡分隔 */
+  --p-surface: #ffffff;     /* 卡片底 */
+  --p-surface-sub: #fbfbfa; /* 卡片标题栏 / 次级面 */
+  --p-canvas: #f7f7f5;      /* 页面画布（bg 21） */
+  --p-canvas-deep: #f0efeb; /* 内嵌区块底（bg 2） */
+
+  /* ---- 品牌绿（正向 / 主操作）---- */
+  --p-brand-600: #204430;   /* hover / 按下（bg 2） */
+  --p-brand-500: #2b593f;   /* 主色（text 2 / bg 2） */
+  --p-brand-100: #edf3ec;   /* 正向徽标底 */
+  --p-brand-200: #c4dcbc;   /* 正向徽标描边 */
+
+  /* ---- 语义色 ---- */
+  --p-danger-600: #ba1a1a;  /* 危险 / 退款 / 超时（text 3 / border 3） */
+  --p-danger-050: #fdf0ef;  /* 危险浅底 */
+  --p-warn-600: #c26d00;    /* 待处理 / 预警 */
+  --p-warn-050: #fdf6e3;    /* 预警浅底 */
+  --p-info-600: #1c5598;    /* 信息 / 外卖渠道 */
+  --p-info-050: #eef3fa;    /* 信息浅底 */
+  --p-amber-200: #ecd9a8;   /* 琥珀描边 / 待办标记 */
+
+  /* ---- 中性灰（盘点页 @theme 族，用于兼容映射）---- */
+  --p-neutral-canvas: #f4f4f2;
+  --p-neutral-line: #e5e5e5;
+  --p-neutral-900: #000000;
+  --p-neutral-700: #303030;
+  --p-neutral-500: #545454;
+  --p-neutral-400: #888888;
+  --p-neutral-300: #9c9c9c;
+
+  /* ==========================================================================
+   * L2 语义令牌（业务代码只用这一层）
+   * ======================================================================== */
+
+  /* 画布与面 */
+  --ds-canvas: var(--p-canvas);
+  --ds-canvas-deep: var(--p-canvas-deep);
+  --ds-surface: var(--p-surface);
+  --ds-surface-sub: var(--p-surface-sub);
+
+  /* 线条 */
+  --ds-line-strong: var(--p-line-strong); /* 卡片外框 */
+  --ds-line: var(--p-line);               /* 区块分隔 */
+  --ds-line-soft: var(--p-line-soft);     /* 行内分隔 */
+
+  /* 文字 */
+  --ds-ink-strong: var(--p-ink-800);
+  --ds-ink-invert: var(--p-ink-900);
+  --ds-ink-body: var(--p-ink-700);
+  --ds-ink-muted: var(--p-ink-500);
+  --ds-ink-disabled: var(--p-ink-300);
+
+  /* 品牌与状态 */
+  --ds-brand: var(--p-brand-500);
+  --ds-brand-hover: var(--p-brand-600);
+  --ds-brand-soft: var(--p-brand-100);
+  --ds-brand-line: var(--p-brand-200);
+
+  --ds-danger: var(--p-danger-600);
+  --ds-danger-soft: var(--p-danger-050);
+  --ds-warn: var(--p-warn-600);
+  --ds-warn-soft: var(--p-warn-050);
+  --ds-info: var(--p-info-600);
+  --ds-info-soft: var(--p-info-050);
+  --ds-amber: var(--p-amber-200);
+
+  /* 反白（深底上的文字） */
+  --ds-on-dark: #ffffff;
+  --ds-on-dark-muted: rgba(255, 255, 255, 0.66);
+
+  /* ---- 圆角：三档，别再造第四档 ---- */
+  --ds-radius-chip: 2px;    /* 徽标 / 输入框 / 小标签 */
+  --ds-radius-control: 3px; /* 按钮 / 筛选 chip / 下拉（沽清 20 处，主力） */
+  --ds-radius-card: 4px;    /* 卡片 / 弹层（rounded-console） */
+
+  /* ---- 字号：以 10/11 为主，9.5 用于表头大写 ---- */
+  --ds-text-2xs: 9px;     /* 极小：编号、角标 */
+  --ds-text-xs: 10px;     /* 标签、表格正文（26 处，主力） */
+  --ds-text-sm: 11px;     /* 正文、按钮（25 处，主力） */
+  --ds-text-md: 12px;     /* 强调正文 */
+  --ds-text-lg: 14px;     /* 卡片大标题 */
+  --ds-text-kpi: 32px;    /* 盘点页大数字 */
+  --ds-text-display: 40px;/* 大屏巨指标（clamp 后 28–40） */
+
+  /* ---- 行高 ---- */
+  --ds-leading-tight: 1.35; /* 标签、表格 */
+  --ds-leading-body: 1.5;   /* 正文 */
+
+  /* ---- 间距：4px 基准 ---- */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+
+  /* ---- 字重：只用 400 / 500 / 600，禁 700 ---- */
+  --ds-weight-normal: 400;
+  --ds-weight-medium: 500;
+  --ds-weight-semibold: 600;
+}
+
+/* ==========================================================================
+ * L3 兼容桥（渐进迁移用，新代码不要引用）
+ * 左边是项目里已在用的名字，右边是本次统一的语义令牌。
+ * ======================================================================== */
+
+.ds-compat {
+  --color-page-bg: var(--ds-canvas);
+  --color-card-bg: var(--ds-surface);
+  --color-border-main: var(--ds-line);
+  --color-text-prominent: var(--ds-ink-strong);
+  --color-text-secondary: var(--ds-ink-body);
+  --color-text-muted: var(--ds-ink-muted);
+  --radius-console: var(--ds-radius-card);
+
+  /* 运营总控页面作用域（--gd-*）也指向这里，避免两套色板继续漂移 */
+  --gd-ink-strong: var(--ds-ink-strong);
+  --gd-ink-body: var(--ds-ink-body);
+  --gd-ink-muted: var(--ds-ink-muted);
+  --gd-line-main: var(--ds-line);
+  --gd-line-soft: var(--ds-line-soft);
+  --gd-surface: var(--ds-surface-sub);
+  --gd-brand: var(--ds-brand);
+  --gd-brand-soft: var(--ds-brand-soft);
+  --gd-brand-line: var(--ds-brand-line);
+  --gd-danger: var(--ds-danger);
+  --gd-info: var(--ds-info);
+  --gd-amber: var(--ds-warn);
+  --gd-radius-card: var(--ds-radius-card);
+  --gd-radius-chip: var(--ds-radius-chip);
+}
+
+/* ==========================================================================
+ * 基础件样式（可以直接复制到组件里的最小集）
+ * ======================================================================== */
+
+.ds-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-card);
+}
+
+.ds-card-head {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+  padding: 0 var(--ds-space-3);
+  background: var(--ds-surface-sub);
+  border-bottom: 1px solid var(--ds-line);
+}
+
+/* 区块标题：10px 大写 + 0.06em 字距，是这套视觉最强的识别点 */
+.ds-label {
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-tight);
+  color: var(--ds-ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.ds-label-caps {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ds-ink-muted);
+  font-weight: var(--ds-weight-medium);
+}
+
+/* 状态胶囊：2px 圆角、1px 描边、10px 字 */
+.ds-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--ds-radius-chip);
+  border: 1px solid var(--ds-line-strong);
+  background: var(--ds-surface);
+  font-size: var(--ds-text-xs);
+  line-height: 1;
+  color: var(--ds-ink-body);
+  white-space: nowrap;
+}
+
+.ds-chip--brand {
+  background: var(--ds-brand-soft);
+  border-color: var(--ds-brand-line);
+  color: var(--ds-brand);
+}
+
+.ds-chip--danger {
+  background: var(--ds-danger-soft);
+  border-color: rgba(186, 26, 26, 0.28);
+  color: var(--ds-danger);
+}
+
+.ds-chip--info {
+  background: var(--ds-info-soft);
+  border-color: rgba(28, 85, 152, 0.24);
+  color: var(--ds-info);
+}
+
+.ds-chip--warn {
+  background: var(--ds-warn-soft);
+  border-color: rgba(194, 109, 0, 0.28);
+  color: var(--ds-warn);
+}
+
+/* 主按钮：深墨底，不用品牌绿（沽清页的主操作就是墨色） */
+.ds-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--ds-radius-control);
+  border: 1px solid var(--ds-line-strong);
+  background: var(--ds-surface);
+  color: var(--ds-ink-strong);
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-medium);
+  cursor: pointer;
+  transition: background-color 150ms linear, border-color 150ms linear;
+}
+
+.ds-btn:hover {
+  background: var(--ds-canvas);
+}
+
+.ds-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ds-btn:disabled:hover {
+  background: var(--ds-surface);
+}
+
+.ds-btn--primary {
+  background: var(--ds-ink-invert);
+  border-color: var(--ds-ink-invert);
+  color: var(--ds-on-dark);
+}
+
+.ds-btn--primary:hover {
+  background: #000;
+}
+
+.ds-btn--brand {
+  background: var(--ds-brand);
+  border-color: var(--ds-brand);
+  color: var(--ds-on-dark);
+}
+
+.ds-btn--brand:hover {
+  background: var(--ds-brand-hover);
+}
+
+/* 数字：全站统一等宽数字，禁止 font-mono */
+.ds-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* 表格行：行线用 line-soft，hover 用 canvas */
+.ds-row {
+  display: grid;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--ds-space-3);
+  border-bottom: 1px solid var(--ds-line-soft);
+  font-size: var(--ds-text-xs);
+  color: var(--ds-ink-body);
+}
+
+.ds-row:hover {
+  background: var(--ds-canvas);
+}
+
+.ds-row--head {
+  background: var(--ds-surface-sub);
+  color: var(--ds-ink-muted);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}

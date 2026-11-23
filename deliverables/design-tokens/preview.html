@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>设计令牌 · 可视化对照</title>
+<link rel="stylesheet" href="./tokens.css" />
+<style>
+  body {
+    margin: 0;
+    background: var(--ds-canvas);
+    color: var(--ds-ink-strong);
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+  h1 { font-size: 15px; font-weight: 600; margin: 0 0 4px; letter-spacing: 0.01em; }
+  .sub { color: var(--ds-ink-muted); font-size: 10.5px; margin-bottom: 24px; }
+  h2 {
+    font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--ds-ink-muted); font-weight: 500;
+    margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--ds-line);
+  }
+  .grid { display: grid; gap: 10px; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; }
+  .swatch { border: 1px solid var(--ds-line-strong); border-radius: 4px; overflow: hidden; background: #fff; }
+  .swatch .chip-color { height: 44px; }
+  .swatch .meta { padding: 6px 8px; }
+  .swatch .name { font-size: 10px; color: var(--ds-ink-body); }
+  .swatch .hex { font-size: 9.5px; color: var(--ds-ink-muted); font-variant-numeric: tabular-nums; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .type-row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid var(--ds-line-soft); }
+  .type-row .k { font-size: 9.5px; color: var(--ds-ink-muted); font-variant-numeric: tabular-nums; }
+  .demo { background: var(--ds-canvas); padding: 14px; border-radius: 4px; border: 1px dashed var(--ds-line); }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .do, .dont { border-radius: 4px; padding: 10px 12px; }
+  .do { background: #f2f7f1; border: 1px solid var(--ds-brand-line); }
+  .dont { background: #fdf0ef; border: 1px solid rgba(186,26,26,.25); }
+  .do b, .dont b { font-size: 10px; }
+  .do b { color: var(--ds-brand); } .dont b { color: var(--ds-danger); }
+  .note { font-size: 10px; color: var(--ds-ink-muted); margin-top: 6px; }
+  code { font-family: inherit; background: var(--ds-surface-sub); border: 1px solid var(--ds-line); border-radius: 2px; padding: 0 3px; font-size: 10px; }
+  .radius-demo { display: flex; gap: 14px; }
+  .radius-demo div { width: 64px; height: 48px; background: #fff; border: 1px solid var(--ds-line-strong); display: grid; place-items: center; font-size: 9.5px; color: var(--ds-ink-muted); }
+  @media (max-width: 720px) { .columns { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>设计令牌 · 可视化对照</h1>
+  <div class="sub">来源：菜品沽清 + 打烊盘点实测　｜　配套：tokens.css / tokens.ts / README.md</div>
+
+  <h2>颜色 · 墨色与面</h2>
+  <div class="sw">
+    <div class="swatch"><div class="chip-color" style="background:#1a1a17"></div><div class="meta"><div class="name">ink-invert 主按钮底</div><div class="hex">#1a1a17</div></div></div>
+    <div class="swatch"><div class="chip-color" style="background:#37352f"></div><div class="meta"><div class="name">ink-strong 一级文字</div><div class="hex">#37352f</div></div></div>
+    <div class="swatch"><div class="chip-color" style="background:#5a5854"></div><div class="meta"><div class="name">ink-body 正文</div><div class="hex">#5a5854</div></div></div>
+    <div class="swatch"><div class="chip-color" style="background:#787774"></div><div class="meta"><div class="name">ink-muted 标签</div><div class="hex">#787774</div></div></div>
+    <div class="swatch"><div class="chip-color" style="background:#d3d1cb"></div><div class="meta"><div class="name">line-strong 卡片框</div><div class="hex">#d3d1cb</div></div></div>
+    <div class="swatch"><div class="chip-color" style="background:#e6e6e4"></div><div class="meta"><div class="name">line 分隔</div><div class="hex">#e6e6e4</div></div></div>
+    <div class="swatch"><div class="chip-color" style="background:#efefed"></div><div class="meta"><div class="name">line-soft 行线</div><div class="hex">#efefed</div></div></div>
+    <div class="swatch"><div class="chip-color" style="background:#fbfbfa"></div><div class="meta"><div class="name">surface-sub 标题栏</div><div class="hex">#fbfbfa</div></div></div>
+    <div class="swatch"><div class="chip-color" style="background:#f7f7f5"></div><div class="meta"><div class="name">canvas 画布</div><div class="hex">#f7f7f5</div></div></div>
+  </div>
+
+  <h2>颜色 · 品牌与状态</h2>
+  <div class="sw">
+    <div class="swatch"><div class="chip-color" style="background:#2b593f"></div><div class="meta"><div class="name">brand 正向</div><div class="hex">#2b593f</div></div></div>
+    <div class="swatch"><div class="chip-color" style="background:#edf3ec"></div><div class="meta"><div class="name">brand-soft 徽标底</div><div class="hex">#edf3ec</div></div></div>
+    <div class="swatch"><div class="chip-color" style="background:#c4dcbc"></div><div class="meta"><div class="name">brand-line 徽标框</div><div class="hex">#c4dcbc</div></div></div>
+    <div class="swatch"><div class="chip-color" style="background:#ba1a1a"></div><div class="meta"><div class="name">danger 危险</div><div class="hex">#ba1a1a</div></div></div>
+    <div class="swatch"><div class="chip-color" style="background:#fdf0ef"></div><div class="meta"><div class="name">danger-soft</div><div class="hex">#fdf0ef</div></div></div>
+    <div class="swatch"><div class="chip-color" style="background:#c26d00"></div><div class="meta"><div class="name">warn 预警</div><div class="hex">#c26d00</div></div></div>
+    <div class="swatch"><div class="chip-color" style="background:#fdf6e3"></div><div class="meta"><div class="name">warn-soft</div><div class="hex">#fdf6e3</div></div></div>
+    <div class="swatch"><div class="chip-color" style="background:#1c5598"></div><div class="meta"><div class="name">info 信息</div><div class="hex">#1c5598</div></div></div>
+    <div class="swatch"><div class="chip-color" style="background:#eef3fa"></div><div class="meta"><div class="name">info-soft</div><div class="hex">#eef3fa</div></div></div>
+  </div>
+
+  <h2>字号与行高</h2>
+  <div class="type-row"><span class="k">9 / 2xs</span><span style="font-size:9px">角标与序号 · 012</span></div>
+  <div class="type-row"><span class="k">10 / xs</span><span style="font-size:10px">表格正文与标签 · 红烧牛肉面 ¥38.00</span></div>
+  <div class="type-row"><span class="k">11 / sm</span><span style="font-size:11px">按钮与正文 · 批量沽清 12 项</span></div>
+  <div class="type-row"><span class="k">12 / md</span><span style="font-size:12px">强调正文 · 今日新增沽清 3 项</span></div>
+  <div class="type-row"><span class="k">14 / lg</span><span style="font-size:14px;font-weight:500">卡片大标题 · 菜品与多渠道沽清</span></div>
+  <div class="type-row"><span class="k">32 / kpi</span><span class="ds-num" style="font-size:32px;font-weight:600">1,284</span></div>
+  <div class="note">字重仅 400 / 500 / 600；数字统一 tabular-nums，禁止 font-mono。</div>
+
+  <h2>圆角（只有三档）</h2>
+  <div class="radius-demo">
+    <div style="border-radius:2px">2px chip</div>
+    <div style="border-radius:3px">3px 按钮</div>
+    <div style="border-radius:4px">4px 卡片</div>
+  </div>
+
+  <h2>组件 · 卡片与标题栏</h2>
+  <div class="demo">
+    <section class="ds-card" style="max-width:420px">
+      <header class="ds-card-head">
+        <span class="ds-label-caps">今日沽清</span>
+        <span class="ds-label ds-num" style="font-size:10px">12 项</span>
+      </header>
+      <div style="padding:12px">
+        <div class="ds-num" style="font-size:32px;font-weight:600;line-height:1.1;color:var(--ds-ink-strong)">1,284</div>
+        <div style="margin-top:2px;font-size:10px;color:var(--ds-ink-muted)">累计沽清份数 · 较昨日 +8.2%</div>
+      </div>
+    </section>
+  </div>
+
+  <h2>组件 · 状态胶囊</h2>
+  <div class="demo row">
+    <span class="ds-chip ds-chip--brand">在售 42</span>
+    <span class="ds-chip ds-chip--danger">缺货 3</span>
+    <span class="ds-chip ds-chip--warn">待补货 5</span>
+    <span class="ds-chip ds-chip--info" style="background:var(--ds-info-soft);border-color:rgba(28,85,152,.24);color:var(--ds-info)">外卖 8</span>
+    <span class="ds-chip">已下架 7</span>
+  </div>
+
+  <h2>组件 · 按钮</h2>
+  <div class="demo row">
+    <button class="ds-btn ds-btn--primary">保存并沽清</button>
+    <button class="ds-btn ds-btn--brand">恢复售卖</button>
+    <button class="ds-btn">取消</button>
+    <button class="ds-btn" disabled style="opacity:.45;cursor:not-allowed">不可用</button>
+  </div>
+  <div class="note">主操作用墨黑；绿色只表达正向状态，不做主按钮底色。</div>
+
+  <h2>组件 · 表格</h2>
+  <div class="demo">
+    <div class="ds-card" style="max-width:560px">
+      <div class="ds-row ds-row--head" style="grid-template-columns:1fr 76px 88px"><span>菜品</span><span>状态</span><span style="text-align:right">操作</span></div>
+      <div class="ds-row" style="grid-template-columns:1fr 76px 88px">
+        <span style="color:var(--ds-ink-strong)">红烧牛肉面</span>
+        <span class="ds-chip ds-chip--brand">在售</span>
+        <span style="text-align:right"><button class="ds-btn" style="height:24px;font-size:10px">沽清</button></span>
+      </div>
+      <div class="ds-row" style="grid-template-columns:1fr 76px 88px">
+        <span style="color:var(--ds-ink-strong)">极炙和牛拼盘</span>
+        <span class="ds-chip ds-chip--danger">缺货</span>
+        <span style="text-align:right"><button class="ds-btn" style="height:24px;font-size:10px">补货</button></span>
+      </div>
+      <div class="ds-row" style="grid-template-columns:1fr 76px 88px;border-bottom:none">
+        <span style="color:var(--ds-ink-strong)">椒盐鸡软骨</span>
+        <span class="ds-chip ds-chip--warn">待补货</span>
+        <span style="text-align:right"><button class="ds-btn" style="height:24px;font-size:10px">沽清</button></span>
+      </div>
+    </div>
+  </div>
+
+  <h2>组件 · 筛选 chip 组</h2>
+  <div class="demo row">
+    <button class="ds-btn" style="border-color:var(--ds-ink-invert);color:var(--ds-ink-invert)">全部 42</button>
+    <button class="ds-btn">缺货 3</button>
+    <button class="ds-btn">待补货 5</button>
+    <button class="ds-btn">已下架 7</button>
+  </div>
+  <div class="note">选中态只转描边与文字颜色，不填充背景。</div>
+
+  <h2>组件 · 空态与进度</h2>
+  <div class="demo columns">
+    <div style="text-align:center;padding:20px 12px">
+      <div class="ds-label-caps" style="margin-bottom:6px">暂无数据</div>
+      <div style="font-size:10.5px;color:var(--ds-ink-muted)">今日没有新增沽清记录</div>
+    </div>
+    <div>
+      <div style="font-size:10px;color:var(--ds-ink-muted);margin-bottom:6px">打烊盘点进度 <span class="ds-num">62%</span></div>
+      <div style="height:3px;background:var(--ds-line-soft);border-radius:2px">
+        <div style="width:62%;height:100%;background:var(--ds-brand);border-radius:2px"></div>
+      </div>
+      <div style="margin-top:10px;font-size:10px;color:var(--ds-ink-muted);margin-bottom:6px">缺货项占比 <span class="ds-num" style="color:var(--ds-danger)">18%</span></div>
+      <div style="height:3px;background:var(--ds-line-soft);border-radius:2px">
+        <div style="width:18%;height:100%;background:var(--ds-danger);border-radius:2px"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>正例 / 反例</h2>
+  <div class="columns">
+    <div class="do">
+      <b>✓ 正确</b>
+      <div class="ds-card" style="margin-top:8px;padding:10px">
+        <div class="ds-label-caps">今日沽清</div>
+        <div class="ds-num" style="font-size:32px;font-weight:600;line-height:1.1;margin-top:4px">12</div>
+        <div style="font-size:10px;color:var(--ds-ink-muted);margin-top:2px">1px 描边 · 无阴影 · 4px 圆角</div>
+      </div>
+    </div>
+    <div class="dont">
+      <b>✗ 错误</b>
+      <div style="margin-top:8px;padding:12px;background:#fff;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.12)">
+        <div style="font-size:13px;font-weight:700">今日沽清</div>
+        <div style="font-family:ui-monospace,monospace;font-size:30px;font-weight:800;color:#16a34a;margin-top:4px">12</div>
+        <div style="font-size:12px;color:#999;margin-top:2px">8px 圆角 + 阴影 + 绿色数字 + 等宽字体</div>
+      </div>
+    </div>
+  </div>
+  <div class="note">右边这条集合了五个错误：阴影、8px 圆角、700 字重、绿色数字、font-mono。</div>
+
+</div>
+</body>
+</html>
