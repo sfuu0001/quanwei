@@ -112,12 +112,14 @@ const Kpi: React.FC<{
   trendColor?: string;
   /** 底部进度条（0-100）；undefined 时不显示 */
   meter?: number;
+  /** 右上角达成率环（0-100）；undefined 不显示 */
+  ringPct?: number;
   onClick?: () => void;
   muted?: boolean;
   warn?: boolean;
   /** 首帧数据未就绪：显示骨架，避免冷启动显示 0 */
   loading?: boolean;
-}> = ({ label, value, unit, badge, hint, trend, trendColor, meter, onClick, muted, warn, loading }) => (
+}> = ({ label, value, unit, badge, hint, trend, trendColor, meter, onClick, muted, warn, loading, ringPct }) => (
   <button
     type="button"
     onClick={onClick}
@@ -152,9 +154,23 @@ const Kpi: React.FC<{
       )}
     </div>
 
-    <div className={`ops-kpi-value flex items-baseline gap-1 ${muted ? 'text-[var(--gd-ink-muted)]' : ''}`}>
-      {value}
-      {unit && <span className="text-[13px] font-normal text-[var(--gd-ink-muted)]">{unit}</span>}
+    <div className="flex items-center justify-between gap-2">
+      <div className={`ops-kpi-value flex items-baseline gap-1 ${muted ? 'text-[var(--gd-ink-muted)]' : ''}`}>
+        {value}
+        {unit && <span className="text-[13px] font-normal text-[var(--gd-ink-muted)]">{unit}</span>}
+      </div>
+      {ringPct !== undefined && (
+        <div
+          className="w-9 h-9 rounded-full shrink-0 grid place-items-center tabular-nums text-[9.5px] font-semibold"
+          style={{
+            background: `conic-gradient(var(--gd-brand) ${Math.max(0, Math.min(100, ringPct))}%, #f0f0ee 0)`,
+            color: 'var(--gd-ink-strong)'
+          }}
+          title={`达成率 ${Math.round(ringPct)}%`}
+        >
+          <span className="w-7 h-7 rounded-full bg-white grid place-items-center">{Math.round(ringPct)}%</span>
+        </div>
+      )}
     </div>
 
     <div>
@@ -538,6 +554,80 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
     URL.revokeObjectURL(url);
   };
 
+  // 三端对比（今日 vs 昨日同时段）+ 履约漏斗 + 翻台（A3/B1/D2 落地）
+  const channelCompare = useMemo(() => {
+    const nowDate = new Date(now);
+    const todayZero = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
+    const secsToday = Math.max(60000, now - todayZero);
+    const inWin = (o: Order, start: number, end: number) => {
+      const t = new Date(o.createdTime).getTime();
+      return Number.isFinite(t) && t >= start && t < end;
+    };
+    const mk = (ch: 'dine_in' | 'delivery' | 'pickup') => {
+      const today = orders.filter((o) => o.channelType === ch && inWin(o, todayZero, now));
+      const yStart = todayZero - 86400000;
+      const prev = orders.filter((o) => o.channelType === ch && inWin(o, yStart, yStart + secsToday));
+      const rev = today.reduce((a, o) => a + (Number(o.totalAmount) || 0), 0);
+      const prevRev = prev.reduce((a, o) => a + (Number(o.totalAmount) || 0), 0);
+      const deltaPct = prevRev > 0 ? ((rev - prevRev) / prevRev) * 100 : null;
+      return {
+        key: ch,
+        orders: today.length,
+        prevOrders: prev.length,
+        revenue: rev,
+        prevRevenue: prevRev,
+        atv: today.length ? rev / today.length : 0,
+        prevAtv: prev.length ? prevRev / prev.length : 0,
+        deltaPct
+      };
+    };
+    return [mk('delivery'), mk('dine_in'), mk('pickup')];
+  }, [orders, now]);
+
+  // 履约漏斗（环节时间戳优先，历史单按状态推断——与营收页同口径）
+  const fulfillment = useMemo(() => {
+    const inStatus = (o: Order, list: Order['status'][]) => list.includes(o.status);
+    const cnt = (f: (o: Order) => boolean) => orders.filter(f).length;
+    return [
+      { label: '下单', count: orders.length },
+      { label: '接单', count: cnt((o) => Boolean(o.acceptedAt) || inStatus(o, ['cooking', 'ready', 'rider_heading', 'waiting_pickup', 'picked_up', 'delivering', 'completed'])) },
+      { label: '出餐', count: cnt((o) => Boolean(o.readyAt) || inStatus(o, ['ready', 'waiting_pickup', 'picked_up', 'delivering', 'completed'])) },
+      { label: '取餐', count: cnt((o) => (Boolean(o.pickedAt) || inStatus(o, ['picked_up', 'delivering', 'completed'])) && o.channelType !== 'dine_in') },
+      { label: '送达', count: cnt((o) => Boolean(o.deliveredAt) || (o.status === 'completed' && o.channelType === 'delivery')) }
+    ];
+  }, [orders]);
+
+  // 翻台与平均用餐时长（堂食口径）
+  const tableOps = useMemo(() => {
+    const nowDate = new Date(now);
+    const todayZero = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
+    const diners = orders.filter((o) => o.channelType === 'dine_in' && o.status === 'completed' && new Date(o.createdTime).getTime() >= todayZero);
+    const turnover = tables.length ? diners.length / tables.length : 0;
+    const diningTables = tables.filter((t) => t.status === 'dining' && typeof t.elapsedMinutes === 'number');
+    const avgStay = diningTables.length ? diningTables.reduce((a, t) => a + (t.elapsedMinutes || 0), 0) / diningTables.length : null;
+    return { turnover, avgStay, diners: diners.length };
+  }, [orders, tables, now]);
+
+  // H5 布局显隐配置（localStorage 持久化）
+  const [layoutPrefs, setLayoutPrefs] = useState<{ kpi: string[]; charts: string[] }>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('obsidian_ops_layout_v1') || '');
+      if (saved && Array.isArray(saved.kpi)) return saved;
+    } catch { /* ignore */ }
+    return { kpi: ['revenue', 'orders', 'serve', 'occupancy'], charts: ['revenue', 'tables', 'channel', 'payment'] };
+  });
+  const [layoutOpen, setLayoutOpen] = useState(false);
+  const toggleLayout = (group: 'kpi' | 'charts', key: string) => {
+    setLayoutPrefs((prev) => {
+      const cur = prev[group].includes(key);
+      const next = cur ? prev[group].filter((k) => k !== key) : [...prev[group], key];
+      if (next.length === 0) return prev; // 至少保留一项
+      const newState = { ...prev, [group]: next };
+      try { localStorage.setItem('obsidian_ops_layout_v1', JSON.stringify(newState)); } catch { /* ignore */ }
+      return newState;
+    });
+  };
+
   // TOP3 销量（今日，含分端）
   const top3Dishes = useMemo(() => {
     const m = new Map<string, { name: string; qty: number; delivery: number; dine_in: number; pickup: number }>();
@@ -732,8 +822,10 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
         <div className="ops-scroll flex-1 min-w-0 overflow-y-auto">
           {/* ② 巨指标带 */}
           <div className="grid grid-cols-2 min-[1560px]:grid-cols-4 gap-3 p-4 pb-3">
+              {layoutPrefs.kpi.includes('revenue') && (
             <Kpi
               label="今日营收"
+              ringPct={local.revenueTarget > 0 ? (metrics.revenue / local.revenueTarget) * 100 : undefined}
               loading={booting && orders.length === 0}
               value={<RollingNumber value={`¥${fmtMoney(metrics.revenue)}`} />}
               badge={
@@ -757,6 +849,8 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
               meter={local.revenueTarget > 0 ? (metrics.revenue / local.revenueTarget) * 100 : metrics.prevRevenue > 0 ? (metrics.revenue / (metrics.prevRevenue * 1.2)) * 100 : 0}
               onClick={() => jump('analytics')}
             />
+              )}
+              {layoutPrefs.kpi.includes('orders') && (
             <Kpi
               label="在制订单"
               loading={booting && orders.length === 0}
@@ -773,6 +867,8 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
               meter={metrics.totalTables ? Math.min(100, (metrics.inProgress / Math.max(1, metrics.totalTables)) * 100) : 0}
               onClick={() => jump('orders')}
             />
+              )}
+              {layoutPrefs.kpi.includes('serve') && (
             <Kpi
               label="平均出餐"
               loading={booting && orders.length === 0}
@@ -793,6 +889,8 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
               warn={metrics.avgServeMin !== null && metrics.avgServeMin >= OPS_THRESHOLDS.serveTimeoutMin}
               onClick={() => jump('kds')}
             />
+              )}
+              {layoutPrefs.kpi.includes('occupancy') && (
             <Kpi
               label="上座率"
               loading={booting && orders.length === 0}
@@ -813,10 +911,12 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
               meter={metrics.occupancyPct}
               onClick={() => jump('tables')}
             />
+              )}
           </div>
 
           {/* ③ 主图表区 */}
           <div className="px-4 grid grid-cols-1 2xl:grid-cols-2 gap-3">
+            {layoutPrefs.charts.includes('revenue') && (
             <Card
               title="营收曲线 · 5 分钟"
               meta={`近 8 小时 · 累计 ¥${fmtMoney(revenueSeries[revenueSeries.length - 1]?.cum || 0)}`}
@@ -835,10 +935,12 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
                 <RevenueChart points={revenueSeries} height={286} />
               )}
             </Card>
+            )}
 
+            {layoutPrefs.charts.includes('tables') && (
             <Card
               title="台位热区"
-              meta={`${metrics.occupied} 桌在席`}
+              meta={`翻台 ${tableOps.turnover.toFixed(1)} · 接待 ${tableOps.diners} 桌 · 均长 ${tableOps.avgStay ? Math.round(tableOps.avgStay) + 'min' : '—'}`}
               className="h-[320px]"
               onClick={() => jump('tables')}
             >
@@ -912,50 +1014,89 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
                 ))}
               </div>
             </Card>
+            )}
 
-            <Card title="渠道结构 · 今日" meta={`${channels.reduce((s, c) => s + c.count, 0)} 单`} className="h-[220px]">
-              <div className="p-3">
-                <div className="flex h-2.5 w-full overflow-hidden rounded-[1px]">
-                  {channels.map((c) => (
-                    <div
-                      key={c.key}
-                      style={{ width: `${(c.amount / totalChannelAmount) * 100}%`, background: c.color }}
-                      title={`${c.label} ¥${fmtMoney(c.amount)}`}
-                    />
-                  ))}
+            {layoutPrefs.charts.includes('channel') && (
+            <Card title="三端对比 · 今日 vs 昨日同时段" meta={`${channelCompare.reduce((a, c) => a + c.orders, 0)} 单`} className="h-[240px]">
+              <div className="p-3 flex flex-col h-full">
+                {/* 三端对比网格：单量 / 金额 / 客单 / 环比 */}
+                <div className="grid grid-cols-3 gap-2">
+                  {channelCompare.map((c) => {
+                    const label = c.key === 'delivery' ? '外卖' : c.key === 'dine_in' ? '堂食' : '自提';
+                    const up = c.deltaPct !== null && c.deltaPct >= 0;
+                    return (
+                      <button
+                        key={c.key}
+                        type="button"
+                        onClick={() => jump('orders')}
+                        className="border border-[var(--gd-line-soft)] rounded-[4px] p-2 text-left cursor-pointer hover:border-[var(--gd-line-main)] transition-colors"
+                        title={`${label}：今日 ${c.orders} 单 ¥${fmtMoney(c.revenue)} · 昨日同时段 ${c.prevOrders} 单 ¥${fmtMoney(c.prevRevenue)}`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] text-[var(--gd-ink-muted)]">{label}</span>
+                          {c.deltaPct !== null && (
+                            <span
+                              className="text-[9px] px-1 rounded-[2px] tabular-nums"
+                              style={up
+                                ? { background: 'var(--gd-brand-soft)', color: 'var(--gd-brand)' }
+                                : { background: 'rgba(186,26,26,0.07)', color: 'var(--gd-danger)' }}
+                            >
+                              {up ? '▲' : '▼'}{Math.abs(c.deltaPct).toFixed(0)}%
+                            </span>
+                          )}
+                        </div>
+                        <div className="ops-num text-[16px] font-semibold text-[var(--gd-ink-strong)] leading-tight mt-0.5">
+                          ¥{fmtMoney(c.revenue)}
+                        </div>
+                        <div className="ops-num text-[9.5px] text-[var(--gd-ink-muted)] mt-0.5">
+                          {c.orders} 单 · 客单 ¥{c.atv.toFixed(0)}
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
-                <div className="mt-3 space-y-2">
-                  {top3Dishes.length > 0 && (
-                    <div className="mt-2 pt-2 border-t border-[var(--gd-line-soft)] flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[9.5px] text-[var(--gd-ink-muted)] shrink-0">TOP3</span>
-                      {top3Dishes.map((d, i) => (
-                        <span key={d.name} className="text-[9.5px] px-1 py-0.5 rounded-[2px] bg-[var(--gd-brand-soft)] text-[var(--gd-brand)] border border-[var(--gd-brand-line)] tabular-nums truncate max-w-[110px]" title={`${d.name}：${d.qty} 份（外${d.delivery}/堂${d.dine_in}/提${d.pickup}）`}>
-                          {i + 1}. {d.name} ×{d.qty}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                  {channels.map((c) => (
-                    <button
-                      key={c.key}
-                      type="button"
-                      onClick={() => jump('orders')}
-                      className="w-full flex items-center gap-2 text-left cursor-pointer group"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: c.color }} />
-                      <span className="text-[10.5px] text-[var(--gd-ink-body)] group-hover:text-[var(--gd-ink-strong)]">{c.label}</span>
-                      <span className="ops-num text-[10.5px] text-[var(--gd-ink-muted)]">{c.count} 单</span>
-                      <span className="flex-1" />
-                      <span className="ops-num text-[11px] text-[var(--gd-ink-strong)]">¥{fmtMoney(c.amount)}</span>
-                      <span className="ops-num text-[10px] text-[var(--gd-ink-muted)] w-10 text-right">
-                        {((c.amount / totalChannelAmount) * 100).toFixed(0)}%
+
+                {/* 履约漏斗 mini：五段横条 */}
+                <div className="mt-2.5">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[9.5px] uppercase tracking-[0.06em] text-[var(--gd-ink-muted)]">履约漏斗</span>
+                    <span className="text-[9.5px] text-[var(--gd-ink-muted)]">历史单按状态推断</span>
+                  </div>
+                  <div className="grid grid-cols-5 gap-1">
+                    {fulfillment.map((st, i) => {
+                      const base = fulfillment[0].count || 1;
+                      return (
+                        <div key={st.label} className="text-center">
+                          <div className="h-1.5 bg-[var(--gd-line-soft)] rounded-[1px] overflow-hidden">
+                            <div className="h-full bg-[var(--gd-brand)]" style={{ width: `${(st.count / base) * 100}%` }} />
+                          </div>
+                          <div className="ops-num text-[10px] text-[var(--gd-ink-strong)] mt-0.5">{st.count}</div>
+                          <div className="text-[9px] text-[var(--gd-ink-muted)]">{st.label}</div>
+                          {i > 0 && fulfillment[i - 1].count - st.count > 0 && (
+                            <div className="text-[8.5px] text-[var(--gd-danger)] tabular-nums">-{fulfillment[i - 1].count - st.count}</div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* TOP3 销量 chips */}
+                {top3Dishes.length > 0 && (
+                  <div className="mt-auto pt-2 border-t border-[var(--gd-line-soft)] flex items-center gap-1.5 flex-wrap">
+                    <span className="text-[9.5px] text-[var(--gd-ink-muted)] shrink-0">TOP3</span>
+                    {top3Dishes.map((d, i) => (
+                      <span key={d.name} className="text-[9.5px] px-1 py-0.5 rounded-[2px] bg-[var(--gd-brand-soft)] text-[var(--gd-brand)] border border-[var(--gd-brand-line)] tabular-nums truncate max-w-[110px]" title={`${d.name}：${d.qty} 份（外${d.delivery}/堂${d.dine_in}/提${d.pickup}）`}>
+                        {i + 1}. {d.name} ×{d.qty}
                       </span>
-                    </button>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </Card>
+            )}
 
+            {layoutPrefs.charts.includes('payment') && (
             <Card title="支付方式 · 今日" meta={`${payments.reduce((s, p) => s + p.count, 0)} 笔`} className="h-[220px]">
               {payments.length === 0 ? (
                 <Empty icon={<BarChart3 className="w-4 h-4" />} title="今日暂无支付记录" desc="完成第一笔收款后会展示渠道占比" />
@@ -995,6 +1136,7 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
               </div>
               )}
             </Card>
+            )}
           </div>
 
           {/* ⑤ 事件流 */}
