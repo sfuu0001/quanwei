@@ -122,3 +122,31 @@ src/
 2. 新增 `src/index.ts` —— 统一导出入口；
 3. 新增 props 数据注入与默认回退机制；
 4. 其余子组件、类型、mock 数据均保持原样。
+
+---
+
+## 📚 项目文档索引（2026-11-23 增补）
+
+> 历史档案库：`C:\Users\Public\WBShared\流动餐车-UrbanRadar-3210基准版`（11-19 整理，只读）。
+> 本周（11-22 ~ 11-23）产出的方案与审计已同步归档至其 `03-文档/方案/2026W47-运营周/`。
+
+### 本周交付索引
+
+| 文档 | 内容 | 状态 |
+|---|---|---|
+| `deliverables/ops-deck-audit/FUNCTION-AUDIT.md` | 运营大屏功能审计（34 项） | 方案 |
+| `deliverables/ops-deck-audit/FUNCTION-AUDIT-II.md` | 深层审计：口径/场景/健康度（+28 项） | 方案 |
+| `deliverables/ops-deck-audit/DEFECT-AUDIT.md` | 功能缺陷 22 条（逐条到行号） | P0 已修 |
+| `deliverables/ops-deck-audit/UI-DEFECT-AUDIT.md` | UI 缺陷 21 条（对比度实测） | 已修 |
+| `deliverables/ops-deck-audit/UI-DESIGN.md` | 大屏 UI 设计说明书（v2） | 已实施 |
+| `deliverables/analytics-redesign/DETAILED-SPEC.md` | 营收/订单详细设计（三端=外卖/堂食/自提） | P0 已实施 |
+| `deliverables/perf-audit/PERF-AUDIT.md` | 性能审计（带宽瓶颈诊断） | 方案 |
+| `deliverables/realtime-hotfix/REALTIME-DESIGN.md` | 广播引擎诊断 + 三道兜底 | 已上线 |
+| `deliverables/design-tokens/` | 设计令牌 + 视觉母版（design-master.css） | 可复用 |
+
+### 引擎能力速查（新增）
+
+- 实时广播：三通道 + 回执自证 + rev 持久化 + 云端对账兜底 + 网关 sinceRev 断线补发
+  → 诊断：`getRealtimeDiag()`；对账事件：`obsidian_rt_reconcile`；诊断面板：运营总控 → 漏斗与容灾
+- 订单环节时间戳：`acceptedAt/readyAt/pickedAt/deliveredAt`（漏斗与时效数据源）
+- 沽清云端补推停车告警：`obsidian_dish_patch_parked` 事件（App 内 5 分钟节流 toast）
