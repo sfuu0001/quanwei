@@ -72,6 +72,14 @@ node scripts/verify-prod-smoke.mjs <版本号>  # 冒烟：12 项，需传 build
   （`/.cloud/database/rest/*` 反代 3100、`/ws` 反代 3200、`/api/sms/*` 反代 3300、
   assets 一年 immutable、`try_files {path} /index.html`、`encode gzip`）
 - 证书：Let's Encrypt，Caddy 自动签发续期；域名走 HTTP/2
+- **端口实测（2026-11-25 18:45 `ss -lnt`，别凭记忆）**：对外只有 22 / 80 / 443；其余全绑 `127.0.0.1`：
+  `3100` PostgREST 主库（`/etc/postgrest/foodtruck.conf`，anon role `foodtruck_app`）、
+  `3101` PostgREST 服务库（`foodtruck-svc.conf`，role `foodtruck_svc`，**Caddy 未代理，公网打不进**）、
+  `3200` ws-gateway（node 20.20.2）、`3300` sms-service、`5432` postgres 16.15、`2019` Caddy admin API。
+  版本：Ubuntu 24.04.2 / Caddy 2.6.2 / PostgREST 12.2.3。
+  Caddyfile 98 行，两块剔除注释后 43/42 行**仅 site 地址行不同**；`root * /var/www/foodtruck` 与 `reverse_proxy` 各 6 处。
+  `:80` 实测返回 200 **不跳转** HTTPS。h3 由 `Alt-Svc: h3=":443"` 广播；本机 curl 8.19.0 未编译 HTTP2，协商只能是 1.1（客户端限制）。
+  完整文档：`docs/规范-线上端口与菜品沽清视觉-2026-11-25.md`
 - **构建指纹**：版本串只绑源码内容（`vite.config.ts` → `resolveBuildStamp()`，`v2.9.<构建输入 sha1 前8>`，脏树加 `-dirty.<diff6>`）；
   禁止任何构建时刻量进包，否则增量发布退化成全量（历史实测：改一页 = 139 分片换名 + 7MB 上传）
 - `latest.meta` = `COMMIT TS build= node= lock=`；发布前自检：连续两次 build 的 `dist/index.html` md5 必须一致，无改动 `--dry-run` 必须 0 分片 0KB
