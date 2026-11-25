@@ -44,3 +44,7 @@ scripts/*.html
 # 交付包：源码切片与清单入库；压缩包不入库（二进制重复），
 # 也避免未跟踪文件阻断 deploy-prod.sh 的「git 干净」检查
 deliverables/*.zip
+
+# 运营台截图探针产物（2026-11-25）
+.verify/*.png
+.verify/orders.json

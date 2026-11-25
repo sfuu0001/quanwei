@@ -3931,6 +3931,9 @@ function MainAppContent() {
         ? 'VIP 优先现制中'
         : '餐车现制中',
       createdTime: timeStr,
+      // 【2026-11-25 修】createdTime 是纯时间（"13:23:04"），没有日期。
+      // 运营台按日聚合（今日营收/昨日同时段/营收曲线）必须有 ISO 锚点，否则全为 0。
+      updatedAt: now.toISOString(),
       estimatedDeliveryTime: isDineIn ? '约 8-10 分钟传菜上桌' : '约 12 分钟后',
       etaMinutes: isDineIn ? 8 : 12,
       courierName: isDineIn ? undefined : '黑曜石专线急速送餐员 (专线 01)',

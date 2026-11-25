@@ -539,10 +539,18 @@ export function orderToRow(order: Order): Record<string, unknown> {
 
 export function rowToOrder(row: unknown): Order | null {
   try {
-    const r = row as { payload?: unknown };
+    const r = row as { payload?: unknown; updated_at?: unknown };
     const payload = r?.payload;
     if (payload && typeof payload === 'object') {
-      return payload as Order;
+      const order = { ...(payload as Order) };
+      // 【2026-11-25 修】把行级 ISO 时间戳回填到订单。
+      // 原因：payload.createdTime 是纯时间（"12:36:20"，无日期），运营台按日聚合时
+      // new Date('12:36:20') = Invalid Date → 今日营收/昨日对比/曲线全为 0。
+      // 行上的 updated_at 是 ISO（"2026-11-18T16:30:31.474+08:00"），是唯一的日期锚点。
+      // 不覆盖 payload 自带的值（部分单 payload.updatedAt 已是 ISO）。
+      const rowTs = typeof r.updated_at === 'string' ? r.updated_at : undefined;
+      if (rowTs && !order.updatedAt) order.updatedAt = rowTs;
+      return order;
     }
     return null;
   } catch {

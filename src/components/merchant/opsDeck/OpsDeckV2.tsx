@@ -25,6 +25,7 @@ import {
   useRevenueSeries,
   useChannelSplit,
   usePaymentSplit,
+  orderMs,
   OPS_THRESHOLDS,
   type OpsAnomaly
 } from './useOpsDeckData';
@@ -586,7 +587,7 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
     const todayZero = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
     const secsToday = Math.max(60000, now - todayZero);
     const inWin = (o: Order, start: number, end: number) => {
-      const t = new Date(o.createdTime).getTime();
+      const t = orderMs(o);
       return Number.isFinite(t) && t >= start && t < end;
     };
     const mk = (ch: 'dine_in' | 'delivery' | 'pickup') => {
@@ -627,7 +628,7 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
   const tableOps = useMemo(() => {
     const nowDate = new Date(now);
     const todayZero = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
-    const diners = orders.filter((o) => o.channelType === 'dine_in' && o.status === 'completed' && new Date(o.createdTime).getTime() >= todayZero);
+    const diners = orders.filter((o) => o.channelType === 'dine_in' && o.status === 'completed' && orderMs(o) >= todayZero);
     const turnover = tables.length ? diners.length / tables.length : 0;
     const diningTables = tables.filter((t) => t.status === 'dining' && typeof t.elapsedMinutes === 'number');
     const avgStay = diningTables.length ? diningTables.reduce((a, t) => a + (t.elapsedMinutes || 0), 0) / diningTables.length : null;
@@ -660,7 +661,7 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
     const nowDate = new Date(now);
     const startOfToday = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
     for (const o of orders) {
-      const t = new Date(o.createdTime).getTime();
+      const t = orderMs(o);
       if (!Number.isFinite(t) || t < startOfToday) continue;
       const ch = o.channelType;
       for (const it of o.items) {

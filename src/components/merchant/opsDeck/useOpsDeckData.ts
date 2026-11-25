@@ -169,11 +169,42 @@ const VOID_STATUS: Order['status'][] = ['cancelled', 'refunded', 'merchant_rejec
 const sameDay = (a: Date, b: Date) =>
   a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 
-const toMs = (s?: string): number => {
-  if (!s) return 0;
-  const t = new Date(s).getTime();
-  return Number.isFinite(t) ? t : 0;
+/** 纯时间格式：09:05 / 12:36:20（这是本项目 order.createdTime 的真实格式） */
+const TIME_ONLY_RE = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/;
+
+/**
+ * 订单时间 → 绝对毫秒。
+ * - 带日期（ISO / "2026-11-25 13:23:04"）直接解析
+ * - 纯时间用 anchorIso 的日期补全；无 anchor 时按「今天」
+ *
+ * 历史 bug（2026-11-25 修）：`new Date('13:23:04')` 在 V8 里是 Invalid Date，
+ * 原实现直接返回 0，导致 `t >= startOfToday` 恒 false —— 今日营收 / 昨日同时段 /
+ * 营收曲线 / 营收趋势 / 平均出餐 全部恒为 0/空，而大屏看起来"正常渲染"。
+ */
+const toMs = (value?: string, anchorIso?: string): number => {
+  if (!value) return 0;
+  const direct = new Date(value).getTime();
+  if (Number.isFinite(direct)) return direct;
+  const m = TIME_ONLY_RE.exec(value.trim());
+  if (!m) return 0;
+  const anchorMs = anchorIso ? new Date(anchorIso).getTime() : NaN;
+  const base = Number.isFinite(anchorMs) ? new Date(anchorMs) : new Date();
+  return new Date(
+    base.getFullYear(),
+    base.getMonth(),
+    base.getDate(),
+    Number(m[1]),
+    Number(m[2]),
+    Number(m[3] || 0)
+  ).getTime();
 };
+
+/**
+ * 订单自身的时间基准。
+ * createdTime 是纯时间（无日期），用 updatedAt（ISO，云端行级 updated_at 回填）补日期；
+ * 没有 createdTime 时退化到 updatedAt。
+ */
+export const orderMs = (o: Order): number => toMs(o.createdTime, o.updatedAt) || toMs(o.updatedAt);
 
 /** 数据新鲜度窗口：超过 12 小时的单不再参与「超时」判定。
  *  原因：演示/历史数据的 createdTime 可能是几天甚至几年前，
@@ -199,7 +230,7 @@ export function useOpsMetrics(
     const elapsedToday = now - startOfToday;
 
     const todayOrders = orders.filter((o) => {
-      const t = toMs(o.createdTime);
+      const t = orderMs(o);
       return t >= startOfToday && !VOID_STATUS.includes(o.status);
     });
 
@@ -209,7 +240,7 @@ export function useOpsMetrics(
     const prevWindowEnd = startOfYesterday + elapsedToday;
     const prevRevenue = orders
       .filter((o) => {
-        const t = toMs(o.createdTime);
+        const t = orderMs(o);
         return t >= startOfYesterday && t <= prevWindowEnd && !VOID_STATUS.includes(o.status);
       })
       .reduce((sum, o) => sum + (Number(o.totalAmount) || 0), 0);
@@ -220,8 +251,8 @@ export function useOpsMetrics(
 
     // 平均出餐：近 50 单已完成，剔除 > 60 分钟异常值
     const serveDurations = orders
-      .filter((o) => o.status === 'completed' && now - toMs(o.createdTime) <= FRESH_MS)
-      .map((o) => (toMs(o.updatedAt) - toMs(o.createdTime)) / 60000)
+      .filter((o) => o.status === 'completed' && now - orderMs(o) <= FRESH_MS)
+      .map((o) => (toMs(o.updatedAt) - orderMs(o)) / 60000)
       .filter((m) => m > 0 && m <= 60)
       .sort((a, b) => a - b)
       .slice(-50);
@@ -241,7 +272,7 @@ export function useOpsMetrics(
     const revenueTrend: number[] = new Array(12).fill(0);
     const orderTrend: number[] = new Array(12).fill(0);
     for (const o of todayOrders) {
-      const t = toMs(o.createdTime);
+      const t = orderMs(o);
       if (t < trendFrom) continue;
       const idx = Math.min(11, Math.floor((t - trendFrom) / BUCKET_MS));
       revenueTrend[idx] += Number(o.totalAmount) || 0;
@@ -300,11 +331,11 @@ export function useOpsAnomalies(
     const list: OpsAnomaly[] = [];
 
     // 1) 出餐超时：制作中且超过阈值
-    const cooking = orders.filter((o) => o.status === 'cooking' && now - toMs(o.createdTime) <= FRESH_MS);
+    const cooking = orders.filter((o) => o.status === 'cooking' && now - orderMs(o) <= FRESH_MS);
     const overServed = cooking
       .map((o) => ({
         o,
-        min: Math.floor((now - toMs(o.createdTime)) / 60000)
+        min: Math.floor((now - orderMs(o)) / 60000)
       }))
       .filter((x) => x.min >= OPS_THRESHOLDS.serveTimeoutMin)
       .sort((a, b) => b.min - a.min);
@@ -326,8 +357,8 @@ export function useOpsAnomalies(
 
     // 2) 待接单超时
     const pending = orders
-      .filter((o) => o.status === 'pending' && now - toMs(o.createdTime) <= FRESH_MS)
-      .map((o) => ({ o, min: Math.floor((now - toMs(o.createdTime)) / 60000) }))
+      .filter((o) => o.status === 'pending' && now - orderMs(o) <= FRESH_MS)
+      .map((o) => ({ o, min: Math.floor((now - orderMs(o)) / 60000) }))
       .filter((x) => x.min >= OPS_THRESHOLDS.pendingTimeoutMin);
 
     if (pending.length) {
@@ -478,10 +509,10 @@ export function useOpsEvents(orders: Order[], now: number, aggTick: number): Ops
     void now;
     void aggTick;
     return orders
-      .filter((o) => toMs(o.updatedAt) > 0 || toMs(o.createdTime) > 0)
+      .filter((o) => toMs(o.updatedAt) > 0 || orderMs(o) > 0)
       .map((o) => ({
         id: o.id,
-        at: toMs(o.updatedAt) || toMs(o.createdTime),
+        at: toMs(o.updatedAt) || orderMs(o),
         text: `${o.orderNo || o.id} · ${STATUS_TEXT[o.status] || o.status}${
           o.tableCode ? ` · ${o.tableCode}` : ''
         } · ¥${(Number(o.totalAmount) || 0).toFixed(2)}`,
@@ -511,7 +542,7 @@ export function useRevenueSeries(orders: Order[], now: number, slowTick: number)
 
     for (const o of orders) {
       if (VOID_STATUS.includes(o.status)) continue;
-      const t = toMs(o.createdTime);
+      const t = orderMs(o);
       if (t < start || t > end) continue;
       const idx = Math.min(buckets - 1, Math.floor((t - start) / BUCKET_MS));
       amounts[idx] += Number(o.totalAmount) || 0;
@@ -530,7 +561,7 @@ export function useChannelSplit(orders: Order[], now: number, slowTick: number):
     void slowTick;
     const nowDate = new Date(now);
     const startOfToday = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
-    const today = orders.filter((o) => toMs(o.createdTime) >= startOfToday && !VOID_STATUS.includes(o.status));
+    const today = orders.filter((o) => orderMs(o) >= startOfToday && !VOID_STATUS.includes(o.status));
 
     const buckets: Record<ChannelSlice['key'], ChannelSlice> = {
       dine_in: { key: 'dine_in', label: '堂食', count: 0, amount: 0, color: 'var(--gd-brand)' },
@@ -554,7 +585,7 @@ export function usePaymentSplit(orders: Order[], now: number, slowTick: number):
     void slowTick;
     const nowDate = new Date(now);
     const startOfToday = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
-    const today = orders.filter((o) => toMs(o.createdTime) >= startOfToday && !VOID_STATUS.includes(o.status));
+    const today = orders.filter((o) => orderMs(o) >= startOfToday && !VOID_STATUS.includes(o.status));
 
     const labels: Record<string, string> = {
       wechat: '微信',
