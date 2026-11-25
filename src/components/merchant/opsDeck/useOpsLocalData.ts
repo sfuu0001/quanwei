@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { getLinkedPrinters, isSessionAvailable } from '../../../utils/linkedPrinterStore';
+import { INITIAL_STAFF_MEMBERS } from '../../../data/merchantExtendedMockData';
 
 /* ============================================================================
  * 总览台 · 本地兜底数据源（2026-11-23）
@@ -175,7 +176,11 @@ export function useOpsLocalData(aggTick: number, bump: number = 0): OpsLocalData
     // ---- 在岗人员 ----
     let staff = { onDuty: 0, total: 0, names: [] as string[] };
     try {
-      const list = readJson<{ name?: string; status?: string }[]>('obsidian_staff_members', []);
+      // 本地名单为空（换设备/未同步）时回退内置种子，保证「指派」始终可用
+      let list = readJson<{ name?: string; status?: string }[]>('obsidian_staff_members', []);
+      if (!list.length) {
+        list = INITIAL_STAFF_MEMBERS.map((m) => ({ name: m.name, status: m.status }));
+      }
       const onDuty = list.filter((m) => m.status === 'active' || m.status === 'on_break');
       staff = {
         onDuty: onDuty.length,
