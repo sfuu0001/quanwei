@@ -79,6 +79,25 @@ node scripts/verify-prod-smoke.mjs <版本号>  # 冒烟：12 项，需传 build
 - **并发纪律**：`git status` 出现不属于自己的改动 → 立刻停手，改走任务树 `scripts/session-new.sh`；主树只合并不开发
 - 部署闸门：脏树拒发、保留集为空不清理、首次切增量先整站兜底、服务器部署锁 `/tmp/wb-deploy.lock`、源码新鲜度守卫（线上 commit 必须是本次 HEAD 祖先）
 
+### 线上真值（2026-11-25 13:12 实测，三方一致）
+
+| 项 | 值 |
+|---|---|
+| 生产 commit | `472b7ad` fix(ops-deck): 员工名单为空时回退内置种子 |
+| 部署批次 | `20261125-115910`（109 分片，站点根 assets 累计 491 文件） |
+| 构建戳 | `v2.9.3f240b78`（node 22.22.2 / lock `d1c877bb`） |
+| entry | `assets/index-RsK2rtvT.js` · md5 `50939cf4eb20e2c8e68f62bdff84e3e8` · 133,670 B |
+| index.html | md5 `21e8fc5cd6a3c30200af575b9e43b96b` · 24,613 B |
+| shared-utils | `assets/shared-utils-cHf1u7Pt.js` · md5 `dab8af691f641e16f0eb375010a3a54f` · 855,154 B |
+
+**核实三步（缺一不可，任一不一致即停手）**：
+1. 服务器：`sudo -n cat /var/www/foodtruck-bak/releases/latest.meta` + `md5sum /var/www/foodtruck/index.html`
+2. HTTPS 实取：`curl -s --noproxy '*' https://urbradar.com/ | md5sum`——**必须 `--noproxy`**，且 `%{remote_ip}` 应是 `8.218.78.55`；落到 CF 段说明代理没关（曾实测被调度到 LAX，慢 10×）
+3. 本地：`md5sum dist/index.html`
+
+> 构建戳**不在** index.html 里，藏在 `assets/shared-utils-*.js` 的 `const _t="v2.9.xxxxxxxx"`——grep index.html 找不到是正常的，别误判成构建退化。
+> Caddy root 共 6 处（`:80` 与 `urbradar.com` 两个 site 块各 3 处）全指向 `/var/www/foodtruck`，改根目录要一处不漏。
+
 ---
 
 ## 三、性能基线（430×932 冷缓存，2026-11-21）
