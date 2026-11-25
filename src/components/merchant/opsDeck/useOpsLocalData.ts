@@ -35,6 +35,7 @@ export interface AckMap {
 }
 
 const ACK_KEY = 'obsidian_ops_ack_v1';
+const ASSIGN_KEY = 'obsidian_ops_assign_v1';
 const TARGET_KEY = 'obsidian_revenue_target_daily';
 const ACK_TTL = 30 * 60 * 1000;
 
@@ -99,6 +100,23 @@ export interface OpsLocalData {
   printerOffline: number;
   acks: AckMap;
   revenueTarget: number;
+  /** 骑手运力（来自骑手端活跃配送单存储）：待取 / 在途 / 单号样例 */
+  rider: { pickup: number; delivering: number; samples: string[] };
+  /** 在岗人员（员工中心）：在岗数 / 总数 / 可指派姓名 */
+  staff: { onDuty: number; total: number; names: string[] };
+  /** 异常指派（本机）：anomalyId → 员工姓名 */
+  assignments: Record<string, string>;
+}
+
+export function readAssignments(): Record<string, string> {
+  try { return JSON.parse(sessionStorage.getItem(ASSIGN_KEY) || '{}') || {}; } catch { return {}; }
+}
+
+export function setAssignment(anomalyId: string, staffName: string): void {
+  const map = readAssignments();
+  if (staffName) map[anomalyId] = staffName;
+  else delete map[anomalyId];
+  try { sessionStorage.setItem(ASSIGN_KEY, JSON.stringify(map)); } catch { /* ignore */ }
 }
 
 /** 跟随聚合节奏读取本地兜底数据（deps 用 aggTick 驱动 30s 刷新） */
@@ -142,15 +160,41 @@ export function useOpsLocalData(aggTick: number, bump: number = 0): OpsLocalData
       printerOffline = list.filter((d) => !isSessionAvailable(d.id)).length;
     } catch { /* ignore */ }
 
+    // ---- 骑手运力 ----
+    let rider = { pickup: 0, delivering: 0, samples: [] as string[] };
+    try {
+      const list = readJson<{ orderNo?: string; phase?: string; pickupVerified?: boolean }[]>('obsidian_rider_active_orders', []);
+      const pickupList = list.filter((o) => o.phase === 'pickup' && !o.pickupVerified);
+      rider = {
+        pickup: pickupList.length,
+        delivering: list.filter((o) => o.phase === 'dropoff').length,
+        samples: pickupList.slice(0, 3).map((o) => o.orderNo || '—')
+      };
+    } catch { /* ignore */ }
+
+    // ---- 在岗人员 ----
+    let staff = { onDuty: 0, total: 0, names: [] as string[] };
+    try {
+      const list = readJson<{ name?: string; status?: string }[]>('obsidian_staff_members', []);
+      const onDuty = list.filter((m) => m.status === 'active' || m.status === 'on_break');
+      staff = {
+        onDuty: onDuty.length,
+        total: list.length,
+        names: onDuty.map((m) => m.name || '').filter(Boolean).slice(0, 12)
+      };
+    } catch { /* ignore */ }
+
     return {
       lowStock,
       lastShift,
       printerTotal,
       printerOffline,
-      revenueTarget: getRevenueTarget()
+      revenueTarget: getRevenueTarget(),
+      rider,
+      staff
     };
   }, [aggTick, bump]);
 
   // acks 每次渲染新鲜读取（读 sessionStorage 极便宜）：点击「知道了」立即生效，不等 5s 聚合 tick
-  return { ...base, acks: readAcks() };
+  return { ...base, acks: readAcks(), assignments: readAssignments() };
 }

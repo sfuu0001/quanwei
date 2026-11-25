@@ -29,7 +29,7 @@ import {
   type OpsAnomaly
 } from './useOpsDeckData';
 import { RollingNumber, Sparkline } from './OpsDeckPrimitives';
-import { useOpsLocalData, ackAnomaly, ackAllCurrent, type LowStockItem } from './useOpsLocalData';
+import { useOpsLocalData, ackAnomaly, ackAllCurrent, setAssignment, type LowStockItem } from './useOpsLocalData';
 import { RevenueChart } from './RevenueChart';
 
 /* ============================================================================
@@ -233,7 +233,13 @@ const AnomalyBand: React.FC<{
   onToggleExpand?: (id: string) => void;
   /** 导出异常清单 */
   onExport?: () => void;
-}> = ({ items, collapsed, onToggle, onJump, booting, onAck, expandedIds, onToggleExpand, onExport }) => {
+  /** 可指派的在岗员工姓名 */
+  staffNames?: string[];
+  /** 当前指派映射 */
+  assignments?: Record<string, string>;
+  /** 指派回调 */
+  onAssign?: (id: string, name: string) => void;
+}> = ({ items, collapsed, onToggle, onJump, booting, onAck, expandedIds, onToggleExpand, onExport, staffNames, assignments, onAssign }) => {
   if (collapsed) {
     return (
       <aside className="w-14 shrink-0 border-l border-[var(--gd-line-section)] flex flex-col items-center py-2 gap-2">
@@ -303,6 +309,25 @@ const AnomalyBand: React.FC<{
                   <span className="text-[11px] font-semibold text-[var(--gd-ink-strong)]">{it.title}</span>
                   <span className={`ops-num text-[11px] font-semibold ${s.text}`}>{it.count}</span>
                   <span className="flex-1" />
+                  {assignments?.[it.id] ? (
+                    <span className="text-[9px] px-1 rounded-[2px] bg-[var(--gd-info-soft)] border border-[rgba(28,85,152,0.24)] text-[var(--gd-info)] shrink-0">
+                      {assignments[it.id]}
+                    </span>
+                  ) : staffNames && staffNames.length > 0 ? (
+                    <select
+                      value=""
+                      onClick={(e) => e.stopPropagation()}
+                      onChange={(e) => { e.stopPropagation(); onAssign?.(it.id, e.target.value); }}
+                      className="text-[9px] h-4 px-0.5 rounded-[2px] border border-[var(--gd-line-main)] bg-white text-[var(--gd-ink-muted)] cursor-pointer shrink-0"
+                      title="指派处理人"
+                      aria-label={`指派 ${it.title} 的处理人`}
+                    >
+                      <option value="">指派</option>
+                      {staffNames.map((n) => (
+                        <option key={n} value={n}>{n}</option>
+                      ))}
+                    </select>
+                  ) : null}
                   {it.acked ? (
                     <span className="text-[9px] text-[var(--gd-ink-muted)] border border-[var(--gd-line-soft)] px-1 rounded-[2px]">已消音</span>
                   ) : (
@@ -438,7 +463,8 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
   const anomalies = useOpsAnomalies(
     orders, tables, dishes, now, ticker.aggTick,
     { lowStock: local.lowStock, printerOffline: local.printerOffline, printerTotal: local.printerTotal,
-      lastShiftCashDiff: local.lastShift?.cashDiff, lastShiftReason: local.lastShift?.diffReasonText },
+      lastShiftCashDiff: local.lastShift?.cashDiff, lastShiftReason: local.lastShift?.diffReasonText,
+      riderPickup: local.rider.pickup, riderDelivering: local.rider.delivering, riderSamples: local.rider.samples },
     local.acks
   );
   const events = useOpsEvents(orders, now, ticker.aggTick);
@@ -740,6 +766,17 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
           <span className="ops-num text-[10.5px] text-[var(--gd-ink-muted)]">:{clock.ss}</span>
         </div>
 
+        {local.staff.total > 0 && (
+          <button
+            type="button"
+            onClick={() => jump('staff_center')}
+            className="text-[10.5px] px-1.5 py-0.5 rounded-[2px] border border-[var(--gd-line-section)] bg-[var(--gd-surface)] text-[var(--gd-ink-muted)] hover:text-[var(--gd-ink-strong)] cursor-pointer tabular-nums"
+            title={`在岗 ${local.staff.onDuty} 人 / 共 ${local.staff.total} 人（点开员工中心）`}
+          >
+            在岗 {local.staff.onDuty}/{local.staff.total}
+          </button>
+        )}
+
         {stocktake && (
           <span
             className="text-[10.5px] px-1.5 py-0.5 rounded-[2px] tabular-nums"
@@ -1017,7 +1054,7 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
             )}
 
             {layoutPrefs.charts.includes('channel') && (
-            <Card title="三端对比 · 今日 vs 昨日同时段" meta={`${channelCompare.reduce((a, c) => a + c.orders, 0)} 单`} className="h-[240px]">
+            <Card title="三端对比 · 今日 vs 昨日同时段" meta={`${channelCompare.reduce((a, c) => a + c.orders, 0)} 单 · 骑手待取 ${local.rider.pickup} / 在途 ${local.rider.delivering}`} className="h-[240px]">
               <div className="p-3 flex flex-col h-full">
                 {/* 三端对比网格：单量 / 金额 / 客单 / 环比 */}
                 <div className="grid grid-cols-3 gap-2">
@@ -1201,6 +1238,9 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
           expandedIds={expandedIds}
           onToggleExpand={(id) => setExpandedIds((prev) => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; })}
           onExport={exportAnomaliesCsv}
+          staffNames={local.staff.names}
+          assignments={local.assignments}
+          onAssign={(id, name) => { setAssignment(id, name); setAckBump((v) => v + 1); }}
         />
 
       {/* 营收目标设置弹层（A1 的配置入口） */}

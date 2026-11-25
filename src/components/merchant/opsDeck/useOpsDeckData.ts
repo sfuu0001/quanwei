@@ -119,7 +119,7 @@ export interface OpsAnomaly {
   detail: string;
   /** 点击跳转的页签 id */
   tab?: string;
-  kind: 'serve_timeout' | 'pending_timeout' | 'refund' | 'soldout' | 'table_long_stay' | 'low_stock' | 'printer_offline' | 'shift_diff';
+  kind: 'serve_timeout' | 'pending_timeout' | 'refund' | 'soldout' | 'table_long_stay' | 'low_stock' | 'printer_offline' | 'shift_diff' | 'rider_capacity';
   /** 30 分钟内被值班经理确认过：不再脉冲，视觉降级 */
   acked?: boolean;
   /** 展开明细（最多 3 条）：spec §10「每条可展开首 3 条明细」 */
@@ -288,6 +288,10 @@ export function useOpsAnomalies(
     printerTotal?: number;
     lastShiftCashDiff?: number;
     lastShiftReason?: string;
+    /** 骑手端待取/在途（B2） */
+    riderPickup?: number;
+    riderDelivering?: number;
+    riderSamples?: string[];
   },
   acks?: Record<string, number>
 ): OpsAnomaly[] {
@@ -409,6 +413,20 @@ export function useOpsAnomalies(
         count: 1,
         detail: `上次交班差异 ¥${Math.abs(extra.lastShiftCashDiff).toFixed(2)}${extra.lastShiftReason ? ' · ' + extra.lastShiftReason : ''}`,
         tab: 'shifts'
+      });
+    }
+
+    // 4.8) 骑手运力不足（B2）：待取积压，超过 3 单警告、6 单严重
+    if (extra?.riderPickup && extra.riderPickup > 0 && extra.riderPickup >= 3) {
+      list.push({
+        id: 'rider_capacity',
+        kind: 'rider_capacity',
+        severity: extra.riderPickup >= 6 ? 'danger' : 'warn',
+        title: '骑手运力不足',
+        count: extra.riderPickup,
+        detail: `待取 ${extra.riderPickup} 单 · 在途 ${extra.riderDelivering ?? 0} 单`,
+        items: (extra.riderSamples && extra.riderSamples.length ? extra.riderSamples : []).map((no) => `待取 · ${no}`),
+        tab: 'orders'
       });
     }
 
