@@ -140,3 +140,6 @@ node scripts/verify-prod-smoke.mjs <版本号>  # 冒烟：12 项，需传 build
 2. 长期有效的结论才写本文件；流水、过程、一次性数值写日志。
 3. 状态类结论（生产指纹、模块数、性能数字）**必须带日期**，改了就在原处更新而不是再写一条。
 4. 不允许在 WorkBuddy 工作区目录或档案库里另建记忆副本；那里只留指向本目录的一行指针。
+5. **凭证只写位置不写值**：`wbpk_` / `LTAI` / `SecretId` / `SecretKey` / 密码 → 只写「见服务器 `sms.env` / `Caddyfile`」；发现明文先脱敏再合并（2026-11-25 已脱敏 4 处）。
+6. **收尾跑自检**：`node scripts/memory-audit.mjs`（唯一性 / 凭证 / 入库 / 脏树 / 日志日期），FAIL 必须清零；过程记录写 `docs/sessions/`。
+7. 本目录**已纳入 git**（`.gitignore`：`.workbuddy/*` + `!.workbuddy/memory/`），改错可 `git diff` 回溯。
