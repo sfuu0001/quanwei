@@ -48,3 +48,6 @@ deliverables/*.zip
 # 运营台截图探针产物（2026-11-25）
 .verify/*.png
 .verify/orders.json
+
+# 运营台视觉预览跳板（仅本地用，不进构建产物）
+public/ops-preview.html

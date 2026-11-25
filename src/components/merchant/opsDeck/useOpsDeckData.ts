@@ -148,8 +148,19 @@ export interface ChannelSlice {
   color: string;
 }
 
+export type PaymentKey =
+  | 'wechat'
+  | 'alipay'
+  | 'cash'
+  | 'member'
+  | 'card'
+  | 'dcep'
+  | 'enterprise'
+  | 'pos'
+  | 'unknown';
+
 export interface PaymentSlice {
-  key: 'wechat' | 'alipay' | 'cash' | 'member' | 'unknown';
+  key: PaymentKey;
   label: string;
   count: number;
   amount: number;
@@ -608,6 +619,49 @@ export function useChannelSplit(orders: Order[], now: number, slowTick: number):
   }, [orders, now, slowTick]);
 }
 
+export const PAY_LABELS: Record<PaymentKey, string> = {
+  wechat: '微信',
+  alipay: '支付宝',
+  cash: '现金',
+  member: '会员储值',
+  card: '银联 / 云闪付',
+  dcep: '数字人民币',
+  enterprise: '企业餐补',
+  pos: 'POS 刷卡',
+  unknown: '未标记'
+};
+
+/**
+ * 归一化支付方式。
+ *
+ * 【2026-11-25 修】原来只读 `o.payMethod`，但真实下单链路写的是 `o.paymentMethod`
+ * （App.tsx `paymentMethod: paymentMethod || 'wechat'`，取值来自结账页的 channelId：
+ * wechat / alipay / card / dcep / enterprise），所以支付分布卡永远只有「未标记」一条。
+ *
+ * 两处字段并存（types.ts L394 payMethod / L476 paymentMethod），老单据可能只有前者，
+ * 新单据只有后者，因此两个都读；再用关键字兜底，兼容 mock / 历史数据里的中文或混合文案
+ * （如「微信支付 · 已完成」「在线微信支付 · 已结算」）。
+ */
+export function normalizePayKey(o: Order): PaymentKey {
+  const raw = String(o.payMethod || o.paymentMethod || '').trim().toLowerCase();
+  if (!raw) return 'unknown';
+
+  // 1) code 直命中（结账页 channelId 与旧 payMethod 的并集）
+  if (raw in PAY_LABELS) return raw as PaymentKey;
+
+  // 2) 关键字兜底（中文文案 / 带后缀的混合串 / 历史别名）
+  if (/微信|wechat|wxpay|wx_/.test(raw)) return 'wechat';
+  if (/支付宝|alipay|ali_|花呗/.test(raw)) return 'alipay';
+  if (/数字人民币|dcep|e-cny|ecny|硬钱包/.test(raw)) return 'dcep';
+  if (/银联|云闪付|刷卡|银行卡|unionpay|apple ?pay|credit|debit/.test(raw)) return 'card';
+  if (/企业|餐补|挂账|月结|对公|enterprise|corp/.test(raw)) return 'enterprise';
+  if (/会员|储值|余额|member|balance/.test(raw)) return 'member';
+  if (/现金|cash|货到付款|cod/.test(raw)) return 'cash';
+  if (/^pos|pos ?机|收银机/.test(raw)) return 'pos';
+
+  return 'unknown';
+}
+
 export function usePaymentSplit(orders: Order[], now: number, slowTick: number): PaymentSlice[] {
   return useMemo(() => {
     void slowTick;
@@ -615,18 +669,10 @@ export function usePaymentSplit(orders: Order[], now: number, slowTick: number):
     const startOfToday = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
     const today = orders.filter((o) => orderMs(o) >= startOfToday && !VOID_STATUS.includes(o.status));
 
-    const labels: Record<string, string> = {
-      wechat: '微信',
-      alipay: '支付宝',
-      cash: '现金',
-      member: '会员储值',
-      unknown: '未标记'
-    };
-
-    const map = new Map<PaymentSlice['key'], PaymentSlice>();
+    const map = new Map<PaymentKey, PaymentSlice>();
     for (const o of today) {
-      const k = (o.payMethod || 'unknown') as PaymentSlice['key'];
-      const cur = map.get(k) || { key: k, label: labels[k] || k, count: 0, amount: 0 };
+      const k = normalizePayKey(o);
+      const cur = map.get(k) || { key: k, label: PAY_LABELS[k], count: 0, amount: 0 };
       cur.count += 1;
       cur.amount += Number(o.totalAmount) || 0;
       map.set(k, cur);

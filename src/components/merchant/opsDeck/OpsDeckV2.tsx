@@ -331,11 +331,11 @@ const AnomalyBand: React.FC<{
                     className={`ops-sev ops-sev--${it.severity} ${it.severity === 'danger' ? 'ops-dot-danger' : ''}`}
                     aria-label={s.label}
                   />
-                  <span className="text-[11px] font-semibold text-[var(--gd-ink-strong)]">{it.title}</span>
-                  <span className={`ops-num text-[11px] font-semibold ${s.text}`}>{it.count}</span>
-                  <span className="flex-1" />
+                  <span className="text-[11px] font-semibold text-[var(--gd-ink-strong)] truncate min-w-0">{it.title}</span>
+                  <span className={`ops-num text-[11px] font-semibold shrink-0 ${s.text}`}>{it.count}</span>
+                  <span className="flex-1 min-w-0" />
                   {assignments?.[it.id] ? (
-                    <span className="text-[9px] px-1 rounded-[2px] bg-[var(--gd-info-soft)] border border-[rgba(28,85,152,0.24)] text-[var(--gd-info)] shrink-0">
+                    <span className="text-[9px] px-1 rounded-[2px] bg-[var(--gd-info-soft)] border border-[rgba(28,85,152,0.24)] text-[var(--gd-info)] shrink-0 whitespace-nowrap">
                       {assignments[it.id]}
                     </span>
                   ) : staffNames && staffNames.length > 0 ? (
@@ -343,7 +343,7 @@ const AnomalyBand: React.FC<{
                       value=""
                       onClick={(e) => e.stopPropagation()}
                       onChange={(e) => { e.stopPropagation(); onAssign?.(it.id, e.target.value); }}
-                      className="text-[9px] h-4 px-0.5 rounded-[2px] border border-[var(--gd-line-main)] bg-white text-[var(--gd-ink-muted)] cursor-pointer shrink-0"
+                      className="text-[9px] h-4 w-[56px] px-0.5 rounded-[2px] border border-[var(--gd-line-main)] bg-white text-[var(--gd-ink-muted)] cursor-pointer shrink-0"
                       title="指派处理人"
                       aria-label={`指派 ${it.title} 的处理人`}
                     >
@@ -353,13 +353,30 @@ const AnomalyBand: React.FC<{
                       ))}
                     </select>
                   ) : null}
+                  {it.tab && <ArrowRight className="w-3 h-3 text-[var(--gd-ink-muted)] shrink-0" />}
+                </div>
+                {/* 第二行：详情 + 明细 + 知道了 / 关闭
+                    【2026-11-25 修】原来「知道了」「关闭」挤在第一行，280px 列宽下被压成 27×51px
+                    竖排按钮（实测）。改为独立操作行，按钮加 whitespace-nowrap + shrink-0。 */}
+                <div className="flex items-center gap-1 mt-1">
+                  <div className={`text-[10.5px] leading-[1.4] text-[var(--gd-ink-muted)] truncate flex-1 min-w-0 ${expandedIds?.has(it.id) ? '' : ''}`}>{it.detail}</div>
+                  {it.items && it.items.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); onToggleExpand?.(it.id); }}
+                      className="text-[9px] px-1 rounded-[2px] border border-[var(--gd-line-soft)] text-[var(--gd-ink-muted)] hover:text-[var(--gd-ink-strong)] cursor-pointer shrink-0 whitespace-nowrap"
+                      aria-label={expandedIds?.has(it.id) ? '收起明细' : '展开明细'}
+                    >
+                      {expandedIds?.has(it.id) ? '收起' : '明细'}
+                    </button>
+                  )}
                   {it.acked ? (
-                    <span className="text-[9px] text-[var(--gd-ink-muted)] border border-[var(--gd-line-soft)] px-1 rounded-[2px]">已消音</span>
+                    <span className="text-[9px] text-[var(--gd-ink-muted)] border border-[var(--gd-line-soft)] px-1 rounded-[2px] shrink-0 whitespace-nowrap">已消音</span>
                   ) : (
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); onAck?.(it.id); }}
-                      className="text-[9px] px-1 py-0.5 rounded-[2px] border border-[var(--gd-line-main)] text-[var(--gd-ink-muted)] hover:text-[var(--gd-ink-strong)] cursor-pointer"
+                      className="text-[9px] px-1 py-0.5 rounded-[2px] border border-[var(--gd-line-main)] text-[var(--gd-ink-muted)] hover:text-[var(--gd-ink-strong)] cursor-pointer shrink-0 whitespace-nowrap"
                       title="确认收到：30 分钟内不再脉冲提醒"
                     >
                       知道了
@@ -374,7 +391,7 @@ const AnomalyBand: React.FC<{
                         const v = e.target.value as ClosureReason | '';
                         if (v) onCloseAnomaly(it.id, v, it.title, it.count);
                       }}
-                      className="text-[9px] h-4 px-0.5 rounded-[2px] border border-[var(--gd-line-main)] bg-white text-[var(--gd-ink-muted)] cursor-pointer shrink-0"
+                      className="text-[9px] h-4 w-[54px] px-0.5 rounded-[2px] border border-[var(--gd-line-main)] bg-white text-[var(--gd-ink-muted)] cursor-pointer shrink-0"
                       title="关闭这条异常并留下原因"
                       aria-label={`关闭 ${it.title} 并记录原因`}
                     >
@@ -382,20 +399,6 @@ const AnomalyBand: React.FC<{
                       <option value="handled">已处理</option>
                       <option value="false_alarm">误报</option>
                     </select>
-                  )}
-                  {it.tab && <ArrowRight className="w-3 h-3 text-[var(--gd-ink-muted)]" />}
-                </div>
-                <div className="flex items-center gap-1 mt-1">
-                  <div className={`text-[10.5px] leading-[1.4] text-[var(--gd-ink-muted)] truncate flex-1 ${expandedIds?.has(it.id) ? '' : ''}`}>{it.detail}</div>
-                  {it.items && it.items.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={(e) => { e.stopPropagation(); onToggleExpand?.(it.id); }}
-                      className="text-[9px] px-1 rounded-[2px] border border-[var(--gd-line-soft)] text-[var(--gd-ink-muted)] hover:text-[var(--gd-ink-strong)] cursor-pointer shrink-0"
-                      aria-label={expandedIds?.has(it.id) ? '收起明细' : '展开明细'}
-                    >
-                      {expandedIds?.has(it.id) ? '收起' : '明细'}
-                    </button>
                   )}
                 </div>
                 {expandedIds?.has(it.id) && it.items && it.items.length > 0 && (
@@ -1421,7 +1424,9 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
             >
               <ul
                 className="ops-scroll overflow-y-auto divide-y divide-[var(--gd-line-soft)]"
-                style={{ height: eventsExpanded ? 'min(32vh, 240px)' : 'clamp(96px, 12vh, 132px)' }}
+                /* 【2026-11-25 修】实测单行 33px。原来 collapse=clamp(96,12vh,132)=115px、展开 240px，
+                   都会在底部切出半行。改为按行对齐：收起 4 行 132px，展开最多 7 行 231px。 */
+                style={{ height: eventsExpanded ? 'min(32vh, 231px)' : '132px' }}
               >
                 {booting && orders.length === 0 ? (
                   <>
@@ -1439,6 +1444,23 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
                   const hhmmss = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(
                     d.getSeconds()
                   ).padStart(2, '0')}`;
+                  const hhmm = hhmmss.slice(0, 5);
+                  /* 【2026-11-25 修】事件流按 updatedAt 倒序取前 50 条，会跨天。
+                     原来只渲染 HH:MM:SS，昨天的 17:10 排在今天 10:20 之后，读起来像时间倒流。
+                     非今日事件补「昨 / MM-DD」前缀，鼠标悬停给完整时间。 */
+                  const nowD = new Date(now);
+                  const startToday = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate()).getTime();
+                  const evDay = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+                  const dayDiff = Math.round((startToday - evDay) / 86400000);
+                  const timeLabel =
+                    dayDiff <= 0
+                      ? hhmmss
+                      : dayDiff === 1
+                      ? `昨 ${hhmm}`
+                      : `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${hhmm}`;
+                  const fullTime = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(
+                    d.getDate()
+                  ).padStart(2, '0')} ${hhmmss}`;
                   const tone =
                     e.tone === 'danger'
                       ? 'var(--gd-danger)'
@@ -1449,9 +1471,15 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
                       : 'var(--gd-ink-body)';
                   return (
                     <li key={`${e.id}-${e.at}`} className="px-3 py-1.5 flex items-center gap-2">
-                      <span className="ops-num text-[10px] text-[var(--gd-ink-muted)] shrink-0 w-[52px]">{hhmmss}</span>
+                      <span
+                        className="ops-num text-[10px] text-[var(--gd-ink-muted)] shrink-0 text-right"
+                        style={{ width: dayDiff <= 0 ? 52 : 64 }}
+                        title={fullTime}
+                      >
+                        {timeLabel}
+                      </span>
                       <span className="w-1 h-1 rounded-full shrink-0" style={{ background: tone }} />
-                      <span className="text-[10.5px] truncate" style={{ color: tone }}>
+                      <span className="text-[10.5px] truncate" style={{ color: tone }} title={e.text}>
                         {e.text}
                       </span>
                     </li>

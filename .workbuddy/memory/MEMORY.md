@@ -98,6 +98,9 @@ node scripts/verify-prod-smoke.mjs <版本号>  # 冒烟：12 项，需传 build
 > 构建戳**不在** index.html 里，藏在 `assets/shared-utils-*.js` 的 `const _t="v2.9.xxxxxxxx"`——grep index.html 找不到是正常的，别误判成构建退化。
 > Caddy root 共 6 处（`:80` 与 `urbradar.com` 两个 site 块各 3 处）全指向 `/var/www/foodtruck`，改根目录要一处不漏。
 
+**本地最新构建（2026-11-25 17:40，尚未部署）**：`v2.9.8bd1cb56`，产物 `OperationsControlHub-D3NIlgta.js` + `shared-utils-CRnpS77x.js`。
+相对线上多了运营台 P0 修复（按日聚合恒 0）+ 四项补全 + 三个视觉缺陷修复（见 `deliverables/ops-deck-audit/FUNCTION-AUDIT.md` §十、§十一）。
+
 ---
 
 ## 三、性能基线（430×932 冷缓存，2026-11-21）
@@ -132,6 +135,9 @@ node scripts/verify-prod-smoke.mjs <版本号>  # 冒烟：12 项，需传 build
 - **`UserAuthModal.tsx` 是死代码**（2026-11-25 实测）：1712 行、全屏白毛玻璃、仍被 git 跟踪，但**无人 import 组件本体**（`App.tsx:90` 只取 `DEVICE_TOKEN_KEY` 常量，tree-shaking 后组件不进包）；`dist/assets/*.js` 全量 grep `z-[99999]` / `UR-AUTH` **零命中**，线上 `assets/` 也无 `UserAuthModal-*.js`。
   当前「我的」页登录是 **`ProfilePageView.tsx` 内联表单**（约 L1187–1400，短信免密 / 账密 / 设备指纹三页签，走 `sendSmsCode` / `verifySmsCode` / `performAutoLogin`）。
   → **要改登录门就改 `ProfilePageView.tsx`；改 `UserAuthModal.tsx` 不会生效**。另：`ProfilePageView.tsx:2377` 有一句提到它的过期注释，别被误导。（详见 `docs/sessions/2026-11-19_会话-79-登录门禁全屏白毛玻璃.md`）
+- **支付方式有两个字段，只有 `paymentMethod` 是真的**（2026-11-25 实测）：`types.ts:394 payMethod?`（支付域票联段，早已废弃）与 `types.ts:476 paymentMethod?`（渠道段）并存；全仓 `payMethod` 11 处 / `paymentMethod` 87 处，结账页 `currentMethod.channelId` 只写后者。
+  → 任何按支付方式聚合的地方都要 `o.payMethod || o.paymentMethod` 再归一化（见 `useOpsDeckData.ts` 的 `normalizePayKey`）。
+  → **通用教训：同名概念两个字段并存时，写入侧才是真值来源**；只读不写的那个字段类型完整、引用遍地，读代码毫无破绽，只有跑真实数据才会暴露成「永远只有一个桶」。
 
 ---
 
