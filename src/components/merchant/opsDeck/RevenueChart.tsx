@@ -16,12 +16,21 @@ import type { RevenuePoint } from './useOpsDeckData';
 
 interface RevenueChartProps {
   points: RevenuePoint[];
+  /** A2：昨日同时段累计曲线（与 points 等长、同一时间轴），可选 */
+  prevPoints?: RevenuePoint[];
+  /** 是否显示昨日对比层（用户可关） */
+  showPrev?: boolean;
   height?: number;
 }
 
 const PADDING = { top: 12, right: 34, bottom: 20, left: 44 };
 
-export const RevenueChart: React.FC<RevenueChartProps> = ({ points, height = 320 }) => {
+export const RevenueChart: React.FC<RevenueChartProps> = ({
+  points,
+  prevPoints,
+  showPrev = true,
+  height = 320
+}) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const [size, setSize] = useState({ w: 640, h: height });
@@ -46,8 +55,15 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({ points, height = 320
       if (p.amount > ma) ma = p.amount;
       if (p.cum > mc) mc = p.cum;
     }
+    // 昨日层必须参与取最大值，否则虚线会冲出画布顶部
+    if (showPrev && prevPoints) {
+      for (const p of prevPoints) {
+        if (p.cum > mc) mc = p.cum;
+        if (p.amount > ma) ma = p.amount;
+      }
+    }
     return { maxAmount: ma, maxCum: mc };
-  }, [points]);
+  }, [points, prevPoints, showPrev]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -121,6 +137,25 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({ points, height = 320
       ctx.fill();
     }
 
+    // ---- 昨日同时段累计（A2）：虚线、先画，避免盖住今日实线 ----
+    const hasPrev = showPrev && !!prevPoints && prevPoints.length === points.length && points.length > 1;
+    if (hasPrev) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(120, 119, 116, 0.5)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 3]);
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      prevPoints.forEach((p, i) => {
+        const x = PADDING.left + i * slot + slot / 2;
+        const y = PADDING.top + plotH - (p.cum / maxCum) * plotH;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.restore();
+    }
+
     // ---- 累计折线 ----
     ctx.save();
     ctx.strokeStyle = brand;
@@ -164,7 +199,7 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({ points, height = 320
         ctx.fillText(label, Math.min(w - 18, Math.max(18, x)), h - PADDING.bottom + 6);
       }
     }
-  }, [points, size, maxAmount, maxCum]);
+  }, [points, prevPoints, showPrev, size, maxAmount, maxCum]);
 
   // ---- 悬停十字线 ----
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -177,6 +212,9 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({ points, height = 320
   };
 
   const hoverPoint = hover ? points[hover.idx] : null;
+  const prevSeries =
+    showPrev && prevPoints && prevPoints.length === points.length && points.length > 1 ? prevPoints : null;
+  const hoverPrev = hover && prevSeries ? prevSeries[hover.idx] : null;
 
   return (
     <div
@@ -190,9 +228,9 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({ points, height = 320
         ref={canvasRef}
         className="block"
         role="img"
-        aria-label={`近 8 小时营收趋势：柱状为每 5 分钟金额，折线为累计金额，当前累计约 ${Math.round(
+        aria-label={`近 8 小时营收趋势：柱状为每 5 分钟金额，实线为今日累计，当前累计约 ${Math.round(
           points[points.length - 1]?.cum || 0
-        )} 元`}
+        )} 元${prevSeries ? `，虚线为昨日同时段累计约 ${Math.round(prevSeries[prevSeries.length - 1]?.cum || 0)} 元` : ''}`}
       />
       {hover && hoverPoint && (
         <div
@@ -209,8 +247,13 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({ points, height = 320
             ¥{hoverPoint.amount.toFixed(0)} / 5min
           </div>
           <div className="ops-num" style={{ color: 'var(--gd-ink-muted)' }}>
-            累计 ¥{hoverPoint.cum.toFixed(0)}
+            今日累计 ¥{hoverPoint.cum.toFixed(0)}
           </div>
+          {hoverPrev && (
+            <div className="ops-num" style={{ color: 'var(--gd-ink-muted)', opacity: 0.75 }}>
+              昨日同时段 ¥{hoverPrev.cum.toFixed(0)}
+            </div>
+          )}
         </div>
       )}
     </div>

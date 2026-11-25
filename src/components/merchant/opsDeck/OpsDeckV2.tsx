@@ -12,7 +12,8 @@ import {
   X,
   Volume2,
   VolumeX,
-  Download
+  Download,
+  SlidersHorizontal
 } from 'lucide-react';
 import { isRealtimeConnected, getRealtimeDiag } from '../../../utils/realtimeSync';
 import type { Order, TableItem, DishItem } from '../../../types';
@@ -23,6 +24,7 @@ import {
   useOpsAnomalies,
   useOpsEvents,
   useRevenueSeries,
+  usePrevRevenueSeries,
   useChannelSplit,
   usePaymentSplit,
   orderMs,
@@ -30,7 +32,17 @@ import {
   type OpsAnomaly
 } from './useOpsDeckData';
 import { RollingNumber, Sparkline } from './OpsDeckPrimitives';
-import { useOpsLocalData, ackAnomaly, ackAllCurrent, setAssignment, type LowStockItem } from './useOpsLocalData';
+import {
+  useOpsLocalData,
+  ackAnomaly,
+  ackAllCurrent,
+  setAssignment,
+  closeAnomaly,
+  isClosureActive,
+  todaysClosures,
+  type LowStockItem,
+  type ClosureReason
+} from './useOpsLocalData';
 import { RevenueChart } from './RevenueChart';
 
 /* ============================================================================
@@ -240,7 +252,11 @@ const AnomalyBand: React.FC<{
   assignments?: Record<string, string>;
   /** 指派回调 */
   onAssign?: (id: string, name: string) => void;
-}> = ({ items, collapsed, onToggle, onJump, booting, onAck, expandedIds, onToggleExpand, onExport, staffNames, assignments, onAssign }) => {
+  /** G3 关闭回调：记录已处理/误报，异常从活动列表移除 */
+  onCloseAnomaly?: (id: string, reason: ClosureReason, title: string, count: number) => void;
+  /** 今日已解除条数 */
+  closedCount?: number;
+}> = ({ items, collapsed, onToggle, onJump, booting, onAck, expandedIds, onToggleExpand, onExport, staffNames, assignments, onAssign, onCloseAnomaly, closedCount = 0 }) => {
   if (collapsed) {
     return (
       <aside className="w-14 shrink-0 border-l border-[var(--gd-line-section)] flex flex-col items-center py-2 gap-2">
@@ -263,6 +279,14 @@ const AnomalyBand: React.FC<{
         <span className="ops-card-title">异常带</span>
         <div className="flex items-center gap-2">
           <span className="ops-num text-[10.5px] text-[var(--gd-danger)] font-semibold">{items.length}</span>
+          {closedCount > 0 && (
+            <span
+              className="text-[9px] text-[var(--gd-ink-muted)]"
+              title={`今日已关闭 ${closedCount} 条（已处理 / 误报）`}
+            >
+              已解除 {closedCount}
+            </span>
+          )}
           <button
             type="button"
             onClick={onToggle}
@@ -340,6 +364,24 @@ const AnomalyBand: React.FC<{
                     >
                       知道了
                     </button>
+                  )}
+                  {onCloseAnomaly && (
+                    <select
+                      value=""
+                      onClick={(e) => e.stopPropagation()}
+                      onChange={(e) => {
+                        e.stopPropagation();
+                        const v = e.target.value as ClosureReason | '';
+                        if (v) onCloseAnomaly(it.id, v, it.title, it.count);
+                      }}
+                      className="text-[9px] h-4 px-0.5 rounded-[2px] border border-[var(--gd-line-main)] bg-white text-[var(--gd-ink-muted)] cursor-pointer shrink-0"
+                      title="关闭这条异常并留下原因"
+                      aria-label={`关闭 ${it.title} 并记录原因`}
+                    >
+                      <option value="">关闭</option>
+                      <option value="handled">已处理</option>
+                      <option value="false_alarm">误报</option>
+                    </select>
                   )}
                   {it.tab && <ArrowRight className="w-3 h-3 text-[var(--gd-ink-muted)]" />}
                 </div>
@@ -468,8 +510,30 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
       riderPickup: local.rider.pickup, riderDelivering: local.rider.delivering, riderSamples: local.rider.samples },
     local.acks
   );
+  // G3：已被关闭（已处理 / 误报）的异常不进入活动列表；数量反弹或超 30min 会自动重新出现
+  const activeAnomalies = useMemo(
+    () => anomalies.filter((a) => !isClosureActive(local.closures[a.id], a.count, now)),
+    [anomalies, local.closures, now]
+  );
+  const closedToday = useMemo(() => todaysClosures(now).length, [local.closures, now]);
   const events = useOpsEvents(orders, now, ticker.aggTick);
   const revenueSeries = useRevenueSeries(orders, now, ticker.slowTick);
+  // A2：昨日同时段对比层（2026-11-25）
+  const prevRevenueSeries = usePrevRevenueSeries(orders, now, ticker.slowTick);
+  const [showPrevSeries, setShowPrevSeries] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('ops_deck_show_prev_series') !== '0';
+    } catch {
+      return true;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem('ops_deck_show_prev_series', showPrevSeries ? '1' : '0');
+    } catch {
+      /* ignore */
+    }
+  }, [showPrevSeries]);
   const channels = useChannelSplit(orders, now, ticker.slowTick);
   const payments = usePaymentSplit(orders, now, ticker.slowTick);
 
@@ -486,7 +550,7 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
     return Math.max(0, Math.min(100, ((mins - 600) / (1320 - 600)) * 100));
   }, [now]);
 
-  const dangerCount = anomalies.filter((a) => a.severity === 'danger').length;
+  const dangerCount = activeAnomalies.filter((a) => a.severity === 'danger').length;
 
   /** E4 盘点进度：actualQty>0 视为已盘（0 视为未盘；差异项计数） */
   const stocktake = useMemo(() => {
@@ -505,9 +569,10 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
 
 
   // G5 声音告警：danger 集合变化（新增）且开关打开且页面可见 → beep 一声
+  // 用 activeAnomalies：已关闭的异常不该再响（G3 联动）
   const lastDangerKeyRef = useRef('');
   useEffect(() => {
-    const key = anomalies.filter((a) => a.severity === 'danger').map((a) => a.id + ':' + a.count).join('|');
+    const key = activeAnomalies.filter((a) => a.severity === 'danger').map((a) => a.id + ':' + a.count).join('|');
     const prev = lastDangerKeyRef.current;
     lastDangerKeyRef.current = key;
     if (!soundOn || document.visibilityState !== 'visible') return;
@@ -526,7 +591,7 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
         setTimeout(() => { try { ctx.close(); } catch { /* ignore */ } }, 300);
       } catch { /* ignore */ }
     }
-  }, [anomalies, soundOn, dangerCount]);
+  }, [activeAnomalies, soundOn, dangerCount]);
 
   const toggleSound = () => {
     setSoundOn((v) => {
@@ -568,10 +633,25 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
 
   // H4 导出异常清单 CSV
   const exportAnomaliesCsv = () => {
-    const rows = [['严重度', '类型', '数量', '明细'], ...anomalies.map((a) => [
-      a.severity === 'danger' ? '严重' : a.severity === 'warn' ? '警告' : '提示',
-      a.title, String(a.count), a.detail
-    ])];
+    // G3：导出当前活动异常 + 今日已解除记录，交接班复盘用
+    const closed = todaysClosures(now);
+    const rows = [
+      ['状态', '严重度', '类型', '数量', '明细'],
+      ...activeAnomalies.map((a) => [
+        '活动',
+        a.severity === 'danger' ? '严重' : a.severity === 'warn' ? '警告' : '提示',
+        a.title,
+        String(a.count),
+        a.detail
+      ]),
+      ...closed.map((c) => [
+        `已解除(${c.reason === 'handled' ? '已处理' : '误报'})`,
+        '',
+        c.title,
+        String(c.count),
+        `关闭于 ${new Date(c.at).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}${c.by ? ' · ' + c.by : ''}`
+      ])
+    ];
     const csv = '\uFEFF' + rows.map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(',')).join('\n');
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
@@ -636,12 +716,28 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
   }, [orders, tables, now]);
 
   // H5 布局显隐配置（localStorage 持久化）
+  const KPI_LABELS: Record<string, string> = {
+    revenue: '今日营收',
+    orders: '在制订单',
+    serve: '平均出餐',
+    occupancy: '上座率'
+  };
+  const CHART_LABELS: Record<string, string> = {
+    revenue: '营收曲线',
+    tables: '台位热区',
+    channel: '三端对比',
+    payment: '支付方式',
+    refund: '退款原因'
+  };
   const [layoutPrefs, setLayoutPrefs] = useState<{ kpi: string[]; charts: string[] }>(() => {
     try {
       const saved = JSON.parse(localStorage.getItem('obsidian_ops_layout_v1') || '');
       if (saved && Array.isArray(saved.kpi)) return saved;
     } catch { /* ignore */ }
-    return { kpi: ['revenue', 'orders', 'serve', 'occupancy'], charts: ['revenue', 'tables', 'channel', 'payment'] };
+    return {
+      kpi: ['revenue', 'orders', 'serve', 'occupancy'],
+      charts: ['revenue', 'tables', 'channel', 'payment', 'refund']
+    };
   });
   const [layoutOpen, setLayoutOpen] = useState(false);
   const toggleLayout = (group: 'kpi' | 'charts', key: string) => {
@@ -673,8 +769,35 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
     }
     return [...m.values()].sort((a, b) => b.qty - a.qty).slice(0, 3);
   }, [orders, now]);
-  const totalAnomaly = anomalies.length;
+  // B5 退款/取消原因分布（今日，按原因聚合，Top1 高亮）
+  const refundInsight = useMemo(() => {
+    const nowDate = new Date(now);
+    const startOfToday = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
+    const rows = orders.filter((o) => {
+      if (orderMs(o) < startOfToday) return false;
+      return o.status === 'refunded' || o.status === 'refund_pending' || o.status === 'cancelled';
+    });
+    const m = new Map<string, { reason: string; count: number; amount: number }>();
+    for (const o of rows) {
+      const raw = (o.refundReason || '').trim();
+      const reason = raw || (o.status === 'cancelled' ? '顾客取消' : '未填写原因');
+      const e = m.get(reason) || { reason, count: 0, amount: 0 };
+      e.count += 1;
+      e.amount += Number(o.totalAmount) || 0;
+      m.set(reason, e);
+    }
+    const list = [...m.values()].sort((a, b) => b.count - a.count || b.amount - a.amount);
+    const total = list.reduce((s, x) => s + x.count, 0);
+    return {
+      list: list.slice(0, 5),
+      total,
+      amount: list.reduce((s, x) => s + x.amount, 0),
+      topShare: total && list[0] ? list[0].count / total : 0,
+      hasReason: rows.some((o) => (o.refundReason || '').trim().length > 0)
+    };
+  }, [orders, now]);
 
+  const totalAnomaly = activeAnomalies.length;
   const toggleFullscreen = useCallback(() => {
     if (!document.fullscreenElement) {
       void document.documentElement.requestFullscreen?.();
@@ -847,6 +970,22 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
 
         <button
           type="button"
+          onClick={() => setLayoutOpen((v) => !v)}
+          className="w-7 h-7 grid place-items-center rounded-[2px] border cursor-pointer transition-colors"
+          style={{
+            borderColor: layoutOpen ? 'var(--gd-brand)' : 'var(--gd-line-main)',
+            background: layoutOpen ? 'var(--gd-brand-soft, #eef3ef)' : 'transparent',
+            color: layoutOpen ? 'var(--gd-brand)' : 'var(--gd-ink-muted)'
+          }}
+          title="自选显示的指标（H5）"
+          aria-pressed={layoutOpen}
+          aria-label="自选显示的指标"
+        >
+          <SlidersHorizontal className="w-3.5 h-3.5" />
+        </button>
+
+        <button
+          type="button"
           onClick={toggleFullscreen}
           className="w-7 h-7 grid place-items-center rounded-[2px] border border-[var(--gd-line-main)] cursor-pointer text-[var(--gd-ink-muted)] hover:text-[var(--gd-ink-strong)]"
           title="全屏"
@@ -957,7 +1096,34 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
             {layoutPrefs.charts.includes('revenue') && (
             <Card
               title="营收曲线 · 5 分钟"
-              meta={`近 8 小时 · 累计 ¥${fmtMoney(revenueSeries[revenueSeries.length - 1]?.cum || 0)}`}
+              meta={
+                <span className="inline-flex items-center gap-2">
+                  <span>近 8 小时 · 累计 ¥{fmtMoney(revenueSeries[revenueSeries.length - 1]?.cum || 0)}</span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setShowPrevSeries((v) => !v);
+                    }}
+                    className="inline-flex items-center gap-1 rounded-[2px] border px-1.5 py-0.5 font-label-micro transition-colors"
+                    style={{
+                      borderColor: 'var(--gd-line-main)',
+                      background: showPrevSeries ? 'var(--gd-brand-soft, #eef3ef)' : 'transparent',
+                      color: 'var(--gd-ink-muted)'
+                    }}
+                    aria-pressed={showPrevSeries}
+                    aria-label={showPrevSeries ? '隐藏昨日同时段对比线' : '显示昨日同时段对比线'}
+                    title="叠加昨日同时段累计（虚线）"
+                  >
+                    <span
+                      aria-hidden
+                      className="inline-block w-3"
+                      style={{ borderTop: '1.5px dashed rgba(120,119,116,.75)' }}
+                    />
+                    昨日
+                  </button>
+                </span>
+              }
               className="h-[320px]"
             >
               {metrics.revenue === 0 ? (
@@ -970,7 +1136,7 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
                   />
                 </div>
               ) : (
-                <RevenueChart points={revenueSeries} height={286} />
+                <RevenueChart points={revenueSeries} prevPoints={prevRevenueSeries} showPrev={showPrevSeries} height={286} />
               )}
             </Card>
             )}
@@ -1175,6 +1341,71 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
               )}
             </Card>
             )}
+
+            {layoutPrefs.charts.includes('refund') && (
+            <Card
+              title="退款与取消 · 今日"
+              meta={
+                refundInsight.total
+                  ? `${refundInsight.total} 笔 · ¥${fmtMoney(refundInsight.amount)}`
+                  : '无'
+              }
+              className="h-[220px]"
+              onClick={() => jump('contingency')}
+            >
+              {refundInsight.total === 0 ? (
+                <Empty
+                  icon={<CheckCircle2 className="w-4 h-4" />}
+                  title="今日无退款与取消"
+                  desc="有退款或取消时会按原因聚合，占比最高的一条高亮"
+                />
+              ) : (
+                <div className="p-3 h-full flex flex-col gap-2 overflow-y-auto">
+                  {refundInsight.list.map((r, i) => {
+                    const pct = (r.count / refundInsight.total) * 100;
+                    return (
+                      <div key={r.reason} className="space-y-1">
+                        <div className="flex items-center justify-between gap-2 text-[10.5px]">
+                          <span
+                            className="truncate"
+                            style={{
+                              color: i === 0 ? 'var(--gd-danger)' : 'var(--gd-ink-body)',
+                              fontWeight: i === 0 ? 600 : 400
+                            }}
+                            title={r.reason}
+                          >
+                            {r.reason}
+                          </span>
+                          <span className="ops-num shrink-0 text-[var(--gd-ink-muted)]">
+                            {r.count} 笔 · ¥{fmtMoney(r.amount)}
+                          </span>
+                        </div>
+                        <div
+                          className="h-1.5 overflow-hidden rounded-[1px]"
+                          style={{ background: 'var(--gd-line-soft)' }}
+                          role="img"
+                          aria-label={`${r.reason} 占 ${Math.round(pct)}%`}
+                        >
+                          <div
+                            className="h-full"
+                            style={{
+                              width: `${Math.max(2, pct)}%`,
+                              background: i === 0 ? 'var(--gd-danger)' : 'rgba(120,119,116,.45)'
+                            }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                  <p className="mt-auto text-[9px] leading-[1.5] text-[var(--gd-ink-muted)]">
+                    最高占比 {Math.round(refundInsight.topShare * 100)}%
+                    {!refundInsight.hasReason && ' · 均未填原因，去退款审核补录后可分类'}
+                    {' · 点卡片进退款审核'}
+                  </p>
+                </div>
+              )}
+            </Card>
+            )}
           </div>
 
           {/* ⑤ 事件流 */}
@@ -1234,7 +1465,7 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
         </div>
 
         {/* ④ 异常带 */}
-        <AnomalyBand items={anomalies} collapsed={bandCollapsed} onToggle={() => setBandCollapsed((v) => !v)} onJump={jump} booting={booting && orders.length === 0}
+        <AnomalyBand items={activeAnomalies} collapsed={bandCollapsed} onToggle={() => setBandCollapsed((v) => !v)} onJump={jump} booting={booting && orders.length === 0}
           onAck={(id) => { ackAnomaly(id); setAckBump((v) => v + 1); }}
           expandedIds={expandedIds}
           onToggleExpand={(id) => setExpandedIds((prev) => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; })}
@@ -1242,6 +1473,12 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
           staffNames={local.staff.names}
           assignments={local.assignments}
           onAssign={(id, name) => { setAssignment(id, name); setAckBump((v) => v + 1); }}
+          closedCount={closedToday}
+          onCloseAnomaly={(id, reason, title, count) => {
+            closeAnomaly(id, reason, title, count);
+            setAckBump((v) => v + 1);
+            showToast(`已关闭「${title}」（${reason === 'handled' ? '已处理' : '误报'}）`);
+          }}
         />
 
       {/* 营收目标设置弹层（A1 的配置入口） */}
@@ -1280,6 +1517,75 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
           <p className="text-[9.5px] text-[var(--gd-ink-muted)] mt-2 leading-[1.5]">
             未配置时进度条按「对比昨日」口径显示
           </p>
+        </div>
+      )}
+
+      {/* H5 自选显示：勾选要看的巨指标与图表（localStorage 持久化） */}
+      {layoutOpen && (
+        <div className="ops-card fixed right-4 top-14 z-50 w-[248px] p-3" role="dialog" aria-label="自选显示的指标">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[11.5px] font-semibold text-[var(--gd-ink-strong)]">自选显示</span>
+            <button
+              type="button"
+              onClick={() => setLayoutOpen(false)}
+              className="w-5 h-5 grid place-items-center rounded-[2px] cursor-pointer text-[var(--gd-ink-muted)] hover:text-[var(--gd-ink-strong)]"
+              aria-label="关闭自选显示"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {(
+            [
+              ['kpi', '巨指标', KPI_LABELS],
+              ['charts', '图表', CHART_LABELS]
+            ] as const
+          ).map(([group, groupLabel, labels]) => (
+            <div key={group} className="mb-2 last:mb-0">
+              <p className="text-[9.5px] uppercase tracking-wider text-[var(--gd-ink-muted)] mb-1">{groupLabel}</p>
+              <div className="grid grid-cols-2 gap-1">
+                {Object.entries(labels).map(([key, label]) => {
+                  const on = layoutPrefs[group].includes(key);
+                  const disabled = on && layoutPrefs[group].length === 1;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      disabled={disabled}
+                      onClick={() => toggleLayout(group, key)}
+                      aria-pressed={on}
+                      title={disabled ? '至少保留一项' : on ? `隐藏${label}` : `显示${label}`}
+                      className="flex items-center gap-1.5 h-6 px-1.5 rounded-[2px] border text-[10px] transition-colors"
+                      style={{
+                        borderColor: on ? 'var(--gd-brand)' : 'var(--gd-line-main)',
+                        background: on ? 'var(--gd-brand-soft, #eef3ef)' : 'transparent',
+                        color: on ? 'var(--gd-brand)' : 'var(--gd-ink-muted)',
+                        opacity: disabled ? 0.5 : 1,
+                        cursor: disabled ? 'not-allowed' : 'pointer'
+                      }}
+                    >
+                      <span
+                        aria-hidden
+                        className="w-2.5 h-2.5 grid place-items-center rounded-[1px] border"
+                        style={{
+                          borderColor: on ? 'var(--gd-brand)' : 'var(--gd-line-main)',
+                          background: on ? 'var(--gd-brand)' : 'transparent',
+                          color: '#fff',
+                          fontSize: 8,
+                          lineHeight: 1
+                        }}
+                      >
+                        {on ? '✓' : ''}
+                      </span>
+                      <span className="truncate">{label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+
+          <p className="text-[9px] text-[var(--gd-ink-muted)] leading-[1.5] mt-2">至少保留一项，配置存本机，刷新不丢</p>
         </div>
       )}
 

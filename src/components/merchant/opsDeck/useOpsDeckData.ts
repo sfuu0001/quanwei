@@ -556,8 +556,36 @@ export function useRevenueSeries(orders: Order[], now: number, slowTick: number)
   }, [orders, now, slowTick]);
 }
 
-export function useChannelSplit(orders: Order[], now: number, slowTick: number): ChannelSlice[] {
+/**
+ * 昨日同时段曲线（A2，2026-11-25）。
+ * 窗口整体平移 24h 取数，但返回点的 t 仍落在「今日时间轴」上，
+ * 这样两条线在图上天然对齐，X 轴标签也仍是今天。
+ */
+export function usePrevRevenueSeries(orders: Order[], now: number, slowTick: number): RevenuePoint[] {
   return useMemo(() => {
+    void slowTick;
+    const end = now - 86400000;
+    const start = end - WINDOW_MS;
+    const buckets = Math.ceil(WINDOW_MS / BUCKET_MS);
+    const amounts = new Array(buckets).fill(0);
+
+    for (const o of orders) {
+      if (VOID_STATUS.includes(o.status)) continue;
+      const t = orderMs(o);
+      if (t < start || t > end) continue;
+      const idx = Math.min(buckets - 1, Math.floor((t - start) / BUCKET_MS));
+      amounts[idx] += Number(o.totalAmount) || 0;
+    }
+
+    let cum = 0;
+    return amounts.map((amount, i) => {
+      cum += amount;
+      return { t: now - WINDOW_MS + i * BUCKET_MS, amount, cum };
+    });
+  }, [orders, now, slowTick]);
+}
+
+export function useChannelSplit(orders: Order[], now: number, slowTick: number): ChannelSlice[] {  return useMemo(() => {
     void slowTick;
     const nowDate = new Date(now);
     const startOfToday = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();

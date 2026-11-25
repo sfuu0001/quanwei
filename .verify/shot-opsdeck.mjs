@@ -109,6 +109,8 @@ await ctx.addInitScript(({ s, o, t }) => {
     localStorage.setItem('obsidian_merchant_active_tab', JSON.stringify('operations_deck'));
     localStorage.setItem('obsidian_truck_orders', JSON.stringify(o));
     localStorage.setItem('obsidian_dining_tables', JSON.stringify(t));
+    // 清掉旧的布局偏好，否则新卡片（refund）会被上次保存的 charts 列表挡掉
+    localStorage.removeItem('obsidian_ops_layout_v1');
   } catch (e) { /* ignore */ }
 }, { s: SESSION, o: orders, t: tables });
 

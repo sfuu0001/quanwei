@@ -107,6 +107,8 @@ export interface OpsLocalData {
   staff: { onDuty: number; total: number; names: string[] };
   /** 异常指派（本机）：anomalyId → 员工姓名 */
   assignments: Record<string, string>;
+  /** G3 告警关闭记录：anomalyId → 关闭详情 */
+  closures: ClosureMap;
 }
 
 export function readAssignments(): Record<string, string> {
@@ -118,6 +120,72 @@ export function setAssignment(anomalyId: string, staffName: string): void {
   if (staffName) map[anomalyId] = staffName;
   else delete map[anomalyId];
   try { sessionStorage.setItem(ASSIGN_KEY, JSON.stringify(map)); } catch { /* ignore */ }
+}
+
+/* ============================================================================
+ * G3 告警关闭与原因（2026-11-25）
+ * ----------------------------------------------------------------------------
+ * 「知道了」只是 30 分钟消音，异常还在；关闭才表示这件事真的处理完了。
+ * 关闭记录写 localStorage（要跨会话留痕，交接班能说清哪些已处理）。
+ *
+ * 重新激活规则（避免关掉之后漏警）：
+ *   · 同类异常数量比关闭时**变多** → 视为新事件，重新出现
+ *   · 距关闭超过 30 分钟 → 也重新出现（视作新时段）
+ * ========================================================================== */
+export type ClosureReason = 'handled' | 'false_alarm';
+
+export interface ClosureEntry {
+  reason: ClosureReason;
+  /** 关闭时的异常条数，用于判断是否是新事件 */
+  count: number;
+  /** 关闭人（本机会话里的操作者名字，可为空） */
+  by: string;
+  /** 关闭时间戳 */
+  at: number;
+  /** 关闭时的标题，便于"最近解除"列表展示 */
+  title: string;
+}
+
+export type ClosureMap = Record<string, ClosureEntry>;
+
+const CLOSE_KEY = 'obsidian_ops_close_v1';
+const CLOSE_REACTIVATE_MS = 30 * 60 * 1000;
+
+export function readClosures(): ClosureMap {
+  return readJson<ClosureMap>(CLOSE_KEY, {});
+}
+
+export function closeAnomaly(id: string, reason: ClosureReason, title: string, count: number, by: string = ''): void {
+  const map = readClosures();
+  map[id] = { reason, count, by, at: Date.now(), title };
+  // 只保留最近 50 条，避免长期使用后无限膨胀
+  const entries = Object.entries(map).sort((a, b) => b[1].at - a[1].at).slice(0, 50);
+  try {
+    localStorage.setItem(CLOSE_KEY, JSON.stringify(Object.fromEntries(entries)));
+  } catch { /* ignore */ }
+}
+
+export function reopenAnomaly(id: string): void {
+  const map = readClosures();
+  if (!(id in map)) return;
+  delete map[id];
+  try { localStorage.setItem(CLOSE_KEY, JSON.stringify(map)); } catch { /* ignore */ }
+}
+
+/** 关闭是否仍然有效（有效 = 从活动异常里隐藏） */
+export function isClosureActive(entry: ClosureEntry | undefined, currentCount: number, now: number): boolean {
+  if (!entry) return false;
+  if (now - entry.at >= CLOSE_REACTIVATE_MS) return false;
+  return currentCount <= entry.count;
+}
+
+/** 今日已解除（按关闭时间落在今天算），供异常带顶部展示 */
+export function todaysClosures(now: number): ClosureEntry[] {
+  const d = new Date(now);
+  const startOfToday = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  return Object.values(readClosures())
+    .filter((e) => e.at >= startOfToday)
+    .sort((a, b) => b.at - a.at);
 }
 
 /** 跟随聚合节奏读取本地兜底数据（deps 用 aggTick 驱动 30s 刷新） */
@@ -201,5 +269,5 @@ export function useOpsLocalData(aggTick: number, bump: number = 0): OpsLocalData
   }, [aggTick, bump]);
 
   // acks 每次渲染新鲜读取（读 sessionStorage 极便宜）：点击「知道了」立即生效，不等 5s 聚合 tick
-  return { ...base, acks: readAcks(), assignments: readAssignments() };
+  return { ...base, acks: readAcks(), assignments: readAssignments(), closures: readClosures() };
 }
