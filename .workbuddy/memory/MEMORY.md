@@ -129,6 +129,9 @@ node scripts/verify-prod-smoke.mjs <版本号>  # 冒烟：12 项，需传 build
 - 金额断言等动画走完（3.5s）；测购物车金额禁止 `page.goto()`（cart 是 React state）
 - 多通道 fallback 断链通病：**搜 catch 里的 `return`**（`return {cloudPersisted:false}` 会让后续通道永远走不到）
 - PostgREST 新表 **grant 必须带序列**（`grant usage, select on sequence <表>_id_seq`），否则 INSERT 报 42501
+- **`UserAuthModal.tsx` 是死代码**（2026-11-25 实测）：1712 行、全屏白毛玻璃、仍被 git 跟踪，但**无人 import 组件本体**（`App.tsx:90` 只取 `DEVICE_TOKEN_KEY` 常量，tree-shaking 后组件不进包）；`dist/assets/*.js` 全量 grep `z-[99999]` / `UR-AUTH` **零命中**，线上 `assets/` 也无 `UserAuthModal-*.js`。
+  当前「我的」页登录是 **`ProfilePageView.tsx` 内联表单**（约 L1187–1400，短信免密 / 账密 / 设备指纹三页签，走 `sendSmsCode` / `verifySmsCode` / `performAutoLogin`）。
+  → **要改登录门就改 `ProfilePageView.tsx`；改 `UserAuthModal.tsx` 不会生效**。另：`ProfilePageView.tsx:2377` 有一句提到它的过期注释，别被误导。（详见 `docs/sessions/2026-11-19_会话-79-登录门禁全屏白毛玻璃.md`）
 
 ---
 
