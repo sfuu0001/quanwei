@@ -8,7 +8,9 @@ coverage/
 !.env.example
 
 *.tsbuildinfo
-.workbuddy/
+# WorkBuddy 内部目录整体忽略，但记忆是项目资产，单独放行（2026-11-25）
+.workbuddy/*
+!.workbuddy/memory/
 
 # local build/deploy outputs (not source)
 dist-local/
