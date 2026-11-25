@@ -1221,8 +1221,8 @@ export const OpsDeckV2: React.FC<OpsDeckV2Props> = ({
             )}
 
             {layoutPrefs.charts.includes('channel') && (
-            <Card title="三端对比 · 今日 vs 昨日同时段" meta={`${channelCompare.reduce((a, c) => a + c.orders, 0)} 单 · 骑手待取 ${local.rider.pickup} / 在途 ${local.rider.delivering}`} className="h-[240px]">
-              <div className="p-3 flex flex-col h-full">
+            <Card title="三端对比 · 今日 vs 昨日同时段" meta={`${channelCompare.reduce((a, c) => a + c.orders, 0)} 单 · 骑手待取 ${local.rider.pickup} / 在途 ${local.rider.delivering}`} className="min-h-[240px]">
+              <div className="p-3 flex flex-col min-h-full">
                 {/* 三端对比网格：单量 / 金额 / 客单 / 环比 */}
                 <div className="grid grid-cols-3 gap-2">
                   {channelCompare.map((c) => {
