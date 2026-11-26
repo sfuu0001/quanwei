@@ -55,7 +55,8 @@ import {
   DishOptionGroup,
   DishMediaItem,
   FieldSelectorMediaItem,
-  DishIngredientItem
+  DishIngredientItem,
+  type DishOptionGroupDisplayMode
 } from '../../types';
 import { globalScannerEngine } from '../../utils/barcodeScannerEngine';
 import { globalFranchiseEngine } from '../../utils/franchiseTenantEngine';
@@ -266,6 +267,26 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
   };
   const [variantImagePickerIndex, setVariantImagePickerIndex] = useState<number | null>(null);
   const [flavorImagePickerTarget, setFlavorImagePickerTarget] = useState<string | null>(null);
+  /* 【2026-11-27】选项组单个选项的实物图选择目标 */
+  const [optionChoiceImgTarget, setOptionChoiceImgTarget] = useState<{ gi: number; ci: number } | null>(null);
+
+  /* 【2026-11-27】快捷备注（特别偏好）：文案可改、逐项配图、可增删。
+     配图按「序号」存本地，保存时才按文案落成 Record，避免改文案把图弄丢。 */
+  const DEFAULT_REMARK_PRESETS = ['少放辣', '免葱花', '免香菜', '酱汁另装', '打包加厚'];
+  const [editRemarkPresets, setEditRemarkPresets] = useState<string[]>(
+    dish.remarkPresets && dish.remarkPresets.length > 0 ? [...dish.remarkPresets] : [...DEFAULT_REMARK_PRESETS]
+  );
+  const [editRemarkImgByIdx, setEditRemarkImgByIdx] = useState<Record<number, string>>(() => {
+    const presets =
+      dish.remarkPresets && dish.remarkPresets.length > 0 ? dish.remarkPresets : DEFAULT_REMARK_PRESETS;
+    const map: Record<number, string> = {};
+    presets.forEach((pr, i) => {
+      const url = dish.remarkPresetImages?.[pr];
+      if (url) map[i] = url;
+    });
+    return map;
+  });
+  const [remarkPresetImgTarget, setRemarkPresetImgTarget] = useState<number | null>(null);
   // 方向补充: 平铺模式模块导航（锚点跳转 + 高亮聚焦）
   const [activeAnchorPane, setActiveAnchorPane] = useState<string | null>(null);
   const [editCookingStyle, setEditCookingStyle] = useState<string>(
@@ -782,6 +803,15 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
       flavorOptions: editFlavorOptions,
       flavorTags: editFlavorTags,
       flavorOptionImages: editFlavorOptionImages,
+      remarkPresets: editRemarkPresets.map((x) => x.trim()).filter(Boolean),
+      remarkPresetImages: (() => {
+        const rec: Record<string, string> = {};
+        editRemarkPresets.forEach((pr, i) => {
+          const url = editRemarkImgByIdx[i];
+          if (pr.trim() && url) rec[pr.trim()] = url;
+        });
+        return Object.keys(rec).length > 0 ? rec : undefined;
+      })(),
       mediaList: editMediaList && editMediaList.length > 0 ? editMediaList : undefined,
       cookingStyle: editCookingStyle,
       preparationMode: editPreparationMode,
@@ -2464,6 +2494,183 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                 </div>
               )}
 
+              {/* SECTION 4.4: 选项组呈现方式（文字胶囊 / 图文胶囊 / 纯图卡，商家自设） */}
+              {(isTiledView || activeTab === 'variants') && (
+                <div id="tab-pane-option-display" className="bg-[#ffffff] p-5 border border-[#e2e3e1] shadow-xs space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-[#e2e3e1] gap-1">
+                    <span className="font-label-sm text-xs text-[#474741] font-bold">
+                      选项组呈现方式 (OPTION DISPLAY MODE)
+                    </span>
+                    <span className="font-label-micro text-[9px] text-[#787770]">
+                      文字胶囊省空间 · 图文胶囊信息全 · 纯图卡靠卖相决策
+                    </span>
+                  </div>
+                  {editOptionGroups.length === 0 ? (
+                    <p className="font-label-sm text-[11px] text-[#787770]">
+                      当前菜品没有选项组（蘸酱 / 口味 / 份量等）。选项组在菜品库中维护后，这里可单独设置呈现方式。
+                    </p>
+                  ) : (
+                    editOptionGroups.map((group, gi) => {
+                      const autoMode: DishOptionGroupDisplayMode = group.choices.some((c) => c.imageUrl) ? 'both' : 'text';
+                      const currentMode = group.displayMode ?? autoMode;
+                      return (
+                        <div key={group.name} className="border border-[#e2e3e1] bg-[#f9f9f7] p-2.5 space-y-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="font-label-sm text-[11px] font-bold text-[#1a1a17]">
+                              {group.name}
+                              <span className="font-label-micro text-[9px] text-[#787770] ml-1.5 font-normal">
+                                {group.required ? '必选' : '可选'} · {group.choices.length} 项
+                              </span>
+                            </span>
+                            <div className="flex items-center gap-1">
+                              {([
+                                ['text', '文字'],
+                                ['both', '图文'],
+                                ['image', '纯图']
+                              ] as const).map(([m, label]) => {
+                                const active = currentMode === m;
+                                return (
+                                  <button
+                                    key={m}
+                                    type="button"
+                                    onClick={() =>
+                                      setEditOptionGroups((prev) =>
+                                        prev.map((g, i) => (i === gi ? { ...g, displayMode: m } : g))
+                                      )
+                                    }
+                                    aria-pressed={active}
+                                    className={`px-2 py-0.5 border font-label-micro text-[10px] cursor-pointer transition-colors ${
+                                      active
+                                        ? 'bg-[#1a1a17] text-white border-[#1a1a17]'
+                                        : 'bg-white text-[#5a5854] border-[#d3d1cb] hover:bg-[#f4f4f2]'
+                                    }`}
+                                  >
+                                    {label}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {group.choices.map((choice, ci) => (
+                              <div
+                                key={choice.label}
+                                className="flex items-center gap-1.5 border border-[#d3d1cb] bg-white px-1 py-0.5"
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() => setOptionChoiceImgTarget({ gi, ci })}
+                                  className="w-7 h-7 shrink-0 border border-[#d3d1cb] bg-[#f4f4f2] overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#1a1a17] transition-colors"
+                                  title="为该选项设置实物图（从素材库选用，一次入库全店复用）"
+                                >
+                                  {choice.imageUrl ? (
+                                    <img
+                                      loading="lazy"
+                                      decoding="async"
+                                      src={choice.imageUrl}
+                                      alt={choice.label}
+                                      className="w-full h-full object-cover"
+                                    />
+                                  ) : (
+                                    <ImageIcon className="w-3 h-3 text-[#a8a6a0]" />
+                                  )}
+                                </button>
+                                <span className="font-label-micro text-[10px] text-[#1a1a17] max-w-[96px] truncate">
+                                  {choice.label}
+                                </span>
+                                {Boolean(choice.extraPrice && choice.extraPrice > 0) && (
+                                  <span className="font-label-micro text-[9px] text-[#787770]">
+                                    +¥{choice.extraPrice}
+                                  </span>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              )}
+
+              {/* SECTION 4.45: 快捷备注（特别偏好）文案与配图 */}
+              {(isTiledView || activeTab === 'variants') && (
+                <div id="tab-pane-remark-presets" className="bg-[#ffffff] p-5 border border-[#e2e3e1] shadow-xs space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-[#e2e3e1] gap-1">
+                    <span className="font-label-sm text-xs text-[#474741] font-bold">
+                      快捷备注与配图 (QUICK REMARKS)
+                    </span>
+                    <span className="font-label-micro text-[9px] text-[#787770]">
+                      顾客端「特别偏好备注」的芯片 · 可改文案 · 可逐项配图
+                    </span>
+                  </div>
+                  <div className="space-y-1.5">
+                    {editRemarkPresets.map((preset, ri) => (
+                      <div
+                        key={ri}
+                        className="flex items-center gap-1.5 border border-[#d3d1cb] bg-[#f9f9f7] px-1.5 py-1"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setRemarkPresetImgTarget(ri)}
+                          className="w-7 h-7 shrink-0 border border-[#d3d1cb] bg-[#f4f4f2] overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#1a1a17] transition-colors"
+                          title="为该备注设置配图（从素材库选用）"
+                        >
+                          {editRemarkImgByIdx[ri] ? (
+                            <img
+                              loading="lazy"
+                              decoding="async"
+                              src={editRemarkImgByIdx[ri]}
+                              alt={preset}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <ImageIcon className="w-3 h-3 text-[#a8a6a0]" />
+                          )}
+                        </button>
+                        <input
+                          value={preset}
+                          onChange={(e) => {
+                            const v = e.target.value;
+                            setEditRemarkPresets((prev) => prev.map((x, i) => (i === ri ? v : x)));
+                          }}
+                          maxLength={12}
+                          placeholder="备注文案，如：少放辣"
+                          className="flex-1 min-w-0 h-7 px-2 bg-white border border-[#d3d1cb] font-label-sm text-[11px] text-[#1a1a17] outline-none focus:border-[#1a1a17]"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditRemarkPresets((prev) => prev.filter((_, i) => i !== ri));
+                            setEditRemarkImgByIdx((prev) => {
+                              const next: Record<number, string> = {};
+                              Object.keys(prev).forEach((k) => {
+                                const idx = Number(k);
+                                if (idx < ri) next[idx] = prev[idx];
+                                else if (idx > ri) next[idx - 1] = prev[idx];
+                              });
+                              return next;
+                            });
+                          }}
+                          className="font-label-micro text-[9px] text-[#ba1a1a] hover:underline cursor-pointer shrink-0 px-1"
+                        >
+                          删除
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                  {editRemarkPresets.length < 8 && (
+                    <button
+                      type="button"
+                      onClick={() => setEditRemarkPresets((prev) => [...prev, ''])}
+                      className="h-7 px-2.5 border border-dashed border-[#d3d1cb] bg-white font-label-micro text-[10px] text-[#5a5854] hover:border-[#1a1a17] hover:text-[#1a1a17] cursor-pointer"
+                    >
+                      + 添加备注项
+                    </button>
+                  )}
+                </div>
+              )}
+
               {/* SECTION 4.5: MEDIA CAROUSEL（图片/GIF/视频旋转木马管理） */}
               {(isTiledView || activeTab === 'media') && (
                 <div id="tab-pane-media" className="bg-[#ffffff] p-5 border border-[#e2e3e1] shadow-xs space-y-4">
@@ -3373,6 +3580,41 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
               };
               setEditVariants(next);
               setVariantImagePickerIndex(null);
+            }}
+          />
+        )}
+        {remarkPresetImgTarget !== null && (
+          <MediaLibraryPicker
+            open
+            title={`备注配图 —— ${editRemarkPresets[remarkPresetImgTarget] || '未命名'}`}
+            activeDataUrl={editRemarkImgByIdx[remarkPresetImgTarget]}
+            showToast={showToast}
+            onClose={() => setRemarkPresetImgTarget(null)}
+            onPick={(item) => {
+              setEditRemarkImgByIdx((prev) => ({ ...prev, [remarkPresetImgTarget]: item.dataUrl }));
+              setRemarkPresetImgTarget(null);
+            }}
+          />
+        )}
+        {optionChoiceImgTarget !== null && (
+          <MediaLibraryPicker
+            open
+            title={`选项实物图 —— ${editOptionGroups[optionChoiceImgTarget.gi]?.choices[optionChoiceImgTarget.ci]?.label ?? ''}`}
+            activeDataUrl={
+              editOptionGroups[optionChoiceImgTarget.gi]?.choices[optionChoiceImgTarget.ci]?.imageUrl
+            }
+            showToast={showToast}
+            onClose={() => setOptionChoiceImgTarget(null)}
+            onPick={(item) => {
+              const { gi, ci } = optionChoiceImgTarget;
+              setEditOptionGroups((prev) =>
+                prev.map((g, i) =>
+                  i === gi
+                    ? { ...g, choices: g.choices.map((c, j) => (j === ci ? { ...c, imageUrl: item.dataUrl } : c)) }
+                    : g
+                )
+              );
+              setOptionChoiceImgTarget(null);
             }}
           />
         )}

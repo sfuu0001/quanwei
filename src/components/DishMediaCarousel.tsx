@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useReducedMotion } from 'motion/react';
-import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Play, X, ImageOff } from 'lucide-react';
 import { resolveDishMedia } from '../utils/dishMedia';
 import type { DishItem } from '../types';
 
@@ -32,6 +33,10 @@ export const DishMediaCarousel: React.FC<Props> = ({ dish, alt = '', variant = '
 
   const [index, setIndex] = useState(0);
   const [dragX, setDragX] = useState(0);
+  /* 2026-11-27：点击大图进入全屏查看（stack 模式专用） */
+  const [zoomOpen, setZoomOpen] = useState(false);
+  /* 记录加载失败的索引，失败时显示占位而不是白块 */
+  const [failed, setFailed] = useState<Record<number, boolean>>({});
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const pointerStart = useRef<{ x: number; t: number } | null>(null);
   /** 拖动翻页后拦截冒泡 click，避免误触宿主卡片的 onSelect 打开详情 */
@@ -133,7 +138,10 @@ export const DishMediaCarousel: React.FC<Props> = ({ dish, alt = '', variant = '
             key={it.id + i}
             className={
               isStack
-                ? 'h-48 sm:h-56 w-full shrink-0 relative flex items-center justify-center'
+                ? /* 【2026-11-27】原 h-48 sm:h-56（192/224px）太矮：388px 宽的容器里竖图只能显示成
+                     192×192，两侧各空 98px。改为随视口高度自适应，并铺浅画布底 + 圆角，
+                     让必要的留白读作「画框」而不是空白。 */
+                  'h-[min(52vh,420px)] sm:h-[min(46vh,340px)] w-full shrink-0 relative flex items-center justify-center bg-[#f6f6f4] rounded-2xl overflow-hidden'
                 : 'h-full w-full shrink-0 relative bg-black'
             }
           >
@@ -161,19 +169,33 @@ export const DishMediaCarousel: React.FC<Props> = ({ dish, alt = '', variant = '
                 </span>
               </>
             ) : (
-              <img
-                src={it.url}
-                alt={it.label || alt || '菜品图'}
-                className={
-                  isStack
-                    ? 'max-h-full w-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.1)]'
-                    : 'h-full w-full object-cover'
-                }
-                loading={i === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-                draggable={false}
-                referrerPolicy="no-referrer"
-              />
+              failed[i] ? (
+                <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-neutral-300">
+                  <ImageOff className="h-6 w-6" />
+                  <span className="text-[10px]">图片加载失败</span>
+                </div>
+              ) : (
+                <img
+                  src={it.url}
+                  alt={it.label || alt || '菜品图'}
+                  className={
+                    isStack
+                      ? 'max-h-full max-w-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.1)] cursor-zoom-in'
+                      : 'h-full w-full object-cover'
+                  }
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  draggable={false}
+                  referrerPolicy="no-referrer"
+                  onClick={() => {
+                    if (!isStack) return;
+                    if (draggedRef.current) return;
+                    setZoomOpen(true);
+                  }}
+                  onError={() => setFailed((prev) => ({ ...prev, [i]: true }))}
+                  title={isStack ? '点击查看大图' : undefined}
+                />
+              )
             )}
             {count > 1 && it.label ? (
               <span className="pointer-events-none absolute bottom-6 left-1.5 z-[5] max-w-[70%] truncate rounded-[2px] bg-black/45 px-1.5 py-0.5 text-[9px] font-medium text-white/90 backdrop-blur">
@@ -230,10 +252,78 @@ export const DishMediaCarousel: React.FC<Props> = ({ dish, alt = '', variant = '
 
       {/* 计数徽标 */}
       {count > 1 && (
-        <span className="pointer-events-none absolute right-1.5 top-1.5 z-[5] rounded-[2px] bg-black/50 px-1.5 py-0.5 text-[9px] font-mono font-bold tabular-nums text-white backdrop-blur">
+        <span className="pointer-events-none absolute right-1.5 top-1.5 z-[5] rounded-[2px] bg-black/50 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-white backdrop-blur">
           {clamp(index) + 1}/{count}
         </span>
       )}
+
+      {/* 点击大图后的全屏查看层 */}
+      {isStack &&
+        zoomOpen &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${alt || '菜品'}大图查看`}
+            className="fixed inset-0 z-[95] flex items-center justify-center p-4"
+            style={{ backgroundColor: '#000' }}
+            onClick={() => setZoomOpen(false)}
+          >
+            <button
+              type="button"
+              aria-label="关闭大图"
+              onClick={() => setZoomOpen(false)}
+              className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-white/25 cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            {count > 1 && (
+              <>
+                <button
+                  type="button"
+                  aria-label="上一张"
+                  onClick={(e) => { e.stopPropagation(); go(index - 1); }}
+                  className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-white/25 cursor-pointer"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="下一张"
+                  onClick={(e) => { e.stopPropagation(); go(index + 1); }}
+                  className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-white/25 cursor-pointer"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </>
+            )}
+            {items[clamp(index)]?.type === 'video' ? (
+              <video
+                src={items[clamp(index)].url}
+                poster={items[clamp(index)].posterUrl}
+                controls
+                autoPlay
+                playsInline
+                className="h-full w-full object-contain"
+                onClick={(e) => e.stopPropagation()}
+              />
+            ) : (
+              <img
+                src={items[clamp(index)]?.url}
+                alt={items[clamp(index)]?.label || alt || '菜品大图'}
+                className="h-full w-full object-contain"
+                onClick={(e) => e.stopPropagation()}
+              />
+            )}
+            {count > 1 && (
+              <span className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 rounded-[2px] bg-white/15 px-2 py-1 text-[11px] font-bold tabular-nums text-white backdrop-blur">
+                {clamp(index) + 1}/{count}
+              </span>
+            )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 };

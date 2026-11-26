@@ -62,10 +62,21 @@ export interface DishOptionChoice {
   description?: string; // 工艺说明
 }
 
+/**
+ * 选项组的呈现方式（2026-11-27 新增，商家可设）
+ *   text  —— 纯文字胶囊（默认，最省空间）
+ *   image —— 纯图卡（方图 + 图下标题，适合蘸酱/口味这类有实拍图的选项）
+ *   both  —— 图文胶囊（小缩略图 + 文字，信息最全）
+ * 未设置时按数据自动判定：有任一项带 imageUrl 就用 both，否则 text。
+ */
+export type DishOptionGroupDisplayMode = 'text' | 'image' | 'both';
+
 export interface DishOptionGroup {
   name: string;
   enName?: string;
   required?: boolean;
+  /** 商家自设的呈现方式；不设则自动判定 */
+  displayMode?: DishOptionGroupDisplayMode;
   choices: DishOptionChoice[];
 }
 
@@ -198,6 +209,13 @@ export interface DishItem {
   flavorOptions?: string[]; // 可选口味池
   /** 口味池每个选项的专属变体图片 (key = 口味名)，顾客端选择口味时展示 */
   flavorOptionImages?: Record<string, string>;
+  /**
+   * 快捷备注（特别偏好）预设列表（2026-11-27）
+   * 不设时顾客端回落到内置 5 项：少放辣 / 免葱花 / 免香菜 / 酱汁另装 / 打包加厚
+   */
+  remarkPresets?: string[];
+  /** 快捷备注每项的配图 (key = 备注文案)，顾客端备注芯片上展示 */
+  remarkPresetImages?: Record<string, string>;
   flavorTags?: string[]; // 菜品风味标签 (支持自定义输入与多选标签库，如: ['炙烤焦香', '鲜嫩多汁', '黑椒浓郁', '果木熏香'])
   cookingStyle?: string; // 制作风格 (如: '炭火现烤 (果木炭慢烘)', '高压微炸 (外酥里嫩)', '远红外炙烤 (锁鲜多汁)', '铁板生煎 (焦香浓郁)', '生滚锁鲜 (清润鲜甜)', '先卤后烤 (软烂入味)', '酥脆金黄 (轻油薄脆)')
   cookingStyleOptions?: string[]; // 可选制作风格池

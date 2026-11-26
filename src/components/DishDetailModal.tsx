@@ -9,9 +9,10 @@ import {
   Check,
   AlertCircle,
   Clock,
-  ChevronRight
+  ChevronRight,
+  ImageIcon
 } from 'lucide-react';
-import { DishItem, DiningMode, DishVariant } from '../types';
+import { DishItem, DiningMode, DishVariant, type DishOptionGroupDisplayMode } from '../types';
 import type { ResolvedDish } from '../utils/dishStoreEngine';
 
 // 【2026-11-18 多店】顾客端菜品在 DishItem 上附带门店解析字段（价格/售罄/库存）
@@ -159,8 +160,14 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
 
   const categoryName = dish?.category ? CATEGORY_TAXONOMY[dish.category]?.name || '招牌料理' : '现制美味';
 
-  // 快捷备注标签预设
-  const remarkPresets = ['少放辣', '免葱花', '免香菜', '酱汁另装', '打包加厚'];
+  /* 快捷备注预设（2026-11-27）：商家在参数弹层可改文案并逐项配图；
+     未配置时回落到内置 5 项，保证老数据照常可用。 */
+  const remarkPresets = useMemo(() => {
+    const defaults = ['少放辣', '免葱花', '免香菜', '酱汁另装', '打包加厚'];
+    const custom = dish?.remarkPresets?.filter((x) => x && x.trim());
+    return custom && custom.length > 0 ? custom : defaults;
+  }, [dish?.remarkPresets]);
+  const remarkPresetImages = dish?.remarkPresetImages;
 
   const toggleRemark = (preset: string) => {
     setSelectedRemarks((prev) =>
@@ -197,6 +204,9 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
     <>
       {/* 遮罩背景 */}
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${dish.name} 菜品详情`}
         className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200"
         onClick={onClose}
       >
@@ -350,7 +360,12 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
 
             {/* 4. 口味定制组 (Option Groups) */}
             {dish.optionGroups &&
-              dish.optionGroups.map((group) => (
+              dish.optionGroups.map((group) => {
+                /* 【2026-11-27】商家可自设呈现方式；未设置时按数据自动判定：
+                   任一项有实物图 → 图文胶囊，否则纯文字。 */
+                const mode: DishOptionGroupDisplayMode =
+                  group.displayMode ?? (group.choices.some((c) => c.imageUrl) ? 'both' : 'text');
+                return (
                 <div key={group.name} className="space-y-2">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold text-neutral-900">{group.name}</span>
@@ -358,42 +373,107 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                       {group.required ? '必选' : '可选'}
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    {group.choices.map((choice) => {
-                      const isSelected = selectedOptions[group.name] === choice.label;
-                      return (
-                        <button
-                          key={choice.label}
-                          type="button"
-                          onClick={() =>
-                            setSelectedOptions((prev) => ({
-                              ...prev,
-                              [group.name]: choice.label,
-                            }))
-                          }
-                          className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer flex items-center gap-1.5 ${
-                            isSelected
-                              ? 'bg-neutral-950 text-white border-neutral-950 shadow-xs'
-                              : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100 hover:border-neutral-300'
-                          }`}
-                        >
-                          {isSelected && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
-                          <span>{choice.label}</span>
-                          {Boolean(choice.extraPrice && choice.extraPrice > 0) && (
+
+                  {mode === 'image' ? (
+                    /* 纯图卡：方图 + 图下标题，适合蘸酱/小食这类靠卖相决策的选项 */
+                    <div className="flex flex-wrap gap-2">
+                      {group.choices.map((choice) => {
+                        const isSelected = selectedOptions[group.name] === choice.label;
+                        return (
+                          <button
+                            key={choice.label}
+                            type="button"
+                            onClick={() => setSelectedOptions((prev) => ({ ...prev, [group.name]: choice.label }))}
+                            aria-pressed={isSelected}
+                            className={`w-[86px] shrink-0 rounded-xl border overflow-hidden transition-all cursor-pointer text-left ${
+                              isSelected
+                                ? 'border-neutral-950 ring-2 ring-neutral-900/10'
+                                : 'border-neutral-200 hover:border-neutral-300'
+                            }`}
+                          >
+                            <span className="block w-full aspect-square bg-neutral-100 overflow-hidden">
+                              {choice.imageUrl ? (
+                                <img
+                                  src={choice.imageUrl}
+                                  alt={choice.label}
+                                  loading="lazy"
+                                  decoding="async"
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <span className="w-full h-full grid place-items-center text-neutral-300">
+                                  <ImageIcon className="w-5 h-5" />
+                                </span>
+                              )}
+                            </span>
                             <span
-                              className={`text-[10px] font-bold ${
-                                isSelected ? 'text-amber-300' : 'text-neutral-400'
+                              className={`flex items-center justify-between gap-1 px-1.5 py-1 text-[11px] leading-tight ${
+                                isSelected ? 'bg-neutral-950 text-white font-semibold' : 'bg-white text-neutral-600'
                               }`}
                             >
-                              +¥{choice.extraPrice}
+                              <span className="truncate">{choice.label}</span>
+                              {Boolean(choice.extraPrice && choice.extraPrice > 0) && (
+                                <span className={`shrink-0 ${isSelected ? 'text-amber-300' : 'text-neutral-400'}`}>
+                                  +¥{choice.extraPrice}
+                                </span>
+                              )}
                             </span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    /* 文字 / 图文胶囊 */
+                    <div className="flex flex-wrap gap-2">
+                      {group.choices.map((choice) => {
+                        const isSelected = selectedOptions[group.name] === choice.label;
+                        return (
+                          <button
+                            key={choice.label}
+                            type="button"
+                            onClick={() =>
+                              setSelectedOptions((prev) => ({
+                                ...prev,
+                                [group.name]: choice.label,
+                              }))
+                            }
+                            aria-pressed={isSelected}
+                            className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer flex items-center gap-1.5 ${
+                              isSelected
+                                ? 'bg-neutral-950 text-white border-neutral-950 shadow-xs'
+                                : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100 hover:border-neutral-300'
+                            }`}
+                          >
+                            {mode === 'both' && choice.imageUrl && (
+                              <img
+                                src={choice.imageUrl}
+                                alt={choice.label}
+                                loading="lazy"
+                                decoding="async"
+                                className={`h-5 w-5 rounded-md object-cover shrink-0 ${
+                                  isSelected ? 'ring-1 ring-white/50' : 'ring-1 ring-neutral-200'
+                                }`}
+                              />
+                            )}
+                            {isSelected && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
+                            <span>{choice.label}</span>
+                            {Boolean(choice.extraPrice && choice.extraPrice > 0) && (
+                              <span
+                                className={`text-[10px] font-bold ${
+                                  isSelected ? 'text-amber-300' : 'text-neutral-400'
+                                }`}
+                              >
+                                +¥{choice.extraPrice}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
-              ))}
+                );
+              })}
 
             {/* 【2026-11-09】出餐方式：商家开放时顾客可自选 */}
             {dish.preparationSelectable && (
@@ -522,13 +602,25 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                       key={preset}
                       type="button"
                       onClick={() => toggleRemark(preset)}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-all cursor-pointer flex items-center gap-1 ${
+                      aria-pressed={isChecked}
+                      className={`px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1 border ${
                         isChecked
-                          ? 'bg-amber-50 text-amber-900 border-amber-300 font-semibold'
-                          : 'bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100'
+                          ? 'bg-neutral-950 text-white border-neutral-950 font-semibold shadow-xs'
+                          : 'bg-neutral-100 text-neutral-400 border-neutral-200 font-normal hover:bg-neutral-200/70 hover:text-neutral-500'
                       }`}
                     >
-                      {isChecked && <Check className="w-3 h-3 text-amber-700" />}
+                      {remarkPresetImages?.[preset] && (
+                        <img
+                          src={remarkPresetImages[preset]}
+                          alt={preset}
+                          loading="lazy"
+                          decoding="async"
+                          className={`h-[18px] w-[18px] rounded object-cover shrink-0 ${
+                            isChecked ? 'ring-1 ring-white/50' : 'ring-1 ring-neutral-300/70'
+                          }`}
+                        />
+                      )}
+                      {isChecked && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
                       <span>{preset}</span>
                     </button>
                   );
