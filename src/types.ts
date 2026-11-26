@@ -69,7 +69,10 @@ export interface DishOptionChoice {
  *   both  —— 图文胶囊（小缩略图 + 文字，信息最全）
  * 未设置时按数据自动判定：有任一项带 imageUrl 就用 both，否则 text。
  */
-export type DishOptionGroupDisplayMode = 'text' | 'image' | 'both';
+export type DishMediaDisplayMode = 'text' | 'image' | 'both';
+
+/** @deprecated 用 DishMediaDisplayMode；保留别名避免旧引用报错 */
+export type DishOptionGroupDisplayMode = DishMediaDisplayMode;
 
 export interface DishOptionGroup {
   name: string;
@@ -103,6 +106,11 @@ export interface DishVariant {
   description?: string; // 变体专属卖点/规格描述
   isDefault?: boolean; // 是否设为默认选中变体
   available?: boolean; // 变体是否在售 (默认 true)
+  /**
+   * 商家自设的规格呈现方式（2026-11-27）
+   *   text 纯文字胶囊 / both 图文胶囊 / image 纯图卡；不设时按有无图自动判定
+   */
+  displayMode?: DishMediaDisplayMode;
   /** 按份售卖参数：一份含几个/几串（如 3 串/份），未填默认 1 */
   unitsPerServing?: number;
   /** 按份售卖单位（份/串/杯…），顾客端展示为"一份 3 串" */

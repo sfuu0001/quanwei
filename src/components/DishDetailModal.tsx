@@ -313,23 +313,71 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                   <span className="font-bold text-neutral-900">份量 / 规格</span>
                   <span className="text-[11px] text-neutral-400 font-normal">单选</span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                {/* items-start：同一行里纯图卡会把行高撑到 108，纯文字胶囊不能被拉伸 */}
+                <div className="flex flex-wrap items-start gap-2">
                   {dish.variants.map((v) => {
                     const isSelected = v.id === selectedVariantId;
                     const diff = v.price - dish.price;
+                    /* 【2026-11-27】规格也支持商家自设呈现方式；未设时按有无变体图自动判定 */
+                    const vMode: DishOptionGroupDisplayMode =
+                      v.displayMode ?? (dish.variants?.some((x) => x.imageUrl) ? 'both' : 'text');
+
+                    if (vMode === 'image') {
+                      return (
+                        <button
+                          key={v.id}
+                          type="button"
+                          onClick={() => setSelectedVariantId(v.id)}
+                          aria-pressed={isSelected}
+                          className={`w-[86px] shrink-0 rounded-xl border overflow-hidden transition-all cursor-pointer text-left ${
+                            isSelected ? 'border-neutral-950 ring-2 ring-neutral-900/10' : 'border-neutral-200 hover:border-neutral-300'
+                          }`}
+                        >
+                          <span className="block w-full aspect-square bg-neutral-100 overflow-hidden">
+                            {v.imageUrl ? (
+                              <img
+                                src={v.imageUrl}
+                                alt={v.name}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <span className="w-full h-full grid place-items-center text-neutral-300">
+                                <ImageIcon className="w-5 h-5" />
+                              </span>
+                            )}
+                          </span>
+                          <span
+                            className={`flex items-center justify-between gap-1 px-1.5 py-1 text-[11px] leading-tight ${
+                              isSelected ? 'bg-neutral-950 text-white font-semibold' : 'bg-white text-neutral-600'
+                            }`}
+                          >
+                            <span className="truncate">{v.name}</span>
+                            {diff !== 0 && (
+                              <span className={`shrink-0 ${isSelected ? 'text-amber-300' : 'text-neutral-400'}`}>
+                                {diff > 0 ? `+¥${diff}` : `-¥${Math.abs(diff)}`}
+                              </span>
+                            )}
+                          </span>
+                        </button>
+                      );
+                    }
+
                     return (
                       <button
                         key={v.id}
                         type="button"
                         onClick={() => setSelectedVariantId(v.id)}
+                        aria-pressed={isSelected}
                         className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer flex items-center gap-1.5 ${
                           isSelected
                             ? 'bg-neutral-950 text-white border-neutral-950 shadow-xs'
                             : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100 hover:border-neutral-300'
                         }`}
                       >
-                        {/* 规格专属图（文字+图片；无图则纯文本展示） */}
-                        {v.imageUrl && (
+                        {/* 图文胶囊模式才显示缩略图；纯文字模式不显示 */}
+                        {vMode === 'both' && v.imageUrl && (
                           <img
                             src={v.imageUrl}
                             alt={v.name}
@@ -376,7 +424,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
 
                   {mode === 'image' ? (
                     /* 纯图卡：方图 + 图下标题，适合蘸酱/小食这类靠卖相决策的选项 */
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap items-start gap-2">
                       {group.choices.map((choice) => {
                         const isSelected = selectedOptions[group.name] === choice.label;
                         return (
@@ -424,7 +472,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                     </div>
                   ) : (
                     /* 文字 / 图文胶囊 */
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap items-start gap-2">
                       {group.choices.map((choice) => {
                         const isSelected = selectedOptions[group.name] === choice.label;
                         return (

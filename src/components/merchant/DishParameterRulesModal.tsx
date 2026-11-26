@@ -2385,6 +2385,37 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                                     <ImageIcon className="w-3.5 h-3.5 text-[#a8a6a0] mx-auto" />
                                   )}
                                 </button>
+                                {/* 该规格的呈现方式：文字 / 图文 / 纯图（顾客端同步） */}
+                                <div className="flex flex-col gap-0.5 mt-1 w-10">
+                                  {([
+                                    ['text', '文'],
+                                    ['both', '图文'],
+                                    ['image', '图']
+                                  ] as const).map(([m, label]) => {
+                                    const autoMode = (editVariants.some((x) => x.imageUrl) ? 'both' : 'text') as string;
+                                    const active = (v.displayMode ?? autoMode) === m;
+                                    return (
+                                      <button
+                                        key={m}
+                                        type="button"
+                                        onClick={() => {
+                                          const next = [...editVariants];
+                                          next[i] = { ...next[i], displayMode: m };
+                                          setEditVariants(next);
+                                        }}
+                                        aria-pressed={active}
+                                        className={`w-full py-0.5 border font-label-micro text-[9px] leading-none cursor-pointer ${
+                                          active
+                                            ? 'bg-[#1a1a17] text-white border-[#1a1a17]'
+                                            : 'bg-white text-[#5a5854] border-[#d3d1cb] hover:bg-[#f4f4f2]'
+                                        }`}
+                                        title={`该规格在顾客端的呈现方式：${label}`}
+                                      >
+                                        {label}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
                               </td>
                               <td className="p-2.5 text-right space-x-2">
                                 {v.available === false && (
