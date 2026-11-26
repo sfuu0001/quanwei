@@ -330,7 +330,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
               <Database className="w-3.5 h-3.5 text-amber-600" />
               <span>操作全量备份与兜底恢复</span>
               {snapshots.length > 0 && (
-                <span className="ml-0.5 px-1 bg-[#37352f] text-white rounded text-[10px] font-mono">
+                <span className="ml-0.5 px-1 bg-[#37352f] text-white rounded text-[10px] tabular-nums">
                   {snapshots.length}
                 </span>
               )}
@@ -440,7 +440,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
             <span>总进店访客量 (Sessions)</span>
             <Users className="w-4 h-4 text-[#2b593f]" />
           </div>
-          <p className="text-xl font-mono font-bold text-[#2b593f]">
+          <p className="text-xl tabular-nums font-bold text-[#2b593f]">
             {funnelData.totalSessions} <span className="text-xs font-normal text-[#787774]">人次</span>
           </p>
           <div className="text-[10px] text-[#787774] flex items-center gap-1">
@@ -454,7 +454,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
             <span>最终成单转化率</span>
             <ShoppingBag className="w-4 h-4 text-[#2b593f]" />
           </div>
-          <p className="text-xl font-mono font-bold text-[#37352f]">
+          <p className="text-xl tabular-nums font-bold text-[#37352f]">
             {funnelData.steps.length > 0
               ? `${funnelData.steps[funnelData.steps.length - 1].overallConversionPercent}%`
               : '0%'}
@@ -469,7 +469,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
             <span>流失中断总告警</span>
             <AlertTriangle className="w-4 h-4 text-[#eb5757]" />
           </div>
-          <p className="text-xl font-mono font-bold text-[#eb5757]">
+          <p className="text-xl tabular-nums font-bold text-[#eb5757]">
             {funnelData.dropOffSummary.unsubmittedCheckoutCount +
               funnelData.dropOffSummary.cartAbandonedCount +
               funnelData.dropOffSummary.paymentCancelledCount +
@@ -486,7 +486,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
             <span>全量数据安全兜底</span>
             <Database className="w-4 h-4 text-amber-600" />
           </div>
-          <p className="text-xl font-mono font-bold text-amber-700">
+          <p className="text-xl tabular-nums font-bold text-amber-700">
             {snapshots.length} <span className="text-xs font-normal text-[#787774]">个备份版本</span>
           </p>
           <div className="text-[10px] text-[#4dab63] font-semibold flex items-center gap-1">
@@ -595,11 +595,11 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                     <div>
                       <div className="flex items-center justify-between text-[11px] text-[#787774]">
                         <span className="font-semibold text-[#37352f]">{step.name}</span>
-                        <span className="font-mono font-bold">#{step.stepIndex}</span>
+                        <span className="tabular-nums font-bold">#{step.stepIndex}</span>
                       </div>
 
                       <div className="mt-2 flex items-baseline gap-1">
-                        <span className="text-lg font-mono font-bold text-[#1a1c1b]">
+                        <span className="text-lg tabular-nums font-bold text-[#1a1c1b]">
                           {step.reachedSessionsCount}
                         </span>
                         <span className="text-[10px] text-[#787774]">人到达</span>
@@ -615,7 +615,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
 
                       <div className="flex items-center justify-between text-[10px]">
                         <span className="text-[#787774]">总转化率</span>
-                        <span className="font-mono font-bold text-[#2b593f]">{step.overallConversionPercent}%</span>
+                        <span className="tabular-nums font-bold text-[#2b593f]">{step.overallConversionPercent}%</span>
                       </div>
                     </div>
 
@@ -623,7 +623,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                       {!isFirst ? (
                         <div className="flex items-center justify-between text-[#eb5757]">
                           <span>流失人次</span>
-                          <span className="font-mono font-bold">-{step.dropOffCount} ({step.dropOffPercent}%)</span>
+                          <span className="tabular-nums font-bold">-{step.dropOffCount} ({step.dropOffPercent}%)</span>
                         </div>
                       ) : (
                         <div className="text-[10px] text-[#787774]">起点入口</div>
@@ -644,7 +644,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                   <XCircle className="w-4 h-4 text-orange-600" />
                   <span className="font-bold text-xs text-[#37352f]">未完成订单提交节点反馈</span>
                 </div>
-                <span className="px-1.5 py-0.2 font-mono font-bold text-[11px] bg-orange-100 text-orange-800 rounded">
+                <span className="px-1.5 py-0.2 tabular-nums font-bold text-[11px] bg-orange-100 text-orange-800 rounded">
                   {funnelData.dropOffSummary.unsubmittedCheckoutCount + funnelData.dropOffSummary.cartAbandonedCount} 人
                 </span>
               </div>
@@ -657,7 +657,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                     <span className="font-semibold text-[#37352f] block">核对结算页停留未提交</span>
                     <span className="text-[10px] text-[#787774]">主要原因：核对配送费/打包费时迟疑、等待拼单</span>
                   </div>
-                  <span className="font-mono font-bold text-orange-700">
+                  <span className="tabular-nums font-bold text-orange-700">
                     {funnelData.dropOffSummary.unsubmittedCheckoutCount} 人
                   </span>
                 </div>
@@ -666,7 +666,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                     <span className="font-semibold text-[#37352f] block">加购菜品后清空放弃</span>
                     <span className="text-[10px] text-[#787774]">主要原因：起送门槛或菜品份量考量后放弃</span>
                   </div>
-                  <span className="font-mono font-bold text-orange-700">
+                  <span className="tabular-nums font-bold text-orange-700">
                     {funnelData.dropOffSummary.cartAbandonedCount} 人
                   </span>
                 </div>
@@ -680,7 +680,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                   <AlertTriangle className="w-4 h-4 text-rose-600" />
                   <span className="font-bold text-xs text-[#37352f]">主动取消订单节点反馈</span>
                 </div>
-                <span className="px-1.5 py-0.2 font-mono font-bold text-[11px] bg-rose-100 text-rose-800 rounded">
+                <span className="px-1.5 py-0.2 tabular-nums font-bold text-[11px] bg-rose-100 text-rose-800 rounded">
                   {funnelData.dropOffSummary.paymentCancelledCount} 人
                 </span>
               </div>
@@ -693,7 +693,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                     <span className="font-semibold text-[#37352f] block">支付界面主动取消付款</span>
                     <span className="text-[10px] text-[#787774]">在微信/支付宝密码界面点击取消</span>
                   </div>
-                  <span className="font-mono font-bold text-rose-700">
+                  <span className="tabular-nums font-bold text-rose-700">
                     {funnelData.dropOffSummary.paymentCancelledCount} 人
                   </span>
                 </div>
@@ -702,19 +702,19 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                     <span className="font-semibold text-[#37352f] block">支付超时未付款自动失效</span>
                     <span className="text-[10px] text-[#787774]">超过 15 分钟未支付订单关闭</span>
                   </div>
-                  <span className="font-mono font-bold text-rose-700">0 人</span>
+                  <span className="tabular-nums font-bold text-rose-700">0 人</span>
                 </div>
               </div>
             </div>
 
             {/* 卡片 C: 哪个节点退出程序无任何操作 */}
-            <div className="bg-white p-3.5 rounded-lg border border-[#e2e8f0] bg-slate-50/30 space-y-2 shadow-2xs">
-              <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-1.5">
+            <div className="bg-white p-3.5 rounded-lg border border-[#E2E2DF] bg-slate-50/30 space-y-2 shadow-2xs">
+              <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-1.5">
                 <div className="flex items-center gap-1.5">
                   <Clock className="w-4 h-4 text-slate-600" />
                   <span className="font-bold text-xs text-[#37352f]">退出程序/无操作跳出反馈</span>
                 </div>
-                <span className="px-1.5 py-0.2 font-mono font-bold text-[11px] bg-slate-100 text-slate-800 rounded">
+                <span className="px-1.5 py-0.2 tabular-nums font-bold text-[11px] bg-slate-100 text-slate-800 rounded">
                   {funnelData.dropOffSummary.idleExitCount + funnelData.dropOffSummary.bounceCount} 人
                 </span>
               </div>
@@ -722,21 +722,21 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                 记录进店后无交互秒退，或浏览期间静止超时的用户：
               </p>
               <div className="space-y-1.5 text-[11px]">
-                <div className="p-2 bg-white rounded border border-[#e2e8f0] flex items-center justify-between">
+                <div className="p-2 bg-white rounded border border-[#E2E2DF] flex items-center justify-between">
                   <div>
                     <span className="font-semibold text-[#37352f] block">进店后 10 秒内秒退 (Bounce)</span>
                     <span className="text-[10px] text-[#787774]">未发生任何点击滑动直接离开</span>
                   </div>
-                  <span className="font-mono font-bold text-slate-700">
+                  <span className="tabular-nums font-bold text-slate-700">
                     {funnelData.dropOffSummary.bounceCount} 人
                   </span>
                 </div>
-                <div className="p-2 bg-white rounded border border-[#e2e8f0] flex items-center justify-between">
+                <div className="p-2 bg-white rounded border border-[#E2E2DF] flex items-center justify-between">
                   <div>
                     <span className="font-semibold text-[#37352f] block">菜单浏览无操作超时 (Idle)</span>
                     <span className="text-[10px] text-[#787774]">停留超过 90 秒无任何动作休眠退出</span>
                   </div>
-                  <span className="font-mono font-bold text-slate-700">
+                  <span className="tabular-nums font-bold text-slate-700">
                     {funnelData.dropOffSummary.idleExitCount} 人
                   </span>
                 </div>
@@ -801,7 +801,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-mono font-bold text-[11px] text-[#1a1c1b]">{s.sessionId}</span>
+                            <span className="tabular-nums font-bold text-[11px] text-[#1a1c1b]">{s.sessionId}</span>
                             <span className="text-[10px] text-[#787774]">· {s.sourceChannel}</span>
                           </div>
                           <div className="flex items-center gap-1">
@@ -844,7 +844,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                             <span className="font-semibold text-[#2b593f] truncate max-w-[190px]">
                               {s.diagnosis.judgmentTitle}
                             </span>
-                            <span className={`font-mono font-semibold ${
+                            <span className={`tabular-nums font-semibold ${
                               s.diagnosis.hesitationIndex > 60
                                 ? 'text-rose-600'
                                 : s.diagnosis.hesitationIndex > 30
@@ -881,7 +881,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                     <div>
                       <div className="flex items-center gap-2">
                         <h4 className="font-bold text-xs text-[#37352f]">
-                          会话微时序轨迹详情: <span className="font-mono text-[#2b593f]">{selectedSession.sessionId}</span>
+                          会话微时序轨迹详情: <span className="tabular-nums text-[#2b593f]">{selectedSession.sessionId}</span>
                         </h4>
                         <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#f1f1ef] text-[#5a5854]">
                           {selectedSession.userDevice}
@@ -893,7 +893,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                     </div>
 
                     {selectedSession.orderNo && (
-                      <span className="font-mono text-[11px] font-bold bg-[#edf3ec] text-[#2b593f] px-2 py-0.5 rounded border border-[#c7dbc4]">
+                      <span className="tabular-nums text-[11px] font-bold bg-[#edf3ec] text-[#2b593f] px-2 py-0.5 rounded border border-[#c7dbc4]">
                         关联订单: {selectedSession.orderNo}
                       </span>
                     )}
@@ -917,7 +917,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                         <div className="flex items-center gap-1.5 text-[11px]">
                           <Gauge className="w-3.5 h-3.5 text-[#787774]" />
                           <span className="text-[#787774]">链路犹豫指数:</span>
-                          <span className={`font-mono font-bold ${
+                          <span className={`tabular-nums font-bold ${
                             selectedSession.diagnosis.hesitationIndex > 60
                               ? 'text-rose-600'
                               : selectedSession.diagnosis.hesitationIndex > 30
@@ -970,7 +970,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                         <ShoppingBag className="w-3.5 h-3.5 text-[#787774]" />
                         <span>加购明细: {selectedSession.cartSnapshot.dishNames.join('、')}</span>
                       </div>
-                      <span className="font-mono font-bold text-[#2b593f]">
+                      <span className="tabular-nums font-bold text-[#2b593f]">
                         共计 ¥{selectedSession.cartSnapshot.totalPrice.toFixed(2)}
                       </span>
                     </div>
@@ -1016,8 +1016,8 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                             }`}>
                               <div className="flex items-center justify-between text-[10px] flex-wrap gap-1">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="font-mono font-bold text-[#787774]">#{String(idx + 1).padStart(2, '0')}</span>
-                                  <span className="font-mono font-bold text-[#1a1c1b]">{act.timeStr}</span>
+                                  <span className="tabular-nums font-bold text-[#787774]">#{String(idx + 1).padStart(2, '0')}</span>
+                                  <span className="tabular-nums font-bold text-[#1a1c1b]">{act.timeStr}</span>
                                   <span className={`px-1.5 py-0.2 rounded text-[9px] font-semibold border ${stageBadge.color}`}>
                                     {stageBadge.label}
                                   </span>
@@ -1029,7 +1029,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                                       <span>深度犹豫</span>
                                     </span>
                                   )}
-                                  <span className="font-mono text-[#787774]">
+                                  <span className="tabular-nums text-[#787774]">
                                     {idx === 0 ? '首触点' : `+${act.durationFromPrevSeconds}s`}
                                   </span>
                                 </div>
@@ -1045,13 +1045,13 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                                   {Object.entries(act.details).map(([k, v]) => {
                                     if (typeof v === 'object' && v !== null) {
                                       return (
-                                        <span key={k} className="font-mono">
+                                        <span key={k} className="tabular-nums">
                                           {k}: {JSON.stringify(v)}
                                         </span>
                                       );
                                     }
                                     return (
-                                      <span key={k} className="font-mono">
+                                      <span key={k} className="tabular-nums">
                                         {k}: <span className="font-bold text-[#1a1c1b]">{String(v)}</span>
                                       </span>
                                     );
@@ -1061,7 +1061,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
 
                               <div className="flex items-center justify-between text-[10px] text-[#787774] pt-0.5">
                                 <span>业务节点: 【{userJourneyTracker.getNodeLabel(act.node)}】</span>
-                                <span className="font-mono text-[9px] bg-neutral-100 px-1 rounded">{act.actionType}</span>
+                                <span className="tabular-nums text-[9px] bg-neutral-100 px-1 rounded">{act.actionType}</span>
                               </div>
                             </div>
                           </div>
@@ -1167,7 +1167,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-xs text-[#1a1c1b]">{snap.label}</span>
-                            <span className="font-mono text-[10px] text-[#787774] bg-[#f1f1ef] px-1.5 py-0.5 rounded">
+                            <span className="tabular-nums text-[10px] text-[#787774] bg-[#f1f1ef] px-1.5 py-0.5 rounded">
                               {snap.id}
                             </span>
                             {isFirst && (
@@ -1177,7 +1177,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                             )}
                           </div>
                           <p className="text-[11px] text-[#787774]">
-                            时间: <span className="font-mono text-[#37352f]">{snap.timeStr}</span> · 包含: {snap.ordersCount} 笔订单 · {snap.dishesCount} 道菜品 · {snap.adjustmentsCount} 项报表修改
+                            时间: <span className="tabular-nums text-[#37352f]">{snap.timeStr}</span> · 包含: {snap.ordersCount} 笔订单 · {snap.dishesCount} 道菜品 · {snap.adjustmentsCount} 项报表修改
                           </p>
                           {snap.reason && (
                             <p className="text-[10px] text-amber-800 bg-amber-50 px-2 py-0.5 rounded inline-block">
@@ -1251,7 +1251,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                 记录商家端在报表修改、订单删除、调账记账、版本回滚过程中的全部动作与操作人
               </p>
             </div>
-            <span className="font-mono text-xs text-[#787774]">共 {auditLogs.length} 条记录</span>
+            <span className="tabular-nums text-xs text-[#787774]">共 {auditLogs.length} 条记录</span>
           </div>
 
           <div className="space-y-2 max-h-[500px] overflow-y-auto pr-1">
@@ -1267,12 +1267,12 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                       </span>
                       <span className="font-semibold text-xs text-[#1a1c1b]">{log.title}</span>
                     </div>
-                    <span className="font-mono text-[10px] text-[#787774]">{log.timeStr}</span>
+                    <span className="tabular-nums text-[10px] text-[#787774]">{log.timeStr}</span>
                   </div>
                   <p className="text-[11px] text-[#5a5854]">{log.details}</p>
                   <div className="text-[10px] text-[#787774] flex items-center justify-between pt-0.5">
                     <span>操作人: {log.operator}</span>
-                    <span className="font-mono text-[9.5px] text-[#9b9a97]">{log.id}</span>
+                    <span className="tabular-nums text-[9.5px] text-[#9b9a97]">{log.id}</span>
                   </div>
                 </div>
               ))

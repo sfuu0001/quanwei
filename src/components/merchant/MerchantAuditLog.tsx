@@ -197,7 +197,7 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
                 {isOnline ? 'CloudBase 云端实时在线 (Online)' : '离线韧性工作模式 (Offline Outbox)'}
               </h4>
               <span
-                className={`text-[10px] font-mono px-1.5 py-0.2 rounded border font-medium ${
+                className={`text-[10px] tabular-nums px-1.5 py-0.2 rounded border font-medium ${
                   isOnline
                     ? 'bg-[#edf3ec] text-[#2b593f] border-[#c4dcbc]'
                     : 'bg-[#fff7ed] text-[#ea580c] border-[#fed7aa]'
@@ -275,7 +275,7 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
           >
             <Shield className="w-3.5 h-3.5 text-[#2b593f]" />
             <span>核心操作审计日志 (Audit Trail)</span>
-            <span className="font-mono text-[10px] bg-black/20 px-1 rounded">
+            <span className="tabular-nums text-[10px] bg-black/20 px-1 rounded">
               {logs.length}
             </span>
           </button>
@@ -291,7 +291,7 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
           >
             <Database className="w-3.5 h-3.5 text-[#1c5598]" />
             <span>离线外发队列状态 (wm_cloud_outbox)</span>
-            <span className="font-mono text-[10px] bg-black/20 px-1 rounded">
+            <span className="tabular-nums text-[10px] bg-black/20 px-1 rounded">
               {outbox.length}
             </span>
           </button>
@@ -343,14 +343,14 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`text-[10px] font-medium font-mono px-1.5 py-0.2 rounded border ${
+                      className={`text-[10px] font-medium tabular-nums px-1.5 py-0.2 rounded border ${
                         log.actionType === 'delete'
                           ? 'bg-[#fde8e8] text-[#d44333] border-[#f8b4b4]'
                           : log.actionType === 'auth'
                           ? 'bg-[#fbf3db] text-[#8f6412] border-[#ecd9a8]'
                           : log.actionType === 'lock'
                           ? 'bg-[#edf3ec] text-[#2b593f] border-[#c4dcbc]'
-                          : 'bg-[#eff6ff] text-[#1c5598] border-[#bfdbfe]'
+                          : 'bg-[#F5F8FA] text-[#1c5598] border-[#C9D8EC]'
                       }`}
                     >
                       {log.actionType.toUpperCase()}
@@ -365,7 +365,7 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
                       <UserCheck className="w-3.5 h-3.5 text-[#37352f]" />
                       <span className="text-[#37352f] font-medium">{log.operator}</span> <span className="font-normal">({log.role})</span>
                     </span>
-                    <span className="font-mono font-normal text-[11px]">{log.timestamp}</span>
+                    <span className="tabular-nums font-normal text-[11px]">{log.timestamp}</span>
                   </div>
                 </div>
 
@@ -379,7 +379,7 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
                       <span className="text-[10px] font-medium text-[#b91c1c] block">
                         [修改前原始值 (Before)]
                       </span>
-                      <p className="text-[#7f1d1d] font-mono text-[10.5px] leading-relaxed font-normal">
+                      <p className="text-[#7f1d1d] tabular-nums text-[10.5px] leading-relaxed font-normal">
                         {log.beforeValue || '空'}
                       </p>
                     </div>
@@ -388,7 +388,7 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
                       <span className="text-[10px] font-medium text-[#047857] block">
                         [修改后最新值 (After)]
                       </span>
-                      <p className="text-[#065f46] font-mono text-[10.5px] leading-relaxed font-normal">
+                      <p className="text-[#065f46] tabular-nums text-[10.5px] leading-relaxed font-normal">
                         {log.afterValue || '已生效'}
                       </p>
                     </div>
@@ -427,15 +427,15 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
                 {outbox.map((ob) => (
                   <tr key={ob.id} className="hover:bg-[#fbfbfa] transition-colors">
                     <td className="p-2.5">
-                      <span className="font-mono font-medium text-xs text-[#37352f] block">{ob.id}</span>
+                      <span className="tabular-nums font-medium text-xs text-[#37352f] block">{ob.id}</span>
                       <span className="text-[10px] text-[#787774] font-normal">{ob.timestamp}</span>
                     </td>
 
-                    <td className="p-2.5 font-mono font-medium text-xs text-[#37352f]">
+                    <td className="p-2.5 tabular-nums font-medium text-xs text-[#37352f]">
                       {ob.action}
                     </td>
 
-                    <td className="p-2.5 font-mono text-xs text-[#1c5598] font-normal">
+                    <td className="p-2.5 tabular-nums text-xs text-[#1c5598] font-normal">
                       {ob.target}
                     </td>
 
@@ -443,7 +443,7 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
                       {ob.payloadSummary}
                     </td>
 
-                    <td className="p-2.5 font-mono text-[10.5px] text-[#787774] font-normal">
+                    <td className="p-2.5 tabular-nums text-[10.5px] text-[#787774] font-normal">
                       {ob.sign}
                     </td>
 

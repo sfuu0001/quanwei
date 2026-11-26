@@ -64,7 +64,7 @@ const TIER_LABEL: Record<UserProfile['membershipTier'], string> = {
 const TIER_BADGE: Record<UserProfile['membershipTier'], string> = {
   standard: 'bg-[#f1f1ef] text-[#787774] border-[#e6e6e4]',
   vip_silver: 'bg-slate-100 text-slate-700 border-slate-200',
-  vip_black_elite: 'bg-[#0f172a] text-amber-300 border-[#0f172a]'
+  vip_black_elite: 'bg-[#111827] text-amber-300 border-[#111827]'
 };
 
 function downloadCsv(filename: string, content: string): void {
@@ -230,23 +230,23 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
             />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="font-medium text-xs text-[#0f172a] truncate whitespace-nowrap">
+                <span className="font-medium text-xs text-[#111827] truncate whitespace-nowrap">
                   {targetUser.nickname}
                 </span>
 
                 {isHwBlacklisted && (
-                  <span className="text-[9px] font-medium px-1.5 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] font-mono whitespace-nowrap shrink-0">
+                  <span className="text-[9px] font-medium px-1.5 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] tabular-nums whitespace-nowrap shrink-0">
                     全指纹黑名单
                   </span>
                 )}
                 {isBanned && !isHwBlacklisted && (
-                  <span className="text-[9px] font-medium px-1.5 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] font-mono whitespace-nowrap shrink-0">
+                  <span className="text-[9px] font-medium px-1.5 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] tabular-nums whitespace-nowrap shrink-0">
                     已封禁
                   </span>
                 )}
 
                 <span
-                  className={`text-[9px] font-medium px-1.5 py-0.2 rounded-[2px] border font-mono whitespace-nowrap shrink-0 ${
+                  className={`text-[9px] font-medium px-1.5 py-0.2 rounded-[2px] border tabular-nums whitespace-nowrap shrink-0 ${
                     TIER_BADGE[targetUser.membershipTier]
                   }`}
                 >
@@ -258,7 +258,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-1.5 text-[10px] text-[#787774] font-mono truncate">
+              <div className="flex items-center gap-1.5 text-[10px] text-[#787774] tabular-nums truncate">
                 <span className="truncate">UID: {targetUser.uid}</span>
                 <span>·</span>
                 <span className="truncate">{targetUser.phone || '未绑定手机'}</span>
@@ -282,7 +282,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
             <button
               type="button"
               onClick={() => setSelectedUid(null)}
-              className="p-1 text-[#787774] hover:text-[#0f172a] rounded-[2px] hover:bg-[#f1f1ef] cursor-pointer"
+              className="p-1 text-[#787774] hover:text-[#111827] rounded-[2px] hover:bg-[#f1f1ef] cursor-pointer"
               title={isMobileInline ? '收起内嵌档案' : '关闭检视器'}
             >
               <X className="w-3.5 h-3.5" />
@@ -311,8 +311,8 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                 onClick={() => setDetailTab(tab.id as any)}
                 className={`px-2 py-1 text-xs font-medium rounded-[2px] flex items-center gap-1 cursor-pointer whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'bg-[#0f172a] text-white'
-                    : 'text-[#787774] hover:text-[#0f172a] hover:bg-[#f1f1ef]'
+                    ? 'bg-[#111827] text-white'
+                    : 'text-[#787774] hover:text-[#111827] hover:bg-[#f1f1ef]'
                 }`}
               >
                 <IconC className={`w-3 h-3 ${isActive ? 'text-white' : tab.color}`} />
@@ -377,7 +377,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
             <span className="text-[10px] text-[#787774] font-medium block truncate whitespace-nowrap">
               注册食客总数
             </span>
-            <span className="text-sm font-medium font-mono text-[#0f172a] block truncate whitespace-nowrap">
+            <span className="text-sm font-medium tabular-nums text-[#111827] block truncate whitespace-nowrap">
               {stats.total}
             </span>
           </div>
@@ -391,7 +391,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
             <span className="text-[10px] text-[#787774] font-medium block truncate whitespace-nowrap">
               VIP 活跃会员
             </span>
-            <span className="text-sm font-medium font-mono text-amber-700 block truncate whitespace-nowrap">
+            <span className="text-sm font-medium tabular-nums text-amber-700 block truncate whitespace-nowrap">
               {stats.vip}
             </span>
           </div>
@@ -405,7 +405,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
             <span className="text-[10px] text-[#787774] font-medium block truncate whitespace-nowrap">
               免密硬件识别
             </span>
-            <span className="text-sm font-medium font-mono text-emerald-700 block truncate whitespace-nowrap">
+            <span className="text-sm font-medium tabular-nums text-emerald-700 block truncate whitespace-nowrap">
               {stats.hwBound} <span className="text-[10px] text-[#787774] font-normal">/ 100%</span>
             </span>
           </div>
@@ -419,7 +419,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
             <span className="text-[10px] text-[#787774] font-medium block truncate whitespace-nowrap">
               多设备互联终端
             </span>
-            <span className="text-sm font-medium font-mono text-sky-700 block truncate whitespace-nowrap">
+            <span className="text-sm font-medium tabular-nums text-sky-700 block truncate whitespace-nowrap">
               {stats.multiDeviceCount}
             </span>
           </div>
@@ -433,7 +433,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
             <span className="text-[10px] text-[#787774] font-medium block truncate whitespace-nowrap">
               储值资金池
             </span>
-            <span className="text-sm font-medium font-mono text-[#0f172a] block truncate whitespace-nowrap">
+            <span className="text-sm font-medium tabular-nums text-[#111827] block truncate whitespace-nowrap">
               ¥{stats.totalBalance.toFixed(1)}
             </span>
           </div>
@@ -447,7 +447,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
             <span className="text-[10px] text-[#787774] font-medium block truncate whitespace-nowrap">
               违规/黑名单风控
             </span>
-            <span className="text-sm font-medium font-mono text-rose-700 block truncate whitespace-nowrap">
+            <span className="text-sm font-medium tabular-nums text-rose-700 block truncate whitespace-nowrap">
               {stats.bannedCount} <span className="text-[10px] text-[#787774] font-normal">例</span>
             </span>
           </div>
@@ -468,7 +468,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
               placeholder="按 UID / 昵称 / 手机号 / 硬件码检索..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full h-7.5 pl-8 pr-3 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] text-xs text-[#0f172a] font-normal focus:outline-none focus:border-[#0f172a] whitespace-nowrap truncate"
+              className="w-full h-7.5 pl-8 pr-3 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] text-xs text-[#111827] font-normal focus:outline-none focus:border-[#111827] whitespace-nowrap truncate"
             />
           </div>
 
@@ -504,8 +504,8 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
               onClick={() => setViewMode('card')}
               className={`px-2 py-1 rounded-[2px] text-xs font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap transition-colors ${
                 viewMode === 'card'
-                  ? 'bg-white text-[#0f172a] shadow-xs'
-                  : 'text-[#787774] hover:text-[#0f172a]'
+                  ? 'bg-white text-[#111827] shadow-xs'
+                  : 'text-[#787774] hover:text-[#111827]'
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
@@ -516,8 +516,8 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
               onClick={() => setViewMode('form')}
               className={`px-2 py-1 rounded-[2px] text-xs font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap transition-colors ${
                 viewMode === 'form'
-                  ? 'bg-white text-[#0f172a] shadow-xs'
-                  : 'text-[#787774] hover:text-[#0f172a]'
+                  ? 'bg-white text-[#111827] shadow-xs'
+                  : 'text-[#787774] hover:text-[#111827]'
               }`}
             >
               <List className="w-3.5 h-3.5" />
@@ -539,7 +539,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
             <button
               type="button"
               onClick={() => setIsCreateOpen(true)}
-              className="h-7.5 px-3 bg-[#0f172a] hover:bg-neutral-800 text-white rounded-[2px] text-xs font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap shadow-xs"
+              className="h-7.5 px-3 bg-[#111827] hover:bg-neutral-800 text-white rounded-[2px] text-xs font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap shadow-xs"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>新建档案</span>
@@ -559,7 +559,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
           {filtered.length === 0 ? (
             <div className="py-12 text-center bg-white rounded-[2px] border border-[#e6e6e4]">
               <Users className="w-8 h-8 text-[#787774] mx-auto mb-2 opacity-50" />
-              <div className="text-xs font-medium text-[#0f172a] whitespace-nowrap">
+              <div className="text-xs font-medium text-[#111827] whitespace-nowrap">
                 未检索到匹配的食客档案
               </div>
               <div className="text-[11px] text-[#787774] mt-0.5 whitespace-nowrap">
@@ -585,7 +585,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                     key={user.uid}
                     className={`bg-white rounded-[2px] border transition ${
                       isSelected
-                        ? 'border-[#0f172a] ring-1 ring-[#0f172a] bg-[#fbfbfa]'
+                        ? 'border-[#111827] ring-1 ring-[#111827] bg-[#fbfbfa]'
                         : 'border-[#e6e6e4] hover:border-neutral-400'
                     }`}
                   >
@@ -610,17 +610,17 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                           />
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="font-medium text-xs text-[#0f172a] truncate whitespace-nowrap">
+                              <span className="font-medium text-xs text-[#111827] truncate whitespace-nowrap">
                                 {user.nickname}
                               </span>
 
                               {isHwBlacklisted && (
-                                <span className="text-[8px] font-medium px-1 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] font-mono whitespace-nowrap shrink-0">
+                                <span className="text-[8px] font-medium px-1 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] tabular-nums whitespace-nowrap shrink-0">
                                   全指纹黑名单
                                 </span>
                               )}
                               {isBanned && !isHwBlacklisted && (
-                                <span className="text-[8px] font-medium px-1 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] font-mono whitespace-nowrap shrink-0">
+                                <span className="text-[8px] font-medium px-1 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] tabular-nums whitespace-nowrap shrink-0">
                                   已封禁
                                 </span>
                               )}
@@ -629,14 +629,14 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                                 <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
                               )}
                             </div>
-                            <span className="font-mono text-[10px] text-[#787774] block truncate whitespace-nowrap">
+                            <span className="tabular-nums text-[10px] text-[#787774] block truncate whitespace-nowrap">
                               {user.uid}
                             </span>
                           </div>
                         </div>
 
                         <span
-                          className={`text-[9px] font-medium px-1.5 py-0.5 rounded-[2px] border font-mono whitespace-nowrap shrink-0 ${
+                          className={`text-[9px] font-medium px-1.5 py-0.5 rounded-[2px] border tabular-nums whitespace-nowrap shrink-0 ${
                             TIER_BADGE[user.membershipTier]
                           }`}
                         >
@@ -645,7 +645,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                       </div>
 
                       {/* 硬件特征 */}
-                      <div className="bg-[#fbfbfa] rounded-[2px] p-2 space-y-1 text-xs border border-[#f1f1ef] font-mono">
+                      <div className="bg-[#fbfbfa] rounded-[2px] p-2 space-y-1 text-xs border border-[#f1f1ef] tabular-nums">
                         {/* 硬件特征码 */}
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[10px] font-normal text-[#787774] whitespace-nowrap shrink-0 flex items-center gap-1">
@@ -663,7 +663,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                             <Cpu className="w-3 h-3 text-sky-600" />
                             运算架构
                           </span>
-                          <span className="text-[11px] font-medium text-[#0f172a] truncate text-right">
+                          <span className="text-[11px] font-medium text-[#111827] truncate text-right">
                             {user.hardwareDetails?.platform || 'Darwin/macOS'} · {user.hardwareDetails?.cpuCores || 8}C
                           </span>
                         </div>
@@ -685,7 +685,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                             <Smartphone className="w-3 h-3 text-amber-600" />
                             物理分辨率
                           </span>
-                          <span className="text-[11px] font-normal text-[#0f172a] truncate text-right">
+                          <span className="text-[11px] font-normal text-[#111827] truncate text-right">
                             {user.hardwareDetails?.physicalResolution || '2560x1440 · 2x'}
                           </span>
                         </div>
@@ -718,7 +718,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
 
                       {/* 卡片底部操作行 */}
                       <div className="mt-2 pt-2 border-t border-[#f1f1ef] flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-medium text-[#0f172a] hover:text-emerald-700 flex items-center gap-0.5 whitespace-nowrap">
+                        <span className="text-[11px] font-medium text-[#111827] hover:text-emerald-700 flex items-center gap-0.5 whitespace-nowrap">
                           <span>{isSelected ? '收起档案详情' : '检视数据识别详情'}</span>
                           {isSelected ? (
                             <ChevronDown className="w-3 h-3" />
@@ -796,34 +796,34 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                                 referrerPolicy="no-referrer"
                               />
                               <div className="min-w-0">
-                                <span className="font-medium text-[#0f172a] block truncate whitespace-nowrap">
+                                <span className="font-medium text-[#111827] block truncate whitespace-nowrap">
                                   {user.nickname}
                                 </span>
-                                <span className="font-mono text-[9px] text-[#787774] block truncate whitespace-nowrap">
+                                <span className="tabular-nums text-[9px] text-[#787774] block truncate whitespace-nowrap">
                                   {user.uid}
                                 </span>
                               </div>
                             </div>
                           </td>
 
-                          <td className="px-3 py-2 font-mono text-[#0f172a] whitespace-nowrap">
+                          <td className="px-3 py-2 tabular-nums text-[#111827] whitespace-nowrap">
                             {user.phone || '未绑定'}
                           </td>
 
                           <td className="px-3 py-2 whitespace-nowrap">
                             <div className="flex items-center gap-1">
                               {user.status === 'hardware_blacklisted' && (
-                                <span className="text-[8px] font-medium px-1 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] font-mono whitespace-nowrap">
+                                <span className="text-[8px] font-medium px-1 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] tabular-nums whitespace-nowrap">
                                   黑名单
                                 </span>
                               )}
                               {user.status === 'banned' && (
-                                <span className="text-[8px] font-medium px-1 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] font-mono whitespace-nowrap">
+                                <span className="text-[8px] font-medium px-1 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] tabular-nums whitespace-nowrap">
                                   封号
                                 </span>
                               )}
                               <span
-                                className={`text-[9px] font-medium px-1.5 py-0.5 rounded-[2px] border font-mono whitespace-nowrap ${
+                                className={`text-[9px] font-medium px-1.5 py-0.5 rounded-[2px] border tabular-nums whitespace-nowrap ${
                                   TIER_BADGE[user.membershipTier]
                                 }`}
                               >
@@ -832,22 +832,22 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                             </div>
                           </td>
 
-                          <td className="px-3 py-2 font-mono text-[#0f172a] whitespace-nowrap">
+                          <td className="px-3 py-2 tabular-nums text-[#111827] whitespace-nowrap">
                             ¥{user.balance.toFixed(2)} · {user.points}分
                           </td>
 
-                          <td className="px-3 py-2 font-mono text-[11px] font-medium text-emerald-700 whitespace-nowrap">
+                          <td className="px-3 py-2 tabular-nums text-[11px] font-medium text-emerald-700 whitespace-nowrap">
                             {user.hardwareHash || 'HW-CORE-DEFAULT'}
                           </td>
 
-                          <td className="px-3 py-2 font-mono text-[#0f172a] whitespace-nowrap">
+                          <td className="px-3 py-2 tabular-nums text-[#111827] whitespace-nowrap">
                             <span className="flex items-center gap-1">
                               <ShieldCheck className="w-3 h-3 text-emerald-600" />
                               {user.autoLoginScore ?? 99.8}%
                             </span>
                           </td>
 
-                          <td className="px-3 py-2 font-mono text-[#787774] whitespace-nowrap">
+                          <td className="px-3 py-2 tabular-nums text-[#787774] whitespace-nowrap">
                             {user.boundDevices?.length || 1} 台
                           </td>
 
@@ -869,7 +869,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                               <button
                                 type="button"
                                 onClick={() => setSelectedUid(isSelected ? null : user.uid)}
-                                className="text-xs font-medium text-[#0f172a] hover:text-emerald-700 flex items-center gap-0.5 cursor-pointer whitespace-nowrap"
+                                className="text-xs font-medium text-[#111827] hover:text-emerald-700 flex items-center gap-0.5 cursor-pointer whitespace-nowrap"
                               >
                                 <span>{isSelected ? '收起' : '检视'}</span>
                               </button>
@@ -916,15 +916,15 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
           <div className="bg-white rounded-[2px] max-w-md w-full p-4 space-y-3 shadow-sm border border-[#e6e6e4]">
             <div className="flex items-center justify-between pb-2 border-b border-[#f1f1ef]">
               <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-[#0f172a]" />
-                <span className="font-medium text-xs text-[#0f172a] whitespace-nowrap">
+                <Users className="w-4 h-4 text-[#111827]" />
+                <span className="font-medium text-xs text-[#111827] whitespace-nowrap">
                   新建食客会员档案
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsCreateOpen(false)}
-                className="p-1 text-[#787774] hover:text-[#0f172a] cursor-pointer"
+                className="p-1 text-[#787774] hover:text-[#111827] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -940,7 +940,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                   placeholder="如: 王先生 (常客)"
                   value={newNickname}
                   onChange={(e) => setNewNickname(e.target.value)}
-                  className="w-full h-7.5 px-2.5 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] font-normal text-xs text-[#0f172a] focus:outline-none focus:border-[#0f172a] whitespace-nowrap"
+                  className="w-full h-7.5 px-2.5 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] font-normal text-xs text-[#111827] focus:outline-none focus:border-[#111827] whitespace-nowrap"
                   required
                 />
               </div>
@@ -954,7 +954,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                   placeholder="138-xxxx-xxxx"
                   value={newPhone}
                   onChange={(e) => setNewPhone(e.target.value)}
-                  className="w-full h-7.5 px-2.5 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] font-mono text-xs text-[#0f172a] focus:outline-none focus:border-[#0f172a] whitespace-nowrap"
+                  className="w-full h-7.5 px-2.5 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] tabular-nums text-xs text-[#111827] focus:outline-none focus:border-[#111827] whitespace-nowrap"
                 />
               </div>
 
@@ -966,7 +966,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                   <select
                     value={newTier}
                     onChange={(e) => setNewTier(e.target.value as any)}
-                    className="w-full h-7.5 px-2 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] font-medium text-xs text-[#0f172a] focus:outline-none whitespace-nowrap"
+                    className="w-full h-7.5 px-2 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] font-medium text-xs text-[#111827] focus:outline-none whitespace-nowrap"
                   >
                     <option value="standard">普通会员</option>
                     <option value="vip_silver">银卡 VIP</option>
@@ -982,7 +982,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                     type="number"
                     value={newBalance}
                     onChange={(e) => setNewBalance(e.target.value)}
-                    className="w-full h-7.5 px-2.5 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] font-mono font-medium text-xs text-[#0f172a] focus:outline-none whitespace-nowrap"
+                    className="w-full h-7.5 px-2.5 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] tabular-nums font-medium text-xs text-[#111827] focus:outline-none whitespace-nowrap"
                   />
                 </div>
               </div>
@@ -1001,7 +1001,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                 </button>
                 <button
                   type="submit"
-                  className="px-3 py-1.5 bg-[#0f172a] hover:bg-neutral-800 text-white rounded-[2px] text-xs font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                  className="px-3 py-1.5 bg-[#111827] hover:bg-neutral-800 text-white rounded-[2px] text-xs font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>立即保存档案</span>
@@ -1018,15 +1018,15 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
           <div className="bg-white rounded-[2px] max-w-sm w-full p-4 space-y-3 shadow-sm border border-[#e6e6e4]">
             <div className="flex items-center justify-between pb-2 border-b border-[#f1f1ef]">
               <div className="flex items-center gap-2">
-                <CreditCard className="w-4 h-4 text-[#0f172a]" />
-                <span className="font-medium text-xs text-[#0f172a] whitespace-nowrap">
+                <CreditCard className="w-4 h-4 text-[#111827]" />
+                <span className="font-medium text-xs text-[#111827] whitespace-nowrap">
                   资产快捷调整 ({adjustTargetUser.nickname})
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setAdjustTargetUser(null)}
-                className="p-1 text-[#787774] hover:text-[#0f172a] cursor-pointer"
+                className="p-1 text-[#787774] hover:text-[#111827] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1035,7 +1035,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
             <form onSubmit={handleQuickAdjustSubmit} className="space-y-2.5 text-xs">
               <div className="p-2 bg-[#fbfbfa] rounded-[2px] border border-[#f1f1ef] flex items-center justify-between text-xs">
                 <span className="text-[#787774] font-normal whitespace-nowrap">当前账户结余:</span>
-                <span className="font-mono font-medium text-[#0f172a] whitespace-nowrap">
+                <span className="tabular-nums font-medium text-[#111827] whitespace-nowrap">
                   余额 ¥{adjustTargetUser.balance.toFixed(2)} · 积分 {adjustTargetUser.points}
                 </span>
               </div>
@@ -1047,7 +1047,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                 <select
                   value={adjustKind}
                   onChange={(e) => setAdjustKind(e.target.value as any)}
-                  className="w-full h-7.5 px-2 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] font-medium text-xs text-[#0f172a] focus:outline-none whitespace-nowrap"
+                  className="w-full h-7.5 px-2 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] font-medium text-xs text-[#111827] focus:outline-none whitespace-nowrap"
                 >
                   <option value="balance">储值余额 (¥)</option>
                   <option value="points">积分池 (Points)</option>
@@ -1063,7 +1063,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                   step="0.1"
                   value={adjustDelta}
                   onChange={(e) => setAdjustDelta(e.target.value)}
-                  className="w-full h-7.5 px-2.5 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] font-mono font-medium text-xs text-[#0f172a] focus:outline-none whitespace-nowrap"
+                  className="w-full h-7.5 px-2.5 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] tabular-nums font-medium text-xs text-[#111827] focus:outline-none whitespace-nowrap"
                   required
                 />
               </div>
@@ -1076,7 +1076,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                   type="text"
                   value={adjustNote}
                   onChange={(e) => setAdjustNote(e.target.value)}
-                  className="w-full h-7.5 px-2.5 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] text-[#0f172a] text-xs focus:outline-none whitespace-nowrap truncate"
+                  className="w-full h-7.5 px-2.5 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] text-[#111827] text-xs focus:outline-none whitespace-nowrap truncate"
                   required
                 />
               </div>
@@ -1091,7 +1091,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                 </button>
                 <button
                   type="submit"
-                  className="px-3 py-1.5 bg-[#0f172a] hover:bg-neutral-800 text-white rounded-[2px] text-xs font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                  className="px-3 py-1.5 bg-[#111827] hover:bg-neutral-800 text-white rounded-[2px] text-xs font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>确认调整并入账</span>

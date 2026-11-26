@@ -1485,7 +1485,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex items-center gap-1 flex-wrap">
-                        <span className="font-mono font-label-micro text-text-secondary bg-page-bg border border-border-main px-1.5 py-0.2 rounded-[2px] shrink-0">
+                        <span className="tabular-nums font-label-micro text-text-secondary bg-page-bg border border-border-main px-1.5 py-0.2 rounded-[2px] shrink-0">
                           {mat.sku}
                         </span>
                         <span className="px-1.5 py-0.2 rounded-[2px] bg-dark-container text-white font-label-micro font-bold uppercase tracking-wider shrink-0">
@@ -1572,7 +1572,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                         <button
                           type="button"
                           onClick={() => handleInlineStockChange(mat.id, -1)}
-                          className="w-5 h-5 rounded-[2px] bg-card-bg border border-border-main text-text-secondary hover:bg-page-bg hover:border-text-muted flex items-center justify-center font-mono font-medium cursor-pointer transition-colors active:scale-95"
+                          className="w-5 h-5 rounded-[2px] bg-card-bg border border-border-main text-text-secondary hover:bg-page-bg hover:border-text-muted flex items-center justify-center tabular-nums font-medium cursor-pointer transition-colors active:scale-95"
                           title="快速扣减 1 单位"
                         >
                           -
@@ -1587,7 +1587,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                         <button
                           type="button"
                           onClick={() => handleInlineStockChange(mat.id, 1)}
-                          className="w-5 h-5 rounded-[2px] bg-card-bg border border-border-main text-text-secondary hover:bg-page-bg hover:border-text-muted flex items-center justify-center font-mono font-medium cursor-pointer transition-colors active:scale-95"
+                          className="w-5 h-5 rounded-[2px] bg-card-bg border border-border-main text-text-secondary hover:bg-page-bg hover:border-text-muted flex items-center justify-center tabular-nums font-medium cursor-pointer transition-colors active:scale-95"
                           title="快速增加 1 单位"
                         >
                           +
@@ -1672,7 +1672,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                           <span>制成串数:</span>
                           <Edit3 className="w-2.5 h-2.5 opacity-0 group-hover:opacity-100 text-text-secondary transition-opacity" />
                         </span>
-                        <strong className="font-mono text-text-prominent group-hover:underline font-semibold">{mat.yieldSkewerCount || 0} 串</strong>
+                        <strong className="tabular-nums text-text-prominent group-hover:underline font-semibold">{mat.yieldSkewerCount || 0} 串</strong>
                       </div>
                       <div 
                         onClick={() => handleOpenProcessingForMaterial(mat, 'skewerLocation')}
@@ -1733,7 +1733,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
 
                     <div 
                       onClick={() => handleOpenEdit(mat, 'specPackaging')}
-                      className="text-text-prominent font-mono bg-card-bg hover:bg-page-bg p-1 rounded-console border border-border-main flex items-center justify-between cursor-pointer transition-colors group"
+                      className="text-text-prominent tabular-nums bg-card-bg hover:bg-page-bg p-1 rounded-console border border-border-main flex items-center justify-between cursor-pointer transition-colors group"
                       title="点击修改克重、每箱包数与采购件数并高亮定位"
                     >
                       <span className="group-hover:text-text-prominent flex items-center gap-1 font-normal text-text-secondary">
@@ -1754,7 +1754,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                         <span>折合公斤价:</span>
                         <Edit3 className="w-2.5 h-2.5 opacity-0 group-hover:opacity-100 text-text-secondary transition-opacity" />
                       </span>
-                      <span className="font-mono font-semibold text-status-olive text-xs group-hover:underline">
+                      <span className="tabular-nums font-semibold text-status-olive text-xs group-hover:underline">
                         ¥{(mat.pricePerKg || mat.purchasePrice).toFixed(2)} <span className="text-[10px] text-text-secondary font-normal">/kg</span>
                       </span>
                     </div>
@@ -1768,7 +1768,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                         <span>{mat.platformName || '美菜网'} ({mat.procurementMethod || '平台采购'})</span>
                         <Edit3 className="w-2.5 h-2.5 opacity-0 group-hover:opacity-100 text-text-secondary transition-opacity" />
                       </span>
-                      <span className="font-mono text-text-secondary group-hover:text-text-prominent group-hover:underline">{mat.standardCode || 'GB/T 20575'}</span>
+                      <span className="tabular-nums text-text-secondary group-hover:text-text-prominent group-hover:underline">{mat.standardCode || 'GB/T 20575'}</span>
                     </div>
                   </div>
 
@@ -1801,7 +1801,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                       <span className="text-text-prominent flex items-center gap-1 group-hover:text-text-prominent group-hover:underline">
                         <span>{mat.supplierContact || '点击设置联系人'}</span>
                         {mat.supplierPhone ? (
-                          <span className="font-mono text-[10px] text-text-secondary">({mat.supplierPhone})</span>
+                          <span className="tabular-nums text-[10px] text-text-secondary">({mat.supplierPhone})</span>
                         ) : null}
                       </span>
                     </div>
@@ -1829,7 +1829,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                         <span>保质期 / 批号:</span>
                         <Edit3 className="w-2.5 h-2.5 opacity-0 group-hover:opacity-100 text-text-secondary transition-opacity" />
                       </span>
-                      <span className="font-mono text-text-prominent group-hover:text-text-prominent group-hover:underline">
+                      <span className="tabular-nums text-text-prominent group-hover:text-text-prominent group-hover:underline">
                         {mat.shelfLifeDays ? `${mat.shelfLifeDays}天` : '7天'} · {mat.batchNo || 'LOT-最新'}
                       </span>
                     </div>
@@ -1898,7 +1898,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-mono font-label-micro text-text-secondary bg-page-bg border border-border-main px-1.5 py-0.2 rounded-[2px]">
+                      <span className="tabular-nums font-label-micro text-text-secondary bg-page-bg border border-border-main px-1.5 py-0.2 rounded-[2px]">
                         {rec.purchaseNo}
                       </span>
                       <span className="px-1.5 py-0.2 rounded-[2px] bg-dark-container text-white font-label-micro font-bold uppercase tracking-wider">
@@ -1936,14 +1936,14 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                 <div className="grid grid-cols-2 gap-2 bg-page-bg p-space-sm rounded-console border border-border-main font-label-micro">
                   <div>
                     <span className="text-text-secondary font-normal">采购数量: </span>
-                    <strong className="font-mono text-text-prominent font-semibold">{rec.quantity} {rec.unit}</strong>
+                    <strong className="tabular-nums text-text-prominent font-semibold">{rec.quantity} {rec.unit}</strong>
                     <span className="text-text-secondary text-[10px] block font-normal">
                       单价: ¥{rec.unitPrice.toFixed(2)} {rec.pricePerKg ? `(¥${rec.pricePerKg}/kg)` : ''}
                     </span>
                   </div>
                   <div className="text-right">
                     <span className="text-text-secondary font-normal">订单总额: </span>
-                    <div className="font-mono font-semibold text-xs text-text-prominent">
+                    <div className="tabular-nums font-semibold text-xs text-text-prominent">
                       ¥{rec.totalAmount.toFixed(2)}
                     </div>
                     {rec.specGramsPerPack && (
@@ -1969,7 +1969,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
               <span>全量共 {purchaseRecords.length} 笔订单</span>
               <div className="text-right">
                 <span className="font-label-sm text-text-secondary font-normal mr-1.5">总采购支出:</span>
-                <span className="font-mono text-sm font-semibold text-text-prominent">¥{totalSpend.toFixed(2)}</span>
+                <span className="tabular-nums text-sm font-semibold text-text-prominent">¥{totalSpend.toFixed(2)}</span>
               </div>
             </div>
           </div>
@@ -1994,7 +1994,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
               <tbody className="divide-y divide-border-main font-body-md text-text-prominent">
                 {purchaseRecords.map((rec) => (
                   <tr key={rec.id} className="hover:bg-page-bg transition-colors">
-                    <td className="p-space-md font-mono text-text-prominent">
+                    <td className="p-space-md tabular-nums text-text-prominent">
                       <div className="font-medium">{rec.purchaseNo}</div>
                       <div className="font-label-micro uppercase tracking-wider text-text-muted">{rec.timestamp}</div>
                     </td>
@@ -2012,20 +2012,20 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                         <span>{rec.category}</span>
                       </div>
                     </td>
-                    <td className="p-space-md text-text-prominent font-mono font-label-micro">
+                    <td className="p-space-md text-text-prominent tabular-nums font-label-micro">
                       <div>{rec.specGramsPerPack || 500}g × {rec.specPacksPerBox || 20}包 × {rec.specBoxes || 1}件</div>
                       <div className="font-label-micro text-status-olive font-normal">
                         标准号: {rec.standardCode || 'GB/T 20575'}
                       </div>
                     </td>
-                    <td className="p-space-md text-right font-mono text-text-prominent">
+                    <td className="p-space-md text-right tabular-nums text-text-prominent">
                       <div className="font-medium">{rec.quantity} {rec.unit}</div>
                       <div className="font-label-micro uppercase tracking-wider text-text-muted">¥{rec.unitPrice.toFixed(2)}/{rec.unit}</div>
                     </td>
-                    <td className="p-space-md text-right font-mono text-status-olive font-medium">
+                    <td className="p-space-md text-right tabular-nums text-status-olive font-medium">
                       ¥{(rec.pricePerKg || rec.unitPrice).toFixed(2)}/kg
                     </td>
-                    <td className="p-space-md text-right font-mono font-semibold text-text-prominent">
+                    <td className="p-space-md text-right tabular-nums font-semibold text-text-prominent">
                       ¥{rec.totalAmount.toFixed(2)}
                     </td>
                     <td className="p-space-md text-text-prominent font-label-micro">
@@ -2074,7 +2074,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                     全量合计：{purchaseRecords.length} 笔订单
                   </td>
                   <td colSpan={2} className="p-space-md text-right text-text-secondary">总采购支出金额：</td>
-                  <td className="p-space-md text-right font-mono font-semibold text-text-prominent">
+                  <td className="p-space-md text-right tabular-nums font-semibold text-text-prominent">
                     ¥{totalSpend.toFixed(2)}
                   </td>
                   <td colSpan={3}></td>
@@ -2097,20 +2097,20 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                 </div>
                 <div>
                   <h3 className="font-bold text-sm text-text-prominent">编辑原料档案与安全库存参数</h3>
-                  <p className="text-[11px] text-[#64748b]">修改当前在库量、警戒阈值、参考价格及合作商信息</p>
+                  <p className="text-[11px] text-[#71767B]">修改当前在库量、警戒阈值、参考价格及合作商信息</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsEditModalOpen(false)}
-                className="text-[#64748b] hover:text-text-prominent cursor-pointer"
+                className="text-[#71767B] hover:text-text-prominent cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Quick Field Jump Navigation Bar (快速跳转聚焦栏) */}
-            <div className="bg-page-bg/90 border-b border-[#cbd5e1] px-3.5 py-1.5 flex items-center gap-1.5 overflow-x-auto text-[11px]">
+            <div className="bg-page-bg/90 border-b border-[#E2E2DF] px-3.5 py-1.5 flex items-center gap-1.5 overflow-x-auto text-[11px]">
               <span className="text-text-prominent font-bold shrink-0 flex items-center gap-1 mr-1 text-[11px]">
                 <Sparkles className="w-3.5 h-3.5 text-blue-600" />
                 <span>字段快速跳转:</span>
@@ -2153,7 +2153,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                   editHighlightField === 'name' ? 'ring-2 ring-blue-500 border-blue-500 bg-blue-50/70 shadow-xs' : 'border-transparent'
                 }`}
               >
-                <h4 className="font-bold text-text-prominent text-xs flex items-center justify-between pb-1 border-b border-[#f1f5f9]">
+                <h4 className="font-bold text-text-prominent text-xs flex items-center justify-between pb-1 border-b border-[#F6F6F4]">
                   <span className="flex items-center gap-1.5">
                     <Boxes className="w-3.5 h-3.5 text-blue-600" />
                     <span>1. 基础物料信息</span>
@@ -2166,32 +2166,32 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block text-[11px] text-[#64748b] font-medium mb-1">原料品名 *</label>
+                    <label className="block text-[11px] text-[#71767B] font-medium mb-1">原料品名 *</label>
                     <input
                       type="text"
                       value={editingMaterial.name}
                       onChange={(e) => setEditingMaterial({ ...editingMaterial, name: e.target.value })}
-                      className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-bold focus:outline-none focus:border-[#0f172a]"
+                      className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-bold focus:outline-none focus:border-[#111827]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#64748b] font-medium mb-1">SKU 编码</label>
+                    <label className="block text-[11px] text-[#71767B] font-medium mb-1">SKU 编码</label>
                     <input
                       type="text"
                       value={editingMaterial.sku}
                       onChange={(e) => setEditingMaterial({ ...editingMaterial, sku: e.target.value })}
-                      className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs font-mono text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                      className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs tabular-nums text-text-prominent focus:outline-none focus:border-[#111827]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                   <div>
-                    <label className="block text-[11px] text-[#64748b] font-medium mb-1">所属品类</label>
+                    <label className="block text-[11px] text-[#71767B] font-medium mb-1">所属品类</label>
                     <select
                       value={editingMaterial.category}
                       onChange={(e) => setEditingMaterial({ ...editingMaterial, category: e.target.value as any })}
-                      className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                      className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                     >
                       {categories.filter((c) => c !== '全部').map((cat) => (
                         <option key={cat} value={cat}>{cat}</option>
@@ -2199,23 +2199,23 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#64748b] font-medium mb-1">计量单位</label>
+                    <label className="block text-[11px] text-[#71767B] font-medium mb-1">计量单位</label>
                     <input
                       type="text"
                       value={editingMaterial.unit}
                       onChange={(e) => setEditingMaterial({ ...editingMaterial, unit: e.target.value })}
                       placeholder="kg, 份, 箱, 瓶..."
-                      className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                      className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#64748b] font-medium mb-1">规格包装描述</label>
+                    <label className="block text-[11px] text-[#71767B] font-medium mb-1">规格包装描述</label>
                     <input
                       type="text"
                       value={editingMaterial.spec || ''}
                       onChange={(e) => setEditingMaterial({ ...editingMaterial, spec: e.target.value })}
                       placeholder="如 1kg/袋, 25kg/箱"
-                      className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                      className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                     />
                   </div>
                 </div>
@@ -2255,7 +2255,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                     value={editingMaterial.brand || ''}
                     onChange={(e) => setEditingMaterial({ ...editingMaterial, brand: e.target.value })}
                     placeholder="如：恒阳、双汇、正大、蜀海、安井..."
-                    className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-bold focus:outline-none focus:border-blue-600"
+                    className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-bold focus:outline-none focus:border-blue-600"
                   />
                   <div className="flex flex-wrap gap-1 mt-1.5">
                     {['恒阳牛羊', '双汇冷鲜', '正大食品', '蜀海供应链', '安井食品', '大红门', '雨润冷鲜', '自选优选'].map((b) => (
@@ -2292,7 +2292,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                   </div>
                   <div className="grid grid-cols-3 gap-2">
                     <div>
-                      <span className="text-[10px] text-[#64748b] block mb-0.5">单包克重 (g)</span>
+                      <span className="text-[10px] text-[#71767B] block mb-0.5">单包克重 (g)</span>
                       <input
                         type="number"
                         step="10"
@@ -2308,11 +2308,11 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                             specCalculatedKg: calculatedKg
                           });
                         }}
-                        className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2 py-1 font-mono text-xs font-bold text-text-prominent"
+                        className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2 py-1 tabular-nums text-xs font-bold text-text-prominent"
                       />
                     </div>
                     <div>
-                      <span className="text-[10px] text-[#64748b] block mb-0.5">每箱包数 (包)</span>
+                      <span className="text-[10px] text-[#71767B] block mb-0.5">每箱包数 (包)</span>
                       <input
                         type="number"
                         step="1"
@@ -2328,11 +2328,11 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                             specCalculatedKg: calculatedKg
                           });
                         }}
-                        className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2 py-1 font-mono text-xs font-bold text-text-prominent"
+                        className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2 py-1 tabular-nums text-xs font-bold text-text-prominent"
                       />
                     </div>
                     <div>
-                      <span className="text-[10px] text-[#64748b] block mb-0.5">采购件数 (件/箱)</span>
+                      <span className="text-[10px] text-[#71767B] block mb-0.5">采购件数 (件/箱)</span>
                       <input
                         type="number"
                         step="1"
@@ -2348,11 +2348,11 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                             specCalculatedKg: calculatedKg
                           });
                         }}
-                        className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2 py-1 font-mono text-xs font-bold text-text-prominent"
+                        className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2 py-1 tabular-nums text-xs font-bold text-text-prominent"
                       />
                     </div>
                   </div>
-                  <div className="text-[10.5px] text-emerald-700 bg-emerald-50 px-2 py-1 mt-1.5 rounded-console border border-emerald-200 flex items-center justify-between font-mono font-medium">
+                  <div className="text-[10.5px] text-emerald-700 bg-emerald-50 px-2 py-1 mt-1.5 rounded-console border border-emerald-200 flex items-center justify-between tabular-nums font-medium">
                     <span>
                       换算总重: {editingMaterial.specGramsPerPack || 500}g × {editingMaterial.specPacksPerBox || 20}包 × {editingMaterial.specBoxes || 1}件
                     </span>
@@ -2379,16 +2379,16 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                       )}
                     </div>
                     <div className="relative">
-                      <span className="absolute left-2 top-1/2 -translate-y-1/2 text-xs text-[#64748b]">¥</span>
+                      <span className="absolute left-2 top-1/2 -translate-y-1/2 text-xs text-[#71767B]">¥</span>
                       <input
                         type="number"
                         step="0.1"
                         value={editingMaterial.pricePerKg || editingMaterial.purchasePrice}
                         onChange={(e) => setEditingMaterial({ ...editingMaterial, pricePerKg: Number(e.target.value) })}
-                        className="w-full bg-card-bg border border-[#cbd5e1] rounded-console pl-5 pr-2 py-1 font-mono font-bold text-xs text-emerald-700 focus:outline-none focus:border-blue-600"
+                        className="w-full bg-card-bg border border-[#E2E2DF] rounded-console pl-5 pr-2 py-1 tabular-nums font-bold text-xs text-emerald-700 focus:outline-none focus:border-blue-600"
                       />
                     </div>
-                    <span className="text-[10px] text-[#64748b] block mt-0.5">用于精确计算单串用料成本</span>
+                    <span className="text-[10px] text-[#71767B] block mt-0.5">用于精确计算单串用料成本</span>
                   </div>
 
                   <div 
@@ -2411,17 +2411,17 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                         value={editingMaterial.platformName || '美菜网'}
                         onChange={(e) => setEditingMaterial({ ...editingMaterial, platformName: e.target.value })}
                         placeholder="采购平台/渠道"
-                        className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2 py-1 text-xs text-text-prominent focus:outline-none focus:border-blue-600"
+                        className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2 py-1 text-xs text-text-prominent focus:outline-none focus:border-blue-600"
                       />
                       <input
                         type="text"
                         value={editingMaterial.standardCode || 'GB/T 20575'}
                         onChange={(e) => setEditingMaterial({ ...editingMaterial, standardCode: e.target.value })}
                         placeholder="执行标准号"
-                        className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2 py-1 font-mono text-xs text-text-prominent focus:outline-none focus:border-blue-600"
+                        className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2 py-1 tabular-nums text-xs text-text-prominent focus:outline-none focus:border-blue-600"
                       />
                     </div>
-                    <span className="text-[10px] text-[#64748b] block mt-0.5">溯源存证标准号</span>
+                    <span className="text-[10px] text-[#71767B] block mt-0.5">溯源存证标准号</span>
                   </div>
                 </div>
               </div>
@@ -2433,7 +2433,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                   editHighlightField === 'currentStock' ? 'ring-2 ring-blue-500 border-blue-500 bg-blue-50/70 shadow-xs' : 'border-transparent'
                 }`}
               >
-                <h4 className="font-bold text-text-prominent text-xs flex items-center justify-between pb-1 border-b border-[#f1f5f9]">
+                <h4 className="font-bold text-text-prominent text-xs flex items-center justify-between pb-1 border-b border-[#F6F6F4]">
                   <span className="flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
                     <span>3. 库存与安全预警参数</span>
@@ -2456,9 +2456,9 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                       onChange={(e) =>
                         setEditingMaterial({ ...editingMaterial, currentStock: Number(e.target.value) })
                       }
-                      className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 font-mono font-bold text-sm text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                      className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 tabular-nums font-bold text-sm text-text-prominent focus:outline-none focus:border-[#111827]"
                     />
-                    <span className="text-[10px] text-[#64748b]">实时系统记账存量</span>
+                    <span className="text-[10px] text-[#71767B]">实时系统记账存量</span>
                   </div>
 
                   <div>
@@ -2472,13 +2472,13 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                       onChange={(e) =>
                         setEditingMaterial({ ...editingMaterial, safetyStock: Number(e.target.value) })
                       }
-                      className="w-full bg-card-bg border border-red-300 rounded-console px-2.5 py-1.5 font-mono font-bold text-sm text-red-600 focus:outline-none focus:border-red-600"
+                      className="w-full bg-card-bg border border-red-300 rounded-console px-2.5 py-1.5 tabular-nums font-bold text-sm text-red-600 focus:outline-none focus:border-red-600"
                     />
                     <span className="text-[10px] text-red-500">低于此值触发红色报警</span>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] text-[#64748b] font-medium mb-1">
+                    <label className="block text-[11px] text-[#71767B] font-medium mb-1">
                       建议补货量 ({editingMaterial.unit})
                     </label>
                     <input
@@ -2488,9 +2488,9 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                       onChange={(e) =>
                         setEditingMaterial({ ...editingMaterial, reorderSuggestion: Number(e.target.value) })
                       }
-                      className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 font-mono text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                      className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 tabular-nums text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                     />
-                    <span className="text-[10px] text-[#64748b]">一键补货默认填充</span>
+                    <span className="text-[10px] text-[#71767B]">一键补货默认填充</span>
                   </div>
                 </div>
               </div>
@@ -2526,7 +2526,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                       )}
                     </div>
                     <div className="relative">
-                      <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-[#64748b]">¥</span>
+                      <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-[#71767B]">¥</span>
                       <input
                         type="number"
                         step="0.1"
@@ -2534,10 +2534,10 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                         onChange={(e) =>
                           setEditingMaterial({ ...editingMaterial, purchasePrice: Number(e.target.value) })
                         }
-                        className="w-full bg-card-bg border border-[#cbd5e1] rounded-console pl-6 pr-2.5 py-1.5 font-mono font-bold text-xs text-text-prominent focus:outline-none focus:border-blue-600"
+                        className="w-full bg-card-bg border border-[#E2E2DF] rounded-console pl-6 pr-2.5 py-1.5 tabular-nums font-bold text-xs text-text-prominent focus:outline-none focus:border-blue-600"
                       />
                     </div>
-                    <span className="text-[10px] text-[#64748b] block mt-1">进货入库时默认以此价格计入流水</span>
+                    <span className="text-[10px] text-[#71767B] block mt-1">进货入库时默认以此价格计入流水</span>
                   </div>
 
                   {/* 合作供应商名称 */}
@@ -2561,7 +2561,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                       value={editingMaterial.supplier}
                       onChange={(e) => setEditingMaterial({ ...editingMaterial, supplier: e.target.value })}
                       placeholder="如 中粮安达直供冷链、蜀海供应链..."
-                      className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-bold focus:outline-none focus:border-purple-600"
+                      className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-bold focus:outline-none focus:border-purple-600"
                     />
                     <div className="flex flex-wrap gap-1 mt-1.5">
                       {['中粮安达直供冷链', '蜀海北京总仓', '恒阳冷链配送中心', '华东牛羊批发基地', '大红门屠宰直供', '自选优选直供'].map((sup) => (
@@ -2600,7 +2600,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <div>
-                      <label className="block text-[10.5px] text-[#64748b] font-medium mb-1">对接联系人姓名</label>
+                      <label className="block text-[10.5px] text-[#71767B] font-medium mb-1">对接联系人姓名</label>
                       <input
                         type="text"
                         value={editingMaterial.supplierContact || ''}
@@ -2608,11 +2608,11 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                           setEditingMaterial({ ...editingMaterial, supplierContact: e.target.value })
                         }
                         placeholder="如 张经理 / 李厂长"
-                        className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-medium focus:outline-none focus:border-blue-600"
+                        className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-medium focus:outline-none focus:border-blue-600"
                       />
                     </div>
                     <div>
-                      <label className="block text-[10.5px] text-[#64748b] font-medium mb-1">联系电话 / 微信</label>
+                      <label className="block text-[10.5px] text-[#71767B] font-medium mb-1">联系电话 / 微信</label>
                       <input
                         type="text"
                         value={editingMaterial.supplierPhone || ''}
@@ -2620,18 +2620,18 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                           setEditingMaterial({ ...editingMaterial, supplierPhone: e.target.value })
                         }
                         placeholder="如 138-0000-0000"
-                        className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-mono focus:outline-none focus:border-blue-600"
+                        className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent tabular-nums focus:outline-none focus:border-blue-600"
                       />
                     </div>
                     <div>
-                      <label className="block text-[10.5px] text-[#64748b] font-medium mb-1">供货周期 (天)</label>
+                      <label className="block text-[10.5px] text-[#71767B] font-medium mb-1">供货周期 (天)</label>
                       <input
                         type="number"
                         value={editingMaterial.supplierLeadDays || 1}
                         onChange={(e) =>
                           setEditingMaterial({ ...editingMaterial, supplierLeadDays: Number(e.target.value) })
                         }
-                        className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-mono focus:outline-none focus:border-blue-600"
+                        className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent tabular-nums focus:outline-none focus:border-blue-600"
                       />
                     </div>
                   </div>
@@ -2674,7 +2674,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                       onChange={(e) =>
                         setEditingMaterial({ ...editingMaterial, storageTempZone: e.target.value })
                       }
-                      className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-bold focus:outline-none focus:border-sky-600"
+                      className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-bold focus:outline-none focus:border-sky-600"
                     >
                       <option value="冷冻 -18℃">冷冻 -18℃</option>
                       <option value="冷藏 0-4℃">冷藏 0-4℃</option>
@@ -2718,18 +2718,18 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <div>
-                        <span className="text-[10px] text-[#64748b] block mb-0.5">保质期 (天)</span>
+                        <span className="text-[10px] text-[#71767B] block mb-0.5">保质期 (天)</span>
                         <input
                           type="number"
                           value={editingMaterial.shelfLifeDays || 7}
                           onChange={(e) =>
                             setEditingMaterial({ ...editingMaterial, shelfLifeDays: Number(e.target.value) })
                           }
-                          className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2 py-1.5 text-xs text-text-prominent font-mono font-bold focus:outline-none focus:border-emerald-600"
+                          className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2 py-1.5 text-xs text-text-prominent tabular-nums font-bold focus:outline-none focus:border-emerald-600"
                         />
                       </div>
                       <div>
-                        <span className="text-[10px] text-[#64748b] block mb-0.5">生产批号 (LOT)</span>
+                        <span className="text-[10px] text-[#71767B] block mb-0.5">生产批号 (LOT)</span>
                         <input
                           type="text"
                           value={editingMaterial.batchNo || ''}
@@ -2737,7 +2737,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                             setEditingMaterial({ ...editingMaterial, batchNo: e.target.value })
                           }
                           placeholder="LOT-20260907"
-                          className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2 py-1.5 text-xs text-text-prominent font-mono focus:outline-none focus:border-emerald-600"
+                          className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2 py-1.5 text-xs text-text-prominent tabular-nums focus:outline-none focus:border-emerald-600"
                         />
                       </div>
                     </div>
@@ -2767,7 +2767,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                       setEditingMaterial({ ...editingMaterial, storageLocation: e.target.value })
                     }
                     placeholder="如 餐车急冻抽屉 B-02 / 冷库 A-03"
-                    className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-blue-600"
+                    className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-blue-600"
                   />
                   <div className="flex flex-wrap gap-1 mt-1.5">
                     {['冷库 A-01', '冷库 A-02', '冷库 B-03', '餐车急冻抽屉 B-02', '中央仓保鲜区 C-01'].map((loc) => (
@@ -2804,7 +2804,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                 <button
                   type="button"
                   onClick={() => setIsEditModalOpen(false)}
-                  className="px-3 py-1.5 rounded-console bg-card-bg text-[#64748b] border border-[#cbd5e1] hover:bg-[#f1f5f9] cursor-pointer"
+                  className="px-3 py-1.5 rounded-console bg-card-bg text-[#71767B] border border-[#E2E2DF] hover:bg-[#F6F6F4] cursor-pointer"
                 >
                   取消
                 </button>
@@ -2833,13 +2833,13 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                 </div>
                 <div>
                   <h3 className="font-bold text-sm text-text-prominent">新建原料档案与库存基准</h3>
-                  <p className="text-[11px] text-[#64748b]">录入新食材或消耗物料，设定安全库存与直通供应商</p>
+                  <p className="text-[11px] text-[#71767B]">录入新食材或消耗物料，设定安全库存与直通供应商</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsCreateModalOpen(false)}
-                className="text-[#64748b] hover:text-text-prominent cursor-pointer"
+                className="text-[#71767B] hover:text-text-prominent cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2848,33 +2848,33 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
             <div className="p-4 space-y-3.5 max-h-[75vh] overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">原料品名 *</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">原料品名 *</label>
                   <input
                     type="text"
                     placeholder="如：内蒙古锡盟羔羊后腿肉"
                     value={createForm.name || ''}
                     onChange={(e) => setCreateForm({ ...createForm, name: e.target.value })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-bold focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-bold focus:outline-none focus:border-[#111827]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">SKU 编码</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">SKU 编码</label>
                   <input
                     type="text"
                     value={createForm.sku || ''}
                     onChange={(e) => setCreateForm({ ...createForm, sku: e.target.value })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs font-mono text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs tabular-nums text-text-prominent focus:outline-none focus:border-[#111827]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">品类划分</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">品类划分</label>
                   <select
                     value={createForm.category}
                     onChange={(e) => setCreateForm({ ...createForm, category: e.target.value as any })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   >
                     {categories.filter((c) => c !== '全部').map((cat) => (
                       <option key={cat} value={cat}>{cat}</option>
@@ -2882,23 +2882,23 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">计量单位</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">计量单位</label>
                   <input
                     type="text"
                     placeholder="kg, 份, 箱, 串..."
                     value={createForm.unit || 'kg'}
                     onChange={(e) => setCreateForm({ ...createForm, unit: e.target.value })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">规格包装</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">规格包装</label>
                   <input
                     type="text"
                     placeholder="如 1kg/袋, 25kg/箱"
                     value={createForm.spec || ''}
                     onChange={(e) => setCreateForm({ ...createForm, spec: e.target.value })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   />
                 </div>
               </div>
@@ -2912,7 +2912,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                     step="0.1"
                     value={createForm.currentStock}
                     onChange={(e) => setCreateForm({ ...createForm, currentStock: Number(e.target.value) })}
-                    className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 font-mono font-bold text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 tabular-nums font-bold text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   />
                 </div>
                 <div>
@@ -2922,17 +2922,17 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                     step="0.1"
                     value={createForm.safetyStock}
                     onChange={(e) => setCreateForm({ ...createForm, safetyStock: Number(e.target.value) })}
-                    className="w-full bg-card-bg border border-red-300 rounded-console px-2.5 py-1.5 font-mono font-bold text-xs text-red-600 focus:outline-none focus:border-red-600"
+                    className="w-full bg-card-bg border border-red-300 rounded-console px-2.5 py-1.5 tabular-nums font-bold text-xs text-red-600 focus:outline-none focus:border-red-600"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">建议补货量</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">建议补货量</label>
                   <input
                     type="number"
                     step="0.1"
                     value={createForm.reorderSuggestion}
                     onChange={(e) => setCreateForm({ ...createForm, reorderSuggestion: Number(e.target.value) })}
-                    className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 font-mono text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 tabular-nums text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   />
                 </div>
               </div>
@@ -2946,37 +2946,37 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                     step="0.1"
                     value={createForm.purchasePrice}
                     onChange={(e) => setCreateForm({ ...createForm, purchasePrice: Number(e.target.value) })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 font-mono font-bold text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 tabular-nums font-bold text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">合作商名称 *</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">合作商名称 *</label>
                   <input
                     type="text"
                     placeholder="如 威海乳山直供海产"
                     value={createForm.supplier || ''}
                     onChange={(e) => setCreateForm({ ...createForm, supplier: e.target.value })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-semibold focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-semibold focus:outline-none focus:border-[#111827]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">存放库位</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">存放库位</label>
                   <input
                     type="text"
                     value={createForm.storageLocation || '冷库 A-01'}
                     onChange={(e) => setCreateForm({ ...createForm, storageLocation: e.target.value })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">温区控制</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">温区控制</label>
                   <select
                     value={createForm.storageTempZone || '冷藏 0-4℃'}
                     onChange={(e) => setCreateForm({ ...createForm, storageTempZone: e.target.value })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   >
                     <option value="冷冻 -18℃">冷冻 -18℃</option>
                     <option value="冷藏 0-4℃">冷藏 0-4℃</option>
@@ -2985,12 +2985,12 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">保质期 (天)</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">保质期 (天)</label>
                   <input
                     type="number"
                     value={createForm.shelfLifeDays || 7}
                     onChange={(e) => setCreateForm({ ...createForm, shelfLifeDays: Number(e.target.value) })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent font-mono focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent tabular-nums focus:outline-none focus:border-[#111827]"
                   />
                 </div>
               </div>
@@ -3000,7 +3000,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
               <button
                 type="button"
                 onClick={() => setIsCreateModalOpen(false)}
-                className="px-3 py-1.5 rounded-console bg-card-bg text-[#64748b] border border-[#cbd5e1] hover:bg-[#f1f5f9] cursor-pointer"
+                className="px-3 py-1.5 rounded-console bg-card-bg text-[#71767B] border border-[#E2E2DF] hover:bg-[#F6F6F4] cursor-pointer"
               >
                 取消
               </button>
@@ -3031,7 +3031,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
               <button
                 type="button"
                 onClick={() => setAdjustModalItem(null)}
-                className="text-[#64748b] hover:text-text-prominent cursor-pointer"
+                className="text-[#71767B] hover:text-text-prominent cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -3041,11 +3041,11 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
               <div className="bg-page-bg p-3 rounded-console border border-border-main space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-sm text-text-prominent">{adjustModalItem.name}</span>
-                  <span className="font-mono text-xs text-[#64748b]">{adjustModalItem.sku}</span>
+                  <span className="tabular-nums text-xs text-[#71767B]">{adjustModalItem.sku}</span>
                 </div>
-                <div className="flex items-center justify-between text-xs text-[#64748b]">
+                <div className="flex items-center justify-between text-xs text-[#71767B]">
                   <span>系统账面结存:</span>
-                  <span className="font-mono font-bold text-text-prominent">
+                  <span className="tabular-nums font-bold text-text-prominent">
                     {adjustModalItem.currentStock} {adjustModalItem.unit}
                   </span>
                 </div>
@@ -3060,16 +3060,16 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                   step="0.1"
                   value={adjustTargetStock}
                   onChange={(e) => setAdjustTargetStock(Number(e.target.value))}
-                  className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-3 py-2 font-mono font-bold text-base text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                  className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-3 py-2 tabular-nums font-bold text-base text-text-prominent focus:outline-none focus:border-[#111827]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] text-[#64748b] font-medium mb-1">调整原因与备注</label>
+                <label className="block text-[11px] text-[#71767B] font-medium mb-1">调整原因与备注</label>
                 <select
                   value={adjustReason}
                   onChange={(e) => setAdjustReason(e.target.value)}
-                  className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                  className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                 >
                   <option value="日常实盘校对修正">日常实盘校对修正</option>
                   <option value="备料损耗与切配余量">备料损耗与切配余量</option>
@@ -3080,9 +3080,9 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
 
               {/* Variance display */}
               <div className="p-2.5 rounded-console bg-page-bg border border-border-main flex items-center justify-between text-xs">
-                <span className="text-[#64748b]">差额波动：</span>
+                <span className="text-[#71767B]">差额波动：</span>
                 <span
-                  className={`font-mono font-bold ${
+                  className={`tabular-nums font-bold ${
                     adjustTargetStock - adjustModalItem.currentStock >= 0 ? 'text-emerald-600' : 'text-red-600'
                   }`}
                 >
@@ -3096,7 +3096,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
               <button
                 type="button"
                 onClick={() => setAdjustModalItem(null)}
-                className="px-3 py-1 rounded-console bg-card-bg text-[#64748b] border border-[#cbd5e1] hover:bg-[#f1f5f9] cursor-pointer"
+                className="px-3 py-1 rounded-console bg-card-bg text-[#71767B] border border-[#E2E2DF] hover:bg-[#F6F6F4] cursor-pointer"
               >
                 取消
               </button>
@@ -3127,7 +3127,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
               <button
                 type="button"
                 onClick={() => setRestockModalItem(null)}
-                className="text-[#64748b] hover:text-text-prominent cursor-pointer"
+                className="text-[#71767B] hover:text-text-prominent cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -3138,23 +3138,23 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
               <div className="bg-page-bg p-3 rounded-console border border-border-main space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-sm text-text-prominent">{restockModalItem.name}</span>
-                  <span className="font-mono text-xs text-[#64748b]">{restockModalItem.sku}</span>
+                  <span className="tabular-nums text-xs text-[#71767B]">{restockModalItem.sku}</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-[11px]">
                   <div>
-                    <span className="text-[#64748b]">当前库存:</span>
-                    <div className="font-mono font-bold text-text-prominent">
+                    <span className="text-[#71767B]">当前库存:</span>
+                    <div className="tabular-nums font-bold text-text-prominent">
                       {restockModalItem.currentStock} {restockModalItem.unit}
                     </div>
                   </div>
                   <div>
-                    <span className="text-[#64748b]">安全警戒线:</span>
-                    <div className="font-mono text-red-600 font-bold">
+                    <span className="text-[#71767B]">安全警戒线:</span>
+                    <div className="tabular-nums text-red-600 font-bold">
                       {restockModalItem.safetyStock} {restockModalItem.unit}
                     </div>
                   </div>
                   <div>
-                    <span className="text-[#64748b]">库位:</span>
+                    <span className="text-[#71767B]">库位:</span>
                     <div className="text-text-prominent">{restockModalItem.storageLocation}</div>
                   </div>
                 </div>
@@ -3163,13 +3163,13 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
               {/* Form fields */}
               <div className="space-y-2.5">
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">
                     合作供应商 (带建议直供标)
                   </label>
                   <select
                     value={restockSupplier}
                     onChange={(e) => setRestockSupplier(e.target.value)}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   >
                     <option value={restockModalItem.supplier}>
                       {restockModalItem.supplier} {restockModalItem.supplierSuggest ? '⭐ [官方推荐直供]' : ''}
@@ -3182,44 +3182,44 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block text-[11px] text-[#64748b] font-medium mb-1">
+                    <label className="block text-[11px] text-[#71767B] font-medium mb-1">
                       进货单价 (元/{restockModalItem.unit})
                     </label>
                     <input
                       type="number"
                       value={restockPrice}
                       onChange={(e) => setRestockPrice(Number(e.target.value))}
-                      className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 font-mono text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                      className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 tabular-nums text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#64748b] font-medium mb-1">
+                    <label className="block text-[11px] text-[#71767B] font-medium mb-1">
                       补货数量 ({restockModalItem.unit})
                     </label>
                     <input
                       type="number"
                       value={restockQty}
                       onChange={(e) => setRestockQty(Number(e.target.value))}
-                      className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 font-mono font-bold text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                      className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 tabular-nums font-bold text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">入库备注</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">入库备注</label>
                   <input
                     type="text"
                     placeholder="如：早市清晨冷链验货合格"
                     value={restockNote}
                     onChange={(e) => setRestockNote(e.target.value)}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   />
                 </div>
 
                 {/* Calculation Summary */}
-                <div className="bg-[#f0fdf4] p-2.5 rounded-console border border-[#bbf7d0] flex items-center justify-between text-xs">
+                <div className="bg-[#EDF3EC] p-2.5 rounded-console border border-[#bbf7d0] flex items-center justify-between text-xs">
                   <span className="text-[#166534] font-medium">本次补货总支出：</span>
-                  <span className="font-mono font-bold text-[#16a34a] text-sm">
+                  <span className="tabular-nums font-bold text-[#16a34a] text-sm">
                     ¥{(restockQty * restockPrice).toFixed(2)}
                   </span>
                 </div>
@@ -3227,12 +3227,12 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
             </div>
 
             <div className="bg-page-bg px-4 py-2.5 border-t border-border-main flex items-center justify-between">
-              <span className="text-[11px] text-[#64748b]">提交后系统将自动累加理论库存并记录流水</span>
+              <span className="text-[11px] text-[#71767B]">提交后系统将自动累加理论库存并记录流水</span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setRestockModalItem(null)}
-                  className="px-3 py-1 rounded-console bg-card-bg text-[#64748b] border border-[#cbd5e1] hover:bg-[#f1f5f9] cursor-pointer"
+                  className="px-3 py-1 rounded-console bg-card-bg text-[#71767B] border border-[#E2E2DF] hover:bg-[#F6F6F4] cursor-pointer"
                 >
                   取消
                 </button>
@@ -3264,7 +3264,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
               <button
                 type="button"
                 onClick={() => setIsNewOrderModalOpen(false)}
-                className="text-[#64748b] hover:text-text-prominent cursor-pointer"
+                className="text-[#71767B] hover:text-text-prominent cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -3272,7 +3272,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
 
             <div className="p-4 space-y-3">
               <div>
-                <label className="block text-[11px] text-[#64748b] font-medium mb-1">采购原料品名</label>
+                <label className="block text-[11px] text-[#71767B] font-medium mb-1">采购原料品名</label>
                 <select
                   value={newOrderForm.sku}
                   onChange={(e) => {
@@ -3289,7 +3289,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                       });
                     }
                   }}
-                  className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                  className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                 >
                   {materials.map((m) => (
                     <option key={m.sku} value={m.sku}>
@@ -3301,11 +3301,11 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">采购渠道平台</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">采购渠道平台</label>
                   <select
                     value={newOrderForm.platformName}
                     onChange={(e) => setNewOrderForm({ ...newOrderForm, platformName: e.target.value })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   >
                     <option value="美菜网 (企业餐饮供应链平台)">美菜网 (企业餐饮供应链平台)</option>
                     <option value="快驴进货 (美团餐饮供应链)">快驴进货 (美团餐饮供应链)</option>
@@ -3315,11 +3315,11 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">采购方式</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">采购方式</label>
                   <select
                     value={newOrderForm.procurementMethod}
                     onChange={(e) => setNewOrderForm({ ...newOrderForm, procurementMethod: e.target.value })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   >
                     <option value="平台采购">平台采购 (在线下单+冷链配送)</option>
                     <option value="批发市场自提">批发市场自提 (清晨现金/货到付款)</option>
@@ -3331,22 +3331,22 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">合作供应商 / 档口</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">合作供应商 / 档口</label>
                   <input
                     type="text"
                     value={newOrderForm.supplier}
                     onChange={(e) => setNewOrderForm({ ...newOrderForm, supplier: e.target.value })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">品牌名称</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">品牌名称</label>
                   <input
                     type="text"
                     placeholder="如：双汇 / 恒阳食品 / 泰森"
                     value={newOrderForm.brand}
                     onChange={(e) => setNewOrderForm({ ...newOrderForm, brand: e.target.value })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   />
                 </div>
               </div>
@@ -3355,7 +3355,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
               <div className="bg-amber-50/70 p-2.5 rounded-console border border-amber-200 space-y-2">
                 <div className="flex items-center justify-between text-[11px] text-amber-900 font-bold">
                   <span>采购规格包装换算 (克重 × 包数 × 件数)</span>
-                  <span className="font-mono text-emerald-700">
+                  <span className="tabular-nums text-emerald-700">
                     折算总重 ≈ {((newOrderForm.specGramsPerPack * newOrderForm.specPacksPerBox * newOrderForm.specBoxes) / 1000).toFixed(2)} kg
                   </span>
                 </div>
@@ -3370,7 +3370,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                         const totalKg = (grams * newOrderForm.specPacksPerBox * newOrderForm.specBoxes) / 1000;
                         setNewOrderForm({ ...newOrderForm, specGramsPerPack: grams, quantity: totalKg });
                       }}
-                      className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2 py-1 font-mono text-xs text-text-prominent"
+                      className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2 py-1 tabular-nums text-xs text-text-prominent"
                     />
                   </div>
                   <div>
@@ -3383,7 +3383,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                         const totalKg = (newOrderForm.specGramsPerPack * packs * newOrderForm.specBoxes) / 1000;
                         setNewOrderForm({ ...newOrderForm, specPacksPerBox: packs, quantity: totalKg });
                       }}
-                      className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2 py-1 font-mono text-xs text-text-prominent"
+                      className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2 py-1 tabular-nums text-xs text-text-prominent"
                     />
                   </div>
                   <div>
@@ -3396,7 +3396,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                         const totalKg = (newOrderForm.specGramsPerPack * newOrderForm.specPacksPerBox * boxes) / 1000;
                         setNewOrderForm({ ...newOrderForm, specBoxes: boxes, quantity: totalKg });
                       }}
-                      className="w-full bg-card-bg border border-[#cbd5e1] rounded-console px-2 py-1 font-mono text-xs text-text-prominent"
+                      className="w-full bg-card-bg border border-[#E2E2DF] rounded-console px-2 py-1 tabular-nums text-xs text-text-prominent"
                     />
                   </div>
                 </div>
@@ -3404,16 +3404,16 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">采购总量 ({newOrderForm.unit})</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">采购总量 ({newOrderForm.unit})</label>
                   <input
                     type="number"
                     value={newOrderForm.quantity}
                     onChange={(e) => setNewOrderForm({ ...newOrderForm, quantity: Number(e.target.value) })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 font-mono font-bold text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 tabular-nums font-bold text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">每公斤单价 (元/kg)</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">每公斤单价 (元/kg)</label>
                   <input
                     type="number"
                     value={newOrderForm.unitPrice}
@@ -3421,45 +3421,45 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                       const p = Number(e.target.value);
                       setNewOrderForm({ ...newOrderForm, unitPrice: p, pricePerKg: p });
                     }}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 font-mono text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 tabular-nums text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">配送送达指定地点</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">配送送达指定地点</label>
                   <input
                     type="text"
                     value={newOrderForm.destinationLocation}
                     onChange={(e) => setNewOrderForm({ ...newOrderForm, destinationLocation: e.target.value })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#64748b] font-medium mb-1">产品标准号</label>
+                  <label className="block text-[11px] text-[#71767B] font-medium mb-1">产品标准号</label>
                   <input
                     type="text"
                     value={newOrderForm.standardCode}
                     onChange={(e) => setNewOrderForm({ ...newOrderForm, standardCode: e.target.value })}
-                    className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                    className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] text-[#64748b] font-medium mb-1">订单要求与发货说明</label>
+                <label className="block text-[11px] text-[#71767B] font-medium mb-1">订单要求与发货说明</label>
                 <input
                   type="text"
                   value={newOrderForm.notes}
                   onChange={(e) => setNewOrderForm({ ...newOrderForm, notes: e.target.value })}
-                  className="w-full bg-page-bg border border-[#cbd5e1] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#0f172a]"
+                  className="w-full bg-page-bg border border-[#E2E2DF] rounded-console px-2.5 py-1.5 text-xs text-text-prominent focus:outline-none focus:border-[#111827]"
                 />
               </div>
 
-              <div className="bg-[#eff6ff] p-2.5 rounded-console border border-[#bfdbfe] flex items-center justify-between text-xs">
+              <div className="bg-[#F5F8FA] p-2.5 rounded-console border border-[#C9D8EC] flex items-center justify-between text-xs">
                 <span className="text-[#1e40af] font-medium">预计订单总额：</span>
-                <span className="font-mono font-bold text-[#2563eb] text-sm">
+                <span className="tabular-nums font-bold text-[#2563eb] text-sm">
                   ¥{(newOrderForm.quantity * newOrderForm.unitPrice).toFixed(2)}
                 </span>
               </div>
@@ -3469,7 +3469,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
               <button
                 type="button"
                 onClick={() => setIsNewOrderModalOpen(false)}
-                className="px-3 py-1 rounded-console bg-card-bg text-[#64748b] border border-[#cbd5e1] hover:bg-[#f1f5f9] cursor-pointer"
+                className="px-3 py-1 rounded-console bg-card-bg text-[#71767B] border border-[#E2E2DF] hover:bg-[#F6F6F4] cursor-pointer"
               >
                 取消
               </button>

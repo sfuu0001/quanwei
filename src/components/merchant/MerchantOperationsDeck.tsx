@@ -284,7 +284,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
         {localToasts.map((t) => (
           <div
             key={t.id}
-            className={`px-3 py-2 rounded-[3px] border text-xs font-mono font-medium flex items-center gap-2 shadow-lg transition pointer-events-auto bg-white ${
+            className={`px-3 py-2 rounded-[3px] border text-xs tabular-nums font-medium flex items-center gap-2 shadow-lg transition pointer-events-auto bg-white ${
               t.isSuccess ? 'border-[#111110] text-[#111110]' : 'border-[#dc2626] text-[#dc2626]'
             }`}
           >
@@ -311,7 +311,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                 <span className="font-heading font-bold text-[14px] sm:text-[15px] tracking-tight text-[#111110] block">
                   OPERATIONS_DECK
                 </span>
-                <span className="font-mono text-[10px] text-[#767670] tracking-wider uppercase">
+                <span className="tabular-nums text-[10px] text-[#767670] tracking-wider uppercase">
                   V4.8 MESH DISPATCH
                 </span>
               </div>
@@ -324,7 +324,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
               <button
                 type="button"
                 onClick={() => setIsTruckMenuOpen((prev) => !prev)}
-                className="h-8 px-2.5 bg-white border border-[#e5e5e0] hover:border-[#d3d1cb] hover:bg-[#f7f7f5] text-[#1a1c1b] rounded-[3px] text-xs font-mono font-medium flex items-center gap-1.5 transition shadow-[0_1px_1px_rgba(0,0,0,0.02)] cursor-pointer"
+                className="h-8 px-2.5 bg-white border border-[#e5e5e0] hover:border-[#d3d1cb] hover:bg-[#f7f7f5] text-[#1a1c1b] rounded-[3px] text-xs tabular-nums font-medium flex items-center gap-1.5 transition shadow-[0_1px_1px_rgba(0,0,0,0.02)] cursor-pointer"
               >
                 <span className={`w-1.5 h-1.5 rounded-full ${businessStatus.isOpen ? 'bg-[#15803d]' : 'bg-[#dc2626]'}`} />
                 <span className="font-semibold truncate max-w-[130px] sm:max-w-[160px]">
@@ -351,7 +351,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                         }`}
                       >
                         <span className="truncate">{t.name}</span>
-                        <span className="font-mono text-[11px] text-[#15803d] shrink-0 ml-2">
+                        <span className="tabular-nums text-[11px] text-[#15803d] shrink-0 ml-2">
                           {t.batt} · 在网
                         </span>
                       </button>
@@ -365,7 +365,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
             <button
               type="button"
               onClick={handleToggleMaster}
-              className="h-8 px-2.5 bg-white border border-[#e5e5e0] hover:border-[#d3d1cb] hover:bg-[#f7f7f5] text-[#111110] rounded-[3px] text-xs font-mono font-bold flex items-center gap-1.5 transition shadow-[0_1px_1px_rgba(0,0,0,0.02)] cursor-pointer"
+              className="h-8 px-2.5 bg-white border border-[#e5e5e0] hover:border-[#d3d1cb] hover:bg-[#f7f7f5] text-[#111110] rounded-[3px] text-xs tabular-nums font-bold flex items-center gap-1.5 transition shadow-[0_1px_1px_rgba(0,0,0,0.02)] cursor-pointer"
             >
               <span
                 className={`w-2 h-2 rounded-full ${
@@ -382,7 +382,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
           <div className="flex items-center justify-between md:justify-end gap-2 flex-wrap">
             {/* 3 Channel Toggles (Strictly White bg + 1px border) */}
             <div className="flex items-center gap-1.5 bg-[#fbfbf9] p-0.5 border border-[#e5e5e0] rounded-[3px]">
-              <span className="font-mono text-[10px] text-[#767670] px-1 hidden lg:inline whitespace-nowrap">
+              <span className="tabular-nums text-[10px] text-[#767670] px-1 hidden lg:inline whitespace-nowrap">
                 GATE:
               </span>
               <button
@@ -444,7 +444,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
             <button
               type="button"
               onClick={toggleAllFold}
-              className={`h-7 px-2 sm:px-2.5 border rounded-[3px] flex items-center gap-1.5 font-mono text-xs font-semibold transition cursor-pointer shadow-[0_1px_1px_rgba(0,0,0,0.02)] ${
+              className={`h-7 px-2 sm:px-2.5 border rounded-[3px] flex items-center gap-1.5 tabular-nums text-xs font-semibold transition cursor-pointer shadow-[0_1px_1px_rgba(0,0,0,0.02)] ${
                 allFolded
                   ? 'bg-[#111110] text-white border-[#111110]'
                   : 'bg-white hover:bg-[#f7f7f5] text-[#111110] border-[#e5e5e0]'
@@ -469,7 +469,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                   setTtsEnabled((prev) => !prev);
                   showLocalToast(`TTS播报已${!ttsEnabled ? '开启' : '关闭'}`);
                 }}
-                className="h-7 px-2 border border-[#e5e5e0] bg-white hover:bg-[#f7f7f5] rounded-[3px] flex items-center gap-1 font-mono text-[11px] text-[#767670] cursor-pointer"
+                className="h-7 px-2 border border-[#e5e5e0] bg-white hover:bg-[#f7f7f5] rounded-[3px] flex items-center gap-1 tabular-nums text-[11px] text-[#767670] cursor-pointer"
               >
                 {ttsEnabled ? (
                   <Volume2 className="w-3.5 h-3.5 text-[#111110]" />
@@ -499,7 +499,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveModalId('design-tokens')}
-                className="h-7 px-2 border border-[#e5e5e0] hover:border-[#111110] bg-white hover:bg-[#f7f7f5] text-[#111110] rounded-[3px] flex items-center gap-1 font-mono text-[11px] font-semibold transition shadow-[0_1px_1px_rgba(0,0,0,0.02)] cursor-pointer"
+                className="h-7 px-2 border border-[#e5e5e0] hover:border-[#111110] bg-white hover:bg-[#f7f7f5] text-[#111110] rounded-[3px] flex items-center gap-1 tabular-nums text-[11px] font-semibold transition shadow-[0_1px_1px_rgba(0,0,0,0.02)] cursor-pointer"
                 title="导出工业级设计令牌规范 (DTCG Tokens)"
               >
                 <FileCode className="w-3.5 h-3.5 text-[#2563eb]" />
@@ -518,10 +518,10 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-3 bg-[#15803d] shrink-0" />
               <span className="font-heading font-bold text-[13px] text-[#111110]">餐车运营遥测大盘</span>
-              <span className="text-[10px] text-[#767670] font-mono">OPERATIONS TELEMETRY</span>
+              <span className="text-[10px] text-[#767670] tabular-nums">OPERATIONS TELEMETRY</span>
             </div>
             <div className="flex items-center gap-2 text-[11px] text-[#767670]">
-              <span className="text-[10px] bg-[#f9f9f7] px-2 py-0.5 rounded-[2px] border border-[#e5e5e0] font-mono">
+              <span className="text-[10px] bg-[#f9f9f7] px-2 py-0.5 rounded-[2px] border border-[#e5e5e0] tabular-nums">
                 5 台全编组在线巡航
               </span>
             </div>
@@ -642,7 +642,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       }`}
                     />
                   </h2>
-                  <span className="font-mono text-[10px] text-[#767670] uppercase tracking-wider">
+                  <span className="tabular-nums text-[10px] text-[#767670] uppercase tracking-wider">
                     INTAKE // 6 制作中
                   </span>
                 </div>
@@ -650,7 +650,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveModalId('ord-new')}
-                className="h-7 px-2.5 bg-white border border-[#e5e5e0] hover:border-[#d3d1cb] hover:bg-[#f7f7f5] text-[#111110] rounded-[3px] font-mono text-xs font-semibold flex items-center gap-1 transition shadow-[0_1px_1px_rgba(0,0,0,0.02)] cursor-pointer"
+                className="h-7 px-2.5 bg-white border border-[#e5e5e0] hover:border-[#d3d1cb] hover:bg-[#f7f7f5] text-[#111110] rounded-[3px] tabular-nums text-xs font-semibold flex items-center gap-1 transition shadow-[0_1px_1px_rgba(0,0,0,0.02)] cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span className="whitespace-nowrap">补单录入</span>
@@ -676,7 +676,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0 ml-1">
-                      <span className="text-[11px] text-[#767670] font-mono">03m 14s</span>
+                      <span className="text-[11px] text-[#767670] tabular-nums">03m 14s</span>
                       <button
                         type="button"
                         onClick={(e) => toggleCardFold('ord-9821', e)}
@@ -840,7 +840,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0 ml-1">
-                      <span className="text-[11px] text-[#767670] font-mono">00m 18s</span>
+                      <span className="text-[11px] text-[#767670] tabular-nums">00m 18s</span>
                       <button
                         type="button"
                         onClick={(e) => toggleCardFold('ord-1088', e)}
@@ -918,12 +918,12 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       }`}
                     />
                   </h2>
-                  <span className="font-mono text-[10px] text-[#767670] uppercase tracking-wider">
+                  <span className="tabular-nums text-[10px] text-[#767670] uppercase tracking-wider">
                     CABIN // 12格位闭环
                   </span>
                 </div>
               </div>
-              <span className="font-mono text-xs font-bold text-[#15803d] border border-[#15803d]/40 bg-[#15803d]/5 px-2 py-0.5 rounded-[3px] whitespace-nowrap">
+              <span className="tabular-nums text-xs font-bold text-[#15803d] border border-[#15803d]/40 bg-[#15803d]/5 px-2 py-0.5 rounded-[3px] whitespace-nowrap">
                 62.4°C 恒温
               </span>
             </div>
@@ -933,21 +933,21 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                 {/* Voice Caller Box */}
                 <div className="border border-[#e5e5e0] rounded-[3px] p-2 bg-[#fafaf8]">
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-[11px] font-mono font-semibold text-[#767670] uppercase">
+                    <span className="text-[11px] tabular-nums font-semibold text-[#767670] uppercase">
                       实时语音呼叫队列
                     </span>
                     <Volume2 className="w-3.5 h-3.5 text-[#15803d] animate-pulse" />
                   </div>
                   <div className="flex items-center justify-between bg-white border border-[#e5e5e0] hover:border-[#d3d1cb] p-2 rounded-[2px] transition shadow-[0_1px_1px_rgba(0,0,0,0.02)]">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-mono text-xl font-bold text-[#111110] tracking-tight shrink-0">
+                      <span className="tabular-nums text-xl font-bold text-[#111110] tracking-tight shrink-0">
                         P08
                       </span>
                       <div className="leading-tight truncate">
                         <span className="text-xs font-bold text-[#111110] block truncate">
                           请尾号 9821 顾客取餐
                         </span>
-                        <span className="font-mono text-[10px] text-[#767670]">
+                        <span className="tabular-nums text-[10px] text-[#767670]">
                           柜格 #04 · 播报第 2 次
                         </span>
                       </div>
@@ -966,16 +966,16 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-[11px] text-[#767670]">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-mono font-semibold uppercase">格位电控与测温</span>
+                      <span className="tabular-nums font-semibold uppercase">格位电控与测温</span>
                       <button
                         type="button"
                         onClick={(e) => toggleCardFold('cabin-grid', e)}
-                        className="text-[10px] font-mono underline hover:text-[#111110]"
+                        className="text-[10px] tabular-nums underline hover:text-[#111110]"
                       >
                         {isCardFolded('cabin-grid') ? '[展开格位网格]' : '[收起网格]'}
                       </button>
                     </div>
-                    <div className="flex items-center gap-2 font-mono text-[10px]">
+                    <div className="flex items-center gap-2 tabular-nums text-[10px]">
                       <span className="flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />在柜
                       </span>
@@ -986,7 +986,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                   </div>
 
                   {isCardFolded('cabin-grid') ? (
-                    <div className="p-2 border border-[#e5e5e0] rounded-[3px] bg-[#fafaf8] font-mono text-xs flex items-center justify-between">
+                    <div className="p-2 border border-[#e5e5e0] rounded-[3px] bg-[#fafaf8] tabular-nums text-xs flex items-center justify-between">
                       <span>已占 8格 / 空闲 4格</span>
                       <span className="font-bold text-[#15803d]">主舱 62.4°C</span>
                     </div>
@@ -1014,7 +1014,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                             }`}
                           >
                             <div className="flex items-center justify-between">
-                              <span className={`font-mono text-[10px] font-bold ${isEmpty ? 'text-[#a0a09a]' : 'text-[#767670]'}`}>
+                              <span className={`tabular-nums text-[10px] font-bold ${isEmpty ? 'text-[#a0a09a]' : 'text-[#767670]'}`}>
                                 {slot.slotCode}
                               </span>
                               <span
@@ -1023,10 +1023,10 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                                 }`}
                               />
                             </div>
-                            <span className={`font-mono font-bold text-xs ${isEmpty ? 'text-[#a0a09a]' : 'text-[#111110]'}`}>
+                            <span className={`tabular-nums font-bold text-xs ${isEmpty ? 'text-[#a0a09a]' : 'text-[#111110]'}`}>
                               {slot.orderCode}
                             </span>
-                            <span className={`font-mono text-[9px] ${isEmpty ? 'text-[#a0a09a]' : isCalling ? 'font-bold text-[#15803d]' : 'text-[#767670]'}`}>
+                            <span className={`tabular-nums text-[9px] ${isEmpty ? 'text-[#a0a09a]' : isCalling ? 'font-bold text-[#15803d]' : 'text-[#767670]'}`}>
                               {isCalling ? '呼叫中' : isEmpty ? '待命' : `${slot.temp}°`}
                             </span>
                           </div>
@@ -1040,7 +1040,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                 <div className="border border-[#e5e5e0] rounded-[3px] p-2.5 bg-white space-y-2">
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="font-semibold text-[#111110]">自提柜格快验通道</span>
-                    <span className="font-mono text-[#15803d] flex items-center gap-0.5 text-[10px]">
+                    <span className="tabular-nums text-[#15803d] flex items-center gap-0.5 text-[10px]">
                       <QrCode className="w-3.5 h-3.5" /> 扫描探头 在线
                     </span>
                   </div>
@@ -1051,7 +1051,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       value={pickupCodeInput}
                       onChange={(e) => setPickupCodeInput(e.target.value)}
                       placeholder="输入4位校验码 (如 9821)"
-                      className="flex-1 h-8 px-2.5 border border-[#e5e5e0] hover:border-[#d3d1cb] focus:border-[#1a1c1b] rounded-[3px] font-mono text-xs text-[#111110] outline-none"
+                      className="flex-1 h-8 px-2.5 border border-[#e5e5e0] hover:border-[#d3d1cb] focus:border-[#1a1c1b] rounded-[3px] tabular-nums text-xs text-[#111110] outline-none"
                     />
                     <button
                       type="button"
@@ -1085,7 +1085,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       }`}
                     />
                   </h2>
-                  <span className="font-mono text-[10px] text-[#767670] uppercase tracking-wider">
+                  <span className="tabular-nums text-[10px] text-[#767670] uppercase tracking-wider">
                     TABLES // 7 在席 · 1 空闲
                   </span>
                 </div>
@@ -1093,7 +1093,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveModalId('tbl-new')}
-                className="h-7 px-2.5 bg-white border border-[#e5e5e0] hover:border-[#d3d1cb] hover:bg-[#f7f7f5] text-[#111110] rounded-[3px] font-mono text-xs font-semibold flex items-center gap-1 transition shadow-[0_1px_1px_rgba(0,0,0,0.02)] cursor-pointer whitespace-nowrap"
+                className="h-7 px-2.5 bg-white border border-[#e5e5e0] hover:border-[#d3d1cb] hover:bg-[#f7f7f5] text-[#111110] rounded-[3px] tabular-nums text-xs font-semibold flex items-center gap-1 transition shadow-[0_1px_1px_rgba(0,0,0,0.02)] cursor-pointer whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>开台登记</span>
@@ -1230,12 +1230,12 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                 >
                   <div className="flex items-center justify-between mb-1">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-mono font-bold text-base text-[#111110]">B1</span>
+                      <span className="tabular-nums font-bold text-base text-[#111110]">B1</span>
                       <span className="text-[11px] text-[#767670] bg-[#fafaf8] border border-[#e5e5e0] px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">
                         室内 · 散客吧台
                       </span>
                     </div>
-                    <div className="flex items-center gap-1 font-mono text-[11px] text-[#767670]">
+                    <div className="flex items-center gap-1 tabular-nums text-[11px] text-[#767670]">
                       <Timer className="w-3 h-3" />
                       <span>14m</span>
                       <button
@@ -1253,7 +1253,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       <div className="space-y-1 mb-2">
                         <div className="flex justify-between text-[11px]">
                           <span className="text-[#767670]">上菜进度: 2/2 全齐</span>
-                          <span className="font-mono font-bold text-[#15803d]">100%</span>
+                          <span className="tabular-nums font-bold text-[#15803d]">100%</span>
                         </div>
                         <div className="w-full h-1.5 bg-[#f0f0eb] rounded-[1px] overflow-hidden">
                           <div className="bg-[#15803d] h-full w-full" />
@@ -1287,12 +1287,12 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                 >
                   <div className="flex items-center justify-between mb-1">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-mono font-bold text-base text-[#111110]">C1</span>
+                      <span className="tabular-nums font-bold text-base text-[#111110]">C1</span>
                       <span className="text-[11px] text-[#767670] bg-[#fafaf8] border border-[#e5e5e0] px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">
                         内侧 · 6人卡座
                       </span>
                     </div>
-                    <div className="flex items-center gap-1 font-mono text-[11px] text-[#767670]">
+                    <div className="flex items-center gap-1 tabular-nums text-[11px] text-[#767670]">
                       <Timer className="w-3 h-3" />
                       <span>52m</span>
                       <button
@@ -1310,7 +1310,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       <div className="space-y-1 mb-2">
                         <div className="flex justify-between text-[11px]">
                           <span className="text-[#767670]">出餐全备: 畅享中</span>
-                          <span className="font-mono font-bold text-[#15803d]">¥486.00</span>
+                          <span className="tabular-nums font-bold text-[#15803d]">¥486.00</span>
                         </div>
                         <div className="w-full h-1.5 bg-[#15803d] rounded-[1px]" />
                       </div>
@@ -1349,14 +1349,14 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       }`}
                     />
                   </h2>
-                  <span className="font-mono text-[10px] text-[#767670] uppercase tracking-wider">
+                  <span className="tabular-nums text-[10px] text-[#767670] uppercase tracking-wider">
                     DISPATCH // 双网直通
                   </span>
                 </div>
               </div>
               <div className="flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#15803d]" />
-                <span className="font-mono text-[10px] font-bold text-[#15803d] whitespace-nowrap">
+                <span className="tabular-nums text-[10px] font-bold text-[#15803d] whitespace-nowrap">
                   SYNC 100%
                 </span>
               </div>
@@ -1370,11 +1370,11 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                   onClick={() => setActiveModalId('rdr-4029')}
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-mono font-bold text-xs text-[#111110] bg-[#fafaf8] border border-[#d3d1cb] px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">
+                    <span className="tabular-nums font-bold text-xs text-[#111110] bg-[#fafaf8] border border-[#d3d1cb] px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">
                       美团专送 · #4029
                     </span>
                     <div className="flex items-center gap-1 shrink-0 ml-1">
-                      <span className="font-mono text-[11px] font-bold text-[#2563eb]">3m 后到车</span>
+                      <span className="tabular-nums text-[11px] font-bold text-[#2563eb]">3m 后到车</span>
                       <button
                         type="button"
                         onClick={(e) => toggleCardFold('rdr-4029', e)}
@@ -1396,20 +1396,20 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                   </div>
 
                   {isCardFolded('rdr-4029') ? (
-                    <div className="text-[11px] font-mono text-[#767670] flex items-center justify-between pt-1 border-t border-[#f0f0eb]">
+                    <div className="text-[11px] tabular-nums text-[#767670] flex items-center justify-between pt-1 border-t border-[#f0f0eb]">
                       <span>骑手: 陈志远 (距 420m)</span>
                       <span className="font-bold text-[#111110]">PIN: 8812</span>
                     </div>
                   ) : (
                     <>
                       <div className="flex items-center gap-2 py-1">
-                        <div className="w-8 h-8 rounded-[3px] border border-[#e5e5e0] bg-white flex items-center justify-center font-mono font-bold text-xs text-[#111110]">
+                        <div className="w-8 h-8 rounded-[3px] border border-[#e5e5e0] bg-white flex items-center justify-center tabular-nums font-bold text-xs text-[#111110]">
                           陈
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-bold text-[#111110] truncate">骑手: 陈志远</span>
-                            <span className="font-mono text-[11px] text-[#767670]">138****0921</span>
+                            <span className="tabular-nums text-[11px] text-[#767670]">138****0921</span>
                           </div>
                           <p className="text-[11px] text-[#767670] truncate">距餐车 420m · 世纪大道辅路</p>
                         </div>
@@ -1417,7 +1417,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
 
                       <div className="mt-1.5 py-1 px-1.5 bg-[#fafaf8] border border-[#f0f0eb] rounded-[2px] flex items-center justify-between text-[11px]">
                         <span className="text-[#767670]">保温箱安全锁</span>
-                        <span className="font-mono font-bold text-[#111110]">PIN: 8812</span>
+                        <span className="tabular-nums font-bold text-[#111110]">PIN: 8812</span>
                       </div>
 
                       <div className="mt-2 pt-1.5 border-t border-[#f0f0eb] flex justify-end gap-1" onClick={(e) => e.stopPropagation()}>
@@ -1446,11 +1446,11 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                   onClick={() => setActiveModalId('rdr-3980')}
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-mono font-bold text-xs text-[#111110] bg-[#fafaf8] border border-[#d3d1cb] px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">
+                    <span className="tabular-nums font-bold text-xs text-[#111110] bg-[#fafaf8] border border-[#d3d1cb] px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">
                       饿了么 · #3980
                     </span>
                     <div className="flex items-center gap-1 shrink-0 ml-1">
-                      <span className="font-mono text-[11px] text-[#767670]">赶往中</span>
+                      <span className="tabular-nums text-[11px] text-[#767670]">赶往中</span>
                       <button
                         type="button"
                         onClick={(e) => toggleCardFold('rdr-3980', e)}
@@ -1474,13 +1474,13 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                   {!isCardFolded('rdr-3980') && (
                     <>
                       <div className="flex items-center gap-2 py-1">
-                        <div className="w-8 h-8 rounded-[3px] border border-[#e5e5e0] bg-white flex items-center justify-center font-mono font-bold text-xs text-[#111110]">
+                        <div className="w-8 h-8 rounded-[3px] border border-[#e5e5e0] bg-white flex items-center justify-center tabular-nums font-bold text-xs text-[#111110]">
                           张
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-bold text-[#111110] truncate">骑手: 张明峰</span>
-                            <span className="font-mono text-[11px] text-[#767670]">159****4412</span>
+                            <span className="tabular-nums text-[11px] text-[#767670]">159****4412</span>
                           </div>
                           <p className="text-[11px] text-[#767670] truncate">距餐车 1.2km · 预计 7m</p>
                         </div>
@@ -1488,7 +1488,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
 
                       <div className="mt-1.5 py-1 px-1.5 bg-[#fafaf8] border border-[#f0f0eb] rounded-[2px] flex items-center justify-between text-[11px]">
                         <span className="text-[#767670]">履约余量</span>
-                        <span className="font-mono font-bold text-[#15803d]">富余 +11m</span>
+                        <span className="tabular-nums font-bold text-[#15803d]">富余 +11m</span>
                       </div>
 
                       <div className="mt-2 pt-1.5 border-t border-[#f0f0eb] flex justify-end gap-1" onClick={(e) => e.stopPropagation()}>
@@ -1512,7 +1512,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       天气与运力半圈
                     </span>
                     <div className="flex items-center gap-1">
-                      <span className="font-mono text-[#15803d] font-bold text-[10px]">晴微风 · 运力充裕</span>
+                      <span className="tabular-nums text-[#15803d] font-bold text-[10px]">晴微风 · 运力充裕</span>
                       <button
                         type="button"
                         onClick={() => toggleCardFold('weather-box')}
@@ -1532,14 +1532,14 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                         <button
                           type="button"
                           onClick={() => showLocalToast('已追加高峰流控缓冲 +10min')}
-                          className="h-7 bg-white border border-[#e5e5e0] hover:border-[#d3d1cb] hover:bg-[#f7f7f5] text-[#111110] text-[11px] font-mono rounded-[3px] transition shadow-[0_1px_1px_rgba(0,0,0,0.02)] cursor-pointer whitespace-nowrap"
+                          className="h-7 bg-white border border-[#e5e5e0] hover:border-[#d3d1cb] hover:bg-[#f7f7f5] text-[#111110] text-[11px] tabular-nums rounded-[3px] transition shadow-[0_1px_1px_rgba(0,0,0,0.02)] cursor-pointer whitespace-nowrap"
                         >
                           限流延时 +10m
                         </button>
                         <button
                           type="button"
                           onClick={() => showLocalToast('已扩增配送半径至 4.5km')}
-                          className="h-7 bg-white border border-[#e5e5e0] hover:border-[#d3d1cb] hover:bg-[#f7f7f5] text-[#111110] text-[11px] font-mono font-semibold rounded-[3px] transition shadow-[0_1px_1px_rgba(0,0,0,0.02)] cursor-pointer whitespace-nowrap"
+                          className="h-7 bg-white border border-[#e5e5e0] hover:border-[#d3d1cb] hover:bg-[#f7f7f5] text-[#111110] text-[11px] tabular-nums font-semibold rounded-[3px] transition shadow-[0_1px_1px_rgba(0,0,0,0.02)] cursor-pointer whitespace-nowrap"
                         >
                           扩大服务半圈
                         </button>
@@ -1564,12 +1564,12 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
               <span className="font-heading font-bold text-xs sm:text-sm text-[#111110]">
                 全域联动设备状态与实时流水审计 (MORPHING TELEMETRY DRAWER)
               </span>
-              <span className="font-mono text-[10px] text-[#15803d] border border-[#15803d]/30 bg-[#15803d]/5 px-1.5 py-0.5 rounded-[2px] font-bold">
+              <span className="tabular-nums text-[10px] text-[#15803d] border border-[#15803d]/30 bg-[#15803d]/5 px-1.5 py-0.5 rounded-[2px] font-bold">
                 CAN_BUS: OK
               </span>
             </div>
             <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] text-[#767670] hidden sm:inline">
+              <span className="tabular-nums text-[11px] text-[#767670] hidden sm:inline">
                 5车联动 · 0异常告警
               </span>
               <ChevronDown
@@ -1600,7 +1600,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-bold text-[#111110]">
+                        <span className="tabular-nums text-xs font-bold text-[#111110]">
                           STATION {trk.ch}
                         </span>
                         <span
@@ -1612,7 +1612,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       <div className="text-[11px] sm:text-xs text-[#767670] truncate">
                         {trk.loc}
                       </div>
-                      <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-mono pt-1">
+                      <div className="flex items-center justify-between text-[10px] sm:text-[11px] tabular-nums pt-1">
                         <span className="text-[#767670]">电池 {trk.batt}</span>
                         <span className={`font-bold ${isMaintenance ? 'text-[#767670]' : 'text-[#15803d]'}`}>
                           {isMaintenance ? '维保离线' : '营运中'}
@@ -1624,7 +1624,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                         onClick={() => {
                           showLocalToast(`${trk.ch} 紧急熔断断开指令已发送`);
                         }}
-                        className={`w-full h-6 sm:h-7 mt-1 font-mono text-[10px] sm:text-[11px] rounded-[2px] transition cursor-pointer ${
+                        className={`w-full h-6 sm:h-7 mt-1 tabular-nums text-[10px] sm:text-[11px] rounded-[2px] transition cursor-pointer ${
                           isMaintenance
                             ? 'bg-[#fafaf8] border border-[#d3d1cb] text-[#a0a09a] cursor-not-allowed'
                             : isCurrent
@@ -1656,22 +1656,22 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       <Terminal className="w-3.5 h-3.5 text-[#111110]" />
                       <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[#15803d]" />
                     </button>
-                    <span className="font-mono text-[10px] text-[#767670] uppercase">
+                    <span className="tabular-nums text-[10px] text-[#767670] uppercase">
                       SYS_AUDIT_TRAIL (点击左侧终端按钮切换显示)
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] text-[#a0a09a]">100HZ_POLL</span>
+                  <span className="tabular-nums text-[10px] text-[#a0a09a]">100HZ_POLL</span>
                 </div>
 
                 {isAuditPanelOpen && (
                   <div className="border border-[#e5e5e0] rounded-[3px] overflow-hidden bg-white">
-                    <div className="bg-[#fafaf8] px-3 py-1.5 border-b border-[#e5e5e0] flex items-center justify-between font-mono text-[11px] text-[#767670]">
+                    <div className="bg-[#fafaf8] px-3 py-1.5 border-b border-[#e5e5e0] flex items-center justify-between tabular-nums text-[11px] text-[#767670]">
                       <span className="font-semibold uppercase text-[#111110]">
                         REALTIME_BUS_STREAM (SYS_AUDIT_TRAIL)
                       </span>
                       <span>100HZ_POLL // LATENCY &lt; 4MS</span>
                     </div>
-                    <div className="p-2 font-mono text-xs divide-y divide-[#f0f0eb] text-[#333330]">
+                    <div className="p-2 tabular-nums text-xs divide-y divide-[#f0f0eb] text-[#333330]">
                       <div className="py-1 flex items-center justify-between flex-wrap gap-1">
                         <div className="flex items-center gap-2">
                           <span className="text-[#767670]">[12:44:08.412]</span>
@@ -1729,7 +1729,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       ? '外卖专送骑手履约与路线监控'
                       : '智能保温柜单元拓扑展开'}
                   </h3>
-                  <span className="font-mono text-[10px] text-[#767670] uppercase">
+                  <span className="tabular-nums text-[10px] text-[#767670] uppercase">
                     MORPHING_EXPANDED_VIEW // {activeModalId}
                   </span>
                 </div>
@@ -1748,17 +1748,17 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#fafaf8] border border-[#e5e5e0] p-3 rounded-[3px]">
                 <div>
                   <span className="text-[#767670] text-[11px] block">作用域点位</span>
-                  <span className="font-mono font-bold text-sm text-[#111110]">
+                  <span className="tabular-nums font-bold text-sm text-[#111110]">
                     {currentTruck.name}
                   </span>
                 </div>
                 <div>
                   <span className="text-[#767670] text-[11px] block">流转耗时</span>
-                  <span className="font-mono text-sm text-[#111110]">03m 14s (稳态)</span>
+                  <span className="tabular-nums text-sm text-[#111110]">03m 14s (稳态)</span>
                 </div>
                 <div>
                   <span className="text-[#767670] text-[11px] block">结算现计</span>
-                  <span className="font-mono font-bold text-sm text-[#111110]">
+                  <span className="tabular-nums font-bold text-sm text-[#111110]">
                     ¥ 198.00 (已付款)
                   </span>
                 </div>
@@ -1775,8 +1775,8 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       <p className="text-[#767670] text-[11px]">熟度: 7分熟 | 减盐 | 配手工洋葱圈</p>
                     </div>
                     <div className="text-right">
-                      <span className="font-mono font-bold text-[#111110]">x1 · ¥98.00</span>
-                      <span className="block text-[#15803d] text-[10px] font-mono">铁板台制作中</span>
+                      <span className="tabular-nums font-bold text-[#111110]">x1 · ¥98.00</span>
+                      <span className="block text-[#15803d] text-[10px] tabular-nums">铁板台制作中</span>
                     </div>
                   </div>
                   <div className="p-2.5 flex items-center justify-between">
@@ -1785,8 +1785,8 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       <p className="text-[#767670] text-[11px]">现烤慢烧 | 微辣撒粉</p>
                     </div>
                     <div className="text-right">
-                      <span className="font-mono font-bold text-[#111110]">x2 · ¥56.00</span>
-                      <span className="block text-[#15803d] text-[10px] font-mono">烤台翻面中</span>
+                      <span className="tabular-nums font-bold text-[#111110]">x2 · ¥56.00</span>
+                      <span className="block text-[#15803d] text-[10px] tabular-nums">烤台翻面中</span>
                     </div>
                   </div>
                 </div>
@@ -1794,7 +1794,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
 
               <div className="space-y-1.5">
                 <span className="text-xs font-bold text-[#111110] block">产线流转节点</span>
-                <div className="grid grid-cols-4 gap-2 text-center text-[11px] font-mono">
+                <div className="grid grid-cols-4 gap-2 text-center text-[11px] tabular-nums">
                   <div className="p-1.5 border border-[#15803d] bg-[#15803d]/5 text-[#15803d] rounded-[2px] font-bold">
                     1. 收理下单 √
                   </div>
@@ -1865,7 +1865,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                   <h3 className="font-heading font-bold text-sm text-[#111110]">
                     工业级设计令牌规范 (OPERATIONS_DECK DTCG TOKENS)
                   </h3>
-                  <span className="font-mono text-[10px] text-[#767670]">
+                  <span className="tabular-nums text-[10px] text-[#767670]">
                     VERSION 4.8.0 // STANDARDS COMPLIANT W3C DTCG
                   </span>
                 </div>
@@ -1886,7 +1886,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                 <p className="text-[#333330] leading-relaxed">
                   本设计令牌系统规范了移动餐车全域运营甲板的视觉原子体系：包含白底黑字高对比工业色阶（Neutral 50–950）、全链路微倒角约束（3px 控制件 / 2px 徽章 / 4px 浮层）、Space Grotesk 现代无衬线排版与 5 种 SLA 业务状态色。
                 </p>
-                <div className="flex items-center gap-2 pt-1 border-t border-[#f0f0eb] font-mono text-[11px] text-[#767670]">
+                <div className="flex items-center gap-2 pt-1 border-t border-[#f0f0eb] tabular-nums text-[11px] text-[#767670]">
                   <span>已注入至: operationsDeckTokens.json</span>
                   <span>·</span>
                   <span>operationsDeckTokens.ts</span>
@@ -1897,10 +1897,10 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
 
               {/* Visual Token Swatches */}
               <div className="space-y-2">
-                <span className="font-bold text-[#111110] font-mono uppercase tracking-wider block">
+                <span className="font-bold text-[#111110] tabular-nums uppercase tracking-wider block">
                   1. 工业灰阶与业务状态令牌 (Color Tokens)
                 </span>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[11px]">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 tabular-nums text-[11px]">
                   <div className="p-2 border border-[#e5e5e0] rounded-[2px] bg-[#fbfbf9]">
                     <div className="w-full h-4 bg-[#fbfbf9] border border-[#e5e5e0] rounded-[1px] mb-1" />
                     <span className="font-bold text-[#111110] block">Neutral-50</span>
@@ -1921,11 +1921,11 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                     <span className="font-bold text-[#111110] block">Neutral-950</span>
                     <span className="text-[#767670]">#111110 (高对比正文)</span>
                   </div>
-                  <div className="p-2 border border-[#15803d]/30 bg-[#f0fdf4] rounded-[2px]">
+                  <div className="p-2 border border-[#15803d]/30 bg-[#EDF3EC] rounded-[2px]">
                     <span className="font-bold text-[#15803d] block">Status: Success</span>
                     <span className="text-[#15803d]/80">#15803d (稳态/在线)</span>
                   </div>
-                  <div className="p-2 border border-[#2563eb]/30 bg-[#eff6ff] rounded-[2px]">
+                  <div className="p-2 border border-[#2563eb]/30 bg-[#F5F8FA] rounded-[2px]">
                     <span className="font-bold text-[#2563eb] block">Status: Info</span>
                     <span className="text-[#2563eb]/80">#2563eb (外卖/调度)</span>
                   </div>
@@ -1943,7 +1943,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
               {/* Code Preview */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#111110] font-mono uppercase tracking-wider">
+                  <span className="font-bold text-[#111110] tabular-nums uppercase tracking-wider">
                     2. DTCG JSON 规范代码预览
                   </span>
                   <button
@@ -1952,13 +1952,13 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                       navigator.clipboard?.writeText(JSON.stringify(operationsDeckTokens, null, 2));
                       showLocalToast('设计令牌 JSON 已复制到剪贴板');
                     }}
-                    className="h-6 px-2 border border-[#e5e5e0] hover:border-[#111110] bg-white rounded-[2px] font-mono text-[11px] flex items-center gap-1 cursor-pointer"
+                    className="h-6 px-2 border border-[#e5e5e0] hover:border-[#111110] bg-white rounded-[2px] tabular-nums text-[11px] flex items-center gap-1 cursor-pointer"
                   >
                     <Copy className="w-3 h-3 text-[#767670]" />
                     <span>复制 JSON</span>
                   </button>
                 </div>
-                <div className="bg-[#111110] text-[#fbfbf9] p-3 rounded-[3px] font-mono text-[11px] max-h-48 overflow-y-auto leading-relaxed border border-[#333330]">
+                <div className="bg-[#111110] text-[#fbfbf9] p-3 rounded-[3px] tabular-nums text-[11px] max-h-48 overflow-y-auto leading-relaxed border border-[#333330]">
                   <pre className="whitespace-pre">{JSON.stringify(operationsDeckTokens, null, 2)}</pre>
                 </div>
               </div>
@@ -1966,7 +1966,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
 
             {/* Modal Footer Actions */}
             <div className="bg-[#fafaf8] border-t border-[#e5e5e0] px-4 py-3 flex items-center justify-between flex-wrap gap-2">
-              <span className="text-[11px] font-mono text-[#767670]">
+              <span className="text-[11px] tabular-nums text-[#767670]">
                 支持导出：JSON (DTCG) / TypeScript (TS) / CSS Variables
               </span>
               <div className="flex items-center gap-2">

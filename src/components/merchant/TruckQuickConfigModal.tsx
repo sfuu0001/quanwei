@@ -736,10 +736,10 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                         </span>
                       </div>
                       <div className="mt-1 h-[28px]">
-                        <div className="text-[12px] font-bold leading-[15px] text-[#0f172a] truncate">{currentTruck.name}</div>
-                        <div className="text-[9px] leading-[12px] text-[#64748b] truncate">{locationName || '停靠点名称'}</div>
+                        <div className="text-[12px] font-bold leading-[15px] text-[#111827] truncate">{currentTruck.name}</div>
+                        <div className="text-[9px] leading-[12px] text-[#71767B] truncate">{locationName || '停靠点名称'}</div>
                       </div>
-                      <div className="mt-1 flex items-center gap-1 text-[9px] text-[#475569]">
+                      <div className="mt-1 flex items-center gap-1 text-[9px] text-[#5A5854]">
                         <span className="w-1 h-1 rounded-full bg-amber-500 shrink-0" />
                         <span className="truncate">
                           {chefAnnouncement.replace(/^【[^】]*】/, '') || '主厨通告会显示在这里'}
@@ -747,19 +747,19 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                       </div>
                       <div className="mt-1.5 pt-1 border-t border-dashed border-neutral-300 grid grid-cols-3 gap-0.5">
                         <div>
-                          <div className="tabular-nums text-[11.5px] font-bold text-[#0f172a] leading-none">
+                          <div className="tabular-nums text-[11.5px] font-bold text-[#111827] leading-none">
                             0.2<span className="text-[8px] text-neutral-500 ml-0.5">km</span>
                           </div>
                           <div className="text-[8px] text-neutral-400 mt-[2px]">距离</div>
                         </div>
                         <div>
-                          <div className="tabular-nums text-[11.5px] font-bold text-[#0f172a] leading-none">
+                          <div className="tabular-nums text-[11.5px] font-bold text-[#111827] leading-none">
                             2<span className="text-[8px] text-neutral-500 ml-0.5">单</span>
                           </div>
                           <div className="text-[8px] text-neutral-400 mt-[2px]">排队</div>
                         </div>
                         <div>
-                          <div className="tabular-nums text-[11.5px] font-bold text-[#0f172a] leading-none">
+                          <div className="tabular-nums text-[11.5px] font-bold text-[#111827] leading-none">
                             4.5<span className="text-[8px] text-neutral-500 ml-0.5">h</span>
                           </div>
                           <div className="text-[8px] text-neutral-400 mt-[2px]">余时</div>

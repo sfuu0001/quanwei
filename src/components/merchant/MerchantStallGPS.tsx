@@ -517,11 +517,11 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
               </div>
             </button>
           ) : (
-            <div className="w-6 h-6 rounded-[2px] bg-[#0f172a] text-white flex items-center justify-center font-medium">
+            <div className="w-6 h-6 rounded-[2px] bg-[#111827] text-white flex items-center justify-center font-medium">
               <Truck className="w-3.5 h-3.5 text-emerald-400" />
             </div>
           )}
-          <span className="font-medium text-xs text-[#0f172a] tracking-tight">
+          <span className="font-medium text-xs text-[#111827] tracking-tight">
             {currentTruckConfig.name.replace(/黑曜石\s*/, '').replace(/流动餐车/, '')}
           </span>
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" title="5G 在线" />
@@ -538,10 +538,10 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
                 key={t.id}
                 type="button"
                 onClick={() => handleTruckChange(t.id)}
-                className={`relative w-6 h-6 rounded-[2px] flex items-center justify-center font-mono font-medium text-xs transition cursor-pointer ${
+                className={`relative w-6 h-6 rounded-[2px] flex items-center justify-center tabular-nums font-medium text-xs transition cursor-pointer ${
                   isCur
-                    ? 'bg-[#0f172a] text-white'
-                    : 'text-[#787774] hover:bg-white hover:text-[#0f172a]'
+                    ? 'bg-[#111827] text-white'
+                    : 'text-[#787774] hover:bg-white hover:text-[#111827]'
                 }`}
                 style={
                   isCur
@@ -579,7 +579,7 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
               className={`w-6 h-6 rounded-[2px] flex items-center justify-center transition cursor-pointer ${
                 stallStatus === 'open'
                   ? 'bg-emerald-600 text-white'
-                  : 'text-[#787774] hover:text-[#0f172a]'
+                  : 'text-[#787774] hover:text-[#111827]'
               }`}
               title="营业中"
             >
@@ -594,7 +594,7 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
               className={`w-6 h-6 rounded-[2px] flex items-center justify-center transition cursor-pointer ${
                 stallStatus === 'transit'
                   ? 'bg-amber-500 text-white'
-                  : 'text-[#787774] hover:text-[#0f172a]'
+                  : 'text-[#787774] hover:text-[#111827]'
               }`}
               title="巡游中"
             >
@@ -609,7 +609,7 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
               className={`w-6 h-6 rounded-[2px] flex items-center justify-center transition cursor-pointer ${
                 stallStatus === 'closed'
                   ? 'bg-slate-700 text-white'
-                  : 'text-[#787774] hover:text-[#0f172a]'
+                  : 'text-[#787774] hover:text-[#111827]'
               }`}
               title="打烊"
             >
@@ -631,7 +631,7 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
             <button
               type="button"
               onClick={handleLock}
-              className="w-6 h-6 rounded-[2px] bg-[#0f172a] hover:bg-slate-800 text-emerald-400 flex items-center justify-center transition cursor-pointer border border-emerald-500"
+              className="w-6 h-6 rounded-[2px] bg-[#111827] hover:bg-slate-800 text-emerald-400 flex items-center justify-center transition cursor-pointer border border-emerald-500"
               title="编辑中，点击完成锁定"
             >
               <Unlock className="w-3.5 h-3.5" />
@@ -675,12 +675,12 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
             value={amapKeyText}
             onChange={(e) => setAmapKeyText(e.target.value)}
             placeholder="高德 Web 服务 Key (留空保存则恢复默认)"
-            className="flex-1 bg-[#fbfbfa] border border-[#e6e6e4] rounded-[2px] px-2.5 py-1 text-xs font-mono outline-none focus:border-[#0f172a] focus:bg-white text-[#0f172a]"
+            className="flex-1 bg-[#fbfbfa] border border-[#e6e6e4] rounded-[2px] px-2.5 py-1 text-xs tabular-nums outline-none focus:border-[#111827] focus:bg-white text-[#111827]"
           />
           <button
             type="button"
             onClick={handleSaveAmapKey}
-            className="w-6 h-6 bg-[#0f172a] hover:bg-slate-800 text-white rounded-[2px] flex items-center justify-center cursor-pointer shrink-0"
+            className="w-6 h-6 bg-[#111827] hover:bg-slate-800 text-white rounded-[2px] flex items-center justify-center cursor-pointer shrink-0"
             title="保存 Key"
           >
             <Check className="w-3.5 h-3.5" />
@@ -702,7 +702,7 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
               <DynamicGpsBeacon size={13} active={!locationLocked} />
               {pinLat.toFixed(4)}, {pinLng.toFixed(4)}
             </span>
-            <span className="font-bold text-[#0f172a] bg-white px-2 py-0.5 rounded-[2px] border border-[#e6e6e4]">
+            <span className="font-bold text-[#111827] bg-white px-2 py-0.5 rounded-[2px] border border-[#e6e6e4]">
               {fenceRadius.toFixed(1)} km
             </span>
           </div>
@@ -720,14 +720,14 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
                     onChange={(e) => handleSearchChange(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleSearchSubmit()}
                     placeholder={locationLocked ? '已锁定当前位置' : '搜索地址或商圈'}
-                    className="w-full pl-8 pr-2 py-1.5 text-xs bg-[#fbfbfa] border border-[#e6e6e4] rounded-[2px] focus:outline-none focus:border-[#0f172a] focus:bg-white text-[#0f172a] disabled:opacity-50"
+                    className="w-full pl-8 pr-2 py-1.5 text-xs bg-[#fbfbfa] border border-[#e6e6e4] rounded-[2px] focus:outline-none focus:border-[#111827] focus:bg-white text-[#111827] disabled:opacity-50"
                   />
                 </div>
                 <button
                   type="button"
                   disabled={locationLocked || isSearching}
                   onClick={handleSearchSubmit}
-                  className="w-7 h-7 bg-[#0f172a] hover:bg-slate-800 text-white rounded-[2px] flex items-center justify-center cursor-pointer disabled:opacity-40 shrink-0"
+                  className="w-7 h-7 bg-[#111827] hover:bg-slate-800 text-white rounded-[2px] flex items-center justify-center cursor-pointer disabled:opacity-40 shrink-0"
                   title="搜索"
                 >
                   <Search className="w-3.5 h-3.5" />
@@ -744,7 +744,7 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
                       onClick={() => handleSelectSuggestion(s)}
                       className="w-full px-2.5 py-1.5 text-left hover:bg-[#fbfbfa] border-b border-[#f1f1ef] last:border-0 transition-colors flex items-center justify-between gap-1"
                     >
-                      <span className="font-medium text-[#0f172a] text-xs truncate">{s.title}</span>
+                      <span className="font-medium text-[#111827] text-xs truncate">{s.title}</span>
                       <MapPin className="w-3 h-3 text-emerald-600 shrink-0" />
                     </button>
                   ))}
@@ -761,7 +761,7 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
                 disabled={locationLocked}
                 onChange={(e) => setLocationName(e.target.value)}
                 placeholder="停靠点名称"
-                className="w-full pl-8 pr-2.5 py-1.5 font-medium text-xs text-[#0f172a] bg-[#fbfbfa] border border-[#e6e6e4] rounded-[2px] focus:border-[#0f172a] focus:bg-white outline-none disabled:bg-[#f1f1ef] disabled:text-[#787774]"
+                className="w-full pl-8 pr-2.5 py-1.5 font-medium text-xs text-[#111827] bg-[#fbfbfa] border border-[#e6e6e4] rounded-[2px] focus:border-[#111827] focus:bg-white outline-none disabled:bg-[#f1f1ef] disabled:text-[#787774]"
               />
             </div>
 
@@ -807,7 +807,7 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
             {/* 站台主厨通告与车载物联网遥测快捷信息栏 */}
             <div className="p-2 bg-[#fbfbfa] rounded-[2px] border border-[#e6e6e4] space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[11px] text-[#0f172a] flex items-center gap-1">
+                <span className="font-bold text-[11px] text-[#111827] flex items-center gap-1">
                   <FileText className="w-3 h-3 text-emerald-600" />
                   <span>主厨通告 & 车载工况</span>
                 </span>
@@ -823,7 +823,7 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
               <div className="text-[10.5px] text-[#787774] line-clamp-2 leading-snug">
                 {currentTruckConfig.chefAnnouncement || '暂未发布今日主厨通告，点击热配置即可实时发布并向全网广播。'}
               </div>
-              <div className="grid grid-cols-2 gap-1 pt-1 border-t border-[#f1f1ef] text-[10px] text-[#0f172a]">
+              <div className="grid grid-cols-2 gap-1 pt-1 border-t border-[#f1f1ef] text-[10px] text-[#111827]">
                 <div className="flex items-center gap-1">
                   <span className="text-[#787774]">保温箱:</span>
                   <span className="font-semibold text-rose-600">{currentTruckConfig.hardwareStatus?.holdingCabinetTemp ?? 70}℃</span>
@@ -856,9 +856,9 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
                       type="button"
                       disabled={locationLocked}
                       onClick={() => handleSelectTier(tier)}
-                      className={`py-1 rounded-[2px] font-mono font-medium text-xs border text-center transition cursor-pointer disabled:opacity-40 ${
+                      className={`py-1 rounded-[2px] tabular-nums font-medium text-xs border text-center transition cursor-pointer disabled:opacity-40 ${
                         isCur
-                          ? 'bg-[#0f172a] text-emerald-400 border-[#0f172a]'
+                          ? 'bg-[#111827] text-emerald-400 border-[#111827]'
                           : 'bg-[#fbfbfa] text-[#787774] border-[#e6e6e4] hover:bg-white'
                       }`}
                       title={`${tier}.0 km`}
@@ -888,7 +888,7 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
                   value={fenceRadius}
                   disabled={locationLocked}
                   onChange={(e) => setFenceRadius(parseFloat(e.target.value))}
-                  className="flex-1 h-1.5 rounded-none appearance-none cursor-pointer accent-[#0f172a] disabled:opacity-40"
+                  className="flex-1 h-1.5 rounded-none appearance-none cursor-pointer accent-[#111827] disabled:opacity-40"
                 />
                 <button
                   type="button"
@@ -922,7 +922,7 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
               type="button"
               onClick={handleBroadcast}
               disabled={locationLocked || isBroadcasting}
-              className="flex-1 h-8 bg-[#0f172a] hover:bg-slate-800 text-white rounded-[2px] font-medium text-xs flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="flex-1 h-8 bg-[#111827] hover:bg-slate-800 text-white rounded-[2px] font-medium text-xs flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               title="保存并全网广播"
             >
               <Radio className="w-3.5 h-3.5 text-emerald-400" />

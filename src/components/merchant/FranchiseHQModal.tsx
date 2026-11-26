@@ -161,7 +161,7 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <h3 style={{ color: '#000000' }} className="text-base font-bold tracking-tight text-black">特许经营与加盟商多租户中枢</h3>
-                <span className="text-[11px] font-mono px-2 py-0.5 bg-amber-100 text-amber-900 border border-amber-300 font-semibold rounded-[2px]">
+                <span className="text-[11px] tabular-nums px-2 py-0.5 bg-amber-100 text-amber-900 border border-amber-300 font-semibold rounded-[2px]">
                   Franchise Hub v4.0 Full
                 </span>
               </div>
@@ -180,12 +180,12 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
                 globalFranchiseEngine.setFranchiseMode(next);
                 showToast(next ? '已启用【特许经营多租户中台模式】' : '已切换为【单店标准轻量模式】');
               }}
-              style={{ backgroundColor: '#ffffff', color: '#000000', borderColor: '#cbd5e1' }}
+              style={{ backgroundColor: '#ffffff', color: '#000000', borderColor: '#E2E2DF' }}
               className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 bg-white hover:bg-slate-50 text-xs border border-slate-300 rounded-[3px] cursor-pointer transition-colors"
               title="切换加盟多租户模式或单店标准模式"
             >
               <span className="text-slate-600">特许模式:</span>
-              <span className={`font-bold font-mono ${isFranchiseMode ? 'text-amber-700' : 'text-slate-500'}`}>
+              <span className={`font-bold tabular-nums ${isFranchiseMode ? 'text-amber-700' : 'text-slate-500'}`}>
                 {isFranchiseMode ? '联邦已开启' : '单店模式'}
               </span>
             </button>
@@ -218,7 +218,7 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
             <span className="text-slate-400">|</span>
             <span className="text-slate-600">
               可控餐车 ({context.accessibleTruckIds.length}台):{' '}
-              <span className="font-mono font-semibold text-slate-900">
+              <span className="tabular-nums font-semibold text-slate-900">
                 {context.accessibleTruckIds.join(', ')}
               </span>
             </span>
@@ -226,7 +226,7 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
 
           <div className="flex items-center gap-1">
             <span className="text-slate-500">聚焦餐车:</span>
-            <span className="font-mono font-bold px-2 py-0.5 bg-white border border-slate-300 text-indigo-700">
+            <span className="tabular-nums font-bold px-2 py-0.5 bg-white border border-slate-300 text-indigo-700">
               {context.currentTruckId}
             </span>
           </div>
@@ -412,7 +412,7 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">当前管辖车辆</span>
-                    <span className="font-mono font-semibold text-indigo-700">truck-01, 02, 03</span>
+                    <span className="tabular-nums font-semibold text-indigo-700">truck-01, 02, 03</span>
                   </div>
                 </div>
               </div>
@@ -446,7 +446,7 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
                               <h4 className="text-sm font-bold text-slate-950">
                                 {franchisee.brandBranchName}
                               </h4>
-                              <span className="text-[11px] font-mono px-1.5 py-0.2 bg-slate-100 text-slate-700 border border-slate-300">
+                              <span className="text-[11px] tabular-nums px-1.5 py-0.2 bg-slate-100 text-slate-700 border border-slate-300">
                                 {franchisee.id}
                               </span>
                               <span
@@ -490,7 +490,7 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2.5 border-t border-slate-200/80 text-xs">
                         <div>
                           <span className="text-slate-400 block text-[11px]">特许经营餐车</span>
-                          <span className="font-mono font-bold text-indigo-700">
+                          <span className="tabular-nums font-bold text-indigo-700">
                             {franchisee.assignedTruckIds.join('、')}
                           </span>
                         </div>
@@ -581,7 +581,7 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
                           <div>
                             <div className="flex items-center gap-2 flex-wrap">
                               <span className="font-bold text-sm text-slate-900">{dish.name}</span>
-                              <span className="text-[11px] font-mono text-slate-500">#{dish.id}</span>
+                              <span className="text-[11px] tabular-nums text-slate-500">#{dish.id}</span>
                               {isLocked ? (
                                 <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-amber-100 text-amber-900 font-bold text-[11px] border border-amber-300">
                                   <Lock className="w-3 h-3 text-amber-700" />
@@ -611,7 +611,7 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
                                     )}
                                   </span>
                                   {policy.bomSkuCode && (
-                                    <span className="font-mono text-slate-600">BOM: {policy.bomSkuCode}</span>
+                                    <span className="tabular-nums text-slate-600">BOM: {policy.bomSkuCode}</span>
                                   )}
                                 </>
                               )}
@@ -674,7 +674,7 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
                         <p className="mt-2 text-[11px] text-amber-900 bg-amber-50/80 p-1.5 border border-amber-200">
                           <strong>锁定原因/品控备忘:</strong> {policy.lockedReason}
                           {policy.lastLockedAt && (
-                            <span className="text-slate-400 ml-2 font-mono">
+                            <span className="text-slate-400 ml-2 tabular-nums">
                               (最后生效: {policy.lastLockedAt} · {policy.lockedBy || 'HQ'})
                             </span>
                           )}
@@ -800,12 +800,12 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
                             {log.status === 'rejected' ? '越权拦截 (BLOCKED)' : '合规记录 (RECORDED)'}
                           </span>
                           <span className="font-bold text-slate-900">{log.dishName}</span>
-                          <span className="text-slate-400 font-mono text-[11px]">
+                          <span className="text-slate-400 tabular-nums text-[11px]">
                             ¥{log.beforePrice.toFixed(2)} → ¥{log.afterPrice.toFixed(2)}
                           </span>
                         </div>
                         <p className="text-slate-600 text-[11px]">{log.reason}</p>
-                        <p className="text-slate-400 text-[10px] font-mono">
+                        <p className="text-slate-400 text-[10px] tabular-nums">
                           操作人: {log.operator} | 租户: {log.franchiseeId} | 餐车: {log.truckId} | {log.timestamp}
                         </p>
                       </div>

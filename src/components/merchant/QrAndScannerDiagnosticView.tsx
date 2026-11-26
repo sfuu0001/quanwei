@@ -514,7 +514,7 @@ export const QrAndScannerDiagnosticView: React.FC<QrAndScannerDiagnosticViewProp
         </div>
       )}
 
-      <div className="grid grid-cols-2 sm:grid-cols-5 divide-x divide-y sm:divide-y-0 divide-[#f1f5f9] bg-page-bg border-b border-border-main text-center text-xs py-2.5">
+      <div className="grid grid-cols-2 sm:grid-cols-5 divide-x divide-y sm:divide-y-0 divide-[#F6F6F4] bg-page-bg border-b border-border-main text-center text-xs py-2.5">
         <div>
           <span className="text-text-muted font-label-sm block">检测项总数</span>
           <span className="font-code-sm font-bold text-sm text-text-prominent">{stats.total} 项</span>
@@ -563,7 +563,7 @@ export const QrAndScannerDiagnosticView: React.FC<QrAndScannerDiagnosticViewProp
       </div>
 
       {/* Main Grid: Diagnostics Checklist (Left) & Interactive Tester (Right) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#e2e8f0]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E2DF]">
         {/* Left Column: Test Checklist */}
         <div className="lg:col-span-7 p-4 space-y-3 max-h-[620px] overflow-y-auto">
           <div className="flex items-center justify-between mb-1">

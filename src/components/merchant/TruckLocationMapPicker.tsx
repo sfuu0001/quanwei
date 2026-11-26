@@ -99,7 +99,7 @@ function buildDynamicRadarMarkerIcon(
 
       <!-- 4. 中心发光 RTK 定位锚点核心 (严格以 0,0 居中) -->
       <div style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); cursor: pointer;">
-        <div class="radar-core-ping" style="width: 24px; height: 24px; border-radius: 50%; background: #0f172a; border: 2.5px solid #ffffff; box-shadow: 0 0 16px ${theme.glowColor}; display: flex; align-items: center; justify-content: center;">
+        <div class="radar-core-ping" style="width: 24px; height: 24px; border-radius: 50%; background: #111827; border: 2.5px solid #ffffff; box-shadow: 0 0 16px ${theme.glowColor}; display: flex; align-items: center; justify-content: center;">
           <div style="width: 8px; height: 8px; border-radius: 50%; background: ${theme.color};"></div>
         </div>
       </div>
@@ -596,7 +596,7 @@ export const TruckLocationMapPicker: React.FC<TruckLocationMapPickerProps> = ({
             {currentTheme.num}号车
           </span>
           <span className="text-slate-300">|</span>
-          <span className="text-[10.5px] font-mono text-slate-700 font-semibold tracking-tight">
+          <span className="text-[10.5px] tabular-nums text-slate-700 font-semibold tracking-tight">
             {lat.toFixed(4)}°, {lng.toFixed(4)}°
           </span>
           <span className="text-slate-300">|</span>
@@ -768,7 +768,7 @@ export const TruckLocationMapPicker: React.FC<TruckLocationMapPickerProps> = ({
                         key={tier}
                         type="button"
                         onClick={() => onRadiusChange(tier)}
-                        className={`flex-1 h-6 rounded-md flex items-center justify-center text-[10px] font-bold font-mono transition cursor-pointer ${
+                        className={`flex-1 h-6 rounded-md flex items-center justify-center text-[10px] font-bold tabular-nums transition cursor-pointer ${
                           isCur
                             ? 'bg-slate-900 text-white shadow-xs'
                             : 'text-slate-600 hover:bg-white hover:text-slate-900'
