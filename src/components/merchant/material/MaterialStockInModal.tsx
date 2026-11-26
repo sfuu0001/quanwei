@@ -111,13 +111,13 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
         <div className="p-3.5 bg-slate-50 border-b border-[#e2e8f0] flex items-center justify-between text-xs">
           <div>
             <div className="font-bold text-[#0f172a] text-sm">{material.name}</div>
-            <div className="text-[11px] text-slate-500 font-mono mt-0.5">
+            <div className="text-[11px] text-slate-500 tabular-nums mt-0.5">
               编码: {material.sku} | 规格: {material.spec || '标准装'}
             </div>
           </div>
           <div className="text-right">
             <div className="text-[10px] text-slate-400">当前在库库存</div>
-            <div className={`font-mono font-bold text-sm ${material.currentStock === 0 ? 'text-amber-600' : 'text-slate-800'}`}>
+            <div className={`tabular-nums font-bold text-sm ${material.currentStock === 0 ? 'text-amber-600' : 'text-slate-800'}`}>
               {material.currentStock} {material.unit}
             </div>
             {material.currentStock === 0 && (
@@ -144,7 +144,7 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
                   required
                   value={arrivalQty}
                   onChange={(e) => setArrivalQty(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-3 py-1.5 font-mono text-sm font-bold text-[#0f172a] focus:outline-none focus:border-slate-800"
+                  className="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-3 py-1.5 tabular-nums text-sm font-bold text-[#0f172a] focus:outline-none focus:border-slate-800"
                 />
               </div>
               <span className="text-[10px] text-slate-400 mt-0.5 block">
@@ -164,7 +164,7 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
                   min="0"
                   value={unitPrice}
                   onChange={(e) => setUnitPrice(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-3 py-1.5 font-mono text-sm text-[#0f172a] focus:outline-none focus:border-slate-800"
+                  className="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-3 py-1.5 tabular-nums text-sm text-[#0f172a] focus:outline-none focus:border-slate-800"
                 />
               </div>
               <span className="text-[10px] text-slate-400 mt-0.5 block">
@@ -185,7 +185,7 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
                 value={batchNo}
                 onChange={(e) => setBatchNo(e.target.value)}
                 placeholder="LOT-2026xxxx-xx"
-                className="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 font-mono text-xs text-[#0f172a] focus:outline-none focus:border-slate-800"
+                className="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 tabular-nums text-xs text-[#0f172a] focus:outline-none focus:border-slate-800"
               />
             </div>
 
@@ -255,7 +255,7 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
           <div className="p-2.5 bg-emerald-50 rounded border border-emerald-200 text-[11px] text-emerald-800 flex items-center justify-between">
             <div>
               入库确认后，实际在库量将变更为：
-              <strong className="font-mono ml-1 text-sm">{projectedStock} {material.unit}</strong>
+              <strong className="tabular-nums ml-1 text-sm">{projectedStock} {material.unit}</strong>
             </div>
             <span className="font-medium text-emerald-700">状态：正常在售</span>
           </div>

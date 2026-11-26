@@ -108,7 +108,7 @@ export const TruckTimeSlotYieldCockpit: React.FC<TruckTimeSlotYieldCockpitProps>
               {truck.name} · 全天分时坪效与点位营收模型 (Yield Cockpit)
             </h3>
           </div>
-          <span className="text-xs text-[#787774] font-mono">
+          <span className="text-xs text-[#787774] tabular-nums">
             餐车操作展开面积: 12 ㎡ · 移动点位效益放大 3.4 倍
           </span>
         </div>
@@ -119,7 +119,7 @@ export const TruckTimeSlotYieldCockpit: React.FC<TruckTimeSlotYieldCockpitProps>
               <span>全天营业额预估</span>
               <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
             </div>
-            <div className="text-xl font-bold font-mono text-[#1a1a17] mt-1">
+            <div className="text-xl font-bold tabular-nums text-[#1a1a17] mt-1">
               ¥{totalDayRevenue.toLocaleString()}
             </div>
             <div className="text-[10px] text-emerald-700 mt-0.5">
@@ -132,7 +132,7 @@ export const TruckTimeSlotYieldCockpit: React.FC<TruckTimeSlotYieldCockpitProps>
               <span>出餐总单量</span>
               <Users className="w-3.5 h-3.5 text-blue-600" />
             </div>
-            <div className="text-xl font-bold font-mono text-[#1a1a17] mt-1">
+            <div className="text-xl font-bold tabular-nums text-[#1a1a17] mt-1">
               {totalDayOrders} <span className="text-xs font-normal text-stone-500">单</span>
             </div>
             <div className="text-[10px] text-[#787774] mt-0.5">
@@ -145,7 +145,7 @@ export const TruckTimeSlotYieldCockpit: React.FC<TruckTimeSlotYieldCockpitProps>
               <span>平均毛利率</span>
               <PieChart className="w-3.5 h-3.5 text-amber-600" />
             </div>
-            <div className="text-xl font-bold font-mono text-amber-700 mt-1">
+            <div className="text-xl font-bold tabular-nums text-amber-700 mt-1">
               {avgDayMargin}%
             </div>
             <div className="text-[10px] text-stone-500 mt-0.5">
@@ -158,7 +158,7 @@ export const TruckTimeSlotYieldCockpit: React.FC<TruckTimeSlotYieldCockpitProps>
               <span>黄金午高峰坪效</span>
               <Sparkles className="w-3.5 h-3.5 text-purple-600" />
             </div>
-            <div className="text-xl font-bold font-mono text-purple-700 mt-1">
+            <div className="text-xl font-bold tabular-nums text-purple-700 mt-1">
               ¥163 <span className="text-[10px] text-stone-500 font-normal">/㎡/h</span>
             </div>
             <div className="text-[10px] text-purple-600 font-bold mt-0.5">
@@ -194,7 +194,7 @@ export const TruckTimeSlotYieldCockpit: React.FC<TruckTimeSlotYieldCockpitProps>
                   )}
                 </div>
 
-                <div className="flex items-center gap-1 text-[11px] text-[#787774] font-mono mt-1">
+                <div className="flex items-center gap-1 text-[11px] text-[#787774] tabular-nums mt-1">
                   <Clock className="w-3 h-3 text-stone-500" />
                   <span>{slot.timeRange}</span>
                 </div>
@@ -202,19 +202,19 @@ export const TruckTimeSlotYieldCockpit: React.FC<TruckTimeSlotYieldCockpitProps>
                 <div className="mt-3 space-y-1 text-xs">
                   <div className="flex justify-between">
                     <span className="text-[#787774]">时段营收:</span>
-                    <span className="font-mono font-bold text-[#1a1a17]">
+                    <span className="tabular-nums font-bold text-[#1a1a17]">
                       ¥{slot.revenue}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#787774]">出餐单量 / 客单价:</span>
-                    <span className="font-mono text-stone-800">
+                    <span className="tabular-nums text-stone-800">
                       {slot.orderCount} 单 (均 ¥{slot.avgOrderValue})
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#787774]">每小时每平米坪效:</span>
-                    <span className="font-mono font-bold text-emerald-700">
+                    <span className="tabular-nums font-bold text-emerald-700">
                       ¥{slot.yieldPerSqmPerHour}/㎡/h
                     </span>
                   </div>

@@ -86,7 +86,7 @@ export function MediaLibraryPicker({
           <div className="flex items-center gap-2">
             <ImageIcon className="w-4 h-4 text-[#000000]" />
             <span className="font-headline-sm text-sm font-bold text-[#1a1c1b]">{title}</span>
-            <span className="font-label-micro text-[9px] text-[#787770] font-mono">
+            <span className="font-label-micro text-[9px] text-[#787770] tabular-nums">
               库存 {items.length} 张 · 上传一次全店复用
             </span>
           </div>
@@ -112,7 +112,7 @@ export function MediaLibraryPicker({
                 <div className="font-bold text-xs text-[#1a1c1b] truncate">
                   {busy ? '正在读取图片规格…' : '点击或拖拽图片到此入库（支持多选）'}
                 </div>
-                <div className="text-[10px] text-[#787770] font-mono">
+                <div className="text-[10px] text-[#787770] tabular-nums">
                   建议方形 1:1 / 1024×1024 以上 · 单张 ≤900KB · 自动去重并记录分辨率
                 </div>
               </div>
@@ -132,7 +132,7 @@ export function MediaLibraryPicker({
           {notice && (
             <div className="flex items-start gap-1.5 text-[10.5px] p-2 bg-[#f4f7f6] border border-[#d3d1cb] text-[#1a1c1b]">
               <Info className="w-3 h-3 mt-0.5 shrink-0 text-[#2b593f]" />
-              <span className="font-mono break-all">{notice}</span>
+              <span className="tabular-nums break-all">{notice}</span>
             </div>
           )}
         </div>
@@ -157,10 +157,10 @@ export function MediaLibraryPicker({
                     <div className="aspect-square bg-[#e8e7e2] overflow-hidden flex items-center justify-center">
                       <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async" src={it.dataUrl} alt={it.name} className="w-full h-full object-cover" />
                     </div>
-                    <div className="text-[9.5px] text-[#787770] font-mono truncate" title={it.name}>
+                    <div className="text-[9.5px] text-[#787770] tabular-nums truncate" title={it.name}>
                       {it.name}
                     </div>
-                    <div className="text-[9px] text-[#a8a6a0] font-mono">{describeSpec(it)}</div>
+                    <div className="text-[9px] text-[#a8a6a0] tabular-nums">{describeSpec(it)}</div>
                     <div className="flex items-center gap-1">
                       <button
                         type="button"
@@ -172,7 +172,7 @@ export function MediaLibraryPicker({
                         className={`flex-1 h-6 flex items-center justify-center gap-0.5 text-[10px] font-bold cursor-pointer transition-colors ${
                           isActive
                             ? 'bg-[#006d36] text-white'
-                            : 'bg-[#000000] text-white hover:bg-neutral-800'
+                            : 'bg-[#000000] text-white hover:bg-[#111827]'
                         }`}
                       >
                         {isActive ? <Check className="w-3 h-3" /> : null}

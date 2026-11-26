@@ -13,7 +13,7 @@
  *
  * 视觉遵循 AGENTS §5：h-8、rounded-lg、白底、三位一体同色 + ring-1.5，
  * 微标 `text-[11px] font-bold px-2 py-0.5 rounded-full leading-none`，禁用 9px 微缩字，
- * 全站无 font-mono。
+ * 全站无 tabular-nums。
  */
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -90,7 +90,7 @@ export const InterfaceBadge: React.FC<InterfaceBadgeProps> = ({
     'whitespace-nowrap touch-manipulation transition-colors';
 
   const cellTone = missing
-    ? 'border-dashed border-neutral-300 text-neutral-400 bg-white hover:bg-neutral-50'
+    ? 'border-dashed border-[#E2E2DF] text-[#8A9096] bg-white hover:bg-[#FCFCFB]'
     : meta.cell + (meta.clickable ? ' hover:brightness-[0.98]' : ' cursor-default');
 
   return (
@@ -107,14 +107,14 @@ export const InterfaceBadge: React.FC<InterfaceBadgeProps> = ({
         className={`${cellBase} ${cellTone} ${!clickable || busy ? '' : 'active:scale-[0.99]'}`}
       >
         {busy ? (
-          <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-neutral-500" />
+          <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-[#71767B]" />
         ) : (
           <span
-            className={`w-2 h-2 rounded-full shrink-0 ${missing ? 'bg-neutral-300' : meta.dot}`}
+            className={`w-2 h-2 rounded-full shrink-0 ${missing ? 'bg-[#E2E2DF]' : meta.dot}`}
           />
         )}
         {withLabel && (
-          <span className="text-[11px] font-medium text-neutral-500 truncate">
+          <span className="text-[11px] font-medium text-[#71767B] truncate">
             {INTERFACE_LABELS[kind]}
           </span>
         )}
@@ -140,39 +140,39 @@ export const InterfaceBadge: React.FC<InterfaceBadgeProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.14 }}
-            className="pointer-events-none absolute left-0 bottom-full z-50 mb-1.5 w-[248px] rounded-xl backdrop-blur-xl bg-white/92 border border-neutral-200/90 shadow-xl shadow-neutral-950/10 p-2.5"
+            className="pointer-events-none absolute left-0 bottom-full z-50 mb-1.5 w-[248px] rounded-xl backdrop-blur-xl bg-white/92 border border-[#E2E2DF]/90 shadow-xl shadow-neutral-950/10 p-2.5"
           >
             <div className="flex items-center gap-1.5 min-w-0">
               <Icon className="w-3.5 h-3.5 shrink-0" />
-              <span className="text-[11px] font-bold text-neutral-950 truncate">
+              <span className="text-[11px] font-bold text-[#001020] truncate">
                 {INTERFACE_LABELS[kind]}
               </span>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full leading-none shrink-0 bg-neutral-900/[0.07] text-neutral-700">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full leading-none shrink-0 bg-[#111827]/[0.07] text-[#5A5854]">
                 {missing ? '未获取' : meta.short}
               </span>
             </div>
 
-            <p className="mt-1 text-[11px] leading-snug text-neutral-600">
+            <p className="mt-1 text-[11px] leading-snug text-[#5A5854]">
               {missing ? '尚未建档，点击发起建档与探测' : meta.hint}
             </p>
 
             {!missing && slot && (
               <div className="mt-1.5 space-y-0.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] text-neutral-500 shrink-0">结论来源</span>
-                  <span className="text-[11px] font-bold text-neutral-800">
+                  <span className="text-[11px] text-[#71767B] shrink-0">结论来源</span>
+                  <span className="text-[11px] font-bold text-[#111827]">
                     {SOURCE_LABEL[slot.evidence?.source ?? 'spec']}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] text-neutral-500 shrink-0">结论时间</span>
-                  <span className="text-[11px] font-bold text-neutral-800 tabular-nums">
+                  <span className="text-[11px] text-[#71767B] shrink-0">结论时间</span>
+                  <span className="text-[11px] font-bold text-[#111827] tabular-nums">
                     {fmtAgo(ageMs)}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] text-neutral-500 shrink-0">握手耗时</span>
-                  <span className="text-[11px] font-bold text-neutral-800 tabular-nums">
+                  <span className="text-[11px] text-[#71767B] shrink-0">握手耗时</span>
+                  <span className="text-[11px] font-bold text-[#111827] tabular-nums">
                     {typeof probeMs === 'number' ? `${probeMs} ms` : '未记录耗时'}
                   </span>
                 </div>
@@ -184,13 +184,13 @@ export const InterfaceBadge: React.FC<InterfaceBadgeProps> = ({
             )}
 
             {!missing && (slot?.state === 'blocked' || slot?.state === 'unknown') && (
-              <p className="mt-1 text-[11px] leading-snug text-neutral-700">
+              <p className="mt-1 text-[11px] leading-snug text-[#5A5854]">
                 替代路径：{ALTERNATIVE_PATH[kind]}
               </p>
             )}
 
             {gesture && (
-              <p className="mt-1.5 flex items-start gap-1 text-[11px] leading-snug text-neutral-500">
+              <p className="mt-1.5 flex items-start gap-1 text-[11px] leading-snug text-[#71767B]">
                 <Hand className="w-3 h-3 shrink-0 mt-[1px]" />
                 <span>{GESTURE_HINT}</span>
               </p>

@@ -1118,7 +1118,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
           </div>
 
           <div className="text-[11px] text-[#787774]">
-            当前周期统计订单数: <span className="font-mono font-semibold text-[#37352f]">{totalOrdersCount}</span> 笔
+            当前周期统计订单数: <span className="tabular-nums font-semibold text-[#37352f]">{totalOrdersCount}</span> 笔
           </div>
         </div>
       </div>
@@ -1148,11 +1148,11 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
             <span className="text-[11px]">总营业额 (GMV)</span>
             <DollarSign className="w-4 h-4 text-[#2b593f]" />
           </div>
-          <p className="text-xl font-mono font-semibold text-[#2b593f]">
+          <p className="text-xl tabular-nums font-semibold text-[#2b593f]">
             ¥{totalSales.toFixed(2)}
           </p>
           {totalAdjustmentSum !== 0 && (
-            <div className="text-[10px] font-mono text-[#d9730d]">
+            <div className="text-[10px] tabular-nums text-[#d9730d]">
               包含手工调账: {totalAdjustmentSum >= 0 ? `+¥${totalAdjustmentSum}` : `-¥${Math.abs(totalAdjustmentSum)}`}
             </div>
           )}
@@ -1175,7 +1175,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
             <span className="text-[11px]">有效成单总数</span>
             <ShoppingBag className="w-4 h-4 text-[#37352f]" />
           </div>
-          <p className="text-xl font-mono font-semibold text-[#37352f]">
+          <p className="text-xl tabular-nums font-semibold text-[#37352f]">
             {totalOrdersCount} <span className="text-xs font-normal text-[#787774]">单</span>
           </p>
           {deletedOrderIds.length > 0 && (
@@ -1202,7 +1202,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
             <span className="text-[11px]">笔均客单价</span>
             <Award className="w-4 h-4 text-[#d9730d]" />
           </div>
-          <p className="text-xl font-mono font-semibold text-[#d9730d]">
+          <p className="text-xl tabular-nums font-semibold text-[#d9730d]">
             ¥{avgTicketPrice.toFixed(1)}
           </p>
           <span className="text-[10px] text-[#787774]">平均每单消费额度</span>
@@ -1213,7 +1213,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
             <span className="text-[11px]">三端占比（外卖 : 堂食 : 自提）</span>
             <PieChartIcon className="w-4 h-4 text-[#37352f]" />
           </div>
-          <p className="text-xl font-mono font-semibold text-[#37352f]">
+          <p className="text-xl tabular-nums font-semibold text-[#37352f]">
             {dineVsDeliveryTotal > 0 ? `${deliveryShare}% : ${dineShare}% : ${pickupShare}%` : '—'}
           </p>
           <span className="text-[10px] text-[#787774]">
@@ -1245,7 +1245,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
 
                 return (
                   <div key={idx} className="flex flex-col items-center gap-1 h-full justify-end">
-                    <span className="font-mono text-[9px] text-[#787774]">
+                    <span className="tabular-nums text-[9px] text-[#787774]">
                       {h.amount > 0 ? `¥${h.amount}` : '-'}
                     </span>
                     <div
@@ -1255,7 +1255,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                       }`}
                       title={`${h.hour} : ¥${h.amount} (${h.count}单)`}
                     />
-                    <span className="font-mono text-[9.5px] text-[#787774]">{h.hour}</span>
+                    <span className="tabular-nums text-[9.5px] text-[#787774]">{h.hour}</span>
                   </div>
                 );
               })}
@@ -1354,7 +1354,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                     <div className="flex items-center justify-between text-[11px]">
                       <div className="flex items-center gap-2 min-w-0">
                         <span
-                          className={`w-4 h-4 rounded-[2px] font-mono text-[10px] font-semibold flex items-center justify-center ${
+                          className={`w-4 h-4 rounded-[2px] tabular-nums text-[10px] font-semibold flex items-center justify-center ${
                             isTop1
                               ? 'bg-[#37352f] text-white'
                               : isTop2
@@ -1379,10 +1379,10 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                         >
                           外{dish.byChannel.delivery.qty} · 堂{dish.byChannel.dine_in.qty} · 提{dish.byChannel.pickup.qty}
                         </span>
-                        <span className="text-[#787774] font-mono">
+                        <span className="text-[#787774] tabular-nums">
                           <strong className="text-[#37352f] font-semibold">{dish.qty}</strong> 份
                         </span>
-                        <span className="font-mono font-semibold text-[#2b593f] min-w-[60px] text-right">
+                        <span className="tabular-nums font-semibold text-[#2b593f] min-w-[60px] text-right">
                           ¥{dish.revenue.toFixed(0)}
                         </span>
                       </div>
@@ -1411,7 +1411,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
               <SlidersHorizontal className="w-3.5 h-3.5 text-[#d9730d]" />
               <span>所选日期包含的手工调账与冲账记录 ({matchedAdjustments.length} 笔)</span>
             </span>
-            <span className="font-mono font-semibold text-xs text-[#37352f]">
+            <span className="tabular-nums font-semibold text-xs text-[#37352f]">
               调账合计: {totalAdjustmentSum >= 0 ? `+¥${totalAdjustmentSum}` : `-¥${Math.abs(totalAdjustmentSum)}`}
             </span>
           </div>
@@ -1429,7 +1429,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                   {adj.remark && <p className="text-[10px] text-[#787774] mt-0.5">{adj.remark}</p>}
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className={`font-mono font-semibold text-xs ${adj.amount >= 0 ? 'text-[#2b593f]' : 'text-rose-600'}`}>
+                  <span className={`tabular-nums font-semibold text-xs ${adj.amount >= 0 ? 'text-[#2b593f]' : 'text-rose-600'}`}>
                     {adj.amount >= 0 ? `+¥${adj.amount}` : `-¥${Math.abs(adj.amount)}`}
                   </span>
                   <button
@@ -1574,7 +1574,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                   return (
                     <tr key={order.orderNo} className="hover:bg-[#fafaf8] transition-colors">
                       {/* 单号 + 复制 */}
-                      <td className="p-2.5 font-mono font-semibold text-[#37352f]">
+                      <td className="p-2.5 tabular-nums font-semibold text-[#37352f]">
                         <div className="flex items-center gap-1">
                           <span>{order.orderNo}</span>
                           <button
@@ -1594,7 +1594,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                       </td>
 
                       {/* 时间 */}
-                      <td className="p-2.5 font-mono text-[#787774]">
+                      <td className="p-2.5 tabular-nums text-[#787774]">
                         {order.createdTime}
                       </td>
 
@@ -1603,7 +1603,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                         <span className="font-medium text-[#37352f] block">
                           {order.customerName || '散客'}
                         </span>
-                        <span className="font-mono text-[10px] text-[#787774]">
+                        <span className="tabular-nums text-[10px] text-[#787774]">
                           {maskPhone(order.userPhone)}
                         </span>
                       </td>
@@ -1644,7 +1644,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                       </td>
 
                       {/* 金额 */}
-                      <td className="p-2.5 text-right font-mono font-semibold text-[#2b593f]">
+                      <td className="p-2.5 text-right tabular-nums font-semibold text-[#2b593f]">
                         ¥{order.totalAmount.toFixed(2)}
                       </td>
 
@@ -1693,7 +1693,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
               <div className="flex items-center gap-2">
                 <Edit3 className="w-4 h-4 text-[#2b593f]" />
                 <h4 className="font-semibold text-sm text-[#37352f]">
-                  修改报表订单记录: <span className="font-mono">{editingOrder.orderNo}</span>
+                  修改报表订单记录: <span className="tabular-nums">{editingOrder.orderNo}</span>
                 </h4>
               </div>
               <button
@@ -1716,7 +1716,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                   required
                   value={editAmount}
                   onChange={(e) => setEditAmount(parseFloat(e.target.value) || 0)}
-                  className="w-full px-2.5 py-1.5 border border-[#e6e6e4] bg-[#fafaf8] rounded-[2px] font-mono font-semibold text-sm text-[#2b593f] focus:outline-hidden focus:border-[#37352f]"
+                  className="w-full px-2.5 py-1.5 border border-[#e6e6e4] bg-[#fafaf8] rounded-[2px] tabular-nums font-semibold text-sm text-[#2b593f] focus:outline-hidden focus:border-[#37352f]"
                 />
                 <span className="text-[10px] text-[#787774] mt-0.5 block">
                   原实收金额为 ¥{editingOrder.totalAmount.toFixed(2)}，保存前系统将自动生成安全快照备份
@@ -1829,7 +1829,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                     placeholder="如 100 或 -50"
                     value={adjAmount}
                     onChange={(e) => setAdjAmount(parseFloat(e.target.value) || 0)}
-                    className="w-full px-2.5 py-1.5 border border-[#e6e6e4] bg-[#fafaf8] rounded-[2px] font-mono font-semibold text-[#37352f] focus:outline-hidden focus:border-[#37352f]"
+                    className="w-full px-2.5 py-1.5 border border-[#e6e6e4] bg-[#fafaf8] rounded-[2px] tabular-nums font-semibold text-[#37352f] focus:outline-hidden focus:border-[#37352f]"
                   />
                 </div>
 

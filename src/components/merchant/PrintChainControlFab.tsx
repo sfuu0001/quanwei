@@ -27,7 +27,7 @@ export function PrintChainControlFab({ orders }: { orders: Order[] }) {
         type="button"
         onClick={() => setOpen(true)}
         title="出票链路监控与控制台"
-        className="fixed bottom-5 right-5 z-[70] flex items-center gap-1.5 rounded-full bg-neutral-900/90 px-4 py-2.5 text-xs font-bold text-white shadow-lg hover:bg-neutral-800 active:scale-95 transition"
+        className="fixed bottom-5 right-5 z-[70] flex items-center gap-1.5 rounded-full bg-[#111827]/90 px-4 py-2.5 text-xs font-bold text-white shadow-lg hover:bg-[#111827] active:scale-95 transition"
       >
         <span>🖨</span>
         <span>出票链路</span>

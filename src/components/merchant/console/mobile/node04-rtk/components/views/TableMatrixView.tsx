@@ -217,7 +217,7 @@ const TableDishRow: React.FC<{
           <span className="whitespace-nowrap shrink-0 flex items-center gap-0.5">
             <span>催单</span>
             {rushCount > 0 && (
-              <span className="font-mono text-[8.5px] bg-red-800 text-white px-1 rounded-full leading-none font-bold">
+              <span className="tabular-nums text-[8.5px] bg-red-800 text-white px-1 rounded-full leading-none font-bold">
                 {rushCount}
               </span>
             )}
@@ -242,7 +242,7 @@ const TableDishRow: React.FC<{
           >
             {dish.name}
           </span>
-          <span className="font-mono text-[10.5px] text-[#9ca3af] shrink-0 font-medium">
+          <span className="tabular-nums text-[10.5px] text-[#9ca3af] shrink-0 font-medium">
             <CashRegisterTicker value={dish.spec} />
           </span>
           {rushCount > 0 && !isDone && (
@@ -256,7 +256,7 @@ const TableDishRow: React.FC<{
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className="font-mono text-[11px] text-[#6b7280]">
+          <span className="tabular-nums text-[11px] text-[#6b7280]">
             <CashRegisterTicker value={dish.price} />
           </span>
           <span
@@ -489,7 +489,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ea580c]"></span>
                 </span>
                 <span>排队</span>
-                <span className="font-mono text-[9px] bg-[#ea580c] text-white px-1.5 py-0.2 rounded font-bold ml-0.5 animate-badge-bump">
+                <span className="tabular-nums text-[9px] bg-[#ea580c] text-white px-1.5 py-0.2 rounded font-bold ml-0.5 animate-badge-bump">
                   <CashRegisterTicker value={`${queue.length}组`} />
                 </span>
               </div>
@@ -548,7 +548,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                 >
                   <div className="text-[9.5px] font-bold text-[#64748b] px-1 pb-1 border-b border-[#f1f5f9] flex items-center justify-between">
                     <span>快捷业务调度</span>
-                    <span className="font-mono text-[9px] text-[#006699] bg-[#f0f9ff] px-1 rounded font-bold">4项操作</span>
+                    <span className="tabular-nums text-[9px] text-[#006699] bg-[#f0f9ff] px-1 rounded font-bold">4项操作</span>
                   </div>
 
                   {/* 1. 一键开台 */}
@@ -568,7 +568,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                       <span className="material-symbols-outlined text-[15px] shrink-0">add</span>
                       <span>一键开台</span>
                     </div>
-                    <span className="font-mono text-[9px] bg-[#006699] text-white px-1.5 py-0.2 rounded font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] bg-[#006699] text-white px-1.5 py-0.2 rounded font-bold shrink-0">
                       即时
                     </span>
                   </button>
@@ -589,7 +589,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                       <span>智能撮合</span>
                     </div>
                     {queue.length > 0 && (
-                      <span className="font-mono text-[9px] bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded font-bold shrink-0">
+                      <span className="tabular-nums text-[9px] bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded font-bold shrink-0">
                         {queue.length}组
                       </span>
                     )}
@@ -610,7 +610,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                       <span className="material-symbols-outlined text-[15px] text-[#006699] shrink-0">confirmation_number</span>
                       <span>现场取号</span>
                     </div>
-                    <span className="font-mono text-[9px] bg-sky-50 text-[#006699] px-1.5 py-0.2 rounded font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] bg-sky-50 text-[#006699] px-1.5 py-0.2 rounded font-bold shrink-0">
                       取号
                     </span>
                   </button>
@@ -630,7 +630,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                       <DynamicCctvIcon size="xs" />
                       <span>全景CCTV</span>
                     </div>
-                    <span className="font-mono text-[9px] bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded font-bold shrink-0">
                       巡检
                     </span>
                   </button>
@@ -668,7 +668,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                   >
                     <span>{tab.label}</span>
                     <span
-                      className={`font-mono text-[9px] px-1 py-0.2 rounded-full font-bold leading-none transition-colors ${
+                      className={`tabular-nums text-[9px] px-1 py-0.2 rounded-full font-bold leading-none transition-colors ${
                         isActive
                           ? 'bg-[#006699] text-white'
                           : 'bg-slate-100 text-slate-500'
@@ -742,7 +742,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                     <span className="text-[11px] text-slate-700 font-medium font-['Hanken_Grotesk']">
                       <CashRegisterTicker value={`${metrics.total}桌`} />在线 · 上座率 <CashRegisterTicker value={`${metrics.rate}%`} />
                     </span>
-                    <span className="text-[9.5px] font-mono text-orange-600 bg-orange-50 px-1.5 py-0.2 rounded border-[0.5px] border-orange-200 font-bold">
+                    <span className="text-[9.5px] tabular-nums text-orange-600 bg-orange-50 px-1.5 py-0.2 rounded border-[0.5px] border-orange-200 font-bold">
                       <CashRegisterTicker value={`${queue.length}组排队`} />
                     </span>
                   </div>
@@ -788,7 +788,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                 <span className="material-symbols-outlined text-[16px]">format_list_bulleted</span>
                 <strong className="text-[13px] text-[#0f172a] font-bold">等位总线</strong>
               </div>
-              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#c25400] text-white font-bold leading-none shrink-0">
+              <span className="tabular-nums text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#c25400] text-white font-bold leading-none shrink-0">
                 <CashRegisterTicker value={`${queue.length}组`} />
               </span>
 
@@ -888,7 +888,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                     {/* Row 1: ID, Name, People, Waiting Time */}
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-bold px-1.5 py-0.5 rounded-[3px] bg-[#000000] text-white text-[11px] leading-tight">
+                        <span className="tabular-nums font-bold px-1.5 py-0.5 rounded-[3px] bg-[#000000] text-white text-[11px] leading-tight">
                           <CashRegisterTicker value={item.id} />
                         </span>
                         <strong className="text-[13.5px] font-bold text-[#0f172a]">
@@ -917,7 +917,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                           <span className="material-symbols-outlined text-[15px]">restaurant_menu</span>
                           <span>预点备餐 (<CashRegisterTicker value={`${item.preOrder.dishCount}道`} />)</span>
                         </div>
-                        <strong className="font-mono text-[#0f172a] font-bold text-[12.5px]">
+                        <strong className="tabular-nums text-[#0f172a] font-bold text-[12.5px]">
                           <CashRegisterTicker value={`¥${item.preOrder.amount.toFixed(2)}`} />
                         </strong>
                       </div>
@@ -973,7 +973,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
             </span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="font-mono text-[10px] text-[#94a3b8]">↑↓ 键盘/视口感知</span>
+            <span className="tabular-nums text-[10px] text-[#94a3b8]">↑↓ 键盘/视口感知</span>
             <div className="inline-flex items-center rounded-[4px] border border-[#cbd5e1] overflow-hidden divide-x divide-slate-200 bg-white shadow-2xs">
               <button
                 type="button"
@@ -1091,7 +1091,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-1 font-mono text-[#0f172a]">
+                  <div className="flex items-center gap-1 tabular-nums text-[#0f172a]">
                     <span className="material-symbols-outlined text-[13px] text-[#64748b]">schedule</span>
                     <CashRegisterTicker value={isA1 ? '28m' : '12m'} />
                   </div>
@@ -1104,7 +1104,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                       <span className="material-symbols-outlined text-[15px] text-[#006699] animate-pulse">water_drop</span>
                       <span>出餐</span>
                     </span>
-                    <span className="font-mono text-[#0f172a] font-bold text-[11.5px]">
+                    <span className="tabular-nums text-[#0f172a] font-bold text-[11.5px]">
                       <CashRegisterTicker value={prepText} />
                     </span>
                   </div>
@@ -1141,7 +1141,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                       <span className="text-[#64748b] text-[10px]">(0/1在线)</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-[#1e293b] font-mono text-[10.5px]">加购¥0</span>
+                      <span className="font-bold text-[#1e293b] tabular-nums text-[10.5px]">加购¥0</span>
                       <span
                         onClick={() => showToast('已调取协同大屏全景视角')}
                         className="text-[#006699] text-[10.5px] font-medium hover:underline cursor-pointer flex items-center gap-0.5"
@@ -1155,7 +1155,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
 
                 {/* Footer with Order ID & Amount */}
                 <div className="flex items-center justify-between pt-1 border-t border-[#f1f5f9] text-[11px]">
-                  <div className="flex items-center gap-1 text-[#6b7280] font-mono text-[10.5px]">
+                  <div className="flex items-center gap-1 text-[#6b7280] tabular-nums text-[10.5px]">
                     <span>#<CashRegisterTicker value={orderCode} /></span>
                     <button
                       type="button"
@@ -1169,7 +1169,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                     </button>
                   </div>
 
-                  <div className="font-mono text-[#111827]">
+                  <div className="tabular-nums text-[#111827]">
                     <span className="text-[11px]">消费: </span>
                     <strong className="text-[14px] font-bold text-[#000000]"><CashRegisterTicker value={`¥${orderAmount.toFixed(2)}`} /></strong>
                   </div>
@@ -1450,7 +1450,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
 
               <div className="py-2 px-2.5 rounded-[5px] bg-[#f8fafc] border border-[#e2e8f0] flex items-center justify-between text-[11px]">
                 <span className="text-slate-900 font-bold">{table.customerName || '张先生 (4人)'}</span>
-                <span className="font-mono text-[#006699] font-bold">预定 <CashRegisterTicker value={table.reservationTime || '19:30'} /></span>
+                <span className="tabular-nums text-[#006699] font-bold">预定 <CashRegisterTicker value={table.reservationTime || '19:30'} /></span>
               </div>
 
               <div className="flex items-center justify-between pt-1 border-t border-[#f1f5f9] text-[11px]">

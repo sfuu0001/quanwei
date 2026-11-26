@@ -162,7 +162,7 @@ export function usePrinterNodes(): PrinterNode[] {
 const OnlineDot: React.FC<{ ok: boolean | null }> = ({ ok }) => (
   <span
     className={`w-2 h-2 rounded-full shrink-0 ${
-      ok === null ? 'bg-neutral-300 animate-pulse' : ok ? 'bg-emerald-500' : 'bg-rose-500'
+      ok === null ? 'bg-[#E2E2DF] animate-pulse' : ok ? 'bg-emerald-500' : 'bg-rose-500'
     }`}
   />
 );
@@ -171,28 +171,28 @@ const Header: React.FC<{ nodes: PrinterNode[]; bridge: BridgeStatus | null }> = 
   const online = nodes.filter((n) => n.status !== 'OFFLINE' && n.status !== 'IDLE_SLOT').length;
   const total = nodes.filter((n) => n.type !== 'slot').length;
   return (
-    <div className="flex items-center justify-between gap-3 rounded-[3px] border border-neutral-200 bg-white px-3 h-11">
+    <div className="flex items-center justify-between gap-3 rounded-[3px] border border-[#E2E2DF] bg-white px-3 h-11">
       <div className="flex items-center gap-2.5 min-w-0">
-        <span className="w-7 h-7 rounded-[3px] bg-neutral-900 text-white flex items-center justify-center text-[10px] font-black shrink-0">
+        <span className="w-7 h-7 rounded-[3px] bg-[#111827] text-white flex items-center justify-center text-[10px] font-black shrink-0">
           UR
         </span>
-        <span className="text-[12px] font-bold text-neutral-900 tracking-tight whitespace-nowrap">
+        <span className="text-[12px] font-bold text-[#111827] tracking-tight whitespace-nowrap">
           档口打印集群管理中枢
         </span>
-        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border border-neutral-300 text-neutral-600 shrink-0">
+        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#E2E2DF] text-[#5A5854] shrink-0">
           V3.4
         </span>
       </div>
 
       <div className="flex items-center gap-3 shrink-0">
-        <div className="flex items-center gap-1.5 text-[11px] text-neutral-600">
+        <div className="flex items-center gap-1.5 text-[11px] text-[#5A5854]">
           <OnlineDot ok={online > 0} />
-          <span className="font-bold text-neutral-900">
+          <span className="font-bold text-[#111827]">
             节点 {online}/{total}
           </span>
-          <span className="text-neutral-400">在线</span>
+          <span className="text-[#8A9096]">在线</span>
         </div>
-        <div className="w-px h-4 bg-neutral-200" />
+        <div className="w-px h-4 bg-[#E2E2DF]" />
         <div
           className="flex items-center gap-1.5 text-[11px]"
           title={
@@ -215,10 +215,10 @@ const Header: React.FC<{ nodes: PrinterNode[]; bridge: BridgeStatus | null }> = 
 // ③ TelemetryDeck · 4 宫格遥测（全部由真实节点聚合，无编造数值）
 // ---------------------------------------------------------------------------
 const Metric: React.FC<{ label: string; value: string; hint: string }> = ({ label, value, hint }) => (
-  <div className="rounded-[3px] border border-neutral-200 bg-white px-3 py-2">
-    <div className="text-[10px] text-neutral-400 tracking-wide">{label}</div>
-    <div className="text-[17px] font-black text-neutral-900 leading-tight tabular-nums">{value}</div>
-    <div className="text-[10px] text-neutral-400 truncate">{hint}</div>
+  <div className="rounded-[3px] border border-[#E2E2DF] bg-white px-3 py-2">
+    <div className="text-[10px] text-[#8A9096] tracking-wide">{label}</div>
+    <div className="text-[17px] font-black text-[#111827] leading-tight tabular-nums">{value}</div>
+    <div className="text-[10px] text-[#8A9096] truncate">{hint}</div>
   </div>
 );
 
@@ -255,7 +255,7 @@ const Toolbar: React.FC<{ mode: ViewMode; onChange: (m: ViewMode) => void }> = (
     { key: 'gallery', label: '3D 焦点画廊' }
   ];
   return (
-    <div className="flex items-center justify-between gap-2 rounded-[3px] border border-neutral-200 bg-white px-2 h-10">
+    <div className="flex items-center justify-between gap-2 rounded-[3px] border border-[#E2E2DF] bg-white px-2 h-10">
       <div className="flex items-center gap-1">
         {VIEWS.map((v) => (
           <button
@@ -264,15 +264,15 @@ const Toolbar: React.FC<{ mode: ViewMode; onChange: (m: ViewMode) => void }> = (
             onClick={() => onChange(v.key)}
             className={`h-7 px-3 rounded-[3px] text-[11px] font-bold whitespace-nowrap cursor-pointer transition-colors ${
               mode === v.key
-                ? 'bg-neutral-900 text-white border border-neutral-900'
-                : 'bg-white text-neutral-600 border border-neutral-200 hover:bg-neutral-50'
+                ? 'bg-[#111827] text-white border border-[#111827]'
+                : 'bg-white text-[#5A5854] border border-[#E2E2DF] hover:bg-[#FCFCFB]'
             }`}
           >
             {v.label}
           </button>
         ))}
       </div>
-      <span className="text-[10px] text-neutral-400">
+      <span className="text-[10px] text-[#8A9096]">
         硬件操作（切刀/走纸/间隙/蜂鸣）将在 P2 统一接入真实 ESC/POS 指令
       </span>
     </div>

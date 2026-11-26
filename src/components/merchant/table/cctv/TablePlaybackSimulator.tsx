@@ -561,7 +561,7 @@ export function TablePlaybackSimulator({
   const ackHeadlineCls = hasPending
     ? 'text-amber-300'
     : !lastAck
-    ? 'text-neutral-400'
+    ? 'text-[#8A9096]'
     : !lastAck.ok
     ? 'text-red-400'
     : lastAck.changed
@@ -734,16 +734,16 @@ export function TablePlaybackSimulator({
                     <Radio className="w-5 h-5 text-white" />
                   </div>
                 </div>
-                <h4 className="text-xs font-bold text-neutral-100 tracking-tight">
+                <h4 className="text-xs font-bold text-[#F6F6F4] tracking-tight">
                   正在呼叫食客授权协助
                 </h4>
-                <p className="text-[10px] text-neutral-400 mt-1 max-w-[200px]">
+                <p className="text-[10px] text-[#8A9096] mt-1 max-w-[200px]">
                   已向 IP {telemetry.maskedIp} 发送协议确认卡片，等待食客授权同意 (剩余 {assistCountdown}s)
                 </p>
                 <button
                   type="button"
                   onClick={handleCancelAssist}
-                  className="mt-4 px-3 py-1 bg-neutral-800 hover:bg-neutral-700 text-neutral-300 rounded-lg text-xs font-semibold cursor-pointer"
+                  className="mt-4 px-3 py-1 bg-[#111827] hover:bg-[#5A5854] text-[#E2E2DF] rounded-lg text-xs font-semibold cursor-pointer"
                 >
                   取消呼叫
                 </button>
@@ -761,7 +761,7 @@ export function TablePlaybackSimulator({
             <button
               type="button"
               onClick={() => setAssistDiagOpen((v) => !v)}
-              className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold border cursor-pointer transition-colors ${
+              className={`px-1.5 py-0.5 rounded text-[9px] tabular-nums font-bold border cursor-pointer transition-colors ${
                 assistDiag.ws === 'open' && assistDiag.bridge
                   ? 'bg-black/60 text-emerald-300 border-emerald-500/40 hover:bg-black/80'
                   : 'bg-black/60 text-amber-300 border-amber-500/40 hover:bg-black/80'
@@ -771,7 +771,7 @@ export function TablePlaybackSimulator({
               协助 {assistDiag.bridge ? '✓' : '✗'}{assistDiag.ws === 'open' ? '·中继✓' : '·中继✗'}
             </button>
             {assistDiagOpen && (
-              <div className="absolute bottom-full left-0 mb-1 px-2.5 py-1.5 rounded-lg bg-black/90 border border-white/10 text-[10px] font-mono text-white/90 leading-relaxed whitespace-nowrap z-40">
+              <div className="absolute bottom-full left-0 mb-1 px-2.5 py-1.5 rounded-lg bg-black/90 border border-white/10 text-[10px] tabular-nums text-white/90 leading-relaxed whitespace-nowrap z-40">
                 <div>
                   桥 {assistDiag.bridge ? '✓' : '✗'} · 同浏览器广播 {assistDiag.bc ? '✓' : '✗'} · 中继{' '}
                   {assistDiag.ws === 'open' ? '✓' : assistDiag.ws === 'connecting' ? '…' : '✗'}
@@ -801,19 +801,19 @@ export function TablePlaybackSimulator({
             <div className="flex items-center gap-2 min-w-0 flex-1">
               <span className={`w-2 h-2 rounded-full shrink-0 ${hasPending ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400'}`} />
               <div className="min-w-0">
-                <span className="text-[10px] text-neutral-400 block">当前正在映射</span>
-                <span className="font-bold text-neutral-100 truncate block text-[11.5px]">
+                <span className="text-[10px] text-[#8A9096] block">当前正在映射</span>
+                <span className="font-bold text-[#F6F6F4] truncate block text-[11.5px]">
                   {actionName}: {currentActionDesc}
                 </span>
               </div>
             </div>
 
             {/* 映射确认（状态兜底）：镜像端 + 真实食客端 各自的回执 */}
-            <div className="flex items-center gap-3 border-l border-neutral-700/80 pl-3 shrink-0">
+            <div className="flex items-center gap-3 border-l border-[#5A5854]/80 pl-3 shrink-0">
               <div className="min-w-0">
-                <span className="text-[10px] text-neutral-400 block">
+                <span className="text-[10px] text-[#8A9096] block">
                   映射确认
-                  <span className="ml-1 text-neutral-500">确认 {ackState.confirmed} · 未变 {ackState.unchanged} · 失败 {ackState.failed} · 未确认 {ackState.unconfirmed}</span>
+                  <span className="ml-1 text-[#71767B]">确认 {ackState.confirmed} · 未变 {ackState.unchanged} · 失败 {ackState.failed} · 未确认 {ackState.unconfirmed}</span>
                 </span>
                 <span className="flex items-center gap-2 text-[11px] font-bold">
                   <span className={`truncate max-w-[190px] ${ackHeadlineCls}`}>{ackHeadline}</span>
@@ -824,8 +824,8 @@ export function TablePlaybackSimulator({
               </div>
             </div>
 
-            <div className="shrink-0 border-l border-neutral-700/80 pl-3 text-right">
-              <span className="text-[10px] text-neutral-400 block">距上步耗时</span>
+            <div className="shrink-0 border-l border-[#5A5854]/80 pl-3 text-right">
+              <span className="text-[10px] text-[#8A9096] block">距上步耗时</span>
               <span className="font-bold text-emerald-400">{currentFrame?.deltaFormatted || '+0.0s'}</span>
             </div>
           </div>

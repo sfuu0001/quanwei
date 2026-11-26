@@ -69,12 +69,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
           {/* Order Meta */}
           <div className="p-3 bg-[#FAF9F7] rounded-[4px] border border-[#d1d5db] flex items-center justify-between">
             <div>
-              <div className="font-mono font-bold text-[13px] text-[#0f172a]">#{order.id}</div>
+              <div className="tabular-nums font-bold text-[13px] text-[#0f172a]">#{order.id}</div>
               <div className="text-[10.5px] text-slate-500">渠道: {order.channelLabel} · 创建: {order.createdAt}</div>
             </div>
             <div className="text-right">
               <div className="text-[10px] text-slate-400">核销唯一验证码</div>
-              <div className="font-mono text-[11px] font-bold text-[#006494]">{verifyCode}</div>
+              <div className="tabular-nums text-[11px] font-bold text-[#006494]">{verifyCode}</div>
             </div>
           </div>
 
@@ -91,7 +91,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
                     <span className="font-bold text-slate-800">{item.name}</span>
                     <span className="text-slate-400 text-[10px] ml-1">x{item.quantity}</span>
                   </div>
-                  <span className="font-mono font-bold text-slate-900">
+                  <span className="tabular-nums font-bold text-slate-900">
                     ¥{((item.price || 58) * item.quantity).toFixed(2)}
                   </span>
                 </div>
@@ -103,19 +103,19 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
           <div className="p-3 bg-slate-50 rounded-[4px] border border-slate-200 space-y-1 text-[11.5px]">
             <div className="flex justify-between text-slate-600">
               <span>菜品小计:</span>
-              <span className="font-mono font-bold text-slate-800">¥{subtotal.toFixed(2)}</span>
+              <span className="tabular-nums font-bold text-slate-800">¥{subtotal.toFixed(2)}</span>
             </div>
             <div className="flex justify-between text-slate-600">
               <span>税费 (6%):</span>
-              <span className="font-mono font-bold text-slate-800">¥{tax.toFixed(2)}</span>
+              <span className="tabular-nums font-bold text-slate-800">¥{tax.toFixed(2)}</span>
             </div>
             <div className="flex justify-between text-slate-600">
               <span>服务费与餐具 (5%):</span>
-              <span className="font-mono font-bold text-slate-800">¥{serviceFee.toFixed(2)}</span>
+              <span className="tabular-nums font-bold text-slate-800">¥{serviceFee.toFixed(2)}</span>
             </div>
             <div className="pt-2 border-t border-slate-200 flex justify-between items-center text-[13px] font-extrabold text-[#0f172a]">
               <span>应付总计:</span>
-              <span className="font-mono text-[#006494] text-[15px]">
+              <span className="tabular-nums text-[#006494] text-[15px]">
                 ¥<CashRegisterTicker value={total.toFixed(2)} />
               </span>
             </div>
@@ -161,7 +161,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
                   {paymentMethod === 'wechat' ? '微信聚合动态收银码' : paymentMethod === 'alipay' ? '支付宝动态收银码' : '现金/刷卡凭条'}
                 </div>
                 <div className="text-slate-300">请顾客出示付款码或使用扫码枪扫描此动态二维码完成 ¥{total.toFixed(2)} 收款</div>
-                <div className="font-mono text-[9.5px] text-emerald-400">状态: 动态码已实时生成 · 等待扫码回调...</div>
+                <div className="tabular-nums text-[9.5px] text-emerald-400">状态: 动态码已实时生成 · 等待扫码回调...</div>
               </div>
             </div>
           </div>
@@ -187,7 +187,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
 
         {/* Footer Actions */}
         <div className="flex items-center justify-between p-3 bg-[#FAF9F7] border-t border-[#d1d5db]">
-          <span className="text-[11px] text-slate-400 font-mono">交易鉴权码: #{order.id}</span>
+          <span className="text-[11px] text-slate-400 tabular-nums">交易鉴权码: #{order.id}</span>
           <div className="flex items-center gap-2">
             <button
               type="button"

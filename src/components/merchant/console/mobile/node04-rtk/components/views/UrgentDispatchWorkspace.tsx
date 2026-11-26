@@ -40,39 +40,39 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
         {/* 节点在线 */}
         <div className="bg-white rounded-[4px] border border-[#d1d5db] p-2 shadow-2xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[9px] text-[#64748b] font-bold">NODE</span>
+            <span className="tabular-nums text-[9px] text-[#64748b] font-bold">NODE</span>
             <span className="w-1.5 h-1.5 rounded-full bg-[#059669] animate-pulse" />
           </div>
           <div className="my-0.5">
-            <span className="font-mono text-[16px] text-[#0f172a] font-extrabold tracking-tight">
+            <span className="tabular-nums text-[16px] text-[#0f172a] font-extrabold tracking-tight">
               <CashRegisterTicker value="7/7" />
             </span>
           </div>
-          <div className="font-mono text-[8.5px] text-[#059669] font-bold truncate">全节点就绪</div>
+          <div className="tabular-nums text-[8.5px] text-[#059669] font-bold truncate">全节点就绪</div>
         </div>
 
         {/* 异常调度率 */}
         <div className="bg-white rounded-[4px] border border-[#d1d5db] p-2 shadow-2xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[9px] text-[#64748b] font-bold">EXCP</span>
+            <span className="tabular-nums text-[9px] text-[#64748b] font-bold">EXCP</span>
             <span className="material-symbols-outlined text-[#d97706] text-[13px]">analytics</span>
           </div>
           <div className="my-0.5">
-            <span className="font-mono text-[16px] text-[#0f172a] font-extrabold tracking-tight">
+            <span className="tabular-nums text-[16px] text-[#0f172a] font-extrabold tracking-tight">
               <CashRegisterTicker value="1.42%" />
             </span>
           </div>
-          <div className="font-mono text-[8.5px] text-[#d97706] font-bold truncate">Nominal</div>
+          <div className="tabular-nums text-[8.5px] text-[#d97706] font-bold truncate">Nominal</div>
         </div>
 
         {/* 厨房负载 */}
         <div className="bg-white rounded-[4px] border border-[#d1d5db] p-2 shadow-2xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[9px] text-[#64748b] font-bold">KITCH</span>
+            <span className="tabular-nums text-[9px] text-[#64748b] font-bold">KITCH</span>
             <span className="material-symbols-outlined text-[#006494] text-[13px]">speed</span>
           </div>
           <div className="my-0.5">
-            <span className="font-mono text-[16px] text-[#0f172a] font-extrabold tracking-tight">
+            <span className="tabular-nums text-[16px] text-[#0f172a] font-extrabold tracking-tight">
               <CashRegisterTicker value="45%" />
             </span>
           </div>
@@ -84,15 +84,15 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
         {/* 保温舱配额 */}
         <div className="bg-white rounded-[4px] border border-[#d1d5db] p-2 shadow-2xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[9px] text-[#64748b] font-bold">CHAMBER</span>
+            <span className="tabular-nums text-[9px] text-[#64748b] font-bold">CHAMBER</span>
             <span className="material-symbols-outlined text-[#0284c7] text-[13px]">inventory_2</span>
           </div>
           <div className="my-0.5">
-            <span className="font-mono text-[16px] text-[#0f172a] font-extrabold tracking-tight">
+            <span className="tabular-nums text-[16px] text-[#0f172a] font-extrabold tracking-tight">
               <CashRegisterTicker value="14/24" />
             </span>
           </div>
-          <div className="font-mono text-[8.5px] text-slate-500 font-bold truncate">余 10 舱</div>
+          <div className="tabular-nums text-[8.5px] text-slate-500 font-bold truncate">余 10 舱</div>
         </div>
       </section>
 
@@ -128,7 +128,7 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
               {tab.isAlert && <span className="material-symbols-outlined text-[12px] text-rose-600">gavel</span>}
               <span>{tab.label}</span>
               <span
-                className={`font-mono text-[9px] px-1 py-0.2 rounded font-bold ${
+                className={`tabular-nums text-[9px] px-1 py-0.2 rounded font-bold ${
                   isActive
                     ? tab.isAlert
                       ? 'bg-rose-600 text-white'
@@ -155,16 +155,16 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <span className="px-2 py-0.5 bg-[#f1f5f9] rounded text-[#0f172a] font-mono text-[12px] font-extrabold">
+            <span className="px-2 py-0.5 bg-[#f1f5f9] rounded text-[#0f172a] tabular-nums text-[12px] font-extrabold">
               A2 外摆
             </span>
-            <span className="px-1.5 py-0.5 bg-emerald-50 text-[#047857] border border-emerald-200 rounded font-mono text-[9px] font-bold">
+            <span className="px-1.5 py-0.5 bg-emerald-50 text-[#047857] border border-emerald-200 rounded tabular-nums text-[9px] font-bold">
               堂食在座
             </span>
             <button
               type="button"
               onClick={() => handleToggleDrill('UR-IT-1082')}
-              className="font-mono text-[11px] font-extrabold text-[#006494] hover:underline flex items-center gap-0.5 cursor-pointer"
+              className="tabular-nums text-[11px] font-extrabold text-[#006494] hover:underline flex items-center gap-0.5 cursor-pointer"
               title="点击展开全域功能穿透"
             >
               <span>#UR-IT-1082</span>
@@ -177,7 +177,7 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
               </span>
             </button>
           </div>
-          <div className="flex items-center gap-1 text-amber-700 font-mono text-[10.5px] font-bold bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
+          <div className="flex items-center gap-1 text-amber-700 tabular-nums text-[10.5px] font-bold bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
             <span className="material-symbols-outlined text-[13px] text-amber-600">timer</span>
             <span>11m 45s</span>
             <span className="text-[9px] text-slate-400">/ 15m SLA</span>
@@ -198,39 +198,39 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
         {/* 4 档口工位出餐进展流水 */}
         <div className="grid grid-cols-4 gap-1 bg-[#FAF9F7] p-1.5 rounded-[4px] border border-[#e2e8f0]">
           <div className="flex flex-col items-center p-1 bg-white rounded-[3px] border border-slate-200">
-            <div className="flex items-center gap-0.5 font-mono text-[9px] text-emerald-600 font-bold">
+            <div className="flex items-center gap-0.5 tabular-nums text-[9px] text-emerald-600 font-bold">
               <span className="material-symbols-outlined text-[11px]">check_circle</span>
               <span>ST-1</span>
             </div>
             <span className="text-[10px] text-slate-800 font-bold mt-0.5 truncate w-full text-center">汉堡主胚</span>
-            <span className="font-mono text-[8.5px] text-slate-400">已出餐</span>
+            <span className="tabular-nums text-[8.5px] text-slate-400">已出餐</span>
           </div>
 
           <div className="flex flex-col items-center p-1 bg-white rounded-[3px] border border-slate-200">
-            <div className="flex items-center gap-0.5 font-mono text-[9px] text-emerald-600 font-bold">
+            <div className="flex items-center gap-0.5 tabular-nums text-[9px] text-emerald-600 font-bold">
               <span className="material-symbols-outlined text-[11px]">check_circle</span>
               <span>ST-2</span>
             </div>
             <span className="text-[10px] text-slate-800 font-bold mt-0.5 truncate w-full text-center">特调冷饮</span>
-            <span className="font-mono text-[8.5px] text-slate-400">装托盘</span>
+            <span className="tabular-nums text-[8.5px] text-slate-400">装托盘</span>
           </div>
 
           <div className="flex flex-col items-center p-1 bg-amber-50/80 rounded-[3px] border border-amber-300 ring-1 ring-amber-400/30">
-            <div className="flex items-center gap-0.5 font-mono text-[9px] text-amber-700 font-bold">
+            <div className="flex items-center gap-0.5 tabular-nums text-[9px] text-amber-700 font-bold">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" />
               <span>ST-3</span>
             </div>
             <span className="text-[10px] text-[#0f172a] font-bold mt-0.5 truncate w-full text-center">油炸小食</span>
-            <span className="font-mono text-[8.5px] text-amber-700 font-bold">余 45s</span>
+            <span className="tabular-nums text-[8.5px] text-amber-700 font-bold">余 45s</span>
           </div>
 
           <div className="flex flex-col items-center p-1 bg-slate-100 rounded-[3px] opacity-75">
-            <div className="flex items-center gap-0.5 font-mono text-[9px] text-slate-500">
+            <div className="flex items-center gap-0.5 tabular-nums text-[9px] text-slate-500">
               <span className="material-symbols-outlined text-[11px]">hourglass_empty</span>
               <span>ST-4</span>
             </div>
             <span className="text-[10px] text-slate-600 font-medium mt-0.5 truncate w-full text-center">甜点拼盘</span>
-            <span className="font-mono text-[8.5px] text-slate-400">待压制</span>
+            <span className="tabular-nums text-[8.5px] text-slate-400">待压制</span>
           </div>
         </div>
 
@@ -238,7 +238,7 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
         <div className="flex items-center justify-between pt-0.5 border-t border-slate-100">
           <div className="flex items-center gap-2">
             <span className="text-[11px] text-slate-700 font-medium">共 4 件 · ￥138.00</span>
-            <span className="font-mono text-[9.5px] text-slate-400">就餐人数: 2</span>
+            <span className="tabular-nums text-[9.5px] text-slate-400">就餐人数: 2</span>
           </div>
           <div className="flex items-center gap-1.5">
             <button
@@ -277,13 +277,13 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <span className="px-1.5 py-0.5 bg-emerald-600 text-white rounded font-mono text-[9px] font-bold">
+            <span className="px-1.5 py-0.5 bg-emerald-600 text-white rounded tabular-nums text-[9px] font-bold">
               美团专送
             </span>
             <button
               type="button"
               onClick={() => handleToggleDrill('UR-98215')}
-              className="font-mono text-[12px] font-extrabold text-[#006494] hover:underline flex items-center gap-0.5 cursor-pointer"
+              className="tabular-nums text-[12px] font-extrabold text-[#006494] hover:underline flex items-center gap-0.5 cursor-pointer"
               title="点击展开全域功能穿透"
             >
               <span>#UR-98215</span>
@@ -329,11 +329,11 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
 
           {/* 遥测 HUD 浮层 */}
           <div className="absolute inset-x-1.5 top-1.5 flex justify-between pointer-events-none">
-            <div className="bg-[#0c233c]/85 backdrop-blur-xs px-2 py-0.5 rounded text-[#00d4ff] font-mono text-[9px] flex items-center gap-1 border border-[#00d4ff]/30">
+            <div className="bg-[#0c233c]/85 backdrop-blur-xs px-2 py-0.5 rounded text-[#00d4ff] tabular-nums text-[9px] flex items-center gap-1 border border-[#00d4ff]/30">
               <span className="w-1.5 h-1.5 rounded-full bg-[#00d4ff] animate-pulse" />
               <span>距本店 420m · 预计 2m 送达</span>
             </div>
-            <div className="bg-[#0c233c]/85 backdrop-blur-xs px-2 py-0.5 rounded text-white font-mono text-[9px] flex items-center gap-1 border border-amber-500/30">
+            <div className="bg-[#0c233c]/85 backdrop-blur-xs px-2 py-0.5 rounded text-white tabular-nums text-[9px] flex items-center gap-1 border border-amber-500/30">
               <span className="material-symbols-outlined text-[11px] text-amber-500">thermostat</span>
               <span className="text-amber-400 font-bold">63.8℃</span>
               <span className="text-slate-400">箱载恒温</span>
@@ -345,11 +345,11 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
             <div className="flex items-center gap-1.5">
               <span className="material-symbols-outlined text-[15px] text-[#38bdf8]">two_wheeler</span>
               <div className="flex flex-col leading-none">
-                <span className="font-mono text-[7.5px] text-sky-200 uppercase">DELIVERY SLA RUNTIME</span>
-                <span className="font-mono text-[10.5px] font-bold text-amber-300">超期预警剩余 04:12</span>
+                <span className="tabular-nums text-[7.5px] text-sky-200 uppercase">DELIVERY SLA RUNTIME</span>
+                <span className="tabular-nums text-[10.5px] font-bold text-amber-300">超期预警剩余 04:12</span>
               </div>
             </div>
-            <span className="px-1.5 py-0.2 bg-emerald-700 text-white border border-emerald-400/40 rounded font-mono text-[8.5px] font-bold">
+            <span className="px-1.5 py-0.2 bg-emerald-700 text-white border border-emerald-400/40 rounded tabular-nums text-[8.5px] font-bold">
               GPS 精准
             </span>
           </div>
@@ -398,13 +398,13 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <span className="px-1.5 py-0.5 bg-[#006494] text-white rounded font-mono text-[9px] font-bold">
+            <span className="px-1.5 py-0.5 bg-[#006494] text-white rounded tabular-nums text-[9px] font-bold">
               到车自提
             </span>
             <button
               type="button"
               onClick={() => handleToggleDrill('UR-PK-6688')}
-              className="font-mono text-[12px] font-extrabold text-[#006494] hover:underline flex items-center gap-0.5 cursor-pointer"
+              className="tabular-nums text-[12px] font-extrabold text-[#006494] hover:underline flex items-center gap-0.5 cursor-pointer"
               title="点击展开全域功能穿透"
             >
               <span>#UR-PK-6688</span>
@@ -417,7 +417,7 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
               </span>
             </button>
           </div>
-          <div className="flex items-center gap-1 px-2 py-0.5 bg-emerald-50 text-[#047857] border border-emerald-200 rounded font-mono text-[9px] font-bold">
+          <div className="flex items-center gap-1 px-2 py-0.5 bg-emerald-50 text-[#047857] border border-emerald-200 rounded tabular-nums text-[9px] font-bold">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>车辆已驶入自提车道</span>
           </div>
@@ -438,15 +438,15 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
         <div className="grid grid-cols-2 gap-2 bg-[#FAF9F7] p-2 rounded-[4px] border border-[#e2e8f0]">
           {/* 车联识别数据 */}
           <div className="flex flex-col gap-1">
-            <div className="flex items-center gap-1 text-slate-500 font-mono text-[8.5px] uppercase font-bold">
+            <div className="flex items-center gap-1 text-slate-500 tabular-nums text-[8.5px] uppercase font-bold">
               <span className="material-symbols-outlined text-[12px]">directions_car</span>
               <span>LICENSE OCR / SENSOR</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="font-mono text-[13px] font-extrabold text-[#0f172a] bg-white px-1.5 py-0.2 rounded border border-slate-200">
+              <span className="tabular-nums text-[13px] font-extrabold text-[#0f172a] bg-white px-1.5 py-0.2 rounded border border-slate-200">
                 沪A·D89920
               </span>
-              <span className="font-mono text-[9px] text-emerald-700 font-bold">匹配率 99.8%</span>
+              <span className="tabular-nums text-[9px] text-emerald-700 font-bold">匹配率 99.8%</span>
             </div>
             <div className="text-[10px] text-slate-500 mt-0.5">
               特斯拉 Model Y · 灰色
@@ -455,7 +455,7 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
 
           {/* 保温柜硬件传感状态 */}
           <div className="flex flex-col gap-1">
-            <div className="flex items-center justify-between text-slate-500 font-mono text-[8.5px] uppercase font-bold">
+            <div className="flex items-center justify-between text-slate-500 tabular-nums text-[8.5px] uppercase font-bold">
               <span className="flex items-center gap-0.5">
                 <span className="material-symbols-outlined text-[12px]">kitchen</span>
                 <span>CABINET B-04</span>
@@ -465,7 +465,7 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
             <div className="flex items-center justify-between bg-white px-2 py-1 rounded border border-slate-200 shadow-2xs">
               <div className="flex flex-col leading-tight">
                 <span className="text-[8.5px] text-slate-400">红外在席感知</span>
-                <span className="font-mono text-[10.5px] text-[#059669] font-bold">餐品已入柜 (4.8kg)</span>
+                <span className="tabular-nums text-[10.5px] text-[#059669] font-bold">餐品已入柜 (4.8kg)</span>
               </div>
               <span className="material-symbols-outlined text-[#059669] text-[18px]">sensors</span>
             </div>
@@ -474,7 +474,7 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
 
         {/* 硬件联动触发展开条 */}
         <div className="flex items-center justify-between pt-0.5 border-t border-slate-100">
-          <div className="flex items-center gap-1 text-slate-500 font-mono text-[9.5px]">
+          <div className="flex items-center gap-1 text-slate-500 tabular-nums text-[9.5px]">
             <span className="material-symbols-outlined text-[13px] text-slate-400">nest_doorbell_visitor</span>
             <span>感应地磁已响应 · 泊位编号 [01]</span>
           </div>
@@ -515,13 +515,13 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <span className="px-1.5 py-0.5 bg-[#be123c] text-white rounded font-mono text-[9px] font-bold uppercase">
+            <span className="px-1.5 py-0.5 bg-[#be123c] text-white rounded tabular-nums text-[9px] font-bold uppercase">
               客诉仲裁
             </span>
             <button
               type="button"
               onClick={() => handleToggleDrill('UR-RF-5510')}
-              className="font-mono text-[12px] font-extrabold text-[#be123c] hover:underline flex items-center gap-0.5 cursor-pointer"
+              className="tabular-nums text-[12px] font-extrabold text-[#be123c] hover:underline flex items-center gap-0.5 cursor-pointer"
               title="点击展开全域功能穿透"
             >
               <span>#UR-RF-5510</span>
@@ -555,7 +555,7 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
         <div className="grid grid-cols-2 gap-2">
           {/* 出餐口视觉 AI 存证 */}
           <div className="flex flex-col gap-1 bg-[#FAF9F7] p-1.5 rounded-[4px] border border-[#e2e8f0]">
-            <div className="flex items-center justify-between font-mono text-[8.5px] text-slate-500">
+            <div className="flex items-center justify-between tabular-nums text-[8.5px] text-slate-500">
               <span>AI 封口检测存证</span>
               <span className="text-[#059669] font-bold">100% 完整</span>
             </div>
@@ -565,7 +565,7 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBieSk5jXA3P9BTBU41NXJH77WqoxBtl1FN-IgNKV25g2rwiocIpHQzKtoi6iEUprRkM-TlvnbSaqorSg45pTVLz3-IeVFfBkzoInzolGORWJ_nIKCreKbZH44ii1K493V3aD-qSTItumvL4pbCW3pAEgGFu9qAgyjCz6YAVSIGhZgQIUrK6PYNrwIWZDO_R9PTckJfkVCnt7IZ8Vca7tDwO2ODSiHRe7QG21_EOO0HaUWud1eWuC7E"
                 alt="出餐口抓拍"
               />
-              <div className="absolute bottom-1 left-1 bg-[#006494]/90 backdrop-blur-xs text-white px-1 py-0.2 rounded font-mono text-[7.5px] border border-[#006494]">
+              <div className="absolute bottom-1 left-1 bg-[#006494]/90 backdrop-blur-xs text-white px-1 py-0.2 rounded tabular-nums text-[7.5px] border border-[#006494]">
                 11:28:10 出餐口抓拍
               </div>
             </div>
@@ -573,14 +573,14 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
 
           {/* 骑手行车加速度传感器颠簸遥测数据 */}
           <div className="flex flex-col gap-1 bg-[#FAF9F7] p-1.5 rounded-[4px] border border-[#e2e8f0] justify-between">
-            <div className="flex items-center justify-between font-mono text-[8.5px] text-slate-500">
+            <div className="flex items-center justify-between tabular-nums text-[8.5px] text-slate-500">
               <span>骑手加速度遥测 (G)</span>
               <span className="text-rose-600 font-bold">触发阈值</span>
             </div>
             <div className="flex flex-col bg-white p-1 rounded border border-slate-200">
               <div className="flex items-baseline justify-between">
-                <span className="font-mono text-[14px] font-extrabold text-rose-600">3.8 G</span>
-                <span className="font-mono text-[8px] text-slate-400">瞬时过载</span>
+                <span className="tabular-nums text-[14px] font-extrabold text-rose-600">3.8 G</span>
+                <span className="tabular-nums text-[8px] text-slate-400">瞬时过载</span>
               </div>
               {/* 简易震动柱状波形图 */}
               <div className="flex items-end gap-0.5 h-5 w-full pt-0.5">
@@ -592,14 +592,14 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
                 <div className="flex-1 bg-slate-200 h-2.5 rounded-t-xs" />
                 <div className="flex-1 bg-slate-200 h-1.5 rounded-t-xs" />
               </div>
-              <span className="font-mono text-[7.5px] text-slate-400 mt-0.5">11:34:02 发生剧烈颠簸</span>
+              <span className="tabular-nums text-[7.5px] text-slate-400 mt-0.5">11:34:02 发生剧烈颠簸</span>
             </div>
           </div>
         </div>
 
         {/* 责任归因与快速仲裁按钮 */}
         <div className="flex items-center justify-between pt-0.5 border-t border-slate-100">
-          <div className="flex items-center gap-1 font-mono text-[9px] text-slate-600">
+          <div className="flex items-center gap-1 tabular-nums text-[9px] text-slate-600">
             <span className="material-symbols-outlined text-[13px] text-[#006494]">balance</span>
             <span>AI判定: 配送侧责任 85% · 包装侧 15%</span>
           </div>
@@ -666,8 +666,8 @@ export const UrgentDispatchWorkspace: React.FC<UrgentDispatchWorkspaceProps> = (
         >
           <span className="material-symbols-outlined text-[15px] text-amber-600">shield</span>
           <div className="flex flex-col leading-none">
-            <span className="font-mono text-[7.5px] text-slate-400">防损锁单</span>
-            <span className="font-mono text-[10px] text-[#0f172a] font-extrabold">{lossLockEnabled ? 'ON' : 'OFF'}</span>
+            <span className="tabular-nums text-[7.5px] text-slate-400">防损锁单</span>
+            <span className="tabular-nums text-[10px] text-[#0f172a] font-extrabold">{lossLockEnabled ? 'ON' : 'OFF'}</span>
           </div>
           <div className={`w-6 h-3.5 rounded-full relative ml-1 transition-colors ${lossLockEnabled ? 'bg-[#006494]' : 'bg-slate-300'}`}>
             <div

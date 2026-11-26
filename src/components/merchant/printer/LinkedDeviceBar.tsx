@@ -12,7 +12,7 @@
  *       既不能静默消失，也不能显示成还在用。
  *
  * 视觉遵循 AGENTS §5：h-8、rounded-xl 容器、白底、三位一体同色 + ring-1.5，
- * 微标 `text-[11px] font-bold px-2 py-0.5 rounded-full leading-none`，无 font-mono。
+ * 微标 `text-[11px] font-bold px-2 py-0.5 rounded-full leading-none`，无 tabular-nums。
  */
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -58,18 +58,18 @@ export const LinkedDeviceBar: React.FC<LinkedDeviceBarProps> = ({
   const referenced = stations ? list.filter((d) => refCountOf(d.id) > 0) : list;
 
   return (
-    <div className="rounded-xl bg-white border border-neutral-200/90 shadow-2xs px-3 py-2.5">
+    <div className="rounded-xl bg-white border border-[#E2E2DF]/90 shadow-2xs px-3 py-2.5">
       {/* 单排：标题胶囊 + 分组计数（严格 flex-nowrap justify-between） */}
       <div className="flex flex-nowrap items-center justify-between gap-2 min-w-0">
         <div className="flex flex-nowrap items-center gap-1.5 min-w-0">
-          <span className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white border border-neutral-900 shrink-0">
-            <Printer className="w-3.5 h-3.5 text-neutral-950 shrink-0" />
-            <span className="text-xs font-bold tracking-tight text-neutral-950 whitespace-nowrap">
+          <span className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white border border-[#111827] shrink-0">
+            <Printer className="w-3.5 h-3.5 text-[#001020] shrink-0" />
+            <span className="text-xs font-bold tracking-tight text-[#001020] whitespace-nowrap">
               已链接设备常驻区
             </span>
             <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0 animate-pulse" />
           </span>
-          <span className="text-[11px] font-bold text-neutral-800 whitespace-nowrap shrink-0">
+          <span className="text-[11px] font-bold text-[#111827] whitespace-nowrap shrink-0">
             已链接 {list.length} 台
           </span>
         </div>
@@ -79,21 +79,21 @@ export const LinkedDeviceBar: React.FC<LinkedDeviceBarProps> = ({
             {groups.map((g) => (
               <span
                 key={g.protocol}
-                className={`${COUNT_BADGE} bg-neutral-900/[0.07] text-neutral-700 border border-neutral-200/80 tabular-nums`}
+                className={`${COUNT_BADGE} bg-[#111827]/[0.07] text-[#5A5854] border border-[#E2E2DF]/80 tabular-nums`}
               >
                 {PROTOCOL_GROUP_LABEL[g.protocol]} {g.count}
               </span>
             ))}
           </div>
         ) : (
-          <span className="text-[11px] text-neutral-400 whitespace-nowrap shrink-0">
+          <span className="text-[11px] text-[#8A9096] whitespace-nowrap shrink-0">
             未获取到已链接设备
           </span>
         )}
       </div>
 
       {list.length === 0 ? (
-        <p className="mt-2 text-[11px] leading-snug text-neutral-500">
+        <p className="mt-2 text-[11px] leading-snug text-[#71767B]">
           当前没有任何已链接设备。可先在下方发起扫描，或从「本机打印桥」页签登记一台 ——
           此处不会为了填充界面而显示任何演示设备。
         </p>
@@ -115,8 +115,8 @@ export const LinkedDeviceBar: React.FC<LinkedDeviceBarProps> = ({
 
       {/* 孤儿设备：未绑定任何虚拟接口，单独归堆提示（设计 §6） */}
       {orphans.length > 0 && (
-        <div className="mt-2 rounded-lg border border-dashed border-neutral-300 bg-neutral-50/60 px-2.5 py-2">
-          <p className="text-[11px] font-bold text-neutral-700">
+        <div className="mt-2 rounded-lg border border-dashed border-[#E2E2DF] bg-[#FCFCFB]/60 px-2.5 py-2">
+          <p className="text-[11px] font-bold text-[#5A5854]">
             以下 {orphans.length} 台设备尚未被任何档口使用
           </p>
           <div className="mt-1.5 flex flex-wrap items-stretch gap-1.5">
@@ -155,14 +155,14 @@ const DeviceChip: React.FC<DeviceChipProps> = ({ device, refCount, refKnown, onR
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -4 }}
       transition={{ duration: 0.15 }}
-      className="flex flex-nowrap items-center gap-1.5 h-8 px-2.5 rounded-lg border border-neutral-200/90 bg-white shadow-2xs min-w-0 max-w-full"
+      className="flex flex-nowrap items-center gap-1.5 h-8 px-2.5 rounded-lg border border-[#E2E2DF]/90 bg-white shadow-2xs min-w-0 max-w-full"
     >
-      <Printer className="w-3.5 h-3.5 shrink-0 text-neutral-400" />
-      <span className="text-[11px] font-bold text-neutral-900 truncate min-w-0">
+      <Printer className="w-3.5 h-3.5 shrink-0 text-[#8A9096]" />
+      <span className="text-[11px] font-bold text-[#111827] truncate min-w-0">
         {deviceLabel(device)}
       </span>
 
-      <span className={`${COUNT_BADGE} bg-neutral-900/[0.07] text-neutral-600`}>
+      <span className={`${COUNT_BADGE} bg-[#111827]/[0.07] text-[#5A5854]`}>
         {PROTOCOL_GROUP_LABEL[device.protocol]}
       </span>
 
@@ -184,7 +184,7 @@ const DeviceChip: React.FC<DeviceChipProps> = ({ device, refCount, refKnown, onR
           <span>授权已失效，点击重新握手</span>
         </button>
       ) : (
-        <span className={`${COUNT_BADGE} bg-neutral-50 text-neutral-500 border border-neutral-200/80`}>
+        <span className={`${COUNT_BADGE} bg-[#FCFCFB] text-[#71767B] border border-[#E2E2DF]/80`}>
           <RefreshCw className="w-3 h-3 inline-block mr-0.5 align-[-1px]" />
           本会话未握手
         </span>
@@ -195,7 +195,7 @@ const DeviceChip: React.FC<DeviceChipProps> = ({ device, refCount, refKnown, onR
         className={`${COUNT_BADGE} ${
           refKnown && refCount === 0
             ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
-            : 'bg-neutral-900/[0.07] text-neutral-600 border border-neutral-200/80'
+            : 'bg-[#111827]/[0.07] text-[#5A5854] border border-[#E2E2DF]/80'
         } tabular-nums`}
       >
         {refKnown ? `被 ${refCount} 个虚拟接口引用` : '引用数未获取'}

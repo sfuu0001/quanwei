@@ -61,9 +61,9 @@ export const SmoothScrollContainer: React.FC<SmoothScrollContainerProps> = ({
               <motion.div
                 animate={{ y: [0, -2, 0] }}
                 transition={{ repeat: Infinity, duration: 1.2, ease: 'easeInOut' }}
-                className="w-5 h-3.5 rounded-full bg-white/95 border border-neutral-200 shadow-2xs flex items-center justify-center group-hover:border-neutral-400 transition-colors"
+                className="w-5 h-3.5 rounded-full bg-white/95 border border-[#E2E2DF] shadow-2xs flex items-center justify-center group-hover:border-[#8A9096] transition-colors"
               >
-                <ChevronUp className="w-3 h-3 text-neutral-600" />
+                <ChevronUp className="w-3 h-3 text-[#5A5854]" />
               </motion.div>
             )}
           </motion.div>
@@ -104,9 +104,9 @@ export const SmoothScrollContainer: React.FC<SmoothScrollContainerProps> = ({
               <motion.div
                 animate={{ y: [0, 2, 0] }}
                 transition={{ repeat: Infinity, duration: 1.2, ease: 'easeInOut' }}
-                className="w-5 h-3.5 rounded-full bg-white/95 border border-neutral-200 shadow-2xs flex items-center justify-center group-hover:border-neutral-400 transition-colors"
+                className="w-5 h-3.5 rounded-full bg-white/95 border border-[#E2E2DF] shadow-2xs flex items-center justify-center group-hover:border-[#8A9096] transition-colors"
               >
-                <ChevronDown className="w-3 h-3 text-neutral-600" />
+                <ChevronDown className="w-3 h-3 text-[#5A5854]" />
               </motion.div>
             )}
           </motion.div>

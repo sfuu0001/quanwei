@@ -37,7 +37,7 @@ export const NodeStatusModal: React.FC<NodeStatusModalProps> = ({ onClose }) => 
           </button>
         </div>
 
-        <div className="p-4 space-y-3 font-mono text-[12px] text-slate-700">
+        <div className="p-4 space-y-3 tabular-nums text-[12px] text-slate-700">
           <div className="p-2.5 bg-[#FAF9F7] rounded-[4px] space-y-1 border border-[#d1d5db]">
             <div className="flex justify-between items-center text-[11px]">
               <span className="text-slate-500">RTK 差分高精度定位:</span>

@@ -230,20 +230,20 @@ export const GlideSelect: React.FC<GlideSelectProps> = ({
         style={{ touchAction: 'manipulation' }}
         className={`h-8 w-full min-w-[136px] flex flex-nowrap items-center justify-between gap-1.5 rounded-[3px] border px-2 text-[11.5px] font-semibold whitespace-nowrap select-none touch-manipulation transition-colors duration-fast ${
           disabled
-            ? 'cursor-not-allowed border-neutral-200 bg-neutral-50 text-neutral-400'
+            ? 'cursor-not-allowed border-[#E2E2DF] bg-[#FCFCFB] text-[#8A9096]'
             : open
-              ? 'cursor-pointer border-neutral-400 bg-neutral-50 text-neutral-900'
-              : 'cursor-pointer border-neutral-300/90 bg-white text-neutral-800 hover:border-neutral-400 hover:bg-neutral-50'
+              ? 'cursor-pointer border-[#8A9096] bg-[#FCFCFB] text-[#111827]'
+              : 'cursor-pointer border-[#E2E2DF]/90 bg-white text-[#111827] hover:border-[#8A9096] hover:bg-[#FCFCFB]'
         }`}
       >
         <span className="flex min-w-0 items-center gap-1.5">
-          <span className={`truncate ${selected ? '' : 'font-medium text-neutral-400'}`}>
+          <span className={`truncate ${selected ? '' : 'font-medium text-[#8A9096]'}`}>
             {selected ? selected.label : placeholder}
           </span>
         </span>
         <ChevronDown
           size={12}
-          className={`shrink-0 text-neutral-400 transition-transform duration-normal ${open ? 'rotate-180' : ''}`}
+          className={`shrink-0 text-[#8A9096] transition-transform duration-normal ${open ? 'rotate-180' : ''}`}
         />
       </button>
 
@@ -254,12 +254,12 @@ export const GlideSelect: React.FC<GlideSelectProps> = ({
           role="listbox"
           aria-label={ariaLabel}
           onPointerLeave={() => setActiveIndex(selectedIndex >= 0 ? selectedIndex : 0)}
-          className="absolute left-0 top-[calc(100%+4px)] z-50 max-h-[248px] w-full min-w-[176px] overflow-y-auto overscroll-contain rounded-[3px] border border-neutral-200/90 bg-white/95 p-1 shadow-xl shadow-neutral-950/10 backdrop-blur-xl"
+          className="absolute left-0 top-[calc(100%+4px)] z-50 max-h-[248px] w-full min-w-[176px] overflow-y-auto overscroll-contain rounded-[3px] border border-[#E2E2DF]/90 bg-white/95 p-1 shadow-xl shadow-neutral-950/10 backdrop-blur-xl"
         >
           {/* 物理滑行指示器：真实几何 + translate3d 滑行 */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-1 top-0 rounded-[3px] bg-neutral-900/[0.07] ring-1 ring-neutral-900/5"
+            className="pointer-events-none absolute inset-x-1 top-0 rounded-[3px] bg-[#111827]/[0.07] ring-1 ring-[#111827]/5"
             style={{
               transform: `translate3d(0, ${indicator ? indicator.top : 0}px, 0)`,
               height: `${indicator ? indicator.height : 0}px`,
@@ -284,13 +284,13 @@ export const GlideSelect: React.FC<GlideSelectProps> = ({
                 onClick={() => selectOption(index, false)}
                 onPointerEnter={() => setActiveIndex(index)}
                 className={`relative z-10 flex h-8 w-full cursor-pointer flex-nowrap items-center justify-between gap-2 whitespace-nowrap rounded-[3px] px-2.5 text-left text-[11.5px] transition-colors duration-fast ${
-                  isSelected ? 'font-bold text-neutral-950' : 'font-medium text-neutral-600 hover:text-neutral-900'
+                  isSelected ? 'font-bold text-[#001020]' : 'font-medium text-[#5A5854] hover:text-[#111827]'
                 }`}
               >
                 <span className="flex min-w-0 items-center gap-1.5">
                   <span className="truncate">{option.label}</span>
                   {option.hint !== undefined && (
-                    <span className="shrink-0 truncate text-[10px] font-medium text-neutral-400">{option.hint}</span>
+                    <span className="shrink-0 truncate text-[10px] font-medium text-[#8A9096]">{option.hint}</span>
                   )}
                 </span>
                 {isSelected && <Check size={12} strokeWidth={3} className="shrink-0 text-emerald-600" />}

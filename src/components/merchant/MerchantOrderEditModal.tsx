@@ -123,7 +123,7 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
         initial={{ opacity: 0, scale: 0.96, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 10 }}
-        className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-neutral-200 flex flex-col max-h-[90vh]"
+        className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-[#E2E2DF] flex flex-col max-h-[90vh]"
       >
         {/* Header */}
         <div className="px-4 py-3.5 bg-white border-b border-[#e6e6e4] text-[#201f1d] flex items-center justify-between shrink-0">
@@ -133,7 +133,7 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
             </div>
             <div>
               <h3 className="font-normal text-sm text-[#201f1d] tracking-tight">商家修改订单内容中枢</h3>
-              <p className="text-[11px] font-mono text-[#787774]">
+              <p className="text-[11px] tabular-nums text-[#787774]">
                 订单 #{order.orderNo?.replace(/^#/, '')} · 桌台 {order.tableCode || 'A1'}
               </p>
             </div>
@@ -141,7 +141,7 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full text-[#787774] hover:text-[#201f1d] hover:bg-neutral-100 transition cursor-pointer"
+            className="p-1.5 rounded-full text-[#787774] hover:text-[#201f1d] hover:bg-[#F6F6F4] transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -152,7 +152,7 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
           {/* 餐品列表及增减编辑 */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="font-bold text-neutral-800">订单餐品明细修改</span>
+              <span className="font-bold text-[#111827]">订单餐品明细修改</span>
               <button
                 type="button"
                 onClick={() => setIsAddingNew(true)}
@@ -170,12 +170,12 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
                   className={`p-2.5 rounded-xl border flex items-center justify-between gap-2 ${
                     it.isStruckOff
                       ? 'bg-red-50/50 border-red-200 opacity-60'
-                      : 'bg-neutral-50/80 border-neutral-200'
+                      : 'bg-[#FCFCFB]/80 border-[#E2E2DF]'
                   }`}
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <span className={`font-bold text-neutral-900 ${it.isStruckOff ? 'line-through' : ''}`}>
+                      <span className={`font-bold text-[#111827] ${it.isStruckOff ? 'line-through' : ''}`}>
                         {it.name}
                       </span>
                       {it.isStruckOff && (
@@ -184,7 +184,7 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
                         </span>
                       )}
                     </div>
-                    <div className="text-[10px] text-neutral-400 font-mono">
+                    <div className="text-[10px] text-[#8A9096] tabular-nums">
                       单价 ¥{(it.price || 0).toFixed(2)}
                       {it.options && ` · ${it.options}`}
                     </div>
@@ -196,24 +196,24 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleQuantityChange(idx, -1)}
-                        className="w-6 h-6 rounded-md bg-white hover:bg-neutral-200 border border-neutral-300 flex items-center justify-center transition cursor-pointer"
+                        className="w-6 h-6 rounded-md bg-white hover:bg-[#E2E2DF] border border-[#E2E2DF] flex items-center justify-center transition cursor-pointer"
                       >
-                        <Minus className="w-3 h-3 text-neutral-700" />
+                        <Minus className="w-3 h-3 text-[#5A5854]" />
                       </button>
-                      <span className="font-mono font-bold w-5 text-center text-xs">
+                      <span className="tabular-nums font-bold w-5 text-center text-xs">
                         {it.quantity || 1}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleQuantityChange(idx, 1)}
-                        className="w-6 h-6 rounded-md bg-white hover:bg-neutral-200 border border-neutral-300 flex items-center justify-center transition cursor-pointer"
+                        className="w-6 h-6 rounded-md bg-white hover:bg-[#E2E2DF] border border-[#E2E2DF] flex items-center justify-center transition cursor-pointer"
                       >
-                        <Plus className="w-3 h-3 text-neutral-700" />
+                        <Plus className="w-3 h-3 text-[#5A5854]" />
                       </button>
                       <button
                         type="button"
                         onClick={() => handleRemoveItem(idx)}
-                        className="w-6 h-6 rounded-md text-neutral-400 hover:text-red-600 hover:bg-red-50 flex items-center justify-center transition ml-1 cursor-pointer"
+                        className="w-6 h-6 rounded-md text-[#8A9096] hover:text-red-600 hover:bg-red-50 flex items-center justify-center transition ml-1 cursor-pointer"
                         title="移除该菜品"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -234,15 +234,15 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
                     placeholder="菜品名称 (如：加烤牛舌 x1)"
                     value={newDishName}
                     onChange={(e) => setNewDishName(e.target.value)}
-                    className="flex-1 px-2.5 py-1.5 border border-neutral-200 rounded-lg text-xs bg-white"
+                    className="flex-1 px-2.5 py-1.5 border border-[#E2E2DF] rounded-lg text-xs bg-white"
                   />
                   <div className="w-24 relative">
-                    <span className="absolute left-2 top-1.5 text-neutral-400 text-xs">¥</span>
+                    <span className="absolute left-2 top-1.5 text-[#8A9096] text-xs">¥</span>
                     <input
                       type="number"
                       value={newDishPrice}
                       onChange={(e) => setNewDishPrice(Number(e.target.value))}
-                      className="w-full pl-5 pr-2 py-1.5 border border-neutral-200 rounded-lg text-xs bg-white font-mono"
+                      className="w-full pl-5 pr-2 py-1.5 border border-[#E2E2DF] rounded-lg text-xs bg-white tabular-nums"
                     />
                   </div>
                 </div>
@@ -250,7 +250,7 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsAddingNew(false)}
-                    className="px-2.5 py-1 text-neutral-500 text-[11px]"
+                    className="px-2.5 py-1 text-[#71767B] text-[11px]"
                   >
                     取消
                   </button>
@@ -268,38 +268,38 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
 
           {/* 修改原因 */}
           <div>
-            <label className="block font-bold text-neutral-800 mb-1">
+            <label className="block font-bold text-[#111827] mb-1">
               修改原因说明 (将写入订单操作履历)
             </label>
             <input
               type="text"
               value={editReason}
               onChange={(e) => setEditReason(e.target.value)}
-              className="w-full px-3 py-2 border border-neutral-200 rounded-lg text-xs focus:ring-1 focus:ring-neutral-900 focus:outline-hidden"
+              className="w-full px-3 py-2 border border-[#E2E2DF] rounded-lg text-xs focus:ring-1 focus:ring-[#111827] focus:outline-hidden"
               placeholder="如：顾客现场换菜 / 增补主厨特选"
             />
           </div>
 
           {/* 金额对比汇总 */}
-          <div className="p-3 bg-neutral-100/90 rounded-xl border border-neutral-200 flex items-center justify-between">
+          <div className="p-3 bg-[#F6F6F4]/90 rounded-xl border border-[#E2E2DF] flex items-center justify-between">
             <div>
-              <span className="text-neutral-500 text-[11px]">调整后订单实收总额</span>
-              <div className="text-[10px] text-neutral-400 font-mono">
+              <span className="text-[#71767B] text-[11px]">调整后订单实收总额</span>
+              <div className="text-[10px] text-[#8A9096] tabular-nums">
                 原单金额 ¥{order.totalAmount.toFixed(2)}
               </div>
             </div>
-            <div className="font-mono font-black text-lg text-neutral-900">
+            <div className="tabular-nums font-black text-lg text-[#111827]">
               ¥{calculatedTotal.toFixed(2)}
             </div>
           </div>
 
           {/* 兜底快照 */}
-          <div className="p-2.5 bg-neutral-50 rounded-xl border border-neutral-200 flex items-center justify-between">
+          <div className="p-2.5 bg-[#FCFCFB] rounded-xl border border-[#E2E2DF] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
               <div>
-                <p className="font-bold text-neutral-800 text-[11px]">自动创建版本快照兜底</p>
-                <p className="text-[10px] text-neutral-500">
+                <p className="font-bold text-[#111827] text-[11px]">自动创建版本快照兜底</p>
+                <p className="text-[10px] text-[#71767B]">
                   支持从商家端容灾中心一键回滚恢复本次修改前的订单
                 </p>
               </div>
@@ -314,11 +314,11 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
         </SmoothScrollContainer>
 
         {/* Footer */}
-        <div className="px-4 py-3 bg-neutral-50 border-t border-neutral-200 flex items-center justify-end gap-2 shrink-0">
+        <div className="px-4 py-3 bg-[#FCFCFB] border-t border-[#E2E2DF] flex items-center justify-end gap-2 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="px-3.5 py-2 rounded-full text-xs font-normal text-neutral-600 hover:bg-neutral-200 transition cursor-pointer"
+            className="px-3.5 py-2 rounded-full text-xs font-normal text-[#5A5854] hover:bg-[#E2E2DF] transition cursor-pointer"
           >
             取消
           </button>

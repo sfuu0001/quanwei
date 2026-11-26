@@ -293,7 +293,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                 <span className="text-[13px] font-bold text-[#0f172a] leading-tight">
                   {title}
                 </span>
-                <span className="font-mono text-[9px] px-1.5 py-0.2 rounded-[2px] bg-[#006699]/10 text-[#006699] font-bold border border-[#006699]/20">
+                <span className="tabular-nums text-[9px] px-1.5 py-0.2 rounded-[2px] bg-[#006699]/10 text-[#006699] font-bold border border-[#006699]/20">
                   A-Z 全字母调度
                 </span>
               </div>
@@ -306,7 +306,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
           <div className="flex items-center gap-2">
             <div className="flex flex-col items-end">
               <span className="text-[9px] text-[#64748b] font-medium leading-none">生成凭条号</span>
-              <span className="font-mono font-black text-[15px] text-[#006699] leading-tight tracking-wider">
+              <span className="tabular-nums font-black text-[15px] text-[#006699] leading-tight tracking-wider">
                 {finalTicketId}
               </span>
             </div>
@@ -340,7 +340,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                 <button
                   type="button"
                   onClick={handleRandomLetterSequential}
-                  className="px-2 py-0.5 rounded-[2px] bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-[9.5px] font-mono font-bold flex items-center gap-0.5 cursor-pointer active:scale-95 transition-all"
+                  className="px-2 py-0.5 rounded-[2px] bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-[9.5px] tabular-nums font-bold flex items-center gap-0.5 cursor-pointer active:scale-95 transition-all"
                   title="随机首字母按序生成"
                 >
                   <span className="material-symbols-outlined text-[12px]">casino</span>
@@ -352,7 +352,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                     sound.playTick();
                     setShowFullLetterGrid(!showFullLetterGrid);
                   }}
-                  className="px-1.5 py-0.5 rounded-[2px] bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-[9.5px] font-mono cursor-pointer"
+                  className="px-1.5 py-0.5 rounded-[2px] bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-[9.5px] tabular-nums cursor-pointer"
                 >
                   {showFullLetterGrid ? '收起' : '全部字母'}
                 </button>
@@ -360,7 +360,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
             </div>
 
             {/* 常用前缀快捷选择卡 */}
-            <div className="grid grid-cols-6 gap-1 font-mono">
+            <div className="grid grid-cols-6 gap-1 tabular-nums">
               {['A', 'B', 'C', 'D', 'P', 'V'].map((letter) => {
                 const cfg = PRESET_LETTER_CONFIGS[letter];
                 const isSelected = selectedLetter === letter;
@@ -396,11 +396,11 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                   className="overflow-hidden pt-1"
                 >
                   <div className="p-2 bg-white rounded-[3px] border border-[#cbd5e1] shadow-2xs">
-                    <div className="flex items-center justify-between mb-1.5 text-[9px] text-slate-500 font-mono">
+                    <div className="flex items-center justify-between mb-1.5 text-[9px] text-slate-500 tabular-nums">
                       <span>选择字母前缀:</span>
                       <span className="font-bold text-[#006699]">当前: {selectedLetter}</span>
                     </div>
-                    <div className="grid grid-cols-9 gap-1 font-mono">
+                    <div className="grid grid-cols-9 gap-1 tabular-nums">
                       {ALL_LETTERS.map((l) => (
                         <button
                           key={l}
@@ -427,10 +427,10 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
             {/* 号码生成策略: 顺序生成 VS 1-0 数字自定义 */}
             <div className="pt-1.5 border-t border-[#e2e8f0] flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-[#475569] flex items-center gap-1 font-mono">
+                <span className="text-[10px] font-bold text-[#475569] flex items-center gap-1 tabular-nums">
                   <span>编号生成:</span>
                 </span>
-                <div className="flex items-center gap-1 text-[10px] font-mono">
+                <div className="flex items-center gap-1 text-[10px] tabular-nums">
                   <button
                     type="button"
                     onClick={() => {
@@ -466,7 +466,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
               {numberMode === 'custom' && (
                 <div className="bg-white p-2.5 rounded-[3px] border border-[#cbd5e1] space-y-2 animate-intro-down">
                   {/* 1. 两种模式清晰指示与切换标签 */}
-                  <div className="flex items-center gap-1 p-0.5 bg-slate-100 rounded-[3px] border border-slate-200 text-[10px] font-mono">
+                  <div className="flex items-center gap-1 p-0.5 bg-slate-100 rounded-[3px] border border-slate-200 text-[10px] tabular-nums">
                     <button
                       type="button"
                       onMouseDown={(e) => e.preventDefault()}
@@ -499,7 +499,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                   {/* 2. 输入框与光标激活状态栏 */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[10px] font-bold text-slate-700 font-mono">
+                      <span className="text-[10px] font-bold text-slate-700 tabular-nums">
                         当前数字:
                       </span>
                       {isInputFocused ? (
@@ -568,7 +568,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                             const val = e.target.value.replace(/\D/g, '').slice(0, 4);
                             setCustomDigits(val);
                           }}
-                          className={`w-18 text-center font-mono font-black text-[14px] rounded-[2px] py-0.5 outline-none transition-all cursor-text ${
+                          className={`w-18 text-center tabular-nums font-black text-[14px] rounded-[2px] py-0.5 outline-none transition-all cursor-text ${
                             isInputFocused
                               ? 'bg-amber-50/90 text-amber-900 border-2 border-amber-500 shadow-xs ring-1 ring-amber-400/40'
                               : 'bg-[#f8fafc] text-[#006699] border border-[#cbd5e1] hover:border-[#006699]'
@@ -610,7 +610,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                             handleEnterFocus();
                           }
                         }}
-                        className={`px-2 h-6.5 rounded-[2px] text-[9.5px] font-mono font-bold border transition-colors cursor-pointer flex items-center gap-0.5 ${
+                        className={`px-2 h-6.5 rounded-[2px] text-[9.5px] tabular-nums font-bold border transition-colors cursor-pointer flex items-center gap-0.5 ${
                           isInputFocused
                             ? 'bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100'
                             : 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200'
@@ -626,7 +626,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                   </div>
 
                   {/* 3. 1-0 数字微型九宫格键盘 */}
-                  <div className="grid grid-cols-6 gap-1 font-mono text-[11px]">
+                  <div className="grid grid-cols-6 gap-1 tabular-nums text-[11px]">
                     {['1', '2', '3', '4', '5', '6'].map((d) => (
                       <button
                         key={d}
@@ -681,7 +681,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                       type="button"
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={handleExitFocus}
-                      className="w-full py-1 rounded-[2px] bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-all active:scale-98 shadow-2xs"
+                      className="w-full py-1 rounded-[2px] bg-emerald-600 hover:bg-emerald-700 text-white tabular-nums text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-all active:scale-98 shadow-2xs"
                     >
                       <span className="material-symbols-outlined text-[13px]">check</span>
                       <span>完成输入 ({customDigits})</span>
@@ -699,7 +699,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                 <span className="material-symbols-outlined text-[13px] text-[#006699]">badge</span>
                 <span>宾客信息</span>
               </span>
-              <span className="text-[9.5px] text-[#94a3b8] font-mono">STEP 02</span>
+              <span className="text-[9.5px] text-[#94a3b8] tabular-nums">STEP 02</span>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
@@ -746,7 +746,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="13800000000 / 尾号"
-                  className="px-2 py-1 rounded-[3px] border border-[#cbd5e1] text-[11px] text-[#0f172a] bg-white outline-hidden focus:border-[#006699] font-mono"
+                  className="px-2 py-1 rounded-[3px] border border-[#cbd5e1] text-[11px] text-[#0f172a] bg-white outline-hidden focus:border-[#006699] tabular-nums"
                 />
               </div>
             </div>
@@ -759,13 +759,13 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                 <span className="material-symbols-outlined text-[13px] text-[#006699]">group</span>
                 <span>就餐人数规格</span>
               </span>
-              <span className="text-[10px] font-mono font-bold text-[#006699] bg-[#006699]/10 px-1.5 py-0.2 rounded-[2px]">
+              <span className="text-[10px] tabular-nums font-bold text-[#006699] bg-[#006699]/10 px-1.5 py-0.2 rounded-[2px]">
                 {people} 位宾客
               </span>
             </div>
 
             <div className="flex items-center gap-1.5">
-              <div className="grid grid-cols-5 gap-1 flex-1 font-mono">
+              <div className="grid grid-cols-5 gap-1 flex-1 tabular-nums">
                 {[1, 2, 3, 4, 6].map((n) => (
                   <button
                     key={n}
@@ -804,7 +804,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                 >
                   -
                 </button>
-                <span className="w-6 text-center font-mono font-bold text-[11px] text-[#0f172a]">
+                <span className="w-6 text-center tabular-nums font-bold text-[11px] text-[#0f172a]">
                   {people}
                 </span>
                 <button
@@ -883,7 +883,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                         </span>
                         <span className="text-[10.5px] font-bold">{opt.name}</span>
                       </div>
-                      <span className="text-[8px] px-1 py-0.2 rounded bg-slate-100 text-slate-600 font-mono">
+                      <span className="text-[8px] px-1 py-0.2 rounded bg-slate-100 text-slate-600 tabular-nums">
                         {opt.speed}
                       </span>
                     </div>
@@ -909,7 +909,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
               {/* 预点单开关组件 */}
               <div className="flex items-center gap-2">
                 <span
-                  className={`text-[9.5px] font-mono font-bold px-1.5 py-0.5 rounded-[2px] transition-all border ${
+                  className={`text-[9.5px] tabular-nums font-bold px-1.5 py-0.5 rounded-[2px] transition-all border ${
                     allowPreOrder
                       ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
                       : 'bg-slate-100 text-slate-500 border-slate-300'
@@ -967,7 +967,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                           }`}
                         >
                           <span className="text-[9.5px] leading-tight truncate">{item.name}</span>
-                          <span className="text-[8.5px] font-mono text-emerald-700 font-bold mt-0.5">
+                          <span className="text-[8.5px] tabular-nums text-emerald-700 font-bold mt-0.5">
                             ¥{item.price} · {item.count}人份
                           </span>
                         </button>
@@ -995,7 +995,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                     <span className="material-symbols-outlined text-[12px] text-emerald-600">check_circle</span>
                     <span>已允许预点单</span>
                   </span>
-                  <span className="font-mono font-bold text-emerald-900">
+                  <span className="tabular-nums font-bold text-emerald-900">
                     ¥{preOrderAmount}
                   </span>
                 </div>
@@ -1014,7 +1014,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
           </div>
 
           {/* 6. 凭条预览 */}
-          <div className="p-2 rounded-[4px] bg-[#FAF9F7] border border-dashed border-[#006699]/40 flex flex-col gap-1 text-[10px] text-slate-700 font-mono">
+          <div className="p-2 rounded-[4px] bg-[#FAF9F7] border border-dashed border-[#006699]/40 flex flex-col gap-1 text-[10px] text-slate-700 tabular-nums">
             <div className="flex items-center justify-between border-b border-dashed border-slate-300 pb-1">
               <div className="flex items-center gap-1 text-[#006699] font-bold">
                 <span className="material-symbols-outlined text-[14px]">receipt_long</span>
@@ -1051,7 +1051,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                   ? `餐品: ${customNote || '双人精选餐'}`
                   : '未开预点'}
               </span>
-              <span className="font-mono text-slate-500">
+              <span className="tabular-nums text-slate-500">
                 {allowPreOrder ? `¥${preOrderAmount}` : '免挂单'}
               </span>
             </div>

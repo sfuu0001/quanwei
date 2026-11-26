@@ -539,7 +539,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
             <button
               type="button"
               onClick={() => setIsCreateOpen(true)}
-              className="h-7.5 px-3 bg-[#111827] hover:bg-neutral-800 text-white rounded-[2px] text-xs font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap shadow-xs"
+              className="h-7.5 px-3 bg-[#111827] hover:bg-[#111827] text-white rounded-[2px] text-xs font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap shadow-xs"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>新建档案</span>
@@ -586,7 +586,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                     className={`bg-white rounded-[2px] border transition ${
                       isSelected
                         ? 'border-[#111827] ring-1 ring-[#111827] bg-[#fbfbfa]'
-                        : 'border-[#e6e6e4] hover:border-neutral-400'
+                        : 'border-[#e6e6e4] hover:border-[#8A9096]'
                     }`}
                   >
                     <div
@@ -1001,7 +1001,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                 </button>
                 <button
                   type="submit"
-                  className="px-3 py-1.5 bg-[#111827] hover:bg-neutral-800 text-white rounded-[2px] text-xs font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                  className="px-3 py-1.5 bg-[#111827] hover:bg-[#111827] text-white rounded-[2px] text-xs font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>立即保存档案</span>
@@ -1091,7 +1091,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                 </button>
                 <button
                   type="submit"
-                  className="px-3 py-1.5 bg-[#111827] hover:bg-neutral-800 text-white rounded-[2px] text-xs font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                  className="px-3 py-1.5 bg-[#111827] hover:bg-[#111827] text-white rounded-[2px] text-xs font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>确认调整并入账</span>

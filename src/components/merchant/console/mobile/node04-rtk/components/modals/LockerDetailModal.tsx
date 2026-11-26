@@ -157,7 +157,7 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
         {/* 弹窗内容主体 */}
         <div className="p-4 space-y-3.5 overflow-y-auto">
           {/* 实时温度仪表与传感器遥测 */}
-          <div className="grid grid-cols-3 gap-2.5 p-3 rounded-[4px] bg-[#FAF9F7] border border-[#d1d5db] text-center font-mono">
+          <div className="grid grid-cols-3 gap-2.5 p-3 rounded-[4px] bg-[#FAF9F7] border border-[#d1d5db] text-center tabular-nums">
             <div>
               <div className="text-[11px] text-[#64748b]">当前实时温度</div>
               <div
@@ -212,10 +212,10 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
 
               {/* 超大提货码卡片 */}
               <div className="flex items-center justify-between bg-white p-3 rounded-[4px] border border-dashed border-[#006699]/40 shadow-2xs">
-                <span className="font-mono text-[24px] font-bold text-[#006699] tracking-wider">
+                <span className="tabular-nums text-[24px] font-bold text-[#006699] tracking-wider">
                   {locker.pickupCode || '#PK-6688'}
                 </span>
-                <span className="text-[12px] text-[#64748b] font-mono">
+                <span className="text-[12px] text-[#64748b] tabular-nums">
                   关联工单: #{locker.orderId}
                 </span>
               </div>
@@ -225,7 +225,7 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
                 <div className="text-[12px] space-y-1 text-[#334155] pt-1.5 border-t border-[#b9e6fe]/60">
                   <div className="font-bold text-[#0f172a] flex items-center justify-between">
                     <span>仓内现制餐品:</span>
-                    <span className="font-mono text-[#006699]">
+                    <span className="tabular-nums text-[#006699]">
                       {currentOrder.items.length}品 · {currentOrder.items.reduce((s, i) => s + i.quantity, 0)}件
                     </span>
                   </div>
@@ -233,14 +233,14 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
                     {currentOrder.items.map((item) => (
                       <div key={item.id} className="flex justify-between items-center text-[11px] text-[#475569]">
                         <span>• {item.name} {item.spec}</span>
-                        <span className="font-mono font-bold">x{item.quantity}</span>
+                        <span className="tabular-nums font-bold">x{item.quantity}</span>
                       </div>
                     ))}
                   </div>
                 </div>
               )}
 
-              <div className="flex items-center justify-between text-[11px] text-[#64748b] font-mono pt-1">
+              <div className="flex items-center justify-between text-[11px] text-[#64748b] tabular-nums pt-1">
                 <span>存入时间: {currentOrder?.createdAt || '12:35:00'}</span>
                 <span className="text-amber-700 font-bold">已恒温保护 18分钟</span>
               </div>

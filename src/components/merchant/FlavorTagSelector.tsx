@@ -149,7 +149,7 @@ export const FlavorTagSelector: React.FC<FlavorTagSelectorProps> = ({
             <Hash className="w-3 h-3 text-text-muted" />
             <span>{ind ? "顾客端展示标签:" : "当前菜品风味标签 (顾客端展示):"}</span>
           </span>
-          <span className="font-label-micro text-label-micro text-text-muted font-mono">
+          <span className="font-label-micro text-label-micro text-text-muted tabular-nums">
             {selectedTags.length === 0 ? '点击下方标签即可多选添加' : `共 ${selectedTags.length} 个标签`}
           </span>
         </div>
@@ -163,7 +163,7 @@ export const FlavorTagSelector: React.FC<FlavorTagSelectorProps> = ({
             {selectedTags.map((tag) => (
               <span
                 key={tag}
-                className="inline-flex items-center gap-1 bg-surface-canvas text-on-surface font-label-sm text-label-sm px-2 py-1 border border-border-hairline shadow-sm font-mono"
+                className="inline-flex items-center gap-1 bg-surface-canvas text-on-surface font-label-sm text-label-sm px-2 py-1 border border-border-hairline shadow-sm tabular-nums"
               >
                 <span>#{tag}</span>
                 <button
@@ -203,7 +203,7 @@ export const FlavorTagSelector: React.FC<FlavorTagSelectorProps> = ({
             disabled={!customTagInput.trim()}
             className={`px-3 py-1.5 font-label-sm text-label-sm font-bold transition cursor-pointer flex items-center gap-1 shrink-0 ${
               customTagInput.trim()
-                ? 'bg-primary hover:bg-neutral-800 text-on-primary shadow-sm'
+                ? 'bg-primary hover:bg-[#111827] text-on-primary shadow-sm'
                 : 'bg-surface-variant text-text-muted cursor-not-allowed'
             }`}
           >
@@ -284,7 +284,7 @@ export const FlavorTagSelector: React.FC<FlavorTagSelectorProps> = ({
         <div className={ind ? "space-y-2 max-h-44 overflow-y-auto hide-scrollbar p-2.5 bg-[#ffffff] border border-[#e2e3e1]" : "space-y-space-sm max-h-48 overflow-y-auto hide-scrollbar p-space-sm bg-surface-container border border-border-control"}>
           {displayCategories.map((group) => (
             <div key={group.id} className="space-y-1">
-              <div className="font-label-micro text-label-micro font-bold text-text-muted font-mono">
+              <div className="font-label-micro text-label-micro font-bold text-text-muted tabular-nums">
                 {group.category}
               </div>
               <div className="flex flex-wrap gap-space-xs">
@@ -295,7 +295,7 @@ export const FlavorTagSelector: React.FC<FlavorTagSelectorProps> = ({
                       key={tag}
                       type="button"
                       onClick={() => handleToggleTag(tag)}
-                      className={`px-2 py-1 font-label-sm text-label-sm border transition cursor-pointer flex items-center gap-1 select-none font-mono ${
+                      className={`px-2 py-1 font-label-sm text-label-sm border transition cursor-pointer flex items-center gap-1 select-none tabular-nums ${
                         isSelected
                           ? 'bg-primary text-on-primary border-primary font-bold shadow-sm'
                           : 'bg-surface-container text-on-surface border-border-hairline hover:bg-surface-variant'
@@ -317,7 +317,7 @@ export const FlavorTagSelector: React.FC<FlavorTagSelectorProps> = ({
           {/* If custom tags exist in pool and 'all' is selected */}
           {customTagsPool.length > 0 && activeCategory === 'all' && (
             <div className="space-y-1 pt-1 border-t border-border-hairline">
-              <div className="font-label-micro text-label-micro font-bold text-text-muted font-mono">
+              <div className="font-label-micro text-label-micro font-bold text-text-muted tabular-nums">
                 ✨ 自定义已添加历史池
               </div>
               <div className="flex flex-wrap gap-space-xs">
@@ -328,7 +328,7 @@ export const FlavorTagSelector: React.FC<FlavorTagSelectorProps> = ({
                       key={tag}
                       type="button"
                       onClick={() => handleToggleTag(tag)}
-                      className={`px-2 py-1 font-label-sm text-label-sm border transition cursor-pointer flex items-center gap-1 select-none font-mono ${
+                      className={`px-2 py-1 font-label-sm text-label-sm border transition cursor-pointer flex items-center gap-1 select-none tabular-nums ${
                         isSelected
                           ? 'bg-primary text-on-primary border-primary font-bold shadow-sm'
                           : 'bg-surface-container text-on-surface border-dashed border-border-control hover:bg-surface-variant'

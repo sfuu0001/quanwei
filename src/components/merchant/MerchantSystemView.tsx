@@ -1881,7 +1881,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
             <div className="mt-4 flex justify-end">
               <button
                 onClick={() => setIsQrManageOpen(true)}
-                className="h-9 px-4 rounded-console bg-dark-container hover:bg-neutral-800 text-white text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
+                className="h-9 px-4 rounded-console bg-dark-container hover:bg-[#111827] text-white text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
               >
                 <QrCode className="w-3.5 h-3.5 text-accent-orange" />
                 <span>桌码与二维码管理</span>
@@ -1969,7 +1969,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
                     safeSetStorage('obsidian_kds_version', 'v2');
                     showToast('已切换至 V2 专属后厨出餐看板');
                   }}
-                  className="h-7 px-2.5 rounded-full bg-white hover:bg-neutral-50 text-[#006494] border border-[#006494]/40 text-[11px] font-bold flex items-center gap-1 shadow-2xs cursor-pointer"
+                  className="h-7 px-2.5 rounded-full bg-white hover:bg-[#FCFCFB] text-[#006494] border border-[#006494]/40 text-[11px] font-bold flex items-center gap-1 shadow-2xs cursor-pointer"
                 >
                   <Sparkles className="w-3 h-3 text-[#006494]" />
                   <span>体验 V2 专属后厨副本</span>
@@ -2196,7 +2196,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
               <div className="flex items-center gap-1 text-text-muted shrink-0">
                 <Truck className="w-3 h-3 text-[#2b593f]" />
                 <span className="truncate">{getUnifiedTruckName(selectedTruckId, 'standard')}</span>
-                <span className={`text-[9.5px] px-1 py-0.1 rounded font-mono ${
+                <span className={`text-[9.5px] px-1 py-0.1 rounded tabular-nums ${
                   businessStatus.isOpen ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
                 }`}>
                   {businessStatus.isOpen ? '营业中' : '已打烊'}
@@ -2216,7 +2216,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
 
             {/* Center / Right: Module hint & Operator & Live Clock */}
             <div className="flex items-center gap-2 lg:gap-3 shrink-0">
-              <span className="hidden xl:inline text-text-muted font-mono text-[10.5px]">
+              <span className="hidden xl:inline text-text-muted tabular-nums text-[10.5px]">
                 快捷键: Alt+1~4 切换模块组 | Ctrl+Shift+D 调试中枢
               </span>
               <span className="text-[#d3d1cb] hidden xl:inline">|</span>
@@ -2225,7 +2225,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
                 <span>{merchantSession?.name || '张伟 (店长)'}</span>
               </div>
               <span className="text-[#d3d1cb]">|</span>
-              <div className="flex items-center gap-1 font-mono text-text-muted font-bold">
+              <div className="flex items-center gap-1 tabular-nums text-text-muted font-bold">
                 <Clock className="w-3 h-3 text-text-secondary" />
                 <span ref={clockRef}>{new Date().toLocaleTimeString('zh-CN', { hour12: false })}</span>
               </div>

@@ -2243,7 +2243,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-[11px] font-bold text-neutral-800">
+                    <label className="block text-[11px] font-bold text-[#111827]">
                       品牌名称 (Brand) *
                     </label>
                     {editHighlightField === 'brand' && (
@@ -2266,7 +2266,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                         className={`px-1.5 py-0.5 text-[9.5px] border rounded-console cursor-pointer transition-colors ${
                           editingMaterial.brand === b
                             ? 'bg-blue-600 text-white border-blue-600 font-bold'
-                            : 'bg-card-bg text-neutral-600 border-neutral-300 hover:bg-neutral-100'
+                            : 'bg-card-bg text-[#5A5854] border-[#E2E2DF] hover:bg-[#F6F6F4]'
                         }`}
                       >
                         {b}
@@ -2283,7 +2283,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-[11px] font-bold text-neutral-800">
+                    <label className="block text-[11px] font-bold text-[#111827]">
                       包装规格换算参数 (单包克重 × 箱包数 × 件数)
                     </label>
                     {editHighlightField === 'specPackaging' && (
@@ -2371,7 +2371,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <label className="block text-[11px] font-bold text-neutral-800">
+                      <label className="block text-[11px] font-bold text-[#111827]">
                         折合公斤单价 (元/kg) *
                       </label>
                       {editHighlightField === 'pricePerKg' && (
@@ -2398,7 +2398,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <label className="block text-[11px] font-bold text-neutral-800">
+                      <label className="block text-[11px] font-bold text-[#111827]">
                         采购平台渠道 / 标准号
                       </label>
                       {editHighlightField === 'platformName' && (

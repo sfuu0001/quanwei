@@ -39,7 +39,7 @@ export const TableDonutChart: React.FC<TableDonutChartProps> = ({
         <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-[#0f172a]">
           <span className="material-symbols-outlined text-[15px] text-[#006699]">analytics</span>
           <span>台位实时态势</span>
-          <span className="font-mono text-[10px] text-[#006699] bg-sky-50 border border-sky-200 px-1.5 py-0.2 rounded font-bold">
+          <span className="tabular-nums text-[10px] text-[#006699] bg-sky-50 border border-sky-200 px-1.5 py-0.2 rounded font-bold">
             上座率 {metrics.rate}%
           </span>
         </div>

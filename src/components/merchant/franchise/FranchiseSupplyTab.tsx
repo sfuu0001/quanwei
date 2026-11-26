@@ -190,12 +190,12 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
               <div key={order.id} className="border border-slate-300 bg-white p-4 shadow-2xs">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono font-bold text-slate-950 text-sm">{order.id}</span>
+                    <span className="tabular-nums font-bold text-slate-950 text-sm">{order.id}</span>
                     <span className="text-xs text-slate-600 font-medium">【{order.franchiseeName}】</span>
-                    <span className="text-xs font-mono px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-300">
+                    <span className="text-xs tabular-nums px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-300">
                       目标餐车: {order.truckId}
                     </span>
-                    <span className="text-xs font-mono px-2 py-0.5 bg-blue-50 text-blue-800 border border-blue-200 flex items-center gap-1">
+                    <span className="text-xs tabular-nums px-2 py-0.5 bg-blue-50 text-blue-800 border border-blue-200 flex items-center gap-1">
                       <Thermometer className="w-3 h-3 text-blue-600" />
                       {order.coldChainTempZone}
                     </span>
@@ -226,7 +226,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                     <span className="text-slate-500 font-medium block mb-1.5">申领物料清单:</span>
                     <div className="space-y-1">
                       {order.items.map((item) => (
-                        <div key={item.materialId} className="flex items-center justify-between text-slate-800 font-mono">
+                        <div key={item.materialId} className="flex items-center justify-between text-slate-800 tabular-nums">
                           <span>{item.materialName}</span>
                           <span>
                             {item.requestedQty} {item.unit} × ¥{item.unitPrice} = ¥{item.subtotal.toFixed(2)}
@@ -234,7 +234,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                         </div>
                       ))}
                     </div>
-                    <div className="mt-2 text-right font-bold text-slate-900 font-mono">
+                    <div className="mt-2 text-right font-bold text-slate-900 tabular-nums">
                       订货总计: ¥{order.totalAmount.toLocaleString()}
                     </div>
                   </div>
@@ -245,12 +245,12 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                       <span className="font-medium text-slate-900">{order.deliveryAddress}</span>
                     </div>
                     {order.trackingNo && (
-                      <div className="text-slate-600 font-mono">
+                      <div className="text-slate-600 tabular-nums">
                         <span className="text-slate-400">冷链物流单号: </span>
                         <span className="font-bold text-blue-700">{order.trackingNo}</span>
                       </div>
                     )}
-                    <div className="text-slate-400 font-mono text-[11px]">
+                    <div className="text-slate-400 tabular-nums text-[11px]">
                       提交时间: {order.createdAt}
                       {order.deliveredAt && ` | 签收时间: ${order.deliveredAt}`}
                     </div>
@@ -309,7 +309,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                 <select
                   value={targetTruckId}
                   onChange={(e) => setTargetTruckId(e.target.value)}
-                  className="w-full border border-slate-300 p-2 font-mono"
+                  className="w-full border border-slate-300 p-2 tabular-nums"
                 >
                   <option value="truck-01">01 号流动餐车 (静安卓越)</option>
                   <option value="truck-02">02 号流动餐车 (市北高新)</option>
@@ -325,7 +325,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                       key={zone}
                       type="button"
                       onClick={() => setColdTemp(zone)}
-                      className={`flex-1 py-1.5 border font-mono ${
+                      className={`flex-1 py-1.5 border tabular-nums ${
                         coldTemp === zone ? 'bg-slate-900 text-white border-slate-900 font-bold' : 'bg-white border-slate-300 text-slate-700'
                       }`}
                     >
@@ -343,7 +343,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                     type="number"
                     value={wagyuQty}
                     onChange={(e) => setWagyuQty(Number(e.target.value))}
-                    className="w-24 border border-slate-300 p-1 font-mono text-right"
+                    className="w-24 border border-slate-300 p-1 tabular-nums text-right"
                     min={50}
                     step={50}
                   />
@@ -354,7 +354,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                     type="number"
                     value={briocheQty}
                     onChange={(e) => setBriocheQty(Number(e.target.value))}
-                    className="w-24 border border-slate-300 p-1 font-mono text-right"
+                    className="w-24 border border-slate-300 p-1 tabular-nums text-right"
                     min={50}
                     step={50}
                   />
@@ -365,7 +365,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                     type="number"
                     value={gnocchiQty}
                     onChange={(e) => setGnocchiQty(Number(e.target.value))}
-                    className="w-24 border border-slate-300 p-1 font-mono text-right"
+                    className="w-24 border border-slate-300 p-1 tabular-nums text-right"
                     min={1000}
                     step={1000}
                   />
@@ -378,7 +378,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                   type="text"
                   value={orderAddress}
                   onChange={(e) => setOrderAddress(e.target.value)}
-                  className="w-full border border-slate-300 p-2 font-mono"
+                  className="w-full border border-slate-300 p-2 tabular-nums"
                   required
                 />
               </div>

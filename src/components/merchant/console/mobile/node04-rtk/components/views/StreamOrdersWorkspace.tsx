@@ -83,8 +83,8 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
           {/* 营收指标微芯片 */}
           <div className="flex items-center gap-1.5 bg-[#FAF9F7] px-2 py-1 rounded-[4px] border border-[#e2e8f0] min-w-0">
             <span className="w-1.5 h-1.5 rounded-full bg-[#059669] shrink-0" />
-            <span className="font-mono text-[9px] text-[#64748b] uppercase shrink-0">今日流水</span>
-            <span className="font-mono text-[11px] text-[#0f172a] font-bold truncate">
+            <span className="tabular-nums text-[9px] text-[#64748b] uppercase shrink-0">今日流水</span>
+            <span className="tabular-nums text-[11px] text-[#0f172a] font-bold truncate">
               <CashRegisterTicker value="7笔 · ¥1,081.00" />
             </span>
           </div>
@@ -138,9 +138,9 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
           </div>
           <div className="flex flex-col min-w-0 leading-tight">
             <div className="flex items-center gap-1">
-              <span className="font-mono text-[8.5px] text-[#006494] uppercase tracking-wider font-bold">SCANNER_BUS</span>
+              <span className="tabular-nums text-[8.5px] text-[#006494] uppercase tracking-wider font-bold">SCANNER_BUS</span>
               <span className="w-1 h-1 rounded-full bg-[#059669]" />
-              <span className="font-mono text-[8.5px] text-slate-500 truncate">HID扫码枪就绪</span>
+              <span className="tabular-nums text-[8.5px] text-slate-500 truncate">HID扫码枪就绪</span>
             </div>
             <span className="font-bold text-[12.5px] text-[#0f172a] truncate">快速提货 · 扫码核销</span>
           </div>
@@ -198,7 +198,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
               }`}
             >
               <span>{tab.label}</span>
-              <span className={`font-mono text-[9px] px-1 py-0.2 rounded ${tab.badgeColor}`}>
+              <span className={`tabular-nums text-[9px] px-1 py-0.2 rounded ${tab.badgeColor}`}>
                 {tab.count}
               </span>
             </button>
@@ -208,7 +208,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
 
       {/* 4. 渠道筛选微标签 (4 渠道) */}
       <section className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <span className="font-mono text-[9px] text-slate-500 uppercase font-bold shrink-0">通道:</span>
+        <span className="tabular-nums text-[9px] text-slate-500 uppercase font-bold shrink-0">通道:</span>
         {[
           { key: 'all' as const, label: '全渠道总控 [7]' },
           { key: 'dine-in' as const, label: '堂食外摆 [2]' },
@@ -250,13 +250,13 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
           <div className="flex items-start justify-between gap-1">
             <div className="flex flex-col min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="bg-sky-50 text-[#006494] border border-sky-200 px-1.5 py-0.2 rounded font-mono text-[9px] font-bold">
+                <span className="bg-sky-50 text-[#006494] border border-sky-200 px-1.5 py-0.2 rounded tabular-nums text-[9px] font-bold">
                   堂食外摆
                 </span>
                 <button
                   type="button"
                   onClick={() => handleToggleDrill('UR-DIN-7078')}
-                  className="font-mono text-[11.5px] text-[#006494] font-extrabold hover:underline flex items-center gap-0.5 cursor-pointer"
+                  className="tabular-nums text-[11.5px] text-[#006494] font-extrabold hover:underline flex items-center gap-0.5 cursor-pointer"
                   title="点击展开全域功能穿透"
                 >
                   <span>#UR-DIN-7078</span>
@@ -268,7 +268,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
                     expand_more
                   </span>
                 </button>
-                <span className="font-mono text-[9.5px] text-slate-400">11:32</span>
+                <span className="tabular-nums text-[9.5px] text-slate-400">11:32</span>
               </div>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="font-bold text-[13px] text-[#0f172a]">露台 A2 桌 · 4人位</span>
@@ -279,7 +279,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
               </div>
             </div>
             <div className="text-right shrink-0">
-              <span className="font-mono text-[14px] font-extrabold text-[#0f172a]">¥286.00</span>
+              <span className="tabular-nums text-[14px] font-extrabold text-[#0f172a]">¥286.00</span>
               <div className="text-[9px] text-emerald-700 font-bold">已微信付清</div>
             </div>
           </div>
@@ -306,7 +306,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
                 />
                 <span className="truncate font-medium">熟成和牛小汉堡 (双份脆洋葱)</span>
               </div>
-              <span className="font-mono text-[11px] font-bold shrink-0">×2</span>
+              <span className="tabular-nums text-[11px] font-bold shrink-0">×2</span>
             </div>
 
             <div className="flex items-center justify-between text-[11px] text-slate-700">
@@ -318,7 +318,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
                 />
                 <span className="truncate font-medium">低温慢烤黑蒜牛肋排 [全熟分切]</span>
               </div>
-              <span className="font-mono text-[11px] font-bold shrink-0">×1</span>
+              <span className="tabular-nums text-[11px] font-bold shrink-0">×1</span>
             </div>
 
             <div className="flex items-center justify-between text-[11px] text-slate-700">
@@ -328,7 +328,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
                 </span>
                 <span className="truncate font-medium">埃塞俄比亚日晒冷萃冰咖</span>
               </div>
-              <span className="font-mono text-[11px] font-bold shrink-0">×2</span>
+              <span className="tabular-nums text-[11px] font-bold shrink-0">×2</span>
             </div>
           </div>
 
@@ -380,13 +380,13 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
           <div className="flex items-start justify-between gap-1">
             <div className="flex flex-col min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="bg-amber-50 text-amber-800 border border-amber-200 px-1.5 py-0.2 rounded font-mono text-[9px] font-bold">
+                <span className="bg-amber-50 text-amber-800 border border-amber-200 px-1.5 py-0.2 rounded tabular-nums text-[9px] font-bold">
                   美团专送
                 </span>
                 <button
                   type="button"
                   onClick={() => handleToggleDrill('UR-98215')}
-                  className="font-mono text-[11.5px] text-[#006494] font-extrabold hover:underline flex items-center gap-0.5 cursor-pointer"
+                  className="tabular-nums text-[11.5px] text-[#006494] font-extrabold hover:underline flex items-center gap-0.5 cursor-pointer"
                   title="点击展开全域功能穿透"
                 >
                   <span>#UR-98215</span>
@@ -402,13 +402,13 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
               </div>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="font-bold text-[13px] text-[#0f172a]">CBD智能温控外运箱</span>
-                <span className="font-mono text-[9.5px] text-[#059669] font-bold bg-emerald-50 border border-emerald-200 px-1 rounded">
+                <span className="tabular-nums text-[9.5px] text-[#059669] font-bold bg-emerald-50 border border-emerald-200 px-1 rounded">
                   63.8℃ 恒温中
                 </span>
               </div>
             </div>
             <div className="text-right shrink-0">
-              <span className="font-mono text-[14px] font-extrabold text-[#0f172a]">¥198.50</span>
+              <span className="tabular-nums text-[14px] font-extrabold text-[#0f172a]">¥198.50</span>
               <div className="text-[9px] text-slate-500">含配送费 ¥8</div>
             </div>
           </div>
@@ -435,7 +435,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
                   <span className="text-[11.5px] text-[#0f172a] font-bold truncate">骑手 陈志远</span>
                   <span className="material-symbols-outlined text-[13px] text-emerald-600">verified</span>
                 </div>
-                <span className="font-mono text-[9.5px] text-slate-500 truncate">距此 420m · 预计 3min 到达</span>
+                <span className="tabular-nums text-[9.5px] text-slate-500 truncate">距此 420m · 预计 3min 到达</span>
               </div>
             </div>
             <button
@@ -491,13 +491,13 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
           <div className="flex items-start justify-between gap-1">
             <div className="flex flex-col min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 px-1.5 py-0.2 rounded font-mono text-[9px] font-bold">
+                <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 px-1.5 py-0.2 rounded tabular-nums text-[9px] font-bold">
                   到车自提
                 </span>
                 <button
                   type="button"
                   onClick={() => handleToggleDrill('UR-PK-6688')}
-                  className="font-mono text-[11.5px] text-[#006494] font-extrabold hover:underline flex items-center gap-0.5 cursor-pointer"
+                  className="tabular-nums text-[11.5px] text-[#006494] font-extrabold hover:underline flex items-center gap-0.5 cursor-pointer"
                   title="点击展开全域功能穿透"
                 >
                   <span>#UR-PK-6688</span>
@@ -517,7 +517,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
               </div>
             </div>
             <div className="text-right shrink-0">
-              <span className="font-mono text-[14px] font-extrabold text-[#0f172a]">¥138.00</span>
+              <span className="tabular-nums text-[14px] font-extrabold text-[#0f172a]">¥138.00</span>
               <div className="text-[9px] text-emerald-700 font-bold">免下车专道</div>
             </div>
           </div>
@@ -540,14 +540,14 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
                 <span className="material-symbols-outlined text-[16px]">lock_clock</span>
               </div>
               <div className="flex flex-col leading-tight">
-                <span className="font-mono text-[8px] text-[#00d4ff]">HARDWARE_LOCKER</span>
+                <span className="tabular-nums text-[8px] text-[#00d4ff]">HARDWARE_LOCKER</span>
                 <span className="font-bold text-[12px] text-white">02号恒温柜 · B-04 格</span>
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <div className="text-right leading-tight">
-                <div className="font-mono text-[8.5px] text-slate-400">仓温遥测</div>
-                <div className="font-mono text-[11.5px] text-emerald-400 font-bold">65.4℃</div>
+                <div className="tabular-nums text-[8.5px] text-slate-400">仓温遥测</div>
+                <div className="tabular-nums text-[11.5px] text-emerald-400 font-bold">65.4℃</div>
               </div>
               <button
                 type="button"
@@ -564,7 +564,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
           </div>
 
           <div className="flex items-center justify-between pt-0.5">
-            <span className="font-mono text-[10px] text-slate-500">提货密码: 8204 (已推送至车载屏)</span>
+            <span className="tabular-nums text-[10px] text-slate-500">提货密码: 8204 (已推送至车载屏)</span>
             <button
               type="button"
               onClick={() => {
@@ -590,13 +590,13 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
           <div className="flex items-start justify-between gap-1">
             <div className="flex flex-col min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="bg-rose-50 text-[#be123c] border border-rose-200 px-1.5 py-0.2 rounded font-mono text-[9px] font-bold">
+                <span className="bg-rose-50 text-[#be123c] border border-rose-200 px-1.5 py-0.2 rounded tabular-nums text-[9px] font-bold">
                   退单申诉
                 </span>
                 <button
                   type="button"
                   onClick={() => handleToggleDrill('UR-RF-5510')}
-                  className="font-mono text-[11.5px] text-[#be123c] font-extrabold hover:underline flex items-center gap-0.5 cursor-pointer"
+                  className="tabular-nums text-[11.5px] text-[#be123c] font-extrabold hover:underline flex items-center gap-0.5 cursor-pointer"
                   title="点击展开全域功能穿透"
                 >
                   <span>#UR-RF-5510</span>
@@ -615,7 +615,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
               </span>
             </div>
             <div className="text-right shrink-0">
-              <span className="font-mono text-[14px] font-extrabold text-rose-600">¥38.00</span>
+              <span className="tabular-nums text-[14px] font-extrabold text-rose-600">¥38.00</span>
               <div className="text-[9px] text-slate-500">申请退全款</div>
             </div>
           </div>
@@ -683,7 +683,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
             <span className="material-symbols-outlined text-[16px]">campaign</span>
           </div>
           <div className="flex flex-col min-w-0 leading-tight">
-            <span className="font-mono text-[8.5px] text-slate-500 uppercase font-bold">BROADCAST_HUB</span>
+            <span className="tabular-nums text-[8.5px] text-slate-500 uppercase font-bold">BROADCAST_HUB</span>
             <span className="text-[11.5px] text-[#0f172a] font-extrabold truncate">下一位: A-18 (露台外摆)</span>
           </div>
         </div>

@@ -130,7 +130,7 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
         <div className="h-8 px-2.5 rounded-[6px] bg-[#f0f9ff] border border-[#bae6fd] text-[#006494] text-[12px] font-bold flex items-center gap-1 shrink-0 whitespace-nowrap shadow-sm">
           <span className="text-[#6b6b63]">今日 {todayLabel}</span>
           <span>·</span>
-          <span className="font-mono font-bold tabular-nums text-[12.5px]">{filteredCount}</span>
+          <span className="tabular-nums font-bold tabular-nums text-[12.5px]">{filteredCount}</span>
           <span>笔</span>
         </div>
 
@@ -143,7 +143,7 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
         >
           <span className="w-1.5 h-1.5 rounded-full bg-current animate-ping shrink-0" />
           <span>挂账未结</span>
-          <span className="font-mono font-bold tabular-nums text-[11px]">{unpaidCreditCount}</span>
+          <span className="tabular-nums font-bold tabular-nums text-[11px]">{unpaidCreditCount}</span>
         </button>
       </div>
 
@@ -157,7 +157,7 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
         >
           <Printer className="w-3.5 h-3.5 text-[#006494]" />
           <span>
-            批量打印 (<span className="font-mono tabular-nums">{filteredCount}</span>)
+            批量打印 (<span className="tabular-nums">{filteredCount}</span>)
           </span>
         </button>
 
@@ -208,7 +208,7 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
               <div className="absolute right-0 top-full mt-1.5 w-52 bg-white rounded-[6px] border border-[#e8e8e4] shadow-lg p-1 z-40 animate-intro-down text-left">
                 <div className="text-[10px] font-bold text-[#6b6b63] px-2 py-1 border-b border-[#f0efea] flex items-center justify-between">
                   <span>快捷功能配置</span>
-                  <span className="font-mono text-[9px] text-[#006494] bg-[#f0f9ff] px-1 rounded font-bold">4项工具</span>
+                  <span className="tabular-nums text-[9px] text-[#006494] bg-[#f0f9ff] px-1 rounded font-bold">4项工具</span>
                 </div>
 
                 {/* 批量出票 */}
@@ -272,7 +272,7 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
                     <SlidersHorizontal className="w-3.5 h-3.5 text-[#006494]" />
                     <span>刷新推流</span>
                   </span>
-                  <span className="text-[10px] text-[#047857] font-mono">实时</span>
+                  <span className="text-[10px] text-[#047857] tabular-nums">实时</span>
                 </button>
               </div>
             </>
@@ -301,7 +301,7 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
             >
               <span>{tab.label}</span>
               <span
-                className={`font-mono text-[9.5px] px-1.5 py-0.2 rounded-full font-bold leading-none tabular-nums transition-colors ${
+                className={`tabular-nums text-[9.5px] px-1.5 py-0.2 rounded-full font-bold leading-none tabular-nums transition-colors ${
                   isActive
                     ? 'bg-white/20 text-white'
                     : tab.danger
@@ -349,7 +349,7 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
                     >
                       <Icon className="w-3.5 h-3.5" />
                       <span>{ch.label}</span>
-                      <span className="ml-auto font-mono text-[10px] text-[#6b6b63] tabular-nums">{ch.count}</span>
+                      <span className="ml-auto tabular-nums text-[10px] text-[#6b6b63] tabular-nums">{ch.count}</span>
                     </button>
                   );
                 })}

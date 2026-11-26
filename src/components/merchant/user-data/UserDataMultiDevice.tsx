@@ -100,21 +100,21 @@ export const UserDataMultiDevice: React.FC<UserDataMultiDeviceProps> = ({
   return (
     <div className="space-y-3">
       {/* 8位跨设备关联码表单卡 */}
-      <div className="p-3 bg-neutral-900 text-white rounded-[1px] border border-neutral-800 space-y-2 shadow-xs">
+      <div className="p-3 bg-[#111827] text-white rounded-[1px] border border-[#111827] space-y-2 shadow-xs">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 min-w-0">
             <KeyRound className="w-4 h-4 text-amber-400 shrink-0" />
-            <span className="text-xs font-bold text-neutral-100 truncate whitespace-nowrap">
+            <span className="text-xs font-bold text-[#F6F6F4] truncate whitespace-nowrap">
               跨设备安全免密关联码
             </span>
           </div>
-          <span className="text-[10px] text-neutral-400 font-mono whitespace-nowrap shrink-0">
+          <span className="text-[10px] text-[#8A9096] tabular-nums whitespace-nowrap shrink-0">
             8 位动态加密通行码
           </span>
         </div>
 
-        <div className="flex items-center justify-between gap-2 bg-neutral-950 px-3 py-2 rounded-[1px] border border-neutral-800">
-          <span className="font-mono font-black text-sm text-amber-400 tracking-wider truncate">
+        <div className="flex items-center justify-between gap-2 bg-[#001020] px-3 py-2 rounded-[1px] border border-[#111827]">
+          <span className="tabular-nums font-black text-sm text-amber-400 tracking-wider truncate">
             {user.pairingCode || 'UR-7788-BIND'}
           </span>
 
@@ -122,16 +122,16 @@ export const UserDataMultiDevice: React.FC<UserDataMultiDeviceProps> = ({
             <button
               type="button"
               onClick={handleCopyPairingCode}
-              className="text-neutral-300 hover:text-white text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap"
+              className="text-[#E2E2DF] hover:text-white text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? '已复制' : '复制码'}</span>
             </button>
-            <span className="text-neutral-700">|</span>
+            <span className="text-[#5A5854]">|</span>
             <button
               type="button"
               onClick={handleRegeneratePairingCode}
-              className="text-neutral-400 hover:text-white text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap"
+              className="text-[#8A9096] hover:text-white text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>刷新</span>
@@ -139,16 +139,16 @@ export const UserDataMultiDevice: React.FC<UserDataMultiDeviceProps> = ({
           </div>
         </div>
 
-        <div className="text-[10px] text-neutral-400 truncate whitespace-nowrap font-medium">
+        <div className="text-[10px] text-[#8A9096] truncate whitespace-nowrap font-medium">
           食客在副机、平板或车载屏幕输入此码，即刻与该账号完成无感多端信任绑定
         </div>
       </div>
 
       {/* 已绑定设备清单表单 */}
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-[11px] font-bold text-neutral-700 px-0.5">
+        <div className="flex items-center justify-between text-[11px] font-bold text-[#5A5854] px-0.5">
           <span className="whitespace-nowrap flex items-center gap-1">
-            <Monitor className="w-3.5 h-3.5 text-neutral-600" />
+            <Monitor className="w-3.5 h-3.5 text-[#5A5854]" />
             已免密互联终端设备 ({devices.length} 台)
           </span>
           <button
@@ -165,15 +165,15 @@ export const UserDataMultiDevice: React.FC<UserDataMultiDeviceProps> = ({
         {showAddForm && (
           <form
             onSubmit={handleAddDeviceSubmit}
-            className="p-3 bg-neutral-50 rounded-[1px] border border-neutral-300 space-y-2 text-xs"
+            className="p-3 bg-[#FCFCFB] rounded-[1px] border border-[#E2E2DF] space-y-2 text-xs"
           >
-            <div className="text-xs font-bold text-neutral-800 whitespace-nowrap">
+            <div className="text-xs font-bold text-[#111827] whitespace-nowrap">
               手动关联信任新设备 (表单)
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div className="space-y-1">
-                <label className="text-[10px] text-neutral-500 font-bold whitespace-nowrap block">
+                <label className="text-[10px] text-[#71767B] font-bold whitespace-nowrap block">
                   设备名称
                 </label>
                 <input
@@ -181,13 +181,13 @@ export const UserDataMultiDevice: React.FC<UserDataMultiDeviceProps> = ({
                   placeholder="例如: 食客办公笔记本"
                   value={newDevName}
                   onChange={(e) => setNewDevName(e.target.value)}
-                  className="w-full h-8 px-2.5 bg-white rounded-[1px] border border-neutral-300 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500 whitespace-nowrap"
+                  className="w-full h-8 px-2.5 bg-white rounded-[1px] border border-[#E2E2DF] text-xs font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500 whitespace-nowrap"
                   required
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] text-neutral-500 font-bold whitespace-nowrap block">
+                <label className="text-[10px] text-[#71767B] font-bold whitespace-nowrap block">
                   硬件哈希码 (选填)
                 </label>
                 <input
@@ -195,18 +195,18 @@ export const UserDataMultiDevice: React.FC<UserDataMultiDeviceProps> = ({
                   placeholder="HW-XXXX-XXXX"
                   value={newDevHw}
                   onChange={(e) => setNewDevHw(e.target.value)}
-                  className="w-full h-8 px-2.5 bg-white rounded-[1px] border border-neutral-300 text-xs font-mono focus:outline-none focus:ring-1 focus:ring-emerald-500 whitespace-nowrap"
+                  className="w-full h-8 px-2.5 bg-white rounded-[1px] border border-[#E2E2DF] text-xs tabular-nums focus:outline-none focus:ring-1 focus:ring-emerald-500 whitespace-nowrap"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] text-neutral-500 font-bold whitespace-nowrap block">
+                <label className="text-[10px] text-[#71767B] font-bold whitespace-nowrap block">
                   平台架构
                 </label>
                 <select
                   value={newDevPlatform}
                   onChange={(e) => setNewDevPlatform(e.target.value)}
-                  className="w-full h-8 px-2.5 bg-white rounded-[1px] border border-neutral-300 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500 whitespace-nowrap"
+                  className="w-full h-8 px-2.5 bg-white rounded-[1px] border border-[#E2E2DF] text-xs font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500 whitespace-nowrap"
                 >
                   <option value="iPhone / iOS 17.5">iPhone / iOS 17.5</option>
                   <option value="iPadOS / Safari">iPadOS / Safari</option>
@@ -221,13 +221,13 @@ export const UserDataMultiDevice: React.FC<UserDataMultiDeviceProps> = ({
               <button
                 type="button"
                 onClick={() => setShowAddForm(false)}
-                className="px-3 py-1.5 bg-white border border-neutral-300 hover:bg-neutral-100 rounded-[1px] text-xs font-bold text-neutral-600 cursor-pointer whitespace-nowrap"
+                className="px-3 py-1.5 bg-white border border-[#E2E2DF] hover:bg-[#F6F6F4] rounded-[1px] text-xs font-bold text-[#5A5854] cursor-pointer whitespace-nowrap"
               >
                 取消
               </button>
               <button
                 type="submit"
-                className="px-3 py-1.5 bg-neutral-900 hover:bg-neutral-800 text-white rounded-[1px] text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                className="px-3 py-1.5 bg-[#111827] hover:bg-[#111827] text-white rounded-[1px] text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>立即关联设备</span>
@@ -237,31 +237,31 @@ export const UserDataMultiDevice: React.FC<UserDataMultiDeviceProps> = ({
         )}
 
         {/* 设备列表卡片 */}
-        <div className="bg-white rounded-[1px] border border-neutral-200 divide-y divide-neutral-100 overflow-hidden text-xs">
+        <div className="bg-white rounded-[1px] border border-[#E2E2DF] divide-y divide-[#F6F6F4] overflow-hidden text-xs">
           {devices.length === 0 ? (
-            <div className="py-6 text-center text-neutral-400 text-xs whitespace-nowrap font-medium">
+            <div className="py-6 text-center text-[#8A9096] text-xs whitespace-nowrap font-medium">
               该食客暂无绑定的互联设备
             </div>
           ) : (
             devices.map((d) => (
               <div key={d.id} className="p-3 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                  <div className="w-8 h-8 rounded-[1px] bg-neutral-100 flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-[1px] bg-[#F6F6F4] flex items-center justify-center shrink-0">
                     {getDeviceIcon(d.deviceName, d.platform)}
                   </div>
 
                   <div className="min-w-0 flex-1 space-y-0.5">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-bold text-neutral-900 truncate whitespace-nowrap">
+                      <span className="font-bold text-[#111827] truncate whitespace-nowrap">
                         {d.deviceName}
                       </span>
                       {d.isCurrent && (
-                        <span className="text-[9px] font-bold px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded-[1px] font-mono whitespace-nowrap shrink-0">
+                        <span className="text-[9px] font-bold px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded-[1px] tabular-nums whitespace-nowrap shrink-0">
                           当前首选主机
                         </span>
                       )}
                       <span
-                        className={`text-[9px] font-bold px-1.5 py-0.2 rounded-[1px] font-mono whitespace-nowrap shrink-0 ${
+                        className={`text-[9px] font-bold px-1.5 py-0.2 rounded-[1px] tabular-nums whitespace-nowrap shrink-0 ${
                           d.status === 'trusted'
                             ? 'bg-blue-50 text-blue-700 border border-blue-200'
                             : 'bg-amber-50 text-amber-700 border border-amber-200'
@@ -271,8 +271,8 @@ export const UserDataMultiDevice: React.FC<UserDataMultiDeviceProps> = ({
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-2 text-[11px] text-neutral-500 font-mono truncate">
-                      <span className="truncate text-neutral-700 font-bold">{d.hardwareHash}</span>
+                    <div className="flex items-center gap-2 text-[11px] text-[#71767B] tabular-nums truncate">
+                      <span className="truncate text-[#5A5854] font-bold">{d.hardwareHash}</span>
                       <span>·</span>
                       <span className="truncate">{d.platform || 'Cross-Platform'}</span>
                       <span>·</span>
@@ -285,7 +285,7 @@ export const UserDataMultiDevice: React.FC<UserDataMultiDeviceProps> = ({
                   <button
                     type="button"
                     onClick={() => handleToggleTrust(d.id)}
-                    className="px-2 py-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-bold rounded-[1px] text-[11px] flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                    className="px-2 py-1 bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] font-bold rounded-[1px] text-[11px] flex items-center gap-1 cursor-pointer whitespace-nowrap"
                   >
                     {d.status === 'trusted' ? (
                       <>
@@ -303,7 +303,7 @@ export const UserDataMultiDevice: React.FC<UserDataMultiDeviceProps> = ({
                   <button
                     type="button"
                     onClick={() => handleRemoveDevice(d.id)}
-                    className="p-1 text-neutral-400 hover:text-rose-600 rounded-[1px] hover:bg-rose-50 cursor-pointer"
+                    className="p-1 text-[#8A9096] hover:text-rose-600 rounded-[1px] hover:bg-rose-50 cursor-pointer"
                     title="解绑设备"
                   >
                     <Trash2 className="w-3.5 h-3.5" />

@@ -266,7 +266,7 @@ export function MerchantTableSessionMonitor({
                             >
                               <div className="flex items-center gap-2 mb-1.5">
                                 <span className={`w-2 h-2 rounded-full ${PRESENCE_DOT[p.presence]}`} />
-                                <span className="font-mono text-xs font-medium text-text-prominent">
+                                <span className="tabular-nums text-xs font-medium text-text-prominent">
                                   {p.maskedId}
                                 </span>
                                 {p.role === 'owner' && (
@@ -369,7 +369,7 @@ export function MerchantTableSessionMonitor({
                                   <span className="text-xs shrink-0">{meta.icon}</span>
                                   <div className="min-w-0 flex-1">
                                     <p className="text-[11px] text-text-prominent">{meta.label}</p>
-                                    <p className="text-[10px] font-mono text-text-muted truncate">
+                                    <p className="text-[10px] tabular-nums text-text-muted truncate">
                                       {new Date(probe.at).toLocaleTimeString('zh-CN')} ·{' '}
                                       {JSON.stringify(probe.payload).slice(0, 80)}
                                     </p>
@@ -425,7 +425,7 @@ export function MerchantTableSessionMonitor({
                 value={closeConfirmText}
                 onChange={(e) => setCloseConfirmText(e.target.value)}
                 placeholder={`输入桌号 ${confirmClose.tableCode} 以确认`}
-                className="w-full h-10 px-3 rounded-console bg-page-bg border border-border-main text-sm text-text-prominent font-mono mb-4 focus:outline-none focus:border-status-terracotta"
+                className="w-full h-10 px-3 rounded-console bg-page-bg border border-border-main text-sm text-text-prominent tabular-nums mb-4 focus:outline-none focus:border-status-terracotta"
               />
               <div className="flex gap-3">
                 <button

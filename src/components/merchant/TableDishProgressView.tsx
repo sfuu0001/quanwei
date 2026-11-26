@@ -276,15 +276,15 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
     : dishes.filter((d) => d.station === filterStation);
 
   return (
-    <div className={`bg-neutral-100/50 ${isEmbedded ? 'h-full flex-1' : 'min-h-[82vh] rounded-lg border border-neutral-200'} flex flex-col font-sans text-xs overflow-hidden`}>
+    <div className={`bg-[#F6F6F4]/50 ${isEmbedded ? 'h-full flex-1' : 'min-h-[82vh] rounded-lg border border-[#E2E2DF]'} flex flex-col font-sans text-xs overflow-hidden`}>
       {/* Top Header Bar (Fixed at top) */}
-      <div className={`bg-white border-b border-neutral-200 ${isEmbedded ? 'p-2.5' : 'p-3 sm:p-4'} flex flex-col sm:flex-row sm:items-center justify-between gap-2 shrink-0 z-20 shadow-2xs`}>
+      <div className={`bg-white border-b border-[#E2E2DF] ${isEmbedded ? 'p-2.5' : 'p-3 sm:p-4'} flex flex-col sm:flex-row sm:items-center justify-between gap-2 shrink-0 z-20 shadow-2xs`}>
         <div className="flex items-center gap-2 min-w-0">
           {!isEmbedded && (
             <button
               type="button"
               onClick={onBack}
-              className="p-1.5 hover:bg-neutral-100 rounded-md text-neutral-700 transition-colors cursor-pointer border border-neutral-200 shrink-0"
+              className="p-1.5 hover:bg-[#F6F6F4] rounded-md text-[#5A5854] transition-colors cursor-pointer border border-[#E2E2DF] shrink-0"
               title="返回桌台大厅"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -293,37 +293,37 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
 
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="font-mono font-black text-xs sm:text-sm px-2 py-0.5 bg-neutral-900 text-white rounded-md shrink-0 leading-none">
+              <span className="tabular-nums font-black text-xs sm:text-sm px-2 py-0.5 bg-[#111827] text-white rounded-md shrink-0 leading-none">
                 {table.code}
               </span>
-              <h2 className="text-xs sm:text-sm font-black text-neutral-900 tracking-tight truncate">
+              <h2 className="text-xs sm:text-sm font-black text-[#111827] tracking-tight truncate">
                 {table.name}
               </h2>
-              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-neutral-100 text-neutral-600 border border-neutral-200 shrink-0">
+              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF] shrink-0">
                 {table.zoneLabel}
               </span>
-              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-neutral-100 text-neutral-700 border border-neutral-200 flex items-center gap-1 shrink-0">
+              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF] flex items-center gap-1 shrink-0">
                 <Users className="w-2.5 h-2.5" />
                 <span>{table.currentGuests || table.capacity}人</span>
               </span>
             </div>
 
             {/* Order No Pill & Meta */}
-            <div className="flex items-center gap-1.5 mt-1 text-[10.5px] text-neutral-500 flex-wrap">
+            <div className="flex items-center gap-1.5 mt-1 text-[10.5px] text-[#71767B] flex-wrap">
               <span className="font-medium shrink-0">单号:</span>
               <div
                 onClick={handleCopyOrderNo}
-                className="font-mono font-bold text-neutral-900 bg-neutral-100 hover:bg-neutral-200 px-1.5 py-0.2 rounded-md border border-neutral-200 flex items-center gap-1 cursor-pointer transition-colors shrink-0"
+                className="tabular-nums font-bold text-[#111827] bg-[#F6F6F4] hover:bg-[#E2E2DF] px-1.5 py-0.2 rounded-md border border-[#E2E2DF] flex items-center gap-1 cursor-pointer transition-colors shrink-0"
                 title="点击复制订单号"
               >
                 <span className="truncate max-w-[130px] sm:max-w-none">{orderNo}</span>
-                <Copy className="w-2.5 h-2.5 text-neutral-400 shrink-0" />
-                {copiedOrderNo && <span className="text-[9px] text-neutral-900 font-bold">已复制</span>}
+                <Copy className="w-2.5 h-2.5 text-[#8A9096] shrink-0" />
+                {copiedOrderNo && <span className="text-[9px] text-[#111827] font-bold">已复制</span>}
               </div>
 
-              <span className="text-neutral-300">|</span>
+              <span className="text-[#E2E2DF]">|</span>
               <span className="flex items-center gap-1 shrink-0">
-                <Clock className="w-2.5 h-2.5 text-neutral-400" />
+                <Clock className="w-2.5 h-2.5 text-[#8A9096]" />
                 <span>开台 {table.elapsedMinutes || 0}m</span>
               </span>
             </div>
@@ -335,10 +335,10 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
           <button
             type="button"
             onClick={handleUrgeEntireTable}
-            className="px-2.5 py-1.5 bg-neutral-100 hover:bg-neutral-200 border border-neutral-300 text-neutral-900 rounded-md font-bold text-xs flex items-center gap-1 cursor-pointer transition-colors shadow-2xs whitespace-nowrap"
+            className="px-2.5 py-1.5 bg-[#F6F6F4] hover:bg-[#E2E2DF] border border-[#E2E2DF] text-[#111827] rounded-md font-bold text-xs flex items-center gap-1 cursor-pointer transition-colors shadow-2xs whitespace-nowrap"
             title="向后厨下发全桌加急催菜指令"
           >
-            <Flame className="w-3.5 h-3.5 text-neutral-900 shrink-0" />
+            <Flame className="w-3.5 h-3.5 text-[#111827] shrink-0" />
             <span className="hidden sm:inline">全桌加急催菜</span>
             <span className="inline sm:hidden text-[11px]">催全桌</span>
           </button>
@@ -349,10 +349,10 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
               speakText(`当前${table.code}桌，共${dishes.length}项菜品，已出餐${servedDishCount}道，烹饪中${cookingDishCount}道。`, { persona: 'steady_male' });
               showToast(`已播报桌台 ${table.code} 菜品状态`);
             }}
-            className="px-2.5 py-1.5 bg-white hover:bg-neutral-100 border border-neutral-200 text-neutral-700 rounded-md font-bold text-xs flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
+            className="px-2.5 py-1.5 bg-white hover:bg-[#F6F6F4] border border-[#E2E2DF] text-[#5A5854] rounded-md font-bold text-xs flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
             title="语音播报出餐进度"
           >
-            <BellRing className="w-3.5 h-3.5 text-neutral-600" />
+            <BellRing className="w-3.5 h-3.5 text-[#5A5854]" />
             <span className="hidden md:inline">语音状态播报</span>
             <span className="inline md:hidden text-[11px]">播报</span>
           </button>
@@ -361,10 +361,10 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
             <button
               type="button"
               onClick={() => onVoidOrder(table)}
-              className="px-2.5 py-1.5 bg-white hover:bg-neutral-100 border border-neutral-200 text-neutral-700 rounded-md font-bold text-xs flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap shadow-2xs"
+              className="px-2.5 py-1.5 bg-white hover:bg-[#F6F6F4] border border-[#E2E2DF] text-[#5A5854] rounded-md font-bold text-xs flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap shadow-2xs"
               title="作废此桌订单并释放台位"
             >
-              <Ban className="w-3.5 h-3.5 text-neutral-600 shrink-0" />
+              <Ban className="w-3.5 h-3.5 text-[#5A5854] shrink-0" />
               <span>作废本单</span>
             </button>
           )}
@@ -373,7 +373,7 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
             <button
               type="button"
               onClick={() => onOpenBillModal(table)}
-              className="px-3 sm:px-3.5 py-1.5 bg-neutral-900 hover:bg-black text-white rounded-md font-black text-xs flex items-center gap-1 cursor-pointer transition shadow-[0_2px_0_#404040] active:translate-y-0.5 active:shadow-none whitespace-nowrap"
+              className="px-3 sm:px-3.5 py-1.5 bg-[#111827] hover:bg-black text-white rounded-md font-black text-xs flex items-center gap-1 cursor-pointer transition shadow-[0_2px_0_#404040] active:translate-y-0.5 active:shadow-none whitespace-nowrap"
             >
               <ReceiptText className="w-3.5 h-3.5 shrink-0" />
               <span>结账 (¥{(table.totalAmount || 0).toFixed(2)})</span>
@@ -386,55 +386,55 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
       <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3 sm:p-4 space-y-3.5 sm:space-y-4 touch-pan-y custom-scrollbar">
         {/* Overview Stats Bar */}
         <div className={`grid ${isEmbedded ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4'} gap-2`}>
-          <div className="bg-white p-2.5 rounded-lg border border-neutral-200 shadow-2xs flex items-center justify-between">
+          <div className="bg-white p-2.5 rounded-lg border border-[#E2E2DF] shadow-2xs flex items-center justify-between">
             <div className="min-w-0">
-              <span className="text-[10.5px] text-neutral-500 font-medium block truncate">点单菜品总数</span>
-              <span className="font-mono font-black text-xs sm:text-sm text-neutral-900 block mt-0.5 truncate">
+              <span className="text-[10.5px] text-[#71767B] font-medium block truncate">点单菜品总数</span>
+              <span className="tabular-nums font-black text-xs sm:text-sm text-[#111827] block mt-0.5 truncate">
                 {dishes.length} 项 ({totalDishCount} 件)
               </span>
             </div>
-            <UtensilsCrossed className="w-4 h-4 text-neutral-400 shrink-0 ml-1" />
+            <UtensilsCrossed className="w-4 h-4 text-[#8A9096] shrink-0 ml-1" />
           </div>
 
-          <div className="bg-white p-2.5 rounded-lg border border-neutral-200 shadow-2xs flex items-center justify-between">
+          <div className="bg-white p-2.5 rounded-lg border border-[#E2E2DF] shadow-2xs flex items-center justify-between">
             <div className="min-w-0">
-              <span className="text-[10.5px] text-neutral-500 font-medium block truncate">已出餐上桌</span>
-              <span className="font-mono font-black text-xs sm:text-sm text-neutral-900 block mt-0.5 truncate">
+              <span className="text-[10.5px] text-[#71767B] font-medium block truncate">已出餐上桌</span>
+              <span className="tabular-nums font-black text-xs sm:text-sm text-[#111827] block mt-0.5 truncate">
                 {servedDishCount} / {totalDishCount} 件
               </span>
             </div>
-            <CheckCircle2 className="w-4 h-4 text-neutral-900 shrink-0 ml-1" />
+            <CheckCircle2 className="w-4 h-4 text-[#111827] shrink-0 ml-1" />
           </div>
 
-          <div className="bg-white p-2.5 rounded-lg border border-neutral-200 shadow-2xs flex items-center justify-between">
+          <div className="bg-white p-2.5 rounded-lg border border-[#E2E2DF] shadow-2xs flex items-center justify-between">
             <div className="min-w-0">
-              <span className="text-[10.5px] text-neutral-500 font-medium block truncate">炉火制作中</span>
-              <span className="font-mono font-black text-xs sm:text-sm text-neutral-900 block mt-0.5 truncate">
+              <span className="text-[10.5px] text-[#71767B] font-medium block truncate">炉火制作中</span>
+              <span className="tabular-nums font-black text-xs sm:text-sm text-[#111827] block mt-0.5 truncate">
                 {cookingDishCount} 件
               </span>
             </div>
-            <Flame className="w-4 h-4 text-neutral-600 shrink-0 ml-1" />
+            <Flame className="w-4 h-4 text-[#5A5854] shrink-0 ml-1" />
           </div>
 
-          <div className="bg-white p-2.5 rounded-lg border border-neutral-200 shadow-2xs flex items-center justify-between">
+          <div className="bg-white p-2.5 rounded-lg border border-[#E2E2DF] shadow-2xs flex items-center justify-between">
             <div className="min-w-0">
-              <span className="text-[10.5px] text-neutral-500 font-medium block truncate">加急催菜项</span>
-              <span className="font-mono font-black text-xs sm:text-sm text-neutral-900 block mt-0.5 truncate">
+              <span className="text-[10.5px] text-[#71767B] font-medium block truncate">加急催菜项</span>
+              <span className="tabular-nums font-black text-xs sm:text-sm text-[#111827] block mt-0.5 truncate">
                 {urgedDishCount} 件
               </span>
             </div>
-            <AlertCircle className={`w-4 h-4 text-neutral-700 shrink-0 ml-1 ${urgedDishCount > 0 ? 'animate-bounce' : ''}`} />
+            <AlertCircle className={`w-4 h-4 text-[#5A5854] shrink-0 ml-1 ${urgedDishCount > 0 ? 'animate-bounce' : ''}`} />
           </div>
         </div>
 
         {/* Section: Status Flow Nodes */}
-        <div className="bg-white rounded-lg border border-neutral-200 p-3 sm:p-3.5 shadow-2xs">
+        <div className="bg-white rounded-lg border border-[#E2E2DF] p-3 sm:p-3.5 shadow-2xs">
           <div className="flex items-center justify-between mb-2.5 flex-wrap gap-1.5">
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-neutral-900" />
-              <h3 className="font-black text-xs text-neutral-900">堂食履约流转阶段</h3>
+              <Layers className="w-4 h-4 text-[#111827]" />
+              <h3 className="font-black text-xs text-[#111827]">堂食履约流转阶段</h3>
             </div>
-            <span className="text-[10px] font-mono font-bold text-neutral-600 bg-neutral-100 px-2 py-0.5 rounded-md border border-neutral-200">
+            <span className="text-[10px] tabular-nums font-bold text-[#5A5854] bg-[#F6F6F4] px-2 py-0.5 rounded-md border border-[#E2E2DF]">
               当前: {flowNodes.find((n) => n.status === 'current')?.title || '出餐上桌中'}
             </span>
           </div>
@@ -446,44 +446,44 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
               const isCurrent = node.status === 'current';
               const isPending = node.status === 'pending';
 
-              let cardBg = 'bg-neutral-50 border-neutral-200 text-neutral-600';
-              let badgeColor = 'bg-neutral-200 text-neutral-600';
+              let cardBg = 'bg-[#FCFCFB] border-[#E2E2DF] text-[#5A5854]';
+              let badgeColor = 'bg-[#E2E2DF] text-[#5A5854]';
 
               if (isDone) {
-                cardBg = 'bg-white border-neutral-300 text-neutral-900';
-                badgeColor = 'bg-neutral-900 text-white font-bold';
+                cardBg = 'bg-white border-[#E2E2DF] text-[#111827]';
+                badgeColor = 'bg-[#111827] text-white font-bold';
               } else if (isCurrent) {
-                cardBg = 'bg-white border-neutral-900 ring-2 ring-neutral-900/10 shadow-xs text-neutral-900';
-                badgeColor = 'bg-neutral-900 text-white font-black animate-pulse';
+                cardBg = 'bg-white border-[#111827] ring-2 ring-[#111827]/10 shadow-xs text-[#111827]';
+                badgeColor = 'bg-[#111827] text-white font-black animate-pulse';
               }
 
               return (
                 <div
                   key={node.id || idx}
                   onClick={() => handleAdvanceFlowNode(node.nodeKey)}
-                  className={`p-2 sm:p-2.5 rounded-lg border ${cardBg} flex flex-col justify-between transition cursor-pointer hover:border-neutral-900 group min-h-[72px]`}
+                  className={`p-2 sm:p-2.5 rounded-lg border ${cardBg} flex flex-col justify-between transition cursor-pointer hover:border-[#111827] group min-h-[72px]`}
                   title="点击切换为此流转节点"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className={`text-[9.5px] font-mono font-bold px-1.5 py-0.2 rounded-md ${badgeColor}`}>
+                      <span className={`text-[9.5px] tabular-nums font-bold px-1.5 py-0.2 rounded-md ${badgeColor}`}>
                         阶段 {idx + 1}
                       </span>
-                      {isDone && <CheckCircle2 className="w-3.5 h-3.5 text-neutral-900 shrink-0" />}
-                      {isCurrent && <span className="w-2 h-2 rounded-full bg-neutral-900 animate-ping shrink-0" />}
+                      {isDone && <CheckCircle2 className="w-3.5 h-3.5 text-[#111827] shrink-0" />}
+                      {isCurrent && <span className="w-2 h-2 rounded-full bg-[#111827] animate-ping shrink-0" />}
                     </div>
 
-                    <h4 className="font-bold text-xs mt-1 group-hover:text-neutral-900 truncate">
+                    <h4 className="font-bold text-xs mt-1 group-hover:text-[#111827] truncate">
                       {node.title}
                     </h4>
-                    <p className="text-[10px] leading-snug text-neutral-500 line-clamp-2">
+                    <p className="text-[10px] leading-snug text-[#71767B] line-clamp-2">
                       {node.description}
                     </p>
                   </div>
 
-                  <div className="pt-1.5 mt-1.5 border-t border-neutral-100 flex items-center justify-between text-[9.5px] font-mono text-neutral-400">
+                  <div className="pt-1.5 mt-1.5 border-t border-[#F6F6F4] flex items-center justify-between text-[9.5px] tabular-nums text-[#8A9096]">
                     <span>{node.time || '--:--'}</span>
-                    <span className="font-bold text-neutral-600">{isDone ? '已核验' : isCurrent ? '进行中' : '待流转'}</span>
+                    <span className="font-bold text-[#5A5854]">{isDone ? '已核验' : isCurrent ? '进行中' : '待流转'}</span>
                   </div>
                 </div>
               );
@@ -492,19 +492,19 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
         </div>
 
         {/* Section: Dishes Preparation & Serving Status */}
-        <div className="bg-white rounded-lg border border-neutral-200 overflow-hidden shadow-2xs">
+        <div className="bg-white rounded-lg border border-[#E2E2DF] overflow-hidden shadow-2xs">
           {/* List Header & Station Filter */}
-          <div className="p-3 border-b border-neutral-200 flex items-center justify-between gap-2 flex-wrap bg-neutral-50">
+          <div className="p-3 border-b border-[#E2E2DF] flex items-center justify-between gap-2 flex-wrap bg-[#FCFCFB]">
             <div className="flex items-center gap-2">
-              <ChefHat className="w-4 h-4 text-neutral-900" />
-              <h3 className="font-black text-xs text-neutral-900">
+              <ChefHat className="w-4 h-4 text-[#111827]" />
+              <h3 className="font-black text-xs text-[#111827]">
                 菜品出餐与上桌清单 ({dishes.length}道菜品)
               </h3>
             </div>
 
             {/* Station Filter Pills */}
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 max-w-full">
-              <span className="text-[11px] text-neutral-500 font-bold shrink-0">档口:</span>
+              <span className="text-[11px] text-[#71767B] font-bold shrink-0">档口:</span>
               {stations.map((st) => (
                 <button
                   key={st}
@@ -512,8 +512,8 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
                   onClick={() => setFilterStation(st)}
                   className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
                     filterStation === st
-                      ? 'bg-neutral-900 text-white'
-                      : 'bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-100'
+                      ? 'bg-[#111827] text-white'
+                      : 'bg-white border border-[#E2E2DF] text-[#5A5854] hover:bg-[#F6F6F4]'
                   }`}
                 >
                   {st === 'all' ? '全部档口' : st}
@@ -523,10 +523,10 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
           </div>
 
           {/* Dishes List */}
-          <div className="divide-y divide-neutral-100">
+          <div className="divide-y divide-[#F6F6F4]">
             {filteredDishes.length === 0 ? (
-              <div className="p-8 text-center text-neutral-400 space-y-2">
-                <UtensilsCrossed className="w-8 h-8 mx-auto text-neutral-300" />
+              <div className="p-8 text-center text-[#8A9096] space-y-2">
+                <UtensilsCrossed className="w-8 h-8 mx-auto text-[#E2E2DF]" />
                 <p>暂无符合筛选档口的菜品</p>
               </div>
             ) : (
@@ -543,56 +543,56 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
                   <div
                     key={dish.id || idx}
                     className={`p-3 transition-colors flex flex-col gap-2.5 ${
-                      isUrged ? 'bg-neutral-100/80' : isServed ? 'bg-neutral-50/50' : 'hover:bg-neutral-50'
+                      isUrged ? 'bg-[#F6F6F4]/80' : isServed ? 'bg-[#FCFCFB]/50' : 'hover:bg-[#FCFCFB]'
                     }`}
                   >
                     {/* Top Row: Index + Title + Price + Tags */}
                     <div className="flex items-start gap-2.5">
-                      <div className="w-5 h-5 rounded-md bg-neutral-100 border border-neutral-200 flex items-center justify-center shrink-0 font-mono font-bold text-xs text-neutral-700">
+                      <div className="w-5 h-5 rounded-md bg-[#F6F6F4] border border-[#E2E2DF] flex items-center justify-center shrink-0 tabular-nums font-bold text-xs text-[#5A5854]">
                         {idx + 1}
                       </div>
 
                       <div className="flex-1 min-w-0 space-y-1">
                         <div className="flex items-center justify-between gap-1.5">
                           <div className="flex items-center gap-1.5 flex-wrap min-w-0">
-                            <span className="font-bold text-xs sm:text-sm text-neutral-900 truncate">
+                            <span className="font-bold text-xs sm:text-sm text-[#111827] truncate">
                               {dish.name}
                             </span>
-                            <span className="font-mono font-bold text-xs text-neutral-400 shrink-0">
+                            <span className="tabular-nums font-bold text-xs text-[#8A9096] shrink-0">
                               x{dish.quantity}
                             </span>
                             {dish.station && (
-                              <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-md bg-neutral-100 text-neutral-600 border border-neutral-200 shrink-0">
+                              <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-md bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF] shrink-0">
                                 {dish.station}
                               </span>
                             )}
                             {dish.isChefSpecial && (
-                              <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-md bg-neutral-900 text-white shrink-0">
+                              <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-md bg-[#111827] text-white shrink-0">
                                 招牌现制
                               </span>
                             )}
                           </div>
 
-                          <span className="font-mono text-xs sm:text-sm text-neutral-900 font-black shrink-0">
+                          <span className="tabular-nums text-xs sm:text-sm text-[#111827] font-black shrink-0">
                             ¥{(dish.price * dish.quantity).toFixed(2)}
                           </span>
                         </div>
 
                         {dish.options && (
-                          <p className="text-[11px] text-neutral-500 truncate">
-                            规格要求: <span className="text-neutral-700 font-medium">{dish.options}</span>
+                          <p className="text-[11px] text-[#71767B] truncate">
+                            规格要求: <span className="text-[#5A5854] font-medium">{dish.options}</span>
                           </p>
                         )}
 
                         {/* Progress Bar */}
                         <div className="pt-0.5 space-y-1">
                           <div className="flex items-center justify-between text-[10px]">
-                            <span className="text-neutral-400">制作出餐进度:</span>
-                            <span className="font-mono font-bold text-neutral-900">{progress}%</span>
+                            <span className="text-[#8A9096]">制作出餐进度:</span>
+                            <span className="tabular-nums font-bold text-[#111827]">{progress}%</span>
                           </div>
-                          <div className="h-1.5 w-full bg-neutral-100 rounded-full overflow-hidden border border-neutral-200">
+                          <div className="h-1.5 w-full bg-[#F6F6F4] rounded-full overflow-hidden border border-[#E2E2DF]">
                             <div
-                              className="h-full bg-neutral-900 transition duration-500 rounded-full"
+                              className="h-full bg-[#111827] transition duration-500 rounded-full"
                               style={{ width: `${progress}%` }}
                             />
                           </div>
@@ -601,33 +601,33 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
                     </div>
 
                     {/* Bottom Row: Status Badge & Interactive Action Buttons */}
-                    <div className="pt-2 border-t border-neutral-100 flex items-center justify-between gap-2 flex-wrap">
+                    <div className="pt-2 border-t border-[#F6F6F4] flex items-center justify-between gap-2 flex-wrap">
                       {/* Left: Status Badge */}
                       <div className="min-w-0">
                         {isServed && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-neutral-900 text-white font-bold text-xs">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#111827] text-white font-bold text-xs">
                             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                             <span>已上桌</span>
-                            {dish.serveTime && <span className="font-mono font-normal text-[10px] text-neutral-300">({dish.serveTime})</span>}
+                            {dish.serveTime && <span className="tabular-nums font-normal text-[10px] text-[#E2E2DF]">({dish.serveTime})</span>}
                           </span>
                         )}
 
                         {isCooking && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-neutral-100 text-neutral-700 border border-neutral-200 font-bold text-xs">
-                            <Flame className="w-3.5 h-3.5 text-neutral-700 shrink-0" />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF] font-bold text-xs">
+                            <Flame className="w-3.5 h-3.5 text-[#5A5854] shrink-0" />
                             <span>烹饪制作中</span>
                           </span>
                         )}
 
                         {isReady && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-neutral-100 text-neutral-800 border border-neutral-200 font-bold text-xs">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#F6F6F4] text-[#111827] border border-[#E2E2DF] font-bold text-xs">
                             <Sparkles className="w-3.5 h-3.5 shrink-0" />
                             <span>待出餐上桌</span>
                           </span>
                         )}
 
                         {isUrged && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-neutral-900 text-white font-bold text-xs animate-pulse">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#111827] text-white font-bold text-xs animate-pulse">
                             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                             <span>催单加急中</span>
                           </span>
@@ -642,8 +642,8 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
                           onClick={() => handleToggleDishStatus(originalIndex)}
                           className={`px-3 py-1.5 rounded-md font-bold text-xs flex items-center gap-1 transition cursor-pointer shadow-2xs whitespace-nowrap ${
                             isServed
-                              ? 'bg-white text-neutral-700 hover:bg-neutral-100 border border-neutral-200'
-                              : 'bg-neutral-900 text-white hover:bg-black shadow-[0_2px_0_#404040] active:translate-y-0.5 active:shadow-none'
+                              ? 'bg-white text-[#5A5854] hover:bg-[#F6F6F4] border border-[#E2E2DF]'
+                              : 'bg-[#111827] text-white hover:bg-black shadow-[0_2px_0_#404040] active:translate-y-0.5 active:shadow-none'
                           }`}
                           title={isServed ? '点击撤回为烹饪制作状态' : '点击确认该菜品已送至桌台'}
                         >
@@ -656,7 +656,7 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
                           <button
                             type="button"
                             onClick={(e) => handleUrgeDish(originalIndex, e)}
-                            className="px-2.5 py-1.5 bg-white hover:bg-neutral-100 border border-neutral-200 text-neutral-700 rounded-md font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap shadow-2xs"
+                            className="px-2.5 py-1.5 bg-white hover:bg-[#F6F6F4] border border-[#E2E2DF] text-[#5A5854] rounded-md font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap shadow-2xs"
                             title="向后厨发送加急出餐催促"
                           >
                             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
@@ -674,17 +674,17 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
       </div>
 
       {/* Bottom Fixed Action Footer */}
-      <div className="bg-white border-t border-neutral-200 p-2.5 sm:p-3 flex flex-col gap-2 shrink-0 z-20 shadow-xs">
-        <div className="flex items-center justify-between text-xs text-neutral-500">
+      <div className="bg-white border-t border-[#E2E2DF] p-2.5 sm:p-3 flex flex-col gap-2 shrink-0 z-20 shadow-xs">
+        <div className="flex items-center justify-between text-xs text-[#71767B]">
           <div className="flex items-center gap-1.5">
-            <Info className="w-3.5 h-3.5 text-neutral-700 shrink-0" />
+            <Info className="w-3.5 h-3.5 text-[#5A5854] shrink-0" />
             <span>
-              目前出餐完成率: <strong className="text-neutral-900 font-bold">{totalDishCount > 0 ? Math.round((servedDishCount / totalDishCount) * 100) : 0}%</strong> ({servedDishCount}/{totalDishCount} 件)
+              目前出餐完成率: <strong className="text-[#111827] font-bold">{totalDishCount > 0 ? Math.round((servedDishCount / totalDishCount) * 100) : 0}%</strong> ({servedDishCount}/{totalDishCount} 件)
             </span>
           </div>
-          <div className="w-24 sm:w-32 bg-neutral-100 h-1.5 rounded-full overflow-hidden border border-neutral-200">
+          <div className="w-24 sm:w-32 bg-[#F6F6F4] h-1.5 rounded-full overflow-hidden border border-[#E2E2DF]">
             <div
-              className="bg-neutral-900 h-full rounded-full transition duration-slow"
+              className="bg-[#111827] h-full rounded-full transition duration-slow"
               style={{ width: `${totalDishCount > 0 ? (servedDishCount / totalDishCount) * 100 : 0}%` }}
             />
           </div>
@@ -695,7 +695,7 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
             type="button"
             onClick={handleMarkAllServed}
             disabled={servedDishCount === totalDishCount}
-            className="px-2 py-1.5 sm:py-2 bg-neutral-900 hover:bg-black disabled:opacity-40 text-white rounded-md font-black text-xs flex items-center justify-center gap-1 cursor-pointer transition shadow-[0_2px_0_#404040] active:translate-y-0.5 active:shadow-none whitespace-nowrap truncate"
+            className="px-2 py-1.5 sm:py-2 bg-[#111827] hover:bg-black disabled:opacity-40 text-white rounded-md font-black text-xs flex items-center justify-center gap-1 cursor-pointer transition shadow-[0_2px_0_#404040] active:translate-y-0.5 active:shadow-none whitespace-nowrap truncate"
             title="一键将全部菜品更新为已出齐上桌"
           >
             <CheckCircle2 className="w-3.5 h-3.5 text-white shrink-0" />
@@ -711,17 +711,17 @@ export const TableDishProgressView: React.FC<TableDishProgressViewProps> = ({
               });
               showToast(`全单催菜广播已发送至餐车后厨KDS！`);
             }}
-            className="px-2 py-1.5 sm:py-2 bg-white hover:bg-neutral-100 text-neutral-800 border border-neutral-200 rounded-md font-bold text-xs flex items-center justify-center gap-1 cursor-pointer transition-colors whitespace-nowrap truncate shadow-2xs"
+            className="px-2 py-1.5 sm:py-2 bg-white hover:bg-[#F6F6F4] text-[#111827] border border-[#E2E2DF] rounded-md font-bold text-xs flex items-center justify-center gap-1 cursor-pointer transition-colors whitespace-nowrap truncate shadow-2xs"
             title="通过车载语音和屏幕广播全单催促后厨出餐"
           >
-            <BellRing className="w-3.5 h-3.5 text-neutral-600 shrink-0" />
+            <BellRing className="w-3.5 h-3.5 text-[#5A5854] shrink-0" />
             <span className="truncate">全单催菜</span>
           </button>
 
           <button
             type="button"
             onClick={onBack}
-            className="px-2 py-1.5 sm:py-2 bg-white hover:bg-neutral-100 text-neutral-700 border border-neutral-200 rounded-md font-bold text-xs flex items-center justify-center gap-1 cursor-pointer transition-colors whitespace-nowrap truncate shadow-2xs"
+            className="px-2 py-1.5 sm:py-2 bg-white hover:bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF] rounded-md font-bold text-xs flex items-center justify-center gap-1 cursor-pointer transition-colors whitespace-nowrap truncate shadow-2xs"
             title="返回桌台看板主厅"
           >
             <span className="truncate">返回大厅</span>

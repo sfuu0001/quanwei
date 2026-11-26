@@ -49,7 +49,7 @@ export const SkuEditDetailModal: React.FC<SkuEditDetailModalProps> = ({
             return <rect key={idx} x={x} y="2" width={w} height="30" fill="#111111" />;
           })}
         </svg>
-        <span className="font-mono font-label-micro font-bold text-text-prominent tracking-widest mt-0.5">
+        <span className="tabular-nums font-label-micro font-bold text-text-prominent tracking-widest mt-0.5">
           {skuCode}
         </span>
       </div>
@@ -171,7 +171,7 @@ export const SkuEditDetailModal: React.FC<SkuEditDetailModalProps> = ({
               {renderBarcodeSvg(formData.sku)}
               <div className="flex flex-col items-center">
                 <QrCode className="w-11 h-11 text-text-prominent" />
-                <span className="font-mono font-label-micro text-text-muted mt-0.5">{formData.sku}</span>
+                <span className="tabular-nums font-label-micro text-text-muted mt-0.5">{formData.sku}</span>
               </div>
             </div>
           </div>
@@ -255,7 +255,7 @@ export const SkuEditDetailModal: React.FC<SkuEditDetailModalProps> = ({
                   type="number"
                   value={formData.shelfLifeDays}
                   onChange={(e) => setFormData({ ...formData, shelfLifeDays: Number(e.target.value) })}
-                  className="w-full h-8 px-2 bg-card-bg border border-border-main rounded-console font-mono font-label-sm text-text-prominent focus:outline-none focus:border-dark-container"
+                  className="w-full h-8 px-2 bg-card-bg border border-border-main rounded-console tabular-nums font-label-sm text-text-prominent focus:outline-none focus:border-dark-container"
                 />
               </div>
 
@@ -276,7 +276,7 @@ export const SkuEditDetailModal: React.FC<SkuEditDetailModalProps> = ({
                   type="number"
                   value={formData.safetyStock}
                   onChange={(e) => setFormData({ ...formData, safetyStock: Number(e.target.value) })}
-                  className="w-full h-8 px-2 bg-card-bg border border-border-main rounded-console font-mono font-code-num font-bold text-signal-critical-text focus:outline-none focus:border-dark-container"
+                  className="w-full h-8 px-2 bg-card-bg border border-border-main rounded-console tabular-nums font-code-num font-bold text-signal-critical-text focus:outline-none focus:border-dark-container"
                 />
               </div>
 
@@ -286,7 +286,7 @@ export const SkuEditDetailModal: React.FC<SkuEditDetailModalProps> = ({
                   type="number"
                   value={formData.reorderSuggestion}
                   onChange={(e) => setFormData({ ...formData, reorderSuggestion: Number(e.target.value) })}
-                  className="w-full h-8 px-2 bg-card-bg border border-border-main rounded-console font-mono font-label-sm text-text-prominent focus:outline-none focus:border-dark-container"
+                  className="w-full h-8 px-2 bg-card-bg border border-border-main rounded-console tabular-nums font-label-sm text-text-prominent focus:outline-none focus:border-dark-container"
                 />
               </div>
 
@@ -296,7 +296,7 @@ export const SkuEditDetailModal: React.FC<SkuEditDetailModalProps> = ({
                   type="text"
                   value={formData.batchNo || ''}
                   onChange={(e) => setFormData({ ...formData, batchNo: e.target.value })}
-                  className="w-full h-8 px-2 bg-card-bg border border-border-main rounded-console font-mono font-label-sm text-text-prominent focus:outline-none focus:border-dark-container"
+                  className="w-full h-8 px-2 bg-card-bg border border-border-main rounded-console tabular-nums font-label-sm text-text-prominent focus:outline-none focus:border-dark-container"
                 />
               </div>
 
@@ -325,7 +325,7 @@ export const SkuEditDetailModal: React.FC<SkuEditDetailModalProps> = ({
                     <div>
                       <span className="font-bold text-text-prominent">{log.field}: </span>
                       <span className="text-text-secondary mr-1">{log.before}</span>
-                      <span className="font-mono font-bold text-signal-live-strong">→ {log.after}</span>
+                      <span className="tabular-nums font-bold text-signal-live-strong">→ {log.after}</span>
                     </div>
                     <div className="font-label-micro text-text-muted whitespace-nowrap">
                       {log.operator} · {log.timestamp}

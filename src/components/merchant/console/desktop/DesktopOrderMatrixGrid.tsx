@@ -64,7 +64,7 @@ export const DesktopOrderMatrixGrid: React.FC<DesktopOrderMatrixGridProps> = ({
                 const net = o.netEarn !== undefined ? o.netEarn : o.totalAmount;
                 return (
                   <tr key={o.id} className="hover:bg-[#fafaf8] transition-colors">
-                    <td className="py-2.5 px-3 font-bold text-[#1a1c1c] font-mono tabular-nums">{o.orderNo}</td>
+                    <td className="py-2.5 px-3 font-bold text-[#1a1c1c] tabular-nums">{o.orderNo}</td>
                     <td className="py-2.5 px-3">
                       <div className="flex items-center gap-1.5">
                         {channel === 'dine_in' && (
@@ -95,7 +95,7 @@ export const DesktopOrderMatrixGrid: React.FC<DesktopOrderMatrixGridProps> = ({
                     <td className="py-2.5 px-3 text-[#707068]">{o.createdTime || '刚刚'}</td>
                     <td className="py-2.5 px-3 text-right">
                       <div className="flex flex-col items-end">
-                        <span className="font-bold text-[#1a1c1c] font-mono tabular-nums">¥{o.totalAmount.toFixed(2)}</span>
+                        <span className="font-bold text-[#1a1c1c] tabular-nums">¥{o.totalAmount.toFixed(2)}</span>
                         <span className="text-[10px] text-[#047857]">净: ¥{net.toFixed(2)}</span>
                       </div>
                     </td>

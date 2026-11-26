@@ -229,7 +229,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
           <button
             type="button"
             onClick={handleSaveAll}
-            className="px-3 py-1.5 bg-[#111827] hover:bg-neutral-800 text-white text-xs font-medium rounded-[2px] transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap shadow-xs"
+            className="px-3 py-1.5 bg-[#111827] hover:bg-[#111827] text-white text-xs font-medium rounded-[2px] transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap shadow-xs"
           >
             <Save className="w-3.5 h-3.5" />
             <span>保存全部分类设置</span>
@@ -273,7 +273,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
                 <span>{cfg.categoryName}</span>
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
-                    isEnabled ? 'bg-emerald-500' : 'bg-neutral-300'
+                    isEnabled ? 'bg-emerald-500' : 'bg-[#E2E2DF]'
                   }`}
                   title={isEnabled ? '已启用品牌弹窗' : '已停用'}
                 />
@@ -339,7 +339,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
             <button
               type="button"
               onClick={handleCreateCustomCategory}
-              className="px-3 py-1.5 rounded-[2px] text-xs font-medium bg-[#111827] hover:bg-neutral-800 text-white cursor-pointer"
+              className="px-3 py-1.5 rounded-[2px] text-xs font-medium bg-[#111827] hover:bg-[#111827] text-white cursor-pointer"
             >
               确认创建并开始配置
             </button>
@@ -613,7 +613,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
               <button
                 type="button"
                 onClick={handleAddCraftTag}
-                className="px-2 py-1 bg-[#111827] text-white text-xs font-medium rounded-[2px] cursor-pointer hover:bg-neutral-800"
+                className="px-2 py-1 bg-[#111827] text-white text-xs font-medium rounded-[2px] cursor-pointer hover:bg-[#111827]"
               >
                 添加
               </button>
@@ -634,7 +634,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
                   key={i}
                   onClick={() => updateCurrentConfig({ coverImageUrl: img.url })}
                   className={`group relative h-18 rounded-[2px] overflow-hidden cursor-pointer border transition ${
-                    isCurrent ? 'border-[#111827] ring-1 ring-[#111827]' : 'border-[#e6e6e4] hover:border-neutral-400'
+                    isCurrent ? 'border-[#111827] ring-1 ring-[#111827]' : 'border-[#e6e6e4] hover:border-[#8A9096]'
                   }`}
                 >
                   <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async" src={img.url} alt={img.label} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
@@ -684,7 +684,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
             <button
               type="button"
               onClick={handleSaveAll}
-              className="px-3.5 py-1.5 bg-[#111827] hover:bg-neutral-800 text-white text-xs font-medium rounded-[2px] transition shadow-xs cursor-pointer flex items-center gap-1.5"
+              className="px-3.5 py-1.5 bg-[#111827] hover:bg-[#111827] text-white text-xs font-medium rounded-[2px] transition shadow-xs cursor-pointer flex items-center gap-1.5"
             >
               <Save className="w-3.5 h-3.5" />
               <span>保存配置生效</span>

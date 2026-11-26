@@ -739,7 +739,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                           <button
                             type="button"
                             onClick={() => setActiveModalId('ord-9821')}
-                            className="h-6 px-2 bg-neutral-900 hover:bg-black text-white text-[11px] font-medium rounded-[2px] transition cursor-pointer whitespace-nowrap"
+                            className="h-6 px-2 bg-[#111827] hover:bg-black text-white text-[11px] font-medium rounded-[2px] transition cursor-pointer whitespace-nowrap"
                           >
                             呼叫传菜
                           </button>
@@ -814,7 +814,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                           <button
                             type="button"
                             onClick={() => showLocalToast('已分配并开启 #04 号智能保温柜')}
-                            className="h-6 px-2 bg-neutral-900 hover:bg-black text-white text-[11px] font-medium rounded-[2px] transition cursor-pointer whitespace-nowrap"
+                            className="h-6 px-2 bg-[#111827] hover:bg-black text-white text-[11px] font-medium rounded-[2px] transition cursor-pointer whitespace-nowrap"
                           >
                             移入保温柜
                           </button>
@@ -831,7 +831,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                 >
                   <div className="flex items-center justify-between pb-1.5 border-b border-[#f0f0eb]">
                     <div className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-neutral-400" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#8A9096]" />
                       <span className="font-bold text-xs text-[#111110]">
                         #UR-PCK-1088
                       </span>
@@ -885,7 +885,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                           <button
                             type="button"
                             onClick={() => showLocalToast('订单已接入产线排期')}
-                            className="h-6 px-2 bg-neutral-900 hover:bg-black text-white text-[11px] font-medium rounded-[2px] transition cursor-pointer whitespace-nowrap"
+                            className="h-6 px-2 bg-[#111827] hover:bg-black text-white text-[11px] font-medium rounded-[2px] transition cursor-pointer whitespace-nowrap"
                           >
                             接单排产
                           </button>
@@ -1136,7 +1136,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                         <button
                           type="button"
                           onClick={() => showLocalToast('A1 台位已激活并分发点餐码')}
-                          className="h-6 px-2.5 bg-neutral-900 hover:bg-black text-white text-[11px] font-medium rounded-[2px] transition cursor-pointer whitespace-nowrap"
+                          className="h-6 px-2.5 bg-[#111827] hover:bg-black text-white text-[11px] font-medium rounded-[2px] transition cursor-pointer whitespace-nowrap"
                         >
                           一键开台
                         </button>
@@ -1213,7 +1213,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                           <button
                             type="button"
                             onClick={() => showLocalToast('A2 正在打印结账小票')}
-                            className="h-6 px-2 bg-neutral-900 hover:bg-black text-white text-[11px] font-medium rounded-[2px] transition cursor-pointer whitespace-nowrap"
+                            className="h-6 px-2 bg-[#111827] hover:bg-black text-white text-[11px] font-medium rounded-[2px] transition cursor-pointer whitespace-nowrap"
                           >
                             结账翻台
                           </button>

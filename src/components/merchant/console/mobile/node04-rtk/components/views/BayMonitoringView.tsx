@@ -186,14 +186,14 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
         {/* 顶栏: 仓号 + 状态 */}
         <div className="flex items-center justify-between w-full h-4.5 shrink-0">
           <div className="flex items-baseline gap-0.5">
-            <span className="font-mono font-bold text-[14px] sm:text-[15px] text-[#0f172a] leading-none">
+            <span className="tabular-nums font-bold text-[14px] sm:text-[15px] text-[#0f172a] leading-none">
               <CashRegisterTicker value={locker.bayNumber} />
             </span>
-            <span className="text-[9px] font-mono text-[#64748b] leading-none">仓</span>
+            <span className="text-[9px] tabular-nums text-[#64748b] leading-none">仓</span>
           </div>
 
           <span
-            className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-[3px] leading-tight flex items-center justify-center shrink-0 ${
+            className={`text-[9px] tabular-nums font-bold px-1.5 py-0.2 rounded-[3px] leading-tight flex items-center justify-center shrink-0 ${
               isOpen
                 ? 'bg-[#dc2626] text-white animate-rush-flash'
                 : locker.status === 'ready'
@@ -268,23 +268,23 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
 
           <div className="h-4 flex items-center justify-center shrink-0">
             {isOpen ? (
-              <span className="text-[9px] font-mono font-bold text-[#dc2626] leading-none animate-pulse">
+              <span className="text-[9px] tabular-nums font-bold text-[#dc2626] leading-none animate-pulse">
                 已弹开
               </span>
             ) : locker.status === 'ready' && locker.pickupCode ? (
-              <span className="text-[9.5px] font-mono font-bold bg-[#006699] px-1.5 py-0.2 rounded-[2px] text-white tracking-wider leading-none shadow-2xs animate-status-glow">
+              <span className="text-[9.5px] tabular-nums font-bold bg-[#006699] px-1.5 py-0.2 rounded-[2px] text-white tracking-wider leading-none shadow-2xs animate-status-glow">
                 <CashRegisterTicker value={`#${locker.pickupCode}`} />
               </span>
             ) : locker.status === 'holding' && locker.orderId ? (
-              <span className="text-[9.5px] font-mono font-bold text-[#b45309] leading-none">
+              <span className="text-[9.5px] tabular-nums font-bold text-[#b45309] leading-none">
                 <CashRegisterTicker value={`#${locker.orderId.slice(-4)}`} />
               </span>
             ) : isCold ? (
-              <span className="text-[9px] font-mono text-[#0f766e] font-bold leading-none">
+              <span className="text-[9px] tabular-nums text-[#0f766e] font-bold leading-none">
                 <CashRegisterTicker value="4°C冷藏" />
               </span>
             ) : (
-              <span className="text-[9px] font-mono text-[#94a3b8] leading-none">
+              <span className="text-[9px] tabular-nums text-[#94a3b8] leading-none">
                 空闲
               </span>
             )}
@@ -292,7 +292,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
         </div>
 
         {/* 底栏: 温度与门锁 (动态遥测心跳) */}
-        <div className="h-4 shrink-0 flex items-center justify-between w-full text-[9.5px] font-mono border-t border-[#f1f5f9] pt-0.5 mt-auto">
+        <div className="h-4 shrink-0 flex items-center justify-between w-full text-[9.5px] tabular-nums border-t border-[#f1f5f9] pt-0.5 mt-auto">
           <div className="flex items-center gap-1">
             <span
               className={`w-1.5 h-1.5 rounded-full ${
@@ -364,7 +364,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
               <div className="absolute right-0 top-full mt-1.5 w-52 bg-white rounded-md shadow-lg border border-slate-200 p-1.5 z-40 flex flex-col gap-1 animate-in fade-in zoom-in-95 text-left">
                 <div className="px-2 py-1 text-[9.5px] font-semibold text-slate-400 border-b border-slate-100 flex items-center justify-between">
                   <span>柜位与车载操作</span>
-                  <span className="font-mono text-[9px] text-[#006699]">{activeTab === 'lockers' ? '九宫格' : '餐车'}</span>
+                  <span className="tabular-nums text-[9px] text-[#006699]">{activeTab === 'lockers' ? '九宫格' : '餐车'}</span>
                 </div>
 
                 {/* 1. 批量弹开待取仓 */}
@@ -380,7 +380,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                     <span className="material-symbols-outlined text-[14px] text-[#0284c7]">lock_open</span>
                     <span>一键弹开待取</span>
                   </div>
-                  <span className="font-mono text-[9.5px] bg-[#f0f9ff] text-[#0284c7] px-1.5 py-0.2 rounded font-bold">
+                  <span className="tabular-nums text-[9.5px] bg-[#f0f9ff] text-[#0284c7] px-1.5 py-0.2 rounded font-bold">
                     {counts.ready}仓
                   </span>
                 </button>
@@ -401,7 +401,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                       <span className="material-symbols-outlined text-[14px] text-[#006699]">swap_vert</span>
                       <span>切换单元 ({activeUnit === 'A' ? '切至B组' : '切至A组'})</span>
                     </div>
-                    <span className="font-mono text-[9.5px] bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded font-bold">
+                    <span className="tabular-nums text-[9.5px] bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded font-bold">
                       当前{activeUnit}组
                     </span>
                   </button>
@@ -424,7 +424,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                     </span>
                     <span>{activeTab === 'lockers' ? '餐车站格与遥测' : '返回机柜九宫格'}</span>
                   </div>
-                  <span className="font-mono text-[9.5px] text-slate-400">
+                  <span className="tabular-nums text-[9.5px] text-slate-400">
                     {activeTab === 'lockers' ? '车载' : '机柜'}
                   </span>
                 </button>
@@ -488,7 +488,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                       </span>
                       <span className="leading-none">{current.label}</span>
                       <span
-                        className={`font-mono text-[9.5px] px-1.5 py-0.2 rounded font-bold leading-none ${
+                        className={`tabular-nums text-[9.5px] px-1.5 py-0.2 rounded font-bold leading-none ${
                           filterType !== 'all'
                             ? 'bg-[#006699] text-white'
                             : `bg-[#f1f5f9] ${current.countColor}`
@@ -509,7 +509,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                       <div className="absolute top-full left-0 mt-1 z-30 w-44 bg-white rounded-[6px] shadow-lg border border-slate-200 p-1 flex flex-col gap-0.5 animate-in fade-in zoom-in-95 text-left">
                         <div className="px-2 py-1 text-[9.5px] font-semibold text-slate-400 border-b border-slate-100 flex items-center justify-between">
                           <span>格口分类</span>
-                          <span className="font-mono text-[9px] text-[#006699]">CATEGORY</span>
+                          <span className="tabular-nums text-[9px] text-[#006699]">CATEGORY</span>
                         </div>
                         {filterOptions.map((opt) => {
                           const isSelected = filterType === opt.id;
@@ -550,7 +550,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                                 <span>{opt.label}</span>
                               </div>
                               <span
-                                className={`font-mono text-[9.5px] px-1.5 py-0.2 rounded font-bold ${
+                                className={`tabular-nums text-[9.5px] px-1.5 py-0.2 rounded font-bold ${
                                   isSelected
                                     ? 'bg-[#006699] text-white'
                                     : `bg-[#f1f5f9] ${opt.countColor}`
@@ -582,7 +582,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
               />
               {searchQuery && (
                 <div className="absolute right-1 flex items-center gap-0.5">
-                  <span className="font-mono text-[9px] text-[#006699] font-bold bg-sky-50 px-1 py-0.2 rounded leading-none">
+                  <span className="tabular-nums text-[9px] text-[#006699] font-bold bg-sky-50 px-1 py-0.2 rounded leading-none">
                     <CashRegisterTicker value={`${filteredLockers.length}仓`} />
                   </span>
                   <button
@@ -607,13 +607,13 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar font-['Hanken_Grotesk'] text-[#334155] shrink-0">
             <div className="flex items-center gap-0.5 shrink-0">
               <span className="text-[#64748b] text-[10px]">总数</span>
-              <strong className="font-mono text-[#0f172a] text-[11px]"><CashRegisterTicker value={lockers.length} /></strong>
+              <strong className="tabular-nums text-[#0f172a] text-[11px]"><CashRegisterTicker value={lockers.length} /></strong>
             </div>
             <span className="text-slate-200">|</span>
             <div className="flex items-center gap-0.5 shrink-0">
               <span className="w-1.5 h-1.5 rounded-full bg-[#0284c7]"></span>
               <span className="text-[#64748b] text-[10px]">待取</span>
-              <strong className="font-mono text-[#0284c7] text-[11px] font-bold">
+              <strong className="tabular-nums text-[#0284c7] text-[11px] font-bold">
                 <CashRegisterTicker value={counts.ready} />
               </strong>
             </div>
@@ -621,7 +621,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
             <div className="flex items-center gap-0.5 shrink-0">
               <span className="w-1.5 h-1.5 rounded-full bg-[#f59e0b]"></span>
               <span className="text-[#64748b] text-[10px]">保温</span>
-              <strong className="font-mono text-[#b45309] text-[11px] font-bold">
+              <strong className="tabular-nums text-[#b45309] text-[11px] font-bold">
                 <CashRegisterTicker value={counts.holding} />
               </strong>
             </div>
@@ -629,7 +629,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
             <div className="flex items-center gap-0.5 shrink-0">
               <span className="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
               <span className="text-[#64748b] text-[10px]">空闲</span>
-              <strong className="font-mono text-[#047857] text-[11px] font-bold">
+              <strong className="tabular-nums text-[#047857] text-[11px] font-bold">
                 <CashRegisterTicker value={counts.empty} />
               </strong>
             </div>
@@ -644,7 +644,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                 style={{ width: '99.8%' }}
               />
             </div>
-            <span className="font-mono font-bold text-[#006699] text-[10.5px]"><CashRegisterTicker value="99.8%" /></span>
+            <span className="tabular-nums font-bold text-[#006699] text-[10.5px]"><CashRegisterTicker value="99.8%" /></span>
           </div>
         </div>
       </div>
@@ -655,7 +655,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
           {/* 3×3 九宫格机柜卡片 */}
           <section className="flex flex-col w-full bg-white rounded-[4px] p-2.5 text-[#1e293b] shadow-2xs border border-[#d1d5db]">
             {/* 机柜顶栏 */}
-            <div className="flex items-center justify-between pb-1.5 border-b border-[#f1f3f5] text-[11px] font-mono shrink-0">
+            <div className="flex items-center justify-between pb-1.5 border-b border-[#f1f3f5] text-[11px] tabular-nums shrink-0">
               <div className="flex items-center gap-1.5 min-w-0">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10b981] opacity-75"></span>
@@ -707,7 +707,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                 }}
                 className="flex items-center justify-between py-2 px-2 text-[11px] text-[#475569] cursor-pointer hover:bg-[#f8fafc] rounded-[4px] transition-colors mt-1"
               >
-                <div className="flex items-center gap-1.5 font-mono">
+                <div className="flex items-center gap-1.5 tabular-nums">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
                   <span className="text-[#006699] font-bold">{selectedBayNumber}仓</span>
                   <span className="text-slate-300">·</span>
@@ -742,7 +742,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#006699] opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-[#006699]"></span>
                   </span>
-                  <span className="font-mono text-[14px] font-bold text-[#0f172a]">
+                  <span className="tabular-nums text-[14px] font-bold text-[#0f172a]">
                     <CashRegisterTicker value={`${selectedLocker.bayNumber}仓`} />
                   </span>
                   <span
@@ -777,7 +777,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1 font-mono text-[11px] text-[#0f172a] shrink-0">
+                <div className="flex items-center gap-1 tabular-nums text-[11px] text-[#0f172a] shrink-0">
                   <span className="text-[#64748b]">温湿度:</span>
                   <strong className="text-[#006699] flex items-center gap-0.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#006699] animate-pulse"></span>
@@ -793,12 +793,12 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                 <div className="flex items-center justify-between gap-1 bg-[#f8fafc] px-2 py-1 rounded-[3px] border border-[#f1f5f9] text-[11px]">
                   <div className="flex items-center gap-1.5">
                     <span className="text-[#64748b]">工单:</span>
-                    <span className="font-mono font-bold text-[#0f172a]"><CashRegisterTicker value={`#${selectedLocker.orderId}`} /></span>
+                    <span className="tabular-nums font-bold text-[#0f172a]"><CashRegisterTicker value={`#${selectedLocker.orderId}`} /></span>
                   </div>
                   {selectedLocker.pickupCode && (
                     <div className="flex items-center gap-1 ml-auto">
                       <span className="text-[#64748b]">取餐码:</span>
-                      <span className="font-mono font-bold bg-[#006699] text-white px-1.5 py-0.2 rounded text-[10.5px] shadow-2xs">
+                      <span className="tabular-nums font-bold bg-[#006699] text-white px-1.5 py-0.2 rounded text-[10.5px] shadow-2xs">
                         <CashRegisterTicker value={selectedLocker.pickupCode} />
                       </span>
                     </div>
@@ -863,12 +863,12 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                   5G·RTK 车载定位
                 </span>
               </div>
-              <span className="font-mono text-[10px] bg-[#ecfdf5] border border-[#a7f3d0] text-[#047857] px-1.5 py-0.2 rounded font-bold">
+              <span className="tabular-nums text-[10px] bg-[#ecfdf5] border border-[#a7f3d0] text-[#047857] px-1.5 py-0.2 rounded font-bold">
                 FIX 锁定
               </span>
             </div>
 
-            <div className="p-2.5 bg-[#f8fafc] rounded-[4px] border border-[#f1f5f9] space-y-1.5 font-mono text-[11px]">
+            <div className="p-2.5 bg-[#f8fafc] rounded-[4px] border border-[#f1f5f9] space-y-1.5 tabular-nums text-[11px]">
               <div className="flex justify-between text-[#475569]">
                 <span>驻车经纬度:</span>
                 <span className="text-[#0f172a] font-bold"><CashRegisterTicker value="31.24285° N, 121.46820° E" /></span>
@@ -915,7 +915,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
           <div className="bg-white p-3 rounded-[6px] border border-[#e5e7eb] shadow-2xs space-y-1.5">
             <div className="flex items-center justify-between font-bold text-[12px] text-[#0f172a]">
               <span>地磁泊位感知</span>
-              <span className="text-[10px] text-[#64748b] font-normal font-mono">
+              <span className="text-[10px] text-[#64748b] font-normal tabular-nums">
                 LoRaWAN 节点
               </span>
             </div>
@@ -926,7 +926,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                   <span className="font-bold text-[#0f172a]">P-01 (主格)</span>
                   <span className="text-[9.5px] text-[#047857] font-bold">餐车占用</span>
                 </div>
-                <div className="text-[9.5px] text-[#64748b] mt-0.5 font-mono">
+                <div className="text-[9.5px] text-[#64748b] mt-0.5 tabular-nums">
                   信号 -68dBm
                 </div>
               </div>

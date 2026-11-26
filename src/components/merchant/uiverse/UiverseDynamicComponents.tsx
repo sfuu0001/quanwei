@@ -15,14 +15,14 @@ export const UiverseLaserButton: React.FC<{
     emerald: 'shadow-[0_0_18px_rgba(16,185,129,0.45)] hover:shadow-[0_0_24px_rgba(16,185,129,0.7)] border-emerald-400 text-emerald-300',
     amber: 'shadow-[0_0_18px_rgba(245,158,11,0.45)] hover:shadow-[0_0_24px_rgba(245,158,11,0.7)] border-amber-400 text-amber-300',
     rose: 'shadow-[0_0_18px_rgba(244,63,94,0.5)] hover:shadow-[0_0_24px_rgba(244,63,94,0.8)] border-rose-400 text-rose-300',
-    dark: 'shadow-[0_0_15px_rgba(255,255,255,0.15)] hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] border-neutral-600 text-white'
+    dark: 'shadow-[0_0_15px_rgba(255,255,255,0.15)] hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] border-[#5A5854] text-white'
   };
 
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`relative group overflow-hidden px-3.5 py-1.5 rounded-full bg-neutral-950 font-mono text-xs font-bold border transition duration-slow cursor-pointer active:scale-95 flex items-center gap-1.5 ${glowMap[variant]} ${className}`}
+      className={`relative group overflow-hidden px-3.5 py-1.5 rounded-full bg-[#001020] tabular-nums text-xs font-bold border transition duration-slow cursor-pointer active:scale-95 flex items-center gap-1.5 ${glowMap[variant]} ${className}`}
     >
       {/* Laser light beam sweep */}
       <span className="absolute top-0 left-0 w-[40px] h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12 -translate-x-[60px] group-hover:translate-x-[240px] transition-transform duration-700 pointer-events-none" />
@@ -45,7 +45,7 @@ export const UiverseTactile3DButton: React.FC<{
   const toneMap = {
     emerald: 'bg-emerald-600 hover:bg-emerald-500 shadow-[0_4px_0_#064e3b] active:shadow-none text-white',
     amber: 'bg-amber-600 hover:bg-amber-500 shadow-[0_4px_0_#78350f] active:shadow-none text-white',
-    neutral: 'bg-neutral-800 hover:bg-neutral-700 shadow-[0_4px_0_#171717] active:shadow-none text-neutral-100'
+    neutral: 'bg-[#111827] hover:bg-[#5A5854] shadow-[0_4px_0_#171717] active:shadow-none text-[#F6F6F4]'
   };
 
   return (
@@ -78,7 +78,7 @@ export const UiverseCosmicCard: React.FC<{
     <div className={`relative p-[1.5px] rounded-xl overflow-hidden bg-gradient-to-r ${gradientMap[urgency]} transition shadow-md group ${className}`}>
       {/* Rotating conic light sweep overlay */}
       <div className="absolute inset-[-100%] bg-[conic-gradient(from_0deg,transparent,rgba(255,255,255,0.4),transparent_40%)] animate-[spin_4s_linear_infinite] pointer-events-none opacity-60 group-hover:opacity-100" />
-      <div className="relative rounded-[10px] bg-neutral-900 text-white p-3.5 z-10">
+      <div className="relative rounded-[10px] bg-[#111827] text-white p-3.5 z-10">
         {children}
       </div>
     </div>
@@ -116,7 +116,7 @@ export const UiverseSonarBeacon: React.FC<{
   }[tone];
 
   return (
-    <span className={`relative inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold border ${config.bg} shadow-sm`}>
+    <span className={`relative inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full tabular-nums text-[11px] font-bold border ${config.bg} shadow-sm`}>
       <span className="relative flex h-2 w-2">
         <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${config.ping}`} />
         <span className={`relative inline-flex rounded-full h-2 w-2 ${config.dot}`} />
@@ -134,7 +134,7 @@ export const UiverseFlameTag: React.FC<{
   count?: number;
 }> = ({ label, count }) => {
   return (
-    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono text-xs font-black bg-gradient-to-r from-rose-600 via-orange-600 to-amber-500 text-white shadow-[0_0_15px_rgba(244,63,94,0.7)] animate-pulse border border-rose-300/40">
+    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full tabular-nums text-xs font-black bg-gradient-to-r from-rose-600 via-orange-600 to-amber-500 text-white shadow-[0_0_15px_rgba(244,63,94,0.7)] animate-pulse border border-rose-300/40">
       <Flame className="w-3 h-3 fill-amber-300 text-amber-300 animate-bounce" />
       <span>{label}</span>
       {count !== undefined && <span className="bg-black/30 px-1 rounded text-[10px]">x{count}</span>}
@@ -160,18 +160,18 @@ export const UiverseArcadeToggle: React.FC<{
         className={`relative inline-flex h-6 w-12 items-center rounded-full transition-colors duration-slow focus:outline-none border ${
           checked
             ? 'bg-emerald-950 border-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.5)]'
-            : 'bg-neutral-900 border-neutral-700'
+            : 'bg-[#111827] border-[#5A5854]'
         }`}
       >
         <span
           className={`inline-block h-4 w-4 transform rounded-full transition-transform duration-slow ${
             checked
               ? 'translate-x-6 bg-emerald-400 shadow-[0_0_8px_#10b981]'
-              : 'translate-x-1 bg-neutral-500'
+              : 'translate-x-1 bg-[#71767B]'
           }`}
         />
       </button>
-      {label && <span className="text-xs font-semibold text-neutral-300">{label}</span>}
+      {label && <span className="text-xs font-semibold text-[#E2E2DF]">{label}</span>}
     </label>
   );
 };
@@ -182,10 +182,10 @@ export const UiverseArcadeToggle: React.FC<{
 export const UiverseAudioEqualizer: React.FC<{ active?: boolean }> = ({ active = true }) => {
   return (
     <div className="flex items-end gap-[3px] h-4 px-1" title={active ? '语音正在广播中' : '广播就绪'}>
-      <span className={`w-1 bg-emerald-400 rounded-full transition duration-normal ${active ? 'animate-[pulse_0.6s_ease-in-out_infinite] h-4' : 'h-1 bg-neutral-500'}`} />
-      <span className={`w-1 bg-emerald-400 rounded-full transition duration-slow ${active ? 'animate-[pulse_0.4s_ease-in-out_infinite_0.1s] h-2.5' : 'h-1 bg-neutral-500'}`} />
-      <span className={`w-1 bg-emerald-400 rounded-full transition duration-250 ${active ? 'animate-[pulse_0.7s_ease-in-out_infinite_0.2s] h-3.5' : 'h-1 bg-neutral-500'}`} />
-      <span className={`w-1 bg-emerald-400 rounded-full transition duration-350 ${active ? 'animate-[pulse_0.5s_ease-in-out_infinite_0.3s] h-2' : 'h-1 bg-neutral-500'}`} />
+      <span className={`w-1 bg-emerald-400 rounded-full transition duration-normal ${active ? 'animate-[pulse_0.6s_ease-in-out_infinite] h-4' : 'h-1 bg-[#71767B]'}`} />
+      <span className={`w-1 bg-emerald-400 rounded-full transition duration-slow ${active ? 'animate-[pulse_0.4s_ease-in-out_infinite_0.1s] h-2.5' : 'h-1 bg-[#71767B]'}`} />
+      <span className={`w-1 bg-emerald-400 rounded-full transition duration-250 ${active ? 'animate-[pulse_0.7s_ease-in-out_infinite_0.2s] h-3.5' : 'h-1 bg-[#71767B]'}`} />
+      <span className={`w-1 bg-emerald-400 rounded-full transition duration-350 ${active ? 'animate-[pulse_0.5s_ease-in-out_infinite_0.3s] h-2' : 'h-1 bg-[#71767B]'}`} />
     </div>
   );
 };

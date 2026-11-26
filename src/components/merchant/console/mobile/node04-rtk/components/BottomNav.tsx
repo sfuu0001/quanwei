@@ -265,7 +265,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                       </span>
                       <span>工单顶栏内嵌</span>
                     </span>
-                    <span className="text-[9px] font-mono text-[#006699] bg-sky-50 px-1.5 py-0.2 rounded font-bold border-[0.5px] border-sky-200">
+                    <span className="text-[9px] tabular-nums text-[#006699] bg-sky-50 px-1.5 py-0.2 rounded font-bold border-[0.5px] border-sky-200">
                       Urban Radar · 8大视图
                     </span>
                   </div>
@@ -302,7 +302,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-[#006699] text-white font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#006699] text-white font-bold shrink-0">
                       <CashRegisterTicker value={`${totalOrdersCount}单`} />
                     </span>
                   </button>
@@ -339,7 +339,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-[#059669] text-white font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#059669] text-white font-bold shrink-0">
                       <CashRegisterTicker value="98.4%" />
                     </span>
                   </button>
@@ -378,7 +378,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-[#be123c] text-white font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#be123c] text-white font-bold shrink-0">
                       <CashRegisterTicker value={`${unpaidCreditCount}待结`} />
                     </span>
                   </button>
@@ -417,7 +417,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-[#4338ca] text-white font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#4338ca] text-white font-bold shrink-0">
                       GPS
                     </span>
                   </button>
@@ -454,7 +454,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-[#006699] text-white font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#006699] text-white font-bold shrink-0">
                       流水
                     </span>
                   </button>
@@ -491,7 +491,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-[#d97706] text-white font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#d97706] text-white font-bold shrink-0">
                       加急
                     </span>
                   </button>
@@ -528,7 +528,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-[#059669] text-white font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#059669] text-white font-bold shrink-0">
                       时序
                     </span>
                   </button>
@@ -565,7 +565,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-[#006d36] text-white font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#006d36] text-white font-bold shrink-0">
                       叫号
                     </span>
                   </button>
@@ -629,7 +629,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                     <span className="material-symbols-outlined text-[13px] text-[#006699]">layers</span>
                     <span>顶栏内嵌</span>
                   </span>
-                  <span className="text-[9px] font-mono text-[#006699] bg-sky-50 px-1.5 py-0.2 rounded font-bold border-[0.5px] border-sky-200">
+                  <span className="text-[9px] tabular-nums text-[#006699] bg-sky-50 px-1.5 py-0.2 rounded font-bold border-[0.5px] border-sky-200">
                     态势 · 等位
                   </span>
                 </div>
@@ -671,7 +671,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                       </span>
                     </div>
                   </div>
-                  <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-sky-600 text-white font-bold shrink-0 shadow-2xs">
+                  <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-sky-600 text-white font-bold shrink-0 shadow-2xs">
                     <CashRegisterTicker value={`${occupancyRate}%`} />
                   </span>
                 </button>
@@ -713,7 +713,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                       </span>
                     </div>
                   </div>
-                  <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-orange-500 text-white font-bold shrink-0 shadow-2xs">
+                  <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-orange-500 text-white font-bold shrink-0 shadow-2xs">
                     <CashRegisterTicker value={`${queueCount}组`} />
                   </span>
                 </button>
@@ -885,14 +885,14 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 
                     {/* Notification Badge */}
                     {item.id === 'rush-alerts' && alertCount > 0 && (
-                      <span className="absolute -top-1 -right-2 min-w-[14px] h-[14px] px-1 rounded-full bg-red-500 text-white text-[8px] font-bold font-mono flex items-center justify-center shadow-xs ring-1 ring-white animate-pulse">
+                      <span className="absolute -top-1 -right-2 min-w-[14px] h-[14px] px-1 rounded-full bg-red-500 text-white text-[8px] font-bold tabular-nums flex items-center justify-center shadow-xs ring-1 ring-white animate-pulse">
                         <CashRegisterTicker value={alertCount} />
                       </span>
                     )}
                     {item.id === 'orders' && unpaidCreditCount > 0 && (
                       <span
                         title={`未结账挂账风控提醒: ${unpaidCreditCount}笔`}
-                        className="absolute -top-1 -right-2.5 min-w-[14px] h-[14px] px-1 rounded-full bg-[#be123c] text-white text-[8px] font-bold font-mono flex items-center justify-center shadow-xs ring-1 ring-white"
+                        className="absolute -top-1 -right-2.5 min-w-[14px] h-[14px] px-1 rounded-full bg-[#be123c] text-white text-[8px] font-bold tabular-nums flex items-center justify-center shadow-xs ring-1 ring-white"
                       >
                         <CashRegisterTicker value={unpaidCreditCount} />
                       </span>

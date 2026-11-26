@@ -3,7 +3,7 @@
  * ----------------------------------------------------------------------------
  * 严格遵循 AGENTS.md 极简工控 UI 规范：
  * - 纯白基底与三位一体同色高亮 (翡翠绿/主题色)，杜绝粗黑大色块
- * - 永久废除 font-mono，统一无衬线工控标准字体
+ * - 永久废除 tabular-nums，统一无衬线工控标准字体
  * - 倒角规范：组件为 rounded-xl，承载容器为 rounded-xl
  * - 所有按钮与徽记强制 whitespace-nowrap 防折行
  * - 本地三轨沙箱秒级落盘 + 腾讯云持久化自愈，硬刷新 100% 不丢！
@@ -267,14 +267,14 @@ export function WorkspaceDisplaySettingsPanel({
   return (
     <div
       ref={rootRef}
-      className="absolute right-0 top-[calc(100%+8px)] w-[368px] sm:w-[460px] max-w-[96vw] max-h-[calc(100dvh-96px)] overflow-y-auto bg-white border border-neutral-200 shadow-2xl rounded-xl z-[70] custom-scrollbar text-neutral-900 select-none"
+      className="absolute right-0 top-[calc(100%+8px)] w-[368px] sm:w-[460px] max-w-[96vw] max-h-[calc(100dvh-96px)] overflow-y-auto bg-white border border-[#E2E2DF] shadow-2xl rounded-xl z-[70] custom-scrollbar text-[#111827] select-none"
       role="dialog"
       aria-label="工作台显示设置"
     >
       {/* 顶部白色精致标题栏 */}
-      <div className="sticky top-0 z-10 px-4 py-3 bg-white/95 backdrop-blur-md border-b border-neutral-200 flex items-center justify-between">
+      <div className="sticky top-0 z-10 px-4 py-3 bg-white/95 backdrop-blur-md border-b border-[#E2E2DF] flex items-center justify-between">
         <div>
-          <div className="text-xs font-bold text-neutral-900 flex items-center gap-1.5">
+          <div className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
             <div className="w-5 h-5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center">
               <Sliders className="w-3 h-3" />
             </div>
@@ -283,14 +283,14 @@ export function WorkspaceDisplaySettingsPanel({
               双轨落盘
             </span>
           </div>
-          <div className="text-[10px] text-neutral-500 mt-0.5 tracking-normal">
+          <div className="text-[10px] text-[#71767B] mt-0.5 tracking-normal">
             本地三轨沙箱固化 · 腾讯云双向自愈同步
           </div>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="w-7 h-7 rounded-xl border border-transparent hover:border-neutral-200 bg-transparent hover:bg-neutral-50 flex items-center justify-center text-neutral-500 hover:text-neutral-900 transition cursor-pointer"
+          className="w-7 h-7 rounded-xl border border-transparent hover:border-[#E2E2DF] bg-transparent hover:bg-[#FCFCFB] flex items-center justify-center text-[#71767B] hover:text-[#111827] transition cursor-pointer"
           title="关闭设置"
         >
           <X className="w-4 h-4" />
@@ -298,10 +298,10 @@ export function WorkspaceDisplaySettingsPanel({
       </div>
 
       {/* 状态徽标条 */}
-      <div className="px-4 py-2 bg-neutral-50 border-b border-neutral-200 flex items-center justify-between text-xs">
+      <div className="px-4 py-2 bg-[#FCFCFB] border-b border-[#E2E2DF] flex items-center justify-between text-xs">
         <div className="flex items-center gap-1.5">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-          <span className="text-neutral-600 text-[11px]">
+          <span className="text-[#5A5854] text-[11px]">
             {syncState === 'synced'
               ? '腾讯云已双向权威持久化'
               : syncState === 'saving'
@@ -313,23 +313,23 @@ export function WorkspaceDisplaySettingsPanel({
           type="button"
           onClick={handleManualPushCloud}
           disabled={isPushingCloud}
-          className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white hover:bg-neutral-50 text-neutral-600 border border-neutral-200  transition-colors cursor-pointer flex items-center gap-1 disabled:opacity-60"
+          className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white hover:bg-[#FCFCFB] text-[#5A5854] border border-[#E2E2DF]  transition-colors cursor-pointer flex items-center gap-1 disabled:opacity-60"
         >
-          <Cloud className={`w-3 h-3 text-neutral-500 ${isPushingCloud ? 'animate-pulse' : ''}`} />
+          <Cloud className={`w-3 h-3 text-[#71767B] ${isPushingCloud ? 'animate-pulse' : ''}`} />
           <span>推送到云端</span>
         </button>
       </div>
 
       <div className="p-3.5 space-y-3.5">
         {/* 0. 顶部常用标签自定义与云端同步（核心高频专区） */}
-        <section className="bg-white border border-neutral-200 rounded-xl p-3 space-y-3 ">
+        <section className="bg-white border border-[#E2E2DF] rounded-xl p-3 space-y-3 ">
           {/* 卡片头部 */}
           <div className="flex items-center justify-between flex-wrap gap-1.5">
             <div className="flex items-center gap-1.5">
               <div className="w-5 h-5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center">
                 <Pin className="w-3 h-3 text-emerald-700 rotate-45" />
               </div>
-              <span className="text-xs font-bold text-neutral-900">顶部常用标签自定义与云端同步</span>
+              <span className="text-xs font-bold text-[#111827]">顶部常用标签自定义与云端同步</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
@@ -339,7 +339,7 @@ export function WorkspaceDisplaySettingsPanel({
           </div>
 
           {/* 云端同步实时控制与状态条 */}
-          <div className="bg-neutral-50 border border-neutral-200 rounded-xl p-2 flex flex-col gap-2">
+          <div className="bg-[#FCFCFB] border border-[#E2E2DF] rounded-xl p-2 flex flex-col gap-2">
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center gap-1.5">
                 <span
@@ -351,7 +351,7 @@ export function WorkspaceDisplaySettingsPanel({
                       : 'bg-blue-500'
                   }`}
                 />
-                <span className="text-neutral-600 text-[11px] font-medium">
+                <span className="text-[#5A5854] text-[11px] font-medium">
                   {syncState === 'synced'
                     ? '云端已双向同步 (LWW时间戳权威保护)'
                     : syncState === 'saving'
@@ -367,10 +367,10 @@ export function WorkspaceDisplaySettingsPanel({
                 type="button"
                 onClick={handlePullFromCloud}
                 disabled={pullState === 'pulling'}
-                className="h-7 px-1.5 rounded-xl bg-white hover:bg-neutral-100 text-neutral-600 border border-neutral-200 text-[11px] font-medium flex items-center justify-center gap-1 cursor-pointer transition  disabled:opacity-60 whitespace-nowrap"
+                className="h-7 px-1.5 rounded-xl bg-white hover:bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF] text-[11px] font-medium flex items-center justify-center gap-1 cursor-pointer transition  disabled:opacity-60 whitespace-nowrap"
                 title="强制从腾讯云拉取最新配置"
               >
-                <RefreshCw className={`w-3 h-3 text-neutral-600 ${pullState === 'pulling' ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-3 h-3 text-[#5A5854] ${pullState === 'pulling' ? 'animate-spin' : ''}`} />
                 <span>从云端重新拉取</span>
               </button>
 
@@ -388,10 +388,10 @@ export function WorkspaceDisplaySettingsPanel({
               <button
                 type="button"
                 onClick={handleResetRecommended}
-                className="h-7 px-1.5 rounded-xl bg-white hover:bg-amber-50 text-neutral-600 hover:text-amber-800 border border-neutral-200 text-[11px] font-medium flex items-center justify-center gap-1 cursor-pointer transition  whitespace-nowrap"
+                className="h-7 px-1.5 rounded-xl bg-white hover:bg-amber-50 text-[#5A5854] hover:text-amber-800 border border-[#E2E2DF] text-[11px] font-medium flex items-center justify-center gap-1 cursor-pointer transition  whitespace-nowrap"
                 title="重置为推荐的核心常用标签池"
               >
-                <RotateCcw className="w-3 h-3 text-neutral-500" />
+                <RotateCcw className="w-3 h-3 text-[#71767B]" />
                 <span>恢复云端推荐</span>
               </button>
             </div>
@@ -408,8 +408,8 @@ export function WorkspaceDisplaySettingsPanel({
                   onClick={() => setTabCategoryFilter(cat)}
                   className={`h-6 px-2.5 rounded-full text-[10.5px] font-medium whitespace-nowrap cursor-pointer transition border ${
                     isCatActive
-                      ? 'bg-neutral-900 text-white border-neutral-900  font-bold'
-                      : 'bg-white text-neutral-600 border-neutral-200 hover:bg-neutral-50 hover:text-neutral-900'
+                      ? 'bg-[#111827] text-white border-[#111827]  font-bold'
+                      : 'bg-white text-[#5A5854] border-[#E2E2DF] hover:bg-[#FCFCFB] hover:text-[#111827]'
                   }`}
                 >
                   {cat}
@@ -431,12 +431,12 @@ export function WorkspaceDisplaySettingsPanel({
                   className={`p-2 rounded-xl border text-left transition cursor-pointer flex items-center justify-between gap-1.5 ${
                     isPinned
                       ? 'bg-emerald-50/70 border-emerald-500/80 text-emerald-950 ring-1.5 ring-emerald-500/15 font-bold '
-                      : 'bg-white border-neutral-200 text-neutral-600 hover:border-neutral-300 hover:text-neutral-900 hover:bg-neutral-50'
+                      : 'bg-white border-[#E2E2DF] text-[#5A5854] hover:border-[#E2E2DF] hover:text-[#111827] hover:bg-[#FCFCFB]'
                   }`}
                   title={`${isPinned ? '点击取消固定' : '点击固定到顶部快捷栏'}`}
                 >
                   <div className="flex items-center gap-1.5 min-w-0">
-                    <Icon className={`w-3.5 h-3.5 shrink-0 ${isPinned ? 'text-emerald-700' : 'text-neutral-500'}`} />
+                    <Icon className={`w-3.5 h-3.5 shrink-0 ${isPinned ? 'text-emerald-700' : 'text-[#71767B]'}`} />
                     <span className="text-[11px] truncate tracking-tight">{tab.label}</span>
                   </div>
                   <div className="shrink-0 flex items-center">
@@ -445,7 +445,7 @@ export function WorkspaceDisplaySettingsPanel({
                         <Check className="w-2.5 h-2.5" />
                       </span>
                     ) : (
-                      <span className="w-4 h-4 rounded-full border border-neutral-300 flex items-center justify-center text-transparent hover:text-neutral-400">
+                      <span className="w-4 h-4 rounded-full border border-[#E2E2DF] flex items-center justify-center text-transparent hover:text-[#8A9096]">
                         <Pin className="w-2.5 h-2.5 rotate-45" />
                       </span>
                     )}
@@ -455,17 +455,17 @@ export function WorkspaceDisplaySettingsPanel({
             })}
           </div>
 
-          <div className="text-[10px] text-neutral-500 flex items-center justify-between leading-snug pt-0.5">
+          <div className="text-[10px] text-[#71767B] flex items-center justify-between leading-snug pt-0.5">
             <span>💡 提示：勾选即时在顶部快捷栏增减并推送到云端。</span>
             <span className="text-emerald-700 font-medium">建议固定 6~14 项</span>
           </div>
         </section>
 
         {/* 1. 快捷与悬浮按钮显示模式 */}
-        <section className="bg-white border border-neutral-200 rounded-xl p-3 space-y-2.5 ">
+        <section className="bg-white border border-[#E2E2DF] rounded-xl p-3 space-y-2.5 ">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-neutral-900">快捷操作与按钮显示模式</span>
-            <span className="text-[10px] text-neutral-500">
+            <span className="text-xs font-bold text-[#111827]">快捷操作与按钮显示模式</span>
+            <span className="text-[10px] text-[#71767B]">
               {prefs.buttonDisplayMode === 'always' ? '常驻图文' : '动态图标·悬停显字'}
             </span>
           </div>
@@ -477,7 +477,7 @@ export function WorkspaceDisplaySettingsPanel({
               className={`p-2.5 rounded-xl border text-left transition cursor-pointer bg-white ${
                 prefs.buttonDisplayMode === 'icon_only'
                   ? 'border-emerald-600 text-emerald-700 ring-1.5 ring-emerald-600/15 font-bold '
-                  : 'border-neutral-200 text-neutral-600 hover:border-neutral-300 hover:text-neutral-900'
+                  : 'border-[#E2E2DF] text-[#5A5854] hover:border-[#E2E2DF] hover:text-[#111827]'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -492,7 +492,7 @@ export function WorkspaceDisplaySettingsPanel({
                   <Check className="w-3.5 h-3.5 text-emerald-600" />
                 )}
               </div>
-              <div className="text-[10px] text-neutral-500 mt-1 leading-snug">
+              <div className="text-[10px] text-[#71767B] mt-1 leading-snug">
                 极简紧凑，动态图标轻量呈现，悬停时平滑滑出文字
               </div>
             </button>
@@ -503,7 +503,7 @@ export function WorkspaceDisplaySettingsPanel({
               className={`p-2.5 rounded-xl border text-left transition cursor-pointer bg-white ${
                 prefs.buttonDisplayMode === 'always'
                   ? 'border-emerald-600 text-emerald-700 ring-1.5 ring-emerald-600/15 font-bold '
-                  : 'border-neutral-200 text-neutral-600 hover:border-neutral-300 hover:text-neutral-900'
+                  : 'border-[#E2E2DF] text-[#5A5854] hover:border-[#E2E2DF] hover:text-[#111827]'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -515,7 +515,7 @@ export function WorkspaceDisplaySettingsPanel({
                   <Check className="w-3.5 h-3.5 text-emerald-600" />
                 )}
               </div>
-              <div className="text-[10px] text-neutral-500 mt-1 leading-snug">
+              <div className="text-[10px] text-[#71767B] mt-1 leading-snug">
                 图标与按钮完整文字全量直观常驻
               </div>
             </button>
@@ -523,11 +523,11 @@ export function WorkspaceDisplaySettingsPanel({
         </section>
 
         {/* 2. 表单内容区最大宽度 —— 遵循 AGENTS.md 纯白与三位一体同色高亮 */}
-        <section className="bg-white border border-neutral-200 rounded-xl p-3 space-y-3 ">
+        <section className="bg-white border border-[#E2E2DF] rounded-xl p-3 space-y-3 ">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <Monitor className="w-3.5 h-3.5 text-neutral-600" />
-              <span className="text-xs font-bold text-neutral-900">表单内容区最大宽度</span>
+              <Monitor className="w-3.5 h-3.5 text-[#5A5854]" />
+              <span className="text-xs font-bold text-[#111827]">表单内容区最大宽度</span>
               {prefs.source === 'cloud' && (
                 <span className="text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 flex items-center gap-1 font-medium">
                   <Cloud className="w-2.5 h-2.5" /> 来自云端偏好
@@ -535,20 +535,20 @@ export function WorkspaceDisplaySettingsPanel({
               )}
             </div>
             <div className="flex items-center gap-1">
-              <span className="font-bold text-xs text-neutral-900 bg-neutral-100 px-2 py-0.5 rounded-xl border border-neutral-200">
+              <span className="font-bold text-xs text-[#111827] bg-[#F6F6F4] px-2 py-0.5 rounded-xl border border-[#E2E2DF]">
                 {currentRatio}%
               </span>
-              <span className="text-[11px] text-neutral-500">屏幕占比</span>
+              <span className="text-[11px] text-[#71767B]">屏幕占比</span>
             </div>
           </div>
 
           {/* 实时自适应换算显示 */}
-          <div className="bg-neutral-50/70 border border-neutral-200/80 rounded-xl px-2.5 py-1.5 flex items-center justify-between text-[11px]">
-            <span className="text-neutral-500 flex items-center gap-1">
-              <Maximize2 className="w-3 h-3 text-neutral-600" />
+          <div className="bg-[#FCFCFB]/70 border border-[#E2E2DF]/80 rounded-xl px-2.5 py-1.5 flex items-center justify-between text-[11px]">
+            <span className="text-[#71767B] flex items-center gap-1">
+              <Maximize2 className="w-3 h-3 text-[#5A5854]" />
               <span>视口动态计算:</span>
             </span>
-            <span className="font-bold text-neutral-900">
+            <span className="font-bold text-[#111827]">
               {calculatedPixelWidth}
             </span>
           </div>
@@ -563,17 +563,17 @@ export function WorkspaceDisplaySettingsPanel({
                 step={1}
                 value={currentRatio}
                 onChange={(e) => handleRatioSliderChange(parseInt(e.target.value, 10))}
-                className="w-full h-1.5 bg-neutral-200 rounded-xl appearance-none cursor-pointer accent-emerald-600 focus:outline-hidden"
+                className="w-full h-1.5 bg-[#E2E2DF] rounded-xl appearance-none cursor-pointer accent-emerald-600 focus:outline-hidden"
               />
             </div>
 
             {/* 阻力刻度刻印 */}
-            <div className="flex justify-between text-[10px] text-neutral-500 px-0.5">
+            <div className="flex justify-between text-[10px] text-[#71767B] px-0.5">
               <span>50%</span>
-              <span className="text-neutral-800 font-bold">60% 紧凑</span>
-              <span className="text-neutral-800 font-bold">75% 舒适</span>
-              <span className="text-neutral-800 font-bold">90% 沉浸</span>
-              <span className="text-neutral-800 font-bold">100% 全宽</span>
+              <span className="text-[#111827] font-bold">60% 紧凑</span>
+              <span className="text-[#111827] font-bold">75% 舒适</span>
+              <span className="text-[#111827] font-bold">90% 沉浸</span>
+              <span className="text-[#111827] font-bold">100% 全宽</span>
             </div>
           </div>
 
@@ -589,43 +589,43 @@ export function WorkspaceDisplaySettingsPanel({
                   className={`py-2 px-1 border text-center transition cursor-pointer rounded-xl bg-white whitespace-nowrap ${
                     isActive
                       ? 'border-emerald-600 text-emerald-700 ring-1.5 ring-emerald-600/15  font-bold'
-                      : 'border-neutral-200 text-neutral-600 hover:border-neutral-300 hover:text-neutral-900'
+                      : 'border-[#E2E2DF] text-[#5A5854] hover:border-[#E2E2DF] hover:text-[#111827]'
                   }`}
                 >
                   <div className="text-[11px] font-bold">{anchor.percent}%</div>
-                  <div className={`text-[9.5px] mt-0.5 ${isActive ? 'text-emerald-700 font-bold' : 'text-neutral-500'}`}>
+                  <div className={`text-[9.5px] mt-0.5 ${isActive ? 'text-emerald-700 font-bold' : 'text-[#71767B]'}`}>
                     {anchor.label}
                   </div>
                 </button>
               );
             })}
           </div>
-          <div className="text-[10px] text-neutral-500 leading-snug">
+          <div className="text-[10px] text-[#71767B] leading-snug">
             💡 支持任意自定义阻力滑动；滑块接近吸附档位将带有磁吸阻力，随当前设备视口分辨率动态缩放。
           </div>
         </section>
 
         {/* 3. 窗口安全边距 —— 支持 0px 贴边铺满 */}
-        <section className="bg-white border border-neutral-200 rounded-xl p-3 space-y-3 ">
+        <section className="bg-white border border-[#E2E2DF] rounded-xl p-3 space-y-3 ">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
-              <Frame className="w-3.5 h-3.5 text-neutral-600" />
-              <span className="text-xs font-bold text-neutral-900">窗口安全边距</span>
+              <Frame className="w-3.5 h-3.5 text-[#5A5854]" />
+              <span className="text-xs font-bold text-[#111827]">窗口安全边距</span>
             </div>
             <div className="flex items-center gap-1">
-              <span className="font-bold text-xs text-neutral-900 bg-neutral-100 px-2 py-0.5 rounded-xl border border-neutral-200">
+              <span className="font-bold text-xs text-[#111827] bg-[#F6F6F4] px-2 py-0.5 rounded-xl border border-[#E2E2DF]">
                 {prefs.windowSafeMargin ?? 0}px
               </span>
-              <span className="text-[11px] text-neutral-500">
+              <span className="text-[11px] text-[#71767B]">
                 {(prefs.windowSafeMargin ?? 0) === 0 ? '无边距·已消除' : '外层缓冲'}
               </span>
             </div>
           </div>
 
           {/* 实时形态提示 */}
-          <div className="bg-neutral-50/70 border border-neutral-200/80 rounded-xl px-2.5 py-1.5 flex items-center justify-between text-[11px]">
-            <span className="text-neutral-500">边距视觉形态:</span>
-            <span className="font-bold text-neutral-900">
+          <div className="bg-[#FCFCFB]/70 border border-[#E2E2DF]/80 rounded-xl px-2.5 py-1.5 flex items-center justify-between text-[11px]">
+            <span className="text-[#71767B]">边距视觉形态:</span>
+            <span className="font-bold text-[#111827]">
               {(prefs.windowSafeMargin ?? 0) === 0
                 ? '已彻底消除窗口安全边距 (0px 满屏无缝)'
                 : `窗口四周预留 ${(prefs.windowSafeMargin ?? 0)}px 缓冲安全边距`}
@@ -642,16 +642,16 @@ export function WorkspaceDisplaySettingsPanel({
                 step={1}
                 value={prefs.windowSafeMargin ?? 0}
                 onChange={(e) => handleMarginSliderChange(parseInt(e.target.value, 10))}
-                className="w-full h-1.5 bg-neutral-200 rounded-xl appearance-none cursor-pointer accent-emerald-600 focus:outline-hidden"
+                className="w-full h-1.5 bg-[#E2E2DF] rounded-xl appearance-none cursor-pointer accent-emerald-600 focus:outline-hidden"
               />
             </div>
 
             {/* 阻力刻度刻印 */}
-            <div className="flex justify-between text-[10px] text-neutral-500 px-0.5">
-              <span className="text-neutral-800 font-bold">0px (已消除)</span>
-              <span className="text-neutral-800 font-bold">8px 微距</span>
-              <span className="text-neutral-800 font-bold">16px 标准</span>
-              <span className="text-neutral-800 font-bold">24px 宽松</span>
+            <div className="flex justify-between text-[10px] text-[#71767B] px-0.5">
+              <span className="text-[#111827] font-bold">0px (已消除)</span>
+              <span className="text-[#111827] font-bold">8px 微距</span>
+              <span className="text-[#111827] font-bold">16px 标准</span>
+              <span className="text-[#111827] font-bold">24px 宽松</span>
               <span>32px</span>
             </div>
           </div>
@@ -668,11 +668,11 @@ export function WorkspaceDisplaySettingsPanel({
                   className={`py-2 px-1 border text-center transition cursor-pointer rounded-xl bg-white whitespace-nowrap ${
                     isActive
                       ? 'border-emerald-600 text-emerald-700 ring-1.5 ring-emerald-600/15  font-bold'
-                      : 'border-neutral-200 text-neutral-600 hover:border-neutral-300 hover:text-neutral-900'
+                      : 'border-[#E2E2DF] text-[#5A5854] hover:border-[#E2E2DF] hover:text-[#111827]'
                   }`}
                 >
                   <div className="text-[11px] font-bold">{anchor.px}px</div>
-                  <div className={`text-[9.5px] mt-0.5 ${isActive ? 'text-emerald-700 font-bold' : 'text-neutral-500'}`}>
+                  <div className={`text-[9.5px] mt-0.5 ${isActive ? 'text-emerald-700 font-bold' : 'text-[#71767B]'}`}>
                     {anchor.label}
                   </div>
                 </button>
@@ -682,13 +682,13 @@ export function WorkspaceDisplaySettingsPanel({
         </section>
 
         {/* 4. 订单中心 · 网格列数 */}
-        <section className="bg-white border border-neutral-200 rounded-xl p-3 space-y-2.5 ">
+        <section className="bg-white border border-[#E2E2DF] rounded-xl p-3 space-y-2.5 ">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
-              <Columns3 className="w-3.5 h-3.5 text-neutral-600" />
-              <span className="text-xs font-bold text-neutral-900">订单中心 · 网格列数</span>
+              <Columns3 className="w-3.5 h-3.5 text-[#5A5854]" />
+              <span className="text-xs font-bold text-[#111827]">订单中心 · 网格列数</span>
             </div>
-            <span className="text-[11px] text-neutral-500">
+            <span className="text-[11px] text-[#71767B]">
               {prefs.ordersColumns === 'auto' ? '自动响应' : `固定 ${prefs.ordersColumns} 列`}
             </span>
           </div>
@@ -704,11 +704,11 @@ export function WorkspaceDisplaySettingsPanel({
                   className={`py-2 px-1 border text-center transition cursor-pointer rounded-xl bg-white whitespace-nowrap ${
                     active
                       ? 'border-emerald-600 text-emerald-700 ring-1.5 ring-emerald-600/15  font-bold'
-                      : 'border-neutral-200 text-neutral-600 hover:border-neutral-300 hover:text-neutral-900'
+                      : 'border-[#E2E2DF] text-[#5A5854] hover:border-[#E2E2DF] hover:text-[#111827]'
                   }`}
                 >
                   <div className="text-[11px] font-bold">{opt.label}</div>
-                  <div className={`text-[9.5px] mt-0.5 ${active ? 'text-emerald-700 font-bold' : 'text-neutral-500'}`}>
+                  <div className={`text-[9.5px] mt-0.5 ${active ? 'text-emerald-700 font-bold' : 'text-[#71767B]'}`}>
                     {opt.desc}
                   </div>
                 </button>
@@ -718,11 +718,11 @@ export function WorkspaceDisplaySettingsPanel({
         </section>
 
         {/* 5. 毛利红线比例 */}
-        <section className="bg-white border border-neutral-200 rounded-xl p-3 space-y-2.5 ">
+        <section className="bg-white border border-[#E2E2DF] rounded-xl p-3 space-y-2.5 ">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               <Target className="w-3.5 h-3.5 text-rose-600" />
-              <span className="text-xs font-bold text-neutral-900">毛利红线预警比例</span>
+              <span className="text-xs font-bold text-[#111827]">毛利红线预警比例</span>
             </div>
             <span className="font-bold text-xs text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-xl">
               {prefs.marginFloorPercent}%
@@ -735,9 +735,9 @@ export function WorkspaceDisplaySettingsPanel({
             step={5}
             value={prefs.marginFloorPercent}
             onChange={(e) => onChange({ marginFloorPercent: parseInt(e.target.value, 10) || 50 })}
-            className="w-full h-1.5 bg-neutral-200 rounded-xl appearance-none cursor-pointer accent-rose-600 focus:outline-hidden"
+            className="w-full h-1.5 bg-[#E2E2DF] rounded-xl appearance-none cursor-pointer accent-rose-600 focus:outline-hidden"
           />
-          <div className="flex justify-between text-[10px] text-neutral-500">
+          <div className="flex justify-between text-[10px] text-[#71767B]">
             <span>10% (宽松)</span>
             <span>50% (标准基准)</span>
             <span>95% (极严苛)</span>
@@ -754,15 +754,15 @@ export function WorkspaceDisplaySettingsPanel({
             onChange({ ...DEFAULT_WORKSPACE_PREFS, updatedAt: new Date().toISOString() });
             showToast?.('已恢复默认工作台显示设置 (100% 全宽流式)');
           }}
-          className="w-full h-8 bg-white hover:bg-neutral-50 border border-neutral-200 hover:border-neutral-300 text-neutral-600 text-xs font-medium transition cursor-pointer rounded-xl flex items-center justify-center gap-1.5  whitespace-nowrap"
+          className="w-full h-8 bg-white hover:bg-[#FCFCFB] border border-[#E2E2DF] hover:border-[#E2E2DF] text-[#5A5854] text-xs font-medium transition cursor-pointer rounded-xl flex items-center justify-center gap-1.5  whitespace-nowrap"
         >
-          <RotateCcw className="w-3.5 h-3.5 text-neutral-500" />
+          <RotateCcw className="w-3.5 h-3.5 text-[#71767B]" />
           <span>恢复默认显示设置 (100% 全宽流式)</span>
         </button>
       </div>
 
       {/* 底部说明 */}
-      <div className="px-4 py-2.5 bg-neutral-50/90 border-t border-neutral-200 text-[10.5px] text-neutral-500 leading-snug">
+      <div className="px-4 py-2.5 bg-[#FCFCFB]/90 border-t border-[#E2E2DF] text-[10.5px] text-[#71767B] leading-snug">
         设置即时本地三轨落盘，支持账号/设备级云端双向同步。硬刷新数据100%保留。
       </div>
     </div>

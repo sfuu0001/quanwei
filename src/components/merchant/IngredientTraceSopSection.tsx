@@ -187,7 +187,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
             <div>
               <h4 className="font-headline-sm text-headline-sm text-on-surface tracking-tight flex items-center gap-2">
                 <span>食材产地溯源与商品配方 SOP (Recipe & Sourcing)</span>
-                <span className="font-label-micro text-label-micro bg-status-live-surface text-status-live border border-status-live-border px-1.5 py-0.5 font-bold font-mono">
+                <span className="font-label-micro text-label-micro bg-status-live-surface text-status-live border border-status-live-border px-1.5 py-0.5 font-bold tabular-nums">
                   公开透明公示
                 </span>
               </h4>
@@ -211,7 +211,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
             <button
               type="button"
               onClick={handleAddIngredient}
-              className="px-space-md py-1.5 bg-primary hover:bg-neutral-800 text-on-primary font-label-sm text-label-sm font-bold flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm"
+              className="px-space-md py-1.5 bg-primary hover:bg-[#111827] text-on-primary font-label-sm text-label-sm font-bold flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>添加食材原料</span>
@@ -220,7 +220,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
         </div>
 
         {/* 4 Stats Chips */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-space-xs pt-space-xs border-t border-border-hairline font-mono font-label-sm text-label-sm">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-space-xs pt-space-xs border-t border-border-hairline tabular-nums font-label-sm text-label-sm">
           <div className="bg-surface-canvas p-space-sm border border-border-hairline">
             <span className="font-label-micro text-label-micro text-text-muted block">配方原料种类</span>
             <span className="font-headline-sm text-headline-sm text-on-surface">{ingredients.length} 种</span>
@@ -274,7 +274,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
               value={inspectionBatchNo}
               onChange={(e) => onUpdateInspectionBatchNo(e.target.value)}
               placeholder="例如: 入境货物检验检疫证明 NO.沪关检2026-0302-09"
-              className="w-full p-2 bg-surface-canvas border border-border-control focus:border-primary outline-none font-mono text-on-surface font-label-sm text-label-sm shadow-inner"
+              className="w-full p-2 bg-surface-canvas border border-border-control focus:border-primary outline-none tabular-nums text-on-surface font-label-sm text-label-sm shadow-inner"
             />
           </div>
 
@@ -288,19 +288,19 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
                 value={coldChainTemp}
                 onChange={(e) => onUpdateColdChainTemp(e.target.value)}
                 placeholder="例如: 全程 ≤ -18℃ 恒温深冷速冻"
-                className="flex-1 p-2 bg-surface-canvas border border-border-control focus:border-primary outline-none font-mono text-on-surface font-label-sm text-label-sm shadow-inner"
+                className="flex-1 p-2 bg-surface-canvas border border-border-control focus:border-primary outline-none tabular-nums text-on-surface font-label-sm text-label-sm shadow-inner"
               />
               <button
                 type="button"
                 onClick={() => onUpdateColdChainTemp('全程 ≤ -18℃ 恒温深冷速冻')}
-                className="px-2 py-1 bg-surface-muted hover:bg-surface-variant border border-border-control font-label-micro text-label-micro font-mono shrink-0 cursor-pointer"
+                className="px-2 py-1 bg-surface-muted hover:bg-surface-variant border border-border-control font-label-micro text-label-micro tabular-nums shrink-0 cursor-pointer"
               >
                 填-18℃
               </button>
               <button
                 type="button"
                 onClick={() => onUpdateColdChainTemp('0-4℃ 恒温急鲜气调保鲜')}
-                className="px-2 py-1 bg-surface-muted hover:bg-surface-variant border border-border-control font-label-micro text-label-micro font-mono shrink-0 cursor-pointer"
+                className="px-2 py-1 bg-surface-muted hover:bg-surface-variant border border-border-control font-label-micro text-label-micro tabular-nums shrink-0 cursor-pointer"
               >
                 填4℃
               </button>
@@ -316,7 +316,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
             <FileSpreadsheet className="w-3.5 h-3.5 text-text-muted" />
             <span>原料配方明细清单 ({ingredients.length} 项食材原料)</span>
           </h5>
-          <span className="font-label-micro text-label-micro text-text-muted font-mono">
+          <span className="font-label-micro text-label-micro text-text-muted tabular-nums">
             支持相机实拍存根 · 备注冷冻冰库位置
           </span>
         </div>
@@ -338,7 +338,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
               <button
                 type="button"
                 onClick={handleAddIngredient}
-                className="px-space-md py-2 bg-primary text-on-primary font-label-sm text-label-sm font-bold flex items-center gap-1.5 cursor-pointer hover:bg-neutral-800"
+                className="px-space-md py-2 bg-primary text-on-primary font-label-sm text-label-sm font-bold flex items-center gap-1.5 cursor-pointer hover:bg-[#111827]"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>手动新增食材</span>
@@ -354,7 +354,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
               {/* Top row: Order, Name, Dosage, Actions */}
               <div className="flex flex-wrap items-center justify-between gap-space-xs pb-space-xs border-b border-border-hairline">
                 <div className="flex items-center gap-space-xs">
-                  <span className="w-5 h-5 bg-primary text-on-primary font-label-micro text-label-micro font-mono font-bold flex items-center justify-center">
+                  <span className="w-5 h-5 bg-primary text-on-primary font-label-micro text-label-micro tabular-nums font-bold flex items-center justify-center">
                     {idx + 1}
                   </span>
                   <span className="font-headline-sm text-headline-sm text-on-surface">
@@ -433,9 +433,9 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
                       value={ing.dosageGrams}
                       onChange={(e) => handleFieldChange(ing.id, 'dosageGrams', e.target.value)}
                       placeholder="120"
-                      className="w-full p-2 bg-surface-canvas border border-border-control focus:border-primary outline-none font-mono font-bold text-on-surface font-label-sm text-label-sm shadow-inner"
+                      className="w-full p-2 bg-surface-canvas border border-border-control focus:border-primary outline-none tabular-nums font-bold text-on-surface font-label-sm text-label-sm shadow-inner"
                     />
-                    <span className="bg-surface-muted border-y border-r border-border-control px-2.5 flex items-center font-mono font-label-sm text-label-sm text-text-muted">
+                    <span className="bg-surface-muted border-y border-r border-border-control px-2.5 flex items-center tabular-nums font-label-sm text-label-sm text-text-muted">
                       g
                     </span>
                   </div>
@@ -493,7 +493,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
                     type="date"
                     value={ing.productionDate}
                     onChange={(e) => handleFieldChange(ing.id, 'productionDate', e.target.value)}
-                    className="w-full p-2 bg-surface-canvas border border-border-control focus:border-primary outline-none font-mono text-on-surface font-label-sm text-label-sm shadow-inner"
+                    className="w-full p-2 bg-surface-canvas border border-border-control focus:border-primary outline-none tabular-nums text-on-surface font-label-sm text-label-sm shadow-inner"
                   />
                 </div>
 
@@ -527,7 +527,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
                       <Snowflake className="w-3.5 h-3.5 text-blue-600" />
                       备注冷冻冰库位置:
                     </span>
-                    <span className="font-label-micro text-label-micro text-text-muted font-mono">
+                    <span className="font-label-micro text-label-micro text-text-muted tabular-nums">
                       指引出库理货
                     </span>
                   </label>
@@ -537,7 +537,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
                       value={ing.freezerLocation}
                       onChange={(e) => handleFieldChange(ing.id, 'freezerLocation', e.target.value)}
                       placeholder="如: 车载深冷冰库A-02层 (-18℃)"
-                      className="w-full p-2 bg-surface-canvas border border-border-control focus:border-primary outline-none font-mono text-on-surface font-label-sm text-label-sm shadow-inner"
+                      className="w-full p-2 bg-surface-canvas border border-border-control focus:border-primary outline-none tabular-nums text-on-surface font-label-sm text-label-sm shadow-inner"
                       list={`freezer-list-${ing.id}`}
                     />
                     <datalist id={`freezer-list-${ing.id}`}>
@@ -556,7 +556,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
                             key={locShort}
                             type="button"
                             onClick={() => handleFieldChange(ing.id, 'freezerLocation', matched)}
-                            className="px-1.5 py-0.5 bg-surface-muted hover:bg-surface-variant font-label-micro text-label-micro text-text-secondary font-mono border border-border-control cursor-pointer"
+                            className="px-1.5 py-0.5 bg-surface-muted hover:bg-surface-variant font-label-micro text-label-micro text-text-secondary tabular-nums border border-border-control cursor-pointer"
                           >
                             {locShort}
                           </button>
@@ -581,12 +581,12 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
                         value={ing.barcode}
                         onChange={(e) => handleFieldChange(ing.id, 'barcode', e.target.value)}
                         placeholder="6970123456789"
-                        className="w-full p-2 bg-surface-canvas border border-border-control focus:border-primary outline-none font-mono font-label-sm text-label-sm shadow-inner text-on-surface"
+                        className="w-full p-2 bg-surface-canvas border border-border-control focus:border-primary outline-none tabular-nums font-label-sm text-label-sm shadow-inner text-on-surface"
                       />
                       <button
                         type="button"
                         onClick={() => handleFieldChange(ing.id, 'barcode', generateIngredientBarcode())}
-                        className="px-2 bg-surface-muted hover:bg-surface-variant border-y border-r border-border-control font-label-micro text-label-micro font-mono shrink-0 cursor-pointer"
+                        className="px-2 bg-surface-muted hover:bg-surface-variant border-y border-r border-border-control font-label-micro text-label-micro tabular-nums shrink-0 cursor-pointer"
                         title="生成新69条码"
                       >
                         随机
@@ -663,7 +663,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
             <Clock className="w-3.5 h-3.5 text-text-muted" />
             <span>菜品标准化制作工艺与烤制 SOP 流程 (出餐核验)</span>
           </h5>
-          <span className="font-label-micro text-label-micro text-text-muted font-mono">
+          <span className="font-label-micro text-label-micro text-text-muted tabular-nums">
             后厨看板 & 扫码验出餐
           </span>
         </div>
@@ -672,7 +672,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
           <div className="p-space-sm bg-surface-canvas border border-border-hairline space-y-1">
             <div className="flex items-center justify-between font-bold text-on-surface">
               <span>① 解冻排酸与穿签规范</span>
-              <span className="font-label-micro text-label-micro text-text-muted font-mono">0-4℃ 48h</span>
+              <span className="font-label-micro text-label-micro text-text-muted tabular-nums">0-4℃ 48h</span>
             </div>
             <p className="font-body-sm text-body-sm text-text-secondary">
               原切肉质于4℃解冻柜缓慢化冻，按标准克重穿签，严禁二次冷冻。
@@ -682,7 +682,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
           <div className="p-space-sm bg-surface-canvas border border-border-hairline space-y-1">
             <div className="flex items-center justify-between font-bold text-on-surface">
               <span>② 炭火炙烤与翻面频次</span>
-              <span className="font-label-micro text-label-micro text-text-muted font-mono">800℃ 果木炭</span>
+              <span className="font-label-micro text-label-micro text-text-muted tabular-nums">800℃ 果木炭</span>
             </div>
             <p className="font-body-sm text-body-sm text-text-secondary">
               红外温控探针监测核心温度达56-62℃，两侧焦香锁汁，双面翻烤4-6次。
@@ -692,7 +692,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
           <div className="p-space-sm bg-surface-canvas border border-border-hairline space-y-1">
             <div className="flex items-center justify-between font-bold text-on-surface">
               <span>③ 秘制刷酱与保温出餐</span>
-              <span className="font-label-micro text-label-micro text-text-muted font-mono">≥ 65℃ 出单</span>
+              <span className="font-label-micro text-label-micro text-text-muted tabular-nums">≥ 65℃ 出单</span>
             </div>
             <p className="font-body-sm text-body-sm text-text-secondary">
               临出餐前均匀刷涂秘酱，撒以海盐与黑胡椒粒，即刻封入保温袋/递送餐桌。
@@ -727,7 +727,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
             <button
               type="button"
               onClick={() => setLightboxImageUrl(null)}
-              className="absolute top-4 right-4 px-3 py-1.5 bg-primary text-on-primary font-label-micro text-label-micro font-bold cursor-pointer hover:bg-neutral-800"
+              className="absolute top-4 right-4 px-3 py-1.5 bg-primary text-on-primary font-label-micro text-label-micro font-bold cursor-pointer hover:bg-[#111827]"
             >
               关闭大图
             </button>

@@ -475,7 +475,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                   <div className="font-medium text-xs text-[#37352f]">{row.label}</div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     {!hasRbacTabGuards(row.code) && !isRbacHandlerWired(row.code) && (
-                      <span className="px-1 py-0.5 rounded-[2px] border border-neutral-300 bg-neutral-50 text-neutral-600 text-[10px] font-normal">
+                      <span className="px-1 py-0.5 rounded-[2px] border border-[#E2E2DF] bg-[#FCFCFB] text-[#5A5854] text-[10px] font-normal">
                         未接线
                       </span>
                     )}
@@ -520,8 +520,8 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                         className={`relative px-1.5 py-0.5 rounded-[2px] border font-medium transition-colors ${
                           granted
                             ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                            : 'bg-neutral-50 text-neutral-400 border-neutral-200 line-through'
-                        } ${locked ? 'cursor-default' : 'cursor-pointer hover:border-neutral-400'}`}
+                            : 'bg-[#FCFCFB] text-[#8A9096] border-[#E2E2DF] line-through'
+                        } ${locked ? 'cursor-default' : 'cursor-pointer hover:border-[#8A9096]'}`}
                       >
                         {overridden && (
                           <span className="absolute top-0 left-0 w-0.5 h-0.5 bg-amber-500" aria-hidden="true" />
@@ -582,7 +582,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                       <div className="flex items-center gap-1.5">
                         <span>{row.label}</span>
                         {!hasRbacTabGuards(row.code) && !isRbacHandlerWired(row.code) && (
-                          <span className="px-1 py-0.5 rounded-[2px] border border-neutral-300 bg-neutral-50 text-neutral-600 text-[10px] font-normal shrink-0">
+                          <span className="px-1 py-0.5 rounded-[2px] border border-[#E2E2DF] bg-[#FCFCFB] text-[#5A5854] text-[10px] font-normal shrink-0">
                             未接线
                           </span>
                         )}
@@ -629,8 +629,8 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                             className={`relative inline-flex items-center justify-center w-6 h-6 rounded-[2px] border transition-colors ${
                               granted
                                 ? 'bg-emerald-50 text-emerald-600 border-emerald-200'
-                                : 'bg-white text-neutral-300 border-[#e6e6e4]'
-                            } ${locked ? 'cursor-default' : 'cursor-pointer hover:border-neutral-400'}`}
+                                : 'bg-white text-[#E2E2DF] border-[#e6e6e4]'
+                            } ${locked ? 'cursor-default' : 'cursor-pointer hover:border-[#8A9096]'}`}
                           >
                             {overridden && (
                               <span className="absolute top-0 left-0 w-0.5 h-0.5 bg-amber-500" aria-hidden="true" />

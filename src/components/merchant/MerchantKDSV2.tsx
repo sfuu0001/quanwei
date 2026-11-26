@@ -584,10 +584,10 @@ export const MerchantKDSV2: React.FC<MerchantKDSV2Props> = ({
               <button
                 type="button"
                 onClick={onSwitchToV1}
-                className="h-7 px-2 rounded-full bg-white hover:bg-neutral-50 text-neutral-600 border border-neutral-300 text-[10.5px] font-semibold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
+                className="h-7 px-2 rounded-full bg-white hover:bg-[#FCFCFB] text-[#5A5854] border border-[#E2E2DF] text-[10.5px] font-semibold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
                 title="切换至原版 KDS"
               >
-                <Layers className="w-3 h-3 text-neutral-500" />
+                <Layers className="w-3 h-3 text-[#71767B]" />
                 <span className="hidden sm:inline">原版</span>
               </button>
             )}
@@ -675,7 +675,7 @@ export const MerchantKDSV2: React.FC<MerchantKDSV2Props> = ({
                     setIsMobileChannelOpen(true);
                   }
                 }}
-                className="h-7 px-2.5 bg-white hover:bg-neutral-50 text-deck-ink-1 border border-deck-line-1 rounded-full text-[11px] font-bold flex items-center gap-1 shrink-0 shadow-2xs active:scale-95 cursor-pointer whitespace-nowrap"
+                className="h-7 px-2.5 bg-white hover:bg-[#FCFCFB] text-deck-ink-1 border border-deck-line-1 rounded-full text-[11px] font-bold flex items-center gap-1 shrink-0 shadow-2xs active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 <span className="text-deck-ink-3 font-normal">渠道:</span>
                 <span className="whitespace-nowrap">{currentChannel.label}</span>
@@ -788,7 +788,7 @@ export const MerchantKDSV2: React.FC<MerchantKDSV2Props> = ({
                               : 'bg-deck-surface-2 text-deck-ink-1 border-deck-line-1'
                           }`}
                         >
-                          <span className={`font-mono font-bold ${td.isCompleted ? 'line-through' : ''}`}>
+                          <span className={`tabular-nums font-bold ${td.isCompleted ? 'line-through' : ''}`}>
                             {td.ticketNo} · {td.title} (x{td.qty}份)
                           </span>
                           {!td.isCompleted && (
@@ -821,7 +821,7 @@ export const MerchantKDSV2: React.FC<MerchantKDSV2Props> = ({
                       <button
                         type="button"
                         onClick={() => handleBatchFinishDish(dishName, true)}
-                        className="h-8 px-3 bg-white hover:bg-neutral-50 text-deck-ink-1 border border-deck-line-1 text-xs font-bold rounded-[2px] flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs"
+                        className="h-8 px-3 bg-white hover:bg-[#FCFCFB] text-deck-ink-1 border border-deck-line-1 text-xs font-bold rounded-[2px] flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs"
                         title="出锅划菜并外放真人语音播报"
                       >
                         <Megaphone className="w-3.5 h-3.5 text-deck-brand" />
@@ -1006,7 +1006,7 @@ export const MerchantKDSV2: React.FC<MerchantKDSV2Props> = ({
                               {/* 菜品主行：点击划菜 */}
                               <div
                                 onClick={() => handleToggleItemStrike(card.id, item.id)}
-                                className="p-2 flex items-center justify-between gap-2 cursor-pointer active:bg-neutral-50"
+                                className="p-2 flex items-center justify-between gap-2 cursor-pointer active:bg-[#FCFCFB]"
                               >
                                 <div className="flex items-center gap-2 min-w-0 flex-1">
                                   <button
@@ -1066,7 +1066,7 @@ export const MerchantKDSV2: React.FC<MerchantKDSV2Props> = ({
 
                               {/* 四阶段工况节点 下拉式抽屉触发条 */}
                               {item.timeline?.steps && (
-                                <div className="px-2 pb-1.5 pt-0.5 border-t border-neutral-100 flex items-center justify-between">
+                                <div className="px-2 pb-1.5 pt-0.5 border-t border-[#F6F6F4] flex items-center justify-between">
                                   <button
                                     type="button"
                                     onClick={(e) => toggleItemDrawer(item.id, e)}
@@ -1093,7 +1093,7 @@ export const MerchantKDSV2: React.FC<MerchantKDSV2Props> = ({
                               {/* 四阶段工况节点 下拉展开抽屉 */}
                               {isExpanded && item.timeline?.steps && (
                                 <div className="px-2.5 pb-2 pt-1 border-t border-dashed border-deck-brand/30 text-[11px] flex flex-col gap-1.5 bg-deck-surface-1 animate-in fade-in duration-fast">
-                                  <div className="flex items-center justify-between text-[10px] text-deck-brand font-bold border-b border-neutral-200/60 pb-1">
+                                  <div className="flex items-center justify-between text-[10px] text-deck-brand font-bold border-b border-[#E2E2DF]/60 pb-1">
                                     <span className="flex items-center gap-1">
                                       <SlidersHorizontal className="w-3 h-3 text-deck-brand" />
                                       四阶段工况节点推导
@@ -1176,7 +1176,7 @@ export const MerchantKDSV2: React.FC<MerchantKDSV2Props> = ({
                         <button
                           type="button"
                           onClick={() => handleCompleteWholeCard(card, false)}
-                          className="h-8 px-2.5 rounded-[2px] bg-white hover:bg-neutral-50 text-deck-ink-1 border border-deck-line-1 text-xs font-bold flex items-center justify-center cursor-pointer shadow-2xs"
+                          className="h-8 px-2.5 rounded-[2px] bg-white hover:bg-[#FCFCFB] text-deck-ink-1 border border-deck-line-1 text-xs font-bold flex items-center justify-center cursor-pointer shadow-2xs"
                           title="静音标记出餐完成 (不外放广播)"
                         >
                           <span>仅出餐</span>
@@ -1468,7 +1468,7 @@ export const MerchantKDSV2: React.FC<MerchantKDSV2Props> = ({
               <button
                 type="button"
                 onClick={() => setDeleteTargetTicket(null)}
-                className="h-8 px-3 rounded-[2px] bg-white border border-deck-line-1 text-deck-ink-1 font-bold hover:bg-neutral-50 cursor-pointer"
+                className="h-8 px-3 rounded-[2px] bg-white border border-deck-line-1 text-deck-ink-1 font-bold hover:bg-[#FCFCFB] cursor-pointer"
               >
                 取消
               </button>

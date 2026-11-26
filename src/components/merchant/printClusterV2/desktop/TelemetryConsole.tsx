@@ -214,7 +214,7 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
 
   return (
     <div
-      className={`w-full overflow-hidden rounded-[3px] border border-neutral-200/80 bg-[#18191b] text-neutral-200 shadow-2xs ${className}`}
+      className={`w-full overflow-hidden rounded-[3px] border border-[#E2E2DF]/80 bg-[#18191b] text-[#E2E2DF] shadow-2xs ${className}`}
     >
       {/* ── 顶栏：折叠态即 38px 单行总线总线条 ───────────────────────────── */}
       <div className="flex h-[38px] w-full items-center gap-2 border-b border-white/[0.07] px-2.5">
@@ -223,19 +223,19 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
           <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
         </span>
 
-        <span className="flex min-w-0 shrink items-center gap-1.5 text-[11px] font-bold tracking-wide whitespace-nowrap text-neutral-100">
+        <span className="flex min-w-0 shrink items-center gap-1.5 text-[11px] font-bold tracking-wide whitespace-nowrap text-[#F6F6F4]">
           <Radio size={13} className="shrink-0 text-emerald-400" />
           <span className="truncate">遥测总线 · TELEMETRY CONSOLE</span>
         </span>
 
-        <span className="flex h-[18px] shrink-0 items-center rounded-[3px] border border-white/10 bg-white/[0.07] px-1.5 text-[10px] font-bold tabular-nums whitespace-nowrap text-neutral-300">
+        <span className="flex h-[18px] shrink-0 items-center rounded-[3px] border border-white/10 bg-white/[0.07] px-1.5 text-[10px] font-bold tabular-nums whitespace-nowrap text-[#E2E2DF]">
           {logs.length} 条
         </span>
 
         {isExpanded ? (
           <span className="hidden min-w-0 flex-1 items-center gap-2 overflow-hidden text-[10px] whitespace-nowrap md:flex">
-            <ListFilter size={11} className="shrink-0 text-neutral-500" />
-            <span className="shrink-0 tabular-nums text-neutral-500">
+            <ListFilter size={11} className="shrink-0 text-[#71767B]" />
+            <span className="shrink-0 tabular-nums text-[#71767B]">
               显示 {orderedLogs.length} / {logs.length} 条
             </span>
             {isFiltering && (
@@ -249,16 +249,16 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
           <span className="hidden min-w-0 flex-1 items-center gap-1.5 overflow-hidden text-[10px] whitespace-nowrap sm:flex">
             {latestLog ? (
               <>
-                <span className="shrink-0 tabular-nums text-neutral-500">[{latestLog.timestamp}]</span>
+                <span className="shrink-0 tabular-nums text-[#71767B]">[{latestLog.timestamp}]</span>
                 <span
                   className={`shrink-0 font-bold ${latestLog.tagColor || DEFAULT_TAG_COLOR}`}
                 >
                   {latestLog.tag}
                 </span>
-                <span className="min-w-0 flex-1 truncate text-neutral-300">{latestLog.message}</span>
+                <span className="min-w-0 flex-1 truncate text-[#E2E2DF]">{latestLog.message}</span>
               </>
             ) : (
-              <span className="truncate text-neutral-500">缓冲区为空 · 等待打印机事件帧…</span>
+              <span className="truncate text-[#71767B]">缓冲区为空 · 等待打印机事件帧…</span>
             )}
           </span>
         )}
@@ -280,7 +280,7 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
             type="button"
             onClick={clearScreen}
             title="清屏：仅隐藏当前报文，不破坏父级缓冲区"
-            className="flex h-[26px] cursor-pointer items-center gap-1 rounded-[3px] border border-white/10 bg-white/[0.04] px-2 text-[11px] font-bold whitespace-nowrap text-neutral-400 transition-colors hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-rose-300"
+            className="flex h-[26px] cursor-pointer items-center gap-1 rounded-[3px] border border-white/10 bg-white/[0.04] px-2 text-[11px] font-bold whitespace-nowrap text-[#8A9096] transition-colors hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-rose-300"
           >
             <Eraser size={12} className="shrink-0" />
             清空
@@ -294,7 +294,7 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
               className={`flex h-[26px] cursor-pointer items-center gap-1 rounded-[3px] border px-2 text-[11px] font-bold whitespace-nowrap transition-colors ${
                 isExpanded
                   ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
-                  : 'border-white/10 bg-white/[0.04] text-neutral-300 hover:border-emerald-500/40 hover:text-emerald-300'
+                  : 'border-white/10 bg-white/[0.04] text-[#E2E2DF] hover:border-emerald-500/40 hover:text-emerald-300'
               }`}
             >
               {isExpanded ? (
@@ -321,7 +321,7 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
           >
             {/* 筛选工具条：标签药丸（纯按钮，禁用原生下拉）+ 关键字检索 */}
             <div className="flex items-center gap-2 border-b border-white/[0.07] bg-[#141517] px-2.5 py-2">
-              <span className="flex h-8 shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-nowrap text-neutral-400">
+              <span className="flex h-8 shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-nowrap text-[#8A9096]">
                 <ListFilter size={13} className="shrink-0 text-emerald-400" />
                 标签筛选
               </span>
@@ -333,7 +333,7 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
                   className={`flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[3px] border px-3 text-[11px] font-bold whitespace-nowrap transition-colors ${
                     activeTag === ALL_TAGS
                       ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-300'
-                      : 'border-white/10 bg-white/[0.03] text-neutral-400 hover:border-white/20 hover:text-neutral-200'
+                      : 'border-white/10 bg-white/[0.03] text-[#8A9096] hover:border-white/20 hover:text-[#E2E2DF]'
                   }`}
                 >
                   全部
@@ -355,14 +355,14 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
                       }`}
                     >
                       <span className={meta.color}>{tag}</span>
-                      <span className="tabular-nums text-neutral-500">{meta.count}</span>
+                      <span className="tabular-nums text-[#71767B]">{meta.count}</span>
                     </button>
                   );
                 })}
               </div>
 
               <div className="flex h-8 shrink-0 items-center gap-1.5 rounded-[3px] border border-white/10 bg-[#18191b] px-2 transition-colors focus-within:border-emerald-500/60">
-                <Search size={12} className="shrink-0 text-neutral-500" />
+                <Search size={12} className="shrink-0 text-[#71767B]" />
                 <input
                   type="text"
                   value={query}
@@ -370,7 +370,7 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
                   placeholder="检索报文关键字…"
                   spellCheck={false}
                   aria-label="检索报文关键字"
-                  className="h-full w-[168px] min-w-0 touch-manipulation border-0 bg-transparent text-neutral-200 outline-none placeholder:text-neutral-600 lg:w-[210px]"
+                  className="h-full w-[168px] min-w-0 touch-manipulation border-0 bg-transparent text-[#E2E2DF] outline-none placeholder:text-[#5A5854] lg:w-[210px]"
                   style={{ fontSize: '16px' }}
                 />
                 {query.length > 0 && (
@@ -379,7 +379,7 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
                     onClick={() => setQuery('')}
                     title="清除检索关键字"
                     aria-label="清除检索关键字"
-                    className="shrink-0 cursor-pointer rounded-[3px] p-0.5 text-neutral-500 transition-colors hover:text-neutral-200"
+                    className="shrink-0 cursor-pointer rounded-[3px] p-0.5 text-[#71767B] transition-colors hover:text-[#E2E2DF]"
                   >
                     <X size={12} className="shrink-0" />
                   </button>
@@ -399,7 +399,7 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
                     key={log.id}
                     className="flex items-start gap-2 rounded-[3px] px-1.5 py-[3px] leading-relaxed transition-colors hover:bg-white/[0.045]"
                   >
-                    <span className="shrink-0 text-[11px] tabular-nums text-neutral-500">
+                    <span className="shrink-0 text-[11px] tabular-nums text-[#71767B]">
                       [{log.timestamp}]
                     </span>
                     <span className="mt-[1px] inline-flex shrink-0 items-center rounded-[3px] bg-white/[0.07] px-1.5">
@@ -411,15 +411,15 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
                         {log.tag}
                       </span>
                     </span>
-                    <span className="min-w-0 flex-1 text-[11px] break-all text-neutral-200">
+                    <span className="min-w-0 flex-1 text-[11px] break-all text-[#E2E2DF]">
                       {log.message}
                     </span>
                   </div>
                 ))
               ) : (
                 <div className="flex h-[188px] flex-col items-center justify-center gap-2 text-center">
-                  <Activity size={18} className="text-neutral-600" />
-                  <p className="px-4 text-[11px] font-bold text-neutral-500">
+                  <Activity size={18} className="text-[#5A5854]" />
+                  <p className="px-4 text-[11px] font-bold text-[#71767B]">
                     {logs.length === 0
                       ? '遥测缓冲区为空 · 等待打印机事件帧…'
                       : allCleared
@@ -430,7 +430,7 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
                     <button
                       type="button"
                       onClick={restoreScreen}
-                      className="flex h-8 cursor-pointer items-center gap-1.5 rounded-[3px] border border-white/10 bg-white/[0.04] px-3 text-[11px] font-bold whitespace-nowrap text-neutral-300 transition-colors hover:border-emerald-500/40 hover:text-emerald-300"
+                      className="flex h-8 cursor-pointer items-center gap-1.5 rounded-[3px] border border-white/10 bg-white/[0.04] px-3 text-[11px] font-bold whitespace-nowrap text-[#E2E2DF] transition-colors hover:border-emerald-500/40 hover:text-emerald-300"
                     >
                       <RotateCcw size={12} className="shrink-0" />
                       恢复显示
@@ -440,7 +440,7 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
                     <button
                       type="button"
                       onClick={resetFilters}
-                      className="flex h-8 cursor-pointer items-center gap-1.5 rounded-[3px] border border-white/10 bg-white/[0.04] px-3 text-[11px] font-bold whitespace-nowrap text-neutral-300 transition-colors hover:border-emerald-500/40 hover:text-emerald-300"
+                      className="flex h-8 cursor-pointer items-center gap-1.5 rounded-[3px] border border-white/10 bg-white/[0.04] px-3 text-[11px] font-bold whitespace-nowrap text-[#E2E2DF] transition-colors hover:border-emerald-500/40 hover:text-emerald-300"
                     >
                       <RotateCcw size={12} className="shrink-0" />
                       重置筛选

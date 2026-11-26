@@ -207,7 +207,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
             <TrendingDown className="w-3.5 h-3.5 text-[#d44333]" />
           </div>
           <p
-            className={`font-mono font-bold text-lg ${
+            className={`tabular-nums font-bold text-lg ${
               totalVarianceCost < 0 ? 'text-[#d44333]' : 'text-[#2b593f]'
             }`}
           >
@@ -221,7 +221,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
             <span className="text-[10.5px] font-normal">异常待查物料</span>
             <AlertCircle className="w-3.5 h-3.5 text-[#d9730d]" />
           </div>
-          <p className="font-mono font-bold text-lg text-[#d9730d]">
+          <p className="tabular-nums font-bold text-lg text-[#d9730d]">
             {abnormalCount} <span className="text-xs font-normal text-[#787774]">品项</span>
           </p>
           <span className="text-[10px] text-[#787774] font-normal block">差异超 ±1.0 需责任复核</span>
@@ -232,7 +232,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
             <span className="text-[10.5px] font-normal">跨店/车调拨在途</span>
             <Truck className="w-3.5 h-3.5 text-[#1c5598]" />
           </div>
-          <p className="font-mono font-bold text-lg text-[#1c5598]">
+          <p className="tabular-nums font-bold text-lg text-[#1c5598]">
             {transfers.filter((t) => t.status === 'in_transit').length} <span className="text-xs font-normal text-[#787774]">单</span>
           </p>
           <span className="text-[10px] text-[#787774] font-normal block">支持中心冷库向餐车调拨</span>
@@ -272,7 +272,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
               <span className="sm:hidden">跨车调拨</span>
               <span className="hidden sm:inline">跨餐车物料调拨 (Transfers)</span>
             </span>
-            <span className="font-mono text-[10px] bg-black/10 px-1 rounded-[2px]">
+            <span className="tabular-nums text-[10px] bg-black/10 px-1 rounded-[2px]">
               {transfers.length}
             </span>
           </button>
@@ -342,7 +342,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
                   step="0.5"
                   value={transferQty}
                   onChange={(e) => setTransferQty(e.target.value)}
-                  className="w-2/3 bg-white border border-[#e6e6e4] focus:border-[#37352f] focus:outline-none rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] font-mono"
+                  className="w-2/3 bg-white border border-[#e6e6e4] focus:border-[#37352f] focus:outline-none rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums"
                   required
                 />
                 <input
@@ -404,7 +404,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
               <h4 className="font-semibold text-xs text-[#37352f]">
                 物料理论结存与实盘对照
               </h4>
-              <span className="text-[10.5px] text-[#787774] font-normal font-mono hidden sm:inline">
+              <span className="text-[10.5px] text-[#787774] font-normal tabular-nums hidden sm:inline">
                 (结存 = 期初 + 进货 - 销售 - 损耗)
               </span>
             </div>
@@ -436,14 +436,14 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
                   <div>
                     <span className="font-semibold text-xs text-[#37352f] block">{item.name}</span>
                     <div className="flex items-center gap-1.5 text-[10px] text-[#787774] font-normal mt-0.5">
-                      <span className="font-mono">{item.sku}</span>
+                      <span className="tabular-nums">{item.sku}</span>
                       <span>·</span>
                       <span>{item.category}</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span
-                      className={`text-[9.5px] font-mono px-1.5 py-0.5 rounded-[2px] border ${
+                      className={`text-[9.5px] tabular-nums px-1.5 py-0.5 rounded-[2px] border ${
                         item.abcClass === 'A'
                           ? 'bg-[#fde8e8] text-[#d44333] border-[#f8b4b4]'
                           : item.abcClass === 'B'
@@ -465,7 +465,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
                   </div>
                 </div>
 
-                <div className="bg-white border border-[#e6e6e4] rounded-[2px] p-2 text-xs grid grid-cols-3 gap-2 text-center font-mono">
+                <div className="bg-white border border-[#e6e6e4] rounded-[2px] p-2 text-xs grid grid-cols-3 gap-2 text-center tabular-nums">
                   <div>
                     <span className="text-[10px] text-[#787774] font-normal block">理论数</span>
                     <span className="font-medium text-[#37352f]">{item.systemQty} {item.unit}</span>
@@ -483,7 +483,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
                           onChange={(e) =>
                             handleUpdateActualQty(item.id, parseFloat(e.target.value) || 0)
                           }
-                          className="w-16 bg-white border border-[#e6e6e4] focus:border-[#37352f] focus:outline-none rounded-[2px] px-1 py-0.5 text-xs text-[#37352f] font-mono text-center"
+                          className="w-16 bg-white border border-[#e6e6e4] focus:border-[#37352f] focus:outline-none rounded-[2px] px-1 py-0.5 text-xs text-[#37352f] tabular-nums text-center"
                         />
                       </div>
                     )}
@@ -548,7 +548,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
                   return (
                     <tr key={item.id} className={`hover:bg-[#fbfbfa] transition-colors ${isSoldOut ? 'bg-rose-50/30' : ''}`}>
                       <td className="p-2.5">
-                        <span className="font-mono text-[10px] text-[#787774] font-normal block">{item.sku}</span>
+                        <span className="tabular-nums text-[10px] text-[#787774] font-normal block">{item.sku}</span>
                         <div className="flex items-center gap-1.5">
                           <span className="font-semibold text-xs text-[#37352f]">{item.name}</span>
                           {isSoldOut && (
@@ -562,7 +562,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
                       <td className="p-2.5">
                         <span className="text-[11px] text-[#5a5854] font-normal block">{item.category}</span>
                         <span
-                          className={`text-[9.5px] font-mono px-1 rounded-[2px] border ${
+                          className={`text-[9.5px] tabular-nums px-1 rounded-[2px] border ${
                             item.abcClass === 'A'
                               ? 'bg-[#fde8e8] text-[#d44333] border-[#f8b4b4]'
                               : item.abcClass === 'B'
@@ -574,13 +574,13 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
                         </span>
                       </td>
 
-                      <td className="p-2.5 font-mono text-xs font-medium text-[#37352f]">
+                      <td className="p-2.5 tabular-nums text-xs font-medium text-[#37352f]">
                         {item.systemQty} {item.unit}
                       </td>
 
                       <td className="p-2.5">
                         {isLocked ? (
-                          <span className="font-mono text-xs font-normal text-[#37352f] bg-[#f1f1ef] px-2 py-1 rounded-[2px] border border-[#e6e6e4]">
+                          <span className="tabular-nums text-xs font-normal text-[#37352f] bg-[#f1f1ef] px-2 py-1 rounded-[2px] border border-[#e6e6e4]">
                             {item.actualQty} {item.unit} (锁)
                           </span>
                         ) : (
@@ -592,7 +592,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
                               onChange={(e) =>
                                 handleUpdateActualQty(item.id, parseFloat(e.target.value) || 0)
                               }
-                              className="w-20 bg-white border border-[#e6e6e4] focus:border-[#37352f] focus:outline-none rounded-[2px] px-1.5 py-1 text-xs text-[#37352f] font-mono font-medium"
+                              className="w-20 bg-white border border-[#e6e6e4] focus:border-[#37352f] focus:outline-none rounded-[2px] px-1.5 py-1 text-xs text-[#37352f] tabular-nums font-medium"
                             />
                             <span className="text-[10px] text-[#787774] font-normal">{item.unit}</span>
                           </div>
@@ -601,7 +601,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
 
                       <td className="p-2.5">
                         <span
-                          className={`font-mono font-semibold text-xs ${
+                          className={`tabular-nums font-semibold text-xs ${
                             item.variance < 0
                               ? 'text-[#d44333]'
                               : item.variance > 0
@@ -618,7 +618,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
                           ¥{item.unitCost.toFixed(1)}/{item.unit}
                         </span>
                         <span
-                          className={`font-mono font-semibold text-xs ${
+                          className={`tabular-nums font-semibold text-xs ${
                             item.varianceCost < 0
                               ? 'text-[#d44333]'
                               : item.varianceCost > 0
@@ -688,12 +688,12 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
                   <div>
                     <span className="font-semibold text-xs text-[#37352f] block">{tr.itemName}</span>
                     <div className="flex items-center gap-1.5 text-[10px] text-[#787774] font-normal mt-0.5">
-                      <span className="font-mono">{tr.transferNo}</span>
+                      <span className="tabular-nums">{tr.transferNo}</span>
                       <span>·</span>
                       <span>{tr.date}</span>
                     </div>
                   </div>
-                  <div className="text-right font-mono">
+                  <div className="text-right tabular-nums">
                     <span className="font-semibold text-xs text-[#37352f] block">
                       {tr.quantity} {tr.unit}
                     </span>
@@ -749,7 +749,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
                 {transfers.map((tr) => (
                   <tr key={tr.id} className="hover:bg-[#fbfbfa] transition-colors">
                     <td className="p-2.5">
-                      <span className="font-mono font-semibold text-xs text-[#37352f] block">{tr.transferNo}</span>
+                      <span className="tabular-nums font-semibold text-xs text-[#37352f] block">{tr.transferNo}</span>
                       <span className="text-[10px] text-[#787774] font-normal">{tr.date}</span>
                     </td>
 
@@ -761,7 +761,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
                       <span className="text-[#2b593f] font-semibold">{tr.toStore}</span>
                     </td>
 
-                    <td className="p-2.5 font-mono font-semibold text-[#37352f]">
+                    <td className="p-2.5 tabular-nums font-semibold text-[#37352f]">
                       {tr.quantity} {tr.unit}
                     </td>
 

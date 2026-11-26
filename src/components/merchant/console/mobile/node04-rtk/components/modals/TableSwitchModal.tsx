@@ -91,7 +91,7 @@ export const TableSwitchModal: React.FC<TableSwitchModalProps> = ({ order, onClo
               <strong className="text-[13.5px] font-bold text-[#0f172a] font-['Space_Grotesk']">
                 转台调度
               </strong>
-              <span className="font-mono text-[11px] text-[#64748b] bg-white border border-[#d1d5db] px-1.5 py-0.2 rounded-[3px]">
+              <span className="tabular-nums text-[11px] text-[#64748b] bg-white border border-[#d1d5db] px-1.5 py-0.2 rounded-[3px]">
                 #{order.id}
               </span>
               <span className="text-[10px] text-[#006699] bg-[#e0f2fe] px-1.5 py-0.2 rounded-[3px] font-bold">
@@ -124,10 +124,10 @@ export const TableSwitchModal: React.FC<TableSwitchModalProps> = ({ order, onClo
                 <span>原在座席位</span>
               </span>
               <div className="flex items-baseline gap-1">
-                <strong className="font-mono text-[14px] font-bold text-[#334155]">
+                <strong className="tabular-nums text-[14px] font-bold text-[#334155]">
                   {currentTableBase}
                 </strong>
-                <span className="text-[11px] text-[#64748b] font-mono font-medium">
+                <span className="text-[11px] text-[#64748b] tabular-nums font-medium">
                   ({order.tableInfo?.people || 3}人)
                 </span>
               </div>
@@ -138,7 +138,7 @@ export const TableSwitchModal: React.FC<TableSwitchModalProps> = ({ order, onClo
               <div className="w-6 h-6 rounded-full bg-[#e0f2fe] text-[#006699] flex items-center justify-center border border-[#b9e6fe] shadow-2xs">
                 <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
               </div>
-              <span className="text-[9px] text-[#006699] font-mono font-bold mt-0.5">调转至</span>
+              <span className="text-[9px] text-[#006699] tabular-nums font-bold mt-0.5">调转至</span>
             </div>
 
             {/* Target Table */}
@@ -148,10 +148,10 @@ export const TableSwitchModal: React.FC<TableSwitchModalProps> = ({ order, onClo
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0284c7] animate-pulse" />
               </span>
               <div className="flex items-baseline gap-1">
-                <strong className="font-mono text-[14px] font-bold text-[#006699]">
+                <strong className="tabular-nums text-[14px] font-bold text-[#006699]">
                   {selectedTable}
                 </strong>
-                <span className="text-[11px] text-[#006699] font-mono font-bold">
+                <span className="text-[11px] text-[#006699] tabular-nums font-bold">
                   ({people}人)
                 </span>
               </div>
@@ -268,7 +268,7 @@ export const TableSwitchModal: React.FC<TableSwitchModalProps> = ({ order, onClo
                   {/* Bottom Row: Area details and Capacity */}
                   <div className="flex items-center justify-between text-[10.5px] text-[#64748b] border-t border-[#f1f5f9] pt-1">
                     <span className="truncate pr-1">{t.area}</span>
-                    <span className="font-mono text-[#006699] font-bold shrink-0 bg-[#e0f2fe]/60 px-1 py-0.1 rounded-[2px]">
+                    <span className="tabular-nums text-[#006699] font-bold shrink-0 bg-[#e0f2fe]/60 px-1 py-0.1 rounded-[2px]">
                       限{t.capacity}人
                     </span>
                   </div>
@@ -297,7 +297,7 @@ export const TableSwitchModal: React.FC<TableSwitchModalProps> = ({ order, onClo
                     key={num}
                     type="button"
                     onClick={() => handleSelectPeople(num)}
-                    className={`py-1.5 rounded-[2px] text-center font-mono font-bold text-[12.5px] border transition-all cursor-pointer ${
+                    className={`py-1.5 rounded-[2px] text-center tabular-nums font-bold text-[12.5px] border transition-all cursor-pointer ${
                       isSelected
                         ? 'border-[#006699] bg-[#006699] text-white shadow-2xs'
                         : 'border-[#e2e8f0] bg-[#f8fafc] text-[#334155] hover:bg-white hover:border-[#cbd5e1]'

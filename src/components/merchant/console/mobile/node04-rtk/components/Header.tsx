@@ -305,7 +305,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <span>前一天</span>
               </button>
 
-              <div className="flex items-center gap-1 font-mono font-semibold text-slate-800 dark:text-slate-100">
+              <div className="flex items-center gap-1 tabular-nums font-semibold text-slate-800 dark:text-slate-100">
                 <span>{selectedDate}</span>
                 <span className="text-[10px] text-slate-400 font-normal">
                   ({getDayOfWeek(selectedDate)})
@@ -396,7 +396,7 @@ export const Header: React.FC<HeaderProps> = ({
             title={`${alertCount} 笔系统告警待处置`}
           >
             <span className="material-symbols-outlined text-[17px] animate-pulse">warning</span>
-            <span className="absolute -top-1 -right-1 px-1 min-w-[15px] h-[15px] rounded-full bg-rose-600 text-white text-[9px] font-mono font-bold flex items-center justify-center shadow-xs">
+            <span className="absolute -top-1 -right-1 px-1 min-w-[15px] h-[15px] rounded-full bg-rose-600 text-white text-[9px] tabular-nums font-bold flex items-center justify-center shadow-xs">
               <CashRegisterTicker value={alertCount} />
             </span>
           </button>
@@ -442,7 +442,7 @@ export const Header: React.FC<HeaderProps> = ({
               {/* 标题 */}
               <div className="px-2 py-1 text-[11px] font-semibold text-slate-400 dark:text-slate-500 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
                 <span>中枢快捷操作</span>
-                <span className="font-mono text-sky-600 dark:text-sky-400 text-[10px]">CAN-04</span>
+                <span className="tabular-nums text-sky-600 dark:text-sky-400 text-[10px]">CAN-04</span>
               </div>
 
               {/* 1. 自动接单切换 */}
@@ -458,7 +458,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <span>接单模式</span>
                 </div>
                 <span
-                  className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-semibold ${
+                  className={`text-[10px] tabular-nums px-1.5 py-0.5 rounded font-semibold ${
                     autoAccept
                       ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
@@ -481,7 +481,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <span>语音播报</span>
                 </div>
                 <span
-                  className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-semibold ${
+                  className={`text-[10px] tabular-nums px-1.5 py-0.5 rounded font-semibold ${
                     voiceEnabled
                       ? 'bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
@@ -544,7 +544,7 @@ export const Header: React.FC<HeaderProps> = ({
                   </span>
                   <span>车载遥测监控</span>
                 </div>
-                <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">
+                <span className="text-[10px] tabular-nums text-emerald-600 dark:text-emerald-400">
                   正常
                 </span>
               </button>
@@ -582,7 +582,7 @@ export const Header: React.FC<HeaderProps> = ({
                   </span>
                   <span>全域审计留痕</span>
                 </div>
-                <span className="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-1 rounded font-bold">
+                <span className="text-[10px] tabular-nums text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-1 rounded font-bold">
                   存根
                 </span>
               </button>

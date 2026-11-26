@@ -149,22 +149,22 @@ export const MerchantStoreCategoryPanel: React.FC<Props> = ({ currentTruckId, sh
   return createPortal(
     <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/50" onClick={onClose}>
       <div
-        className="w-full max-w-[560px] max-h-[86vh] flex flex-col bg-white rounded-lg border border-neutral-200 shadow-2xl overflow-hidden"
+        className="w-full max-w-[560px] max-h-[86vh] flex flex-col bg-white rounded-lg border border-[#E2E2DF] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* 头 */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200 bg-neutral-50">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-[#E2E2DF] bg-[#FCFCFB]">
           <div className="flex items-center gap-2">
-            <Store className="w-4 h-4 text-neutral-700" />
-            <span className="text-sm font-bold text-neutral-900">门店分类侧边栏配置</span>
+            <Store className="w-4 h-4 text-[#5A5854]" />
+            <span className="text-sm font-bold text-[#111827]">门店分类侧边栏配置</span>
           </div>
-          <button type="button" onClick={onClose} className="p-1 rounded hover:bg-neutral-200 cursor-pointer">
-            <X className="w-4 h-4 text-neutral-600" />
+          <button type="button" onClick={onClose} className="p-1 rounded hover:bg-[#E2E2DF] cursor-pointer">
+            <X className="w-4 h-4 text-[#5A5854]" />
           </button>
         </div>
 
         {/* 门店选择 */}
-        <div className="px-4 pt-3 pb-2 border-b border-neutral-100">
+        <div className="px-4 pt-3 pb-2 border-b border-[#F6F6F4]">
           <div className="flex flex-wrap gap-1.5">
             {trucks.map((t) => (
               <button
@@ -173,8 +173,8 @@ export const MerchantStoreCategoryPanel: React.FC<Props> = ({ currentTruckId, sh
                 onClick={() => setTruckId(t.id)}
                 className={`px-2.5 py-1 text-xs rounded border cursor-pointer transition-colors ${
                   t.id === truckId
-                    ? 'bg-neutral-900 border-neutral-900 text-white font-bold'
-                    : 'bg-white border-neutral-200 text-neutral-700 hover:bg-neutral-50'
+                    ? 'bg-[#111827] border-[#111827] text-white font-bold'
+                    : 'bg-white border-[#E2E2DF] text-[#5A5854] hover:bg-[#FCFCFB]'
                 }`}
               >
                 {t.name}
@@ -182,7 +182,7 @@ export const MerchantStoreCategoryPanel: React.FC<Props> = ({ currentTruckId, sh
             ))}
           </div>
           {!hasConfig && (
-            <p className="mt-2 text-[11px] text-neutral-500">该店暂无独立配置，当前使用全局默认分类。</p>
+            <p className="mt-2 text-[11px] text-[#71767B]">该店暂无独立配置，当前使用全局默认分类。</p>
           )}
           {/* 【2026-11-19 补充规则】自动分配开关 */}
           <label className="mt-2 flex items-center gap-2 cursor-pointer select-none">
@@ -192,25 +192,25 @@ export const MerchantStoreCategoryPanel: React.FC<Props> = ({ currentTruckId, sh
               onChange={(e) => setAutoAssign(e.target.checked)}
               className="w-4 h-4 accent-neutral-900 cursor-pointer"
             />
-            <span className="text-xs font-bold text-neutral-800">自动分配（推荐）</span>
-            <span className="text-[11px] text-neutral-500">
+            <span className="text-xs font-bold text-[#111827]">自动分配（推荐）</span>
+            <span className="text-[11px] text-[#71767B]">
               开启后本店标签自动跟随该店在售菜品分类（自动隔离无货分类）；关闭则按下方清单手动管理。
             </span>
           </label>
         </div>
 
         {/* 【2026-11-20 优惠券包】标签主题色（即点即存，顾客端实时生效） */}
-        <div className="px-4 py-3 border-b border-neutral-100">
+        <div className="px-4 py-3 border-b border-[#F6F6F4]">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 min-w-0">
               <Ticket className="w-3.5 h-3.5 shrink-0" style={{ color: walletColor }} />
-              <span className="text-xs font-bold text-neutral-800 whitespace-nowrap">「优惠券包」标签颜色</span>
-              <span className="text-[11px] text-neutral-500 truncate">顾客端侧边栏入口主题色，点选即实时生效</span>
+              <span className="text-xs font-bold text-[#111827] whitespace-nowrap">「优惠券包」标签颜色</span>
+              <span className="text-[11px] text-[#71767B] truncate">顾客端侧边栏入口主题色，点选即实时生效</span>
             </div>
             <button
               type="button"
               onClick={handleResetWalletColor}
-              className="text-[11px] text-neutral-500 hover:text-neutral-800 underline underline-offset-2 cursor-pointer whitespace-nowrap"
+              className="text-[11px] text-[#71767B] hover:text-[#111827] underline underline-offset-2 cursor-pointer whitespace-nowrap"
             >
               恢复默认红
             </button>
@@ -225,7 +225,7 @@ export const MerchantStoreCategoryPanel: React.FC<Props> = ({ currentTruckId, sh
                   title={c.label}
                   onClick={() => handlePickWalletColor(c.value, c.label)}
                   className={`w-7 h-7 rounded-full cursor-pointer border-2 transition-transform hover:scale-110 active:scale-95 ${
-                    isActive ? 'border-neutral-900 scale-110 shadow-md' : 'border-neutral-200'
+                    isActive ? 'border-[#111827] scale-110 shadow-md' : 'border-[#E2E2DF]'
                   }`}
                   style={{ backgroundColor: c.value }}
                 >
@@ -233,19 +233,19 @@ export const MerchantStoreCategoryPanel: React.FC<Props> = ({ currentTruckId, sh
                 </button>
               );
             })}
-            <span className="text-[11px] text-neutral-400 tabular-nums ml-1">当前 {walletColor.toUpperCase()}</span>
+            <span className="text-[11px] text-[#8A9096] tabular-nums ml-1">当前 {walletColor.toUpperCase()}</span>
           </div>
         </div>
 
         {/* 分类列表 */}
         <div className={`flex-1 min-h-0 overflow-y-auto px-4 py-2 ${autoAssign ? 'opacity-50 pointer-events-none' : ''}`}>
           {autoAssign && (
-            <p className="py-2 text-[11px] text-neutral-500">自动分配模式：下方清单暂不生效，关闭开关后可手动调整。</p>
+            <p className="py-2 text-[11px] text-[#71767B]">自动分配模式：下方清单暂不生效，关闭开关后可手动调整。</p>
           )}
           {rows.map((r, idx) => (
             <div
               key={r.categoryId}
-              className="flex items-center gap-2 py-2 border-b border-neutral-100 last:border-b-0"
+              className="flex items-center gap-2 py-2 border-b border-[#F6F6F4] last:border-b-0"
             >
               <label className="flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
                 <input
@@ -258,7 +258,7 @@ export const MerchantStoreCategoryPanel: React.FC<Props> = ({ currentTruckId, sh
                   }}
                   className="w-4 h-4 accent-neutral-900 cursor-pointer"
                 />
-                <span className="text-xs text-neutral-800 truncate">{r.name}</span>
+                <span className="text-xs text-[#111827] truncate">{r.name}</span>
               </label>
               <input
                 type="text"
@@ -269,39 +269,39 @@ export const MerchantStoreCategoryPanel: React.FC<Props> = ({ currentTruckId, sh
                   next[idx] = { ...r, displayName: e.target.value };
                   setRows(next);
                 }}
-                className="w-36 px-2 py-1 text-xs border border-neutral-200 rounded focus:outline-none focus:border-neutral-500"
+                className="w-36 px-2 py-1 text-xs border border-[#E2E2DF] rounded focus:outline-none focus:border-[#71767B]"
               />
               <div className="flex items-center gap-0.5">
                 <button
                   type="button"
                   onClick={() => move(idx, -1)}
                   disabled={idx === 0 || r.categoryId === 'popular' || rows[idx - 1]?.categoryId === 'popular'}
-                  className="p-1 rounded hover:bg-neutral-100 disabled:opacity-25 disabled:hover:bg-transparent cursor-pointer"
+                  className="p-1 rounded hover:bg-[#F6F6F4] disabled:opacity-25 disabled:hover:bg-transparent cursor-pointer"
                 >
-                  <ArrowUp className="w-3.5 h-3.5 text-neutral-600" />
+                  <ArrowUp className="w-3.5 h-3.5 text-[#5A5854]" />
                 </button>
                 <button
                   type="button"
                   onClick={() => move(idx, 1)}
                   disabled={idx === rows.length - 1 || r.categoryId === 'popular' || rows[idx + 1]?.categoryId === 'popular'}
-                  className="p-1 rounded hover:bg-neutral-100 disabled:opacity-25 disabled:hover:bg-transparent cursor-pointer"
+                  className="p-1 rounded hover:bg-[#F6F6F4] disabled:opacity-25 disabled:hover:bg-transparent cursor-pointer"
                 >
-                  <ArrowDown className="w-3.5 h-3.5 text-neutral-600" />
+                  <ArrowDown className="w-3.5 h-3.5 text-[#5A5854]" />
                 </button>
               </div>
             </div>
           ))}
-          <p className="pt-2 text-[11px] text-neutral-500">
+          <p className="pt-2 text-[11px] text-[#71767B]">
             「热销推荐」固定首位。0 款菜品的分类在顾客端自动隐藏；隐藏的分类即使有货也不出现在侧边栏。
           </p>
         </div>
 
         {/* 底部操作 */}
-        <div className="flex items-center justify-between px-4 py-3 border-t border-neutral-200 bg-neutral-50">
+        <div className="flex items-center justify-between px-4 py-3 border-t border-[#E2E2DF] bg-[#FCFCFB]">
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-neutral-700 border border-neutral-200 rounded bg-white hover:bg-neutral-100 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-[#5A5854] border border-[#E2E2DF] rounded bg-white hover:bg-[#F6F6F4] cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             恢复全局默认
@@ -310,7 +310,7 @@ export const MerchantStoreCategoryPanel: React.FC<Props> = ({ currentTruckId, sh
             <button
               type="button"
               onClick={onClose}
-              className="px-3 py-1.5 text-xs text-neutral-700 border border-neutral-200 rounded bg-white hover:bg-neutral-100 cursor-pointer"
+              className="px-3 py-1.5 text-xs text-[#5A5854] border border-[#E2E2DF] rounded bg-white hover:bg-[#F6F6F4] cursor-pointer"
             >
               关闭
             </button>
@@ -318,7 +318,7 @@ export const MerchantStoreCategoryPanel: React.FC<Props> = ({ currentTruckId, sh
               type="button"
               onClick={handleSave}
               disabled={saving}
-              className="px-4 py-1.5 text-xs font-bold text-white bg-neutral-900 rounded hover:bg-black disabled:opacity-50 cursor-pointer"
+              className="px-4 py-1.5 text-xs font-bold text-white bg-[#111827] rounded hover:bg-black disabled:opacity-50 cursor-pointer"
             >
               {saving ? '保存中…' : '保存并实时生效'}
             </button>

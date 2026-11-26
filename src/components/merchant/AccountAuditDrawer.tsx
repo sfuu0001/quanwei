@@ -172,7 +172,7 @@ export const AccountAuditDrawer: React.FC<AccountAuditDrawerProps> = ({
           </span>
 
           {suspectedMistakeCount > 0 ? (
-            <span className="w-4 h-4 rounded-full bg-amber-400 text-slate-900 text-[10px] font-black flex items-center justify-center font-mono shrink-0">
+            <span className="w-4 h-4 rounded-full bg-amber-400 text-slate-900 text-[10px] font-black flex items-center justify-center tabular-nums shrink-0">
               {suspectedMistakeCount}
             </span>
           ) : (
@@ -207,7 +207,7 @@ export const AccountAuditDrawer: React.FC<AccountAuditDrawerProps> = ({
                 <h3 className="font-bold text-sm sm:text-base tracking-tight">
                   {title || '操作记录对比与版本恢复兜底'}
                 </h3>
-                <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                <span className="text-[10px] tabular-nums font-semibold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                   {currentModuleName}
                 </span>
               </div>
@@ -339,7 +339,7 @@ export const AccountAuditDrawer: React.FC<AccountAuditDrawerProps> = ({
                         <span className="font-bold text-xs text-slate-900 group-hover:text-indigo-600">
                           {p.operator.name}
                         </span>
-                        <span className="text-[10px] text-slate-500 bg-slate-100 px-1 py-0.2 rounded font-mono">
+                        <span className="text-[10px] text-slate-500 bg-slate-100 px-1 py-0.2 rounded tabular-nums">
                           {p.operator.roleName}
                         </span>
 
@@ -351,14 +351,14 @@ export const AccountAuditDrawer: React.FC<AccountAuditDrawerProps> = ({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-mono">
+                      <div className="flex items-center gap-1.5 text-[11px] text-slate-400 tabular-nums">
                         <span>{p.formattedTime}</span>
                         <ChevronRight className={`w-3.5 h-3.5 text-slate-400 transition-transform ${isSelected ? 'rotate-90' : ''}`} />
                       </div>
                     </div>
 
                     <div className="text-xs text-slate-700 flex items-center gap-1.5 flex-wrap">
-                      <span className="font-semibold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded font-mono text-[11px]">
+                      <span className="font-semibold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded tabular-nums text-[11px]">
                         {p.actionName}
                       </span>
                       <span className="font-medium text-slate-900 truncate max-w-[200px]">
@@ -389,7 +389,7 @@ export const AccountAuditDrawer: React.FC<AccountAuditDrawerProps> = ({
                       <div>
                         <div className="flex items-center justify-between text-[11px] font-semibold text-slate-600 mb-1.5">
                           <span>变更字段深度比对 (Before vs After)</span>
-                          <span className="font-mono text-[10px] text-slate-400">版本: {p.versionTag}</span>
+                          <span className="tabular-nums text-[10px] text-slate-400">版本: {p.versionTag}</span>
                         </div>
 
                         {p.fieldDiffs && p.fieldDiffs.length > 0 ? (
@@ -397,7 +397,7 @@ export const AccountAuditDrawer: React.FC<AccountAuditDrawerProps> = ({
                             {p.fieldDiffs.map((diff, idx) => (
                               <div key={idx} className="p-2 bg-white flex flex-col gap-1 text-[11px]">
                                 <span className="font-bold text-slate-700">{diff.fieldLabel}</span>
-                                <div className="grid grid-cols-2 gap-2 font-mono">
+                                <div className="grid grid-cols-2 gap-2 tabular-nums">
                                   <div className="bg-rose-50/60 p-1.5 rounded border border-rose-100 text-rose-900">
                                     <span className="text-[10px] text-rose-600 block font-sans">操作前 (旧值):</span>
                                     <span className="break-all">{diff.oldValueDisplay}</span>
@@ -418,7 +418,7 @@ export const AccountAuditDrawer: React.FC<AccountAuditDrawerProps> = ({
                       </div>
 
                       {/* 操作设备与存证签名 */}
-                      <div className="p-2 bg-slate-100/70 rounded text-[10.5px] text-slate-500 space-y-0.5 font-mono">
+                      <div className="p-2 bg-slate-100/70 rounded text-[10.5px] text-slate-500 space-y-0.5 tabular-nums">
                         <div>终端设备: {p.operator.deviceInfo}</div>
                         <div>IP地址: {p.operator.ip} · 防篡改哈希: {p.integrityHash.slice(0, 16)}...</div>
                       </div>

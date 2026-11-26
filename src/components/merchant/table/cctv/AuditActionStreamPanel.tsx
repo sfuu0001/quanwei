@@ -132,7 +132,7 @@ export function AuditActionStreamPanel({
               onClick={() => setActiveFilter(f.key as any)}
               className={`h-7 px-2.5 rounded-full text-[11px] font-semibold transition-colors cursor-pointer shrink-0 whitespace-nowrap flex items-center gap-1 ${
                 isActive
-                  ? 'bg-cctv-surface-5 text-cctv-ink-max border border-neutral-600 shadow-xs'
+                  ? 'bg-cctv-surface-5 text-cctv-ink-max border border-[#5A5854] shadow-xs'
                   : 'text-cctv-ink-3 hover:text-cctv-ink-1 hover:bg-cctv-surface-5/50'
               }`}
             >

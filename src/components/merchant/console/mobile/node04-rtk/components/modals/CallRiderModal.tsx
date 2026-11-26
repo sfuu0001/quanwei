@@ -89,9 +89,9 @@ export const CallRiderModal: React.FC<CallRiderModalProps> = ({ orderId, deliver
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-[14px] text-[#0f172a]">{deliveryInfo.riderName}</span>
-                <span className="font-mono text-[#006699] text-[12px] font-bold">专送骑手</span>
+                <span className="tabular-nums text-[#006699] text-[12px] font-bold">专送骑手</span>
               </div>
-              <div className="font-mono text-[12px] text-slate-500">{deliveryInfo.riderPhone}</div>
+              <div className="tabular-nums text-[12px] text-slate-500">{deliveryInfo.riderPhone}</div>
               <div className="flex items-center gap-2 text-[11px] text-slate-500 mt-0.5">
                 <span className="flex items-center gap-0.5">
                   <span className="material-symbols-outlined text-[12px] text-emerald-600">gps_fixed</span>
@@ -121,12 +121,12 @@ export const CallRiderModal: React.FC<CallRiderModalProps> = ({ orderId, deliver
             {callState === 'calling' && (
               <div className="flex flex-col items-center gap-1 text-[#006699]">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#006699] animate-ping"></span>
-                <span className="font-mono text-[13px] font-bold">正在接入流动餐车站端网关...</span>
+                <span className="tabular-nums text-[13px] font-bold">正在接入流动餐车站端网关...</span>
               </div>
             )}
             {callState === 'connected' && (
               <div className="flex flex-col items-center gap-0.5 text-emerald-600">
-                <div className="flex items-center gap-1 font-mono font-bold text-[18px]">
+                <div className="flex items-center gap-1 tabular-nums font-bold text-[18px]">
                   <span className="material-symbols-outlined text-[16px] text-emerald-500 animate-pulse">call</span>
                   <span>{formatTimer(seconds)}</span>
                 </div>
@@ -141,7 +141,7 @@ export const CallRiderModal: React.FC<CallRiderModalProps> = ({ orderId, deliver
 
         {/* Footer Actions */}
         <div className="p-3 bg-[#FAF9F7] border-t border-[#d1d5db] flex items-center justify-between">
-          <span className="text-[10px] font-mono text-slate-500">NODE-04 SIP·VOIP</span>
+          <span className="text-[10px] tabular-nums text-slate-500">NODE-04 SIP·VOIP</span>
           {callState === 'idle' ? (
             <motion.button
               type="button"

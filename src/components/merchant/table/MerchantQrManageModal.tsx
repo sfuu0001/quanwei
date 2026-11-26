@@ -203,11 +203,11 @@ export function MerchantQrManageModal({ open, onClose, showToast }: MerchantQrMa
                       </div>
                       <p className="text-xs text-text-muted mb-0.5">
                         短码：
-                        <span className="font-mono text-text-prominent">
+                        <span className="tabular-nums text-text-prominent">
                           {t.qrCode || payload?.shortCode || '—'}
                         </span>
                       </p>
-                      <p className="text-[10px] font-mono text-text-muted truncate mb-2">
+                      <p className="text-[10px] tabular-nums text-text-muted truncate mb-2">
                         {payload?.url || buildQrUrl(t.code, t.qrToken as string)}
                       </p>
 

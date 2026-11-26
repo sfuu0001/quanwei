@@ -17,7 +17,7 @@
  *   · 白底为主，禁止全黑底按钮；选中态边框/图标/文本三位一体同色 + `ring-1.5`
  *   · 移动端输入框 `text-[16px] md:text-xs` + `touch-manipulation` + `focus({preventScroll:true})`
  *   · 移动端禁表格 → 2 列工控卡片流；桌面端 12 栅格
- *   · 全站无 font-mono；微标一律 `text-[11px] font-bold px-2 py-0.5 rounded-full leading-none`
+ *   · 全站无 tabular-nums；微标一律 `text-[11px] font-bold px-2 py-0.5 rounded-full leading-none`
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -88,14 +88,14 @@ export interface InterfaceMatrixPanelProps {
 }
 
 const CAPSULE =
-  'inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white border border-neutral-900 shrink-0';
+  'inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white border border-[#111827] shrink-0';
 const BTN =
-  'inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border text-[11px] font-bold whitespace-nowrap touch-manipulation transition-colors bg-white border-neutral-200/90 text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 hover:border-neutral-300 shadow-2xs disabled:opacity-50';
+  'inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border text-[11px] font-bold whitespace-nowrap touch-manipulation transition-colors bg-white border-[#E2E2DF]/90 text-[#5A5854] hover:bg-[#FCFCFB] hover:text-[#111827] hover:border-[#E2E2DF] shadow-2xs disabled:opacity-50';
 const BADGE =
   'text-[11px] font-bold px-2 py-0.5 rounded-full leading-none shrink-0 whitespace-nowrap';
 const INPUT =
-  'h-8 px-2.5 rounded-lg border border-neutral-200/90 bg-white text-[16px] md:text-xs ' +
-  'text-neutral-900 placeholder:text-neutral-400 touch-manipulation w-full min-w-0';
+  'h-8 px-2.5 rounded-lg border border-[#E2E2DF]/90 bg-white text-[16px] md:text-xs ' +
+  'text-[#111827] placeholder:text-[#8A9096] touch-manipulation w-full min-w-0';
 
 export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
   className,
@@ -293,8 +293,8 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
       {/* ────────── ② 打开即自动扫描 · 单排工具条 ────────── */}
       <div className="flex flex-nowrap items-center justify-between gap-2 min-w-0">
         <span className={CAPSULE}>
-          <Printer className="w-3.5 h-3.5 text-neutral-950 shrink-0" />
-          <span className="text-xs font-bold tracking-tight text-neutral-950 whitespace-nowrap">
+          <Printer className="w-3.5 h-3.5 text-[#001020] shrink-0" />
+          <span className="text-xs font-bold tracking-tight text-[#001020] whitespace-nowrap">
             接口适配矩阵
           </span>
           <span
@@ -328,7 +328,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
           )}
           <button
             type="button"
-            className={`${BTN} ${manualOpen ? 'border-neutral-900 text-neutral-950 ring-1.5 ring-neutral-900/10' : ''}`}
+            className={`${BTN} ${manualOpen ? 'border-[#111827] text-[#001020] ring-1.5 ring-[#111827]/10' : ''}`}
             onClick={() => (manualOpen ? setManualOpen(false) : openManual())}
           >
             <Network className="w-3.5 h-3.5 shrink-0" />
@@ -338,35 +338,35 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
       </div>
 
       {/* ────────── 扫描进度：真实计数，禁止假动画进度 ────────── */}
-      <div className="rounded-xl bg-white border border-neutral-200/90 shadow-2xs px-3.5 py-2.5">
+      <div className="rounded-xl bg-white border border-[#E2E2DF]/90 shadow-2xs px-3.5 py-2.5">
         <div className="flex flex-nowrap items-center justify-between gap-2 min-w-0">
-          <span className="text-[11px] font-bold text-neutral-800 whitespace-nowrap shrink-0 tabular-nums">
+          <span className="text-[11px] font-bold text-[#111827] whitespace-nowrap shrink-0 tabular-nums">
             已探测 {scan.progress.done} / 共 {scan.progress.total}
           </span>
-          <span className={`${BADGE} bg-neutral-900/[0.07] text-neutral-700`}>
+          <span className={`${BADGE} bg-[#111827]/[0.07] text-[#5A5854]`}>
             {PHASE_LABEL[scan.progress.phase]}
           </span>
         </div>
         {/* 进度条宽度直接来自真实计数，不做匀速假动画 */}
-        <div className="mt-1.5 h-1 w-full rounded-full bg-neutral-100 overflow-hidden">
+        <div className="mt-1.5 h-1 w-full rounded-full bg-[#F6F6F4] overflow-hidden">
           <div
             className="h-full rounded-full bg-emerald-500 transition-[width] duration-normal"
             style={{ width: `${pct}%` }}
           />
         </div>
-        <p className="mt-1.5 text-[11px] leading-snug text-neutral-600">
+        <p className="mt-1.5 text-[11px] leading-snug text-[#5A5854]">
           {scan.summary ? scan.summary.message : scan.running ? '扫描进行中，逐格完成后才更新状态，不会先标绿再改判' : '尚未开始扫描'}
         </p>
-        <p className="mt-0.5 text-[11px] leading-snug text-neutral-400">
+        <p className="mt-0.5 text-[11px] leading-snug text-[#8A9096]">
           扫描分两阶段：① 本地盘查（桥是否在线）② 局域网候选 9100 握手。蓝牙 / USB /
           串口需用户手势，已单列为下方手动按钮，不混进自动扫描。
         </p>
       </div>
 
       {/* ────────── 宿主能力（A 层）：只回答「这个环境支持哪些 Web API」 ────────── */}
-      <div className="rounded-xl bg-white border border-neutral-200/90 shadow-2xs px-3.5 py-2.5">
+      <div className="rounded-xl bg-white border border-[#E2E2DF]/90 shadow-2xs px-3.5 py-2.5">
         <div className="flex flex-nowrap items-center justify-between gap-2 min-w-0">
-          <span className="text-[11px] font-bold text-neutral-800 whitespace-nowrap shrink-0">
+          <span className="text-[11px] font-bold text-[#111827] whitespace-nowrap shrink-0">
             宿主能力盘查
           </span>
           <button type="button" className={BTN} onClick={() => void refreshHost()} disabled={hostBusy}>
@@ -408,8 +408,8 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                         : st === 'blocked'
                           ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
                           : st === 'absent'
-                            ? 'bg-neutral-50 text-neutral-400 border border-neutral-200/80'
-                            : 'bg-neutral-50 text-neutral-600 border border-neutral-200/80'
+                            ? 'bg-[#FCFCFB] text-[#8A9096] border border-[#E2E2DF]/80'
+                            : 'bg-[#FCFCFB] text-[#5A5854] border border-[#E2E2DF]/80'
                     }`}
                   >
                     {text} · {STATE_META[st].short}
@@ -417,10 +417,10 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                 );
               })}
             </div>
-            <p className="mt-1.5 text-[11px] leading-snug text-neutral-600">{hostReport.details}</p>
+            <p className="mt-1.5 text-[11px] leading-snug text-[#5A5854]">{hostReport.details}</p>
           </>
         ) : (
-          <p className="mt-1.5 text-[11px] leading-snug text-neutral-500">
+          <p className="mt-1.5 text-[11px] leading-snug text-[#71767B]">
             {hostErr ?? '未获取宿主能力（未作任何推测）'}
           </p>
         )}
@@ -434,7 +434,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.15 }}
-            className="rounded-xl bg-white border border-neutral-200/90 shadow-2xs px-3.5 py-2.5"
+            className="rounded-xl bg-white border border-[#E2E2DF]/90 shadow-2xs px-3.5 py-2.5"
           >
             <div className="flex flex-nowrap items-center gap-1.5">
               <input
@@ -466,7 +466,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                 探测
               </button>
             </div>
-            <p className="mt-1.5 text-[11px] leading-snug text-neutral-400">
+            <p className="mt-1.5 text-[11px] leading-snug text-[#8A9096]">
               网口链路需由本机打印桥代连（浏览器不能开 TCP）。未填网段信息前不会臆测任何结论。
             </p>
           </motion.div>
@@ -474,9 +474,9 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
       </AnimatePresence>
 
       {/* ────────── ① 接口适配矩阵 ────────── */}
-      <div className="rounded-xl bg-white border border-neutral-200/90 shadow-2xs px-3.5 py-2.5">
+      <div className="rounded-xl bg-white border border-[#E2E2DF]/90 shadow-2xs px-3.5 py-2.5">
         <div className="flex flex-nowrap items-center justify-between gap-2 min-w-0">
-          <span className="text-[11px] font-bold text-neutral-800 whitespace-nowrap shrink-0">
+          <span className="text-[11px] font-bold text-[#111827] whitespace-nowrap shrink-0">
             设备 × 接口
           </span>
           <span className={`${BADGE} bg-amber-50 text-amber-700 border border-amber-200/80`}>
@@ -485,7 +485,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
         </div>
 
         {deviceList.length === 0 ? (
-          <p className="mt-2 text-[11px] leading-snug text-neutral-500">
+          <p className="mt-2 text-[11px] leading-snug text-[#71767B]">
             没有已链接设备，矩阵暂无内容。此处不会用演示设备填充 ——
             请先登记一台设备（推荐「本机打印桥」，只要 Windows 装了驱动就能稳定出纸）。
           </p>
@@ -493,11 +493,11 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
           <>
             {/* 桌面端：12 栅格工业精密表格 */}
             <div className="hidden md:block mt-2">
-              <div className="grid grid-cols-12 gap-2 px-1 pb-1.5 border-b border-neutral-100">
-                <div className="col-span-4 text-[11px] font-bold text-neutral-500 truncate">设备</div>
+              <div className="grid grid-cols-12 gap-2 px-1 pb-1.5 border-b border-[#F6F6F4]">
+                <div className="col-span-4 text-[11px] font-bold text-[#71767B] truncate">设备</div>
                 <div className="col-span-8 grid grid-cols-6 gap-1.5">
                   {INTERFACE_KINDS.map((k) => (
-                    <div key={k} className="text-[11px] font-bold text-neutral-500 truncate">
+                    <div key={k} className="text-[11px] font-bold text-[#71767B] truncate">
                       {INTERFACE_LABELS[k]}
                     </div>
                   ))}
@@ -511,8 +511,8 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                     <div key={d.id} className="grid grid-cols-12 gap-2 px-1 items-center">
                       <div className="col-span-4 min-w-0">
                         <div className="flex flex-nowrap items-center gap-1.5 min-w-0">
-                          <Printer className="w-3.5 h-3.5 shrink-0 text-neutral-400" />
-                          <span className="text-[11px] font-bold text-neutral-900 truncate min-w-0">
+                          <Printer className="w-3.5 h-3.5 shrink-0 text-[#8A9096]" />
+                          <span className="text-[11px] font-bold text-[#111827] truncate min-w-0">
                             {deviceLabel(d)}
                           </span>
                           {requiresUserGrant(d.protocol) && !sessionOk && (
@@ -522,13 +522,13 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                           )}
                         </div>
                         <div className="flex flex-nowrap items-center gap-1.5 min-w-0 mt-0.5">
-                          <span className="text-[11px] text-neutral-400 truncate min-w-0">
+                          <span className="text-[11px] text-[#8A9096] truncate min-w-0">
                             {deviceAddress(d)}
                           </span>
                           <button
                             type="button"
                             onClick={() => void rebuildProfile(d)}
-                            className="text-[11px] font-bold text-neutral-500 hover:text-neutral-900 whitespace-nowrap shrink-0 touch-manipulation"
+                            className="text-[11px] font-bold text-[#71767B] hover:text-[#111827] whitespace-nowrap shrink-0 touch-manipulation"
                           >
                             重新建档
                           </button>
@@ -560,12 +560,12 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                 return (
                   <div
                     key={d.id}
-                    className="rounded-xl border border-neutral-200/90 bg-white shadow-2xs px-2.5 py-2"
+                    className="rounded-xl border border-[#E2E2DF]/90 bg-white shadow-2xs px-2.5 py-2"
                   >
                     <div className="flex flex-nowrap items-center justify-between gap-2 min-w-0">
                       <div className="flex flex-nowrap items-center gap-1.5 min-w-0">
-                        <Printer className="w-3.5 h-3.5 shrink-0 text-neutral-400" />
-                        <span className="text-[11px] font-bold text-neutral-900 truncate min-w-0">
+                        <Printer className="w-3.5 h-3.5 shrink-0 text-[#8A9096]" />
+                        <span className="text-[11px] font-bold text-[#111827] truncate min-w-0">
                           {deviceLabel(d)}
                         </span>
                       </div>
@@ -575,7 +575,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                         </span>
                       )}
                     </div>
-                    <p className="mt-0.5 text-[11px] text-neutral-400 truncate">{deviceAddress(d)}</p>
+                    <p className="mt-0.5 text-[11px] text-[#8A9096] truncate">{deviceAddress(d)}</p>
                     <div className="mt-1.5 grid grid-cols-2 gap-1.5">
                       {INTERFACE_KINDS.map((k) => (
                         <InterfaceBadge
@@ -592,7 +592,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                     <button
                       type="button"
                       onClick={() => void rebuildProfile(d)}
-                      className="mt-1.5 text-[11px] font-bold text-neutral-500 hover:text-neutral-900 touch-manipulation"
+                      className="mt-1.5 text-[11px] font-bold text-[#71767B] hover:text-[#111827] touch-manipulation"
                     >
                       重新建档
                     </button>
@@ -603,7 +603,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
           </>
         )}
 
-        <p className="mt-2 text-[11px] leading-snug text-neutral-400">
+        <p className="mt-2 text-[11px] leading-snug text-[#8A9096]">
           四态含义：已通（真机握手成功，附真实耗时）· 待重新确认（超过 {FRESHNESS_MS / 1000}{' '}
           秒未复探，自动降级）· 不可用（悬停看原因与替代路径）· 待验证（未探测过，不猜）·
           无此口（型号档案判定，不可点击）。
@@ -611,11 +611,11 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
       </div>
 
       {/* ────────── 手动触发区：需用户手势的接口 ────────── */}
-      <div className="rounded-xl bg-white border border-neutral-200/90 shadow-2xs px-3.5 py-2.5">
+      <div className="rounded-xl bg-white border border-[#E2E2DF]/90 shadow-2xs px-3.5 py-2.5">
         <div className="flex flex-nowrap items-center justify-between gap-2 min-w-0">
           <span className="inline-flex items-center gap-1.5 min-w-0">
-            <Hand className="w-3.5 h-3.5 shrink-0 text-neutral-400" />
-            <span className="text-[11px] font-bold text-neutral-800 whitespace-nowrap">
+            <Hand className="w-3.5 h-3.5 shrink-0 text-[#8A9096]" />
+            <span className="text-[11px] font-bold text-[#111827] whitespace-nowrap">
               手动触发（需用户手势）
             </span>
           </span>
@@ -624,7 +624,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
           <div className="relative shrink-0">
             <button
               type="button"
-              className={`${BTN} ${pickerOpen ? 'border-neutral-900 text-neutral-950 ring-1.5 ring-neutral-900/10' : ''}`}
+              className={`${BTN} ${pickerOpen ? 'border-[#111827] text-[#001020] ring-1.5 ring-[#111827]/10' : ''}`}
               onClick={() => setPickerOpen((v) => !v)}
             >
               <Printer className="w-3.5 h-3.5 shrink-0" />
@@ -638,10 +638,10 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -4, scale: 0.98 }}
                   transition={{ duration: 0.14 }}
-                  className="absolute right-0 top-full z-50 mt-1.5 w-[240px] rounded-xl backdrop-blur-xl bg-white/92 border border-neutral-200/90 shadow-xl shadow-neutral-950/10 p-1.5"
+                  className="absolute right-0 top-full z-50 mt-1.5 w-[240px] rounded-xl backdrop-blur-xl bg-white/92 border border-[#E2E2DF]/90 shadow-xl shadow-neutral-950/10 p-1.5"
                 >
                   {deviceList.length === 0 ? (
-                    <p className="px-2.5 py-2 text-[11px] text-neutral-500">尚无已链接设备</p>
+                    <p className="px-2.5 py-2 text-[11px] text-[#71767B]">尚无已链接设备</p>
                   ) : (
                     deviceList.map((d) => {
                       const selected = target?.id === d.id;
@@ -655,8 +655,8 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                           }}
                           className={`flex flex-nowrap items-center gap-1.5 w-full px-2.5 py-2 rounded-lg text-left touch-manipulation ${
                             selected
-                              ? 'bg-neutral-900/[0.07] text-neutral-950 font-bold'
-                              : 'text-neutral-600 hover:bg-neutral-50'
+                              ? 'bg-[#111827]/[0.07] text-[#001020] font-bold'
+                              : 'text-[#5A5854] hover:bg-[#FCFCFB]'
                           }`}
                         >
                           <Printer className="w-3.5 h-3.5 shrink-0" />
@@ -692,7 +692,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
             </button>
           ))}
         </div>
-        <p className="mt-1.5 text-[11px] leading-snug text-neutral-400">
+        <p className="mt-1.5 text-[11px] leading-snug text-[#8A9096]">
           蓝牙 / WebUSB / Web Serial 必须由您点击才能发起（浏览器用户手势规则），
           因此这里单独成区，不混进上面的自动扫描假装全自动。GATT 授权仅当前页面有效，刷新后需重新握手。
         </p>
@@ -700,8 +700,8 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
 
       {/* ────────── 局域网候选的真实结果 ────────── */}
       {scan.lanFindings.length > 0 && (
-        <div className="rounded-xl bg-white border border-neutral-200/90 shadow-2xs px-3.5 py-2.5">
-          <span className="text-[11px] font-bold text-neutral-800 whitespace-nowrap">
+        <div className="rounded-xl bg-white border border-[#E2E2DF]/90 shadow-2xs px-3.5 py-2.5">
+          <span className="text-[11px] font-bold text-[#111827] whitespace-nowrap">
             局域网候选探测结果
           </span>
           <div className="mt-1.5 flex flex-wrap gap-1">
@@ -714,8 +714,8 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                     : f.state === 'blocked'
                       ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
                       : f.state === 'absent'
-                        ? 'bg-neutral-50 text-neutral-400 border border-neutral-200/80'
-                        : 'bg-neutral-50 text-neutral-600 border border-neutral-200/80'
+                        ? 'bg-[#FCFCFB] text-[#8A9096] border border-[#E2E2DF]/80'
+                        : 'bg-[#FCFCFB] text-[#5A5854] border border-[#E2E2DF]/80'
                 }`}
                 title={f.reason ?? ''}
               >
@@ -728,17 +728,17 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
       )}
 
       {/* ────────── 待确认事项（诚实标注，不藏问题） ────────── */}
-      <div className="rounded-xl bg-white border border-dashed border-neutral-300 px-3.5 py-2.5">
-        <span className="text-[11px] font-bold text-neutral-700">待确认</span>
+      <div className="rounded-xl bg-white border border-dashed border-[#E2E2DF] px-3.5 py-2.5">
+        <span className="text-[11px] font-bold text-[#5A5854]">待确认</span>
         <ul className="mt-1 space-y-0.5 list-disc pl-4">
-          <li className="text-[11px] leading-snug text-neutral-500">
+          <li className="text-[11px] leading-snug text-[#71767B]">
             各接口的绑定/写入流程属批次七（收口到 `bindStationToDevice` 三字段统一写入），
             本面板探测成功后仅通过 `onRequestBind` 抛出事件，不自行写绑定。
           </li>
-          <li className="text-[11px] leading-snug text-neutral-500">
+          <li className="text-[11px] leading-snug text-[#71767B]">
             「无此口」完全依赖型号档案（source: spec）；未经真机探测回填前，其余各格一律显示「待验证」，不当结论用。
           </li>
-          <li className="text-[11px] leading-snug text-neutral-500">
+          <li className="text-[11px] leading-snug text-[#71767B]">
             在途探测无法真正 abort（契约未暴露 signal），取消后未发起的任务不再发起，已发出的结果作废旧代次丢弃。
           </li>
         </ul>

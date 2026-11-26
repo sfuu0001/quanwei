@@ -61,7 +61,7 @@ export const FranchiseBomTab: React.FC<FranchiseBomTabProps> = ({ context, showT
               <h4 className="font-bold text-base text-slate-900">
                 中央冷链原料 BOM 强核销与防飞单/私采溯源矩阵
               </h4>
-              <span className="text-[11px] font-mono px-2 py-0.5 bg-amber-200 text-amber-950 font-bold border border-amber-400">
+              <span className="text-[11px] tabular-nums px-2 py-0.5 bg-amber-200 text-amber-950 font-bold border border-amber-400">
                 BOM 耗用 vs. 采购进料强对账
               </span>
             </div>
@@ -82,7 +82,7 @@ export const FranchiseBomTab: React.FC<FranchiseBomTabProps> = ({ context, showT
                 setSelectedFranchiseeId(e.target.value);
                 showToast(`已载入 ${e.target.value} 供应链与防飞单审计数据`);
               }}
-              className="text-xs font-bold font-mono bg-white border border-slate-300 px-2 py-1 outline-none text-slate-900 cursor-pointer"
+              className="text-xs font-bold tabular-nums bg-white border border-slate-300 px-2 py-1 outline-none text-slate-900 cursor-pointer"
             >
               <option value="FRAN-SH-001">静安卓越分部 (合规标杆)</option>
               <option value="FRAN-SH-002">浦东潮玩分部 (⚠️高危私采排查)</option>
@@ -99,7 +99,7 @@ export const FranchiseBomTab: React.FC<FranchiseBomTabProps> = ({ context, showT
             <AlertTriangle className={`w-4 h-4 ${highRiskCount > 0 ? 'text-red-600' : 'text-emerald-600'}`} />
           </div>
           <div className="mt-2">
-            <span className={`text-2xl font-black font-mono ${highRiskCount > 0 ? 'text-red-700' : 'text-emerald-700'}`}>
+            <span className={`text-2xl font-black tabular-nums ${highRiskCount > 0 ? 'text-red-700' : 'text-emerald-700'}`}>
               {highRiskCount} <span className="text-xs font-normal">项品类异常</span>
             </span>
             <p className="text-[11px] text-slate-600 mt-0.5">
@@ -114,7 +114,7 @@ export const FranchiseBomTab: React.FC<FranchiseBomTabProps> = ({ context, showT
             <TrendingDown className={`w-4 h-4 ${unrecordedCount > 0 ? 'text-amber-600' : 'text-slate-500'}`} />
           </div>
           <div className="mt-2">
-            <span className={`text-2xl font-black font-mono ${unrecordedCount > 0 ? 'text-amber-700' : 'text-slate-800'}`}>
+            <span className={`text-2xl font-black tabular-nums ${unrecordedCount > 0 ? 'text-amber-700' : 'text-slate-800'}`}>
               {unrecordedCount} <span className="text-xs font-normal">项原料亏空</span>
             </span>
             <p className="text-[11px] text-slate-600 mt-0.5">
@@ -129,7 +129,7 @@ export const FranchiseBomTab: React.FC<FranchiseBomTabProps> = ({ context, showT
             <Scale className="w-4 h-4 text-slate-600" />
           </div>
           <div className="mt-2">
-            <span className="text-2xl font-black font-mono text-slate-950">
+            <span className="text-2xl font-black tabular-nums text-slate-950">
               ¥{totalLeakageAmount.toLocaleString()}
             </span>
             <p className="text-[11px] text-slate-600 mt-0.5">
@@ -148,7 +148,7 @@ export const FranchiseBomTab: React.FC<FranchiseBomTabProps> = ({ context, showT
               本月出餐核销 vs. 中央供应链进料智能比对台账
             </h5>
           </div>
-          <span className="text-xs font-mono text-slate-500">
+          <span className="text-xs tabular-nums text-slate-500">
             巡检时间: 2026-09-08 实时自动化流
           </span>
         </div>
@@ -171,21 +171,21 @@ export const FranchiseBomTab: React.FC<FranchiseBomTabProps> = ({ context, showT
                     <div className="flex items-center gap-2 flex-wrap">
                       <h6 className="font-bold text-base text-slate-950">{audit.dishName}</h6>
                       {isHighRisk && (
-                        <span className="px-2 py-0.5 text-[11px] font-black bg-red-600 text-white font-mono animate-pulse">
+                        <span className="px-2 py-0.5 text-[11px] font-black bg-red-600 text-white tabular-nums animate-pulse">
                           🚨 严重私采预警
                         </span>
                       )}
                       {isUnrecorded && (
-                        <span className="px-2 py-0.5 text-[11px] font-bold bg-amber-500 text-slate-950 font-mono">
+                        <span className="px-2 py-0.5 text-[11px] font-bold bg-amber-500 text-slate-950 tabular-nums">
                           ⚠️ 疑似飞单逃税
                         </span>
                       )}
                       {isSafe && (
-                        <span className="px-2 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 font-mono flex items-center gap-1">
+                        <span className="px-2 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 tabular-nums flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" /> 账实吻合
                         </span>
                       )}
-                      <span className="text-xs text-slate-500 font-mono">{audit.period}</span>
+                      <span className="text-xs text-slate-500 tabular-nums">{audit.period}</span>
                     </div>
 
                     <p className={`text-xs mt-2 font-medium leading-relaxed ${isHighRisk ? 'text-red-800' : 'text-slate-700'}`}>
@@ -194,7 +194,7 @@ export const FranchiseBomTab: React.FC<FranchiseBomTabProps> = ({ context, showT
                   </div>
 
                   {/* Quantitative Data Stats */}
-                  <div className="flex items-center gap-4 sm:gap-6 shrink-0 font-mono text-xs border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-200">
+                  <div className="flex items-center gap-4 sm:gap-6 shrink-0 tabular-nums text-xs border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-200">
                     <div className="text-center">
                       <span className="text-[10px] text-slate-500 block">POS 实销出单</span>
                       <span className="font-bold text-slate-900 text-sm">{audit.actualSalesQuantity} 份</span>
@@ -260,14 +260,14 @@ export const FranchiseBomTab: React.FC<FranchiseBomTabProps> = ({ context, showT
                 >
                   <div className="flex items-center gap-3">
                     <span className="font-bold text-sm text-slate-950">{recipe.dishName}</span>
-                    <span className="text-[11px] font-mono px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-300">
+                    <span className="text-[11px] tabular-nums px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-300">
                       理论料本: ¥{recipe.theoreticalCost.toFixed(2)}
                     </span>
-                    <span className="text-[11px] font-mono text-emerald-700">
+                    <span className="text-[11px] tabular-nums text-emerald-700">
                       标准出品率: {(recipe.standardYieldRate * 100).toFixed(0)}%
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-slate-500 font-mono">
+                  <div className="flex items-center gap-2 text-xs text-slate-500 tabular-nums">
                     <span>{recipe.ingredients.length} 项核心统配件</span>
                     {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                   </div>
@@ -277,7 +277,7 @@ export const FranchiseBomTab: React.FC<FranchiseBomTabProps> = ({ context, showT
                   <div className="mt-3 overflow-x-auto border border-slate-200 bg-slate-50 p-3">
                     <table className="w-full text-left text-xs font-sans">
                       <thead>
-                        <tr className="text-slate-500 font-mono border-b border-slate-200">
+                        <tr className="text-slate-500 tabular-nums border-b border-slate-200">
                           <th className="pb-1.5 font-bold">统配物料名称</th>
                           <th className="pb-1.5 font-bold">SKU 编码</th>
                           <th className="pb-1.5 font-bold">单份标准耗用</th>
@@ -285,7 +285,7 @@ export const FranchiseBomTab: React.FC<FranchiseBomTabProps> = ({ context, showT
                           <th className="pb-1.5 font-bold">品控属性</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-200/60 font-mono">
+                      <tbody className="divide-y divide-slate-200/60 tabular-nums">
                         {recipe.ingredients.map((ing) => (
                           <tr key={ing.materialId} className="hover:bg-white/60">
                             <td className="py-2 font-sans font-medium text-slate-900">{ing.materialName}</td>

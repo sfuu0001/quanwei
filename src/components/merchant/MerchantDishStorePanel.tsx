@@ -54,7 +54,7 @@ const TABS: { key: TabKey; label: string }[] = [
 
 const STATUS_CLASS: Record<StoreStatus, string> = {
   上架: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  下架: 'bg-neutral-100 text-neutral-600 border-neutral-200',
+  下架: 'bg-[#F6F6F4] text-[#5A5854] border-[#E2E2DF]',
   售罄: 'bg-rose-50 text-rose-700 border-rose-200'
 };
 
@@ -86,9 +86,9 @@ function DishPicker({
         value={keyword}
         onChange={(e) => setKeyword(e.target.value)}
         placeholder={placeholder || '输入菜名搜索…'}
-        className="w-full px-2 py-1.5 border border-[#e6e6e4] rounded-[3px] text-xs outline-none focus:border-neutral-400"
+        className="w-full px-2 py-1.5 border border-[#e6e6e4] rounded-[3px] text-xs outline-none focus:border-[#8A9096]"
       />
-      {selected && <div className="text-[11px] text-neutral-500">已选：{selected.name}</div>}
+      {selected && <div className="text-[11px] text-[#71767B]">已选：{selected.name}</div>}
       <div className="max-h-32 overflow-auto border border-[#e6e6e4] rounded-[3px] bg-white">
         {options.map((d) => (
           <button
@@ -98,15 +98,15 @@ function DishPicker({
               onChange(d.id);
               setKeyword('');
             }}
-            className={`w-full flex items-center justify-between px-2 py-1 text-left hover:bg-neutral-50 ${
-              value === d.id ? 'bg-emerald-50 text-emerald-700' : 'text-neutral-700'
+            className={`w-full flex items-center justify-between px-2 py-1 text-left hover:bg-[#FCFCFB] ${
+              value === d.id ? 'bg-emerald-50 text-emerald-700' : 'text-[#5A5854]'
             }`}
           >
             <span className="truncate">{d.name}</span>
-            <span className="ml-2 shrink-0 text-[10px] text-neutral-400">{d.category}</span>
+            <span className="ml-2 shrink-0 text-[10px] text-[#8A9096]">{d.category}</span>
           </button>
         ))}
-        {options.length === 0 && <div className="px-2 py-3 text-center text-neutral-400">无匹配菜品</div>}
+        {options.length === 0 && <div className="px-2 py-3 text-center text-[#8A9096]">无匹配菜品</div>}
       </div>
     </div>
   );
@@ -338,14 +338,14 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
         {/* 页头 */}
         <div className="shrink-0 flex items-center justify-between px-4 py-3 border-b border-[#e6e6e4] bg-[#fafaf9] rounded-t-[3px]">
           <div className="flex items-center gap-2">
-            <Store size={15} className="text-neutral-700" />
+            <Store size={15} className="text-[#5A5854]" />
             <span className="font-semibold text-sm">门店下发 · 菜品运营</span>
-            <span className="text-[11px] text-neutral-400">按门店维度管理上架 / 售罄 / 价格 / 联动</span>
+            <span className="text-[11px] text-[#8A9096]">按门店维度管理上架 / 售罄 / 价格 / 联动</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-[3px] text-neutral-500 hover:bg-neutral-200 hover:text-neutral-800"
+            className="p-1 rounded-[3px] text-[#71767B] hover:bg-[#E2E2DF] hover:text-[#111827]"
             aria-label="关闭"
           >
             <X size={16} />
@@ -362,7 +362,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
               className={`px-3 py-2 rounded-t-[3px] border-b-2 -mb-px transition-colors ${
                 tab === t.key
                   ? 'border-emerald-600 text-emerald-700 font-semibold'
-                  : 'border-transparent text-neutral-500 hover:text-neutral-800'
+                  : 'border-transparent text-[#71767B] hover:text-[#111827]'
               }`}
             >
               {t.label}
@@ -380,7 +380,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-semibold">目标门店</span>
                   <div className="flex items-center gap-3">
-                    <span className="text-neutral-500">已选 {selectedTruckIds.length} 店</span>
+                    <span className="text-[#71767B]">已选 {selectedTruckIds.length} 店</span>
                     <button
                       type="button"
                       className="text-emerald-700 hover:underline"
@@ -405,7 +405,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[3px] border ${
                           on
                             ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
-                            : 'border-[#e6e6e4] bg-white text-neutral-600 hover:border-neutral-400'
+                            : 'border-[#e6e6e4] bg-white text-[#5A5854] hover:border-[#8A9096]'
                         }`}
                       >
                         {on && <Check size={12} />}
@@ -423,15 +423,15 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                 <div className="flex-1 min-w-0 flex flex-col border-r border-[#e6e6e4]">
                   <div className="shrink-0 px-4 py-2 border-b border-[#e6e6e4]">
                     <div className="relative">
-                      <Search size={13} className="absolute left-2 top-2 text-neutral-400" />
+                      <Search size={13} className="absolute left-2 top-2 text-[#8A9096]" />
                       <input
                         value={dishKeyword}
                         onChange={(e) => setDishKeyword(e.target.value)}
                         placeholder="搜索菜名 / 分类…"
-                        className="w-full pl-7 pr-2 py-1.5 border border-[#e6e6e4] rounded-[3px] text-xs outline-none focus:border-neutral-400"
+                        className="w-full pl-7 pr-2 py-1.5 border border-[#e6e6e4] rounded-[3px] text-xs outline-none focus:border-[#8A9096]"
                       />
                     </div>
-                    <div className="mt-1 text-[11px] text-neutral-400">
+                    <div className="mt-1 text-[11px] text-[#8A9096]">
                       已勾选 {selectedDishIds.length} 道 · 点击菜名做单店微调
                     </div>
                   </div>
@@ -455,7 +455,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                           onClick={() => setSingleDishId(d.id)}
                         >
                           <div className="truncate font-medium">{d.name}</div>
-                          <div className="text-[11px] text-neutral-400">¥{d.price} · {d.category}</div>
+                          <div className="text-[11px] text-[#8A9096]">¥{d.price} · {d.category}</div>
                           <div className="flex flex-wrap gap-1 mt-1">
                             {trucks.map((t) => {
                               const st = statusOf(d, t.truckId);
@@ -473,7 +473,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                       </div>
                     ))}
                     {filteredDishes.length === 0 && (
-                      <div className="px-4 py-10 text-center text-neutral-400">无菜品数据</div>
+                      <div className="px-4 py-10 text-center text-[#8A9096]">无菜品数据</div>
                     )}
                   </div>
                 </div>
@@ -485,7 +485,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                   </div>
                   <div className="flex-1 min-h-0 overflow-auto p-3">
                     {!singleDishId ? (
-                      <div className="text-[11px] text-neutral-400 leading-5">
+                      <div className="text-[11px] text-[#8A9096] leading-5">
                         点击左侧任意菜名，在此按门店分别设置价格 / 库存 / 售罄。
                         <br />
                         价格留空 = 用全局价；库存留空 = 不限。
@@ -513,7 +513,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                                 </label>
                               </div>
                               <div className="flex items-center gap-2 mb-1.5">
-                                <span className="w-8 shrink-0 text-neutral-500">价格</span>
+                                <span className="w-8 shrink-0 text-[#71767B]">价格</span>
                                 <input
                                   type="number"
                                   value={draft.price}
@@ -528,11 +528,11 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                                     }))
                                   }
                                   onBlur={() => void commitDraft(singleDishId, t.truckId, 'price')}
-                                  className="flex-1 min-w-0 px-2 py-1 border border-[#e6e6e4] rounded-[3px] outline-none focus:border-neutral-400"
+                                  className="flex-1 min-w-0 px-2 py-1 border border-[#e6e6e4] rounded-[3px] outline-none focus:border-[#8A9096]"
                                 />
                               </div>
                               <div className="flex items-center gap-2">
-                                <span className="w-8 shrink-0 text-neutral-500">库存</span>
+                                <span className="w-8 shrink-0 text-[#71767B]">库存</span>
                                 <input
                                   type="number"
                                   value={draft.stock}
@@ -547,9 +547,9 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                                     }))
                                   }
                                   onBlur={() => void commitDraft(singleDishId, t.truckId, 'stock')}
-                                  className="flex-1 min-w-0 px-2 py-1 border border-[#e6e6e4] rounded-[3px] outline-none focus:border-neutral-400"
+                                  className="flex-1 min-w-0 px-2 py-1 border border-[#e6e6e4] rounded-[3px] outline-none focus:border-[#8A9096]"
                                 />
-                                <span className="w-10 shrink-0 text-right text-[11px] text-neutral-400">
+                                <span className="w-10 shrink-0 text-right text-[11px] text-[#8A9096]">
                                   {st?.stock == null ? '不限' : `余${st.stock}`}
                                 </span>
                               </div>
@@ -581,14 +581,14 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                     onClick={() =>
                       void doBatch(selectedDishIds, selectedTruckIds, false)
                     }
-                    className="px-3 py-1.5 rounded-[3px] border border-[#e6e6e4] text-neutral-700 hover:bg-neutral-100 disabled:opacity-50"
+                    className="px-3 py-1.5 rounded-[3px] border border-[#e6e6e4] text-[#5A5854] hover:bg-[#F6F6F4] disabled:opacity-50"
                   >
                     批量下架
                   </button>
                   {selectedDishIds.length > 0 && (
                     <button
                       type="button"
-                      className="text-[11px] text-neutral-500 hover:underline"
+                      className="text-[11px] text-[#71767B] hover:underline"
                       onClick={() => setSelectedDishIds([])}
                     >
                       清空勾选
@@ -611,7 +611,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
           {/* ============ B. 联动规则 ============ */}
           {tab === 'links' && (
             <div className="flex-1 min-h-0 overflow-auto p-4">
-              <div className="mb-3 px-3 py-2 rounded-[3px] bg-[#fafaf9] border border-[#e6e6e4] text-neutral-600">
+              <div className="mb-3 px-3 py-2 rounded-[3px] bg-[#fafaf9] border border-[#e6e6e4] text-[#5A5854]">
                 触发菜售罄时，被联动菜自动置灰或隐藏。
               </div>
 
@@ -622,7 +622,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <div className="mb-1 text-[11px] text-neutral-500">触发菜（售罄时触发）</div>
+                    <div className="mb-1 text-[11px] text-[#71767B]">触发菜（售罄时触发）</div>
                     <DishPicker
                       dishes={dishes}
                       value={linkForm.triggerDishId}
@@ -630,7 +630,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                     />
                   </div>
                   <div>
-                    <div className="mb-1 text-[11px] text-neutral-500">被联动菜</div>
+                    <div className="mb-1 text-[11px] text-[#71767B]">被联动菜</div>
                     <DishPicker
                       dishes={dishes}
                       value={linkForm.linkedDishId}
@@ -638,7 +638,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                     />
                   </div>
                   <div>
-                    <div className="mb-1 text-[11px] text-neutral-500">模式</div>
+                    <div className="mb-1 text-[11px] text-[#71767B]">模式</div>
                     <div className="flex gap-3">
                       {(['disable', 'hide'] as const).map((m) => (
                         <label key={m} className="flex items-center gap-1 cursor-pointer">
@@ -655,7 +655,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                     </div>
                   </div>
                   <div>
-                    <div className="mb-1 text-[11px] text-neutral-500">范围</div>
+                    <div className="mb-1 text-[11px] text-[#71767B]">范围</div>
                     <div className="flex gap-3">
                       {(['store', 'all'] as const).map((s) => (
                         <label key={s} className="flex items-center gap-1 cursor-pointer">
@@ -674,12 +674,12 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                 </div>
                 <div className="mt-3 flex items-end gap-2">
                   <div className="flex-1">
-                    <div className="mb-1 text-[11px] text-neutral-500">备注（可选）</div>
+                    <div className="mb-1 text-[11px] text-[#71767B]">备注（可选）</div>
                     <input
                       value={linkForm.note}
                       onChange={(e) => setLinkForm((p) => ({ ...p, note: e.target.value }))}
                       placeholder="如：套餐主菜售罄则配菜隐藏"
-                      className="w-full px-2 py-1.5 border border-[#e6e6e4] rounded-[3px] outline-none focus:border-neutral-400"
+                      className="w-full px-2 py-1.5 border border-[#e6e6e4] rounded-[3px] outline-none focus:border-[#8A9096]"
                     />
                   </div>
                   <button
@@ -694,7 +694,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
 
               {/* 规则列表 */}
               <div className="border border-[#e6e6e4] rounded-[3px] overflow-hidden">
-                <div className="grid grid-cols-[1fr_1fr_60px_70px_1fr_40px] gap-2 px-3 py-2 bg-[#fafaf9] border-b border-[#e6e6e4] text-[11px] text-neutral-500">
+                <div className="grid grid-cols-[1fr_1fr_60px_70px_1fr_40px] gap-2 px-3 py-2 bg-[#fafaf9] border-b border-[#e6e6e4] text-[11px] text-[#71767B]">
                   <span>触发菜</span>
                   <span>被联动菜</span>
                   <span>模式</span>
@@ -715,13 +715,13 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                     </span>
                     <span>{link.mode === 'disable' ? '置灰' : '隐藏'}</span>
                     <span>{link.scope === 'store' ? '同店' : '全部门店'}</span>
-                    <span className="truncate text-neutral-500" title={link.note || ''}>
+                    <span className="truncate text-[#71767B]" title={link.note || ''}>
                       {link.note || '—'}
                     </span>
                     <button
                       type="button"
                       onClick={() => void deleteLink(link.id)}
-                      className="p-1 text-neutral-400 hover:text-rose-600"
+                      className="p-1 text-[#8A9096] hover:text-rose-600"
                       aria-label="删除规则"
                     >
                       <Trash2 size={13} />
@@ -729,7 +729,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                   </div>
                 ))}
                 {links.length === 0 && (
-                  <div className="px-3 py-8 text-center text-neutral-400">暂无联动规则</div>
+                  <div className="px-3 py-8 text-center text-[#8A9096]">暂无联动规则</div>
                 )}
               </div>
             </div>
@@ -746,16 +746,16 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                   { label: '联动规则', value: links.length, unit: '条' }
                 ].map((card) => (
                   <div key={card.label} className="p-4 border border-[#e6e6e4] rounded-[3px] bg-[#fafaf9]">
-                    <div className="text-[11px] text-neutral-500 mb-1">{card.label}</div>
+                    <div className="text-[11px] text-[#71767B] mb-1">{card.label}</div>
                     <div className="text-2xl font-semibold">
-                      {card.value} <span className="text-xs font-normal text-neutral-400">{card.unit}</span>
+                      {card.value} <span className="text-xs font-normal text-[#8A9096]">{card.unit}</span>
                     </div>
                   </div>
                 ))}
               </div>
               <div className="p-3 border border-[#e6e6e4] rounded-[3px]">
                 <div className="font-semibold mb-2">生效规则</div>
-                <p className="text-neutral-600 leading-6">
+                <p className="text-[#5A5854] leading-6">
                   上架 = 全局上架 且 该店上架；售罄 = 该店售罄 或 联动触发 或 库存≤0；
                   价格 = 该店价（留空则用全局价）；库存为空表示不限量。
                   联动规则中，scope=同店 只影响本店，scope=全部门店 会跨店判断触发菜是否已售罄。

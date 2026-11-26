@@ -112,7 +112,7 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
             <CalendarDays className="w-3.5 h-3.5 text-[#006494] shrink-0" />
             <span className="font-bold whitespace-nowrap">{currentRangeLabel} {todayLabel}</span>
             <span className="text-[#dcdcd6] text-[11px]">·</span>
-            <span className="font-mono font-bold text-emerald-600 tabular-nums tracking-tight">
+            <span className="tabular-nums font-bold text-emerald-600 tabular-nums tracking-tight">
               ¥{Math.round(totalRevenue).toLocaleString('zh-CN')}
             </span>
             <ChevronDown
@@ -127,7 +127,7 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
               <div className="absolute top-full left-0 mt-1.5 w-52 bg-white rounded-[6px] border border-[#e8e8e4] shadow-lg p-1 z-40 animate-intro-down">
                 <div className="text-[10px] font-bold text-[#6b6b63] px-2 py-1 border-b border-[#f0efea] flex items-center justify-between">
                   <span>档期检索与数据复盘</span>
-                  <span className="font-mono text-[#006494]">DATE-DECK</span>
+                  <span className="tabular-nums text-[#006494]">DATE-DECK</span>
                 </div>
                 {DATE_OPTIONS.map((opt) => (
                   <button
@@ -163,7 +163,7 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
             {alertCount > 0 && (
               <span className="absolute -top-1 -right-1 flex h-4 min-w-4 px-0.5">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75 animate-ping" />
-                <span className="relative inline-flex h-4 min-w-4 px-0.5 rounded-full bg-red-500 text-white text-[9px] font-mono font-bold items-center justify-center">
+                <span className="relative inline-flex h-4 min-w-4 px-0.5 rounded-full bg-red-500 text-white text-[9px] tabular-nums font-bold items-center justify-center">
                   {alertCount}
                 </span>
               </span>
@@ -196,7 +196,7 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
                 <div className="absolute top-full right-0 mt-1.5 w-52 bg-white rounded-[6px] border border-[#e8e8e4] shadow-lg p-1 z-40 animate-intro-down">
                   <div className="text-[10px] font-bold text-[#6b6b63] px-2 py-1 border-b border-[#f0efea] flex items-center justify-between">
                     <span>中枢快捷操作</span>
-                    <span className="font-mono text-[#006494]">HUB</span>
+                    <span className="tabular-nums text-[#006494]">HUB</span>
                   </div>
 
                   {/* 接单开关 */}
@@ -210,7 +210,7 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
                       <span>接单模式</span>
                     </span>
                     <span
-                      className={`font-mono text-[9.5px] px-1.5 py-0.5 rounded font-bold ${
+                      className={`tabular-nums text-[9.5px] px-1.5 py-0.5 rounded font-bold ${
                         filters.isAcceptingOrders ? 'bg-[#ecfdf5] text-[#047857]' : 'bg-[#f0efea] text-[#6b6b63]'
                       }`}
                     >
@@ -233,7 +233,7 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
                       <span>语音播报</span>
                     </span>
                     <span
-                      className={`font-mono text-[9.5px] px-1.5 py-0.5 rounded font-bold ${
+                      className={`tabular-nums text-[9.5px] px-1.5 py-0.5 rounded font-bold ${
                         filters.isVoiceEnabled ? 'bg-[#f0f9ff] text-[#006494]' : 'bg-[#f0efea] text-[#6b6b63]'
                       }`}
                     >

@@ -99,8 +99,8 @@ const STATE_META: Record<TaskState, { label: string; cls: string }> = {
   printed: { label: '已出票', cls: 'bg-emerald-100 text-emerald-700' },
   retrying: { label: '重试中', cls: 'bg-amber-100 text-amber-700' },
   pending: { label: '待出票', cls: 'bg-sky-100 text-sky-700' },
-  logged: { label: '已登记', cls: 'bg-neutral-100 text-neutral-500' },
-  blocked: { label: '不可出票', cls: 'bg-neutral-100 text-neutral-400' }
+  logged: { label: '已登记', cls: 'bg-[#F6F6F4] text-[#71767B]' },
+  blocked: { label: '不可出票', cls: 'bg-[#F6F6F4] text-[#8A9096]' }
 };
 
 // 性能手术：PrintChainControlFab 已独立至 ./PrintChainControlFab.tsx，本文件不再导出该按钮，
@@ -313,14 +313,14 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
         onClick={(e) => e.stopPropagation()}
       >
         {/* 标题栏 */}
-        <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-3">
+        <div className="flex items-center justify-between border-b border-[#E2E2DF] px-5 py-3">
           <div>
-            <h2 className="text-[15px] font-bold text-neutral-900">🖨 出票链路监控与控制台</h2>
-            <p className="text-[11px] text-neutral-400">
+            <h2 className="text-[15px] font-bold text-[#111827]">🖨 出票链路监控与控制台</h2>
+            <p className="text-[11px] text-[#8A9096]">
               云端 → 商家页 → 打印桥 → 打印机 · 每 {REFRESH_MS / 1000} 秒自动刷新 · 实例 {runtime.instanceId}
             </p>
           </div>
-          <button onClick={onClose} className="rounded px-2 py-1 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700">
+          <button onClick={onClose} className="rounded px-2 py-1 text-[#8A9096] hover:bg-[#F6F6F4] hover:text-[#5A5854]">
             ✕
           </button>
         </div>
@@ -336,15 +336,15 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
         )}
 
         {/* 链路图 */}
-        <div className="flex items-stretch gap-1.5 border-b border-neutral-100 px-4 py-3">
+        <div className="flex items-stretch gap-1.5 border-b border-[#F6F6F4] px-4 py-3">
           <div className={nodeCls(true)}>
-            <div className="text-[10px] font-bold text-neutral-500">① 云端</div>
+            <div className="text-[10px] font-bold text-[#71767B]">① 云端</div>
             <div className="text-xs font-bold text-emerald-700">已激活 · 个人版</div>
-            <div className="text-[10px] text-neutral-400">tableLink/orders 正常</div>
+            <div className="text-[10px] text-[#8A9096]">tableLink/orders 正常</div>
           </div>
-          <div className="flex items-center text-neutral-300">→</div>
+          <div className="flex items-center text-[#E2E2DF]">→</div>
           <div className={nodeCls(!runtime.halted, runtime.graceActive || !runtime.isLeader)}>
-            <div className="text-[10px] font-bold text-neutral-500">② 商家页 watcher</div>
+            <div className="text-[10px] font-bold text-[#71767B]">② 商家页 watcher</div>
             <div className="text-xs font-bold">
               {runtime.halted ? (
                 <span className="text-red-600">熔断中</span>
@@ -356,31 +356,31 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
                 <span className="text-amber-600">待命（非执行端）</span>
               )}
             </div>
-            <div className="text-[10px] text-neutral-400">
+            <div className="text-[10px] text-[#8A9096]">
               {runtime.lastSweepAt ? `上次扫描 ${runtime.lastSweepAt.slice(11, 19)}` : '尚未扫描'} · 策略
               {runtime.autoPrintEnabled ? '开' : '关'}
             </div>
           </div>
-          <div className="flex items-center text-neutral-300">→</div>
+          <div className="flex items-center text-[#E2E2DF]">→</div>
           <div className={nodeCls(!!bridge?.online)}>
-            <div className="text-[10px] font-bold text-neutral-500">③ 打印桥 17778</div>
+            <div className="text-[10px] font-bold text-[#71767B]">③ 打印桥 17778</div>
             <div className="text-xs font-bold">
               {bridge?.online ? <span className="text-emerald-700">在线{bridge.version ? ` · ${bridge.version}` : ''}</span> : <span className="text-red-600">离线</span>}
             </div>
-            <div className="text-[10px] text-neutral-400">{bridge?.error ?? 'GDI 出纸通道'}</div>
+            <div className="text-[10px] text-[#8A9096]">{bridge?.error ?? 'GDI 出纸通道'}</div>
           </div>
-          <div className="flex items-center text-neutral-300">→</div>
+          <div className="flex items-center text-[#E2E2DF]">→</div>
           <div className={nodeCls(!!bridge?.present, bridge?.online && !bridge?.present)}>
-            <div className="text-[10px] font-bold text-neutral-500">④ 打印机</div>
+            <div className="text-[10px] font-bold text-[#71767B]">④ 打印机</div>
             <div className="text-xs font-bold">
-              {bridge?.present ? <span className="text-emerald-700">{bridge.printer || 'POS-80'} 就绪</span> : bridge?.online ? <span className="text-red-600">{bridge.printer || '打印机'} 离线/断电</span> : <span className="text-neutral-400">未知</span>}
+              {bridge?.present ? <span className="text-emerald-700">{bridge.printer || 'POS-80'} 就绪</span> : bridge?.online ? <span className="text-red-600">{bridge.printer || '打印机'} 离线/断电</span> : <span className="text-[#8A9096]">未知</span>}
             </div>
-            <div className="text-[10px] text-neutral-400">系统队列 {bridge?.queue ?? 0} 个任务</div>
+            <div className="text-[10px] text-[#8A9096]">系统队列 {bridge?.queue ?? 0} 个任务</div>
           </div>
         </div>
 
         {/* 操作条 */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-neutral-100 bg-neutral-50 px-4 py-2.5">
+        <div className="flex flex-wrap items-center gap-2 border-b border-[#F6F6F4] bg-[#FCFCFB] px-4 py-2.5">
           <button
             onClick={runBatch}
             disabled={batchRunning || selected.size === 0}
@@ -402,10 +402,10 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
           >
             {runtime.halted ? '✓ 解除强制中断' : '⛔ 强制中断出单'}
           </button>
-          <button onClick={toggleAutoPrint} className="rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-bold text-neutral-700 hover:bg-neutral-100">
+          <button onClick={toggleAutoPrint} className="rounded-lg border border-[#E2E2DF] bg-white px-3 py-1.5 text-xs font-bold text-[#5A5854] hover:bg-[#F6F6F4]">
             出票策略：{runtime.autoPrintEnabled ? '开' : '关'}
           </button>
-          <span className="ml-auto text-[10px] text-neutral-400">
+          <span className="ml-auto text-[10px] text-[#8A9096]">
             基线 {runtime.baselineCount} 单 · 已出票 {rows.filter((r) => r.status === 'printed').length} · 待出票{' '}
             {pendingRows.length}
           </span>
@@ -418,7 +418,7 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
               key={t}
               onClick={() => setTab(t)}
               className={`rounded-t-lg px-3 py-1.5 text-xs font-bold ${
-                tab === t ? 'bg-neutral-900 text-white' : 'bg-neutral-100 text-neutral-500 hover:bg-neutral-200'
+                tab === t ? 'bg-[#111827] text-white' : 'bg-[#F6F6F4] text-[#71767B] hover:bg-[#E2E2DF]'
               }`}
             >
               {t === 'queue' ? `任务流转（${rows.length}）` : `打印流水（${logs.length}）`}
@@ -431,7 +431,7 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
           {tab === 'queue' ? (
             <table className="w-full text-left text-xs">
               <thead className="sticky top-0 bg-white">
-                <tr className="text-neutral-400">
+                <tr className="text-[#8A9096]">
                   <th className="w-8 py-2">
                     <input
                       type="checkbox"
@@ -451,13 +451,13 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
               </thead>
               <tbody>
                 {rows.map((r) => (
-                  <tr key={r.orderNo} className="border-b border-neutral-100 hover:bg-neutral-50">
+                  <tr key={r.orderNo} className="border-b border-[#F6F6F4] hover:bg-[#FCFCFB]">
                     <td className="py-1.5">
                       {(r.status === 'pending' || r.status === 'retrying') && (
                         <input type="checkbox" checked={selected.has(r.orderNo)} onChange={() => toggleSelect(r.orderNo)} />
                       )}
                     </td>
-                    <td className="py-1.5 font-mono font-semibold text-neutral-800">{r.orderNo}</td>
+                    <td className="py-1.5 tabular-nums font-semibold text-[#111827]">{r.orderNo}</td>
                     <td className="py-1.5">¥{r.amount.toFixed(2)}</td>
                     <td className="py-1.5">{r.itemCount}</td>
                     <td className="py-1.5">
@@ -466,13 +466,13 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
                         {r.status === 'retrying' ? ` ×${r.retryCount}` : ''}
                       </span>
                     </td>
-                    <td className="py-1.5 text-neutral-400">{r.createdTime}</td>
+                    <td className="py-1.5 text-[#8A9096]">{r.createdTime}</td>
                     <td className="py-1.5">
                       {r.status !== 'printed' && (
                         <button
                           onClick={() => void runSingle(r.orderNo)}
                           disabled={busyOrderNo === r.orderNo || runtime.halted}
-                          className="rounded bg-neutral-900 px-2 py-0.5 text-[10px] font-bold text-white disabled:opacity-40 hover:bg-neutral-700"
+                          className="rounded bg-[#111827] px-2 py-0.5 text-[10px] font-bold text-white disabled:opacity-40 hover:bg-[#5A5854]"
                         >
                           {busyOrderNo === r.orderNo ? '执行中…' : '▶ 单次出票'}
                         </button>
@@ -482,7 +482,7 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
                 ))}
                 {rows.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="py-6 text-center text-neutral-300">
+                    <td colSpan={7} className="py-6 text-center text-[#E2E2DF]">
                       暂无订单
                     </td>
                   </tr>
@@ -492,7 +492,7 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
           ) : (
             <table className="w-full text-left text-xs">
               <thead className="sticky top-0 bg-white">
-                <tr className="text-neutral-400">
+                <tr className="text-[#8A9096]">
                   <th className="py-2">时间</th>
                   <th className="py-2">订单号</th>
                   <th className="py-2">打印机</th>
@@ -502,9 +502,9 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
               </thead>
               <tbody>
                 {logs.map((l) => (
-                  <tr key={l.id} className="border-b border-neutral-100">
-                    <td className="py-1.5 text-neutral-400">{l.timestamp}</td>
-                    <td className="py-1.5 font-mono">{l.orderNo}</td>
+                  <tr key={l.id} className="border-b border-[#F6F6F4]">
+                    <td className="py-1.5 text-[#8A9096]">{l.timestamp}</td>
+                    <td className="py-1.5 tabular-nums">{l.orderNo}</td>
                     <td className="py-1.5">{l.printerName}</td>
                     <td className="py-1.5">
                       <span
@@ -515,12 +515,12 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
                         {l.status === 'success' ? '成功' : '失败'}
                       </span>
                     </td>
-                    <td className="py-1.5 text-neutral-500">{l.detail}</td>
+                    <td className="py-1.5 text-[#71767B]">{l.detail}</td>
                   </tr>
                 ))}
                 {logs.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="py-6 text-center text-neutral-300">
+                    <td colSpan={5} className="py-6 text-center text-[#E2E2DF]">
                       暂无打印流水
                     </td>
                   </tr>

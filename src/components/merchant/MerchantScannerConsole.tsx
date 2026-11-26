@@ -279,7 +279,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                     placeholder="或在此手动输入测试条形码 (按回车模拟扫码)"
                     value={testInput}
                     onChange={(e) => setTestInput(e.target.value)}
-                    className="flex-1 px-3 py-1.5 bg-white border border-[#e6e6e4] rounded-[2px] text-xs focus:outline-none focus:border-[#37352f] font-mono text-[#37352f]"
+                    className="flex-1 px-3 py-1.5 bg-white border border-[#e6e6e4] rounded-[2px] text-xs focus:outline-none focus:border-[#37352f] tabular-nums text-[#37352f]"
                   />
                   <button
                     type="submit"
@@ -298,7 +298,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                       <CheckCircle2 className="w-4 h-4 text-[#2b593f]" />
                       <span>最新硬件扫码识别结果</span>
                     </span>
-                    <span className="font-mono text-xs text-[#787774]">{lastScannedResult.timestamp}</span>
+                    <span className="tabular-nums text-xs text-[#787774]">{lastScannedResult.timestamp}</span>
                   </div>
                   <div className="flex items-start justify-between gap-3 p-3 bg-[#f7f7f5] rounded-[2px] border border-[#efefed]">
                     <div>
@@ -309,7 +309,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                         <span>触发动作: {lastScannedResult.actionTaken}</span>
                       </div>
                     </div>
-                    <span className="font-mono text-xs px-2.5 py-1 bg-[#efefed] text-[#37352f] rounded-[2px] font-semibold border border-[#e6e6e4]">
+                    <span className="tabular-nums text-xs px-2.5 py-1 bg-[#efefed] text-[#37352f] rounded-[2px] font-semibold border border-[#e6e6e4]">
                       {lastScannedResult.code}
                     </span>
                   </div>
@@ -333,7 +333,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                         <ShoppingBag className="w-4 h-4 text-[#2b593f]" />
                         <span>商品 69 码</span>
                       </span>
-                      <span className="font-mono text-[10.5px] bg-[#f7f7f5] px-1.5 py-0.5 rounded-[2px] text-[#37352f] font-medium border border-[#e6e6e4]">
+                      <span className="tabular-nums text-[10.5px] bg-[#f7f7f5] px-1.5 py-0.5 rounded-[2px] text-[#37352f] font-medium border border-[#e6e6e4]">
                         {dishes[0]?.barcode || '6979988000018'}
                       </span>
                     </div>
@@ -352,7 +352,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                         <UserCheck className="w-4 h-4 text-[#37352f]" />
                         <span>会员 VIP 码</span>
                       </span>
-                      <span className="font-mono text-[10.5px] bg-[#f7f7f5] text-[#37352f] px-1.5 py-0.5 rounded-[2px] font-medium border border-[#e6e6e4]">
+                      <span className="tabular-nums text-[10.5px] bg-[#f7f7f5] text-[#37352f] px-1.5 py-0.5 rounded-[2px] font-medium border border-[#e6e6e4]">
                         VIP-8888-001
                       </span>
                     </div>
@@ -371,7 +371,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                         <Tag className="w-4 h-4 text-[#d9730d]" />
                         <span>电子优惠券</span>
                       </span>
-                      <span className="font-mono text-[10.5px] bg-[#fef3d6] text-[#d9730d] px-1.5 py-0.5 rounded-[2px] font-medium border border-[#fae2a0]">
+                      <span className="tabular-nums text-[10.5px] bg-[#fef3d6] text-[#d9730d] px-1.5 py-0.5 rounded-[2px] font-medium border border-[#fae2a0]">
                         CPN-MINUS10
                       </span>
                     </div>
@@ -390,7 +390,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                         <Receipt className="w-4 h-4 text-[#37352f]" />
                         <span>桌台定位码</span>
                       </span>
-                      <span className="font-mono text-[10.5px] bg-[#f7f7f5] text-[#37352f] px-1.5 py-0.5 rounded-[2px] font-medium border border-[#e6e6e4]">
+                      <span className="tabular-nums text-[10.5px] bg-[#f7f7f5] text-[#37352f] px-1.5 py-0.5 rounded-[2px] font-medium border border-[#e6e6e4]">
                         TBL-A01
                       </span>
                     </div>
@@ -415,7 +415,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                         <KeyRound className="w-4 h-4 text-[#d9730d]" />
                         <span>骑手取件码</span>
                       </span>
-                      <span className="font-mono text-[10.5px] bg-[#fef3d6] text-[#d9730d] px-1.5 py-0.5 rounded-[2px] font-semibold border border-[#fae2a0]">
+                      <span className="tabular-nums text-[10.5px] bg-[#fef3d6] text-[#d9730d] px-1.5 py-0.5 rounded-[2px] font-semibold border border-[#fae2a0]">
                         {orders[0] ? getOrGeneratePickupCode(orders[0].orderNo, orders[0].pickupCode) : '8821'}
                       </span>
                     </div>
@@ -472,7 +472,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                           </div>
                         </div>
                         <div className="text-right shrink-0">
-                          <div className="font-mono font-semibold text-[#2b593f] text-sm">
+                          <div className="tabular-nums font-semibold text-[#2b593f] text-sm">
                             ¥{dish.price.toFixed(2)}
                           </div>
                         </div>
@@ -480,7 +480,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
 
                       <div className="pt-2 border-t border-[#efefed] flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5 bg-[#fafaf8] px-2 py-1 rounded-[2px] border border-[#e6e6e4] min-w-0">
-                          <span className="font-mono text-[11px] font-medium tracking-wider text-[#37352f] truncate">
+                          <span className="tabular-nums text-[11px] font-medium tracking-wider text-[#37352f] truncate">
                             {code}
                           </span>
                           <button
@@ -545,10 +545,10 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                               {dish.category}
                             </span>
                           </td>
-                          <td className="p-3 font-mono font-semibold text-[#2b593f] text-sm">
+                          <td className="p-3 tabular-nums font-semibold text-[#2b593f] text-sm">
                             ¥{dish.price.toFixed(2)}
                           </td>
-                          <td className="p-3 font-mono text-xs text-[#37352f]">
+                          <td className="p-3 tabular-nums text-xs text-[#37352f]">
                             <div className="flex items-center gap-2">
                               <span className="bg-[#f7f7f5] px-2 py-1 rounded-[2px] border border-[#e6e6e4] font-medium tracking-wider">
                                 {code}
@@ -616,14 +616,14 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                   {history.map((item, idx) => (
                     <div key={idx} className="p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 hover:bg-[#fafaf8] transition-colors">
                       <div className="flex items-start gap-2.5 min-w-0">
-                        <span className="font-mono text-[11px] sm:text-xs text-[#787774] mt-0.5 shrink-0">{item.timestamp}</span>
+                        <span className="tabular-nums text-[11px] sm:text-xs text-[#787774] mt-0.5 shrink-0">{item.timestamp}</span>
                         <div className="min-w-0">
                           <div className="font-semibold text-xs text-[#37352f] truncate">{item.title}</div>
                           <div className="text-[11px] sm:text-xs text-[#787774] truncate">{item.subtitle}</div>
                         </div>
                       </div>
                       <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-[#efefed]">
-                        <span className="font-mono text-[11px] sm:text-xs bg-[#f7f7f5] px-2 py-0.5 rounded-[2px] text-[#37352f] font-medium border border-[#e6e6e4]">
+                        <span className="tabular-nums text-[11px] sm:text-xs bg-[#f7f7f5] px-2 py-0.5 rounded-[2px] text-[#37352f] font-medium border border-[#e6e6e4]">
                           {item.code}
                         </span>
                         <button
@@ -718,7 +718,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                 <div className="pt-3 border-t border-[#efefed] space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-medium text-xs text-[#37352f]">按键间隔阈值 (毫秒)</span>
-                    <span className="font-mono text-xs font-semibold text-[#2b593f] bg-[#edf6f1] px-2 py-0.5 rounded-[2px] border border-[#cbe4d7]">
+                    <span className="tabular-nums text-xs font-semibold text-[#2b593f] bg-[#edf6f1] px-2 py-0.5 rounded-[2px] border border-[#cbe4d7]">
                       {config.maxKeyIntervalMs} ms
                     </span>
                   </div>

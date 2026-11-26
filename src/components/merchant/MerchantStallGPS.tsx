@@ -698,7 +698,7 @@ export const MerchantStallGPS: React.FC<MerchantStallGPSProps> = ({
         <div className="w-full lg:w-[320px] xl:w-[340px] shrink-0 bg-white border border-[#e6e6e4] rounded-[2px] flex flex-col overflow-hidden">
           {/* 微型坐标与半径状态条 */}
           <div className="px-3 py-1.5 bg-[#fbfbfa] border-b border-[#f1f1ef] flex items-center justify-between text-[11px] text-[#787774]">
-            <span className="flex items-center gap-1.5 font-semibold text-neutral-800">
+            <span className="flex items-center gap-1.5 font-semibold text-[#111827]">
               <DynamicGpsBeacon size={13} active={!locationLocked} />
               {pinLat.toFixed(4)}, {pinLng.toFixed(4)}
             </span>

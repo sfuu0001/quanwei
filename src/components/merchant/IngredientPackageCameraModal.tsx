@@ -226,7 +226,7 @@ export const IngredientPackageCameraModal: React.FC<IngredientPackageCameraModal
               <h3 className="font-headline-sm text-headline-sm tracking-tight truncate">
                 食材包装相机拍照存根 · 食品安全合规
               </h3>
-              <p className="font-label-micro text-label-micro text-neutral-300 truncate font-mono">
+              <p className="font-label-micro text-label-micro text-[#E2E2DF] truncate tabular-nums">
                 {dishName} &gt; {ingredient.name} ({ingredient.brand || '无品牌'})
               </p>
             </div>
@@ -235,7 +235,7 @@ export const IngredientPackageCameraModal: React.FC<IngredientPackageCameraModal
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 hover:bg-neutral-800 text-neutral-400 hover:text-on-primary transition-colors cursor-pointer"
+            className="p-1.5 hover:bg-[#111827] text-[#8A9096] hover:text-on-primary transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -316,7 +316,7 @@ export const IngredientPackageCameraModal: React.FC<IngredientPackageCameraModal
                       alt="Captured Packaging Stub"
                       className="w-full h-full object-contain"
                     />
-                    <div className="absolute top-3 left-3 bg-black/75 text-status-live font-label-micro text-label-micro font-mono px-2 py-1 flex items-center gap-1 border border-status-live-border">
+                    <div className="absolute top-3 left-3 bg-black/75 text-status-live font-label-micro text-label-micro tabular-nums px-2 py-1 flex items-center gap-1 border border-status-live-border">
                       <ShieldCheck className="w-3 h-3" />
                       <span>已生成冷链防伪存根</span>
                     </div>
@@ -352,7 +352,7 @@ export const IngredientPackageCameraModal: React.FC<IngredientPackageCameraModal
                     {cameraError ? (
                       <div className="p-space-lg text-center text-white space-y-space-sm">
                         <AlertCircle className="w-8 h-8 text-status-locked mx-auto" />
-                        <p className="font-body-sm text-body-sm text-neutral-300 max-w-sm mx-auto leading-relaxed">
+                        <p className="font-body-sm text-body-sm text-[#E2E2DF] max-w-sm mx-auto leading-relaxed">
                           {cameraError}
                         </p>
                         <div className="flex justify-center gap-space-xs pt-2">
@@ -387,10 +387,10 @@ export const IngredientPackageCameraModal: React.FC<IngredientPackageCameraModal
                         {/* Alignment guides for packaging & barcode */}
                         <div className="absolute inset-0 pointer-events-none flex items-center justify-center p-6">
                           <div className="w-4/5 h-3/4 border-2 border-dashed border-status-live-border relative flex flex-col justify-between p-3">
-                            <div className="flex justify-between items-start font-label-micro text-label-micro font-mono text-emerald-300 bg-black/60 px-2 py-0.5 self-start">
+                            <div className="flex justify-between items-start font-label-micro text-label-micro tabular-nums text-emerald-300 bg-black/60 px-2 py-0.5 self-start">
                               <span>【包装正面与原厂生产批号取景框】</span>
                             </div>
-                            <div className="flex justify-between font-label-micro text-label-micro font-mono text-neutral-200 bg-black/60 px-2 py-0.5">
+                            <div className="flex justify-between font-label-micro text-label-micro tabular-nums text-[#E2E2DF] bg-black/60 px-2 py-0.5">
                               <span>对准：品牌标签 / 69条形码 / 生产日期喷码</span>
                             </div>
                           </div>
@@ -411,7 +411,7 @@ export const IngredientPackageCameraModal: React.FC<IngredientPackageCameraModal
                           <button
                             type="button"
                             onClick={handleCapture}
-                            className="w-14 h-14 rounded-full bg-white hover:bg-neutral-200 border-4 border-status-live shadow-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                            className="w-14 h-14 rounded-full bg-white hover:bg-[#E2E2DF] border-4 border-status-live shadow-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
                             title="按下拍摄包装存根"
                           >
                             <div className="w-10 h-10 rounded-full bg-status-live"></div>
@@ -430,7 +430,7 @@ export const IngredientPackageCameraModal: React.FC<IngredientPackageCameraModal
                     )}
                   </div>
 
-                  <p className="font-label-micro text-label-micro text-text-muted text-center font-mono">
+                  <p className="font-label-micro text-label-micro text-text-muted text-center tabular-nums">
                     拍摄包装存根后将自动写入当前菜品食材档案，食客可在菜品详情页溯源透明公示中查验。
                   </p>
                 </div>
@@ -469,7 +469,7 @@ export const IngredientPackageCameraModal: React.FC<IngredientPackageCameraModal
                       已打上冷链溯源码
                     </span>
                   </div>
-                  <div className="aspect-[16/9] max-h-[260px] bg-neutral-900 overflow-hidden flex items-center justify-center">
+                  <div className="aspect-[16/9] max-h-[260px] bg-[#111827] overflow-hidden flex items-center justify-center">
                     <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                       src={capturedDataUrl}
                       alt="Uploaded preview"
@@ -526,7 +526,7 @@ export const IngredientPackageCameraModal: React.FC<IngredientPackageCameraModal
                       </div>
                       <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex items-center justify-between gap-1">
-                          <span className="font-label-micro text-label-micro bg-surface-muted text-text-secondary px-1 font-mono">
+                          <span className="font-label-micro text-label-micro bg-surface-muted text-text-secondary px-1 tabular-nums">
                             {sample.category}
                           </span>
                           {isSelected && (
@@ -538,10 +538,10 @@ export const IngredientPackageCameraModal: React.FC<IngredientPackageCameraModal
                         <h5 className="font-headline-sm text-headline-sm text-on-surface line-clamp-1">
                           {sample.label}
                         </h5>
-                        <p className="font-label-micro text-label-micro text-text-muted font-mono truncate">
+                        <p className="font-label-micro text-label-micro text-text-muted tabular-nums truncate">
                           品牌: {sample.brand}
                         </p>
-                        <p className="font-label-micro text-label-micro text-text-muted font-mono truncate">
+                        <p className="font-label-micro text-label-micro text-text-muted tabular-nums truncate">
                           {sample.inspectionNo}
                         </p>
                       </div>

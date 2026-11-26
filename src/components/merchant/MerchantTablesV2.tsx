@@ -743,7 +743,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
             whileTap={{ scale: 0.96 }}
             type="button"
             onClick={() => setDetailViewMode('split')}
-            className="sc-btn-press px-3 py-1.5 text-xs font-bold bg-[var(--sc-brand-deep)] text-white rounded-[var(--sc-radius-sm)] hover:bg-neutral-900 flex items-center gap-1.5 cursor-pointer shadow-2xs"
+            className="sc-btn-press px-3 py-1.5 text-xs font-bold bg-[var(--sc-brand-deep)] text-white rounded-[var(--sc-radius-sm)] hover:bg-[#111827] flex items-center gap-1.5 cursor-pointer shadow-2xs"
           >
             <Minimize2 className="w-3.5 h-3.5" />
             <span>还原右侧画中画分栏</span>

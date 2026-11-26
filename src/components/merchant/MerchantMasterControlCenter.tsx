@@ -926,7 +926,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                           }`}>
                             {selectedSession.diagnosis.hesitationIndex}%
                           </span>
-                          <div className="w-16 h-2 bg-neutral-200 rounded-full overflow-hidden">
+                          <div className="w-16 h-2 bg-[#E2E2DF] rounded-full overflow-hidden">
                             <div
                               style={{ width: `${selectedSession.diagnosis.hesitationIndex}%` }}
                               className={`h-full ${
@@ -1061,7 +1061,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
 
                               <div className="flex items-center justify-between text-[10px] text-[#787774] pt-0.5">
                                 <span>业务节点: 【{userJourneyTracker.getNodeLabel(act.node)}】</span>
-                                <span className="tabular-nums text-[9px] bg-neutral-100 px-1 rounded">{act.actionType}</span>
+                                <span className="tabular-nums text-[9px] bg-[#F6F6F4] px-1 rounded">{act.actionType}</span>
                               </div>
                             </div>
                           </div>

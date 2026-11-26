@@ -276,7 +276,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
           <span className="text-xs text-[#787774] block">全店储值沉淀资金</span>
           <div className="flex items-baseline gap-1 mt-1">
             <span className="text-xs text-[#d9730d] font-semibold">¥</span>
-            <span className="text-xl sm:text-2xl font-semibold text-[#37352f] font-mono">{totalMemberBalance.toFixed(2)}</span>
+            <span className="text-xl sm:text-2xl font-semibold text-[#37352f] tabular-nums">{totalMemberBalance.toFixed(2)}</span>
           </div>
         </div>
 
@@ -284,14 +284,14 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
           <span className="text-xs text-[#787774] block">本月累计充值实收</span>
           <div className="flex items-baseline gap-1 mt-1">
             <span className="text-xs text-[#2b593f] font-semibold">¥</span>
-            <span className="text-xl sm:text-2xl font-semibold text-[#2b593f] font-mono">{totalRechargeCash.toFixed(2)}</span>
+            <span className="text-xl sm:text-2xl font-semibold text-[#2b593f] tabular-nums">{totalRechargeCash.toFixed(2)}</span>
           </div>
         </div>
 
         <div className="bg-white p-3.5 sm:p-4 rounded-[4px] border border-[#e6e6e4] shadow-2xs">
           <span className="text-xs text-[#787774] block">黑钻/黄金高净值会员</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-xl sm:text-2xl font-semibold text-[#37352f] font-mono">
+            <span className="text-xl sm:text-2xl font-semibold text-[#37352f] tabular-nums">
               {members.filter(m => m.tier === 'diamond' || m.tier === 'gold').length}
             </span>
             <span className="text-xs text-[#787774]">位 (占比 {Math.round((members.filter(m => m.tier === 'diamond' || m.tier === 'gold').length / (members.length || 1)) * 100)}%)</span>
@@ -301,7 +301,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
         <div className="bg-white p-3.5 sm:p-4 rounded-[4px] border border-[#e6e6e4] shadow-2xs">
           <span className="text-xs text-[#787774] block">会员积分总池</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-xl sm:text-2xl font-semibold text-[#37352f] font-mono">
+            <span className="text-xl sm:text-2xl font-semibold text-[#37352f] tabular-nums">
               {members.reduce((s, m) => s + m.points, 0).toLocaleString()}
             </span>
             <span className="text-xs text-[#787774]">分 (可抵 ¥{(members.reduce((s, m) => s + m.points, 0) / 100).toFixed(0)})</span>
@@ -405,7 +405,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                           {m.tierName} · {Math.round(m.discountRate * 100)}折
                         </span>
                       </div>
-                      <div className="text-[11px] font-mono text-[#787774] mt-0.5">
+                      <div className="text-[11px] tabular-nums text-[#787774] mt-0.5">
                         卡号: {m.memberNo} · 手机: {m.phone}
                       </div>
                     </div>
@@ -422,19 +422,19 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                   <div className="grid grid-cols-4 gap-1.5 p-2 bg-[#fafaf8] rounded-[2px] border border-[#efefed] text-center">
                     <div>
                       <div className="text-[10px] text-[#787774]">储值余额</div>
-                      <div className="font-semibold text-xs text-[#2b593f] font-mono mt-0.5">
+                      <div className="font-semibold text-xs text-[#2b593f] tabular-nums mt-0.5">
                         ¥{m.balance.toFixed(0)}
                       </div>
                     </div>
                     <div>
                       <div className="text-[10px] text-[#787774]">当前积分</div>
-                      <div className="font-mono text-xs text-[#37352f] font-medium mt-0.5">
+                      <div className="tabular-nums text-xs text-[#37352f] font-medium mt-0.5">
                         {m.points}
                       </div>
                     </div>
                     <div>
                       <div className="text-[10px] text-[#787774]">累计消费</div>
-                      <div className="font-mono text-xs text-[#787774] mt-0.5">
+                      <div className="tabular-nums text-xs text-[#787774] mt-0.5">
                         ¥{m.totalSpent.toFixed(0)}
                       </div>
                     </div>
@@ -469,9 +469,9 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                     <tr key={m.id} className="hover:bg-[#fafaf8] transition-colors">
                       <td className="py-3 px-3">
                         <div className="font-semibold text-[#37352f]">{m.name}</div>
-                        <span className="text-[11px] font-mono text-[#787774]">{m.memberNo}</span>
+                        <span className="text-[11px] tabular-nums text-[#787774]">{m.memberNo}</span>
                       </td>
-                      <td className="py-3 px-3 font-mono text-[#37352f]">{m.phone}</td>
+                      <td className="py-3 px-3 tabular-nums text-[#37352f]">{m.phone}</td>
                       <td className="py-3 px-3">
                         <span className={`px-2 py-0.5 rounded-[2px] text-[11px] font-medium border inline-flex items-center gap-1 ${
                           m.tier === 'diamond'
@@ -488,13 +488,13 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                           {m.tierName} · {Math.round(m.discountRate * 100)}折
                         </span>
                       </td>
-                      <td className="py-3 px-3 text-right font-semibold text-[#2b593f] font-mono">
+                      <td className="py-3 px-3 text-right font-semibold text-[#2b593f] tabular-nums">
                         ¥{m.balance.toFixed(2)}
                       </td>
-                      <td className="py-3 px-3 text-right font-mono text-[#37352f]">
+                      <td className="py-3 px-3 text-right tabular-nums text-[#37352f]">
                         {m.points}
                       </td>
-                      <td className="py-3 px-3 text-right font-mono text-[#787774]">
+                      <td className="py-3 px-3 text-right tabular-nums text-[#787774]">
                         ¥{m.totalSpent.toFixed(2)}
                       </td>
                       <td className="py-3 px-3 text-[#787774]">{m.lastVisit}</td>
@@ -530,12 +530,12 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <div className="font-semibold text-sm text-[#37352f]">{r.memberName}</div>
-                        <div className="text-[11px] font-mono text-[#787774] mt-0.5">
+                        <div className="text-[11px] tabular-nums text-[#787774] mt-0.5">
                           {r.phone} · <span className="text-[#787774]">{r.recordNo}</span>
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="font-semibold text-sm text-[#37352f] font-mono">
+                        <div className="font-semibold text-sm text-[#37352f] tabular-nums">
                           到账 ¥{r.totalReceived.toFixed(2)}
                         </div>
                         <div className="text-[10.5px] text-[#787774]">
@@ -549,7 +549,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                         {r.paymentMethod === 'wechat' ? '微信支付' : r.paymentMethod === 'alipay' ? '支付宝' : '现金/POS'}
                       </span>
                       <span className="text-[#787774]">经手: {r.operator}</span>
-                      <span className="text-[#787774] font-mono text-[10px]">{r.timestamp}</span>
+                      <span className="text-[#787774] tabular-nums text-[10px]">{r.timestamp}</span>
                     </div>
                   </div>
                 ))}
@@ -573,18 +573,18 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                   <tbody className="divide-y divide-[#efefed]">
                     {filteredRecharges.map(r => (
                       <tr key={r.id} className="hover:bg-[#fafaf8] transition-colors">
-                        <td className="py-3 px-3 font-mono text-[#787774]">{r.recordNo}</td>
+                        <td className="py-3 px-3 tabular-nums text-[#787774]">{r.recordNo}</td>
                         <td className="py-3 px-3">
                           <div className="font-semibold text-[#37352f]">{r.memberName}</div>
-                          <span className="text-[11px] font-mono text-[#787774]">{r.phone}</span>
+                          <span className="text-[11px] tabular-nums text-[#787774]">{r.phone}</span>
                         </td>
-                        <td className="py-3 px-3 text-right font-semibold text-[#2b593f] font-mono">
+                        <td className="py-3 px-3 text-right font-semibold text-[#2b593f] tabular-nums">
                           ¥{r.rechargeAmount.toFixed(2)}
                         </td>
-                        <td className="py-3 px-3 text-right text-[#d9730d] font-medium font-mono">
+                        <td className="py-3 px-3 text-right text-[#d9730d] font-medium tabular-nums">
                           +¥{r.bonusAmount.toFixed(2)}
                         </td>
-                        <td className="py-3 px-3 text-right font-semibold text-[#37352f] font-mono">
+                        <td className="py-3 px-3 text-right font-semibold text-[#37352f] tabular-nums">
                           ¥{r.totalReceived.toFixed(2)}
                         </td>
                         <td className="py-3 px-3">
@@ -593,7 +593,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                           </span>
                         </td>
                         <td className="py-3 px-3 text-[#787774]">{r.operator}</td>
-                        <td className="py-3 px-3 text-[#787774] font-mono">{r.timestamp}</td>
+                        <td className="py-3 px-3 text-[#787774] tabular-nums">{r.timestamp}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -698,7 +698,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
             <div className="bg-[#fafaf8] p-3 rounded-[2px] border border-[#e6e6e4] mb-4 text-xs">
               <div className="flex justify-between font-semibold text-sm mb-1">
                 <span>{targetMember.name} ({targetMember.phone})</span>
-                <span className="text-[#2b593f] font-mono">余额 ¥{targetMember.balance.toFixed(2)}</span>
+                <span className="text-[#2b593f] tabular-nums">余额 ¥{targetMember.balance.toFixed(2)}</span>
               </div>
               <span className="text-[#787774]">等级：{targetMember.tierName}（享受 {Math.round(targetMember.discountRate * 100)} 折）</span>
             </div>
@@ -725,7 +725,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                           : 'bg-[#fafaf8] border-[#e6e6e4] hover:bg-[#efefed] text-[#37352f]'
                       }`}
                     >
-                      <div className="font-semibold text-sm font-mono">¥{p.pay}</div>
+                      <div className="font-semibold text-sm tabular-nums">¥{p.pay}</div>
                       <div className="text-[10px]">赠 ¥{p.bonus}</div>
                     </button>
                   ))}
@@ -740,7 +740,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                     min="1"
                     value={rechargeAmount}
                     onChange={(e) => setRechargeAmount(parseFloat(e.target.value) || 0)}
-                    className="w-full px-3 py-1.5 border border-[#e6e6e4] bg-[#fafaf8] rounded-[2px] focus:outline-none focus:border-[#37352f] font-semibold text-[#37352f] font-mono"
+                    className="w-full px-3 py-1.5 border border-[#e6e6e4] bg-[#fafaf8] rounded-[2px] focus:outline-none focus:border-[#37352f] font-semibold text-[#37352f] tabular-nums"
                     required
                   />
                 </div>
@@ -752,7 +752,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                     min="0"
                     value={bonusAmount}
                     onChange={(e) => setBonusAmount(parseFloat(e.target.value) || 0)}
-                    className="w-full px-3 py-1.5 border border-[#e6e6e4] bg-[#fafaf8] rounded-[2px] focus:outline-none focus:border-[#37352f] text-[#d9730d] font-semibold font-mono"
+                    className="w-full px-3 py-1.5 border border-[#e6e6e4] bg-[#fafaf8] rounded-[2px] focus:outline-none focus:border-[#37352f] text-[#d9730d] font-semibold tabular-nums"
                   />
                 </div>
               </div>
@@ -783,7 +783,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
 
               <div className="pt-2 bg-[#fef3d6]/30 p-2.5 rounded-[2px] border border-[#fae2a0] text-[#37352f] flex justify-between items-center font-medium">
                 <span>实际到账总额：</span>
-                <span className="text-base font-semibold font-mono text-[#2b593f]">¥{(rechargeAmount + bonusAmount).toFixed(2)}</span>
+                <span className="text-base font-semibold tabular-nums text-[#2b593f]">¥{(rechargeAmount + bonusAmount).toFixed(2)}</span>
               </div>
 
               <div className="pt-3 border-t border-[#efefed] flex items-center justify-end gap-2">
@@ -841,7 +841,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                   placeholder="如: 13812345678"
                   value={newPhone}
                   onChange={(e) => setNewPhone(e.target.value)}
-                  className="w-full px-3 py-1.5 border border-[#e6e6e4] bg-[#fafaf8] rounded-[2px] focus:outline-none focus:border-[#37352f] font-mono text-[#37352f]"
+                  className="w-full px-3 py-1.5 border border-[#e6e6e4] bg-[#fafaf8] rounded-[2px] focus:outline-none focus:border-[#37352f] tabular-nums text-[#37352f]"
                   required
                 />
               </div>

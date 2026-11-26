@@ -179,7 +179,7 @@ export const CalendarPicker: React.FC<CalendarPickerProps> = ({
             {viewYear}年 {viewMonth + 1}月
           </span>
           {viewYear === 2026 && viewMonth === 9 ? (
-            <span className="px-1.5 py-0.2 rounded-full bg-[#e0f2fe] dark:bg-[#006494]/30 text-[#006494] dark:text-[#38bdf8] text-[9px] font-mono font-bold">
+            <span className="px-1.5 py-0.2 rounded-full bg-[#e0f2fe] dark:bg-[#006494]/30 text-[#006494] dark:text-[#38bdf8] text-[9px] tabular-nums font-bold">
               当期月份
             </span>
           ) : (

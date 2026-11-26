@@ -746,7 +746,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
               <div>
                 <div className="flex justify-between text-[#787774] mb-1">
                   <span>播报音量</span>
-                  <span className="font-mono font-bold text-[#37352f]">{Math.round(config.volume * 100)}%</span>
+                  <span className="tabular-nums font-bold text-[#37352f]">{Math.round(config.volume * 100)}%</span>
                 </div>
                 <input
                   type="range"

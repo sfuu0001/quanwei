@@ -113,7 +113,7 @@ export const MerchantPickupVerifyModal: React.FC<MerchantPickupVerifyModalProps>
                     餐车交接
                   </span>
                 </h3>
-                <p className="text-[11px] text-neutral-400">核对骑手出示的口令或条码，防错拿漏拿</p>
+                <p className="text-[11px] text-[#8A9096]">核对骑手出示的口令或条码，防错拿漏拿</p>
               </div>
             </div>
 
@@ -131,7 +131,7 @@ export const MerchantPickupVerifyModal: React.FC<MerchantPickupVerifyModalProps>
             {/* Order Card Info */}
             <div className="bg-[#fafafa] p-3.5 rounded-xl border border-[#e6e6e4] space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-xs bg-neutral-200 text-neutral-800 px-2 py-0.5 rounded">
+                <span className="font-bold text-xs bg-[#E2E2DF] text-[#111827] px-2 py-0.5 rounded">
                   #{cleanOrderNo}
                 </span>
                 <span className="text-[11px] font-bold text-[#2b593f] bg-[#edf3ec] border border-[#c4dcbc] px-2 py-0.5 rounded">
@@ -139,7 +139,7 @@ export const MerchantPickupVerifyModal: React.FC<MerchantPickupVerifyModalProps>
                 </span>
               </div>
 
-              <div className="flex items-center justify-between text-neutral-600 text-[11px]">
+              <div className="flex items-center justify-between text-[#5A5854] text-[11px]">
                 <span className="flex items-center gap-1">
                   <Bike className="w-3.5 h-3.5 text-sky-600" />
                   <span>对接骑手: <strong>{order.courierName || '黑曜石极速专送'}</strong></span>
@@ -151,12 +151,12 @@ export const MerchantPickupVerifyModal: React.FC<MerchantPickupVerifyModalProps>
 
               {/* Items Summary */}
               <div className="pt-2 border-t border-[#efefed] space-y-1">
-                <div className="text-[10.5px] text-neutral-400 font-medium">待取餐品:</div>
+                <div className="text-[10.5px] text-[#8A9096] font-medium">待取餐品:</div>
                 <div className="space-y-0.5 max-h-24 overflow-y-auto pr-1">
                   {order.items.map((it, idx) => (
                     <div key={idx} className="flex items-center justify-between text-[11px]">
-                      <span className="text-neutral-800 font-medium truncate">{it.name}</span>
-                      <span className="font-bold text-neutral-700">x{it.quantity}</span>
+                      <span className="text-[#111827] font-medium truncate">{it.name}</span>
+                      <span className="font-bold text-[#5A5854]">x{it.quantity}</span>
                     </div>
                   ))}
                 </div>
@@ -182,7 +182,7 @@ export const MerchantPickupVerifyModal: React.FC<MerchantPickupVerifyModalProps>
 
             {/* Input Verification */}
             <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-neutral-800 flex items-center gap-1">
+              <label className="text-[11px] font-bold text-[#111827] flex items-center gap-1">
                 <KeyRound className="w-3.5 h-3.5 text-amber-600" />
                 <span>输入骑手出示的 4 位取件码 / 扫描枪扫码:</span>
               </label>
@@ -199,13 +199,13 @@ export const MerchantPickupVerifyModal: React.FC<MerchantPickupVerifyModalProps>
                     if (e.key === 'Enter') handleVerify();
                   }}
                   placeholder={`例如: ${expectedPickupCode}`}
-                  className="flex-1 px-3 py-2.5 bg-white border border-neutral-300 rounded-xl font-bold text-base text-neutral-900 focus:outline-none focus:border-neutral-900"
+                  className="flex-1 px-3 py-2.5 bg-white border border-[#E2E2DF] rounded-xl font-bold text-base text-[#111827] focus:outline-none focus:border-[#111827]"
                   autoFocus
                 />
                 <button
                   type="button"
                   onClick={() => setIsCameraScannerOpen(true)}
-                  className="px-3.5 py-2.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 border border-neutral-300 rounded-xl font-bold text-xs cursor-pointer flex items-center gap-1.5 transition-colors shrink-0"
+                  className="px-3.5 py-2.5 bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#111827] border border-[#E2E2DF] rounded-xl font-bold text-xs cursor-pointer flex items-center gap-1.5 transition-colors shrink-0"
                   title="开启手机相机扫码核销"
                 >
                   <Camera className="w-3.5 h-3.5 text-emerald-600" />
@@ -234,7 +234,7 @@ export const MerchantPickupVerifyModal: React.FC<MerchantPickupVerifyModalProps>
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-white hover:bg-neutral-100 text-neutral-700 rounded-xl border border-neutral-300 font-bold text-xs cursor-pointer transition-colors"
+              className="px-4 py-2 bg-white hover:bg-[#F6F6F4] text-[#5A5854] rounded-xl border border-[#E2E2DF] font-bold text-xs cursor-pointer transition-colors"
             >
               取消
             </button>
@@ -242,7 +242,7 @@ export const MerchantPickupVerifyModal: React.FC<MerchantPickupVerifyModalProps>
             <button
               type="button"
               onClick={handleDirectPass}
-              className="px-4 py-2 bg-neutral-900 hover:bg-black text-white rounded-xl font-bold text-xs flex items-center gap-1 cursor-pointer transition-colors"
+              className="px-4 py-2 bg-[#111827] hover:bg-black text-white rounded-xl font-bold text-xs flex items-center gap-1 cursor-pointer transition-colors"
             >
               <PackageCheck className="w-3.5 h-3.5 text-amber-400" />
               <span>现场已核对 · 一键放行取餐</span>

@@ -733,7 +733,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
         {/* BEGIN: ViewSwitcherBar (卡片样式切换开关：大卡片 / 紧凑行 / 折叠抽屉) */}
         <section className="cc-fade-up cc-d2 bg-white border border-border-main px-3 sm:px-4 py-2 flex flex-col md:flex-row md:items-center justify-between gap-2.5 rounded-console shadow-console-1">
           <div className="flex items-center space-x-2 flex-wrap">
-            <span className="text-text-muted font-semibold text-xs uppercase tracking-wider font-mono flex items-center mr-1">
+            <span className="text-text-muted font-semibold text-xs uppercase tracking-wider tabular-nums flex items-center mr-1">
               <LayoutGrid className="w-3.5 h-3.5 mr-1 text-text-body" />
               卡片样式切换:
             </span>
@@ -800,7 +800,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
               <span>{allMealsExpanded ? '一键折叠餐品明细' : '一键展开全部餐品'}</span>
             </button>
             <span className="text-text-secondary">|</span>
-            <div className="text-[11px] text-text-muted font-mono hidden sm:inline-flex items-center">
+            <div className="text-[11px] text-text-muted tabular-nums hidden sm:inline-flex items-center">
               <span>展示状态: </span>
               <span className="font-semibold text-text-prominent ml-1">
                 {viewMode === 'detailed'
@@ -907,7 +907,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
                   >
                     <div className="cc-row-stagger flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1.5 min-h-[48px]">
                       <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotTone}`} />
-                      <span className="font-mono text-[12px] font-bold tracking-wider text-text-prominent shrink-0">
+                      <span className="tabular-nums text-[12px] font-bold tracking-wider text-text-prominent shrink-0">
                         #{order.orderNo.replace(/^#/, '')}
                       </span>
                       <span
@@ -939,7 +939,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
                         )}
                       </span>
 
-                      <span className="font-mono text-[14px] font-bold text-text-prominent shrink-0 tabular-nums">
+                      <span className="tabular-nums text-[14px] font-bold text-text-prominent shrink-0 tabular-nums">
                         <CountUp value={order.totalAmount} decimals={2} prefix="¥" duration={450} delay={150} />
                       </span>
 
@@ -1075,7 +1075,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
                               className="flex items-center justify-between gap-3 px-2.5 py-1 text-[11.5px]"
                             >
                               <span className="min-w-0 truncate text-text-prominent">{it.name}</span>
-                              <span className="font-mono shrink-0 text-text-prominent">
+                              <span className="tabular-nums shrink-0 text-text-prominent">
                                 ¥{((it.price || 0) * (it.quantity || 1)).toFixed(2)}
                                 <span className="ml-1.5 text-[10px] text-text-muted">×{it.quantity}</span>
                               </span>
@@ -1094,7 +1094,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
                                 : order.deliveryAddress || '配送地址待确认'}
                             </span>
                           </span>
-                          <span className="font-mono shrink-0">
+                          <span className="tabular-nums shrink-0">
                             {isDineIn
                               ? order.status === 'cooking'
                                 ? '等待首道菜品出炉'
@@ -1190,7 +1190,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
                             : 'bg-signal-sky-strong animate-pulse'
                         }`}
                       />
-                      <span className="font-mono text-[12px] font-bold tracking-wider text-text-prominent shrink-0">
+                      <span className="tabular-nums text-[12px] font-bold tracking-wider text-text-prominent shrink-0">
                         #{order.orderNo.replace(/^#/, '')}
                       </span>
                       <span
@@ -1213,7 +1213,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
                           </>
                         )}
                       </span>
-                      <span className="font-mono text-[14px] font-bold text-text-prominent shrink-0 tabular-nums">
+                      <span className="tabular-nums text-[14px] font-bold text-text-prominent shrink-0 tabular-nums">
                         <CountUp value={order.totalAmount} decimals={2} prefix="¥" duration={450} delay={150} />
                       </span>
                       <button
@@ -1256,7 +1256,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-mono text-[13px] font-bold tracking-widest text-text-prominent">
+                          <span className="tabular-nums text-[13px] font-bold tracking-widest text-text-prominent">
                             #{order.orderNo.replace(/^#/, '')}
                           </span>
                           <span
@@ -1295,7 +1295,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
                                 : '妥投完成')}
                           </span>
                         </div>
-                        <div className="mt-1 flex items-center gap-1.5 text-[10.5px] text-text-muted font-mono min-w-0">
+                        <div className="mt-1 flex items-center gap-1.5 text-[10.5px] text-text-muted tabular-nums min-w-0">
                           <Store className="w-3 h-3 shrink-0" />
                           <span className="truncate">{order.truckName || '黑曜石 01号流动餐车'}</span>
                           <span className="text-border-main shrink-0">/</span>
@@ -1312,7 +1312,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
                           {isDineIn ? '应收净额' : '结算金额'}
                         </div>
                         <div className="flex items-center justify-end gap-2">
-                          <div className="font-mono text-[22px] leading-none font-bold text-text-prominent mt-1">
+                          <div className="tabular-nums text-[22px] leading-none font-bold text-text-prominent mt-1">
                             <CountUp value={order.totalAmount} decimals={2} prefix="¥" duration={450} delay={150} />
                           </div>
                           {viewMode === 'drawer' && (
@@ -1407,7 +1407,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
                                 <div className="text-[10.5px] text-text-muted truncate">{it.options}</div>
                               )}
                             </div>
-                            <div className="text-right shrink-0 font-mono">
+                            <div className="text-right shrink-0 tabular-nums">
                               <span className="text-text-prominent">
                                 ¥{((it.price || 0) * (it.quantity || 1)).toFixed(2)}
                               </span>
@@ -1473,7 +1473,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
                                 <Clock className="w-3.5 h-3.5 text-status-terracotta" />
                                 顾客售后退款申请 · 待仲裁
                               </span>
-                              <span className="font-mono text-[10px] text-text-muted">
+                              <span className="tabular-nums text-[10px] text-text-muted">
                                 {order.refundAppliedAt || '刚刚'}
                               </span>
                             </div>
@@ -1550,7 +1550,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
                             <div className="text-text-muted font-label-micro uppercase tracking-wider">
                               {isDineIn ? '后厨传菜' : isPickup ? '保温温控' : '承运专线'}
                             </div>
-                            <div className="mt-0.5 font-mono font-medium text-text-prominent truncate">
+                            <div className="mt-0.5 tabular-nums font-medium text-text-prominent truncate">
                               {isDineIn
                                 ? order.status === 'cooking'
                                   ? '等待首道菜品出炉'
@@ -1564,7 +1564,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
                             <div className="text-text-muted font-label-micro uppercase tracking-wider">
                               {isDineIn ? '排单号' : isPickup ? '取件码' : '配送费 / 服务费'}
                             </div>
-                            <div className="mt-0.5 font-mono font-medium text-text-prominent truncate">
+                            <div className="mt-0.5 tabular-nums font-medium text-text-prominent truncate">
                               {isDineIn
                                 ? `#${order.orderNo.slice(-2)} (现场叫号)`
                                 : isPickup
@@ -1581,7 +1581,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
                               <ShieldCheck className="w-3 h-3" />
                               流转存证（防篡改）
                             </span>
-                            <div className="mt-1 space-y-0.5 max-h-20 overflow-y-auto font-mono text-text-body">
+                            <div className="mt-1 space-y-0.5 max-h-20 overflow-y-auto tabular-nums text-text-body">
                               {order.auditLogs.map((log, lIdx) => (
                                 <div key={lIdx} className="flex items-center gap-1.5">
                                   <span className="text-text-muted shrink-0">{log.time}</span>
@@ -1859,7 +1859,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
             <span className="font-medium text-text-prominent">状态机实时双向握手正常</span>
             <span>· 全链路风控守护中</span>
           </div>
-          <div className="font-mono text-[11px] text-text-muted">
+          <div className="tabular-nums text-[11px] text-text-muted">
             SECURITY LEVEL: HIGH | CLUSTER-ID: SHA-CORE-09 | LATENCY: 14ms
           </div>
         </div>

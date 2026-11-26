@@ -68,10 +68,10 @@ const TONES: Record<FuseTone, ToneToken> = {
     fuse: '#3f3f46',
     spark: '#facc15',
     wash: 'rgba(63, 63, 70, 0.06)',
-    idleText: 'text-neutral-800',
-    idleBorder: 'border-neutral-300/90',
-    armedText: 'text-neutral-900',
-    armedBorder: 'border-neutral-400',
+    idleText: 'text-[#111827]',
+    idleBorder: 'border-[#E2E2DF]/90',
+    armedText: 'text-[#111827]',
+    armedBorder: 'border-[#8A9096]',
     firedText: 'text-emerald-700',
     firedBorder: 'border-emerald-400/80',
     firedBg: 'bg-emerald-50'
@@ -311,7 +311,7 @@ export const FuseButton: React.FC<FuseButtonProps> = ({
     ? `${token.firedBg} ${token.firedBorder} ${token.firedText}`
     : isArmed
       ? `bg-white ${token.armedBorder} ${token.armedText}`
-      : `bg-white ${token.idleBorder} ${token.idleText} ${disabled ? '' : 'hover:bg-neutral-50'}`;
+      : `bg-white ${token.idleBorder} ${token.idleText} ${disabled ? '' : 'hover:bg-[#FCFCFB]'}`;
 
   return (
     <button
@@ -350,7 +350,7 @@ export const FuseButton: React.FC<FuseButtonProps> = ({
 
       {/* 底缘引信丝 + 白炽火花头（对齐 DM-UR-2026-012 燃烧引信） */}
       {(isArmed || isFired) && (
-        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-neutral-900/10">
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[#111827]/10">
           <span
             className="absolute inset-y-0 left-0"
             style={{

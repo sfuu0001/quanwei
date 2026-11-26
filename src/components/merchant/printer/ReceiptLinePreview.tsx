@@ -84,7 +84,7 @@ export const ReceiptLinePreview: React.FC<ReceiptLinePreviewProps> = ({
 
   return (
     <div
-      className="relative w-full bg-[#fffffb] border border-neutral-300/80 rounded-b-sm shadow-xl shadow-neutral-950/10"
+      className="relative w-full bg-[#fffffb] border border-[#E2E2DF]/80 rounded-b-sm shadow-xl shadow-neutral-950/10"
       style={{ maxWidth: `${paperPx}px` }}
     >
       {/* 非打印区 */}
@@ -98,10 +98,10 @@ export const ReceiptLinePreview: React.FC<ReceiptLinePreviewProps> = ({
           title={`非打印区 ${(paperWidthMm - printableMm).toFixed(1)}mm：热敏头物理打不到`}
         />
       )}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-neutral-200/50 border-b border-dashed border-neutral-300/80" />
+      <div className="absolute top-0 left-0 right-0 h-1 bg-[#E2E2DF]/50 border-b border-dashed border-[#E2E2DF]/80" />
 
       <div
-        className="text-neutral-900"
+        className="text-[#111827]"
         style={{
           fontFamily: fontFamilyCss,
           paddingLeft: `${padLeftPct}%`,

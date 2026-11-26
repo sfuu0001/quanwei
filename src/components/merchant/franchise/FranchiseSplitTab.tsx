@@ -221,7 +221,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
           <div>
             <div className="flex items-center gap-2">
               <h4 className="text-sm font-bold tracking-tight">特许经营分账清算与 D+1 财务对账</h4>
-              <span className="text-[10px] px-1.5 py-0.5 bg-amber-400/20 text-amber-300 font-mono">
+              <span className="text-[10px] px-1.5 py-0.5 bg-amber-400/20 text-amber-300 tabular-nums">
                 D+1 Split Engine
               </span>
             </div>
@@ -271,7 +271,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
         <div className="p-3 bg-white border border-slate-200">
           <span className="text-[11px] text-slate-500 block">累计总流水 (GMV)</span>
-          <div className="text-base font-black text-slate-900 font-mono mt-0.5">
+          <div className="text-base font-black text-slate-900 tabular-nums mt-0.5">
             ¥{summary.totalGMV.toFixed(2)}
           </div>
           <span className="text-[10px] text-slate-400 mt-1 block">实付含自营/加盟</span>
@@ -279,7 +279,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
 
         <div className="p-3 bg-white border border-slate-200">
           <span className="text-[11px] text-emerald-700 font-medium block">加盟商净结算 (Net)</span>
-          <div className="text-base font-black text-emerald-600 font-mono mt-0.5">
+          <div className="text-base font-black text-emerald-600 tabular-nums mt-0.5">
             ¥{summary.totalNetSettlement.toFixed(2)}
           </div>
           <span className="text-[10px] text-emerald-600/80 mt-1 block">扣除特许与营销费</span>
@@ -287,7 +287,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
 
         <div className="p-3 bg-white border border-slate-200">
           <span className="text-[11px] text-indigo-700 font-medium block">总部品牌权益金 (5%)</span>
-          <div className="text-base font-black text-indigo-600 font-mono mt-0.5">
+          <div className="text-base font-black text-indigo-600 tabular-nums mt-0.5">
             ¥{summary.totalHqRoyalty.toFixed(2)}
           </div>
           <span className="text-[10px] text-slate-400 mt-1 block">按协议比例自动留存</span>
@@ -295,7 +295,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
 
         <div className="p-3 bg-white border border-slate-200">
           <span className="text-[11px] text-amber-700 font-medium block">统筹营销基金 (2%)</span>
-          <div className="text-base font-black text-amber-600 font-mono mt-0.5">
+          <div className="text-base font-black text-amber-600 tabular-nums mt-0.5">
             ¥{summary.totalMarketingFund.toFixed(2)}
           </div>
           <span className="text-[10px] text-slate-400 mt-1 block">品牌联合营销专项</span>
@@ -303,7 +303,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
 
         <div className="p-3 bg-white border border-slate-200">
           <span className="text-[11px] text-slate-500 block">待结算待清流水 (D+1)</span>
-          <div className="text-base font-black text-blue-600 font-mono mt-0.5">
+          <div className="text-base font-black text-blue-600 tabular-nums mt-0.5">
             ¥{summary.pendingAmount.toFixed(2)}
           </div>
           <span className="text-[10px] text-blue-600/80 mt-1 block">共 {summary.pendingCount} 笔等待零点划付</span>
@@ -311,7 +311,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
 
         <div className="p-3 bg-white border border-slate-200">
           <span className="text-[11px] text-rose-700 font-medium block">风控冻结/冲抵</span>
-          <div className="text-base font-black text-rose-600 font-mono mt-0.5">
+          <div className="text-base font-black text-rose-600 tabular-nums mt-0.5">
             {summary.frozenCount + summary.clawbackCount} <span className="text-xs font-normal">笔</span>
           </div>
           <span className="text-[10px] text-rose-500 mt-1 block">
@@ -426,24 +426,24 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
                   filteredSplits.map((s) => (
                     <tr key={s.id} className="hover:bg-slate-50/70 transition-colors">
                       <td className="py-2.5 px-3">
-                        <div className="font-mono font-bold text-slate-900">{s.orderNo}</div>
-                        <div className="text-[10px] text-slate-400 font-mono">{s.id}</div>
+                        <div className="tabular-nums font-bold text-slate-900">{s.orderNo}</div>
+                        <div className="text-[10px] text-slate-400 tabular-nums">{s.id}</div>
                         <div className="text-[10px] text-slate-400">{s.createdAt}</div>
                       </td>
                       <td className="py-2.5 px-3">
                         <div className="font-semibold text-slate-800">{s.franchiseeName}</div>
-                        <div className="text-[10px] font-mono text-indigo-700">{s.truckId}</div>
+                        <div className="text-[10px] tabular-nums text-indigo-700">{s.truckId}</div>
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono font-bold text-slate-900">
+                      <td className="py-2.5 px-3 text-right tabular-nums font-bold text-slate-900">
                         ¥{s.orderAmount.toFixed(2)}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono text-indigo-700">
+                      <td className="py-2.5 px-3 text-right tabular-nums text-indigo-700">
                         -¥{s.hqRoyaltyFee.toFixed(2)}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono text-amber-700">
+                      <td className="py-2.5 px-3 text-right tabular-nums text-amber-700">
                         -¥{s.marketingFundFee.toFixed(2)}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">
+                      <td className="py-2.5 px-3 text-right tabular-nums font-bold text-emerald-700">
                         ¥{s.franchiseeSettlementAmount.toFixed(2)}
                       </td>
                       <td className="py-2.5 px-3 text-center">
@@ -529,19 +529,19 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
               <tbody className="divide-y divide-slate-100">
                 {bills.map((b) => (
                   <tr key={b.id} className="hover:bg-slate-50/70 transition-colors">
-                    <td className="py-2.5 px-3 font-mono font-bold text-slate-900">{b.billNo}</td>
-                    <td className="py-2.5 px-3 font-mono text-slate-600">{b.settlementDate}</td>
+                    <td className="py-2.5 px-3 tabular-nums font-bold text-slate-900">{b.billNo}</td>
+                    <td className="py-2.5 px-3 tabular-nums text-slate-600">{b.settlementDate}</td>
                     <td className="py-2.5 px-3 font-semibold text-slate-800">{b.franchiseeName}</td>
-                    <td className="py-2.5 px-3 text-right font-mono font-bold text-slate-700">
+                    <td className="py-2.5 px-3 text-right tabular-nums font-bold text-slate-700">
                       {b.totalOrdersCount} 单
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono font-bold text-slate-900">
+                    <td className="py-2.5 px-3 text-right tabular-nums font-bold text-slate-900">
                       ¥{b.totalGrossRevenue.toFixed(2)}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono text-indigo-700">
+                    <td className="py-2.5 px-3 text-right tabular-nums text-indigo-700">
                       ¥{b.totalHqRoyalty.toFixed(2)}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono font-black text-emerald-700">
+                    <td className="py-2.5 px-3 text-right tabular-nums font-black text-emerald-700">
                       ¥{b.totalNetPayout.toFixed(2)}
                     </td>
                     <td className="py-2.5 px-3 text-center">
@@ -575,7 +575,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
                 <div key={cfg.franchiseeId} className="bg-white border border-slate-200 p-3.5 space-y-3">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                     <span className="font-bold text-xs text-slate-900">{cfg.franchiseeId}</span>
-                    <span className="text-[10px] px-2 py-0.5 bg-slate-100 font-mono text-slate-700">
+                    <span className="text-[10px] px-2 py-0.5 bg-slate-100 tabular-nums text-slate-700">
                       {cfg.settlementCycle} 自动划付
                     </span>
                   </div>
@@ -589,7 +589,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
                           step="0.1"
                           value={royaltyInput}
                           onChange={(e) => setRoyaltyInput(e.target.value)}
-                          className="w-full mt-1 px-2 py-1 bg-slate-50 border border-slate-300 font-mono font-bold"
+                          className="w-full mt-1 px-2 py-1 bg-slate-50 border border-slate-300 tabular-nums font-bold"
                         />
                       </div>
                       <div>
@@ -599,7 +599,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
                           step="0.1"
                           value={marketingInput}
                           onChange={(e) => setMarketingInput(e.target.value)}
-                          className="w-full mt-1 px-2 py-1 bg-slate-50 border border-slate-300 font-mono font-bold"
+                          className="w-full mt-1 px-2 py-1 bg-slate-50 border border-slate-300 tabular-nums font-bold"
                         />
                       </div>
                       <div className="flex items-center gap-2 pt-2">
@@ -623,19 +623,19 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
                     <div className="space-y-1.5 text-xs">
                       <div className="flex justify-between">
                         <span className="text-slate-500">品牌特许权益金:</span>
-                        <span className="font-mono font-bold text-indigo-700">
+                        <span className="tabular-nums font-bold text-indigo-700">
                           {cfg.royaltyRatePercent}%
                         </span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-slate-500">全国统筹营销基金:</span>
-                        <span className="font-mono font-bold text-amber-700">
+                        <span className="tabular-nums font-bold text-amber-700">
                           {cfg.marketingRatePercent}%
                         </span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-slate-500">通道技术通道费:</span>
-                        <span className="font-mono font-semibold text-slate-600">
+                        <span className="tabular-nums font-semibold text-slate-600">
                           {cfg.techFeeRatePercent}%
                         </span>
                       </div>
@@ -680,7 +680,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
             </div>
 
             <p className="text-xs text-slate-600">
-              您将对订单 <strong className="font-mono">{freezeModalSplit.orderNo}</strong> (结算净额 ¥
+              您将对订单 <strong className="tabular-nums">{freezeModalSplit.orderNo}</strong> (结算净额 ¥
               {freezeModalSplit.franchiseeSettlementAmount.toFixed(2)}) 实施风控拦截，款项将暂停 D+1
               自动划付。
             </p>

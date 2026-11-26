@@ -174,7 +174,7 @@ export function TableCardSynergyDrawer({
             </span>
             <div>
               <h3 className="text-sm font-bold leading-tight">桌台点餐协同全景监管</h3>
-              <p className="text-[11px] text-neutral-400">第 {session.occupancySeq} 轮 · 会话 ID: {session.sessionId.slice(-6)}</p>
+              <p className="text-[11px] text-[#8A9096]">第 {session.occupancySeq} 轮 · 会话 ID: {session.sessionId.slice(-6)}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -185,7 +185,7 @@ export function TableCardSynergyDrawer({
                   onOpenCctvModal(session);
                   onClose();
                 }}
-                className="px-2.5 py-1 bg-[#1A1D24] hover:bg-neutral-800 text-[#3BB4FE] border border-[#2E333D] rounded text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                className="px-2.5 py-1 bg-[#1A1D24] hover:bg-[#111827] text-[#3BB4FE] border border-[#2E333D] rounded text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                 title="进入桌面端全景 CCTV 监控大模态大屏"
               >
                 <Radio className="w-3.5 h-3.5 text-rose-500 animate-pulse" />
@@ -194,7 +194,7 @@ export function TableCardSynergyDrawer({
             )}
             <button
               onClick={onClose}
-              className="p-1.5 hover:bg-white/10 rounded text-neutral-300 hover:text-white transition-colors"
+              className="p-1.5 hover:bg-white/10 rounded text-[#E2E2DF] hover:text-white transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -202,14 +202,14 @@ export function TableCardSynergyDrawer({
         </div>
 
         {/* Tab switcher */}
-        <div className="px-4 pt-3 pb-2 border-b border-neutral-200 bg-neutral-50 flex items-center justify-between">
+        <div className="px-4 pt-3 pb-2 border-b border-[#E2E2DF] bg-[#FCFCFB] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <button
               onClick={() => setActiveTab('members')}
               className={`px-3 py-1 rounded text-xs font-semibold transition-colors flex items-center gap-1.5 ${
                 activeTab === 'members'
-                  ? 'bg-neutral-900 text-white'
-                  : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
+                  ? 'bg-[#111827] text-white'
+                  : 'bg-[#E2E2DF] text-[#5A5854] hover:bg-[#E2E2DF]'
               }`}
             >
               <Users className="w-3.5 h-3.5" />
@@ -219,8 +219,8 @@ export function TableCardSynergyDrawer({
               onClick={() => setActiveTab('probes')}
               className={`px-3 py-1 rounded text-xs font-semibold transition-colors flex items-center gap-1.5 ${
                 activeTab === 'probes'
-                  ? 'bg-neutral-900 text-white'
-                  : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
+                  ? 'bg-[#111827] text-white'
+                  : 'bg-[#E2E2DF] text-[#5A5854] hover:bg-[#E2E2DF]'
               }`}
             >
               <Activity className="w-3.5 h-3.5" />
@@ -242,7 +242,7 @@ export function TableCardSynergyDrawer({
           {activeTab === 'members' && (
             <div className="space-y-3">
               {participants.length === 0 && (
-                <div className="py-12 text-center text-neutral-400 text-xs">
+                <div className="py-12 text-center text-[#8A9096] text-xs">
                   暂无活跃成员
                 </div>
               )}
@@ -252,16 +252,16 @@ export function TableCardSynergyDrawer({
                 return (
                   <div
                     key={p.participantId}
-                    className="p-3 bg-neutral-50 border border-neutral-200 rounded-[4px] space-y-2"
+                    className="p-3 bg-[#FCFCFB] border border-[#E2E2DF] rounded-[4px] space-y-2"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <span
                           className={`w-2 h-2 rounded-full ${
-                            isOnline ? 'bg-emerald-500' : p.presence === 'idle' ? 'bg-amber-400' : 'bg-neutral-300'
+                            isOnline ? 'bg-emerald-500' : p.presence === 'idle' ? 'bg-amber-400' : 'bg-[#E2E2DF]'
                           }`}
                         />
-                        <span className="font-mono font-bold text-sm text-neutral-900">
+                        <span className="tabular-nums font-bold text-sm text-[#111827]">
                           {p.maskedId}
                         </span>
                         {isOwner ? (
@@ -270,7 +270,7 @@ export function TableCardSynergyDrawer({
                             <span>桌主(首绑)</span>
                           </span>
                         ) : (
-                          <span className="text-[10px] px-1.5 py-0.5 bg-neutral-200 text-neutral-700 rounded font-medium">
+                          <span className="text-[10px] px-1.5 py-0.5 bg-[#E2E2DF] text-[#5A5854] rounded font-medium">
                             由 {p.grantedByMasked || '系统'} 授权
                           </span>
                         )}
@@ -281,7 +281,7 @@ export function TableCardSynergyDrawer({
                           <button
                             type="button"
                             onClick={() => handleToggleAuthority(p)}
-                            className="px-2 py-0.5 text-[11px] bg-white hover:bg-neutral-100 text-neutral-700 border border-neutral-300 rounded font-medium"
+                            className="px-2 py-0.5 text-[11px] bg-white hover:bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF] rounded font-medium"
                           >
                             {p.authority === 'manage' ? '降为仅点餐' : '升为管理'}
                           </button>
@@ -297,28 +297,28 @@ export function TableCardSynergyDrawer({
                     </div>
 
                     {/* Detailed reads */}
-                    <div className="grid grid-cols-2 gap-2 text-xs bg-white p-2 rounded border border-neutral-200">
+                    <div className="grid grid-cols-2 gap-2 text-xs bg-white p-2 rounded border border-[#E2E2DF]">
                       <div>
-                        <span className="text-neutral-500 block text-[10px]">当前浏览分类</span>
-                        <span className="font-medium text-neutral-800">
+                        <span className="text-[#71767B] block text-[10px]">当前浏览分类</span>
+                        <span className="font-medium text-[#111827]">
                           {p.lastNode?.categoryName || '未在浏览'}
                         </span>
                       </div>
                       <div>
-                        <span className="text-neutral-500 block text-[10px]">上次点击单品</span>
-                        <span className="font-medium text-neutral-800 truncate block">
+                        <span className="text-[#71767B] block text-[10px]">上次点击单品</span>
+                        <span className="font-medium text-[#111827] truncate block">
                           {p.lastNode?.lastClickedDishName || '无'}
                         </span>
                       </div>
                       <div>
-                        <span className="text-neutral-500 block text-[10px]">购物车加购</span>
-                        <span className="font-mono font-bold text-emerald-700">
+                        <span className="text-[#71767B] block text-[10px]">购物车加购</span>
+                        <span className="tabular-nums font-bold text-emerald-700">
                           {p.cartSummary?.itemCount || 0} 件 · ¥{(p.cartSummary?.totalAmount || 0).toFixed(1)}
                         </span>
                       </div>
                       <div>
-                        <span className="text-neutral-500 block text-[10px]">最后活跃时间</span>
-                        <span className="text-neutral-600 text-[11px]">
+                        <span className="text-[#71767B] block text-[10px]">最后活跃时间</span>
+                        <span className="text-[#5A5854] text-[11px]">
                           {p.lastSeenAt ? new Date(p.lastSeenAt).toLocaleTimeString('zh-CN') : '—'}
                         </span>
                       </div>
@@ -332,7 +332,7 @@ export function TableCardSynergyDrawer({
           {activeTab === 'probes' && (
             <div className="space-y-2">
               {probes.length === 0 && (
-                <div className="py-12 text-center text-neutral-400 text-xs">
+                <div className="py-12 text-center text-[#8A9096] text-xs">
                   暂无行为探针记录
                 </div>
               )}
@@ -341,17 +341,17 @@ export function TableCardSynergyDrawer({
                 return (
                   <div
                     key={probe.probeId}
-                    className="p-2.5 bg-neutral-50 border border-neutral-200 rounded-[3px] flex items-start gap-2.5 text-xs"
+                    className="p-2.5 bg-[#FCFCFB] border border-[#E2E2DF] rounded-[3px] flex items-start gap-2.5 text-xs"
                   >
                     <span className="text-sm shrink-0">{meta.icon}</span>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-neutral-900">{meta.label}</span>
-                        <span className="text-[10px] text-neutral-400">
+                        <span className="font-bold text-[#111827]">{meta.label}</span>
+                        <span className="text-[10px] text-[#8A9096]">
                           {new Date(probe.at).toLocaleTimeString('zh-CN')}
                         </span>
                       </div>
-                      <p className="text-[11px] text-neutral-600 mt-0.5 truncate">
+                      <p className="text-[11px] text-[#5A5854] mt-0.5 truncate">
                         {JSON.stringify(probe.payload)}
                       </p>
                     </div>
@@ -363,7 +363,7 @@ export function TableCardSynergyDrawer({
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-neutral-100 border-t border-neutral-200 text-[11px] text-neutral-500 text-center">
+        <div className="p-3 bg-[#F6F6F4] border-t border-[#E2E2DF] text-[11px] text-[#71767B] text-center">
           所有操作具备分布式 CAS 状态机幂等保护，并已自动同步至顾客端
         </div>
       </div>
@@ -372,7 +372,7 @@ export function TableCardSynergyDrawer({
       {confirmCloseModal && (
         <div className="fixed inset-0 z-[120] bg-black/60 flex items-center justify-center p-4">
           <div className="w-full max-w-xs bg-white rounded-lg p-5 space-y-4 shadow-xl">
-            <h4 className="font-bold text-sm text-neutral-900">
+            <h4 className="font-bold text-sm text-[#111827]">
               确认结束 {effectiveTableCode} 桌协同会话？
             </h4>
             <p className="text-xs text-rose-600">
@@ -383,12 +383,12 @@ export function TableCardSynergyDrawer({
               value={closeCodeInput}
               onChange={(e) => setCloseCodeInput(e.target.value)}
               placeholder={`输入桌号 ${effectiveTableCode} 确认`}
-              className="w-full h-9 px-2.5 border border-neutral-300 rounded text-sm font-mono uppercase focus:outline-none focus:border-neutral-900"
+              className="w-full h-9 px-2.5 border border-[#E2E2DF] rounded text-sm tabular-nums uppercase focus:outline-none focus:border-[#111827]"
             />
             <div className="flex gap-2">
               <button
                 onClick={() => setConfirmCloseModal(false)}
-                className="flex-1 py-1.5 border border-neutral-300 rounded text-xs text-neutral-700 font-medium hover:bg-neutral-50"
+                className="flex-1 py-1.5 border border-[#E2E2DF] rounded text-xs text-[#5A5854] font-medium hover:bg-[#FCFCFB]"
               >
                 取消
               </button>

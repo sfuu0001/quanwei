@@ -597,7 +597,7 @@ export const QrAndScannerDiagnosticView: React.FC<QrAndScannerDiagnosticViewProp
                         {isPass && <CheckCircle2 className="w-4 h-4 text-signal-live-text" />}
                         {isWarn && <AlertTriangle className="w-4 h-4 text-signal-amber-strong" />}
                         {isFail && <XCircle className="w-4 h-4 text-signal-critical-text" />}
-                        {isPending && <div className="w-4 h-4 rounded-full border-2 border-neutral-300" />}
+                        {isPending && <div className="w-4 h-4 rounded-full border-2 border-[#E2E2DF]" />}
                       </div>
                       <div>
                         <div className="font-bold text-text-prominent">{item.name}</div>
@@ -615,7 +615,7 @@ export const QrAndScannerDiagnosticView: React.FC<QrAndScannerDiagnosticViewProp
                             ? 'bg-signal-amber-bg text-signal-amber-strong'
                             : isFail
                             ? 'bg-signal-critical-surface text-red-800'
-                            : 'bg-page-bg text-neutral-600'
+                            : 'bg-page-bg text-[#5A5854]'
                         }`}
                       >
                         {item.metric}

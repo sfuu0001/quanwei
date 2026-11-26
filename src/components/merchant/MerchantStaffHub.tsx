@@ -171,7 +171,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
         <div className="bg-white p-3 rounded-[3px] border border-[#e6e6e4] shadow-2xs">
           <span className="text-[11px] text-[#787774] block font-normal">当前在岗考勤</span>
           <div className="flex items-baseline gap-2 mt-1">
-            <span className="text-xl font-bold font-mono text-emerald-700">
+            <span className="text-xl font-bold tabular-nums text-emerald-700">
               {staffList.filter(s => s.status === 'active').length}
             </span>
             <span className="text-xs text-[#787774] font-normal">/ {staffList.length} 人在班</span>
@@ -181,7 +181,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
         <div className="bg-white p-3 rounded-[3px] border border-[#e6e6e4] shadow-2xs">
           <span className="text-[11px] text-[#787774] block font-normal">今日累计出勤工时</span>
           <div className="flex items-baseline gap-2 mt-1">
-            <span className="text-xl font-bold font-mono text-[#37352f]">
+            <span className="text-xl font-bold tabular-nums text-[#37352f]">
               {staffList.reduce((sum, s) => sum + s.workHoursToday, 0).toFixed(1)}
             </span>
             <span className="text-xs text-[#787774] font-normal">工时</span>
@@ -192,7 +192,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
           <span className="text-[11px] text-[#787774] block font-normal">本月全店提成激励</span>
           <div className="flex items-baseline gap-1 mt-1">
             <span className="text-xs text-amber-700 font-medium">¥</span>
-            <span className="text-xl font-bold font-mono text-amber-700">
+            <span className="text-xl font-bold tabular-nums text-amber-700">
               {staffList.reduce((sum, s) => sum + s.monthlyCommission, 0).toLocaleString()}
             </span>
           </div>
@@ -274,7 +274,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                           {staff.roleTitle}
                         </span>
                       </div>
-                      <div className="text-[11px] font-mono text-[#787774] mt-0.5 font-normal">
+                      <div className="text-[11px] tabular-nums text-[#787774] mt-0.5 font-normal">
                         工号: {staff.staffNo} · 手机: {staff.phone}
                       </div>
                     </div>
@@ -306,25 +306,25 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                   <div className="grid grid-cols-4 gap-1.5 p-2 bg-[#fafaf8] rounded-[2px] border border-[#f1f1ef] text-center">
                     <div>
                       <div className="text-[10px] text-[#787774] font-normal">考勤状态</div>
-                      <div className="text-xs font-medium text-neutral-800 mt-0.5">
+                      <div className="text-xs font-medium text-[#111827] mt-0.5">
                         {staff.status === 'active' ? '在岗' : '已打烊'}
                       </div>
                     </div>
                     <div>
                       <div className="text-[10px] text-[#787774] font-normal">今日工时</div>
-                      <div className="font-mono text-xs text-[#37352f] font-medium mt-0.5">
+                      <div className="tabular-nums text-xs text-[#37352f] font-medium mt-0.5">
                         {staff.workHoursToday}h
                       </div>
                     </div>
                     <div>
                       <div className="text-[10px] text-[#787774] font-normal">本月业绩</div>
-                      <div className="font-mono text-xs text-[#787774] mt-0.5 font-normal">
+                      <div className="tabular-nums text-xs text-[#787774] mt-0.5 font-normal">
                         {staff.monthlySales > 0 ? `¥${(staff.monthlySales / 1000).toFixed(1)}k` : '-'}
                       </div>
                     </div>
                     <div>
                       <div className="text-[10px] text-[#787774] font-normal">本月提成</div>
-                      <div className="font-mono text-xs font-semibold text-amber-700 mt-0.5">
+                      <div className="tabular-nums text-xs font-semibold text-amber-700 mt-0.5">
                         ¥{staff.monthlyCommission}
                       </div>
                     </div>
@@ -353,7 +353,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                     <tr key={staff.id} className="hover:bg-[#fbfbfa]">
                       <td className="py-2.5 px-3">
                         <div className="font-medium text-[#37352f]">{staff.name}</div>
-                        <span className="text-[11px] font-mono text-[#787774] font-normal">{staff.staffNo}</span>
+                        <span className="text-[11px] tabular-nums text-[#787774] font-normal">{staff.staffNo}</span>
                       </td>
                       <td className="py-2.5 px-3">
                         <span className={`px-2 py-0.5 rounded-[2px] text-[11px] font-medium border ${
@@ -370,22 +370,22 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                           {staff.roleTitle}
                         </span>
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-[#37352f] font-normal">{staff.phone}</td>
+                      <td className="py-2.5 px-3 tabular-nums text-[#37352f] font-normal">{staff.phone}</td>
                       <td className="py-2.5 px-3">
                         <span className={`px-2 py-0.5 rounded-[2px] text-[11px] font-medium inline-flex items-center gap-1 ${
                           staff.status === 'active'
                             ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                            : 'bg-neutral-100 text-neutral-600 border border-neutral-300'
+                            : 'bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF]'
                         }`}>
-                          <span className={`w-1.5 h-1.5 rounded-full ${staff.status === 'active' ? 'bg-emerald-500 animate-pulse' : 'bg-neutral-400'}`}></span>
+                          <span className={`w-1.5 h-1.5 rounded-full ${staff.status === 'active' ? 'bg-emerald-500 animate-pulse' : 'bg-[#8A9096]'}`}></span>
                           {staff.status === 'active' ? `在岗 (${staff.shiftStart})` : '已打烊/休假'}
                         </span>
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-[#37352f] font-normal">{staff.workHoursToday} 小时</td>
-                      <td className="py-2.5 px-3 text-right font-mono text-[#37352f] font-normal">
+                      <td className="py-2.5 px-3 tabular-nums text-[#37352f] font-normal">{staff.workHoursToday} 小时</td>
+                      <td className="py-2.5 px-3 text-right tabular-nums text-[#37352f] font-normal">
                         {staff.monthlySales > 0 ? `¥${staff.monthlySales.toLocaleString()}` : '-'}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-semibold text-amber-700 font-mono">
+                      <td className="py-2.5 px-3 text-right font-semibold text-amber-700 tabular-nums">
                         ¥{staff.monthlyCommission.toLocaleString()}
                       </td>
                       <td className="py-2.5 px-3 text-right">
@@ -463,7 +463,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
 
                     return (
                       <tr key={log.id} className="hover:bg-[#fbfbfa]">
-                        <td className="py-2.5 px-3 font-mono text-[11px] text-[#787774] whitespace-nowrap font-normal">
+                        <td className="py-2.5 px-3 tabular-nums text-[11px] text-[#787774] whitespace-nowrap font-normal">
                           {new Date(log.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
                         </td>
                         <td className="py-2.5 px-3 font-medium whitespace-nowrap">
@@ -486,7 +486,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                             <span className="text-emerald-700 font-medium">员工实名登入</span>
                           )}
                           {log.action === 'auth_logout' && (
-                            <span className="text-neutral-500 font-normal">安全注销退出</span>
+                            <span className="text-[#71767B] font-normal">安全注销退出</span>
                           )}
                           {log.action === 'sensitive_staff_modify' && (
                             <span className="text-amber-700 font-medium">岗位权限调整</span>
@@ -495,7 +495,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                         <td className="py-2.5 px-3 font-medium text-[#37352f] whitespace-nowrap">
                           {log.operator}
                         </td>
-                        <td className="py-2.5 px-3 font-mono text-[11px] text-[#787774] font-normal">
+                        <td className="py-2.5 px-3 tabular-nums text-[11px] text-[#787774] font-normal">
                           {log.target}
                         </td>
                         <td className="py-2.5 px-3 text-center whitespace-nowrap">
@@ -515,7 +515,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                             </span>
                           )}
                           {log.status === 'revoked' && (
-                            <span className="px-1.5 py-0.5 rounded-[2px] text-[10px] font-normal bg-neutral-100 text-neutral-600">
+                            <span className="px-1.5 py-0.5 rounded-[2px] text-[10px] font-normal bg-[#F6F6F4] text-[#5A5854]">
                               注销
                             </span>
                           )}
@@ -556,7 +556,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                   placeholder="如: 赵小刚"
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  className="w-full px-2.5 py-1.5 border border-[#d3d1cb] rounded-[2px] focus:outline-none focus:border-neutral-500"
+                  className="w-full px-2.5 py-1.5 border border-[#d3d1cb] rounded-[2px] focus:outline-none focus:border-[#71767B]"
                   required
                 />
               </div>
@@ -568,7 +568,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                   placeholder="如: 13800138008"
                   value={newPhone}
                   onChange={(e) => setNewPhone(e.target.value)}
-                  className="w-full px-2.5 py-1.5 border border-[#d3d1cb] rounded-[2px] focus:outline-none focus:border-neutral-500 font-mono"
+                  className="w-full px-2.5 py-1.5 border border-[#d3d1cb] rounded-[2px] focus:outline-none focus:border-[#71767B] tabular-nums"
                   required
                 />
               </div>

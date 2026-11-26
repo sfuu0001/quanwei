@@ -170,7 +170,7 @@ export const MaterialTemplateModal: React.FC<MaterialTemplateModalProps> = ({
             <div className="flex items-center gap-2 flex-wrap">
               <Sparkles className="w-5 h-5 text-amber-400 shrink-0" />
               <h2 className="text-base sm:text-lg font-bold">原料档案与安全库存 · 标准模板库</h2>
-              <span className="px-2 py-0.5 rounded-[3px] bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[11px] font-mono">
+              <span className="px-2 py-0.5 rounded-[3px] bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[11px] tabular-nums">
                 标准模版 ({templateList.length}项)
               </span>
             </div>
@@ -323,7 +323,7 @@ export const MaterialTemplateModal: React.FC<MaterialTemplateModalProps> = ({
                               <Square className="w-4 h-4" />
                             )}
                           </button>
-                          <span className="font-mono text-[10px] font-bold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded-[2px]">
+                          <span className="tabular-nums text-[10px] font-bold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded-[2px]">
                             {tpl.templateCode}
                           </span>
                           <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-[2px] bg-slate-100 text-slate-700">
@@ -346,20 +346,20 @@ export const MaterialTemplateModal: React.FC<MaterialTemplateModalProps> = ({
                       {/* Name & Spec */}
                       <div className="mt-2">
                         <h3 className="text-sm font-bold text-[#0f172a] leading-snug">{tpl.name}</h3>
-                        <div className="text-[11px] text-slate-500 mt-0.5 font-mono">{tpl.spec}</div>
+                        <div className="text-[11px] text-slate-500 mt-0.5 tabular-nums">{tpl.spec}</div>
                       </div>
 
                       {/* Parameter Matrix (Safety Stock, Shelf Life, Yield, Temp Zone) */}
                       <div className="grid grid-cols-2 gap-2 mt-3 p-2 bg-[#f8fafc] rounded-md border border-[#e2e8f0] text-[11px]">
                         <div>
                           <span className="text-slate-400 block text-[10px]">推荐安全库存:</span>
-                          <span className="font-bold text-slate-800 font-mono">
+                          <span className="font-bold text-slate-800 tabular-nums">
                             {tpl.safetyStock} {tpl.unit}
                           </span>
                         </div>
                         <div>
                           <span className="text-slate-400 block text-[10px]">建议补货起订:</span>
-                          <span className="font-bold text-blue-700 font-mono">
+                          <span className="font-bold text-blue-700 tabular-nums">
                             {tpl.reorderSuggestion} {tpl.unit}
                           </span>
                         </div>
@@ -372,7 +372,7 @@ export const MaterialTemplateModal: React.FC<MaterialTemplateModalProps> = ({
                         </div>
                         <div>
                           <span className="text-slate-400 block text-[10px]">标准出品率:</span>
-                          <span className="font-bold text-emerald-700 font-mono">
+                          <span className="font-bold text-emerald-700 tabular-nums">
                             {(tpl.standardYieldRate * 100).toFixed(0)}%
                           </span>
                         </div>
@@ -389,7 +389,7 @@ export const MaterialTemplateModal: React.FC<MaterialTemplateModalProps> = ({
                           <Building2 className="w-3 h-3 text-purple-500 shrink-0" />
                           <span className="truncate">{tpl.supplier}</span>
                         </div>
-                        <div className="font-mono text-slate-800 shrink-0">
+                        <div className="tabular-nums text-slate-800 shrink-0">
                           指导价: <span className="font-bold text-[#0f172a]">¥{tpl.purchasePrice}</span>/{tpl.unit}
                         </div>
                       </div>
@@ -444,7 +444,7 @@ export const MaterialTemplateModal: React.FC<MaterialTemplateModalProps> = ({
           <div className="flex items-center gap-2 text-xs text-slate-500">
             <Info className="w-4 h-4 text-blue-500 shrink-0" />
             <span>
-              已选择 <strong className="text-slate-800 font-mono">{selectedTemplateIds.size}</strong> 项原料模板
+              已选择 <strong className="text-slate-800 tabular-nums">{selectedTemplateIds.size}</strong> 项原料模板
               {existingMaterials.length > 0 && ` · 当前在档原料 ${existingMaterials.length} 种`}
             </span>
           </div>

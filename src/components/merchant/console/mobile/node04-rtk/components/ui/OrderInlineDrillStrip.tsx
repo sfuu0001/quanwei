@@ -39,7 +39,7 @@ export const OrderInlineDrillStrip: React.FC<OrderInlineDrillStripProps> = ({
       className="w-full bg-[#f8fafc] border border-sky-200 rounded-[4px] px-2 py-1.5 flex items-center justify-between gap-1 animate-intro-down select-none shadow-2xs"
     >
       <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5">
-        <span className="font-mono text-[9px] text-[#006494] font-bold shrink-0 bg-sky-100/70 px-1 py-0.2 rounded border border-sky-200">
+        <span className="tabular-nums text-[9px] text-[#006494] font-bold shrink-0 bg-sky-100/70 px-1 py-0.2 rounded border border-sky-200">
           穿透直达
         </span>
 

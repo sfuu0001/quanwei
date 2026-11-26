@@ -97,11 +97,11 @@ export const PickupVerifyModal: React.FC<PickupVerifyModalProps> = ({ order, onC
           <div className="p-3 bg-[#FAF9F7] rounded-[4px] border border-[#d1d5db] space-y-1.5">
             <div className="flex justify-between items-center">
               <span className="text-slate-500">工单编号 / UID:</span>
-              <span className="font-mono font-bold text-[#0f172a]">#{order.id} ({order.uid || 'UID-102938'})</span>
+              <span className="tabular-nums font-bold text-[#0f172a]">#{order.id} ({order.uid || 'UID-102938'})</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-slate-500">自提方式 / 柜位:</span>
-              <span className="font-mono font-bold text-[#006494]">
+              <span className="tabular-nums font-bold text-[#006494]">
                 {isCurbside ? '🚗 到车自提 (A区 04号泊位)' : order.pickupInfo?.lockerName || '02号智能恒温柜'}
               </span>
             </div>
@@ -113,7 +113,7 @@ export const PickupVerifyModal: React.FC<PickupVerifyModalProps> = ({ order, onC
             )}
             <div className="flex justify-between items-center">
               <span className="text-slate-500">系统预设提货码:</span>
-              <span className="font-mono font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+              <span className="tabular-nums font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
                 #{defaultCode}
               </span>
             </div>
@@ -144,7 +144,7 @@ export const PickupVerifyModal: React.FC<PickupVerifyModalProps> = ({ order, onC
                   <span className="material-symbols-outlined text-[36px] text-white/20">qr_code_2</span>
                 </div>
 
-                <div className="mt-2 flex items-center gap-1.5 font-mono text-[10.5px] text-slate-300 z-10">
+                <div className="mt-2 flex items-center gap-1.5 tabular-nums text-[10.5px] text-slate-300 z-10">
                   <span className="w-2 h-2 rounded-full bg-[#10b981] animate-ping" />
                   <span>{isScanning ? '光学解码匹配中...' : 'HID 扫码枪就绪 / 将提货码/车牌码对准取景框'}</span>
                 </div>
@@ -163,7 +163,7 @@ export const PickupVerifyModal: React.FC<PickupVerifyModalProps> = ({ order, onC
                       key={`${chip.code}-${idx}`}
                       type="button"
                       onClick={() => handleExecuteVerify(chip.code)}
-                      className="py-1.5 px-2 rounded-[4px] bg-white border border-[#cbd5e1] hover:border-[#006494] text-[#006494] font-mono text-[10px] font-bold cursor-pointer shadow-2xs active:scale-95 transition-all truncate"
+                      className="py-1.5 px-2 rounded-[4px] bg-white border border-[#cbd5e1] hover:border-[#006494] text-[#006494] tabular-nums text-[10px] font-bold cursor-pointer shadow-2xs active:scale-95 transition-all truncate"
                     >
                       {chip.label}
                     </button>
@@ -175,12 +175,12 @@ export const PickupVerifyModal: React.FC<PickupVerifyModalProps> = ({ order, onC
             <div className="space-y-2 py-4">
               <label className="block text-slate-600 text-[12px] font-semibold">请输入顾客出示的 4 位数字提货码：</label>
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-mono font-bold text-[14px]">#</span>
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 tabular-nums font-bold text-[14px]">#</span>
                 <input
                   type="text"
                   value={inputCode}
                   onChange={(e) => setInputCode(e.target.value.toUpperCase())}
-                  className="w-full pl-7 pr-3 py-2.5 bg-[#FAF9F7] border border-[#d1d5db] rounded-[4px] font-mono font-bold text-[18px] text-[#0f172a] tracking-widest focus:outline-hidden focus:border-[#006494]"
+                  className="w-full pl-7 pr-3 py-2.5 bg-[#FAF9F7] border border-[#d1d5db] rounded-[4px] tabular-nums font-bold text-[18px] text-[#0f172a] tracking-widest focus:outline-hidden focus:border-[#006494]"
                   placeholder="PK-6688"
                 />
               </div>
@@ -211,7 +211,7 @@ export const PickupVerifyModal: React.FC<PickupVerifyModalProps> = ({ order, onC
 
         {/* Footer Actions */}
         <div className="flex items-center justify-between p-3 bg-[#FAF9F7] border-t border-[#d1d5db]">
-          <span className="text-[11px] text-slate-400 font-mono">通道: #{order.id} · 安全加密核销</span>
+          <span className="text-[11px] text-slate-400 tabular-nums">通道: #{order.id} · 安全加密核销</span>
           <div className="flex items-center gap-2">
             <motion.button
               type="button"

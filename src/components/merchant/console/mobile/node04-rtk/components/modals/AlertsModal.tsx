@@ -62,7 +62,7 @@ export const AlertsModal: React.FC<AlertsModalProps> = ({ alerts, onClose, onRes
                       <span className="w-1.5 h-1.5 rounded-full bg-rose-600 animate-ping"></span>
                       {alert.title}
                     </span>
-                    <span className="font-mono text-[10px] text-slate-500">{alert.time}</span>
+                    <span className="tabular-nums text-[10px] text-slate-500">{alert.time}</span>
                   </div>
                   <p className="text-[11px] text-slate-700 leading-relaxed">
                     {alert.description}
@@ -87,7 +87,7 @@ export const AlertsModal: React.FC<AlertsModalProps> = ({ alerts, onClose, onRes
         </div>
 
         <div className="p-2.5 bg-surface-container-low border-t border-surface-container flex items-center justify-between">
-          <span className="text-[10px] text-on-surface-variant font-mono">CAN 2.0B BUS</span>
+          <span className="text-[10px] text-on-surface-variant tabular-nums">CAN 2.0B BUS</span>
           <motion.button
             type="button"
             whileHover={{ scale: 1.02 }}

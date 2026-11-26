@@ -192,7 +192,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ dish
                           内置
                         </span>
                       )}
-                      <span className="shrink-0 text-[10px] text-[#9a9a96] font-mono">{cat.id}</span>
+                      <span className="shrink-0 text-[10px] text-[#9a9a96] tabular-nums">{cat.id}</span>
                     </div>
                     <span className={`shrink-0 text-[10.5px] tabular-nums ${used > 0 ? 'text-[#37352f]' : 'text-[#c4c2bb]'}`}>
                       {used} 道

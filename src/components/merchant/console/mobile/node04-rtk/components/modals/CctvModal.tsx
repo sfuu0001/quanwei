@@ -77,14 +77,14 @@ export const CctvModal: React.FC<CctvModalProps> = ({
         <div className="flex items-center justify-between px-3 py-2 border-b border-slate-800 bg-[#020617]">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-            <span className="font-mono text-[11px] font-bold tracking-wider text-red-400">
+            <span className="tabular-nums text-[11px] font-bold tracking-wider text-red-400">
               REC · LIVE 1080P
             </span>
             <span className="text-[11px] text-slate-300 font-medium">
               {activeCam === 'patio' ? '餐车外摆区 CAM-01' : activeCam === 'bar' ? '车内吧台 CAM-02' : '候客队列 CAM-03'}
             </span>
             {isIrMode && (
-              <span className="text-[9px] px-1 py-0.2 rounded bg-emerald-950 text-emerald-400 border border-emerald-700 font-mono font-bold animate-pulse">
+              <span className="text-[9px] px-1 py-0.2 rounded bg-emerald-950 text-emerald-400 border border-emerald-700 tabular-nums font-bold animate-pulse">
                 IR-NIGHT
               </span>
             )}
@@ -121,14 +121,14 @@ export const CctvModal: React.FC<CctvModalProps> = ({
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b22_1px,transparent_1px),linear-gradient(to_bottom,#1e293b22_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
 
           {/* Telemetry info top-left */}
-          <div className="absolute top-2.5 left-3 font-mono text-[9px] text-emerald-400/90 leading-tight z-10">
+          <div className="absolute top-2.5 left-3 tabular-nums text-[9px] text-emerald-400/90 leading-tight z-10">
             <div>NODE-04·RTK CCTV MATRIX</div>
             <div>FPS: 30.0 / 4.2Mbps / 42ms</div>
             <div>{timestamp}</div>
           </div>
 
           {/* Telemetry info top-right */}
-          <div className="absolute top-2.5 right-3 font-mono text-[9px] text-slate-400 text-right z-10">
+          <div className="absolute top-2.5 right-3 tabular-nums text-[9px] text-slate-400 text-right z-10">
             <div>PTZ PAN: {panOffset}°</div>
             <div>GPS: 31.2304°N, 121.4737°E</div>
             <div className="text-emerald-400">CAN-BUS: SYNCED</div>
@@ -140,7 +140,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
             style={{ transform: `translateX(${panOffset * 2}px)` }}
           >
             {/* AI Box 1: Table Detection */}
-            <div className="absolute top-10 left-12 border border-emerald-400/80 rounded-[2px] p-1.5 bg-emerald-950/30 text-emerald-300 font-mono text-[9px] animate-reticle">
+            <div className="absolute top-10 left-12 border border-emerald-400/80 rounded-[2px] p-1.5 bg-emerald-950/30 text-emerald-300 tabular-nums text-[9px] animate-reticle">
               <div className="flex items-center gap-1 font-bold">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 <span>[桌位 A1: 2人] 99% CONF</span>
@@ -149,7 +149,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
             </div>
 
             {/* AI Box 2: Staff Detection */}
-            <div className="absolute bottom-8 right-14 border border-cyan-400/80 rounded-[2px] p-1.5 bg-cyan-950/30 text-cyan-300 font-mono text-[9px] animate-reticle">
+            <div className="absolute bottom-8 right-14 border border-cyan-400/80 rounded-[2px] p-1.5 bg-cyan-950/30 text-cyan-300 tabular-nums text-[9px] animate-reticle">
               <div className="flex items-center gap-1 font-bold">
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
                 <span>[传菜员: 阿豪 No.02]</span>
@@ -181,13 +181,13 @@ export const CctvModal: React.FC<CctvModalProps> = ({
 
           {/* Quick HUD toast notice */}
           {toastMsg && (
-            <div className="absolute top-1/2 -translate-y-1/2 px-3 py-1 bg-black/85 border border-emerald-500/80 text-emerald-300 text-[11px] font-mono rounded shadow-lg z-20 animate-bounce">
+            <div className="absolute top-1/2 -translate-y-1/2 px-3 py-1 bg-black/85 border border-emerald-500/80 text-emerald-300 text-[11px] tabular-nums rounded shadow-lg z-20 animate-bounce">
               {toastMsg}
             </div>
           )}
 
           {/* Camera controls toolbar on bottom of video */}
-          <div className="absolute bottom-2 inset-x-3 flex items-center justify-between text-[10px] z-10 font-mono">
+          <div className="absolute bottom-2 inset-x-3 flex items-center justify-between text-[10px] z-10 tabular-nums">
             <div className="flex items-center gap-1 bg-black/70 px-2 py-0.5 rounded border border-slate-700/80">
               <button
                 type="button"

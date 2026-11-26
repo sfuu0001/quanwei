@@ -14,7 +14,7 @@ interface SkuCreateModalProps {
 const labelCls = 'block font-label-micro uppercase font-bold tracking-wider text-text-muted mb-1';
 const inputCls =
   'w-full h-8 px-2 bg-card-bg border border-border-main rounded-console font-label-sm text-text-prominent placeholder:text-text-light-mono focus:outline-none focus:border-dark-container';
-const numCls = `${inputCls} font-mono font-bold`;
+const numCls = `${inputCls} tabular-nums font-bold`;
 
 const statusCardBase =
   'block p-space-sm rounded-console border text-center cursor-pointer transition-colors';
@@ -171,7 +171,7 @@ export const SkuCreateModal: React.FC<SkuCreateModalProps> = ({
                     required
                     value={formData.sku}
                     onChange={(e) => setFormData({ ...formData, sku: e.target.value })}
-                    className={`${inputCls} font-mono font-bold`}
+                    className={`${inputCls} tabular-nums font-bold`}
                   />
                 </div>
 
@@ -344,7 +344,7 @@ export const SkuCreateModal: React.FC<SkuCreateModalProps> = ({
                       }}
                       className={`${numCls} text-signal-live-strong`}
                     />
-                    <span className="font-mono font-label-sm font-bold text-signal-live-strong whitespace-nowrap">
+                    <span className="tabular-nums font-label-sm font-bold text-signal-live-strong whitespace-nowrap">
                       {((formData.standardYieldRate || 0) * 100).toFixed(0)}%
                     </span>
                   </div>
@@ -373,7 +373,7 @@ export const SkuCreateModal: React.FC<SkuCreateModalProps> = ({
                     step="0.1"
                     value={formData.skewersPerKg}
                     onChange={(e) => setFormData({ ...formData, skewersPerKg: Number(e.target.value) })}
-                    className={`${inputCls} font-mono`}
+                    className={`${inputCls} tabular-nums`}
                   />
                 </div>
 
@@ -404,7 +404,7 @@ export const SkuCreateModal: React.FC<SkuCreateModalProps> = ({
                     type="text"
                     value={formData.batchNo}
                     onChange={(e) => setFormData({ ...formData, batchNo: e.target.value })}
-                    className={`${inputCls} font-mono`}
+                    className={`${inputCls} tabular-nums`}
                   />
                 </div>
 
@@ -420,7 +420,7 @@ export const SkuCreateModal: React.FC<SkuCreateModalProps> = ({
 
                 <div>
                   <label className={labelCls}>预估到期日期</label>
-                  <div className="w-full h-8 px-2 bg-page-bg border border-border-main rounded-console flex items-center font-mono font-label-sm text-text-secondary">
+                  <div className="w-full h-8 px-2 bg-page-bg border border-border-main rounded-console flex items-center tabular-nums font-label-sm text-text-secondary">
                     {computeExpiryDate(formData.productionDate, formData.shelfLifeDays) || '自动计算'}
                   </div>
                 </div>
@@ -453,7 +453,7 @@ export const SkuCreateModal: React.FC<SkuCreateModalProps> = ({
                     type="number"
                     value={formData.reorderSuggestion}
                     onChange={(e) => setFormData({ ...formData, reorderSuggestion: Number(e.target.value) })}
-                    className={`${inputCls} font-mono`}
+                    className={`${inputCls} tabular-nums`}
                   />
                 </div>
               </div>

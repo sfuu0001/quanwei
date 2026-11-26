@@ -77,8 +77,8 @@ export const LockerDepositModal: React.FC<LockerDepositModalProps> = ({ order, l
                       : 'border-[#d1d5db] bg-[#FAF9F7] text-slate-700 hover:bg-white'
                   }`}
                 >
-                  <span className="text-[11px] font-mono">{locker.bayNumber}号仓</span>
-                  <span className="text-[10px] font-mono text-[#006699] font-bold">{locker.temperature}°C</span>
+                  <span className="text-[11px] tabular-nums">{locker.bayNumber}号仓</span>
+                  <span className="text-[10px] tabular-nums text-[#006699] font-bold">{locker.temperature}°C</span>
                   <span className="text-[9.5px] text-slate-500 mt-0.5">
                     {isOccupied ? '占用' : isCurrent ? '选中' : '空闲'}
                   </span>
@@ -94,7 +94,7 @@ export const LockerDepositModal: React.FC<LockerDepositModalProps> = ({ order, l
             </div>
             <div className="flex justify-between">
               <span className="text-slate-500">提货码规则:</span>
-              <span className="font-mono text-[#006699] font-bold">自动下发 SMS 至顾客终端</span>
+              <span className="tabular-nums text-[#006699] font-bold">自动下发 SMS 至顾客终端</span>
             </div>
           </div>
         </div>

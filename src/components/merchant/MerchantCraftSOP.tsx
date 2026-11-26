@@ -53,7 +53,7 @@ export const MerchantCraftSOP: React.FC<MerchantCraftSOPProps> = ({ showToast })
           >
             <ChefHat className="w-3.5 h-3.5 text-[#fde047]" />
             <span>菜品烤制工艺 SOP 标卡 (Craft SOP)</span>
-            <span className="font-mono text-[10px] bg-black/20 px-1 rounded">
+            <span className="tabular-nums text-[10px] bg-black/20 px-1 rounded">
               {INITIAL_CRAFT_ITEMS.length}
             </span>
           </button>
@@ -69,7 +69,7 @@ export const MerchantCraftSOP: React.FC<MerchantCraftSOPProps> = ({ showToast })
           >
             <Sparkles className="w-3.5 h-3.5 text-[#d9730d]" />
             <span>酱料撒料配方库 (Sauce &amp; BOM)</span>
-            <span className="font-mono text-[10px] bg-black/20 px-1 rounded">
+            <span className="tabular-nums text-[10px] bg-black/20 px-1 rounded">
               {INITIAL_SAUCE_RECIPES.length}
             </span>
           </button>
@@ -124,7 +124,7 @@ export const MerchantCraftSOP: React.FC<MerchantCraftSOPProps> = ({ showToast })
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-xs text-[#37352f]">{craft.name}</span>
-                        <span className="font-mono text-[11px] text-[#2b593f] font-bold">
+                        <span className="tabular-nums text-[11px] text-[#2b593f] font-bold">
                           ¥{craft.pricePerSkewer.toFixed(1)}/串
                         </span>
                       </div>
@@ -163,7 +163,7 @@ export const MerchantCraftSOP: React.FC<MerchantCraftSOPProps> = ({ showToast })
 
                 <div className="text-right">
                   <span className="text-[10px] text-[#787774] block">建议售价</span>
-                  <span className="font-mono font-bold text-lg text-[#2b593f]">
+                  <span className="tabular-nums font-bold text-lg text-[#2b593f]">
                     ¥{selectedCraft.pricePerSkewer.toFixed(2)}
                   </span>
                 </div>
@@ -227,13 +227,13 @@ export const MerchantCraftSOP: React.FC<MerchantCraftSOPProps> = ({ showToast })
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#5a5854]">
                     <div>
                       <strong className="text-[#37352f]">炭火温度:</strong>{' '}
-                      <span className="font-mono text-[#d9730d] font-bold">
+                      <span className="tabular-nums text-[#d9730d] font-bold">
                         {selectedCraft.grillTemp}
                       </span>
                     </div>
                     <div>
                       <strong className="text-[#37352f]">标准烤时:</strong>{' '}
-                      <span className="font-mono font-bold text-[#37352f]">
+                      <span className="tabular-nums font-bold text-[#37352f]">
                         {selectedCraft.grillTimeMin} 分钟
                       </span>
                     </div>
@@ -278,7 +278,7 @@ export const MerchantCraftSOP: React.FC<MerchantCraftSOPProps> = ({ showToast })
                       </span>
                       <h5 className="font-bold text-xs text-[#37352f]">{s.title}</h5>
                       <p className="text-[10px] text-[#787774]">{s.desc}</p>
-                      <span className="inline-block text-[9px] font-mono font-bold bg-[#edf3ec] text-[#2b593f] px-1 rounded border border-[#c4dcbc]">
+                      <span className="inline-block text-[9px] tabular-nums font-bold bg-[#edf3ec] text-[#2b593f] px-1 rounded border border-[#c4dcbc]">
                         {s.keyMetric}
                       </span>
                     </div>
@@ -326,7 +326,7 @@ export const MerchantCraftSOP: React.FC<MerchantCraftSOPProps> = ({ showToast })
                   <strong className="text-[#37352f] text-[11px] block mb-0.5">
                     标准配比 BOM (精确克重):
                   </strong>
-                  <p className="text-[11px] text-[#37352f] font-mono bg-[#fbfbfa] p-2 rounded-[2px] border border-[#e6e6e4] leading-relaxed">
+                  <p className="text-[11px] text-[#37352f] tabular-nums bg-[#fbfbfa] p-2 rounded-[2px] border border-[#e6e6e4] leading-relaxed">
                     {sauce.ingredients}
                   </p>
                 </div>

@@ -507,8 +507,8 @@ export const MerchantPrecisionConsoleV2: React.FC<MerchantPrecisionConsoleV2Prop
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-2 shrink-0">
               {/* 核心胶囊微标：严格按照上传图片样式 1:1 精确复刻 */}
-              <div className="h-8 px-3.5 rounded-full bg-white border border-neutral-900 text-neutral-950 flex items-center gap-1.5 shrink-0 shadow-2xs select-none">
-                <Radio className="w-3.5 h-3.5 text-neutral-950 shrink-0" />
+              <div className="h-8 px-3.5 rounded-full bg-white border border-[#111827] text-[#001020] flex items-center gap-1.5 shrink-0 shadow-2xs select-none">
+                <Radio className="w-3.5 h-3.5 text-[#001020] shrink-0" />
                 <span className="text-xs font-bold tracking-tight whitespace-nowrap">全渠道供售打样主控</span>
                 <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
               </div>
@@ -613,10 +613,10 @@ export const MerchantPrecisionConsoleV2: React.FC<MerchantPrecisionConsoleV2Prop
                 <button
                   type="button"
                   onClick={() => batchSetAll(false)}
-                  className="h-8 px-2 sm:px-3 bg-white hover:bg-neutral-50 text-neutral-700 border border-[#CCCCCC] rounded-[3px] flex items-center justify-center gap-1 text-xs font-bold transition active:scale-95 cursor-pointer shadow-2xs"
+                  className="h-8 px-2 sm:px-3 bg-white hover:bg-[#FCFCFB] text-[#5A5854] border border-[#CCCCCC] rounded-[3px] flex items-center justify-center gap-1 text-xs font-bold transition active:scale-95 cursor-pointer shadow-2xs"
                   title="关闭全网所有餐车站台渠道"
                 >
-                  <Moon className="w-3.5 h-3.5 text-neutral-500" />
+                  <Moon className="w-3.5 h-3.5 text-[#71767B]" />
                   <span className="truncate">全线打样</span>
                 </button>
                 <button

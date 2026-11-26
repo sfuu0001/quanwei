@@ -60,7 +60,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({ order, onClose }) => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
-          className="p-4 overflow-y-auto font-mono text-[12px] bg-[#FAF9F7] text-zinc-900 border mx-4 my-3 shadow-2xs rounded-[3px] border-dashed border-zinc-400 animate-receipt"
+          className="p-4 overflow-y-auto tabular-nums text-[12px] bg-[#FAF9F7] text-zinc-900 border mx-4 my-3 shadow-2xs rounded-[3px] border-dashed border-zinc-400 animate-receipt"
         >
           <div className="text-center font-bold text-[14px] tracking-widest pb-1 border-b border-dashed border-zinc-400">
             黑曜石流动餐车 01号
@@ -122,7 +122,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({ order, onClose }) => {
 
           {/* Simulated Barcode */}
           <div className="mt-3 pt-2 border-t border-dashed border-zinc-400 text-center">
-            <div className="font-mono tracking-widest text-[9px] text-zinc-400">
+            <div className="tabular-nums tracking-widest text-[9px] text-zinc-400">
               ||| | |||| | ||| |||| || | |||| |||
             </div>
             <div className="text-[9px] text-zinc-500 tracking-wider">

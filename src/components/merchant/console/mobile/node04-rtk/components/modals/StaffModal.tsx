@@ -49,25 +49,25 @@ export const StaffModal: React.FC<StaffModalProps> = ({ onClose, todayRevenue, t
                 <span>阿豪 (No.02)</span>
                 <span className="text-[11px] px-1.5 py-0.2 rounded bg-sky-100 text-[#006699] font-medium">主值班</span>
               </div>
-              <div className="text-[11.5px] text-slate-500 font-mono">黑曜石01流动餐车 · 调度中枢权限</div>
+              <div className="text-[11.5px] text-slate-500 tabular-nums">黑曜石01流动餐车 · 调度中枢权限</div>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-2 text-center">
             <div className="p-2.5 bg-[#FAF9F7] rounded-[4px] border border-[#d1d5db]">
               <div className="text-[11px] text-slate-500">当班实收</div>
-              <div className="font-mono font-bold text-[18px] text-[#006699] mt-0.5">¥{todayRevenue.toFixed(2)}</div>
+              <div className="tabular-nums font-bold text-[18px] text-[#006699] mt-0.5">¥{todayRevenue.toFixed(2)}</div>
             </div>
             <div className="p-2.5 bg-[#FAF9F7] rounded-[4px] border border-[#d1d5db]">
               <div className="text-[11px] text-slate-500">调度工单</div>
-              <div className="font-mono font-bold text-[18px] text-[#0f172a] mt-0.5">{totalOrders} 笔</div>
+              <div className="tabular-nums font-bold text-[18px] text-[#0f172a] mt-0.5">{totalOrders} 笔</div>
             </div>
           </div>
 
           <div className="p-2.5 bg-[#FAF9F7] rounded-[4px] text-[11px] space-y-1 border border-[#d1d5db]">
             <div className="flex justify-between text-slate-500">
               <span>当班打卡时间:</span>
-              <span className="font-mono text-[#0f172a]">10:00:00 (已连续在岗 2.8h)</span>
+              <span className="tabular-nums text-[#0f172a]">10:00:00 (已连续在岗 2.8h)</span>
             </div>
             <div className="flex justify-between text-slate-500">
               <span>终端安全级别:</span>

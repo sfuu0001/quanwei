@@ -98,7 +98,7 @@ export const RecycleBinModal: React.FC<RecycleBinModalProps> = ({ open, onClose,
                       </span>
                       <span className="text-xs font-semibold text-[#201f1d] truncate">{e.label}</span>
                     </div>
-                    <div className="text-[10px] text-[#9a9a96] font-mono mt-0.5">
+                    <div className="text-[10px] text-[#9a9a96] tabular-nums mt-0.5">
                       {e.deletedAt.slice(0, 16).replace('T', ' ')} · 删除人 {e.deletedBy} · 剩余 {daysLeft(e)} 天
                     </div>
                   </div>

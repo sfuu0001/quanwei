@@ -171,7 +171,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
 
         {/* Truck Selector Tabs if multiple trucks */}
         <div className="px-4 py-2 bg-[#fbfbfa] border-b border-[#e6e6e4] flex items-center gap-1.5 overflow-x-auto">
-          <span className="text-[10px] font-normal text-neutral-500 shrink-0">选择管理餐车:</span>
+          <span className="text-[10px] font-normal text-[#71767B] shrink-0">选择管理餐车:</span>
           {(allTrucks.length > 0 ? allTrucks : [
             { truckId: 'truck-01', truckName: getUnifiedTruckName('truck-01', 'short') },
             { truckId: 'truck-02', truckName: getUnifiedTruckName('truck-02', 'short') },
@@ -267,7 +267,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
               >
                 <div
                   className={`w-7 h-7 rounded-full flex items-center justify-center ${
-                    targetDineIn ? 'bg-emerald-100 text-emerald-800' : 'bg-neutral-200 text-neutral-500'
+                    targetDineIn ? 'bg-emerald-100 text-emerald-800' : 'bg-[#E2E2DF] text-[#71767B]'
                   }`}
                 >
                   <UtensilsCrossed className="w-3.5 h-3.5" />
@@ -276,7 +276,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                   <span className="font-bold text-xs block text-[#201f1d]">堂食营业</span>
                   <span
                     className={`inline-block mt-0.5 text-[9.5px] font-bold px-1.5 py-0.2 rounded ${
-                      targetDineIn ? 'bg-emerald-100 text-emerald-800' : 'bg-neutral-200 text-neutral-600'
+                      targetDineIn ? 'bg-emerald-100 text-emerald-800' : 'bg-[#E2E2DF] text-[#5A5854]'
                     }`}
                   >
                     {targetDineIn ? '开启接单' : '暂停堂食'}
@@ -296,7 +296,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
               >
                 <div
                   className={`w-7 h-7 rounded-full flex items-center justify-center ${
-                    targetDelivery ? 'bg-blue-100 text-blue-800' : 'bg-neutral-200 text-neutral-500'
+                    targetDelivery ? 'bg-blue-100 text-blue-800' : 'bg-[#E2E2DF] text-[#71767B]'
                   }`}
                 >
                   <Bike className="w-3.5 h-3.5" />
@@ -305,7 +305,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                   <span className="font-bold text-xs block text-[#201f1d]">外卖营业</span>
                   <span
                     className={`inline-block mt-0.5 text-[9.5px] font-bold px-1.5 py-0.2 rounded ${
-                      targetDelivery ? 'bg-blue-100 text-blue-800' : 'bg-neutral-200 text-neutral-600'
+                      targetDelivery ? 'bg-blue-100 text-blue-800' : 'bg-[#E2E2DF] text-[#5A5854]'
                     }`}
                   >
                     {targetDelivery ? '开启接单' : '暂停外卖'}
@@ -325,7 +325,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
               >
                 <div
                   className={`w-7 h-7 rounded-full flex items-center justify-center ${
-                    targetPickup ? 'bg-amber-100 text-amber-800' : 'bg-neutral-200 text-neutral-500'
+                    targetPickup ? 'bg-amber-100 text-amber-800' : 'bg-[#E2E2DF] text-[#71767B]'
                   }`}
                 >
                   <ShoppingBag className="w-3.5 h-3.5" />
@@ -334,7 +334,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                   <span className="font-bold text-xs block text-[#201f1d]">自提营业</span>
                   <span
                     className={`inline-block mt-0.5 text-[9.5px] font-bold px-1.5 py-0.2 rounded ${
-                      targetPickup ? 'bg-amber-100 text-amber-800' : 'bg-neutral-200 text-neutral-600'
+                      targetPickup ? 'bg-amber-100 text-amber-800' : 'bg-[#E2E2DF] text-[#5A5854]'
                     }`}
                   >
                     {targetPickup ? '开启接单' : '暂停自提'}
@@ -422,7 +422,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
         </SmoothScrollContainer>
 
           {/* Actions */}
-          <div className="flex items-center justify-end gap-2 p-3 bg-neutral-50 border-t border-[#e6e6e4] shrink-0">
+          <div className="flex items-center justify-end gap-2 p-3 bg-[#FCFCFB] border-t border-[#e6e6e4] shrink-0">
             <button
               type="button"
               onClick={onClose}

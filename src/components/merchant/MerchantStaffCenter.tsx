@@ -387,32 +387,32 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
         <div className="flex items-center gap-1.5">
           <ShieldCheck className="w-3.5 h-3.5 text-[#787774] shrink-0" />
           <span className="text-[#787774]">在册员工</span>
-          <span className="font-mono font-semibold">{stats.total}</span>
+          <span className="tabular-nums font-semibold">{stats.total}</span>
         </div>
         <span className="text-[#d9d9d6]">·</span>
         <div className="flex items-center gap-1.5">
           <span className="text-[#787774]">店长</span>
-          <span className="font-mono font-semibold">{stats.manager}</span>
+          <span className="tabular-nums font-semibold">{stats.manager}</span>
         </div>
         <span className="text-[#d9d9d6]">·</span>
         <div className="flex items-center gap-1.5">
           <span className="text-[#787774]">收银</span>
-          <span className="font-mono font-semibold">{stats.cashier}</span>
+          <span className="tabular-nums font-semibold">{stats.cashier}</span>
         </div>
         <span className="text-[#d9d9d6]">·</span>
         <div className="flex items-center gap-1.5">
           <span className="text-[#787774]">停用</span>
-          <span className="font-mono font-semibold text-amber-700">{stats.disabled}</span>
+          <span className="tabular-nums font-semibold text-amber-700">{stats.disabled}</span>
         </div>
         <span className="text-[#d9d9d6]">·</span>
         <div className="flex items-center gap-1.5">
           <span className="text-[#787774]">本店</span>
-          <span className="font-mono font-semibold">{stats.store}</span>
+          <span className="tabular-nums font-semibold">{stats.store}</span>
         </div>
         <span className="text-[#d9d9d6]">·</span>
         <div className="flex items-center gap-1.5">
           <span className="text-[#787774]">总部</span>
-          <span className="font-mono font-semibold">{stats.hq}</span>
+          <span className="tabular-nums font-semibold">{stats.hq}</span>
         </div>
       </div>
 
@@ -443,7 +443,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
               value={phoneReverifyDays}
               disabled={!isHq || savingAuth}
               onChange={(e) => setPhoneReverifyDays(Number(e.target.value))}
-              className="w-20 px-2 py-1 border border-[#e6e6e4] rounded-[3px] outline-none focus:border-[#37352f] disabled:bg-[#f7f7f5] disabled:text-[#9b9a97] font-mono text-[#37352f]"
+              className="w-20 px-2 py-1 border border-[#e6e6e4] rounded-[3px] outline-none focus:border-[#37352f] disabled:bg-[#f7f7f5] disabled:text-[#9b9a97] tabular-nums text-[#37352f]"
             />
           </label>
           <div className="flex items-center gap-1.5">
@@ -502,7 +502,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
             const saving = savingStoreId === row.id;
             return (
               <div key={row.id} className="py-2 flex flex-wrap items-center gap-2 first:pt-0 last:pb-0">
-                <span className="font-mono text-[11px] text-[#9b9a97] w-[68px] shrink-0">{row.id}</span>
+                <span className="tabular-nums text-[11px] text-[#9b9a97] w-[68px] shrink-0">{row.id}</span>
                 <input
                   value={row.name}
                   disabled={!isHq || saving}
@@ -612,9 +612,9 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
                   return (
                     <tr key={m.phone} className="hover:bg-[#fafafa]">
                       <td className="px-3 py-2 border-b border-[#f0f0ee] font-medium whitespace-nowrap">{m.name || '-'}</td>
-                      <td className="px-3 py-2 border-b border-[#f0f0ee] font-mono text-[#787774] whitespace-nowrap">{maskPhone(m.phone)}</td>
+                      <td className="px-3 py-2 border-b border-[#f0f0ee] tabular-nums text-[#787774] whitespace-nowrap">{maskPhone(m.phone)}</td>
                       <td className="px-3 py-2 border-b border-[#f0f0ee] whitespace-nowrap">{ROLE_LABEL[m.role] || m.role || '-'}</td>
-                      <td className="px-3 py-2 border-b border-[#f0f0ee] font-mono whitespace-nowrap">{m.staff_no || '-'}</td>
+                      <td className="px-3 py-2 border-b border-[#f0f0ee] tabular-nums whitespace-nowrap">{m.staff_no || '-'}</td>
                       <td className="px-3 py-2 border-b border-[#f0f0ee] whitespace-nowrap">
                         {m.truck_id === '*'
                           ? '总部'

@@ -585,12 +585,12 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                   IA-2026-09-28：改走 Portal —— 卡片根节点 overflow-hidden 会把内联
                   absolute 下拉整段裁掉，z-index 救不了祖先层的裁剪 */}
               <PortalPopover open={bindOpen} anchorRef={bindRef} onClose={() => setBindOpen(false)} minWidth={256}>
-                  <div className="px-2 py-1 text-[10px] font-bold text-neutral-500">
+                  <div className="px-2 py-1 text-[10px] font-bold text-[#71767B]">
                     选择出单设备（已链接 {binding.devices.length} 台）
                   </div>
                   <div className="max-h-52 overflow-y-auto pcv2-scroll">
                     {binding.devices.length === 0 && (
-                      <div className="px-2.5 py-2 text-[11px] text-neutral-500 leading-relaxed">
+                      <div className="px-2.5 py-2 text-[11px] text-[#71767B] leading-relaxed">
                         还没有已链接的设备。先点下方「新链接一台设备」完成握手。
                       </div>
                     )}
@@ -606,13 +606,13 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                             binding.onBind(d.id);
                             setBindOpen(false);
                           }}
-                          className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-neutral-900/[0.07] flex items-center justify-between gap-2 cursor-pointer"
+                          className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[#111827]/[0.07] flex items-center justify-between gap-2 cursor-pointer"
                         >
                           <span className="min-w-0 flex flex-col">
-                            <span className="text-[11.5px] font-bold text-neutral-950 truncate">
+                            <span className="text-[11.5px] font-bold text-[#001020] truncate">
                               {deviceLabel(d)}
                             </span>
-                            <span className="text-[10px] text-neutral-500 truncate">
+                            <span className="text-[10px] text-[#71767B] truncate">
                               {deviceAddress(d)}
                             </span>
                           </span>
@@ -637,7 +637,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                       binding.onNewDevice();
                       setBindOpen(false);
                     }}
-                    className="w-full mt-1 px-2.5 py-2 rounded-lg border border-dashed border-neutral-300 hover:bg-neutral-50 text-[11px] font-bold text-[#006494] flex items-center gap-1.5 cursor-pointer"
+                    className="w-full mt-1 px-2.5 py-2 rounded-lg border border-dashed border-[#E2E2DF] hover:bg-[#FCFCFB] text-[11px] font-bold text-[#006494] flex items-center gap-1.5 cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-[14px]">add_link</span>
                     新链接一台设备…

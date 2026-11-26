@@ -180,7 +180,7 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
                   : '【状态正常】信誉良好 · 免密认证放行'}
               </span>
               <span
-                className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-[1px] border whitespace-nowrap ${
+                className={`text-[9px] tabular-nums font-bold px-1.5 py-0.2 rounded-[1px] border whitespace-nowrap ${
                   isHwBlacklisted
                     ? 'bg-rose-900 border-rose-700 text-rose-200'
                     : isBanned
@@ -191,7 +191,7 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
                 {user.status || 'normal'}
               </span>
             </div>
-            <span className="text-[11px] opacity-80 block truncate font-mono mt-0.5">
+            <span className="text-[11px] opacity-80 block truncate tabular-nums mt-0.5">
               {user.violationRecord?.reason
                 ? `处置原因: ${user.violationRecord.reason} · 处置时间: ${
                     user.violationRecord.bannedAt || '近期'
@@ -205,7 +205,7 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
           <button
             type="button"
             onClick={handleUnban}
-            className="px-2.5 py-1 bg-white text-neutral-900 hover:bg-neutral-100 rounded-[1px] text-xs font-bold shrink-0 flex items-center gap-1 cursor-pointer whitespace-nowrap shadow-xs"
+            className="px-2.5 py-1 bg-white text-[#111827] hover:bg-[#F6F6F4] rounded-[1px] text-xs font-bold shrink-0 flex items-center gap-1 cursor-pointer whitespace-nowrap shadow-xs"
           >
             <Unlock className="w-3.5 h-3.5 text-emerald-600" />
             <span>立即解封复原</span>
@@ -214,28 +214,28 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
       </div>
 
       {/* 违规处置操作区 (1px 微圆角) */}
-      <div className="p-3 bg-white rounded-[1px] border border-neutral-200 space-y-3 shadow-xs">
-        <div className="flex items-center justify-between pb-2 border-b border-neutral-100">
+      <div className="p-3 bg-white rounded-[1px] border border-[#E2E2DF] space-y-3 shadow-xs">
+        <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
           <div className="flex items-center gap-1.5">
             <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
-            <span className="text-xs font-bold text-neutral-900 whitespace-nowrap">
+            <span className="text-xs font-bold text-[#111827] whitespace-nowrap">
               用户违规风控处置中枢 (封号 / 全指纹黑名单)
             </span>
           </div>
-          <span className="text-[10px] text-neutral-400 font-mono whitespace-nowrap">
+          <span className="text-[10px] text-[#8A9096] tabular-nums whitespace-nowrap">
             风控联动免密网关
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
           <div>
-            <label className="text-[10px] text-neutral-500 font-bold block mb-1 whitespace-nowrap">
+            <label className="text-[10px] text-[#71767B] font-bold block mb-1 whitespace-nowrap">
               常见违规原因预设
             </label>
             <select
               value={banReason}
               onChange={(e) => setBanReason(e.target.value)}
-              className="w-full h-8 px-2 bg-neutral-50 rounded-[1px] border border-neutral-300 text-xs font-medium focus:outline-none whitespace-nowrap"
+              className="w-full h-8 px-2 bg-[#FCFCFB] rounded-[1px] border border-[#E2E2DF] text-xs font-medium focus:outline-none whitespace-nowrap"
             >
               <option value="恶意高频撞库 / 疑似黑产欺诈">恶意高频撞库 / 疑似黑产欺诈</option>
               <option value="多次虚假下单拒付 / 破坏餐车运营秩序">多次虚假下单拒付 / 破坏餐车运营秩序</option>
@@ -246,7 +246,7 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
           </div>
 
           <div>
-            <label className="text-[10px] text-neutral-500 font-bold block mb-1 whitespace-nowrap">
+            <label className="text-[10px] text-[#71767B] font-bold block mb-1 whitespace-nowrap">
               自定义说明 (选填)
             </label>
             <input
@@ -254,7 +254,7 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
               placeholder="可输入具体处罚补充说明..."
               value={customReason}
               onChange={(e) => setCustomReason(e.target.value)}
-              className="w-full h-8 px-2.5 bg-neutral-50 rounded-[1px] border border-neutral-300 text-xs focus:outline-none whitespace-nowrap"
+              className="w-full h-8 px-2.5 bg-[#FCFCFB] rounded-[1px] border border-[#E2E2DF] text-xs focus:outline-none whitespace-nowrap"
             />
           </div>
         </div>
@@ -276,7 +276,7 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
               disabled={isBanned}
               className={`px-3 py-1.5 rounded-[1px] text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 ${
                 isBanned
-                  ? 'bg-neutral-200 text-neutral-400 cursor-not-allowed'
+                  ? 'bg-[#E2E2DF] text-[#8A9096] cursor-not-allowed'
                   : 'bg-amber-600 hover:bg-amber-700 text-white shadow-xs'
               }`}
             >
@@ -300,7 +300,7 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
               disabled={isHwBlacklisted}
               className={`px-3 py-1.5 rounded-[1px] text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 ${
                 isHwBlacklisted
-                  ? 'bg-neutral-200 text-neutral-400 cursor-not-allowed'
+                  ? 'bg-[#E2E2DF] text-[#8A9096] cursor-not-allowed'
                   : 'bg-rose-700 hover:bg-rose-800 text-white shadow-xs'
               }`}
             >
@@ -311,24 +311,24 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
         </div>
 
         {/* 已采集待拦截的硬件特征列表 */}
-        <div className="p-2.5 bg-neutral-50 rounded-[1px] border border-neutral-200 space-y-1.5">
+        <div className="p-2.5 bg-[#FCFCFB] rounded-[1px] border border-[#E2E2DF] space-y-1.5">
           <div className="flex items-center justify-between text-[11px]">
-            <span className="font-bold text-neutral-700 flex items-center gap-1 whitespace-nowrap">
-              <Fingerprint className="w-3.5 h-3.5 text-neutral-600" />
+            <span className="font-bold text-[#5A5854] flex items-center gap-1 whitespace-nowrap">
+              <Fingerprint className="w-3.5 h-3.5 text-[#5A5854]" />
               <span>该食客关联的硬件拦截特征池 ({collectedFingerprints.length} 项)</span>
             </span>
-            <span className="text-[10px] text-neutral-400 font-mono">
+            <span className="text-[10px] text-[#8A9096] tabular-nums">
               全指纹拉黑时将同时全量封堵
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] font-mono">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] tabular-nums">
             {collectedFingerprints.map((fp, i) => (
               <div
                 key={i}
-                className="px-2 py-1 bg-white rounded-[1px] border border-neutral-200 flex items-center justify-between gap-2"
+                className="px-2 py-1 bg-white rounded-[1px] border border-[#E2E2DF] flex items-center justify-between gap-2"
               >
-                <span className="text-neutral-500 truncate whitespace-nowrap">{fp.type}</span>
-                <span className="font-bold text-neutral-900 truncate whitespace-nowrap">
+                <span className="text-[#71767B] truncate whitespace-nowrap">{fp.type}</span>
+                <span className="font-bold text-[#111827] truncate whitespace-nowrap">
                   {fp.val}
                 </span>
               </div>
@@ -338,39 +338,39 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
       </div>
 
       {/* 修改积分以及资产面板 (1px 微圆角) */}
-      <div className="p-3 bg-white rounded-[1px] border border-neutral-200 space-y-3 shadow-xs">
-        <div className="flex items-center justify-between pb-2 border-b border-neutral-100">
+      <div className="p-3 bg-white rounded-[1px] border border-[#E2E2DF] space-y-3 shadow-xs">
+        <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
           <div className="flex items-center gap-1.5">
             <Sliders className="w-3.5 h-3.5 text-emerald-600" />
-            <span className="text-xs font-bold text-neutral-900 whitespace-nowrap">
+            <span className="text-xs font-bold text-[#111827] whitespace-nowrap">
               修改食客资产与积分 (直接修改 / 精确校准)
             </span>
           </div>
-          <span className="text-[10px] text-neutral-400 font-mono whitespace-nowrap">
+          <span className="text-[10px] text-[#8A9096] tabular-nums whitespace-nowrap">
             实时写入账户与钱包明细
           </span>
         </div>
 
         {/* 当前资产数值看板 */}
         <div className="grid grid-cols-2 gap-2">
-          <div className="p-2 bg-neutral-50 rounded-[1px] border border-neutral-200 flex items-center justify-between">
+          <div className="p-2 bg-[#FCFCFB] rounded-[1px] border border-[#E2E2DF] flex items-center justify-between">
             <div>
-              <span className="text-[10px] text-neutral-500 font-bold block whitespace-nowrap">
+              <span className="text-[10px] text-[#71767B] font-bold block whitespace-nowrap">
                 当前储值余额
               </span>
-              <span className="text-base font-mono font-black text-neutral-900 whitespace-nowrap">
+              <span className="text-base tabular-nums font-black text-[#111827] whitespace-nowrap">
                 ¥{user.balance.toFixed(2)}
               </span>
             </div>
-            <CreditCard className="w-5 h-5 text-neutral-400" />
+            <CreditCard className="w-5 h-5 text-[#8A9096]" />
           </div>
 
-          <div className="p-2 bg-neutral-50 rounded-[1px] border border-neutral-200 flex items-center justify-between">
+          <div className="p-2 bg-[#FCFCFB] rounded-[1px] border border-[#E2E2DF] flex items-center justify-between">
             <div>
-              <span className="text-[10px] text-neutral-500 font-bold block whitespace-nowrap">
+              <span className="text-[10px] text-[#71767B] font-bold block whitespace-nowrap">
                 当前积分结存
               </span>
-              <span className="text-base font-mono font-black text-amber-600 whitespace-nowrap">
+              <span className="text-base tabular-nums font-black text-amber-600 whitespace-nowrap">
                 {user.points.toLocaleString()}
               </span>
             </div>
@@ -382,7 +382,7 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
         <form onSubmit={handleSaveDirectAssets} className="space-y-2.5 text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div>
-              <label className="text-[10px] text-neutral-600 font-bold block mb-1 whitespace-nowrap">
+              <label className="text-[10px] text-[#5A5854] font-bold block mb-1 whitespace-nowrap">
                 设定新储值余额 (¥)
               </label>
               <input
@@ -391,13 +391,13 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
                 min="0"
                 value={editBalance}
                 onChange={(e) => setEditBalance(e.target.value)}
-                className="w-full h-8 px-2.5 bg-neutral-50 rounded-[1px] border border-neutral-300 font-mono font-bold text-xs focus:outline-none focus:ring-1 focus:ring-neutral-900 whitespace-nowrap"
+                className="w-full h-8 px-2.5 bg-[#FCFCFB] rounded-[1px] border border-[#E2E2DF] tabular-nums font-bold text-xs focus:outline-none focus:ring-1 focus:ring-[#111827] whitespace-nowrap"
                 required
               />
             </div>
 
             <div>
-              <label className="text-[10px] text-neutral-600 font-bold block mb-1 whitespace-nowrap">
+              <label className="text-[10px] text-[#5A5854] font-bold block mb-1 whitespace-nowrap">
                 设定新积分数值 (Points)
               </label>
               <input
@@ -406,14 +406,14 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
                 min="0"
                 value={editPoints}
                 onChange={(e) => setEditPoints(e.target.value)}
-                className="w-full h-8 px-2.5 bg-neutral-50 rounded-[1px] border border-neutral-300 font-mono font-bold text-xs focus:outline-none focus:ring-1 focus:ring-neutral-900 whitespace-nowrap"
+                className="w-full h-8 px-2.5 bg-[#FCFCFB] rounded-[1px] border border-[#E2E2DF] tabular-nums font-bold text-xs focus:outline-none focus:ring-1 focus:ring-[#111827] whitespace-nowrap"
                 required
               />
             </div>
           </div>
 
           <div>
-            <label className="text-[10px] text-neutral-600 font-bold block mb-1 whitespace-nowrap">
+            <label className="text-[10px] text-[#5A5854] font-bold block mb-1 whitespace-nowrap">
               修改备注 (将记录在钱包对账流水中)
             </label>
             <input
@@ -421,7 +421,7 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
               value={assetReason}
               onChange={(e) => setAssetReason(e.target.value)}
               placeholder="如: 客诉补偿 / 风控调账 / 异常回滚"
-              className="w-full h-8 px-2.5 bg-neutral-50 rounded-[1px] border border-neutral-300 text-xs focus:outline-none whitespace-nowrap"
+              className="w-full h-8 px-2.5 bg-[#FCFCFB] rounded-[1px] border border-[#E2E2DF] text-xs focus:outline-none whitespace-nowrap"
               required
             />
           </div>
@@ -429,27 +429,27 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
           <div className="flex items-center justify-between pt-1">
             {/* 快捷增减按钮 */}
             <div className="flex items-center gap-1">
-              <span className="text-[10px] text-neutral-400 font-bold whitespace-nowrap hidden sm:inline">
+              <span className="text-[10px] text-[#8A9096] font-bold whitespace-nowrap hidden sm:inline">
                 快捷增减:
               </span>
               <button
                 type="button"
                 onClick={() => handleQuickAdjust(50)}
-                className="px-2 py-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 rounded-[1px] text-[10px] font-mono font-bold cursor-pointer whitespace-nowrap"
+                className="px-2 py-1 bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] rounded-[1px] text-[10px] tabular-nums font-bold cursor-pointer whitespace-nowrap"
               >
                 +50
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickAdjust(-50)}
-                className="px-2 py-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 rounded-[1px] text-[10px] font-mono font-bold cursor-pointer whitespace-nowrap"
+                className="px-2 py-1 bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] rounded-[1px] text-[10px] tabular-nums font-bold cursor-pointer whitespace-nowrap"
               >
                 -50
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickAdjust(100)}
-                className="px-2 py-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 rounded-[1px] text-[10px] font-mono font-bold cursor-pointer whitespace-nowrap"
+                className="px-2 py-1 bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] rounded-[1px] text-[10px] tabular-nums font-bold cursor-pointer whitespace-nowrap"
               >
                 +100
               </button>
@@ -457,7 +457,7 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
 
             <button
               type="submit"
-              className="px-3.5 py-1.5 bg-neutral-900 hover:bg-neutral-800 text-white rounded-[1px] text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap shadow-xs"
+              className="px-3.5 py-1.5 bg-[#111827] hover:bg-[#111827] text-white rounded-[1px] text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap shadow-xs"
             >
               <Check className="w-3.5 h-3.5" />
               <span>保存资产与积分</span>
@@ -467,25 +467,25 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
       </div>
 
       {/* 处罚历史审计记录 (1px 微圆角) */}
-      <div className="p-3 bg-white rounded-[1px] border border-neutral-200 space-y-2 shadow-xs">
-        <div className="flex items-center justify-between pb-1.5 border-b border-neutral-100">
+      <div className="p-3 bg-white rounded-[1px] border border-[#E2E2DF] space-y-2 shadow-xs">
+        <div className="flex items-center justify-between pb-1.5 border-b border-[#F6F6F4]">
           <div className="flex items-center gap-1.5">
-            <History className="w-3.5 h-3.5 text-neutral-600" />
-            <span className="text-xs font-bold text-neutral-900 whitespace-nowrap">
+            <History className="w-3.5 h-3.5 text-[#5A5854]" />
+            <span className="text-xs font-bold text-[#111827] whitespace-nowrap">
               处置审计操作流水 (Audit Trail)
             </span>
           </div>
-          <span className="text-[10px] text-neutral-400 font-mono">不可篡改</span>
+          <span className="text-[10px] text-[#8A9096] tabular-nums">不可篡改</span>
         </div>
 
         {user.violationRecord?.history && user.violationRecord.history.length > 0 ? (
-          <div className="divide-y divide-neutral-100 max-h-36 overflow-y-auto">
+          <div className="divide-y divide-[#F6F6F4] max-h-36 overflow-y-auto">
             {user.violationRecord.history.map((log) => (
               <div key={log.id} className="py-1.5 flex items-center justify-between gap-2 text-xs">
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
                     <span
-                      className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-[1px] border whitespace-nowrap ${
+                      className={`text-[9px] tabular-nums font-bold px-1.5 py-0.2 rounded-[1px] border whitespace-nowrap ${
                         log.action === 'blacklist_hw'
                           ? 'bg-rose-100 text-rose-800 border-rose-200'
                           : log.action === 'ban'
@@ -499,19 +499,19 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
                         ? '账号封停'
                         : '解除封禁'}
                     </span>
-                    <span className="text-neutral-800 truncate text-[11px] font-medium whitespace-nowrap">
+                    <span className="text-[#111827] truncate text-[11px] font-medium whitespace-nowrap">
                       {log.reason}
                     </span>
                   </div>
                 </div>
-                <div className="text-right text-[10px] text-neutral-400 font-mono whitespace-nowrap shrink-0">
+                <div className="text-right text-[10px] text-[#8A9096] tabular-nums whitespace-nowrap shrink-0">
                   <span>{log.operator}</span> · <span>{log.timestamp}</span>
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="py-3 text-center text-[11px] text-neutral-400 font-mono">
+          <div className="py-3 text-center text-[11px] text-[#8A9096] tabular-nums">
             暂无违规处罚历史记录
           </div>
         )}

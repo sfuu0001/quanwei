@@ -122,7 +122,7 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
                 <h2 className="text-sm sm:text-base font-bold tracking-wide">
                   原料重量与出串成本测算器
                 </h2>
-                <span className="text-[10px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-1.5 py-0.2 rounded-none">
+                <span className="text-[10px] tabular-nums bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-1.5 py-0.2 rounded-none">
                   精密除算模型
                 </span>
               </div>
@@ -143,16 +143,16 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
         {/* Body */}
         <div className="p-4 overflow-y-auto space-y-4 text-xs">
           {/* 模式选择 */}
-          <div className="flex items-center justify-between border-b border-neutral-200 pb-2.5">
-            <span className="font-bold text-neutral-700">测算运算模式</span>
-            <div className="flex items-center gap-1 font-mono text-[11px]">
+          <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2.5">
+            <span className="font-bold text-[#5A5854]">测算运算模式</span>
+            <div className="flex items-center gap-1 tabular-nums text-[11px]">
               <button
                 type="button"
                 onClick={() => setCalcMode('weight_to_count')}
                 className={`px-3 py-1 rounded-none border transition-colors cursor-pointer ${
                   calcMode === 'weight_to_count'
                     ? 'bg-black text-white border-black font-bold'
-                    : 'bg-neutral-50 text-neutral-600 border-neutral-300 hover:bg-neutral-100'
+                    : 'bg-[#FCFCFB] text-[#5A5854] border-[#E2E2DF] hover:bg-[#F6F6F4]'
                 }`}
               >
                 已知公斤 ÷ 目标串数
@@ -163,7 +163,7 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
                 className={`px-3 py-1 rounded-none border transition-colors cursor-pointer ${
                   calcMode === 'target_gram'
                     ? 'bg-black text-white border-black font-bold'
-                    : 'bg-neutral-50 text-neutral-600 border-neutral-300 hover:bg-neutral-100'
+                    : 'bg-[#FCFCFB] text-[#5A5854] border-[#E2E2DF] hover:bg-[#F6F6F4]'
                 }`}
               >
                 已知公斤 ÷ 单串标准克重
@@ -172,11 +172,11 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
           </div>
 
           {/* 输入参数表单 */}
-          <div className="bg-neutral-50 p-3.5 border border-neutral-200 rounded-none space-y-3">
+          <div className="bg-[#FCFCFB] p-3.5 border border-[#E2E2DF] rounded-none space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {/* 总公斤数 */}
               <div>
-                <label className="block text-[11px] font-bold text-neutral-800 mb-1 flex items-center gap-1">
+                <label className="block text-[11px] font-bold text-[#111827] mb-1 flex items-center gap-1">
                   <span>自定义采购/投料公斤数 (kg) *</span>
                 </label>
                 <div className="relative">
@@ -186,13 +186,13 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
                     min="0.01"
                     value={totalKg}
                     onChange={(e) => setTotalKg(parseFloat(e.target.value) || 0)}
-                    className="w-full bg-white border border-neutral-300 rounded-none px-2.5 py-1.5 font-mono text-sm font-bold text-neutral-900 focus:outline-none focus:border-black"
+                    className="w-full bg-white border border-[#E2E2DF] rounded-none px-2.5 py-1.5 tabular-nums text-sm font-bold text-[#111827] focus:outline-none focus:border-black"
                   />
-                  <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-500 font-mono text-xs">
+                  <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#71767B] tabular-nums text-xs">
                     kg
                   </span>
                 </div>
-                <div className="text-[10px] text-neutral-500 mt-0.5">
+                <div className="text-[10px] text-[#71767B] mt-0.5">
                   折合净重: {(safeTotalKg * 1000).toFixed(0)} 克 (g)
                 </div>
               </div>
@@ -200,7 +200,7 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
               {/* 模式参数：串数 或 单串克重 */}
               {calcMode === 'weight_to_count' ? (
                 <div>
-                  <label className="block text-[11px] font-bold text-neutral-800 mb-1">
+                  <label className="block text-[11px] font-bold text-[#111827] mb-1">
                     计划制成总数量 (串数/份数) *
                   </label>
                   <div className="relative">
@@ -210,19 +210,19 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
                       min="1"
                       value={skewerCount}
                       onChange={(e) => setSkewerCount(parseInt(e.target.value, 10) || 1)}
-                      className="w-full bg-white border border-neutral-300 rounded-none px-2.5 py-1.5 font-mono text-sm font-bold text-neutral-900 focus:outline-none focus:border-black"
+                      className="w-full bg-white border border-[#E2E2DF] rounded-none px-2.5 py-1.5 tabular-nums text-sm font-bold text-[#111827] focus:outline-none focus:border-black"
                     />
-                    <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-500 font-mono text-xs">
+                    <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#71767B] tabular-nums text-xs">
                       串
                     </span>
                   </div>
-                  <div className="text-[10px] text-neutral-500 mt-0.5">
+                  <div className="text-[10px] text-[#71767B] mt-0.5">
                     运算公式: (总重量kg × 1000) ÷ 数量
                   </div>
                 </div>
               ) : (
                 <div>
-                  <label className="block text-[11px] font-bold text-neutral-800 mb-1">
+                  <label className="block text-[11px] font-bold text-[#111827] mb-1">
                     单串目标克重 (g/串) *
                   </label>
                   <div className="relative">
@@ -232,13 +232,13 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
                       min="1"
                       value={targetGramPerSkewer}
                       onChange={(e) => setTargetGramPerSkewer(parseFloat(e.target.value) || 1)}
-                      className="w-full bg-white border border-neutral-300 rounded-none px-2.5 py-1.5 font-mono text-sm font-bold text-neutral-900 focus:outline-none focus:border-black"
+                      className="w-full bg-white border border-[#E2E2DF] rounded-none px-2.5 py-1.5 tabular-nums text-sm font-bold text-[#111827] focus:outline-none focus:border-black"
                     />
-                    <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-500 font-mono text-xs">
+                    <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#71767B] tabular-nums text-xs">
                       g/串
                     </span>
                   </div>
-                  <div className="text-[10px] text-neutral-500 mt-0.5">
+                  <div className="text-[10px] text-[#71767B] mt-0.5">
                     运算公式: (总重量kg × 1000) ÷ 单串克重
                   </div>
                 </div>
@@ -246,13 +246,13 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
             </div>
 
             {/* 价格与损耗参数 */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 border-t border-neutral-200">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 border-t border-[#E2E2DF]">
               <div>
-                <label className="block text-[11px] font-medium text-neutral-700 mb-1">
+                <label className="block text-[11px] font-medium text-[#5A5854] mb-1">
                   原料公斤单价 (元/kg)
                 </label>
                 <div className="relative">
-                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-neutral-400 font-mono text-xs">
+                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[#8A9096] tabular-nums text-xs">
                     ¥
                   </span>
                   <input
@@ -261,13 +261,13 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
                     min="0"
                     value={pricePerKg}
                     onChange={(e) => setPricePerKg(parseFloat(e.target.value) || 0)}
-                    className="w-full bg-white border border-neutral-300 rounded-none pl-6 pr-2 py-1 font-mono text-xs font-bold text-neutral-900 focus:outline-none focus:border-black"
+                    className="w-full bg-white border border-[#E2E2DF] rounded-none pl-6 pr-2 py-1 tabular-nums text-xs font-bold text-[#111827] focus:outline-none focus:border-black"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-neutral-700 mb-1">
+                <label className="block text-[11px] font-medium text-[#5A5854] mb-1">
                   穿制切配损耗率 (%)
                 </label>
                 <div className="relative">
@@ -278,20 +278,20 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
                     max="80"
                     value={lossRatePercent}
                     onChange={(e) => setLossRatePercent(parseFloat(e.target.value) || 0)}
-                    className="w-full bg-white border border-neutral-300 rounded-none px-2 py-1 font-mono text-xs font-bold text-neutral-900 focus:outline-none focus:border-black"
+                    className="w-full bg-white border border-[#E2E2DF] rounded-none px-2 py-1 tabular-nums text-xs font-bold text-[#111827] focus:outline-none focus:border-black"
                   />
-                  <span className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-500 font-mono text-xs">
+                  <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[#71767B] tabular-nums text-xs">
                     %
                   </span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-neutral-700 mb-1">
+                <label className="block text-[11px] font-medium text-[#5A5854] mb-1">
                   建议出餐售价 (元/串)
                 </label>
                 <div className="relative">
-                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-neutral-400 font-mono text-xs">
+                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[#8A9096] tabular-nums text-xs">
                     ¥
                   </span>
                   <input
@@ -300,7 +300,7 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
                     min="0"
                     value={sellingPricePerSkewer}
                     onChange={(e) => setSellingPricePerSkewer(parseFloat(e.target.value) || 0)}
-                    className="w-full bg-white border border-neutral-300 rounded-none pl-6 pr-2 py-1 font-mono text-xs font-bold text-neutral-900 focus:outline-none focus:border-black"
+                    className="w-full bg-white border border-[#E2E2DF] rounded-none pl-6 pr-2 py-1 tabular-nums text-xs font-bold text-[#111827] focus:outline-none focus:border-black"
                   />
                 </div>
               </div>
@@ -308,49 +308,49 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
           </div>
 
           {/* 测算核心结果展示看板 */}
-          <div className="border border-neutral-300 bg-white p-4 rounded-none space-y-3 shadow-xs">
-            <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
-              <span className="font-bold text-neutral-900 flex items-center gap-1.5">
+          <div className="border border-[#E2E2DF] bg-white p-4 rounded-none space-y-3 shadow-xs">
+            <div className="flex items-center justify-between border-b border-[#F6F6F4] pb-2">
+              <span className="font-bold text-[#111827] flex items-center gap-1.5">
                 <Calculator className="w-4 h-4 text-emerald-600" />
                 <span>精准测算结果面板</span>
               </span>
-              <span className="text-[11px] font-mono text-neutral-500">
+              <span className="text-[11px] tabular-nums text-[#71767B]">
                 参考原料: {defaultMaterialName}
               </span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-none text-center">
-                <div className="text-[11px] text-neutral-500">制成总串数</div>
-                <div className="text-xl font-mono font-bold text-black mt-1">
+              <div className="p-3 bg-[#FCFCFB] border border-[#E2E2DF] rounded-none text-center">
+                <div className="text-[11px] text-[#71767B]">制成总串数</div>
+                <div className="text-xl tabular-nums font-bold text-black mt-1">
                   {calculatedCount} <span className="text-xs font-normal">串</span>
                 </div>
-                <div className="text-[10px] text-neutral-400 mt-0.5">
+                <div className="text-[10px] text-[#8A9096] mt-0.5">
                   {(calculatedCount / safeTotalKg).toFixed(1)} 串/kg
                 </div>
               </div>
 
               <div className="p-3 bg-emerald-50/70 border border-emerald-200 rounded-none text-center">
                 <div className="text-[11px] text-emerald-800 font-medium">单串平均净肉</div>
-                <div className="text-xl font-mono font-bold text-emerald-700 mt-1">
+                <div className="text-xl tabular-nums font-bold text-emerald-700 mt-1">
                   {calculatedGrams.toFixed(1)} <span className="text-xs font-normal">g/串</span>
                 </div>
                 <div className="text-[10px] text-emerald-600 mt-0.5">扣除损耗后净肉</div>
               </div>
 
-              <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-none text-center">
-                <div className="text-[11px] text-neutral-500">单串原料纯成本</div>
-                <div className="text-xl font-mono font-bold text-neutral-900 mt-1">
+              <div className="p-3 bg-[#FCFCFB] border border-[#E2E2DF] rounded-none text-center">
+                <div className="text-[11px] text-[#71767B]">单串原料纯成本</div>
+                <div className="text-xl tabular-nums font-bold text-[#111827] mt-1">
                   ¥{costPerSkewer.toFixed(2)}
                 </div>
-                <div className="text-[10px] text-neutral-400 mt-0.5">
+                <div className="text-[10px] text-[#8A9096] mt-0.5">
                   总成本 ¥{totalRawCost.toFixed(1)}
                 </div>
               </div>
 
               <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-none text-center">
                 <div className="text-[11px] text-amber-800 font-medium">预计出餐毛利率</div>
-                <div className="text-xl font-mono font-bold text-amber-700 mt-1">
+                <div className="text-xl tabular-nums font-bold text-amber-700 mt-1">
                   {grossProfitMargin.toFixed(1)}%
                 </div>
                 <div className="text-[10px] text-amber-700/80 mt-0.5">
@@ -360,14 +360,14 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
             </div>
 
             {/* 测算文字小结与公式 */}
-            <div className="p-2.5 bg-neutral-50 border border-neutral-200 text-[11px] text-neutral-600 rounded-none font-mono flex items-center justify-between">
+            <div className="p-2.5 bg-[#FCFCFB] border border-[#E2E2DF] text-[11px] text-[#5A5854] rounded-none tabular-nums flex items-center justify-between">
               <div>
                 测算逻辑：{safeTotalKg}kg 原料 (扣除{safeLossRate}%损耗得{effectiveKg.toFixed(2)}kg) ÷ {calculatedCount}串 = <strong className="text-black">{calculatedGrams.toFixed(1)}g/串</strong>，单串成本 <strong className="text-black">¥{costPerSkewer.toFixed(2)}</strong>。
               </div>
               <button
                 type="button"
                 onClick={handleCopySummary}
-                className="px-2 py-0.5 border border-neutral-300 hover:border-black text-neutral-700 hover:text-black rounded-none transition-colors cursor-pointer shrink-0 ml-2 flex items-center gap-1"
+                className="px-2 py-0.5 border border-[#E2E2DF] hover:border-black text-[#5A5854] hover:text-black rounded-none transition-colors cursor-pointer shrink-0 ml-2 flex items-center gap-1"
               >
                 {copied ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
                 <span>{copied ? '已复制' : '复制结果'}</span>
@@ -377,11 +377,11 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
         </div>
 
         {/* Footer */}
-        <div className="p-3.5 border-t border-neutral-200 bg-neutral-50 flex items-center justify-between shrink-0">
+        <div className="p-3.5 border-t border-[#E2E2DF] bg-[#FCFCFB] flex items-center justify-between shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 border border-neutral-300 text-neutral-700 hover:bg-neutral-100 rounded-none text-xs font-semibold cursor-pointer"
+            className="px-4 py-2 border border-[#E2E2DF] text-[#5A5854] hover:bg-[#F6F6F4] rounded-none text-xs font-semibold cursor-pointer"
           >
             关闭退出
           </button>
@@ -389,7 +389,7 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
             <button
               type="button"
               onClick={handleApply}
-              className="px-4 py-2 bg-black hover:bg-neutral-800 text-white rounded-none text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs"
+              className="px-4 py-2 bg-black hover:bg-[#111827] text-white rounded-none text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
               <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
               <span>应用此测算参数到加工记录</span>

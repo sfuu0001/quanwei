@@ -142,9 +142,9 @@ const STATUS_META: Record<PrinterNode['status'], StatusMeta> = {
   },
   IDLE_SLOT: {
     text: '空闲槽位',
-    dot: 'bg-neutral-300',
-    pill: 'bg-neutral-100 text-neutral-500 border-neutral-200',
-    face: 'border-dashed border-neutral-300 bg-neutral-50',
+    dot: 'bg-[#E2E2DF]',
+    pill: 'bg-[#F6F6F4] text-[#71767B] border-[#E2E2DF]',
+    face: 'border-dashed border-[#E2E2DF] bg-[#FCFCFB]',
   },
 };
 
@@ -210,33 +210,33 @@ const GalleryCard: React.FC<GalleryCardProps> = ({ node, focused, onAction }) =>
   return (
     <div
       className={`h-[404px] w-full flex flex-col bg-white rounded-[3px] border overflow-hidden ${
-        isEmptySlot ? 'border-dashed border-neutral-300' : focused ? 'border-neutral-200' : 'border-neutral-200/90'
+        isEmptySlot ? 'border-dashed border-[#E2E2DF]' : focused ? 'border-[#E2E2DF]' : 'border-[#E2E2DF]/90'
       }`}
     >
       {/* 身份行：节点图标 + 名称 + 标牌 + 链路地址 + 状态胶囊 */}
-      <div className="flex items-start justify-between gap-2 px-3 py-2.5 border-b border-neutral-200/90 shrink-0">
+      <div className="flex items-start justify-between gap-2 px-3 py-2.5 border-b border-[#E2E2DF]/90 shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
           <div
             className={`w-8 h-8 rounded-[3px] border flex items-center justify-center shrink-0 ${
-              isEmptySlot ? 'bg-neutral-50 border-neutral-200' : 'bg-neutral-50 border-neutral-200'
+              isEmptySlot ? 'bg-[#FCFCFB] border-[#E2E2DF]' : 'bg-[#FCFCFB] border-[#E2E2DF]'
             }`}
           >
-            <TypeIcon size={16} className={isEmptySlot ? 'text-neutral-400' : 'text-neutral-800'} />
+            <TypeIcon size={16} className={isEmptySlot ? 'text-[#8A9096]' : 'text-[#111827]'} />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 min-w-0">
               <span
                 className={`text-[13px] font-bold truncate ${
-                  isEmptySlot ? 'text-neutral-400' : 'text-neutral-900'
+                  isEmptySlot ? 'text-[#8A9096]' : 'text-[#111827]'
                 }`}
               >
                 {node.name}
               </span>
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-[3px] bg-neutral-100 border border-neutral-200 text-neutral-600 shrink-0 whitespace-nowrap">
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-[3px] bg-[#F6F6F4] border border-[#E2E2DF] text-[#5A5854] shrink-0 whitespace-nowrap">
                 {node.tag}
               </span>
             </div>
-            <div className="text-[10.5px] text-neutral-500 truncate">
+            <div className="text-[10.5px] text-[#71767B] truncate">
               {node.protocol} · {node.address}
             </div>
           </div>
@@ -258,22 +258,22 @@ const GalleryCard: React.FC<GalleryCardProps> = ({ node, focused, onAction }) =>
 
         {isEmptySlot ? (
           <>
-            <Plus size={34} className="text-neutral-300 relative" />
-            <div className="mt-2 text-[11px] font-bold text-neutral-400 relative">空闲槽位 · 尚未接入硬件</div>
-            <div className="mt-0.5 text-[10px] text-neutral-400 relative">等待配对后自动纳入巡览队列</div>
+            <Plus size={34} className="text-[#E2E2DF] relative" />
+            <div className="mt-2 text-[11px] font-bold text-[#8A9096] relative">空闲槽位 · 尚未接入硬件</div>
+            <div className="mt-0.5 text-[10px] text-[#8A9096] relative">等待配对后自动纳入巡览队列</div>
           </>
         ) : (
           <>
-            <TypeIcon size={40} className="text-neutral-800 relative" />
+            <TypeIcon size={40} className="text-[#111827] relative" />
             <div className="mt-2 flex items-center gap-1.5 relative">
-              <StatusIcon size={12} className="text-neutral-500" />
-              <span className="text-[11px] font-bold text-neutral-900">{node.statusLabel}</span>
+              <StatusIcon size={12} className="text-[#71767B]" />
+              <span className="text-[11px] font-bold text-[#111827]">{node.statusLabel}</span>
             </div>
-            <div className="mt-0.5 text-[10px] text-neutral-500 relative truncate max-w-[92%]">
+            <div className="mt-0.5 text-[10px] text-[#71767B] relative truncate max-w-[92%]">
               {node.speedOrRssi}
             </div>
             {node.activeJob && (
-              <div className="mt-1 text-[10px] font-bold text-neutral-600 relative px-1.5 py-0.5 rounded-[3px] bg-white border border-neutral-200">
+              <div className="mt-1 text-[10px] font-bold text-[#5A5854] relative px-1.5 py-0.5 rounded-[3px] bg-white border border-[#E2E2DF]">
                 当前任务 {node.activeJob}
               </div>
             )}
@@ -283,7 +283,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({ node, focused, onAction }) =>
                 蜂鸣中
               </div>
             )}
-            <div className="absolute top-2 left-2 text-[10px] text-neutral-400">{typeMeta.label}</div>
+            <div className="absolute top-2 left-2 text-[10px] text-[#8A9096]">{typeMeta.label}</div>
           </>
         )}
       </div>
@@ -293,8 +293,8 @@ const GalleryCard: React.FC<GalleryCardProps> = ({ node, focused, onAction }) =>
         <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 px-3 mt-2.5">
           {labels.map((label, i) => (
             <div key={label} className="min-w-0">
-              <div className="text-[10px] text-neutral-400 truncate">{label}</div>
-              <div className="text-[11px] font-bold text-neutral-800 truncate">{telemetryValues[i] || '—'}</div>
+              <div className="text-[10px] text-[#8A9096] truncate">{label}</div>
+              <div className="text-[11px] font-bold text-[#111827] truncate">{telemetryValues[i] || '—'}</div>
             </div>
           ))}
         </div>
@@ -303,15 +303,15 @@ const GalleryCard: React.FC<GalleryCardProps> = ({ node, focused, onAction }) =>
       {/* 耗材 / 电量进度：仅真实设备展示 */}
       {!isEmptySlot && (
         <div className="px-3 mt-2.5">
-          <div className="flex items-center justify-between text-[10.5px] text-neutral-500">
+          <div className="flex items-center justify-between text-[10.5px] text-[#71767B]">
             <span className="truncate">
               {node.type === 'portable' ? '手持内置锂电状态' : '热敏纸卷仓消耗'}
             </span>
-            <span className="font-bold text-neutral-800 tabular-nums shrink-0 whitespace-nowrap">
+            <span className="font-bold text-[#111827] tabular-nums shrink-0 whitespace-nowrap">
               {node.paperRemainingText}
             </span>
           </div>
-          <div className="mt-1 h-1.5 w-full bg-neutral-100 rounded-full overflow-hidden">
+          <div className="mt-1 h-1.5 w-full bg-[#F6F6F4] rounded-full overflow-hidden">
             <div
               className={`h-full rounded-full transition duration-500 ${
                 node.status === 'LOW_PAPER' ? 'bg-amber-500' : 'bg-[#006494]'
@@ -323,19 +323,19 @@ const GalleryCard: React.FC<GalleryCardProps> = ({ node, focused, onAction }) =>
       )}
 
       {/* 动作带（仅中心焦点卡；onAction 未接入时整体降为只读巡检，绝不渲染空转按键） */}
-      <div className="mt-auto px-3 py-2.5 border-t border-neutral-200/90 shrink-0">
+      <div className="mt-auto px-3 py-2.5 border-t border-[#E2E2DF]/90 shrink-0">
         {isEmptySlot ? (
-          <div className="h-8 flex items-center justify-center gap-1.5 rounded-[3px] border border-dashed border-neutral-300 text-[11px] font-bold text-neutral-400">
+          <div className="h-8 flex items-center justify-center gap-1.5 rounded-[3px] border border-dashed border-[#E2E2DF] text-[11px] font-bold text-[#8A9096]">
             <Plus size={12} />
             空槽不提供硬件操作
           </div>
         ) : !focused ? (
-          <div className="h-8 flex items-center justify-center gap-1.5 rounded-[3px] border border-neutral-200 bg-neutral-50 text-[11px] font-bold text-neutral-500">
+          <div className="h-8 flex items-center justify-center gap-1.5 rounded-[3px] border border-[#E2E2DF] bg-[#FCFCFB] text-[11px] font-bold text-[#71767B]">
             <MousePointerClick size={12} />
             点击聚焦后可执行硬件操作
           </div>
         ) : !onAction ? (
-          <div className="h-8 flex items-center justify-center gap-1.5 rounded-[3px] border border-neutral-200 bg-neutral-50 text-[11px] font-bold text-neutral-500">
+          <div className="h-8 flex items-center justify-center gap-1.5 rounded-[3px] border border-[#E2E2DF] bg-[#FCFCFB] text-[11px] font-bold text-[#71767B]">
             <Activity size={12} />
             只读巡检 · 硬件操作通道未接入
           </div>
@@ -352,7 +352,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({ node, focused, onAction }) =>
                     e.stopPropagation();
                     onAction(action.key, node);
                   }}
-                  className="flex-1 h-8 rounded-[3px] border border-neutral-200 bg-white hover:bg-neutral-50 hover:border-neutral-300 text-[11px] font-bold text-neutral-700 hover:text-neutral-900 inline-flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition-colors"
+                  className="flex-1 h-8 rounded-[3px] border border-[#E2E2DF] bg-white hover:bg-[#FCFCFB] hover:border-[#E2E2DF] text-[11px] font-bold text-[#5A5854] hover:text-[#111827] inline-flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition-colors"
                 >
                   <ActionIcon size={12} className={action.tone} />
                   {action.label}
@@ -390,10 +390,10 @@ const TuningSlider: React.FC<TuningSliderProps> = ({
   display,
   onChange,
 }) => (
-  <div className="rounded-[3px] border border-neutral-200 bg-white px-2.5 py-1.5 flex items-center justify-between gap-3">
+  <div className="rounded-[3px] border border-[#E2E2DF] bg-white px-2.5 py-1.5 flex items-center justify-between gap-3">
     <div className="min-w-0">
-      <div className="text-[11px] font-bold text-neutral-800 whitespace-nowrap">{label}</div>
-      <div className="text-[10px] text-neutral-400 truncate">{hint}</div>
+      <div className="text-[11px] font-bold text-[#111827] whitespace-nowrap">{label}</div>
+      <div className="text-[10px] text-[#8A9096] truncate">{hint}</div>
     </div>
     <div className="flex items-center gap-2 shrink-0 w-[52%]">
       <input
@@ -407,7 +407,7 @@ const TuningSlider: React.FC<TuningSliderProps> = ({
         style={{ fontSize: '16px' }}
         className="w-full h-8 accent-[#006494] cursor-pointer touch-manipulation"
       />
-      <span className="text-[11px] font-bold text-neutral-900 tabular-nums w-9 text-right shrink-0">
+      <span className="text-[11px] font-bold text-[#111827] tabular-nums w-9 text-right shrink-0">
         {display}
       </span>
     </div>
@@ -611,14 +611,14 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
         ? '交互冷却中 · 自动切换暂停'
         : '巡览中 · AUTO';
   const cruiseTone = !autoPlay
-    ? 'bg-neutral-100 border-neutral-200 text-neutral-500'
+    ? 'bg-[#F6F6F4] border-[#E2E2DF] text-[#71767B]'
     : isHovered
       ? 'bg-amber-50 border-amber-200 text-amber-700'
       : isCooling
         ? 'bg-sky-50 border-sky-200 text-sky-700'
         : 'bg-emerald-50 border-emerald-200 text-emerald-700';
   const cruiseDot = !autoPlay
-    ? 'bg-neutral-400'
+    ? 'bg-[#8A9096]'
     : isHovered
       ? 'bg-amber-500'
       : isCooling
@@ -631,20 +631,20 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative w-full select-none rounded-[3px] border border-neutral-200 bg-[#f4f4f2] overflow-hidden touch-manipulation"
+      className="relative w-full select-none rounded-[3px] border border-[#E2E2DF] bg-[#f4f4f2] overflow-hidden touch-manipulation"
       role="region"
       aria-label="档口打印集群 · 横向 3D 焦点画廊"
     >
       {/* ================= 单排一体化调度顶栏（h-11） ================= */}
-      <div className="h-11 px-3 flex flex-nowrap items-center justify-between gap-2 border-b border-neutral-200 bg-white">
+      <div className="h-11 px-3 flex flex-nowrap items-center justify-between gap-2 border-b border-[#E2E2DF] bg-white">
         <div className="flex flex-nowrap items-center gap-2 min-w-0">
-          <span className="flex items-center gap-1.5 h-8 px-2.5 rounded-full border border-neutral-900 bg-white shrink-0">
-            <MoveHorizontal size={14} className="text-neutral-950" />
-            <span className="text-[11.5px] font-bold tracking-tight text-neutral-950 whitespace-nowrap">
+          <span className="flex items-center gap-1.5 h-8 px-2.5 rounded-full border border-[#111827] bg-white shrink-0">
+            <MoveHorizontal size={14} className="text-[#001020]" />
+            <span className="text-[11.5px] font-bold tracking-tight text-[#001020] whitespace-nowrap">
               3D 焦点画廊
             </span>
           </span>
-          <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-[3px] border border-neutral-200 bg-neutral-50 text-[10.5px] font-bold text-neutral-500 whitespace-nowrap shrink-0">
+          <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-[3px] border border-[#E2E2DF] bg-[#FCFCFB] text-[10.5px] font-bold text-[#71767B] whitespace-nowrap shrink-0">
             单屏最多 3 卡
           </span>
           <span
@@ -654,7 +654,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
             {cruiseText}
           </span>
           {isFocused && total > 1 && (
-            <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-[3px] border border-neutral-200 bg-white text-[10.5px] font-bold text-neutral-500 whitespace-nowrap shrink-0">
+            <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-[3px] border border-[#E2E2DF] bg-white text-[10.5px] font-bold text-[#71767B] whitespace-nowrap shrink-0">
               <Keyboard size={11} />
               ← → 已接管
             </span>
@@ -662,14 +662,14 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
         </div>
 
         <div className="flex flex-nowrap items-center gap-2 shrink-0">
-          <span className="hidden lg:inline text-[10.5px] text-neutral-400 whitespace-nowrap">
+          <span className="hidden lg:inline text-[10.5px] text-[#8A9096] whitespace-nowrap">
             自动节拍 {(AUTO_INTERVAL_MS / 1000).toFixed(1)}s
           </span>
           <button
             type="button"
             onClick={() => setAutoPlay((prev) => !prev)}
             title={autoPlay ? '暂停自动向右巡览' : '恢复自动向右巡览'}
-            className="h-8 px-2.5 rounded-[3px] border border-neutral-200 bg-white hover:bg-neutral-50 hover:border-neutral-300 inline-flex items-center gap-1 text-[11px] font-bold text-neutral-700 whitespace-nowrap cursor-pointer transition-colors"
+            className="h-8 px-2.5 rounded-[3px] border border-[#E2E2DF] bg-white hover:bg-[#FCFCFB] hover:border-[#E2E2DF] inline-flex items-center gap-1 text-[11px] font-bold text-[#5A5854] whitespace-nowrap cursor-pointer transition-colors"
           >
             {autoPlay ? <Pause size={12} /> : <Play size={12} />}
             {autoPlay ? '暂停' : '继续'}
@@ -689,9 +689,9 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
         <div className="relative mx-auto w-full max-w-[1300px] h-full" style={{ perspective: '1100px' }}>
           {total === 0 ? (
             <div className="h-full flex flex-col items-center justify-center gap-2 text-center px-6">
-              <Plus size={28} className="text-neutral-300" />
-              <p className="text-[12px] font-bold text-neutral-500">尚未接入任何档口节点</p>
-              <p className="text-[10.5px] text-neutral-400">配对硬件后即可进入横向 3D 焦点巡览</p>
+              <Plus size={28} className="text-[#E2E2DF]" />
+              <p className="text-[12px] font-bold text-[#71767B]">尚未接入任何档口节点</p>
+              <p className="text-[10.5px] text-[#8A9096]">配对硬件后即可进入横向 3D 焦点巡览</p>
             </div>
           ) : (
             list.map((node, index) => {
@@ -787,9 +787,9 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
                       }}
                       title={`点击聚焦 ${node.name}`}
                       aria-label={`聚焦到 ${node.name}`}
-                      className="group absolute inset-0 z-20 rounded-[3px] bg-neutral-950/[0.04] hover:bg-transparent flex items-center justify-center cursor-pointer transition-colors"
+                      className="group absolute inset-0 z-20 rounded-[3px] bg-[#001020]/[0.04] hover:bg-transparent flex items-center justify-center cursor-pointer transition-colors"
                     >
-                      <span className="px-2 py-1 rounded-[3px] bg-white/95 border border-neutral-200 text-[11px] font-bold text-neutral-900 shadow-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                      <span className="px-2 py-1 rounded-[3px] bg-white/95 border border-[#E2E2DF] text-[11px] font-bold text-[#111827] shadow-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                         点击聚焦此档口
                       </span>
                     </button>
@@ -807,7 +807,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
               type="button"
               onClick={goToPrev}
               title="切换到上一档口（或按键盘 ← 键）"
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-40 w-9 h-9 rounded-[3px] border border-neutral-200 bg-white/95 hover:bg-white shadow-md inline-flex items-center justify-center text-neutral-900 cursor-pointer transition-colors"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-40 w-9 h-9 rounded-[3px] border border-[#E2E2DF] bg-white/95 hover:bg-white shadow-md inline-flex items-center justify-center text-[#111827] cursor-pointer transition-colors"
             >
               <ChevronLeft size={18} />
             </button>
@@ -815,7 +815,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
               type="button"
               onClick={goToNext}
               title="切换到下一档口（或按键盘 → 键）"
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-40 w-9 h-9 rounded-[3px] border border-neutral-200 bg-white/95 hover:bg-white shadow-md inline-flex items-center justify-center text-neutral-900 cursor-pointer transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-40 w-9 h-9 rounded-[3px] border border-[#E2E2DF] bg-white/95 hover:bg-white shadow-md inline-flex items-center justify-center text-[#111827] cursor-pointer transition-colors"
             >
               <ChevronRight size={18} />
             </button>
@@ -835,42 +835,42 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
               className={`shrink-0 transition duration-slow cursor-pointer ${
                 idx === activeIndex
                   ? 'w-7 h-2.5 rounded-full bg-[#006494] shadow-xs'
-                  : 'w-2.5 h-2.5 rounded-full bg-neutral-300 hover:bg-neutral-400'
+                  : 'w-2.5 h-2.5 rounded-full bg-[#E2E2DF] hover:bg-[#8A9096]'
               }`}
             />
           ))}
-          <span className="text-[11px] font-bold text-neutral-500 tabular-nums whitespace-nowrap shrink-0 ml-1">
+          <span className="text-[11px] font-bold text-[#71767B] tabular-nums whitespace-nowrap shrink-0 ml-1">
             {total === 0 ? '0 / 0' : `${activeIndex + 1} / ${total}`}
           </span>
         </div>
 
-        <span className="hidden md:inline-flex items-center gap-1.5 text-[10.5px] text-neutral-400 whitespace-nowrap shrink-0">
+        <span className="hidden md:inline-flex items-center gap-1.5 text-[10.5px] text-[#8A9096] whitespace-nowrap shrink-0">
           <MoveHorizontal size={12} />
           滚轮纵向映射横向 · 聚焦后 ← → 切换
         </span>
       </div>
 
       {/* ================= 定制属性面板：38px 折叠条 + 行内滑块矩阵 ================= */}
-      <div className="border-t border-neutral-200 bg-white">
+      <div className="border-t border-[#E2E2DF] bg-white">
         <div className="h-[38px] px-3 flex flex-nowrap items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => setPanelOpen((prev) => !prev)}
             title="展开 / 收起定制属性面板"
-            className="h-8 min-w-0 px-1.5 rounded-[3px] bg-white hover:bg-neutral-50 inline-flex items-center gap-2 cursor-pointer transition-colors"
+            className="h-8 min-w-0 px-1.5 rounded-[3px] bg-white hover:bg-[#FCFCFB] inline-flex items-center gap-2 cursor-pointer transition-colors"
           >
-            <SlidersHorizontal size={13} className="text-neutral-500 shrink-0" />
-            <span className="text-[11px] font-bold text-neutral-900 whitespace-nowrap shrink-0">
+            <SlidersHorizontal size={13} className="text-[#71767B] shrink-0" />
+            <span className="text-[11px] font-bold text-[#111827] whitespace-nowrap shrink-0">
               定制属性面板
             </span>
             <span className="hidden sm:flex items-center gap-1.5 shrink-0">
-              <span className="px-1.5 py-0.5 rounded-[3px] border border-neutral-200 bg-neutral-50 text-[10.5px] text-neutral-500 tabular-nums whitespace-nowrap">
+              <span className="px-1.5 py-0.5 rounded-[3px] border border-[#E2E2DF] bg-[#FCFCFB] text-[10.5px] text-[#71767B] tabular-nums whitespace-nowrap">
                 弯曲 {bend.toFixed(1)}
               </span>
-              <span className="px-1.5 py-0.5 rounded-[3px] border border-neutral-200 bg-neutral-50 text-[10.5px] text-neutral-500 tabular-nums whitespace-nowrap">
+              <span className="px-1.5 py-0.5 rounded-[3px] border border-[#E2E2DF] bg-[#FCFCFB] text-[10.5px] text-[#71767B] tabular-nums whitespace-nowrap">
                 速度 {scrollSpeed.toFixed(1)}
               </span>
-              <span className="px-1.5 py-0.5 rounded-[3px] border border-neutral-200 bg-neutral-50 text-[10.5px] text-neutral-500 tabular-nums whitespace-nowrap">
+              <span className="px-1.5 py-0.5 rounded-[3px] border border-[#E2E2DF] bg-[#FCFCFB] text-[10.5px] text-[#71767B] tabular-nums whitespace-nowrap">
                 阻尼 {scrollEase.toFixed(2)}
               </span>
             </span>
@@ -881,7 +881,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
               type="button"
               onClick={resetTuning}
               title="恢复预设标准参数组"
-              className="h-8 px-2.5 rounded-[3px] border border-neutral-200 bg-white hover:bg-neutral-50 hover:border-neutral-300 inline-flex items-center gap-1 text-[11px] font-bold text-neutral-700 whitespace-nowrap cursor-pointer transition-colors"
+              className="h-8 px-2.5 rounded-[3px] border border-[#E2E2DF] bg-white hover:bg-[#FCFCFB] hover:border-[#E2E2DF] inline-flex items-center gap-1 text-[11px] font-bold text-[#5A5854] whitespace-nowrap cursor-pointer transition-colors"
             >
               <RotateCcw size={12} />
               重置
@@ -889,7 +889,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
             <button
               type="button"
               onClick={() => setPanelOpen((prev) => !prev)}
-              className="h-8 px-2.5 rounded-[3px] border border-neutral-900 bg-white hover:bg-neutral-50 inline-flex items-center gap-1 text-[11px] font-bold text-neutral-900 whitespace-nowrap cursor-pointer transition-colors"
+              className="h-8 px-2.5 rounded-[3px] border border-[#111827] bg-white hover:bg-[#FCFCFB] inline-flex items-center gap-1 text-[11px] font-bold text-[#111827] whitespace-nowrap cursor-pointer transition-colors"
             >
               {panelOpen ? '收起配置' : '展开定制'}
               {panelOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}

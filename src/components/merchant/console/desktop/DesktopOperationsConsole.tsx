@@ -392,7 +392,7 @@ export const DesktopOperationsConsole: React.FC<DesktopOperationsConsoleProps> =
           </div>
           <span className="text-[#e8e8e4]">|</span>
           <span className="text-[11px] text-[#6b6b63] truncate">
-            监视站网: <span className="font-mono tabular-nums text-[#1a1c1c]">{selectedTruckId}</span> (主车 <span className="font-mono tabular-nums">100%</span> 满电 · GPS 正常)
+            监视站网: <span className="tabular-nums text-[#1a1c1c]">{selectedTruckId}</span> (主车 <span className="tabular-nums">100%</span> 满电 · GPS 正常)
           </span>
           <span className="text-[#e8e8e4]">|</span>
           <span className="text-[11px] text-[#047857] flex items-center gap-1 font-semibold shrink-0">
@@ -403,13 +403,13 @@ export const DesktopOperationsConsole: React.FC<DesktopOperationsConsoleProps> =
 
         <div className="flex items-center gap-3 text-[11px] shrink-0">
           <span className="flex items-center gap-1">
-            后厨心跳: <span className="font-mono tabular-nums text-[#1a1c1c]">240ms</span>
+            后厨心跳: <span className="tabular-nums text-[#1a1c1c]">240ms</span>
           </span>
           <span className="flex items-center gap-1">
-            出单成功率: <span className="font-mono tabular-nums text-[#047857]">100%</span>
+            出单成功率: <span className="tabular-nums text-[#047857]">100%</span>
           </span>
           <span className="flex items-center gap-1 text-[#006494] font-semibold">
-            刷新间隔: <span className="font-mono">实时推流</span>
+            刷新间隔: <span className="tabular-nums">实时推流</span>
           </span>
         </div>
       </div>

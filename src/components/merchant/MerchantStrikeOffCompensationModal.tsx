@@ -157,10 +157,10 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
         initial={{ opacity: 0, scale: 0.96, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 10 }}
-        className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-neutral-200 flex flex-col max-h-[92vh]"
+        className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-[#E2E2DF] flex flex-col max-h-[92vh]"
       >
         {/* 顶部标题栏 */}
-        <div className="px-4 py-3.5 bg-neutral-900 text-white flex items-center justify-between shrink-0">
+        <div className="px-4 py-3.5 bg-[#111827] text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-red-600/90 flex items-center justify-center text-white shrink-0">
               <ChefHat className="w-4 h-4" />
@@ -169,7 +169,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
               <h3 className="font-bold text-sm tracking-tight">
                 {isAlreadyStruck ? '菜品已划菜 · 补偿状态管理与恢复' : '商家划菜退菜与客诉补偿决策台'}
               </h3>
-              <p className="text-[11px] text-neutral-400">
+              <p className="text-[11px] text-[#8A9096]">
                 订单 #{order.orderNo?.replace(/^#/, '')} · 桌台 {order.tableCode || 'A1'}
               </p>
             </div>
@@ -177,7 +177,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition cursor-pointer"
+            className="p-1 rounded-lg text-[#8A9096] hover:text-white hover:bg-[#111827] transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -189,23 +189,23 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
           <div className="p-3 bg-red-50/70 border border-red-200 rounded-xl flex items-center justify-between">
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-bold text-neutral-900 text-sm">{targetItem.name}</span>
-                <span className="font-mono font-bold text-red-700 bg-red-100 px-1.5 py-0.5 rounded text-[10px]">
+                <span className="font-bold text-[#111827] text-sm">{targetItem.name}</span>
+                <span className="tabular-nums font-bold text-red-700 bg-red-100 px-1.5 py-0.5 rounded text-[10px]">
                   x{targetItem.quantity}
                 </span>
                 {targetItem.addedBy && (
-                  <span className="text-[10px] text-neutral-600 bg-white px-1.5 py-0.2 rounded border border-neutral-200">
+                  <span className="text-[10px] text-[#5A5854] bg-white px-1.5 py-0.2 rounded border border-[#E2E2DF]">
                     由 {targetItem.addedBy} 点餐
                   </span>
                 )}
               </div>
               {targetItem.options && (
-                <p className="text-[11px] text-neutral-500 mt-0.5">规格：{targetItem.options}</p>
+                <p className="text-[11px] text-[#71767B] mt-0.5">规格：{targetItem.options}</p>
               )}
             </div>
             <div className="text-right">
-              <div className="text-neutral-400 text-[10px]">菜品单价</div>
-              <div className="font-mono font-bold text-base text-neutral-900">
+              <div className="text-[#8A9096] text-[10px]">菜品单价</div>
+              <div className="tabular-nums font-bold text-base text-[#111827]">
                 ¥{itemPrice.toFixed(2)}
               </div>
             </div>
@@ -219,14 +219,14 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
                   <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
                   该菜品当前处于【已划菜作废】状态
                 </span>
-                <span className="text-[10px] font-mono text-neutral-500">
+                <span className="text-[10px] tabular-nums text-[#71767B]">
                   {targetItem.struckOffAt || '已生效'}
                 </span>
               </div>
-              <p className="text-neutral-700 text-[11px]">
-                划菜原因备注：<span className="font-medium text-neutral-900">{targetItem.struckOffReason || '后厨沽清'}</span>
+              <p className="text-[#5A5854] text-[11px]">
+                划菜原因备注：<span className="font-medium text-[#111827]">{targetItem.struckOffReason || '后厨沽清'}</span>
               </p>
-              <p className="text-neutral-700 text-[11px]">
+              <p className="text-[#5A5854] text-[11px]">
                 执行补偿方案：<span className="font-semibold text-emerald-700">{targetItem.compensationDetail || '已退款'}</span>
               </p>
               <div className="pt-2 border-t border-amber-200/80 flex items-center justify-between">
@@ -245,7 +245,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
 
           {/* 划菜原因选择 */}
           <div>
-            <label className="block font-bold text-neutral-800 mb-1.5 flex items-center gap-1">
+            <label className="block font-bold text-[#111827] mb-1.5 flex items-center gap-1">
               <span>1. 划菜作废原因 (将展示在食客端视觉删除线下)</span>
               <span className="text-red-500">*</span>
             </label>
@@ -260,8 +260,8 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
                   }}
                   className={`text-left p-2 rounded-lg border text-[11px] transition cursor-pointer ${
                     selectedReason === r && !customReason
-                      ? 'border-neutral-900 bg-neutral-900 text-white font-medium'
-                      : 'border-neutral-200 hover:bg-neutral-100 text-neutral-700'
+                      ? 'border-[#111827] bg-[#111827] text-white font-medium'
+                      : 'border-[#E2E2DF] hover:bg-[#F6F6F4] text-[#5A5854]'
                   }`}
                 >
                   {r}
@@ -273,13 +273,13 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
               placeholder="或输入自定义划菜原因备注（如：主厨协商将换作时令特调...）"
               value={customReason}
               onChange={(e) => setCustomReason(e.target.value)}
-              className="w-full px-3 py-2 border border-neutral-200 rounded-lg text-xs focus:ring-1 focus:ring-neutral-900 focus:outline-hidden"
+              className="w-full px-3 py-2 border border-[#E2E2DF] rounded-lg text-xs focus:ring-1 focus:ring-[#111827] focus:outline-hidden"
             />
           </div>
 
           {/* 补偿方案选择 */}
           <div>
-            <label className="block font-bold text-neutral-800 mb-1.5 flex items-center gap-1">
+            <label className="block font-bold text-[#111827] mb-1.5 flex items-center gap-1">
               <span>2. 菜品客诉补偿方案 (保障食客体验与留存)</span>
               <span className="text-red-500">*</span>
             </label>
@@ -290,12 +290,12 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
                 className={`p-2 rounded-xl border text-center transition cursor-pointer flex flex-col items-center gap-1 ${
                   compensationType === 'refund'
                     ? 'border-emerald-600 bg-emerald-50/80 text-emerald-900 font-bold shadow-2xs'
-                    : 'border-neutral-200 hover:bg-neutral-50 text-neutral-600'
+                    : 'border-[#E2E2DF] hover:bg-[#FCFCFB] text-[#5A5854]'
                 }`}
               >
                 <CreditCard className="w-4 h-4 text-emerald-600" />
                 <span>全额退款</span>
-                <span className="text-[10px] text-emerald-700 font-mono">¥{itemPrice.toFixed(2)}</span>
+                <span className="text-[10px] text-emerald-700 tabular-nums">¥{itemPrice.toFixed(2)}</span>
               </button>
 
               <button
@@ -304,7 +304,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
                 className={`p-2 rounded-xl border text-center transition cursor-pointer flex flex-col items-center gap-1 ${
                   compensationType === 'free_gift'
                     ? 'border-orange-600 bg-orange-50/80 text-orange-900 font-bold shadow-2xs'
-                    : 'border-neutral-200 hover:bg-neutral-50 text-neutral-600'
+                    : 'border-[#E2E2DF] hover:bg-[#FCFCFB] text-[#5A5854]'
                 }`}
               >
                 <Gift className="w-4 h-4 text-orange-600" />
@@ -318,7 +318,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
                 className={`p-2 rounded-xl border text-center transition cursor-pointer flex flex-col items-center gap-1 ${
                   compensationType === 'replace_dish'
                     ? 'border-purple-600 bg-purple-50/80 text-purple-900 font-bold shadow-2xs'
-                    : 'border-neutral-200 hover:bg-neutral-50 text-neutral-600'
+                    : 'border-[#E2E2DF] hover:bg-[#FCFCFB] text-[#5A5854]'
                 }`}
               >
                 <RefreshCw className="w-4 h-4 text-purple-600" />
@@ -332,21 +332,21 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
                 className={`p-2 rounded-xl border text-center transition cursor-pointer flex flex-col items-center gap-1 ${
                   compensationType === 'coupon'
                     ? 'border-amber-600 bg-amber-50/80 text-amber-900 font-bold shadow-2xs'
-                    : 'border-neutral-200 hover:bg-neutral-50 text-neutral-600'
+                    : 'border-[#E2E2DF] hover:bg-[#FCFCFB] text-[#5A5854]'
                 }`}
               >
                 <Ticket className="w-4 h-4 text-amber-600" />
                 <span>致歉代金券</span>
-                <span className="text-[10px] text-amber-700 font-mono">¥{couponAmount}券</span>
+                <span className="text-[10px] text-amber-700 tabular-nums">¥{couponAmount}券</span>
               </button>
             </div>
 
             {/* 补偿二级明细配置 */}
-            <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-xl space-y-2">
+            <div className="p-3 bg-[#FCFCFB] border border-[#E2E2DF] rounded-xl space-y-2">
               {compensationType === 'refund' && (
                 <div className="flex items-center justify-between">
-                  <span className="text-neutral-600">应退金额 (原路返还食客微信/钱包)：</span>
-                  <span className="font-mono font-black text-emerald-700 text-sm">
+                  <span className="text-[#5A5854]">应退金额 (原路返还食客微信/钱包)：</span>
+                  <span className="tabular-nums font-black text-emerald-700 text-sm">
                     ¥{itemPrice.toFixed(2)}
                   </span>
                 </div>
@@ -354,7 +354,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
 
               {compensationType === 'free_gift' && (
                 <div className="space-y-1.5">
-                  <span className="text-neutral-600 block text-[11px]">选择本次随单免费赠送的现货餐品：</span>
+                  <span className="text-[#5A5854] block text-[11px]">选择本次随单免费赠送的现货餐品：</span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                     {PRESET_GIFTS.map((g, idx) => (
                       <button
@@ -364,11 +364,11 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
                         className={`p-1.5 rounded-lg border text-left text-[11px] flex items-center justify-between transition cursor-pointer ${
                           selectedGift === g.name
                             ? 'border-orange-600 bg-orange-100 text-orange-950 font-bold'
-                            : 'border-neutral-200 bg-white text-neutral-700'
+                            : 'border-[#E2E2DF] bg-white text-[#5A5854]'
                         }`}
                       >
                         <span>{g.name}</span>
-                        <span className="font-mono text-orange-700">¥0 (原¥{g.price})</span>
+                        <span className="tabular-nums text-orange-700">¥0 (原¥{g.price})</span>
                       </button>
                     ))}
                   </div>
@@ -377,7 +377,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
 
               {compensationType === 'replace_dish' && (
                 <div className="space-y-1.5">
-                  <span className="text-neutral-600 block text-[11px]">选择换购目标菜品与差价策略：</span>
+                  <span className="text-[#5A5854] block text-[11px]">选择换购目标菜品与差价策略：</span>
                   <div className="space-y-1.5">
                     {PRESET_REPLACEMENTS.map((rep, idx) => (
                       <button
@@ -387,14 +387,14 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
                         className={`w-full p-2 rounded-lg border text-left text-[11px] flex items-center justify-between transition cursor-pointer ${
                           selectedReplacement.name === rep.name
                             ? 'border-purple-600 bg-purple-100 text-purple-950 font-bold'
-                            : 'border-neutral-200 bg-white text-neutral-700'
+                            : 'border-[#E2E2DF] bg-white text-[#5A5854]'
                         }`}
                       >
                         <div>
                           <div>{rep.name}</div>
-                          <div className="text-[10px] text-neutral-500 font-normal">{rep.desc}</div>
+                          <div className="text-[10px] text-[#71767B] font-normal">{rep.desc}</div>
                         </div>
-                        <span className="font-mono font-bold text-purple-800">
+                        <span className="tabular-nums font-bold text-purple-800">
                           {rep.diffPrice === 0 ? '免差额' : `+¥${rep.diffPrice}`}
                         </span>
                       </button>
@@ -405,17 +405,17 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
 
               {compensationType === 'coupon' && (
                 <div className="flex items-center justify-between">
-                  <span className="text-neutral-600">发放致歉立减券面额：</span>
+                  <span className="text-[#5A5854]">发放致歉立减券面额：</span>
                   <div className="flex items-center gap-1.5">
                     {[10, 20, 30].map((amt) => (
                       <button
                         key={amt}
                         type="button"
                         onClick={() => setCouponAmount(amt)}
-                        className={`px-2.5 py-1 rounded text-xs font-mono font-bold transition cursor-pointer ${
+                        className={`px-2.5 py-1 rounded text-xs tabular-nums font-bold transition cursor-pointer ${
                           couponAmount === amt
                             ? 'bg-amber-600 text-white'
-                            : 'bg-white border border-neutral-200 text-neutral-700'
+                            : 'bg-white border border-[#E2E2DF] text-[#5A5854]'
                         }`}
                       >
                         ¥{amt}
@@ -428,14 +428,14 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
           </div>
 
           {/* 数据回滚与容灾兜底开关 */}
-          <div className="p-2.5 bg-neutral-100/90 rounded-xl border border-neutral-200/80 flex items-center justify-between">
+          <div className="p-2.5 bg-[#F6F6F4]/90 rounded-xl border border-[#E2E2DF]/80 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
               <div>
-                <p className="font-bold text-neutral-800 text-[11px]">
+                <p className="font-bold text-[#111827] text-[11px]">
                   启用版本快照兜底（支持一键回滚撤销误操作）
                 </p>
-                <p className="text-[10px] text-neutral-500">
+                <p className="text-[10px] text-[#71767B]">
                   自动记录修改前原单，若属手滑或后厨误触可毫秒级恢复
                 </p>
               </div>
@@ -450,11 +450,11 @@ export const MerchantStrikeOffCompensationModal: React.FC<MerchantStrikeOffCompe
         </div>
 
         {/* 底部按钮栏 */}
-        <div className="px-4 py-3 bg-neutral-50 border-t border-neutral-200 flex items-center justify-end gap-2 shrink-0">
+        <div className="px-4 py-3 bg-[#FCFCFB] border-t border-[#E2E2DF] flex items-center justify-end gap-2 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold text-neutral-600 hover:bg-neutral-200 transition cursor-pointer"
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#5A5854] hover:bg-[#E2E2DF] transition cursor-pointer"
           >
             取消
           </button>

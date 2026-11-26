@@ -181,7 +181,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
   return (
     <div
       id="dish-image-preview-lightbox"
-      className="fixed inset-0 z-100 bg-neutral-950/90 backdrop-blur-md flex flex-col justify-between select-none animate-in fade-in duration-normal"
+      className="fixed inset-0 z-100 bg-[#001020]/90 backdrop-blur-md flex flex-col justify-between select-none animate-in fade-in duration-normal"
       onMouseUp={handleMouseUp}
     >
       {/* 1. Top Bar */}
@@ -204,7 +204,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
           </div>
 
           {dishes.length > 0 && currentIndex >= 0 && (
-            <span className="text-xs text-neutral-400 font-mono hidden sm:inline-block">
+            <span className="text-xs text-[#8A9096] tabular-nums hidden sm:inline-block">
               ({currentIndex + 1} / {dishes.length})
             </span>
           )}
@@ -217,7 +217,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
             <button
               type="button"
               onClick={() => setScale((s) => Math.max(s - 0.25, 0.5))}
-              className="p-1.5 hover:bg-white/20 text-neutral-200 hover:text-white rounded cursor-pointer transition-colors"
+              className="p-1.5 hover:bg-white/20 text-[#E2E2DF] hover:text-white rounded cursor-pointer transition-colors"
               title="缩小 (-)"
             >
               <ZoomOut className="w-4 h-4" />
@@ -225,7 +225,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
             <button
               type="button"
               onClick={handleToggleZoom}
-              className="px-2 py-1 hover:bg-white/20 text-neutral-200 hover:text-white rounded cursor-pointer font-mono font-bold text-[11px] transition-colors"
+              className="px-2 py-1 hover:bg-white/20 text-[#E2E2DF] hover:text-white rounded cursor-pointer tabular-nums font-bold text-[11px] transition-colors"
               title="切换 1x / 1.8x"
             >
               {Math.round(scale * 100)}%
@@ -233,7 +233,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
             <button
               type="button"
               onClick={() => setScale((s) => Math.min(s + 0.25, 3.5))}
-              className="p-1.5 hover:bg-white/20 text-neutral-200 hover:text-white rounded cursor-pointer transition-colors"
+              className="p-1.5 hover:bg-white/20 text-[#E2E2DF] hover:text-white rounded cursor-pointer transition-colors"
               title="放大 (+)"
             >
               <ZoomIn className="w-4 h-4" />
@@ -244,7 +244,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
           <button
             type="button"
             onClick={() => setRotation((r) => (r + 90) % 360)}
-            className="p-2 bg-white/10 hover:bg-white/20 text-neutral-200 hover:text-white rounded-[4px] cursor-pointer transition-colors border border-white/10"
+            className="p-2 bg-white/10 hover:bg-white/20 text-[#E2E2DF] hover:text-white rounded-[4px] cursor-pointer transition-colors border border-white/10"
             title="顺时针旋转 90° (R)"
           >
             <RotateCw className="w-4 h-4" />
@@ -257,7 +257,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
             className={`p-2 rounded-[4px] cursor-pointer transition-colors border ${
               showInfoPanel
                 ? 'bg-amber-600/80 text-white border-amber-400/50'
-                : 'bg-white/10 hover:bg-white/20 text-neutral-200 hover:text-white border-white/10'
+                : 'bg-white/10 hover:bg-white/20 text-[#E2E2DF] hover:text-white border-white/10'
             }`}
             title={showInfoPanel ? '隐藏菜品详情面板' : '展开菜品详情面板'}
           >
@@ -268,7 +268,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
           <button
             type="button"
             onClick={handleOpenExternal}
-            className="p-2 bg-white/10 hover:bg-white/20 text-neutral-200 hover:text-white rounded-[4px] cursor-pointer transition-colors border border-white/10 hidden sm:block"
+            className="p-2 bg-white/10 hover:bg-white/20 text-[#E2E2DF] hover:text-white rounded-[4px] cursor-pointer transition-colors border border-white/10 hidden sm:block"
             title="在新标签页中打开原图"
           >
             <ExternalLink className="w-4 h-4" />
@@ -278,7 +278,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
           <button
             type="button"
             onClick={handleCopyImageUrl}
-            className="p-2 bg-white/10 hover:bg-white/20 text-neutral-200 hover:text-white rounded-[4px] cursor-pointer transition-colors border border-white/10"
+            className="p-2 bg-white/10 hover:bg-white/20 text-[#E2E2DF] hover:text-white rounded-[4px] cursor-pointer transition-colors border border-white/10"
             title="复制图片外链"
           >
             <Copy className="w-4 h-4" />
@@ -344,20 +344,20 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
           onClick={handleToggleZoom}
         >
           {imageError ? (
-            <div className="bg-neutral-900 border border-neutral-700 p-8 rounded-lg text-center text-neutral-400 space-y-3 max-w-md shadow-2xl">
+            <div className="bg-[#111827] border border-[#5A5854] p-8 rounded-lg text-center text-[#8A9096] space-y-3 max-w-md shadow-2xl">
               <Info className="w-12 h-12 mx-auto text-amber-500" />
               <div className="text-white font-bold text-base">{dish.name}</div>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-[#8A9096]">
                 图片资源载入异常，可能是网络限制或链接格式问题。
               </p>
-              <div className="text-[11px] font-mono text-neutral-500 truncate max-w-xs mx-auto">
+              <div className="text-[11px] tabular-nums text-[#71767B] truncate max-w-xs mx-auto">
                 {dish.imageUrl}
               </div>
               <div className="flex items-center justify-center gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setImageError(false)}
-                  className="px-3 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-white rounded text-xs cursor-pointer"
+                  className="px-3 py-1.5 bg-[#111827] hover:bg-[#5A5854] text-white rounded text-xs cursor-pointer"
                 >
                   重新加载
                 </button>
@@ -384,28 +384,28 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
 
       {/* 3. Bottom Information & Action Bar */}
       {showInfoPanel && (
-        <div className="p-3 sm:p-4 bg-neutral-900/95 border-t border-neutral-800 text-neutral-200 z-20 shrink-0 backdrop-blur-md">
+        <div className="p-3 sm:p-4 bg-[#111827]/95 border-t border-[#111827] text-[#E2E2DF] z-20 shrink-0 backdrop-blur-md">
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
             {/* Left: Dish Meta */}
             <div className="space-y-1 min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-bold text-base text-white">{dish.name}</span>
-                <span className="text-xs text-neutral-400 font-sans">{dish.enName}</span>
-                <span className="px-2 py-0.5 rounded text-[11px] bg-neutral-800 text-neutral-300 font-mono border border-neutral-700">
+                <span className="text-xs text-[#8A9096] font-sans">{dish.enName}</span>
+                <span className="px-2 py-0.5 rounded text-[11px] bg-[#111827] text-[#E2E2DF] tabular-nums border border-[#5A5854]">
                   {dish.category} {dish.subCategoryName ? `· ${dish.subCategoryName}` : ''}
                 </span>
-                <span className="font-mono font-bold text-emerald-400 text-sm">
+                <span className="tabular-nums font-bold text-emerald-400 text-sm">
                   ¥{dish.price.toFixed(2)}
                 </span>
                 {dish.originalPrice && (
-                  <span className="text-xs text-neutral-500 line-through font-mono">
+                  <span className="text-xs text-[#71767B] line-through tabular-nums">
                     ¥{dish.originalPrice.toFixed(2)}
                   </span>
                 )}
               </div>
 
               {/* Parameters & SOP snippet */}
-              <div className="flex items-center gap-2 text-xs flex-wrap text-neutral-300">
+              <div className="flex items-center gap-2 text-xs flex-wrap text-[#E2E2DF]">
                 <span className="flex items-center gap-1 bg-red-950/60 text-red-300 border border-red-800/40 px-1.5 py-0.5 rounded text-[11px]">
                   <Flame className="w-3 h-3 text-red-400" />
                   <span>{dish.spicinessLevel || '标准辣度'}</span>
@@ -417,12 +417,12 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
                   <ChefHat className="w-3 h-3 text-emerald-400" />
                   <span>{dish.cookingStyle || '炭火现烤'}</span>
                 </span>
-                <span className="flex items-center gap-1 text-neutral-400 font-mono text-[11px]">
+                <span className="flex items-center gap-1 text-[#8A9096] tabular-nums text-[11px]">
                   <Clock className="w-3 h-3" />
                   <span>{dish.prepTime || '约8m'}</span>
                 </span>
                 {dish.craftStandardNote && (
-                  <span className="text-neutral-400 text-[11px] truncate max-w-xs italic hidden lg:inline-block">
+                  <span className="text-[#8A9096] text-[11px] truncate max-w-xs italic hidden lg:inline-block">
                     "{dish.craftStandardNote}"
                   </span>
                 )}
@@ -462,7 +462,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
                     onClose();
                     onEditDish(dish);
                   }}
-                  className="px-3 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-white rounded-[3px] font-semibold text-xs flex items-center gap-1.5 cursor-pointer border border-neutral-700 transition-colors shadow-xs"
+                  className="px-3 py-1.5 bg-[#111827] hover:bg-[#5A5854] text-white rounded-[3px] font-semibold text-xs flex items-center gap-1.5 cursor-pointer border border-[#5A5854] transition-colors shadow-xs"
                 >
                   <Sliders className="w-3.5 h-3.5 text-emerald-400" />
                   <span>配置参数</span>

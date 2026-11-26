@@ -49,19 +49,19 @@ function useIsDesktop(): boolean {
 /** 手机端：极简安全占位 —— 不渲染任何可触发硬件指令的控件 */
 const MobilePlaceholder: React.FC = () => (
   <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4 px-6 text-center select-none">
-    <div className="w-12 h-12 rounded-xl border border-neutral-300 bg-white flex items-center justify-center">
-      <span className="text-[13px] font-black tracking-tight text-neutral-900">UR</span>
+    <div className="w-12 h-12 rounded-xl border border-[#E2E2DF] bg-white flex items-center justify-center">
+      <span className="text-[13px] font-black tracking-tight text-[#111827]">UR</span>
     </div>
     <div className="space-y-1">
-      <h2 className="text-sm font-bold text-neutral-900 tracking-tight">URBAN RADAR 档口打印集群</h2>
-      <p className="text-[11px] text-neutral-500">工业硬件调度中枢 · 桌面端专用</p>
+      <h2 className="text-sm font-bold text-[#111827] tracking-tight">URBAN RADAR 档口打印集群</h2>
+      <p className="text-[11px] text-[#71767B]">工业硬件调度中枢 · 桌面端专用</p>
     </div>
-    <div className="max-w-[300px] rounded-xl border border-neutral-200 bg-white px-4 py-3">
-      <p className="text-[11px] leading-relaxed text-neutral-600">
+    <div className="max-w-[300px] rounded-xl border border-[#E2E2DF] bg-white px-4 py-3">
+      <p className="text-[11px] leading-relaxed text-[#5A5854]">
         本模块含切刀复位、出纸测试、蓝牙解绑等
-        <span className="font-bold text-neutral-900">破坏性硬件指令</span>
+        <span className="font-bold text-[#111827]">破坏性硬件指令</span>
         ，为避免手持设备误触，请在
-        <span className="font-bold text-neutral-900"> ≥ 768px </span>
+        <span className="font-bold text-[#111827]"> ≥ 768px </span>
         的工控宽屏终端上使用。
       </p>
     </div>

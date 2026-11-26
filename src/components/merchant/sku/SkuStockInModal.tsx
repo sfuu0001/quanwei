@@ -173,7 +173,7 @@ export const SkuStockInModal: React.FC<SkuStockInModalProps> = ({
                   type="text"
                   value={form.batchNo}
                   onChange={(e) => setForm({ ...form, batchNo: e.target.value })}
-                  className="w-full h-8 px-2 bg-card-bg border border-border-main rounded-console font-mono font-label-sm text-text-prominent focus:outline-none focus:border-dark-container"
+                  className="w-full h-8 px-2 bg-card-bg border border-border-main rounded-console tabular-nums font-label-sm text-text-prominent focus:outline-none focus:border-dark-container"
                 />
               </div>
 
@@ -189,7 +189,7 @@ export const SkuStockInModal: React.FC<SkuStockInModalProps> = ({
 
               <div>
                 <label className={labelCls}>预计保质到期</label>
-                <div className="bg-page-bg border border-border-main rounded-console h-8 px-2 flex items-center font-mono font-label-sm text-text-secondary">
+                <div className="bg-page-bg border border-border-main rounded-console h-8 px-2 flex items-center tabular-nums font-label-sm text-text-secondary">
                   {expiryDate}
                 </div>
               </div>

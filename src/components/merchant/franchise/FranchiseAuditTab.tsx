@@ -271,7 +271,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
           <div>
             <div className="flex items-center gap-2">
               <h4 className="text-sm font-bold tracking-tight">门店督导巡检品质评估与履约保证金</h4>
-              <span className="text-[10px] px-1.5 py-0.5 bg-indigo-400/20 text-indigo-300 font-mono">
+              <span className="text-[10px] px-1.5 py-0.5 bg-indigo-400/20 text-indigo-300 tabular-nums">
                 Store Audit & Escrow
               </span>
             </div>
@@ -330,7 +330,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
         <div className="p-3 bg-white border border-slate-200">
           <span className="text-[11px] text-slate-500 block">综合巡检均分</span>
-          <div className="text-xl font-black text-slate-900 font-mono mt-0.5">
+          <div className="text-xl font-black text-slate-900 tabular-nums mt-0.5">
             {summary.avgScore} <span className="text-xs font-normal">分</span>
           </div>
           <span className="text-[10px] text-slate-400 mt-1 block">共 {summary.totalInspections} 次巡检</span>
@@ -338,7 +338,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
 
         <div className="p-3 bg-white border border-slate-200">
           <span className="text-[11px] text-emerald-700 font-medium block">等阶分布 (A/B)</span>
-          <div className="text-lg font-black text-emerald-600 font-mono mt-0.5">
+          <div className="text-lg font-black text-emerald-600 tabular-nums mt-0.5">
             {summary.gradeA} / {summary.gradeB}
           </div>
           <span className="text-[10px] text-emerald-600/80 mt-1 block">A级优秀 / B级达标</span>
@@ -346,7 +346,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
 
         <div className="p-3 bg-white border border-slate-200">
           <span className="text-[11px] text-amber-700 font-medium block">待限期整改 (C/D)</span>
-          <div className="text-xl font-black text-amber-600 font-mono mt-0.5">
+          <div className="text-xl font-black text-amber-600 tabular-nums mt-0.5">
             {summary.pendingRectifications} <span className="text-xs font-normal">单</span>
           </div>
           <span className="text-[10px] text-amber-600/80 mt-1 block">需限期复查闭环</span>
@@ -354,7 +354,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
 
         <div className="p-3 bg-white border border-slate-200">
           <span className="text-[11px] text-rose-700 font-medium block">累计违约罚金</span>
-          <div className="text-base font-black text-rose-600 font-mono mt-0.5">
+          <div className="text-base font-black text-rose-600 tabular-nums mt-0.5">
             ¥{summary.totalPenalties.toFixed(2)}
           </div>
           <span className="text-[10px] text-slate-400 mt-1 block">从保证金账户扣除</span>
@@ -362,7 +362,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
 
         <div className="p-3 bg-white border border-slate-200">
           <span className="text-[11px] text-slate-500 block">履约保证金余额</span>
-          <div className="text-base font-black text-indigo-700 font-mono mt-0.5">
+          <div className="text-base font-black text-indigo-700 tabular-nums mt-0.5">
             ¥{summary.depositBalance.toLocaleString()}
           </div>
           <span className="text-[10px] text-slate-400 mt-1 block">应缴门槛: ¥{summary.depositRequired.toLocaleString()}</span>
@@ -480,12 +480,12 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                       <div>
                         <div className="flex items-center gap-2">
                           <h4 className="font-bold text-sm text-slate-900">{card.franchiseeName}</h4>
-                          <span className="font-mono text-xs px-1.5 py-0.5 bg-slate-100 text-indigo-700 border border-slate-200 font-semibold">
+                          <span className="tabular-nums text-xs px-1.5 py-0.5 bg-slate-100 text-indigo-700 border border-slate-200 font-semibold">
                             {card.truckId}
                           </span>
                         </div>
                         <div className="text-xs text-slate-500 flex items-center gap-2 mt-0.5">
-                          <span>巡检单号: <strong className="font-mono text-slate-800">{card.inspectionNo}</strong></span>
+                          <span>巡检单号: <strong className="tabular-nums text-slate-800">{card.inspectionNo}</strong></span>
                           <span>|</span>
                           <span>督导: {card.inspectorName}</span>
                           <span>|</span>
@@ -575,7 +575,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                           >
                             <div className="flex items-center justify-between font-bold text-slate-900">
                               <span>{cat.categoryName}</span>
-                              <span className="font-mono text-indigo-700">
+                              <span className="tabular-nums text-indigo-700">
                                 {cat.currentScore} / {cat.maxScore}分
                               </span>
                             </div>
@@ -625,7 +625,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
             <h4 className="font-bold text-sm text-slate-900">录入线下门店实地督导巡检评分卡</h4>
             <div className="flex items-center gap-2">
               <span className="text-xs text-slate-500">实时计算总分:</span>
-              <span className="text-lg font-black font-mono text-indigo-700">{calculatedScore}分</span>
+              <span className="text-lg font-black tabular-nums text-indigo-700">{calculatedScore}分</span>
               <span
                 className={`px-2 py-0.5 text-xs font-black border ${
                   calculatedGrade === 'A'
@@ -662,7 +662,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                 type="text"
                 value={newTruckId}
                 onChange={(e) => setNewTruckId(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 font-mono text-xs focus:outline-hidden"
+                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums text-xs focus:outline-hidden"
               />
             </div>
 
@@ -685,7 +685,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                 <div key={cat.categoryKey} className="border border-slate-200 p-3 bg-slate-50 space-y-2">
                   <div className="font-bold text-xs text-slate-900 border-b border-slate-200 pb-1 flex justify-between">
                     <span>{cat.categoryName}</span>
-                    <span className="font-mono text-slate-500">上限 {cat.maxScore}分</span>
+                    <span className="tabular-nums text-slate-500">上限 {cat.maxScore}分</span>
                   </div>
 
                   <div className="space-y-2">
@@ -749,7 +749,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                 type="number"
                 value={penaltyInput}
                 onChange={(e) => setPenaltyInput(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 font-mono font-bold text-rose-700 text-xs focus:outline-hidden"
+                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums font-bold text-rose-700 text-xs focus:outline-hidden"
               />
               <p className="text-[10px] text-slate-400 mt-1">
                 若输入扣罚金额，系统将在提交后自动在加盟商履约保证金账本中扣减对应款项并记录留痕。
@@ -795,7 +795,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
               <tbody className="divide-y divide-slate-100">
                 {depositRecords.map((rec) => (
                   <tr key={rec.id} className="hover:bg-slate-50/70 transition-colors">
-                    <td className="py-2.5 px-3 font-mono text-slate-500">{rec.id}</td>
+                    <td className="py-2.5 px-3 tabular-nums text-slate-500">{rec.id}</td>
                     <td className="py-2.5 px-3 font-semibold text-slate-800">{rec.franchiseeName}</td>
                     <td className="py-2.5 px-3">
                       {rec.type === 'initial_deposit' && (
@@ -815,18 +815,18 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                       )}
                     </td>
                     <td
-                      className={`py-2.5 px-3 text-right font-mono font-bold ${
+                      className={`py-2.5 px-3 text-right tabular-nums font-bold ${
                         rec.type === 'penalty_deduction' ? 'text-rose-600' : 'text-emerald-600'
                       }`}
                     >
                       {rec.type === 'penalty_deduction' ? '-' : '+'}¥{rec.amount.toLocaleString()}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono font-black text-indigo-700">
+                    <td className="py-2.5 px-3 text-right tabular-nums font-black text-indigo-700">
                       ¥{rec.balanceAfter.toLocaleString()}
                     </td>
                     <td className="py-2.5 px-3 text-slate-600 max-w-xs truncate">{rec.reason}</td>
                     <td className="py-2.5 px-3 text-slate-500">{rec.operator}</td>
-                    <td className="py-2.5 px-3 font-mono text-slate-400">{rec.createdAt}</td>
+                    <td className="py-2.5 px-3 tabular-nums text-slate-400">{rec.createdAt}</td>
                   </tr>
                 ))}
               </tbody>
@@ -854,7 +854,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
             </div>
 
             <p className="text-xs text-slate-600">
-              巡检单号: <strong className="font-mono">{rectifyModalCard.inspectionNo}</strong> ·{' '}
+              巡检单号: <strong className="tabular-nums">{rectifyModalCard.inspectionNo}</strong> ·{' '}
               {rectifyModalCard.franchiseeName}
             </p>
 
@@ -923,7 +923,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                 type="number"
                 value={replenishAmount}
                 onChange={(e) => setReplenishAmount(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 font-mono font-bold text-base text-emerald-700"
+                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums font-bold text-base text-emerald-700"
               />
             </div>
 

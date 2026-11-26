@@ -75,23 +75,23 @@ export const MerchantHardwareHubModal: React.FC<MerchantHardwareHubModalProps> =
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 8 }}
           transition={{ duration: 0.18, ease: 'easeOut' }}
-          className="relative z-10 w-full max-w-lg bg-white rounded-xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col max-h-[90vh]"
+          className="relative z-10 w-full max-w-lg bg-white rounded-xl shadow-2xl border border-[#E2E2DF] overflow-hidden flex flex-col max-h-[90vh]"
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 bg-[#fafaf8] border-b border-neutral-200">
+          <div className="flex items-center justify-between px-4 py-3 bg-[#fafaf8] border-b border-[#E2E2DF]">
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-[#2b593f] text-white flex items-center justify-center">
                 <Sliders className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-neutral-900">硬件与多端协同中枢</h3>
-                <p className="text-[11px] text-neutral-500">蓝牙音箱 · 扫码枪 · 云同步 · 员工保活</p>
+                <h3 className="text-sm font-bold text-[#111827]">硬件与多端协同中枢</h3>
+                <p className="text-[11px] text-[#71767B]">蓝牙音箱 · 扫码枪 · 云同步 · 员工保活</p>
               </div>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="p-1 rounded-md text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 transition-colors cursor-pointer"
+              className="p-1 rounded-md text-[#8A9096] hover:text-[#5A5854] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -100,21 +100,21 @@ export const MerchantHardwareHubModal: React.FC<MerchantHardwareHubModalProps> =
           {/* Body */}
           <div className="p-4 overflow-y-auto space-y-3.5">
             {/* 1. 员工指纹与安全账号状态 */}
-            <div className="p-3 bg-neutral-50 rounded-lg border border-neutral-200/90 space-y-2">
+            <div className="p-3 bg-[#FCFCFB] rounded-lg border border-[#E2E2DF]/90 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-neutral-800 flex items-center gap-1.5">
+                <span className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
                   <Smartphone className="w-3.5 h-3.5 text-emerald-700" />
                   <span>当前在岗账号</span>
                 </span>
-                <span className="text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-300/60 px-1.5 py-0.5 rounded font-mono font-bold flex items-center gap-0.5">
+                <span className="text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-300/60 px-1.5 py-0.5 rounded tabular-nums font-bold flex items-center gap-0.5">
                   <Fingerprint className="w-3 h-3 text-emerald-700" />
                   <span>指纹保活</span>
                 </span>
               </div>
               <div className="flex items-center justify-between text-xs pt-1">
                 <div>
-                  <span className="font-bold text-neutral-900">{merchantSession?.name || '张伟 (店长)'}</span>
-                  <span className="text-neutral-500 font-mono ml-2">
+                  <span className="font-bold text-[#111827]">{merchantSession?.name || '张伟 (店长)'}</span>
+                  <span className="text-[#71767B] tabular-nums ml-2">
                     {merchantSession?.phone ? maskPhoneNumber(merchantSession.phone) : '138****8000'}
                   </span>
                 </div>
@@ -184,22 +184,22 @@ export const MerchantHardwareHubModal: React.FC<MerchantHardwareHubModalProps> =
                   onClose();
                   onOpenBluetoothModal();
                 }}
-                className="p-3 bg-white hover:bg-neutral-50 rounded-lg border border-neutral-200 transition cursor-pointer shadow-2xs group flex flex-col justify-between"
+                className="p-3 bg-white hover:bg-[#FCFCFB] rounded-lg border border-[#E2E2DF] transition cursor-pointer shadow-2xs group flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
                     <Bluetooth className={`w-4 h-4 ${
-                      activeBtDevice?.status === 'connected' ? 'text-blue-600' : 'text-neutral-500'
+                      activeBtDevice?.status === 'connected' ? 'text-blue-600' : 'text-[#71767B]'
                     }`} />
-                    <span className="text-xs font-bold text-neutral-900">蓝牙音箱控制</span>
+                    <span className="text-xs font-bold text-[#111827]">蓝牙音箱控制</span>
                   </div>
                   <span className={`w-2 h-2 rounded-full ${
-                    activeBtDevice?.status === 'connected' ? 'bg-emerald-500 animate-pulse' : 'bg-neutral-300'
+                    activeBtDevice?.status === 'connected' ? 'bg-emerald-500 animate-pulse' : 'bg-[#E2E2DF]'
                   }`} />
                 </div>
-                <div className="mt-2 text-[11px] text-neutral-600">
+                <div className="mt-2 text-[11px] text-[#5A5854]">
                   <div className="truncate">设备: {activeBtDevice?.status === 'connected' ? activeBtDevice.name : '未连接'}</div>
-                  <div className="text-[10px] text-neutral-500 mt-0.5">
+                  <div className="text-[10px] text-[#71767B] mt-0.5">
                     路由: {btConfig.routingMode === 'voice_only' ? '仅系统语音播报' : '统一混合播报'}
                   </div>
                 </div>
@@ -215,18 +215,18 @@ export const MerchantHardwareHubModal: React.FC<MerchantHardwareHubModalProps> =
                   onClose();
                   onOpenScanner();
                 }}
-                className="p-3 bg-white hover:bg-neutral-50 rounded-lg border border-neutral-200 transition cursor-pointer shadow-2xs group flex flex-col justify-between"
+                className="p-3 bg-white hover:bg-[#FCFCFB] rounded-lg border border-[#E2E2DF] transition cursor-pointer shadow-2xs group flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
                     <Barcode className="w-4 h-4 text-emerald-700" />
-                    <span className="text-xs font-bold text-neutral-900">智能扫码枪控制台</span>
+                    <span className="text-xs font-bold text-[#111827]">智能扫码枪控制台</span>
                   </div>
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 </div>
-                <div className="mt-2 text-[11px] text-neutral-600">
+                <div className="mt-2 text-[11px] text-[#5A5854]">
                   <div>USB / 无线扫码协议已就绪</div>
-                  <div className="text-[10px] text-neutral-500 mt-0.5">支持 13 位标准条码与自编码校验</div>
+                  <div className="text-[10px] text-[#71767B] mt-0.5">支持 13 位标准条码与自编码校验</div>
                 </div>
                 <div className="mt-2.5 text-[11px] font-bold text-emerald-700 group-hover:underline flex items-center gap-1">
                   <span>打开扫码工作台</span>
@@ -240,18 +240,18 @@ export const MerchantHardwareHubModal: React.FC<MerchantHardwareHubModalProps> =
                   onClose();
                   onOpenCloudbaseModal();
                 }}
-                className="p-3 bg-white hover:bg-neutral-50 rounded-lg border border-neutral-200 transition cursor-pointer shadow-2xs group flex flex-col justify-between"
+                className="p-3 bg-white hover:bg-[#FCFCFB] rounded-lg border border-[#E2E2DF] transition cursor-pointer shadow-2xs group flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
                     <Cloud className="w-4 h-4 text-sky-600" />
-                    <span className="text-xs font-bold text-neutral-900">腾讯云数据同步</span>
+                    <span className="text-xs font-bold text-[#111827]">腾讯云数据同步</span>
                   </div>
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 </div>
-                <div className="mt-2 text-[11px] text-neutral-600">
+                <div className="mt-2 text-[11px] text-[#5A5854]">
                   <div>环境: tc100-d9gz0e2ko5929e360</div>
-                  <div className="text-[10px] text-neutral-500 mt-0.5">COS 与云端数据库双向热同步</div>
+                  <div className="text-[10px] text-[#71767B] mt-0.5">COS 与云端数据库双向热同步</div>
                 </div>
                 <div className="mt-2.5 text-[11px] font-bold text-sky-700 group-hover:underline flex items-center gap-1">
                   <span>查看同步配置</span>
@@ -265,18 +265,18 @@ export const MerchantHardwareHubModal: React.FC<MerchantHardwareHubModalProps> =
                   onClose();
                   onOpenMessageForm();
                 }}
-                className="p-3 bg-white hover:bg-neutral-50 rounded-lg border border-neutral-200 transition cursor-pointer shadow-2xs group flex flex-col justify-between"
+                className="p-3 bg-white hover:bg-[#FCFCFB] rounded-lg border border-[#E2E2DF] transition cursor-pointer shadow-2xs group flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
                     <MessageSquareText className="w-4 h-4 text-emerald-700" />
-                    <span className="text-xs font-bold text-neutral-900">历史订单在线消息</span>
+                    <span className="text-xs font-bold text-[#111827]">历史订单在线消息</span>
                   </div>
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 </div>
-                <div className="mt-2 text-[11px] text-neutral-600">
+                <div className="mt-2 text-[11px] text-[#5A5854]">
                   <div>查看食客与骑手实时双向沟通</div>
-                  <div className="text-[10px] text-neutral-500 mt-0.5">支持异常单据极速客服介入</div>
+                  <div className="text-[10px] text-[#71767B] mt-0.5">支持异常单据极速客服介入</div>
                 </div>
                 <div className="mt-2.5 text-[11px] font-bold text-emerald-700 group-hover:underline flex items-center gap-1">
                   <span>打开消息表单</span>
@@ -286,13 +286,13 @@ export const MerchantHardwareHubModal: React.FC<MerchantHardwareHubModalProps> =
             </div>
 
             {/* 3. 语音广播控制 */}
-            <div className="p-3 bg-neutral-50 rounded-lg border border-neutral-200">
+            <div className="p-3 bg-[#FCFCFB] rounded-lg border border-[#E2E2DF]">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-neutral-900 flex items-center gap-1.5">
-                  <Volume2 className="w-3.5 h-3.5 text-neutral-700" />
+                <span className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
+                  <Volume2 className="w-3.5 h-3.5 text-[#5A5854]" />
                   <span>语音播报与音量设置</span>
                 </span>
-                <span className="text-[10px] text-neutral-500">双语 TTS 语音库</span>
+                <span className="text-[10px] text-[#71767B]">双语 TTS 语音库</span>
               </div>
               <MerchantVoiceControls showToast={showToast} />
             </div>
@@ -304,7 +304,7 @@ export const MerchantHardwareHubModal: React.FC<MerchantHardwareHubModalProps> =
                 onClose();
                 onSwitchToRider();
               }}
-              className="w-full py-2.5 bg-neutral-900 hover:bg-black text-white rounded-lg text-xs font-bold transition cursor-pointer flex items-center justify-center gap-2 shadow-xs"
+              className="w-full py-2.5 bg-[#111827] hover:bg-black text-white rounded-lg text-xs font-bold transition cursor-pointer flex items-center justify-center gap-2 shadow-xs"
             >
               <Bike className="w-4 h-4" />
               <span>切换至专送骑手端配送界面</span>
@@ -312,11 +312,11 @@ export const MerchantHardwareHubModal: React.FC<MerchantHardwareHubModalProps> =
           </div>
 
           {/* Footer */}
-          <div className="px-4 py-2.5 bg-neutral-50 border-t border-neutral-200 flex justify-end">
+          <div className="px-4 py-2.5 bg-[#FCFCFB] border-t border-[#E2E2DF] flex justify-end">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-1.5 rounded-lg bg-white border border-neutral-300 text-xs font-bold text-neutral-700 hover:bg-neutral-100 transition-colors cursor-pointer"
+              className="px-4 py-1.5 rounded-lg bg-white border border-[#E2E2DF] text-xs font-bold text-[#5A5854] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
             >
               完成并收起
             </button>

@@ -73,7 +73,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({ order, onClose, 
         {/* Modal Body */}
         <div className="p-4 space-y-3.5 text-[13px] text-[#334155] max-h-[75vh] overflow-y-auto">
           {/* Order Info Summary */}
-          <div className="flex items-center justify-between p-2.5 rounded-[4px] bg-[#f1f5f9] font-mono text-[12px]">
+          <div className="flex items-center justify-between p-2.5 rounded-[4px] bg-[#f1f5f9] tabular-nums text-[12px]">
             <span>渠道: <strong>{order.channelLabel}</strong></span>
             <span>时间: <strong>{order.createdAt}</strong></span>
             <span>状态: <strong>{order.statusText}</strong></span>
@@ -129,7 +129,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({ order, onClose, 
                     >
                       -
                     </motion.button>
-                    <span className="font-mono font-bold text-[13px] w-6 text-center text-[#0f172a]">
+                    <span className="tabular-nums font-bold text-[13px] w-6 text-center text-[#0f172a]">
                       {item.quantity}
                     </span>
                     <motion.button

@@ -337,7 +337,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                   referrerPolicy="no-referrer"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-neutral-100 text-neutral-400">
+                <div className="w-full h-full flex items-center justify-center bg-[#F6F6F4] text-[#8A9096]">
                   <ImageIcon className="w-4 h-4" />
                 </div>
               )}
@@ -355,7 +355,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="text-[#787774] hover:text-black p-1 rounded hover:bg-neutral-200 cursor-pointer"
+            className="text-[#787774] hover:text-black p-1 rounded hover:bg-[#E2E2DF] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -428,7 +428,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#2b593f]" />
                 <span>替换后即时预览</span>
                 {fileMeta && (
-                  <span className="text-[10px] text-emerald-700 bg-emerald-100 px-1 rounded font-mono">
+                  <span className="text-[10px] text-emerald-700 bg-emerald-100 px-1 rounded tabular-nums">
                     {fileMeta.size}
                   </span>
                 )}
@@ -472,7 +472,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                 className={`p-6 border-2 border-dashed rounded-[4px] text-center cursor-pointer transition flex flex-col items-center justify-center gap-2 ${
                   isDragOver
                     ? 'border-emerald-600 bg-emerald-50 text-emerald-900 scale-[1.01]'
-                    : 'border-[#d3d1cb] hover:border-[#2b593f] bg-[#fbfbfa] hover:bg-white text-neutral-600'
+                    : 'border-[#d3d1cb] hover:border-[#2b593f] bg-[#fbfbfa] hover:bg-white text-[#5A5854]'
                 }`}
               >
                 <div className="w-10 h-10 rounded-full bg-emerald-100/80 text-emerald-800 flex items-center justify-center shadow-xs">
@@ -503,7 +503,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                     <ImageIcon className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                     <span className="font-bold">已载入:</span>
                     <span className="truncate">{fileMeta.name}</span>
-                    <span className="font-mono text-emerald-700">({fileMeta.size})</span>
+                    <span className="tabular-nums text-emerald-700">({fileMeta.size})</span>
                   </div>
                   <button
                     type="button"
@@ -531,7 +531,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                   className={`px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer whitespace-nowrap ${
                     selectedGalleryCat === 'all'
                       ? 'bg-[#37352f] text-white'
-                      : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
+                      : 'bg-[#F6F6F4] text-[#5A5854] hover:bg-[#E2E2DF]'
                   }`}
                 >
                   全部精选
@@ -544,7 +544,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                     className={`px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer whitespace-nowrap ${
                       selectedGalleryCat === cat.category
                         ? 'bg-[#2b593f] text-white'
-                        : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
+                        : 'bg-[#F6F6F4] text-[#5A5854] hover:bg-[#E2E2DF]'
                     }`}
                   >
                     {cat.categoryLabel}
@@ -615,7 +615,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                     value={inputUrl}
                     onChange={(e) => setInputUrl(e.target.value)}
                     placeholder="https://images.unsplash.com/... 或 https://your-cdn.com/dish.jpg"
-                    className="w-full p-2 bg-[#f7f7f5] border border-[#d3d1cb] rounded-[3px] focus:outline-none focus:border-[#37352f] text-xs font-mono"
+                    className="w-full p-2 bg-[#f7f7f5] border border-[#d3d1cb] rounded-[3px] focus:outline-none focus:border-[#37352f] text-xs tabular-nums"
                   />
                   <button
                     type="button"

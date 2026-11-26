@@ -212,7 +212,7 @@ const OmniPickupActions: React.FC<{
         <>
           <div className="flex items-center justify-between gap-2">
             <span className="text-slate-500">取餐核对码</span>
-            <span className="font-mono font-black text-slate-900 tracking-wider">{displayCode}</span>
+            <span className="tabular-nums font-black text-slate-900 tracking-wider">{displayCode}</span>
           </div>
 
           <div className="flex items-center gap-1.5 flex-wrap">
@@ -261,7 +261,7 @@ const OmniPickupActions: React.FC<{
                     placeholder="输入 4 位核对码"
                     inputMode="numeric"
                     autoFocus
-                    className="w-full font-mono text-center text-base font-bold border border-slate-300 rounded-[3px] px-2 py-1.5 outline-none focus:border-[#006699]"
+                    className="w-full tabular-nums text-center text-base font-bold border border-slate-300 rounded-[3px] px-2 py-1.5 outline-none focus:border-[#006699]"
                   />
                   <button
                     type="button"
@@ -306,7 +306,7 @@ const OmniPickupActions: React.FC<{
                       onChange={(e) => setPayAmount(e.target.value.replace(/[^\d.]/g, ''))}
                       inputMode="decimal"
                       autoFocus
-                      className="flex-1 min-w-0 font-mono text-center font-bold border border-slate-300 rounded-[3px] px-2 py-1.5 outline-none focus:border-[#006699]"
+                      className="flex-1 min-w-0 tabular-nums text-center font-bold border border-slate-300 rounded-[3px] px-2 py-1.5 outline-none focus:border-[#006699]"
                     />
                   </div>
                   <button
@@ -1154,7 +1154,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                   </button>
                 )}
                 {drilledOrderId && (
-                  <div className="flex items-center gap-1.5 min-w-0 font-mono text-[10.5px] text-[#006699] font-extrabold truncate">
+                  <div className="flex items-center gap-1.5 min-w-0 tabular-nums text-[10.5px] text-[#006699] font-extrabold truncate">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#006699] animate-ping shrink-0" />
                     <span className="truncate">穿透聚焦单号: #{drilledOrderId}</span>
                   </div>
@@ -1210,7 +1210,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
           <div className="h-7 px-2.5 rounded-[4px] bg-[#f0f9ff] border border-[#bae6fd] text-[#006699] text-[11px] font-bold flex items-center gap-1 shrink-0 whitespace-nowrap shadow-2xs">
             <span className="text-[#64748b]">{selectedDateLabel}</span>
             <span>·</span>
-            <span className="font-mono font-extrabold text-[11.5px]">
+            <span className="tabular-nums font-extrabold text-[11.5px]">
               <CashRegisterTicker value={filteredOrders.length} />
             </span>
             <span>笔</span>
@@ -1232,7 +1232,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
           >
             <span className="w-1.5 h-1.5 rounded-full bg-current animate-ping" />
             <span>挂账未结</span>
-            <span className="font-mono font-black text-[11px]">
+            <span className="tabular-nums font-black text-[11px]">
               <CashRegisterTicker value={counts.unpaidCredit} />
             </span>
           </button>
@@ -1314,7 +1314,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                 <div className="absolute right-0 top-full mt-1.5 w-48 bg-white rounded-[6px] border border-slate-200 shadow-xl p-1 z-40 text-[11px] font-medium animate-intro-down text-left">
                   <div className="text-[9.5px] font-bold text-slate-400 px-2 py-1 border-b border-slate-100 flex items-center justify-between">
                     <span>快捷功能配置</span>
-                    <span className="font-mono text-[9px] text-[#006699] bg-sky-50 px-1 rounded font-bold">5项工具</span>
+                    <span className="tabular-nums text-[9px] text-[#006699] bg-sky-50 px-1 rounded font-bold">5项工具</span>
                   </div>
 
                   <button
@@ -1331,7 +1331,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                       <span>首列锁定</span>
                     </span>
                     <span
-                      className={`font-mono text-[9.5px] px-1.5 py-0.2 rounded font-bold ${
+                      className={`tabular-nums text-[9.5px] px-1.5 py-0.2 rounded font-bold ${
                         isColumnLocked ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-400'
                       }`}
                     >
@@ -1357,7 +1357,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                       <span>全息抽屉</span>
                     </span>
                     <span
-                      className={`font-mono text-[9.5px] px-1.5 py-0.2 rounded font-bold ${
+                      className={`tabular-nums text-[9.5px] px-1.5 py-0.2 rounded font-bold ${
                         isDrawerPinned ? 'bg-sky-100 text-[#006699]' : 'bg-slate-100 text-slate-400'
                       }`}
                     >
@@ -1376,7 +1376,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                       <span className="material-symbols-outlined text-[14px] text-slate-500">grid_view</span>
                       <span>卡片布局</span>
                     </span>
-                    <span className="font-mono text-[9.5px] bg-slate-100 text-[#006699] px-1.5 py-0.2 rounded font-bold">
+                    <span className="tabular-nums text-[9.5px] bg-slate-100 text-[#006699] px-1.5 py-0.2 rounded font-bold">
                       {gridColumns}列网格
                     </span>
                   </button>
@@ -1401,7 +1401,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                       </span>
                       <span>云端同步</span>
                     </span>
-                    <span className="font-mono text-[9.5px] text-emerald-600 bg-emerald-50 px-1 py-0.2 rounded font-bold">
+                    <span className="tabular-nums text-[9.5px] text-emerald-600 bg-emerald-50 px-1 py-0.2 rounded font-bold">
                       即时
                     </span>
                   </button>
@@ -1421,7 +1421,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                       <span className="material-symbols-outlined text-[14px]">verified_user</span>
                       <span>风控审计</span>
                     </span>
-                    <span className="font-mono text-[9px] bg-indigo-200/60 text-indigo-800 px-1 py-0.2 rounded">
+                    <span className="tabular-nums text-[9px] bg-indigo-200/60 text-indigo-800 px-1 py-0.2 rounded">
                       核验
                     </span>
                   </button>
@@ -1490,7 +1490,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                   >
                     <span>{hasChannelFilter ? `全部 · ${activeChannel?.label}` : '全部'}</span>
                     <span
-                      className={`font-mono text-[9.5px] px-1.5 py-0.2 rounded-full font-bold leading-none ${
+                      className={`tabular-nums text-[9.5px] px-1.5 py-0.2 rounded-full font-bold leading-none ${
                         isActive
                           ? 'bg-white/20 text-white'
                           : 'bg-slate-100 text-slate-600'
@@ -1550,7 +1550,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
               >
                 <span>{tab.label}</span>
                 <span
-                  className={`font-mono text-[9.5px] px-1.5 py-0.2 rounded-full font-bold leading-none ${
+                  className={`tabular-nums text-[9.5px] px-1.5 py-0.2 rounded-full font-bold leading-none ${
                     isActive
                       ? 'bg-white/20 text-white'
                       : tab.danger
@@ -1584,7 +1584,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
           >
             <div className="text-[9.5px] font-bold text-slate-400 px-2 py-1 border-b border-slate-100 flex items-center justify-between">
               <span>渠道归一筛选</span>
-              <span className="font-mono text-[9px] text-[#006699] bg-sky-50 px-1 rounded font-bold">
+              <span className="tabular-nums text-[9px] text-[#006699] bg-sky-50 px-1 rounded font-bold">
                 {channelCounts.all}单全量
               </span>
             </div>
@@ -1616,7 +1616,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                     </div>
                     <div className="flex items-center gap-1.5">
                       <span
-                        className={`font-mono text-[9.5px] px-1.5 py-0.2 rounded font-bold ${
+                        className={`tabular-nums text-[9.5px] px-1.5 py-0.2 rounded font-bold ${
                           isSelected ? 'bg-[#006699] text-white' : 'bg-slate-100 text-slate-600'
                         }`}
                       >
@@ -1647,7 +1647,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
           >
             <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded-[4px] bg-[#006699] text-white font-mono text-[10.5px] font-bold shadow-2xs">
+                <span className="px-2 py-0.5 rounded-[4px] bg-[#006699] text-white tabular-nums text-[10.5px] font-bold shadow-2xs">
                   全息详情抽屉 {isDrawerPinned ? '· 已钉住' : ''}
                 </span>
                 <strong className="font-['Space_Grotesk'] text-[15px] font-extrabold text-slate-900">
@@ -1706,7 +1706,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                     <div className="font-bold text-[#006699]">
                       柜位: {activeDrawerOrder.pickupInfo.lockerName}
                     </div>
-                    <div className="font-mono text-slate-500 text-[11px]">
+                    <div className="tabular-nums text-slate-500 text-[11px]">
                       提货码: {activeDrawerOrder.pickupInfo.pickupCode}
                     </div>
                   </>
@@ -1727,7 +1727,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
               <div className="bg-slate-50 rounded-[6px] border border-slate-200/80 p-2.5 flex flex-col gap-1.5">
                 <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider flex items-center justify-between">
                   <span>菜品履约 ({activeDrawerOrder.items.length}项)</span>
-                  <span className="text-[9.5px] text-emerald-700 font-mono font-medium">
+                  <span className="text-[9.5px] text-emerald-700 tabular-nums font-medium">
                     UID: {activeDrawerOrder.uid || 'UID-102938'}
                   </span>
                 </div>
@@ -1753,7 +1753,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                 <div className="font-['Space_Grotesk'] font-bold text-slate-900 text-[13px]">
                   实付 ¥<CashRegisterTicker value={activeDrawerOrder.totalAmount.toFixed(2)} />
                 </div>
-                <div className="font-mono font-bold text-emerald-700 text-[11px]">
+                <div className="tabular-nums font-bold text-emerald-700 text-[11px]">
                   净得 ¥
                   <CashRegisterTicker
                     value={(
@@ -1834,7 +1834,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                         <span>#{order.id}</span>
                         <span className="material-symbols-outlined text-[13px]">launch</span>
                       </button>
-                      <div className="text-[10px] font-mono text-slate-400">
+                      <div className="text-[10px] tabular-nums text-slate-400">
                         凭条: {order.uid || order.id}
                       </div>
                     </td>
@@ -1892,7 +1892,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                       <div className="font-['Space_Grotesk'] font-bold text-slate-900 text-[13.5px]">
                         ¥{order.totalAmount.toFixed(0)}
                       </div>
-                      <div className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-1 py-0.2 rounded inline-block">
+                      <div className="text-[10px] tabular-nums font-bold text-emerald-700 bg-emerald-50 px-1 py-0.2 rounded inline-block">
                         净¥{order.netAmount.toFixed(0)}
                       </div>
                     </td>
@@ -2053,7 +2053,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
 
                       {/* 凭条编号 (单列宽松模式下展示) */}
                       {gridColumns === 1 && (
-                        <span className="font-mono text-[9.5px] text-slate-400 truncate whitespace-nowrap min-w-0">
+                        <span className="tabular-nums text-[9.5px] text-slate-400 truncate whitespace-nowrap min-w-0">
                           凭条:
                           {order.uid
                             ? order.uid.replace(/^UID-/, '')
@@ -2065,7 +2065,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                     <div className="flex items-center gap-1.5 shrink-0 flex-nowrap whitespace-nowrap">
                       {/* 划菜进度胶囊 */}
                       <span
-                        className={`px-2 py-0.5 rounded-full font-mono text-[10px] font-bold flex items-center gap-1 shrink-0 whitespace-nowrap ${
+                        className={`px-2 py-0.5 rounded-full tabular-nums text-[10px] font-bold flex items-center gap-1 shrink-0 whitespace-nowrap ${
                           isAllServed
                             ? 'bg-[#ecfdf5] border border-[#a7f3d0] text-[#059669]'
                             : 'bg-[#e0f2fe] text-[#0284c7] border border-[#bae6fd]'
@@ -2219,7 +2219,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                               {order.pickupInfo.lockerName}
                             </strong>{' '}
                             · 码:{' '}
-                            <strong className="font-mono text-slate-900 font-bold">
+                            <strong className="tabular-nums text-slate-900 font-bold">
                               {order.pickupInfo.pickupCode}
                             </strong>
                           </span>
@@ -2246,7 +2246,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                         </>
                       )}
                     </div>
-                    <span className="font-mono text-[9.5px] text-slate-400 shrink-0 flex items-center gap-0.5 whitespace-nowrap">
+                    <span className="tabular-nums text-[9.5px] text-slate-400 shrink-0 flex items-center gap-0.5 whitespace-nowrap">
                       <span className="material-symbols-outlined text-[11px]">
                         schedule
                       </span>
@@ -2308,13 +2308,13 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                   <div className="pt-1.5 flex items-center justify-between gap-1.5 flex-nowrap whitespace-nowrap min-w-0 overflow-hidden">
                     {/* 左侧：金额与高频微工具组 (对齐台位消费金额排版) */}
                     <div className="flex items-center gap-1.5 min-w-0 shrink-0">
-                      <div className="flex items-baseline gap-0.5 font-mono">
+                      <div className="flex items-baseline gap-0.5 tabular-nums">
                         <span className="text-slate-400 text-[10px] font-medium font-sans">实付:</span>
                         <strong className="font-['Space_Grotesk'] text-[#0f172a] text-[13.5px] font-bold tracking-tight">
                           ¥<CashRegisterTicker value={order.totalAmount.toFixed(0)} />
                         </strong>
                         {gridColumns === 1 && (
-                          <span className="text-emerald-700 font-mono font-bold text-[9.5px] bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200/60 ml-0.5">
+                          <span className="text-emerald-700 tabular-nums font-bold text-[9.5px] bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200/60 ml-0.5">
                             净¥<CashRegisterTicker value={order.netAmount.toFixed(0)} />
                           </span>
                         )}
@@ -2331,7 +2331,7 @@ export const OmnichannelOrdersView: React.FC<OmnichannelOrdersViewProps> = ({
                           title="广播叫号"
                         >
                           <span className="material-symbols-outlined text-[13px] text-[#ea580c]">campaign</span>
-                          <span className="font-mono text-slate-500">x<CashRegisterTicker value={order.callCount || 0} /></span>
+                          <span className="tabular-nums text-slate-500">x<CashRegisterTicker value={order.callCount || 0} /></span>
                         </button>
 
                         {/* 小票打印 */}

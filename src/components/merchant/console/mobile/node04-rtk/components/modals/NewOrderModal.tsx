@@ -223,7 +223,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
                 type="text"
                 value={tableName}
                 onChange={(e) => setTableName(e.target.value)}
-                className="w-full px-3 py-1.5 bg-[#FAF9F7] border border-[#d1d5db] rounded-[4px] font-mono text-[13px] text-[#0f172a] focus:outline-hidden focus:border-[#006699]"
+                className="w-full px-3 py-1.5 bg-[#FAF9F7] border border-[#d1d5db] rounded-[4px] tabular-nums text-[13px] text-[#0f172a] focus:outline-hidden focus:border-[#006699]"
               />
             </motion.div>
           )}
@@ -241,7 +241,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
                   type="text"
                   value={riderName}
                   onChange={(e) => setRiderName(e.target.value)}
-                  className="w-full px-3 py-1.5 bg-[#FAF9F7] border border-[#d1d5db] rounded-[4px] font-mono text-[13px] text-[#0f172a] focus:outline-hidden focus:border-[#006699]"
+                  className="w-full px-3 py-1.5 bg-[#FAF9F7] border border-[#d1d5db] rounded-[4px] tabular-nums text-[13px] text-[#0f172a] focus:outline-hidden focus:border-[#006699]"
                 />
               </div>
               <div>

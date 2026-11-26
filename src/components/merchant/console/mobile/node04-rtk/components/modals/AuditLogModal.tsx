@@ -81,28 +81,28 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
     switch (sev) {
       case 'critical':
         return (
-          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold font-mono bg-red-100 text-red-700 border border-red-200 flex items-center gap-0.5">
+          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums bg-red-100 text-red-700 border border-red-200 flex items-center gap-0.5">
             <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping"></span>
             <span>高危</span>
           </span>
         );
       case 'warning':
         return (
-          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold font-mono bg-amber-100 text-amber-700 border border-amber-200 flex items-center gap-0.5">
+          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums bg-amber-100 text-amber-700 border border-amber-200 flex items-center gap-0.5">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
             <span>预警</span>
           </span>
         );
       case 'notice':
         return (
-          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold font-mono bg-sky-100 text-sky-700 border border-sky-200">
+          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums bg-sky-100 text-sky-700 border border-sky-200">
             提醒
           </span>
         );
       case 'normal':
       default:
         return (
-          <span className="px-1.5 py-0.5 rounded text-[10px] font-medium font-mono bg-slate-100 text-slate-600">
+          <span className="px-1.5 py-0.5 rounded text-[10px] font-medium tabular-nums bg-slate-100 text-slate-600">
             常规
           </span>
         );
@@ -127,7 +127,7 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
             <div>
               <div className="flex items-center gap-1.5">
                 <h3 className="text-[13px] font-bold text-slate-900 leading-tight">全域审计与合规风控留痕</h3>
-                <span className="font-mono text-[9px] bg-sky-100 text-[#006699] px-1 rounded-[2px] font-bold">
+                <span className="tabular-nums text-[9px] bg-sky-100 text-[#006699] px-1 rounded-[2px] font-bold">
                   AUDIT
                 </span>
               </div>
@@ -150,23 +150,23 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
         <div className="grid grid-cols-4 gap-1.5 p-2.5 bg-slate-50/50 border-b border-slate-100 text-center">
           <div className="bg-white p-1.5 rounded-lg border border-slate-200/80 shadow-2xs">
             <span className="text-[9.5px] text-slate-400 block font-medium">总留痕条数</span>
-            <span className="font-mono text-[14px] font-bold text-slate-800">{logs.length}</span>
+            <span className="tabular-nums text-[14px] font-bold text-slate-800">{logs.length}</span>
           </div>
           <div className="bg-white p-1.5 rounded-lg border border-slate-200/80 shadow-2xs">
             <span className="text-[9.5px] text-red-500 block font-medium">高危/鉴权</span>
-            <span className="font-mono text-[14px] font-bold text-red-600">
+            <span className="tabular-nums text-[14px] font-bold text-red-600">
               {logs.filter((l) => l.severity === 'critical' || l.supervisorAuth?.required).length}
             </span>
           </div>
           <div className="bg-white p-1.5 rounded-lg border border-slate-200/80 shadow-2xs">
             <span className="text-[9.5px] text-amber-500 block font-medium">IoT硬件指令</span>
-            <span className="font-mono text-[14px] font-bold text-amber-600">
+            <span className="tabular-nums text-[14px] font-bold text-amber-600">
               {logs.filter((l) => l.category === 'hardware_iot').length}
             </span>
           </div>
           <div className="bg-white p-1.5 rounded-lg border border-slate-200/80 shadow-2xs">
             <span className="text-[9.5px] text-emerald-600 block font-medium">存根防篡改</span>
-            <span className="font-mono text-[11px] font-bold text-emerald-700 flex items-center justify-center gap-0.5 mt-0.5">
+            <span className="tabular-nums text-[11px] font-bold text-emerald-700 flex items-center justify-center gap-0.5 mt-0.5">
               <span className="material-symbols-outlined text-[12px]">check_circle</span>
               <span>100%</span>
             </span>
@@ -263,7 +263,7 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
                   {/* Row 1: Time, Category & Severity */}
                   <div className="flex items-center justify-between pb-1.5 border-b border-slate-100 text-[11px]">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-[11px] font-bold text-slate-700 flex items-center gap-0.5">
+                      <span className="tabular-nums text-[11px] font-bold text-slate-700 flex items-center gap-0.5">
                         <span className="material-symbols-outlined text-[12px] text-slate-400">schedule</span>
                         {log.timestamp}
                       </span>
@@ -287,7 +287,7 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
                   {/* Row 2: Action Name & Target */}
                   <div className="pt-1.5 flex items-center justify-between">
                     <strong className="text-[12px] font-bold text-slate-900">{log.actionName}</strong>
-                    <span className="font-mono text-[10px] bg-slate-100 text-slate-700 px-1.5 py-0.2 rounded font-medium">
+                    <span className="tabular-nums text-[10px] bg-slate-100 text-slate-700 px-1.5 py-0.2 rounded font-medium">
                       {log.targetId}
                     </span>
                   </div>
@@ -303,7 +303,7 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
                         {log.operator.name} ({log.operator.role})
                       </span>
                     </div>
-                    <span className="font-mono text-[9.5px] truncate max-w-[140px]">{log.terminal}</span>
+                    <span className="tabular-nums text-[9.5px] truncate max-w-[140px]">{log.terminal}</span>
                   </div>
 
                   {/* Expand Details & Diff if selected */}
@@ -314,7 +314,7 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
                       exit={{ opacity: 0, height: 0 }}
                       className="mt-2 pt-2 border-t border-sky-100 flex flex-col gap-1.5 text-[10.5px] bg-sky-50/40 p-2 rounded-[6px]"
                     >
-                      <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono">
+                      <div className="flex items-center justify-between text-[10px] text-slate-500 tabular-nums">
                         <span>留痕流水号: {log.id}</span>
                         <span>{log.ipOrCanId}</span>
                       </div>
@@ -340,7 +340,7 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
                                 className="flex items-center justify-between px-2 py-1 border-b border-slate-100 last:border-b-0 text-[10px]"
                               >
                                 <span className="text-slate-500 font-medium">{df.label}:</span>
-                                <div className="flex items-center gap-1.5 font-mono">
+                                <div className="flex items-center gap-1.5 tabular-nums">
                                   <span className="line-through text-red-500">{String(df.before)}</span>
                                   <span className="material-symbols-outlined text-[10px] text-slate-400">
                                     arrow_forward

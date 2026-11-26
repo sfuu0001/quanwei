@@ -82,7 +82,7 @@ export const MerchantAuditConvertToDeliveryModal: React.FC<MerchantAuditConvertT
                   安全分流管控
                 </span>
               </h3>
-              <p className="text-[10.5px] text-neutral-300">
+              <p className="text-[10.5px] text-[#E2E2DF]">
                 规范要求：堂食订单默认不进入骑手端，仅限商家核实后转为骑手外送
               </p>
             </div>
@@ -90,7 +90,7 @@ export const MerchantAuditConvertToDeliveryModal: React.FC<MerchantAuditConvertT
           <button
             type="button"
             onClick={onClose}
-            className="text-neutral-400 hover:text-white transition-colors cursor-pointer p-1"
+            className="text-[#8A9096] hover:text-white transition-colors cursor-pointer p-1"
           >
             <X className="w-4 h-4" />
           </button>
@@ -170,14 +170,14 @@ export const MerchantAuditConvertToDeliveryModal: React.FC<MerchantAuditConvertT
               <button
                 type="button"
                 onClick={() => setDeliveryAddress('西藏北路 166 号静安大悦城商务座 1208 室')}
-                className="text-[10px] text-neutral-500 bg-neutral-100 hover:bg-neutral-200 px-1.5 py-0.5 rounded-[2px] cursor-pointer"
+                className="text-[10px] text-[#71767B] bg-[#F6F6F4] hover:bg-[#E2E2DF] px-1.5 py-0.5 rounded-[2px] cursor-pointer"
               >
                 填入: 大悦城商务座 1208 室
               </button>
               <button
                 type="button"
                 onClick={() => setDeliveryAddress('曲阜路 180 号河滨花园 3 幢 602')}
-                className="text-[10px] text-neutral-500 bg-neutral-100 hover:bg-neutral-200 px-1.5 py-0.5 rounded-[2px] cursor-pointer"
+                className="text-[10px] text-[#71767B] bg-[#F6F6F4] hover:bg-[#E2E2DF] px-1.5 py-0.5 rounded-[2px] cursor-pointer"
               >
                 填入: 河滨花园 3 幢
               </button>
@@ -203,7 +203,7 @@ export const MerchantAuditConvertToDeliveryModal: React.FC<MerchantAuditConvertT
           {/* Input 3: Audit Reason */}
           <div>
             <label className="block text-xs font-bold text-[#37352f] mb-1 flex items-center gap-1">
-              <FileText className="w-3.5 h-3.5 text-neutral-600" />
+              <FileText className="w-3.5 h-3.5 text-[#5A5854]" />
               <span>转外卖审核原因与处置说明</span>
             </label>
             <select
@@ -241,7 +241,7 @@ export const MerchantAuditConvertToDeliveryModal: React.FC<MerchantAuditConvertT
                   className={`px-2.5 py-1 rounded-[2px] font-bold text-xs cursor-pointer border ${
                     extraDeliveryFee === fee
                       ? 'bg-[#37352f] text-white border-[#37352f]'
-                      : 'bg-white text-neutral-700 border-[#d3d1cb]'
+                      : 'bg-white text-[#5A5854] border-[#d3d1cb]'
                   }`}
                 >
                   {fee === 0 ? '免收外送费 (¥0)' : '+¥5.00 专送费'}

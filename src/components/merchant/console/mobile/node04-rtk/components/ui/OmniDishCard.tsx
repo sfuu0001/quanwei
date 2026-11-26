@@ -380,7 +380,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
             <span className="material-symbols-outlined text-[16px] animate-flame-flicker">
               local_fire_department
             </span>
-            <span className="font-mono text-[9px] bg-red-700/90 px-1 rounded-full leading-none font-bold">
+            <span className="tabular-nums text-[9px] bg-red-700/90 px-1 rounded-full leading-none font-bold">
               <CashRegisterTicker value={localRushCount} />
             </span>
           </div>
@@ -415,7 +415,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
           <div className="flex items-center gap-1.5 flex-nowrap whitespace-nowrap min-w-0 overflow-hidden text-ellipsis">
             {/* 1. 序号 */}
             <span
-              className={`font-mono font-bold tabular-nums shrink-0 ${
+              className={`tabular-nums font-bold tabular-nums shrink-0 ${
                 squeezeTier === 'dense'
                   ? 'text-[10px] text-slate-400'
                   : squeezeTier === 'compact'
@@ -479,7 +479,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
 
             {/* 5. 数量倍率 */}
             <span
-              className={`font-mono font-bold shrink-0 whitespace-nowrap ${
+              className={`tabular-nums font-bold shrink-0 whitespace-nowrap ${
                 squeezeTier === 'dense'
                   ? 'text-[10.5px] text-slate-500'
                   : squeezeTier === 'compact'
@@ -570,7 +570,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
 
             {/* 温控标签 */}
             {squeezeTier !== 'dense' && !isStruck && !isServed && isKitchen && (
-              <span className="font-mono text-[9.5px] text-[#006494] bg-[#e0f2fe] px-1 py-0.2 rounded shrink-0 whitespace-nowrap">
+              <span className="tabular-nums text-[9.5px] text-[#006494] bg-[#e0f2fe] px-1 py-0.2 rounded shrink-0 whitespace-nowrap">
                 温控 55°C
               </span>
             )}
@@ -593,7 +593,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
             </span>
           ) : (
             <span
-              className={`font-mono font-bold text-[11px] ${
+              className={`tabular-nums font-bold text-[11px] ${
                 item.price ? 'text-[#0f172a]' : 'text-slate-400'
               }`}
             >

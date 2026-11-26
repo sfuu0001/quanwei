@@ -154,7 +154,7 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
           <div>
             <div className="flex items-center gap-2">
               <h4 className="text-sm font-bold tracking-tight">电子围栏营运合规与特批跨区出摊</h4>
-              <span className="text-[10px] px-1.5 py-0.5 bg-blue-400/20 text-blue-300 font-mono">
+              <span className="text-[10px] px-1.5 py-0.5 bg-blue-400/20 text-blue-300 tabular-nums">
                 Geofence & Dispatch
               </span>
             </div>
@@ -264,7 +264,7 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
                   step="0.0001"
                   value={simulatedLat}
                   onChange={(e) => setSimulatedLat(parseFloat(e.target.value) || 0)}
-                  className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 font-mono"
+                  className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums"
                 />
               </div>
 
@@ -275,7 +275,7 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
                   step="0.0001"
                   value={simulatedLng}
                   onChange={(e) => setSimulatedLng(parseFloat(e.target.value) || 0)}
-                  className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 font-mono"
+                  className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums"
                 />
               </div>
             </div>
@@ -308,7 +308,7 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
                       ? '跨区出摊特批有效 (特许合法)'
                       : '疑似越界脱网经营！触碰电子围栏告警'}
                   </strong>
-                  <span className="text-[10px] font-mono px-1.5 py-0.2 bg-white/80 font-bold">
+                  <span className="text-[10px] tabular-nums px-1.5 py-0.2 bg-white/80 font-bold">
                     距网格中心 {inspectionResult.distanceToCenterKm} km
                   </span>
                 </div>
@@ -331,17 +331,17 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
               <div key={cfg.franchiseeId} className="bg-white border border-slate-200 p-3.5 space-y-2">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                   <span className="font-bold text-xs text-slate-900">{cfg.franchiseeName}</span>
-                  <span className="text-[10px] px-2 py-0.5 bg-blue-50 text-blue-700 font-mono font-bold">
+                  <span className="text-[10px] px-2 py-0.5 bg-blue-50 text-blue-700 tabular-nums font-bold">
                     半径 {cfg.radiusKm} km
                   </span>
                 </div>
                 <div className="text-xs space-y-1 text-slate-600">
                   <p className="font-semibold text-slate-800">{cfg.authorizedTerritoryName}</p>
                   <p className="text-[11px] text-slate-500">
-                    授权车牌: <span className="font-mono text-indigo-700">{cfg.assignedTruckIds.join(', ')}</span>
+                    授权车牌: <span className="tabular-nums text-indigo-700">{cfg.assignedTruckIds.join(', ')}</span>
                   </p>
                   <p className="text-[11px] text-slate-500">
-                    中心坐标: <span className="font-mono">{cfg.centerLat}, {cfg.centerLng}</span>
+                    中心坐标: <span className="tabular-nums">{cfg.centerLat}, {cfg.centerLng}</span>
                   </p>
                 </div>
                 <div className="pt-2 border-t border-slate-100 space-y-1">
@@ -369,12 +369,12 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
                   <div>
                     <div className="flex items-center gap-2">
                       <h4 className="font-bold text-sm text-slate-900">{p.eventName}</h4>
-                      <span className="text-xs px-2 py-0.5 bg-blue-50 text-blue-700 font-mono font-semibold">
+                      <span className="text-xs px-2 py-0.5 bg-blue-50 text-blue-700 tabular-nums font-semibold">
                         {p.truckId}
                       </span>
                     </div>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      报备加盟商: {p.franchiseeName} · 单号: <span className="font-mono">{p.id}</span>
+                      报备加盟商: {p.franchiseeName} · 单号: <span className="tabular-nums">{p.id}</span>
                     </p>
                   </div>
 
@@ -411,7 +411,7 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[10px]">预估出摊营业额:</span>
-                    <strong className="text-emerald-700 font-mono font-black">¥{p.estimatedRevenue.toLocaleString()}</strong>
+                    <strong className="text-emerald-700 tabular-nums font-black">¥{p.estimatedRevenue.toLocaleString()}</strong>
                   </div>
                 </div>
 
@@ -477,7 +477,7 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
                 type="text"
                 value={permitTruckId}
                 onChange={(e) => setPermitTruckId(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 font-mono"
+                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums"
               />
             </div>
 
@@ -509,7 +509,7 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
                 type="text"
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 font-mono"
+                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums"
               />
             </div>
 
@@ -519,7 +519,7 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
                 type="text"
                 value={endTime}
                 onChange={(e) => setEndTime(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 font-mono"
+                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums"
               />
             </div>
           </div>
@@ -532,7 +532,7 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
                 step="0.1"
                 value={allowedRadiusKm}
                 onChange={(e) => setAllowedRadiusKm(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 font-mono"
+                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums"
               />
             </div>
 
@@ -542,7 +542,7 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
                 type="number"
                 value={estimatedRevenue}
                 onChange={(e) => setEstimatedRevenue(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 font-mono"
+                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums"
               />
             </div>
 

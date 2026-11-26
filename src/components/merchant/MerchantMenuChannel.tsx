@@ -1175,23 +1175,23 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
         )}
 
         {/* Modal Phone Container */}
-        <div className="bg-white rounded-none border border-neutral-300 shadow-md overflow-hidden flex flex-col">
+        <div className="bg-white rounded-none border border-[#E2E2DF] shadow-md overflow-hidden flex flex-col">
           {/* Simulated Mobile Status Bar */}
-          <div className="bg-neutral-900 text-neutral-300 px-4 py-1.5 text-[10px] flex items-center justify-between font-mono select-none">
+          <div className="bg-[#111827] text-[#E2E2DF] px-4 py-1.5 text-[10px] flex items-center justify-between tabular-nums select-none">
             <span>9:41</span>
             <div className="flex items-center gap-1.5">
               <span className="text-[9px]">5G</span>
-              <span className="w-4 h-2 border border-neutral-400 rounded-none inline-block relative p-[1px]">
+              <span className="w-4 h-2 border border-[#8A9096] rounded-none inline-block relative p-[1px]">
                 <span className="bg-emerald-400 h-full w-3/4 block rounded-none"></span>
               </span>
             </div>
           </div>
 
           {/* Modal Title Bar */}
-          <div className="px-3.5 py-2.5 bg-neutral-50 border-b border-neutral-200 flex items-center justify-between">
+          <div className="px-3.5 py-2.5 bg-[#FCFCFB] border-b border-[#E2E2DF] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-none bg-purple-600"></span>
-              <span className="font-bold text-xs text-neutral-800">
+              <span className="font-bold text-xs text-[#111827]">
                 选规格与个性化定制
               </span>
               <span
@@ -1209,7 +1209,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
               <button
                 type="button"
                 onClick={() => setPreviewStyleMode('card')}
-                className="text-[10px] text-neutral-500 hover:text-neutral-800 hover:bg-neutral-200 px-1.5 py-0.5 rounded cursor-pointer transition-colors"
+                className="text-[10px] text-[#71767B] hover:text-[#111827] hover:bg-[#E2E2DF] px-1.5 py-0.5 rounded cursor-pointer transition-colors"
                 title="切换回菜品卡片样式"
               >
                 切至卡片
@@ -1217,7 +1217,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
               <button
                 type="button"
                 onClick={() => setPreviewStyleMode('card')}
-                className="text-neutral-400 hover:text-black p-0.5 rounded hover:bg-neutral-200 cursor-pointer"
+                className="text-[#8A9096] hover:text-black p-0.5 rounded hover:bg-[#E2E2DF] cursor-pointer"
                 title="关闭弹窗 (返回卡片)"
               >
                 <X className="w-3.5 h-3.5" />
@@ -1228,9 +1228,9 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
           {/* Modal Scrollable Body */}
           <div className="p-3.5 space-y-4 max-h-[540px] overflow-y-auto hide-scrollbar">
             {/* 1. Hero Product Card with Independent Variant Photo & Price */}
-            <div className="flex gap-3 items-start pb-3 border-b border-neutral-100">
+            <div className="flex gap-3 items-start pb-3 border-b border-[#F6F6F4]">
               {/* Product Photo */}
-              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-none overflow-hidden shrink-0 border border-neutral-200 bg-neutral-100 group">
+              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-none overflow-hidden shrink-0 border border-[#E2E2DF] bg-[#F6F6F4] group">
                 <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                   src={activeImage}
                   alt={previewDish.name}
@@ -1262,7 +1262,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
               {/* Product Info & Price Showcase */}
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div>
-                  <h4 className="font-bold text-sm text-neutral-900 leading-tight">
+                  <h4 className="font-bold text-sm text-[#111827] leading-tight">
                     {previewDish.name}
                     {selectedVariant && (
                       <span className="text-purple-700 font-semibold text-xs ml-1.5 bg-purple-50 px-1.5 py-0.5 rounded border border-purple-200">
@@ -1271,7 +1271,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                     )}
                   </h4>
                   {previewDish.enName && (
-                    <p className="text-[10px] text-neutral-400 truncate mt-0.5">
+                    <p className="text-[10px] text-[#8A9096] truncate mt-0.5">
                       {previewDish.enName}
                     </p>
                   )}
@@ -1280,11 +1280,11 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                 {/* Pricing & Discounts */}
                 <div className="flex items-baseline gap-1.5 flex-wrap">
                   <span className="text-xs font-bold text-red-600">¥</span>
-                  <span className="text-xl font-black font-mono text-red-600">
+                  <span className="text-xl font-black tabular-nums text-red-600">
                     {netPrice.toFixed(2)}
                   </span>
                   {currentOrigPrice > netPrice && (
-                    <span className="text-xs text-neutral-400 line-through font-mono">
+                    <span className="text-xs text-[#8A9096] line-through tabular-nums">
                       ¥{currentOrigPrice.toFixed(2)}
                     </span>
                   )}
@@ -1296,18 +1296,18 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                 </div>
 
                 {/* Selected Attributes Summary */}
-                <div className="text-[10.5px] text-neutral-500 flex items-center gap-1.5 flex-wrap">
+                <div className="text-[10.5px] text-[#71767B] flex items-center gap-1.5 flex-wrap">
                   <span>已选:</span>
-                  <span className="text-neutral-800 font-medium">
+                  <span className="text-[#111827] font-medium">
                     {selectedVariant ? selectedVariant.name : '标准默认规格'}
                   </span>
                   <span>·</span>
-                  <span className="text-neutral-800 font-medium">
+                  <span className="text-[#111827] font-medium">
                     {previewSelectedSpiciness || editSpicinessLevel}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2 text-[10px] text-neutral-500 pt-0.5">
+                <div className="flex items-center gap-2 text-[10px] text-[#71767B] pt-0.5">
                   <span className="flex items-center gap-0.5 text-emerald-700 font-medium">
                     <CheckCircle2 className="w-2.5 h-2.5" /> 现点现烤
                   </span>
@@ -1322,7 +1322,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
             {/* Quick Variant Image Strip (if multiple variants have photos) */}
             {editVariants.some((v) => v.imageUrl) && (
               <div className="space-y-1.5">
-                <div className="text-[10.5px] font-bold text-neutral-600 flex items-center justify-between">
+                <div className="text-[10.5px] font-bold text-[#5A5854] flex items-center justify-between">
                   <span>📸 独立规格实拍效果快速预览:</span>
                   <span className="text-[9.5px] text-purple-600">点击小图同步选中</span>
                 </div>
@@ -1333,7 +1333,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                     className={`shrink-0 w-14 h-14 rounded border p-0.5 cursor-pointer transition text-center ${
                       rightActiveVariantIndex === -1
                         ? 'border-purple-600 bg-purple-50 ring-2 ring-purple-200'
-                        : 'border-neutral-200 bg-neutral-50 hover:border-neutral-400'
+                        : 'border-[#E2E2DF] bg-[#FCFCFB] hover:border-[#8A9096]'
                     }`}
                   >
                     <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
@@ -1341,7 +1341,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                       alt="标准"
                       className="w-full h-8 object-cover rounded"
                     />
-                    <div className="text-[8.5px] font-bold truncate mt-0.5 text-neutral-700">标准</div>
+                    <div className="text-[8.5px] font-bold truncate mt-0.5 text-[#5A5854]">标准</div>
                   </div>
 
                   {editVariants.map((v, vIdx) => (
@@ -1351,7 +1351,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                       className={`shrink-0 w-14 h-14 rounded border p-0.5 cursor-pointer transition text-center ${
                         rightActiveVariantIndex === vIdx
                           ? 'border-purple-600 bg-purple-50 ring-2 ring-purple-200'
-                          : 'border-neutral-200 bg-neutral-50 hover:border-neutral-400'
+                          : 'border-[#E2E2DF] bg-[#FCFCFB] hover:border-[#8A9096]'
                       }`}
                     >
                       <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
@@ -1359,7 +1359,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                         alt={v.name}
                         className={`w-full h-8 object-cover rounded ${getVariantFitClass(v.imageFit || v.imageStyle?.fitMode)} ${getVariantFilterClass(v.visualFilter || v.imageStyle?.filter)}`}
                       />
-                      <div className="text-[8.5px] font-bold truncate mt-0.5 text-neutral-700">{v.name}</div>
+                      <div className="text-[8.5px] font-bold truncate mt-0.5 text-[#5A5854]">{v.name}</div>
                     </div>
                   ))}
                 </div>
@@ -1369,10 +1369,10 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
             {/* 2. SPECIFICATION / VARIANT SELECTION (规格变体选择) */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-neutral-800 flex items-center gap-1">
+                <span className="text-xs font-bold text-[#111827] flex items-center gap-1">
                   <Layers className="w-3.5 h-3.5 text-purple-600" />
                   <span>份量与规格选择</span>
-                  <span className="text-[10px] text-neutral-400 font-normal">(必选一项)</span>
+                  <span className="text-[10px] text-[#8A9096] font-normal">(必选一项)</span>
                 </span>
                 <span className="text-[10px] text-purple-700 font-medium">
                   {editVariants.length > 0 ? `共 ${editVariants.length + 1} 种规格可选` : '基础规格'}
@@ -1388,22 +1388,22 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                   className={`p-2 rounded-none border text-left cursor-pointer transition flex flex-col justify-between relative ${
                     rightActiveVariantIndex === -1
                       ? 'border-purple-600 bg-purple-50/70 shadow-xs ring-1 ring-purple-400'
-                      : 'border-neutral-200 bg-white hover:border-neutral-300'
+                      : 'border-[#E2E2DF] bg-white hover:border-[#E2E2DF]'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-1">
-                    <span className="font-bold text-xs text-neutral-900 leading-tight">
+                    <span className="font-bold text-xs text-[#111827] leading-tight">
                       标准标配
                     </span>
                     {rightActiveVariantIndex === -1 && (
-                      <span className="w-3.5 h-3.5 rounded-none bg-purple-600 text-white flex items-center justify-center text-[9px] shrink-0 font-mono">
+                      <span className="w-3.5 h-3.5 rounded-none bg-purple-600 text-white flex items-center justify-center text-[9px] shrink-0 tabular-nums">
                         ✓
                       </span>
                     )}
                   </div>
                   <div className="mt-1.5 flex items-baseline justify-between text-[10px]">
-                    <span className="text-neutral-500">常规单份</span>
-                    <span className="font-mono font-bold text-red-600">
+                    <span className="text-[#71767B]">常规单份</span>
+                    <span className="tabular-nums font-bold text-red-600">
                       ¥{basePrice.toFixed(2)}
                     </span>
                   </div>
@@ -1420,15 +1420,15 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                       className={`p-2 rounded-none border text-left cursor-pointer transition flex flex-col justify-between relative ${
                         isSelected
                           ? 'border-purple-600 bg-purple-50/70 shadow-xs ring-1 ring-purple-400'
-                          : 'border-neutral-200 bg-white hover:border-neutral-300'
+                          : 'border-[#E2E2DF] bg-white hover:border-[#E2E2DF]'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-1">
-                        <span className="font-bold text-xs text-neutral-900 leading-tight truncate">
+                        <span className="font-bold text-xs text-[#111827] leading-tight truncate">
                           {variant.name}
                         </span>
                         {isSelected ? (
-                          <span className="w-3.5 h-3.5 rounded-none bg-purple-600 text-white flex items-center justify-center text-[9px] shrink-0 font-mono">
+                          <span className="w-3.5 h-3.5 rounded-none bg-purple-600 text-white flex items-center justify-center text-[9px] shrink-0 tabular-nums">
                             ✓
                           </span>
                         ) : variant.isDefault ? (
@@ -1447,10 +1447,10 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                       )}
 
                       <div className="mt-1 flex items-baseline justify-between text-[10px]">
-                        <span className="text-neutral-500 truncate text-[9px]">
+                        <span className="text-[#71767B] truncate text-[9px]">
                           {variant.imageUrl ? '📷 独立实拍' : '主图'}
                         </span>
-                        <span className="font-mono font-bold text-red-600">
+                        <span className="tabular-nums font-bold text-red-600">
                           ¥{variant.price.toFixed(2)}
                         </span>
                       </div>
@@ -1462,7 +1462,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
               {/* No variants hint */}
               {editVariants.length === 0 && (
                 <div className="p-2 bg-purple-50/50 rounded border border-dashed border-purple-200 flex items-center justify-between text-[11px]">
-                  <span className="text-neutral-600">
+                  <span className="text-[#5A5854]">
                     💡 当前菜品尚未添加副规格（如大份/双拼/升级套餐等）
                   </span>
                   <button
@@ -1479,11 +1479,11 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
             {/* 3. SPICINESS PREFERENCE (辣度定制) */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-neutral-800 flex items-center gap-1">
+                <span className="text-xs font-bold text-[#111827] flex items-center gap-1">
                   <Flame className="w-3.5 h-3.5 text-red-500" />
                   <span>辣度偏好定制</span>
                 </span>
-                <span className="text-[10px] text-neutral-400 font-mono">
+                <span className="text-[10px] text-[#8A9096] tabular-nums">
                   当前: {previewSelectedSpiciness || editSpicinessLevel}
                 </span>
               </div>
@@ -1502,7 +1502,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                       className={`px-2.5 py-1.5 rounded text-[11px] font-medium border text-center cursor-pointer transition flex items-center justify-center gap-1 ${
                         isCurrent
                           ? 'border-red-500 bg-red-50 text-red-700 font-bold shadow-2xs'
-                          : 'border-neutral-200 bg-neutral-50 hover:bg-neutral-100 text-neutral-700'
+                          : 'border-[#E2E2DF] bg-[#FCFCFB] hover:bg-[#F6F6F4] text-[#5A5854]'
                       }`}
                     >
                       {isCurrent && <Check className="w-3 h-3 text-red-600" />}
@@ -1516,11 +1516,11 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
             {/* 4. FLAVOR / CONDIMENT PREFERENCE (风味定制) */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-neutral-800 flex items-center gap-1">
+                <span className="text-xs font-bold text-[#111827] flex items-center gap-1">
                   <Utensils className="w-3.5 h-3.5 text-amber-600" />
                   <span>酱料与口味定制</span>
                 </span>
-                <span className="text-[10px] text-neutral-400 font-mono">
+                <span className="text-[10px] text-[#8A9096] tabular-nums">
                   当前: {previewSelectedFlavor || editFlavor}
                 </span>
               </div>
@@ -1539,7 +1539,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                       className={`px-2.5 py-1.5 rounded text-[11px] font-medium border text-center cursor-pointer transition flex items-center justify-center gap-1 ${
                         isCurrent
                           ? 'border-amber-600 bg-amber-50 text-amber-800 font-bold shadow-2xs'
-                          : 'border-neutral-200 bg-neutral-50 hover:bg-neutral-100 text-neutral-700'
+                          : 'border-[#E2E2DF] bg-[#FCFCFB] hover:bg-[#F6F6F4] text-[#5A5854]'
                       }`}
                     >
                       {isCurrent && <Check className="w-3 h-3 text-amber-700" />}
@@ -1551,8 +1551,8 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
             </div>
 
             {/* 5. CRAFT STANDARD & FLAVOR TAGS */}
-            <div className="p-2.5 bg-neutral-50 rounded-none border border-neutral-200 space-y-1.5 text-[10.5px]">
-              <div className="flex items-center justify-between text-neutral-700 font-medium">
+            <div className="p-2.5 bg-[#FCFCFB] rounded-none border border-[#E2E2DF] space-y-1.5 text-[10.5px]">
+              <div className="flex items-center justify-between text-[#5A5854] font-medium">
                 <span className="flex items-center gap-1">
                   <ChefHat className="w-3 h-3 text-emerald-700" />
                   <span>工艺与出品标准:</span>
@@ -1560,7 +1560,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                 <span className="text-emerald-800 font-bold">{editCookingStyle}</span>
               </div>
               {editCraftStandardNote && (
-                <p className="text-neutral-500 leading-relaxed pl-4">
+                <p className="text-[#71767B] leading-relaxed pl-4">
                   {editCraftStandardNote}
                 </p>
               )}
@@ -1579,28 +1579,28 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
             </div>
 
             {/* 6. QUANTITY STEPPER (购买数量步进器) */}
-            <div className="pt-2 border-t border-neutral-100 flex items-center justify-between">
+            <div className="pt-2 border-t border-[#F6F6F4] flex items-center justify-between">
               <div>
-                <div className="text-xs font-bold text-neutral-800">选购数量</div>
-                <div className="text-[10px] text-neutral-400">单笔订购上限 99 份</div>
+                <div className="text-xs font-bold text-[#111827]">选购数量</div>
+                <div className="text-[10px] text-[#8A9096]">单笔订购上限 99 份</div>
               </div>
 
-              <div className="flex items-center gap-2 bg-neutral-100 p-1 rounded-none border border-neutral-200">
+              <div className="flex items-center gap-2 bg-[#F6F6F4] p-1 rounded-none border border-[#E2E2DF]">
                 <button
                   type="button"
                   onClick={() => setPreviewModalQuantity((prev) => Math.max(1, prev - 1))}
-                  className="w-7 h-7 rounded-none bg-white hover:bg-neutral-200 flex items-center justify-center font-bold text-neutral-700 shadow-2xs cursor-pointer active:scale-95 transition"
+                  className="w-7 h-7 rounded-none bg-white hover:bg-[#E2E2DF] flex items-center justify-center font-bold text-[#5A5854] shadow-2xs cursor-pointer active:scale-95 transition"
                   title="减少"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
-                <span className="w-8 text-center font-mono font-bold text-sm text-neutral-900">
+                <span className="w-8 text-center tabular-nums font-bold text-sm text-[#111827]">
                   {previewModalQuantity}
                 </span>
                 <button
                   type="button"
                   onClick={() => setPreviewModalQuantity((prev) => Math.min(99, prev + 1))}
-                  className="w-7 h-7 rounded-none bg-white hover:bg-neutral-200 flex items-center justify-center font-bold text-neutral-700 shadow-2xs cursor-pointer active:scale-95 transition"
+                  className="w-7 h-7 rounded-none bg-white hover:bg-[#E2E2DF] flex items-center justify-center font-bold text-[#5A5854] shadow-2xs cursor-pointer active:scale-95 transition"
                   title="增加"
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -1610,21 +1610,21 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
           </div>
 
           {/* Sticky Modal Bottom Action Bar (吸底加购栏) */}
-          <div className="p-3 bg-neutral-50 border-t border-neutral-200 flex items-center justify-between gap-3">
+          <div className="p-3 bg-[#FCFCFB] border-t border-[#E2E2DF] flex items-center justify-between gap-3">
             <div className="min-w-0">
               <div className="flex items-baseline gap-1">
-                <span className="text-xs text-neutral-500 font-medium">合计:</span>
+                <span className="text-xs text-[#71767B] font-medium">合计:</span>
                 <span className="text-xs font-bold text-red-600">¥</span>
-                <span className="text-lg font-black font-mono text-red-600">
+                <span className="text-lg font-black tabular-nums text-red-600">
                   {totalPrice.toFixed(2)}
                 </span>
                 {currentOrigPrice > netPrice && (
-                  <span className="text-[10.5px] text-neutral-400 line-through font-mono">
+                  <span className="text-[10.5px] text-[#8A9096] line-through tabular-nums">
                     ¥{(currentOrigPrice * previewModalQuantity).toFixed(2)}
                   </span>
                 )}
               </div>
-              <div className="text-[9.5px] text-neutral-500 truncate">
+              <div className="text-[9.5px] text-[#71767B] truncate">
                 {discount > 0 ? (
                   <span className="text-emerald-700 font-medium">
                     已享{channel === 'delivery' ? '外卖' : '堂食'}立减 ¥{(discount * previewModalQuantity).toFixed(2)}
@@ -1776,7 +1776,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
       {/* 【归属筛选】全部 / 公共池 / 本店私有（2026-11-18 公共池·门店私有） */}
       <div className="px-space-sm sm:px-space-md lg:px-space-lg pt-3 flex items-center gap-2 flex-wrap">
-        <span className="text-[11px] font-mono text-neutral-500 font-bold">归属</span>
+        <span className="text-[11px] tabular-nums text-[#71767B] font-bold">归属</span>
         {([
           { id: 'all', label: '全部' },
           { id: 'public', label: '公共池' },
@@ -1968,7 +1968,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
               <button
                 type="button"
                 onClick={() => setCloningSourceDish(null)}
-                className="text-[#787774] hover:text-black cursor-pointer p-1 rounded hover:bg-neutral-200"
+                className="text-[#787774] hover:text-black cursor-pointer p-1 rounded hover:bg-[#E2E2DF]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2056,7 +2056,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                     step="0.1"
                     value={cloneDishPrice}
                     onChange={(e) => setCloneDishPrice(e.target.value)}
-                    className="w-full p-1.5 bg-[#f7f7f5] border border-[#d3d1cb] rounded-[3px] focus:outline-none font-mono font-bold"
+                    className="w-full p-1.5 bg-[#f7f7f5] border border-[#d3d1cb] rounded-[3px] focus:outline-none tabular-nums font-bold"
                   />
                 </div>
                 <div>
@@ -2067,7 +2067,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                     placeholder="选填"
                     value={cloneDishOriginalPrice}
                     onChange={(e) => setCloneDishOriginalPrice(e.target.value)}
-                    className="w-full p-1.5 bg-[#f7f7f5] border border-[#d3d1cb] rounded-[3px] focus:outline-none font-mono"
+                    className="w-full p-1.5 bg-[#f7f7f5] border border-[#d3d1cb] rounded-[3px] focus:outline-none tabular-nums"
                   />
                 </div>
                 <div>
@@ -2098,7 +2098,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <div>
-                    <label className="font-semibold text-neutral-600 block mb-1">默认辣度:</label>
+                    <label className="font-semibold text-[#5A5854] block mb-1">默认辣度:</label>
                     <select
                       value={cloneDishSpicinessLevel}
                       onChange={(e) => setCloneDishSpicinessLevel(e.target.value)}
@@ -2111,7 +2111,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                   </div>
 
                   <div>
-                    <label className="font-semibold text-neutral-600 block mb-1">默认口味风格:</label>
+                    <label className="font-semibold text-[#5A5854] block mb-1">默认口味风格:</label>
                     <select
                       value={cloneDishFlavor}
                       onChange={(e) => setCloneDishFlavor(e.target.value)}
@@ -2124,7 +2124,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                   </div>
 
                   <div>
-                    <label className="font-semibold text-neutral-600 block mb-1">制作风格:</label>
+                    <label className="font-semibold text-[#5A5854] block mb-1">制作风格:</label>
                     <select
                       value={cloneDishCookingStyle}
                       onChange={(e) => setCloneDishCookingStyle(e.target.value)}
@@ -2138,7 +2138,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                 </div>
 
                 <div>
-                  <label className="font-semibold text-neutral-600 block mb-1">工艺说明与SOP要点:</label>
+                  <label className="font-semibold text-[#5A5854] block mb-1">工艺说明与SOP要点:</label>
                   <input
                     type="text"
                     value={cloneDishCraftStandardNote}
@@ -2234,7 +2234,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="text-[#787774] hover:text-black cursor-pointer p-1 rounded hover:bg-neutral-200"
+                className="text-[#787774] hover:text-black cursor-pointer p-1 rounded hover:bg-[#E2E2DF]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2288,7 +2288,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                     type="number"
                     value={newDishPrice}
                     onChange={(e) => setNewDishPrice(e.target.value)}
-                    className="w-full p-2 bg-[#f7f7f5] border border-[#d3d1cb] rounded-[3px] focus:outline-none font-mono"
+                    className="w-full p-2 bg-[#f7f7f5] border border-[#d3d1cb] rounded-[3px] focus:outline-none tabular-nums"
                   />
                 </div>
 
@@ -2299,7 +2299,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                     placeholder="选填"
                     value={newDishOriginalPrice}
                     onChange={(e) => setNewDishOriginalPrice(e.target.value)}
-                    className="w-full p-2 bg-[#f7f7f5] border border-[#d3d1cb] rounded-[3px] focus:outline-none font-mono"
+                    className="w-full p-2 bg-[#f7f7f5] border border-[#d3d1cb] rounded-[3px] focus:outline-none tabular-nums"
                   />
                 </div>
               </div>
@@ -2313,7 +2313,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
                 <div className="grid grid-cols-3 gap-2">
                   <div>
-                    <label className="font-semibold text-neutral-600 block mb-1">默认辣度:</label>
+                    <label className="font-semibold text-[#5A5854] block mb-1">默认辣度:</label>
                     <select
                       value={newDishSpicinessLevel}
                       onChange={(e) => setNewDishSpicinessLevel(e.target.value)}
@@ -2326,7 +2326,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                   </div>
 
                   <div>
-                    <label className="font-semibold text-neutral-600 block mb-1">默认口味风格:</label>
+                    <label className="font-semibold text-[#5A5854] block mb-1">默认口味风格:</label>
                     <select
                       value={newDishFlavor}
                       onChange={(e) => setNewDishFlavor(e.target.value)}
@@ -2339,7 +2339,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                   </div>
 
                   <div>
-                    <label className="font-semibold text-neutral-600 block mb-1">制作风格:</label>
+                    <label className="font-semibold text-[#5A5854] block mb-1">制作风格:</label>
                     <select
                       value={newDishCookingStyle}
                       onChange={(e) => setNewDishCookingStyle(e.target.value)}
@@ -2353,7 +2353,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                 </div>
 
                 <div>
-                  <label className="font-semibold text-neutral-600 block mb-1">制作工艺与SOP说明:</label>
+                  <label className="font-semibold text-[#5A5854] block mb-1">制作工艺与SOP说明:</label>
                   <input
                     type="text"
                     value={newDishCraftStandardNote}
@@ -2449,7 +2449,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
               <button
                 type="button"
                 onClick={() => setIsBatchModalOpen(false)}
-                className="text-[#787774] hover:text-black cursor-pointer p-1 rounded hover:bg-neutral-200"
+                className="text-[#787774] hover:text-black cursor-pointer p-1 rounded hover:bg-[#E2E2DF]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2502,7 +2502,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                           className={`px-2 py-0.5 rounded text-[11px] font-semibold border cursor-pointer transition ${
                             batchFlavorTagMode === m.id
                               ? 'bg-amber-800 text-white border-amber-900 shadow-2xs'
-                              : 'bg-white text-neutral-800 border-neutral-300 hover:bg-amber-100/50'
+                              : 'bg-white text-[#111827] border-[#E2E2DF] hover:bg-amber-100/50'
                           }`}
                         >
                           {m.label}
@@ -2538,7 +2538,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                   <span className="font-bold text-red-950 block">统一配置辣度与口味:</span>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="font-semibold text-neutral-600 block mb-1">默认辣度:</label>
+                      <label className="font-semibold text-[#5A5854] block mb-1">默认辣度:</label>
                       <select
                         value={batchSpicinessLevel}
                         onChange={(e) => setBatchSpicinessLevel(e.target.value)}
@@ -2551,7 +2551,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                     </div>
 
                     <div>
-                      <label className="font-semibold text-neutral-600 block mb-1">默认口味:</label>
+                      <label className="font-semibold text-[#5A5854] block mb-1">默认口味:</label>
                       <select
                         value={batchFlavor}
                         onChange={(e) => setBatchFlavor(e.target.value)}
@@ -2633,7 +2633,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                     placeholder="如 -3.00 (直降3元) 或 5.00 (涨价5元)"
                     value={batchPriceOffset}
                     onChange={(e) => setBatchPriceOffset(e.target.value)}
-                    className="w-full p-1.5 bg-white border border-[#d3d1cb] rounded text-xs font-mono font-bold"
+                    className="w-full p-1.5 bg-white border border-[#d3d1cb] rounded text-xs tabular-nums font-bold"
                   />
                 </div>
               )}
@@ -2642,7 +2642,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                 <div className="p-3 bg-[#f7f7f5] rounded border border-[#d3d1cb] space-y-2.5">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-[#37352f] block">批量上下架与渠道售卖设置:</span>
-                    <span className="text-[10px] text-neutral-500 font-medium">已选择 {selectedDishIds.size} 道菜品</span>
+                    <span className="text-[10px] text-[#71767B] font-medium">已选择 {selectedDishIds.size} 道菜品</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -2685,11 +2685,11 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                         className={`p-2.5 rounded-[3px] border text-left cursor-pointer transition ${
                           batchAvailabilityMode === item.mode
                             ? `${item.activeClass} shadow-xs font-bold`
-                            : 'bg-white text-neutral-700 border-[#d3d1cb] hover:bg-neutral-50'
+                            : 'bg-white text-[#5A5854] border-[#d3d1cb] hover:bg-[#FCFCFB]'
                         }`}
                       >
                         <div className="text-xs font-bold">{item.title}</div>
-                        <div className={`text-[10px] mt-0.5 ${batchAvailabilityMode === item.mode ? 'text-white/80' : 'text-neutral-500'}`}>
+                        <div className={`text-[10px] mt-0.5 ${batchAvailabilityMode === item.mode ? 'text-white/80' : 'text-[#71767B]'}`}>
                           {item.desc}
                         </div>
                       </button>
@@ -2846,10 +2846,10 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
         <div className="p-4 bg-[#1A1A17] text-white flex items-center justify-between shrink-0">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono text-emerald-400 font-bold tracking-wider uppercase">
+              <span className="text-[10px] tabular-nums text-emerald-400 font-bold tracking-wider uppercase">
                 PARAMETER DECK
               </span>
-              <span className="text-[10px] font-mono text-neutral-400 bg-neutral-800 px-1.5 py-0.2 rounded-none">
+              <span className="text-[10px] tabular-nums text-[#8A9096] bg-[#111827] px-1.5 py-0.2 rounded-none">
                 SKU: {drawerDish?.barcode || '697998800019'}
               </span>
             </div>
@@ -2865,7 +2865,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                   closeParamDrawer();
                   openEditModal(drawerDish, 'parameters');
                 }}
-                className="px-2 py-1 text-xs bg-purple-900/60 border border-purple-400 text-purple-200 hover:bg-purple-800 font-mono rounded-none cursor-pointer"
+                className="px-2 py-1 text-xs bg-purple-900/60 border border-purple-400 text-purple-200 hover:bg-purple-800 tabular-nums rounded-none cursor-pointer"
                 title="打开全量 9 维度高级向导"
               >
                 全量向导 ↗
@@ -2873,7 +2873,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
             )}
             <button
               type="button"
-              className="p-1 hover:bg-neutral-800 text-neutral-400 hover:text-white rounded-none cursor-pointer"
+              className="p-1 hover:bg-[#111827] text-[#8A9096] hover:text-white rounded-none cursor-pointer"
               onClick={closeParamDrawer}
             >
               <X className="w-5 h-5" />
@@ -2882,7 +2882,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
         </div>
 
         {/* Drawer Sub-navigation Tabs */}
-        <div className="flex border-b border-[#D3D1CB] bg-white text-xs font-mono shrink-0 overflow-x-auto">
+        <div className="flex border-b border-[#D3D1CB] bg-white text-xs tabular-nums shrink-0 overflow-x-auto">
           {[
             { id: 'params', label: '1. 工艺与味型' },
             { id: 'pricing', label: '2. 全渠道定价' },
@@ -2898,7 +2898,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                 className={`px-3 py-2.5 font-bold border-b-2 whitespace-nowrap cursor-pointer transition-colors ${
                   isActive
                     ? 'border-[#1A1A17] text-[#1A1A17] bg-[#FAF9F5]'
-                    : 'border-transparent text-neutral-500 hover:text-[#1A1A17] hover:bg-neutral-50'
+                    : 'border-transparent text-[#71767B] hover:text-[#1A1A17] hover:bg-[#FCFCFB]'
                 }`}
               >
                 {tab.label}
@@ -2908,14 +2908,14 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
         </div>
 
         {/* Drawer Body */}
-        <div className="p-4 sm:p-5 overflow-y-auto overflow-x-hidden flex-1 space-y-5 text-xs text-neutral-800 min-w-0">
+        <div className="p-4 sm:p-5 overflow-y-auto overflow-x-hidden flex-1 space-y-5 text-xs text-[#111827] min-w-0">
           {/* Dish Meta Card */}
           <div className="border border-[#D3D1CB] p-3 bg-white space-y-1.5 rounded-none min-w-0">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono text-neutral-500 uppercase font-bold">
+              <span className="text-[10px] tabular-nums text-[#71767B] uppercase font-bold">
                 当前调控对象 (SKU SPEC)
               </span>
-              <span className="text-[10px] font-mono font-bold bg-neutral-100 text-neutral-700 px-1.5 py-0.5 border border-[#D3D1CB]">
+              <span className="text-[10px] tabular-nums font-bold bg-[#F6F6F4] text-[#5A5854] px-1.5 py-0.5 border border-[#D3D1CB]">
                 类目: {drawerDish?.category || '炭烤串串'}
               </span>
             </div>
@@ -2924,15 +2924,15 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                 <div className="text-base font-black text-[#1A1A17] truncate">
                   {drawerDish?.name}
                 </div>
-                <div className="text-neutral-500 font-mono text-[11px] truncate">
+                <div className="text-[#71767B] tabular-nums text-[11px] truncate">
                   {drawerDish?.enName || 'ARTISANAL DISH SPECIFICATION'}
                 </div>
               </div>
-              <div className="text-right font-mono shrink-0">
+              <div className="text-right tabular-nums shrink-0">
                 <div className="text-base font-extrabold text-[#1A1A17]">
                   ¥{parseFloat(drawerDeliveryPrice || '0').toFixed(2)}
                 </div>
-                <div className="text-[10px] text-neutral-400">外卖基准售价</div>
+                <div className="text-[10px] text-[#8A9096]">外卖基准售价</div>
               </div>
             </div>
           </div>
@@ -2940,7 +2940,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
           {/* 【归属】公共池 / 本店私有 单选（2026-11-18）；非总部「公共池」禁用 */}
           <div className="border border-[#D3D1CB] p-3 bg-white space-y-2 rounded-none min-w-0">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-mono text-neutral-500 uppercase font-bold">
+              <span className="text-[10px] tabular-nums text-[#71767B] uppercase font-bold">
                 归属 (OWNERSHIP POOL)
               </span>
               {drawerDish?.pool === 'store' && (
@@ -2957,14 +2957,14 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                   onClick={() => setDrawerPool('public')}
                   className={`w-full h-full p-2 border text-left rounded-none transition-colors ${
                     !isHqScope
-                      ? 'opacity-50 cursor-not-allowed bg-neutral-100 border-[#D3D1CB] text-neutral-500'
+                      ? 'opacity-50 cursor-not-allowed bg-[#F6F6F4] border-[#D3D1CB] text-[#71767B]'
                       : drawerPool === 'public'
                         ? 'border-[#1A1A17] bg-[#F0EFEB] text-[#1A1A17] font-bold cursor-pointer'
-                        : 'border-[#D3D1CB] bg-white text-neutral-600 hover:bg-neutral-50 cursor-pointer'
+                        : 'border-[#D3D1CB] bg-white text-[#5A5854] hover:bg-[#FCFCFB] cursor-pointer'
                   }`}
                 >
                   <div className="text-xs font-bold">公共池</div>
-                  <div className="text-[10px] text-neutral-500">全部门店可用（总部维护）</div>
+                  <div className="text-[10px] text-[#71767B]">全部门店可用（总部维护）</div>
                 </button>
               </div>
               <button
@@ -2973,15 +2973,15 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                 className={`p-2 border text-left rounded-none transition-colors cursor-pointer ${
                   drawerPool === 'store'
                     ? 'border-[#1A1A17] bg-[#F0EFEB] text-[#1A1A17] font-bold'
-                    : 'border-[#D3D1CB] bg-white text-neutral-600 hover:bg-neutral-50'
+                    : 'border-[#D3D1CB] bg-white text-[#5A5854] hover:bg-[#FCFCFB]'
                 }`}
               >
                 <div className="text-xs font-bold">本店私有</div>
-                <div className="text-[10px] text-neutral-500">仅本店可见，其他店不可编辑</div>
+                <div className="text-[10px] text-[#71767B]">仅本店可见，其他店不可编辑</div>
               </button>
             </div>
             {!isHqScope && (
-              <p className="text-[10px] text-neutral-400 leading-tight">
+              <p className="text-[10px] text-[#8A9096] leading-tight">
                 门店账号仅可管理本店私有菜；公共池由总部维护，不可在此改动或升为公共池。
               </p>
             )}
@@ -2992,10 +2992,10 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
             <div className="space-y-4 animate-in fade-in duration-100 min-w-0">
               {/* 1.1 辣度等级锁定 */}
               <div className="space-y-2 min-w-0">
-                <label className="font-bold text-xs uppercase tracking-wider block text-neutral-700">
+                <label className="font-bold text-xs uppercase tracking-wider block text-[#5A5854]">
                   1.1 辣度等级与出餐工艺锁定
                 </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-center min-w-0">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 tabular-nums text-center min-w-0">
                   {[
                     { label: '不辣 (0/5)', val: '不辣 (原味)' },
                     { label: '微辣 (1/5)', val: '微辣 (推荐)' },
@@ -3008,10 +3008,10 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                         key={sp.label}
                         type="button"
                         onClick={() => setDrawerSpiciness(sp.val)}
-                        className={`py-2 px-1 border text-xs font-mono transition-colors rounded-none cursor-pointer min-w-0 truncate ${
+                        className={`py-2 px-1 border text-xs tabular-nums transition-colors rounded-none cursor-pointer min-w-0 truncate ${
                           active
                             ? 'border-red-500 bg-red-50 text-red-700 font-bold shadow-xs'
-                            : 'border-[#D3D1CB] bg-white hover:bg-neutral-100 text-neutral-700'
+                            : 'border-[#D3D1CB] bg-white hover:bg-[#F6F6F4] text-[#5A5854]'
                         }`}
                       >
                         {sp.label}
@@ -3023,10 +3023,10 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
               {/* 1.2 出餐主工艺风格 */}
               <div className="space-y-2">
-                <label className="font-bold text-xs uppercase tracking-wider block text-neutral-700">
+                <label className="font-bold text-xs uppercase tracking-wider block text-[#5A5854]">
                   1.2 出餐制作主工艺风格
                 </label>
-                <div className="grid grid-cols-3 gap-1.5 font-mono text-center">
+                <div className="grid grid-cols-3 gap-1.5 tabular-nums text-center">
                   {[
                     '炭火现烤 (果木炭慢烘)',
                     '鲜炸酥脆 (定温控油)',
@@ -3041,10 +3041,10 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                         key={craft}
                         type="button"
                         onClick={() => setDrawerCookingStyle(craft)}
-                        className={`py-1.5 px-2 border text-[11px] truncate font-mono transition-colors rounded-none cursor-pointer ${
+                        className={`py-1.5 px-2 border text-[11px] truncate tabular-nums transition-colors rounded-none cursor-pointer ${
                           active
                             ? 'border-[#1A1A17] bg-[#1A1A17] text-white font-bold'
-                            : 'border-[#D3D1CB] bg-white hover:bg-neutral-100 text-neutral-700'
+                            : 'border-[#D3D1CB] bg-white hover:bg-[#F6F6F4] text-[#5A5854]'
                         }`}
                         title={craft}
                       >
@@ -3057,10 +3057,10 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
               {/* 1.3 味型与特调酱汁 */}
               <div className="space-y-2">
-                <label className="font-bold text-xs uppercase tracking-wider block text-neutral-700">
+                <label className="font-bold text-xs uppercase tracking-wider block text-[#5A5854]">
                   1.3 核心风味与调制基底
                 </label>
-                <div className="grid grid-cols-3 gap-1.5 font-mono text-center">
+                <div className="grid grid-cols-3 gap-1.5 tabular-nums text-center">
                   {[
                     '秘制黑椒酱香',
                     '日式照烧浓郁',
@@ -3075,10 +3075,10 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                         key={flv}
                         type="button"
                         onClick={() => setDrawerFlavor(flv)}
-                        className={`py-1.5 px-2 border text-[11px] truncate font-mono transition-colors rounded-none cursor-pointer ${
+                        className={`py-1.5 px-2 border text-[11px] truncate tabular-nums transition-colors rounded-none cursor-pointer ${
                           active
                             ? 'border-purple-600 bg-purple-50 text-purple-900 font-bold'
-                            : 'border-[#D3D1CB] bg-white hover:bg-neutral-100 text-neutral-700'
+                            : 'border-[#D3D1CB] bg-white hover:bg-[#F6F6F4] text-[#5A5854]'
                         }`}
                         title={flv}
                       >
@@ -3091,20 +3091,20 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
               {/* 1.4 风味与用料特征标签池 */}
               <div className="space-y-2">
-                <label className="font-bold text-xs uppercase tracking-wider block text-neutral-700">
+                <label className="font-bold text-xs uppercase tracking-wider block text-[#5A5854]">
                   1.4 风味与食材特征标签池
                 </label>
                 <div className="flex flex-wrap gap-1.5">
                   {drawerTags.map((tag, idx) => (
                     <span
                       key={`drawer-tag-${idx}`}
-                      className="px-2 py-1 bg-neutral-200 text-neutral-800 font-mono flex items-center gap-1 rounded-none text-xs"
+                      className="px-2 py-1 bg-[#E2E2DF] text-[#111827] tabular-nums flex items-center gap-1 rounded-none text-xs"
                     >
                       #{tag}
                       <button
                         type="button"
                         onClick={() => setDrawerTags((prev) => prev.filter((_, i) => i !== idx))}
-                        className="text-neutral-500 hover:text-black ml-0.5 cursor-pointer"
+                        className="text-[#71767B] hover:text-black ml-0.5 cursor-pointer"
                       >
                         ×
                       </button>
@@ -3123,7 +3123,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                           setDrawerNewTagInput('');
                         }
                       }}
-                      className="w-20 px-1.5 py-1 border border-dashed border-neutral-400 text-xs font-mono rounded-none"
+                      className="w-20 px-1.5 py-1 border border-dashed border-[#8A9096] text-xs tabular-nums rounded-none"
                     />
                     <button
                       type="button"
@@ -3133,7 +3133,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                           setDrawerNewTagInput('');
                         }
                       }}
-                      className="px-2 py-1 border border-dashed border-neutral-400 text-neutral-600 font-mono rounded-none hover:bg-neutral-100 cursor-pointer"
+                      className="px-2 py-1 border border-dashed border-[#8A9096] text-[#5A5854] tabular-nums rounded-none hover:bg-[#F6F6F4] cursor-pointer"
                     >
                       + 增添
                     </button>
@@ -3141,7 +3141,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                 </div>
 
                 {/* Quick Add Suggestions */}
-                <div className="flex items-center gap-1 text-[11px] text-neutral-500 font-mono pt-1">
+                <div className="flex items-center gap-1 text-[11px] text-[#71767B] tabular-nums pt-1">
                   <span>推荐:</span>
                   {['炙烤焦香', '鲜嫩多汁', '原切和牛', '解腻清爽'].map((sug) => (
                     <button
@@ -3162,7 +3162,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
               {/* 1.5 条码与出餐热敏标贴 */}
               <div className="space-y-2 border-t border-[#D3D1CB] pt-3">
-                <label className="font-bold text-xs uppercase tracking-wider block text-neutral-700">
+                <label className="font-bold text-xs uppercase tracking-wider block text-[#5A5854]">
                   1.5 条码与出单热敏标贴
                 </label>
                 <div className="flex items-center gap-2">
@@ -3171,14 +3171,14 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                     value={drawerBarcode}
                     onChange={(e) => setDrawerBarcode(e.target.value)}
                     placeholder="条形码/EAN-13"
-                    className="flex-1 px-2.5 py-1.5 border border-[#D3D1CB] bg-white font-mono text-xs rounded-none"
+                    className="flex-1 px-2.5 py-1.5 border border-[#D3D1CB] bg-white tabular-nums text-xs rounded-none"
                   />
                   <button
                     type="button"
                     onClick={() =>
                       setDrawerBarcode(`697${Math.floor(100000000 + Math.random() * 900000000)}`)
                     }
-                    className="px-2.5 py-1.5 border border-[#D3D1CB] bg-white hover:bg-neutral-100 font-mono text-xs rounded-none cursor-pointer whitespace-nowrap"
+                    className="px-2.5 py-1.5 border border-[#D3D1CB] bg-white hover:bg-[#F6F6F4] tabular-nums text-xs rounded-none cursor-pointer whitespace-nowrap"
                   >
                     随机换码
                   </button>
@@ -3189,7 +3189,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                         handlePrintLabel(drawerDish);
                       }
                     }}
-                    className="px-2.5 py-1.5 bg-[#1A1A17] text-white hover:bg-black font-mono text-xs rounded-none cursor-pointer whitespace-nowrap flex items-center gap-1"
+                    className="px-2.5 py-1.5 bg-[#1A1A17] text-white hover:bg-black tabular-nums text-xs rounded-none cursor-pointer whitespace-nowrap flex items-center gap-1"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     <span>打标贴</span>
@@ -3202,27 +3202,27 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
           {/* TAB 2: 全渠道差异定价 */}
           {drawerActiveTab === 'pricing' && (
             <div className="space-y-4 animate-in fade-in duration-100">
-              <div className="bg-amber-50 border border-amber-200 p-2.5 text-[11px] text-amber-900 font-mono">
+              <div className="bg-amber-50 border border-amber-200 p-2.5 text-[11px] text-amber-900 tabular-nums">
                 💡 平台支持按渠道独立定价与差异化营销策略，保存后实时同步至各端口 POS、外卖聚合器与小程序。
               </div>
 
-              <div className="space-y-3 font-mono">
+              <div className="space-y-3 tabular-nums">
                 {/* DineIn Price */}
                 <div className="p-3 bg-white border border-[#D3D1CB] space-y-1 rounded-none">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-neutral-800">堂食终端价格 (POS)</span>
+                    <span className="font-bold text-[#111827]">堂食终端价格 (POS)</span>
                     <div className="flex items-center gap-1">
-                      <span className="text-neutral-500">¥</span>
+                      <span className="text-[#71767B]">¥</span>
                       <input
                         type="number"
                         step="0.1"
                         value={drawerDineInPrice}
                         onChange={(e) => setDrawerDineInPrice(e.target.value)}
-                        className="w-24 text-right py-1 px-2 border border-neutral-300 text-xs rounded-none font-bold"
+                        className="w-24 text-right py-1 px-2 border border-[#E2E2DF] text-xs rounded-none font-bold"
                       />
                     </div>
                   </div>
-                  <div className="text-[11px] text-neutral-500">
+                  <div className="text-[11px] text-[#71767B]">
                     适用于车载吧台触控屏与店内直接点单
                   </div>
                 </div>
@@ -3230,26 +3230,26 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                 {/* Delivery Base Price */}
                 <div className="p-3 bg-white border border-[#D3D1CB] space-y-1 rounded-none">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-neutral-800">外卖平台基准价 (美团/饿了么)</span>
+                    <span className="font-bold text-[#111827]">外卖平台基准价 (美团/饿了么)</span>
                     <div className="flex items-center gap-1">
-                      <span className="text-neutral-500">¥</span>
+                      <span className="text-[#71767B]">¥</span>
                       <input
                         type="number"
                         step="0.1"
                         value={drawerDeliveryPrice}
                         onChange={(e) => setDrawerDeliveryPrice(e.target.value)}
-                        className="w-24 text-right py-1 px-2 border border-neutral-300 text-xs rounded-none font-bold"
+                        className="w-24 text-right py-1 px-2 border border-[#E2E2DF] text-xs rounded-none font-bold"
                       />
                     </div>
                   </div>
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-neutral-500">
+                    <span className="text-[#71767B]">
                       较堂食价浮动:{' '}
                       <strong
                         className={
                           parseFloat(drawerDeliveryPrice) > parseFloat(drawerDineInPrice)
                             ? 'text-red-700'
-                            : 'text-neutral-700'
+                            : 'text-[#5A5854]'
                         }
                       >
                         {parseFloat(drawerDeliveryPrice) >= parseFloat(drawerDineInPrice)
@@ -3263,26 +3263,26 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                             ).toFixed(2)}`}
                       </strong>
                     </span>
-                    <span className="text-neutral-500">建议溢价覆盖平台扣点</span>
+                    <span className="text-[#71767B]">建议溢价覆盖平台扣点</span>
                   </div>
                 </div>
 
                 {/* Miniapp Private Domain Price */}
                 <div className="p-3 bg-white border border-[#D3D1CB] space-y-1 rounded-none">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-neutral-800">小程序私域专享价</span>
+                    <span className="font-bold text-[#111827]">小程序私域专享价</span>
                     <div className="flex items-center gap-1">
-                      <span className="text-neutral-500">¥</span>
+                      <span className="text-[#71767B]">¥</span>
                       <input
                         type="number"
                         step="0.1"
                         value={drawerMiniappPrice}
                         onChange={(e) => setDrawerMiniappPrice(e.target.value)}
-                        className="w-24 text-right py-1 px-2 border border-neutral-300 text-xs rounded-none font-bold text-emerald-800"
+                        className="w-24 text-right py-1 px-2 border border-[#E2E2DF] text-xs rounded-none font-bold text-emerald-800"
                       />
                     </div>
                   </div>
-                  <div className="text-[11px] text-neutral-500">
+                  <div className="text-[11px] text-[#71767B]">
                     支持私域会员积分抵扣上限 10%
                   </div>
                 </div>
@@ -3290,37 +3290,37 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                 {/* Packaging Fee */}
                 <div className="p-3 bg-white border border-[#D3D1CB] space-y-1 rounded-none">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-neutral-800">外卖配送餐盒打包费</span>
+                    <span className="font-bold text-[#111827]">外卖配送餐盒打包费</span>
                     <div className="flex items-center gap-1">
-                      <span className="text-neutral-500">¥</span>
+                      <span className="text-[#71767B]">¥</span>
                       <input
                         type="number"
                         step="0.5"
                         value={drawerPackagingFee}
                         onChange={(e) => setDrawerPackagingFee(e.target.value)}
-                        className="w-24 text-right py-1 px-2 border border-neutral-300 text-xs rounded-none font-bold"
+                        className="w-24 text-right py-1 px-2 border border-[#E2E2DF] text-xs rounded-none font-bold"
                       />
                     </div>
                   </div>
-                  <div className="text-[11px] text-neutral-500">
+                  <div className="text-[11px] text-[#71767B]">
                     外卖通道每份独立计收，堂食及打包自提免费
                   </div>
                 </div>
               </div>
 
               {/* Fast Price Sync Toolset */}
-              <div className="p-3 bg-neutral-100 border border-[#D3D1CB] space-y-2">
-                <span className="font-bold text-neutral-700 block font-mono text-[11px]">
+              <div className="p-3 bg-[#F6F6F4] border border-[#D3D1CB] space-y-2">
+                <span className="font-bold text-[#5A5854] block tabular-nums text-[11px]">
                   快捷比例定价助手:
                 </span>
-                <div className="grid grid-cols-3 gap-1.5 font-mono text-center">
+                <div className="grid grid-cols-3 gap-1.5 tabular-nums text-center">
                   <button
                     type="button"
                     onClick={() => {
                       const base = parseFloat(drawerDineInPrice) || 50;
                       setDrawerDeliveryPrice((base * 1.1).toFixed(2));
                     }}
-                    className="py-1.5 px-2 border border-[#D3D1CB] bg-white hover:bg-neutral-50 text-xs rounded-none cursor-pointer"
+                    className="py-1.5 px-2 border border-[#D3D1CB] bg-white hover:bg-[#FCFCFB] text-xs rounded-none cursor-pointer"
                   >
                     外卖 +10%
                   </button>
@@ -3330,7 +3330,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                       const base = parseFloat(drawerDineInPrice) || 50;
                       setDrawerMiniappPrice((base * 0.95).toFixed(2));
                     }}
-                    className="py-1.5 px-2 border border-[#D3D1CB] bg-white hover:bg-neutral-50 text-xs rounded-none cursor-pointer"
+                    className="py-1.5 px-2 border border-[#D3D1CB] bg-white hover:bg-[#FCFCFB] text-xs rounded-none cursor-pointer"
                   >
                     私域 -5%
                   </button>
@@ -3341,7 +3341,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                       setDrawerDeliveryPrice(base);
                       setDrawerMiniappPrice(base);
                     }}
-                    className="py-1.5 px-2 border border-[#D3D1CB] bg-white hover:bg-neutral-50 text-xs rounded-none cursor-pointer"
+                    className="py-1.5 px-2 border border-[#D3D1CB] bg-white hover:bg-[#FCFCFB] text-xs rounded-none cursor-pointer"
                   >
                     全渠道统一定价
                   </button>
@@ -3355,19 +3355,19 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
             <div className="space-y-4 animate-in fade-in duration-100">
               {/* 3.1 出餐耗时步进 */}
               <div className="space-y-2">
-                <label className="font-bold text-xs uppercase tracking-wider block text-neutral-700">
+                <label className="font-bold text-xs uppercase tracking-wider block text-[#5A5854]">
                   3.1 预计基础出餐时间
                 </label>
-                <div className="grid grid-cols-4 gap-1.5 font-mono text-center">
+                <div className="grid grid-cols-4 gap-1.5 tabular-nums text-center">
                   {['约5m', '约8m', '约12m', '约15m'].map((t) => (
                     <button
                       key={t}
                       type="button"
                       onClick={() => setDrawerPrepTime(t)}
-                      className={`py-2 border text-xs font-mono transition-colors rounded-none cursor-pointer ${
+                      className={`py-2 border text-xs tabular-nums transition-colors rounded-none cursor-pointer ${
                         drawerPrepTime === t
                           ? 'border-[#1A1A17] bg-[#1A1A17] text-white font-bold'
-                          : 'border-[#D3D1CB] bg-white hover:bg-neutral-100 text-neutral-700'
+                          : 'border-[#D3D1CB] bg-white hover:bg-[#F6F6F4] text-[#5A5854]'
                       }`}
                     >
                       {t}
@@ -3378,19 +3378,19 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
               {/* 3.2 生产工位分派 */}
               <div className="space-y-2">
-                <label className="font-bold text-xs uppercase tracking-wider block text-neutral-700">
+                <label className="font-bold text-xs uppercase tracking-wider block text-[#5A5854]">
                   3.2 车载后厨生产工位分派
                 </label>
-                <div className="grid grid-cols-2 gap-1.5 font-mono">
+                <div className="grid grid-cols-2 gap-1.5 tabular-nums">
                   {['炭火烤台', '炸炉工位', '冷萃吧台', '主食切配台'].map((st) => (
                     <button
                       key={st}
                       type="button"
                       onClick={() => setDrawerStation(st)}
-                      className={`py-2 px-3 border text-xs font-mono text-left transition-colors rounded-none cursor-pointer ${
+                      className={`py-2 px-3 border text-xs tabular-nums text-left transition-colors rounded-none cursor-pointer ${
                         drawerStation === st
                           ? 'border-emerald-600 bg-emerald-50 text-emerald-900 font-bold'
-                          : 'border-[#D3D1CB] bg-white hover:bg-neutral-100 text-neutral-700'
+                          : 'border-[#D3D1CB] bg-white hover:bg-[#F6F6F4] text-[#5A5854]'
                       }`}
                     >
                       {st}
@@ -3401,7 +3401,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
               {/* 3.3 工艺标准与后厨SOP备忘 */}
               <div className="space-y-2">
-                <label className="font-bold text-xs uppercase tracking-wider block text-neutral-700">
+                <label className="font-bold text-xs uppercase tracking-wider block text-[#5A5854]">
                   3.3 烹饪工艺标准与操作要领
                 </label>
                 <textarea
@@ -3415,13 +3415,13 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
               {/* 3.4 专用包材与包装规范 */}
               <div className="space-y-2">
-                <label className="font-bold text-xs uppercase tracking-wider block text-neutral-700">
+                <label className="font-bold text-xs uppercase tracking-wider block text-[#5A5854]">
                   3.4 外卖出餐保温包材规范
                 </label>
                 <select
                   value={drawerPackaging}
                   onChange={(e) => setDrawerPackaging(e.target.value)}
-                  className="w-full p-2 bg-white border border-[#D3D1CB] text-xs font-mono rounded-none focus:outline-none"
+                  className="w-full p-2 bg-white border border-[#D3D1CB] text-xs tabular-nums rounded-none focus:outline-none"
                 >
                   <option value="耐热食品级锡纸保温盒">耐热食品级锡纸保温盒 (推荐)</option>
                   <option value="防油加厚牛皮纸袋">防油加厚牛皮纸袋 (干香烤物)</option>
@@ -3437,14 +3437,14 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
             <div className="space-y-4 animate-in fade-in duration-100">
               {/* 4.1 全渠道实时在售开关 */}
               <div className="space-y-2">
-                <label className="font-bold text-xs uppercase tracking-wider block text-neutral-700">
+                <label className="font-bold text-xs uppercase tracking-wider block text-[#5A5854]">
                   4.1 各渠道实时供售通断
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   <button
                     type="button"
                     onClick={() => setDrawerDeliveryAvail(!drawerDeliveryAvail)}
-                    className={`p-3 border text-center font-mono rounded-none cursor-pointer transition-colors ${
+                    className={`p-3 border text-center tabular-nums rounded-none cursor-pointer transition-colors ${
                       drawerDeliveryAvail
                         ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
                         : 'border-[#BA1A1A] bg-red-50 text-[#BA1A1A]'
@@ -3459,7 +3459,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                   <button
                     type="button"
                     onClick={() => setDrawerDineInAvail(!drawerDineInAvail)}
-                    className={`p-3 border text-center font-mono rounded-none cursor-pointer transition-colors ${
+                    className={`p-3 border text-center tabular-nums rounded-none cursor-pointer transition-colors ${
                       drawerDineInAvail
                         ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
                         : 'border-[#BA1A1A] bg-red-50 text-[#BA1A1A]'
@@ -3474,7 +3474,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                   <button
                     type="button"
                     onClick={() => setDrawerPickupAvail(!drawerPickupAvail)}
-                    className={`p-3 border text-center font-mono rounded-none cursor-pointer transition-colors ${
+                    className={`p-3 border text-center tabular-nums rounded-none cursor-pointer transition-colors ${
                       drawerPickupAvail
                         ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
                         : 'border-[#BA1A1A] bg-red-50 text-[#BA1A1A]'
@@ -3489,8 +3489,8 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
               </div>
 
               {/* 4.2 智能库存联锁与自动下架规则 */}
-              <div className="space-y-3 font-mono">
-                <label className="font-bold text-xs uppercase tracking-wider block text-neutral-700">
+              <div className="space-y-3 tabular-nums">
+                <label className="font-bold text-xs uppercase tracking-wider block text-[#5A5854]">
                   4.2 自动沽清联锁与防超卖熔断
                 </label>
 
@@ -3501,17 +3501,17 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                       type="checkbox"
                       checked={drawerAutoSoldout}
                       onChange={(e) => setDrawerAutoSoldout(e.target.checked)}
-                      className="w-4 h-4 border-neutral-400 text-[#1A1A17] focus:ring-0 rounded-none cursor-pointer"
+                      className="w-4 h-4 border-[#8A9096] text-[#1A1A17] focus:ring-0 rounded-none cursor-pointer"
                     />
                     <span>车载冷库安全库存自动熔断</span>
                   </label>
-                  <div className="flex items-center gap-2 pl-6 text-[11px] text-neutral-600">
+                  <div className="flex items-center gap-2 pl-6 text-[11px] text-[#5A5854]">
                     <span>当车载原料盘点存量 &lt;</span>
                     <input
                       type="number"
                       value={drawerSafetyStock}
                       onChange={(e) => setDrawerSafetyStock(e.target.value)}
-                      className="w-16 px-1.5 py-0.5 border border-neutral-300 text-center text-xs font-bold rounded-none"
+                      className="w-16 px-1.5 py-0.5 border border-[#E2E2DF] text-center text-xs font-bold rounded-none"
                     />
                     <span>份时，外卖通道自动转为沽清</span>
                   </div>
@@ -3524,17 +3524,17 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                       type="checkbox"
                       checked={drawerNightLimit}
                       onChange={(e) => setDrawerNightLimit(e.target.checked)}
-                      className="w-4 h-4 border-neutral-400 text-[#1A1A17] focus:ring-0 rounded-none cursor-pointer"
+                      className="w-4 h-4 border-[#8A9096] text-[#1A1A17] focus:ring-0 rounded-none cursor-pointer"
                     />
                     <span>晚市定时自动下架防过载</span>
                   </label>
-                  <div className="flex items-center gap-2 pl-6 text-[11px] text-neutral-600">
+                  <div className="flex items-center gap-2 pl-6 text-[11px] text-[#5A5854]">
                     <span>每天到达</span>
                     <input
                       type="text"
                       value={drawerNightCutoff}
                       onChange={(e) => setDrawerNightCutoff(e.target.value)}
-                      className="w-20 px-1.5 py-0.5 border border-neutral-300 text-center text-xs font-bold rounded-none"
+                      className="w-20 px-1.5 py-0.5 border border-[#E2E2DF] text-center text-xs font-bold rounded-none"
                     />
                     <span>后自动下架现做繁复类菜品</span>
                   </div>
@@ -3543,18 +3543,18 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                 {/* Rule 3: Daily Quota */}
                 <div className="p-3 bg-white border border-[#D3D1CB] space-y-2 rounded-none">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-neutral-800">每日限量供应配额</span>
+                    <span className="font-bold text-[#111827]">每日限量供应配额</span>
                     <div className="flex items-center gap-1">
                       <input
                         type="number"
                         value={drawerDailyQuota}
                         onChange={(e) => setDrawerDailyQuota(e.target.value)}
-                        className="w-20 px-2 py-0.5 border border-neutral-300 text-right text-xs font-bold rounded-none"
+                        className="w-20 px-2 py-0.5 border border-[#E2E2DF] text-right text-xs font-bold rounded-none"
                       />
-                      <span className="text-neutral-500">份/天</span>
+                      <span className="text-[#71767B]">份/天</span>
                     </div>
                   </div>
-                  <div className="text-[11px] text-neutral-500">
+                  <div className="text-[11px] text-[#71767B]">
                     达到当日出单配额上限后，全渠道自动显示售罄
                   </div>
                 </div>
@@ -3566,11 +3566,11 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                       type="checkbox"
                       checked={drawerPeakFuse}
                       onChange={(e) => setDrawerPeakFuse(e.target.checked)}
-                      className="w-4 h-4 border-neutral-400 text-[#1A1A17] focus:ring-0 rounded-none cursor-pointer"
+                      className="w-4 h-4 border-[#8A9096] text-[#1A1A17] focus:ring-0 rounded-none cursor-pointer"
                     />
                     <span>后厨挂单积压时动态延长外卖配送用时预估</span>
                   </label>
-                  <div className="text-[11px] text-neutral-500 pl-6">
+                  <div className="text-[11px] text-[#71767B] pl-6">
                     当车载烤台积压超过 8 单时，前台预计送达自动 +15 分钟
                   </div>
                 </div>
@@ -3580,21 +3580,21 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
         </div>
 
         {/* Drawer Footer */}
-        <div className="p-4 border-t border-[#D3D1CB] bg-white flex items-center justify-between shrink-0 font-mono">
-          <div className="text-[11px] text-neutral-500 hidden sm:block">
+        <div className="p-4 border-t border-[#D3D1CB] bg-white flex items-center justify-between shrink-0 tabular-nums">
+          <div className="text-[11px] text-[#71767B] hidden sm:block">
             已编辑: {drawerDish?.name}
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
-              className="px-4 py-2 border border-[#D3D1CB] text-neutral-700 hover:bg-neutral-100 font-mono text-xs rounded-none cursor-pointer"
+              className="px-4 py-2 border border-[#D3D1CB] text-[#5A5854] hover:bg-[#F6F6F4] tabular-nums text-xs rounded-none cursor-pointer"
               onClick={closeParamDrawer}
             >
               取消退出
             </button>
             <button
               type="button"
-              className="px-4 py-2 bg-[#1A1A17] text-white hover:bg-black font-mono text-xs font-bold rounded-none cursor-pointer shadow-xs flex items-center gap-1.5"
+              className="px-4 py-2 bg-[#1A1A17] text-white hover:bg-black tabular-nums text-xs font-bold rounded-none cursor-pointer shadow-xs flex items-center gap-1.5"
               onClick={handleSaveDrawerChanges}
             >
               <Check className="w-3.5 h-3.5" />

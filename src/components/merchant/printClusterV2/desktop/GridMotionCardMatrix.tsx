@@ -103,10 +103,10 @@ const STATUS_TONE: Record<PrinterNode['status'], StatusTone> = {
   },
   IDLE_SLOT: {
     label: '空闲槽位',
-    chip: 'bg-neutral-100 text-neutral-400 border-neutral-200',
-    dot: 'bg-neutral-300',
-    bar: 'bg-neutral-300',
-    text: 'text-neutral-400',
+    chip: 'bg-[#F6F6F4] text-[#8A9096] border-[#E2E2DF]',
+    dot: 'bg-[#E2E2DF]',
+    bar: 'bg-[#E2E2DF]',
+    text: 'text-[#8A9096]',
     accent: 'bg-transparent'
   }
 };
@@ -198,10 +198,10 @@ const NodeCard: React.FC<NodeCardProps> = ({
   const shellClass = [
     'relative flex flex-col gap-2 overflow-hidden rounded-[3px] border p-2.5 transition-colors duration-normal',
     isSlot
-      ? 'border-dashed border-neutral-300 bg-neutral-50/70'
+      ? 'border-dashed border-[#E2E2DF] bg-[#FCFCFB]/70'
       : selected
-        ? 'border-neutral-900 bg-white ring-1 ring-neutral-900/15 shadow-sm'
-        : 'border-neutral-200 bg-white shadow-2xs hover:border-neutral-300',
+        ? 'border-[#111827] bg-white ring-1 ring-[#111827]/15 shadow-sm'
+        : 'border-[#E2E2DF] bg-white shadow-2xs hover:border-[#E2E2DF]',
     selectable ? 'cursor-pointer' : ''
   ]
     .filter(Boolean)
@@ -209,12 +209,12 @@ const NodeCard: React.FC<NodeCardProps> = ({
 
   const keyClass = [
     'inline-flex h-7 flex-1 min-w-0 items-center justify-center gap-1 whitespace-nowrap',
-    'rounded-[3px] border border-neutral-200 bg-white px-1.5',
-    'text-[10.5px] font-bold text-neutral-600 cursor-pointer transition-colors',
-    'hover:border-neutral-300 hover:bg-neutral-50 hover:text-neutral-900',
-    'active:bg-neutral-100',
-    'disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-neutral-200',
-    'disabled:hover:bg-white disabled:hover:text-neutral-600'
+    'rounded-[3px] border border-[#E2E2DF] bg-white px-1.5',
+    'text-[10.5px] font-bold text-[#5A5854] cursor-pointer transition-colors',
+    'hover:border-[#E2E2DF] hover:bg-[#FCFCFB] hover:text-[#111827]',
+    'active:bg-[#F6F6F4]',
+    'disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-[#E2E2DF]',
+    'disabled:hover:bg-white disabled:hover:text-[#5A5854]'
   ].join(' ');
 
   return (
@@ -242,7 +242,7 @@ const NodeCard: React.FC<NodeCardProps> = ({
       {/* 左侧 2px 工况色标（选中时转为墨黑） */}
       <span
         aria-hidden="true"
-        className={`absolute inset-y-0 left-0 w-[2px] ${selected ? 'bg-neutral-900' : tone.accent}`}
+        className={`absolute inset-y-0 left-0 w-[2px] ${selected ? 'bg-[#111827]' : tone.accent}`}
       />
 
       {/* ① 身份行：设备图标 + 名称 + 机型微标 + 状态芯片 */}
@@ -252,8 +252,8 @@ const NodeCard: React.FC<NodeCardProps> = ({
             title={TYPE_LABEL[node.type]}
             className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border ${
               isSlot
-                ? 'border-dashed border-neutral-300 bg-white text-neutral-300'
-                : 'border-neutral-900 bg-neutral-900 text-white'
+                ? 'border-dashed border-[#E2E2DF] bg-white text-[#E2E2DF]'
+                : 'border-[#111827] bg-[#111827] text-white'
             }`}
           >
             {typeIcon(node.type)}
@@ -261,14 +261,14 @@ const NodeCard: React.FC<NodeCardProps> = ({
 
           <div className="min-w-0">
             <div className="flex min-w-0 items-center gap-1.5">
-              <span className="truncate text-[12.5px] font-bold leading-tight text-neutral-900">
+              <span className="truncate text-[12.5px] font-bold leading-tight text-[#111827]">
                 {node.name}
               </span>
-              <span className="shrink-0 whitespace-nowrap rounded-[2px] border border-neutral-200 bg-neutral-100 px-1.5 py-0.5 text-[10px] font-bold leading-none text-neutral-600">
+              <span className="shrink-0 whitespace-nowrap rounded-[2px] border border-[#E2E2DF] bg-[#F6F6F4] px-1.5 py-0.5 text-[10px] font-bold leading-none text-[#5A5854]">
                 {node.tag}
               </span>
             </div>
-            <div className="mt-0.5 truncate text-[10.5px] leading-tight text-neutral-400" title={node.statusLabel}>
+            <div className="mt-0.5 truncate text-[10.5px] leading-tight text-[#8A9096]" title={node.statusLabel}>
               {node.statusLabel}
             </div>
           </div>
@@ -289,23 +289,23 @@ const NodeCard: React.FC<NodeCardProps> = ({
 
       {/* ② 信道遥测：暗色嵌入式总线（空槽降级为虚线占位，绝不伪装硬件） */}
       {isSlot ? (
-        <div className="flex h-[52px] items-center justify-center rounded-[3px] border border-dashed border-neutral-300 bg-white px-2 text-center text-[10.5px] leading-tight text-neutral-400">
+        <div className="flex h-[52px] items-center justify-center rounded-[3px] border border-dashed border-[#E2E2DF] bg-white px-2 text-center text-[10.5px] leading-tight text-[#8A9096]">
           空槽 · 未接入硬件，无信道与地址
         </div>
       ) : (
-        <div className="rounded-[3px] bg-neutral-900 px-2 py-1.5">
+        <div className="rounded-[3px] bg-[#111827] px-2 py-1.5">
           <div className="flex min-w-0 items-center gap-1.5 text-[10.5px] leading-tight">
-            <span className="shrink-0 text-neutral-400">{protocolIcon(node.protocol)}</span>
-            <span className="shrink-0 whitespace-nowrap font-bold text-neutral-100">{node.protocol}</span>
-            <span className="shrink-0 text-neutral-600">·</span>
-            <span className="min-w-0 truncate text-neutral-400" title={node.address}>
+            <span className="shrink-0 text-[#8A9096]">{protocolIcon(node.protocol)}</span>
+            <span className="shrink-0 whitespace-nowrap font-bold text-[#F6F6F4]">{node.protocol}</span>
+            <span className="shrink-0 text-[#5A5854]">·</span>
+            <span className="min-w-0 truncate text-[#8A9096]" title={node.address}>
               {node.address}
             </span>
           </div>
 
           <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[10.5px] leading-tight">
             <Activity size={11} className="shrink-0 text-emerald-400" />
-            <span className="min-w-0 truncate text-neutral-300" title={node.speedOrRssi}>
+            <span className="min-w-0 truncate text-[#E2E2DF]" title={node.speedOrRssi}>
               {node.speedOrRssi}
             </span>
           </div>
@@ -313,7 +313,7 @@ const NodeCard: React.FC<NodeCardProps> = ({
           {node.activeJob ? (
             <div className="mt-1 flex min-w-0 items-center gap-1.5 border-t border-white/10 pt-1 text-[10.5px] leading-tight">
               <Zap size={11} className="shrink-0 text-amber-400" />
-              <span className="shrink-0 text-neutral-500">当前任务</span>
+              <span className="shrink-0 text-[#71767B]">当前任务</span>
               <span className="min-w-0 truncate font-bold text-amber-300" title={node.activeJob}>
                 {node.activeJob}
               </span>
@@ -328,18 +328,18 @@ const NodeCard: React.FC<NodeCardProps> = ({
         title="真实设备不提供纸量百分比，100 / 0 仅表达纸路二态；请以设备上报文本为准"
       >
         <div className="flex items-center justify-between gap-2 text-[10.5px] leading-none">
-          <span className="flex shrink-0 items-center gap-1 text-neutral-500">
-            <FileText size={11} className="text-neutral-400" />
+          <span className="flex shrink-0 items-center gap-1 text-[#71767B]">
+            <FileText size={11} className="text-[#8A9096]" />
             纸卷余量
           </span>
           <span className="flex min-w-0 items-baseline gap-1 truncate">
             <span className={`truncate font-bold tabular-nums ${tone.text}`}>
               {node.paperRemainingText}
             </span>
-            <span className="shrink-0 tabular-nums text-neutral-400">{isSlot ? '—' : `${paper}%`}</span>
+            <span className="shrink-0 tabular-nums text-[#8A9096]">{isSlot ? '—' : `${paper}%`}</span>
           </span>
         </div>
-        <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-neutral-100">
+        <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-[#F6F6F4]">
           <div
             className={`h-full rounded-[2px] transition-[width] duration-500 ${tone.bar}`}
             style={{ width: `${isSlot ? 0 : paper}%` }}
@@ -349,11 +349,11 @@ const NodeCard: React.FC<NodeCardProps> = ({
 
       {/* ④ 四键动作条：出纸测试 / 切刀复位 / 走纸 / 蜂鸣静音（onAction 缺失时 inert） */}
       {isSlot ? (
-        <div className="mt-auto flex h-7 items-center justify-center whitespace-nowrap rounded-[3px] border border-dashed border-neutral-300 bg-white text-[10.5px] text-neutral-400">
+        <div className="mt-auto flex h-7 items-center justify-center whitespace-nowrap rounded-[3px] border border-dashed border-[#E2E2DF] bg-white text-[10.5px] text-[#8A9096]">
           空槽 · 无可用硬件按键
         </div>
       ) : (
-        <div className="mt-auto flex items-center gap-1 border-t border-neutral-100 pt-2">
+        <div className="mt-auto flex items-center gap-1 border-t border-[#F6F6F4] pt-2">
           {actions.map((action) => (
             <button
               key={action.key}
@@ -389,10 +389,10 @@ export const GridMotionCardMatrix: React.FC<GridMotionCardMatrixProps> = ({
 }) => {
   if (!nodes || nodes.length === 0) {
     return (
-      <div className="rounded-[3px] border border-dashed border-neutral-300 bg-white px-4 py-8 text-center">
-        <Printer size={20} className="mx-auto text-neutral-300" />
-        <p className="mt-2 text-[11.5px] font-bold text-neutral-600">暂无接入的打印节点</p>
-        <p className="mt-1 text-[10.5px] text-neutral-400">
+      <div className="rounded-[3px] border border-dashed border-[#E2E2DF] bg-white px-4 py-8 text-center">
+        <Printer size={20} className="mx-auto text-[#E2E2DF]" />
+        <p className="mt-2 text-[11.5px] font-bold text-[#5A5854]">暂无接入的打印节点</p>
+        <p className="mt-1 text-[10.5px] text-[#8A9096]">
           请先在商家硬件中心完成设备配对，节点将自动汇入本矩阵
         </p>
       </div>

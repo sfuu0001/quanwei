@@ -490,7 +490,7 @@ export const MerchantKDSDesktopView: React.FC<MerchantKDSDesktopViewProps> = ({
               <div
                 key={it.id}
                 onClick={() => onToggleItemStrike(card.id, it.id)}
-                className={`p-2 rounded-[3px] border shadow-2xs flex flex-col gap-1 cursor-pointer transition-colors active:bg-neutral-50 ${
+                className={`p-2 rounded-[3px] border shadow-2xs flex flex-col gap-1 cursor-pointer transition-colors active:bg-[#FCFCFB] ${
                   it.isCompleted
                     ? 'bg-deck-surface-1 border-deck-line-2'
                     : isUrgentStyle || card.isUrgent
@@ -628,7 +628,7 @@ export const MerchantKDSDesktopView: React.FC<MerchantKDSDesktopViewProps> = ({
                 showToast(`已向外放广播呼叫: ${card.ticketNo} (${card.title})`);
               }
             }}
-            className="h-8 px-2 bg-white hover:bg-neutral-50 text-deck-ink-1 border border-deck-line-1 rounded-[2px] shadow-2xs flex items-center gap-1 transition-colors cursor-pointer text-xs font-bold"
+            className="h-8 px-2 bg-white hover:bg-[#FCFCFB] text-deck-ink-1 border border-deck-line-1 rounded-[2px] shadow-2xs flex items-center gap-1 transition-colors cursor-pointer text-xs font-bold"
             title="外放真人语音呼叫"
           >
             <Volume2 className="w-3.5 h-3.5 text-deck-brand" />
@@ -640,7 +640,7 @@ export const MerchantKDSDesktopView: React.FC<MerchantKDSDesktopViewProps> = ({
             type="button"
             disabled={reprintingIds.has(card.id)}
             onClick={() => handleReprintKitchen(card)}
-            className="h-8 px-2 bg-white hover:bg-neutral-50 text-deck-ink-1 border border-deck-line-1 rounded-[2px] shadow-2xs flex items-center gap-1 transition-colors cursor-pointer text-xs font-bold disabled:opacity-60 disabled:cursor-not-allowed"
+            className="h-8 px-2 bg-white hover:bg-[#FCFCFB] text-deck-ink-1 border border-deck-line-1 rounded-[2px] shadow-2xs flex items-center gap-1 transition-colors cursor-pointer text-xs font-bold disabled:opacity-60 disabled:cursor-not-allowed"
             title="重新打印后厨备餐联 (本地打印桥直连)"
           >
             <Printer className="w-3.5 h-3.5 text-deck-brand" />
@@ -652,7 +652,7 @@ export const MerchantKDSDesktopView: React.FC<MerchantKDSDesktopViewProps> = ({
             <button
               type="button"
               onClick={() => showToast(`正在拨通骑手电话 (${card.riderInfo?.phone})...`)}
-              className="h-8 px-2 bg-white hover:bg-neutral-50 text-deck-ink-1 border border-deck-line-1 rounded-[2px] shadow-2xs flex items-center gap-1 transition-colors cursor-pointer text-xs font-bold"
+              className="h-8 px-2 bg-white hover:bg-[#FCFCFB] text-deck-ink-1 border border-deck-line-1 rounded-[2px] shadow-2xs flex items-center gap-1 transition-colors cursor-pointer text-xs font-bold"
               title="拨打骑手电话"
             >
               <Phone className="w-3.5 h-3.5 text-deck-brand" />
@@ -678,7 +678,7 @@ export const MerchantKDSDesktopView: React.FC<MerchantKDSDesktopViewProps> = ({
           <button
             type="button"
             onClick={() => onCompleteWholeCard(card, false)}
-            className="h-8 px-2 bg-white hover:bg-neutral-50 text-deck-ink-1 border border-deck-line-1 rounded-[2px] shadow-2xs flex items-center justify-center font-bold cursor-pointer text-xs"
+            className="h-8 px-2 bg-white hover:bg-[#FCFCFB] text-deck-ink-1 border border-deck-line-1 rounded-[2px] shadow-2xs flex items-center justify-center font-bold cursor-pointer text-xs"
             title="静音标记出餐完成 (不外放广播)"
           >
             <span>仅出餐</span>
@@ -1354,7 +1354,7 @@ export const MerchantKDSDesktopView: React.FC<MerchantKDSDesktopViewProps> = ({
                               onBatchFinishDish(dishName, true);
                             }
                           }}
-                          className="h-8 px-3 bg-white hover:bg-neutral-50 text-deck-ink-1 border border-deck-line-1 text-xs font-bold rounded-[2px] flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs"
+                          className="h-8 px-3 bg-white hover:bg-[#FCFCFB] text-deck-ink-1 border border-deck-line-1 text-xs font-bold rounded-[2px] flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs"
                           title="出锅划菜并外放真人语音播报"
                         >
                           <Megaphone className="w-3.5 h-3.5 text-deck-brand" />

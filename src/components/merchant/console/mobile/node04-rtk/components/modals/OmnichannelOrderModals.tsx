@@ -88,7 +88,7 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
             <span className="material-symbols-outlined text-[42px] text-white/25">qr_code_2</span>
           </div>
 
-          <div className="mt-2.5 flex items-center gap-2 text-[10.5px] font-mono text-slate-300 z-10">
+          <div className="mt-2.5 flex items-center gap-2 text-[10.5px] tabular-nums text-slate-300 z-10">
             <span className="w-2 h-2 rounded-full bg-[#10b981] animate-ping" />
             <span>
               {isSimulatingScan
@@ -114,7 +114,7 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
                   key={`${chip.code}-${idx}`}
                   type="button"
                   onClick={() => triggerSimulatedScan(chip.code)}
-                  className="py-1.5 px-2 rounded-[4px] bg-white border border-[#cbd5e1] hover:border-[#006494] text-[#006494] font-mono text-[10.5px] font-bold cursor-pointer shadow-2xs active:scale-95 transition-all truncate"
+                  className="py-1.5 px-2 rounded-[4px] bg-white border border-[#cbd5e1] hover:border-[#006494] text-[#006494] tabular-nums text-[10.5px] font-bold cursor-pointer shadow-2xs active:scale-95 transition-all truncate"
                 >
                   {chip.label}
                 </button>
@@ -132,7 +132,7 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
                 value={manualInput}
                 onChange={(e) => setManualInput(e.target.value.toUpperCase())}
                 placeholder="输入单号如 UR-PK-6688 或 PK-6688"
-                className="flex-1 h-8 px-2.5 rounded-[4px] bg-white border border-[#cbd5e1] font-mono text-[12px] font-bold text-[#0f172a] outline-none focus:border-[#006494]"
+                className="flex-1 h-8 px-2.5 rounded-[4px] bg-white border border-[#cbd5e1] tabular-nums text-[12px] font-bold text-[#0f172a] outline-none focus:border-[#006494]"
               />
               <button
                 type="button"
@@ -222,7 +222,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<
               <div className="font-bold text-[#0f172a] text-[13px]">{item.name}</div>
               <div className="text-[11px] text-slate-500">{item.spec}</div>
             </div>
-            <span className="font-mono font-bold text-[13px] text-[#be123c]">
+            <span className="tabular-nums font-bold text-[13px] text-[#be123c]">
               作废 x<CashRegisterTicker value={item.quantity} />
             </span>
           </div>
@@ -265,7 +265,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<
               <label className="text-[11.5px] font-bold text-slate-700">
                 致歉现金补偿金额（¥0 起步）：
               </label>
-              <span className="font-mono font-bold text-[13px] text-[#059669]">
+              <span className="tabular-nums font-bold text-[13px] text-[#059669]">
                 ¥<CashRegisterTicker value={compAmount} />
               </span>
             </div>
@@ -278,7 +278,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<
                     sound.playTick();
                     setCompAmount(amt);
                   }}
-                  className={`h-7 rounded-[4px] font-mono text-[11.5px] font-bold border cursor-pointer transition-all ${
+                  className={`h-7 rounded-[4px] tabular-nums text-[11.5px] font-bold border cursor-pointer transition-all ${
                     compAmount === amt
                       ? 'bg-[#059669] text-white border-[#059669] shadow-2xs'
                       : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
@@ -415,7 +415,7 @@ export const RejectOrRefundAuditModal: React.FC<RejectOrRefundAuditModalProps> =
             <div className="p-2.5 rounded-[4px] bg-[#fff7ed] border border-[#fed7aa] space-y-1">
               <div className="flex items-center justify-between font-bold text-[#c2410c]">
                 <span>食客申请退单原因：{order.refundRequest.reason}</span>
-                <span className="font-mono">¥{order.refundRequest.amount.toFixed(2)}</span>
+                <span className="tabular-nums">¥{order.refundRequest.amount.toFixed(2)}</span>
               </div>
               {order.refundRequest.customerNote && (
                 <div className="text-[11px] text-[#9a3412]">
@@ -594,7 +594,7 @@ export const DeleteOrderWithSnapshotModal: React.FC<DeleteOrderWithSnapshotModal
               </div>
             </div>
             <span
-              className={`px-2 py-0.5 rounded font-mono text-[10px] font-bold ${
+              className={`px-2 py-0.5 rounded tabular-nums text-[10px] font-bold ${
                 createSnapshot ? 'bg-[#059669] text-white' : 'bg-slate-200 text-slate-600'
               }`}
             >
@@ -694,7 +694,7 @@ export const TransferToDeliveryAuditModal: React.FC<TransferToDeliveryAuditModal
         <div className="p-4 space-y-3 text-[12px] text-slate-700">
           <div className="p-2.5 rounded-[4px] bg-[#f8fafc] border border-[#e2e8f0] flex items-center justify-between">
             <span>原堂食台位：<strong>{order.tableInfo?.table || 'A4号露台桌'}</strong></span>
-            <span className="font-mono text-[#006494] font-bold">转出为：专送·GPS</span>
+            <span className="tabular-nums text-[#006494] font-bold">转出为：专送·GPS</span>
           </div>
 
           <div>
@@ -729,7 +729,7 @@ export const TransferToDeliveryAuditModal: React.FC<TransferToDeliveryAuditModal
                 type="number"
                 value={fee}
                 onChange={(e) => setFee(Number(e.target.value))}
-                className="w-full h-8 px-2.5 rounded-[4px] border border-[#cbd5e1] font-mono text-[12px] outline-none"
+                className="w-full h-8 px-2.5 rounded-[4px] border border-[#cbd5e1] tabular-nums text-[12px] outline-none"
               />
             </div>
           </div>
@@ -848,7 +848,7 @@ export const UnifiedOmniChatModal: React.FC<UnifiedOmniChatModalProps> = ({
           <span>
             渠道：<strong>{order.channelLabel}</strong> · {order.uid || 'UID-102938'}
           </span>
-          <span className="font-mono font-bold">¥{order.netAmount.toFixed(2)}</span>
+          <span className="tabular-nums font-bold">¥{order.netAmount.toFixed(2)}</span>
         </div>
 
         {/* Messages */}
@@ -970,7 +970,7 @@ export const BatchMergePrintModal: React.FC<BatchMergePrintModalProps> = ({
           </button>
         </div>
 
-        <div className="p-3.5 overflow-y-auto font-mono text-[11.5px] bg-[#FAF9F7] border border-dashed border-zinc-400 m-3 rounded-[4px] space-y-2.5 animate-receipt">
+        <div className="p-3.5 overflow-y-auto tabular-nums text-[11.5px] bg-[#FAF9F7] border border-dashed border-zinc-400 m-3 rounded-[4px] space-y-2.5 animate-receipt">
           <div className="text-center font-bold text-[13px] pb-1.5 border-b border-dashed border-zinc-400">
             黑曜石餐车 · 批量合并汇总联 ({orders.length}单)
           </div>

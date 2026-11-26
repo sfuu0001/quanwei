@@ -109,7 +109,7 @@ export function TimelineScrubberBar({
             onClick={onTogglePlay}
             className={`h-8 px-4 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-md ${
               isPlaying
-                ? 'bg-amber-500 hover:bg-amber-600 text-neutral-950'
+                ? 'bg-amber-500 hover:bg-amber-600 text-[#001020]'
                 : 'bg-cctv-ok hover:bg-emerald-600 text-cctv-ink-max'
             }`}
             title="播放/暂停 (Space)"
@@ -263,7 +263,7 @@ export function TimelineScrubberBar({
             { id: 'assisted_cart', label: 'III. 协同与协助', color: 'text-cctv-ok border-emerald-500/60 bg-cctv-ok/15 hover:bg-cctv-ok/25 ring-1 ring-emerald-500/30', targetFrame: 5, badge: '🤝 店员代点' },
             { id: 'checkout', label: 'IV. 收银核销', color: 'text-orange-400 border-orange-500/40 hover:bg-orange-500/20', targetFrame: 9 },
             { id: 'kitchen', label: 'V. 后厨履约', color: 'text-cyan-400 border-cyan-500/40 hover:bg-cyan-500/20', targetFrame: 11 },
-            { id: 'turnover', label: 'VI. 巡台翻台', color: 'text-cctv-ink-3 border-neutral-600/40 hover:bg-cctv-surface-5', targetFrame: 14 }
+            { id: 'turnover', label: 'VI. 巡台翻台', color: 'text-cctv-ink-3 border-[#5A5854]/40 hover:bg-cctv-surface-5', targetFrame: 14 }
           ].map((phase) => (
             <button
               key={phase.id}
@@ -300,7 +300,7 @@ export function TimelineScrubberBar({
             <div className="w-[24%] h-full bg-cctv-ok/35 border-r border-emerald-500/50" title="Phase III: 协同加购与远程协助" />
             <div className="w-[16%] h-full bg-orange-500/25 border-r border-orange-500/30" title="Phase IV: 收银核销" />
             <div className="w-[18%] h-full bg-cyan-500/25 border-r border-cyan-500/30" title="Phase V: 后厨履约" />
-            <div className="w-[10%] h-full bg-neutral-600/25" title="Phase VI: 巡台翻台" />
+            <div className="w-[10%] h-full bg-[#5A5854]/25" title="Phase VI: 巡台翻台" />
           </div>
 
           {/* 实时进度高亮条 */}
@@ -320,7 +320,7 @@ export function TimelineScrubberBar({
                   e.stopPropagation();
                   onSelectFrame(idx);
                 }}
-                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-10 w-2.5 h-2.5 rounded-full bg-white border border-neutral-900 hover:scale-150 transition-transform cursor-pointer shadow-md"
+                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-10 w-2.5 h-2.5 rounded-full bg-white border border-[#111827] hover:scale-150 transition-transform cursor-pointer shadow-md"
                 style={{ left: `${leftPercent}%` }}
                 title={`关键帧: ${frame.keyframeLabel || frame.actionName}`}
               />

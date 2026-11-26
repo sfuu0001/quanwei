@@ -553,7 +553,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
       {/* 1. 顶部智能等位撮合通告条 (animate-intro-down 令牌) */}
       <div className="bg-[#f8fafc] border-b border-[#e2e8f0] px-2.5 py-1.5 flex items-center justify-between gap-2 animate-intro-down">
         <div className="flex items-center gap-1.5 min-w-0">
-          <span className="px-1.5 py-0.5 rounded-[3px] bg-[#006494] text-white font-mono text-[10px] font-bold leading-none shrink-0 whitespace-nowrap shadow-2xs">
+          <span className="px-1.5 py-0.5 rounded-[3px] bg-[#006494] text-white tabular-nums text-[10px] font-bold leading-none shrink-0 whitespace-nowrap shadow-2xs">
             W01
           </span>
           <strong className="text-[11.5px] font-bold text-[#006494] shrink-0 whitespace-nowrap">
@@ -611,7 +611,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
             <div className="flex items-baseline gap-0.5 my-0.5">
               <CashRegisterTicker
                 value={kpiStats.seatedTables}
-                className="font-mono text-[19px] font-extrabold text-[#0f172a] leading-none tracking-tight tabular-nums"
+                className="tabular-nums text-[19px] font-extrabold text-[#0f172a] leading-none tracking-tight tabular-nums"
               />
               <span className="text-[10px] text-[#64748b] whitespace-nowrap">桌</span>
             </div>
@@ -639,7 +639,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
             <div className="flex items-baseline gap-0.5 my-0.5">
               <CashRegisterTicker
                 value={kpiStats.pendingDishes}
-                className="font-mono text-[19px] font-extrabold text-[#006494] leading-none tracking-tight tabular-nums"
+                className="tabular-nums text-[19px] font-extrabold text-[#006494] leading-none tracking-tight tabular-nums"
               />
               <span className="text-[10px] text-[#0369a1] font-bold whitespace-nowrap">道</span>
             </div>
@@ -673,7 +673,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
             <div className="flex items-baseline gap-0.5 my-0.5">
               <CashRegisterTicker
                 value={kpiStats.rushDishes}
-                className="font-mono text-[19px] font-extrabold text-[#c2410c] leading-none tracking-tight tabular-nums"
+                className="tabular-nums text-[19px] font-extrabold text-[#c2410c] leading-none tracking-tight tabular-nums"
               />
               <span className="text-[10px] text-[#c2410c] font-bold whitespace-nowrap">道</span>
             </div>
@@ -704,7 +704,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
             <div className="flex items-baseline gap-0.5 my-0.5">
               <CashRegisterTicker
                 value={kpiStats.turnoverRate}
-                className="font-mono text-[19px] font-extrabold text-[#0f172a] leading-none tracking-tight tabular-nums"
+                className="tabular-nums text-[19px] font-extrabold text-[#0f172a] leading-none tracking-tight tabular-nums"
               />
               <span className="text-[10px] text-[#64748b] font-bold whitespace-nowrap">%</span>
             </div>
@@ -733,7 +733,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
               <span className="material-symbols-outlined text-[13px] leading-none">grid_view</span>
               <span className="whitespace-nowrap">全部在席</span>
               <span
-                className={`font-mono text-[10px] px-1 py-0.2 rounded-[2px] font-bold leading-none ${
+                className={`tabular-nums text-[10px] px-1 py-0.2 rounded-[2px] font-bold leading-none ${
                   activeFilter === 'all'
                     ? 'bg-white/20 text-white'
                     : 'bg-slate-100 text-[#475569]'
@@ -756,10 +756,10 @@ export const KdsView: React.FC<KdsViewProps> = ({
                   : 'bg-[#fff7ed] border-[#fdba74] text-[#c2410c] hover:bg-[#ffedd5]'
               }`}
             >
-              <span className="font-mono font-black text-[11px] leading-none">!</span>
+              <span className="tabular-nums font-black text-[11px] leading-none">!</span>
               <span className="whitespace-nowrap">客催加急</span>
               <span
-                className={`font-mono text-[10px] px-1 py-0.2 rounded-[2px] font-bold leading-none ${
+                className={`tabular-nums text-[10px] px-1 py-0.2 rounded-[2px] font-bold leading-none ${
                   activeFilter === 'rush'
                     ? 'bg-white/25 text-white'
                     : 'bg-[#c2410c] text-white'
@@ -791,7 +791,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
               </span>
               <span className="whitespace-nowrap">临界超时</span>
               <span
-                className={`font-mono text-[10px] px-1 py-0.2 rounded-[2px] font-bold leading-none ${
+                className={`tabular-nums text-[10px] px-1 py-0.2 rounded-[2px] font-bold leading-none ${
                   activeFilter === 'overdue'
                     ? 'bg-white/20 text-white'
                     : 'bg-[#fef3c7] text-[#b45309]'
@@ -823,7 +823,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
               </span>
               <span className="whitespace-nowrap">即将翻台</span>
               <span
-                className={`font-mono text-[10px] px-1 py-0.2 rounded-[2px] font-bold leading-none ${
+                className={`tabular-nums text-[10px] px-1 py-0.2 rounded-[2px] font-bold leading-none ${
                   activeFilter === 'turnover'
                     ? 'bg-white/20 text-white'
                     : 'bg-[#d1fae5] text-[#047857]'
@@ -875,7 +875,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
             <div className="absolute right-2 flex items-center gap-1">
               <span
                 key={filteredTickets.length}
-                className="font-mono text-[10px] font-bold text-[#006494] bg-[#e0f2fe] px-1.5 py-0.5 rounded-[3px] leading-none whitespace-nowrap animate-badge-bump"
+                className="tabular-nums text-[10px] font-bold text-[#006494] bg-[#e0f2fe] px-1.5 py-0.5 rounded-[3px] leading-none whitespace-nowrap animate-badge-bump"
               >
                 {filteredTickets.length}桌
               </span>
@@ -889,7 +889,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
               </button>
             </div>
           ) : (
-            <span className="text-[10px] font-mono text-[#94a3b8] shrink-0 pointer-events-none whitespace-nowrap">
+            <span className="text-[10px] tabular-nums text-[#94a3b8] shrink-0 pointer-events-none whitespace-nowrap">
               实时检索
             </span>
           )}
@@ -985,7 +985,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                         <span className={`w-1.5 h-5 rounded-full shrink-0 transition-colors duration-500 ${indicatorBarColor}`} />
 
                         {isExpandedHeaderSqueezed ? (
-                          <strong className="font-mono text-[15px] font-extrabold text-[#0f172a] tracking-tight whitespace-nowrap shrink-0">
+                          <strong className="tabular-nums text-[15px] font-extrabold text-[#0f172a] tracking-tight whitespace-nowrap shrink-0">
                             <CashRegisterTicker value={ticket.id} />
                           </strong>
                         ) : (
@@ -993,7 +993,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                             <strong className="text-[14px] font-extrabold text-[#0f172a] tracking-tight whitespace-nowrap shrink-0">
                               <CashRegisterTicker value={ticket.tableTitle} />
                             </strong>
-                            <span className="font-mono text-[12px] text-[#64748b] font-semibold whitespace-nowrap shrink-0">
+                            <span className="tabular-nums text-[12px] text-[#64748b] font-semibold whitespace-nowrap shrink-0">
                               <CashRegisterTicker value={ticket.orderNo} />
                             </span>
                             {ticket.highRiskBadge && !isAllServed && (
@@ -1011,7 +1011,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                       <div className="flex items-center gap-1.5 shrink-0 flex-nowrap whitespace-nowrap">
                         {/* 进度胶囊 (收银机滚轮数字翻牌) */}
                         {isAllServed ? (
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#ecfdf5] border border-[#a7f3d0] text-[#059669] font-mono text-[11px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0 animate-status-breath">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#ecfdf5] border border-[#a7f3d0] text-[#059669] tabular-nums text-[11px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0 animate-status-breath">
                             <span className="material-symbols-outlined text-[13px] animate-done-burst">
                               check_circle
                             </span>
@@ -1022,13 +1022,13 @@ export const KdsView: React.FC<KdsViewProps> = ({
                             </span>
                           </span>
                         ) : isHighRisk && servedDishes === 0 ? (
-                          <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#fdba74] text-[#c2410c] font-mono text-[11px] font-bold whitespace-nowrap shrink-0 inline-flex items-center">
+                          <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#fdba74] text-[#c2410c] tabular-nums text-[11px] font-bold whitespace-nowrap shrink-0 inline-flex items-center">
                             <CashRegisterTicker value={`${servedDishes}/${totalDishes}`} />
                             <span>&nbsp;道 ·&nbsp;</span>
                             <CashRegisterTicker value={`${progressPercent}%`} />
                           </span>
                         ) : (
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#e0f2fe] text-[#0284c7] font-mono text-[11px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#e0f2fe] text-[#0284c7] tabular-nums text-[11px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
                             <span className="relative flex h-1.5 w-1.5 shrink-0">
                               <span className="animate-radar-sweep absolute inline-flex h-full w-full rounded-full bg-[#0284c7] opacity-75" />
                               <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#0284c7]" />
@@ -1043,7 +1043,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
 
                         {/* 等菜时长胶囊 */}
                         {isAllServed ? (
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#fef3c7]/80 text-[#b45309] font-mono text-[11px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#fef3c7]/80 text-[#b45309] tabular-nums text-[11px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
                             <span className="material-symbols-outlined text-[13px] animate-clock-swing">
                               schedule
                             </span>
@@ -1053,7 +1053,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                             </span>
                           </span>
                         ) : (
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#fef3c7] text-[#b45309] font-mono text-[11px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0 animate-ready-ring">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#fef3c7] text-[#b45309] tabular-nums text-[11px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0 animate-ready-ring">
                             <span className="material-symbols-outlined text-[13px] animate-clock-swing">
                               timer
                             </span>
@@ -1124,7 +1124,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                                 {/* 第一行：序号 + 状态圆点 + 档口标签 + 菜名 + 数量 (禁止换行) */}
                                 <div className="flex items-center gap-1.5 flex-nowrap whitespace-nowrap min-w-0">
                                   <span
-                                    className={`font-mono text-[12px] font-bold tabular-nums shrink-0 ${
+                                    className={`tabular-nums text-[12px] font-bold tabular-nums shrink-0 ${
                                       isRushBaking ? 'text-[#ea580c]' : 'text-[#64748b]'
                                     }`}
                                   >
@@ -1151,7 +1151,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                                   >
                                     {dish.name}
                                   </strong>
-                                  <span className="font-mono text-[12px] font-bold text-[#475569] shrink-0 whitespace-nowrap">
+                                  <span className="tabular-nums text-[12px] font-bold text-[#475569] shrink-0 whitespace-nowrap">
                                     <CashRegisterTicker value={`x${dish.quantity}`} />
                                   </span>
                                 </div>
@@ -1187,7 +1187,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                                       {dish.subTimeText && (
                                         <span
                                           key={dish.subTimeText}
-                                          className="font-mono text-[10.5px] text-[#059669] bg-[#ecfdf5] border border-[#a7f3d0] px-1.5 py-0.2 rounded-[2px] shrink-0 whitespace-nowrap animate-stamp-pop"
+                                          className="tabular-nums text-[10.5px] text-[#059669] bg-[#ecfdf5] border border-[#a7f3d0] px-1.5 py-0.2 rounded-[2px] shrink-0 whitespace-nowrap animate-stamp-pop"
                                         >
                                           <CashRegisterTicker value={dish.subTimeText} />
                                         </span>
@@ -1204,7 +1204,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                                         </span>
                                       </span>
                                       {dish.subTimeText && (
-                                        <span className="font-mono text-[11px] text-[#64748b] shrink-0 whitespace-nowrap">
+                                        <span className="tabular-nums text-[11px] text-[#64748b] shrink-0 whitespace-nowrap">
                                           <CashRegisterTicker value={dish.subTimeText} />
                                         </span>
                                       )}
@@ -1352,7 +1352,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                         <span className={`w-1.5 h-6 rounded-full shrink-0 ${indicatorBarColor}`} />
 
                         {isCollapsedSqueezed ? (
-                          <strong className="font-mono text-[15px] font-extrabold text-[#0f172a] tracking-tight whitespace-nowrap shrink-0">
+                          <strong className="tabular-nums text-[15px] font-extrabold text-[#0f172a] tracking-tight whitespace-nowrap shrink-0">
                             <CashRegisterTicker value={ticket.id} />
                           </strong>
                         ) : (
@@ -1369,7 +1369,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                                   <span className="whitespace-nowrap">{ticket.highRiskBadge}</span>
                                 </span>
                               ) : (
-                                <span className="font-mono text-[11.5px] text-[#64748b] font-semibold whitespace-nowrap">
+                                <span className="tabular-nums text-[11.5px] text-[#64748b] font-semibold whitespace-nowrap">
                                   <CashRegisterTicker value={ticket.orderNo} />
                                 </span>
                               )}
@@ -1401,7 +1401,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                         {/* 1. 已上齐桌台 (如 A3) */}
                         {isAllServed ? (
                           <>
-                            <span className="px-2.5 py-1 rounded-full bg-[#ecfdf5] border border-[#a7f3d0] text-[#059669] font-mono text-[11px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0 animate-status-breath">
+                            <span className="px-2.5 py-1 rounded-full bg-[#ecfdf5] border border-[#a7f3d0] text-[#059669] tabular-nums text-[11px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0 animate-status-breath">
                               <span className="material-symbols-outlined text-[13px] animate-done-burst">
                                 check_circle
                               </span>
@@ -1411,7 +1411,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                                 <CashRegisterTicker value="100%" />
                               </span>
                             </span>
-                            <span className="px-2.5 py-1 rounded-full bg-[#fef3c7]/85 text-[#b45309] font-mono text-[11px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
+                            <span className="px-2.5 py-1 rounded-full bg-[#fef3c7]/85 text-[#b45309] tabular-nums text-[11px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
                               <span className="material-symbols-outlined text-[13px] animate-clock-swing">
                                 schedule
                               </span>
@@ -1424,7 +1424,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                         ) : isHighRisk ? (
                           /* 2. 高危滞留桌台 (如 C1) */
                           <>
-                            <span className="px-2.5 py-1 rounded-full bg-white border border-[#fdba74] text-[#c2410c] font-mono text-[11px] font-bold whitespace-nowrap shrink-0 animate-ready-ring inline-flex items-center">
+                            <span className="px-2.5 py-1 rounded-full bg-white border border-[#fdba74] text-[#c2410c] tabular-nums text-[11px] font-bold whitespace-nowrap shrink-0 animate-ready-ring inline-flex items-center">
                               <CashRegisterTicker value={`${servedDishes}/{totalDishes}`.replace('{totalDishes}', String(totalDishes))} />
                               <span>&nbsp;道 ·&nbsp;</span>
                               <CashRegisterTicker value={`${progressPercent}%`} />
@@ -1443,7 +1443,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                         ) : (
                           /* 3. 常规出菜中桌台 (如 A2 折叠 / B1) */
                           <>
-                            <span className="px-2 py-1 rounded-full bg-[#e0f2fe] text-[#0284c7] font-mono text-[10.5px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
+                            <span className="px-2 py-1 rounded-full bg-[#e0f2fe] text-[#0284c7] tabular-nums text-[10.5px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
                               <span className="w-1.5 h-1.5 rounded-full bg-[#0284c7] animate-making-halo shrink-0" />
                               <span className="whitespace-nowrap inline-flex items-center">
                                 <CashRegisterTicker value={`${servedDishes}/${totalDishes}`} />
@@ -1451,7 +1451,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                                 <CashRegisterTicker value={`${progressPercent}%`} />
                               </span>
                             </span>
-                            <span className="px-2 py-1 rounded-full bg-[#f1f5f9] text-[#475569] font-mono text-[10.5px] font-bold whitespace-nowrap shrink-0 inline-flex items-center">
+                            <span className="px-2 py-1 rounded-full bg-[#f1f5f9] text-[#475569] tabular-nums text-[10.5px] font-bold whitespace-nowrap shrink-0 inline-flex items-center">
                               <span>等菜&nbsp;</span>
                               <CashRegisterTicker
                                 value={`${String(ticket.waitMinutes).padStart(2, '0')}m`}

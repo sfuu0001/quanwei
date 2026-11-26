@@ -333,7 +333,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
               <h2 className="text-sm sm:text-base font-semibold text-[#37352f] tracking-tight">
                 支付渠道与聚合收款对接中心
               </h2>
-              <span className="px-1.5 py-0.5 rounded-[2px] bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc] text-[10px] font-mono font-medium">
+              <span className="px-1.5 py-0.5 rounded-[2px] bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc] text-[10px] tabular-nums font-medium">
                 金融合规联机
               </span>
             </div>
@@ -399,9 +399,9 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
           <div className="p-3 rounded-[3px] bg-[#fbfbfa] border border-[#e9e9e7] space-y-1">
             <div className="flex items-center justify-between text-[11px] text-[#787774] font-normal">
               <span>收款总计（{rangedMetrics.rangeLabel}）</span>
-              <span className="text-[#2b593f] font-mono font-medium text-[10px]">T+0到账</span>
+              <span className="text-[#2b593f] tabular-nums font-medium text-[10px]">T+0到账</span>
             </div>
-            <div className="text-lg sm:text-xl font-mono font-semibold text-[#201f1d]">
+            <div className="text-lg sm:text-xl tabular-nums font-semibold text-[#201f1d]">
               ¥{rangedMetrics.totalAmount.toFixed(2)}
             </div>
             <div className="text-[10.5px] text-[#9b9a96] flex items-center gap-1 truncate font-normal">
@@ -412,9 +412,9 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
           <div className="p-3 rounded-[3px] bg-[#fbfbfa] border border-[#e9e9e7] space-y-1">
             <div className="flex items-center justify-between text-[11px] text-[#787774] font-normal">
               <span>微信支付 ({rangedMetrics.wechatPct}%)</span>
-              <span className="text-emerald-700 font-medium font-mono text-[10px]">0.38% 费率</span>
+              <span className="text-emerald-700 font-medium tabular-nums text-[10px]">0.38% 费率</span>
             </div>
-            <div className="text-lg sm:text-xl font-mono font-semibold text-[#201f1d]">
+            <div className="text-lg sm:text-xl tabular-nums font-semibold text-[#201f1d]">
               ¥{rangedMetrics.wechat.toFixed(2)}
             </div>
             <div className="text-[10.5px] text-[#9b9a97] flex items-center gap-1 truncate font-normal">
@@ -426,9 +426,9 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
           <div className="p-3 rounded-[3px] bg-[#fbfbfa] border border-[#e9e9e7] space-y-1">
             <div className="flex items-center justify-between text-[11px] text-[#787774] font-normal">
               <span>支付宝 ({rangedMetrics.alipayPct}%)</span>
-              <span className="text-sky-700 font-medium font-mono text-[10px]">0.38% 费率</span>
+              <span className="text-sky-700 font-medium tabular-nums text-[10px]">0.38% 费率</span>
             </div>
-            <div className="text-lg sm:text-xl font-mono font-semibold text-[#201f1d]">
+            <div className="text-lg sm:text-xl tabular-nums font-semibold text-[#201f1d]">
               ¥{rangedMetrics.alipay.toFixed(2)}
             </div>
             <div className="text-[10.5px] text-[#9b9a97] flex items-center gap-1 truncate font-normal">
@@ -440,9 +440,9 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
           <div className="p-3 rounded-[3px] bg-[#fbfbfa] border border-[#e9e9e7] space-y-1">
             <div className="flex items-center justify-between text-[11px] text-[#787774] font-normal">
               <span>其他渠道 ({rangedMetrics.othersPct}%)</span>
-              <span className="text-amber-700 font-medium font-mono text-[10px]">数币/企业</span>
+              <span className="text-amber-700 font-medium tabular-nums text-[10px]">数币/企业</span>
             </div>
-            <div className="text-lg sm:text-xl font-mono font-semibold text-[#201f1d]">
+            <div className="text-lg sm:text-xl tabular-nums font-semibold text-[#201f1d]">
               ¥{rangedMetrics.others.toFixed(2)}
             </div>
             <div className="text-[10.5px] text-[#9b9a97] flex items-center gap-1 truncate font-normal">
@@ -488,7 +488,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
               <span className="text-sm">🟢</span>
               <span
                 className={`text-[9.5px] px-1.5 py-0.2 rounded-[2px] font-medium ${
-                  settings.activeChannels.wechat ? 'bg-emerald-600 text-white' : 'bg-neutral-200 text-neutral-600'
+                  settings.activeChannels.wechat ? 'bg-emerald-600 text-white' : 'bg-[#E2E2DF] text-[#5A5854]'
                 }`}
               >
                 {settings.activeChannels.wechat ? '启用中' : '已停用'}
@@ -522,7 +522,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
               <span className="text-sm">🔵</span>
               <span
                 className={`text-[9.5px] px-1.5 py-0.2 rounded-[2px] font-medium ${
-                  settings.activeChannels.alipay ? 'bg-sky-600 text-white' : 'bg-neutral-200 text-neutral-600'
+                  settings.activeChannels.alipay ? 'bg-sky-600 text-white' : 'bg-[#E2E2DF] text-[#5A5854]'
                 }`}
               >
                 {settings.activeChannels.alipay ? '启用中' : '已停用'}
@@ -556,7 +556,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
               <span className="text-sm">💳</span>
               <span
                 className={`text-[9.5px] px-1.5 py-0.2 rounded-[2px] font-medium ${
-                  settings.activeChannels.card ? 'bg-amber-600 text-white' : 'bg-neutral-200 text-neutral-600'
+                  settings.activeChannels.card ? 'bg-amber-600 text-white' : 'bg-[#E2E2DF] text-[#5A5854]'
                 }`}
               >
                 {settings.activeChannels.card ? '启用中' : '已停用'}
@@ -590,7 +590,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
               <span className="text-sm">🇨🇳</span>
               <span
                 className={`text-[9.5px] px-1.5 py-0.2 rounded-[2px] font-medium ${
-                  settings.activeChannels.dcep ? 'bg-red-600 text-white' : 'bg-neutral-200 text-neutral-600'
+                  settings.activeChannels.dcep ? 'bg-red-600 text-white' : 'bg-[#E2E2DF] text-[#5A5854]'
                 }`}
               >
                 {settings.activeChannels.dcep ? '启用中' : '已停用'}
@@ -624,7 +624,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
               <span className="text-sm">🏢</span>
               <span
                 className={`text-[9.5px] px-1.5 py-0.2 rounded-[2px] font-medium ${
-                  settings.activeChannels.enterprise ? 'bg-indigo-600 text-white' : 'bg-neutral-200 text-neutral-600'
+                  settings.activeChannels.enterprise ? 'bg-indigo-600 text-white' : 'bg-[#E2E2DF] text-[#5A5854]'
                 }`}
               >
                 {settings.activeChannels.enterprise ? '启用中' : '已停用'}
@@ -650,7 +650,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
             }}
             className={`p-2.5 rounded-[3px] border transition cursor-pointer flex flex-col justify-between gap-2 ${
               settings.activeChannels.cash
-                ? 'bg-neutral-100 border-neutral-400 text-neutral-900'
+                ? 'bg-[#F6F6F4] border-[#8A9096] text-[#111827]'
                 : 'bg-[#fafaf8] border-[#e6e6e4] text-[#787774] opacity-60'
             }`}
           >
@@ -658,7 +658,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
               <span className="text-sm">💵</span>
               <span
                 className={`text-[9.5px] px-1.5 py-0.2 rounded-[2px] font-medium ${
-                  settings.activeChannels.cash ? 'bg-neutral-800 text-white' : 'bg-neutral-200 text-neutral-600'
+                  settings.activeChannels.cash ? 'bg-[#111827] text-white' : 'bg-[#E2E2DF] text-[#5A5854]'
                 }`}
               >
                 {settings.activeChannels.cash ? '启用中' : '已停用'}
@@ -701,7 +701,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                 <span>{tab.icon}</span>
                 <span>{tab.label}</span>
                 <span
-                  className={`text-[9.5px] px-1 rounded-[2px] font-mono ${
+                  className={`text-[9.5px] px-1 rounded-[2px] tabular-nums ${
                     isSelected ? 'bg-[#37352f] text-white' : 'bg-[#e6e6e4] text-[#787774]'
                   }`}
                 >
@@ -741,7 +741,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                     <h3 className="text-sm font-semibold text-[#201f1d]">
                       微信支付商户直连对接 (WeChat Pay APIv3)
                     </h3>
-                    <span className="px-1.5 py-0.2 rounded-[2px] bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-mono font-medium">
+                    <span className="px-1.5 py-0.2 rounded-[2px] bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] tabular-nums font-medium">
                       商户直连模式
                     </span>
                   </div>
@@ -782,7 +782,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                         })
                       }
                       placeholder="如: 1688920199"
-                      className="flex-1 px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] font-mono font-normal focus:bg-white focus:border-[#37352f] outline-none"
+                      className="flex-1 px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] tabular-nums font-normal focus:bg-white focus:border-[#37352f] outline-none"
                     />
                     <button
                       type="button"
@@ -810,7 +810,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                       })
                     }
                     placeholder="如: wx88a7c20199f30b91"
-                    className="w-full px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] font-mono font-normal focus:bg-white focus:border-[#37352f] outline-none"
+                    className="w-full px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] tabular-nums font-normal focus:bg-white focus:border-[#37352f] outline-none"
                   />
                 </div>
 
@@ -840,7 +840,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                       })
                     }
                     placeholder="32位字符 APIv3 Secret"
-                    className="w-full px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] font-mono font-normal focus:bg-white focus:border-[#37352f] outline-none"
+                    className="w-full px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] tabular-nums font-normal focus:bg-white focus:border-[#37352f] outline-none"
                   />
                 </div>
 
@@ -860,7 +860,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                       })
                     }
                     placeholder="40位证书序列号"
-                    className="w-full px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] font-mono font-normal text-[11px] focus:bg-white focus:border-[#37352f] outline-none"
+                    className="w-full px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] tabular-nums font-normal text-[11px] focus:bg-white focus:border-[#37352f] outline-none"
                   />
                 </div>
               </div>
@@ -871,7 +871,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                   <span>微信支付功能矩阵与分账能力</span>
                   <div className="flex items-center gap-1.5 text-[11px]">
                     <span className="text-[#787774] font-normal">结算扣率:</span>
-                    <span className="font-mono font-medium text-emerald-800">{settings.wechat.feeRate}%</span>
+                    <span className="tabular-nums font-medium text-emerald-800">{settings.wechat.feeRate}%</span>
                   </div>
                 </div>
 
@@ -964,7 +964,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                     <h3 className="text-sm font-semibold text-[#201f1d]">
                       支付宝开放平台对接 (Alipay OpenAPI)
                     </h3>
-                    <span className="px-1.5 py-0.2 rounded-[2px] bg-sky-50 text-sky-800 border border-sky-200 text-[10px] font-mono font-medium">
+                    <span className="px-1.5 py-0.2 rounded-[2px] bg-sky-50 text-sky-800 border border-sky-200 text-[10px] tabular-nums font-medium">
                       RSA2公钥加密
                     </span>
                   </div>
@@ -1005,7 +1005,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                         })
                       }
                       placeholder="如: 2021003189920112"
-                      className="flex-1 px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] font-mono font-normal focus:bg-white focus:border-[#37352f] outline-none"
+                      className="flex-1 px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] tabular-nums font-normal focus:bg-white focus:border-[#37352f] outline-none"
                     />
                     <button
                       type="button"
@@ -1032,7 +1032,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                           alipay: { ...settings.alipay, signType: e.target.value as any }
                         })
                       }
-                      className="px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] font-mono outline-none"
+                      className="px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] tabular-nums outline-none"
                     >
                       <option value="RSA2">RSA2 (SHA256withRSA)</option>
                       <option value="SM2">国密 SM2</option>
@@ -1070,7 +1070,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                       })
                     }
                     placeholder="MIIEvgIBADANBgkqhkiG9w0BAQEFAASC..."
-                    className="w-full px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] font-mono font-normal text-[11px] focus:bg-white focus:border-[#37352f] outline-none"
+                    className="w-full px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] tabular-nums font-normal text-[11px] focus:bg-white focus:border-[#37352f] outline-none"
                   />
                 </div>
               </div>
@@ -1081,7 +1081,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                   <span>支付宝场景功能矩阵</span>
                   <div className="flex items-center gap-1.5 text-[11px]">
                     <span className="text-[#787774] font-normal">结算扣率:</span>
-                    <span className="font-mono font-medium text-sky-800">{settings.alipay.feeRate}%</span>
+                    <span className="tabular-nums font-medium text-sky-800">{settings.alipay.feeRate}%</span>
                   </div>
                 </div>
 
@@ -1187,7 +1187,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                         unionpay: { ...settings.unionpay, merchantId: e.target.value }
                       })
                     }
-                    className="w-full px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] font-mono font-normal"
+                    className="w-full px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] tabular-nums font-normal"
                   />
                 </div>
 
@@ -1202,7 +1202,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                         unionpay: { ...settings.unionpay, terminalId: e.target.value }
                       })
                     }
-                    className="w-full px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] font-mono font-normal"
+                    className="w-full px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] tabular-nums font-normal"
                   />
                 </div>
 
@@ -1253,7 +1253,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                     <span className="font-medium text-[#201f1d]">Apple Pay / 手机 NFC 闪付</span>
                   </label>
                 </div>
-                <span className="font-mono text-amber-800 font-medium">综合费率: {settings.unionpay.feeRate}%</span>
+                <span className="tabular-nums text-amber-800 font-medium">综合费率: {settings.unionpay.feeRate}%</span>
               </div>
             </div>
           )}
@@ -1268,7 +1268,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                     <h3 className="text-sm font-semibold text-[#201f1d]">
                       数字人民币子钱包对接 (Digital RMB / DCEP)
                     </h3>
-                    <span className="px-1.5 py-0.2 rounded-[2px] bg-red-50 text-red-800 border border-red-200 text-[10px] font-mono font-medium">
+                    <span className="px-1.5 py-0.2 rounded-[2px] bg-red-50 text-red-800 border border-red-200 text-[10px] tabular-nums font-medium">
                       央行 0 费率政策
                     </span>
                   </div>
@@ -1299,7 +1299,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                         dcep: { ...settings.dcep, subWalletId: e.target.value }
                       })
                     }
-                    className="w-full px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] font-mono font-normal"
+                    className="w-full px-3 py-1.5 rounded-[2px] bg-[#fbfbfa] border border-[#d3d1cb] tabular-nums font-normal"
                   />
                 </div>
 
@@ -1379,15 +1379,15 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                 </div>
                 <div className="p-3 bg-[#fbfbfa] rounded-[3px] border border-[#e9e9e7] space-y-1">
                   <div className="text-[11px] text-[#787774]">协议签署编号</div>
-                  <div className="font-mono font-semibold text-[#201f1d]">{settings.enterprise.contractCode}</div>
+                  <div className="tabular-nums font-semibold text-[#201f1d]">{settings.enterprise.contractCode}</div>
                 </div>
                 <div className="p-3 bg-[#fbfbfa] rounded-[3px] border border-[#e9e9e7] space-y-1">
                   <div className="text-[11px] text-[#787774]">月度授信额度</div>
-                  <div className="font-semibold text-indigo-700 font-mono">¥{settings.enterprise.creditMonthlyLimit.toFixed(2)}</div>
+                  <div className="font-semibold text-indigo-700 tabular-nums">¥{settings.enterprise.creditMonthlyLimit.toFixed(2)}</div>
                 </div>
                 <div className="p-3 bg-[#fbfbfa] rounded-[3px] border border-[#e9e9e7] space-y-1">
                   <div className="text-[11px] text-[#787774]">已签单金额 (白名单: {settings.enterprise.employeeWhitelistCount}人)</div>
-                  <div className="font-semibold text-neutral-800 font-mono">¥{settings.enterprise.creditUsedThisMonth.toFixed(2)}</div>
+                  <div className="font-semibold text-[#111827] tabular-nums">¥{settings.enterprise.creditUsedThisMonth.toFixed(2)}</div>
                 </div>
               </div>
             </div>
@@ -1403,7 +1403,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                     <h3 className="text-sm font-semibold text-[#201f1d]">
                       智能 4G 极速收款播报云音箱
                     </h3>
-                    <span className="px-1.5 py-0.2 rounded-[2px] bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-mono font-medium">
+                    <span className="px-1.5 py-0.2 rounded-[2px] bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] tabular-nums font-medium">
                       在线 · 4G满格
                     </span>
                   </div>
@@ -1413,8 +1413,8 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono text-[#787774]">电量: {settings.soundbox.batteryPercent}%</span>
-                  <div className="w-10 h-3 bg-neutral-200 rounded-full overflow-hidden p-0.5">
+                  <span className="text-xs tabular-nums text-[#787774]">电量: {settings.soundbox.batteryPercent}%</span>
+                  <div className="w-10 h-3 bg-[#E2E2DF] rounded-full overflow-hidden p-0.5">
                     <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${settings.soundbox.batteryPercent}%` }} />
                   </div>
                 </div>
@@ -1426,7 +1426,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                 <div className="p-4 bg-[#fbfbfa] rounded-[3px] border border-[#e9e9e7] space-y-3 text-xs">
                   <div className="font-semibold text-[#201f1d] flex items-center justify-between">
                     <span>音箱硬件绑定与参数</span>
-                    <span className="font-mono text-[#787774]">SN: {settings.soundbox.deviceId}</span>
+                    <span className="tabular-nums text-[#787774]">SN: {settings.soundbox.deviceId}</span>
                   </div>
 
                   <div className="space-y-2">
@@ -1534,16 +1534,16 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                   <h3 className="text-base font-black tracking-tight text-white">
                     {truckName} · 聚合收款立牌
                   </h3>
-                  <p className="text-[10px] text-neutral-400">
+                  <p className="text-[10px] text-[#8A9096]">
                     微信 · 支付宝 · 银联云闪付 · 数字人民币 官方特约商户
                   </p>
                 </div>
 
                 {/* QR Code Container */}
                 <div className="bg-white p-4 rounded-xl inline-block shadow-inner">
-                  <div className="w-48 h-48 sm:w-56 sm:h-56 mx-auto bg-white rounded-lg flex flex-col items-center justify-center p-2 border-2 border-dashed border-neutral-300 relative overflow-hidden">
-                    <QrCode className="w-40 h-40 text-neutral-900" />
-                    <div className="absolute inset-x-0 bottom-1 flex items-center justify-center gap-1.5 text-[10px] text-neutral-700 font-bold bg-white/90 py-0.5">
+                  <div className="w-48 h-48 sm:w-56 sm:h-56 mx-auto bg-white rounded-lg flex flex-col items-center justify-center p-2 border-2 border-dashed border-[#E2E2DF] relative overflow-hidden">
+                    <QrCode className="w-40 h-40 text-[#111827]" />
+                    <div className="absolute inset-x-0 bottom-1 flex items-center justify-center gap-1.5 text-[10px] text-[#5A5854] font-bold bg-white/90 py-0.5">
                       <span>🟢 微信</span>
                       <span>🔵 支付宝</span>
                       <span>🇨🇳 数币</span>
@@ -1569,7 +1569,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                     <h3 className="text-sm font-semibold text-[#201f1d]">
                       全渠道流水明细与双轨兜底防伪对账
                     </h3>
-                    <span className="px-2 py-0.5 rounded-[2px] bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-mono font-medium flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-[2px] bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] tabular-nums font-medium flex items-center gap-1">
                       <ShieldCheck className="w-3 h-3 text-emerald-600" />
                       双轨兜底生效中
                     </span>
@@ -1640,24 +1640,24 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                         rangedLedger.map((item) => (
                           <tr key={item.voucherNo} className="hover:bg-[#fbfbfa] transition-colors">
                             <td className="py-2.5 px-3">
-                              <span className="font-mono font-medium text-[#201f1d]">{item.voucherNo}</span>
+                              <span className="tabular-nums font-medium text-[#201f1d]">{item.voucherNo}</span>
                               <div className="text-[10px] text-[#787774]">{item.paidTimeFormatted || item.paidAt?.slice(11, 19)}</div>
                             </td>
-                            <td className="py-2.5 px-3 font-mono font-normal text-[#37352f]">
+                            <td className="py-2.5 px-3 tabular-nums font-normal text-[#37352f]">
                               {item.orderNo}
                             </td>
                             <td className="py-2.5 px-3 font-normal text-[#37352f]">
                               {item.channelName}
                             </td>
                             <td className="py-2.5 px-3">
-                              <div className="font-semibold text-neutral-900 font-mono">¥{item.paidAmount.toFixed(2)}</div>
+                              <div className="font-semibold text-[#111827] tabular-nums">¥{item.paidAmount.toFixed(2)}</div>
                               {item.discountAmount > 0 && (
-                                <div className="text-[10px] text-emerald-700 font-mono">
+                                <div className="text-[10px] text-emerald-700 tabular-nums">
                                   省¥{item.discountAmount.toFixed(2)}
                                 </div>
                               )}
                             </td>
-                            <td className="py-2.5 px-3 font-mono text-[10px] text-[#787774]">
+                            <td className="py-2.5 px-3 tabular-nums text-[10px] text-[#787774]">
                               {item.securityHash.slice(0, 16)}...
                             </td>
                             <td className="py-2.5 px-3">
@@ -1754,7 +1754,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
               <ShieldAlert className="w-4 h-4 text-amber-600" />
               <span className="text-sm font-semibold text-[#201f1d]">更正收款台账（店长权限）</span>
             </div>
-            <div className="text-[11px] text-[#787774] space-y-0.5 font-mono">
+            <div className="text-[11px] text-[#787774] space-y-0.5 tabular-nums">
               <div>凭证号：{editingLedgerItem.voucherNo}</div>
               <div>关联单号：{editingLedgerItem.orderNo} · {editingLedgerItem.channelName}</div>
               <div>入账时间：{editingLedgerItem.paidTimeFormatted || editingLedgerItem.paidAt}</div>
@@ -1767,7 +1767,7 @@ export const MerchantPaymentChannels: React.FC<MerchantPaymentChannelsProps> = (
                 step="0.01"
                 value={editAmount}
                 onChange={(e) => setEditAmount(e.target.value)}
-                className="w-full px-2.5 py-1.5 border border-[#d3d1cb] rounded-[2px] text-sm font-mono focus:outline-none focus:border-[#2b593f]"
+                className="w-full px-2.5 py-1.5 border border-[#d3d1cb] rounded-[2px] text-sm tabular-nums focus:outline-none focus:border-[#2b593f]"
                 autoFocus
               />
             </div>
