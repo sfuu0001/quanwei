@@ -477,7 +477,7 @@ export const MerchantPrecisionConsoleV2: React.FC<MerchantPrecisionConsoleV2Prop
             key={toast.id}
             className={`pointer-events-auto flex items-center gap-2.5 px-3 py-2 rounded-[3px] border text-xs shadow-lg transition duration-normal animate-in fade-in slide-in-from-top-2 ${
               toast.isSuccess
-                ? 'bg-white border-[#006494]/30 text-[#111827] shadow-cyan-900/10'
+                ? 'bg-white border-[#006494]/30 text-[#111827] shadow-[#113258]/10'
                 : 'bg-[#FCFCFB] border-[#CCCCCC] text-[#71767B] shadow-black/5'
             }`}
           >
@@ -510,7 +510,7 @@ export const MerchantPrecisionConsoleV2: React.FC<MerchantPrecisionConsoleV2Prop
               <div className="h-8 px-3.5 rounded-full bg-white border border-[#111827] text-[#001020] flex items-center gap-1.5 shrink-0 shadow-2xs select-none">
                 <Radio className="w-3.5 h-3.5 text-[#001020] shrink-0" />
                 <span className="text-xs font-bold tracking-tight whitespace-nowrap">全渠道供售打样主控</span>
-                <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[#4d7a45] shrink-0" />
               </div>
 
               {/* 生产版本标识（原版已下线，此处不再标注为「副本」） */}
@@ -604,10 +604,10 @@ export const MerchantPrecisionConsoleV2: React.FC<MerchantPrecisionConsoleV2Prop
                 <button
                   type="button"
                   onClick={() => batchSetAll(true)}
-                  className="h-8 px-2 sm:px-3 bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-300 rounded-[3px] flex items-center justify-center gap-1 text-xs font-bold transition active:scale-95 cursor-pointer shadow-2xs"
+                  className="h-8 px-2 sm:px-3 bg-white hover:bg-[#edf3ec] text-[#244c35] border border-[#a3c79a] rounded-[3px] flex items-center justify-center gap-1 text-xs font-bold transition active:scale-95 cursor-pointer shadow-2xs"
                   title="开启全网所有餐车各渠道"
                 >
-                  <Zap className="w-3.5 h-3.5 text-emerald-600 animate-pulse" />
+                  <Zap className="w-3.5 h-3.5 text-[#2b593f] animate-pulse" />
                   <span className="truncate">全网接单</span>
                 </button>
                 <button
@@ -622,7 +622,7 @@ export const MerchantPrecisionConsoleV2: React.FC<MerchantPrecisionConsoleV2Prop
                 <button
                   type="button"
                   onClick={emergencyShutdown}
-                  className="h-8 px-2 sm:px-3 bg-white hover:bg-rose-50 text-[#D32F2F] border border-rose-300 rounded-[3px] flex items-center justify-center gap-1 text-xs font-bold transition active:scale-95 cursor-pointer shadow-2xs"
+                  className="h-8 px-2 sm:px-3 bg-white hover:bg-[#fdf0ef] text-[#D32F2F] border border-[#e5aba6] rounded-[3px] flex items-center justify-center gap-1 text-xs font-bold transition active:scale-95 cursor-pointer shadow-2xs"
                   title="紧急关停所有餐车供售通道"
                 >
                   <AlertTriangle className="w-3.5 h-3.5 text-[#D32F2F]" />

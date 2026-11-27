@@ -443,7 +443,7 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
               <span className="font-bold text-[12.5px] text-[#1a1c1b]">
                 空闲桌台 A2 (4人)
               </span>
-              <span className="text-[#006d36] bg-emerald-50 border border-emerald-200 px-1 rounded-[2px] tabular-nums text-[8.5px] font-bold">
+              <span className="text-[#006d36] bg-[#edf3ec] border border-[#c4dcbc] px-1 rounded-[2px] tabular-nums text-[8.5px] font-bold">
                 已翻台
               </span>
             </div>
@@ -451,16 +451,16 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
 
           <div className="bg-[#f6f3eb]/80 border border-[#dcdad1]/70 p-1.5 rounded-[3px] text-[10.5px]">
             <div className="flex items-center gap-1">
-              <span className="text-slate-600 font-medium">推荐匹配:</span>
-              <strong className="text-rose-700 tabular-nums font-bold">#B03 王总</strong>
-              <span className="text-slate-500 tabular-nums text-[9.5px]">
+              <span className="text-[#71767B] font-medium">推荐匹配:</span>
+              <strong className="text-[#881313] tabular-nums font-bold">#B03 王总</strong>
+              <span className="text-[#8A9096] tabular-nums text-[9.5px]">
                 (等32m / 和牛双层汉堡)
               </span>
             </div>
           </div>
 
           <div className="flex items-center justify-between pt-0.5">
-            <div className="flex items-center gap-1 text-[9.5px] text-slate-500">
+            <div className="flex items-center gap-1 text-[9.5px] text-[#8A9096]">
               <span>后厨餐品就绪:</span>
               <span className="text-[#006d36] font-bold">入座即出餐</span>
               <span>, 翻台提速</span>
@@ -484,7 +484,7 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                   sound.playTick();
                   showToast('已忽略本次推荐');
                 }}
-                className="bg-slate-100 hover:bg-slate-200 text-slate-600 px-2.5 py-1 rounded-[3px] tabular-nums text-[9.5px] font-bold cursor-pointer transition-colors"
+                className="bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#71767B] px-2.5 py-1 rounded-[3px] tabular-nums text-[9.5px] font-bold cursor-pointer transition-colors"
               >
                 忽略
               </button>
@@ -527,7 +527,7 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
 
         <div className="grid grid-cols-4 gap-1.5 tabular-nums">
           <div className="bg-[#FAF9F7] border border-[#dcdad1]/70 p-1.5 rounded-[3px] flex flex-col items-center">
-            <span className="text-[9px] text-slate-600 font-bold">小桌(1-2人)</span>
+            <span className="text-[9px] text-[#71767B] font-bold">小桌(1-2人)</span>
             <div className="flex items-center gap-0.5 my-0.5">
               <input
                 type="number"
@@ -535,13 +535,13 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                 onChange={(e) => setCfgSmall(Number(e.target.value))}
                 className="w-9 bg-white border border-[#dcdad1] text-center tabular-nums text-[13px] font-black text-[#1a1c1b] rounded-[2px] py-0.5 outline-none focus:border-[#006494]"
               />
-              <span className="text-[9.5px] text-slate-500 font-bold">m</span>
+              <span className="text-[9.5px] text-[#8A9096] font-bold">m</span>
             </div>
-            <span className="text-[8px] text-slate-400">基准 15</span>
+            <span className="text-[8px] text-[#A8A6A1]">基准 15</span>
           </div>
 
           <div className="bg-[#FAF9F7] border border-[#dcdad1]/70 p-1.5 rounded-[3px] flex flex-col items-center">
-            <span className="text-[9px] text-slate-600 font-bold">中桌(3-4人)</span>
+            <span className="text-[9px] text-[#71767B] font-bold">中桌(3-4人)</span>
             <div className="flex items-center gap-0.5 my-0.5">
               <input
                 type="number"
@@ -549,13 +549,13 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                 onChange={(e) => setCfgMedium(Number(e.target.value))}
                 className="w-9 bg-white border border-[#dcdad1] text-center tabular-nums text-[13px] font-black text-[#1a1c1b] rounded-[2px] py-0.5 outline-none focus:border-[#006494]"
               />
-              <span className="text-[9.5px] text-slate-500 font-bold">m</span>
+              <span className="text-[9.5px] text-[#8A9096] font-bold">m</span>
             </div>
-            <span className="text-[8px] text-slate-400">基准 25</span>
+            <span className="text-[8px] text-[#A8A6A1]">基准 25</span>
           </div>
 
           <div className="bg-[#FAF9F7] border border-[#dcdad1]/70 p-1.5 rounded-[3px] flex flex-col items-center">
-            <span className="text-[9px] text-slate-600 font-bold">大桌(5人+)</span>
+            <span className="text-[9px] text-[#71767B] font-bold">大桌(5人+)</span>
             <div className="flex items-center gap-0.5 my-0.5">
               <input
                 type="number"
@@ -563,13 +563,13 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                 onChange={(e) => setCfgLarge(Number(e.target.value))}
                 className="w-9 bg-white border border-[#dcdad1] text-center tabular-nums text-[13px] font-black text-[#1a1c1b] rounded-[2px] py-0.5 outline-none focus:border-[#006494]"
               />
-              <span className="text-[9.5px] text-slate-500 font-bold">m</span>
+              <span className="text-[9.5px] text-[#8A9096] font-bold">m</span>
             </div>
-            <span className="text-[8px] text-slate-400">基准 40</span>
+            <span className="text-[8px] text-[#A8A6A1]">基准 40</span>
           </div>
 
           <div className="bg-[#FAF9F7] border border-[#dcdad1]/70 p-1.5 rounded-[3px] flex flex-col items-center">
-            <span className="text-[9px] text-slate-600 font-bold">自提打包</span>
+            <span className="text-[9px] text-[#71767B] font-bold">自提打包</span>
             <div className="flex items-center gap-0.5 my-0.5">
               <input
                 type="number"
@@ -577,16 +577,16 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                 onChange={(e) => setCfgPickup(Number(e.target.value))}
                 className="w-9 bg-white border border-[#dcdad1] text-center tabular-nums text-[13px] font-black text-[#1a1c1b] rounded-[2px] py-0.5 outline-none focus:border-[#006494]"
               />
-              <span className="text-[9.5px] text-slate-500 font-bold">m</span>
+              <span className="text-[9.5px] text-[#8A9096] font-bold">m</span>
             </div>
-            <span className="text-[8px] text-slate-400">快餐恒温 8</span>
+            <span className="text-[8px] text-[#A8A6A1]">快餐恒温 8</span>
           </div>
         </div>
 
         <div className="flex items-center justify-between pt-0.5">
           <div className="flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-[#006d36] shrink-0" />
-            <span className="text-[9.5px] text-slate-500 truncate">已同步大屏与移动端</span>
+            <span className="text-[9.5px] text-[#8A9096] truncate">已同步大屏与移动端</span>
           </div>
 
           <button
@@ -626,10 +626,10 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                   isActive
                     ? 'bg-[#006494] text-white border-[#006494] shadow-2xs'
                     : tab.isAlert
-                    ? 'bg-white border-rose-200 text-rose-600 hover:bg-rose-50'
+                    ? 'bg-white border-[#f0c9c6] text-[#a01616] hover:bg-[#fdf0ef]'
                     : tab.isReady
-                    ? 'bg-white border-emerald-200 text-[#006d36] hover:bg-emerald-50'
-                    : 'bg-white border-[#dcdad1] text-slate-700 hover:bg-slate-50'
+                    ? 'bg-white border-[#c4dcbc] text-[#006d36] hover:bg-[#edf3ec]'
+                    : 'bg-white border-[#dcdad1] text-[#5A5854] hover:bg-[#FCFCFB]'
                 }`}
               >
                 <span>{tab.label}</span>
@@ -638,10 +638,10 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                     isActive
                       ? 'bg-white/25 text-white'
                       : tab.isAlert
-                      ? 'bg-rose-500 text-white'
+                      ? 'bg-[#ba1a1a] text-white'
                       : tab.isReady
-                      ? 'bg-emerald-100 text-[#006d36]'
-                      : 'bg-slate-100 text-slate-600'
+                      ? 'bg-[#dfe9dc] text-[#006d36]'
+                      : 'bg-[#F6F6F4] text-[#71767B]'
                   }`}
                 >
                   {tab.count}
@@ -659,13 +659,13 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="输入号段 #B03 / 尾号 / 预点餐品..."
-              className="w-full bg-transparent text-[11px] text-[#1a1c1b] outline-none placeholder:text-slate-400 font-medium"
+              className="w-full bg-transparent text-[11px] text-[#1a1c1b] outline-none placeholder:text-[#A8A6A1] font-medium"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="text-[#A8A6A1] hover:text-[#71767B] cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[13px]">cancel</span>
               </button>
@@ -702,7 +702,7 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
 
         {/* 号段快捷字母过滤器 (全部 / A小桌 / B中桌 / C大桌 / D包厢 / P自提 / 其它字母) */}
         <div className="flex items-center gap-1 overflow-x-auto no-scrollbar tabular-nums text-[9.5px] pt-0.5">
-          <span className="text-slate-400 font-bold shrink-0 text-[9px] mr-0.5">号段:</span>
+          <span className="text-[#A8A6A1] font-bold shrink-0 text-[9px] mr-0.5">号段:</span>
           {[
             { key: 'all', label: '全部号段' },
             { key: 'A', label: 'A小桌' },
@@ -737,13 +737,13 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                 className={`px-2 py-0.5 rounded-[2px] border cursor-pointer shrink-0 transition-all ${
                   isSel
                     ? 'bg-[#006494] text-white border-[#006494] font-bold shadow-2xs'
-                    : 'bg-white border-[#dcdad1] text-slate-600 hover:bg-slate-50'
+                    : 'bg-white border-[#dcdad1] text-[#71767B] hover:bg-[#FCFCFB]'
                 }`}
               >
                 <span>{item.label}</span>
                 <span
                   className={`ml-1 text-[8.5px] opacity-80 ${
-                    isSel ? 'text-white' : 'text-slate-400'
+                    isSel ? 'text-white' : 'text-[#A8A6A1]'
                   }`}
                 >
                   {count}
@@ -771,15 +771,15 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                     {activeCallingTicket.customer}
                   </span>
                   <span className="text-[10px] text-white/80">({activeCallingTicket.spec})</span>
-                  <span className="text-[9px] bg-amber-400 text-amber-950 font-bold px-1.5 py-0.2 rounded-[2px]">
+                  <span className="text-[9px] bg-[#c99b3a] text-[#5e3200] font-bold px-1.5 py-0.2 rounded-[2px]">
                     已广播 {activeCallingTicket.count} 次
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 text-[9px] text-white/80 mt-0.5">
                   <span className="flex gap-0.5 items-end h-2.5">
-                    <span className="w-0.5 h-1.5 bg-emerald-400 animate-pulse"></span>
-                    <span className="w-0.5 h-2.5 bg-emerald-400 animate-pulse"></span>
-                    <span className="w-0.5 h-1 bg-emerald-400 animate-pulse"></span>
+                    <span className="w-0.5 h-1.5 bg-[#7fae76] animate-pulse"></span>
+                    <span className="w-0.5 h-2.5 bg-[#7fae76] animate-pulse"></span>
+                    <span className="w-0.5 h-1 bg-[#7fae76] animate-pulse"></span>
                   </span>
                   <span>广播中：请宾客就席</span>
                 </div>
@@ -816,7 +816,7 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                   );
                   setActiveCallingTicket(null);
                 }}
-                className="bg-[#006d36] hover:bg-emerald-600 text-white px-2 py-1 rounded-[2px] font-bold cursor-pointer active:scale-95"
+                className="bg-[#006d36] hover:bg-[#2b593f] text-white px-2 py-1 rounded-[2px] font-bold cursor-pointer active:scale-95"
               >
                 入座
               </button>
@@ -826,7 +826,7 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                   handlePostpone(activeCallingTicket.id);
                   setActiveCallingTicket(null);
                 }}
-                className="bg-amber-500 hover:bg-amber-600 text-white px-2 py-1 rounded-[2px] font-bold cursor-pointer active:scale-95"
+                className="bg-[#c26d00] hover:bg-[#a85b00] text-white px-2 py-1 rounded-[2px] font-bold cursor-pointer active:scale-95"
               >
                 顺延
               </button>
@@ -845,7 +845,7 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
       {/* 4. 票务列表集成等位预点单联动状态 (菜品清单全面改为表单式) */}
       <section className="w-full bg-white border border-[#dcdad1] rounded-[4px] shadow-2xs overflow-hidden">
         {/* 表头 */}
-        <div className="bg-[#FAF9F7] border-b border-[#dcdad1] px-2.5 py-1.5 grid grid-cols-12 gap-1 tabular-nums text-[9px] text-slate-500 uppercase items-center font-bold">
+        <div className="bg-[#FAF9F7] border-b border-[#dcdad1] px-2.5 py-1.5 grid grid-cols-12 gap-1 tabular-nums text-[9px] text-[#8A9096] uppercase items-center font-bold">
           <div className="col-span-2 text-left">序号 / 桌型</div>
           <div className="col-span-4 text-left">顾客 / 预点餐品联动</div>
           <div className="col-span-3 text-center">等位标定 / 状态</div>
@@ -891,18 +891,18 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                       }}
                       className={`text-[12.5px] font-extrabold px-1.5 py-0.5 rounded-[2px] leading-none cursor-pointer hover:opacity-85 transition-opacity ${
                         isAlert
-                          ? 'bg-rose-50 text-rose-700 border border-rose-300'
+                          ? 'bg-[#fdf0ef] text-[#881313] border border-[#e5aba6]'
                           : isReady
-                          ? 'bg-emerald-50 text-[#006d36] border border-emerald-300'
+                          ? 'bg-[#edf3ec] text-[#006d36] border border-[#a3c79a]'
                           : ticket.status === 'held'
-                          ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                          : 'bg-slate-100 text-slate-600 border border-slate-200'
+                          ? 'bg-[#fdf6e3] text-[#7a4200] border border-[#ecd9a8]'
+                          : 'bg-[#F6F6F4] text-[#71767B] border border-[#E2E2DF]'
                       }`}
                       title="点击展开全域功能穿透"
                     >
                       {ticket.id}
                     </button>
-                    <span className="text-[9px] text-slate-500 font-medium truncate">
+                    <span className="text-[9px] text-[#8A9096] font-medium truncate">
                       {ticket.spec}
                     </span>
                   </div>
@@ -913,7 +913,7 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                       <span className="text-[11.5px] font-bold text-[#1a1c1b] truncate">
                         {ticket.customer}
                       </span>
-                      <span className="tabular-nums text-[9px] text-slate-400 font-medium">
+                      <span className="tabular-nums text-[9px] text-[#A8A6A1] font-medium">
                         {ticket.phone}
                       </span>
                     </div>
@@ -923,7 +923,7 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                       <span className="material-symbols-outlined text-[12px] text-[#006494] shrink-0">
                         restaurant_menu
                       </span>
-                      <span className="text-[9px] text-[#006494] font-bold bg-sky-50 border border-sky-200 px-1.5 py-0.2 rounded-[2px] truncate flex items-center gap-1">
+                      <span className="text-[9px] text-[#006494] font-bold bg-[#eef3fa] border border-[#c9d8ec] px-1.5 py-0.2 rounded-[2px] truncate flex items-center gap-1">
                         <span>{ticket.dish}</span>
                         <span className="tabular-nums text-[8.5px] bg-[#006494] text-white px-1 rounded-[1px]">
                           {ticket.dishes.length}道
@@ -937,17 +937,17 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                     <span
                       className={`text-[9px] font-bold px-1.5 py-0.5 rounded-[2px] inline-block ${
                         isAlert
-                          ? 'bg-rose-50 text-rose-700 border border-rose-200 font-extrabold'
+                          ? 'bg-[#fdf0ef] text-[#881313] border border-[#f0c9c6] font-extrabold'
                           : isReady
-                          ? 'bg-emerald-50 text-[#006d36] border border-emerald-200'
+                          ? 'bg-[#edf3ec] text-[#006d36] border border-[#c4dcbc]'
                           : ticket.status === 'held'
-                          ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                          : 'bg-slate-100 text-slate-600 border border-slate-200'
+                          ? 'bg-[#fdf6e3] text-[#7a4200] border border-[#ecd9a8]'
+                          : 'bg-[#F6F6F4] text-[#71767B] border border-[#E2E2DF]'
                       }`}
                     >
                       {ticket.statusLabel}
                     </span>
-                    <div className="text-[8.5px] text-slate-400 mt-0.5 font-medium">
+                    <div className="text-[8.5px] text-[#A8A6A1] mt-0.5 font-medium">
                       {ticket.waitTimeDesc}
                     </div>
                   </div>
@@ -957,24 +957,24 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                     <div className="text-right">
                       {ticket.progressPercent ? (
                         <>
-                          <span className="text-[9px] text-rose-600 font-extrabold">
+                          <span className="text-[9px] text-[#a01616] font-extrabold">
                             {ticket.progressPercent}%
                           </span>
-                          <div className="w-12 bg-slate-200 h-1.5 rounded-[1px] overflow-hidden mt-0.5">
-                            <div className="bg-rose-600 h-full w-full animate-pulse" />
+                          <div className="w-12 bg-[#E2E2DF] h-1.5 rounded-[1px] overflow-hidden mt-0.5">
+                            <div className="bg-[#a01616] h-full w-full animate-pulse" />
                           </div>
                         </>
                       ) : (
                         <>
                           <span className="text-[9px] text-[#006d36] font-bold">就席就绪</span>
-                          <div className="text-[8px] text-slate-400 truncate max-w-[60px]">
+                          <div className="text-[8px] text-[#A8A6A1] truncate max-w-[60px]">
                             {ticket.frontTablesDesc}
                           </div>
                         </>
                       )}
                     </div>
                     <span
-                      className={`material-symbols-outlined text-[16px] text-slate-400 transition-transform duration-200 ${
+                      className={`material-symbols-outlined text-[16px] text-[#A8A6A1] transition-transform duration-200 ${
                         isExpanded ? 'rotate-180 text-[#006494]' : ''
                       }`}
                     >
@@ -985,7 +985,7 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
 
                 {/* 行内原生功能穿透条 (Zero Floating) */}
                 {isDrillActive && (
-                  <div className="px-2 py-1 bg-[#FAF9F7] border-t border-slate-100">
+                  <div className="px-2 py-1 bg-[#FAF9F7] border-t border-[#F6F6F4]">
                     <OrderInlineDrillStrip
                       orderId={ticket.orderNo || ticket.id}
                       currentView="call-workbench"
@@ -1000,8 +1000,8 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                 {isExpanded && (
                   <div className="bg-[#FAF9F7] border-t border-[#dcdad1] p-2.5 space-y-2 animate-intro-down">
                     {/* 表单标头说明条 */}
-                    <div className="flex items-center justify-between text-[10px] tabular-nums pb-1 border-b border-slate-200">
-                      <div className="flex items-center gap-1.5 text-slate-700">
+                    <div className="flex items-center justify-between text-[10px] tabular-nums pb-1 border-b border-[#E2E2DF]">
+                      <div className="flex items-center gap-1.5 text-[#5A5854]">
                         <span className="material-symbols-outlined text-[14px] text-[#006494]">
                           table_chart
                         </span>
@@ -1010,20 +1010,20 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                           <button
                             type="button"
                             onClick={() => handleToggleDrill(ticket.orderNo!)}
-                            className="bg-sky-50 hover:bg-sky-100 text-[#006494] border border-sky-200 px-1.5 py-0.2 rounded font-bold text-[9px] flex items-center gap-0.5 cursor-pointer shadow-2xs"
+                            className="bg-[#eef3fa] hover:bg-[#dbe6f5] text-[#006494] border border-[#c9d8ec] px-1.5 py-0.2 rounded font-bold text-[9px] flex items-center gap-0.5 cursor-pointer shadow-2xs"
                             title="点击展开全域功能穿透"
                           >
                             <span>{ticket.orderNo}</span>
                             <span className="material-symbols-outlined text-[11px]">launch</span>
                           </button>
                         )}
-                        <span className="bg-emerald-50 text-[#006d36] border border-emerald-200 px-1.5 py-0.2 rounded font-bold text-[9px]">
+                        <span className="bg-[#edf3ec] text-[#006d36] border border-[#c4dcbc] px-1.5 py-0.2 rounded font-bold text-[9px]">
                           入座即出餐
                         </span>
                       </div>
 
                       <div className="flex items-center gap-1.5">
-                        <span className="text-slate-500">预点小计:</span>
+                        <span className="text-[#8A9096]">预点小计:</span>
                         <strong className="text-[#006494] font-bold text-[11px]">
                           ¥{ticket.totalAmount.toFixed(2)}
                         </strong>
@@ -1031,9 +1031,9 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                     </div>
 
                     {/* 表单式菜品清单 (Form-Style Table) */}
-                    <div className="bg-white rounded-[3px] border border-slate-200 overflow-hidden shadow-2xs">
+                    <div className="bg-white rounded-[3px] border border-[#E2E2DF] overflow-hidden shadow-2xs">
                       {/* 表格标头 */}
-                      <div className="grid grid-cols-12 gap-1 px-2 py-1 bg-slate-50 text-[9px] tabular-nums font-bold text-slate-500 border-b border-slate-200 items-center">
+                      <div className="grid grid-cols-12 gap-1 px-2 py-1 bg-[#FCFCFB] text-[9px] tabular-nums font-bold text-[#8A9096] border-b border-[#E2E2DF] items-center">
                         <span className="col-span-5">菜品品名</span>
                         <span className="col-span-2 text-center">规格客制</span>
                         <span className="col-span-2 text-center">出餐档口</span>
@@ -1042,11 +1042,11 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                       </div>
 
                       {/* 表格明细条目 */}
-                      <div className="divide-y divide-slate-100 tabular-nums text-[10px]">
+                      <div className="divide-y divide-[#F6F6F4] tabular-nums text-[10px]">
                         {ticket.dishes.map((dish, dIdx) => (
                           <div
                             key={dish.id || dIdx}
-                            className="grid grid-cols-12 gap-1 px-2 py-1.5 items-center hover:bg-slate-50/80 transition-colors"
+                            className="grid grid-cols-12 gap-1 px-2 py-1.5 items-center hover:bg-[#FCFCFB]/80 transition-colors"
                           >
                             {/* 品名 */}
                             <div className="col-span-5 flex items-center gap-1.5 truncate">
@@ -1057,19 +1057,19 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                             </div>
 
                             {/* 规格 */}
-                            <div className="col-span-2 text-center text-slate-500 text-[9px] truncate">
+                            <div className="col-span-2 text-center text-[#8A9096] text-[9px] truncate">
                               {dish.spec}
                             </div>
 
                             {/* 档口 */}
                             <div className="col-span-2 text-center">
-                              <span className="px-1 py-0.2 rounded bg-slate-100 text-slate-700 text-[8.5px] font-bold border border-slate-200">
+                              <span className="px-1 py-0.2 rounded bg-[#F6F6F4] text-[#5A5854] text-[8.5px] font-bold border border-[#E2E2DF]">
                                 {dish.station}
                               </span>
                             </div>
 
                             {/* 数量 */}
-                            <div className="col-span-1 text-center font-bold text-slate-800">
+                            <div className="col-span-1 text-center font-bold text-[#37352F]">
                               x{dish.qty}
                             </div>
 
@@ -1078,17 +1078,17 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                               <span
                                 className={`text-[8px] font-bold px-1 py-0.2 rounded-[2px] leading-none ${
                                   dish.status === 'ready'
-                                    ? 'bg-emerald-50 text-[#006d36] border border-emerald-200'
+                                    ? 'bg-[#edf3ec] text-[#006d36] border border-[#c4dcbc]'
                                     : dish.status === 'making'
-                                    ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                                    ? 'bg-[#fdf6e3] text-[#8f4d00] border border-[#ecd9a8]'
                                     : dish.status === 'warming'
-                                    ? 'bg-sky-50 text-[#006494] border border-sky-200'
-                                    : 'bg-slate-100 text-slate-500'
+                                    ? 'bg-[#eef3fa] text-[#006494] border border-[#c9d8ec]'
+                                    : 'bg-[#F6F6F4] text-[#8A9096]'
                                 }`}
                               >
                                 {dish.statusText}
                               </span>
-                              <span className="text-[9.5px] text-slate-800 font-bold mt-0.5">
+                              <span className="text-[9.5px] text-[#37352F] font-bold mt-0.5">
                                 ¥{(dish.price * dish.qty).toFixed(2)}
                               </span>
                             </div>
@@ -1097,9 +1097,9 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                       </div>
 
                       {/* 表单底栏操作条 (加菜入口 & 出餐协同) */}
-                      <div className="px-2 py-1 bg-[#FAF9F7] border-t border-slate-200 flex items-center justify-between text-[9px] text-slate-500 tabular-nums">
+                      <div className="px-2 py-1 bg-[#FAF9F7] border-t border-[#E2E2DF] flex items-center justify-between text-[9px] text-[#8A9096] tabular-nums">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-emerald-700 font-bold flex items-center gap-0.5">
+                          <span className="text-[#244c35] font-bold flex items-center gap-0.5">
                             <span className="material-symbols-outlined text-[12px]">check_circle</span>
                             <span>KDS连线 · 入座自动挂单打印</span>
                           </span>
@@ -1111,7 +1111,7 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                             sound.playTick();
                             setAddDishTargetTicketId(ticket.id);
                           }}
-                          className="text-[#006494] hover:bg-sky-50 px-1.5 py-0.5 rounded border border-sky-200 font-bold flex items-center gap-0.5 cursor-pointer transition-colors"
+                          className="text-[#006494] hover:bg-[#eef3fa] px-1.5 py-0.5 rounded border border-[#c9d8ec] font-bold flex items-center gap-0.5 cursor-pointer transition-colors"
                         >
                           <span className="material-symbols-outlined text-[11px]">add</span>
                           <span>预点加菜</span>
@@ -1155,9 +1155,9 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                           e.stopPropagation();
                           handlePostpone(ticket.id);
                         }}
-                        className="bg-white border border-[#cbd5e1] hover:bg-slate-50 text-slate-700 py-1.5 rounded-[3px] text-[10px] font-bold flex items-center justify-center gap-1 active:scale-95 transition-all cursor-pointer shadow-2xs"
+                        className="bg-white border border-[#cbd5e1] hover:bg-[#FCFCFB] text-[#5A5854] py-1.5 rounded-[3px] text-[10px] font-bold flex items-center justify-center gap-1 active:scale-95 transition-all cursor-pointer shadow-2xs"
                       >
-                        <span className="material-symbols-outlined text-[14px] text-slate-500">low_priority</span>
+                        <span className="material-symbols-outlined text-[14px] text-[#8A9096]">low_priority</span>
                         <span>顺延3位</span>
                       </button>
 
@@ -1191,7 +1191,7 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
           <input
             type="text"
             placeholder="扫码枪核验 / 验单码"
-            className="w-full bg-transparent tabular-nums text-[11px] outline-none text-[#1a1c1b] placeholder:text-slate-400 font-medium"
+            className="w-full bg-transparent tabular-nums text-[11px] outline-none text-[#1a1c1b] placeholder:text-[#A8A6A1] font-medium"
           />
         </div>
 
@@ -1217,7 +1217,7 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
             sound.playTick();
             setIsGanttOpen(!isGanttOpen);
           }}
-          className="w-full flex items-center justify-between px-3 py-1.5 bg-white border border-[#dcdad1] rounded-[4px] text-[10px] tabular-nums text-slate-600 hover:text-[#006494] transition-colors shadow-2xs cursor-pointer"
+          className="w-full flex items-center justify-between px-3 py-1.5 bg-white border border-[#dcdad1] rounded-[4px] text-[10px] tabular-nums text-[#71767B] hover:text-[#006494] transition-colors shadow-2xs cursor-pointer"
         >
           <div className="flex items-center gap-1.5">
             <span className="material-symbols-outlined text-[14px] text-[#006494]">
@@ -1226,7 +1226,7 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
             <span className="font-bold">全域时序甘特与工控遥测 (Gantt-Flow & HUD)</span>
           </div>
           <div className="flex items-center gap-1">
-            <span className="text-[9px] text-slate-400">
+            <span className="text-[9px] text-[#A8A6A1]">
               {isGanttOpen ? '收起面板' : '展开查看 0~45m 刻度'}
             </span>
             <span
@@ -1244,38 +1244,38 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
             {/* 4 联工控仪表阵列 */}
             <div className="bg-white border border-[#dcdad1] rounded-[4px] grid grid-cols-4 divide-x divide-[#dcdad1]/60 tabular-nums text-center p-1 shadow-2xs">
               <div className="p-1.5 flex flex-col justify-between">
-                <span className="text-[8.5px] text-slate-500 font-bold">等位均时</span>
+                <span className="text-[8.5px] text-[#8A9096] font-bold">等位均时</span>
                 <span className="text-[13px] font-bold text-[#006494]">
                   <CashRegisterTicker value="18.4" />m
                 </span>
-                <span className="text-[8px] text-slate-400">标定 15m</span>
+                <span className="text-[8px] text-[#A8A6A1]">标定 15m</span>
               </div>
               <div className="p-1.5 flex flex-col justify-between">
-                <span className="text-[8.5px] text-slate-500 font-bold">在席翻台</span>
+                <span className="text-[8.5px] text-[#8A9096] font-bold">在席翻台</span>
                 <span className="text-[13px] font-bold text-[#006d36]">
                   <CashRegisterTicker value="18" />/24席
                 </span>
                 <span className="text-[8px] text-[#006d36]">稳态 42m/翻</span>
               </div>
               <div className="p-1.5 flex flex-col justify-between">
-                <span className="text-[8.5px] text-slate-500 font-bold">损耗弃号</span>
-                <span className="text-[13px] font-bold text-amber-700">
+                <span className="text-[8.5px] text-[#8A9096] font-bold">损耗弃号</span>
+                <span className="text-[13px] font-bold text-[#8f4d00]">
                   <CashRegisterTicker value="3.5" />%
                 </span>
-                <span className="text-[8px] text-slate-400">作废 1 席</span>
+                <span className="text-[8px] text-[#A8A6A1]">作废 1 席</span>
               </div>
               <div className="p-1.5 flex flex-col justify-between">
-                <span className="text-[8.5px] text-slate-500 font-bold">履约信度</span>
+                <span className="text-[8.5px] text-[#8A9096] font-bold">履约信度</span>
                 <span className="text-[13px] font-bold text-[#006d36]">
                   <CashRegisterTicker value="96.2" />%
                 </span>
-                <span className="text-[8px] text-slate-400">时差 &lt; 2m</span>
+                <span className="text-[8px] text-[#A8A6A1]">时差 &lt; 2m</span>
               </div>
             </div>
 
             {/* 时空流转甘特对比条 */}
             <div className="bg-white border border-[#dcdad1] rounded-[4px] p-2 space-y-1.5 shadow-2xs tabular-nums">
-              <div className="flex justify-between text-[8px] text-slate-400 px-0.5 border-b border-slate-100 pb-1">
+              <div className="flex justify-between text-[8px] text-[#A8A6A1] px-0.5 border-b border-[#F6F6F4] pb-1">
                 <span>0m 取号</span>
                 <span>15m 小桌标定</span>
                 <span>25m 中桌标定</span>
@@ -1283,13 +1283,13 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                 <span>45m+ 超时</span>
               </div>
               {/* B03 轨 */}
-              <div className="bg-[#FAF9F7] p-1.5 rounded-[2px] border border-slate-200">
+              <div className="bg-[#FAF9F7] p-1.5 rounded-[2px] border border-[#E2E2DF]">
                 <div className="flex items-center justify-between text-[8.5px] mb-1">
-                  <span className="font-bold text-rose-600">#B03 王总 (已等32m)</span>
-                  <span className="text-rose-600 font-bold animate-pulse">待撮合 A2 翻台空席</span>
+                  <span className="font-bold text-[#a01616]">#B03 王总 (已等32m)</span>
+                  <span className="text-[#a01616] font-bold animate-pulse">待撮合 A2 翻台空席</span>
                 </div>
-                <div className="w-full h-3 bg-slate-100 rounded-[2px] overflow-hidden flex">
-                  <div className="bg-rose-500 h-full w-[70%] flex items-center justify-center text-[7.5px] text-white font-bold">
+                <div className="w-full h-3 bg-[#F6F6F4] rounded-[2px] overflow-hidden flex">
+                  <div className="bg-[#ba1a1a] h-full w-[70%] flex items-center justify-center text-[7.5px] text-white font-bold">
                     排队 25m + 超时 7m
                   </div>
                   <div className="bg-[#006494] h-full w-[18%] flex items-center justify-center text-[7.5px] text-white font-bold">
@@ -1310,21 +1310,21 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 animate-intro-down">
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[380px] bg-white rounded-[6px] p-3.5 shadow-2xl border border-slate-200 space-y-2.5"
+            className="w-full max-w-[380px] bg-white rounded-[6px] p-3.5 shadow-2xl border border-[#E2E2DF] space-y-2.5"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+            <div className="flex items-center justify-between border-b border-[#F6F6F4] pb-2">
               <div className="flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-[16px] text-[#006494]">
                   restaurant
                 </span>
-                <h4 className="text-[12.5px] font-bold text-slate-900">
+                <h4 className="text-[12.5px] font-bold text-[#111827]">
                   为 {addDishTargetTicketId} 录入预点菜品
                 </h4>
               </div>
               <button
                 type="button"
                 onClick={() => setAddDishTargetTicketId(null)}
-                className="w-6 h-6 rounded bg-slate-100 flex items-center justify-center text-slate-500 hover:text-slate-800 cursor-pointer"
+                className="w-6 h-6 rounded bg-[#F6F6F4] flex items-center justify-center text-[#8A9096] hover:text-[#37352F] cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[14px]">close</span>
               </button>
@@ -1335,11 +1335,11 @@ export const CallWorkbenchWorkspace: React.FC<CallWorkbenchWorkspaceProps> = ({
                 <div
                   key={idx}
                   onClick={() => handleAddDish(d)}
-                  className="flex items-center justify-between p-2 rounded-[4px] bg-[#FAF9F7] hover:bg-sky-50 border border-slate-200 hover:border-sky-300 cursor-pointer transition-all"
+                  className="flex items-center justify-between p-2 rounded-[4px] bg-[#FAF9F7] hover:bg-[#eef3fa] border border-[#E2E2DF] hover:border-[#adc4dd] cursor-pointer transition-all"
                 >
                   <div className="flex flex-col min-w-0 pr-1">
-                    <strong className="text-[11.5px] text-slate-900 truncate">{d.name}</strong>
-                    <div className="flex items-center gap-1 text-[9.5px] text-slate-500 mt-0.5">
+                    <strong className="text-[11.5px] text-[#111827] truncate">{d.name}</strong>
+                    <div className="flex items-center gap-1 text-[9.5px] text-[#8A9096] mt-0.5">
                       <span>{d.spec}</span>
                       <span>·</span>
                       <span className="text-[#006494] font-bold">{d.station}</span>

@@ -137,8 +137,8 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
             <div
               className={`w-7 h-7 rounded-full flex items-center justify-center font-normal border shadow-2xs ${
                 targetIsOpen
-                  ? 'bg-white border-emerald-600 text-emerald-700'
-                  : 'bg-white border-rose-500 text-rose-600'
+                  ? 'bg-white border-[#2b593f] text-[#244c35]'
+                  : 'bg-white border-[#ba1a1a] text-[#a01616]'
               }`}
             >
               <Store className="w-3.5 h-3.5" />
@@ -149,8 +149,8 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                 <span
                   className={`text-[10px] font-normal px-1.5 py-0.2 rounded-full border ${
                     targetIsOpen
-                      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                      : 'bg-rose-50 text-rose-800 border-rose-200'
+                      ? 'bg-[#edf3ec] text-[#1f4230] border-[#c4dcbc]'
+                      : 'bg-[#fdf0ef] text-[#751010] border-[#f0c9c6]'
                   }`}
                 >
                   {targetIsOpen ? '营业接单中' : '已打烊歇业'}
@@ -194,7 +194,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
               >
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
-                    truckSt.isOpen ? 'bg-emerald-500' : 'bg-rose-500'
+                    truckSt.isOpen ? 'bg-[#4d7a45]' : 'bg-[#ba1a1a]'
                   }`}
                 />
                 <span>{getUnifiedTruckName(t.truckId, 'standard')}</span>
@@ -218,7 +218,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                 }}
                 className={`p-3 rounded-[3px] border flex flex-col items-center gap-1.5 transition cursor-pointer ${
                   targetIsOpen
-                    ? 'bg-emerald-50 border-emerald-600 text-emerald-900 shadow-2xs ring-1 ring-emerald-600'
+                    ? 'bg-[#edf3ec] border-[#2b593f] text-[#1a3b29] shadow-2xs ring-1 ring-[#2b593f]'
                     : 'bg-white border-[#d3d1cb] text-[#787774] hover:bg-[#fafaf8]'
                 }`}
               >
@@ -237,7 +237,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                 }}
                 className={`p-3 rounded-[3px] border flex flex-col items-center gap-1.5 transition cursor-pointer ${
                   !targetIsOpen
-                    ? 'bg-rose-50 border-rose-600 text-rose-900 shadow-2xs ring-1 ring-rose-600'
+                    ? 'bg-[#fdf0ef] border-[#a01616] text-[#66100d] shadow-2xs ring-1 ring-[#a01616]'
                     : 'bg-white border-[#d3d1cb] text-[#787774] hover:bg-[#fafaf8]'
                 }`}
               >
@@ -261,13 +261,13 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                 onClick={() => setTargetDineIn((prev) => !prev)}
                 className={`p-2.5 rounded-[3px] border flex flex-col items-center gap-1.5 transition cursor-pointer ${
                   targetDineIn
-                    ? 'bg-white border-emerald-500 shadow-2xs text-emerald-950 ring-1 ring-emerald-500/20'
+                    ? 'bg-white border-[#4d7a45] shadow-2xs text-[#16301f] ring-1 ring-[#4d7a45]/20'
                     : 'bg-[#fafaf9] border-[#d3d1cb] text-[#787774] opacity-75'
                 }`}
               >
                 <div
                   className={`w-7 h-7 rounded-full flex items-center justify-center ${
-                    targetDineIn ? 'bg-emerald-100 text-emerald-800' : 'bg-[#E2E2DF] text-[#71767B]'
+                    targetDineIn ? 'bg-[#dfe9dc] text-[#1f4230]' : 'bg-[#E2E2DF] text-[#71767B]'
                   }`}
                 >
                   <UtensilsCrossed className="w-3.5 h-3.5" />
@@ -276,7 +276,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                   <span className="font-bold text-xs block text-[#201f1d]">堂食营业</span>
                   <span
                     className={`inline-block mt-0.5 text-[9.5px] font-bold px-1.5 py-0.2 rounded ${
-                      targetDineIn ? 'bg-emerald-100 text-emerald-800' : 'bg-[#E2E2DF] text-[#5A5854]'
+                      targetDineIn ? 'bg-[#dfe9dc] text-[#1f4230]' : 'bg-[#E2E2DF] text-[#5A5854]'
                     }`}
                   >
                     {targetDineIn ? '开启接单' : '暂停堂食'}
@@ -290,13 +290,13 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                 onClick={() => setTargetDelivery((prev) => !prev)}
                 className={`p-2.5 rounded-[3px] border flex flex-col items-center gap-1.5 transition cursor-pointer ${
                   targetDelivery
-                    ? 'bg-white border-blue-500 shadow-2xs text-blue-950 ring-1 ring-blue-500/20'
+                    ? 'bg-white border-[#1c5598] shadow-2xs text-[#0e2847] ring-1 ring-[#1c5598]/20'
                     : 'bg-[#fafaf9] border-[#d3d1cb] text-[#787774] opacity-75'
                 }`}
               >
                 <div
                   className={`w-7 h-7 rounded-full flex items-center justify-center ${
-                    targetDelivery ? 'bg-blue-100 text-blue-800' : 'bg-[#E2E2DF] text-[#71767B]'
+                    targetDelivery ? 'bg-[#dbe6f5] text-[#143c68]' : 'bg-[#E2E2DF] text-[#71767B]'
                   }`}
                 >
                   <Bike className="w-3.5 h-3.5" />
@@ -305,7 +305,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                   <span className="font-bold text-xs block text-[#201f1d]">外卖营业</span>
                   <span
                     className={`inline-block mt-0.5 text-[9.5px] font-bold px-1.5 py-0.2 rounded ${
-                      targetDelivery ? 'bg-blue-100 text-blue-800' : 'bg-[#E2E2DF] text-[#5A5854]'
+                      targetDelivery ? 'bg-[#dbe6f5] text-[#143c68]' : 'bg-[#E2E2DF] text-[#5A5854]'
                     }`}
                   >
                     {targetDelivery ? '开启接单' : '暂停外卖'}
@@ -319,13 +319,13 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                 onClick={() => setTargetPickup((prev) => !prev)}
                 className={`p-2.5 rounded-[3px] border flex flex-col items-center gap-1.5 transition cursor-pointer ${
                   targetPickup
-                    ? 'bg-white border-amber-500 shadow-2xs text-amber-950 ring-1 ring-amber-500/20'
+                    ? 'bg-white border-[#c26d00] shadow-2xs text-[#5e3200] ring-1 ring-[#c26d00]/20'
                     : 'bg-[#fafaf9] border-[#d3d1cb] text-[#787774] opacity-75'
                 }`}
               >
                 <div
                   className={`w-7 h-7 rounded-full flex items-center justify-center ${
-                    targetPickup ? 'bg-amber-100 text-amber-800' : 'bg-[#E2E2DF] text-[#71767B]'
+                    targetPickup ? 'bg-[#f7e9c9] text-[#7a4200]' : 'bg-[#E2E2DF] text-[#71767B]'
                   }`}
                 >
                   <ShoppingBag className="w-3.5 h-3.5" />
@@ -334,7 +334,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                   <span className="font-bold text-xs block text-[#201f1d]">自提营业</span>
                   <span
                     className={`inline-block mt-0.5 text-[9.5px] font-bold px-1.5 py-0.2 rounded ${
-                      targetPickup ? 'bg-amber-100 text-amber-800' : 'bg-[#E2E2DF] text-[#5A5854]'
+                      targetPickup ? 'bg-[#f7e9c9] text-[#7a4200]' : 'bg-[#E2E2DF] text-[#5A5854]'
                     }`}
                   >
                     {targetPickup ? '开启接单' : '暂停自提'}
@@ -346,9 +346,9 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
 
           {/* If Closed, Configure Reason and Reopen Time */}
           {!targetIsOpen && (
-            <div className="space-y-3 p-3 bg-amber-50/70 border border-amber-200 rounded-[4px] animate-in fade-in">
-              <div className="flex items-center gap-1.5 text-amber-900 font-bold text-xs">
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+            <div className="space-y-3 p-3 bg-[#fdf6e3]/70 border border-[#ecd9a8] rounded-[4px] animate-in fade-in">
+              <div className="flex items-center gap-1.5 text-[#6b3900] font-bold text-xs">
+                <AlertTriangle className="w-3.5 h-3.5 text-[#a85b00]" />
                 <span>歇业打烊配置 (将实时同步至食客前台)</span>
               </div>
 
@@ -364,7 +364,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                         setReasonInput(preset.reason);
                         setReopenTimeInput(preset.reopen);
                       }}
-                      className="px-2 py-1 bg-white hover:bg-amber-100/60 border border-amber-300 text-amber-900 text-[10.5px] rounded-[2px] cursor-pointer transition-colors"
+                      className="px-2 py-1 bg-white hover:bg-[#f7e9c9]/60 border border-[#dcbd7e] text-[#6b3900] text-[10.5px] rounded-[2px] cursor-pointer transition-colors"
                     >
                       {preset.label}
                     </button>

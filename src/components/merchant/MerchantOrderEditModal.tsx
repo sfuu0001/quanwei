@@ -156,7 +156,7 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
               <button
                 type="button"
                 onClick={() => setIsAddingNew(true)}
-                className="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-0.5 cursor-pointer"
+                className="text-[11px] font-bold text-[#244c35] hover:text-[#1f4230] flex items-center gap-0.5 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>现场加菜</span>
@@ -169,7 +169,7 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
                   key={idx}
                   className={`p-2.5 rounded-xl border flex items-center justify-between gap-2 ${
                     it.isStruckOff
-                      ? 'bg-red-50/50 border-red-200 opacity-60'
+                      ? 'bg-[#fdf0ef]/50 border-[#f0c9c6] opacity-60'
                       : 'bg-[#FCFCFB]/80 border-[#E2E2DF]'
                   }`}
                 >
@@ -179,7 +179,7 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
                         {it.name}
                       </span>
                       {it.isStruckOff && (
-                        <span className="text-[9px] px-1 py-0.2 rounded bg-red-100 text-red-700 font-bold">
+                        <span className="text-[9px] px-1 py-0.2 rounded bg-[#f7dcda] text-[#881313] font-bold">
                           已划菜
                         </span>
                       )}
@@ -213,7 +213,7 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleRemoveItem(idx)}
-                        className="w-6 h-6 rounded-md text-[#8A9096] hover:text-red-600 hover:bg-red-50 flex items-center justify-center transition ml-1 cursor-pointer"
+                        className="w-6 h-6 rounded-md text-[#8A9096] hover:text-[#a01616] hover:bg-[#fdf0ef] flex items-center justify-center transition ml-1 cursor-pointer"
                         title="移除该菜品"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -226,8 +226,8 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
 
             {/* 新增菜品输入面板 */}
             {isAddingNew && (
-              <div className="mt-2 p-2.5 rounded-xl border border-dashed border-emerald-400 bg-emerald-50/50 space-y-2">
-                <span className="font-bold text-emerald-900 block text-[11px]">增添菜品</span>
+              <div className="mt-2 p-2.5 rounded-xl border border-dashed border-[#7fae76] bg-[#edf3ec]/50 space-y-2">
+                <span className="font-bold text-[#1a3b29] block text-[11px]">增添菜品</span>
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -257,7 +257,7 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
                   <button
                     type="button"
                     onClick={handleAddNewDish}
-                    className="px-3 py-1 bg-emerald-600 text-white font-bold rounded-lg text-[11px]"
+                    className="px-3 py-1 bg-[#2b593f] text-white font-bold rounded-lg text-[11px]"
                   >
                     确认增加入单
                   </button>
@@ -296,7 +296,7 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
           {/* 兜底快照 */}
           <div className="p-2.5 bg-[#FCFCFB] rounded-xl border border-[#E2E2DF] flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#2b593f] shrink-0" />
               <div>
                 <p className="font-bold text-[#111827] text-[11px]">自动创建版本快照兜底</p>
                 <p className="text-[10px] text-[#71767B]">
@@ -308,7 +308,7 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
               type="checkbox"
               checked={enableSnapshot}
               onChange={(e) => setEnableSnapshot(e.target.checked)}
-              className="w-4 h-4 accent-neutral-900 rounded cursor-pointer"
+              className="w-4 h-4 accent-[#111827] rounded cursor-pointer"
             />
           </div>
         </SmoothScrollContainer>

@@ -593,7 +593,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                 sound.playTick();
                 setTelemetryAlerts(INITIAL_TELEMETRY_ALERTS);
               }}
-              className="mt-1 h-7 px-3 rounded-[4px] bg-[#f8fafc] border border-[#cbd5e1] text-[#006494] text-[11px] font-bold cursor-pointer hover:bg-slate-100 btn-press"
+              className="mt-1 h-7 px-3 rounded-[4px] bg-[#f8fafc] border border-[#cbd5e1] text-[#006494] text-[11px] font-bold cursor-pointer hover:bg-[#F6F6F4] btn-press"
             >
               重新载入遥测快照
             </button>
@@ -823,7 +823,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleTunePidLoop(alertCard.id, 'calibrate')}
-                        className="h-7 px-2 rounded-[4px] bg-white border border-[#cbd5e1] hover:bg-slate-50 text-[#334155] text-[10.5px] font-bold flex items-center gap-1 cursor-pointer transition-colors btn-press"
+                        className="h-7 px-2 rounded-[4px] bg-white border border-[#cbd5e1] hover:bg-[#FCFCFB] text-[#334155] text-[10.5px] font-bold flex items-center gap-1 cursor-pointer transition-colors btn-press"
                       >
                         <span className="material-symbols-outlined text-[12px]">
                           speed
@@ -1097,7 +1097,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
           className={`h-9 rounded-[4px] border text-[11.5px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all duration-300 btn-press ${
             isDiagnosingBus
               ? 'bg-[#f0f9ff] border-[#006494] text-[#006494] ring-2 ring-[#006494]/20'
-              : 'bg-[#FAF9F7] border-[#d1d5db] hover:bg-slate-100 text-[#006494]'
+              : 'bg-[#FAF9F7] border-[#d1d5db] hover:bg-[#F6F6F4] text-[#006494]'
           }`}
         >
           <span
@@ -1139,7 +1139,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
               showToast('🔄 全屏遥测数据与档口沽清矩阵已刷新同步');
             }
           }}
-          className="h-9 rounded-[4px] bg-[#FAF9F7] border border-[#d1d5db] hover:bg-slate-100 text-[#334155] text-[11.5px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors btn-press"
+          className="h-9 rounded-[4px] bg-[#FAF9F7] border border-[#d1d5db] hover:bg-[#F6F6F4] text-[#334155] text-[11.5px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors btn-press"
         >
           <span
             className={`material-symbols-outlined text-[15px] text-[#059669] transition-transform duration-500 ${

@@ -78,7 +78,7 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
       <div className="bg-white border border-[#e3e2e0] rounded-xl p-4 shadow-2xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#f1f1ef]">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#f7e9c9] text-[#8f4d00] flex items-center justify-center shrink-0">
               <Zap className="w-5 h-5" />
             </div>
             <div>
@@ -97,11 +97,11 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
               onClick={toggleGrid}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition border ${
                 gridConnected
-                  ? 'bg-emerald-50 text-emerald-800 border-emerald-300 shadow-2xs'
-                  : 'bg-amber-50 text-amber-800 border-amber-300'
+                  ? 'bg-[#edf3ec] text-[#1f4230] border-[#a3c79a] shadow-2xs'
+                  : 'bg-[#fdf6e3] text-[#7a4200] border-[#dcbd7e]'
               }`}
             >
-              <PlugZap className={`w-3.5 h-3.5 ${gridConnected ? 'text-emerald-600' : 'text-amber-600'}`} />
+              <PlugZap className={`w-3.5 h-3.5 ${gridConnected ? 'text-[#2b593f]' : 'text-[#a85b00]'}`} />
               <span>{gridConnected ? '外接市电已连接 (220V/32A)' : '离网纯电运行中'}</span>
             </button>
           </div>
@@ -113,10 +113,10 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
           <div className="bg-[#fafaf8] p-3.5 rounded-xl border border-[#ecebe8] space-y-1.5">
             <div className="flex items-center justify-between text-xs text-[#787774]">
               <span className="flex items-center gap-1">
-                <BatteryCharging className="w-3.5 h-3.5 text-emerald-600" />
+                <BatteryCharging className="w-3.5 h-3.5 text-[#2b593f]" />
                 储能电池组 SOC
               </span>
-              <span className="tabular-nums font-bold text-emerald-700">良好 (48.8V)</span>
+              <span className="tabular-nums font-bold text-[#244c35]">良好 (48.8V)</span>
             </div>
             <div className="text-2xl font-bold tabular-nums text-[#1a1a17]">
               {batterySoc}%
@@ -124,32 +124,32 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
             <div className="w-full bg-[#e8e7e4] h-2 rounded-full overflow-hidden">
               <div
                 style={{ width: `${batterySoc}%` }}
-                className="bg-emerald-600 h-full rounded-full"
+                className="bg-[#2b593f] h-full rounded-full"
               />
             </div>
             <div className="text-[10px] text-[#787774]">
-              离网状态预计可持续烹饪出餐约 <span className="font-bold text-stone-800 tabular-nums">5.2 小时</span>
+              离网状态预计可持续烹饪出餐约 <span className="font-bold text-[#37352F] tabular-nums">5.2 小时</span>
             </div>
           </div>
 
           {/* 实时光伏发电 */}
           <div className="bg-[#fafaf8] p-3.5 rounded-xl border border-[#ecebe8] space-y-1.5">
             <div className="flex items-center justify-between text-xs text-[#787774]">
-              <span className="flex items-center gap-1 text-amber-700">
-                <Sun className="w-3.5 h-3.5 text-amber-500 animate-spin" style={{ animationDuration: '10s' }} />
+              <span className="flex items-center gap-1 text-[#8f4d00]">
+                <Sun className="w-3.5 h-3.5 text-[#c26d00] animate-spin" style={{ animationDuration: '10s' }} />
                 车顶光伏阵列
               </span>
-              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-amber-100 text-amber-800">
+              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[#f7e9c9] text-[#7a4200]">
                 峰值发电
               </span>
             </div>
-            <div className="text-2xl font-bold tabular-nums text-amber-700">
-              +{solarWatt} <span className="text-xs font-normal text-stone-500">W</span>
+            <div className="text-2xl font-bold tabular-nums text-[#8f4d00]">
+              +{solarWatt} <span className="text-xs font-normal text-[#8A9096]">W</span>
             </div>
             <div className="text-[11px] text-[#787774]">
-              当日光伏绿电累计产生: <span className="tabular-nums font-bold text-stone-900">4.18 kWh</span>
+              当日光伏绿电累计产生: <span className="tabular-nums font-bold text-[#111827]">4.18 kWh</span>
             </div>
-            <div className="text-[10px] text-emerald-700 font-medium">
+            <div className="text-[10px] text-[#244c35] font-medium">
               🌱 相当于减少碳排放 3.2 kg
             </div>
           </div>
@@ -158,19 +158,19 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
           <div className="bg-[#fafaf8] p-3.5 rounded-xl border border-[#ecebe8] space-y-1.5">
             <div className="flex items-center justify-between text-xs text-[#787774]">
               <span className="flex items-center gap-1">
-                <Activity className="w-3.5 h-3.5 text-blue-600" />
+                <Activity className="w-3.5 h-3.5 text-[#1a4d88]" />
                 后厨实时功率总和
               </span>
-              <span className="tabular-nums font-bold text-stone-800">最大容许 8000W</span>
+              <span className="tabular-nums font-bold text-[#37352F]">最大容许 8000W</span>
             </div>
             <div className="text-2xl font-bold tabular-nums text-[#1a1a17]">
-              {totalLoadWatt} <span className="text-xs font-normal text-stone-500">W</span>
+              {totalLoadWatt} <span className="text-xs font-normal text-[#8A9096]">W</span>
             </div>
             <div className="w-full bg-[#e8e7e4] h-2 rounded-full overflow-hidden">
               <div
                 style={{ width: `${(totalLoadWatt / 8000) * 100}%` }}
                 className={`h-full rounded-full ${
-                  totalLoadWatt > 6500 ? 'bg-red-500' : 'bg-blue-600'
+                  totalLoadWatt > 6500 ? 'bg-[#ba1a1a]' : 'bg-[#1a4d88]'
                 }`}
               />
             </div>
@@ -185,7 +185,7 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
       <div className="bg-white border border-[#e3e2e0] rounded-xl p-4 shadow-2xs space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Gauge className="w-4 h-4 text-stone-800" />
+            <Gauge className="w-4 h-4 text-[#37352F]" />
             <h4 className="text-xs font-bold text-[#1a1a17]">
               车载后厨电气设备回路与负荷分控
             </h4>
@@ -202,7 +202,7 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
               onClick={() => toggleAppliance(app.id)}
               className={`p-3 rounded-xl border transition cursor-pointer flex items-center justify-between ${
                 app.status === 'active'
-                  ? 'border-emerald-300 bg-emerald-50/30 hover:bg-emerald-50/60'
+                  ? 'border-[#a3c79a] bg-[#edf3ec]/30 hover:bg-[#edf3ec]/60'
                   : 'border-[#e8e7e4] bg-[#fafafa] opacity-60 hover:opacity-100'
               }`}
             >
@@ -217,8 +217,8 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
                 <span
                   className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                     app.status === 'active'
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-stone-300 text-stone-700'
+                      ? 'bg-[#2b593f] text-white'
+                      : 'bg-[#D3D1CB] text-[#5A5854]'
                   }`}
                 >
                   {app.status === 'active' ? '运行中' : '已待机'}

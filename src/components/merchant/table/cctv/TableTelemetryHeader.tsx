@@ -87,10 +87,10 @@ export function TableTelemetryHeader({
       <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
         <div className="flex items-center gap-2 px-2.5 py-1 bg-cctv-surface-1/90 rounded-md border border-cctv-line-2/80">
           <div className="relative flex items-center justify-center">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse" />
-            <span className="absolute w-4 h-4 rounded-full bg-rose-500/30 animate-ping" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#ba1a1a] animate-pulse" />
+            <span className="absolute w-4 h-4 rounded-full bg-[#ba1a1a]/30 animate-ping" />
           </div>
-          <span className="text-xs font-bold tracking-wider text-rose-400">REC</span>
+          <span className="text-xs font-bold tracking-wider text-[#d4736d]">REC</span>
           <span className="text-xs font-semibold text-cctv-ink-2">
             {currentElapsedFormatted}.<span ref={recMsRef}>180</span>
           </span>
@@ -194,7 +194,7 @@ export function TableTelemetryHeader({
             className="h-8 px-2.5 bg-cctv-surface-1/90 hover:bg-cctv-surface-5 border border-cctv-line-2/90 rounded-lg flex items-center gap-1.5 text-xs font-bold text-cctv-ink-1 transition-colors cursor-pointer shadow-xs"
             title="切换订单与加单/历史批次"
           >
-            <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40">
+            <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[#4a5568]/20 text-[#adc4dd] border border-[#4a5568]/40">
               {currentBatchInfo.label}
             </span>
             <span className="text-cctv-ink-3 font-semibold">{currentBatchInfo.tag}</span>
@@ -263,7 +263,7 @@ export function TableTelemetryHeader({
           onClick={() => onToggleLiveMode(true)}
           className={`h-7 px-3 rounded-md text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
             isLiveMode
-              ? 'bg-emerald-600 text-cctv-ink-max shadow-xs'
+              ? 'bg-[#2b593f] text-cctv-ink-max shadow-xs'
               : 'text-cctv-ink-3 hover:text-cctv-ink-1'
           }`}
         >
@@ -338,7 +338,7 @@ export function TableTelemetryHeader({
           type="button"
           onClick={onClose}
           aria-label="关闭监控大屏"
-          className="h-8 w-8 bg-cctv-surface-1/90 hover:bg-rose-950/60 hover:text-rose-400 hover:border-rose-700/80 text-cctv-ink-3 border border-cctv-line-2/80 rounded-lg flex items-center justify-center transition-colors cursor-pointer"
+          className="h-8 w-8 bg-cctv-surface-1/90 hover:bg-[#570c0a]/60 hover:text-[#d4736d] hover:border-[#881313]/80 text-cctv-ink-3 border border-cctv-line-2/80 rounded-lg flex items-center justify-center transition-colors cursor-pointer"
           title="关闭监控大屏 (Esc)"
         >
           <X className="w-4 h-4" aria-hidden="true" />

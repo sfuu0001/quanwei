@@ -387,7 +387,7 @@ export const IngredientPackageCameraModal: React.FC<IngredientPackageCameraModal
                         {/* Alignment guides for packaging & barcode */}
                         <div className="absolute inset-0 pointer-events-none flex items-center justify-center p-6">
                           <div className="w-4/5 h-3/4 border-2 border-dashed border-status-live-border relative flex flex-col justify-between p-3">
-                            <div className="flex justify-between items-start font-label-micro text-label-micro tabular-nums text-emerald-300 bg-black/60 px-2 py-0.5 self-start">
+                            <div className="flex justify-between items-start font-label-micro text-label-micro tabular-nums text-[#a3c79a] bg-black/60 px-2 py-0.5 self-start">
                               <span>【包装正面与原厂生产批号取景框】</span>
                             </div>
                             <div className="flex justify-between font-label-micro text-label-micro tabular-nums text-[#E2E2DF] bg-black/60 px-2 py-0.5">
@@ -494,8 +494,8 @@ export const IngredientPackageCameraModal: React.FC<IngredientPackageCameraModal
           {/* MODE 3: PRESET SAMPLE PACKAGING GALLERY */}
           {activeMode === 'samples' && (
             <div className="space-y-space-sm">
-              <div className="bg-amber-50 border border-amber-200 p-2.5 font-body-sm text-body-sm text-amber-900 flex items-start gap-2">
-                <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+              <div className="bg-[#fdf6e3] border border-[#ecd9a8] p-2.5 font-body-sm text-body-sm text-[#6b3900] flex items-start gap-2">
+                <Sparkles className="w-4 h-4 text-[#a85b00] shrink-0 mt-0.5" />
                 <p>
                   官方食材外包装合格存根样例库：若现场未携带实物包装或相机不可用，可直接点击选用以下正品包装/检疫证存根，方便快速建立溯源凭证。
                 </p>

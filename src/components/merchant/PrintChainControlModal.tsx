@@ -96,9 +96,9 @@ const NON_PRINTABLE_STATUS = new Set([
 ]);
 
 const STATE_META: Record<TaskState, { label: string; cls: string }> = {
-  printed: { label: '已出票', cls: 'bg-emerald-100 text-emerald-700' },
-  retrying: { label: '重试中', cls: 'bg-amber-100 text-amber-700' },
-  pending: { label: '待出票', cls: 'bg-sky-100 text-sky-700' },
+  printed: { label: '已出票', cls: 'bg-[#dfe9dc] text-[#244c35]' },
+  retrying: { label: '重试中', cls: 'bg-[#f7e9c9] text-[#8f4d00]' },
+  pending: { label: '待出票', cls: 'bg-[#dbe6f5] text-[#174578]' },
   logged: { label: '已登记', cls: 'bg-[#F6F6F4] text-[#71767B]' },
   blocked: { label: '不可出票', cls: 'bg-[#F6F6F4] text-[#8A9096]' }
 };
@@ -303,7 +303,7 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
 
   const nodeCls = (ok: boolean, warn = false) =>
     `flex-1 rounded-lg border-2 px-2.5 py-2 text-center ${
-      ok ? 'border-emerald-300 bg-emerald-50' : warn ? 'border-amber-300 bg-amber-50' : 'border-red-300 bg-red-50'
+      ok ? 'border-[#a3c79a] bg-[#edf3ec]' : warn ? 'border-[#dcbd7e] bg-[#fdf6e3]' : 'border-[#e5aba6] bg-[#fdf0ef]'
     }`;
 
   return (
@@ -327,7 +327,7 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
 
         {/* 熔断横幅 */}
         {runtime.halted && (
-          <div className="flex items-center justify-between bg-red-600 px-5 py-2 text-white">
+          <div className="flex items-center justify-between bg-[#a01616] px-5 py-2 text-white">
             <span className="text-xs font-bold">⛔ 紧急熔断生效中 —— 自动出单全停（打印机不会出纸）</span>
             <button onClick={toggleHalt} className="rounded bg-white/20 px-3 py-1 text-xs font-bold hover:bg-white/30">
               解除熔断
@@ -339,7 +339,7 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
         <div className="flex items-stretch gap-1.5 border-b border-[#F6F6F4] px-4 py-3">
           <div className={nodeCls(true)}>
             <div className="text-[10px] font-bold text-[#71767B]">① 云端</div>
-            <div className="text-xs font-bold text-emerald-700">已激活 · 个人版</div>
+            <div className="text-xs font-bold text-[#244c35]">已激活 · 个人版</div>
             <div className="text-[10px] text-[#8A9096]">tableLink/orders 正常</div>
           </div>
           <div className="flex items-center text-[#E2E2DF]">→</div>
@@ -347,13 +347,13 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
             <div className="text-[10px] font-bold text-[#71767B]">② 商家页 watcher</div>
             <div className="text-xs font-bold">
               {runtime.halted ? (
-                <span className="text-red-600">熔断中</span>
+                <span className="text-[#a01616]">熔断中</span>
               ) : runtime.graceActive ? (
-                <span className="text-amber-600">宽限期 {Math.ceil(runtime.graceRemainMs / 1000)}s</span>
+                <span className="text-[#a85b00]">宽限期 {Math.ceil(runtime.graceRemainMs / 1000)}s</span>
               ) : runtime.isLeader ? (
-                <span className="text-emerald-700">执行端运行中</span>
+                <span className="text-[#244c35]">执行端运行中</span>
               ) : (
-                <span className="text-amber-600">待命（非执行端）</span>
+                <span className="text-[#a85b00]">待命（非执行端）</span>
               )}
             </div>
             <div className="text-[10px] text-[#8A9096]">
@@ -365,7 +365,7 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
           <div className={nodeCls(!!bridge?.online)}>
             <div className="text-[10px] font-bold text-[#71767B]">③ 打印桥 17778</div>
             <div className="text-xs font-bold">
-              {bridge?.online ? <span className="text-emerald-700">在线{bridge.version ? ` · ${bridge.version}` : ''}</span> : <span className="text-red-600">离线</span>}
+              {bridge?.online ? <span className="text-[#244c35]">在线{bridge.version ? ` · ${bridge.version}` : ''}</span> : <span className="text-[#a01616]">离线</span>}
             </div>
             <div className="text-[10px] text-[#8A9096]">{bridge?.error ?? 'GDI 出纸通道'}</div>
           </div>
@@ -373,7 +373,7 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
           <div className={nodeCls(!!bridge?.present, bridge?.online && !bridge?.present)}>
             <div className="text-[10px] font-bold text-[#71767B]">④ 打印机</div>
             <div className="text-xs font-bold">
-              {bridge?.present ? <span className="text-emerald-700">{bridge.printer || 'POS-80'} 就绪</span> : bridge?.online ? <span className="text-red-600">{bridge.printer || '打印机'} 离线/断电</span> : <span className="text-[#8A9096]">未知</span>}
+              {bridge?.present ? <span className="text-[#244c35]">{bridge.printer || 'POS-80'} 就绪</span> : bridge?.online ? <span className="text-[#a01616]">{bridge.printer || '打印机'} 离线/断电</span> : <span className="text-[#8A9096]">未知</span>}
             </div>
             <div className="text-[10px] text-[#8A9096]">系统队列 {bridge?.queue ?? 0} 个任务</div>
           </div>
@@ -384,20 +384,20 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
           <button
             onClick={runBatch}
             disabled={batchRunning || selected.size === 0}
-            className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40 hover:bg-sky-700"
+            className="rounded-lg bg-[#1a4d88] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40 hover:bg-[#174578]"
           >
             {batchRunning ? '顺序执行中…' : `▶▶ 顺序执行选中 (${selected.size})`}
           </button>
           <button
             onClick={oneClickFix}
-            className="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-600"
+            className="rounded-lg bg-[#c26d00] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#a85b00]"
           >
             🛠 一键修复（风暴止血）
           </button>
           <button
             onClick={toggleHalt}
             className={`rounded-lg px-3 py-1.5 text-xs font-bold text-white ${
-              runtime.halted ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-red-600 hover:bg-red-700'
+              runtime.halted ? 'bg-[#2b593f] hover:bg-[#244c35]' : 'bg-[#a01616] hover:bg-[#881313]'
             }`}
           >
             {runtime.halted ? '✓ 解除强制中断' : '⛔ 强制中断出单'}
@@ -509,7 +509,7 @@ export function PrintChainControlModal({ orders, onClose }: { orders: Order[]; o
                     <td className="py-1.5">
                       <span
                         className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
-                          l.status === 'success' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'
+                          l.status === 'success' ? 'bg-[#dfe9dc] text-[#244c35]' : 'bg-[#f7dcda] text-[#881313]'
                         }`}
                       >
                         {l.status === 'success' ? '成功' : '失败'}

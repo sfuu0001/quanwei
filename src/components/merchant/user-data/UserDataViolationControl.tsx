@@ -146,20 +146,20 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
       <div
         className={`p-3 rounded-[1px] border flex items-center justify-between gap-2 ${
           isHwBlacklisted
-            ? 'bg-rose-950 text-rose-100 border-rose-800'
+            ? 'bg-[#570c0a] text-[#f7dcda] border-[#751010]'
             : isBanned
-            ? 'bg-amber-950 text-amber-100 border-amber-800'
-            : 'bg-emerald-50 text-emerald-900 border-emerald-200'
+            ? 'bg-[#5e3200] text-[#f7e9c9] border-[#7a4200]'
+            : 'bg-[#edf3ec] text-[#1a3b29] border-[#c4dcbc]'
         }`}
       >
         <div className="flex items-center gap-2.5 min-w-0">
           <div
             className={`w-7 h-7 rounded-[1px] flex items-center justify-center shrink-0 ${
               isHwBlacklisted
-                ? 'bg-rose-800 text-rose-200'
+                ? 'bg-[#751010] text-[#f0c9c6]'
                 : isBanned
-                ? 'bg-amber-800 text-amber-200'
-                : 'bg-emerald-600 text-white'
+                ? 'bg-[#7a4200] text-[#ecd9a8]'
+                : 'bg-[#2b593f] text-white'
             }`}
           >
             {isHwBlacklisted ? (
@@ -182,10 +182,10 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
               <span
                 className={`text-[9px] tabular-nums font-bold px-1.5 py-0.2 rounded-[1px] border whitespace-nowrap ${
                   isHwBlacklisted
-                    ? 'bg-rose-900 border-rose-700 text-rose-200'
+                    ? 'bg-[#66100d] border-[#881313] text-[#f0c9c6]'
                     : isBanned
-                    ? 'bg-amber-900 border-amber-700 text-amber-200'
-                    : 'bg-emerald-100 border-emerald-300 text-emerald-800'
+                    ? 'bg-[#6b3900] border-[#8f4d00] text-[#ecd9a8]'
+                    : 'bg-[#dfe9dc] border-[#a3c79a] text-[#1f4230]'
                 }`}
               >
                 {user.status || 'normal'}
@@ -207,7 +207,7 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
             onClick={handleUnban}
             className="px-2.5 py-1 bg-white text-[#111827] hover:bg-[#F6F6F4] rounded-[1px] text-xs font-bold shrink-0 flex items-center gap-1 cursor-pointer whitespace-nowrap shadow-xs"
           >
-            <Unlock className="w-3.5 h-3.5 text-emerald-600" />
+            <Unlock className="w-3.5 h-3.5 text-[#2b593f]" />
             <span>立即解封复原</span>
           </button>
         )}
@@ -217,7 +217,7 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
       <div className="p-3 bg-white rounded-[1px] border border-[#E2E2DF] space-y-3 shadow-xs">
         <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
           <div className="flex items-center gap-1.5">
-            <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
+            <AlertTriangle className="w-3.5 h-3.5 text-[#a01616]" />
             <span className="text-xs font-bold text-[#111827] whitespace-nowrap">
               用户违规风控处置中枢 (封号 / 全指纹黑名单)
             </span>
@@ -261,12 +261,12 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
 
         {/* 违规处罚动作按钮组 (1px 微圆角) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-          <div className="p-2.5 bg-amber-50/70 rounded-[1px] border border-amber-200 flex items-center justify-between gap-2">
+          <div className="p-2.5 bg-[#fdf6e3]/70 rounded-[1px] border border-[#ecd9a8] flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <span className="text-xs font-bold text-amber-900 block truncate whitespace-nowrap">
+              <span className="text-xs font-bold text-[#6b3900] block truncate whitespace-nowrap">
                 账号级封号 (Ban Account)
               </span>
-              <span className="text-[10px] text-amber-700 block truncate whitespace-nowrap">
+              <span className="text-[10px] text-[#8f4d00] block truncate whitespace-nowrap">
                 阻断该 UID 的下单、卡券与账户结算
               </span>
             </div>
@@ -277,7 +277,7 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
               className={`px-3 py-1.5 rounded-[1px] text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 ${
                 isBanned
                   ? 'bg-[#E2E2DF] text-[#8A9096] cursor-not-allowed'
-                  : 'bg-amber-600 hover:bg-amber-700 text-white shadow-xs'
+                  : 'bg-[#a85b00] hover:bg-[#8f4d00] text-white shadow-xs'
               }`}
             >
               <UserX className="w-3.5 h-3.5" />
@@ -285,12 +285,12 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
             </button>
           </div>
 
-          <div className="p-2.5 bg-rose-50/70 rounded-[1px] border border-rose-200 flex items-center justify-between gap-2">
+          <div className="p-2.5 bg-[#fdf0ef]/70 rounded-[1px] border border-[#f0c9c6] flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <span className="text-xs font-bold text-rose-900 block truncate whitespace-nowrap">
+              <span className="text-xs font-bold text-[#66100d] block truncate whitespace-nowrap">
                 全指纹黑名单 (Hardware Blacklist)
               </span>
-              <span className="text-[10px] text-rose-700 block truncate whitespace-nowrap">
+              <span className="text-[10px] text-[#881313] block truncate whitespace-nowrap">
                 拦截所有硬件特征码、声卡与互联设备
               </span>
             </div>
@@ -301,7 +301,7 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
               className={`px-3 py-1.5 rounded-[1px] text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 ${
                 isHwBlacklisted
                   ? 'bg-[#E2E2DF] text-[#8A9096] cursor-not-allowed'
-                  : 'bg-rose-700 hover:bg-rose-800 text-white shadow-xs'
+                  : 'bg-[#881313] hover:bg-[#751010] text-white shadow-xs'
               }`}
             >
               <ShieldBan className="w-3.5 h-3.5" />
@@ -341,7 +341,7 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
       <div className="p-3 bg-white rounded-[1px] border border-[#E2E2DF] space-y-3 shadow-xs">
         <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
           <div className="flex items-center gap-1.5">
-            <Sliders className="w-3.5 h-3.5 text-emerald-600" />
+            <Sliders className="w-3.5 h-3.5 text-[#2b593f]" />
             <span className="text-xs font-bold text-[#111827] whitespace-nowrap">
               修改食客资产与积分 (直接修改 / 精确校准)
             </span>
@@ -370,11 +370,11 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
               <span className="text-[10px] text-[#71767B] font-bold block whitespace-nowrap">
                 当前积分结存
               </span>
-              <span className="text-base tabular-nums font-black text-amber-600 whitespace-nowrap">
+              <span className="text-base tabular-nums font-black text-[#a85b00] whitespace-nowrap">
                 {user.points.toLocaleString()}
               </span>
             </div>
-            <Coins className="w-5 h-5 text-amber-500" />
+            <Coins className="w-5 h-5 text-[#c26d00]" />
           </div>
         </div>
 
@@ -487,10 +487,10 @@ export const UserDataViolationControl: React.FC<UserDataViolationControlProps> =
                     <span
                       className={`text-[9px] tabular-nums font-bold px-1.5 py-0.2 rounded-[1px] border whitespace-nowrap ${
                         log.action === 'blacklist_hw'
-                          ? 'bg-rose-100 text-rose-800 border-rose-200'
+                          ? 'bg-[#f7dcda] text-[#751010] border-[#f0c9c6]'
                           : log.action === 'ban'
-                          ? 'bg-amber-100 text-amber-800 border-amber-200'
-                          : 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                          ? 'bg-[#f7e9c9] text-[#7a4200] border-[#ecd9a8]'
+                          : 'bg-[#dfe9dc] text-[#1f4230] border-[#c4dcbc]'
                       }`}
                     >
                       {log.action === 'blacklist_hw'

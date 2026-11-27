@@ -119,13 +119,13 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
 
   // 顶栏内嵌公共切换胶囊条
   const renderEmbeddedTopBar = (title: string, subtitleBadge: string, icon: string) => (
-    <div className="bg-white rounded-[6px] border border-slate-200/90 p-2.5 shadow-2xs flex flex-col gap-2">
-      <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+    <div className="bg-white rounded-[6px] border border-[#E2E2DF]/90 p-2.5 shadow-2xs flex flex-col gap-2">
+      <div className="flex items-center justify-between border-b border-[#F6F6F4] pb-2">
         <div className="flex items-center gap-1.5 min-w-0">
           <span className="w-7 h-7 rounded-[4px] bg-[#006699] text-white flex items-center justify-center shrink-0 shadow-2xs">
             <span className="material-symbols-outlined text-[15px]">{icon}</span>
           </span>
-          <strong className="text-[13px] font-bold text-slate-900 truncate">
+          <strong className="text-[13px] font-bold text-[#111827] truncate">
             {title}
           </strong>
           <span className="px-1.5 py-0.5 rounded-[3px] bg-[#f0f9ff] border border-[#bae6fd] text-[#006699] tabular-nums text-[10px] font-bold shrink-0">
@@ -139,7 +139,7 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
             sound.playTick();
             onSwitchMode('dispatch-list');
           }}
-          className="h-7 px-2.5 rounded-[4px] bg-white border border-slate-200 hover:border-[#006699] text-[#006699] hover:bg-sky-50 text-[11px] font-bold flex items-center gap-1 cursor-pointer shrink-0 shadow-2xs transition-colors"
+          className="h-7 px-2.5 rounded-[4px] bg-white border border-[#E2E2DF] hover:border-[#006699] text-[#006699] hover:bg-[#eef3fa] text-[11px] font-bold flex items-center gap-1 cursor-pointer shrink-0 shadow-2xs transition-colors"
           title="返回全渠道工单列表"
         >
           <span className="material-symbols-outlined text-[14px]">receipt_long</span>
@@ -159,7 +159,7 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
                   onSwitchMode(sourceView);
                   showToast(`⬅ 已返回原前序工作台: [${getViewName(sourceView)}]`);
                 }}
-                className="px-2 py-0.5 rounded-[3px] bg-white hover:bg-sky-50 text-[#006494] font-bold border border-[#bae6fd] flex items-center gap-0.5 cursor-pointer shadow-2xs active:scale-95 transition-all shrink-0"
+                className="px-2 py-0.5 rounded-[3px] bg-white hover:bg-[#eef3fa] text-[#006494] font-bold border border-[#bae6fd] flex items-center gap-0.5 cursor-pointer shadow-2xs active:scale-95 transition-all shrink-0"
               >
                 <span className="material-symbols-outlined text-[13px]">arrow_back</span>
                 <span>返回「{getViewName(sourceView)}」</span>
@@ -180,7 +180,7 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
                 onClearDrill();
                 showToast('已清除当前穿透锚定状态');
               }}
-              className="text-[10px] text-slate-500 hover:text-slate-800 font-bold px-1.5 py-0.5 hover:bg-white rounded cursor-pointer shrink-0"
+              className="text-[10px] text-[#8A9096] hover:text-[#37352F] font-bold px-1.5 py-0.5 hover:bg-white rounded cursor-pointer shrink-0"
             >
               清除聚焦
             </button>
@@ -220,7 +220,7 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
         </div>
 
         {/* 4 大全新界面入口：全部流水 / 加急催单 / 时序划菜 / 全景叫号 */}
-        <div className="grid grid-cols-4 gap-1.5 masonry-row-ltr pt-0.5 border-t border-slate-100">
+        <div className="grid grid-cols-4 gap-1.5 masonry-row-ltr pt-0.5 border-t border-[#F6F6F4]">
           {[
             { id: 'stream-orders' as OrderEmbeddedView, label: '全部流水', badge: '流水', icon: 'receipt_long' },
             { id: 'urgent-dispatch' as OrderEmbeddedView, label: '加急催单', badge: '加急', icon: 'bolt' },
@@ -385,15 +385,15 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
         {/* 四宫格全渠道 SLA 实时遥测卡片（从左往右 120ms 砌筑） */}
         <div className="grid grid-cols-4 gap-1.5 masonry-row-ltr">
           <div className="bg-white rounded-[4px] border border-[#d1d5db] p-2 shadow-2xs flex flex-col justify-between">
-            <span className="text-[10px] text-slate-500 font-medium">SLA达标率</span>
+            <span className="text-[10px] text-[#8A9096] font-medium">SLA达标率</span>
             <div className="tabular-nums text-[17px] font-extrabold text-[#059669] my-0.5">
               <CashRegisterTicker value="98.4%" />
             </div>
-            <span className="text-[9.5px] text-emerald-700 font-bold">零超时熔断</span>
+            <span className="text-[9.5px] text-[#244c35] font-bold">零超时熔断</span>
           </div>
 
           <div className="bg-white rounded-[4px] border border-[#d1d5db] p-2 shadow-2xs flex flex-col justify-between">
-            <span className="text-[10px] text-slate-500 font-medium">堂食/自提/专送</span>
+            <span className="text-[10px] text-[#8A9096] font-medium">堂食/自提/专送</span>
             <div className="tabular-nums text-[16px] font-extrabold text-[#0f172a] my-0.5">
               <CashRegisterTicker
                 value={`${metrics.dineInCount}/${metrics.pickupCount}/${metrics.deliveryCount}`}
@@ -403,19 +403,19 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
           </div>
 
           <div className="bg-white rounded-[4px] border border-[#d1d5db] p-2 shadow-2xs flex flex-col justify-between">
-            <span className="text-[10px] text-slate-500 font-medium">平均出餐耗时</span>
+            <span className="text-[10px] text-[#8A9096] font-medium">平均出餐耗时</span>
             <div className="tabular-nums text-[17px] font-extrabold text-[#006494] my-0.5">
               <CashRegisterTicker value="4.2m" />
             </div>
-            <span className="text-[9.5px] text-slate-500">较峰值快 1.1m</span>
+            <span className="text-[9.5px] text-[#8A9096]">较峰值快 1.1m</span>
           </div>
 
           <div className="bg-white rounded-[4px] border border-[#d1d5db] p-2 shadow-2xs flex flex-col justify-between">
-            <span className="text-[10px] text-slate-500 font-medium">CAN-BUS帧率</span>
+            <span className="text-[10px] text-[#8A9096] font-medium">CAN-BUS帧率</span>
             <div className="tabular-nums text-[17px] font-extrabold text-[#0f172a] my-0.5">
               <CashRegisterTicker value="500K" />
             </div>
-            <span className="text-[9.5px] text-emerald-600 font-bold">RTK差分锁定</span>
+            <span className="text-[9.5px] text-[#2b593f] font-bold">RTK差分锁定</span>
           </div>
         </div>
 
@@ -474,24 +474,24 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
                 key={ch.label}
                 className="p-2 rounded-[4px] bg-[#FAF9F7] border border-[#e5e7eb] flex flex-col gap-1"
               >
-                <span className="text-[10px] text-slate-500 font-bold truncate">
+                <span className="text-[10px] text-[#8A9096] font-bold truncate">
                   {ch.label}
                 </span>
                 <div className="flex items-baseline justify-between">
                   <strong className="tabular-nums text-[15px] font-extrabold text-[#0f172a]">
                     <CashRegisterTicker value={`${ch.count}单`} />
                   </strong>
-                  <span className="tabular-nums text-[10px] text-emerald-700 font-bold">
+                  <span className="tabular-nums text-[10px] text-[#244c35] font-bold">
                     <CashRegisterTicker value={ch.sla} />
                   </span>
                 </div>
-                <div className="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
+                <div className="w-full h-1.5 rounded-full bg-[#E2E2DF] overflow-hidden">
                   <div
                     className={`h-full ${ch.color} rounded-full transition-all duration-500`}
                     style={{ width: `${ch.pct}%` }}
                   />
                 </div>
-                <span className="tabular-nums text-[9.5px] text-slate-400">
+                <span className="tabular-nums text-[9.5px] text-[#A8A6A1]">
                   均耗 <CashRegisterTicker value={ch.avg} />
                 </span>
               </div>
@@ -517,7 +517,7 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
                   className={`px-2 py-0.5 rounded-[3px] text-[10px] font-bold cursor-pointer ${
                     selectedStation === st
                       ? 'bg-[#006494] text-white'
-                      : 'bg-slate-100 text-slate-600'
+                      : 'bg-[#F6F6F4] text-[#71767B]'
                   }`}
                 >
                   {st === 'all' ? '全部' : st === 'grill' ? '烤台' : st === 'bar' ? '水吧' : '烘焙'}
@@ -539,11 +539,11 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
                       <strong className="text-[12px] font-bold text-[#0f172a]">
                         {st.name}
                       </strong>
-                      <span className="px-1.5 py-0.2 rounded bg-sky-50 border border-sky-200 text-[#006494] tabular-nums text-[9.5px] font-bold">
+                      <span className="px-1.5 py-0.2 rounded bg-[#eef3fa] border border-[#c9d8ec] text-[#006494] tabular-nums text-[9.5px] font-bold">
                         <StateMachineText text={st.status} />
                       </span>
                     </div>
-                    <div className="text-[10.5px] text-slate-500 tabular-nums">
+                    <div className="text-[10.5px] text-[#8A9096] tabular-nums">
                       温区: <CashRegisterTicker value={st.temp} /> · 积压:{' '}
                       <CashRegisterTicker value={`${st.queue}份`} /> · 均速:{' '}
                       <CashRegisterTicker value={st.avgTime} />
@@ -555,7 +555,7 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
                       <div className="tabular-nums text-[14px] font-extrabold text-[#006494]">
                         <CashRegisterTicker value={`${st.load}%`} />
                       </div>
-                      <div className="text-[9.5px] text-slate-400">工位负荷</div>
+                      <div className="text-[9.5px] text-[#A8A6A1]">工位负荷</div>
                     </div>
                   </div>
                 </div>
@@ -588,19 +588,19 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
         {/* 四宫格清分指标（从左往右 120ms 砌筑） */}
         <div className="grid grid-cols-4 gap-1.5 masonry-row-ltr">
           <div className="bg-white rounded-[4px] border border-[#d1d5db] p-2 shadow-2xs flex flex-col justify-between">
-            <span className="text-[10px] text-slate-500">食客实付总额</span>
+            <span className="text-[10px] text-[#8A9096]">食客实付总额</span>
             <div className="tabular-nums text-[15px] font-extrabold text-[#0f172a] my-0.5">
               ¥<CashRegisterTicker value={metrics.totalRev.toFixed(0)} />
             </div>
-            <span className="text-[9.5px] text-slate-400">全渠道汇总</span>
+            <span className="text-[9.5px] text-[#A8A6A1]">全渠道汇总</span>
           </div>
 
           <div className="bg-white rounded-[4px] border border-[#d1d5db] p-2 shadow-2xs flex flex-col justify-between">
-            <span className="text-[10px] text-slate-500">平台抽佣/配送</span>
+            <span className="text-[10px] text-[#8A9096]">平台抽佣/配送</span>
             <div className="tabular-nums text-[15px] font-extrabold text-[#d97706] my-0.5">
               -¥<CashRegisterTicker value={(commissionTotal + riderFeeTotal).toFixed(0)} />
             </div>
-            <span className="text-[9.5px] text-amber-700">专送履约扣减</span>
+            <span className="text-[9.5px] text-[#8f4d00]">专送履约扣减</span>
           </div>
 
           <div className="bg-white rounded-[4px] border border-[#a7f3d0] bg-[#ecfdf5]/40 p-2 shadow-2xs flex flex-col justify-between">
@@ -644,7 +644,7 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
           </div>
 
           {metrics.unpaidOrders.length === 0 ? (
-            <div className="py-4 text-center text-[11px] text-emerald-700 font-bold bg-emerald-50/50 rounded-[4px]">
+            <div className="py-4 text-center text-[11px] text-[#244c35] font-bold bg-[#edf3ec]/50 rounded-[4px]">
               ✓ 当前所有挂账工单已 100% 核销结清
             </div>
           ) : (
@@ -662,11 +662,11 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
                       <span className="text-[10.5px] font-bold text-[#be123c]">
                         [{uo.paymentMethod}]
                       </span>
-                      <span className="tabular-nums text-[10px] text-slate-400">
+                      <span className="tabular-nums text-[10px] text-[#A8A6A1]">
                         {uo.uid || 'UID-102938'}
                       </span>
                     </div>
-                    <div className="text-[10.5px] text-slate-600 mt-0.5">
+                    <div className="text-[10.5px] text-[#71767B] mt-0.5">
                       {uo.tableInfo?.table || uo.channelLabel} · 挂账金额:{' '}
                       <strong className="tabular-nums text-[#be123c]">
                         ¥{uo.totalAmount.toFixed(2)}
@@ -707,7 +707,7 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
             <strong className="text-[12px] font-extrabold text-[#0f172a]">
               退单申请审核与现制防损标记
             </strong>
-            <span className="text-[10.5px] text-slate-500 tabular-nums">
+            <span className="text-[10.5px] text-[#8A9096] tabular-nums">
               待审退单: <CashRegisterTicker value={metrics.refundOrders.length} /> 笔
             </span>
           </div>
@@ -722,7 +722,7 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
                 >
                   <div className="flex items-center gap-1.5 truncate">
                     <strong className="tabular-nums text-[#0f172a]">#{o.id}</strong>
-                    <span className="text-slate-500">[{o.channelLabel}]</span>
+                    <span className="text-[#8A9096]">[{o.channelLabel}]</span>
                     <span className="tabular-nums font-bold text-[#006494]">
                       ¥{o.netAmount.toFixed(2)}
                     </span>
@@ -746,8 +746,8 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
                     }}
                     className={`h-6 px-2 rounded-[3px] text-[10px] font-bold border cursor-pointer ${
                       canRef
-                        ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                        : 'bg-rose-50 border-rose-200 text-rose-700'
+                        ? 'bg-[#edf3ec] border-[#c4dcbc] text-[#244c35]'
+                        : 'bg-[#fdf0ef] border-[#f0c9c6] text-[#881313]'
                     }`}
                   >
                     <StateMachineText text={canRef ? '允许退单' : '不可退单(已锁)'} />
@@ -829,12 +829,12 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
             >
               <div className="flex items-center justify-between text-[10px]">
                 <span className="font-bold text-[#006494]">{b.bay}</span>
-                <span className="tabular-nums text-emerald-700">{b.temp}</span>
+                <span className="tabular-nums text-[#244c35]">{b.temp}</span>
               </div>
               <strong className="tabular-nums text-[13px] font-extrabold text-[#0f172a]">
                 <CashRegisterTicker value={b.code} />
               </strong>
-              <span className="text-[9.5px] text-slate-500">{b.status}</span>
+              <span className="text-[9.5px] text-[#8A9096]">{b.status}</span>
             </button>
           ))}
         </div>
@@ -863,7 +863,7 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
             className={`h-6 px-2 rounded-[3px] text-[10px] font-bold border cursor-pointer ${
               autoDispatchRider
                 ? 'bg-[#eef2ff] border-[#c7d2fe] text-[#4338ca]'
-                : 'bg-slate-100 border-slate-200 text-slate-600'
+                : 'bg-[#F6F6F4] border-[#E2E2DF] text-[#71767B]'
             }`}
           >
             NFC近场自动开格: {autoDispatchRider ? 'ON' : 'OFF'}
@@ -884,11 +884,11 @@ export const OrderEmbeddedWorkspaces: React.FC<OrderEmbeddedWorkspacesProps> = (
                   <span className="px-1.5 py-0.2 rounded bg-[#eef2ff] text-[#4338ca] text-[10px] font-bold">
                     骑手: {ro.deliveryInfo?.riderName}
                   </span>
-                  <span className="tabular-nums text-[10.5px] text-amber-700 font-bold">
+                  <span className="tabular-nums text-[10.5px] text-[#8f4d00] font-bold">
                     ETA <CashRegisterTicker value={ro.deliveryInfo?.eta || '6m'} />
                   </span>
                 </div>
-                <div className="text-[10.5px] text-slate-500 truncate mt-0.5">
+                <div className="text-[10.5px] text-[#8A9096] truncate mt-0.5">
                   {ro.deliveryInfo?.lockerBay} · 送往: {ro.deliveryInfo?.address}
                 </div>
               </div>

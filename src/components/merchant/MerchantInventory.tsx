@@ -516,7 +516,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
                     onClick={() => handleToggleSoldOut(item)}
                     className={`px-2.5 py-1 rounded-[2px] text-xs font-medium transition-colors cursor-pointer ${
                       soldOutMap[item.name] || item.actualQty <= 0
-                        ? 'bg-rose-100 text-rose-800 hover:bg-rose-200 border border-rose-300'
+                        ? 'bg-[#f7dcda] text-[#751010] hover:bg-[#f0c9c6] border border-[#e5aba6]'
                         : 'bg-white text-[#5a5854] hover:bg-[#efefed] border border-[#e6e6e4]'
                     }`}
                   >
@@ -546,13 +546,13 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
                 {filteredItems.map((item) => {
                   const isSoldOut = !!soldOutMap[item.name] || item.actualQty <= 0;
                   return (
-                    <tr key={item.id} className={`hover:bg-[#fbfbfa] transition-colors ${isSoldOut ? 'bg-rose-50/30' : ''}`}>
+                    <tr key={item.id} className={`hover:bg-[#fbfbfa] transition-colors ${isSoldOut ? 'bg-[#fdf0ef]/30' : ''}`}>
                       <td className="p-2.5">
                         <span className="tabular-nums text-[10px] text-[#787774] font-normal block">{item.sku}</span>
                         <div className="flex items-center gap-1.5">
                           <span className="font-semibold text-xs text-[#37352f]">{item.name}</span>
                           {isSoldOut && (
-                            <span className="text-[9px] font-medium bg-rose-600 text-white px-1 py-0.2 rounded-[2px] shrink-0">
+                            <span className="text-[9px] font-medium bg-[#a01616] text-white px-1 py-0.2 rounded-[2px] shrink-0">
                               已沽清
                             </span>
                           )}
@@ -652,7 +652,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
                           onClick={() => handleToggleSoldOut(item)}
                           className={`px-2 py-1 rounded-[2px] text-xs font-medium transition-colors cursor-pointer ${
                             isSoldOut
-                              ? 'bg-rose-100 text-rose-800 hover:bg-rose-200 border border-rose-300'
+                              ? 'bg-[#f7dcda] text-[#751010] hover:bg-[#f0c9c6] border border-[#e5aba6]'
                               : 'bg-white text-[#5a5854] hover:bg-[#efefed] border border-[#e6e6e4]'
                           }`}
                           title={isSoldOut ? '点击恢复在售' : '点击全渠道沽清熔断下架'}

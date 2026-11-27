@@ -42,7 +42,7 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
           <span className="px-1.5 py-0.5 rounded-[2px] bg-[#e8e8e8] text-[#444748] text-[10px]">
             9600-115200 BAUD AUTO
           </span>
-          <span className="text-[10px] text-gray-500 hidden md:inline">
+          <span className="text-[10px] text-[#8A9096] hidden md:inline">
             ({logs.length} 条报文)
           </span>
         </div>

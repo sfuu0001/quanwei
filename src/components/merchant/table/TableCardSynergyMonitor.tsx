@@ -54,8 +54,8 @@ interface TableCardSynergyMonitorProps {
 }
 
 const PRESENCE_DOT_MAP: Record<PresenceState, { dot: string; label: string }> = {
-  online: { dot: 'bg-emerald-500 ring-2 ring-emerald-200', label: '在线' },
-  idle: { dot: 'bg-amber-400 ring-2 ring-amber-100', label: '离开' },
+  online: { dot: 'bg-[#4d7a45] ring-2 ring-[#c4dcbc]', label: '在线' },
+  idle: { dot: 'bg-[#c99b3a] ring-2 ring-[#f7e9c9]', label: '离开' },
   offline: { dot: 'bg-[#E2E2DF] ring-2 ring-[#F6F6F4]', label: '离线' }
 };
 
@@ -183,21 +183,21 @@ export function TableCardSynergyMonitor({
           {pendingRequests.map((req) => (
             <div
               key={req.requestId}
-              className="bg-amber-50/95 border border-amber-300 rounded-md p-2 space-y-1.5 shadow-2xs"
+              className="bg-[#fdf6e3]/95 border border-[#dcbd7e] rounded-md p-2 space-y-1.5 shadow-2xs"
             >
               <div className="flex items-center justify-between gap-1">
                 <div className="flex items-center gap-1 min-w-0 flex-1">
-                  <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                  <span className="font-bold text-amber-900 truncate">
+                  <AlertTriangle className="w-3.5 h-3.5 text-[#a85b00] shrink-0" />
+                  <span className="font-bold text-[#6b3900] truncate">
                     扫码申请加入: <strong className="tabular-nums">{req.requesterMaskedId}</strong>
                   </span>
                 </div>
-                <span className="text-[9px] px-1 py-0.2 bg-amber-200 text-amber-800 font-bold rounded shrink-0">
+                <span className="text-[9px] px-1 py-0.2 bg-[#ecd9a8] text-[#7a4200] font-bold rounded shrink-0">
                   {isAllOffline ? '桌主离线' : '待桌主同意'}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between text-[10px] text-amber-800 pt-0.5">
+              <div className="flex items-center justify-between text-[10px] text-[#7a4200] pt-0.5">
                 <span>{isAllOffline ? '同桌无人在线，建议前台一键代批' : '支持前台服务人员直接代批免卡单'}</span>
               </div>
 
@@ -213,9 +213,9 @@ export function TableCardSynergyMonitor({
                 <button
                   type="button"
                   onClick={(e) => handleSettle(e, req, 'denied')}
-                  className="py-1 px-2 bg-white hover:bg-rose-50 text-rose-700 border border-[#E2E2DF] hover:border-rose-300 font-medium rounded text-[10.5px] flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-2xs"
+                  className="py-1 px-2 bg-white hover:bg-[#fdf0ef] text-[#881313] border border-[#E2E2DF] hover:border-[#e5aba6] font-medium rounded text-[10.5px] flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-2xs"
                 >
-                  <X className="w-3 h-3 text-rose-500" />
+                  <X className="w-3 h-3 text-[#ba1a1a]" />
                   <span>拒绝</span>
                 </button>
               </div>
@@ -322,7 +322,7 @@ export function TableCardSynergyMonitor({
                         <button
                           type="button"
                           onClick={(e) => handleQuickRemove(e, p)}
-                          className="text-[9.5px] px-1.5 py-0.2 text-rose-600 hover:bg-rose-50 rounded border border-rose-200 transition-colors shrink-0"
+                          className="text-[9.5px] px-1.5 py-0.2 text-[#a01616] hover:bg-[#fdf0ef] rounded border border-[#f0c9c6] transition-colors shrink-0"
                           title="从本桌协同名单移出此顾客"
                         >
                           移出

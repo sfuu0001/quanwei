@@ -260,13 +260,13 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
           type="button"
           onClick={handleToggleMute}
           className={`flex items-center gap-1 cursor-pointer font-medium ${
-            config.enabled ? 'text-emerald-700' : 'text-[#787774]'
+            config.enabled ? 'text-[#244c35]' : 'text-[#787774]'
           }`}
           title={config.enabled ? '点击静音语音播报' : '点击开启语音播报'}
         >
           {config.enabled ? (
             <div className="flex items-center">
-              <Volume2 className="w-3.5 h-3.5 text-emerald-600 animate-pulse shrink-0" />
+              <Volume2 className="w-3.5 h-3.5 text-[#2b593f] animate-pulse shrink-0" />
               <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 group-hover/voice:max-w-[48px] group-hover/voice:opacity-100 group-hover/voice:ml-1 transition duration-normal font-semibold">语音</span>
             </div>
           ) : (
@@ -286,10 +286,10 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
               className="relative flex items-center cursor-pointer shrink-0"
               title={`强制中断全部连续播报（当前排队 ${broadcastState.queueLength} 条）`}
             >
-              <StopCircle className="w-3.5 h-3.5 text-rose-600 animate-pulse shrink-0" />
-              <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 group-hover/voice:max-w-[48px] group-hover/voice:opacity-100 group-hover/voice:ml-1 transition duration-normal font-semibold text-rose-700">中断</span>
+              <StopCircle className="w-3.5 h-3.5 text-[#a01616] animate-pulse shrink-0" />
+              <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 group-hover/voice:max-w-[48px] group-hover/voice:opacity-100 group-hover/voice:ml-1 transition duration-normal font-semibold text-[#881313]">中断</span>
               {broadcastState.queueLength > 0 && (
-                <span className="absolute -top-1 -right-1.5 min-w-[12px] h-[12px] px-0.5 rounded-full bg-rose-600 text-white text-[8px] font-bold flex items-center justify-center">
+                <span className="absolute -top-1 -right-1.5 min-w-[12px] h-[12px] px-0.5 rounded-full bg-[#a01616] text-white text-[8px] font-bold flex items-center justify-center">
                   {broadcastState.queueLength}
                 </span>
               )}
@@ -326,13 +326,13 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
           {/* Header */}
           <div className="flex items-center justify-between pb-3 border-b border-[#e3e2e0] mb-3">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-amber-100 flex items-center justify-center text-amber-700">
+              <div className="w-7 h-7 rounded-lg bg-[#f7e9c9] flex items-center justify-center text-[#8f4d00]">
                 <Megaphone className="w-4 h-4" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="font-bold text-xs sm:text-sm">真人语音播报中心</span>
-                  <span className="px-1.5 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-semibold rounded border border-emerald-200">
+                  <span className="px-1.5 py-0.5 bg-[#edf3ec] text-[#244c35] text-[10px] font-semibold rounded border border-[#c4dcbc]">
                     去人机声引擎
                   </span>
                 </div>
@@ -352,15 +352,15 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
             {/* 声学自检与挂起自愈卡片 (解决播放不生效与浏览器挂起) */}
             <div className="p-2.5 bg-[#fbfbfa] rounded-lg border border-[#e3e2e0] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Activity className="w-4 h-4 text-emerald-600" />
+                <Activity className="w-4 h-4 text-[#2b593f]" />
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="font-semibold text-[#37352f]">声学引擎状态诊断</span>
                     {diagnosis && (
                       <span className={`text-[9px] px-1 py-0.2 rounded font-semibold ${
                         diagnosis.speechSynthesisState === 'ready' || diagnosis.speechSynthesisState === 'speaking'
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-amber-100 text-amber-800'
+                          ? 'bg-[#dfe9dc] text-[#1f4230]'
+                          : 'bg-[#f7e9c9] text-[#7a4200]'
                       }`}>
                         {diagnosis.speechSynthesisState === 'ready' ? '就绪' : diagnosis.speechSynthesisState === 'speaking' ? '播报中' : '已挂起'}
                       </span>
@@ -380,7 +380,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                 className="px-2 py-1 bg-white hover:bg-[#f1f1ef] text-[#37352f] rounded border border-[#d3d1cb] font-medium text-[11px] flex items-center gap-1 cursor-pointer shadow-2xs active:scale-95 transition"
                 title="一键诊断声学通道并强制激活挂起的音频服务"
               >
-                <RefreshCw className={`w-3 h-3 text-emerald-600 ${isDiagnosing ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-3 h-3 text-[#2b593f] ${isDiagnosing ? 'animate-spin' : ''}`} />
                 <span>{isDiagnosing ? '诊断中' : '自检修复'}</span>
               </button>
             </div>
@@ -388,23 +388,23 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
             {/* 连续播报强制中断（引擎级：停当前语音 + 清空队列 + 停母带音频） */}
             <div className={`p-2.5 rounded-lg border flex items-center justify-between gap-2 ${
               broadcastState.speaking || broadcastState.queueLength > 0
-                ? 'bg-rose-50/70 border-rose-200'
+                ? 'bg-[#fdf0ef]/70 border-[#f0c9c6]'
                 : 'bg-[#fbfbfa] border-[#e3e2e0]'
             }`}>
               <div className="flex items-center gap-2 min-w-0">
-                <StopCircle className={`w-4 h-4 shrink-0 ${broadcastState.speaking ? 'text-rose-600 animate-pulse' : 'text-[#787774]'}`} />
+                <StopCircle className={`w-4 h-4 shrink-0 ${broadcastState.speaking ? 'text-[#a01616] animate-pulse' : 'text-[#787774]'}`} />
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span className="font-semibold text-[#37352f]">连续播报强制中断</span>
                     <span className={`text-[9px] px-1 py-0.2 rounded font-semibold ${
                       broadcastState.speaking
-                        ? 'bg-rose-100 text-rose-800'
+                        ? 'bg-[#f7dcda] text-[#751010]'
                         : 'bg-[#e6e6e4] text-[#787774]'
                     }`}>
                       {broadcastState.speaking ? '播报中' : '空闲'}
                     </span>
                     {broadcastState.queueLength > 0 && (
-                      <span className="text-[9px] px-1 py-0.2 rounded font-semibold bg-amber-100 text-amber-800">
+                      <span className="text-[9px] px-1 py-0.2 rounded font-semibold bg-[#f7e9c9] text-[#7a4200]">
                         队列 {broadcastState.queueLength} 条待播
                       </span>
                     )}
@@ -420,7 +420,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                 disabled={!broadcastState.speaking && broadcastState.queueLength === 0}
                 className={`shrink-0 px-2.5 py-1.5 rounded-md font-bold text-[11px] flex items-center gap-1 border transition active:scale-95 ${
                   broadcastState.speaking || broadcastState.queueLength > 0
-                    ? 'bg-rose-600 hover:bg-rose-700 text-white border-rose-700 cursor-pointer shadow-xs'
+                    ? 'bg-[#a01616] hover:bg-[#881313] text-white border-[#881313] cursor-pointer shadow-xs'
                     : 'bg-[#f5f5f4] text-[#b0afa9] border-[#e6e6e4] cursor-not-allowed'
                 }`}
                 title="立即停止所有正在播出与排队中的语音"
@@ -433,7 +433,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
             {/* Master Switch */}
             <div className="flex items-center justify-between p-2.5 bg-[#f7f7f5] rounded-lg border border-[#e3e2e0]">
               <div className="flex items-center gap-2">
-                <Volume2 className={`w-4 h-4 ${config.enabled ? 'text-emerald-600' : 'text-[#787774]'}`} />
+                <Volume2 className={`w-4 h-4 ${config.enabled ? 'text-[#2b593f]' : 'text-[#787774]'}`} />
                 <div>
                   <span className="font-semibold text-[#37352f] block">总语音播报开关</span>
                   <span className="text-[10px] text-[#787774]">关闭后所有出餐声效与叫号静音</span>
@@ -443,7 +443,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                 type="button"
                 onClick={() => updateConfig({ enabled: !config.enabled })}
                 className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors cursor-pointer ${
-                  config.enabled ? 'bg-emerald-600' : 'bg-[#d3d1cb]'
+                  config.enabled ? 'bg-[#2b593f]' : 'bg-[#d3d1cb]'
                 }`}
               >
                 <span
@@ -455,10 +455,10 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
             </div>
 
             {/* Bluetooth Speaker & Dedicated Voice Routing Card */}
-            <div className="p-3 bg-blue-50/50 rounded-xl border border-blue-200/80 space-y-2.5">
+            <div className="p-3 bg-[#eef3fa]/50 rounded-xl border border-[#c9d8ec]/80 space-y-2.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="w-7 h-7 rounded-lg bg-[#1a4d88] text-white flex items-center justify-center shrink-0 shadow-xs">
                     <Bluetooth className="w-4 h-4" />
                   </div>
                   <div>
@@ -467,7 +467,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                         {activeBtDevice ? activeBtDevice.name : '流动餐车蓝牙音箱'}
                       </span>
                       {activeBtDevice && activeBtDevice.status === 'connected' && (
-                        <span className="text-[9px] px-1 py-0.2 bg-emerald-100 text-emerald-800 rounded font-semibold">
+                        <span className="text-[9px] px-1 py-0.2 bg-[#dfe9dc] text-[#1f4230] rounded font-semibold">
                           电量 {activeBtDevice.batteryLevel}%
                         </span>
                       )}
@@ -483,7 +483,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                 <button
                   type="button"
                   onClick={() => setIsBluetoothModalOpen(true)}
-                  className="px-2 py-1 text-[11px] font-bold text-blue-700 bg-white hover:bg-blue-50 rounded-md border border-blue-200 cursor-pointer shadow-2xs"
+                  className="px-2 py-1 text-[11px] font-bold text-[#174578] bg-white hover:bg-[#eef3fa] rounded-md border border-[#c9d8ec] cursor-pointer shadow-2xs"
                 >
                   管理/绑定
                 </button>
@@ -499,7 +499,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                   }}
                   className={`p-2 rounded-lg border text-left cursor-pointer transition ${
                     btConfig.routingMode === 'voice_only'
-                      ? 'bg-blue-600 text-white border-blue-700 shadow-xs'
+                      ? 'bg-[#1a4d88] text-white border-[#174578] shadow-xs'
                       : 'bg-white hover:bg-[#f7f7f5] text-[#37352f] border-[#d3d1cb]'
                   }`}
                 >
@@ -507,7 +507,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                     <span>只播系统语音</span>
                     {btConfig.routingMode === 'voice_only' && <Check className="w-3 h-3" />}
                   </div>
-                  <div className={`text-[9px] mt-0.5 ${btConfig.routingMode === 'voice_only' ? 'text-blue-100' : 'text-[#787774]'}`}>
+                  <div className={`text-[9px] mt-0.5 ${btConfig.routingMode === 'voice_only' ? 'text-[#dbe6f5]' : 'text-[#787774]'}`}>
                     手机声音安全留本机
                   </div>
                 </button>
@@ -520,7 +520,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                   }}
                   className={`p-2 rounded-lg border text-left cursor-pointer transition ${
                     btConfig.routingMode === 'unified'
-                      ? 'bg-blue-600 text-white border-blue-700 shadow-xs'
+                      ? 'bg-[#1a4d88] text-white border-[#174578] shadow-xs'
                       : 'bg-white hover:bg-[#f7f7f5] text-[#37352f] border-[#d3d1cb]'
                   }`}
                 >
@@ -528,7 +528,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                     <span>统一混合播放</span>
                     {btConfig.routingMode === 'unified' && <Check className="w-3 h-3" />}
                   </div>
-                  <div className={`text-[9px] mt-0.5 ${btConfig.routingMode === 'unified' ? 'text-blue-100' : 'text-[#787774]'}`}>
+                  <div className={`text-[9px] mt-0.5 ${btConfig.routingMode === 'unified' ? 'text-[#dbe6f5]' : 'text-[#787774]'}`}>
                     所有声音一并外放
                   </div>
                 </button>
@@ -539,10 +539,10 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="font-bold text-[#37352f] flex items-center gap-1">
-                  <UserCheck className="w-3.5 h-3.5 text-amber-600" />
+                  <UserCheck className="w-3.5 h-3.5 text-[#a85b00]" />
                   真人音色母带（男女纯正原声 · 绝非机械音）
                 </span>
-                <span className="text-[10px] text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200 font-medium">
+                <span className="text-[10px] text-[#7a4200] bg-[#fdf6e3] px-2 py-0.5 rounded-full border border-[#ecd9a8] font-medium">
                   当前生效: {currentPersona.avatarIcon} {currentPersona.name}
                 </span>
               </div>
@@ -557,7 +557,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                       onClick={() => handleSelectPersona(p.id)}
                       className={`w-full text-left p-2.5 rounded-lg border transition cursor-pointer flex items-center justify-between ${
                         isSelected 
-                          ? 'border-amber-500 bg-amber-50/70 ring-1 ring-amber-500 shadow-xs' 
+                          ? 'border-[#c26d00] bg-[#fdf6e3]/70 ring-1 ring-[#c26d00] shadow-xs' 
                           : 'border-[#e3e2e0] bg-[#fafaf8] hover:bg-[#f1f1ef]'
                       }`}
                     >
@@ -568,8 +568,8 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                             <span className="font-bold text-[#37352f]">{p.name}</span>
                             <span className={`text-[10px] px-1.5 py-0.2 rounded font-semibold ${
                               isMale 
-                                ? 'bg-sky-100 text-sky-800 border border-sky-200' 
-                                : 'bg-rose-100 text-rose-800 border border-rose-200'
+                                ? 'bg-[#dbe6f5] text-[#143c68] border border-[#c9d8ec]' 
+                                : 'bg-[#f7dcda] text-[#751010] border border-[#f0c9c6]'
                             }`}>
                               {p.genderLabel}
                             </span>
@@ -577,20 +577,20 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                               {p.badge}
                             </span>
                             {isSelected && (
-                              <span className="text-[9px] px-1.5 py-0.2 bg-emerald-600 text-white rounded font-medium">
+                              <span className="text-[9px] px-1.5 py-0.2 bg-[#2b593f] text-white rounded font-medium">
                                 当前已生效
                               </span>
                             )}
                           </div>
                           <p className="text-[10px] text-[#787774] line-clamp-1 mt-0.5">{p.description}</p>
                           <div className="text-[9px] text-[#908e89] flex items-center gap-1 mt-0.5">
-                            <CheckCircle2 className="w-2.5 h-2.5 text-emerald-600 shrink-0" />
-                            <span className="text-emerald-700 font-medium">独立真人录音母带 (WAV高保真)</span>
+                            <CheckCircle2 className="w-2.5 h-2.5 text-[#2b593f] shrink-0" />
+                            <span className="text-[#244c35] font-medium">独立真人录音母带 (WAV高保真)</span>
                             {voicePackStatus[p.id] !== undefined && (
                               <span className={`px-1 py-0.2 rounded font-semibold border ${
                                 voicePackStatus[p.id]
-                                  ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
-                                  : 'text-amber-800 bg-amber-50 border-amber-200'
+                                  ? 'text-[#244c35] bg-[#edf3ec] border-[#c4dcbc]'
+                                  : 'text-[#7a4200] bg-[#fdf6e3] border-[#ecd9a8]'
                               }`}>
                                 {voicePackStatus[p.id] ? '母带已装载' : '母带缺失·回退合成'}
                               </span>
@@ -622,7 +622,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                           }}
                           className={`text-[11px] px-2.5 py-1 rounded flex items-center gap-1 transition-colors cursor-pointer font-medium ${
                             isSelected 
-                              ? 'bg-amber-600 text-white hover:bg-amber-700' 
+                              ? 'bg-[#a85b00] text-white hover:bg-[#8f4d00]' 
                               : 'bg-white hover:bg-[#e3e2e0] text-[#37352f] border border-[#d3d1cb]'
                           }`}
                           title="点击试听真人原声并生效"
@@ -638,13 +638,13 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
             </div>
 
             {/* Human Cadence & Natural Phrasing Toggle */}
-            <div className="p-2.5 bg-emerald-50/60 rounded-lg border border-emerald-200/80 space-y-1">
+            <div className="p-2.5 bg-[#edf3ec]/60 rounded-lg border border-[#c4dcbc]/80 space-y-1">
               <label className="flex items-center justify-between cursor-pointer">
                 <div className="flex items-center gap-1.5">
-                  <Sliders className="w-3.5 h-3.5 text-emerald-600" />
+                  <Sliders className="w-3.5 h-3.5 text-[#2b593f]" />
                   <div>
-                    <span className="font-semibold text-emerald-950 block">真人呼吸韵律与单号口语化</span>
-                    <span className="text-[10px] text-emerald-700 block">
+                    <span className="font-semibold text-[#16301f] block">真人呼吸韵律与单号口语化</span>
+                    <span className="text-[10px] text-[#244c35] block">
                       自动拆分数字单号（如 9821 念为 9、8、2、1），注入微停顿，杜绝人机机械连读
                     </span>
                   </div>
@@ -653,7 +653,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                   type="checkbox"
                   checked={config.humanCadenceEnabled}
                   onChange={(e) => updateConfig({ humanCadenceEnabled: e.target.checked })}
-                  className="rounded text-emerald-600 focus:ring-0 cursor-pointer w-4 h-4"
+                  className="rounded text-[#2b593f] focus:ring-0 cursor-pointer w-4 h-4"
                 />
               </label>
             </div>
@@ -665,59 +665,59 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
               <div className="grid grid-cols-1 gap-1.5 bg-[#fbfbfa] p-2 rounded-lg border border-[#e3e2e0]">
                 <label className="flex items-center justify-between cursor-pointer p-1 rounded hover:bg-white">
                   <span className="text-[#37352f] flex items-center gap-1.5">
-                    <Bell className="w-3.5 h-3.5 text-emerald-600" />
+                    <Bell className="w-3.5 h-3.5 text-[#2b593f]" />
                     <span>商家端：自营新订单到达提醒</span>
                   </span>
                   <input
                     type="checkbox"
                     checked={config.autoPlayNewOrder}
                     onChange={(e) => updateConfig({ autoPlayNewOrder: e.target.checked })}
-                    className="rounded text-emerald-600 focus:ring-0 cursor-pointer"
+                    className="rounded text-[#2b593f] focus:ring-0 cursor-pointer"
                   />
                 </label>
 
                 <label className="flex items-center justify-between cursor-pointer p-1 rounded hover:bg-white">
                   <span className="text-[#37352f] flex items-center gap-1.5">
-                    <Radio className="w-3.5 h-3.5 text-rose-600" />
+                    <Radio className="w-3.5 h-3.5 text-[#a01616]" />
                     <span>商家端：加急催单与超时警报</span>
                   </span>
                   <input
                     type="checkbox"
                     checked={config.autoPlayUrgent}
                     onChange={(e) => updateConfig({ autoPlayUrgent: e.target.checked })}
-                    className="rounded text-rose-600 focus:ring-0 cursor-pointer"
+                    className="rounded text-[#a01616] focus:ring-0 cursor-pointer"
                   />
                 </label>
 
                 <label className="flex items-center justify-between cursor-pointer p-1 rounded hover:bg-white">
                   <span className="text-[#37352f] flex items-center gap-1.5">
-                    <Megaphone className="w-3.5 h-3.5 text-amber-600" />
+                    <Megaphone className="w-3.5 h-3.5 text-[#a85b00]" />
                     <span>前台端：取餐叫号广播 (窗口/吧台)</span>
                   </span>
                   <input
                     type="checkbox"
                     checked={config.autoPlayCalling}
                     onChange={(e) => updateConfig({ autoPlayCalling: e.target.checked })}
-                    className="rounded text-amber-600 focus:ring-0 cursor-pointer"
+                    className="rounded text-[#a85b00] focus:ring-0 cursor-pointer"
                   />
                 </label>
 
                 <label className="flex items-center justify-between cursor-pointer p-1 rounded hover:bg-white">
                   <span className="text-[#37352f] flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-blue-600" />
+                    <Clock className="w-3.5 h-3.5 text-[#1a4d88]" />
                     <span>等位端：排队叫号入座与候餐进度提醒</span>
                   </span>
                   <input
                     type="checkbox"
                     checked={config.autoPlayQueueWait}
                     onChange={(e) => updateConfig({ autoPlayQueueWait: e.target.checked })}
-                    className="rounded text-blue-600 focus:ring-0 cursor-pointer"
+                    className="rounded text-[#1a4d88] focus:ring-0 cursor-pointer"
                   />
                 </label>
 
                 <label className="flex items-center justify-between cursor-pointer p-1 rounded hover:bg-white">
                   <span className="text-[#37352f] flex items-center gap-1.5">
-                    <Bike className="w-3.5 h-3.5 text-purple-600" />
+                    <Bike className="w-3.5 h-3.5 text-[#3f4a5b]" />
                     <span>骑手端：新顺路订单派发与履约状态</span>
                   </span>
                   <input
@@ -727,7 +727,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                       autoPlayRiderPool: e.target.checked,
                       autoPlayRiderAction: e.target.checked
                     })}
-                    className="rounded text-purple-600 focus:ring-0 cursor-pointer"
+                    className="rounded text-[#3f4a5b] focus:ring-0 cursor-pointer"
                   />
                 </label>
               </div>
@@ -755,7 +755,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                   step="0.05"
                   value={config.volume}
                   onChange={(e) => updateConfig({ volume: parseFloat(e.target.value) })}
-                  className="w-full h-1.5 bg-[#e3e2e0] rounded-lg appearance-none cursor-pointer accent-amber-600"
+                  className="w-full h-1.5 bg-[#e3e2e0] rounded-lg appearance-none cursor-pointer accent-[#a85b00]"
                 />
               </div>
 
@@ -771,7 +771,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                   step="0.05"
                   value={config.rate}
                   onChange={(e) => updateConfig({ rate: parseFloat(e.target.value) })}
-                  className="w-full h-1.5 bg-[#e3e2e0] rounded-lg appearance-none cursor-pointer accent-emerald-600"
+                  className="w-full h-1.5 bg-[#e3e2e0] rounded-lg appearance-none cursor-pointer accent-[#2b593f]"
                 />
               </div>
             </div>
@@ -780,7 +780,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
             <div className="pt-2 border-t border-[#e3e2e0] space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-[#37352f]">场景语音真人效果试听</span>
-                <span className="text-[10px] text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
+                <span className="text-[10px] text-[#8f4d00] bg-[#fdf6e3] px-1.5 py-0.5 rounded border border-[#ecd9a8]">
                   当前音色：{currentPersona.avatarIcon} {currentPersona.name}
                 </span>
               </div>
@@ -793,13 +793,13 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                     voiceAlerts.newSelfOperatedOrder('9821', 128.0, '先锋食客');
                     showToast('正在播报【自营新订单】真人语音...');
                   }}
-                  className="p-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 rounded-lg border border-emerald-200 flex flex-col items-start gap-0.5 cursor-pointer text-left transition-colors"
+                  className="p-2 bg-[#edf3ec] hover:bg-[#dfe9dc] text-[#1a3b29] rounded-lg border border-[#c4dcbc] flex flex-col items-start gap-0.5 cursor-pointer text-left transition-colors"
                 >
                   <div className="flex items-center gap-1 font-bold">
-                    <Bell className="w-3 h-3 text-emerald-700" />
+                    <Bell className="w-3 h-3 text-[#244c35]" />
                     <span>自营新订单到达</span>
                   </div>
-                  <span className="text-[10px] text-emerald-700 line-clamp-1">
+                  <span className="text-[10px] text-[#244c35] line-clamp-1">
                     “您有新的自营专送订单，单号 9、8、2、1...”
                   </span>
                 </button>
@@ -811,13 +811,13 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                     voiceAlerts.callingGuest('P08', '餐车取餐窗口');
                     showToast('正在播报【前台取餐叫号】真人语音...');
                   }}
-                  className="p-2 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded-lg border border-amber-200 flex flex-col items-start gap-0.5 cursor-pointer text-left transition-colors"
+                  className="p-2 bg-[#fdf6e3] hover:bg-[#f7e9c9] text-[#6b3900] rounded-lg border border-[#ecd9a8] flex flex-col items-start gap-0.5 cursor-pointer text-left transition-colors"
                 >
                   <div className="flex items-center gap-1 font-bold">
-                    <Megaphone className="w-3 h-3 text-amber-700" />
+                    <Megaphone className="w-3 h-3 text-[#8f4d00]" />
                     <span>前台取餐叫号</span>
                   </div>
-                  <span className="text-[10px] text-amber-700 line-clamp-1">
+                  <span className="text-[10px] text-[#8f4d00] line-clamp-1">
                     “请——P 零八号顾客，到餐车取餐窗口...”
                   </span>
                 </button>
@@ -829,13 +829,13 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                     voiceAlerts.callingWaitTable('B02', 3, '露天餐吧堂食区');
                     showToast('正在播报【等位到号入座】真人语音...');
                   }}
-                  className="p-2 bg-blue-50 hover:bg-blue-100 text-blue-900 rounded-lg border border-blue-200 flex flex-col items-start gap-0.5 cursor-pointer text-left transition-colors"
+                  className="p-2 bg-[#eef3fa] hover:bg-[#dbe6f5] text-[#113258] rounded-lg border border-[#c9d8ec] flex flex-col items-start gap-0.5 cursor-pointer text-left transition-colors"
                 >
                   <div className="flex items-center gap-1 font-bold">
-                    <Clock className="w-3 h-3 text-blue-700" />
+                    <Clock className="w-3 h-3 text-[#174578]" />
                     <span>等位排队到号</span>
                   </div>
-                  <span className="text-[10px] text-blue-700 line-clamp-1">
+                  <span className="text-[10px] text-[#174578] line-clamp-1">
                     “请——B 零二号顾客，3人桌已准备就绪...”
                   </span>
                 </button>
@@ -847,13 +847,13 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                     voiceAlerts.riderNewDeliveryPool('9825', 16.5, 650);
                     showToast('正在播报【骑手新单派发】真人语音...');
                   }}
-                  className="p-2 bg-purple-50 hover:bg-purple-100 text-purple-900 rounded-lg border border-purple-200 flex flex-col items-start gap-0.5 cursor-pointer text-left transition-colors"
+                  className="p-2 bg-[#eef3fa] hover:bg-[#dbe6f5] text-[#232b35] rounded-lg border border-[#c9d8ec] flex flex-col items-start gap-0.5 cursor-pointer text-left transition-colors"
                 >
                   <div className="flex items-center gap-1 font-bold">
-                    <Bike className="w-3 h-3 text-purple-700" />
+                    <Bike className="w-3 h-3 text-[#35404e]" />
                     <span>骑手新单派发</span>
                   </div>
-                  <span className="text-[10px] text-purple-700 line-clamp-1">
+                  <span className="text-[10px] text-[#35404e] line-clamp-1">
                     “骑士您好！收到新的自营顺路订单...”
                   </span>
                 </button>
@@ -882,7 +882,7 @@ export const MerchantVoiceControls: React.FC<MerchantVoiceControlsProps> = ({ sh
                   }}
                   className="px-2 py-1.5 bg-[#f7f7f5] hover:bg-[#e3e2e0] text-[#37352f] rounded border border-[#d3d1cb] flex items-center justify-center gap-1 cursor-pointer text-[11px]"
                 >
-                  <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                  <ShieldCheck className="w-3 h-3 text-[#2b593f]" />
                   <span>试听骑手送达入账</span>
                 </button>
               </div>

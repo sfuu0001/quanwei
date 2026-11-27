@@ -191,7 +191,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
         <div className="space-y-0.5 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <div className="w-6 h-6 rounded-[2px] bg-[#fbfbfa] border border-[#e6e6e4] text-[#787774] flex items-center justify-center shrink-0">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+              <Sparkles className="w-3.5 h-3.5 text-[#a85b00]" />
             </div>
             <h2 className="text-xs font-medium text-[#111827] tracking-tight whitespace-nowrap">
               分类品牌弹窗与类目故事管理中枢
@@ -215,7 +215,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
             className="px-2.5 py-1.5 bg-[#fbfbfa] hover:bg-[#f1f1ef] text-[#787774] text-xs font-medium rounded-[2px] border border-[#e6e6e4] transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
             title="清除本地浏览缓存记录以便快速测试"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-amber-600" />
+            <RotateCcw className="w-3.5 h-3.5 text-[#a85b00]" />
             <span>重置顾客已读记录</span>
           </button>
           <button
@@ -247,7 +247,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
           <button
             type="button"
             onClick={() => setIsAddingNewCategory(true)}
-            className="text-xs font-medium text-sky-700 hover:text-sky-800 flex items-center gap-1 cursor-pointer transition-colors"
+            className="text-xs font-medium text-[#174578] hover:text-[#143c68] flex items-center gap-1 cursor-pointer transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>新增自定义大类品牌弹窗</span>
@@ -265,15 +265,15 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
                 onClick={() => setSelectedCatId(cfg.categoryId)}
                 className={`px-3 py-1 rounded-full text-xs font-medium transition shrink-0 flex items-center gap-1.5 cursor-pointer bg-white border ${
                   isSelected
-                    ? 'border-zinc-900 text-zinc-900 font-semibold shadow-2xs'
-                    : 'border-[#e6e6e4] text-[#5a5854] hover:text-zinc-900 hover:border-zinc-300 hover:bg-slate-50'
+                    ? 'border-[#111827] text-[#111827] font-semibold shadow-2xs'
+                    : 'border-[#e6e6e4] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
                 }`}
               >
                 <span>{cfg.categoryIcon || '✨'}</span>
                 <span>{cfg.categoryName}</span>
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
-                    isEnabled ? 'bg-emerald-500' : 'bg-[#E2E2DF]'
+                    isEnabled ? 'bg-[#4d7a45]' : 'bg-[#E2E2DF]'
                   }`}
                   title={isEnabled ? '已启用品牌弹窗' : '已停用'}
                 />
@@ -362,7 +362,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
                   <button
                     type="button"
                     onClick={() => handleDeleteCustomCategory(currentConfig.categoryId)}
-                    className="text-[11px] font-medium text-rose-700 hover:text-rose-800 flex items-center gap-1 cursor-pointer shrink-0"
+                    className="text-[11px] font-medium text-[#881313] hover:text-[#751010] flex items-center gap-1 cursor-pointer shrink-0"
                     title="删除此自建分类"
                   >
                     <Trash2 className="w-3 h-3" />
@@ -584,7 +584,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
                 key={idx}
                 className="px-2 py-0.5 rounded-[2px] bg-[#fbfbfa] text-[#111827] text-xs font-normal border border-[#e6e6e4] flex items-center gap-1.5"
               >
-                <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="w-3 h-3 text-[#2b593f] shrink-0" />
                 <span>{tag}</span>
                 <button
                   type="button"

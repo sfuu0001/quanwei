@@ -143,9 +143,9 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
       <div className="bg-white rounded-[3px] border border-[#e6e6e4] p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <UserCheck className="w-4 h-4 text-amber-600 shrink-0" />
+            <UserCheck className="w-4 h-4 text-[#a85b00] shrink-0" />
             <h2 className="text-sm sm:text-base font-semibold text-[#37352f]">员工花名册与岗位权限矩阵 (RBAC)</h2>
-            <span className="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-medium rounded-[2px] shrink-0">
+            <span className="px-2 py-0.5 bg-[#edf3ec] text-[#1f4230] border border-[#c4dcbc] text-xs font-medium rounded-[2px] shrink-0">
               在职员工 {staffList.length} 人 ({staffList.filter(s => s.status === 'active').length} 人在岗)
             </span>
           </div>
@@ -171,7 +171,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
         <div className="bg-white p-3 rounded-[3px] border border-[#e6e6e4] shadow-2xs">
           <span className="text-[11px] text-[#787774] block font-normal">当前在岗考勤</span>
           <div className="flex items-baseline gap-2 mt-1">
-            <span className="text-xl font-bold tabular-nums text-emerald-700">
+            <span className="text-xl font-bold tabular-nums text-[#244c35]">
               {staffList.filter(s => s.status === 'active').length}
             </span>
             <span className="text-xs text-[#787774] font-normal">/ {staffList.length} 人在班</span>
@@ -191,8 +191,8 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
         <div className="bg-white p-3 rounded-[3px] border border-[#e6e6e4] shadow-2xs">
           <span className="text-[11px] text-[#787774] block font-normal">本月全店提成激励</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-xs text-amber-700 font-medium">¥</span>
-            <span className="text-xl font-bold tabular-nums text-amber-700">
+            <span className="text-xs text-[#8f4d00] font-medium">¥</span>
+            <span className="text-xl font-bold tabular-nums text-[#8f4d00]">
               {staffList.reduce((sum, s) => sum + s.monthlyCommission, 0).toLocaleString()}
             </span>
           </div>
@@ -202,7 +202,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
           <span className="text-[11px] text-[#787774] block font-normal">权限安全级别</span>
           <div className="flex items-baseline gap-2 mt-1">
             <span className="text-xl font-semibold text-[#37352f]">高</span>
-            <span className="text-xs text-emerald-600 font-normal">角色分级已开启</span>
+            <span className="text-xs text-[#2b593f] font-normal">角色分级已开启</span>
           </div>
         </div>
       </div>
@@ -240,7 +240,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
               activeTab === 'audit' ? 'bg-[#37352f] text-white' : 'text-[#787774] hover:bg-[#f7f7f5]'
             }`}
           >
-            <ShieldAlert className="w-3.5 h-3.5 text-amber-500" />
+            <ShieldAlert className="w-3.5 h-3.5 text-[#c26d00]" />
             <span className="hidden sm:inline">安全审计与越权追溯 ({auditLogs.length})</span>
             <span className="sm:hidden">安全审计 ({auditLogs.length})</span>
           </button>
@@ -262,14 +262,14 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                         <span className="font-medium text-xs text-[#37352f]">{staff.name}</span>
                         <span className={`px-1.5 py-0.2 rounded text-[10px] font-medium border ${
                           staff.role === 'manager'
-                            ? 'bg-purple-50 text-purple-900 border-purple-200'
+                            ? 'bg-[#eef3fa] text-[#232b35] border-[#c9d8ec]'
                             : staff.role === 'cashier'
-                            ? 'bg-blue-50 text-blue-900 border-blue-200'
+                            ? 'bg-[#eef3fa] text-[#113258] border-[#c9d8ec]'
                             : staff.role === 'grill_chef'
-                            ? 'bg-amber-50 text-amber-900 border-amber-200'
+                            ? 'bg-[#fdf6e3] text-[#6b3900] border-[#ecd9a8]'
                             : staff.role === 'barista'
-                            ? 'bg-cyan-50 text-cyan-900 border-cyan-200'
-                            : 'bg-emerald-50 text-emerald-900 border-emerald-200'
+                            ? 'bg-[#eef3fa] text-[#113258] border-[#c9d8ec]'
+                            : 'bg-[#edf3ec] text-[#1a3b29] border-[#c4dcbc]'
                         }`}>
                           {staff.roleTitle}
                         </span>
@@ -286,7 +286,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                         className={`px-2.5 py-1 rounded-[2px] text-xs font-medium cursor-pointer border transition-colors ${
                           staff.status === 'active'
                             ? 'bg-[#f7f7f5] hover:bg-[#e3e2e0] text-[#787774] border-[#d3d1cb]'
-                            : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
+                            : 'bg-[#edf3ec] hover:bg-[#dfe9dc] text-[#1f4230] border-[#c4dcbc]'
                         }`}
                       >
                         {staff.status === 'active' ? '签退下班' : '打卡上班'}
@@ -294,7 +294,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                       <button
                         type="button"
                         onClick={() => handleRemoveStaff(staff)}
-                        className="px-2.5 py-1 rounded-[2px] text-xs font-medium cursor-pointer border border-rose-200 text-rose-600 hover:bg-rose-50 transition-colors flex items-center justify-center gap-1"
+                        className="px-2.5 py-1 rounded-[2px] text-xs font-medium cursor-pointer border border-[#f0c9c6] text-[#a01616] hover:bg-[#fdf0ef] transition-colors flex items-center justify-center gap-1"
                         title="移除员工（进入统一回收站，30 天可恢复）"
                       >
                         <UserMinus className="w-3 h-3" />
@@ -324,7 +324,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                     </div>
                     <div>
                       <div className="text-[10px] text-[#787774] font-normal">本月提成</div>
-                      <div className="tabular-nums text-xs font-semibold text-amber-700 mt-0.5">
+                      <div className="tabular-nums text-xs font-semibold text-[#8f4d00] mt-0.5">
                         ¥{staff.monthlyCommission}
                       </div>
                     </div>
@@ -358,14 +358,14 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                       <td className="py-2.5 px-3">
                         <span className={`px-2 py-0.5 rounded-[2px] text-[11px] font-medium border ${
                           staff.role === 'manager'
-                            ? 'bg-purple-50 text-purple-900 border-purple-200'
+                            ? 'bg-[#eef3fa] text-[#232b35] border-[#c9d8ec]'
                             : staff.role === 'cashier'
-                            ? 'bg-blue-50 text-blue-900 border-blue-200'
+                            ? 'bg-[#eef3fa] text-[#113258] border-[#c9d8ec]'
                             : staff.role === 'grill_chef'
-                            ? 'bg-amber-50 text-amber-900 border-amber-200'
+                            ? 'bg-[#fdf6e3] text-[#6b3900] border-[#ecd9a8]'
                             : staff.role === 'barista'
-                            ? 'bg-cyan-50 text-cyan-900 border-cyan-200'
-                            : 'bg-emerald-50 text-emerald-900 border-emerald-200'
+                            ? 'bg-[#eef3fa] text-[#113258] border-[#c9d8ec]'
+                            : 'bg-[#edf3ec] text-[#1a3b29] border-[#c4dcbc]'
                         }`}>
                           {staff.roleTitle}
                         </span>
@@ -374,10 +374,10 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                       <td className="py-2.5 px-3">
                         <span className={`px-2 py-0.5 rounded-[2px] text-[11px] font-medium inline-flex items-center gap-1 ${
                           staff.status === 'active'
-                            ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                            ? 'bg-[#edf3ec] text-[#1f4230] border border-[#c4dcbc]'
                             : 'bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF]'
                         }`}>
-                          <span className={`w-1.5 h-1.5 rounded-full ${staff.status === 'active' ? 'bg-emerald-500 animate-pulse' : 'bg-[#8A9096]'}`}></span>
+                          <span className={`w-1.5 h-1.5 rounded-full ${staff.status === 'active' ? 'bg-[#4d7a45] animate-pulse' : 'bg-[#8A9096]'}`}></span>
                           {staff.status === 'active' ? `在岗 (${staff.shiftStart})` : '已打烊/休假'}
                         </span>
                       </td>
@@ -385,7 +385,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                       <td className="py-2.5 px-3 text-right tabular-nums text-[#37352f] font-normal">
                         {staff.monthlySales > 0 ? `¥${staff.monthlySales.toLocaleString()}` : '-'}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-semibold text-amber-700 tabular-nums">
+                      <td className="py-2.5 px-3 text-right font-semibold text-[#8f4d00] tabular-nums">
                         ¥{staff.monthlyCommission.toLocaleString()}
                       </td>
                       <td className="py-2.5 px-3 text-right">
@@ -396,7 +396,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                             className={`px-2.5 py-1 rounded-[2px] text-xs font-medium cursor-pointer border transition-colors ${
                               staff.status === 'active'
                                 ? 'bg-[#f7f7f5] hover:bg-[#e3e2e0] text-[#787774] border-[#d3d1cb]'
-                                : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
+                                : 'bg-[#edf3ec] hover:bg-[#dfe9dc] text-[#1f4230] border-[#c4dcbc]'
                             }`}
                           >
                             {staff.status === 'active' ? '签退下班' : '打卡上班'}
@@ -404,7 +404,7 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                           <button
                             type="button"
                             onClick={() => handleRemoveStaff(staff)}
-                            className="px-2 py-1 rounded-[2px] text-xs font-medium cursor-pointer border border-rose-200 text-rose-600 hover:bg-rose-50 transition-colors flex items-center gap-1"
+                            className="px-2 py-1 rounded-[2px] text-xs font-medium cursor-pointer border border-[#f0c9c6] text-[#a01616] hover:bg-[#fdf0ef] transition-colors flex items-center gap-1"
                             title="移除员工（进入统一回收站，30 天可恢复）"
                           >
                             <UserMinus className="w-3 h-3" />
@@ -468,28 +468,28 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                         </td>
                         <td className="py-2.5 px-3 font-medium whitespace-nowrap">
                           {log.action === 'tab_access_denied' && (
-                            <span className="text-red-700 font-medium">越权拦截阻断</span>
+                            <span className="text-[#881313] font-medium">越权拦截阻断</span>
                           )}
                           {log.action === 'manager_override_granted' && (
-                            <span className="text-amber-700 font-medium">店长紧急放行</span>
+                            <span className="text-[#8f4d00] font-medium">店长紧急放行</span>
                           )}
                           {log.action === 'manager_override_failed' && (
-                            <span className="text-red-600 font-medium">提权密码错误</span>
+                            <span className="text-[#a01616] font-medium">提权密码错误</span>
                           )}
                           {log.action === 'platform_access_granted' && (
-                            <span className="text-indigo-700 font-medium">平台门禁准入</span>
+                            <span className="text-[#174578] font-medium">平台门禁准入</span>
                           )}
                           {log.action === 'platform_access_denied' && (
-                            <span className="text-red-600 font-medium">平台门禁拦截</span>
+                            <span className="text-[#a01616] font-medium">平台门禁拦截</span>
                           )}
                           {log.action === 'auth_login' && (
-                            <span className="text-emerald-700 font-medium">员工实名登入</span>
+                            <span className="text-[#244c35] font-medium">员工实名登入</span>
                           )}
                           {log.action === 'auth_logout' && (
                             <span className="text-[#71767B] font-normal">安全注销退出</span>
                           )}
                           {log.action === 'sensitive_staff_modify' && (
-                            <span className="text-amber-700 font-medium">岗位权限调整</span>
+                            <span className="text-[#8f4d00] font-medium">岗位权限调整</span>
                           )}
                         </td>
                         <td className="py-2.5 px-3 font-medium text-[#37352f] whitespace-nowrap">
@@ -500,17 +500,17 @@ export const MerchantStaffHub: React.FC<MerchantStaffHubProps> = ({ showToast })
                         </td>
                         <td className="py-2.5 px-3 text-center whitespace-nowrap">
                           {isDenied && (
-                            <span className="px-1.5 py-0.5 rounded-[2px] text-[10px] font-medium bg-red-50 text-red-700 border border-red-200">
+                            <span className="px-1.5 py-0.5 rounded-[2px] text-[10px] font-medium bg-[#fdf0ef] text-[#881313] border border-[#f0c9c6]">
                               阻断
                             </span>
                           )}
                           {isGranted && (
-                            <span className="px-1.5 py-0.5 rounded-[2px] text-[10px] font-medium bg-amber-50 text-amber-800 border border-amber-200">
+                            <span className="px-1.5 py-0.5 rounded-[2px] text-[10px] font-medium bg-[#fdf6e3] text-[#7a4200] border border-[#ecd9a8]">
                               授权
                             </span>
                           )}
                           {isAllowed && (
-                            <span className="px-1.5 py-0.5 rounded-[2px] text-[10px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
+                            <span className="px-1.5 py-0.5 rounded-[2px] text-[10px] font-medium bg-[#edf3ec] text-[#1f4230] border border-[#c4dcbc]">
                               通过
                             </span>
                           )}

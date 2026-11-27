@@ -263,9 +263,9 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
 
   const kdsChannelOptions = [
     { key: 'all', label: '全部待做', count: tickets.length, icon: LayoutGrid, dotColor: 'bg-[#111827]' },
-    { key: 'dine_in', label: '堂食外摆', count: tickets.filter(t => t.channelType === 'dine_in').length, icon: Utensils, dotColor: 'bg-amber-500' },
-    { key: 'pickup', label: '到车自提', count: tickets.filter(t => t.channelType === 'pickup').length, icon: ShoppingBag, dotColor: 'bg-emerald-500' },
-    { key: 'delivery', label: '外卖专送', count: tickets.filter(t => t.channelType === 'delivery').length, icon: Bike, dotColor: 'bg-blue-500' },
+    { key: 'dine_in', label: '堂食外摆', count: tickets.filter(t => t.channelType === 'dine_in').length, icon: Utensils, dotColor: 'bg-[#c26d00]' },
+    { key: 'pickup', label: '到车自提', count: tickets.filter(t => t.channelType === 'pickup').length, icon: ShoppingBag, dotColor: 'bg-[#4d7a45]' },
+    { key: 'delivery', label: '外卖专送', count: tickets.filter(t => t.channelType === 'delivery').length, icon: Bike, dotColor: 'bg-[#1c5598]' },
   ] as const;
 
   const currentKdsChannel = kdsChannelOptions.find(o => o.key === filterType) || kdsChannelOptions[0];
@@ -340,28 +340,28 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
             onClick={toggleAutoVoice}
             className={`h-8 px-2.5 text-xs font-bold flex items-center gap-1.5 transition-colors border rounded-full cursor-pointer whitespace-nowrap shrink-0 shadow-2xs ${
               autoVoiceBroadcast
-                ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300'
+                ? 'bg-[#edf3ec] hover:bg-[#dfe9dc] text-[#1f4230] border-[#a3c79a]'
                 : 'bg-white hover:bg-[#FCFCFB] text-[#5A5854] border-[#E2E2DF]'
             }`}
             title="出餐完成时是否自动触发语音外放广播叫号"
           >
-            <Volume2 className={`w-3.5 h-3.5 ${autoVoiceBroadcast ? 'text-emerald-700' : 'text-[#8A9096]'} shrink-0`} />
+            <Volume2 className={`w-3.5 h-3.5 ${autoVoiceBroadcast ? 'text-[#244c35]' : 'text-[#8A9096]'} shrink-0`} />
             <span className="whitespace-nowrap">叫号: {autoVoiceBroadcast ? '开' : '关'}</span>
-            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${autoVoiceBroadcast ? 'bg-emerald-500 animate-pulse' : 'bg-[#E2E2DF]'}`} />
+            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${autoVoiceBroadcast ? 'bg-[#4d7a45] animate-pulse' : 'bg-[#E2E2DF]'}`} />
           </button>
 
           {/* 4. SLA 顺畅/高峰/超时微型指示胶囊 */}
           <div className="flex items-center gap-1 shrink-0">
-            <span className="flex items-center gap-1 text-[11px] text-emerald-800 bg-emerald-50 px-2 py-1 rounded-full border border-emerald-200 font-bold whitespace-nowrap shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+            <span className="flex items-center gap-1 text-[11px] text-[#1f4230] bg-[#edf3ec] px-2 py-1 rounded-full border border-[#c4dcbc] font-bold whitespace-nowrap shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] shrink-0" />
               <span className="whitespace-nowrap">&lt;8m 顺畅</span>
             </span>
-            <span className="flex items-center gap-1 text-[11px] text-amber-800 bg-amber-50 px-2 py-1 rounded-full border border-amber-200 font-bold whitespace-nowrap shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
+            <span className="flex items-center gap-1 text-[11px] text-[#7a4200] bg-[#fdf6e3] px-2 py-1 rounded-full border border-[#ecd9a8] font-bold whitespace-nowrap shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#c26d00] shrink-0" />
               <span className="whitespace-nowrap">8~15m 高峰</span>
             </span>
-            <span className="flex items-center gap-1 text-[11px] text-rose-800 bg-rose-50 px-2 py-1 rounded-full border border-rose-200 font-bold whitespace-nowrap shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-600 animate-pulse shrink-0" />
+            <span className="flex items-center gap-1 text-[11px] text-[#751010] bg-[#fdf0ef] px-2 py-1 rounded-full border border-[#f0c9c6] font-bold whitespace-nowrap shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#a01616] animate-pulse shrink-0" />
               <span className="whitespace-nowrap">&gt;15m 超时</span>
             </span>
           </div>
@@ -490,29 +490,29 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
             onClick={toggleAutoVoice}
             className={`px-3 py-1.5 rounded-md font-bold text-xs border flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs whitespace-nowrap shrink-0 ${
               autoVoiceBroadcast
-                ? 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100'
+                ? 'bg-[#edf3ec] text-[#1a3b29] border-[#a3c79a] hover:bg-[#dfe9dc]'
                 : 'bg-white text-[#5A5854] border-[#E2E2DF] hover:bg-[#FCFCFB]'
             }`}
             title="出餐完成时是否自动触发语音外放广播叫号"
           >
-            <Volume2 className={`w-3.5 h-3.5 ${autoVoiceBroadcast ? 'text-emerald-700' : 'text-[#71767B]'} shrink-0`} />
+            <Volume2 className={`w-3.5 h-3.5 ${autoVoiceBroadcast ? 'text-[#244c35]' : 'text-[#71767B]'} shrink-0`} />
             <span className="whitespace-nowrap">{autoVoiceBroadcast ? '出餐自动叫号: 开' : '出餐自动叫号: 关'}</span>
-            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${autoVoiceBroadcast ? 'bg-emerald-500 animate-pulse' : 'bg-[#8A9096]'}`} />
+            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${autoVoiceBroadcast ? 'bg-[#4d7a45] animate-pulse' : 'bg-[#8A9096]'}`} />
           </button>
 
           <div className="h-4 w-[1px] bg-[#E2E2DF] block shrink-0" />
 
           <div className="flex items-center gap-2 text-xs select-none shrink-0">
-            <span className="flex items-center gap-1 text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200 font-bold whitespace-nowrap shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+            <span className="flex items-center gap-1 text-[#1f4230] bg-[#edf3ec] px-2.5 py-0.5 rounded-md border border-[#c4dcbc] font-bold whitespace-nowrap shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] shrink-0" />
               <span className="whitespace-nowrap">&lt;8m 顺畅</span>
             </span>
-            <span className="flex items-center gap-1 text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200 font-bold whitespace-nowrap shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
+            <span className="flex items-center gap-1 text-[#7a4200] bg-[#fdf6e3] px-2.5 py-0.5 rounded-md border border-[#ecd9a8] font-bold whitespace-nowrap shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#c26d00] shrink-0" />
               <span className="whitespace-nowrap">8~15m 高峰</span>
             </span>
-            <span className="flex items-center gap-1 text-rose-800 bg-rose-50 px-2.5 py-0.5 rounded-md border border-rose-200 font-bold whitespace-nowrap shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-600 animate-ping shrink-0" />
+            <span className="flex items-center gap-1 text-[#751010] bg-[#fdf0ef] px-2.5 py-0.5 rounded-md border border-[#f0c9c6] font-bold whitespace-nowrap shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#a01616] animate-ping shrink-0" />
               <span className="whitespace-nowrap">&gt;15m 超时</span>
             </span>
           </div>
@@ -536,22 +536,22 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
               let timerBadge = 'bg-white text-[#5A5854] border-[#E2E2DF] font-bold';
 
               if (isUrged) {
-                headerBg = 'bg-rose-50 text-rose-900 border-b border-rose-200';
-                timerBadge = 'bg-rose-600 text-white font-bold animate-bounce shadow-2xs border-rose-600';
+                headerBg = 'bg-[#fdf0ef] text-[#66100d] border-b border-[#f0c9c6]';
+                timerBadge = 'bg-[#a01616] text-white font-bold animate-bounce shadow-2xs border-[#a01616]';
               } else if (isOvertime) {
-                headerBg = 'bg-rose-50/70 text-rose-900 border-b border-rose-200';
-                timerBadge = 'bg-rose-600 text-white font-bold animate-pulse shadow-2xs border-rose-600';
+                headerBg = 'bg-[#fdf0ef]/70 text-[#66100d] border-b border-[#f0c9c6]';
+                timerBadge = 'bg-[#a01616] text-white font-bold animate-pulse shadow-2xs border-[#a01616]';
               } else if (isWarning) {
-                headerBg = 'bg-amber-50/70 text-amber-900 border-b border-amber-200';
-                timerBadge = 'bg-amber-100 text-amber-900 border-amber-300 font-bold';
+                headerBg = 'bg-[#fdf6e3]/70 text-[#6b3900] border-b border-[#ecd9a8]';
+                timerBadge = 'bg-[#f7e9c9] text-[#6b3900] border-[#dcbd7e] font-bold';
               }
 
               const cardBorderClass = isUrged
-                ? 'border-rose-400 ring-2 ring-rose-200'
+                ? 'border-[#d4736d] ring-2 ring-[#f0c9c6]'
                 : isOvertime
-                ? 'border-rose-300'
+                ? 'border-[#e5aba6]'
                 : isWarning
-                ? 'border-amber-300'
+                ? 'border-[#dcbd7e]'
                 : 'border-[#E2E2DF] hover:border-[#8A9096]';
 
               return (
@@ -578,13 +578,13 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
                             <span>{ticket.tableOrChannel || '堂食'}</span>
                           </span>
                         ) : isPickup ? (
-                          <span className="font-bold text-xs bg-amber-50 text-amber-900 border border-amber-200 px-2 py-0.5 rounded-md shadow-2xs flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                            <ShoppingBag className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+                          <span className="font-bold text-xs bg-[#fdf6e3] text-[#6b3900] border border-[#ecd9a8] px-2 py-0.5 rounded-md shadow-2xs flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                            <ShoppingBag className="w-3.5 h-3.5 text-[#8f4d00] shrink-0" />
                             <span>自提 #{getOrGeneratePickupCode(ticket.ticketNo, ticket.pickupCode)}</span>
                           </span>
                         ) : (
-                          <span className="font-bold text-xs bg-emerald-50 text-emerald-900 border border-emerald-200 px-2 py-0.5 rounded-md shadow-2xs flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                            <Bike className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                          <span className="font-bold text-xs bg-[#edf3ec] text-[#1a3b29] border border-[#c4dcbc] px-2 py-0.5 rounded-md shadow-2xs flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                            <Bike className="w-3.5 h-3.5 text-[#244c35] shrink-0" />
                             <span>
                               专送
                               {(() => {
@@ -623,7 +623,7 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
                             setDeleteReason('顾客撤单/退款作废');
                             setAlsoDeleteOrder(true);
                           }}
-                          className="p-1.5 text-[#8A9096] hover:text-rose-600 hover:bg-rose-50 rounded-md transition-colors cursor-pointer border border-transparent hover:border-rose-200 shrink-0"
+                          className="p-1.5 text-[#8A9096] hover:text-[#a01616] hover:bg-[#fdf0ef] rounded-md transition-colors cursor-pointer border border-transparent hover:border-[#f0c9c6] shrink-0"
                           title="作废删除此后厨工单"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -680,7 +680,7 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
                                     )}
                                   </div>
                                   {it.notes && (
-                                    <span className="text-[11px] text-amber-700 font-medium block">
+                                    <span className="text-[11px] text-[#8f4d00] font-medium block">
                                       ★ 备注: {it.notes}
                                     </span>
                                   )}
@@ -689,12 +689,12 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
                                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-0.5 text-[11px] tabular-nums text-[#71767B] font-normal">
                                     <span className="whitespace-nowrap shrink-0">下单: {timelineData.orderedAt}</span>
                                     {it.isCompleted ? (
-                                      <span className="text-emerald-800 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 whitespace-nowrap shrink-0 inline-flex items-center">
+                                      <span className="text-[#1f4230] font-bold bg-[#edf3ec] px-2 py-0.5 rounded border border-[#c4dcbc] whitespace-nowrap shrink-0 inline-flex items-center">
                                         出餐: {timelineData.servedAt} ({timelineData.totalDurationText})
                                       </span>
                                     ) : (
-                                      <span className="text-amber-800 font-medium bg-amber-50 px-2 py-0.5 rounded border border-amber-200 flex items-center gap-0.5 whitespace-nowrap shrink-0">
-                                        <Flame className="w-2.5 h-2.5 text-amber-600 animate-pulse shrink-0" />
+                                      <span className="text-[#7a4200] font-medium bg-[#fdf6e3] px-2 py-0.5 rounded border border-[#ecd9a8] flex items-center gap-0.5 whitespace-nowrap shrink-0">
+                                        <Flame className="w-2.5 h-2.5 text-[#a85b00] animate-pulse shrink-0" />
                                         <span className="whitespace-nowrap shrink-0">烹饪中 ({ticket.elapsedMinutes}m)</span>
                                       </span>
                                     )}
@@ -722,7 +722,7 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
                                     <span className="tabular-nums font-black text-xs bg-[#F6F6F4] text-[#111827] px-2 py-0.5 rounded-md border border-[#E2E2DF] whitespace-nowrap shrink-0">
                                       x{it.quantity}
                                     </span>
-                                    {it.isCompleted && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />}
+                                    {it.isCompleted && <CheckCircle2 className="w-4 h-4 text-[#2b593f] shrink-0" />}
                                   </div>
                                 </div>
                               </div>
@@ -736,7 +736,7 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
                                       <span>【{it.dishName}】制作流转时间线</span>
                                     </span>
                                     {it.isCompleted && (
-                                      <span className="tabular-nums font-bold text-emerald-800 text-[11px]">
+                                      <span className="tabular-nums font-bold text-[#1f4230] text-[11px]">
                                         {timelineData.totalDurationText}
                                       </span>
                                     )}
@@ -749,7 +749,7 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
                                         {nIdx < timelineData.nodes.length - 1 && (
                                           <div
                                             className={`absolute left-[7px] top-[14px] bottom-[-8px] w-[1.5px] ${
-                                              node.status === 'completed' ? 'bg-emerald-500' : 'bg-[#E2E2DF]'
+                                              node.status === 'completed' ? 'bg-[#4d7a45]' : 'bg-[#E2E2DF]'
                                             }`}
                                           />
                                         )}
@@ -757,11 +757,11 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
                                         {/* Status Dot */}
                                         <div className="mt-0.5 shrink-0 z-10">
                                           {node.status === 'completed' ? (
-                                            <div className="w-3.5 h-3.5 rounded bg-emerald-600 text-white flex items-center justify-center shadow-2xs">
+                                            <div className="w-3.5 h-3.5 rounded bg-[#2b593f] text-white flex items-center justify-center shadow-2xs">
                                               <Check className="w-2.5 h-2.5 stroke-[3]" />
                                             </div>
                                           ) : node.status === 'current' ? (
-                                            <div className="w-3.5 h-3.5 rounded bg-amber-500 text-white flex items-center justify-center shadow-2xs animate-pulse">
+                                            <div className="w-3.5 h-3.5 rounded bg-[#c26d00] text-white flex items-center justify-center shadow-2xs animate-pulse">
                                               <Flame className="w-2.5 h-2.5" />
                                             </div>
                                           ) : (
@@ -774,7 +774,7 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
                                         {/* Node Details */}
                                         <div className="flex-1 leading-tight">
                                           <div className="flex items-center justify-between font-normal">
-                                            <span className={`text-xs ${node.status === 'completed' ? 'text-[#111827] font-bold' : node.status === 'current' ? 'text-amber-800 font-bold' : 'text-[#8A9096]'}`}>
+                                            <span className={`text-xs ${node.status === 'completed' ? 'text-[#111827] font-bold' : node.status === 'current' ? 'text-[#7a4200] font-bold' : 'text-[#8A9096]'}`}>
                                               {node.label}
                                             </span>
                                             <span className="tabular-nums text-[11px] text-[#71767B]">
@@ -820,7 +820,7 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
                           setDeleteReason('顾客撤单/退款作废');
                           setAlsoDeleteOrder(true);
                         }}
-                        className="py-2 px-2.5 bg-white hover:bg-rose-50 text-[#71767B] hover:text-rose-600 rounded-md font-medium text-xs flex items-center justify-center gap-1 cursor-pointer transition-colors border border-[#E2E2DF] shadow-2xs leading-none whitespace-nowrap shrink-0"
+                        className="py-2 px-2.5 bg-white hover:bg-[#fdf0ef] text-[#71767B] hover:text-[#a01616] rounded-md font-medium text-xs flex items-center justify-center gap-1 cursor-pointer transition-colors border border-[#E2E2DF] shadow-2xs leading-none whitespace-nowrap shrink-0"
                         title="撤单作废此后厨工单"
                       >
                         <Trash2 className="w-3.5 h-3.5 shrink-0" />
@@ -840,7 +840,7 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
                         }`}
                         title="完成此单后厨制作，并立即触发外放语音叫号"
                       >
-                        <ChefHat className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                        <ChefHat className="w-3.5 h-3.5 text-[#dcbd7e] shrink-0" />
                         <span className="whitespace-nowrap">出餐并叫号</span>
                       </button>
 
@@ -889,7 +889,7 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
                       <div key={idx} className="flex items-center justify-between bg-[#FCFCFB] p-2 rounded-md border border-[#E2E2DF] text-xs">
                         <span className="tabular-nums font-bold text-[#111827] truncate mr-2">{td.ticketNo} · {td.table}</span>
                         <div className="flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-                          <span className="tabular-nums font-bold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200 text-xs whitespace-nowrap shrink-0">x{td.qty}份</span>
+                          <span className="tabular-nums font-bold text-[#7a4200] bg-[#fdf6e3] px-1.5 py-0.5 rounded border border-[#ecd9a8] text-xs whitespace-nowrap shrink-0">x{td.qty}份</span>
                           <button
                             type="button"
                             onClick={() => {
@@ -900,7 +900,7 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
                                 setAlsoDeleteOrder(true);
                               }
                             }}
-                            className="p-1 text-[#8A9096] hover:text-rose-600 hover:bg-rose-50 rounded transition-colors cursor-pointer shrink-0"
+                            className="p-1 text-[#8A9096] hover:text-[#a01616] hover:bg-[#fdf0ef] rounded transition-colors cursor-pointer shrink-0"
                             title="作废删除此工单"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -911,7 +911,7 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
                   </div>
 
                   {data.specialNotes.length > 0 && (
-                    <div className="bg-amber-50/70 p-2.5 rounded-md border border-amber-200 text-xs text-amber-900 space-y-0.5">
+                    <div className="bg-[#fdf6e3]/70 p-2.5 rounded-md border border-[#ecd9a8] text-xs text-[#6b3900] space-y-0.5">
                       <span className="font-bold whitespace-nowrap">特殊要求汇总:</span>
                       {data.specialNotes.map((note, nIdx) => (
                         <p key={nIdx}>• {note}</p>
@@ -931,7 +931,7 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
                   className="flex-1 py-2 bg-[#111827] hover:bg-black text-white rounded-md font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition shadow-xs leading-none whitespace-nowrap"
                   title="仅标记出锅划菜"
                 >
-                  <Flame className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                  <Flame className="w-3.5 h-3.5 text-[#dcbd7e] shrink-0" />
                   <span className="whitespace-nowrap">出锅划菜 ({data.totalQty}份)</span>
                 </button>
 
@@ -972,7 +972,7 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
             {/* Header */}
             <div className="p-3.5 bg-[#111827] text-white flex items-center justify-between">
               <span className="font-bold text-xs flex items-center gap-1.5 tabular-nums">
-                <Trash2 className="w-4 h-4 text-rose-400" />
+                <Trash2 className="w-4 h-4 text-[#d4736d]" />
                 <span>后厨工单撤单作废</span>
               </span>
               <button
@@ -989,12 +989,12 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
 
             {/* Content */}
             <div className="p-4 space-y-3.5 text-xs">
-              <div className="p-3 bg-rose-50 border border-rose-200 text-rose-800 space-y-1 rounded-md">
+              <div className="p-3 bg-[#fdf0ef] border border-[#f0c9c6] text-[#751010] space-y-1 rounded-md">
                 <div className="flex items-center gap-1.5 font-bold">
-                  <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+                  <AlertTriangle className="w-4 h-4 text-[#a01616] shrink-0" />
                   <span>后厨排产撤单确认</span>
                 </div>
-                <p className="text-[11px] text-rose-700 leading-relaxed font-normal">
+                <p className="text-[11px] text-[#881313] leading-relaxed font-normal">
                   作废后该工单将立即从后厨出餐大屏与批次翻炒任务中移除，后厨厨师无需继续制作。
                 </p>
               </div>
@@ -1063,7 +1063,7 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
                   type="checkbox"
                   checked={alsoDeleteOrder}
                   onChange={(e) => setAlsoDeleteOrder(e.target.checked)}
-                  className="rounded text-rose-600 focus:ring-0"
+                  className="rounded text-[#a01616] focus:ring-0"
                 />
                 <span className="font-medium text-[#111827]">同步在全渠道订单中心彻底删除该笔订单（连带作废）</span>
               </label>
@@ -1084,7 +1084,7 @@ export const MerchantKDS: React.FC<MerchantKDSProps> = ({
               <button
                 type="button"
                 onClick={handleConfirmDeleteTicket}
-                className="px-4 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-md font-bold cursor-pointer text-xs flex items-center gap-1.5 shadow-xs"
+                className="px-4 py-1.5 bg-[#a01616] hover:bg-[#881313] text-white rounded-md font-bold cursor-pointer text-xs flex items-center gap-1.5 shadow-xs"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>确认删除工单</span>

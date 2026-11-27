@@ -190,7 +190,7 @@ export const MerchantStoreCategoryPanel: React.FC<Props> = ({ currentTruckId, sh
               type="checkbox"
               checked={autoAssign}
               onChange={(e) => setAutoAssign(e.target.checked)}
-              className="w-4 h-4 accent-neutral-900 cursor-pointer"
+              className="w-4 h-4 accent-[#111827] cursor-pointer"
             />
             <span className="text-xs font-bold text-[#111827]">自动分配（推荐）</span>
             <span className="text-[11px] text-[#71767B]">
@@ -256,7 +256,7 @@ export const MerchantStoreCategoryPanel: React.FC<Props> = ({ currentTruckId, sh
                     next[idx] = { ...r, visible: e.target.checked };
                     setRows(next);
                   }}
-                  className="w-4 h-4 accent-neutral-900 cursor-pointer"
+                  className="w-4 h-4 accent-[#111827] cursor-pointer"
                 />
                 <span className="text-xs text-[#111827] truncate">{r.name}</span>
               </label>

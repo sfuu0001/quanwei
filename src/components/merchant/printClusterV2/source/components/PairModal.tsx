@@ -1003,7 +1003,7 @@ export const PairModal: React.FC<PairModalProps> = ({
             </span>
           </div>
           <button
-            className="w-7 h-7 text-[#444748] hover:text-[#1a1c1c] flex items-center justify-center rounded-[2px] hover:bg-gray-200 transition-colors cursor-pointer"
+            className="w-7 h-7 text-[#444748] hover:text-[#1a1c1c] flex items-center justify-center rounded-[2px] hover:bg-[#E2E2DF] transition-colors cursor-pointer"
             onClick={onClose}
             type="button"
           >
@@ -1650,7 +1650,7 @@ export const PairModal: React.FC<PairModalProps> = ({
         <div className="px-3.5 py-2 bg-[#f3f3f4] border-t border-[#c4c7c8]/30 flex items-center justify-between text-[11px]">
           <span className="text-[#444748]">链接成功后设备进入「已链接设备」列表，可被收纳接口选用</span>
           <button
-            className="h-7 px-3 bg-white border border-[#c4c7c8]/40 text-[#1a1c1c] rounded-[3px] hover:bg-gray-100 transition-colors cursor-pointer"
+            className="h-7 px-3 bg-white border border-[#c4c7c8]/40 text-[#1a1c1c] rounded-[3px] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
             onClick={onClose}
             type="button"
           >

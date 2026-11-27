@@ -524,7 +524,7 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
                 <div className="sm:col-span-2">
                   <label className="font-label-sm text-label-sm text-text-secondary block mb-1 flex items-center justify-between font-bold">
                     <span className="flex items-center gap-1">
-                      <Snowflake className="w-3.5 h-3.5 text-blue-600" />
+                      <Snowflake className="w-3.5 h-3.5 text-[#1a4d88]" />
                       备注冷冻冰库位置:
                     </span>
                     <span className="font-label-micro text-label-micro text-text-muted tabular-nums">

@@ -53,9 +53,9 @@ const TABS: { key: TabKey; label: string }[] = [
 ];
 
 const STATUS_CLASS: Record<StoreStatus, string> = {
-  上架: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  上架: 'bg-[#edf3ec] text-[#244c35] border-[#c4dcbc]',
   下架: 'bg-[#F6F6F4] text-[#5A5854] border-[#E2E2DF]',
-  售罄: 'bg-rose-50 text-rose-700 border-rose-200'
+  售罄: 'bg-[#fdf0ef] text-[#881313] border-[#f0c9c6]'
 };
 
 /** 菜品下拉：输入即筛选，点选项回填（联动规则表单用） */
@@ -99,7 +99,7 @@ function DishPicker({
               setKeyword('');
             }}
             className={`w-full flex items-center justify-between px-2 py-1 text-left hover:bg-[#FCFCFB] ${
-              value === d.id ? 'bg-emerald-50 text-emerald-700' : 'text-[#5A5854]'
+              value === d.id ? 'bg-[#edf3ec] text-[#244c35]' : 'text-[#5A5854]'
             }`}
           >
             <span className="truncate">{d.name}</span>
@@ -361,7 +361,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
               onClick={() => setTab(t.key)}
               className={`px-3 py-2 rounded-t-[3px] border-b-2 -mb-px transition-colors ${
                 tab === t.key
-                  ? 'border-emerald-600 text-emerald-700 font-semibold'
+                  ? 'border-[#2b593f] text-[#244c35] font-semibold'
                   : 'border-transparent text-[#71767B] hover:text-[#111827]'
               }`}
             >
@@ -383,7 +383,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                     <span className="text-[#71767B]">已选 {selectedTruckIds.length} 店</span>
                     <button
                       type="button"
-                      className="text-emerald-700 hover:underline"
+                      className="text-[#244c35] hover:underline"
                       onClick={() =>
                         setSelectedTruckIds(
                           selectedTruckIds.length === trucks.length ? [] : trucks.map((t) => t.truckId)
@@ -404,7 +404,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                         onClick={() => toggleIn(selectedTruckIds, t.truckId, setSelectedTruckIds)}
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[3px] border ${
                           on
-                            ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
+                            ? 'border-[#2b593f] bg-[#edf3ec] text-[#244c35]'
                             : 'border-[#e6e6e4] bg-white text-[#5A5854] hover:border-[#8A9096]'
                         }`}
                       >
@@ -440,14 +440,14 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                       <div
                         key={d.id}
                         className={`flex items-start gap-2 px-4 py-2 border-b border-[#f0f0ee] hover:bg-[#fafaf9] ${
-                          singleDishId === d.id ? 'bg-emerald-50/40' : ''
+                          singleDishId === d.id ? 'bg-[#edf3ec]/40' : ''
                         }`}
                       >
                         <input
                           type="checkbox"
                           checked={selectedDishIds.includes(d.id)}
                           onChange={() => toggleIn(selectedDishIds, d.id, setSelectedDishIds)}
-                          className="mt-0.5 accent-emerald-600"
+                          className="mt-0.5 accent-[#2b593f]"
                         />
                         <button
                           type="button"
@@ -507,7 +507,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                                     type="checkbox"
                                     checked={soldOut}
                                     onChange={(e) => void toggleSoldOut(singleDishId, t.truckId, e.target.checked)}
-                                    className="accent-rose-600"
+                                    className="accent-[#a01616]"
                                   />
                                   售罄
                                 </label>
@@ -571,7 +571,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                     onClick={() =>
                       void doBatch(selectedDishIds, selectedTruckIds, true)
                     }
-                    className="px-3 py-1.5 rounded-[3px] border border-emerald-600 text-emerald-700 hover:bg-emerald-50 disabled:opacity-50"
+                    className="px-3 py-1.5 rounded-[3px] border border-[#2b593f] text-[#244c35] hover:bg-[#edf3ec] disabled:opacity-50"
                   >
                     批量上架
                   </button>
@@ -599,7 +599,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                   type="button"
                   disabled={busy}
                   onClick={handleAllStoresOnline}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[3px] bg-emerald-600 text-white font-semibold shadow-sm hover:bg-emerald-700 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[3px] bg-[#2b593f] text-white font-semibold shadow-sm hover:bg-[#244c35] disabled:opacity-50"
                 >
                   <Layers size={14} />
                   全部门店一键上架
@@ -647,7 +647,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                             name="link-mode"
                             checked={linkForm.mode === m}
                             onChange={() => setLinkForm((p) => ({ ...p, mode: m }))}
-                            className="accent-emerald-600"
+                            className="accent-[#2b593f]"
                           />
                           {m === 'disable' ? '置灰' : '隐藏'}
                         </label>
@@ -664,7 +664,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                             name="link-scope"
                             checked={linkForm.scope === s}
                             onChange={() => setLinkForm((p) => ({ ...p, scope: s }))}
-                            className="accent-emerald-600"
+                            className="accent-[#2b593f]"
                           />
                           {s === 'store' ? '同店' : '全部门店'}
                         </label>
@@ -685,7 +685,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => void saveLink()}
-                    className="px-3 py-1.5 rounded-[3px] bg-emerald-600 text-white hover:bg-emerald-700"
+                    className="px-3 py-1.5 rounded-[3px] bg-[#2b593f] text-white hover:bg-[#244c35]"
                   >
                     保存规则
                   </button>
@@ -721,7 +721,7 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
                     <button
                       type="button"
                       onClick={() => void deleteLink(link.id)}
-                      className="p-1 text-[#8A9096] hover:text-rose-600"
+                      className="p-1 text-[#8A9096] hover:text-[#a01616]"
                       aria-label="删除规则"
                     >
                       <Trash2 size={13} />

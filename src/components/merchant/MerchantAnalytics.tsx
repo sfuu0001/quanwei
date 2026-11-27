@@ -974,7 +974,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                 className="px-2.5 py-1.5 bg-[#37352f] hover:bg-[#201f1d] text-white rounded-[2px] font-medium text-xs flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs"
                 title="打开商家端总控 (用户行为全程监听 / 流失节点漏斗 / 全局备份快照)"
               >
-                <Activity className="w-3.5 h-3.5 text-emerald-400" />
+                <Activity className="w-3.5 h-3.5 text-[#7fae76]" />
                 <span>进入商家端总控中枢</span>
               </button>
             )}
@@ -1002,7 +1002,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                 type="button"
                 onClick={handleResetAllCustomizations}
                 title="清除所有手动修改项，恢复原始真实出单"
-                className="px-2.5 py-1.5 bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] font-medium text-xs flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
+                className="px-2.5 py-1.5 bg-white hover:bg-[#fdf0ef] text-[#881313] border border-[#f0c9c6] rounded-[2px] font-medium text-xs flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>恢复原始流水</span>
@@ -1035,8 +1035,8 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                   onClick={() => setDateMode(r.id as any)}
                   className={`px-3 py-1 rounded-full text-xs transition cursor-pointer bg-white border ${
                     dateMode === r.id
-                      ? 'text-zinc-900 font-semibold shadow-2xs border-zinc-900'
-                      : 'text-[#5a5854] hover:text-zinc-900 border-[#e6e6e4] hover:border-zinc-300 hover:bg-slate-50'
+                      ? 'text-[#111827] font-semibold shadow-2xs border-[#111827]'
+                      : 'text-[#5a5854] hover:text-[#111827] border-[#e6e6e4] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
                   }`}
                 >
                   {r.label}
@@ -1049,7 +1049,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
               <button
                 type="button"
                 onClick={() => handleStepDate(-1)}
-                className="px-2.5 py-1 bg-white hover:bg-slate-50 border border-[#e6e6e4] hover:border-zinc-300 rounded-full text-[#37352f] text-xs font-medium cursor-pointer flex items-center gap-0.5 transition-colors shadow-2xs"
+                className="px-2.5 py-1 bg-white hover:bg-[#FCFCFB] border border-[#e6e6e4] hover:border-[#D3D1CB] rounded-full text-[#37352f] text-xs font-medium cursor-pointer flex items-center gap-0.5 transition-colors shadow-2xs"
                 title="切换到前一天"
               >
                 <ChevronLeft className="w-3 h-3" />
@@ -1058,7 +1058,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
               <button
                 type="button"
                 onClick={() => handleStepDate(1)}
-                className="px-2.5 py-1 bg-white hover:bg-slate-50 border border-[#e6e6e4] hover:border-zinc-300 rounded-full text-[#37352f] text-xs font-medium cursor-pointer flex items-center gap-0.5 transition-colors shadow-2xs"
+                className="px-2.5 py-1 bg-white hover:bg-[#FCFCFB] border border-[#e6e6e4] hover:border-[#D3D1CB] rounded-full text-[#37352f] text-xs font-medium cursor-pointer flex items-center gap-0.5 transition-colors shadow-2xs"
                 title="切换到后一天"
               >
                 <span>后一天</span>
@@ -1162,7 +1162,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
             const up = salesDelta >= 0;
             const Icon = up ? ArrowUpRight : ArrowDownRight;
             return (
-              <span className={`text-[10px] font-medium flex items-center gap-0.5 ${up ? 'text-[#2b593f]' : 'text-rose-600'}`}>
+              <span className={`text-[10px] font-medium flex items-center gap-0.5 ${up ? 'text-[#2b593f]' : 'text-[#a01616]'}`}>
                 <Icon className="w-3 h-3" />
                 <span>{up ? `环比上一周期 +${salesDelta.toFixed(1)}%` : `环比上一周期 ${salesDelta.toFixed(1)}%`}</span>
               </span>
@@ -1179,7 +1179,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
             {totalOrdersCount} <span className="text-xs font-normal text-[#787774]">单</span>
           </p>
           {deletedOrderIds.length > 0 && (
-            <div className="text-[10px] text-rose-600">
+            <div className="text-[10px] text-[#a01616]">
               已剔除作废单: {deletedOrderIds.length} 单
             </div>
           )}
@@ -1189,7 +1189,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
             const up = countDelta >= 0;
             const Icon = up ? ArrowUpRight : ArrowDownRight;
             return (
-              <span className={`text-[10px] font-medium flex items-center gap-0.5 ${up ? 'text-[#2b593f]' : 'text-rose-600'}`}>
+              <span className={`text-[10px] font-medium flex items-center gap-0.5 ${up ? 'text-[#2b593f]' : 'text-[#a01616]'}`}>
                 <Icon className="w-3 h-3" />
                 <span>{up ? `环比上一周期 +${countDelta.toFixed(1)}%` : `环比上一周期 ${countDelta.toFixed(1)}%`}</span>
               </span>
@@ -1429,13 +1429,13 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                   {adj.remark && <p className="text-[10px] text-[#787774] mt-0.5">{adj.remark}</p>}
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className={`tabular-nums font-semibold text-xs ${adj.amount >= 0 ? 'text-[#2b593f]' : 'text-rose-600'}`}>
+                  <span className={`tabular-nums font-semibold text-xs ${adj.amount >= 0 ? 'text-[#2b593f]' : 'text-[#a01616]'}`}>
                     {adj.amount >= 0 ? `+¥${adj.amount}` : `-¥${Math.abs(adj.amount)}`}
                   </span>
                   <button
                     type="button"
                     onClick={() => handleDeleteAdjustment(adj.id, adj.title)}
-                    className="text-[#787774] hover:text-rose-600 p-0.5 cursor-pointer rounded-[2px]"
+                    className="text-[#787774] hover:text-[#a01616] p-0.5 cursor-pointer rounded-[2px]"
                     title="删除此笔调账"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -1563,7 +1563,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                         onClick={() => handleSeedOrdersForDate(dateMode === 'specific_day' ? selectedDateStr : getTodayStr())}
                         className="px-3 py-1.5 bg-[#37352f] hover:bg-[#201f1d] text-white rounded-[2px] font-medium text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs"
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                        <Sparkles className="w-3.5 h-3.5 text-[#dcbd7e]" />
                         <span>一键载入该日示范流水 (12笔典型订单)</span>
                       </button>
                     </div>
@@ -1669,7 +1669,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                           <button
                             type="button"
                             onClick={() => handleDeleteOrder(order.orderNo, order.totalAmount)}
-                            className="p-1 bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 rounded-[2px] cursor-pointer transition-colors shadow-2xs"
+                            className="p-1 bg-white hover:bg-[#fdf0ef] text-[#a01616] border border-[#f0c9c6] rounded-[2px] cursor-pointer transition-colors shadow-2xs"
                             title="从大屏报表中作废删除此单"
                           >
                             <Trash2 className="w-3.5 h-3.5" />

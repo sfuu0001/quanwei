@@ -49,7 +49,7 @@ export const HardwareSettingsModal: React.FC<HardwareSettingsModalProps> = ({
             </span>
           </div>
           <button
-            className="w-7 h-7 text-[#444748] hover:text-[#1a1c1c] flex items-center justify-center rounded-[2px] hover:bg-gray-200 transition-colors cursor-pointer"
+            className="w-7 h-7 text-[#444748] hover:text-[#1a1c1c] flex items-center justify-center rounded-[2px] hover:bg-[#E2E2DF] transition-colors cursor-pointer"
             onClick={onClose}
             type="button"
           >
@@ -143,19 +143,19 @@ export const HardwareSettingsModal: React.FC<HardwareSettingsModalProps> = ({
                 onReboot(printer);
                 onClose();
               }}
-              className="px-2.5 py-1 text-red-600 border border-red-200 hover:bg-red-50 rounded-[2px] text-[11px] flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1 text-[#a01616] border border-[#f0c9c6] hover:bg-[#fdf0ef] rounded-[2px] text-[11px] flex items-center gap-1 cursor-pointer"
             >
               <span className="material-symbols-outlined text-[13px]">restart_alt</span>
               软重启热敏控制器
             </button>
-            <span className="text-[10px] text-gray-500">固件版本: FW_2026.04.RC</span>
+            <span className="text-[10px] text-[#8A9096]">固件版本: FW_2026.04.RC</span>
           </div>
         </div>
 
         {/* Footer */}
         <div className="px-3.5 py-2.5 bg-[#f3f3f4] border-t border-[#c4c7c8]/30 flex items-center justify-end gap-2">
           <button
-            className="h-7 px-3 bg-white border border-[#c4c7c8]/40 text-[#1a1c1c] rounded-[3px] hover:bg-gray-100 transition-colors cursor-pointer"
+            className="h-7 px-3 bg-white border border-[#c4c7c8]/40 text-[#1a1c1c] rounded-[3px] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
             onClick={onClose}
             type="button"
           >

@@ -113,19 +113,19 @@ export const PurchaseDetailTraceModal: React.FC<PurchaseDetailTraceModalProps> =
         {/* Header */}
         <div className="p-3.5 sm:p-4 border-b border-[#e2e8f0] bg-[#0f172a] text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-none bg-blue-600/30 border border-blue-400/40 flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-4 h-4 text-blue-400" />
+            <div className="w-8 h-8 rounded-none bg-[#1a4d88]/30 border border-[#7f9fc4]/40 flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-4 h-4 text-[#7f9fc4]" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="text-sm sm:text-base font-bold tracking-wide">
                   采购商品全量档案 · 溯源合规与规格履约单
                 </h2>
-                <span className="tabular-nums text-xs text-amber-300 bg-amber-950/60 border border-amber-500/40 px-1.5 py-0.2 rounded-none">
+                <span className="tabular-nums text-xs text-[#dcbd7e] bg-[#5e3200]/60 border border-[#c26d00]/40 px-1.5 py-0.2 rounded-none">
                   {record.purchaseNo}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-[11px] text-[#A8A6A1] mt-0.5">
                 涵盖采买渠道平台、多级规格换算、食品安全产品标准号、冷链物流时效与原厂溯源
               </p>
             </div>
@@ -134,7 +134,7 @@ export const PurchaseDetailTraceModal: React.FC<PurchaseDetailTraceModalProps> =
             <button
               type="button"
               onClick={handlePrint}
-              className="p-1 text-slate-400 hover:text-white rounded-none cursor-pointer"
+              className="p-1 text-[#A8A6A1] hover:text-white rounded-none cursor-pointer"
               title="打印留存"
             >
               <Printer className="w-4 h-4" />
@@ -142,7 +142,7 @@ export const PurchaseDetailTraceModal: React.FC<PurchaseDetailTraceModalProps> =
             <button
               type="button"
               onClick={onClose}
-              className="text-slate-400 hover:text-white p-1 rounded-none transition-colors cursor-pointer"
+              className="text-[#A8A6A1] hover:text-white p-1 rounded-none transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -187,10 +187,10 @@ export const PurchaseDetailTraceModal: React.FC<PurchaseDetailTraceModalProps> =
           <div className="border border-[#E2E2DF] p-3.5 rounded-none space-y-2.5">
             <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2">
               <span className="font-bold text-[#111827] flex items-center gap-1.5 text-xs">
-                <Package className="w-4 h-4 text-emerald-600" />
+                <Package className="w-4 h-4 text-[#2b593f]" />
                 <span>一、采购规格参数与每公斤单价核算</span>
               </span>
-              <span className="text-[11px] tabular-nums text-emerald-700 font-bold">
+              <span className="text-[11px] tabular-nums text-[#244c35] font-bold">
                 规格换算公式: 单包克重(g) × 每箱包数 × 采购件数 ÷ 1000 = 总公斤数
               </span>
             </div>
@@ -257,9 +257,9 @@ export const PurchaseDetailTraceModal: React.FC<PurchaseDetailTraceModalProps> =
               </div>
 
               {/* 折合总公斤数 */}
-              <div className="bg-emerald-50 p-1.5 border border-emerald-300 text-right">
-                <div className="text-[10px] text-emerald-800 font-bold">约等于公斤数</div>
-                <div className="text-base tabular-nums font-bold text-emerald-700 mt-0.5">
+              <div className="bg-[#edf3ec] p-1.5 border border-[#a3c79a] text-right">
+                <div className="text-[10px] text-[#1f4230] font-bold">约等于公斤数</div>
+                <div className="text-base tabular-nums font-bold text-[#244c35] mt-0.5">
                   {autoCalculatedKg.toFixed(2)} kg
                 </div>
               </div>
@@ -298,7 +298,7 @@ export const PurchaseDetailTraceModal: React.FC<PurchaseDetailTraceModalProps> =
 
               <div className="text-right sm:text-right">
                 <div className="text-[11px] text-[#5A5854] font-medium mb-1">采购单总采购金额</div>
-                <div className="text-lg tabular-nums font-bold text-emerald-600">
+                <div className="text-lg tabular-nums font-bold text-[#2b593f]">
                   ¥{autoTotalAmount.toFixed(2)}
                 </div>
               </div>
@@ -308,7 +308,7 @@ export const PurchaseDetailTraceModal: React.FC<PurchaseDetailTraceModalProps> =
           {/* 2. 采购平台渠道与商品属性 */}
           <div className="border border-[#E2E2DF] p-3.5 rounded-none space-y-2.5">
             <span className="font-bold text-[#111827] flex items-center gap-1.5 text-xs border-b border-[#E2E2DF] pb-2">
-              <Building2 className="w-4 h-4 text-purple-600" />
+              <Building2 className="w-4 h-4 text-[#3f4a5b]" />
               <span>二、采买渠道、存储温区与风味形态属性</span>
             </span>
 
@@ -435,7 +435,7 @@ export const PurchaseDetailTraceModal: React.FC<PurchaseDetailTraceModalProps> =
           {/* 3. 物流配送与履约时间戳 */}
           <div className="border border-[#E2E2DF] p-3.5 rounded-none space-y-2.5">
             <span className="font-bold text-[#111827] flex items-center gap-1.5 text-xs border-b border-[#E2E2DF] pb-2">
-              <Truck className="w-4 h-4 text-blue-600" />
+              <Truck className="w-4 h-4 text-[#1a4d88]" />
               <span>三、冷链物流配送与交接时效</span>
             </span>
 
@@ -454,7 +454,7 @@ export const PurchaseDetailTraceModal: React.FC<PurchaseDetailTraceModalProps> =
                   />
                 ) : (
                   <div className="font-bold text-[#111827] text-xs flex items-center gap-1">
-                    <MapPin className="w-3 h-3 text-red-500 shrink-0" />
+                    <MapPin className="w-3 h-3 text-[#ba1a1a] shrink-0" />
                     <span>{form.destinationLocation}</span>
                   </div>
                 )}
@@ -488,7 +488,7 @@ export const PurchaseDetailTraceModal: React.FC<PurchaseDetailTraceModalProps> =
                   />
                 ) : (
                   <div className="tabular-nums text-[#111827] text-xs flex items-center gap-1">
-                    <Check className="w-3 h-3 text-emerald-600" />
+                    <Check className="w-3 h-3 text-[#2b593f]" />
                     <span>{form.deliveryTime}</span>
                   </div>
                 )}
@@ -499,7 +499,7 @@ export const PurchaseDetailTraceModal: React.FC<PurchaseDetailTraceModalProps> =
           {/* 4. 产品执行标准号与原厂溯源信息 */}
           <div className="border border-[#E2E2DF] p-3.5 rounded-none space-y-2.5">
             <span className="font-bold text-[#111827] flex items-center gap-1.5 text-xs border-b border-[#E2E2DF] pb-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              <ShieldCheck className="w-4 h-4 text-[#2b593f]" />
               <span>四、食品安全执行标准号与生产商资质溯源</span>
             </span>
 

@@ -36,10 +36,10 @@ export const OrderInlineDrillStrip: React.FC<OrderInlineDrillStripProps> = ({
   return (
     <div
       onClick={(e) => e.stopPropagation()}
-      className="w-full bg-[#f8fafc] border border-sky-200 rounded-[4px] px-2 py-1.5 flex items-center justify-between gap-1 animate-intro-down select-none shadow-2xs"
+      className="w-full bg-[#f8fafc] border border-[#c9d8ec] rounded-[4px] px-2 py-1.5 flex items-center justify-between gap-1 animate-intro-down select-none shadow-2xs"
     >
       <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5">
-        <span className="tabular-nums text-[9px] text-[#006494] font-bold shrink-0 bg-sky-100/70 px-1 py-0.2 rounded border border-sky-200">
+        <span className="tabular-nums text-[9px] text-[#006494] font-bold shrink-0 bg-[#dbe6f5]/70 px-1 py-0.2 rounded border border-[#c9d8ec]">
           穿透直达
         </span>
 
@@ -87,7 +87,7 @@ export const OrderInlineDrillStrip: React.FC<OrderInlineDrillStripProps> = ({
           <button
             type="button"
             onClick={() => onDrillThrough('stream-orders', cleanId)}
-            className="h-6 px-2 rounded-[3px] bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-[10px] flex items-center gap-0.5 cursor-pointer active:scale-95 transition-all shrink-0"
+            className="h-6 px-2 rounded-[3px] bg-white hover:bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF] font-bold text-[10px] flex items-center gap-0.5 cursor-pointer active:scale-95 transition-all shrink-0"
             title="穿透至「全部流水」查看账单对账与电子客单"
           >
             <span className="material-symbols-outlined text-[12px]">receipt_long</span>
@@ -139,7 +139,7 @@ export const OrderInlineDrillStrip: React.FC<OrderInlineDrillStripProps> = ({
           <button
             type="button"
             onClick={() => onDrillThrough('dispatch-list', cleanId)}
-            className="h-6 px-2 rounded-[3px] bg-white hover:bg-sky-50 text-[#006494] border border-slate-200 font-bold text-[10px] flex items-center gap-0.5 cursor-pointer active:scale-95 transition-all shrink-0"
+            className="h-6 px-2 rounded-[3px] bg-white hover:bg-[#eef3fa] text-[#006494] border border-[#E2E2DF] font-bold text-[10px] flex items-center gap-0.5 cursor-pointer active:scale-95 transition-all shrink-0"
             title="穿透至「工单总控」查看全渠道总表"
           >
             <span className="material-symbols-outlined text-[12px]">dashboard</span>
@@ -152,7 +152,7 @@ export const OrderInlineDrillStrip: React.FC<OrderInlineDrillStripProps> = ({
         <button
           type="button"
           onClick={handleCopy}
-          className="w-5.5 h-5.5 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer transition-colors"
+          className="w-5.5 h-5.5 rounded text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#F6F6F4] flex items-center justify-center cursor-pointer transition-colors"
           title="复制订单号"
         >
           <span className="material-symbols-outlined text-[12px]">content_copy</span>
@@ -166,7 +166,7 @@ export const OrderInlineDrillStrip: React.FC<OrderInlineDrillStripProps> = ({
               sound.playTick();
               onClose();
             }}
-            className="w-5.5 h-5.5 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer transition-colors"
+            className="w-5.5 h-5.5 rounded text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#F6F6F4] flex items-center justify-center cursor-pointer transition-colors"
             title="收起行内功能条"
           >
             <span className="material-symbols-outlined text-[12px]">close</span>

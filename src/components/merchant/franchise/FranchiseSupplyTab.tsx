@@ -128,13 +128,13 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
   return (
     <div className="space-y-6">
       {/* 1. Header Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[#E2E2DF]">
         <div>
-          <h4 className="font-bold text-base text-slate-900 flex items-center gap-2">
-            <Boxes className="w-5 h-5 text-slate-700" />
+          <h4 className="font-bold text-base text-[#111827] flex items-center gap-2">
+            <Boxes className="w-5 h-5 text-[#5A5854]" />
             中央仓冷链原料协同订货流转中心
           </h4>
-          <p className="text-xs text-slate-600 mt-0.5">
+          <p className="text-xs text-[#71767B] mt-0.5">
             加盟商在线发起原料采购申领，总部中央仓集中集采统配发货，保障品牌爆品一致性
           </p>
         </div>
@@ -143,7 +143,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
           <button
             type="button"
             onClick={() => setIsNewOrderModalOpen(true)}
-            className="px-3 py-1.5 bg-slate-950 hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95"
+            className="px-3 py-1.5 bg-[#001020] hover:bg-[#37352F] text-white font-bold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95"
           >
             <Plus className="w-4 h-4" />
             发起中央仓订货
@@ -165,8 +165,8 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
             onClick={() => setSelectedStatus(tab.id)}
             className={`px-3 py-1 border transition-colors cursor-pointer ${
               selectedStatus === tab.id
-                ? 'bg-slate-900 text-white border-slate-900 font-bold'
-                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                ? 'bg-[#111827] text-white border-[#111827] font-bold'
+                : 'bg-white text-[#5A5854] border-[#D3D1CB] hover:bg-[#FCFCFB]'
             }`}
           >
             {tab.label}
@@ -177,7 +177,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
       {/* Order List */}
       <div className="space-y-3">
         {filteredOrders.length === 0 ? (
-          <div className="p-8 text-center text-slate-400 bg-white border border-slate-200">
+          <div className="p-8 text-center text-[#A8A6A1] bg-white border border-[#E2E2DF]">
             暂无匹配的中央仓订货单记录
           </div>
         ) : (
@@ -187,33 +187,33 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
             const isDelivered = order.status === 'delivered';
 
             return (
-              <div key={order.id} className="border border-slate-300 bg-white p-4 shadow-2xs">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+              <div key={order.id} className="border border-[#D3D1CB] bg-white p-4 shadow-2xs">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#F6F6F4] pb-3">
                   <div className="flex items-center gap-3">
-                    <span className="tabular-nums font-bold text-slate-950 text-sm">{order.id}</span>
-                    <span className="text-xs text-slate-600 font-medium">【{order.franchiseeName}】</span>
-                    <span className="text-xs tabular-nums px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-300">
+                    <span className="tabular-nums font-bold text-[#001020] text-sm">{order.id}</span>
+                    <span className="text-xs text-[#71767B] font-medium">【{order.franchiseeName}】</span>
+                    <span className="text-xs tabular-nums px-2 py-0.5 bg-[#F6F6F4] text-[#5A5854] border border-[#D3D1CB]">
                       目标餐车: {order.truckId}
                     </span>
-                    <span className="text-xs tabular-nums px-2 py-0.5 bg-blue-50 text-blue-800 border border-blue-200 flex items-center gap-1">
-                      <Thermometer className="w-3 h-3 text-blue-600" />
+                    <span className="text-xs tabular-nums px-2 py-0.5 bg-[#eef3fa] text-[#143c68] border border-[#c9d8ec] flex items-center gap-1">
+                      <Thermometer className="w-3 h-3 text-[#1a4d88]" />
                       {order.coldChainTempZone}
                     </span>
                   </div>
 
                   <div className="flex items-center gap-2">
                     {isSubmitted && (
-                      <span className="px-2 py-0.5 text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1">
+                      <span className="px-2 py-0.5 text-xs font-bold bg-[#f7e9c9] text-[#6b3900] border border-[#dcbd7e] flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" /> 待总部审核备货
                       </span>
                     )}
                     {isInTransit && (
-                      <span className="px-2 py-0.5 text-xs font-bold bg-blue-100 text-blue-900 border border-blue-300 flex items-center gap-1 animate-pulse">
+                      <span className="px-2 py-0.5 text-xs font-bold bg-[#dbe6f5] text-[#113258] border border-[#adc4dd] flex items-center gap-1 animate-pulse">
                         <Truck className="w-3.5 h-3.5" /> 冷链在途配送中
                       </span>
                     )}
                     {isDelivered && (
-                      <span className="px-2 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300 flex items-center gap-1">
+                      <span className="px-2 py-0.5 text-xs font-bold bg-[#dfe9dc] text-[#1a3b29] border border-[#a3c79a] flex items-center gap-1">
                         <CheckCircle2 className="w-3.5 h-3.5" /> 已验收入库
                       </span>
                     )}
@@ -223,10 +223,10 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                 {/* Items & Address details */}
                 <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   <div>
-                    <span className="text-slate-500 font-medium block mb-1.5">申领物料清单:</span>
+                    <span className="text-[#8A9096] font-medium block mb-1.5">申领物料清单:</span>
                     <div className="space-y-1">
                       {order.items.map((item) => (
-                        <div key={item.materialId} className="flex items-center justify-between text-slate-800 tabular-nums">
+                        <div key={item.materialId} className="flex items-center justify-between text-[#37352F] tabular-nums">
                           <span>{item.materialName}</span>
                           <span>
                             {item.requestedQty} {item.unit} × ¥{item.unitPrice} = ¥{item.subtotal.toFixed(2)}
@@ -234,23 +234,23 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                         </div>
                       ))}
                     </div>
-                    <div className="mt-2 text-right font-bold text-slate-900 tabular-nums">
+                    <div className="mt-2 text-right font-bold text-[#111827] tabular-nums">
                       订货总计: ¥{order.totalAmount.toLocaleString()}
                     </div>
                   </div>
 
-                  <div className="space-y-1.5 border-t md:border-t-0 md:border-l border-slate-200 pt-2 md:pt-0 md:pl-4">
-                    <div className="text-slate-600">
-                      <span className="text-slate-400">停泊收货地址: </span>
-                      <span className="font-medium text-slate-900">{order.deliveryAddress}</span>
+                  <div className="space-y-1.5 border-t md:border-t-0 md:border-l border-[#E2E2DF] pt-2 md:pt-0 md:pl-4">
+                    <div className="text-[#71767B]">
+                      <span className="text-[#A8A6A1]">停泊收货地址: </span>
+                      <span className="font-medium text-[#111827]">{order.deliveryAddress}</span>
                     </div>
                     {order.trackingNo && (
-                      <div className="text-slate-600 tabular-nums">
-                        <span className="text-slate-400">冷链物流单号: </span>
-                        <span className="font-bold text-blue-700">{order.trackingNo}</span>
+                      <div className="text-[#71767B] tabular-nums">
+                        <span className="text-[#A8A6A1]">冷链物流单号: </span>
+                        <span className="font-bold text-[#174578]">{order.trackingNo}</span>
                       </div>
                     )}
-                    <div className="text-slate-400 tabular-nums text-[11px]">
+                    <div className="text-[#A8A6A1] tabular-nums text-[11px]">
                       提交时间: {order.createdAt}
                       {order.deliveredAt && ` | 签收时间: ${order.deliveredAt}`}
                     </div>
@@ -261,7 +261,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                         <button
                           type="button"
                           onClick={() => handleApprove(order.id)}
-                          className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs cursor-pointer"
+                          className="px-3 py-1 bg-[#1a4d88] hover:bg-[#174578] text-white font-bold text-xs shadow-xs cursor-pointer"
                         >
                           HQ 核准发货
                         </button>
@@ -271,7 +271,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                         <button
                           type="button"
                           onClick={() => handleConfirmDelivered(order.id)}
-                          className="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs cursor-pointer flex items-center gap-1"
+                          className="px-3 py-1 bg-[#2b593f] hover:bg-[#244c35] text-white font-bold text-xs shadow-xs cursor-pointer flex items-center gap-1"
                         >
                           <PackageCheck className="w-3.5 h-3.5" /> 车端扫码验收入库
                         </button>
@@ -288,16 +288,16 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
       {/* New Order Modal */}
       {isNewOrderModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 backdrop-blur-xs">
-          <div className="bg-white border border-slate-300 w-full max-w-lg p-5 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <h5 className="font-bold text-base text-slate-900 flex items-center gap-2">
-                <Boxes className="w-5 h-5 text-slate-700" />
+          <div className="bg-white border border-[#D3D1CB] w-full max-w-lg p-5 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-3">
+              <h5 className="font-bold text-base text-[#111827] flex items-center gap-2">
+                <Boxes className="w-5 h-5 text-[#5A5854]" />
                 填报特许加盟商中央仓订货单
               </h5>
               <button
                 type="button"
                 onClick={() => setIsNewOrderModalOpen(false)}
-                className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="text-[#A8A6A1] hover:text-[#5A5854] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -305,11 +305,11 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
 
             <form onSubmit={handleCreateOrder} className="space-y-3.5 text-xs font-sans">
               <div>
-                <label className="block font-bold text-slate-700 mb-1">目标餐车</label>
+                <label className="block font-bold text-[#5A5854] mb-1">目标餐车</label>
                 <select
                   value={targetTruckId}
                   onChange={(e) => setTargetTruckId(e.target.value)}
-                  className="w-full border border-slate-300 p-2 tabular-nums"
+                  className="w-full border border-[#D3D1CB] p-2 tabular-nums"
                 >
                   <option value="truck-01">01 号流动餐车 (静安卓越)</option>
                   <option value="truck-02">02 号流动餐车 (市北高新)</option>
@@ -318,7 +318,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">温区要求</label>
+                <label className="block font-bold text-[#5A5854] mb-1">温区要求</label>
                 <div className="flex gap-2">
                   {(['冷冻 -18℃', '冷藏 0-4℃', '常温通风'] as const).map((zone) => (
                     <button
@@ -326,7 +326,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                       type="button"
                       onClick={() => setColdTemp(zone)}
                       className={`flex-1 py-1.5 border tabular-nums ${
-                        coldTemp === zone ? 'bg-slate-900 text-white border-slate-900 font-bold' : 'bg-white border-slate-300 text-slate-700'
+                        coldTemp === zone ? 'bg-[#111827] text-white border-[#111827] font-bold' : 'bg-white border-[#D3D1CB] text-[#5A5854]'
                       }`}
                     >
                       {zone}
@@ -335,15 +335,15 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                 </div>
               </div>
 
-              <div className="space-y-2 border border-slate-200 p-3 bg-slate-50">
-                <span className="font-bold text-slate-800 block">物料订购量配额:</span>
+              <div className="space-y-2 border border-[#E2E2DF] p-3 bg-[#FCFCFB]">
+                <span className="font-bold text-[#37352F] block">物料订购量配额:</span>
                 <div className="flex items-center justify-between">
                   <span>A5和牛肉饼 (块, ¥12.5):</span>
                   <input
                     type="number"
                     value={wagyuQty}
                     onChange={(e) => setWagyuQty(Number(e.target.value))}
-                    className="w-24 border border-slate-300 p-1 tabular-nums text-right"
+                    className="w-24 border border-[#D3D1CB] p-1 tabular-nums text-right"
                     min={50}
                     step={50}
                   />
@@ -354,7 +354,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                     type="number"
                     value={briocheQty}
                     onChange={(e) => setBriocheQty(Number(e.target.value))}
-                    className="w-24 border border-slate-300 p-1 tabular-nums text-right"
+                    className="w-24 border border-[#D3D1CB] p-1 tabular-nums text-right"
                     min={50}
                     step={50}
                   />
@@ -365,7 +365,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
                     type="number"
                     value={gnocchiQty}
                     onChange={(e) => setGnocchiQty(Number(e.target.value))}
-                    className="w-24 border border-slate-300 p-1 tabular-nums text-right"
+                    className="w-24 border border-[#D3D1CB] p-1 tabular-nums text-right"
                     min={1000}
                     step={1000}
                   />
@@ -373,37 +373,37 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">餐车指定停泊交货地址</label>
+                <label className="block font-bold text-[#5A5854] mb-1">餐车指定停泊交货地址</label>
                 <input
                   type="text"
                   value={orderAddress}
                   onChange={(e) => setOrderAddress(e.target.value)}
-                  className="w-full border border-slate-300 p-2 tabular-nums"
+                  className="w-full border border-[#D3D1CB] p-2 tabular-nums"
                   required
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">加急/冷柜降温备忘</label>
+                <label className="block font-bold text-[#5A5854] mb-1">加急/冷柜降温备忘</label>
                 <input
                   type="text"
                   value={orderNotes}
                   onChange={(e) => setOrderNotes(e.target.value)}
-                  className="w-full border border-slate-300 p-2"
+                  className="w-full border border-[#D3D1CB] p-2"
                 />
               </div>
 
-              <div className="pt-3 flex justify-end gap-2 border-t border-slate-200">
+              <div className="pt-3 flex justify-end gap-2 border-t border-[#E2E2DF]">
                 <button
                   type="button"
                   onClick={() => setIsNewOrderModalOpen(false)}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 cursor-pointer"
+                  className="px-4 py-2 border border-[#D3D1CB] text-[#5A5854] font-bold hover:bg-[#F6F6F4] cursor-pointer"
                 >
                   取消
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-slate-950 text-white font-bold hover:bg-slate-800 cursor-pointer shadow-xs"
+                  className="px-5 py-2 bg-[#001020] text-white font-bold hover:bg-[#37352F] cursor-pointer shadow-xs"
                 >
                   确认提报订货
                 </button>

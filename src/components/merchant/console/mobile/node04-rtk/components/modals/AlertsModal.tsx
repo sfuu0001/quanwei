@@ -42,8 +42,8 @@ export const AlertsModal: React.FC<AlertsModalProps> = ({ alerts, onClose, onRes
 
         <div className="p-3 space-y-2 max-h-[60vh] overflow-y-auto">
           {alerts.length === 0 ? (
-            <div className="text-center py-6 text-slate-500 text-[12px]">
-              <span className="material-symbols-outlined text-[32px] text-emerald-600 block mb-1">check_circle</span>
+            <div className="text-center py-6 text-[#8A9096] text-[12px]">
+              <span className="material-symbols-outlined text-[32px] text-[#2b593f] block mb-1">check_circle</span>
               设备运行正常，无活动告警
             </div>
           ) : (
@@ -55,16 +55,16 @@ export const AlertsModal: React.FC<AlertsModalProps> = ({ alerts, onClose, onRes
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, x: 20, transition: { duration: 0.2 } }}
-                  className="p-2.5 rounded-[4px] border border-rose-200 bg-[#FAF9F7] flex flex-col gap-1 shadow-2xs"
+                  className="p-2.5 rounded-[4px] border border-[#f0c9c6] bg-[#FAF9F7] flex flex-col gap-1 shadow-2xs"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[12px] text-rose-700 flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-rose-600 animate-ping"></span>
+                    <span className="font-bold text-[12px] text-[#881313] flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#a01616] animate-ping"></span>
                       {alert.title}
                     </span>
-                    <span className="tabular-nums text-[10px] text-slate-500">{alert.time}</span>
+                    <span className="tabular-nums text-[10px] text-[#8A9096]">{alert.time}</span>
                   </div>
-                  <p className="text-[11px] text-slate-700 leading-relaxed">
+                  <p className="text-[11px] text-[#5A5854] leading-relaxed">
                     {alert.description}
                   </p>
                   <div className="flex justify-end pt-0.5">

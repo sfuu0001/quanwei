@@ -123,12 +123,12 @@ export const InterfaceBadge: React.FC<InterfaceBadgeProps> = ({
         </span>
         {/* 真实握手耗时：只有真测到了才渲染，测不到就彻底不出现（禁止臆造） */}
         {!missing && display === 'verified' && typeof probeMs === 'number' && (
-          <span className="ml-auto text-[11px] font-bold px-2 py-0.5 rounded-full leading-none shrink-0 bg-emerald-50 text-emerald-700 border border-emerald-200/80 tabular-nums">
+          <span className="ml-auto text-[11px] font-bold px-2 py-0.5 rounded-full leading-none shrink-0 bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc]/80 tabular-nums">
             {probeMs} ms
           </span>
         )}
         {!missing && display === 'stale' && (
-          <Clock className="ml-auto w-3 h-3 shrink-0 animate-pulse text-amber-600" />
+          <Clock className="ml-auto w-3 h-3 shrink-0 animate-pulse text-[#a85b00]" />
         )}
       </button>
 
@@ -140,7 +140,7 @@ export const InterfaceBadge: React.FC<InterfaceBadgeProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.14 }}
-            className="pointer-events-none absolute left-0 bottom-full z-50 mb-1.5 w-[248px] rounded-xl backdrop-blur-xl bg-white/92 border border-[#E2E2DF]/90 shadow-xl shadow-neutral-950/10 p-2.5"
+            className="pointer-events-none absolute left-0 bottom-full z-50 mb-1.5 w-[248px] rounded-xl backdrop-blur-xl bg-white/92 border border-[#E2E2DF]/90 shadow-xl shadow-[#001020]/10 p-2.5"
           >
             <div className="flex items-center gap-1.5 min-w-0">
               <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -180,7 +180,7 @@ export const InterfaceBadge: React.FC<InterfaceBadgeProps> = ({
             )}
 
             {reason && (
-              <p className="mt-1.5 text-[11px] leading-snug text-amber-700">原因：{reason}</p>
+              <p className="mt-1.5 text-[11px] leading-snug text-[#8f4d00]">原因：{reason}</p>
             )}
 
             {!missing && (slot?.state === 'blocked' || slot?.state === 'unknown') && (

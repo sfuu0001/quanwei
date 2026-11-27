@@ -72,33 +72,33 @@ const TONES: Record<FuseTone, ToneToken> = {
     idleBorder: 'border-[#E2E2DF]/90',
     armedText: 'text-[#111827]',
     armedBorder: 'border-[#8A9096]',
-    firedText: 'text-emerald-700',
-    firedBorder: 'border-emerald-400/80',
-    firedBg: 'bg-emerald-50'
+    firedText: 'text-[#244c35]',
+    firedBorder: 'border-[#7fae76]/80',
+    firedBg: 'bg-[#edf3ec]'
   },
   danger: {
     fuse: '#e11d48',
     spark: '#fb923c',
     wash: 'rgba(225, 29, 72, 0.07)',
-    idleText: 'text-rose-700',
-    idleBorder: 'border-rose-200',
-    armedText: 'text-rose-700',
-    armedBorder: 'border-rose-300',
-    firedText: 'text-rose-700',
-    firedBorder: 'border-rose-300',
-    firedBg: 'bg-rose-50'
+    idleText: 'text-[#881313]',
+    idleBorder: 'border-[#f0c9c6]',
+    armedText: 'text-[#881313]',
+    armedBorder: 'border-[#e5aba6]',
+    firedText: 'text-[#881313]',
+    firedBorder: 'border-[#e5aba6]',
+    firedBg: 'bg-[#fdf0ef]'
   },
   success: {
     fuse: '#059669',
     spark: '#facc15',
     wash: 'rgba(5, 150, 105, 0.07)',
-    idleText: 'text-emerald-700',
-    idleBorder: 'border-emerald-200',
-    armedText: 'text-emerald-700',
-    armedBorder: 'border-emerald-300',
-    firedText: 'text-emerald-700',
-    firedBorder: 'border-emerald-300',
-    firedBg: 'bg-emerald-50'
+    idleText: 'text-[#244c35]',
+    idleBorder: 'border-[#c4dcbc]',
+    armedText: 'text-[#244c35]',
+    armedBorder: 'border-[#a3c79a]',
+    firedText: 'text-[#244c35]',
+    firedBorder: 'border-[#a3c79a]',
+    firedBg: 'bg-[#edf3ec]'
   }
 };
 

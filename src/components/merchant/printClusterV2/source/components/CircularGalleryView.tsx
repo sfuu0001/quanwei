@@ -174,23 +174,23 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
         <div
           className={`flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] border shadow-xs transition-colors duration-normal ${
             !autoPlayEnabled
-              ? 'bg-zinc-100 border-zinc-300 text-zinc-600'
+              ? 'bg-[#F6F6F4] border-[#D3D1CB] text-[#71767B]'
               : isHovered
-              ? 'bg-amber-50 border-amber-300/80 text-amber-800'
+              ? 'bg-[#fdf6e3] border-[#dcbd7e]/80 text-[#7a4200]'
               : isInteracting
-              ? 'bg-sky-50 border-sky-300/80 text-sky-800'
-              : 'bg-emerald-50 border-emerald-300/80 text-emerald-800'
+              ? 'bg-[#eef3fa] border-[#adc4dd]/80 text-[#143c68]'
+              : 'bg-[#edf3ec] border-[#a3c79a]/80 text-[#1f4230]'
           }`}
         >
           <span
             className={`w-1.5 h-1.5 rounded-full ${
               !autoPlayEnabled
-                ? 'bg-zinc-400'
+                ? 'bg-[#A8A6A1]'
                 : isHovered
-                ? 'bg-amber-500'
+                ? 'bg-[#c26d00]'
                 : isInteracting
-                ? 'bg-sky-500'
-                : 'bg-emerald-500 animate-pulse'
+                ? 'bg-[#1c5598]'
+                : 'bg-[#4d7a45] animate-pulse'
             }`}
           />
           <span className="font-bold">
@@ -209,7 +209,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
           type="button"
           onClick={() => setAutoPlayEnabled(!autoPlayEnabled)}
           title={autoPlayEnabled ? '暂停自动无限向右滚动' : '开启自动无限向右滚动'}
-          className="flex items-center gap-1 px-2 py-1 bg-white hover:bg-gray-50 border border-[#c4c7c8]/60 text-[#1a1c1c] rounded-[3px] shadow-xs cursor-pointer transition-colors"
+          className="flex items-center gap-1 px-2 py-1 bg-white hover:bg-[#FCFCFB] border border-[#c4c7c8]/60 text-[#1a1c1c] rounded-[3px] shadow-xs cursor-pointer transition-colors"
         >
           {autoPlayEnabled ? <Pause size={12} /> : <Play size={12} />}
           <span>{autoPlayEnabled ? '暂停' : '继续'}</span>

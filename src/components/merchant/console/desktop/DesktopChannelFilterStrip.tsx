@@ -100,7 +100,7 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
       <div className="flex items-center justify-between gap-2">
         {/* 主标题徽标（绿点呼吸） */}
         <div className="h-8 px-2.5 rounded-[6px] border border-[#006494] bg-white text-[#1a1c1c] text-[12px] font-bold shadow-sm flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+          <span className="w-2 h-2 rounded-full bg-[#4d7a45] animate-pulse shrink-0" />
           <span>全渠道工单</span>
         </div>
 

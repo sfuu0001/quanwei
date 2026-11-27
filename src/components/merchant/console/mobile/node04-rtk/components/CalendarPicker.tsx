@@ -170,12 +170,12 @@ export const CalendarPicker: React.FC<CalendarPickerProps> = ({
 
   return (
     <div
-      className={`bg-white dark:bg-slate-900 rounded-[10px] border border-[#cbd5e1] dark:border-slate-700/80 shadow-md p-3 flex flex-col gap-2.5 select-none w-full animate-in fade-in zoom-in-98 duration-150 transition-colors ${className}`}
+      className={`bg-white dark:bg-[#111827] rounded-[10px] border border-[#cbd5e1] dark:border-[#5A5854]/80 shadow-md p-3 flex flex-col gap-2.5 select-none w-full animate-in fade-in zoom-in-98 duration-150 transition-colors ${className}`}
     >
       {/* 1. Header: Month / Year Nav & Quick Return */}
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-1.5">
-          <span className="text-[13px] font-bold font-['Space_Grotesk'] text-[#0f172a] dark:text-slate-100 tracking-tight">
+          <span className="text-[13px] font-bold font-['Space_Grotesk'] text-[#0f172a] dark:text-[#F6F6F4] tracking-tight">
             {viewYear}年 {viewMonth + 1}月
           </span>
           {viewYear === 2026 && viewMonth === 9 ? (
@@ -200,7 +200,7 @@ export const CalendarPicker: React.FC<CalendarPickerProps> = ({
           <button
             type="button"
             onClick={handlePrevMonth}
-            className="w-6 h-6 rounded-[4px] bg-[#f1f5f9] dark:bg-slate-800 hover:bg-[#e2e8f0] dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 flex items-center justify-center transition-colors active:scale-90 cursor-pointer"
+            className="w-6 h-6 rounded-[4px] bg-[#f1f5f9] dark:bg-[#37352F] hover:bg-[#e2e8f0] dark:hover:bg-[#5A5854] text-[#334155] dark:text-[#E2E2DF] flex items-center justify-center transition-colors active:scale-90 cursor-pointer"
             title="上一月"
           >
             <span className="material-symbols-outlined text-[15px]">chevron_left</span>
@@ -208,7 +208,7 @@ export const CalendarPicker: React.FC<CalendarPickerProps> = ({
           <button
             type="button"
             onClick={handleNextMonth}
-            className="w-6 h-6 rounded-[4px] bg-[#f1f5f9] dark:bg-slate-800 hover:bg-[#e2e8f0] dark:hover:bg-slate-700 text-[#334155] dark:text-slate-200 flex items-center justify-center transition-colors active:scale-90 cursor-pointer"
+            className="w-6 h-6 rounded-[4px] bg-[#f1f5f9] dark:bg-[#37352F] hover:bg-[#e2e8f0] dark:hover:bg-[#5A5854] text-[#334155] dark:text-[#E2E2DF] flex items-center justify-center transition-colors active:scale-90 cursor-pointer"
             title="下一月"
           >
             <span className="material-symbols-outlined text-[15px]">chevron_right</span>
@@ -217,7 +217,7 @@ export const CalendarPicker: React.FC<CalendarPickerProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="w-6 h-6 ml-1 rounded-[4px] hover:bg-[#f1f5f9] dark:hover:bg-slate-800 text-[#64748b] dark:text-slate-400 hover:text-[#0f172a] dark:hover:text-slate-100 flex items-center justify-center transition-colors active:scale-90 cursor-pointer"
+              className="w-6 h-6 ml-1 rounded-[4px] hover:bg-[#f1f5f9] dark:hover:bg-[#37352F] text-[#64748b] dark:text-[#A8A6A1] hover:text-[#0f172a] dark:hover:text-[#F6F6F4] flex items-center justify-center transition-colors active:scale-90 cursor-pointer"
               title="收起日历"
             >
               <span className="material-symbols-outlined text-[15px]">close</span>
@@ -227,12 +227,12 @@ export const CalendarPicker: React.FC<CalendarPickerProps> = ({
       </div>
 
       {/* 2. Weekdays Header */}
-      <div className="grid grid-cols-7 gap-1 text-center border-b border-[#f1f5f9] dark:border-slate-800 pb-1">
+      <div className="grid grid-cols-7 gap-1 text-center border-b border-[#f1f5f9] dark:border-[#37352F] pb-1">
         {WEEKDAYS.map((w, idx) => (
           <div
             key={w}
             className={`text-[10px] font-bold ${
-              idx >= 5 ? 'text-[#006494] dark:text-[#38bdf8]' : 'text-[#64748b] dark:text-slate-400'
+              idx >= 5 ? 'text-[#006494] dark:text-[#38bdf8]' : 'text-[#64748b] dark:text-[#A8A6A1]'
             }`}
           >
             {w}
@@ -258,8 +258,8 @@ export const CalendarPicker: React.FC<CalendarPickerProps> = ({
                   : cell.isCurrentMonth
                   ? today
                     ? 'border-2 border-[#006494] dark:border-[#38bdf8] text-[#006494] dark:text-[#38bdf8] font-bold bg-[#f0f9ff] dark:bg-[#006494]/20'
-                    : 'text-[#1e293b] dark:text-slate-200 hover:bg-[#f1f5f9] dark:hover:bg-slate-800 hover:text-[#006494] dark:hover:text-[#38bdf8]'
-                  : 'text-[#94a3b8] dark:text-slate-600 hover:bg-[#f8fafc] dark:hover:bg-slate-800/50 opacity-60'
+                    : 'text-[#1e293b] dark:text-[#E2E2DF] hover:bg-[#f1f5f9] dark:hover:bg-[#37352F] hover:text-[#006494] dark:hover:text-[#38bdf8]'
+                  : 'text-[#94a3b8] dark:text-[#71767B] hover:bg-[#f8fafc] dark:hover:bg-[#37352F]/50 opacity-60'
               }`}
             >
               <span>{cell.day}</span>
@@ -272,7 +272,7 @@ export const CalendarPicker: React.FC<CalendarPickerProps> = ({
                 {withOrders && (
                   <span
                     className={`w-1 h-1 rounded-full ${
-                      selected ? 'bg-emerald-300' : 'bg-emerald-500'
+                      selected ? 'bg-[#a3c79a]' : 'bg-[#4d7a45]'
                     }`}
                     title="此日包含工单记录"
                   />
@@ -284,11 +284,11 @@ export const CalendarPicker: React.FC<CalendarPickerProps> = ({
       </div>
 
       {/* 4. Bottom Quick Selectors & Legend */}
-      <div className="flex items-center justify-between pt-1.5 border-t border-[#f1f5f9] dark:border-slate-800 text-[10px]">
+      <div className="flex items-center justify-between pt-1.5 border-t border-[#f1f5f9] dark:border-[#37352F] text-[10px]">
         {/* Order Dots Legend */}
-        <div className="flex items-center gap-2 text-[#64748b] dark:text-slate-400">
+        <div className="flex items-center gap-2 text-[#64748b] dark:text-[#A8A6A1]">
           <span className="flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45]"></span>
             <span>有工单</span>
           </span>
           <span className="flex items-center gap-1">
@@ -318,7 +318,7 @@ export const CalendarPicker: React.FC<CalendarPickerProps> = ({
                 sound.playTick();
                 onClose();
               }}
-              className="px-1.5 py-0.5 rounded-[4px] bg-[#f1f5f9] dark:bg-slate-800 text-[#475569] dark:text-slate-300 hover:bg-[#e2e8f0] dark:hover:bg-slate-700 font-medium transition-colors cursor-pointer"
+              className="px-1.5 py-0.5 rounded-[4px] bg-[#f1f5f9] dark:bg-[#37352F] text-[#475569] dark:text-[#D3D1CB] hover:bg-[#e2e8f0] dark:hover:bg-[#5A5854] font-medium transition-colors cursor-pointer"
             >
               确定
             </button>

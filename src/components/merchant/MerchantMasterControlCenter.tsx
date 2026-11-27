@@ -221,18 +221,18 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
   const getStageBadge = (stage?: JourneyStage) => {
     switch (stage) {
       case 'stage_discovery':
-        return { label: '探索导购段', color: 'bg-blue-50 text-blue-700 border-blue-200' };
+        return { label: '探索导购段', color: 'bg-[#eef3fa] text-[#174578] border-[#c9d8ec]' };
       case 'stage_selection':
-        return { label: '选配定制段', color: 'bg-purple-50 text-purple-700 border-purple-200' };
+        return { label: '选配定制段', color: 'bg-[#eef3fa] text-[#35404e] border-[#c9d8ec]' };
       case 'stage_cart':
-        return { label: '购物车筹备段', color: 'bg-amber-50 text-amber-700 border-amber-200' };
+        return { label: '购物车筹备段', color: 'bg-[#fdf6e3] text-[#8f4d00] border-[#ecd9a8]' };
       case 'stage_checkout':
-        return { label: '收银决策段', color: 'bg-orange-50 text-orange-700 border-orange-200' };
+        return { label: '收银决策段', color: 'bg-[#fdf6e3] text-[#8f4d00] border-[#ecd9a8]' };
       case 'stage_fulfillment':
-        return { label: '支付履约段', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+        return { label: '支付履约段', color: 'bg-[#edf3ec] text-[#244c35] border-[#c4dcbc]' };
       case 'stage_inactive':
       default:
-        return { label: '闲置跳出段', color: 'bg-slate-50 text-slate-700 border-slate-200' };
+        return { label: '闲置跳出段', color: 'bg-[#FCFCFB] text-[#5A5854] border-[#E2E2DF]' };
     }
   };
 
@@ -240,14 +240,14 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
   const getFrictionBadge = (level: GranularDiagnosticInfo['frictionLevel']) => {
     switch (level) {
       case 'critical':
-        return { label: '严重流失', color: 'bg-red-100 text-red-800 border-red-300 ring-1 ring-red-300/50' };
+        return { label: '严重流失', color: 'bg-[#f7dcda] text-[#751010] border-[#e5aba6] ring-1 ring-[#e5aba6]/50' };
       case 'high':
-        return { label: '中高阻力', color: 'bg-orange-100 text-orange-800 border-orange-300' };
+        return { label: '中高阻力', color: 'bg-[#f7e9c9] text-[#7a4200] border-[#dcbd7e]' };
       case 'medium':
-        return { label: '犹豫观望', color: 'bg-amber-100 text-amber-800 border-amber-300' };
+        return { label: '犹豫观望', color: 'bg-[#f7e9c9] text-[#7a4200] border-[#dcbd7e]' };
       case 'none':
       default:
-        return { label: '顺畅转化', color: 'bg-emerald-100 text-emerald-800 border-emerald-300' };
+        return { label: '顺畅转化', color: 'bg-[#dfe9dc] text-[#1f4230] border-[#a3c79a]' };
     }
   };
 
@@ -327,7 +327,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                   : 'text-[#787774] hover:text-black'
               }`}
             >
-              <Database className="w-3.5 h-3.5 text-amber-600" />
+              <Database className="w-3.5 h-3.5 text-[#a85b00]" />
               <span>操作全量备份与兜底恢复</span>
               {snapshots.length > 0 && (
                 <span className="ml-0.5 px-1 bg-[#37352f] text-white rounded text-[10px] tabular-nums">
@@ -444,7 +444,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
             {funnelData.totalSessions} <span className="text-xs font-normal text-[#787774]">人次</span>
           </p>
           <div className="text-[10px] text-[#787774] flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#4d7a45] animate-pulse" />
             <span>实时全链路监听中 (包含移动端与扫码)</span>
           </div>
         </div>
@@ -484,9 +484,9 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
         <div className="bg-white p-3.5 rounded border border-[#e6e6e4] space-y-1 shadow-2xs">
           <div className="flex items-center justify-between text-[#787774]">
             <span>全量数据安全兜底</span>
-            <Database className="w-4 h-4 text-amber-600" />
+            <Database className="w-4 h-4 text-[#a85b00]" />
           </div>
-          <p className="text-xl tabular-nums font-bold text-amber-700">
+          <p className="text-xl tabular-nums font-bold text-[#8f4d00]">
             {snapshots.length} <span className="text-xs font-normal text-[#787774]">个备份版本</span>
           </p>
           <div className="text-[10px] text-[#4dab63] font-semibold flex items-center gap-1">
@@ -523,45 +523,45 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                   type="button"
                   onClick={() => handleSimulateScenario('checkout_drop')}
                   title="模拟顾客在收银结算台核销优惠后因起送费与运费犹豫最终放弃"
-                  className="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-semibold rounded text-[11px] cursor-pointer inline-flex items-center gap-1 transition-colors"
+                  className="px-2 py-1 bg-[#fdf6e3] hover:bg-[#f7e9c9] text-[#6b3900] border border-[#ecd9a8] font-semibold rounded text-[11px] cursor-pointer inline-flex items-center gap-1 transition-colors"
                 >
-                  <AlertTriangle className="w-3 h-3 text-amber-700" />
+                  <AlertTriangle className="w-3 h-3 text-[#8f4d00]" />
                   <span>收银临门放弃</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSimulateScenario('spec_confusion')}
                   title="模拟顾客在多规格弹窗中反复切换分量与辣度，耗时42秒未加购退出"
-                  className="px-2 py-1 bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 font-semibold rounded text-[11px] cursor-pointer inline-flex items-center gap-1 transition-colors"
+                  className="px-2 py-1 bg-[#eef3fa] hover:bg-[#dbe6f5] text-[#232b35] border border-[#c9d8ec] font-semibold rounded text-[11px] cursor-pointer inline-flex items-center gap-1 transition-colors"
                 >
-                  <Sliders className="w-3 h-3 text-purple-700" />
+                  <Sliders className="w-3 h-3 text-[#35404e]" />
                   <span>规格选配纠结</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSimulateScenario('delivery_threshold')}
                   title="模拟顾客加购一份餐品差5元达起送门槛，反复犹豫后离开"
-                  className="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 font-semibold rounded text-[11px] cursor-pointer inline-flex items-center gap-1 transition-colors"
+                  className="px-2 py-1 bg-[#fdf0ef] hover:bg-[#f7dcda] text-[#66100d] border border-[#f0c9c6] font-semibold rounded text-[11px] cursor-pointer inline-flex items-center gap-1 transition-colors"
                 >
-                  <TrendingDown className="w-3 h-3 text-rose-700" />
+                  <TrendingDown className="w-3 h-3 text-[#881313]" />
                   <span>起送门槛阻退</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSimulateScenario('cart_empty')}
                   title="模拟顾客加购多款菜品后在购物车点击一键清空并退出"
-                  className="px-2 py-1 bg-orange-50 hover:bg-orange-100 text-orange-900 border border-orange-200 font-semibold rounded text-[11px] cursor-pointer inline-flex items-center gap-1 transition-colors"
+                  className="px-2 py-1 bg-[#fdf6e3] hover:bg-[#f7e9c9] text-[#6b3900] border border-[#ecd9a8] font-semibold rounded text-[11px] cursor-pointer inline-flex items-center gap-1 transition-colors"
                 >
-                  <Trash2 className="w-3 h-3 text-orange-700" />
+                  <Trash2 className="w-3 h-3 text-[#8f4d00]" />
                   <span>清空跑单</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSimulateScenario('quick_success')}
                   title="模拟50秒顺畅选购、自提立减并立即成单出单"
-                  className="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold rounded text-[11px] cursor-pointer inline-flex items-center gap-1 transition-colors"
+                  className="px-2 py-1 bg-[#edf3ec] hover:bg-[#dfe9dc] text-[#1a3b29] border border-[#c4dcbc] font-semibold rounded text-[11px] cursor-pointer inline-flex items-center gap-1 transition-colors"
                 >
-                  <Sparkles className="w-3 h-3 text-emerald-700" />
+                  <Sparkles className="w-3 h-3 text-[#244c35]" />
                   <span>极速黄金成单</span>
                 </button>
                 <button
@@ -638,13 +638,13 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
           {/* 2. 核心流失中断诊断反馈三格卡片 (精准反馈 3 大核心诉求) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {/* 卡片 A: 哪个节点未完成订单提交 */}
-            <div className="bg-white p-3.5 rounded-lg border border-[#fed7aa] bg-orange-50/20 space-y-2 shadow-2xs">
+            <div className="bg-white p-3.5 rounded-lg border border-[#fed7aa] bg-[#fdf6e3]/20 space-y-2 shadow-2xs">
               <div className="flex items-center justify-between border-b border-[#fed7aa] pb-1.5">
                 <div className="flex items-center gap-1.5">
-                  <XCircle className="w-4 h-4 text-orange-600" />
+                  <XCircle className="w-4 h-4 text-[#a85b00]" />
                   <span className="font-bold text-xs text-[#37352f]">未完成订单提交节点反馈</span>
                 </div>
-                <span className="px-1.5 py-0.2 tabular-nums font-bold text-[11px] bg-orange-100 text-orange-800 rounded">
+                <span className="px-1.5 py-0.2 tabular-nums font-bold text-[11px] bg-[#f7e9c9] text-[#7a4200] rounded">
                   {funnelData.dropOffSummary.unsubmittedCheckoutCount + funnelData.dropOffSummary.cartAbandonedCount} 人
                 </span>
               </div>
@@ -657,7 +657,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                     <span className="font-semibold text-[#37352f] block">核对结算页停留未提交</span>
                     <span className="text-[10px] text-[#787774]">主要原因：核对配送费/打包费时迟疑、等待拼单</span>
                   </div>
-                  <span className="tabular-nums font-bold text-orange-700">
+                  <span className="tabular-nums font-bold text-[#8f4d00]">
                     {funnelData.dropOffSummary.unsubmittedCheckoutCount} 人
                   </span>
                 </div>
@@ -666,7 +666,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                     <span className="font-semibold text-[#37352f] block">加购菜品后清空放弃</span>
                     <span className="text-[10px] text-[#787774]">主要原因：起送门槛或菜品份量考量后放弃</span>
                   </div>
-                  <span className="tabular-nums font-bold text-orange-700">
+                  <span className="tabular-nums font-bold text-[#8f4d00]">
                     {funnelData.dropOffSummary.cartAbandonedCount} 人
                   </span>
                 </div>
@@ -674,13 +674,13 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
             </div>
 
             {/* 卡片 B: 哪个节点取消了订单 */}
-            <div className="bg-white p-3.5 rounded-lg border border-[#fecaca] bg-rose-50/20 space-y-2 shadow-2xs">
+            <div className="bg-white p-3.5 rounded-lg border border-[#fecaca] bg-[#fdf0ef]/20 space-y-2 shadow-2xs">
               <div className="flex items-center justify-between border-b border-[#fecaca] pb-1.5">
                 <div className="flex items-center gap-1.5">
-                  <AlertTriangle className="w-4 h-4 text-rose-600" />
+                  <AlertTriangle className="w-4 h-4 text-[#a01616]" />
                   <span className="font-bold text-xs text-[#37352f]">主动取消订单节点反馈</span>
                 </div>
-                <span className="px-1.5 py-0.2 tabular-nums font-bold text-[11px] bg-rose-100 text-rose-800 rounded">
+                <span className="px-1.5 py-0.2 tabular-nums font-bold text-[11px] bg-[#f7dcda] text-[#751010] rounded">
                   {funnelData.dropOffSummary.paymentCancelledCount} 人
                 </span>
               </div>
@@ -693,7 +693,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                     <span className="font-semibold text-[#37352f] block">支付界面主动取消付款</span>
                     <span className="text-[10px] text-[#787774]">在微信/支付宝密码界面点击取消</span>
                   </div>
-                  <span className="tabular-nums font-bold text-rose-700">
+                  <span className="tabular-nums font-bold text-[#881313]">
                     {funnelData.dropOffSummary.paymentCancelledCount} 人
                   </span>
                 </div>
@@ -702,19 +702,19 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                     <span className="font-semibold text-[#37352f] block">支付超时未付款自动失效</span>
                     <span className="text-[10px] text-[#787774]">超过 15 分钟未支付订单关闭</span>
                   </div>
-                  <span className="tabular-nums font-bold text-rose-700">0 人</span>
+                  <span className="tabular-nums font-bold text-[#881313]">0 人</span>
                 </div>
               </div>
             </div>
 
             {/* 卡片 C: 哪个节点退出程序无任何操作 */}
-            <div className="bg-white p-3.5 rounded-lg border border-[#E2E2DF] bg-slate-50/30 space-y-2 shadow-2xs">
+            <div className="bg-white p-3.5 rounded-lg border border-[#E2E2DF] bg-[#FCFCFB]/30 space-y-2 shadow-2xs">
               <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-1.5">
                 <div className="flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-slate-600" />
+                  <Clock className="w-4 h-4 text-[#71767B]" />
                   <span className="font-bold text-xs text-[#37352f]">退出程序/无操作跳出反馈</span>
                 </div>
-                <span className="px-1.5 py-0.2 tabular-nums font-bold text-[11px] bg-slate-100 text-slate-800 rounded">
+                <span className="px-1.5 py-0.2 tabular-nums font-bold text-[11px] bg-[#F6F6F4] text-[#37352F] rounded">
                   {funnelData.dropOffSummary.idleExitCount + funnelData.dropOffSummary.bounceCount} 人
                 </span>
               </div>
@@ -727,7 +727,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                     <span className="font-semibold text-[#37352f] block">进店后 10 秒内秒退 (Bounce)</span>
                     <span className="text-[10px] text-[#787774]">未发生任何点击滑动直接离开</span>
                   </div>
-                  <span className="tabular-nums font-bold text-slate-700">
+                  <span className="tabular-nums font-bold text-[#5A5854]">
                     {funnelData.dropOffSummary.bounceCount} 人
                   </span>
                 </div>
@@ -736,7 +736,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                     <span className="font-semibold text-[#37352f] block">菜单浏览无操作超时 (Idle)</span>
                     <span className="text-[10px] text-[#787774]">停留超过 90 秒无任何动作休眠退出</span>
                   </div>
-                  <span className="tabular-nums font-bold text-slate-700">
+                  <span className="tabular-nums font-bold text-[#5A5854]">
                     {funnelData.dropOffSummary.idleExitCount} 人
                   </span>
                 </div>
@@ -816,22 +816,22 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                               </span>
                             )}
                             {s.status === 'abandoned' && (
-                              <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-amber-100 text-amber-800">
+                              <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-[#f7e9c9] text-[#7a4200]">
                                 未提交
                               </span>
                             )}
                             {s.status === 'cancelled' && (
-                              <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-rose-100 text-rose-800">
+                              <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-[#f7dcda] text-[#751010]">
                                 取消支付
                               </span>
                             )}
                             {s.status === 'idle_timeout' && (
-                              <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-slate-100 text-slate-700">
+                              <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-[#F6F6F4] text-[#5A5854]">
                                 无操作退出
                               </span>
                             )}
                             {s.status === 'active' && (
-                              <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-blue-100 text-blue-800 animate-pulse">
+                              <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-[#dbe6f5] text-[#143c68] animate-pulse">
                                 进行中
                               </span>
                             )}
@@ -846,10 +846,10 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                             </span>
                             <span className={`tabular-nums font-semibold ${
                               s.diagnosis.hesitationIndex > 60
-                                ? 'text-rose-600'
+                                ? 'text-[#a01616]'
                                 : s.diagnosis.hesitationIndex > 30
-                                ? 'text-amber-600'
-                                : 'text-emerald-600'
+                                ? 'text-[#a85b00]'
+                                : 'text-[#2b593f]'
                             }`}>
                               犹豫度 {s.diagnosis.hesitationIndex}%
                             </span>
@@ -862,7 +862,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                         </div>
 
                         {s.dropOffReason && (
-                          <div className="mt-1 text-[10px] text-orange-700 bg-orange-50/70 p-1 rounded border border-orange-200 truncate">
+                          <div className="mt-1 text-[10px] text-[#8f4d00] bg-[#fdf6e3]/70 p-1 rounded border border-[#ecd9a8] truncate">
                             中断: {s.dropOffReason}
                           </div>
                         )}
@@ -919,10 +919,10 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                           <span className="text-[#787774]">链路犹豫指数:</span>
                           <span className={`tabular-nums font-bold ${
                             selectedSession.diagnosis.hesitationIndex > 60
-                              ? 'text-rose-600'
+                              ? 'text-[#a01616]'
                               : selectedSession.diagnosis.hesitationIndex > 30
-                              ? 'text-amber-600'
-                              : 'text-emerald-600'
+                              ? 'text-[#a85b00]'
+                              : 'text-[#2b593f]'
                           }`}>
                             {selectedSession.diagnosis.hesitationIndex}%
                           </span>
@@ -931,10 +931,10 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                               style={{ width: `${selectedSession.diagnosis.hesitationIndex}%` }}
                               className={`h-full ${
                                 selectedSession.diagnosis.hesitationIndex > 60
-                                  ? 'bg-rose-500'
+                                  ? 'bg-[#ba1a1a]'
                                   : selectedSession.diagnosis.hesitationIndex > 30
-                                  ? 'bg-amber-500'
-                                  : 'bg-emerald-500'
+                                  ? 'bg-[#c26d00]'
+                                  : 'bg-[#4d7a45]'
                               }`}
                             />
                           </div>
@@ -957,7 +957,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                       </div>
                     </div>
                   ) : (
-                    <div className="p-2 bg-emerald-50 rounded border border-emerald-200 text-[11px] text-[#2b593f] flex items-center gap-1.5">
+                    <div className="p-2 bg-[#edf3ec] rounded border border-[#c4dcbc] text-[11px] text-[#2b593f] flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>该顾客已顺畅完成全流程点单并成功出餐结账。</span>
                     </div>
@@ -1000,18 +1000,18 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                                 isSuccess
                                   ? 'bg-[#2b593f]'
                                   : isDrop
-                                  ? 'bg-rose-500'
+                                  ? 'bg-[#ba1a1a]'
                                   : isHesitation
-                                  ? 'bg-amber-500 ring-amber-200'
+                                  ? 'bg-[#c26d00] ring-[#ecd9a8]'
                                   : 'bg-[#787774]'
                               }`}
                             />
 
                             <div className={`p-2.5 rounded border space-y-1 ${
                               isHesitation
-                                ? 'bg-amber-50/40 border-amber-200'
+                                ? 'bg-[#fdf6e3]/40 border-[#ecd9a8]'
                                 : isDrop
-                                ? 'bg-rose-50/40 border-rose-200'
+                                ? 'bg-[#fdf0ef]/40 border-[#f0c9c6]'
                                 : 'bg-[#fbfbfa] border-[#ebebe8]'
                             }`}>
                               <div className="flex items-center justify-between text-[10px] flex-wrap gap-1">
@@ -1024,7 +1024,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                                 </div>
                                 <div className="flex items-center gap-1">
                                   {isHesitation && (
-                                    <span className="px-1.5 py-0.2 bg-amber-100 text-amber-800 text-[9px] font-bold rounded flex items-center gap-0.5">
+                                    <span className="px-1.5 py-0.2 bg-[#f7e9c9] text-[#7a4200] text-[9px] font-bold rounded flex items-center gap-0.5">
                                       <Clock className="w-2.5 h-2.5" />
                                       <span>深度犹豫</span>
                                     </span>
@@ -1086,7 +1086,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
             <div className="flex items-center justify-between border-b border-[#efefed] pb-2 flex-wrap gap-2">
               <div>
                 <h4 className="font-bold text-xs text-[#37352f] flex items-center gap-1.5">
-                  <Database className="w-4 h-4 text-amber-600" />
+                  <Database className="w-4 h-4 text-[#a85b00]" />
                   <span>商家端全量数据版本快照与一键兜底回滚 (Backup & Disaster Recovery)</span>
                 </h4>
                 <p className="text-[11px] text-[#787774]">
@@ -1180,7 +1180,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                             时间: <span className="tabular-nums text-[#37352f]">{snap.timeStr}</span> · 包含: {snap.ordersCount} 笔订单 · {snap.dishesCount} 道菜品 · {snap.adjustmentsCount} 项报表修改
                           </p>
                           {snap.reason && (
-                            <p className="text-[10px] text-amber-800 bg-amber-50 px-2 py-0.5 rounded inline-block">
+                            <p className="text-[10px] text-[#7a4200] bg-[#fdf6e3] px-2 py-0.5 rounded inline-block">
                               备注: {snap.reason}
                             </p>
                           )}
@@ -1189,12 +1189,12 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                         {/* 回滚操作 */}
                         <div className="flex items-center gap-2">
                           {confirmRollbackId === snap.id ? (
-                            <div className="flex items-center gap-1.5 bg-rose-50 p-1 rounded border border-rose-200">
-                              <span className="text-[10px] text-rose-800 font-bold">确定兜底回滚至此版本？</span>
+                            <div className="flex items-center gap-1.5 bg-[#fdf0ef] p-1 rounded border border-[#f0c9c6]">
+                              <span className="text-[10px] text-[#751010] font-bold">确定兜底回滚至此版本？</span>
                               <button
                                 type="button"
                                 onClick={() => handleExecuteRollback(snap.id)}
-                                className="px-2 py-0.5 bg-rose-600 hover:bg-rose-700 text-white rounded text-[10px] font-bold cursor-pointer"
+                                className="px-2 py-0.5 bg-[#a01616] hover:bg-[#881313] text-white rounded text-[10px] font-bold cursor-pointer"
                               >
                                 确认还原
                               </button>
@@ -1210,9 +1210,9 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                             <button
                               type="button"
                               onClick={() => setConfirmRollbackId(snap.id)}
-                              className="px-3 py-1 bg-white hover:bg-amber-50 text-amber-800 border border-amber-300 rounded font-semibold text-xs flex items-center gap-1 cursor-pointer transition-colors"
+                              className="px-3 py-1 bg-white hover:bg-[#fdf6e3] text-[#7a4200] border border-[#dcbd7e] rounded font-semibold text-xs flex items-center gap-1 cursor-pointer transition-colors"
                             >
-                              <RotateCcw className="w-3.5 h-3.5 text-amber-600" />
+                              <RotateCcw className="w-3.5 h-3.5 text-[#a85b00]" />
                               <span>一键兜底回滚</span>
                             </button>
                           )}
@@ -1222,7 +1222,7 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
                               type="button"
                               onClick={() => merchantBackupEngine.deleteSnapshot(snap.id)}
                               title="删除此过期快照"
-                              className="p-1 text-[#787774] hover:text-rose-600 cursor-pointer"
+                              className="p-1 text-[#787774] hover:text-[#a01616] cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>

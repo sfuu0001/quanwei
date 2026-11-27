@@ -45,7 +45,7 @@ export const ToastContainer: React.FC<ToastProps> = ({ toasts, onDismiss }) => {
           </div>
           <button
             onClick={() => onDismiss(toast.id)}
-            className="text-gray-400 hover:text-gray-700 cursor-pointer"
+            className="text-[#A8A6A1] hover:text-[#5A5854] cursor-pointer"
           >
             ×
           </button>

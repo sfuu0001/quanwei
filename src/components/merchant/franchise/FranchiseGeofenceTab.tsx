@@ -146,19 +146,19 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
   return (
     <div className="space-y-4">
       {/* 1. Header Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-slate-900 text-white p-3.5 border border-slate-800">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#111827] text-white p-3.5 border border-[#37352F]">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-blue-500/20 text-blue-400 border border-blue-400/30 flex items-center justify-center font-bold">
+          <div className="w-8 h-8 bg-[#1c5598]/20 text-[#7f9fc4] border border-[#7f9fc4]/30 flex items-center justify-center font-bold">
             <Compass className="w-4 h-4" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h4 className="text-sm font-bold tracking-tight">电子围栏营运合规与特批跨区出摊</h4>
-              <span className="text-[10px] px-1.5 py-0.5 bg-blue-400/20 text-blue-300 tabular-nums">
+              <span className="text-[10px] px-1.5 py-0.5 bg-[#7f9fc4]/20 text-[#adc4dd] tabular-nums">
                 Geofence & Dispatch
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#A8A6A1]">
               精准网格授权半径 · 越界违规即时拦截 · 音乐节/市集出摊联合报备
             </p>
           </div>
@@ -168,7 +168,7 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
           <button
             type="button"
             onClick={() => setActiveSubView('new_permit')}
-            className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
+            className="px-3 py-1.5 bg-[#1a4d88] hover:bg-[#174578] text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>申请跨区特批出摊</span>
@@ -177,14 +177,14 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
       </div>
 
       {/* 2. Sub Tabs */}
-      <div className="flex border-b border-slate-200 text-xs font-semibold bg-slate-50">
+      <div className="flex border-b border-[#E2E2DF] text-xs font-semibold bg-[#FCFCFB]">
         <button
           type="button"
           onClick={() => setActiveSubView('status')}
           className={`py-2 px-4 border-b-2 cursor-pointer transition-colors ${
             activeSubView === 'status'
-              ? 'border-blue-600 bg-white text-blue-900'
-              : 'border-transparent text-slate-600 hover:bg-slate-100'
+              ? 'border-[#1a4d88] bg-white text-[#113258]'
+              : 'border-transparent text-[#71767B] hover:bg-[#F6F6F4]'
           }`}
         >
           餐车围栏监控与实时合规核验
@@ -194,8 +194,8 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
           onClick={() => setActiveSubView('permits')}
           className={`py-2 px-4 border-b-2 cursor-pointer transition-colors ${
             activeSubView === 'permits'
-              ? 'border-blue-600 bg-white text-blue-900'
-              : 'border-transparent text-slate-600 hover:bg-slate-100'
+              ? 'border-[#1a4d88] bg-white text-[#113258]'
+              : 'border-transparent text-[#71767B] hover:bg-[#F6F6F4]'
           }`}
         >
           临时出摊特批报备单 ({permits.length})
@@ -205,8 +205,8 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
           onClick={() => setActiveSubView('new_permit')}
           className={`py-2 px-4 border-b-2 cursor-pointer transition-colors ${
             activeSubView === 'new_permit'
-              ? 'border-blue-600 bg-white text-blue-900'
-              : 'border-transparent text-slate-600 hover:bg-slate-100'
+              ? 'border-[#1a4d88] bg-white text-[#113258]'
+              : 'border-transparent text-[#71767B] hover:bg-[#F6F6F4]'
           }`}
         >
           填写报备申请
@@ -217,16 +217,16 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
       {activeSubView === 'status' && (
         <div className="space-y-4">
           {/* Quick Inspection Simulator Box */}
-          <div className="bg-white border border-slate-200 p-4 space-y-3">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-              <h5 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                <Radio className="w-4 h-4 text-blue-600" />
+          <div className="bg-white border border-[#E2E2DF] p-4 space-y-3">
+            <div className="flex items-center justify-between border-b border-[#F6F6F4] pb-2">
+              <h5 className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
+                <Radio className="w-4 h-4 text-[#1a4d88]" />
                 <span>实时车载 GPS 经纬度合规核验器</span>
               </h5>
               <button
                 type="button"
                 onClick={handleRunInspection}
-                className="px-3 py-1 bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 cursor-pointer"
+                className="px-3 py-1 bg-[#111827] text-white text-xs font-bold hover:bg-[#37352F] cursor-pointer"
               >
                 执行围栏比对
               </button>
@@ -234,11 +234,11 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
 
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
               <div>
-                <label className="text-slate-500 block">核查餐车编号:</label>
+                <label className="text-[#8A9096] block">核查餐车编号:</label>
                 <select
                   value={simulatedTruckId}
                   onChange={(e) => setSimulatedTruckId(e.target.value)}
-                  className="w-full mt-1 p-2 bg-slate-50 border border-slate-300"
+                  className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB]"
                 >
                   <option value="truck-01">truck-01 (静安卓越部)</option>
                   <option value="truck-02">truck-02 (静安卓越部)</option>
@@ -248,34 +248,34 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
               </div>
 
               <div>
-                <label className="text-slate-500 block">停靠点位名称:</label>
+                <label className="text-[#8A9096] block">停靠点位名称:</label>
                 <input
                   type="text"
                   value={simulatedLocName}
                   onChange={(e) => setSimulatedLocName(e.target.value)}
-                  className="w-full mt-1 p-2 bg-slate-50 border border-slate-300"
+                  className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB]"
                 />
               </div>
 
               <div>
-                <label className="text-slate-500 block">GPS 纬度 (Lat):</label>
+                <label className="text-[#8A9096] block">GPS 纬度 (Lat):</label>
                 <input
                   type="number"
                   step="0.0001"
                   value={simulatedLat}
                   onChange={(e) => setSimulatedLat(parseFloat(e.target.value) || 0)}
-                  className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums"
+                  className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB] tabular-nums"
                 />
               </div>
 
               <div>
-                <label className="text-slate-500 block">GPS 经度 (Lng):</label>
+                <label className="text-[#8A9096] block">GPS 经度 (Lng):</label>
                 <input
                   type="number"
                   step="0.0001"
                   value={simulatedLng}
                   onChange={(e) => setSimulatedLng(parseFloat(e.target.value) || 0)}
-                  className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums"
+                  className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB] tabular-nums"
                 />
               </div>
             </div>
@@ -284,19 +284,19 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
             <div
               className={`p-3 border flex items-start gap-3 ${
                 inspectionResult.complianceStatus === 'in_bounds'
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                  ? 'bg-[#edf3ec] border-[#c4dcbc] text-[#1a3b29]'
                   : inspectionResult.complianceStatus === 'temporary_permitted'
-                  ? 'bg-blue-50 border-blue-200 text-blue-900'
-                  : 'bg-rose-50 border-rose-200 text-rose-900'
+                  ? 'bg-[#eef3fa] border-[#c9d8ec] text-[#113258]'
+                  : 'bg-[#fdf0ef] border-[#f0c9c6] text-[#66100d]'
               }`}
             >
               <div className="mt-0.5">
                 {inspectionResult.complianceStatus === 'in_bounds' ? (
-                  <ShieldCheck className="w-5 h-5 text-emerald-600" />
+                  <ShieldCheck className="w-5 h-5 text-[#2b593f]" />
                 ) : inspectionResult.complianceStatus === 'temporary_permitted' ? (
-                  <FileCheck className="w-5 h-5 text-blue-600" />
+                  <FileCheck className="w-5 h-5 text-[#1a4d88]" />
                 ) : (
-                  <ShieldAlert className="w-5 h-5 text-rose-600" />
+                  <ShieldAlert className="w-5 h-5 text-[#a01616]" />
                 )}
               </div>
               <div className="text-xs space-y-0.5">
@@ -317,7 +317,7 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
                   {inspectionResult.targetTerritoryName}
                 </p>
                 {inspectionResult.activePermitName && (
-                  <p className="font-semibold text-blue-700">
+                  <p className="font-semibold text-[#174578]">
                     生效特批令: {inspectionResult.activePermitName}
                   </p>
                 )}
@@ -328,28 +328,28 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
           {/* Grid Authorized Configs */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {configs.map((cfg) => (
-              <div key={cfg.franchiseeId} className="bg-white border border-slate-200 p-3.5 space-y-2">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                  <span className="font-bold text-xs text-slate-900">{cfg.franchiseeName}</span>
-                  <span className="text-[10px] px-2 py-0.5 bg-blue-50 text-blue-700 tabular-nums font-bold">
+              <div key={cfg.franchiseeId} className="bg-white border border-[#E2E2DF] p-3.5 space-y-2">
+                <div className="flex items-center justify-between border-b border-[#F6F6F4] pb-2">
+                  <span className="font-bold text-xs text-[#111827]">{cfg.franchiseeName}</span>
+                  <span className="text-[10px] px-2 py-0.5 bg-[#eef3fa] text-[#174578] tabular-nums font-bold">
                     半径 {cfg.radiusKm} km
                   </span>
                 </div>
-                <div className="text-xs space-y-1 text-slate-600">
-                  <p className="font-semibold text-slate-800">{cfg.authorizedTerritoryName}</p>
-                  <p className="text-[11px] text-slate-500">
-                    授权车牌: <span className="tabular-nums text-indigo-700">{cfg.assignedTruckIds.join(', ')}</span>
+                <div className="text-xs space-y-1 text-[#71767B]">
+                  <p className="font-semibold text-[#37352F]">{cfg.authorizedTerritoryName}</p>
+                  <p className="text-[11px] text-[#8A9096]">
+                    授权车牌: <span className="tabular-nums text-[#174578]">{cfg.assignedTruckIds.join(', ')}</span>
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-[#8A9096]">
                     中心坐标: <span className="tabular-nums">{cfg.centerLat}, {cfg.centerLng}</span>
                   </p>
                 </div>
-                <div className="pt-2 border-t border-slate-100 space-y-1">
-                  <span className="text-[10px] text-slate-400 font-medium block">准入核心点位:</span>
+                <div className="pt-2 border-t border-[#F6F6F4] space-y-1">
+                  <span className="text-[10px] text-[#A8A6A1] font-medium block">准入核心点位:</span>
                   {cfg.allowedGridPoints.map((pt, i) => (
-                    <div key={i} className="flex items-center justify-between text-[11px] text-slate-700">
+                    <div key={i} className="flex items-center justify-between text-[11px] text-[#5A5854]">
                       <span>• {pt.name}</span>
-                      <span className="text-[9px] px-1 bg-slate-100 text-slate-600">{pt.tag}</span>
+                      <span className="text-[9px] px-1 bg-[#F6F6F4] text-[#71767B]">{pt.tag}</span>
                     </div>
                   ))}
                 </div>
@@ -364,81 +364,81 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
         <div className="space-y-3">
           <div className="grid grid-cols-1 gap-3">
             {permits.map((p) => (
-              <div key={p.id} className="bg-white border border-slate-200 p-4 space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2">
+              <div key={p.id} className="bg-white border border-[#E2E2DF] p-4 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F6F6F4] pb-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h4 className="font-bold text-sm text-slate-900">{p.eventName}</h4>
-                      <span className="text-xs px-2 py-0.5 bg-blue-50 text-blue-700 tabular-nums font-semibold">
+                      <h4 className="font-bold text-sm text-[#111827]">{p.eventName}</h4>
+                      <span className="text-xs px-2 py-0.5 bg-[#eef3fa] text-[#174578] tabular-nums font-semibold">
                         {p.truckId}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-[#8A9096] mt-0.5">
                       报备加盟商: {p.franchiseeName} · 单号: <span className="tabular-nums">{p.id}</span>
                     </p>
                   </div>
 
                   <div className="flex items-center gap-2">
                     {p.status === 'approved' && (
-                      <span className="px-2.5 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center gap-1">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                      <span className="px-2.5 py-1 bg-[#dfe9dc] text-[#1f4230] text-xs font-bold flex items-center gap-1">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#2b593f]" />
                         已审批通过
                       </span>
                     )}
                     {p.status === 'pending' && (
-                      <span className="px-2.5 py-1 bg-amber-100 text-amber-800 text-xs font-bold flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-amber-600" />
+                      <span className="px-2.5 py-1 bg-[#f7e9c9] text-[#7a4200] text-xs font-bold flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-[#a85b00]" />
                         等待总部审核
                       </span>
                     )}
                     {p.status === 'rejected' && (
-                      <span className="px-2.5 py-1 bg-rose-100 text-rose-800 text-xs font-bold flex items-center gap-1">
-                        <X className="w-3.5 h-3.5 text-rose-600" />
+                      <span className="px-2.5 py-1 bg-[#f7dcda] text-[#751010] text-xs font-bold flex items-center gap-1">
+                        <X className="w-3.5 h-3.5 text-[#a01616]" />
                         已驳回
                       </span>
                     )}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-slate-50 p-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-[#FCFCFB] p-2.5">
                   <div>
-                    <span className="text-slate-400 block text-[10px]">出摊目标地址:</span>
-                    <strong className="text-slate-800">{p.targetLocationName}</strong>
+                    <span className="text-[#A8A6A1] block text-[10px]">出摊目标地址:</span>
+                    <strong className="text-[#37352F]">{p.targetLocationName}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px]">特批营运时间窗:</span>
-                    <strong className="text-slate-800">{p.startTime} 至 {p.endTime}</strong>
+                    <span className="text-[#A8A6A1] block text-[10px]">特批营运时间窗:</span>
+                    <strong className="text-[#37352F]">{p.startTime} 至 {p.endTime}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px]">预估出摊营业额:</span>
-                    <strong className="text-emerald-700 tabular-nums font-black">¥{p.estimatedRevenue.toLocaleString()}</strong>
+                    <span className="text-[#A8A6A1] block text-[10px]">预估出摊营业额:</span>
+                    <strong className="text-[#244c35] tabular-nums font-black">¥{p.estimatedRevenue.toLocaleString()}</strong>
                   </div>
                 </div>
 
-                <div className="text-xs text-slate-600">
+                <div className="text-xs text-[#71767B]">
                   <span>申请理由: </span>
                   <span>{p.reason}</span>
                 </div>
 
                 {p.reviewNote && (
-                  <p className="text-xs text-blue-700 bg-blue-50 p-2 border border-blue-100 font-medium">
+                  <p className="text-xs text-[#174578] bg-[#eef3fa] p-2 border border-[#dbe6f5] font-medium">
                     审批意见: {p.reviewNote} ({p.reviewedBy} · {p.reviewedAt})
                   </p>
                 )}
 
                 {context.isHqUser && p.status === 'pending' && (
-                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#F6F6F4]">
                     <button
                       type="button"
                       onClick={() => handleReviewPermit(p.id, false)}
-                      className="px-3 py-1.5 bg-rose-50 text-rose-700 text-xs cursor-pointer border border-rose-200"
+                      className="px-3 py-1.5 bg-[#fdf0ef] text-[#881313] text-xs cursor-pointer border border-[#f0c9c6]"
                     >
                       驳回申请
                     </button>
                     <button
                       type="button"
                       onClick={() => handleReviewPermit(p.id, true)}
-                      className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer shadow-xs"
+                      className="px-3 py-1.5 bg-[#2b593f] hover:bg-[#244c35] text-white font-bold text-xs cursor-pointer shadow-xs"
                     >
                       核准特批出摊
                     </button>
@@ -452,18 +452,18 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
 
       {/* SUBVIEW 3: New Permit Form */}
       {activeSubView === 'new_permit' && (
-        <form onSubmit={handleSubmitPermit} className="bg-white border border-slate-200 p-4 space-y-3 text-xs">
-          <h4 className="font-bold text-sm text-slate-900 border-b border-slate-200 pb-2">
+        <form onSubmit={handleSubmitPermit} className="bg-white border border-[#E2E2DF] p-4 space-y-3 text-xs">
+          <h4 className="font-bold text-sm text-[#111827] border-b border-[#E2E2DF] pb-2">
             提交跨区出摊 / 临时快闪活动特批报备单
           </h4>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="text-slate-600 font-medium block">申报特许分舵:</label>
+              <label className="text-[#71767B] font-medium block">申报特许分舵:</label>
               <select
                 value={permitFranId}
                 onChange={(e) => setPermitFranId(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300"
+                className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB]"
               >
                 <option value="FRAN-SH-001">静安卓越分部 (FRAN-SH-001)</option>
                 <option value="FRAN-SH-002">浦东潮玩特许部 (FRAN-SH-002)</option>
@@ -472,102 +472,102 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
             </div>
 
             <div>
-              <label className="text-slate-600 font-medium block">拟派流动餐车:</label>
+              <label className="text-[#71767B] font-medium block">拟派流动餐车:</label>
               <input
                 type="text"
                 value={permitTruckId}
                 onChange={(e) => setPermitTruckId(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums"
+                className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB] tabular-nums"
               />
             </div>
 
             <div>
-              <label className="text-slate-600 font-medium block">活动 / 赛事名称:</label>
+              <label className="text-[#71767B] font-medium block">活动 / 赛事名称:</label>
               <input
                 type="text"
                 value={eventName}
                 onChange={(e) => setEventName(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 font-semibold"
+                className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB] font-semibold"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="text-slate-600 font-medium block">目标场地详细地址:</label>
+              <label className="text-[#71767B] font-medium block">目标场地详细地址:</label>
               <input
                 type="text"
                 value={targetLocationName}
                 onChange={(e) => setTargetLocationName(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300"
+                className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB]"
               />
             </div>
 
             <div>
-              <label className="text-slate-600 font-medium block">特批活动开始时间:</label>
+              <label className="text-[#71767B] font-medium block">特批活动开始时间:</label>
               <input
                 type="text"
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums"
+                className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB] tabular-nums"
               />
             </div>
 
             <div>
-              <label className="text-slate-600 font-medium block">特批活动结束时间:</label>
+              <label className="text-[#71767B] font-medium block">特批活动结束时间:</label>
               <input
                 type="text"
                 value={endTime}
                 onChange={(e) => setEndTime(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums"
+                className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB] tabular-nums"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="text-slate-600 font-medium block">特批允许活动半径 (km):</label>
+              <label className="text-[#71767B] font-medium block">特批允许活动半径 (km):</label>
               <input
                 type="number"
                 step="0.1"
                 value={allowedRadiusKm}
                 onChange={(e) => setAllowedRadiusKm(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums"
+                className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB] tabular-nums"
               />
             </div>
 
             <div>
-              <label className="text-slate-600 font-medium block">预估营业额 (元):</label>
+              <label className="text-[#71767B] font-medium block">预估营业额 (元):</label>
               <input
                 type="number"
                 value={estimatedRevenue}
                 onChange={(e) => setEstimatedRevenue(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums"
+                className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB] tabular-nums"
               />
             </div>
 
             <div>
-              <label className="text-slate-600 font-medium block">报备事由说明:</label>
+              <label className="text-[#71767B] font-medium block">报备事由说明:</label>
               <input
                 type="text"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300"
+                className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB]"
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200">
+          <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E2E2DF]">
             <button
               type="button"
               onClick={() => setActiveSubView('permits')}
-              className="px-4 py-2 bg-slate-100 text-slate-700 text-xs cursor-pointer"
+              className="px-4 py-2 bg-[#F6F6F4] text-[#5A5854] text-xs cursor-pointer"
             >
               取消
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs cursor-pointer shadow-xs"
+              className="px-5 py-2 bg-[#1a4d88] hover:bg-[#174578] text-white font-bold text-xs cursor-pointer shadow-xs"
             >
               确认提交报备
             </button>

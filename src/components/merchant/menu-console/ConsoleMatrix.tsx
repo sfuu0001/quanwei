@@ -348,8 +348,8 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
                               <span
                                 className={`font-label-micro px-1 py-0.2 rounded-[2px] shrink-0 ${
                                   dish.preparationMode === 'quick_prefab'
-                                    ? 'bg-amber-100 text-amber-800'
-                                    : 'bg-emerald-50 text-emerald-700'
+                                    ? 'bg-[#f7e9c9] text-[#7a4200]'
+                                    : 'bg-[#edf3ec] text-[#244c35]'
                                 }`}
                                 title={
                                   dish.preparationMode === 'quick_prefab'
@@ -674,8 +674,8 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
                             <span
                               className={`font-label-micro px-1 py-0.2 rounded-[2px] ${
                                 dish.preparationMode === 'quick_prefab'
-                                  ? 'bg-amber-100 text-amber-800'
-                                  : 'bg-emerald-50 text-emerald-700'
+                                  ? 'bg-[#f7e9c9] text-[#7a4200]'
+                                  : 'bg-[#edf3ec] text-[#244c35]'
                               }`}
                             >
                               {dish.preparationMode === 'quick_prefab' ? '预制' : '现制'}

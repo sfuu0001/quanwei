@@ -72,13 +72,13 @@ export const MerchantAuditConvertToDeliveryModal: React.FC<MerchantAuditConvertT
         {/* Header */}
         <div className="p-3.5 bg-[#2f343b] text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-[2px] bg-amber-400 text-black flex items-center justify-center">
+            <div className="w-7 h-7 rounded-[2px] bg-[#c99b3a] text-black flex items-center justify-center">
               <ShieldAlert className="w-4 h-4" />
             </div>
             <div>
               <h3 className="font-bold text-sm text-white flex items-center gap-2">
                 <span>堂食转外卖专送 · 商家人工审核</span>
-                <span className="text-[10px] font-normal px-1.5 py-0.5 rounded-[2px] bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                <span className="text-[10px] font-normal px-1.5 py-0.5 rounded-[2px] bg-[#c99b3a]/20 text-[#dcbd7e] border border-[#c99b3a]/30">
                   安全分流管控
                 </span>
               </h3>
@@ -113,8 +113,8 @@ export const MerchantAuditConvertToDeliveryModal: React.FC<MerchantAuditConvertT
                 <span className="font-bold text-xs bg-[#37352f] text-white px-2 py-0.5 rounded-[2px]">
                   #{order.orderNo.replace(/^#/, '')}
                 </span>
-                <span className="text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded-[2px] flex items-center gap-1">
-                  <Utensils className="w-3 h-3 text-amber-700" />
+                <span className="text-[11px] font-bold bg-[#f7e9c9] text-[#6b3900] border border-[#dcbd7e] px-1.5 py-0.5 rounded-[2px] flex items-center gap-1">
+                  <Utensils className="w-3 h-3 text-[#8f4d00]" />
                   <span>当前渠道: 现场堂食</span>
                 </span>
               </div>
@@ -141,12 +141,12 @@ export const MerchantAuditConvertToDeliveryModal: React.FC<MerchantAuditConvertT
 
           {/* Flow Visual Step */}
           <div className="p-2.5 bg-[#f0f7f2] border border-[#c6e5d2] rounded-[3px] flex items-center justify-between text-xs">
-            <div className="flex items-center gap-1.5 text-amber-800 font-bold">
+            <div className="flex items-center gap-1.5 text-[#7a4200] font-bold">
               <Utensils className="w-3.5 h-3.5" />
               <span>现场堂食就餐</span>
             </div>
-            <ArrowRight className="w-4 h-4 text-emerald-600" />
-            <div className="flex items-center gap-1.5 text-emerald-800 font-bold">
+            <ArrowRight className="w-4 h-4 text-[#2b593f]" />
+            <div className="flex items-center gap-1.5 text-[#1f4230] font-bold">
               <Bike className="w-3.5 h-3.5" />
               <span>骑手急送专送</span>
             </div>
@@ -155,8 +155,8 @@ export const MerchantAuditConvertToDeliveryModal: React.FC<MerchantAuditConvertT
           {/* Input 1: Delivery Address */}
           <div>
             <label className="block text-xs font-bold text-[#37352f] mb-1 flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 text-emerald-600" />
-              <span>骑手配送目的地详细地址 <span className="text-red-500">*</span></span>
+              <MapPin className="w-3.5 h-3.5 text-[#2b593f]" />
+              <span>骑手配送目的地详细地址 <span className="text-[#ba1a1a]">*</span></span>
             </label>
             <input
               type="text"
@@ -187,8 +187,8 @@ export const MerchantAuditConvertToDeliveryModal: React.FC<MerchantAuditConvertT
           {/* Input 2: Customer Phone */}
           <div>
             <label className="block text-xs font-bold text-[#37352f] mb-1 flex items-center gap-1">
-              <Phone className="w-3.5 h-3.5 text-sky-600" />
-              <span>收件人联系电话 <span className="text-red-500">*</span></span>
+              <Phone className="w-3.5 h-3.5 text-[#1a4d88]" />
+              <span>收件人联系电话 <span className="text-[#ba1a1a]">*</span></span>
             </label>
             <input
               type="tel"
@@ -253,7 +253,7 @@ export const MerchantAuditConvertToDeliveryModal: React.FC<MerchantAuditConvertT
           {/* Audit Signer */}
           <div className="flex items-center justify-between text-[11px] text-[#787774] pt-1">
             <span>审核执行人: <strong className="text-black">{reviewerName}</strong></span>
-            <span className="text-emerald-700 font-medium">SOP安全风控已就绪</span>
+            <span className="text-[#244c35] font-medium">SOP安全风控已就绪</span>
           </div>
 
           {/* Footer Actions inside Form */}
@@ -270,7 +270,7 @@ export const MerchantAuditConvertToDeliveryModal: React.FC<MerchantAuditConvertT
               disabled={isSubmitting}
               className="px-4 py-1.5 bg-[#2b593f] hover:bg-[#204430] text-white rounded-[2px] font-bold text-xs flex items-center gap-1.5 shadow-2xs cursor-pointer transition active:scale-98 disabled:opacity-50"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#a3c79a]" />
               <span>{isSubmitting ? '正在分流转单...' : '审核通过 · 转为骑手专送'}</span>
             </button>
           </div>

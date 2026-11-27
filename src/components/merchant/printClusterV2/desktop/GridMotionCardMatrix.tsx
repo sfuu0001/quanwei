@@ -55,51 +55,51 @@ interface StatusTone {
 const STATUS_TONE: Record<PrinterNode['status'], StatusTone> = {
   PRINTING: {
     label: '工作中',
-    chip: 'bg-emerald-50 text-emerald-700 border-emerald-300/80',
-    dot: 'bg-emerald-500',
-    bar: 'bg-emerald-500',
-    text: 'text-emerald-700',
-    accent: 'bg-emerald-500'
+    chip: 'bg-[#edf3ec] text-[#244c35] border-[#a3c79a]/80',
+    dot: 'bg-[#4d7a45]',
+    bar: 'bg-[#4d7a45]',
+    text: 'text-[#244c35]',
+    accent: 'bg-[#4d7a45]'
   },
   STANDBY: {
     label: '待命中',
-    chip: 'bg-sky-50 text-sky-700 border-sky-300/80',
-    dot: 'bg-sky-500',
-    bar: 'bg-sky-500',
-    text: 'text-sky-700',
-    accent: 'bg-sky-500'
+    chip: 'bg-[#eef3fa] text-[#174578] border-[#adc4dd]/80',
+    dot: 'bg-[#1c5598]',
+    bar: 'bg-[#1c5598]',
+    text: 'text-[#174578]',
+    accent: 'bg-[#1c5598]'
   },
   LOW_PAPER: {
     label: '缺纸告警',
-    chip: 'bg-amber-50 text-amber-700 border-amber-300/80',
-    dot: 'bg-amber-500',
-    bar: 'bg-amber-500',
-    text: 'text-amber-700',
-    accent: 'bg-amber-500'
+    chip: 'bg-[#fdf6e3] text-[#8f4d00] border-[#dcbd7e]/80',
+    dot: 'bg-[#c26d00]',
+    bar: 'bg-[#c26d00]',
+    text: 'text-[#8f4d00]',
+    accent: 'bg-[#c26d00]'
   },
   GAP_LOCKED: {
     label: '间隙锁定',
-    chip: 'bg-violet-50 text-violet-700 border-violet-300/80',
-    dot: 'bg-violet-500',
-    bar: 'bg-violet-500',
-    text: 'text-violet-700',
-    accent: 'bg-violet-500'
+    chip: 'bg-[#eef3fa] text-[#35404e] border-[#adc4dd]/80',
+    dot: 'bg-[#4a5568]',
+    bar: 'bg-[#4a5568]',
+    text: 'text-[#35404e]',
+    accent: 'bg-[#4a5568]'
   },
   OFFLINE: {
     label: '链路离线',
-    chip: 'bg-rose-50 text-rose-700 border-rose-300/80',
-    dot: 'bg-rose-500',
-    bar: 'bg-rose-500',
-    text: 'text-rose-700',
-    accent: 'bg-rose-500'
+    chip: 'bg-[#fdf0ef] text-[#881313] border-[#e5aba6]/80',
+    dot: 'bg-[#ba1a1a]',
+    bar: 'bg-[#ba1a1a]',
+    text: 'text-[#881313]',
+    accent: 'bg-[#ba1a1a]'
   },
   UNBOUND: {
     label: '未绑定真实机',
-    chip: 'bg-amber-50 text-amber-700 border-amber-200',
-    dot: 'bg-amber-400',
-    bar: 'bg-amber-400',
-    text: 'text-amber-700',
-    accent: 'bg-amber-400'
+    chip: 'bg-[#fdf6e3] text-[#8f4d00] border-[#ecd9a8]',
+    dot: 'bg-[#c99b3a]',
+    bar: 'bg-[#c99b3a]',
+    text: 'text-[#8f4d00]',
+    accent: 'bg-[#c99b3a]'
   },
   IDLE_SLOT: {
     label: '空闲槽位',
@@ -304,7 +304,7 @@ const NodeCard: React.FC<NodeCardProps> = ({
           </div>
 
           <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[10.5px] leading-tight">
-            <Activity size={11} className="shrink-0 text-emerald-400" />
+            <Activity size={11} className="shrink-0 text-[#7fae76]" />
             <span className="min-w-0 truncate text-[#E2E2DF]" title={node.speedOrRssi}>
               {node.speedOrRssi}
             </span>
@@ -312,9 +312,9 @@ const NodeCard: React.FC<NodeCardProps> = ({
 
           {node.activeJob ? (
             <div className="mt-1 flex min-w-0 items-center gap-1.5 border-t border-white/10 pt-1 text-[10.5px] leading-tight">
-              <Zap size={11} className="shrink-0 text-amber-400" />
+              <Zap size={11} className="shrink-0 text-[#c99b3a]" />
               <span className="shrink-0 text-[#71767B]">当前任务</span>
-              <span className="min-w-0 truncate font-bold text-amber-300" title={node.activeJob}>
+              <span className="min-w-0 truncate font-bold text-[#dcbd7e]" title={node.activeJob}>
                 {node.activeJob}
               </span>
             </div>

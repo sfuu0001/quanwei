@@ -163,15 +163,15 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
           </div>
           <button
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center rounded-[3px] text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="w-7 h-7 flex items-center justify-center rounded-[3px] text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
         </div>
 
-        <div className="p-4 space-y-3 text-[12px] text-slate-700">
+        <div className="p-4 space-y-3 text-[12px] text-[#5A5854]">
           <div>
-            <label className="block text-[12px] font-semibold text-slate-600 mb-1">选择就餐/配送渠道</label>
+            <label className="block text-[12px] font-semibold text-[#71767B] mb-1">选择就餐/配送渠道</label>
             <div className="grid grid-cols-3 gap-1.5">
               <motion.button
                 type="button"
@@ -180,7 +180,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
                 className={`py-1.5 rounded-[4px] text-center text-[12px] font-medium border transition-colors cursor-pointer ${
                   type === 'dine-in'
                     ? 'border-[#006699] bg-[#006699] text-white font-bold shadow-2xs'
-                    : 'border-[#d1d5db] bg-[#FAF9F7] text-slate-700 hover:bg-white'
+                    : 'border-[#d1d5db] bg-[#FAF9F7] text-[#5A5854] hover:bg-white'
                 }`}
               >
                 堂食外摆
@@ -192,7 +192,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
                 className={`py-1.5 rounded-[4px] text-center text-[12px] font-medium border transition-colors cursor-pointer ${
                   type === 'pickup'
                     ? 'border-[#006699] bg-[#006699] text-white font-bold shadow-2xs'
-                    : 'border-[#d1d5db] bg-[#FAF9F7] text-slate-700 hover:bg-white'
+                    : 'border-[#d1d5db] bg-[#FAF9F7] text-[#5A5854] hover:bg-white'
                 }`}
               >
                 到车自提
@@ -204,7 +204,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
                 className={`py-1.5 rounded-[4px] text-center text-[12px] font-medium border transition-colors cursor-pointer ${
                   type === 'delivery'
                     ? 'border-[#006699] bg-[#006699] text-white font-bold shadow-2xs'
-                    : 'border-[#d1d5db] bg-[#FAF9F7] text-slate-700 hover:bg-white'
+                    : 'border-[#d1d5db] bg-[#FAF9F7] text-[#5A5854] hover:bg-white'
                 }`}
               >
                 外卖专送
@@ -218,7 +218,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.2 }}
             >
-              <label className="block text-[12px] font-semibold text-slate-600 mb-1">桌号与人数</label>
+              <label className="block text-[12px] font-semibold text-[#71767B] mb-1">桌号与人数</label>
               <input
                 type="text"
                 value={tableName}
@@ -236,7 +236,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
               className="space-y-2"
             >
               <div>
-                <label className="block text-[12px] font-semibold text-slate-600 mb-1">履约骑手</label>
+                <label className="block text-[12px] font-semibold text-[#71767B] mb-1">履约骑手</label>
                 <input
                   type="text"
                   value={riderName}
@@ -245,7 +245,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
                 />
               </div>
               <div>
-                <label className="block text-[12px] font-semibold text-slate-600 mb-1">送达地址</label>
+                <label className="block text-[12px] font-semibold text-[#71767B] mb-1">送达地址</label>
                 <input
                   type="text"
                   value={address}
@@ -256,7 +256,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
             </motion.div>
           )}
 
-          <div className="p-2.5 bg-[#FAF9F7] rounded-[4px] border border-[#d1d5db] text-[11px] text-slate-500">
+          <div className="p-2.5 bg-[#FAF9F7] rounded-[4px] border border-[#d1d5db] text-[11px] text-[#8A9096]">
             提示: 提交后将自动触发厨房接单、热敏打印协议及流水声效，并实时计入今日营收。
           </div>
         </div>
@@ -265,7 +265,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
           <motion.button
             whileTap={{ scale: 0.96 }}
             onClick={onClose}
-            className="px-3.5 py-1.5 rounded-[4px] bg-white border border-[#d1d5db] text-slate-700 text-[12px] font-medium hover:bg-slate-50 transition-colors cursor-pointer"
+            className="px-3.5 py-1.5 rounded-[4px] bg-white border border-[#d1d5db] text-[#5A5854] text-[12px] font-medium hover:bg-[#FCFCFB] transition-colors cursor-pointer"
           >
             取消
           </motion.button>

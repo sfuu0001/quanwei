@@ -604,8 +604,8 @@ export const RtkHubApp: React.FC<RtkHubAppProps> = ({
         />
 
         {/* 诚实标注：等位/恒温柜/告警/审计日志四态种子均为演示数据，非真实接入 */}
-        <div className="px-3 py-1.5 bg-amber-50 border-t border-amber-200 text-center">
-          <span className="text-[10px] font-bold text-amber-700">
+        <div className="px-3 py-1.5 bg-[#fdf6e3] border-t border-[#ecd9a8] text-center">
+          <span className="text-[10px] font-bold text-[#8f4d00]">
             演示数据 · 等位 / 恒温柜 / 告警 / 审计日志均为演示态，未接入真实数据源
           </span>
         </div>

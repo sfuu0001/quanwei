@@ -23,39 +23,39 @@ interface AuditActionStreamPanelProps {
 
 const PHASE_TAG_STYLES: Record<CctvPhase, { bg: string; text: string; border: string }> = {
   discovery: {
-    bg: 'bg-blue-500/15',
-    text: 'text-blue-400',
-    border: 'border-blue-500/30'
+    bg: 'bg-[#1c5598]/15',
+    text: 'text-[#7f9fc4]',
+    border: 'border-[#1c5598]/30'
   },
   selection: {
-    bg: 'bg-purple-500/15',
-    text: 'text-purple-400',
-    border: 'border-purple-500/30'
+    bg: 'bg-[#4a5568]/15',
+    text: 'text-[#8a99ad]',
+    border: 'border-[#4a5568]/30'
   },
   cart: {
-    bg: 'bg-amber-500/15',
+    bg: 'bg-[#c26d00]/15',
     text: 'text-cctv-warn',
-    border: 'border-amber-500/30'
+    border: 'border-[#c26d00]/30'
   },
   checkout: {
-    bg: 'bg-orange-500/15',
-    text: 'text-orange-400',
-    border: 'border-orange-500/30'
+    bg: 'bg-[#c26d00]/15',
+    text: 'text-[#c99b3a]',
+    border: 'border-[#c26d00]/30'
   },
   fulfillment: {
     bg: 'bg-cctv-ok/15',
     text: 'text-cctv-ok',
-    border: 'border-emerald-500/30'
+    border: 'border-[#4d7a45]/30'
   },
   kitchen: {
-    bg: 'bg-cyan-500/15',
-    text: 'text-cyan-400',
-    border: 'border-cyan-500/30'
+    bg: 'bg-[#1c5598]/15',
+    text: 'text-[#7f9fc4]',
+    border: 'border-[#1c5598]/30'
   },
   anomaly: {
-    bg: 'bg-rose-500/15',
-    text: 'text-rose-400',
-    border: 'border-rose-500/30'
+    bg: 'bg-[#ba1a1a]/15',
+    text: 'text-[#d4736d]',
+    border: 'border-[#ba1a1a]/30'
   }
 };
 
@@ -159,7 +159,7 @@ export function AuditActionStreamPanel({
                 isCurrent
                   ? 'bg-cctv-surface-3 border-cctv-signal ring-2 ring-cctv-signal/20 shadow-lg'
                   : frame.isAssistedByMerchant
-                  ? 'bg-emerald-950/20 border-emerald-500/40 hover:bg-emerald-950/30'
+                  ? 'bg-[#16301f]/20 border-[#4d7a45]/40 hover:bg-[#16301f]/30'
                   : 'bg-cctv-surface-2 border-cctv-line-3 hover:border-cctv-line-strong hover:bg-cctv-surface-3'
               }`}
             >
@@ -182,7 +182,7 @@ export function AuditActionStreamPanel({
                     </span>
                   )}
                   {frame.isKeyframe && (
-                    <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30">
+                    <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#c26d00]/20 text-[#dcbd7e] font-bold border border-[#c26d00]/30">
                       ★ {frame.keyframeLabel}
                     </span>
                   )}
@@ -213,7 +213,7 @@ export function AuditActionStreamPanel({
 
               {/* 店员代点高亮专属徽标 */}
               {frame.isAssistedByMerchant && (
-                <div className="mt-1.5 pl-1.5 flex items-center gap-1.5 p-1 bg-cctv-ok/15 border border-emerald-500/40 rounded text-[10px] text-emerald-300 font-bold">
+                <div className="mt-1.5 pl-1.5 flex items-center gap-1.5 p-1 bg-cctv-ok/15 border border-[#4d7a45]/40 rounded text-[10px] text-[#a3c79a] font-bold">
                   <span className="w-1.5 h-1.5 rounded-full bg-cctv-ok" />
                   <span>🤝 店员远程镜像代点 · 食客已授权确认</span>
                 </div>
@@ -226,7 +226,7 @@ export function AuditActionStreamPanel({
 
               {/* 犹豫/卡点预警微标 (若存在) */}
               {frame.isHesitation && (
-                <div className="mt-2 pl-1.5 flex items-center gap-1.5 p-1.5 bg-amber-950/40 border border-amber-500/30 rounded-lg text-[10px] text-amber-300">
+                <div className="mt-2 pl-1.5 flex items-center gap-1.5 p-1.5 bg-[#5e3200]/40 border border-[#c26d00]/30 rounded-lg text-[10px] text-[#dcbd7e]">
                   <AlertTriangle className="w-3 h-3 text-cctv-warn shrink-0" />
                   <span className="font-semibold">{frame.hesitationReason || '检测到规格犹豫'}</span>
                 </div>

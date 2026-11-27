@@ -192,12 +192,12 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
               {dish.name}
             </span>
             {dish.badgeText && (
-              <span className="text-[10px] bg-amber-500/30 text-amber-200 border border-amber-400/40 px-1.5 py-0.5 rounded font-semibold shrink-0">
+              <span className="text-[10px] bg-[#c26d00]/30 text-[#ecd9a8] border border-[#c99b3a]/40 px-1.5 py-0.5 rounded font-semibold shrink-0">
                 {dish.badgeText}
               </span>
             )}
             {!dish.available && (
-              <span className="text-[10px] bg-red-900/60 text-red-200 border border-red-500/40 px-1.5 py-0.5 rounded font-semibold shrink-0">
+              <span className="text-[10px] bg-[#66100d]/60 text-[#f0c9c6] border border-[#ba1a1a]/40 px-1.5 py-0.5 rounded font-semibold shrink-0">
                 沽清待上架
               </span>
             )}
@@ -256,7 +256,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
             onClick={() => setShowInfoPanel(!showInfoPanel)}
             className={`p-2 rounded-[4px] cursor-pointer transition-colors border ${
               showInfoPanel
-                ? 'bg-amber-600/80 text-white border-amber-400/50'
+                ? 'bg-[#a85b00]/80 text-white border-[#c99b3a]/50'
                 : 'bg-white/10 hover:bg-white/20 text-[#E2E2DF] hover:text-white border-white/10'
             }`}
             title={showInfoPanel ? '隐藏菜品详情面板' : '展开菜品详情面板'}
@@ -288,7 +288,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 bg-red-600/80 hover:bg-red-600 text-white rounded-[4px] cursor-pointer transition-colors shadow-sm ml-1"
+            className="p-2 bg-[#a01616]/80 hover:bg-[#a01616] text-white rounded-[4px] cursor-pointer transition-colors shadow-sm ml-1"
             title="关闭预览 (ESC)"
           >
             <X className="w-4 h-4" />
@@ -345,7 +345,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
         >
           {imageError ? (
             <div className="bg-[#111827] border border-[#5A5854] p-8 rounded-lg text-center text-[#8A9096] space-y-3 max-w-md shadow-2xl">
-              <Info className="w-12 h-12 mx-auto text-amber-500" />
+              <Info className="w-12 h-12 mx-auto text-[#c26d00]" />
               <div className="text-white font-bold text-base">{dish.name}</div>
               <p className="text-xs text-[#8A9096]">
                 图片资源载入异常，可能是网络限制或链接格式问题。
@@ -364,7 +364,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyImageUrl}
-                  className="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white rounded text-xs cursor-pointer"
+                  className="px-3 py-1.5 bg-[#a85b00] hover:bg-[#c26d00] text-white rounded text-xs cursor-pointer"
                 >
                   复制链接
                 </button>
@@ -394,7 +394,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
                 <span className="px-2 py-0.5 rounded text-[11px] bg-[#111827] text-[#E2E2DF] tabular-nums border border-[#5A5854]">
                   {dish.category} {dish.subCategoryName ? `· ${dish.subCategoryName}` : ''}
                 </span>
-                <span className="tabular-nums font-bold text-emerald-400 text-sm">
+                <span className="tabular-nums font-bold text-[#7fae76] text-sm">
                   ¥{dish.price.toFixed(2)}
                 </span>
                 {dish.originalPrice && (
@@ -406,15 +406,15 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
 
               {/* Parameters & SOP snippet */}
               <div className="flex items-center gap-2 text-xs flex-wrap text-[#E2E2DF]">
-                <span className="flex items-center gap-1 bg-red-950/60 text-red-300 border border-red-800/40 px-1.5 py-0.5 rounded text-[11px]">
-                  <Flame className="w-3 h-3 text-red-400" />
+                <span className="flex items-center gap-1 bg-[#570c0a]/60 text-[#e5aba6] border border-[#751010]/40 px-1.5 py-0.5 rounded text-[11px]">
+                  <Flame className="w-3 h-3 text-[#d4736d]" />
                   <span>{dish.spicinessLevel || '标准辣度'}</span>
                 </span>
-                <span className="bg-amber-950/60 text-amber-300 border border-amber-800/40 px-1.5 py-0.5 rounded text-[11px]">
+                <span className="bg-[#5e3200]/60 text-[#dcbd7e] border border-[#7a4200]/40 px-1.5 py-0.5 rounded text-[11px]">
                   {dish.flavor || '秘制风味'}
                 </span>
-                <span className="flex items-center gap-1 bg-emerald-950/60 text-emerald-300 border border-emerald-800/40 px-1.5 py-0.5 rounded text-[11px]">
-                  <ChefHat className="w-3 h-3 text-emerald-400" />
+                <span className="flex items-center gap-1 bg-[#16301f]/60 text-[#a3c79a] border border-[#1f4230]/40 px-1.5 py-0.5 rounded text-[11px]">
+                  <ChefHat className="w-3 h-3 text-[#7fae76]" />
                   <span>{dish.cookingStyle || '炭火现烤'}</span>
                 </span>
                 <span className="flex items-center gap-1 text-[#8A9096] tabular-nums text-[11px]">
@@ -434,7 +434,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
                   {dish.customTags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-[10px] text-amber-400 bg-amber-950/40 border border-amber-800/40 px-1 rounded"
+                      className="text-[10px] text-[#c99b3a] bg-[#5e3200]/40 border border-[#7a4200]/40 px-1 rounded"
                     >
                       #{tag}
                     </span>
@@ -448,7 +448,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
               <button
                 type="button"
                 onClick={() => setIsUploadModalOpen(true)}
-                className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-[3px] font-semibold text-xs flex items-center gap-1.5 cursor-pointer border border-emerald-600 transition-colors shadow-xs"
+                className="px-3 py-1.5 bg-[#244c35] hover:bg-[#2b593f] text-white rounded-[3px] font-semibold text-xs flex items-center gap-1.5 cursor-pointer border border-[#2b593f] transition-colors shadow-xs"
                 title="重新上传或从图库更换此菜品图片"
               >
                 <Upload className="w-3.5 h-3.5" />
@@ -464,7 +464,7 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
                   }}
                   className="px-3 py-1.5 bg-[#111827] hover:bg-[#5A5854] text-white rounded-[3px] font-semibold text-xs flex items-center gap-1.5 cursor-pointer border border-[#5A5854] transition-colors shadow-xs"
                 >
-                  <Sliders className="w-3.5 h-3.5 text-emerald-400" />
+                  <Sliders className="w-3.5 h-3.5 text-[#7fae76]" />
                   <span>配置参数</span>
                 </button>
               )}
@@ -480,18 +480,18 @@ export const DishImagePreviewModal: React.FC<DishImagePreviewModalProps> = ({
                   }}
                   className={`px-3 py-1.5 rounded-[3px] font-semibold text-xs flex items-center gap-1.5 cursor-pointer border transition-colors shadow-xs ${
                     dish.available
-                      ? 'bg-emerald-950/80 text-emerald-300 border-emerald-700 hover:bg-emerald-900'
-                      : 'bg-red-950/80 text-red-300 border-red-700 hover:bg-red-900'
+                      ? 'bg-[#16301f]/80 text-[#a3c79a] border-[#244c35] hover:bg-[#1a3b29]'
+                      : 'bg-[#570c0a]/80 text-[#e5aba6] border-[#881313] hover:bg-[#66100d]'
                   }`}
                 >
                   {dish.available ? (
                     <>
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#7fae76]" />
                       <span>在售中 (点击沽清)</span>
                     </>
                   ) : (
                     <>
-                      <XCircle className="w-3.5 h-3.5 text-red-400" />
+                      <XCircle className="w-3.5 h-3.5 text-[#d4736d]" />
                       <span>已沽清 (点击上架)</span>
                     </>
                   )}

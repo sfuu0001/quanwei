@@ -83,7 +83,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
     <div className="flex flex-col gap-2.5 animate-intro-up pb-6 text-[#1a1c1b]">
       {/* 1. 工控遥测微仪表面板 (Telemetry Telemetry Deck) */}
       <section className="bg-white rounded-[6px] border border-[#d1d5db] p-2.5 shadow-2xs flex flex-col gap-2">
-        <div className="flex items-center justify-between text-slate-500">
+        <div className="flex items-center justify-between text-[#8A9096]">
           <div className="flex items-center gap-1.5">
             <span className="material-symbols-outlined text-[14px] text-[#006494]">memory</span>
             <span className="tabular-nums text-[9px] uppercase text-[#0f172a] font-bold tracking-wider">
@@ -99,43 +99,43 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
         {/* 核心指标网格: 3列紧凑工控卡 */}
         <div className="grid grid-cols-3 gap-1.5">
           <div className="bg-[#FAF9F7] rounded-[4px] border border-[#e2e8f0] p-1.5 flex flex-col justify-between">
-            <span className="tabular-nums text-[8.5px] text-slate-500 truncate font-bold">RTK-5G 延时</span>
+            <span className="tabular-nums text-[8.5px] text-[#8A9096] truncate font-bold">RTK-5G 延时</span>
             <div className="flex items-baseline gap-1 mt-0.5">
               <span className="tabular-nums text-[14px] text-[#0f172a] font-extrabold tracking-tight">11.4</span>
-              <span className="tabular-nums text-[8px] text-slate-400">ms</span>
+              <span className="tabular-nums text-[8px] text-[#A8A6A1]">ms</span>
             </div>
-            <div className="w-full bg-slate-200 h-1 rounded-full overflow-hidden mt-1">
+            <div className="w-full bg-[#E2E2DF] h-1 rounded-full overflow-hidden mt-1">
               <div className="bg-[#059669] h-full w-[88%]" />
             </div>
           </div>
 
           <div className="bg-[#FAF9F7] rounded-[4px] border border-[#e2e8f0] p-1.5 flex flex-col justify-between">
-            <span className="tabular-nums text-[8.5px] text-slate-500 truncate font-bold">峰值工单吞吐</span>
+            <span className="tabular-nums text-[8.5px] text-[#8A9096] truncate font-bold">峰值工单吞吐</span>
             <div className="flex items-baseline gap-1 mt-0.5">
               <span className="tabular-nums text-[14px] text-[#0f172a] font-extrabold tracking-tight">7</span>
-              <span className="tabular-nums text-[8px] text-slate-400">笔待裁</span>
+              <span className="tabular-nums text-[8px] text-[#A8A6A1]">笔待裁</span>
             </div>
-            <div className="w-full bg-slate-200 h-1 rounded-full overflow-hidden mt-1">
-              <div className="bg-amber-500 h-full w-[65%]" />
+            <div className="w-full bg-[#E2E2DF] h-1 rounded-full overflow-hidden mt-1">
+              <div className="bg-[#c26d00] h-full w-[65%]" />
             </div>
           </div>
 
           <div className="bg-[#FAF9F7] rounded-[4px] border border-[#e2e8f0] p-1.5 flex flex-col justify-between">
-            <span className="tabular-nums text-[8.5px] text-slate-500 truncate font-bold">瞬时流水总额</span>
+            <span className="tabular-nums text-[8.5px] text-[#8A9096] truncate font-bold">瞬时流水总额</span>
             <div className="flex items-baseline gap-0.5 mt-0.5">
-              <span className="tabular-nums text-[8.5px] text-slate-500">¥</span>
+              <span className="tabular-nums text-[8.5px] text-[#8A9096]">¥</span>
               <span className="tabular-nums text-[14px] text-[#0f172a] font-extrabold tracking-tight truncate">
                 1,081.00
               </span>
             </div>
-            <div className="w-full bg-slate-200 h-1 rounded-full overflow-hidden mt-1">
+            <div className="w-full bg-[#E2E2DF] h-1 rounded-full overflow-hidden mt-1">
               <div className="bg-[#006494] h-full w-[94%]" />
             </div>
           </div>
         </div>
 
         {/* 微型折线波形与心跳插槽 */}
-        <div className="flex items-center justify-between pt-0.5 tabular-nums text-[8.5px] text-slate-500 border-t border-slate-100">
+        <div className="flex items-center justify-between pt-0.5 tabular-nums text-[8.5px] text-[#8A9096] border-t border-[#F6F6F4]">
           <div className="flex items-center gap-1.5">
             <span>波特率: 500K</span>
             <span>•</span>
@@ -172,7 +172,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                 className={`shrink-0 px-2.5 py-1 rounded-[4px] font-bold text-[10.5px] flex items-center gap-1 cursor-pointer transition-all border ${
                   isActive
                     ? 'bg-[#006494] text-white border-[#006494] shadow-2xs'
-                    : 'bg-white text-slate-600 border-[#e2e8f0] hover:bg-slate-50'
+                    : 'bg-white text-[#71767B] border-[#e2e8f0] hover:bg-[#FCFCFB]'
                 }`}
               >
                 <span>{tab.label}</span>
@@ -181,10 +181,10 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                     isActive
                       ? 'bg-white/20 text-white'
                       : tab.isAlert
-                      ? 'bg-rose-100 text-rose-700'
+                      ? 'bg-[#f7dcda] text-[#881313]'
                       : tab.isWarn
-                      ? 'bg-amber-100 text-amber-800'
-                      : 'bg-slate-100 text-slate-600'
+                      ? 'bg-[#f7e9c9] text-[#7a4200]'
+                      : 'bg-[#F6F6F4] text-[#71767B]'
                   }`}
                 >
                   {tab.count}
@@ -213,8 +213,8 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                 }}
                 className={`flex-1 py-1 rounded-[3px] text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-all ${
                   isActive
-                    ? 'bg-white text-[#006494] shadow-2xs border border-slate-200'
-                    : 'text-slate-500 hover:text-slate-800'
+                    ? 'bg-white text-[#006494] shadow-2xs border border-[#E2E2DF]'
+                    : 'text-[#8A9096] hover:text-[#37352F]'
                 }`}
               >
                 <span className="material-symbols-outlined text-[12px]">{ch.icon}</span>
@@ -246,9 +246,9 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
               sound.playCompleteChime();
               showToast(`🖨️ 批量出票 ${selectedIds.length || 5} 笔 (双联打印机输出)`);
             }}
-            className="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-[3px] text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+            className="px-2 py-1 bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] rounded-[3px] text-[10px] font-bold flex items-center gap-1 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[12px] text-slate-500">print</span>
+            <span className="material-symbols-outlined text-[12px] text-[#8A9096]">print</span>
             <span>双联小票</span>
           </button>
           <button
@@ -257,9 +257,9 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
               sound.playCompleteChime();
               showToast(`📢 已向现场广播 ${selectedIds.length || 5} 笔工单通告`);
             }}
-            className="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-[3px] text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+            className="px-2 py-1 bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] rounded-[3px] text-[10px] font-bold flex items-center gap-1 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[12px] text-amber-600">campaign</span>
+            <span className="material-symbols-outlined text-[12px] text-[#a85b00]">campaign</span>
             <span>广播通告</span>
           </button>
           <button
@@ -268,7 +268,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
               sound.playTick();
               showToast(`已发起 ${selectedIds.length || 5} 笔快速退单裁决流程`);
             }}
-            className="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-[#be123c] border border-rose-200 rounded-[3px] text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+            className="px-2 py-1 bg-[#fdf0ef] hover:bg-[#f7dcda] text-[#be123c] border border-[#f0c9c6] rounded-[3px] text-[10px] font-bold flex items-center gap-1 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[12px]">cancel</span>
             <span>批量批退</span>
@@ -286,7 +286,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
         }`}>
           <div
             onClick={() => toggleDrawer('7078')}
-            className="px-2.5 py-2 flex items-center justify-between gap-1.5 cursor-pointer select-none hover:bg-slate-50"
+            className="px-2.5 py-2 flex items-center justify-between gap-1.5 cursor-pointer select-none hover:bg-[#FCFCFB]"
           >
             <div className="flex items-center gap-1.5 min-w-0">
               <input
@@ -310,19 +310,19 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                   expand_more
                 </span>
               </button>
-              <span className="px-1 py-0.2 bg-slate-100 rounded text-[9px] font-bold text-slate-600 shrink-0">
+              <span className="px-1 py-0.2 bg-[#F6F6F4] rounded text-[9px] font-bold text-[#71767B] shrink-0">
                 堂食 A2
               </span>
-              <span className="text-[10.5px] text-slate-500 truncate">和牛汉堡·等3件</span>
+              <span className="text-[10.5px] text-[#8A9096] truncate">和牛汉堡·等3件</span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <span className="tabular-nums text-[11.5px] text-[#0f172a] font-extrabold">¥248.00</span>
-              <span className="px-1.5 py-0.5 rounded tabular-nums text-[9px] bg-emerald-50 text-[#047857] border border-emerald-200 flex items-center gap-0.5 font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="px-1.5 py-0.5 rounded tabular-nums text-[9px] bg-[#edf3ec] text-[#047857] border border-[#c4dcbc] flex items-center gap-0.5 font-bold">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] animate-pulse" />
                 KDS制作
               </span>
               <span
-                className={`material-symbols-outlined text-[16px] text-slate-400 transition-transform duration-200 ${
+                className={`material-symbols-outlined text-[16px] text-[#A8A6A1] transition-transform duration-200 ${
                   expandedDrawers['7078'] ? 'rotate-180' : ''
                 }`}
               >
@@ -333,7 +333,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
 
           {/* 行内原生功能穿透条 (Zero Floating) */}
           {expandedDrillId === 'DIN-7078' && (
-            <div className="px-2 py-1 bg-[#FAF9F7] border-t border-slate-100">
+            <div className="px-2 py-1 bg-[#FAF9F7] border-t border-[#F6F6F4]">
               <OrderInlineDrillStrip
                 orderId="DIN-7078"
                 currentView="timeline-pass"
@@ -345,9 +345,9 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
           )}
 
           {/* 快捷操作带 */}
-          <div className="px-2.5 pb-1.5 pt-0.5 flex items-center justify-between gap-1 bg-[#FAF9F7] border-t border-slate-100">
-            <div className="flex items-center gap-1 tabular-nums text-[9px] text-slate-500">
-              <span className="material-symbols-outlined text-[11px] text-emerald-600">skillet</span>
+          <div className="px-2.5 pb-1.5 pt-0.5 flex items-center justify-between gap-1 bg-[#FAF9F7] border-t border-[#F6F6F4]">
+            <div className="flex items-center gap-1 tabular-nums text-[9px] text-[#8A9096]">
+              <span className="material-symbols-outlined text-[11px] text-[#2b593f]">skillet</span>
               <span>工位: 扒炉02# (已耗8m)</span>
             </div>
             <div className="flex items-center gap-1.5">
@@ -357,7 +357,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                   sound.playTick();
                   showToast('已向堂食 A2 桌呼叫取餐通知');
                 }}
-                className="px-2 py-0.5 rounded bg-white border border-slate-200 hover:border-slate-300 text-slate-700 font-bold text-[9.5px] cursor-pointer"
+                className="px-2 py-0.5 rounded bg-white border border-[#E2E2DF] hover:border-[#D3D1CB] text-[#5A5854] font-bold text-[9.5px] cursor-pointer"
               >
                 呼叫取餐
               </button>
@@ -377,38 +377,38 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
 
           {/* 展开抽屉 7078 */}
           {expandedDrawers['7078'] && (
-            <div className="px-2.5 py-2 bg-[#FAF9F7] border-t border-slate-200 flex flex-col gap-2 animate-intro-down">
-              <div className="flex items-center justify-between tabular-nums text-[9px] text-slate-500 pb-1 border-b border-slate-200">
+            <div className="px-2.5 py-2 bg-[#FAF9F7] border-t border-[#E2E2DF] flex flex-col gap-2 animate-intro-down">
+              <div className="flex items-center justify-between tabular-nums text-[9px] text-[#8A9096] pb-1 border-b border-[#E2E2DF]">
                 <span>存证哈希: 0x9AF2...77C1</span>
                 <span className="text-[#059669] font-bold">RTK定位点: TRUCK-DECK-A2</span>
               </div>
               {/* 菜品明细清单 */}
-              <div className="flex flex-col gap-1 bg-white p-2 rounded border border-slate-200">
+              <div className="flex flex-col gap-1 bg-white p-2 rounded border border-[#E2E2DF]">
                 <div className="flex justify-between items-center text-[10.5px]">
-                  <span className="text-slate-800 font-medium">1x 熟成黑毛和牛双层汉堡 (五分熟/黑松露酱)</span>
-                  <span className="tabular-nums font-bold text-slate-900">¥168.00</span>
+                  <span className="text-[#37352F] font-medium">1x 熟成黑毛和牛双层汉堡 (五分熟/黑松露酱)</span>
+                  <span className="tabular-nums font-bold text-[#111827]">¥168.00</span>
                 </div>
                 <div className="flex justify-between items-center text-[10.5px]">
-                  <span className="text-slate-800 font-medium">1x 松露帕玛森现切粗薯条 (香草盐)</span>
-                  <span className="tabular-nums font-bold text-slate-900">¥42.00</span>
+                  <span className="text-[#37352F] font-medium">1x 松露帕玛森现切粗薯条 (香草盐)</span>
+                  <span className="tabular-nums font-bold text-[#111827]">¥42.00</span>
                 </div>
                 <div className="flex justify-between items-center text-[10.5px]">
-                  <span className="text-slate-800 font-medium">1x 冷萃精酿气泡茶 (无糖/少冰)</span>
-                  <span className="tabular-nums font-bold text-slate-900">¥38.00</span>
+                  <span className="text-[#37352F] font-medium">1x 冷萃精酿气泡茶 (无糖/少冰)</span>
+                  <span className="tabular-nums font-bold text-[#111827]">¥38.00</span>
                 </div>
               </div>
               {/* 履约工控时间轴 */}
               <div className="grid grid-cols-4 gap-1 text-center tabular-nums text-[8.5px]">
-                <div className="p-1 bg-white border border-slate-200 rounded text-emerald-700 font-bold">
-                  11:34:10<br /><span className="text-slate-400 font-normal">扫码入队</span>
+                <div className="p-1 bg-white border border-[#E2E2DF] rounded text-[#244c35] font-bold">
+                  11:34:10<br /><span className="text-[#A8A6A1] font-normal">扫码入队</span>
                 </div>
-                <div className="p-1 bg-white border border-slate-200 rounded text-emerald-700 font-bold">
-                  11:34:12<br /><span className="text-slate-400 font-normal">KDS分单</span>
+                <div className="p-1 bg-white border border-[#E2E2DF] rounded text-[#244c35] font-bold">
+                  11:34:12<br /><span className="text-[#A8A6A1] font-normal">KDS分单</span>
                 </div>
-                <div className="p-1 bg-white border border-slate-200 rounded text-emerald-700 font-bold">
-                  11:36:50<br /><span className="text-slate-400 font-normal">扒炉起火</span>
+                <div className="p-1 bg-white border border-[#E2E2DF] rounded text-[#244c35] font-bold">
+                  11:36:50<br /><span className="text-[#A8A6A1] font-normal">扒炉起火</span>
                 </div>
-                <div className="p-1 bg-slate-100 rounded text-slate-500">
+                <div className="p-1 bg-[#F6F6F4] rounded text-[#8A9096]">
                   预计 11:45<br />传菜出闸
                 </div>
               </div>
@@ -416,14 +416,14 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={() => showToast('已保存修改备注')}
-                  className="px-2 py-1 bg-white border border-slate-200 text-slate-700 rounded text-[9.5px] font-bold cursor-pointer"
+                  className="px-2 py-1 bg-white border border-[#E2E2DF] text-[#5A5854] rounded text-[9.5px] font-bold cursor-pointer"
                 >
                   修改备注
                 </button>
                 <button
                   type="button"
                   onClick={() => showToast('已将 #DIN-7078 记录整单报损')}
-                  className="px-2 py-1 bg-rose-50 border border-rose-200 text-rose-700 rounded text-[9.5px] font-bold cursor-pointer"
+                  className="px-2 py-1 bg-[#fdf0ef] border border-[#f0c9c6] text-[#881313] rounded text-[9.5px] font-bold cursor-pointer"
                 >
                   整单报损
                 </button>
@@ -440,7 +440,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
         }`}>
           <div
             onClick={() => toggleDrawer('98215')}
-            className="px-2.5 py-2 flex items-center justify-between gap-1.5 cursor-pointer select-none hover:bg-slate-50"
+            className="px-2.5 py-2 flex items-center justify-between gap-1.5 cursor-pointer select-none hover:bg-[#FCFCFB]"
           >
             <div className="flex items-center gap-1.5 min-w-0">
               <input
@@ -464,18 +464,18 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                   expand_more
                 </span>
               </button>
-              <span className="px-1 py-0.2 bg-slate-100 rounded text-[9px] font-bold text-slate-600 shrink-0">
+              <span className="px-1 py-0.2 bg-[#F6F6F4] rounded text-[9px] font-bold text-[#71767B] shrink-0">
                 美团专送
               </span>
-              <span className="text-[10.5px] text-slate-500 truncate">骑手陈志远(距车420m)</span>
+              <span className="text-[10.5px] text-[#8A9096] truncate">骑手陈志远(距车420m)</span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <span className="tabular-nums text-[11.5px] text-[#0f172a] font-extrabold">¥307.00</span>
-              <span className="px-1.5 py-0.5 rounded tabular-nums text-[9px] bg-emerald-50 text-[#047857] border border-emerald-200 flex items-center gap-0.5 font-bold">
+              <span className="px-1.5 py-0.5 rounded tabular-nums text-[9px] bg-[#edf3ec] text-[#047857] border border-[#c4dcbc] flex items-center gap-0.5 font-bold">
                 <span className="material-symbols-outlined text-[10px]">device_thermostat</span>63.8℃
               </span>
               <span
-                className={`material-symbols-outlined text-[16px] text-slate-400 transition-transform duration-200 ${
+                className={`material-symbols-outlined text-[16px] text-[#A8A6A1] transition-transform duration-200 ${
                   expandedDrawers['98215'] ? 'rotate-180' : ''
                 }`}
               >
@@ -486,7 +486,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
 
           {/* 行内原生功能穿透条 (Zero Floating) */}
           {expandedDrillId === '98215' && (
-            <div className="px-2 py-1 bg-[#FAF9F7] border-t border-slate-100">
+            <div className="px-2 py-1 bg-[#FAF9F7] border-t border-[#F6F6F4]">
               <OrderInlineDrillStrip
                 orderId="98215"
                 currentView="timeline-pass"
@@ -498,8 +498,8 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
           )}
 
           {/* 快捷操作带 */}
-          <div className="px-2.5 pb-1.5 pt-0.5 flex items-center justify-between gap-1 bg-[#FAF9F7] border-t border-slate-100">
-            <div className="flex items-center gap-1 tabular-nums text-[9px] text-slate-500">
+          <div className="px-2.5 pb-1.5 pt-0.5 flex items-center justify-between gap-1 bg-[#FAF9F7] border-t border-[#F6F6F4]">
+            <div className="flex items-center gap-1 tabular-nums text-[9px] text-[#8A9096]">
               <span className="material-symbols-outlined text-[11px] text-[#006494]">near_me</span>
               <span>预计到车时间: 11:44:20 (剩余2m)</span>
             </div>
@@ -510,7 +510,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                   sound.playTick();
                   showToast('已调出骑手实时 GPS 卫星轨迹');
                 }}
-                className="px-2 py-0.5 rounded bg-white border border-slate-200 hover:border-slate-300 text-slate-700 font-bold text-[9.5px] flex items-center gap-0.5 cursor-pointer"
+                className="px-2 py-0.5 rounded bg-white border border-[#E2E2DF] hover:border-[#D3D1CB] text-[#5A5854] font-bold text-[9.5px] flex items-center gap-0.5 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[11px]">map</span>
                 <span>轨迹</span>
@@ -531,8 +531,8 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
 
           {/* 展开抽屉 98215 */}
           {expandedDrawers['98215'] && (
-            <div className="px-2.5 py-2 bg-[#FAF9F7] border-t border-slate-200 flex flex-col gap-2 animate-intro-down">
-              <div className="flex items-center justify-between tabular-nums text-[9px] text-slate-500 pb-1 border-b border-slate-200">
+            <div className="px-2.5 py-2 bg-[#FAF9F7] border-t border-[#E2E2DF] flex flex-col gap-2 animate-intro-down">
+              <div className="flex items-center justify-between tabular-nums text-[9px] text-[#8A9096] pb-1 border-b border-[#E2E2DF]">
                 <span>保温箱箱号: SMART-BOX #12</span>
                 <span className="text-[#059669] font-bold">恒温锁扣: 正常闭锁</span>
               </div>
@@ -557,12 +557,12 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                   <text fill="#747876" fontFamily="JetBrains Mono" fontSize="7" x="5" y="44">MIN 60℃</text>
                 </svg>
               </div>
-              <div className="flex justify-between items-center text-slate-600 tabular-nums text-[9.5px]">
+              <div className="flex justify-between items-center text-[#71767B] tabular-nums text-[9.5px]">
                 <span>骑手电话: 138-****-9104 (虚拟号)</span>
                 <button
                   type="button"
                   onClick={() => showToast('已重推双联打印小票')}
-                  className="px-2 py-0.5 bg-white border border-slate-200 rounded text-slate-800 font-bold cursor-pointer"
+                  className="px-2 py-0.5 bg-white border border-[#E2E2DF] rounded text-[#37352F] font-bold cursor-pointer"
                 >
                   重推打印小票
                 </button>
@@ -579,7 +579,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
         }`}>
           <div
             onClick={() => toggleDrawer('6688')}
-            className="px-2.5 py-2 flex items-center justify-between gap-1.5 cursor-pointer select-none hover:bg-slate-50"
+            className="px-2.5 py-2 flex items-center justify-between gap-1.5 cursor-pointer select-none hover:bg-[#FCFCFB]"
           >
             <div className="flex items-center gap-1.5 min-w-0">
               <input
@@ -603,18 +603,18 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                   expand_more
                 </span>
               </button>
-              <span className="px-1 py-0.2 bg-slate-100 rounded text-[9px] font-bold text-slate-600 shrink-0">
+              <span className="px-1 py-0.2 bg-[#F6F6F4] rounded text-[9px] font-bold text-[#71767B] shrink-0">
                 柜位 B-04
               </span>
-              <span className="text-[10.5px] text-slate-500 truncate">恒温仓 65.4℃ · 车号粤B·9810</span>
+              <span className="text-[10.5px] text-[#8A9096] truncate">恒温仓 65.4℃ · 车号粤B·9810</span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <span className="tabular-nums text-[11.5px] text-[#0f172a] font-extrabold">¥106.00</span>
-              <span className="px-1.5 py-0.5 rounded tabular-nums text-[9px] bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-0.5 font-bold">
+              <span className="px-1.5 py-0.5 rounded tabular-nums text-[9px] bg-[#fdf6e3] text-[#7a4200] border border-[#ecd9a8] flex items-center gap-0.5 font-bold">
                 待客提取
               </span>
               <span
-                className={`material-symbols-outlined text-[16px] text-slate-400 transition-transform duration-200 ${
+                className={`material-symbols-outlined text-[16px] text-[#A8A6A1] transition-transform duration-200 ${
                   expandedDrawers['6688'] ? 'rotate-180' : ''
                 }`}
               >
@@ -625,7 +625,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
 
           {/* 行内原生功能穿透条 (Zero Floating) */}
           {expandedDrillId === 'PK-6688' && (
-            <div className="px-2 py-1 bg-[#FAF9F7] border-t border-slate-100">
+            <div className="px-2 py-1 bg-[#FAF9F7] border-t border-[#F6F6F4]">
               <OrderInlineDrillStrip
                 orderId="PK-6688"
                 currentView="timeline-pass"
@@ -637,9 +637,9 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
           )}
 
           {/* 快捷操作带 */}
-          <div className="px-2.5 pb-1.5 pt-0.5 flex items-center justify-between gap-1 bg-[#FAF9F7] border-t border-slate-100">
-            <div className="flex items-center gap-1 tabular-nums text-[9px] text-slate-500">
-              <span className="material-symbols-outlined text-[11px] text-amber-600">lock_clock</span>
+          <div className="px-2.5 pb-1.5 pt-0.5 flex items-center justify-between gap-1 bg-[#FAF9F7] border-t border-[#F6F6F4]">
+            <div className="flex items-center gap-1 tabular-nums text-[9px] text-[#8A9096]">
+              <span className="material-symbols-outlined text-[11px] text-[#a85b00]">lock_clock</span>
               <span>取餐码: 8819 (已入柜12m)</span>
             </div>
             <div className="flex items-center gap-1.5">
@@ -649,7 +649,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                   sound.playLockerBeep();
                   showToast('🔓 遥控弹柜门 B-04 成功！');
                 }}
-                className="px-2 py-0.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-bold text-[9.5px] flex items-center gap-0.5 cursor-pointer"
+                className="px-2 py-0.5 rounded bg-[#fdf6e3] hover:bg-[#f7e9c9] border border-[#ecd9a8] text-[#7a4200] font-bold text-[9.5px] flex items-center gap-0.5 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[11px]">door_open</span>
                 <span>远程弹柜</span>
@@ -670,18 +670,18 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
 
           {/* 展开抽屉 6688 */}
           {expandedDrawers['6688'] && (
-            <div className="px-2.5 py-2 bg-[#FAF9F7] border-t border-slate-200 flex flex-col gap-2 animate-intro-down">
-              <div className="bg-white p-2 rounded border border-slate-200 flex flex-col gap-1 text-[10.5px]">
+            <div className="px-2.5 py-2 bg-[#FAF9F7] border-t border-[#E2E2DF] flex flex-col gap-2 animate-intro-down">
+              <div className="bg-white p-2 rounded border border-[#E2E2DF] flex flex-col gap-1 text-[10.5px]">
                 <div className="flex justify-between">
-                  <span className="text-slate-800">2x 墨西哥辣味肉酱热狗卷</span>
+                  <span className="text-[#37352F]">2x 墨西哥辣味肉酱热狗卷</span>
                   <span className="tabular-nums font-bold">¥64.00</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-800">1x 炙烤金枪鱼塔可拼盘</span>
+                  <span className="text-[#37352F]">1x 炙烤金枪鱼塔可拼盘</span>
                   <span className="tabular-nums font-bold">¥42.00</span>
                 </div>
               </div>
-              <div className="flex items-center justify-between tabular-nums text-[9px] text-slate-500">
+              <div className="flex items-center justify-between tabular-nums text-[9px] text-[#8A9096]">
                 <span>CAN总线电磁锁控状态: 0x01 LOCKED</span>
                 <button
                   type="button"
@@ -699,11 +699,11 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
         <div className={`bg-white rounded-[4px] border shadow-2xs overflow-hidden transition-all ${
           drilledOrderId && 'IN-1002'.includes(drilledOrderId.replace(/^#/, ''))
             ? 'border-[#006494] ring-2 ring-[#006494]/30'
-            : 'border-rose-300 ring-1 ring-rose-500/15'
+            : 'border-[#e5aba6] ring-1 ring-[#ba1a1a]/15'
         }`}>
           <div
             onClick={() => toggleDrawer('1002')}
-            className="px-2.5 py-2 flex items-center justify-between gap-1.5 cursor-pointer select-none bg-rose-50/40 hover:bg-rose-50"
+            className="px-2.5 py-2 flex items-center justify-between gap-1.5 cursor-pointer select-none bg-[#fdf0ef]/40 hover:bg-[#fdf0ef]"
           >
             <div className="flex items-center gap-1.5 min-w-0">
               <input
@@ -711,7 +711,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                 checked={selectedIds.includes('1002')}
                 onChange={() => toggleSelectOne('1002')}
                 onClick={(e) => e.stopPropagation()}
-                className="w-3.5 h-3.5 rounded-xs accent-rose-600 shrink-0 cursor-pointer"
+                className="w-3.5 h-3.5 rounded-xs accent-[#a01616] shrink-0 cursor-pointer"
               />
               <button
                 type="button"
@@ -719,26 +719,26 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                   e.stopPropagation();
                   handleToggleDrill('IN-1002');
                 }}
-                className="tabular-nums text-[11px] font-extrabold text-rose-700 hover:underline flex items-center gap-0.5 cursor-pointer shrink-0"
+                className="tabular-nums text-[11px] font-extrabold text-[#881313] hover:underline flex items-center gap-0.5 cursor-pointer shrink-0"
                 title="点击展开全域功能穿透"
               >
                 <span>#IN-1002</span>
-                <span className={`material-symbols-outlined text-[13px] text-rose-700 transition-transform ${expandedDrillId === 'IN-1002' ? 'rotate-180' : ''}`}>
+                <span className={`material-symbols-outlined text-[13px] text-[#881313] transition-transform ${expandedDrillId === 'IN-1002' ? 'rotate-180' : ''}`}>
                   expand_more
                 </span>
               </button>
-              <span className="px-1 py-0.2 bg-rose-100 border border-rose-200 rounded text-[9px] font-bold text-rose-700 shrink-0">
+              <span className="px-1 py-0.2 bg-[#f7dcda] border border-[#f0c9c6] rounded text-[9px] font-bold text-[#881313] shrink-0">
                 调度死锁
               </span>
-              <span className="text-[10.5px] text-rose-600 font-bold truncate">超时未响应 6m42s</span>
+              <span className="text-[10.5px] text-[#a01616] font-bold truncate">超时未响应 6m42s</span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <span className="tabular-nums text-[11.5px] text-rose-700 font-extrabold">¥158.00</span>
-              <span className="px-1.5 py-0.5 rounded tabular-nums text-[9px] bg-rose-600 text-white font-extrabold">
+              <span className="tabular-nums text-[11.5px] text-[#881313] font-extrabold">¥158.00</span>
+              <span className="px-1.5 py-0.5 rounded tabular-nums text-[9px] bg-[#a01616] text-white font-extrabold">
                 BLOCKED
               </span>
               <span
-                className={`material-symbols-outlined text-[16px] text-slate-400 transition-transform duration-200 ${
+                className={`material-symbols-outlined text-[16px] text-[#A8A6A1] transition-transform duration-200 ${
                   expandedDrawers['1002'] ? 'rotate-180' : ''
                 }`}
               >
@@ -749,7 +749,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
 
           {/* 行内原生功能穿透条 (Zero Floating) */}
           {expandedDrillId === 'IN-1002' && (
-            <div className="px-2 py-1 bg-[#FAF9F7] border-t border-slate-100">
+            <div className="px-2 py-1 bg-[#FAF9F7] border-t border-[#F6F6F4]">
               <OrderInlineDrillStrip
                 orderId="IN-1002"
                 currentView="timeline-pass"
@@ -761,8 +761,8 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
           )}
 
           {/* 快捷操作带 */}
-          <div className="px-2.5 pb-1.5 pt-0.5 flex items-center justify-between gap-1 bg-rose-50/60 border-t border-rose-100">
-            <div className="flex items-center gap-1 tabular-nums text-[9px] text-rose-700">
+          <div className="px-2.5 pb-1.5 pt-0.5 flex items-center justify-between gap-1 bg-[#fdf0ef]/60 border-t border-[#f7dcda]">
+            <div className="flex items-center gap-1 tabular-nums text-[9px] text-[#881313]">
               <span className="material-symbols-outlined text-[11px]">warning</span>
               <span>原因: POS网关与主干CAN通信超时重试耗尽</span>
             </div>
@@ -773,7 +773,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                   sound.playTick();
                   showToast('已直接原路退款 ¥158.00 并解除死锁');
                 }}
-                className="px-2 py-0.5 rounded bg-white border border-rose-200 hover:bg-rose-50 text-rose-700 font-bold text-[9.5px] cursor-pointer"
+                className="px-2 py-0.5 rounded bg-white border border-[#f0c9c6] hover:bg-[#fdf0ef] text-[#881313] font-bold text-[9.5px] cursor-pointer"
               >
                 撤单并退款
               </button>
@@ -783,7 +783,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                   sound.playCompleteChime();
                   showToast('⚡ 人工强制覆盖接单 #IN-1002 成功！');
                 }}
-                className="px-2.5 py-0.5 rounded bg-rose-600 hover:bg-rose-700 text-white font-bold text-[9.5px] flex items-center gap-0.5 cursor-pointer shadow-2xs"
+                className="px-2.5 py-0.5 rounded bg-[#a01616] hover:bg-[#881313] text-white font-bold text-[9.5px] flex items-center gap-0.5 cursor-pointer shadow-2xs"
               >
                 <span className="material-symbols-outlined text-[11px]">bolt</span>
                 <span>强制接单</span>
@@ -793,9 +793,9 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
 
           {/* 展开抽屉 1002 */}
           {expandedDrawers['1002'] && (
-            <div className="px-2.5 py-2 bg-rose-50/30 border-t border-rose-200 flex flex-col gap-1.5 animate-intro-down">
-              <div className="p-2 rounded bg-white border border-rose-200 tabular-nums text-[9px] text-slate-700 flex flex-col gap-0.5">
-                <div className="text-rose-700 font-bold">EXCEPTION DUMP // ERROR CODE: E_DISPATCH_TIMEOUT_05</div>
+            <div className="px-2.5 py-2 bg-[#fdf0ef]/30 border-t border-[#f0c9c6] flex flex-col gap-1.5 animate-intro-down">
+              <div className="p-2 rounded bg-white border border-[#f0c9c6] tabular-nums text-[9px] text-[#5A5854] flex flex-col gap-0.5">
+                <div className="text-[#881313] font-bold">EXCEPTION DUMP // ERROR CODE: E_DISPATCH_TIMEOUT_05</div>
                 <div>堆栈: Kernel.Dispatcher.Allocate() -&gt; Timeout waiting for ACK from UR-TRUCK#04-CAN</div>
                 <div>订单建立时间: 11:35:27 | 自动熔断保护中</div>
               </div>
@@ -811,7 +811,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
         }`}>
           <div
             onClick={() => toggleDrawer('5510')}
-            className="px-2.5 py-2 flex items-center justify-between gap-1.5 cursor-pointer select-none hover:bg-slate-50"
+            className="px-2.5 py-2 flex items-center justify-between gap-1.5 cursor-pointer select-none hover:bg-[#FCFCFB]"
           >
             <div className="flex items-center gap-1.5 min-w-0">
               <input
@@ -835,18 +835,18 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                   expand_more
                 </span>
               </button>
-              <span className="px-1 py-0.2 bg-slate-100 rounded text-[9px] font-bold text-slate-600 shrink-0">
+              <span className="px-1 py-0.2 bg-[#F6F6F4] rounded text-[9px] font-bold text-[#71767B] shrink-0">
                 售后申请
               </span>
-              <span className="text-[10.5px] text-slate-500 truncate">客诉封口漏汤 (附照片2张)</span>
+              <span className="text-[10.5px] text-[#8A9096] truncate">客诉封口漏汤 (附照片2张)</span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <span className="tabular-nums text-[11.5px] text-[#0f172a] font-extrabold">¥92.00</span>
-              <span className="px-1.5 py-0.5 rounded tabular-nums text-[9px] bg-amber-50 text-amber-800 border border-amber-200 font-bold">
+              <span className="px-1.5 py-0.5 rounded tabular-nums text-[9px] bg-[#fdf6e3] text-[#7a4200] border border-[#ecd9a8] font-bold">
                 待店长裁决
               </span>
               <span
-                className={`material-symbols-outlined text-[16px] text-slate-400 transition-transform duration-200 ${
+                className={`material-symbols-outlined text-[16px] text-[#A8A6A1] transition-transform duration-200 ${
                   expandedDrawers['5510'] ? 'rotate-180' : ''
                 }`}
               >
@@ -857,7 +857,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
 
           {/* 行内原生功能穿透条 (Zero Floating) */}
           {expandedDrillId === 'RF-5510' && (
-            <div className="px-2 py-1 bg-[#FAF9F7] border-t border-slate-100">
+            <div className="px-2 py-1 bg-[#FAF9F7] border-t border-[#F6F6F4]">
               <OrderInlineDrillStrip
                 orderId="RF-5510"
                 currentView="timeline-pass"
@@ -869,9 +869,9 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
           )}
 
           {/* 快捷操作带 */}
-          <div className="px-2.5 pb-1.5 pt-0.5 flex items-center justify-between gap-1 bg-[#FAF9F7] border-t border-slate-100">
-            <div className="flex items-center gap-1 tabular-nums text-[9px] text-slate-500">
-              <span className="material-symbols-outlined text-[11px] text-amber-600">image</span>
+          <div className="px-2.5 pb-1.5 pt-0.5 flex items-center justify-between gap-1 bg-[#FAF9F7] border-t border-[#F6F6F4]">
+            <div className="flex items-center gap-1 tabular-nums text-[9px] text-[#8A9096]">
+              <span className="material-symbols-outlined text-[11px] text-[#a85b00]">image</span>
               <span>证据已哈希验真 · 用户信誉评级: A+</span>
             </div>
             <div className="flex items-center gap-1.5">
@@ -881,7 +881,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
                   sound.playTick();
                   showToast('已驳回退款并告知原因 #RF-5510');
                 }}
-                className="px-2 py-0.5 rounded bg-white border border-slate-200 hover:border-slate-300 text-slate-700 font-bold text-[9.5px] cursor-pointer"
+                className="px-2 py-0.5 rounded bg-white border border-[#E2E2DF] hover:border-[#D3D1CB] text-[#5A5854] font-bold text-[9.5px] cursor-pointer"
               >
                 驳回并释疑
               </button>
@@ -901,33 +901,33 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
 
           {/* 展开抽屉 5510 */}
           {expandedDrawers['5510'] && (
-            <div className="px-2.5 py-2 bg-[#FAF9F7] border-t border-slate-200 flex flex-col gap-2 animate-intro-down">
+            <div className="px-2.5 py-2 bg-[#FAF9F7] border-t border-[#E2E2DF] flex flex-col gap-2 animate-intro-down">
               <div className="flex items-center gap-2">
                 <img
-                  className="w-14 h-14 rounded object-cover border border-slate-200 shrink-0"
+                  className="w-14 h-14 rounded object-cover border border-[#E2E2DF] shrink-0"
                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEQy6BDtOSM8U9rCq17X-Eqyr4lgdnQ65Jcn_x-JeOFV0VlJJtu0fLgjqOtJ473Wgy-vFuxuLpe-4TeyUeUSo3erl3zS1vt_3vf4Xy4wwpU_CyBDRo1rJjkncck5tOEOsLIUH_8ygu3lgBDQYRsC2aVMnqIq89zO9mFmQHxvG80KtrRlVsXHxrsGGVTQEA8LPKgddxK_bahtktmzozWDL9oK2qyowf3AQ481-kgQcMV21nUN34n9_Z"
                   alt="外卖包装浸染照片"
                 />
                 <img
-                  className="w-14 h-14 rounded object-cover border border-slate-200 shrink-0"
+                  className="w-14 h-14 rounded object-cover border border-[#E2E2DF] shrink-0"
                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtKtDX1wY9HrUsYUiR6eQW_DUpCM19w3mf_Uom4W_Q_-fz4S5g0udG-G-a6Ppt4YvZ-LgVo4Ko8RO1oiXGAACO6v6NHnqyRs4zWwk6BnB8Pb8h3htvHs5EsPsJwW4OAFTCJtD-iiDANimo8RiKDaoGs2Q7ZZlFmzBHHa_tX7rCehWMIFWzuAL5iu40pHs1l9MdGZwGqf5UeMKbQ2BjcKFWtPAYwrxo0ZjfvhaSdmNFeVNyDLQCpB4h"
                   alt="封口破损特写照片"
                 />
-                <div className="flex-1 flex flex-col justify-between tabular-nums text-[9px] text-slate-600 leading-tight">
+                <div className="flex-1 flex flex-col justify-between tabular-nums text-[9px] text-[#71767B] leading-tight">
                   <span>客诉: "汤全洒在牛排盒上了，完全无法食用，要求全额退款及补发优惠券。"</span>
-                  <span className="text-slate-400 mt-1">封口机编号: UR-SEALER-01</span>
+                  <span className="text-[#A8A6A1] mt-1">封口机编号: UR-SEALER-01</span>
                 </div>
               </div>
-              <div className="flex items-center justify-between pt-1 border-t border-slate-200">
+              <div className="flex items-center justify-between pt-1 border-t border-[#E2E2DF]">
                 <button
                   type="button"
                   onClick={() => showToast('已成功补发 ¥20 优惠券补偿')}
-                  className="px-2 py-0.5 bg-white border border-slate-200 rounded font-bold text-[9.5px] text-[#006494] flex items-center gap-1 cursor-pointer"
+                  className="px-2 py-0.5 bg-white border border-[#E2E2DF] rounded font-bold text-[9.5px] text-[#006494] flex items-center gap-1 cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-[12px]">credit_card_heart</span>
                   <span>补偿赠券(¥20)</span>
                 </button>
-                <span className="tabular-nums text-[9px] text-slate-400">风控评分: 低欺诈风险 (0.02)</span>
+                <span className="tabular-nums text-[9px] text-[#A8A6A1]">风控评分: 低欺诈风险 (0.02)</span>
               </div>
             </div>
           )}
@@ -946,7 +946,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
               CAN-BUS 500K LIVE FRAME INSPECTOR
             </span>
           </div>
-          <div className="flex items-center gap-1 tabular-nums text-[8.5px] text-slate-400">
+          <div className="flex items-center gap-1 tabular-nums text-[8.5px] text-[#A8A6A1]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#059669] animate-pulse" />
             <span>{isConsoleOpen ? '收拢实时日志' : '展开实时日志'}</span>
             <span className={`material-symbols-outlined text-[13px] transition-transform ${isConsoleOpen ? 'rotate-180' : ''}`}>
@@ -957,27 +957,27 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
 
         {/* 日志滚动窗口 */}
         {isConsoleOpen && (
-          <div className="flex flex-col gap-1 tabular-nums text-[8.5px] overflow-y-auto max-h-28 pt-1 border-t border-slate-800">
+          <div className="flex flex-col gap-1 tabular-nums text-[8.5px] overflow-y-auto max-h-28 pt-1 border-t border-[#37352F]">
             {isBufferCleared ? (
-              <div className="text-slate-500 py-1">[BUFFER CLEARED] 监视器侦听中...</div>
+              <div className="text-[#8A9096] py-1">[BUFFER CLEARED] 监视器侦听中...</div>
             ) : (
               <>
-                <div className="flex items-center justify-between text-slate-400">
+                <div className="flex items-center justify-between text-[#A8A6A1]">
                   <span className="text-[#00d4ff]">[11:42:08.102]</span>
                   <span className="tabular-nums">ID:0x18FEF100 DLC:8 DATA: 01 4F 3C 00 A2 00 24 80</span>
                   <span className="text-[#059669]">ACK_OK</span>
                 </div>
-                <div className="flex items-center justify-between text-slate-300">
+                <div className="flex items-center justify-between text-[#D3D1CB]">
                   <span className="text-[#00d4ff]">[11:42:08.784]</span>
                   <span className="tabular-nums">ID:0x18EAFF00 DLC:3 DATA: 5B 04 65</span>
                   <span className="text-[#059669]">TEMP_63.8C</span>
                 </div>
-                <div className="flex items-center justify-between text-rose-400 font-bold">
-                  <span className="text-rose-400">[11:42:09.014]</span>
+                <div className="flex items-center justify-between text-[#d4736d] font-bold">
+                  <span className="text-[#d4736d]">[11:42:09.014]</span>
                   <span className="tabular-nums">ID:0x18FEE201 DLC:8 DATA: FF EE 05 00 00 00 00 00</span>
                   <span>RETRY_TIMEOUT</span>
                 </div>
-                <div className="flex items-center justify-between text-slate-400">
+                <div className="flex items-center justify-between text-[#A8A6A1]">
                   <span className="text-[#00d4ff]">[11:42:09.120]</span>
                   <span className="tabular-nums">ID:0x18FECA00 DLC:4 DATA: 00 00 00 01</span>
                   <span className="text-[#059669]">HEARTBEAT_ACK</span>
@@ -987,7 +987,7 @@ export const TimelinePassWorkspace: React.FC<TimelinePassWorkspaceProps> = ({
           </div>
         )}
 
-        <div className="flex items-center justify-between pt-1 tabular-nums text-[8.5px] text-slate-400 border-t border-slate-800">
+        <div className="flex items-center justify-between pt-1 tabular-nums text-[8.5px] text-[#A8A6A1] border-t border-[#37352F]">
           <span>帧计数: 84,209 FRAMES</span>
           <button
             type="button"

@@ -299,7 +299,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
           </span>
           <span
             className={`w-2 h-2 rounded-full shrink-0 ${
-              scan.running ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500'
+              scan.running ? 'bg-[#c26d00] animate-pulse' : 'bg-[#4d7a45]'
             }`}
           />
         </span>
@@ -308,10 +308,10 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
           {scan.running ? (
             <>
               <span className="relative inline-flex items-center justify-center w-3.5 h-3.5 shrink-0">
-                <Radar className="w-3.5 h-3.5 text-amber-600 animate-ping absolute inset-0" />
-                <Radar className="w-3.5 h-3.5 text-amber-600 relative" />
+                <Radar className="w-3.5 h-3.5 text-[#a85b00] animate-ping absolute inset-0" />
+                <Radar className="w-3.5 h-3.5 text-[#a85b00] relative" />
               </span>
-              <button type="button" className={`${BTN} border-amber-500 text-amber-600 ring-1.5 ring-amber-500/15`} onClick={scan.cancel}>
+              <button type="button" className={`${BTN} border-[#c26d00] text-[#a85b00] ring-1.5 ring-[#c26d00]/15`} onClick={scan.cancel}>
                 <X className="w-3.5 h-3.5 shrink-0" />
                 取消扫描
               </button>
@@ -350,7 +350,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
         {/* 进度条宽度直接来自真实计数，不做匀速假动画 */}
         <div className="mt-1.5 h-1 w-full rounded-full bg-[#F6F6F4] overflow-hidden">
           <div
-            className="h-full rounded-full bg-emerald-500 transition-[width] duration-normal"
+            className="h-full rounded-full bg-[#4d7a45] transition-[width] duration-normal"
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -384,8 +384,8 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
               <span
                 className={`${BADGE} ${
                   hostReport.bridgeOnline
-                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80'
-                    : 'bg-amber-50 text-amber-700 border border-amber-200/80'
+                    ? 'bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc]/80'
+                    : 'bg-[#fdf6e3] text-[#8f4d00] border border-[#ecd9a8]/80'
                 }`}
               >
                 本机打印桥 {hostReport.bridgeOnline ? '在线' : '离线'}
@@ -404,9 +404,9 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                     key={String(key)}
                     className={`${BADGE} ${
                       st === 'verified'
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80'
+                        ? 'bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc]/80'
                         : st === 'blocked'
-                          ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
+                          ? 'bg-[#fdf6e3] text-[#8f4d00] border border-[#ecd9a8]/80'
                           : st === 'absent'
                             ? 'bg-[#FCFCFB] text-[#8A9096] border border-[#E2E2DF]/80'
                             : 'bg-[#FCFCFB] text-[#5A5854] border border-[#E2E2DF]/80'
@@ -454,7 +454,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
               />
               <button
                 type="button"
-                className={`${BTN} border-emerald-600 text-emerald-700 ring-1.5 ring-emerald-600/15 shrink-0`}
+                className={`${BTN} border-[#2b593f] text-[#244c35] ring-1.5 ring-[#2b593f]/15 shrink-0`}
                 disabled={manualBusy}
                 onClick={() => void runManualProbe()}
               >
@@ -479,7 +479,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
           <span className="text-[11px] font-bold text-[#111827] whitespace-nowrap shrink-0">
             设备 × 接口
           </span>
-          <span className={`${BADGE} bg-amber-50 text-amber-700 border border-amber-200/80`}>
+          <span className={`${BADGE} bg-[#fdf6e3] text-[#8f4d00] border border-[#ecd9a8]/80`}>
             保鲜 {FRESHNESS_MS / 1000} 秒
           </span>
         </div>
@@ -516,7 +516,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                             {deviceLabel(d)}
                           </span>
                           {requiresUserGrant(d.protocol) && !sessionOk && (
-                            <span className={`${BADGE} bg-amber-50 text-amber-700 border border-amber-200/80`}>
+                            <span className={`${BADGE} bg-[#fdf6e3] text-[#8f4d00] border border-[#ecd9a8]/80`}>
                               授权已失效
                             </span>
                           )}
@@ -570,7 +570,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                         </span>
                       </div>
                       {requiresUserGrant(d.protocol) && !sessionOk && (
-                        <span className={`${BADGE} bg-amber-50 text-amber-700 border border-amber-200/80`}>
+                        <span className={`${BADGE} bg-[#fdf6e3] text-[#8f4d00] border border-[#ecd9a8]/80`}>
                           授权已失效
                         </span>
                       )}
@@ -638,7 +638,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -4, scale: 0.98 }}
                   transition={{ duration: 0.14 }}
-                  className="absolute right-0 top-full z-50 mt-1.5 w-[240px] rounded-xl backdrop-blur-xl bg-white/92 border border-[#E2E2DF]/90 shadow-xl shadow-neutral-950/10 p-1.5"
+                  className="absolute right-0 top-full z-50 mt-1.5 w-[240px] rounded-xl backdrop-blur-xl bg-white/92 border border-[#E2E2DF]/90 shadow-xl shadow-[#001020]/10 p-1.5"
                 >
                   {deviceList.length === 0 ? (
                     <p className="px-2.5 py-2 text-[11px] text-[#71767B]">尚无已链接设备</p>
@@ -661,7 +661,7 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                         >
                           <Printer className="w-3.5 h-3.5 shrink-0" />
                           <span className="text-[11px] truncate min-w-0">{deviceLabel(d)}</span>
-                          {selected && <Check className="w-3.5 h-3.5 shrink-0 ml-auto text-emerald-700" />}
+                          {selected && <Check className="w-3.5 h-3.5 shrink-0 ml-auto text-[#244c35]" />}
                         </button>
                       );
                     })
@@ -710,9 +710,9 @@ export const InterfaceMatrixPanel: React.FC<InterfaceMatrixPanelProps> = ({
                 key={`${f.ip}:${f.port}`}
                 className={`${BADGE} tabular-nums ${
                   f.state === 'verified'
-                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80'
+                    ? 'bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc]/80'
                     : f.state === 'blocked'
-                      ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
+                      ? 'bg-[#fdf6e3] text-[#8f4d00] border border-[#ecd9a8]/80'
                       : f.state === 'absent'
                         ? 'bg-[#FCFCFB] text-[#8A9096] border border-[#E2E2DF]/80'
                         : 'bg-[#FCFCFB] text-[#5A5854] border border-[#E2E2DF]/80'

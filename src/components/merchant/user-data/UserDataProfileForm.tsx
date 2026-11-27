@@ -165,7 +165,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
                 type="text"
                 value={user.nickname}
                 onChange={(e) => handleFieldChange('nickname', e.target.value)}
-                className="w-48 text-right font-bold text-[#111827] border-b border-dashed border-[#E2E2DF] focus:border-emerald-500 focus:outline-none bg-transparent whitespace-nowrap"
+                className="w-48 text-right font-bold text-[#111827] border-b border-dashed border-[#E2E2DF] focus:border-[#4d7a45] focus:outline-none bg-transparent whitespace-nowrap"
               />
             </div>
 
@@ -293,7 +293,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
               <select
                 value={user.membershipTier}
                 onChange={(e) => handleFieldChange('membershipTier', e.target.value)}
-                className="h-7 px-2 bg-[#FCFCFB] rounded-[1px] border border-[#E2E2DF] font-bold text-[#111827] text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500 whitespace-nowrap"
+                className="h-7 px-2 bg-[#FCFCFB] rounded-[1px] border border-[#E2E2DF] font-bold text-[#111827] text-xs focus:outline-none focus:ring-1 focus:ring-[#4d7a45] whitespace-nowrap"
               >
                 <option value="standard">普通食客 (Standard)</option>
                 <option value="vip_silver">银卡会员 (VIP Silver)</option>
@@ -309,7 +309,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
                 onClick={() => handleFieldChange('isVIPActive', !user.isVIPActive)}
                 className={`px-2.5 py-1 rounded-[1px] text-[11px] font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap ${
                   user.isVIPActive
-                    ? 'bg-amber-500 text-white'
+                    ? 'bg-[#c26d00] text-white'
                     : 'bg-[#E2E2DF] text-[#5A5854]'
                 }`}
               >
@@ -324,7 +324,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
               <select
                 value={user.gender || 'secret'}
                 onChange={(e) => handleFieldChange('gender', e.target.value)}
-                className="h-7 px-2 bg-[#FCFCFB] rounded-[1px] border border-[#E2E2DF] font-medium text-[#111827] text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500 whitespace-nowrap"
+                className="h-7 px-2 bg-[#FCFCFB] rounded-[1px] border border-[#E2E2DF] font-medium text-[#111827] text-xs focus:outline-none focus:ring-1 focus:ring-[#4d7a45] whitespace-nowrap"
               >
                 <option value="male">男士 (Male)</option>
                 <option value="female">女士 (Female)</option>
@@ -350,7 +350,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
                 type="text"
                 value={user.bio || ''}
                 onChange={(e) => handleFieldChange('bio', e.target.value)}
-                className="w-56 text-right font-medium text-[#111827] border-b border-dashed border-[#E2E2DF] focus:border-emerald-500 focus:outline-none bg-transparent whitespace-nowrap truncate"
+                className="w-56 text-right font-medium text-[#111827] border-b border-dashed border-[#E2E2DF] focus:border-[#4d7a45] focus:outline-none bg-transparent whitespace-nowrap truncate"
                 placeholder="食客偏好备忘..."
               />
             </div>
@@ -372,7 +372,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
           {/* 辣度 */}
           <div className="py-2.5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-1.5">
-              <Flame className="w-3.5 h-3.5 text-rose-500" />
+              <Flame className="w-3.5 h-3.5 text-[#ba1a1a]" />
               <span className="font-bold text-[#5A5854] whitespace-nowrap">辣度偏好</span>
             </div>
             <select
@@ -390,7 +390,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
           {/* 餐具 */}
           <div className="py-2.5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-1.5">
-              <Utensils className="w-3.5 h-3.5 text-emerald-600" />
+              <Utensils className="w-3.5 h-3.5 text-[#2b593f]" />
               <span className="font-bold text-[#5A5854] whitespace-nowrap">餐具选项</span>
             </div>
             <select
@@ -412,7 +412,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
               value={user.preferences?.dietaryNote || ''}
               onChange={(e) => handlePrefChange('dietaryNote', e.target.value)}
               placeholder="例如: 微辣, 不要香菜, 海鲜少油"
-              className="w-48 text-right font-medium text-[#111827] border-b border-dashed border-[#E2E2DF] focus:border-emerald-500 focus:outline-none bg-transparent whitespace-nowrap truncate"
+              className="w-48 text-right font-medium text-[#111827] border-b border-dashed border-[#E2E2DF] focus:border-[#4d7a45] focus:outline-none bg-transparent whitespace-nowrap truncate"
             />
           </div>
 
@@ -423,7 +423,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
               type="button"
               onClick={() => handlePrefChange('autoApplyCoupons', !user.preferences?.autoApplyCoupons)}
               className={`w-10 h-5 rounded-[1px] transition-colors relative cursor-pointer ${
-                user.preferences?.autoApplyCoupons ? 'bg-emerald-600' : 'bg-[#E2E2DF]'
+                user.preferences?.autoApplyCoupons ? 'bg-[#2b593f]' : 'bg-[#E2E2DF]'
               }`}
             >
               <span
@@ -441,7 +441,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
               type="button"
               onClick={() => handlePrefChange('radarTracking', !user.preferences?.radarTracking)}
               className={`w-10 h-5 rounded-[1px] transition-colors relative cursor-pointer ${
-                user.preferences?.radarTracking ? 'bg-emerald-600' : 'bg-[#E2E2DF]'
+                user.preferences?.radarTracking ? 'bg-[#2b593f]' : 'bg-[#E2E2DF]'
               }`}
             >
               <span
@@ -459,7 +459,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
               type="button"
               onClick={() => handlePrefChange('smsNotification', !user.preferences?.smsNotification)}
               className={`w-10 h-5 rounded-[1px] transition-colors relative cursor-pointer ${
-                user.preferences?.smsNotification ? 'bg-emerald-600' : 'bg-[#E2E2DF]'
+                user.preferences?.smsNotification ? 'bg-[#2b593f]' : 'bg-[#E2E2DF]'
               }`}
             >
               <span
@@ -482,7 +482,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
                 <span className="text-[10px] text-[#8A9096] font-bold block whitespace-nowrap">
                   当前储值余额
                 </span>
-                <span className="text-xl font-black tabular-nums text-emerald-400 whitespace-nowrap">
+                <span className="text-xl font-black tabular-nums text-[#7fae76] whitespace-nowrap">
                   ¥{user.balance.toFixed(2)}
                 </span>
               </div>
@@ -494,7 +494,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
                 <span className="text-[10px] text-[#8A9096] font-bold block whitespace-nowrap">
                   当前可用积分
                 </span>
-                <span className="text-xl font-black tabular-nums text-amber-400 whitespace-nowrap">
+                <span className="text-xl font-black tabular-nums text-[#c99b3a] whitespace-nowrap">
                   {user.points.toLocaleString()}
                 </span>
               </div>
@@ -508,7 +508,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
             className="p-3 bg-white rounded-[1px] border border-[#E2E2DF] space-y-2 text-xs shadow-xs"
           >
             <div className="font-bold text-[#111827] flex items-center gap-1.5 whitespace-nowrap">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+              <Sparkles className="w-3.5 h-3.5 text-[#2b593f]" />
               <span>商家后台资产快捷调整 (表单)</span>
             </div>
 
@@ -602,7 +602,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
 
                     <div
                       className={`tabular-nums font-bold text-xs shrink-0 whitespace-nowrap ${
-                        tx.amount >= 0 ? 'text-emerald-600' : 'text-[#111827]'
+                        tx.amount >= 0 ? 'text-[#2b593f]' : 'text-[#111827]'
                       }`}
                     >
                       {tx.amount >= 0 ? `+${tx.amount.toFixed(2)}` : tx.amount.toFixed(2)}
@@ -626,7 +626,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
             <button
               type="button"
               onClick={() => setShowAddAddr(!showAddAddr)}
-              className="text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap"
+              className="text-[#244c35] hover:text-[#1f4230] font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{showAddAddr ? '收起表单' : '新增收货地址'}</span>
@@ -753,7 +753,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
                         {addr.name} ({addr.phone})
                       </span>
                       {addr.isDefault && (
-                        <span className="text-[9px] font-bold px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded-[1px] tabular-nums whitespace-nowrap shrink-0">
+                        <span className="text-[9px] font-bold px-1.5 py-0.2 bg-[#dfe9dc] text-[#1f4230] rounded-[1px] tabular-nums whitespace-nowrap shrink-0">
                           默认地址
                         </span>
                       )}
@@ -776,7 +776,7 @@ export const UserDataProfileForm: React.FC<UserDataProfileFormProps> = ({
                     <button
                       type="button"
                       onClick={() => handleDeleteAddr(addr.id)}
-                      className="p-1 text-[#8A9096] hover:text-rose-600 rounded-[1px] hover:bg-rose-50 cursor-pointer"
+                      className="p-1 text-[#8A9096] hover:text-[#a01616] rounded-[1px] hover:bg-[#fdf0ef] cursor-pointer"
                       title="删除地址"
                     >
                       <Trash2 className="w-3.5 h-3.5" />

@@ -2188,8 +2188,8 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
           }`}>
             {/* Left: System Readiness & Connectivity */}
             <div className="flex items-center gap-2 lg:gap-3 min-w-0">
-              <div className="flex items-center gap-1 text-emerald-700 font-semibold shrink-0">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <div className="flex items-center gap-1 text-[#244c35] font-semibold shrink-0">
+                <span className="w-2 h-2 rounded-full bg-[#4d7a45] animate-pulse" />
                 <span>POS 实时联机</span>
               </div>
               <span className="text-[#d3d1cb]">|</span>
@@ -2197,19 +2197,19 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
                 <Truck className="w-3 h-3 text-[#2b593f]" />
                 <span className="truncate">{getUnifiedTruckName(selectedTruckId, 'standard')}</span>
                 <span className={`text-[9.5px] px-1 py-0.1 rounded tabular-nums ${
-                  businessStatus.isOpen ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                  businessStatus.isOpen ? 'bg-[#dfe9dc] text-[#1f4230]' : 'bg-[#f7dcda] text-[#751010]'
                 }`}>
                   {businessStatus.isOpen ? '营业中' : '已打烊'}
                 </span>
               </div>
               <span className="text-[#d3d1cb] hidden lg:inline">|</span>
               <div className="hidden lg:flex items-center gap-1 text-text-muted shrink-0">
-                <Cloud className="w-3 h-3 text-sky-600" />
+                <Cloud className="w-3 h-3 text-[#1a4d88]" />
                 <span>腾讯云 CloudBase 已就绪</span>
               </div>
               <span className="text-[#d3d1cb] hidden xl:inline">|</span>
               <div className="hidden xl:flex items-center gap-1 text-text-muted shrink-0">
-                <Barcode className="w-3 h-3 text-emerald-600" />
+                <Barcode className="w-3 h-3 text-[#2b593f]" />
                 <span>扫码枪即插即用</span>
               </div>
             </div>

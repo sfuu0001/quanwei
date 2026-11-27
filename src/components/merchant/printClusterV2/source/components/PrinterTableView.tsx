@@ -102,7 +102,7 @@ export const PrinterTableView: React.FC<PrinterTableViewProps> = ({
                       <div
                         className={`w-6 h-6 rounded-[2px] flex items-center justify-center ${
                           isLowPaper
-                            ? 'bg-amber-50 text-[#B45309] anim-warning-shake'
+                            ? 'bg-[#fdf6e3] text-[#B45309] anim-warning-shake'
                             : isOffline
                             ? 'bg-[#ffdad6] text-[#ba1a1a]'
                             : 'bg-[#006494]/10 text-[#006494]'
@@ -244,7 +244,7 @@ export const PrinterTableView: React.FC<PrinterTableViewProps> = ({
                       {printer.type === 'drink' && (
                         <>
                           <button
-                            className="h-6 px-2 bg-white border border-[#D97706] text-[#92400E] font-bold hover:bg-amber-50 rounded-[2px] text-[11px] cursor-pointer"
+                            className="h-6 px-2 bg-white border border-[#D97706] text-[#92400E] font-bold hover:bg-[#fdf6e3] rounded-[2px] text-[11px] cursor-pointer"
                             onClick={() => onRefillPaper(printer)}
                           >
                             换卷

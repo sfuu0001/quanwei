@@ -318,8 +318,8 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
               onClick={() => setActiveTab('members')}
               className={`px-3 py-1 text-xs font-medium rounded-full cursor-pointer whitespace-nowrap shrink-0 transition bg-white border ${
                 activeTab === 'members'
-                  ? 'border-zinc-900 text-zinc-900 font-semibold shadow-2xs'
-                  : 'border-[#e6e6e4] text-[#5a5854] hover:text-zinc-900 hover:border-zinc-300 hover:bg-slate-50'
+                  ? 'border-[#111827] text-[#111827] font-semibold shadow-2xs'
+                  : 'border-[#e6e6e4] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
               }`}
             >
               会员档案名册 ({members.length})
@@ -329,8 +329,8 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
               onClick={() => setActiveTab('recharges')}
               className={`px-3 py-1 text-xs font-medium rounded-full cursor-pointer whitespace-nowrap shrink-0 transition bg-white border ${
                 activeTab === 'recharges'
-                  ? 'border-zinc-900 text-zinc-900 font-semibold shadow-2xs'
-                  : 'border-[#e6e6e4] text-[#5a5854] hover:text-zinc-900 hover:border-zinc-300 hover:bg-slate-50'
+                  ? 'border-[#111827] text-[#111827] font-semibold shadow-2xs'
+                  : 'border-[#e6e6e4] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
               }`}
             >
               储值充赠明细流水 ({recharges.length})
@@ -340,8 +340,8 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
               onClick={() => setActiveTab('rules')}
               className={`px-3 py-1 text-xs font-medium rounded-full cursor-pointer whitespace-nowrap shrink-0 transition bg-white border ${
                 activeTab === 'rules'
-                  ? 'border-zinc-900 text-zinc-900 font-semibold shadow-2xs'
-                  : 'border-[#e6e6e4] text-[#5a5854] hover:text-zinc-900 hover:border-zinc-300 hover:bg-slate-50'
+                  ? 'border-[#111827] text-[#111827] font-semibold shadow-2xs'
+                  : 'border-[#e6e6e4] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
               }`}
             >
               等级折扣与充值规则配置

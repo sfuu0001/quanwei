@@ -706,7 +706,7 @@ export const MerchantMarketingHub: React.FC<MerchantMarketingHubProps> = ({ show
                 }
                 className={`px-3 py-1 rounded-console text-xs font-bold cursor-pointer transition border ${
                   stackingSettings.autoPickBestCombo
-                    ? 'bg-dark-container text-white border-blue-600'
+                    ? 'bg-dark-container text-white border-[#1a4d88]'
                     : 'bg-card-bg text-signal-sky-strong border-signal-sky-border'
                 }`}
               >

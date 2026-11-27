@@ -428,7 +428,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
   // 高亮样式判定
   const getHighlightClass = (fieldName: string) => {
     if (activeHighlightField === fieldName) {
-      return 'ring-2 ring-amber-500 border-amber-500 bg-amber-50/90 shadow-md transition duration-slow';
+      return 'ring-2 ring-[#c26d00] border-[#c26d00] bg-[#fdf6e3]/90 shadow-md transition duration-slow';
     }
     return 'border-[#E2E2DF] hover:border-[#E2E2DF] transition-colors';
   };
@@ -446,17 +446,17 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
           {/* Header */}
           <div className="p-3.5 border-b border-[#e2e8f0] bg-[#0f172a] text-white flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-none bg-amber-600/30 border border-amber-500 flex items-center justify-center shrink-0">
-                <Flame className="w-4 h-4 text-amber-400" />
+              <div className="w-8 h-8 rounded-none bg-[#a85b00]/30 border border-[#c26d00] flex items-center justify-center shrink-0">
+                <Flame className="w-4 h-4 text-[#c99b3a]" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="text-sm sm:text-base font-bold text-white">原料穿串加工 · 联动商品全流程中枢</h2>
-                  <span className="text-[10px] px-1.5 py-0.2 bg-amber-500/20 text-amber-300 border border-amber-500/40 tabular-nums">
+                  <span className="text-[10px] px-1.5 py-0.2 bg-[#c26d00]/20 text-[#dcbd7e] border border-[#c26d00]/40 tabular-nums">
                     SOP v4.2
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-300">
+                <p className="text-[11px] text-[#D3D1CB]">
                   统一原料消耗、串数转化、存放库位、品牌规格、原料配套耗材与前台菜品实时上下架联动
                 </p>
               </div>
@@ -464,16 +464,16 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="text-slate-400 hover:text-white p-1 hover:bg-slate-800 transition-colors cursor-pointer"
+              className="text-[#A8A6A1] hover:text-white p-1 hover:bg-[#37352F] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* 快捷字段定位导航中枢 (Quick Field Switcher Ribbon) */}
-          <div className="bg-amber-50/90 border-b border-amber-200 px-3.5 py-1.5 flex items-center gap-1.5 overflow-x-auto text-[11px] shrink-0">
+          <div className="bg-[#fdf6e3]/90 border-b border-[#ecd9a8] px-3.5 py-1.5 flex items-center gap-1.5 overflow-x-auto text-[11px] shrink-0">
             <span className="text-[#78350f] font-bold shrink-0 flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+              <Sparkles className="w-3.5 h-3.5 text-[#a85b00]" />
               <span>快捷跳转修改:</span>
             </span>
             {[
@@ -492,8 +492,8 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                 onClick={() => handleJumpToField(f.key)}
                 className={`px-2 py-0.5 rounded-none cursor-pointer whitespace-nowrap text-[10.5px] transition flex items-center gap-1 ${
                   (activeHighlightField === f.key || (f.key === 'brandSpec' && (activeHighlightField === 'brand' || activeHighlightField === 'brandSpecs')))
-                    ? 'bg-amber-600 text-white font-bold shadow-xs'
-                    : 'bg-white text-slate-700 hover:bg-amber-100/80 border border-amber-200'
+                    ? 'bg-[#a85b00] text-white font-bold shadow-xs'
+                    : 'bg-white text-[#5A5854] hover:bg-[#f7e9c9]/80 border border-[#ecd9a8]'
                 }`}
               >
                 <span>{f.label}</span>
@@ -513,10 +513,10 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
             >
               <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2">
                 <span className="font-bold text-[#111827] flex items-center gap-1.5">
-                  <Layers className="w-4 h-4 text-amber-600" />
+                  <Layers className="w-4 h-4 text-[#a85b00]" />
                   <span>1. 原料选择与成品形态定义</span>
                   {activeHighlightField === 'isFinishedSkewer' && (
-                    <span className="text-[10px] bg-amber-500 text-black font-bold px-1.5 py-0.2 rounded-xs shadow-xs animate-bounce">
+                    <span className="text-[10px] bg-[#c26d00] text-black font-bold px-1.5 py-0.2 rounded-xs shadow-xs animate-bounce">
                       🎯 当前修改项
                     </span>
                   )}
@@ -561,7 +561,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                   </div>
                   <div className="text-right">
                     <div className="text-[10px] text-[#71767B]">采购指导单价</div>
-                    <div className="text-sm tabular-nums font-bold text-emerald-700 mt-0.5">
+                    <div className="text-sm tabular-nums font-bold text-[#244c35] mt-0.5">
                       ¥{currentMat?.purchasePrice?.toFixed(2) ?? '0.00'}/{currentMat?.unit ?? 'kg'}
                     </div>
                   </div>
@@ -576,10 +576,10 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
             >
               <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2">
                 <span className="font-bold text-[#111827] flex items-center gap-1.5">
-                  <Scale className="w-4 h-4 text-blue-600" />
+                  <Scale className="w-4 h-4 text-[#1a4d88]" />
                   <span>2. 投料用量与原料消耗</span>
                   {activeHighlightField === 'usedQuantity' && (
-                    <span className="text-[10px] bg-amber-500 text-black font-bold px-1.5 py-0.2 rounded-xs shadow-xs animate-bounce">
+                    <span className="text-[10px] bg-[#c26d00] text-black font-bold px-1.5 py-0.2 rounded-xs shadow-xs animate-bounce">
                       🎯 当前修改项
                     </span>
                   )}
@@ -611,7 +611,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                         value={usedQuantity}
                         onChange={(e) => setUsedQuantity(parseFloat(e.target.value) || 0)}
                         className={`w-full bg-white border border-[#E2E2DF] rounded-none px-2.5 py-1.5 tabular-nums text-sm font-bold text-[#111827] focus:outline-none focus:border-black ${
-                          activeHighlightField === 'usedQuantity' ? 'ring-2 ring-amber-500 border-amber-500 bg-amber-100/50' : ''
+                          activeHighlightField === 'usedQuantity' ? 'ring-2 ring-[#c26d00] border-[#c26d00] bg-[#f7e9c9]/50' : ''
                         }`}
                       />
                       <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#71767B] tabular-nums text-xs">
@@ -629,7 +629,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                       onClick={() => setIsCalcOpen(true)}
                       className="px-3 py-2 bg-white border border-[#E2E2DF] hover:border-black text-[#111827] rounded-none font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                      <Sparkles className="w-3.5 h-3.5 text-[#c26d00]" />
                       <span>开启重量除以数量测算器</span>
                     </button>
                     <div className="text-[10px] text-[#8A9096] mt-1 text-center">
@@ -649,11 +649,11 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
               >
                 <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-1.5">
                   <span className="font-bold text-[#111827] flex items-center gap-1">
-                    <Flame className="w-3.5 h-3.5 text-amber-600" />
+                    <Flame className="w-3.5 h-3.5 text-[#a85b00]" />
                     <span>3. 制成串数 (成品出串) *</span>
                   </span>
                   {activeHighlightField === 'yieldSkewerCount' && (
-                    <span className="text-[10px] bg-amber-500 text-black font-bold px-1.5 py-0.2 rounded-xs shadow-xs animate-bounce">
+                    <span className="text-[10px] bg-[#c26d00] text-black font-bold px-1.5 py-0.2 rounded-xs shadow-xs animate-bounce">
                       🎯 正在编辑
                     </span>
                   )}
@@ -666,7 +666,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                     value={yieldSkewerCount}
                     onChange={(e) => setYieldSkewerCount(parseInt(e.target.value, 10) || 1)}
                     className={`w-full bg-white border border-[#E2E2DF] rounded-none px-2.5 py-1.5 tabular-nums text-sm font-bold text-[#111827] focus:outline-none focus:border-black ${
-                      activeHighlightField === 'yieldSkewerCount' ? 'ring-2 ring-amber-500 border-amber-500 bg-amber-100/50' : ''
+                      activeHighlightField === 'yieldSkewerCount' ? 'ring-2 ring-[#c26d00] border-[#c26d00] bg-[#f7e9c9]/50' : ''
                     }`}
                   />
                   <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#71767B] tabular-nums text-xs">
@@ -675,7 +675,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                 </div>
                 <div className="text-[10px] text-[#71767B] mt-1 flex items-center justify-between">
                   <span>平均单串净肉: <strong className="text-[#111827]">{calculatedAvgGrams} g/串</strong></span>
-                  <span>纯肉单串成本: <strong className="text-emerald-700">¥{displayCostPerSkewer}</strong></span>
+                  <span>纯肉单串成本: <strong className="text-[#244c35]">¥{displayCostPerSkewer}</strong></span>
                 </div>
 
                 {/* 自动化反向推算工具条 */}
@@ -684,7 +684,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                   <button
                     type="button"
                     onClick={handleAutoCalcCountFromGrams}
-                    className="text-amber-700 hover:underline font-bold flex items-center gap-0.5 cursor-pointer"
+                    className="text-[#8f4d00] hover:underline font-bold flex items-center gap-0.5 cursor-pointer"
                   >
                     <Wand2 className="w-3 h-3" />
                     <span>自动推算</span>
@@ -699,11 +699,11 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
               >
                 <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-1.5">
                   <span className="font-bold text-[#111827] flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-red-600" />
+                    <MapPin className="w-3.5 h-3.5 text-[#a01616]" />
                     <span>4. 存放库位与温区 *</span>
                   </span>
                   {activeHighlightField === 'skewerLocation' && (
-                    <span className="text-[10px] bg-amber-500 text-black font-bold px-1.5 py-0.2 rounded-xs shadow-xs animate-bounce">
+                    <span className="text-[10px] bg-[#c26d00] text-black font-bold px-1.5 py-0.2 rounded-xs shadow-xs animate-bounce">
                       🎯 正在编辑
                     </span>
                   )}
@@ -714,7 +714,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                   onChange={(e) => setSkewerLocation(e.target.value)}
                   placeholder="输入存放库位"
                   className={`w-full bg-white border border-[#E2E2DF] rounded-none px-2.5 py-1.5 text-xs font-bold text-[#111827] focus:outline-none focus:border-black ${
-                    activeHighlightField === 'skewerLocation' ? 'ring-2 ring-amber-500 border-amber-500 bg-amber-100/50' : ''
+                    activeHighlightField === 'skewerLocation' ? 'ring-2 ring-[#c26d00] border-[#c26d00] bg-[#f7e9c9]/50' : ''
                   }`}
                 />
                 <div className="flex flex-wrap gap-1 pt-1">
@@ -739,10 +739,10 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
             >
               <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2">
                 <span className="font-bold text-[#111827] flex items-center gap-1.5">
-                  <Tag className="w-4 h-4 text-emerald-600" />
+                  <Tag className="w-4 h-4 text-[#2b593f]" />
                   <span>5. 前台供售与在售状态同步</span>
                   {activeHighlightField === 'isOnSale' && (
-                    <span className="text-[10px] bg-amber-500 text-black font-bold px-1.5 py-0.2 rounded-xs shadow-xs animate-bounce">
+                    <span className="text-[10px] bg-[#c26d00] text-black font-bold px-1.5 py-0.2 rounded-xs shadow-xs animate-bounce">
                       🎯 正在编辑
                     </span>
                   )}
@@ -753,7 +753,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                     onClick={() => setIsOnSale(true)}
                     className={`px-3 py-1 rounded-none text-xs font-bold cursor-pointer transition flex items-center gap-1 ${
                       isOnSale
-                        ? 'bg-emerald-600 text-white shadow-xs'
+                        ? 'bg-[#2b593f] text-white shadow-xs'
                         : 'bg-[#F6F6F4] text-[#5A5854] hover:bg-[#E2E2DF]'
                     }`}
                   >
@@ -776,7 +776,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
 
               <div className="text-[11px] text-[#5A5854] flex items-center justify-between bg-white p-2 border border-[#E2E2DF]">
                 <span>设为在售状态后，绑定的前台菜品将自动置为「可点单供售」，并在雷达外送端开放展示。</span>
-                <span className="tabular-nums text-emerald-700 font-bold shrink-0">
+                <span className="tabular-nums text-[#244c35] font-bold shrink-0">
                   {isOnSale ? '前台可见 · 实时扣减' : '后厨封存备料'}
                 </span>
               </div>
@@ -789,10 +789,10 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
             >
               <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2">
                 <div className="flex items-center gap-1.5">
-                  <ShoppingBag className="w-4 h-4 text-purple-600" />
+                  <ShoppingBag className="w-4 h-4 text-[#3f4a5b]" />
                   <span className="font-bold text-[#111827]">6. 联动前端商品 (支持切换已有与新增)</span>
                   {activeHighlightField === 'linkedDishName' && (
-                    <span className="text-[10px] bg-amber-500 text-black font-bold px-1.5 py-0.2 rounded-xs shadow-xs animate-bounce">
+                    <span className="text-[10px] bg-[#c26d00] text-black font-bold px-1.5 py-0.2 rounded-xs shadow-xs animate-bounce">
                       🎯 正在编辑
                     </span>
                   )}
@@ -813,7 +813,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                     type="button"
                     onClick={() => setDishMode('create')}
                     className={`px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 ${
-                      dishMode === 'create' ? 'bg-amber-600 text-white shadow-xs' : 'text-[#5A5854] hover:text-black'
+                      dishMode === 'create' ? 'bg-[#a85b00] text-white shadow-xs' : 'text-[#5A5854] hover:text-black'
                     }`}
                   >
                     <Plus className="w-3 h-3" />
@@ -824,17 +824,17 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
 
               {/* 当前绑定状态卡片 */}
               {linkedDishName && (
-                <div className="bg-emerald-50/80 border border-emerald-300 p-2.5 flex items-center justify-between">
+                <div className="bg-[#edf3ec]/80 border border-[#a3c79a] p-2.5 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-none bg-emerald-600 text-white flex items-center justify-center font-bold">
+                    <div className="w-8 h-8 rounded-none bg-[#2b593f] text-white flex items-center justify-center font-bold">
                       <Link className="w-4 h-4" />
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-emerald-950 text-xs">{linkedDishName}</span>
-                        <span className="text-[10px] bg-emerald-200 text-emerald-900 px-1 py-0.2 tabular-nums">已绑定</span>
+                        <span className="font-bold text-[#16301f] text-xs">{linkedDishName}</span>
+                        <span className="text-[10px] bg-[#c4dcbc] text-[#1a3b29] px-1 py-0.2 tabular-nums">已绑定</span>
                       </div>
-                      <div className="text-[10.5px] text-emerald-800">
+                      <div className="text-[10.5px] text-[#1f4230]">
                         {linkedDishId ? `商品ID: ${linkedDishId}` : '自定义联动名称'} · 状态: {isOnSale ? '前台在售供单' : '待命下架'}
                       </div>
                     </div>
@@ -843,7 +843,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                     <button
                       type="button"
                       onClick={handleUnlinkDish}
-                      className="text-[#71767B] hover:text-red-600 text-[11px] hover:underline flex items-center gap-0.5 cursor-pointer"
+                      className="text-[#71767B] hover:text-[#a01616] text-[11px] hover:underline flex items-center gap-0.5 cursor-pointer"
                     >
                       <Unlink className="w-3 h-3" />
                       <span>解绑</span>
@@ -915,7 +915,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                             key={dish.id}
                             onClick={() => handleSelectDish(dish)}
                             className={`p-2 flex items-center justify-between gap-2 cursor-pointer transition-colors text-xs ${
-                              isSelected ? 'bg-amber-50/90 font-bold' : 'hover:bg-[#FCFCFB]'
+                              isSelected ? 'bg-[#fdf6e3]/90 font-bold' : 'hover:bg-[#FCFCFB]'
                             }`}
                           >
                             <div className="flex items-center gap-2 min-w-0">
@@ -929,7 +929,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                                   <span>{dish.name}</span>
                                   <span className="text-[10px] text-[#71767B] font-normal">[{dish.category}]</span>
                                   {isSelected && (
-                                    <span className="text-[9.5px] bg-emerald-600 text-white px-1 py-0.2 tabular-nums">
+                                    <span className="text-[9.5px] bg-[#2b593f] text-white px-1 py-0.2 tabular-nums">
                                       当前绑定
                                     </span>
                                   )}
@@ -988,15 +988,15 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                 <div className="bg-[#FCFCFB] p-3.5 border border-[#E2E2DF] space-y-3 animate-in fade-in duration-100">
                   <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-1.5">
                     <span className="font-bold text-[#111827] text-xs flex items-center gap-1">
-                      <Utensils className="w-3.5 h-3.5 text-amber-600" />
+                      <Utensils className="w-3.5 h-3.5 text-[#a85b00]" />
                       <span>快速创建新菜品并同步写入点餐库</span>
                     </span>
                     <button
                       type="button"
                       onClick={handleAutoGenerateDishName}
-                      className="px-2 py-0.5 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[10.5px] font-bold flex items-center gap-1 cursor-pointer"
+                      className="px-2 py-0.5 bg-[#f7e9c9] hover:bg-[#ecd9a8] text-[#6b3900] border border-[#dcbd7e] text-[10.5px] font-bold flex items-center gap-1 cursor-pointer"
                     >
-                      <Wand2 className="w-3 h-3 text-amber-700" />
+                      <Wand2 className="w-3 h-3 text-[#8f4d00]" />
                       <span>一键智能生成菜品与定价</span>
                     </button>
                   </div>
@@ -1037,7 +1037,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
 
                     <div className="col-span-2 sm:col-span-1 flex flex-col justify-end">
                       <div className="text-[10px] text-[#71767B]">建议零售售价</div>
-                      <div className="text-sm tabular-nums font-bold text-amber-700">
+                      <div className="text-sm tabular-nums font-bold text-[#8f4d00]">
                         ¥{recommendedPrice} /串
                       </div>
                     </div>
@@ -1104,7 +1104,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                             }}
                             className={`w-7 h-7 object-cover cursor-pointer border shrink-0 ${
                               newDishImage === imgUrl && !customImageUrl
-                                ? 'border-amber-600 ring-2 ring-amber-400'
+                                ? 'border-[#a85b00] ring-2 ring-[#c99b3a]'
                                 : 'border-[#E2E2DF] opacity-60 hover:opacity-100'
                             }`}
                           />
@@ -1137,7 +1137,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                     <button
                       type="button"
                       onClick={handleCreateAndLinkDish}
-                      className="px-4 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1 cursor-pointer shadow-xs"
+                      className="px-4 py-1.5 bg-[#244c35] hover:bg-[#1f4230] text-white text-xs font-bold flex items-center gap-1 cursor-pointer shadow-xs"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>立即创建新菜品并完成绑定</span>
@@ -1154,10 +1154,10 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
             >
               <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2">
                 <span className="font-bold text-[#111827] flex items-center gap-1.5">
-                  <Boxes className="w-4 h-4 text-cyan-700" />
+                  <Boxes className="w-4 h-4 text-[#174578]" />
                   <span>7. 原料配套与辅助耗材清单 (BOM 核算)</span>
                   {activeHighlightField === 'matchingSupplies' && (
-                    <span className="text-[10px] bg-amber-500 text-black font-bold px-1.5 py-0.2 rounded-xs shadow-xs animate-bounce">
+                    <span className="text-[10px] bg-[#c26d00] text-black font-bold px-1.5 py-0.2 rounded-xs shadow-xs animate-bounce">
                       🎯 当前修改项
                     </span>
                   )}
@@ -1223,7 +1223,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                   <span>+</span>
                   <span>配套辅料: <strong className="tabular-nums text-[#111827]">¥{auxiliaryCostPerSkewer.toFixed(2)}</strong>/串</span>
                   <span>=</span>
-                  <span className="text-emerald-800 font-bold">综合全套单串成本: <strong className="tabular-nums text-sm">¥{totalUnitCost}</strong></span>
+                  <span className="text-[#1f4230] font-bold">综合全套单串成本: <strong className="tabular-nums text-sm">¥{totalUnitCost}</strong></span>
                 </div>
                 <div className="text-[10.5px] text-[#71767B] text-right">
                   建议售价 ¥{recommendedPrice}，预估单串毛利 ¥{(Number(recommendedPrice) - Number(totalUnitCost)).toFixed(2)} ({autoTargetMargin}%)
@@ -1236,16 +1236,16 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
               ref={fieldRefs.brandSpec}
               className={`p-3.5 border rounded-none space-y-3 ${
                 activeHighlightField === 'brandSpec' || activeHighlightField === 'brand' || activeHighlightField === 'brandSpecs'
-                  ? 'ring-2 ring-amber-500 border-amber-500 bg-amber-50/90 shadow-md transition duration-slow'
+                  ? 'ring-2 ring-[#c26d00] border-[#c26d00] bg-[#fdf6e3]/90 shadow-md transition duration-slow'
                   : 'border-[#E2E2DF] hover:border-[#E2E2DF] transition-colors'
               }`}
             >
               <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2">
                 <span className="font-bold text-[#111827] flex items-center gap-1.5">
-                  <ShoppingBag className="w-4 h-4 text-blue-600" />
+                  <ShoppingBag className="w-4 h-4 text-[#1a4d88]" />
                   <span>8. 品牌规格与包装参数 (采购溯源与折合单价)</span>
                   {(activeHighlightField === 'brandSpec' || activeHighlightField === 'brand' || activeHighlightField === 'brandSpecs') && (
-                    <span className="text-[10px] bg-amber-500 text-black font-bold px-1.5 py-0.2 rounded-xs shadow-xs animate-bounce">
+                    <span className="text-[10px] bg-[#c26d00] text-black font-bold px-1.5 py-0.2 rounded-xs shadow-xs animate-bounce">
                       🎯 当前修改项
                     </span>
                   )}
@@ -1274,7 +1274,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                         type="button"
                         onClick={() => setBrand(b)}
                         className={`px-1.5 py-0.5 text-[9.5px] border rounded-none cursor-pointer transition-colors ${
-                          brand === b ? 'bg-amber-600 text-white border-amber-600 font-bold' : 'bg-white text-[#5A5854] border-[#E2E2DF] hover:bg-[#F6F6F4]'
+                          brand === b ? 'bg-[#a85b00] text-white border-[#a85b00] font-bold' : 'bg-white text-[#5A5854] border-[#E2E2DF] hover:bg-[#F6F6F4]'
                         }`}
                       >
                         {b}
@@ -1328,7 +1328,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                     step="0.1"
                     value={pricePerKg}
                     onChange={(e) => setPricePerKg(Number(e.target.value) || 0)}
-                    className="w-full bg-white border border-[#E2E2DF] rounded-none px-2 py-1 tabular-nums text-xs font-bold text-emerald-700"
+                    className="w-full bg-white border border-[#E2E2DF] rounded-none px-2 py-1 tabular-nums text-xs font-bold text-[#244c35]"
                   />
                 </div>
               </div>
@@ -1364,7 +1364,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
                 onClick={handleSubmit}
                 className="px-5 py-2 bg-black hover:bg-[#111827] text-white rounded-none text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs active:scale-95 transition-transform"
               >
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <CheckCircle2 className="w-4 h-4 text-[#7fae76]" />
                 <span>确认入账 · 保存穿制与联动在售</span>
               </button>
             </div>

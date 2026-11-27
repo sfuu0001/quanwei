@@ -106,39 +106,39 @@ interface StatusMeta {
 const STATUS_META: Record<PrinterNode['status'], StatusMeta> = {
   PRINTING: {
     text: '工作中',
-    dot: 'bg-emerald-500',
-    pill: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    face: 'border-emerald-200/80 bg-emerald-50/30',
+    dot: 'bg-[#4d7a45]',
+    pill: 'bg-[#edf3ec] text-[#244c35] border-[#c4dcbc]',
+    face: 'border-[#c4dcbc]/80 bg-[#edf3ec]/30',
   },
   STANDBY: {
     text: '就绪',
-    dot: 'bg-sky-500',
-    pill: 'bg-sky-50 text-sky-700 border-sky-200',
-    face: 'border-sky-200/80 bg-sky-50/30',
+    dot: 'bg-[#1c5598]',
+    pill: 'bg-[#eef3fa] text-[#174578] border-[#c9d8ec]',
+    face: 'border-[#c9d8ec]/80 bg-[#eef3fa]/30',
   },
   LOW_PAPER: {
     text: '缺纸',
-    dot: 'bg-amber-500',
-    pill: 'bg-amber-50 text-amber-700 border-amber-200',
-    face: 'border-amber-200/80 bg-amber-50/30',
+    dot: 'bg-[#c26d00]',
+    pill: 'bg-[#fdf6e3] text-[#8f4d00] border-[#ecd9a8]',
+    face: 'border-[#ecd9a8]/80 bg-[#fdf6e3]/30',
   },
   GAP_LOCKED: {
     text: '标定锁定',
     dot: 'bg-[#006494]',
-    pill: 'bg-sky-50 text-[#006494] border-sky-200',
-    face: 'border-sky-200/80 bg-sky-50/30',
+    pill: 'bg-[#eef3fa] text-[#006494] border-[#c9d8ec]',
+    face: 'border-[#c9d8ec]/80 bg-[#eef3fa]/30',
   },
   OFFLINE: {
     text: '离线',
-    dot: 'bg-rose-500',
-    pill: 'bg-rose-50 text-rose-700 border-rose-200',
-    face: 'border-rose-200/80 bg-rose-50/30',
+    dot: 'bg-[#ba1a1a]',
+    pill: 'bg-[#fdf0ef] text-[#881313] border-[#f0c9c6]',
+    face: 'border-[#f0c9c6]/80 bg-[#fdf0ef]/30',
   },
   UNBOUND: {
     text: '未绑定真实机',
-    dot: 'bg-amber-400',
-    pill: 'bg-amber-50 text-amber-700 border-amber-200',
-    face: 'border-dashed border-amber-300 bg-amber-50/40',
+    dot: 'bg-[#c99b3a]',
+    pill: 'bg-[#fdf6e3] text-[#8f4d00] border-[#ecd9a8]',
+    face: 'border-dashed border-[#dcbd7e] bg-[#fdf6e3]/40',
   },
   IDLE_SLOT: {
     text: '空闲槽位',
@@ -174,10 +174,10 @@ const TELEMETRY_LABELS: Record<PrinterNode['type'], [string, string, string, str
 
 /** 中心焦点卡动作带（DM-UR-2026-004 §五.2：仅在居中卡片开放完整硬件操作） */
 const CARD_ACTIONS: { key: GalleryAction; label: string; icon: LucideIcon; tone: string }[] = [
-  { key: 'printTest', label: '测试出单', icon: ReceiptText, tone: 'text-emerald-600' },
+  { key: 'printTest', label: '测试出单', icon: ReceiptText, tone: 'text-[#2b593f]' },
   { key: 'resetCutter', label: '切刀复位', icon: Scissors, tone: 'text-[#006494]' },
-  { key: 'feedPaper', label: '进纸 5mm', icon: FileText, tone: 'text-sky-600' },
-  { key: 'silenceBuzzer', label: '蜂鸣静音', icon: BellOff, tone: 'text-amber-600' },
+  { key: 'feedPaper', label: '进纸 5mm', icon: FileText, tone: 'text-[#1a4d88]' },
+  { key: 'silenceBuzzer', label: '蜂鸣静音', icon: BellOff, tone: 'text-[#a85b00]' },
 ];
 
 const statusMetaOf = (status: PrinterNode['status']): StatusMeta =>
@@ -278,7 +278,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({ node, focused, onAction }) =>
               </div>
             )}
             {node.isBuzzerActive && (
-              <div className="absolute top-2 right-2 flex items-center gap-1 px-1.5 py-0.5 rounded-[3px] bg-amber-50 border border-amber-200 text-[10px] font-bold text-amber-700">
+              <div className="absolute top-2 right-2 flex items-center gap-1 px-1.5 py-0.5 rounded-[3px] bg-[#fdf6e3] border border-[#ecd9a8] text-[10px] font-bold text-[#8f4d00]">
                 <BellOff size={10} />
                 蜂鸣中
               </div>
@@ -314,7 +314,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({ node, focused, onAction }) =>
           <div className="mt-1 h-1.5 w-full bg-[#F6F6F4] rounded-full overflow-hidden">
             <div
               className={`h-full rounded-full transition duration-500 ${
-                node.status === 'LOW_PAPER' ? 'bg-amber-500' : 'bg-[#006494]'
+                node.status === 'LOW_PAPER' ? 'bg-[#c26d00]' : 'bg-[#006494]'
               }`}
               style={{ width: `${paperPercent}%` }}
             />
@@ -613,17 +613,17 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
   const cruiseTone = !autoPlay
     ? 'bg-[#F6F6F4] border-[#E2E2DF] text-[#71767B]'
     : isHovered
-      ? 'bg-amber-50 border-amber-200 text-amber-700'
+      ? 'bg-[#fdf6e3] border-[#ecd9a8] text-[#8f4d00]'
       : isCooling
-        ? 'bg-sky-50 border-sky-200 text-sky-700'
-        : 'bg-emerald-50 border-emerald-200 text-emerald-700';
+        ? 'bg-[#eef3fa] border-[#c9d8ec] text-[#174578]'
+        : 'bg-[#edf3ec] border-[#c4dcbc] text-[#244c35]';
   const cruiseDot = !autoPlay
     ? 'bg-[#8A9096]'
     : isHovered
-      ? 'bg-amber-500'
+      ? 'bg-[#c26d00]'
       : isCooling
-        ? 'bg-sky-500'
-        : 'bg-emerald-500 animate-pulse';
+        ? 'bg-[#1c5598]'
+        : 'bg-[#4d7a45] animate-pulse';
 
   const transitionCss = `transform ${transitionSeconds}s ${EASE_CURVE}, opacity ${transitionSeconds}s ${EASE_CURVE}`;
 

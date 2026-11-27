@@ -109,8 +109,8 @@ export function TimelineScrubberBar({
             onClick={onTogglePlay}
             className={`h-8 px-4 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-md ${
               isPlaying
-                ? 'bg-amber-500 hover:bg-amber-600 text-[#001020]'
-                : 'bg-cctv-ok hover:bg-emerald-600 text-cctv-ink-max'
+                ? 'bg-[#c26d00] hover:bg-[#a85b00] text-[#001020]'
+                : 'bg-cctv-ok hover:bg-[#2b593f] text-cctv-ink-max'
             }`}
             title="播放/暂停 (Space)"
           >
@@ -231,7 +231,7 @@ export function TimelineScrubberBar({
             onClick={onToggleLoop}
             className={`h-8 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1 border transition-colors cursor-pointer ${
               isLooping
-                ? 'bg-purple-950/60 text-purple-300 border-purple-600/80 shadow-xs'
+                ? 'bg-[#1c232b]/60 text-[#adc4dd] border-[#3f4a5b]/80 shadow-xs'
                 : 'bg-cctv-surface-1/90 hover:bg-cctv-surface-5 text-cctv-ink-3 border-cctv-line-2/80'
             }`}
             title="自动循环播放"
@@ -258,11 +258,11 @@ export function TimelineScrubberBar({
         {/* 六大业务阶段锚点快捷跳转栏 */}
         <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
           {[
-            { id: 'checkin', label: 'I. 入席开台', color: 'text-blue-400 border-blue-500/40 hover:bg-blue-500/20', targetFrame: 0 },
-            { id: 'explore', label: 'II. 探索决策', color: 'text-purple-400 border-purple-500/40 hover:bg-purple-500/20', targetFrame: 2 },
-            { id: 'assisted_cart', label: 'III. 协同与协助', color: 'text-cctv-ok border-emerald-500/60 bg-cctv-ok/15 hover:bg-cctv-ok/25 ring-1 ring-emerald-500/30', targetFrame: 5, badge: '🤝 店员代点' },
-            { id: 'checkout', label: 'IV. 收银核销', color: 'text-orange-400 border-orange-500/40 hover:bg-orange-500/20', targetFrame: 9 },
-            { id: 'kitchen', label: 'V. 后厨履约', color: 'text-cyan-400 border-cyan-500/40 hover:bg-cyan-500/20', targetFrame: 11 },
+            { id: 'checkin', label: 'I. 入席开台', color: 'text-[#7f9fc4] border-[#1c5598]/40 hover:bg-[#1c5598]/20', targetFrame: 0 },
+            { id: 'explore', label: 'II. 探索决策', color: 'text-[#8a99ad] border-[#4a5568]/40 hover:bg-[#4a5568]/20', targetFrame: 2 },
+            { id: 'assisted_cart', label: 'III. 协同与协助', color: 'text-cctv-ok border-[#4d7a45]/60 bg-cctv-ok/15 hover:bg-cctv-ok/25 ring-1 ring-[#4d7a45]/30', targetFrame: 5, badge: '🤝 店员代点' },
+            { id: 'checkout', label: 'IV. 收银核销', color: 'text-[#c99b3a] border-[#c26d00]/40 hover:bg-[#c26d00]/20', targetFrame: 9 },
+            { id: 'kitchen', label: 'V. 后厨履约', color: 'text-[#7f9fc4] border-[#1c5598]/40 hover:bg-[#1c5598]/20', targetFrame: 11 },
             { id: 'turnover', label: 'VI. 巡台翻台', color: 'text-cctv-ink-3 border-[#5A5854]/40 hover:bg-cctv-surface-5', targetFrame: 14 }
           ].map((phase) => (
             <button
@@ -273,7 +273,7 @@ export function TimelineScrubberBar({
             >
               <span>{phase.label}</span>
               {phase.badge && (
-                <span className="text-[9px] px-1 py-0 rounded bg-emerald-600 text-cctv-ink-max font-extrabold leading-none">
+                <span className="text-[9px] px-1 py-0 rounded bg-[#2b593f] text-cctv-ink-max font-extrabold leading-none">
                   {phase.badge}
                 </span>
               )}
@@ -295,17 +295,17 @@ export function TimelineScrubberBar({
         >
           {/* 六大阶段多色分段底衬 */}
           <div className="absolute inset-0 flex">
-            <div className="w-[12%] h-full bg-blue-500/25 border-r border-blue-500/30" title="Phase I: 入席开台" />
-            <div className="w-[20%] h-full bg-purple-500/25 border-r border-purple-500/30" title="Phase II: 探索决策" />
-            <div className="w-[24%] h-full bg-cctv-ok/35 border-r border-emerald-500/50" title="Phase III: 协同加购与远程协助" />
-            <div className="w-[16%] h-full bg-orange-500/25 border-r border-orange-500/30" title="Phase IV: 收银核销" />
-            <div className="w-[18%] h-full bg-cyan-500/25 border-r border-cyan-500/30" title="Phase V: 后厨履约" />
+            <div className="w-[12%] h-full bg-[#1c5598]/25 border-r border-[#1c5598]/30" title="Phase I: 入席开台" />
+            <div className="w-[20%] h-full bg-[#4a5568]/25 border-r border-[#4a5568]/30" title="Phase II: 探索决策" />
+            <div className="w-[24%] h-full bg-cctv-ok/35 border-r border-[#4d7a45]/50" title="Phase III: 协同加购与远程协助" />
+            <div className="w-[16%] h-full bg-[#c26d00]/25 border-r border-[#c26d00]/30" title="Phase IV: 收银核销" />
+            <div className="w-[18%] h-full bg-[#1c5598]/25 border-r border-[#1c5598]/30" title="Phase V: 后厨履约" />
             <div className="w-[10%] h-full bg-[#5A5854]/25" title="Phase VI: 巡台翻台" />
           </div>
 
           {/* 实时进度高亮条 */}
           <div
-            className="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-cctv-brand via-cctv-signal to-emerald-400 transition duration-75"
+            className="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-cctv-brand via-cctv-signal to-[#7fae76] transition duration-75"
             style={{ width: `${progressPercent}%` }}
           />
 

@@ -63,8 +63,8 @@ const TIER_LABEL: Record<UserProfile['membershipTier'], string> = {
 
 const TIER_BADGE: Record<UserProfile['membershipTier'], string> = {
   standard: 'bg-[#f1f1ef] text-[#787774] border-[#e6e6e4]',
-  vip_silver: 'bg-slate-100 text-slate-700 border-slate-200',
-  vip_black_elite: 'bg-[#111827] text-amber-300 border-[#111827]'
+  vip_silver: 'bg-[#F6F6F4] text-[#5A5854] border-[#E2E2DF]',
+  vip_black_elite: 'bg-[#111827] text-[#dcbd7e] border-[#111827]'
 };
 
 function downloadCsv(filename: string, content: string): void {
@@ -235,12 +235,12 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                 </span>
 
                 {isHwBlacklisted && (
-                  <span className="text-[9px] font-medium px-1.5 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] tabular-nums whitespace-nowrap shrink-0">
+                  <span className="text-[9px] font-medium px-1.5 py-0.2 bg-[#fdf0ef] text-[#881313] border border-[#f0c9c6] rounded-[2px] tabular-nums whitespace-nowrap shrink-0">
                     全指纹黑名单
                   </span>
                 )}
                 {isBanned && !isHwBlacklisted && (
-                  <span className="text-[9px] font-medium px-1.5 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] tabular-nums whitespace-nowrap shrink-0">
+                  <span className="text-[9px] font-medium px-1.5 py-0.2 bg-[#fdf0ef] text-[#881313] border border-[#f0c9c6] rounded-[2px] tabular-nums whitespace-nowrap shrink-0">
                     已封禁
                   </span>
                 )}
@@ -253,7 +253,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                   {TIER_LABEL[targetUser.membershipTier]}
                 </span>
                 {targetUser.isVIPActive && (
-                  <span className="text-[9px] font-medium px-1.5 py-0.2 bg-amber-50 text-amber-700 border border-amber-200 rounded-[2px] whitespace-nowrap shrink-0">
+                  <span className="text-[9px] font-medium px-1.5 py-0.2 bg-[#fdf6e3] text-[#8f4d00] border border-[#ecd9a8] rounded-[2px] whitespace-nowrap shrink-0">
                     VIP生效
                   </span>
                 )}
@@ -272,10 +272,10 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
               onClick={() => {
                 setDetailTab('violation');
               }}
-              className="px-2 py-0.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10.5px] font-medium rounded-[2px] border border-rose-200 flex items-center gap-1 cursor-pointer whitespace-nowrap"
+              className="px-2 py-0.5 bg-[#fdf0ef] hover:bg-[#f7dcda] text-[#881313] text-[10.5px] font-medium rounded-[2px] border border-[#f0c9c6] flex items-center gap-1 cursor-pointer whitespace-nowrap"
               title="风控与违规处置"
             >
-              <ShieldBan className="w-3 h-3 text-rose-600" />
+              <ShieldBan className="w-3 h-3 text-[#a01616]" />
               <span>违规风控</span>
             </button>
 
@@ -293,10 +293,10 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
         {/* 选项卡导航条 */}
         <div className="flex items-center gap-1 border-b border-[#f1f1ef] overflow-x-auto pb-1 scrollbar-none">
           {[
-            { id: 'hardware', label: '硬件特征矩阵', icon: HardDrive, color: 'text-emerald-500' },
-            { id: 'diagnostics', label: '跨浏览器自愈测试', icon: ShieldAlert, color: 'text-sky-500' },
-            { id: 'devices', label: '多设备互联', icon: Smartphone, color: 'text-amber-500' },
-            { id: 'violation', label: '违规与风控管控', icon: ShieldBan, color: 'text-rose-500' },
+            { id: 'hardware', label: '硬件特征矩阵', icon: HardDrive, color: 'text-[#4d7a45]' },
+            { id: 'diagnostics', label: '跨浏览器自愈测试', icon: ShieldAlert, color: 'text-[#1c5598]' },
+            { id: 'devices', label: '多设备互联', icon: Smartphone, color: 'text-[#c26d00]' },
+            { id: 'violation', label: '违规与风控管控', icon: ShieldBan, color: 'text-[#ba1a1a]' },
             { id: 'profile', label: '会员资料', icon: Crown, color: 'text-[#787774]' },
             { id: 'wallet', label: '资产流水', icon: CreditCard, color: 'text-[#787774]' },
             { id: 'preferences', label: '参数设置', icon: Settings2, color: 'text-[#787774]' },
@@ -391,11 +391,11 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
             <span className="text-[10px] text-[#787774] font-medium block truncate whitespace-nowrap">
               VIP 活跃会员
             </span>
-            <span className="text-sm font-medium tabular-nums text-amber-700 block truncate whitespace-nowrap">
+            <span className="text-sm font-medium tabular-nums text-[#8f4d00] block truncate whitespace-nowrap">
               {stats.vip}
             </span>
           </div>
-          <div className="w-7 h-7 rounded-[2px] bg-amber-50/50 border border-amber-200/60 text-amber-700 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-[2px] bg-[#fdf6e3]/50 border border-[#ecd9a8]/60 text-[#8f4d00] flex items-center justify-center shrink-0">
             <Crown className="w-3.5 h-3.5" />
           </div>
         </div>
@@ -405,11 +405,11 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
             <span className="text-[10px] text-[#787774] font-medium block truncate whitespace-nowrap">
               免密硬件识别
             </span>
-            <span className="text-sm font-medium tabular-nums text-emerald-700 block truncate whitespace-nowrap">
+            <span className="text-sm font-medium tabular-nums text-[#244c35] block truncate whitespace-nowrap">
               {stats.hwBound} <span className="text-[10px] text-[#787774] font-normal">/ 100%</span>
             </span>
           </div>
-          <div className="w-7 h-7 rounded-[2px] bg-emerald-50/50 border border-emerald-200/60 text-emerald-700 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-[2px] bg-[#edf3ec]/50 border border-[#c4dcbc]/60 text-[#244c35] flex items-center justify-center shrink-0">
             <Fingerprint className="w-3.5 h-3.5" />
           </div>
         </div>
@@ -419,11 +419,11 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
             <span className="text-[10px] text-[#787774] font-medium block truncate whitespace-nowrap">
               多设备互联终端
             </span>
-            <span className="text-sm font-medium tabular-nums text-sky-700 block truncate whitespace-nowrap">
+            <span className="text-sm font-medium tabular-nums text-[#174578] block truncate whitespace-nowrap">
               {stats.multiDeviceCount}
             </span>
           </div>
-          <div className="w-7 h-7 rounded-[2px] bg-sky-50/50 border border-sky-200/60 text-sky-700 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-[2px] bg-[#eef3fa]/50 border border-[#c9d8ec]/60 text-[#174578] flex items-center justify-center shrink-0">
             <Smartphone className="w-3.5 h-3.5" />
           </div>
         </div>
@@ -437,7 +437,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
               ¥{stats.totalBalance.toFixed(1)}
             </span>
           </div>
-          <div className="w-7 h-7 rounded-[2px] bg-emerald-50/50 border border-emerald-200/60 text-emerald-700 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-[2px] bg-[#edf3ec]/50 border border-[#c4dcbc]/60 text-[#244c35] flex items-center justify-center shrink-0">
             <CreditCard className="w-3.5 h-3.5" />
           </div>
         </div>
@@ -447,11 +447,11 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
             <span className="text-[10px] text-[#787774] font-medium block truncate whitespace-nowrap">
               违规/黑名单风控
             </span>
-            <span className="text-sm font-medium tabular-nums text-rose-700 block truncate whitespace-nowrap">
+            <span className="text-sm font-medium tabular-nums text-[#881313] block truncate whitespace-nowrap">
               {stats.bannedCount} <span className="text-[10px] text-[#787774] font-normal">例</span>
             </span>
           </div>
-          <div className="w-7 h-7 rounded-[2px] bg-rose-50/50 border border-rose-200/60 text-rose-700 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-[2px] bg-[#fdf0ef]/50 border border-[#f0c9c6]/60 text-[#881313] flex items-center justify-center shrink-0">
             <ShieldBan className="w-3.5 h-3.5" />
           </div>
         </div>
@@ -615,18 +615,18 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                               </span>
 
                               {isHwBlacklisted && (
-                                <span className="text-[8px] font-medium px-1 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] tabular-nums whitespace-nowrap shrink-0">
+                                <span className="text-[8px] font-medium px-1 py-0.2 bg-[#fdf0ef] text-[#881313] border border-[#f0c9c6] rounded-[2px] tabular-nums whitespace-nowrap shrink-0">
                                   全指纹黑名单
                                 </span>
                               )}
                               {isBanned && !isHwBlacklisted && (
-                                <span className="text-[8px] font-medium px-1 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] tabular-nums whitespace-nowrap shrink-0">
+                                <span className="text-[8px] font-medium px-1 py-0.2 bg-[#fdf0ef] text-[#881313] border border-[#f0c9c6] rounded-[2px] tabular-nums whitespace-nowrap shrink-0">
                                   已封禁
                                 </span>
                               )}
 
                               {user.isVIPActive && (
-                                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#c26d00] shrink-0" />
                               )}
                             </div>
                             <span className="tabular-nums text-[10px] text-[#787774] block truncate whitespace-nowrap">
@@ -649,10 +649,10 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                         {/* 硬件特征码 */}
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[10px] font-normal text-[#787774] whitespace-nowrap shrink-0 flex items-center gap-1">
-                            <Fingerprint className="w-3 h-3 text-emerald-600" />
+                            <Fingerprint className="w-3 h-3 text-[#2b593f]" />
                             硬件特征码
                           </span>
-                          <span className="text-xs font-medium text-emerald-700 truncate text-right">
+                          <span className="text-xs font-medium text-[#244c35] truncate text-right">
                             {user.hardwareHash || 'HW-CORE-DEFAULT'}
                           </span>
                         </div>
@@ -660,7 +660,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                         {/* CPU 架构与核心数 */}
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[10px] font-normal text-[#787774] whitespace-nowrap shrink-0 flex items-center gap-1">
-                            <Cpu className="w-3 h-3 text-sky-600" />
+                            <Cpu className="w-3 h-3 text-[#1a4d88]" />
                             运算架构
                           </span>
                           <span className="text-[11px] font-medium text-[#111827] truncate text-right">
@@ -671,7 +671,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                         {/* GPU 渲染引擎 */}
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[10px] font-normal text-[#787774] whitespace-nowrap shrink-0 flex items-center gap-1">
-                            <Layers className="w-3 h-3 text-purple-600" />
+                            <Layers className="w-3 h-3 text-[#3f4a5b]" />
                             GPU 管线
                           </span>
                           <span className="text-[10px] font-normal text-[#787774] truncate text-right">
@@ -682,7 +682,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                         {/* 屏幕物理分辨率 */}
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[10px] font-normal text-[#787774] whitespace-nowrap shrink-0 flex items-center gap-1">
-                            <Smartphone className="w-3 h-3 text-amber-600" />
+                            <Smartphone className="w-3 h-3 text-[#a85b00]" />
                             物理分辨率
                           </span>
                           <span className="text-[11px] font-normal text-[#111827] truncate text-right">
@@ -693,7 +693,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                         {/* 音频特征指纹 */}
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[10px] font-normal text-[#787774] whitespace-nowrap shrink-0 flex items-center gap-1">
-                            <HardDrive className="w-3 h-3 text-emerald-600" />
+                            <HardDrive className="w-3 h-3 text-[#2b593f]" />
                             声卡特征码
                           </span>
                           <span className="text-[10px] font-normal text-[#787774] truncate text-right">
@@ -704,10 +704,10 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                         {/* 免密硬件置信度 */}
                         <div className="flex items-center justify-between gap-2 pt-0.5 border-t border-[#f1f1ef]">
                           <span className="text-[10px] font-normal text-[#787774] whitespace-nowrap shrink-0 flex items-center gap-1">
-                            <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                            <ShieldCheck className="w-3 h-3 text-[#2b593f]" />
                             免密信任度（演示数据）
                           </span>
-                          <span className="text-xs font-medium text-emerald-700 truncate text-right flex items-center gap-1">
+                          <span className="text-xs font-medium text-[#244c35] truncate text-right flex items-center gap-1">
                             <span>{user.autoLoginScore ?? 99.8}%</span>
                             <span className="text-[9px] font-normal text-[#787774]">
                               ({user.boundDevices?.length || 1}机互联)
@@ -718,7 +718,7 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
 
                       {/* 卡片底部操作行 */}
                       <div className="mt-2 pt-2 border-t border-[#f1f1ef] flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-medium text-[#111827] hover:text-emerald-700 flex items-center gap-0.5 whitespace-nowrap">
+                        <span className="text-[11px] font-medium text-[#111827] hover:text-[#244c35] flex items-center gap-0.5 whitespace-nowrap">
                           <span>{isSelected ? '收起档案详情' : '检视数据识别详情'}</span>
                           {isSelected ? (
                             <ChevronDown className="w-3 h-3" />
@@ -734,14 +734,14 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                               setSelectedUid(user.uid);
                               setDetailTab('violation');
                             }}
-                            className="px-2 py-0.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-medium rounded-[2px] text-[10px] cursor-pointer whitespace-nowrap border border-rose-200"
+                            className="px-2 py-0.5 bg-[#fdf0ef] hover:bg-[#f7dcda] text-[#881313] font-medium rounded-[2px] text-[10px] cursor-pointer whitespace-nowrap border border-[#f0c9c6]"
                           >
                             风控/资产
                           </button>
                           <button
                             type="button"
                             onClick={() => handleDeleteUser(user.uid, user.nickname)}
-                            className="p-1 text-[#787774] hover:text-rose-600 rounded-[2px] cursor-pointer"
+                            className="p-1 text-[#787774] hover:text-[#a01616] rounded-[2px] cursor-pointer"
                             title="删除档案"
                           >
                             <Trash2 className="w-3 h-3" />
@@ -813,12 +813,12 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                           <td className="px-3 py-2 whitespace-nowrap">
                             <div className="flex items-center gap-1">
                               {user.status === 'hardware_blacklisted' && (
-                                <span className="text-[8px] font-medium px-1 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] tabular-nums whitespace-nowrap">
+                                <span className="text-[8px] font-medium px-1 py-0.2 bg-[#fdf0ef] text-[#881313] border border-[#f0c9c6] rounded-[2px] tabular-nums whitespace-nowrap">
                                   黑名单
                                 </span>
                               )}
                               {user.status === 'banned' && (
-                                <span className="text-[8px] font-medium px-1 py-0.2 bg-rose-50 text-rose-700 border border-rose-200 rounded-[2px] tabular-nums whitespace-nowrap">
+                                <span className="text-[8px] font-medium px-1 py-0.2 bg-[#fdf0ef] text-[#881313] border border-[#f0c9c6] rounded-[2px] tabular-nums whitespace-nowrap">
                                   封号
                                 </span>
                               )}
@@ -836,13 +836,13 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                             ¥{user.balance.toFixed(2)} · {user.points}分
                           </td>
 
-                          <td className="px-3 py-2 tabular-nums text-[11px] font-medium text-emerald-700 whitespace-nowrap">
+                          <td className="px-3 py-2 tabular-nums text-[11px] font-medium text-[#244c35] whitespace-nowrap">
                             {user.hardwareHash || 'HW-CORE-DEFAULT'}
                           </td>
 
                           <td className="px-3 py-2 tabular-nums text-[#111827] whitespace-nowrap">
                             <span className="flex items-center gap-1">
-                              <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                              <ShieldCheck className="w-3 h-3 text-[#2b593f]" />
                               {user.autoLoginScore ?? 99.8}%
                             </span>
                           </td>
@@ -862,21 +862,21 @@ export const MerchantUserDataCenter: React.FC<MerchantUserDataCenterProps> = ({ 
                                   setSelectedUid(user.uid);
                                   setDetailTab('violation');
                                 }}
-                                className="px-1.5 py-0.5 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-[2px] text-[10px] font-medium cursor-pointer whitespace-nowrap border border-rose-200"
+                                className="px-1.5 py-0.5 bg-[#fdf0ef] hover:bg-[#f7dcda] text-[#881313] rounded-[2px] text-[10px] font-medium cursor-pointer whitespace-nowrap border border-[#f0c9c6]"
                               >
                                 风控
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setSelectedUid(isSelected ? null : user.uid)}
-                                className="text-xs font-medium text-[#111827] hover:text-emerald-700 flex items-center gap-0.5 cursor-pointer whitespace-nowrap"
+                                className="text-xs font-medium text-[#111827] hover:text-[#244c35] flex items-center gap-0.5 cursor-pointer whitespace-nowrap"
                               >
                                 <span>{isSelected ? '收起' : '检视'}</span>
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleDeleteUser(user.uid, user.nickname)}
-                                className="p-1 text-[#787774] hover:text-rose-600 rounded-[2px] cursor-pointer"
+                                className="p-1 text-[#787774] hover:text-[#a01616] rounded-[2px] cursor-pointer"
                                 title="删除"
                               >
                                 <Trash2 className="w-3 h-3" />

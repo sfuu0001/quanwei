@@ -309,7 +309,7 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
                 sound.playTick();
                 onClose();
               }}
-              className="p-1 rounded-[4px] text-slate-400 hover:text-slate-700 hover:bg-slate-200/50 transition-colors cursor-pointer"
+              className="p-1 rounded-[4px] text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#E2E2DF]/50 transition-colors cursor-pointer"
             >
               <span className="material-symbols-outlined text-[16px]">close</span>
             </button>
@@ -411,7 +411,7 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
                       </span>
                       <span
                         className={`tabular-nums text-[8.5px] leading-none mt-0.5 ${
-                          isCurrent ? 'text-sky-100' : 'text-[#64748b]'
+                          isCurrent ? 'text-[#dbe6f5]' : 'text-[#64748b]'
                         }`}
                       >
                         {totalInLetter > 0 ? `${totalInLetter}桌` : `新${letter}1`}
@@ -598,7 +598,7 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
                       <span
                         className={`absolute -top-1 -right-1 px-1 rounded-[2px] text-[8px] tabular-nums font-bold leading-tight ${
                           isSelected
-                            ? 'bg-emerald-400 text-slate-950'
+                            ? 'bg-[#7fae76] text-[#001020]'
                             : 'bg-[#059669] text-white'
                         }`}
                       >
@@ -619,7 +619,7 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
 
                     <span
                       className={`text-[9.5px] leading-tight truncate max-w-full ${
-                        isSelected ? 'text-sky-100 font-semibold' : 'opacity-85'
+                        isSelected ? 'text-[#dbe6f5] font-semibold' : 'opacity-85'
                       }`}
                     >
                       <StateMachineText text={badgeText} />
@@ -633,10 +633,10 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
           {/* 模块 C: 就餐人数选择 */}
           <div className="flex items-center justify-between py-2 px-2.5 rounded-[4px] bg-[#FAF9F7] border border-[#e5e7eb]">
             <div className="flex flex-col">
-              <span className="text-[11px] font-bold text-slate-700">
+              <span className="text-[11px] font-bold text-[#5A5854]">
                 就餐宾客人数
               </span>
-              <span className="text-[9.5px] text-slate-400">
+              <span className="text-[9.5px] text-[#A8A6A1]">
                 自动匹配餐具份数与茶位
               </span>
             </div>
@@ -652,7 +652,7 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
                   className={`w-7 h-7 rounded-[4px] tabular-nums text-[12px] font-bold transition-all cursor-pointer btn-press flex items-center justify-center ${
                     diners === num
                       ? 'bg-[#006699] text-white shadow-2xs'
-                      : 'bg-white border border-[#d1d5db] text-slate-700 hover:border-[#006699]'
+                      : 'bg-white border border-[#d1d5db] text-[#5A5854] hover:border-[#006699]'
                   }`}
                 >
                   <CashRegisterTicker value={num} />
@@ -664,7 +664,7 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
           {/* 模块 D: 关联等位排队号 (可选) */}
           {queue.length > 0 && (
             <div className="flex flex-col gap-1">
-              <label className="text-[11px] font-bold text-slate-700 flex items-center justify-between">
+              <label className="text-[11px] font-bold text-[#5A5854] flex items-center justify-between">
                 <span>关联等位排队号 (可选)</span>
                 <span className="tabular-nums text-[10px] text-[#ea580c]">
                   当前 <CashRegisterTicker value={`${queue.length}组`} /> 候补
@@ -685,7 +685,7 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
                       className={`flex items-center justify-between p-2 rounded-[4px] border text-[11px] transition-all cursor-pointer btn-press ${
                         isQueueSelected
                           ? 'border-[#006699] bg-[#f0f9ff] text-[#006699] font-bold ring-1 ring-[#006699]'
-                          : 'border-[#d1d5db] bg-white text-slate-700 hover:bg-[#FAF9F7]'
+                          : 'border-[#d1d5db] bg-white text-[#5A5854] hover:bg-[#FAF9F7]'
                       }`}
                     >
                       <div className="flex items-center gap-1.5 truncate">
@@ -696,7 +696,7 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
                           {q.customerName}(<CashRegisterTicker value={`${q.people}人`} />)
                         </span>
                       </div>
-                      <span className="tabular-nums text-[10px] text-amber-600 shrink-0 ml-1">
+                      <span className="tabular-nums text-[10px] text-[#a85b00] shrink-0 ml-1">
                         <CashRegisterTicker value={`${q.waitingMinutes}m`} />
                       </span>
                     </button>

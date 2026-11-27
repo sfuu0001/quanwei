@@ -372,7 +372,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                 : 'text-[#787774] hover:text-black'
             }`}
           >
-            <Upload className="w-3.5 h-3.5 text-emerald-600" />
+            <Upload className="w-3.5 h-3.5 text-[#2b593f]" />
             <span>本地重新上传</span>
           </button>
 
@@ -385,7 +385,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                 : 'text-[#787774] hover:text-black'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+            <Sparkles className="w-3.5 h-3.5 text-[#a85b00]" />
             <span>精选高清美食图库</span>
           </button>
 
@@ -398,7 +398,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                 : 'text-[#787774] hover:text-black'
             }`}
           >
-            <Link className="w-3.5 h-3.5 text-sky-600" />
+            <Link className="w-3.5 h-3.5 text-[#1a4d88]" />
             <span>网络图片外链</span>
           </button>
         </div>
@@ -428,12 +428,12 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#2b593f]" />
                 <span>替换后即时预览</span>
                 {fileMeta && (
-                  <span className="text-[10px] text-emerald-700 bg-emerald-100 px-1 rounded tabular-nums">
+                  <span className="text-[10px] text-[#244c35] bg-[#dfe9dc] px-1 rounded tabular-nums">
                     {fileMeta.size}
                   </span>
                 )}
               </div>
-              <div className="relative w-full h-32 rounded overflow-hidden border-2 border-emerald-600 bg-[#eeeeec] group shadow-inner">
+              <div className="relative w-full h-32 rounded overflow-hidden border-2 border-[#2b593f] bg-[#eeeeec] group shadow-inner">
                 <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                   src={currentPreviewUrl || dish.imageUrl}
                   alt="New Preview"
@@ -442,7 +442,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                 />
                 {isProcessing && (
                   <div className="absolute inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center text-white font-bold gap-1.5">
-                    <RefreshCw className="w-4 h-4 animate-spin text-emerald-300" />
+                    <RefreshCw className="w-4 h-4 animate-spin text-[#a3c79a]" />
                     <span>处理中...</span>
                   </div>
                 )}
@@ -471,11 +471,11 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                 onClick={() => fileInputRef.current?.click()}
                 className={`p-6 border-2 border-dashed rounded-[4px] text-center cursor-pointer transition flex flex-col items-center justify-center gap-2 ${
                   isDragOver
-                    ? 'border-emerald-600 bg-emerald-50 text-emerald-900 scale-[1.01]'
+                    ? 'border-[#2b593f] bg-[#edf3ec] text-[#1a3b29] scale-[1.01]'
                     : 'border-[#d3d1cb] hover:border-[#2b593f] bg-[#fbfbfa] hover:bg-white text-[#5A5854]'
                 }`}
               >
-                <div className="w-10 h-10 rounded-full bg-emerald-100/80 text-emerald-800 flex items-center justify-center shadow-xs">
+                <div className="w-10 h-10 rounded-full bg-[#dfe9dc]/80 text-[#1f4230] flex items-center justify-center shadow-xs">
                   <Upload className="w-5 h-5" />
                 </div>
 
@@ -498,12 +498,12 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
               </div>
 
               {fileMeta && (
-                <div className="p-2.5 bg-emerald-50 rounded border border-emerald-200 flex items-center justify-between text-[11px] text-emerald-900">
+                <div className="p-2.5 bg-[#edf3ec] rounded border border-[#c4dcbc] flex items-center justify-between text-[11px] text-[#1a3b29]">
                   <div className="flex items-center gap-1.5 truncate">
-                    <ImageIcon className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                    <ImageIcon className="w-3.5 h-3.5 text-[#244c35] shrink-0" />
                     <span className="font-bold">已载入:</span>
                     <span className="truncate">{fileMeta.name}</span>
-                    <span className="tabular-nums text-emerald-700">({fileMeta.size})</span>
+                    <span className="tabular-nums text-[#244c35]">({fileMeta.size})</span>
                   </div>
                   <button
                     type="button"
@@ -511,7 +511,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                       setCurrentPreviewUrl(dish.imageUrl);
                       setFileMeta(null);
                     }}
-                    className="text-red-600 hover:text-red-800 font-semibold cursor-pointer shrink-0 ml-2"
+                    className="text-[#a01616] hover:text-[#751010] font-semibold cursor-pointer shrink-0 ml-2"
                   >
                     撤销重选
                   </button>
@@ -569,7 +569,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                         }}
                         className={`relative rounded-[3px] overflow-hidden border cursor-pointer group transition ${
                           isChosen
-                            ? 'border-2 border-emerald-600 ring-2 ring-emerald-300/50 shadow-md'
+                            ? 'border-2 border-[#2b593f] ring-2 ring-[#a3c79a]/50 shadow-md'
                             : 'border-[#d3d1cb] hover:border-[#37352f]'
                         }`}
                       >
@@ -590,7 +590,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                         </div>
 
                         {isChosen && (
-                          <div className="absolute top-1 right-1 bg-emerald-600 text-white p-0.5 rounded-full shadow">
+                          <div className="absolute top-1 right-1 bg-[#2b593f] text-white p-0.5 rounded-full shadow">
                             <Check className="w-3 h-3" />
                           </div>
                         )}
@@ -627,7 +627,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                 </div>
               </div>
 
-              <div className="p-2.5 bg-sky-50 rounded border border-sky-200 text-[11px] text-sky-900 leading-relaxed">
+              <div className="p-2.5 bg-[#eef3fa] rounded border border-[#c9d8ec] text-[11px] text-[#113258] leading-relaxed">
                 💡 提示: 您可以直接粘贴来自图床、微信公众号、小红书或任意 CDN 的菜品实拍图片链接，系统会自动完成适配并同步至全端菜单。
               </div>
             </div>

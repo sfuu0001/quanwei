@@ -66,33 +66,33 @@ const STATUS_META: Record<NodeStatus, StatusMeta> = {
   OFFLINE: {
     label: '离线',
     code: 'OFFLINE',
-    rail: 'bg-rose-500',
-    chip: 'bg-rose-50 text-rose-700 border-rose-200',
-    dot: 'bg-rose-500',
+    rail: 'bg-[#ba1a1a]',
+    chip: 'bg-[#fdf0ef] text-[#881313] border-[#f0c9c6]',
+    dot: 'bg-[#ba1a1a]',
     severity: 0
   },
   LOW_PAPER: {
     label: '缺纸',
     code: 'LOW PAPER',
-    rail: 'bg-amber-500',
-    chip: 'bg-amber-50 text-amber-700 border-amber-200',
-    dot: 'bg-amber-500',
+    rail: 'bg-[#c26d00]',
+    chip: 'bg-[#fdf6e3] text-[#8f4d00] border-[#ecd9a8]',
+    dot: 'bg-[#c26d00]',
     severity: 1
   },
   GAP_LOCKED: {
     label: '间隙锁定',
     code: 'GAP LOCKED',
-    rail: 'bg-violet-500',
-    chip: 'bg-violet-50 text-violet-700 border-violet-200',
-    dot: 'bg-violet-500',
+    rail: 'bg-[#4a5568]',
+    chip: 'bg-[#eef3fa] text-[#35404e] border-[#c9d8ec]',
+    dot: 'bg-[#4a5568]',
     severity: 2
   },
   PRINTING: {
     label: '工作中',
     code: 'PRINTING',
-    rail: 'bg-emerald-500',
-    chip: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    dot: 'bg-emerald-500',
+    rail: 'bg-[#4d7a45]',
+    chip: 'bg-[#edf3ec] text-[#244c35] border-[#c4dcbc]',
+    dot: 'bg-[#4d7a45]',
     severity: 3
   },
   STANDBY: {
@@ -108,7 +108,7 @@ const STATUS_META: Record<NodeStatus, StatusMeta> = {
     code: 'UNBOUND',
     rail: 'bg-[#E2E2DF]',
     chip: 'bg-[#F6F6F4] text-[#71767B] border-[#E2E2DF]',
-    dot: 'bg-amber-400',
+    dot: 'bg-[#c99b3a]',
     severity: 5
   },
   IDLE_SLOT: {
@@ -287,13 +287,13 @@ export const PrinterTableView: React.FC<PrinterTableViewProps> = ({ nodes, selec
               <div className="flex items-center gap-1 min-w-0">
                 <span
                   className={`text-[12px] truncate ${
-                    slot ? 'font-bold text-[#8A9096]' : selected ? 'font-black text-sky-950' : 'font-bold text-[#111827]'
+                    slot ? 'font-bold text-[#8A9096]' : selected ? 'font-black text-[#0e2847]' : 'font-bold text-[#111827]'
                   }`}
                   title={node.name}
                 >
                   {node.name}
                 </span>
-                {selected ? <Crosshair className="w-3 h-3 text-sky-600 shrink-0" aria-hidden /> : null}
+                {selected ? <Crosshair className="w-3 h-3 text-[#1a4d88] shrink-0" aria-hidden /> : null}
               </div>
               {/* 空闲槽位不输出任何硬件标识（tag 亦屏蔽），只保留节点类别，确保空槽行零硬件数据 */}
               <div className="text-[10px] text-[#8A9096] truncate">{slot ? typeMeta.label : `${typeMeta.label} · ${node.tag}`}</div>
@@ -339,12 +339,12 @@ export const PrinterTableView: React.FC<PrinterTableViewProps> = ({ nodes, selec
         }
         const percent = Math.max(0, Math.min(100, node.paperRemaining ?? 0));
         const low = node.status === 'LOW_PAPER';
-        const barColor = low ? 'bg-amber-500' : node.status === 'OFFLINE' ? 'bg-rose-500' : 'bg-emerald-500';
+        const barColor = low ? 'bg-[#c26d00]' : node.status === 'OFFLINE' ? 'bg-[#ba1a1a]' : 'bg-[#4d7a45]';
         return (
           <div className="min-w-0">
             <div className="flex items-center justify-end gap-1.5 text-[11px] min-w-0">
-              <span className={`truncate ${low ? 'font-bold text-amber-700' : 'text-[#71767B]'}`}>{node.rollCountDesc}</span>
-              <span className={`font-bold tabular-nums shrink-0 ${low ? 'text-amber-700' : 'text-[#111827]'}`}>{percent}%</span>
+              <span className={`truncate ${low ? 'font-bold text-[#8f4d00]' : 'text-[#71767B]'}`}>{node.rollCountDesc}</span>
+              <span className={`font-bold tabular-nums shrink-0 ${low ? 'text-[#8f4d00]' : 'text-[#111827]'}`}>{percent}%</span>
             </div>
             <div className="mt-1 h-1.5 w-full rounded-full bg-[#F6F6F4] overflow-hidden">
               <motion.div
@@ -388,7 +388,7 @@ export const PrinterTableView: React.FC<PrinterTableViewProps> = ({ nodes, selec
         if (slot) return isEmpty;
         if (!node.activeJob) return isEmpty;
         return (
-          <span className="inline-block max-w-full truncate px-1.5 py-0.5 rounded-[2px] bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold tabular-nums">
+          <span className="inline-block max-w-full truncate px-1.5 py-0.5 rounded-[2px] bg-[#eef3fa] text-[#174578] border border-[#c9d8ec] text-[10px] font-bold tabular-nums">
             {node.activeJob}
           </span>
         );
@@ -435,7 +435,7 @@ export const PrinterTableView: React.FC<PrinterTableViewProps> = ({ nodes, selec
                   }}
                   className={`h-7 px-1.5 inline-flex items-center gap-1 rounded-[3px] border text-[11px] font-bold whitespace-nowrap cursor-pointer touch-manipulation transition-colors disabled:opacity-40 ${
                     hot
-                      ? 'border-amber-400 bg-amber-50 text-amber-700 hover:bg-amber-100'
+                      ? 'border-[#c99b3a] bg-[#fdf6e3] text-[#8f4d00] hover:bg-[#f7e9c9]'
                       : 'border-[#E2E2DF] bg-white text-[#5A5854] hover:border-[#E2E2DF] hover:bg-[#FCFCFB] hover:text-[#111827]'
                   }`}
                 >
@@ -517,7 +517,7 @@ export const PrinterTableView: React.FC<PrinterTableViewProps> = ({ nodes, selec
             命中 <span className="font-bold text-[#111827]">{visible.length}</span> / {source.length}
           </span>
           {selectedNode ? (
-            <span className="inline-flex items-center gap-1 text-[11px] text-sky-700 whitespace-nowrap max-w-[170px]">
+            <span className="inline-flex items-center gap-1 text-[11px] text-[#174578] whitespace-nowrap max-w-[170px]">
               <Crosshair className="w-3 h-3 shrink-0" aria-hidden />
               <span className="truncate font-bold">{selectedNode.name}</span>
             </span>
@@ -595,7 +595,7 @@ export const PrinterTableView: React.FC<PrinterTableViewProps> = ({ nodes, selec
                   onClick={onSelect ? () => onSelect(node) : undefined}
                   /* 行底色一律不透明：左列吸附依赖 bg-inherit 继承，半透明会让横向滚动内容透出 */
                   className={`transition-colors ${onSelect ? 'cursor-pointer' : ''} ${
-                    selected ? 'bg-sky-50' : slot ? 'bg-[#FCFCFB] hover:bg-[#F6F6F4]' : 'bg-white hover:bg-[#FCFCFB]'
+                    selected ? 'bg-[#eef3fa]' : slot ? 'bg-[#FCFCFB] hover:bg-[#F6F6F4]' : 'bg-white hover:bg-[#FCFCFB]'
                   }`}
                 >
                   {COLUMNS.map((col) => (
@@ -653,14 +653,14 @@ export const PrinterTableView: React.FC<PrinterTableViewProps> = ({ nodes, selec
             硬件节点 <span className="font-bold tabular-nums text-[#111827]">{stats.hardware}</span>
           </span>
           <span className="whitespace-nowrap">
-            在线 <span className="font-bold tabular-nums text-emerald-700">{stats.online}</span>
+            在线 <span className="font-bold tabular-nums text-[#244c35]">{stats.online}</span>
           </span>
           <span className="inline-flex items-center gap-1 whitespace-nowrap">
-            {stats.fault > 0 ? <TriangleAlert className="w-3 h-3 text-amber-500 shrink-0" aria-hidden /> : null}
-            工况告警 <span className="font-bold tabular-nums text-amber-700">{stats.fault}</span>
+            {stats.fault > 0 ? <TriangleAlert className="w-3 h-3 text-[#c26d00] shrink-0" aria-hidden /> : null}
+            工况告警 <span className="font-bold tabular-nums text-[#8f4d00]">{stats.fault}</span>
           </span>
           <span className="whitespace-nowrap">
-            离线 <span className="font-bold tabular-nums text-rose-700">{stats.offline}</span>
+            离线 <span className="font-bold tabular-nums text-[#881313]">{stats.offline}</span>
           </span>
           <span className="whitespace-nowrap">
             空闲槽位 <span className="font-bold tabular-nums text-[#5A5854]">{stats.slots}</span>

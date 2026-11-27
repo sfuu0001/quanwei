@@ -237,10 +237,10 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
             <div className="flex items-center gap-2">
               {/* Soundwave animation */}
               {isSpeaking && (
-                <div className="flex items-center gap-0.5 px-2 py-0.5 bg-emerald-50 border border-emerald-300 rounded-full text-emerald-800 text-[10px] tabular-nums">
-                  <span className="w-1 h-3 bg-emerald-500 animate-pulse" />
-                  <span className="w-1 h-4 bg-emerald-500 animate-pulse delay-75" />
-                  <span className="w-1 h-2 bg-emerald-500 animate-pulse delay-150" />
+                <div className="flex items-center gap-0.5 px-2 py-0.5 bg-[#edf3ec] border border-[#a3c79a] rounded-full text-[#1f4230] text-[10px] tabular-nums">
+                  <span className="w-1 h-3 bg-[#4d7a45] animate-pulse" />
+                  <span className="w-1 h-4 bg-[#4d7a45] animate-pulse delay-75" />
+                  <span className="w-1 h-2 bg-[#4d7a45] animate-pulse delay-150" />
                   <span className="ml-1 font-normal">播报中...</span>
                 </div>
               )}
@@ -260,16 +260,16 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
           <div className="px-4 py-2 bg-[#f7f7f5] border-b border-[#e6e6e4] flex items-center justify-between text-xs flex-wrap gap-2">
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1 text-[11px] text-[#37352f] font-medium bg-white px-2 py-0.5 rounded border border-[#e6e6e4]">
-                <Volume2 className="w-3.5 h-3.5 text-emerald-600" />
+                <Volume2 className="w-3.5 h-3.5 text-[#2b593f]" />
                 <span>播报音色: <strong>{currentPersona.name}</strong></span>
               </span>
 
               <span className={`inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded border ${
                 activeBtDevice && activeBtDevice.status === 'connected'
-                  ? 'bg-blue-50 text-blue-800 border-blue-200'
+                  ? 'bg-[#eef3fa] text-[#143c68] border-[#c9d8ec]'
                   : 'bg-[#F6F6F4] text-[#5A5854] border-[#E2E2DF]'
               }`}>
-                <Bluetooth className="w-3 h-3 text-blue-600" />
+                <Bluetooth className="w-3 h-3 text-[#1a4d88]" />
                 <span>{activeBtDevice?.status === 'connected' ? `已连: ${activeBtDevice.name}` : '本地扬声器输出'}</span>
               </span>
             </div>
@@ -284,14 +284,14 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
               onClick={() => setActiveCategory('pickup')}
               className={`px-3 py-1.5 text-xs font-bold rounded-t-[3px] border-t border-x transition-colors cursor-pointer flex items-center gap-1.5 ${
                 activeCategory === 'pickup'
-                  ? 'bg-white text-blue-900 border-[#d3d1cb] border-b-transparent -mb-[1px] shadow-2xs'
+                  ? 'bg-white text-[#113258] border-[#d3d1cb] border-b-transparent -mb-[1px] shadow-2xs'
                   : 'bg-transparent text-[#787774] border-transparent hover:text-[#37352f]'
               }`}
             >
-              <ShoppingBag className="w-3.5 h-3.5 text-blue-600" />
+              <ShoppingBag className="w-3.5 h-3.5 text-[#1a4d88]" />
               <span>自提叫号</span>
               {activePickupOrders.length > 0 && (
-                <span className="text-[10px] tabular-nums bg-blue-100 text-blue-800 px-1 py-0.2 rounded-full">
+                <span className="text-[10px] tabular-nums bg-[#dbe6f5] text-[#143c68] px-1 py-0.2 rounded-full">
                   {activePickupOrders.length}
                 </span>
               )}
@@ -302,14 +302,14 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
               onClick={() => setActiveCategory('rider')}
               className={`px-3 py-1.5 text-xs font-bold rounded-t-[3px] border-t border-x transition-colors cursor-pointer flex items-center gap-1.5 ${
                 activeCategory === 'rider'
-                  ? 'bg-white text-amber-900 border-[#d3d1cb] border-b-transparent -mb-[1px] shadow-2xs'
+                  ? 'bg-white text-[#6b3900] border-[#d3d1cb] border-b-transparent -mb-[1px] shadow-2xs'
                   : 'bg-transparent text-[#787774] border-transparent hover:text-[#37352f]'
               }`}
             >
-              <Bike className="w-3.5 h-3.5 text-amber-600" />
+              <Bike className="w-3.5 h-3.5 text-[#a85b00]" />
               <span>呼叫骑手</span>
               {activeDeliveryOrders.length > 0 && (
-                <span className="text-[10px] tabular-nums bg-amber-100 text-amber-800 px-1 py-0.2 rounded-full">
+                <span className="text-[10px] tabular-nums bg-[#f7e9c9] text-[#7a4200] px-1 py-0.2 rounded-full">
                   {activeDeliveryOrders.length}
                 </span>
               )}
@@ -320,11 +320,11 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
               onClick={() => setActiveCategory('dine_in')}
               className={`px-3 py-1.5 text-xs font-bold rounded-t-[3px] border-t border-x transition-colors cursor-pointer flex items-center gap-1.5 ${
                 activeCategory === 'dine_in'
-                  ? 'bg-white text-emerald-900 border-[#d3d1cb] border-b-transparent -mb-[1px] shadow-2xs'
+                  ? 'bg-white text-[#1a3b29] border-[#d3d1cb] border-b-transparent -mb-[1px] shadow-2xs'
                   : 'bg-transparent text-[#787774] border-transparent hover:text-[#37352f]'
               }`}
             >
-              <Utensils className="w-3.5 h-3.5 text-emerald-600" />
+              <Utensils className="w-3.5 h-3.5 text-[#2b593f]" />
               <span>堂食传菜</span>
             </button>
 
@@ -333,11 +333,11 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
               onClick={() => setActiveCategory('custom')}
               className={`px-3 py-1.5 text-xs font-bold rounded-t-[3px] border-t border-x transition-colors cursor-pointer flex items-center gap-1.5 ${
                 activeCategory === 'custom'
-                  ? 'bg-white text-purple-900 border-[#d3d1cb] border-b-transparent -mb-[1px] shadow-2xs'
+                  ? 'bg-white text-[#232b35] border-[#d3d1cb] border-b-transparent -mb-[1px] shadow-2xs'
                   : 'bg-transparent text-[#787774] border-transparent hover:text-[#37352f]'
               }`}
             >
-              <Radio className="w-3.5 h-3.5 text-purple-600" />
+              <Radio className="w-3.5 h-3.5 text-[#3f4a5b]" />
               <span>自由广播</span>
             </button>
           </div>
@@ -364,7 +364,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleBroadcastPickup()}
-                      className="px-4 py-2 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-xs rounded-[3px] flex items-center gap-1.5 cursor-pointer shadow-xs transition-transform"
+                      className="px-4 py-2 bg-[#1a4d88] hover:bg-[#174578] active:scale-95 text-white font-bold text-xs rounded-[3px] flex items-center gap-1.5 cursor-pointer shadow-xs transition-transform"
                     >
                       <Megaphone className="w-3.5 h-3.5" />
                       <span>呼叫取餐</span>
@@ -382,7 +382,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                       onClick={() => setPickupLocation(loc)}
                       className={`px-2 py-0.5 text-[11px] rounded-[2px] border cursor-pointer transition-colors ${
                         pickupLocation === loc
-                          ? 'bg-blue-50 text-blue-800 border-blue-300 font-bold'
+                          ? 'bg-[#eef3fa] text-[#143c68] border-[#adc4dd] font-bold'
                           : 'bg-white text-[#787774] border-[#e6e6e4] hover:border-[#37352f]'
                       }`}
                     >
@@ -406,14 +406,14 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                               setPickupCodeInput(code);
                               handleBroadcastPickup(code);
                             }}
-                            className="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 rounded-[3px] tabular-nums text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
+                            className="px-2.5 py-1.5 bg-[#eef3fa] hover:bg-[#dbe6f5] text-[#113258] border border-[#c9d8ec] rounded-[3px] tabular-nums text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
                             title="点击直接广播喊号"
                           >
                             <span>#{code}</span>
-                            <span className="text-[10px] text-blue-600 font-normal">
+                            <span className="text-[10px] text-[#1a4d88] font-normal">
                               ({ord.items[0]?.name?.slice(0, 4)}...)
                             </span>
-                            <Megaphone className="w-2.5 h-2.5 text-blue-700 ml-0.5" />
+                            <Megaphone className="w-2.5 h-2.5 text-[#174578] ml-0.5" />
                           </button>
                         );
                       })}
@@ -443,7 +443,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleBroadcastRider()}
-                      className="px-4 py-2 bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-bold text-xs rounded-[3px] flex items-center gap-1.5 cursor-pointer shadow-xs transition-transform"
+                      className="px-4 py-2 bg-[#a85b00] hover:bg-[#8f4d00] active:scale-95 text-white font-bold text-xs rounded-[3px] flex items-center gap-1.5 cursor-pointer shadow-xs transition-transform"
                     >
                       <Bike className="w-3.5 h-3.5" />
                       <span>呼叫骑手</span>
@@ -461,7 +461,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                       onClick={() => setRiderCarrier(c)}
                       className={`px-2 py-0.5 text-[11px] rounded-[2px] border cursor-pointer transition-colors ${
                         riderCarrier === c
-                          ? 'bg-amber-50 text-amber-900 border-amber-300 font-bold'
+                          ? 'bg-[#fdf6e3] text-[#6b3900] border-[#dcbd7e] font-bold'
                           : 'bg-white text-[#787774] border-[#e6e6e4] hover:border-[#37352f]'
                       }`}
                     >
@@ -485,14 +485,14 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                               setRiderOrderInput(cleanNo);
                               handleBroadcastRider(cleanNo);
                             }}
-                            className="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 rounded-[3px] tabular-nums text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
+                            className="px-2.5 py-1.5 bg-[#fdf6e3] hover:bg-[#f7e9c9] text-[#6b3900] border border-[#ecd9a8] rounded-[3px] tabular-nums text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
                             title="点击呼叫该单骑手"
                           >
                             <span>#{cleanNo}</span>
-                            <span className="text-[10px] text-amber-700 font-normal">
+                            <span className="text-[10px] text-[#8f4d00] font-normal">
                               ({ord.courierName ? ord.courierName.split(' ')[0] : '待接单'})
                             </span>
-                            <Bike className="w-2.5 h-2.5 text-amber-700 ml-0.5" />
+                            <Bike className="w-2.5 h-2.5 text-[#8f4d00] ml-0.5" />
                           </button>
                         );
                       })}
@@ -526,7 +526,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                           onClick={() => setPartySize(num)}
                           className={`flex-1 py-1.5 text-xs font-bold rounded-[3px] border cursor-pointer ${
                             partySize === num
-                              ? 'bg-emerald-700 text-white border-emerald-700'
+                              ? 'bg-[#244c35] text-white border-[#244c35]'
                               : 'bg-white text-[#787774] border-[#d3d1cb] hover:bg-[#FCFCFB]'
                           }`}
                         >
@@ -541,7 +541,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleBroadcastDineIn('call_table')}
-                    className="py-2.5 px-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-[3px] flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                    className="py-2.5 px-3 bg-[#244c35] hover:bg-[#1f4230] text-white font-bold text-xs rounded-[3px] flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                   >
                     <Utensils className="w-3.5 h-3.5" />
                     <span>呼叫顾客入座</span>
@@ -550,7 +550,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleBroadcastDineIn('call_runner')}
-                    className="py-2.5 px-3 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-[3px] flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                    className="py-2.5 px-3 bg-[#a85b00] hover:bg-[#8f4d00] text-white font-bold text-xs rounded-[3px] flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                   >
                     <Flame className="w-3.5 h-3.5" />
                     <span>通知传菜员上菜</span>
@@ -578,7 +578,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleBroadcastCustom()}
-                      className="px-4 py-1.5 bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs rounded-[3px] flex items-center gap-1.5 cursor-pointer shadow-xs"
+                      className="px-4 py-1.5 bg-[#35404e] hover:bg-[#2b3440] text-white font-bold text-xs rounded-[3px] flex items-center gap-1.5 cursor-pointer shadow-xs"
                     >
                       <Send className="w-3.5 h-3.5" />
                       <span>立即广播发送</span>

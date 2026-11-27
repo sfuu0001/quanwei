@@ -162,7 +162,7 @@ export function usePrinterNodes(): PrinterNode[] {
 const OnlineDot: React.FC<{ ok: boolean | null }> = ({ ok }) => (
   <span
     className={`w-2 h-2 rounded-full shrink-0 ${
-      ok === null ? 'bg-[#E2E2DF] animate-pulse' : ok ? 'bg-emerald-500' : 'bg-rose-500'
+      ok === null ? 'bg-[#E2E2DF] animate-pulse' : ok ? 'bg-[#4d7a45]' : 'bg-[#ba1a1a]'
     }`}
   />
 );
@@ -202,7 +202,7 @@ const Header: React.FC<{ nodes: PrinterNode[]; bridge: BridgeStatus | null }> = 
           }
         >
           <OnlineDot ok={bridge ? bridge.online : null} />
-          <span className={bridge?.online ? 'text-emerald-700 font-bold' : 'text-rose-600 font-bold'}>
+          <span className={bridge?.online ? 'text-[#244c35] font-bold' : 'text-[#a01616] font-bold'}>
             {bridge === null ? '桥检测中' : bridge.online ? `打印桥 ${bridge.printableWidthMm ?? ''}mm` : '打印桥离线'}
           </span>
         </div>
@@ -292,7 +292,7 @@ export const DesktopConsole: React.FC = () => {
   const handleSelect = useCallback(
     (n: PrinterNode) => {
       setSelectedId((prev) => (prev === n.id ? null : n.id));
-      push('SELECT', `${n.name} · ${n.address}`, 'text-sky-400');
+      push('SELECT', `${n.name} · ${n.address}`, 'text-[#7f9fc4]');
     },
     [push]
   );
@@ -321,7 +321,7 @@ export const DesktopConsole: React.FC = () => {
       push(
         res.ok ? 'ACTION' : 'BLOCKED',
         `${n.name} · ${action} · 信道 ${res.channel} · ${res.message}`,
-        res.ok ? 'text-emerald-400' : 'text-amber-400'
+        res.ok ? 'text-[#7fae76]' : 'text-[#c99b3a]'
       );
     },
     [push, readStations]

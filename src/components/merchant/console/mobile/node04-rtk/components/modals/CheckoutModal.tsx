@@ -58,40 +58,40 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
           <button
             type="button"
             onClick={onClose}
-            className="w-6 h-6 flex items-center justify-center rounded text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="w-6 h-6 flex items-center justify-center rounded text-[#D3D1CB] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
         </div>
 
         {/* Content Body */}
-        <div className="p-4 space-y-4 text-[12px] text-slate-700 max-h-[75vh] overflow-y-auto">
+        <div className="p-4 space-y-4 text-[12px] text-[#5A5854] max-h-[75vh] overflow-y-auto">
           {/* Order Meta */}
           <div className="p-3 bg-[#FAF9F7] rounded-[4px] border border-[#d1d5db] flex items-center justify-between">
             <div>
               <div className="tabular-nums font-bold text-[13px] text-[#0f172a]">#{order.id}</div>
-              <div className="text-[10.5px] text-slate-500">渠道: {order.channelLabel} · 创建: {order.createdAt}</div>
+              <div className="text-[10.5px] text-[#8A9096]">渠道: {order.channelLabel} · 创建: {order.createdAt}</div>
             </div>
             <div className="text-right">
-              <div className="text-[10px] text-slate-400">核销唯一验证码</div>
+              <div className="text-[10px] text-[#A8A6A1]">核销唯一验证码</div>
               <div className="tabular-nums text-[11px] font-bold text-[#006494]">{verifyCode}</div>
             </div>
           </div>
 
           {/* Itemized Checkout List */}
-          <div className="border border-slate-200 rounded-[4px] overflow-hidden">
-            <div className="bg-slate-100 px-3 py-1.5 font-bold text-slate-600 text-[11px] flex justify-between">
+          <div className="border border-[#E2E2DF] rounded-[4px] overflow-hidden">
+            <div className="bg-[#F6F6F4] px-3 py-1.5 font-bold text-[#71767B] text-[11px] flex justify-between">
               <span>菜品明细清单</span>
               <span>金额 (元)</span>
             </div>
-            <div className="divide-y divide-slate-100 max-h-36 overflow-y-auto p-2 space-y-1">
+            <div className="divide-y divide-[#F6F6F4] max-h-36 overflow-y-auto p-2 space-y-1">
               {order.items.map((item, idx) => (
                 <div key={item.id || idx} className="flex justify-between items-center py-1 text-[11.5px]">
                   <div>
-                    <span className="font-bold text-slate-800">{item.name}</span>
-                    <span className="text-slate-400 text-[10px] ml-1">x{item.quantity}</span>
+                    <span className="font-bold text-[#37352F]">{item.name}</span>
+                    <span className="text-[#A8A6A1] text-[10px] ml-1">x{item.quantity}</span>
                   </div>
-                  <span className="tabular-nums font-bold text-slate-900">
+                  <span className="tabular-nums font-bold text-[#111827]">
                     ¥{((item.price || 58) * item.quantity).toFixed(2)}
                   </span>
                 </div>
@@ -100,20 +100,20 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
           </div>
 
           {/* Fee Breakdown */}
-          <div className="p-3 bg-slate-50 rounded-[4px] border border-slate-200 space-y-1 text-[11.5px]">
-            <div className="flex justify-between text-slate-600">
+          <div className="p-3 bg-[#FCFCFB] rounded-[4px] border border-[#E2E2DF] space-y-1 text-[11.5px]">
+            <div className="flex justify-between text-[#71767B]">
               <span>菜品小计:</span>
-              <span className="tabular-nums font-bold text-slate-800">¥{subtotal.toFixed(2)}</span>
+              <span className="tabular-nums font-bold text-[#37352F]">¥{subtotal.toFixed(2)}</span>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-[#71767B]">
               <span>税费 (6%):</span>
-              <span className="tabular-nums font-bold text-slate-800">¥{tax.toFixed(2)}</span>
+              <span className="tabular-nums font-bold text-[#37352F]">¥{tax.toFixed(2)}</span>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-[#71767B]">
               <span>服务费与餐具 (5%):</span>
-              <span className="tabular-nums font-bold text-slate-800">¥{serviceFee.toFixed(2)}</span>
+              <span className="tabular-nums font-bold text-[#37352F]">¥{serviceFee.toFixed(2)}</span>
             </div>
-            <div className="pt-2 border-t border-slate-200 flex justify-between items-center text-[13px] font-extrabold text-[#0f172a]">
+            <div className="pt-2 border-t border-[#E2E2DF] flex justify-between items-center text-[13px] font-extrabold text-[#0f172a]">
               <span>应付总计:</span>
               <span className="tabular-nums text-[#006494] text-[15px]">
                 ¥<CashRegisterTicker value={total.toFixed(2)} />
@@ -123,7 +123,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
 
           {/* Payment Method Selector & Dynamic QR Code Generation */}
           <div className="space-y-2">
-            <div className="text-[11px] font-bold text-slate-600">选择收银支付通道与动态二维码生成：</div>
+            <div className="text-[11px] font-bold text-[#71767B]">选择收银支付通道与动态二维码生成：</div>
             <div className="grid grid-cols-4 gap-1.5">
               {[
                 { id: 'wechat', label: '微信支付', icon: 'qr_code_2' },
@@ -138,7 +138,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
                   className={`py-2 px-1 rounded-[4px] border text-center flex flex-col items-center justify-center gap-1 cursor-pointer transition-all ${
                     paymentMethod === m.id
                       ? 'bg-[#006494] text-white border-[#006494] font-bold shadow-2xs'
-                      : 'bg-white text-slate-700 border-[#cbd5e1] hover:border-[#006494]'
+                      : 'bg-white text-[#5A5854] border-[#cbd5e1] hover:border-[#006494]'
                   }`}
                 >
                   <span className="material-symbols-outlined text-[16px]">{m.icon}</span>
@@ -157,11 +157,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
                 </svg>
               </div>
               <div className="space-y-1 text-[11px]">
-                <div className="font-bold text-sky-400">
+                <div className="font-bold text-[#7f9fc4]">
                   {paymentMethod === 'wechat' ? '微信聚合动态收银码' : paymentMethod === 'alipay' ? '支付宝动态收银码' : '现金/刷卡凭条'}
                 </div>
-                <div className="text-slate-300">请顾客出示付款码或使用扫码枪扫描此动态二维码完成 ¥{total.toFixed(2)} 收款</div>
-                <div className="tabular-nums text-[9.5px] text-emerald-400">状态: 动态码已实时生成 · 等待扫码回调...</div>
+                <div className="text-[#D3D1CB]">请顾客出示付款码或使用扫码枪扫描此动态二维码完成 ¥{total.toFixed(2)} 收款</div>
+                <div className="tabular-nums text-[9.5px] text-[#7fae76]">状态: 动态码已实时生成 · 等待扫码回调...</div>
               </div>
             </div>
           </div>
@@ -173,12 +173,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="p-3 bg-emerald-50 border border-emerald-200 rounded-[4px] flex items-center gap-2.5 text-emerald-800"
+                className="p-3 bg-[#edf3ec] border border-[#c4dcbc] rounded-[4px] flex items-center gap-2.5 text-[#1f4230]"
               >
-                <span className="material-symbols-outlined text-[20px] text-emerald-600 animate-bounce">verified</span>
+                <span className="material-symbols-outlined text-[20px] text-[#2b593f] animate-bounce">verified</span>
                 <div>
                   <div className="font-bold">结账收款成功 · 联单已自动打印</div>
-                  <div className="text-[10.5px] text-emerald-700">系统已生成唯一核销凭证 {verifyCode}，桌台已释放为空闲</div>
+                  <div className="text-[10.5px] text-[#244c35]">系统已生成唯一核销凭证 {verifyCode}，桌台已释放为空闲</div>
                 </div>
               </motion.div>
             )}
@@ -187,12 +187,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
 
         {/* Footer Actions */}
         <div className="flex items-center justify-between p-3 bg-[#FAF9F7] border-t border-[#d1d5db]">
-          <span className="text-[11px] text-slate-400 tabular-nums">交易鉴权码: #{order.id}</span>
+          <span className="text-[11px] text-[#A8A6A1] tabular-nums">交易鉴权码: #{order.id}</span>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-1.5 rounded-[4px] bg-white border border-[#d1d5db] text-slate-700 text-[12px] font-medium hover:bg-slate-50 transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 rounded-[4px] bg-white border border-[#d1d5db] text-[#5A5854] text-[12px] font-medium hover:bg-[#FCFCFB] transition-colors cursor-pointer"
             >
               取消
             </button>

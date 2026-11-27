@@ -176,7 +176,7 @@ export const ComboQrGeneratorModal: React.FC<ComboQrGeneratorModalProps> = ({
         {/* Header */}
         <div className="px-6 py-4 border-b border-[#F6F6F4] flex items-center justify-between bg-[#FCFCFB]/80">
           <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center tabular-nums">
+            <div className="w-9 h-9 rounded-xl bg-[#eef3fa] text-[#1a4d88] flex items-center justify-center tabular-nums">
               <QrCode className="w-5 h-5" />
             </div>
             <div>
@@ -211,7 +211,7 @@ export const ComboQrGeneratorModal: React.FC<ComboQrGeneratorModalProps> = ({
                 value={comboName}
                 onChange={(e) => setComboName(e.target.value)}
                 placeholder="例如：双人招牌汉堡烤串狂欢套餐"
-                className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E2DF] focus:outline-hidden focus:border-indigo-500 font-medium"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-[#E2E2DF] focus:outline-hidden focus:border-[#1c5598] font-medium"
               />
             </div>
 
@@ -226,7 +226,7 @@ export const ComboQrGeneratorModal: React.FC<ComboQrGeneratorModalProps> = ({
                   onClick={() => setActionType('combo_cart')}
                   className={`py-2 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center space-x-1.5 transition cursor-pointer ${
                     actionType === 'combo_cart'
-                      ? 'border-indigo-500 bg-indigo-50 text-indigo-700 shadow-2xs'
+                      ? 'border-[#1c5598] bg-[#eef3fa] text-[#174578] shadow-2xs'
                       : 'border-[#E2E2DF] bg-white text-[#5A5854] hover:bg-[#FCFCFB]'
                   }`}
                 >
@@ -242,7 +242,7 @@ export const ComboQrGeneratorModal: React.FC<ComboQrGeneratorModalProps> = ({
                       : 'border-[#E2E2DF] bg-white text-[#5A5854] hover:bg-[#FCFCFB]'
                   }`}
                 >
-                  <Zap className="w-3.5 h-3.5 text-amber-400" />
+                  <Zap className="w-3.5 h-3.5 text-[#c99b3a]" />
                   <span>自动跳转直接支付收银</span>
                 </button>
               </div>
@@ -252,10 +252,10 @@ export const ComboQrGeneratorModal: React.FC<ComboQrGeneratorModalProps> = ({
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <label className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
-                  <Utensils className="w-3.5 h-3.5 text-indigo-600" />
+                  <Utensils className="w-3.5 h-3.5 text-[#1a4d88]" />
                   <span>套餐包含餐品（{selectedItems.length} 道）</span>
                 </label>
-                <span className="text-xs tabular-nums font-bold text-indigo-600">
+                <span className="text-xs tabular-nums font-bold text-[#1a4d88]">
                   总计: ¥{totalPrice}
                 </span>
               </div>
@@ -277,7 +277,7 @@ export const ComboQrGeneratorModal: React.FC<ComboQrGeneratorModalProps> = ({
                             {item.dishName}
                           </span>
                           {item.variantName && (
-                            <span className="text-[10px] px-1.5 py-0.2 rounded bg-indigo-100 text-indigo-700">
+                            <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#dbe6f5] text-[#174578]">
                               {item.variantName}
                             </span>
                           )}
@@ -310,7 +310,7 @@ export const ComboQrGeneratorModal: React.FC<ComboQrGeneratorModalProps> = ({
                         <button
                           type="button"
                           onClick={() => handleRemoveItem(idx)}
-                          className="text-[#8A9096] hover:text-red-500 p-1 cursor-pointer"
+                          className="text-[#8A9096] hover:text-[#ba1a1a] p-1 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -332,7 +332,7 @@ export const ComboQrGeneratorModal: React.FC<ComboQrGeneratorModalProps> = ({
                     key={d.id}
                     type="button"
                     onClick={() => handleAddItem(d)}
-                    className="px-2 py-1 rounded-lg text-xs bg-[#F6F6F4] hover:bg-indigo-50 hover:text-indigo-700 border border-[#E2E2DF] transition flex items-center space-x-1 cursor-pointer"
+                    className="px-2 py-1 rounded-lg text-xs bg-[#F6F6F4] hover:bg-[#eef3fa] hover:text-[#174578] border border-[#E2E2DF] transition flex items-center space-x-1 cursor-pointer"
                   >
                     <Plus className="w-3 h-3 text-[#8A9096]" />
                     <span className="truncate max-w-[110px]">{d.name}</span>
@@ -366,12 +366,12 @@ export const ComboQrGeneratorModal: React.FC<ComboQrGeneratorModalProps> = ({
                   className="w-48 h-48 object-contain rounded-lg"
                 />
               ) : (
-                <div className="w-48 h-48 flex items-center justify-center text-xs text-red-500">
+                <div className="w-48 h-48 flex items-center justify-center text-xs text-[#ba1a1a]">
                   请选择至少一道菜品
                 </div>
               )}
               <div className="mt-2 text-center">
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#eef3fa] text-[#174578] border border-[#c9d8ec]">
                   {actionType === 'combo_cart' ? '🛒 扫码批量全加购' : '⚡ 扫码秒速直达支付'}
                 </span>
               </div>
@@ -387,8 +387,8 @@ export const ComboQrGeneratorModal: React.FC<ComboQrGeneratorModalProps> = ({
                 >
                   {isCopied ? (
                     <>
-                      <Check className="w-3 h-3 text-emerald-600" />
-                      <span className="text-emerald-600 font-bold">已复制</span>
+                      <Check className="w-3 h-3 text-[#2b593f]" />
+                      <span className="text-[#2b593f] font-bold">已复制</span>
                     </>
                   ) : (
                     <>
@@ -411,9 +411,9 @@ export const ComboQrGeneratorModal: React.FC<ComboQrGeneratorModalProps> = ({
               <button
                 type="button"
                 onClick={handleSimulateScan}
-                className="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition flex items-center justify-center space-x-1.5 shadow-xs cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-[#1a4d88] hover:bg-[#174578] text-white transition flex items-center justify-center space-x-1.5 shadow-xs cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-amber-300" />
+                <Sparkles className="w-4 h-4 text-[#dcbd7e]" />
                 <span>立即触发引擎测试（单码多点）</span>
               </button>
             </div>

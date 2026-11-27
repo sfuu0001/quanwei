@@ -523,7 +523,7 @@ export const TruckBusinessScopeDropdown: React.FC<TruckBusinessScopeDropdownProp
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.15 }}
                 id="truck-business-scope-modal-backdrop"
-                className="fixed inset-0 z-[100] bg-stone-900/60 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto select-none"
+                className="fixed inset-0 z-[100] bg-[#111827]/60 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto select-none"
                 onClick={(e) => {
                   if (e.target === e.currentTarget) setIsOpen(false);
                 }}

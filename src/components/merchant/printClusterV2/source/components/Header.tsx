@@ -91,7 +91,7 @@ export const Header: React.FC<HeaderProps> = ({
           title={audioMuted ? '点击开启硬件音频提示' : '点击静音硬件提示音'}
           className={`flex items-center gap-1 px-2 py-1 rounded-[2px] border transition-colors ${
             audioMuted
-              ? 'border-gray-300 text-gray-400 bg-gray-50'
+              ? 'border-[#D3D1CB] text-[#A8A6A1] bg-[#FCFCFB]'
               : 'border-[#006494]/30 text-[#006494] bg-[#006494]/5'
           }`}
         >
@@ -106,7 +106,7 @@ export const Header: React.FC<HeaderProps> = ({
           title="对全网档口与本机打印桥执行一次真实可达性探测"
           className={`flex items-center gap-1 px-2 py-1 rounded-[2px] border transition-colors cursor-pointer ${
             refreshing
-              ? 'border-gray-300 text-gray-400 bg-gray-50'
+              ? 'border-[#D3D1CB] text-[#A8A6A1] bg-[#FCFCFB]'
               : 'border-[#006494]/30 text-[#006494] bg-[#006494]/5 hover:bg-[#006494]/10'
           }`}
         >

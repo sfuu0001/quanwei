@@ -107,7 +107,7 @@ export const TelemetryDeck: React.FC<TelemetryDeckProps> = ({
             <div
               className={`flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] border ${
                 lowPaperCount > 0
-                  ? 'bg-amber-50 border-[#D97706]/40 text-[#92400E]'
+                  ? 'bg-[#fdf6e3] border-[#D97706]/40 text-[#92400E]'
                   : 'bg-[#f3f4f6] border-[#c4c7c8]/30 text-[#1a1c1c]'
               }`}
             >

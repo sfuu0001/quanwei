@@ -46,16 +46,16 @@ export const UserDataHardwareMatrix: React.FC<UserDataHardwareMatrixProps> = ({
         <div className="p-3 bg-[#111827] text-white rounded-[1px] border border-[#111827] flex flex-col justify-between gap-2 shadow-xs">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-bold text-[#E2E2DF] flex items-center gap-1.5 whitespace-nowrap">
-              <HardDrive className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <HardDrive className="w-3.5 h-3.5 text-[#7fae76] shrink-0" />
               <span className="truncate">跨浏览器不变量硬件特征码</span>
             </span>
-            <span className="text-[9px] bg-emerald-500/20 text-emerald-300 tabular-nums px-1.5 py-0.5 rounded-[1px] border border-emerald-500/30 whitespace-nowrap shrink-0">
+            <span className="text-[9px] bg-[#4d7a45]/20 text-[#a3c79a] tabular-nums px-1.5 py-0.5 rounded-[1px] border border-[#4d7a45]/30 whitespace-nowrap shrink-0">
               INVARIANT
             </span>
           </div>
 
           <div className="flex items-center justify-between gap-2 bg-[#001020] px-2.5 py-1.5 rounded-[1px] border border-[#111827]">
-            <span className="tabular-nums font-black text-xs text-emerald-400 truncate tracking-wide">
+            <span className="tabular-nums font-black text-xs text-[#7fae76] truncate tracking-wide">
               {user.hardwareHash || details?.hardwareHash || 'HW-CORE-UNSET'}
             </span>
             <button
@@ -63,7 +63,7 @@ export const UserDataHardwareMatrix: React.FC<UserDataHardwareMatrixProps> = ({
               onClick={() => handleCopy(user.hardwareHash || details?.hardwareHash || '', '硬件特征码')}
               className="text-[#8A9096] hover:text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap"
             >
-              {copiedKey === '硬件特征码' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+              {copiedKey === '硬件特征码' ? <Check className="w-3 h-3 text-[#7fae76]" /> : <Copy className="w-3 h-3" />}
               <span>{copiedKey === '硬件特征码' ? '已复制' : '复制'}</span>
             </button>
           </div>
@@ -77,16 +77,16 @@ export const UserDataHardwareMatrix: React.FC<UserDataHardwareMatrixProps> = ({
         <div className="p-3 bg-[#111827] text-white rounded-[1px] border border-[#111827] flex flex-col justify-between gap-2 shadow-xs">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-bold text-[#E2E2DF] flex items-center gap-1.5 whitespace-nowrap">
-              <Fingerprint className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+              <Fingerprint className="w-3.5 h-3.5 text-[#7f9fc4] shrink-0" />
               <span className="truncate">全维度复合设备指纹</span>
             </span>
-            <span className="text-[9px] bg-sky-500/20 text-sky-300 tabular-nums px-1.5 py-0.5 rounded-[1px] border border-sky-500/30 whitespace-nowrap shrink-0">
+            <span className="text-[9px] bg-[#1c5598]/20 text-[#adc4dd] tabular-nums px-1.5 py-0.5 rounded-[1px] border border-[#1c5598]/30 whitespace-nowrap shrink-0">
               COMPOSITE
             </span>
           </div>
 
           <div className="flex items-center justify-between gap-2 bg-[#001020] px-2.5 py-1.5 rounded-[1px] border border-[#111827]">
-            <span className="tabular-nums font-black text-xs text-sky-400 truncate tracking-wide">
+            <span className="tabular-nums font-black text-xs text-[#7f9fc4] truncate tracking-wide">
               {user.deviceFingerprint || details?.deviceFingerprint || 'DEV-FPR-UNSET'}
             </span>
             <button
@@ -94,7 +94,7 @@ export const UserDataHardwareMatrix: React.FC<UserDataHardwareMatrixProps> = ({
               onClick={() => handleCopy(user.deviceFingerprint || details?.deviceFingerprint || '', '复合指纹')}
               className="text-[#8A9096] hover:text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap"
             >
-              {copiedKey === '复合指纹' ? <Check className="w-3 h-3 text-sky-400" /> : <Copy className="w-3 h-3" />}
+              {copiedKey === '复合指纹' ? <Check className="w-3 h-3 text-[#7f9fc4]" /> : <Copy className="w-3 h-3" />}
               <span>{copiedKey === '复合指纹' ? '已复制' : '复制'}</span>
             </button>
           </div>
@@ -108,7 +108,7 @@ export const UserDataHardwareMatrix: React.FC<UserDataHardwareMatrixProps> = ({
       {/* 算法匹配置信度指标条 */}
       <div className="p-2.5 bg-[#FCFCFB] rounded-[1px] border border-[#E2E2DF] flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-7 h-7 rounded-[1px] bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-[1px] bg-[#dfe9dc] text-[#1f4230] flex items-center justify-center shrink-0">
             <ShieldCheck className="w-4 h-4" />
           </div>
           <div className="min-w-0">
@@ -123,7 +123,7 @@ export const UserDataHardwareMatrix: React.FC<UserDataHardwareMatrixProps> = ({
 
         <div className="text-right shrink-0">
           <div className="text-[9px] text-[#8A9096] whitespace-nowrap">匹配置信度</div>
-          <div className="text-sm font-black tabular-nums text-emerald-600 whitespace-nowrap">
+          <div className="text-sm font-black tabular-nums text-[#2b593f] whitespace-nowrap">
             {details?.confidenceScore ?? user.autoLoginScore ?? 99.8}%
           </div>
         </div>
@@ -145,7 +145,7 @@ export const UserDataHardwareMatrix: React.FC<UserDataHardwareMatrixProps> = ({
           {/* GPU */}
           <div className="px-3 py-2 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-6 h-6 rounded-[1px] bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-[1px] bg-[#fdf6e3] text-[#a85b00] flex items-center justify-center shrink-0">
                 <Tv className="w-3.5 h-3.5" />
               </div>
               <span className="text-[11px] font-bold text-[#5A5854] whitespace-nowrap shrink-0">
@@ -160,7 +160,7 @@ export const UserDataHardwareMatrix: React.FC<UserDataHardwareMatrixProps> = ({
           {/* Web Audio */}
           <div className="px-3 py-2 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-6 h-6 rounded-[1px] bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-[1px] bg-[#fdf0ef] text-[#a01616] flex items-center justify-center shrink-0">
                 <Music className="w-3.5 h-3.5" />
               </div>
               <span className="text-[11px] font-bold text-[#5A5854] whitespace-nowrap shrink-0">
@@ -175,7 +175,7 @@ export const UserDataHardwareMatrix: React.FC<UserDataHardwareMatrixProps> = ({
           {/* Canvas 2D */}
           <div className="px-3 py-2 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-6 h-6 rounded-[1px] bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-[1px] bg-[#eef3fa] text-[#3f4a5b] flex items-center justify-center shrink-0">
                 <Layers className="w-3.5 h-3.5" />
               </div>
               <span className="text-[11px] font-bold text-[#5A5854] whitespace-nowrap shrink-0">
@@ -190,7 +190,7 @@ export const UserDataHardwareMatrix: React.FC<UserDataHardwareMatrixProps> = ({
           {/* 屏幕 */}
           <div className="px-3 py-2 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-6 h-6 rounded-[1px] bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-[1px] bg-[#eef3fa] text-[#1a4d88] flex items-center justify-center shrink-0">
                 <Tv className="w-3.5 h-3.5" />
               </div>
               <span className="text-[11px] font-bold text-[#5A5854] whitespace-nowrap shrink-0">
@@ -205,7 +205,7 @@ export const UserDataHardwareMatrix: React.FC<UserDataHardwareMatrixProps> = ({
           {/* CPU & 平台 */}
           <div className="px-3 py-2 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-6 h-6 rounded-[1px] bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-[1px] bg-[#edf3ec] text-[#2b593f] flex items-center justify-center shrink-0">
                 <Cpu className="w-3.5 h-3.5" />
               </div>
               <span className="text-[11px] font-bold text-[#5A5854] whitespace-nowrap shrink-0">
@@ -220,7 +220,7 @@ export const UserDataHardwareMatrix: React.FC<UserDataHardwareMatrixProps> = ({
           {/* 内存与触控 */}
           <div className="px-3 py-2 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-6 h-6 rounded-[1px] bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-[1px] bg-[#F6F6F4] text-[#5A5854] flex items-center justify-center shrink-0">
                 <Smartphone className="w-3.5 h-3.5" />
               </div>
               <span className="text-[11px] font-bold text-[#5A5854] whitespace-nowrap shrink-0">
@@ -235,7 +235,7 @@ export const UserDataHardwareMatrix: React.FC<UserDataHardwareMatrixProps> = ({
           {/* 时区与多语言 */}
           <div className="px-3 py-2 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-6 h-6 rounded-[1px] bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-[1px] bg-[#eef3fa] text-[#1a4d88] flex items-center justify-center shrink-0">
                 <Globe className="w-3.5 h-3.5" />
               </div>
               <span className="text-[11px] font-bold text-[#5A5854] whitespace-nowrap shrink-0">
@@ -250,15 +250,15 @@ export const UserDataHardwareMatrix: React.FC<UserDataHardwareMatrixProps> = ({
           {/* 同步状态 */}
           <div className="px-3 py-2 flex items-center justify-between gap-3 bg-[#FCFCFB]/50">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-6 h-6 rounded-[1px] bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-[1px] bg-[#eef3fa] text-[#1a4d88] flex items-center justify-center shrink-0">
                 <Clock className="w-3.5 h-3.5" />
               </div>
               <span className="text-[11px] font-bold text-[#5A5854] whitespace-nowrap shrink-0">
                 云端同步归档状态
               </span>
             </div>
-            <span className="tabular-nums text-xs font-bold text-emerald-600 truncate text-right flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="tabular-nums text-xs font-bold text-[#2b593f] truncate text-right flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] animate-pulse"></span>
               已同步至商家中枢 ({user.cloudSyncedAt ? user.cloudSyncedAt.slice(0, 16) : '实时'})
             </span>
           </div>

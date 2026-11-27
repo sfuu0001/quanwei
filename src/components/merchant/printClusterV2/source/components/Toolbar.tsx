@@ -98,7 +98,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             >
               <span
                 className={`material-symbols-outlined text-[14px] ${
-                  tiltedHoverEnabled ? 'text-[#006494]' : 'text-gray-400'
+                  tiltedHoverEnabled ? 'text-[#006494]' : 'text-[#A8A6A1]'
                 }`}
               >
                 3d_rotation
@@ -106,7 +106,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               <span>3D倾斜</span>
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  tiltedHoverEnabled ? 'bg-[#006494]' : 'bg-gray-300'
+                  tiltedHoverEnabled ? 'bg-[#006494]' : 'bg-[#D3D1CB]'
                 }`}
               />
             </button>
@@ -124,7 +124,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             >
               <span
                 className={`material-symbols-outlined text-[14px] ${
-                  gridMotionEnabled ? 'text-[#006494]' : 'text-gray-400'
+                  gridMotionEnabled ? 'text-[#006494]' : 'text-[#A8A6A1]'
                 }`}
               >
                 grid_4x4
@@ -132,7 +132,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               <span>网格交错</span>
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  gridMotionEnabled ? 'bg-[#006494]' : 'bg-gray-300'
+                  gridMotionEnabled ? 'bg-[#006494]' : 'bg-[#D3D1CB]'
                 }`}
               />
             </button>
@@ -158,7 +158,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               <button
                 type="button"
                 onClick={() => onSearchQueryChange('')}
-                className="absolute right-2 top-2 text-[12px] text-gray-400 hover:text-gray-600 cursor-pointer"
+                className="absolute right-2 top-2 text-[12px] text-[#A8A6A1] hover:text-[#71767B] cursor-pointer"
               >
                 ×
               </button>

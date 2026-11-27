@@ -69,22 +69,22 @@ export const CctvModal: React.FC<CctvModalProps> = ({
         exit={{ opacity: 0, scale: 0.94, y: 16 }}
         transition={{ type: 'spring', damping: 26, stiffness: 380 }}
         onClick={(e) => e.stopPropagation()}
-        className={`w-full max-w-[390px] w-[92vw] max-h-[88vh] bg-[#090d16] text-slate-100 rounded-[8px] border shadow-2xl overflow-hidden flex flex-col transition-colors duration-300 ${
-          isIrMode ? 'border-emerald-600 shadow-[0_0_24px_rgba(16,185,129,0.25)]' : 'border-slate-700'
+        className={`w-full max-w-[390px] w-[92vw] max-h-[88vh] bg-[#090d16] text-[#F6F6F4] rounded-[8px] border shadow-2xl overflow-hidden flex flex-col transition-colors duration-300 ${
+          isIrMode ? 'border-[#2b593f] shadow-[0_0_24px_rgba(16,185,129,0.25)]' : 'border-[#5A5854]'
         }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-3 py-2 border-b border-slate-800 bg-[#020617]">
+        <div className="flex items-center justify-between px-3 py-2 border-b border-[#37352F] bg-[#020617]">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-            <span className="tabular-nums text-[11px] font-bold tracking-wider text-red-400">
+            <span className="w-2 h-2 rounded-full bg-[#ba1a1a] animate-ping"></span>
+            <span className="tabular-nums text-[11px] font-bold tracking-wider text-[#d4736d]">
               REC · LIVE 1080P
             </span>
-            <span className="text-[11px] text-slate-300 font-medium">
+            <span className="text-[11px] text-[#D3D1CB] font-medium">
               {activeCam === 'patio' ? '餐车外摆区 CAM-01' : activeCam === 'bar' ? '车内吧台 CAM-02' : '候客队列 CAM-03'}
             </span>
             {isIrMode && (
-              <span className="text-[9px] px-1 py-0.2 rounded bg-emerald-950 text-emerald-400 border border-emerald-700 tabular-nums font-bold animate-pulse">
+              <span className="text-[9px] px-1 py-0.2 rounded bg-[#16301f] text-[#7fae76] border border-[#244c35] tabular-nums font-bold animate-pulse">
                 IR-NIGHT
               </span>
             )}
@@ -95,7 +95,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
               sound.playTick();
               onClose();
             }}
-            className="p-1 rounded text-slate-400 hover:text-white transition-colors cursor-pointer"
+            className="p-1 rounded text-[#A8A6A1] hover:text-white transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[16px]">close</span>
           </button>
@@ -103,7 +103,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
 
         {/* Video Canvas Simulation */}
         <div
-          className={`relative w-full aspect-16/10 overflow-hidden flex flex-col items-center justify-center border-b border-slate-800 select-none transition-all duration-300 ${
+          className={`relative w-full aspect-16/10 overflow-hidden flex flex-col items-center justify-center border-b border-[#37352F] select-none transition-all duration-300 ${
             isIrMode ? 'bg-[#021f14] filter contrast-125' : 'bg-[#050b14]'
           }`}
         >
@@ -114,24 +114,24 @@ export const CctvModal: React.FC<CctvModalProps> = ({
 
           {/* CRT scanline sweep */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-25">
-            <div className="w-full h-8 bg-gradient-to-b from-transparent via-cyan-400/20 to-transparent animate-hud-scanline" />
+            <div className="w-full h-8 bg-gradient-to-b from-transparent via-[#7f9fc4]/20 to-transparent animate-hud-scanline" />
           </div>
 
           {/* Grid lines overlay */}
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b22_1px,transparent_1px),linear-gradient(to_bottom,#1e293b22_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
 
           {/* Telemetry info top-left */}
-          <div className="absolute top-2.5 left-3 tabular-nums text-[9px] text-emerald-400/90 leading-tight z-10">
+          <div className="absolute top-2.5 left-3 tabular-nums text-[9px] text-[#7fae76]/90 leading-tight z-10">
             <div>NODE-04·RTK CCTV MATRIX</div>
             <div>FPS: 30.0 / 4.2Mbps / 42ms</div>
             <div>{timestamp}</div>
           </div>
 
           {/* Telemetry info top-right */}
-          <div className="absolute top-2.5 right-3 tabular-nums text-[9px] text-slate-400 text-right z-10">
+          <div className="absolute top-2.5 right-3 tabular-nums text-[9px] text-[#A8A6A1] text-right z-10">
             <div>PTZ PAN: {panOffset}°</div>
             <div>GPS: 31.2304°N, 121.4737°E</div>
-            <div className="text-emerald-400">CAN-BUS: SYNCED</div>
+            <div className="text-[#7fae76]">CAN-BUS: SYNCED</div>
           </div>
 
           {/* AI Object Detection Bounding Boxes */}
@@ -140,21 +140,21 @@ export const CctvModal: React.FC<CctvModalProps> = ({
             style={{ transform: `translateX(${panOffset * 2}px)` }}
           >
             {/* AI Box 1: Table Detection */}
-            <div className="absolute top-10 left-12 border border-emerald-400/80 rounded-[2px] p-1.5 bg-emerald-950/30 text-emerald-300 tabular-nums text-[9px] animate-reticle">
+            <div className="absolute top-10 left-12 border border-[#7fae76]/80 rounded-[2px] p-1.5 bg-[#16301f]/30 text-[#a3c79a] tabular-nums text-[9px] animate-reticle">
               <div className="flex items-center gap-1 font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7fae76]"></span>
                 <span>[桌位 A1: 2人] 99% CONF</span>
               </div>
-              <div className="text-[8.5px] text-emerald-400/70">就餐时长: 28m · 骨碟就绪</div>
+              <div className="text-[8.5px] text-[#7fae76]/70">就餐时长: 28m · 骨碟就绪</div>
             </div>
 
             {/* AI Box 2: Staff Detection */}
-            <div className="absolute bottom-8 right-14 border border-cyan-400/80 rounded-[2px] p-1.5 bg-cyan-950/30 text-cyan-300 tabular-nums text-[9px] animate-reticle">
+            <div className="absolute bottom-8 right-14 border border-[#7f9fc4]/80 rounded-[2px] p-1.5 bg-[#0e2847]/30 text-[#adc4dd] tabular-nums text-[9px] animate-reticle">
               <div className="flex items-center gap-1 font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7f9fc4]"></span>
                 <span>[传菜员: 阿豪 No.02]</span>
               </div>
-              <div className="text-[8.5px] text-cyan-400/70">动作: 传菜送达 · 巡台中</div>
+              <div className="text-[8.5px] text-[#7f9fc4]/70">动作: 传菜送达 · 巡台中</div>
             </div>
 
             {/* Central Camera HUD Crosshair */}
@@ -162,18 +162,18 @@ export const CctvModal: React.FC<CctvModalProps> = ({
               <div
                 className={`w-11 h-11 rounded-full flex items-center justify-center border transition-all ${
                   isIrMode
-                    ? 'bg-emerald-900/60 border-emerald-400 text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.3)]'
-                    : 'bg-slate-900/80 border-cyan-500/50 text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.25)]'
+                    ? 'bg-[#1a3b29]/60 border-[#7fae76] text-[#a3c79a] shadow-[0_0_20px_rgba(16,185,129,0.3)]'
+                    : 'bg-[#111827]/80 border-[#1c5598]/50 text-[#7f9fc4] shadow-[0_0_15px_rgba(6,182,212,0.25)]'
                 }`}
               >
                 <span className="material-symbols-outlined text-[22px] animate-pulse">
                   videocam
                 </span>
               </div>
-              <div className="text-[11.5px] font-bold text-slate-200">
+              <div className="text-[11.5px] font-bold text-[#E2E2DF]">
                 {initialTableId ? `正在聚焦视察 [${initialTableId}] 动态` : '智能多目云台实时巡视'}
               </div>
-              <div className="text-[9.5px] text-slate-400 max-w-[260px]">
+              <div className="text-[9.5px] text-[#A8A6A1] max-w-[260px]">
                 全景视差融合 · 自动跟踪宾客起座与上餐时序
               </div>
             </div>
@@ -181,27 +181,27 @@ export const CctvModal: React.FC<CctvModalProps> = ({
 
           {/* Quick HUD toast notice */}
           {toastMsg && (
-            <div className="absolute top-1/2 -translate-y-1/2 px-3 py-1 bg-black/85 border border-emerald-500/80 text-emerald-300 text-[11px] tabular-nums rounded shadow-lg z-20 animate-bounce">
+            <div className="absolute top-1/2 -translate-y-1/2 px-3 py-1 bg-black/85 border border-[#4d7a45]/80 text-[#a3c79a] text-[11px] tabular-nums rounded shadow-lg z-20 animate-bounce">
               {toastMsg}
             </div>
           )}
 
           {/* Camera controls toolbar on bottom of video */}
           <div className="absolute bottom-2 inset-x-3 flex items-center justify-between text-[10px] z-10 tabular-nums">
-            <div className="flex items-center gap-1 bg-black/70 px-2 py-0.5 rounded border border-slate-700/80">
+            <div className="flex items-center gap-1 bg-black/70 px-2 py-0.5 rounded border border-[#5A5854]/80">
               <button
                 type="button"
                 onClick={() => handlePan(-5)}
-                className="hover:text-emerald-400 cursor-pointer px-0.5"
+                className="hover:text-[#7fae76] cursor-pointer px-0.5"
                 title="云台向左微调"
               >
                 ◀
               </button>
-              <span className="text-slate-400">PAN</span>
+              <span className="text-[#A8A6A1]">PAN</span>
               <button
                 type="button"
                 onClick={() => handlePan(5)}
-                className="hover:text-emerald-400 cursor-pointer px-0.5"
+                className="hover:text-[#7fae76] cursor-pointer px-0.5"
                 title="云台向右微调"
               >
                 ▶
@@ -217,8 +217,8 @@ export const CctvModal: React.FC<CctvModalProps> = ({
                 }}
                 className={`px-2 py-0.5 rounded border transition-all cursor-pointer flex items-center gap-0.5 ${
                   isIrMode
-                    ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
-                    : 'bg-black/70 border-slate-700 text-slate-300 hover:text-white'
+                    ? 'bg-[#4d7a45]/20 border-[#4d7a45] text-[#a3c79a]'
+                    : 'bg-black/70 border-[#5A5854] text-[#D3D1CB] hover:text-white'
                 }`}
               >
                 <span className="material-symbols-outlined text-[11px]">nightlight</span>
@@ -228,7 +228,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
               <button
                 type="button"
                 onClick={triggerSnapshot}
-                className="px-2 py-0.5 rounded bg-black/70 border border-slate-700 text-slate-300 hover:text-white hover:border-cyan-400 transition-all cursor-pointer flex items-center gap-0.5"
+                className="px-2 py-0.5 rounded bg-black/70 border border-[#5A5854] text-[#D3D1CB] hover:text-white hover:border-[#7f9fc4] transition-all cursor-pointer flex items-center gap-0.5"
               >
                 <span className="material-symbols-outlined text-[11px]">photo_camera</span>
                 <span>快照</span>
@@ -249,7 +249,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
               className={`px-2 py-1 rounded text-[10.5px] font-semibold transition-all cursor-pointer ${
                 activeCam === 'patio'
                   ? 'bg-[#006699] text-white shadow-2xs font-bold'
-                  : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'
+                  : 'bg-[#37352F]/80 text-[#D3D1CB] hover:bg-[#5A5854]'
               }`}
             >
               外摆 CAM-01
@@ -263,7 +263,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
               className={`px-2 py-1 rounded text-[10.5px] font-semibold transition-all cursor-pointer ${
                 activeCam === 'bar'
                   ? 'bg-[#006699] text-white shadow-2xs font-bold'
-                  : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'
+                  : 'bg-[#37352F]/80 text-[#D3D1CB] hover:bg-[#5A5854]'
               }`}
             >
               吧台 CAM-02
@@ -277,7 +277,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
               className={`px-2 py-1 rounded text-[10.5px] font-semibold transition-all cursor-pointer ${
                 activeCam === 'queue'
                   ? 'bg-[#006699] text-white shadow-2xs font-bold'
-                  : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'
+                  : 'bg-[#37352F]/80 text-[#D3D1CB] hover:bg-[#5A5854]'
               }`}
             >
               等位 CAM-03
@@ -293,7 +293,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
               onClose();
             }}
             leftIcon={<span className="material-symbols-outlined text-[13px] text-[#006699]">check</span>}
-            className="h-7 text-[10.5px] font-bold border border-slate-700 text-slate-900 shadow-xs"
+            className="h-7 text-[10.5px] font-bold border border-[#5A5854] text-[#111827] shadow-xs"
           >
             完成巡视
           </AnimatedButton>

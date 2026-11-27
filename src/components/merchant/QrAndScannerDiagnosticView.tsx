@@ -614,7 +614,7 @@ export const QrAndScannerDiagnosticView: React.FC<QrAndScannerDiagnosticViewProp
                             : isWarn
                             ? 'bg-signal-amber-bg text-signal-amber-strong'
                             : isFail
-                            ? 'bg-signal-critical-surface text-red-800'
+                            ? 'bg-signal-critical-surface text-[#751010]'
                             : 'bg-page-bg text-[#5A5854]'
                         }`}
                       >

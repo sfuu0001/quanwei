@@ -254,7 +254,7 @@ export const GlideSelect: React.FC<GlideSelectProps> = ({
           role="listbox"
           aria-label={ariaLabel}
           onPointerLeave={() => setActiveIndex(selectedIndex >= 0 ? selectedIndex : 0)}
-          className="absolute left-0 top-[calc(100%+4px)] z-50 max-h-[248px] w-full min-w-[176px] overflow-y-auto overscroll-contain rounded-[3px] border border-[#E2E2DF]/90 bg-white/95 p-1 shadow-xl shadow-neutral-950/10 backdrop-blur-xl"
+          className="absolute left-0 top-[calc(100%+4px)] z-50 max-h-[248px] w-full min-w-[176px] overflow-y-auto overscroll-contain rounded-[3px] border border-[#E2E2DF]/90 bg-white/95 p-1 shadow-xl shadow-[#001020]/10 backdrop-blur-xl"
         >
           {/* 物理滑行指示器：真实几何 + translate3d 滑行 */}
           <span
@@ -293,7 +293,7 @@ export const GlideSelect: React.FC<GlideSelectProps> = ({
                     <span className="shrink-0 truncate text-[10px] font-medium text-[#8A9096]">{option.hint}</span>
                   )}
                 </span>
-                {isSelected && <Check size={12} strokeWidth={3} className="shrink-0 text-emerald-600" />}
+                {isSelected && <Check size={12} strokeWidth={3} className="shrink-0 text-[#2b593f]" />}
               </button>
             );
           })}

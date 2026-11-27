@@ -596,7 +596,7 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
               </div>
               <div className="pt-1 border-t border-[#f0f0eb] flex items-center justify-between text-[10px] text-[#767670]">
                 <span>7在席</span>
-                <span className="font-medium text-rose-600">等位3组</span>
+                <span className="font-medium text-[#a01616]">等位3组</span>
               </div>
             </div>
 
@@ -1995,17 +1995,17 @@ export const MerchantOperationsDeck: React.FC<MerchantOperationsDeckProps> = ({
                     const cssContent = `:root {
   --deck-color-white: #ffffff;
   --deck-color-black: #000000;
-  --deck-neutral-50: #fbfbf9;
-  --deck-neutral-100: #fafaf8;
-  --deck-neutral-200: #f5f5f2;
-  --deck-neutral-300: #f0f0eb;
-  --deck-neutral-400: #e5e5e0;
-  --deck-neutral-500: #d3d1cb;
-  --deck-neutral-600: #a0a09a;
-  --deck-neutral-700: #767670;
-  --deck-neutral-800: #333330;
-  --deck-neutral-900: #1a1c1b;
-  --deck-neutral-950: #111110;
+  --deck-[#FCFCFB]: #fbfbf9;
+  --deck-[#F6F6F4]: #fafaf8;
+  --deck-[#E2E2DF]: #f5f5f2;
+  --deck-[#D3D1CB]: #f0f0eb;
+  --deck-[#A8A6A1]: #e5e5e0;
+  --deck-[#8A9096]: #d3d1cb;
+  --deck-[#71767B]: #a0a09a;
+  --deck-[#5A5854]: #767670;
+  --deck-[#37352F]: #333330;
+  --deck-[#111827]: #1a1c1b;
+  --deck-[#001020]: #111110;
   --deck-status-success: #15803d;
   --deck-status-info: #2563eb;
   --deck-status-warning: #d97706;

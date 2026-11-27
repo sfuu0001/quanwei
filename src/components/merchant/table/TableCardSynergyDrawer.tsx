@@ -188,7 +188,7 @@ export function TableCardSynergyDrawer({
                 className="px-2.5 py-1 bg-[#1A1D24] hover:bg-[#111827] text-[#3BB4FE] border border-[#2E333D] rounded text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                 title="进入桌面端全景 CCTV 监控大模态大屏"
               >
-                <Radio className="w-3.5 h-3.5 text-rose-500 animate-pulse" />
+                <Radio className="w-3.5 h-3.5 text-[#ba1a1a] animate-pulse" />
                 <span>全景CCTV大屏</span>
               </button>
             )}
@@ -230,9 +230,9 @@ export function TableCardSynergyDrawer({
 
           <button
             onClick={() => setConfirmCloseModal(true)}
-            className="px-2 py-1 rounded text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 flex items-center gap-1"
+            className="px-2 py-1 rounded text-xs font-semibold bg-[#fdf0ef] text-[#881313] border border-[#f0c9c6] hover:bg-[#f7dcda] flex items-center gap-1"
           >
-            <AlertOctagon className="w-3.5 h-3.5 text-rose-600" />
+            <AlertOctagon className="w-3.5 h-3.5 text-[#a01616]" />
             <span>结束会话</span>
           </button>
         </div>
@@ -258,14 +258,14 @@ export function TableCardSynergyDrawer({
                       <div className="flex items-center gap-2">
                         <span
                           className={`w-2 h-2 rounded-full ${
-                            isOnline ? 'bg-emerald-500' : p.presence === 'idle' ? 'bg-amber-400' : 'bg-[#E2E2DF]'
+                            isOnline ? 'bg-[#4d7a45]' : p.presence === 'idle' ? 'bg-[#c99b3a]' : 'bg-[#E2E2DF]'
                           }`}
                         />
                         <span className="tabular-nums font-bold text-sm text-[#111827]">
                           {p.maskedId}
                         </span>
                         {isOwner ? (
-                          <span className="text-[10px] px-1.5 py-0.5 bg-amber-500 text-white font-bold rounded flex items-center gap-0.5">
+                          <span className="text-[10px] px-1.5 py-0.5 bg-[#c26d00] text-white font-bold rounded flex items-center gap-0.5">
                             <Crown className="w-2.5 h-2.5 fill-current" />
                             <span>桌主(首绑)</span>
                           </span>
@@ -288,7 +288,7 @@ export function TableCardSynergyDrawer({
                           <button
                             type="button"
                             onClick={() => handleRemove(p)}
-                            className="px-2 py-0.5 text-[11px] bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded font-medium"
+                            className="px-2 py-0.5 text-[11px] bg-[#fdf0ef] hover:bg-[#f7dcda] text-[#881313] border border-[#f0c9c6] rounded font-medium"
                           >
                             移出
                           </button>
@@ -312,7 +312,7 @@ export function TableCardSynergyDrawer({
                       </div>
                       <div>
                         <span className="text-[#71767B] block text-[10px]">购物车加购</span>
-                        <span className="tabular-nums font-bold text-emerald-700">
+                        <span className="tabular-nums font-bold text-[#244c35]">
                           {p.cartSummary?.itemCount || 0} 件 · ¥{(p.cartSummary?.totalAmount || 0).toFixed(1)}
                         </span>
                       </div>
@@ -375,7 +375,7 @@ export function TableCardSynergyDrawer({
             <h4 className="font-bold text-sm text-[#111827]">
               确认结束 {effectiveTableCode} 桌协同会话？
             </h4>
-            <p className="text-xs text-rose-600">
+            <p className="text-xs text-[#a01616]">
               结束后所有成员将失去本桌点餐权限，二维码需重新扫描开台。
             </p>
             <input
@@ -395,7 +395,7 @@ export function TableCardSynergyDrawer({
               <button
                 onClick={handleConfirmClose}
                 disabled={closeCodeInput.trim().toUpperCase() !== effectiveTableCode.toUpperCase()}
-                className="flex-1 py-1.5 bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white rounded text-xs font-bold"
+                className="flex-1 py-1.5 bg-[#a01616] hover:bg-[#881313] disabled:opacity-40 text-white rounded text-xs font-bold"
               >
                 确认结束
               </button>

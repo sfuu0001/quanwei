@@ -408,23 +408,23 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
   return (
     <div className="space-y-4">
       {/* 1. Header Explanation & Quick Actions Banner */}
-      <div className="p-3.5 bg-gradient-to-r from-purple-50/70 via-indigo-50/50 to-white rounded-[3px] border border-purple-200/80 space-y-3">
+      <div className="p-3.5 bg-gradient-to-r from-[#eef3fa]/70 via-[#eef3fa]/50 to-white rounded-[3px] border border-[#c9d8ec]/80 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div className="flex items-start gap-2.5">
-            <div className="p-2 bg-purple-600 text-white rounded-[3px] shadow-xs shrink-0 mt-0.5">
+            <div className="p-2 bg-[#3f4a5b] text-white rounded-[3px] shadow-xs shrink-0 mt-0.5">
               <Layers className="w-4 h-4" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-bold text-sm text-purple-950">
+                <h3 className="font-bold text-sm text-[#1c232b]">
                   菜品独立变体体系与多规格管理
                 </h3>
-                <span className="text-[10px] bg-purple-100 text-purple-800 font-bold px-1.5 py-0.2 rounded">
+                <span className="text-[10px] bg-[#dbe6f5] text-[#2b3440] font-bold px-1.5 py-0.2 rounded">
                   {variants.length} 个规格变体
                 </span>
               </div>
-              <p className="text-[11px] text-purple-800/90 mt-0.5 leading-relaxed">
-                每个变体均可配置<span className="font-bold underline decoration-purple-400">独立销售价格</span>与<span className="font-bold underline decoration-purple-400">专属实物图片样式</span>，支持重新上传本地图片、预设图库挑选及外链替换。
+              <p className="text-[11px] text-[#2b3440]/90 mt-0.5 leading-relaxed">
+                每个变体均可配置<span className="font-bold underline decoration-[#8a99ad]">独立销售价格</span>与<span className="font-bold underline decoration-[#8a99ad]">专属实物图片样式</span>，支持重新上传本地图片、预设图库挑选及外链替换。
               </p>
             </div>
           </div>
@@ -434,7 +434,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
             <button
               type="button"
               onClick={handleAddVariant}
-              className="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-[3px] shadow-xs flex items-center gap-1 cursor-pointer transition active:scale-95"
+              className="px-3 py-1.5 bg-[#3f4a5b] hover:bg-[#35404e] text-white font-bold text-xs rounded-[3px] shadow-xs flex items-center gap-1 cursor-pointer transition active:scale-95"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>新增变体规格</span>
@@ -443,16 +443,16 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
         </div>
 
         {/* Preset Quick Generator Bar */}
-        <div className="pt-2 border-t border-purple-200/60 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-          <div className="flex items-center gap-1.5 text-purple-900 font-medium">
-            <Sparkles className="w-3.5 h-3.5 text-purple-600 shrink-0" />
+        <div className="pt-2 border-t border-[#c9d8ec]/60 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div className="flex items-center gap-1.5 text-[#232b35] font-medium">
+            <Sparkles className="w-3.5 h-3.5 text-[#3f4a5b] shrink-0" />
             <span>快速套用行业规格模板:</span>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={() => applyPresetTemplates('size')}
-              className="px-2 py-0.8 bg-white hover:bg-purple-100 text-purple-900 border border-purple-300 rounded text-[10.5px] font-semibold cursor-pointer transition-colors"
+              className="px-2 py-0.8 bg-white hover:bg-[#dbe6f5] text-[#232b35] border border-[#adc4dd] rounded text-[10.5px] font-semibold cursor-pointer transition-colors"
               title="生成: 小份 / 标准份 / 超大份"
             >
               分量规格 (小/中/大)
@@ -460,7 +460,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
             <button
               type="button"
               onClick={() => applyPresetTemplates('quality')}
-              className="px-2 py-0.8 bg-white hover:bg-purple-100 text-purple-900 border border-purple-300 rounded text-[10.5px] font-semibold cursor-pointer transition-colors"
+              className="px-2 py-0.8 bg-white hover:bg-[#dbe6f5] text-[#232b35] border border-[#adc4dd] rounded text-[10.5px] font-semibold cursor-pointer transition-colors"
               title="生成: 原切原味 / 浓芝士版 / 极上黑松露"
             >
               配方配置 (原味/芝士/黑松露)
@@ -468,7 +468,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
             <button
               type="button"
               onClick={() => applyPresetTemplates('combo')}
-              className="px-2 py-0.8 bg-white hover:bg-purple-100 text-purple-900 border border-purple-300 rounded text-[10.5px] font-semibold cursor-pointer transition-colors"
+              className="px-2 py-0.8 bg-white hover:bg-[#dbe6f5] text-[#232b35] border border-[#adc4dd] rounded text-[10.5px] font-semibold cursor-pointer transition-colors"
               title="生成: 单人享味 / 双人套餐"
             >
               组合套餐 (单人/双人)
@@ -485,7 +485,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
             <span className="font-bold text-[#37352f]">¥{basePrice.toFixed(2)}</span>
             <span className="text-[#d3d1cb]">|</span>
             <span className="text-[#787774]">变体综合售价区间:</span>
-            <span className="font-extrabold text-purple-700 text-sm">
+            <span className="font-extrabold text-[#35404e] text-sm">
               {priceRange.isSingle
                 ? `¥${priceRange.min.toFixed(2)}`
                 : `¥${priceRange.min.toFixed(2)} ~ ¥${priceRange.max.toFixed(2)}`}
@@ -501,7 +501,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
       {/* 3. Empty State if no variants */}
       {variants.length === 0 ? (
         <div className="p-8 text-center bg-white rounded border border-dashed border-[#d3d1cb] space-y-3">
-          <div className="w-12 h-12 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-full bg-[#eef3fa] text-[#3f4a5b] flex items-center justify-center mx-auto">
             <Layers className="w-6 h-6" />
           </div>
           <div>
@@ -513,7 +513,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
           <button
             type="button"
             onClick={handleAddVariant}
-            className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded shadow-xs inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 bg-[#3f4a5b] hover:bg-[#35404e] text-white font-bold text-xs rounded shadow-xs inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>立即启用并添加首个变体</span>
@@ -533,7 +533,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                 key={variant.id || index}
                 className={`bg-white rounded-[3px] border transition ${
                   variant.isDefault
-                    ? 'border-purple-400 ring-1 ring-purple-100 shadow-2xs'
+                    ? 'border-[#8a99ad] ring-1 ring-[#dbe6f5] shadow-2xs'
                     : 'border-[#e6e6e4] hover:border-[#d3d1cb]'
                 }`}
               >
@@ -541,7 +541,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                 <div className="p-2.5 bg-[#f9f9f8] border-b border-[#e6e6e4] flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 flex-grow min-w-[200px]">
                     {/* Order Index Badge */}
-                    <span className="w-5 h-5 rounded bg-purple-100 text-purple-900 font-bold text-[10.5px] flex items-center justify-center shrink-0">
+                    <span className="w-5 h-5 rounded bg-[#dbe6f5] text-[#232b35] font-bold text-[10.5px] flex items-center justify-center shrink-0">
                       #{index + 1}
                     </span>
 
@@ -552,7 +552,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                         value={variant.name}
                         onChange={(e) => updateVariant(index, { name: e.target.value })}
                         placeholder="变体规格名称 (如: 标准双人份 / 豪华芝士厚切版)"
-                        className="w-full bg-white border border-[#d3d1cb] focus:border-purple-500 rounded px-2 py-1 text-xs font-bold text-[#37352f] outline-none"
+                        className="w-full bg-white border border-[#d3d1cb] focus:border-[#4a5568] rounded px-2 py-1 text-xs font-bold text-[#37352f] outline-none"
                       />
                     </div>
                   </div>
@@ -565,7 +565,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                       onClick={() => setDefaultVariant(index)}
                       className={`px-2 py-0.8 rounded text-[10.5px] font-bold flex items-center gap-1 cursor-pointer transition border ${
                         variant.isDefault
-                          ? 'bg-purple-600 text-white border-purple-700 shadow-2xs'
+                          ? 'bg-[#3f4a5b] text-white border-[#35404e] shadow-2xs'
                           : 'bg-white text-[#787774] border-[#d3d1cb] hover:text-black'
                       }`}
                       title={variant.isDefault ? '当前作为默认规格' : '设为前台默认选中变体'}
@@ -580,8 +580,8 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                       onClick={() => updateVariant(index, { available: !variant.available })}
                       className={`px-2 py-0.8 rounded text-[10.5px] font-bold border cursor-pointer transition ${
                         variant.available !== false
-                          ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                          : 'bg-red-50 text-red-700 border-red-300'
+                          ? 'bg-[#edf3ec] text-[#1f4230] border-[#a3c79a]'
+                          : 'bg-[#fdf0ef] text-[#881313] border-[#e5aba6]'
                       }`}
                     >
                       {variant.available !== false ? '在售中' : '已沽清'}
@@ -613,7 +613,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                     <button
                       type="button"
                       onClick={() => handleDuplicateVariant(index)}
-                      className="p-1 rounded text-[#787774] hover:text-purple-700 hover:bg-purple-50 cursor-pointer"
+                      className="p-1 rounded text-[#787774] hover:text-[#35404e] hover:bg-[#eef3fa] cursor-pointer"
                       title="复制本变体规格"
                     >
                       <Copy className="w-3.5 h-3.5" />
@@ -623,7 +623,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                     <button
                       type="button"
                       onClick={() => handleRemoveVariant(index)}
-                      className="p-1 rounded text-[#787774] hover:text-red-600 hover:bg-red-50 cursor-pointer"
+                      className="p-1 rounded text-[#787774] hover:text-[#a01616] hover:bg-[#fdf0ef] cursor-pointer"
                       title="删除此变体"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -638,13 +638,13 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                     {/* Header */}
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] font-bold text-[#37352f] flex items-center gap-1">
-                        <ImageIcon className="w-3.5 h-3.5 text-purple-600" />
+                        <ImageIcon className="w-3.5 h-3.5 text-[#3f4a5b]" />
                         <span>变体专属图片与样式</span>
                       </span>
 
                       <div className="flex items-center gap-1">
                         {hasCustomImage ? (
-                          <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200 flex items-center gap-0.5">
+                          <span className="text-[10px] font-semibold text-[#244c35] bg-[#edf3ec] px-1.5 py-0.2 rounded border border-[#c4dcbc] flex items-center gap-0.5">
                             <CheckCircle2 className="w-2.5 h-2.5" />
                             <span>独立图</span>
                           </span>
@@ -654,7 +654,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                           </span>
                         )}
                         {variant.imageStyle?.badgeText && (
-                          <span className="text-[10px] font-bold text-purple-700 bg-purple-50 px-1.5 py-0.2 rounded border border-purple-200">
+                          <span className="text-[10px] font-bold text-[#35404e] bg-[#eef3fa] px-1.5 py-0.2 rounded border border-[#c9d8ec]">
                             {variant.imageStyle.badgeText}
                           </span>
                         )}
@@ -673,7 +673,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                           onDrop={(e) => handleDrop(e, index)}
                           className={`relative rounded border transition overflow-hidden flex flex-col items-center justify-center p-2.5 bg-[#fcfcfb] group ${
                             isDragTarget
-                              ? 'border-2 border-dashed border-purple-500 bg-purple-50/50'
+                              ? 'border-2 border-dashed border-[#4a5568] bg-[#eef3fa]/50'
                               : 'border-[#e6e6e4]'
                           }`}
                         >
@@ -738,7 +738,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
 
                               {/* Drag overlay notice */}
                               {isDragTarget && (
-                                <div className="absolute inset-0 bg-purple-600/80 text-white flex flex-col items-center justify-center text-xs font-bold gap-1 z-20">
+                                <div className="absolute inset-0 bg-[#3f4a5b]/80 text-white flex flex-col items-center justify-center text-xs font-bold gap-1 z-20">
                                   <Upload className="w-5 h-5 animate-bounce" />
                                   <span>松开鼠标立即替换变体图片</span>
                                 </div>
@@ -775,10 +775,10 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                                   fileInputRefs.current[variant.id]?.click();
                                 }
                               }}
-                              className="px-1.5 py-1.5 bg-white hover:bg-purple-50 text-purple-900 border border-purple-300 rounded text-[10px] font-bold flex items-center justify-center gap-0.5 cursor-pointer transition-colors shadow-2xs"
+                              className="px-1.5 py-1.5 bg-white hover:bg-[#eef3fa] text-[#232b35] border border-[#adc4dd] rounded text-[10px] font-bold flex items-center justify-center gap-0.5 cursor-pointer transition-colors shadow-2xs"
                               title="选择电脑本地图片重新上传或替换此变体图片"
                             >
-                              <Upload className="w-3 h-3 text-purple-600 shrink-0" />
+                              <Upload className="w-3 h-3 text-[#3f4a5b] shrink-0" />
                               <span className="truncate">{hasCustomImage ? '重新上传' : '上传本地图'}</span>
                             </button>
 
@@ -789,7 +789,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                               className="px-1.5 py-1.5 bg-white hover:bg-[#F6F6F4] text-[#37352f] border border-[#d3d1cb] rounded text-[10px] font-bold flex items-center justify-center gap-0.5 cursor-pointer transition-colors shadow-2xs"
                               title="从系统高品质美食摄影库挑选变体图片"
                             >
-                              <Sparkles className="w-3 h-3 text-amber-500 shrink-0" />
+                              <Sparkles className="w-3 h-3 text-[#c26d00] shrink-0" />
                               <span className="truncate">图库挑选</span>
                             </button>
 
@@ -801,8 +801,8 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                               }
                               className={`px-1.5 py-1.5 rounded text-[10px] font-bold flex items-center justify-center gap-0.5 cursor-pointer transition-colors border shadow-2xs ${
                                 expandedStyleIndex === index
-                                  ? 'bg-purple-600 text-white border-purple-700'
-                                  : 'bg-purple-50 hover:bg-purple-100 text-purple-800 border-purple-200'
+                                  ? 'bg-[#3f4a5b] text-white border-[#35404e]'
+                                  : 'bg-[#eef3fa] hover:bg-[#dbe6f5] text-[#2b3440] border-[#c9d8ec]'
                               }`}
                               title="配置变体专属展示比例、边框样式、角标与滤镜"
                             >
@@ -819,7 +819,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                                 setUrlInputIndex(urlInputIndex === index ? null : index);
                                 setUrlInputValue(variant.imageUrl || '');
                               }}
-                              className="text-purple-700 hover:text-purple-900 hover:underline flex items-center gap-0.5 cursor-pointer font-medium"
+                              className="text-[#35404e] hover:text-[#232b35] hover:underline flex items-center gap-0.5 cursor-pointer font-medium"
                             >
                               <ExternalLink className="w-2.5 h-2.5" />
                               <span>输入外链替换</span>
@@ -834,7 +834,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                                     showToast(`已恢复变体【${variant.name}】继承菜品主图`);
                                   }
                                 }}
-                                className="text-[#71767B] hover:text-red-600 hover:underline flex items-center gap-0.5 cursor-pointer"
+                                className="text-[#71767B] hover:text-[#a01616] hover:underline flex items-center gap-0.5 cursor-pointer"
                                 title="清除此变体的单独图片，改用主商品封面图"
                               >
                                 <RefreshCw className="w-2.5 h-2.5" />
@@ -845,13 +845,13 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
 
                           {/* Expandable URL Input Field */}
                           {urlInputIndex === index && (
-                            <div className="w-full mt-2 p-1.5 bg-white rounded border border-purple-200 space-y-1 animate-in fade-in">
+                            <div className="w-full mt-2 p-1.5 bg-white rounded border border-[#c9d8ec] space-y-1 animate-in fade-in">
                               <input
                                 type="url"
                                 value={urlInputValue}
                                 onChange={(e) => setUrlInputValue(e.target.value)}
                                 placeholder="粘贴 HTTPS 图片直链..."
-                                className="w-full text-[10.5px] px-2 py-1 border border-[#d3d1cb] rounded focus:border-purple-500 outline-none"
+                                className="w-full text-[10.5px] px-2 py-1 border border-[#d3d1cb] rounded focus:border-[#4a5568] outline-none"
                               />
                               <div className="flex items-center justify-end gap-1">
                                 <button
@@ -872,7 +872,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                                       }
                                     }
                                   }}
-                                  className="px-2 py-0.5 text-[10px] bg-purple-600 text-white font-bold rounded cursor-pointer"
+                                  className="px-2 py-0.5 text-[10px] bg-[#3f4a5b] text-white font-bold rounded cursor-pointer"
                                 >
                                   应用
                                 </button>
@@ -884,10 +884,10 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                           {/* EXPANDABLE INDIVIDUAL IMAGE STYLE CONFIGURATION PANEL */}
                           {/* ======================================================== */}
                           {expandedStyleIndex === index && (
-                            <div className="w-full mt-2.5 p-2 bg-white rounded-lg border border-purple-200 space-y-2 text-left animate-in fade-in duration-fast">
-                              <div className="flex items-center justify-between pb-1 border-b border-purple-100">
-                                <span className="text-[10.5px] font-bold text-purple-950 flex items-center gap-1">
-                                  <Palette className="w-3 h-3 text-purple-600" />
+                            <div className="w-full mt-2.5 p-2 bg-white rounded-lg border border-[#c9d8ec] space-y-2 text-left animate-in fade-in duration-fast">
+                              <div className="flex items-center justify-between pb-1 border-b border-[#dbe6f5]">
+                                <span className="text-[10.5px] font-bold text-[#1c232b] flex items-center gap-1">
+                                  <Palette className="w-3 h-3 text-[#3f4a5b]" />
                                   <span>专属图片样式配置</span>
                                 </span>
                                 <button
@@ -898,7 +898,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                                     });
                                     if (showToast) showToast('已重置变体图片样式为默认');
                                   }}
-                                  className="text-[9.5px] text-[#787774] hover:text-purple-700 cursor-pointer"
+                                  className="text-[9.5px] text-[#787774] hover:text-[#35404e] cursor-pointer"
                                 >
                                   重置默认样式
                                 </button>
@@ -929,7 +929,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                                       }
                                       className={`py-1 text-[9px] font-bold rounded border text-center cursor-pointer transition ${
                                         imgStyle.aspectRatio === r.id
-                                          ? 'bg-purple-600 text-white border-purple-700 shadow-2xs'
+                                          ? 'bg-[#3f4a5b] text-white border-[#35404e] shadow-2xs'
                                           : 'bg-[#FCFCFB] hover:bg-[#F6F6F4] text-[#4d4c46] border-[#d3d1cb]'
                                       }`}
                                     >
@@ -966,7 +966,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                                       }
                                       className={`py-1 text-[9px] font-bold rounded border text-center cursor-pointer transition ${
                                         imgStyle.borderStyle === b.id
-                                          ? 'bg-purple-600 text-white border-purple-700 shadow-2xs'
+                                          ? 'bg-[#3f4a5b] text-white border-[#35404e] shadow-2xs'
                                           : 'bg-[#FCFCFB] hover:bg-[#F6F6F4] text-[#4d4c46] border-[#d3d1cb]'
                                       }`}
                                     >
@@ -1000,7 +1000,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                                         }
                                         className={`px-1.5 py-0.5 text-[8.5px] font-bold rounded cursor-pointer border ${
                                           imgStyle.badgeText === tag
-                                            ? 'bg-purple-600 text-white border-purple-700'
+                                            ? 'bg-[#3f4a5b] text-white border-[#35404e]'
                                             : 'bg-[#FCFCFB] text-[#5A5854] border-[#E2E2DF] hover:bg-[#F6F6F4]'
                                         }`}
                                       >
@@ -1016,7 +1016,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                                           imageStyle: { ...imgStyle, badgeText: '' }
                                         })
                                       }
-                                      className="px-1.5 py-0.5 text-[8.5px] font-bold rounded bg-rose-50 text-rose-700 border border-rose-200 cursor-pointer"
+                                      className="px-1.5 py-0.5 text-[8.5px] font-bold rounded bg-[#fdf0ef] text-[#881313] border border-[#f0c9c6] cursor-pointer"
                                     >
                                       清除角标
                                     </button>
@@ -1034,7 +1034,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                                     }
                                     placeholder="输入自定义角标 (最多6字)..."
                                     maxLength={8}
-                                    className="col-span-8 px-2 py-1 bg-white border border-[#d3d1cb] rounded text-[9.5px] outline-none focus:border-purple-500"
+                                    className="col-span-8 px-2 py-1 bg-white border border-[#d3d1cb] rounded text-[9.5px] outline-none focus:border-[#4a5568]"
                                   />
                                   <select
                                     value={imgStyle.badgeColor || 'purple'}
@@ -1096,7 +1096,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                                       }
                                       className={`flex-1 py-1 text-[9px] font-bold rounded border cursor-pointer ${
                                         imgStyle.fitMode === 'cover'
-                                          ? 'bg-purple-600 text-white border-purple-700'
+                                          ? 'bg-[#3f4a5b] text-white border-[#35404e]'
                                           : 'bg-[#FCFCFB] text-[#4d4c46] border-[#d3d1cb]'
                                       }`}
                                     >
@@ -1111,7 +1111,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                                       }
                                       className={`flex-1 py-1 text-[9px] font-bold rounded border cursor-pointer ${
                                         imgStyle.fitMode === 'contain'
-                                          ? 'bg-purple-600 text-white border-purple-700'
+                                          ? 'bg-[#3f4a5b] text-white border-[#35404e]'
                                           : 'bg-[#FCFCFB] text-[#4d4c46] border-[#d3d1cb]'
                                       }`}
                                     >
@@ -1133,7 +1133,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                     <div className="p-2.5 bg-[#fbfbfa] rounded border border-[#e6e6e4] space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="text-[11px] font-bold text-[#37352f] flex items-center gap-1">
-                          <DollarSign className="w-3.5 h-3.5 text-purple-600" />
+                          <DollarSign className="w-3.5 h-3.5 text-[#3f4a5b]" />
                           <span>变体独立定价 (Independent Price)</span>
                         </span>
 
@@ -1144,11 +1144,11 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                               与基准价一致
                             </span>
                           ) : priceDiff > 0 ? (
-                            <span className="text-amber-700 font-bold bg-amber-50 border border-amber-200 px-1.5 py-0.2 rounded tabular-nums">
+                            <span className="text-[#8f4d00] font-bold bg-[#fdf6e3] border border-[#ecd9a8] px-1.5 py-0.2 rounded tabular-nums">
                               比基准价高 +¥{priceDiff.toFixed(2)}
                             </span>
                           ) : (
-                            <span className="text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded tabular-nums">
+                            <span className="text-[#244c35] font-bold bg-[#edf3ec] border border-[#c4dcbc] px-1.5 py-0.2 rounded tabular-nums">
                               比基准价低 -¥{Math.abs(priceDiff).toFixed(2)}
                             </span>
                           )}
@@ -1159,7 +1159,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                         {/* Independent Selling Price */}
                         <div>
                           <label className="block text-[10px] text-[#787774] font-medium mb-1">
-                            独立实售价 (¥) <span className="text-red-500">*</span>
+                            独立实售价 (¥) <span className="text-[#ba1a1a]">*</span>
                           </label>
                           <div className="relative">
                             <span className="absolute left-2 top-1/2 -translate-y-1/2 font-bold text-[#787774] text-xs">
@@ -1174,7 +1174,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                                 const val = parseFloat(e.target.value) || 0;
                                 updateVariant(index, { price: val });
                               }}
-                              className="w-full pl-6 pr-2 py-1.5 bg-white border border-[#d3d1cb] focus:border-purple-500 rounded tabular-nums font-extrabold text-sm text-[#37352f] outline-none"
+                              className="w-full pl-6 pr-2 py-1.5 bg-white border border-[#d3d1cb] focus:border-[#4a5568] rounded tabular-nums font-extrabold text-sm text-[#37352f] outline-none"
                             />
                           </div>
                         </div>
@@ -1198,7 +1198,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                                 updateVariant(index, { originalPrice: val });
                               }}
                               placeholder="划线原价"
-                              className="w-full pl-6 pr-2 py-1.5 bg-white border border-[#d3d1cb] focus:border-purple-500 rounded tabular-nums text-xs text-[#787774] outline-none"
+                              className="w-full pl-6 pr-2 py-1.5 bg-white border border-[#d3d1cb] focus:border-[#4a5568] rounded tabular-nums text-xs text-[#787774] outline-none"
                             />
                           </div>
                         </div>
@@ -1218,21 +1218,21 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                           <button
                             type="button"
                             onClick={() => updateVariant(index, { price: variant.price + 5 })}
-                            className="px-1.5 py-0.5 bg-white hover:bg-purple-50 text-purple-900 border border-[#d3d1cb] rounded text-[10px] tabular-nums cursor-pointer"
+                            className="px-1.5 py-0.5 bg-white hover:bg-[#eef3fa] text-[#232b35] border border-[#d3d1cb] rounded text-[10px] tabular-nums cursor-pointer"
                           >
                             +¥5
                           </button>
                           <button
                             type="button"
                             onClick={() => updateVariant(index, { price: variant.price + 10 })}
-                            className="px-1.5 py-0.5 bg-white hover:bg-purple-50 text-purple-900 border border-[#d3d1cb] rounded text-[10px] tabular-nums cursor-pointer"
+                            className="px-1.5 py-0.5 bg-white hover:bg-[#eef3fa] text-[#232b35] border border-[#d3d1cb] rounded text-[10px] tabular-nums cursor-pointer"
                           >
                             +¥10
                           </button>
                           <button
                             type="button"
                             onClick={() => updateVariant(index, { price: variant.price + 20 })}
-                            className="px-1.5 py-0.5 bg-white hover:bg-purple-50 text-purple-900 border border-[#d3d1cb] rounded text-[10px] tabular-nums cursor-pointer"
+                            className="px-1.5 py-0.5 bg-white hover:bg-[#eef3fa] text-[#232b35] border border-[#d3d1cb] rounded text-[10px] tabular-nums cursor-pointer"
                           >
                             +¥20
                           </button>
@@ -1246,7 +1246,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                           <button
                             type="button"
                             onClick={() => updateVariant(index, { price: Math.round(basePrice * 0.9) })}
-                            className="px-1.5 py-0.5 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 rounded text-[10px] tabular-nums cursor-pointer"
+                            className="px-1.5 py-0.5 bg-white hover:bg-[#edf3ec] text-[#1f4230] border border-[#a3c79a] rounded text-[10px] tabular-nums cursor-pointer"
                             title="按基准价9折设置"
                           >
                             9折
@@ -1254,7 +1254,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                           <button
                             type="button"
                             onClick={() => updateVariant(index, { price: Math.round(basePrice * 0.85) })}
-                            className="px-1.5 py-0.5 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 rounded text-[10px] tabular-nums cursor-pointer"
+                            className="px-1.5 py-0.5 bg-white hover:bg-[#edf3ec] text-[#1f4230] border border-[#a3c79a] rounded text-[10px] tabular-nums cursor-pointer"
                             title="按基准价8.5折设置"
                           >
                             8.5折
@@ -1274,7 +1274,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                           value={variant.description || ''}
                           onChange={(e) => updateVariant(index, { description: e.target.value })}
                           placeholder="例如: 含双份原切牛排，配融化车达芝士与黑椒特调酱"
-                          className="w-full px-2 py-1 bg-white border border-[#d3d1cb] focus:border-purple-500 rounded text-xs text-[#37352f] outline-none"
+                          className="w-full px-2 py-1 bg-white border border-[#d3d1cb] focus:border-[#4a5568] rounded text-xs text-[#37352f] outline-none"
                         />
                       </div>
 
@@ -1288,7 +1288,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                             value={variant.sku || ''}
                             onChange={(e) => updateVariant(index, { sku: e.target.value })}
                             placeholder="如: VAR-01"
-                            className="w-full px-2 py-1 bg-white border border-[#d3d1cb] focus:border-purple-500 rounded text-xs tabular-nums text-[#37352f] outline-none"
+                            className="w-full px-2 py-1 bg-white border border-[#d3d1cb] focus:border-[#4a5568] rounded text-xs tabular-nums text-[#37352f] outline-none"
                           />
                         </div>
 
@@ -1299,7 +1299,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                           <div className="text-xs py-1 text-[#787774] flex items-center gap-1.5 font-medium">
                             <span
                               className={`w-2 h-2 rounded-full ${
-                                variant.available !== false ? 'bg-emerald-500' : 'bg-red-500'
+                                variant.available !== false ? 'bg-[#4d7a45]' : 'bg-[#ba1a1a]'
                               }`}
                             />
                             <span>
@@ -1323,7 +1323,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
           <div className="bg-white w-full max-w-2xl rounded-[4px] border border-[#d3d1cb] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
             <div className="p-3 bg-[#f7f7f5] border-b border-[#e6e6e4] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="p-1.5 bg-purple-100 text-purple-800 rounded">
+                <div className="p-1.5 bg-[#dbe6f5] text-[#2b3440] rounded">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
@@ -1351,7 +1351,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                 onClick={() => setSelectedGalleryCat('all')}
                 className={`px-2.5 py-1 text-xs font-semibold rounded cursor-pointer ${
                   selectedGalleryCat === 'all'
-                    ? 'bg-purple-600 text-white'
+                    ? 'bg-[#3f4a5b] text-white'
                     : 'bg-white text-[#787774] border border-[#d3d1cb] hover:text-black'
                 }`}
               >
@@ -1364,7 +1364,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                   onClick={() => setSelectedGalleryCat(cat.category)}
                   className={`px-2.5 py-1 text-xs font-semibold rounded cursor-pointer whitespace-nowrap ${
                     selectedGalleryCat === cat.category
-                      ? 'bg-purple-600 text-white'
+                      ? 'bg-[#3f4a5b] text-white'
                       : 'bg-white text-[#787774] border border-[#d3d1cb] hover:text-black'
                   }`}
                 >
@@ -1387,7 +1387,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                     }
                     setActiveGalleryVariantIndex(null);
                   }}
-                  className="group relative rounded border border-[#e2e3e1] hover:border-purple-500 overflow-hidden cursor-pointer bg-[#FCFCFB] transition hover:shadow-md"
+                  className="group relative rounded border border-[#e2e3e1] hover:border-[#4a5568] overflow-hidden cursor-pointer bg-[#FCFCFB] transition hover:shadow-md"
                 >
                   <div className="aspect-4/3 w-full overflow-hidden bg-[#F6F6F4]">
                     <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
@@ -1401,7 +1401,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                     <div className="font-bold text-xs text-[#37352f] truncate">{photo.title}</div>
                     <div className="text-[10px] text-[#787774] truncate">{photo.desc}</div>
                   </div>
-                  <div className="absolute inset-0 bg-purple-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-xs gap-1">
+                  <div className="absolute inset-0 bg-[#232b35]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-xs gap-1">
                     <Check className="w-4 h-4" />
                     <span>选择此样式</span>
                   </div>
@@ -1424,7 +1424,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
           >
             <div className="p-3 bg-[#001020] flex items-center justify-between text-xs font-bold border-b border-[#111827]">
               <div className="flex items-center gap-1.5 truncate">
-                <ImageIcon className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+                <ImageIcon className="w-3.5 h-3.5 text-[#8a99ad] shrink-0" />
                 <span className="truncate">{zoomedImageUrl.title}</span>
               </div>
               <button
@@ -1477,7 +1477,7 @@ export const DishVariantEditor: React.FC<DishVariantEditorProps> = ({
                         滤镜: {style.filter}
                       </span>
                       {style.badgeText && (
-                        <span className="bg-purple-900/60 text-purple-200 px-2 py-0.5 rounded border border-purple-700 font-bold">
+                        <span className="bg-[#232b35]/60 text-[#c9d8ec] px-2 py-0.5 rounded border border-[#35404e] font-bold">
                           角标: {style.badgeText}
                         </span>
                       )}

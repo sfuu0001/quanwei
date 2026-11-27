@@ -571,63 +571,63 @@ export const TruckLocationMapPicker: React.FC<TruckLocationMapPickerProps> = ({
   };
 
   return (
-    <div className="relative w-full h-full min-h-[520px] bg-slate-100 overflow-hidden select-none">
+    <div className="relative w-full h-full min-h-[520px] bg-[#F6F6F4] overflow-hidden select-none">
       {/* 1. 地图渲染容器 */}
       <div ref={containerRef} className="w-full h-full absolute inset-0 z-0" />
 
       {/* 2. 地图加载状态遮罩 */}
       {status === 'loading' && (
         <div className="absolute inset-0 flex items-center justify-center bg-white/80 backdrop-blur-xs z-[500]">
-          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xl flex items-center gap-3">
-            <Loader2 className="w-5 h-5 text-emerald-600 animate-spin" />
-            <span className="text-xs font-bold text-slate-800">正在加载高德卫星图层与雷达计算引擎…</span>
+          <div className="bg-white p-4 rounded-2xl border border-[#E2E2DF] shadow-xl flex items-center gap-3">
+            <Loader2 className="w-5 h-5 text-[#2b593f] animate-spin" />
+            <span className="text-xs font-bold text-[#37352F]">正在加载高德卫星图层与雷达计算引擎…</span>
           </div>
         </div>
       )}
 
       {/* 3. 左上方当前餐车专属雷达胶囊 (包含独立主题色彩指示) */}
       <div className="absolute top-3 left-3 z-[400] flex items-center gap-1.5 flex-wrap pointer-events-auto">
-        <div className="bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-sm rounded-full px-2.5 py-1 flex items-center gap-1.5">
+        <div className="bg-white/95 backdrop-blur-md border border-[#E2E2DF]/90 shadow-sm rounded-full px-2.5 py-1 flex items-center gap-1.5">
           <span
             className="w-2.5 h-2.5 rounded-full animate-pulse shadow-xs"
             style={{ backgroundColor: currentTheme.color }}
           />
-          <span className="font-bold text-[11px] text-slate-900 tracking-tight">
+          <span className="font-bold text-[11px] text-[#111827] tracking-tight">
             {currentTheme.num}号车
           </span>
-          <span className="text-slate-300">|</span>
-          <span className="text-[10.5px] tabular-nums text-slate-700 font-semibold tracking-tight">
+          <span className="text-[#D3D1CB]">|</span>
+          <span className="text-[10.5px] tabular-nums text-[#5A5854] font-semibold tracking-tight">
             {lat.toFixed(4)}°, {lng.toFixed(4)}°
           </span>
-          <span className="text-slate-300">|</span>
+          <span className="text-[#D3D1CB]">|</span>
           {locked ? (
-            <Lock className="w-3 h-3 text-amber-600" />
+            <Lock className="w-3 h-3 text-[#a85b00]" />
           ) : (
-            <Unlock className="w-3 h-3 text-emerald-600" />
+            <Unlock className="w-3 h-3 text-[#2b593f]" />
           )}
         </div>
 
         {/* 雷达辐射面积遥测微标 */}
-        <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-xs rounded-full px-2 py-1 text-[10px] text-slate-600 flex items-center gap-1">
-          <Radio className="w-3 h-3 text-slate-500" />
+        <div className="bg-white/90 backdrop-blur-md border border-[#E2E2DF]/80 shadow-xs rounded-full px-2 py-1 text-[10px] text-[#71767B] flex items-center gap-1">
+          <Radio className="w-3 h-3 text-[#8A9096]" />
           <span>{radiusKm.toFixed(1)}km 雷达</span>
-          <span className="text-slate-400">({coverageMetrics.areaKm2}km²)</span>
+          <span className="text-[#A8A6A1]">({coverageMetrics.areaKm2}km²)</span>
         </div>
 
         {/* GPS 卫星/基准收敛微标 */}
-        <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-xs rounded-full px-2 py-1 text-[10px] text-slate-700 flex items-center gap-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+        <div className="bg-white/90 backdrop-blur-md border border-[#E2E2DF]/80 shadow-xs rounded-full px-2 py-1 text-[10px] text-[#5A5854] flex items-center gap-1">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] animate-pulse" />
           <span>静安大悦城基准 (±15m)</span>
         </div>
       </div>
 
       {/* 4. 右上方缩放与全览操作栏 (纯图标按钮) */}
       <div className="absolute top-3 right-3 z-[400] flex flex-col gap-1.5 pointer-events-auto">
-        <div className="bg-white/95 backdrop-blur-md border border-slate-200 rounded-xl shadow-float flex flex-col overflow-hidden">
+        <div className="bg-white/95 backdrop-blur-md border border-[#E2E2DF] rounded-xl shadow-float flex flex-col overflow-hidden">
           <button
             type="button"
             onClick={handleZoomIn}
-            className="w-8 h-8 flex items-center justify-center text-slate-700 hover:bg-slate-100 active:bg-slate-200 border-b border-slate-100 transition-colors cursor-pointer"
+            className="w-8 h-8 flex items-center justify-center text-[#5A5854] hover:bg-[#F6F6F4] active:bg-[#E2E2DF] border-b border-[#F6F6F4] transition-colors cursor-pointer"
             title="放大"
           >
             <Plus className="w-4 h-4" />
@@ -635,7 +635,7 @@ export const TruckLocationMapPicker: React.FC<TruckLocationMapPickerProps> = ({
           <button
             type="button"
             onClick={handleZoomOut}
-            className="w-8 h-8 flex items-center justify-center text-slate-700 hover:bg-slate-100 active:bg-slate-200 border-b border-slate-100 transition-colors cursor-pointer"
+            className="w-8 h-8 flex items-center justify-center text-[#5A5854] hover:bg-[#F6F6F4] active:bg-[#E2E2DF] border-b border-[#F6F6F4] transition-colors cursor-pointer"
             title="缩小"
           >
             <Minus className="w-4 h-4" />
@@ -643,7 +643,7 @@ export const TruckLocationMapPicker: React.FC<TruckLocationMapPickerProps> = ({
           <button
             type="button"
             onClick={handleLocateCurrent}
-            className="w-8 h-8 flex items-center justify-center text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 active:bg-slate-200 border-b border-slate-100 transition-colors cursor-pointer"
+            className="w-8 h-8 flex items-center justify-center text-[#71767B] hover:text-[#244c35] hover:bg-[#edf3ec] active:bg-[#E2E2DF] border-b border-[#F6F6F4] transition-colors cursor-pointer"
             title={`聚焦 ${currentTheme.themeTitle}`}
           >
             <Navigation className="w-4 h-4" />
@@ -653,8 +653,8 @@ export const TruckLocationMapPicker: React.FC<TruckLocationMapPickerProps> = ({
             onClick={toggleFleetOverview}
             className={`w-8 h-8 flex items-center justify-center transition cursor-pointer ${
               isFleetOverviewActive
-                ? 'bg-slate-900 text-emerald-400 hover:bg-slate-800'
-                : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70'
+                ? 'bg-[#111827] text-[#7fae76] hover:bg-[#37352F]'
+                : 'text-[#5A5854] hover:text-[#244c35] hover:bg-[#edf3ec]/70'
             }`}
             title={isFleetOverviewActive ? '退出车队全览' : '全城车队全览'}
           >
@@ -666,7 +666,7 @@ export const TruckLocationMapPicker: React.FC<TruckLocationMapPickerProps> = ({
           <button
             type="button"
             onClick={handleBrowserGps}
-            className="w-8 h-8 bg-white/95 backdrop-blur-md border border-slate-200 rounded-xl shadow-float flex items-center justify-center text-emerald-700 hover:bg-emerald-50 active:bg-slate-200 transition cursor-pointer"
+            className="w-8 h-8 bg-white/95 backdrop-blur-md border border-[#E2E2DF] rounded-xl shadow-float flex items-center justify-center text-[#244c35] hover:bg-[#edf3ec] active:bg-[#E2E2DF] transition cursor-pointer"
             title="GPS 实时定位"
           >
             <LocateFixed className="w-4 h-4" />
@@ -728,7 +728,7 @@ export const TruckLocationMapPicker: React.FC<TruckLocationMapPickerProps> = ({
 
             {/* 物理中心精准水滴准星核心 */}
             <div
-              className="radar-core-ping absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center shadow-2xl border-2 pointer-events-none"
+              className="radar-core-ping absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#111827] flex items-center justify-center shadow-2xl border-2 pointer-events-none"
               style={{ borderColor: currentTheme.color, boxShadow: `0 0 16px ${currentTheme.glowColor}` }}
             >
               <Crosshair className="w-4 h-4 text-white" />
@@ -737,9 +737,9 @@ export const TruckLocationMapPicker: React.FC<TruckLocationMapPickerProps> = ({
 
           {/* 悬浮控制浮岛：严格向上浮动 bottom-8，绝对不挤占中心点位置 */}
           <div className="absolute bottom-8 left-1/2 -translate-x-1/2 pointer-events-auto select-none">
-            <div className="bg-white/95 backdrop-blur-md border border-slate-200 shadow-xl rounded-xl p-1.5 flex flex-col gap-1 min-w-[130px]">
-              <div className="flex items-center justify-between gap-2 pb-1 border-b border-slate-100">
-                <div className="flex items-center gap-1.5 px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-800 text-[10.5px] font-bold">
+            <div className="bg-white/95 backdrop-blur-md border border-[#E2E2DF] shadow-xl rounded-xl p-1.5 flex flex-col gap-1 min-w-[130px]">
+              <div className="flex items-center justify-between gap-2 pb-1 border-b border-[#F6F6F4]">
+                <div className="flex items-center gap-1.5 px-1.5 py-0.5 rounded-md bg-[#F6F6F4] text-[#37352F] text-[10.5px] font-bold">
                   <span
                     className="w-2 h-2 rounded-full animate-pulse shadow-xs"
                     style={{ backgroundColor: currentTheme.color }}
@@ -750,7 +750,7 @@ export const TruckLocationMapPicker: React.FC<TruckLocationMapPickerProps> = ({
                   <button
                     type="button"
                     onClick={onToggleLock}
-                    className="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center hover:bg-emerald-100 cursor-pointer"
+                    className="w-6 h-6 rounded-md bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc] flex items-center justify-center hover:bg-[#dfe9dc] cursor-pointer"
                     title="完成锁定"
                   >
                     <Unlock className="w-3 h-3" />
@@ -760,7 +760,7 @@ export const TruckLocationMapPicker: React.FC<TruckLocationMapPickerProps> = ({
 
               {/* 快捷档位纯数字按钮 */}
               {onRadiusChange && (
-                <div className="flex items-center justify-between gap-1 bg-slate-100/90 p-0.5 rounded-lg border border-slate-200/60">
+                <div className="flex items-center justify-between gap-1 bg-[#F6F6F4]/90 p-0.5 rounded-lg border border-[#E2E2DF]/60">
                   {[1, 3, 5, 8].map((tier) => {
                     const isCur = nearestTier === tier;
                     return (
@@ -770,8 +770,8 @@ export const TruckLocationMapPicker: React.FC<TruckLocationMapPickerProps> = ({
                         onClick={() => onRadiusChange(tier)}
                         className={`flex-1 h-6 rounded-md flex items-center justify-center text-[10px] font-bold tabular-nums transition cursor-pointer ${
                           isCur
-                            ? 'bg-slate-900 text-white shadow-xs'
-                            : 'text-slate-600 hover:bg-white hover:text-slate-900'
+                            ? 'bg-[#111827] text-white shadow-xs'
+                            : 'text-[#71767B] hover:bg-white hover:text-[#111827]'
                         }`}
                         style={isCur ? { color: currentTheme.color, boxShadow: `0 0 6px ${currentTheme.glowColor}` } : {}}
                         title={`切换为 ${tier}.0 km 雷达半径`}
@@ -790,8 +790,8 @@ export const TruckLocationMapPicker: React.FC<TruckLocationMapPickerProps> = ({
       {/* 6. 锁定模式悬浮保护徽标 */}
       {locked && (
         <div className="absolute bottom-3 left-3 z-[400] pointer-events-none">
-          <div className="bg-slate-900/90 backdrop-blur-md border border-slate-700/80 text-amber-300 text-[10.5px] px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1.5 font-medium">
-            <Lock className="w-3 h-3 text-amber-400" />
+          <div className="bg-[#111827]/90 backdrop-blur-md border border-[#5A5854]/80 text-[#dcbd7e] text-[10.5px] px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1.5 font-medium">
+            <Lock className="w-3 h-3 text-[#c99b3a]" />
             <span>位置锁定保护中 · 轻触右上角挂锁解锁微调</span>
           </div>
         </div>
@@ -800,7 +800,7 @@ export const TruckLocationMapPicker: React.FC<TruckLocationMapPickerProps> = ({
       {/* 7. 操作提示 Toast 浮层 */}
       {toastMessage && (
         <div className="absolute top-14 left-1/2 -translate-x-1/2 z-[500] pointer-events-none transition duration-slow">
-          <div className="px-3.5 py-1.5 bg-slate-900/95 backdrop-blur-md text-white text-[11px] font-bold rounded-full shadow-float border border-slate-700/80 flex items-center gap-2">
+          <div className="px-3.5 py-1.5 bg-[#111827]/95 backdrop-blur-md text-white text-[11px] font-bold rounded-full shadow-float border border-[#5A5854]/80 flex items-center gap-2">
             <span
               className="w-2 h-2 rounded-full animate-pulse"
               style={{ backgroundColor: currentTheme.color }}

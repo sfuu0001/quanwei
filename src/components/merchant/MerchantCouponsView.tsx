@@ -775,15 +775,15 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
 
   // Fill default template snippet
   const handleInsertHtmlTemplate = () => {
-    const template = `<div class="p-3 bg-gradient-to-r from-[#111827] via-amber-950 to-[#001020] text-white rounded-xl border border-amber-500/40 flex items-center justify-between ">
+    const template = `<div class="p-3 bg-gradient-to-r from-[#111827] via-[#5e3200] to-[#001020] text-white rounded-xl border border-[#c26d00]/40 flex items-center justify-between ">
   <div class="flex items-center gap-2">
     <div class="w-8 h-8 rounded-lg bg-signal-amber-bg text-signal-amber flex items-center justify-center font-bold text-xs">VIP</div>
     <div>
-      <div class="text-xs font-black tracking-wider text-amber-300">主厨特选 · 专属特惠</div>
+      <div class="text-xs font-black tracking-wider text-[#dcbd7e]">主厨特选 · 专属特惠</div>
       <div class="font-label-micro text-[#E2E2DF]">黑曜石主厨定制专属金质勋章</div>
     </div>
   </div>
-  <span class="text-xs font-code-sm font-bold text-amber-300 bg-black/60 px-2 py-0.5 rounded border border-signal-amber/30">官方认证</span>
+  <span class="text-xs font-code-sm font-bold text-[#dcbd7e] bg-black/60 px-2 py-0.5 rounded border border-signal-amber/30">官方认证</span>
 </div>`;
     setCustomHtmlCode(template);
     setDesignStyle('custom_html');

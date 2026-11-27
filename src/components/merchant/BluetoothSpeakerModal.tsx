@@ -145,10 +145,10 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
         {/* Modal Header */}
         <div className="px-4 sm:px-6 py-3.5 border-b border-[#e6e6e4] bg-[#fafaf9] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md shrink-0 relative">
+            <div className="w-9 h-9 rounded-xl bg-[#1a4d88] text-white flex items-center justify-center shadow-md shrink-0 relative">
               <Bluetooth className="w-5 h-5" />
               {isConnected && (
-                <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white animate-pulse" />
+                <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-[#4d7a45] border-2 border-white animate-pulse" />
               )}
             </div>
             <div>
@@ -158,8 +158,8 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                 </h2>
                 <span className={`text-[11px] px-2 py-0.5 rounded-full font-bold border ${
                   isConnected 
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
-                    : 'bg-amber-50 text-amber-700 border-amber-200'
+                    ? 'bg-[#edf3ec] text-[#244c35] border-[#c4dcbc]' 
+                    : 'bg-[#fdf6e3] text-[#8f4d00] border-[#ecd9a8]'
                 }`}>
                   {isConnected ? '已连接运行中' : '未连接蓝牙'}
                 </span>
@@ -187,13 +187,13 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
             onClick={() => setActiveTab('routing')}
             className={`px-3 py-2 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'routing'
-                ? 'border-blue-600 text-blue-700'
+                ? 'border-[#1a4d88] text-[#174578]'
                 : 'border-transparent text-[#787774] hover:text-[#37352f]'
             }`}
           >
             <Sliders className="w-4 h-4" />
             <span>声学路由模式 (核心)</span>
-            <span className="text-[10px] px-1.5 py-0.2 bg-blue-100 text-blue-800 rounded font-semibold">
+            <span className="text-[10px] px-1.5 py-0.2 bg-[#dbe6f5] text-[#143c68] rounded font-semibold">
               {config.routingMode === 'voice_only' ? '仅系统语音' : '统一混合'}
             </span>
           </button>
@@ -203,7 +203,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
             onClick={() => setActiveTab('devices')}
             className={`px-3 py-2 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'devices'
-                ? 'border-blue-600 text-blue-700'
+                ? 'border-[#1a4d88] text-[#174578]'
                 : 'border-transparent text-[#787774] hover:text-[#37352f]'
             }`}
           >
@@ -219,11 +219,11 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
             onClick={() => setActiveTab('test')}
             className={`px-3 py-2 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'test'
-                ? 'border-blue-600 text-blue-700'
+                ? 'border-[#1a4d88] text-[#174578]'
                 : 'border-transparent text-[#787774] hover:text-[#37352f]'
             }`}
           >
-            <Zap className="w-4 h-4 text-amber-500" />
+            <Zap className="w-4 h-4 text-[#c26d00]" />
             <span>双通道隔离实测</span>
           </button>
 
@@ -232,7 +232,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
             onClick={() => setActiveTab('tuning')}
             className={`px-3 py-2 text-xs sm:text-sm font-bold border-b-2 transition whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'tuning'
-                ? 'border-blue-600 text-blue-700'
+                ? 'border-[#1a4d88] text-[#174578]'
                 : 'border-transparent text-[#787774] hover:text-[#37352f]'
             }`}
           >
@@ -247,8 +247,8 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
           {/* TAB 1: 声学专属路由设置 (核心诉求) */}
           {activeTab === 'routing' && (
             <div className="space-y-4">
-              <div className="bg-blue-50/60 border border-blue-200 rounded-xl p-3 sm:p-4 text-xs sm:text-sm text-blue-900 leading-relaxed flex items-start gap-3">
-                <Info className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+              <div className="bg-[#eef3fa]/60 border border-[#c9d8ec] rounded-xl p-3 sm:p-4 text-xs sm:text-sm text-[#113258] leading-relaxed flex items-start gap-3">
+                <Info className="w-5 h-5 text-[#1a4d88] shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold">声学定向隔离路由说明：</span>
                   通过现代浏览器声卡输出端口与底层通道隔离技术，系统支持将自营专送订单、前台叫号、出餐提醒等关键语音独占发往餐车外放蓝牙音箱；手机本地的声音（微信、音乐、通话、普通点击音）留在手机自身扬声器，互不干扰！
@@ -262,21 +262,21 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                   onClick={() => handleSelectRoutingMode('voice_only')}
                   className={`p-4 rounded-xl border-2 transition cursor-pointer relative flex flex-col justify-between ${
                     config.routingMode === 'voice_only'
-                      ? 'border-blue-600 bg-blue-50/40 shadow-sm'
+                      ? 'border-[#1a4d88] bg-[#eef3fa]/40 shadow-sm'
                       : 'border-[#e6e6e4] hover:border-[#b4b4b0] bg-white'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-1.5">
-                        <span className="w-5 h-5 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">
+                        <span className="w-5 h-5 rounded-full bg-[#1a4d88] text-white text-xs flex items-center justify-center font-bold">
                           ✓
                         </span>
                         <h3 className="font-bold text-sm sm:text-base text-[#37352f]">
                           只播放系统语音播报
                         </h3>
                       </div>
-                      <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#dfe9dc] text-[#1f4230] border border-[#c4dcbc]">
                         官方推荐 · 声学隔离
                       </span>
                     </div>
@@ -286,16 +286,16 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                     </p>
 
                     <div className="bg-white/80 border border-[#e3e2e0] rounded-lg p-2.5 text-[11px] space-y-1.5 mb-3 tabular-nums">
-                      <div className="flex items-center justify-between text-blue-800">
+                      <div className="flex items-center justify-between text-[#143c68]">
                         <span className="flex items-center gap-1">
-                          <Speaker className="w-3.5 h-3.5 text-blue-600" />
+                          <Speaker className="w-3.5 h-3.5 text-[#1a4d88]" />
                           <span>系统业务语音</span>
                         </span>
                         <span className="font-bold">➔ 蓝牙音响输出 🔊</span>
                       </div>
                       <div className="flex items-center justify-between text-[#787774]">
                         <span className="flex items-center gap-1">
-                          <Smartphone className="w-3.5 h-3.5 text-slate-600" />
+                          <Smartphone className="w-3.5 h-3.5 text-[#71767B]" />
                           <span>非语音/手机自身声源</span>
                         </span>
                         <span className="font-bold">➔ 手机扬声器保留 📱</span>
@@ -306,7 +306,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                   <div className="pt-2 border-t border-dashed border-[#dcdad5] flex items-center justify-between">
                     <span className="text-[11px] text-[#787774]">不路由手机其他杂音至蓝牙</span>
                     <span className={`text-xs font-bold ${
-                      config.routingMode === 'voice_only' ? 'text-blue-700' : 'text-[#787774]'
+                      config.routingMode === 'voice_only' ? 'text-[#174578]' : 'text-[#787774]'
                     }`}>
                       {config.routingMode === 'voice_only' ? '● 当前生效中' : '点击选择此模式'}
                     </span>
@@ -318,7 +318,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                   onClick={() => handleSelectRoutingMode('unified')}
                   className={`p-4 rounded-xl border-2 transition cursor-pointer relative flex flex-col justify-between ${
                     config.routingMode === 'unified'
-                      ? 'border-blue-600 bg-blue-50/40 shadow-sm'
+                      ? 'border-[#1a4d88] bg-[#eef3fa]/40 shadow-sm'
                       : 'border-[#e6e6e4] hover:border-[#b4b4b0] bg-white'
                   }`}
                 >
@@ -356,7 +356,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                   <div className="pt-2 border-t border-dashed border-[#dcdad5] flex items-center justify-between">
                     <span className="text-[11px] text-[#787774]">适合将所有设备声音全部外放</span>
                     <span className={`text-xs font-bold ${
-                      config.routingMode === 'unified' ? 'text-blue-700' : 'text-[#787774]'
+                      config.routingMode === 'unified' ? 'text-[#174578]' : 'text-[#787774]'
                     }`}>
                       {config.routingMode === 'unified' ? '● 当前生效中' : '点击选择此模式'}
                     </span>
@@ -367,7 +367,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
               {/* Current Active Speaker Status Banner */}
               <div className="p-4 rounded-xl bg-[#fafaf9] border border-[#e3e2e0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#dbe6f5] text-[#174578] flex items-center justify-center font-bold text-lg shrink-0">
                     🔊
                   </div>
                   <div>
@@ -376,7 +376,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                         {activeDevice ? activeDevice.name : '未选择绑定音箱'}
                       </span>
                       {activeDevice && (
-                        <span className="text-[10px] px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded font-semibold">
+                        <span className="text-[10px] px-1.5 py-0.2 bg-[#dfe9dc] text-[#1f4230] rounded font-semibold">
                           电量 {activeDevice.batteryLevel}%
                         </span>
                       )}
@@ -393,7 +393,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                   <button
                     type="button"
                     onClick={handleTestBluetoothVoice}
-                    className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
+                    className="px-3 py-1.5 bg-[#1a4d88] hover:bg-[#174578] text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
                   >
                     <Play className="w-3.5 h-3.5" />
                     <span>试听蓝牙播报</span>
@@ -423,7 +423,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                   type="button"
                   onClick={handleScanPair}
                   disabled={isScanning}
-                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer transition"
+                  className="px-3 py-1.5 bg-[#1a4d88] hover:bg-[#174578] disabled:bg-[#7f9fc4] text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer transition"
                 >
                   <Bluetooth className={`w-3.5 h-3.5 ${isScanning ? 'animate-spin' : ''}`} />
                   <span>{isScanning ? '正在扫描搜索...' : '搜索配对新音箱'}</span>
@@ -441,7 +441,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                       key={dev.id}
                       className={`p-3.5 rounded-xl border transition relative flex flex-col justify-between ${
                         isCur
-                          ? 'border-blue-500 bg-blue-50/20 shadow-xs'
+                          ? 'border-[#1c5598] bg-[#eef3fa]/20 shadow-xs'
                           : 'border-[#e6e6e4] hover:border-[#b4b4b0] bg-white'
                       }`}
                     >
@@ -455,7 +455,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                               <div className="flex items-center gap-1.5 flex-wrap">
                                 <span className="font-bold text-sm text-[#37352f]">{dev.name}</span>
                                 {dev.isDefault && (
-                                  <span className="text-[9px] px-1 py-0.2 bg-amber-100 text-amber-800 rounded font-semibold">
+                                  <span className="text-[9px] px-1 py-0.2 bg-[#f7e9c9] text-[#7a4200] rounded font-semibold">
                                     默认
                                   </span>
                                 )}
@@ -468,9 +468,9 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
 
                           <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold border shrink-0 ${
                             isDevConnected
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                              ? 'bg-[#edf3ec] text-[#244c35] border-[#c4dcbc]'
                               : dev.status === 'connecting'
-                              ? 'bg-amber-50 text-amber-700 border-amber-200 animate-pulse'
+                              ? 'bg-[#fdf6e3] text-[#8f4d00] border-[#ecd9a8] animate-pulse'
                               : 'bg-[#F6F6F4] text-[#787774] border-[#E2E2DF]'
                           }`}>
                             {isDevConnected ? '已连接' : dev.status === 'connecting' ? '连接中...' : '已断开'}
@@ -482,11 +482,11 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                         {/* Telemetry info */}
                         <div className="grid grid-cols-3 gap-1.5 bg-[#f7f7f5] p-2 rounded-lg text-[10px] text-[#5a5854] mb-3 tabular-nums">
                           <div className="flex items-center gap-1">
-                            <Battery className="w-3 h-3 text-emerald-600 shrink-0" />
+                            <Battery className="w-3 h-3 text-[#2b593f] shrink-0" />
                             <span>{dev.batteryLevel}% 电量</span>
                           </div>
                           <div className="flex items-center gap-1">
-                            <Signal className="w-3 h-3 text-blue-600 shrink-0" />
+                            <Signal className="w-3 h-3 text-[#1a4d88] shrink-0" />
                             <span>{dev.signalRssi} dBm</span>
                           </div>
                           <div className="text-right truncate">
@@ -500,7 +500,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                           <button
                             type="button"
                             onClick={() => handleDisconnect(dev.id)}
-                            className="px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-50 rounded border border-rose-200 cursor-pointer"
+                            className="px-2.5 py-1 text-xs font-semibold text-[#881313] hover:bg-[#fdf0ef] rounded border border-[#f0c9c6] cursor-pointer"
                           >
                             断开连接
                           </button>
@@ -508,7 +508,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                           <button
                             type="button"
                             onClick={() => handleConnect(dev.id)}
-                            className="px-2.5 py-1 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded cursor-pointer shadow-2xs"
+                            className="px-2.5 py-1 text-xs font-bold text-white bg-[#1a4d88] hover:bg-[#174578] rounded cursor-pointer shadow-2xs"
                           >
                             连接并生效
                           </button>
@@ -518,7 +518,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                           <button
                             type="button"
                             onClick={() => handleTestBluetoothVoice()}
-                            className="p-1 text-[#787774] hover:text-blue-600 hover:bg-blue-50 rounded cursor-pointer"
+                            className="p-1 text-[#787774] hover:text-[#1a4d88] hover:bg-[#eef3fa] rounded cursor-pointer"
                             title="试听该音箱"
                           >
                             <Play className="w-3.5 h-3.5" />
@@ -526,7 +526,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                           <button
                             type="button"
                             onClick={() => handleRemove(dev.id)}
-                            className="p-1 text-[#787774] hover:text-rose-600 hover:bg-rose-50 rounded cursor-pointer"
+                            className="p-1 text-[#787774] hover:text-[#a01616] hover:bg-[#fdf0ef] rounded cursor-pointer"
                             title="解除绑定"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -541,12 +541,12 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
               {/* Hardware API compatibility note */}
               <div className="bg-[#f7f7f5] rounded-xl p-3 border border-[#e6e6e4] flex items-center justify-between text-[11px] text-[#787774] flex-wrap gap-2">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-[#2b593f] shrink-0" />
                   <span>
                     底层支持：W3C setSinkId ({checkAudioSinkSupport() ? '✅ 已就绪' : '⚠️ 自动虚拟路由'}) · Web Bluetooth ({checkWebBluetoothSupport() ? '✅ 可用' : '⚠️ 模拟通道'})
                   </span>
                 </div>
-                <span className="text-[10px] text-blue-700 font-medium">支持全自动断线重连</span>
+                <span className="text-[10px] text-[#174578] font-medium">支持全自动断线重连</span>
               </div>
             </div>
           )}
@@ -554,22 +554,22 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
           {/* TAB 3: 双通道隔离实测 (现场验证两端分离) */}
           {activeTab === 'test' && (
             <div className="space-y-4">
-              <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 leading-relaxed">
+              <div className="bg-[#fdf6e3]/70 border border-[#ecd9a8] rounded-xl p-3.5 text-xs text-[#6b3900] leading-relaxed">
                 <span className="font-bold">现场声学生理隔离验证中心：</span>
                 在此您可以分别向「蓝牙音箱专属通道」与「源设备手机通道」单独发送测试音频，现场验证两者是否彻底分立。
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Test A: Bluetooth Speaker Voice Channel */}
-                <div className="p-4 rounded-xl border-2 border-blue-200 bg-blue-50/20 flex flex-col justify-between">
+                <div className="p-4 rounded-xl border-2 border-[#c9d8ec] bg-[#eef3fa]/20 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold">
+                      <div className="w-8 h-8 rounded-lg bg-[#1a4d88] text-white flex items-center justify-center font-bold">
                         🔊
                       </div>
                       <div>
                         <h4 className="font-bold text-sm text-[#37352f]">测试 1：仅蓝牙音箱发声</h4>
-                        <span className="text-[10px] text-blue-700 tabular-nums">系统语音专属定向通道</span>
+                        <span className="text-[10px] text-[#174578] tabular-nums">系统语音专属定向通道</span>
                       </div>
                     </div>
 
@@ -584,8 +584,8 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                     disabled={isTestingBt}
                     className={`w-full py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition cursor-pointer ${
                       isTestingBt
-                        ? 'bg-blue-700 text-white animate-pulse'
-                        : 'bg-blue-600 hover:bg-blue-700 text-white'
+                        ? 'bg-[#174578] text-white animate-pulse'
+                        : 'bg-[#1a4d88] hover:bg-[#174578] text-white'
                     }`}
                   >
                     <Play className="w-4 h-4" />
@@ -594,15 +594,15 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                 </div>
 
                 {/* Test B: Source Device Phone Local Channel */}
-                <div className="p-4 rounded-xl border-2 border-slate-200 bg-slate-50/40 flex flex-col justify-between">
+                <div className="p-4 rounded-xl border-2 border-[#E2E2DF] bg-[#FCFCFB]/40 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="w-8 h-8 rounded-lg bg-slate-800 text-white flex items-center justify-center font-bold">
+                      <div className="w-8 h-8 rounded-lg bg-[#37352F] text-white flex items-center justify-center font-bold">
                         📱
                       </div>
                       <div>
                         <h4 className="font-bold text-sm text-[#37352f]">测试 2：仅源设备手机发声</h4>
-                        <span className="text-[10px] text-slate-700 tabular-nums">非语音/手机本机扬声器通道</span>
+                        <span className="text-[10px] text-[#5A5854] tabular-nums">非语音/手机本机扬声器通道</span>
                       </div>
                     </div>
 
@@ -617,8 +617,8 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                     disabled={isTestingPhone}
                     className={`w-full py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition cursor-pointer ${
                       isTestingPhone
-                        ? 'bg-slate-900 text-white animate-pulse'
-                        : 'bg-slate-800 hover:bg-slate-900 text-white'
+                        ? 'bg-[#111827] text-white animate-pulse'
+                        : 'bg-[#37352F] hover:bg-[#111827] text-white'
                     }`}
                   >
                     <Smartphone className="w-4 h-4" />
@@ -644,7 +644,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                     <h4 className="font-bold text-sm text-[#37352f]">针对蓝牙大喇叭的播报人声增益</h4>
                     <p className="text-xs text-[#787774]">流动餐车户外环境嘈杂时，可适当提高播报分贝</p>
                   </div>
-                  <span className="text-sm tabular-nums font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-md">
+                  <span className="text-sm tabular-nums font-bold text-[#174578] bg-[#dbe6f5] px-2.5 py-0.5 rounded-md">
                     {Math.round(config.voiceVolumeGain * 100)}% ({config.voiceVolumeGain > 1 ? `+${((config.voiceVolumeGain - 1) * 6).toFixed(1)}dB` : '标准'})
                   </span>
                 </div>
@@ -656,7 +656,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                   step="0.1"
                   value={config.voiceVolumeGain}
                   onChange={(e) => globalBluetoothAudio.setVolumeGain(parseFloat(e.target.value))}
-                  className="w-full h-2 bg-[#e6e6e4] rounded-lg appearance-none cursor-pointer accent-blue-600"
+                  className="w-full h-2 bg-[#e6e6e4] rounded-lg appearance-none cursor-pointer accent-[#1a4d88]"
                 />
 
                 <div className="flex justify-between text-[10px] text-[#908e89] tabular-nums">
@@ -679,7 +679,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                     type="checkbox"
                     checked={config.preventAudioClipping}
                     onChange={(e) => globalBluetoothAudio.updateAdvancedOptions({ preventAudioClipping: e.target.checked })}
-                    className="w-4 h-4 accent-blue-600 rounded cursor-pointer"
+                    className="w-4 h-4 accent-[#1a4d88] rounded cursor-pointer"
                   />
                 </label>
 
@@ -692,7 +692,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                     type="checkbox"
                     checked={config.soundLeakProtection}
                     onChange={(e) => globalBluetoothAudio.updateAdvancedOptions({ soundLeakProtection: e.target.checked })}
-                    className="w-4 h-4 accent-blue-600 rounded cursor-pointer"
+                    className="w-4 h-4 accent-[#1a4d88] rounded cursor-pointer"
                   />
                 </label>
 
@@ -705,7 +705,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
                     type="checkbox"
                     checked={config.autoReconnect}
                     onChange={(e) => globalBluetoothAudio.updateAdvancedOptions({ autoReconnect: e.target.checked })}
-                    className="w-4 h-4 accent-blue-600 rounded cursor-pointer"
+                    className="w-4 h-4 accent-[#1a4d88] rounded cursor-pointer"
                   />
                 </label>
               </div>
@@ -717,7 +717,7 @@ export const BluetoothSpeakerModal: React.FC<BluetoothSpeakerModalProps> = ({
         {/* Modal Footer */}
         <div className="px-4 sm:px-6 py-3 border-t border-[#e6e6e4] bg-[#fafaf9] flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2 text-xs text-[#787774]">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#4d7a45] animate-pulse" />
             <span>
               当前状态：{isConnected ? `已绑定 【${activeDevice?.name}】` : '未连接音箱'} · 模式：{config.routingMode === 'voice_only' ? '仅系统语音' : '统一混合'}
             </span>

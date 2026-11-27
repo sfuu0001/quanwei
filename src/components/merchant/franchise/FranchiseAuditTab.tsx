@@ -263,19 +263,19 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
   return (
     <div className="space-y-4">
       {/* 1. Header Filter & Summary Ribbon */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-slate-900 text-white p-3.5 border border-slate-800">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#111827] text-white p-3.5 border border-[#37352F]">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-indigo-500/20 text-indigo-400 border border-indigo-400/30 flex items-center justify-center font-bold">
+          <div className="w-8 h-8 bg-[#1c5598]/20 text-[#7f9fc4] border border-[#7f9fc4]/30 flex items-center justify-center font-bold">
             <Award className="w-4 h-4" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h4 className="text-sm font-bold tracking-tight">门店督导巡检品质评估与履约保证金</h4>
-              <span className="text-[10px] px-1.5 py-0.5 bg-indigo-400/20 text-indigo-300 tabular-nums">
+              <span className="text-[10px] px-1.5 py-0.5 bg-[#7f9fc4]/20 text-[#adc4dd] tabular-nums">
                 Store Audit & Escrow
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#A8A6A1]">
               五大质检维度 · 动态评级 (A/B/C/D) · 限期整改闭环 · 履约保证金奖惩扣罚
             </p>
           </div>
@@ -286,7 +286,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
             <select
               value={selectedFranchiseeId}
               onChange={(e) => setSelectedFranchiseeId(e.target.value)}
-              className="px-2.5 py-1.5 bg-slate-800 border border-slate-700 text-xs text-white rounded-none cursor-pointer"
+              className="px-2.5 py-1.5 bg-[#37352F] border border-[#5A5854] text-xs text-white rounded-none cursor-pointer"
             >
               <option value="all">全网加盟商 (全景透视)</option>
               <option value="FRAN-SH-001">静安卓越分部 (FRAN-SH-001)</option>
@@ -299,7 +299,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
             <button
               type="button"
               onClick={() => setActiveSubTab('new_inspection')}
-              className="px-3 py-1.5 bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
+              className="px-3 py-1.5 bg-[#1c5598] hover:bg-[#1a4d88] text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>现场督导打分</span>
@@ -309,7 +309,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
           <button
             type="button"
             onClick={() => setIsReplenishModalOpen(true)}
-            className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
+            className="px-3 py-1.5 bg-[#2b593f] hover:bg-[#244c35] text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
           >
             <DollarSign className="w-3.5 h-3.5" />
             <span>补缴保证金</span>
@@ -318,7 +318,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
           <button
             type="button"
             onClick={handleExportCards}
-            className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs flex items-center gap-1.5 border border-slate-700 cursor-pointer transition-colors"
+            className="px-3 py-1.5 bg-[#37352F] hover:bg-[#5A5854] text-white font-medium text-xs flex items-center gap-1.5 border border-[#5A5854] cursor-pointer transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             <span>导出报告</span>
@@ -328,72 +328,72 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
 
       {/* 2. Statistical Metric Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
-        <div className="p-3 bg-white border border-slate-200">
-          <span className="text-[11px] text-slate-500 block">综合巡检均分</span>
-          <div className="text-xl font-black text-slate-900 tabular-nums mt-0.5">
+        <div className="p-3 bg-white border border-[#E2E2DF]">
+          <span className="text-[11px] text-[#8A9096] block">综合巡检均分</span>
+          <div className="text-xl font-black text-[#111827] tabular-nums mt-0.5">
             {summary.avgScore} <span className="text-xs font-normal">分</span>
           </div>
-          <span className="text-[10px] text-slate-400 mt-1 block">共 {summary.totalInspections} 次巡检</span>
+          <span className="text-[10px] text-[#A8A6A1] mt-1 block">共 {summary.totalInspections} 次巡检</span>
         </div>
 
-        <div className="p-3 bg-white border border-slate-200">
-          <span className="text-[11px] text-emerald-700 font-medium block">等阶分布 (A/B)</span>
-          <div className="text-lg font-black text-emerald-600 tabular-nums mt-0.5">
+        <div className="p-3 bg-white border border-[#E2E2DF]">
+          <span className="text-[11px] text-[#244c35] font-medium block">等阶分布 (A/B)</span>
+          <div className="text-lg font-black text-[#2b593f] tabular-nums mt-0.5">
             {summary.gradeA} / {summary.gradeB}
           </div>
-          <span className="text-[10px] text-emerald-600/80 mt-1 block">A级优秀 / B级达标</span>
+          <span className="text-[10px] text-[#2b593f]/80 mt-1 block">A级优秀 / B级达标</span>
         </div>
 
-        <div className="p-3 bg-white border border-slate-200">
-          <span className="text-[11px] text-amber-700 font-medium block">待限期整改 (C/D)</span>
-          <div className="text-xl font-black text-amber-600 tabular-nums mt-0.5">
+        <div className="p-3 bg-white border border-[#E2E2DF]">
+          <span className="text-[11px] text-[#8f4d00] font-medium block">待限期整改 (C/D)</span>
+          <div className="text-xl font-black text-[#a85b00] tabular-nums mt-0.5">
             {summary.pendingRectifications} <span className="text-xs font-normal">单</span>
           </div>
-          <span className="text-[10px] text-amber-600/80 mt-1 block">需限期复查闭环</span>
+          <span className="text-[10px] text-[#a85b00]/80 mt-1 block">需限期复查闭环</span>
         </div>
 
-        <div className="p-3 bg-white border border-slate-200">
-          <span className="text-[11px] text-rose-700 font-medium block">累计违约罚金</span>
-          <div className="text-base font-black text-rose-600 tabular-nums mt-0.5">
+        <div className="p-3 bg-white border border-[#E2E2DF]">
+          <span className="text-[11px] text-[#881313] font-medium block">累计违约罚金</span>
+          <div className="text-base font-black text-[#a01616] tabular-nums mt-0.5">
             ¥{summary.totalPenalties.toFixed(2)}
           </div>
-          <span className="text-[10px] text-slate-400 mt-1 block">从保证金账户扣除</span>
+          <span className="text-[10px] text-[#A8A6A1] mt-1 block">从保证金账户扣除</span>
         </div>
 
-        <div className="p-3 bg-white border border-slate-200">
-          <span className="text-[11px] text-slate-500 block">履约保证金余额</span>
-          <div className="text-base font-black text-indigo-700 tabular-nums mt-0.5">
+        <div className="p-3 bg-white border border-[#E2E2DF]">
+          <span className="text-[11px] text-[#8A9096] block">履约保证金余额</span>
+          <div className="text-base font-black text-[#174578] tabular-nums mt-0.5">
             ¥{summary.depositBalance.toLocaleString()}
           </div>
-          <span className="text-[10px] text-slate-400 mt-1 block">应缴门槛: ¥{summary.depositRequired.toLocaleString()}</span>
+          <span className="text-[10px] text-[#A8A6A1] mt-1 block">应缴门槛: ¥{summary.depositRequired.toLocaleString()}</span>
         </div>
 
-        <div className="p-3 bg-white border border-slate-200">
-          <span className="text-[11px] text-slate-500 block">履约风控状态</span>
+        <div className="p-3 bg-white border border-[#E2E2DF]">
+          <span className="text-[11px] text-[#8A9096] block">履约风控状态</span>
           <div className="mt-1">
             {summary.depositBalance >= summary.depositRequired ? (
-              <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold inline-block">
+              <span className="px-2 py-0.5 bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc] text-[10px] font-bold inline-block">
                 保证金足额 · 正常
               </span>
             ) : (
-              <span className="px-2 py-0.5 bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold inline-block">
+              <span className="px-2 py-0.5 bg-[#fdf6e3] text-[#8f4d00] border border-[#ecd9a8] text-[10px] font-bold inline-block">
                 保证金不足 · 需补足
               </span>
             )}
           </div>
-          <span className="text-[10px] text-slate-400 mt-1 block">履约金安全保障</span>
+          <span className="text-[10px] text-[#A8A6A1] mt-1 block">履约金安全保障</span>
         </div>
       </div>
 
       {/* 3. Sub Tabs */}
-      <div className="flex border-b border-slate-200 text-xs font-semibold bg-slate-50">
+      <div className="flex border-b border-[#E2E2DF] text-xs font-semibold bg-[#FCFCFB]">
         <button
           type="button"
           onClick={() => setActiveSubTab('cards')}
           className={`py-2 px-4 border-b-2 cursor-pointer transition-colors ${
             activeSubTab === 'cards'
-              ? 'border-indigo-600 bg-white text-indigo-900'
-              : 'border-transparent text-slate-600 hover:bg-slate-100'
+              ? 'border-[#1a4d88] bg-white text-[#113258]'
+              : 'border-transparent text-[#71767B] hover:bg-[#F6F6F4]'
           }`}
         >
           历史巡检评分卡 ({cards.length})
@@ -404,8 +404,8 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
             onClick={() => setActiveSubTab('new_inspection')}
             className={`py-2 px-4 border-b-2 cursor-pointer transition-colors ${
               activeSubTab === 'new_inspection'
-                ? 'border-indigo-600 bg-white text-indigo-900'
-                : 'border-transparent text-slate-600 hover:bg-slate-100'
+                ? 'border-[#1a4d88] bg-white text-[#113258]'
+                : 'border-transparent text-[#71767B] hover:bg-[#F6F6F4]'
             }`}
           >
             现场督导打分录入
@@ -416,8 +416,8 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
           onClick={() => setActiveSubTab('deposit')}
           className={`py-2 px-4 border-b-2 cursor-pointer transition-colors ${
             activeSubTab === 'deposit'
-              ? 'border-indigo-600 bg-white text-indigo-900'
-              : 'border-transparent text-slate-600 hover:bg-slate-100'
+              ? 'border-[#1a4d88] bg-white text-[#113258]'
+              : 'border-transparent text-[#71767B] hover:bg-[#F6F6F4]'
           }`}
         >
           履约保证金扣罚与补缴明细 ({depositRecords.length})
@@ -429,7 +429,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
         <div className="space-y-3">
           {/* Grade Filter */}
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-xs text-slate-500">等阶筛选:</span>
+            <span className="text-xs text-[#8A9096]">等阶筛选:</span>
             {[
               { key: 'all', label: '全部等阶' },
               { key: 'A', label: 'A级 优秀 (90-100分)' },
@@ -443,8 +443,8 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                 onClick={() => setGradeFilter(g.key)}
                 className={`px-2 py-1 text-xs cursor-pointer border ${
                   gradeFilter === g.key
-                    ? 'bg-slate-900 text-white border-slate-900 font-bold'
-                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                    ? 'bg-[#111827] text-white border-[#111827] font-bold'
+                    : 'bg-white text-[#71767B] border-[#E2E2DF] hover:bg-[#FCFCFB]'
                 }`}
               >
                 {g.label}
@@ -458,19 +458,19 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
               return (
                 <div
                   key={card.id}
-                  className="bg-white border border-slate-200 p-4 space-y-3 hover:border-slate-300 transition-colors"
+                  className="bg-white border border-[#E2E2DF] p-4 space-y-3 hover:border-[#D3D1CB] transition-colors"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F6F6F4] pb-3">
                     <div className="flex items-center gap-3">
                       <div
                         className={`w-12 h-12 flex flex-col items-center justify-center font-black text-lg border ${
                           card.grade === 'A'
-                            ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                            ? 'bg-[#edf3ec] text-[#244c35] border-[#a3c79a]'
                             : card.grade === 'B'
-                            ? 'bg-blue-50 text-blue-700 border-blue-300'
+                            ? 'bg-[#eef3fa] text-[#174578] border-[#adc4dd]'
                             : card.grade === 'C'
-                            ? 'bg-amber-50 text-amber-700 border-amber-300'
-                            : 'bg-rose-50 text-rose-700 border-rose-300'
+                            ? 'bg-[#fdf6e3] text-[#8f4d00] border-[#dcbd7e]'
+                            : 'bg-[#fdf0ef] text-[#881313] border-[#e5aba6]'
                         }`}
                       >
                         <span>{card.grade}</span>
@@ -479,13 +479,13 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
 
                       <div>
                         <div className="flex items-center gap-2">
-                          <h4 className="font-bold text-sm text-slate-900">{card.franchiseeName}</h4>
-                          <span className="tabular-nums text-xs px-1.5 py-0.5 bg-slate-100 text-indigo-700 border border-slate-200 font-semibold">
+                          <h4 className="font-bold text-sm text-[#111827]">{card.franchiseeName}</h4>
+                          <span className="tabular-nums text-xs px-1.5 py-0.5 bg-[#F6F6F4] text-[#174578] border border-[#E2E2DF] font-semibold">
                             {card.truckId}
                           </span>
                         </div>
-                        <div className="text-xs text-slate-500 flex items-center gap-2 mt-0.5">
-                          <span>巡检单号: <strong className="tabular-nums text-slate-800">{card.inspectionNo}</strong></span>
+                        <div className="text-xs text-[#8A9096] flex items-center gap-2 mt-0.5">
+                          <span>巡检单号: <strong className="tabular-nums text-[#37352F]">{card.inspectionNo}</strong></span>
                           <span>|</span>
                           <span>督导: {card.inspectorName}</span>
                           <span>|</span>
@@ -496,26 +496,26 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
 
                     <div className="flex items-center gap-2">
                       {card.rectificationStatus === 'passed' && (
-                        <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                        <span className="px-2 py-0.5 bg-[#dfe9dc] text-[#1f4230] text-xs font-bold flex items-center gap-1">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#2b593f]" />
                           巡检达标合格
                         </span>
                       )}
                       {card.rectificationStatus === 'pending_rectification' && (
-                        <span className="px-2 py-0.5 bg-amber-100 text-amber-800 text-xs font-bold flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5 text-amber-600" />
+                        <span className="px-2 py-0.5 bg-[#f7e9c9] text-[#7a4200] text-xs font-bold flex items-center gap-1">
+                          <Clock className="w-3.5 h-3.5 text-[#a85b00]" />
                           限期整改中 (至 {card.rectificationDeadline})
                         </span>
                       )}
                       {card.rectificationStatus === 'reinspected_passed' && (
-                        <span className="px-2 py-0.5 bg-blue-100 text-blue-800 text-xs font-bold flex items-center gap-1">
-                          <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
+                        <span className="px-2 py-0.5 bg-[#dbe6f5] text-[#143c68] text-xs font-bold flex items-center gap-1">
+                          <ShieldCheck className="w-3.5 h-3.5 text-[#1a4d88]" />
                           复检合格通过
                         </span>
                       )}
 
                       {card.penaltyAmount > 0 && (
-                        <span className="px-2 py-0.5 bg-rose-100 text-rose-800 text-xs font-bold">
+                        <span className="px-2 py-0.5 bg-[#f7dcda] text-[#751010] text-xs font-bold">
                           扣除保证金 ¥{card.penaltyAmount}
                         </span>
                       )}
@@ -523,7 +523,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                       <button
                         type="button"
                         onClick={() => setExpandedCardId(isExpanded ? null : card.id)}
-                        className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                        className="p-1 text-[#A8A6A1] hover:text-[#5A5854] cursor-pointer"
                       >
                         {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                       </button>
@@ -531,16 +531,16 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                   </div>
 
                   {/* Critical Findings */}
-                  <div className="text-xs text-slate-700 bg-slate-50 p-2.5 space-y-1">
-                    <strong className="text-slate-900 block">现场督导诊断结论:</strong>
+                  <div className="text-xs text-[#5A5854] bg-[#FCFCFB] p-2.5 space-y-1">
+                    <strong className="text-[#111827] block">现场督导诊断结论:</strong>
                     {card.criticalFindings.map((f, i) => (
-                      <p key={i} className="text-slate-600 flex items-start gap-1">
-                        <span className="text-slate-400">•</span>
+                      <p key={i} className="text-[#71767B] flex items-start gap-1">
+                        <span className="text-[#A8A6A1]">•</span>
                         <span>{f}</span>
                       </p>
                     ))}
                     {card.reinspectionNotes && (
-                      <p className="text-blue-700 mt-1 font-medium">
+                      <p className="text-[#174578] mt-1 font-medium">
                         复检备忘: {card.reinspectionNotes}
                       </p>
                     )}
@@ -549,13 +549,13 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                   {/* Actions for Pending Rectification */}
                   {card.rectificationStatus === 'pending_rectification' && (
                     <div className="flex items-center justify-between pt-1">
-                      <span className="text-xs text-amber-800">
+                      <span className="text-xs text-[#7a4200]">
                         需在 {card.rectificationDeadline} 前完成闭环整改并上传证据
                       </span>
                       <button
                         type="button"
                         onClick={() => setRectifyModalCard(card)}
-                        className="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
+                        className="px-3 py-1.5 bg-[#c26d00] hover:bg-[#a85b00] text-[#001020] font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
                       >
                         <ShieldAlert className="w-3.5 h-3.5" />
                         <span>{context.isHqUser ? '督导现场复核验收' : '提交整改证据与说明'}</span>
@@ -565,17 +565,17 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
 
                   {/* Expandable 5 Dimensions Checklist Detail */}
                   {isExpanded && (
-                    <div className="mt-3 pt-3 border-t border-slate-200 space-y-3">
-                      <h5 className="text-xs font-bold text-slate-800">五大质检维度评分细则:</h5>
+                    <div className="mt-3 pt-3 border-t border-[#E2E2DF] space-y-3">
+                      <h5 className="text-xs font-bold text-[#37352F]">五大质检维度评分细则:</h5>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         {card.categories.map((cat) => (
                           <div
                             key={cat.categoryKey}
-                            className="bg-slate-50/70 border border-slate-200 p-2.5 text-xs space-y-2"
+                            className="bg-[#FCFCFB]/70 border border-[#E2E2DF] p-2.5 text-xs space-y-2"
                           >
-                            <div className="flex items-center justify-between font-bold text-slate-900">
+                            <div className="flex items-center justify-between font-bold text-[#111827]">
                               <span>{cat.categoryName}</span>
-                              <span className="tabular-nums text-indigo-700">
+                              <span className="tabular-nums text-[#174578]">
                                 {cat.currentScore} / {cat.maxScore}分
                               </span>
                             </div>
@@ -583,13 +583,13 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                               {cat.items.map((item) => (
                                 <div
                                   key={item.id}
-                                  className="flex items-start justify-between gap-2 p-1.5 bg-white border border-slate-100"
+                                  className="flex items-start justify-between gap-2 p-1.5 bg-white border border-[#F6F6F4]"
                                 >
                                   <div>
-                                    <span className="font-medium text-slate-800">{item.title}</span>
-                                    <p className="text-[10px] text-slate-500">{item.standard}</p>
+                                    <span className="font-medium text-[#37352F]">{item.title}</span>
+                                    <p className="text-[10px] text-[#8A9096]">{item.standard}</p>
                                     {item.note && (
-                                      <p className="text-[10px] text-rose-600 font-semibold mt-0.5">
+                                      <p className="text-[10px] text-[#a01616] font-semibold mt-0.5">
                                         现场抽检记录: {item.note}
                                       </p>
                                     )}
@@ -597,8 +597,8 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                                   <span
                                     className={`shrink-0 text-[10px] px-1.5 py-0.5 font-bold ${
                                       item.passed
-                                        ? 'bg-emerald-50 text-emerald-700'
-                                        : 'bg-rose-50 text-rose-700'
+                                        ? 'bg-[#edf3ec] text-[#244c35]'
+                                        : 'bg-[#fdf0ef] text-[#881313]'
                                     }`}
                                   >
                                     {item.passed ? '达标' : `扣${item.deduction}分`}
@@ -620,21 +620,21 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
 
       {/* SUBVIEW 2: New Inspection Form */}
       {activeSubTab === 'new_inspection' && context.isHqUser && (
-        <form onSubmit={handleSubmitNewInspection} className="bg-white border border-slate-200 p-4 space-y-4">
-          <div className="border-b border-slate-200 pb-2 flex items-center justify-between">
-            <h4 className="font-bold text-sm text-slate-900">录入线下门店实地督导巡检评分卡</h4>
+        <form onSubmit={handleSubmitNewInspection} className="bg-white border border-[#E2E2DF] p-4 space-y-4">
+          <div className="border-b border-[#E2E2DF] pb-2 flex items-center justify-between">
+            <h4 className="font-bold text-sm text-[#111827]">录入线下门店实地督导巡检评分卡</h4>
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-500">实时计算总分:</span>
-              <span className="text-lg font-black tabular-nums text-indigo-700">{calculatedScore}分</span>
+              <span className="text-xs text-[#8A9096]">实时计算总分:</span>
+              <span className="text-lg font-black tabular-nums text-[#174578]">{calculatedScore}分</span>
               <span
                 className={`px-2 py-0.5 text-xs font-black border ${
                   calculatedGrade === 'A'
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                    ? 'bg-[#edf3ec] text-[#244c35] border-[#a3c79a]'
                     : calculatedGrade === 'B'
-                    ? 'bg-blue-50 text-blue-700 border-blue-300'
+                    ? 'bg-[#eef3fa] text-[#174578] border-[#adc4dd]'
                     : calculatedGrade === 'C'
-                    ? 'bg-amber-50 text-amber-700 border-amber-300'
-                    : 'bg-rose-50 text-rose-700 border-rose-300'
+                    ? 'bg-[#fdf6e3] text-[#8f4d00] border-[#dcbd7e]'
+                    : 'bg-[#fdf0ef] text-[#881313] border-[#e5aba6]'
                 }`}
               >
                 {calculatedGrade} 级
@@ -644,11 +644,11 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div>
-              <label className="text-slate-600 font-medium block">受检特许加盟商:</label>
+              <label className="text-[#71767B] font-medium block">受检特许加盟商:</label>
               <select
                 value={newFranId}
                 onChange={(e) => setNewFranId(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 rounded-none cursor-pointer"
+                className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB] rounded-none cursor-pointer"
               >
                 <option value="FRAN-SH-001">静安卓越分部 (FRAN-SH-001)</option>
                 <option value="FRAN-SH-002">浦东潮玩特许部 (FRAN-SH-002)</option>
@@ -657,35 +657,35 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
             </div>
 
             <div>
-              <label className="text-slate-600 font-medium block">受检流动餐车编号:</label>
+              <label className="text-[#71767B] font-medium block">受检流动餐车编号:</label>
               <input
                 type="text"
                 value={newTruckId}
                 onChange={(e) => setNewTruckId(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums text-xs focus:outline-hidden"
+                className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB] tabular-nums text-xs focus:outline-hidden"
               />
             </div>
 
             <div>
-              <label className="text-slate-600 font-medium block">巡检督导姓名 / 职务:</label>
+              <label className="text-[#71767B] font-medium block">巡检督导姓名 / 职务:</label>
               <input
                 type="text"
                 value={newInspector}
                 onChange={(e) => setNewInspector(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 text-xs focus:outline-hidden"
+                className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB] text-xs focus:outline-hidden"
               />
             </div>
           </div>
 
           {/* Checklist interactive evaluation */}
           <div className="space-y-3 pt-2">
-            <h5 className="text-xs font-bold text-slate-800">巡检指标勾选 (未达标项自动核扣对应分值):</h5>
+            <h5 className="text-xs font-bold text-[#37352F]">巡检指标勾选 (未达标项自动核扣对应分值):</h5>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {newChecklist.map((cat, catIdx) => (
-                <div key={cat.categoryKey} className="border border-slate-200 p-3 bg-slate-50 space-y-2">
-                  <div className="font-bold text-xs text-slate-900 border-b border-slate-200 pb-1 flex justify-between">
+                <div key={cat.categoryKey} className="border border-[#E2E2DF] p-3 bg-[#FCFCFB] space-y-2">
+                  <div className="font-bold text-xs text-[#111827] border-b border-[#E2E2DF] pb-1 flex justify-between">
                     <span>{cat.categoryName}</span>
-                    <span className="tabular-nums text-slate-500">上限 {cat.maxScore}分</span>
+                    <span className="tabular-nums text-[#8A9096]">上限 {cat.maxScore}分</span>
                   </div>
 
                   <div className="space-y-2">
@@ -695,31 +695,31 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                         onClick={() => handleToggleItemPassed(catIdx, itemIdx)}
                         className={`p-2 border text-xs cursor-pointer transition-colors flex items-start gap-2 ${
                           item.passed
-                            ? 'bg-white border-slate-200 hover:bg-slate-100/70'
-                            : 'bg-rose-50 border-rose-300'
+                            ? 'bg-white border-[#E2E2DF] hover:bg-[#F6F6F4]/70'
+                            : 'bg-[#fdf0ef] border-[#e5aba6]'
                         }`}
                       >
                         <div className="mt-0.5">
                           {item.passed ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                            <CheckCircle2 className="w-4 h-4 text-[#2b593f]" />
                           ) : (
-                            <AlertTriangle className="w-4 h-4 text-rose-600" />
+                            <AlertTriangle className="w-4 h-4 text-[#a01616]" />
                           )}
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between">
-                            <strong className={item.passed ? 'text-slate-900' : 'text-rose-900'}>
+                            <strong className={item.passed ? 'text-[#111827]' : 'text-[#66100d]'}>
                               {item.title}
                             </strong>
                             <span
                               className={`text-[10px] font-bold px-1.5 py-0.2 ${
-                                item.passed ? 'text-emerald-700' : 'text-rose-700'
+                                item.passed ? 'text-[#244c35]' : 'text-[#881313]'
                               }`}
                             >
                               {item.passed ? '符合达标' : `未达标 (-${item.deduction}分)`}
                             </span>
                           </div>
-                          <p className="text-[11px] text-slate-500 mt-0.5">{item.standard}</p>
+                          <p className="text-[11px] text-[#8A9096] mt-0.5">{item.standard}</p>
                         </div>
                       </div>
                     ))}
@@ -731,43 +731,43 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
-              <label className="text-slate-600 font-medium block">主要隐患与整改建议 (按行分隔):</label>
+              <label className="text-[#71767B] font-medium block">主要隐患与整改建议 (按行分隔):</label>
               <textarea
                 rows={3}
                 value={findingsInput}
                 onChange={(e) => setFindingsInput(e.target.value)}
                 placeholder="例如: 抽查发现未赋码食材；车载灭火器指针偏临界值，责令3日内整改。"
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 text-xs focus:outline-hidden"
+                className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB] text-xs focus:outline-hidden"
               />
             </div>
 
             <div>
-              <label className="text-slate-600 font-medium block">
+              <label className="text-[#71767B] font-medium block">
                 违约扣罚履约保证金金额 (元，严重违约或私采时适用):
               </label>
               <input
                 type="number"
                 value={penaltyInput}
                 onChange={(e) => setPenaltyInput(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums font-bold text-rose-700 text-xs focus:outline-hidden"
+                className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB] tabular-nums font-bold text-[#881313] text-xs focus:outline-hidden"
               />
-              <p className="text-[10px] text-slate-400 mt-1">
+              <p className="text-[10px] text-[#A8A6A1] mt-1">
                 若输入扣罚金额，系统将在提交后自动在加盟商履约保证金账本中扣减对应款项并记录留痕。
               </p>
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200">
+          <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E2E2DF]">
             <button
               type="button"
               onClick={() => setActiveSubTab('cards')}
-              className="px-4 py-2 bg-slate-100 text-slate-700 text-xs cursor-pointer"
+              className="px-4 py-2 bg-[#F6F6F4] text-[#5A5854] text-xs cursor-pointer"
             >
               取消
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer shadow-xs"
+              className="px-5 py-2 bg-[#1a4d88] hover:bg-[#174578] text-white font-bold text-xs cursor-pointer shadow-xs"
             >
               确认发布巡检评分卡
             </button>
@@ -778,10 +778,10 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
       {/* SUBVIEW 3: Deposit Transaction Records */}
       {activeSubTab === 'deposit' && (
         <div className="space-y-3">
-          <div className="bg-white border border-slate-200 overflow-x-auto">
+          <div className="bg-white border border-[#E2E2DF] overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse min-w-[700px]">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold">
+                <tr className="bg-[#FCFCFB] border-b border-[#E2E2DF] text-[#8A9096] font-semibold">
                   <th className="py-2.5 px-3">流水记录号</th>
                   <th className="py-2.5 px-3">加盟商分舵</th>
                   <th className="py-2.5 px-3">业务变动类型</th>
@@ -792,41 +792,41 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                   <th className="py-2.5 px-3">记录时间</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#F6F6F4]">
                 {depositRecords.map((rec) => (
-                  <tr key={rec.id} className="hover:bg-slate-50/70 transition-colors">
-                    <td className="py-2.5 px-3 tabular-nums text-slate-500">{rec.id}</td>
-                    <td className="py-2.5 px-3 font-semibold text-slate-800">{rec.franchiseeName}</td>
+                  <tr key={rec.id} className="hover:bg-[#FCFCFB]/70 transition-colors">
+                    <td className="py-2.5 px-3 tabular-nums text-[#8A9096]">{rec.id}</td>
+                    <td className="py-2.5 px-3 font-semibold text-[#37352F]">{rec.franchiseeName}</td>
                     <td className="py-2.5 px-3">
                       {rec.type === 'initial_deposit' && (
-                        <span className="px-2 py-0.5 bg-blue-50 text-blue-700 text-[10px] font-bold">
+                        <span className="px-2 py-0.5 bg-[#eef3fa] text-[#174578] text-[10px] font-bold">
                           初始签约缴纳
                         </span>
                       )}
                       {rec.type === 'penalty_deduction' && (
-                        <span className="px-2 py-0.5 bg-rose-50 text-rose-700 text-[10px] font-bold">
+                        <span className="px-2 py-0.5 bg-[#fdf0ef] text-[#881313] text-[10px] font-bold">
                           巡检违规扣款
                         </span>
                       )}
                       {rec.type === 'replenishment' && (
-                        <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold">
+                        <span className="px-2 py-0.5 bg-[#edf3ec] text-[#244c35] text-[10px] font-bold">
                           加盟商自主补缴
                         </span>
                       )}
                     </td>
                     <td
                       className={`py-2.5 px-3 text-right tabular-nums font-bold ${
-                        rec.type === 'penalty_deduction' ? 'text-rose-600' : 'text-emerald-600'
+                        rec.type === 'penalty_deduction' ? 'text-[#a01616]' : 'text-[#2b593f]'
                       }`}
                     >
                       {rec.type === 'penalty_deduction' ? '-' : '+'}¥{rec.amount.toLocaleString()}
                     </td>
-                    <td className="py-2.5 px-3 text-right tabular-nums font-black text-indigo-700">
+                    <td className="py-2.5 px-3 text-right tabular-nums font-black text-[#174578]">
                       ¥{rec.balanceAfter.toLocaleString()}
                     </td>
-                    <td className="py-2.5 px-3 text-slate-600 max-w-xs truncate">{rec.reason}</td>
-                    <td className="py-2.5 px-3 text-slate-500">{rec.operator}</td>
-                    <td className="py-2.5 px-3 tabular-nums text-slate-400">{rec.createdAt}</td>
+                    <td className="py-2.5 px-3 text-[#71767B] max-w-xs truncate">{rec.reason}</td>
+                    <td className="py-2.5 px-3 text-[#8A9096]">{rec.operator}</td>
+                    <td className="py-2.5 px-3 tabular-nums text-[#A8A6A1]">{rec.createdAt}</td>
                   </tr>
                 ))}
               </tbody>
@@ -838,50 +838,50 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
       {/* Rectification Modal */}
       {rectifyModalCard && (
         <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/60 p-4">
-          <div className="bg-white border border-amber-300 w-full max-w-md p-4 space-y-3 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-              <div className="flex items-center gap-2 text-amber-700 font-bold text-sm">
+          <div className="bg-white border border-[#dcbd7e] w-full max-w-md p-4 space-y-3 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2">
+              <div className="flex items-center gap-2 text-[#8f4d00] font-bold text-sm">
                 <ShieldAlert className="w-5 h-5" />
                 <span>限期整改单闭环复核</span>
               </div>
               <button
                 type="button"
                 onClick={() => setRectifyModalCard(null)}
-                className="p-1 text-slate-400 hover:text-slate-700"
+                className="p-1 text-[#A8A6A1] hover:text-[#5A5854]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-[#71767B]">
               巡检单号: <strong className="tabular-nums">{rectifyModalCard.inspectionNo}</strong> ·{' '}
               {rectifyModalCard.franchiseeName}
             </p>
 
             <div>
-              <label className="text-xs text-slate-700 font-medium block">
+              <label className="text-xs text-[#5A5854] font-medium block">
                 {context.isHqUser ? '督导复检核验说明:' : '加盟商整改措施与附件说明:'}
               </label>
               <textarea
                 rows={3}
                 value={rectifyNotesInput}
                 onChange={(e) => setRectifyNotesInput(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 text-xs focus:outline-hidden"
+                className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB] text-xs focus:outline-hidden"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#F6F6F4]">
               <button
                 type="button"
                 onClick={() => handleConfirmRectification(false)}
-                className="px-3 py-1.5 bg-rose-50 text-rose-700 border border-rose-200 text-xs cursor-pointer"
+                className="px-3 py-1.5 bg-[#fdf0ef] text-[#881313] border border-[#f0c9c6] text-xs cursor-pointer"
               >
                 驳回或标记超时
               </button>
               <button
                 type="button"
                 onClick={() => handleConfirmRectification(true)}
-                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer shadow-xs"
+                className="px-3 py-1.5 bg-[#2b593f] hover:bg-[#244c35] text-white font-bold text-xs cursor-pointer shadow-xs"
               >
                 复检通过并闭环
               </button>
@@ -893,24 +893,24 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
       {/* Deposit Replenish Modal */}
       {isReplenishModalOpen && (
         <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/60 p-4">
-          <div className="bg-white border border-slate-300 w-full max-w-sm p-4 space-y-3 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-              <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
-                <DollarSign className="w-5 h-5 text-emerald-600" />
+          <div className="bg-white border border-[#D3D1CB] w-full max-w-sm p-4 space-y-3 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2">
+              <div className="flex items-center gap-2 text-[#111827] font-bold text-sm">
+                <DollarSign className="w-5 h-5 text-[#2b593f]" />
                 <span>补缴充值履约保证金</span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsReplenishModalOpen(false)}
-                className="p-1 text-slate-400 hover:text-slate-700"
+                className="p-1 text-[#A8A6A1] hover:text-[#5A5854]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div>
-              <label className="text-xs text-slate-600 block">充值加盟分舵:</label>
-              <span className="font-bold text-xs text-slate-900 mt-1 block">
+              <label className="text-xs text-[#71767B] block">充值加盟分舵:</label>
+              <span className="font-bold text-xs text-[#111827] mt-1 block">
                 {selectedFranchiseeId === 'all'
                   ? '浦东潮玩特许部 (FRAN-SH-002)'
                   : selectedFranchiseeId}
@@ -918,27 +918,27 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
             </div>
 
             <div>
-              <label className="text-xs text-slate-600 block">补缴金额 (元):</label>
+              <label className="text-xs text-[#71767B] block">补缴金额 (元):</label>
               <input
                 type="number"
                 value={replenishAmount}
                 onChange={(e) => setReplenishAmount(e.target.value)}
-                className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 tabular-nums font-bold text-base text-emerald-700"
+                className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB] tabular-nums font-bold text-base text-[#244c35]"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#F6F6F4]">
               <button
                 type="button"
                 onClick={() => setIsReplenishModalOpen(false)}
-                className="px-3 py-1.5 bg-slate-100 text-slate-700 text-xs cursor-pointer"
+                className="px-3 py-1.5 bg-[#F6F6F4] text-[#5A5854] text-xs cursor-pointer"
               >
                 取消
               </button>
               <button
                 type="button"
                 onClick={handleReplenishDeposit}
-                className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer"
+                className="px-4 py-1.5 bg-[#2b593f] hover:bg-[#244c35] text-white font-bold text-xs cursor-pointer"
               >
                 确认充值款项
               </button>

@@ -304,7 +304,7 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
                 <button
                   type="button"
                   onClick={() => onItemCompensate(order.id, item.name)}
-                  className="ml-auto text-[9.5px] font-bold text-[#be123c] bg-[#fff1f2] border border-[#fecdd3] rounded-full px-1.5 py-0.5 hover:bg-rose-100 transition-colors shrink-0"
+                  className="ml-auto text-[9.5px] font-bold text-[#be123c] bg-[#fff1f2] border border-[#fecdd3] rounded-full px-1.5 py-0.5 hover:bg-[#f7dcda] transition-colors shrink-0"
                 >
                   划菜补偿
                 </button>
@@ -332,7 +332,7 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
           <button
             type="button"
             onClick={() => onCallIntercom?.(order)}
-            className="h-7 px-2 rounded-full bg-white border border-[#e5e5e0] hover:border-orange-300 hover:bg-orange-50 text-[#4a4a44] text-[10.5px] font-bold flex items-center gap-0.5 transition-colors"
+            className="h-7 px-2 rounded-full bg-white border border-[#e5e5e0] hover:border-[#dcbd7e] hover:bg-[#fdf6e3] text-[#4a4a44] text-[10.5px] font-bold flex items-center gap-0.5 transition-colors"
             title="广播叫号"
           >
             <Volume2 className="w-3.5 h-3.5 text-[#c2410c]" />
@@ -349,7 +349,7 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
           <button
             type="button"
             onClick={() => onShowDetail?.(order)}
-            className="w-7 h-7 rounded-full bg-[#e0f2fe] border border-[#bae6fd] text-[#0369a1] hover:bg-sky-100 flex items-center justify-center transition-colors"
+            className="w-7 h-7 rounded-full bg-[#e0f2fe] border border-[#bae6fd] text-[#0369a1] hover:bg-[#dbe6f5] flex items-center justify-center transition-colors"
             title="联系食客/骑手"
           >
             <MessageSquare className="w-3.5 h-3.5" />
@@ -376,10 +376,10 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
                   <button type="button" onClick={() => { setIsMoreOpen(false); onAdvanceStatus?.(order.orderNo || order.id); }} className="w-full px-2.5 py-1.5 text-left hover:bg-[#ecfdf5] flex items-center gap-1.5 text-[#047857]">
                     <ArrowLeftRight className="w-3 h-3" />流转下一状态
                   </button>
-                  <button type="button" onClick={() => { setIsMoreOpen(false); onVoidOrder?.(order); }} className="w-full px-2.5 py-1.5 text-left hover:bg-rose-50 flex items-center gap-1.5 text-[#be123c]">
+                  <button type="button" onClick={() => { setIsMoreOpen(false); onVoidOrder?.(order); }} className="w-full px-2.5 py-1.5 text-left hover:bg-[#fdf0ef] flex items-center gap-1.5 text-[#be123c]">
                     <Ban className="w-3 h-3" />作废工单
                   </button>
-                  <button type="button" onClick={() => { setIsMoreOpen(false); onDeleteOrder?.(order.id); }} className="w-full px-2.5 py-1.5 text-left hover:bg-rose-50 flex items-center gap-1.5 text-[#be123c]">
+                  <button type="button" onClick={() => { setIsMoreOpen(false); onDeleteOrder?.(order.id); }} className="w-full px-2.5 py-1.5 text-left hover:bg-[#fdf0ef] flex items-center gap-1.5 text-[#be123c]">
                     <Trash2 className="w-3 h-3" />删除工单
                   </button>
                 </div>

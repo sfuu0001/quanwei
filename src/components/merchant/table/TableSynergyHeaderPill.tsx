@@ -12,7 +12,7 @@ export function TableSynergyHeaderPill({ tableCode }: TableSynergyHeaderPillProp
   if (pendingCount > 0) {
     return (
       <span
-        className="text-[9px] bg-amber-500 text-white px-1.5 py-0.5 rounded-[2px] font-bold shrink-0 whitespace-nowrap leading-none flex items-center gap-0.5 animate-pulse shadow-2xs"
+        className="text-[9px] bg-[#c26d00] text-white px-1.5 py-0.5 rounded-[2px] font-bold shrink-0 whitespace-nowrap leading-none flex items-center gap-0.5 animate-pulse shadow-2xs"
         title={`本桌有 ${pendingCount} 位顾客等待扫码授权加入`}
       >
         <AlertTriangle className="w-2.5 h-2.5" />
@@ -24,7 +24,7 @@ export function TableSynergyHeaderPill({ tableCode }: TableSynergyHeaderPillProp
   if (hasSession && participantCount > 1) {
     return (
       <span
-        className="text-[9px] bg-emerald-600 text-white px-1.5 py-0.5 rounded-[2px] font-bold shrink-0 whitespace-nowrap leading-none flex items-center gap-0.5"
+        className="text-[9px] bg-[#2b593f] text-white px-1.5 py-0.5 rounded-[2px] font-bold shrink-0 whitespace-nowrap leading-none flex items-center gap-0.5"
         title={`本桌正在进行多人协同点餐 (${participantCount}人)`}
       >
         <Users className="w-2.5 h-2.5" />

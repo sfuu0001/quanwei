@@ -117,7 +117,7 @@ export const DispatchDecisionDialog: React.FC<DispatchDecisionDialogProps> = ({
           <button
             type="button"
             onClick={onCancel}
-            className="h-7 px-3 bg-white border border-[#c4c7c8]/40 text-[#1a1c1c] rounded-[3px] hover:bg-gray-100 transition-colors cursor-pointer text-[11px]"
+            className="h-7 px-3 bg-white border border-[#c4c7c8]/40 text-[#1a1c1c] rounded-[3px] hover:bg-[#F6F6F4] transition-colors cursor-pointer text-[11px]"
           >
             先不打印
           </button>

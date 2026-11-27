@@ -727,7 +727,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
               className={`h-7 px-2.5 rounded-[4px] border text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-all shrink-0 whitespace-nowrap form-tab-btn btn-press ${
                 activeFilter === 'all'
                   ? 'bg-[#006494] border-[#006494] text-white shadow-2xs'
-                  : 'bg-white border-[#cbd5e1] text-[#334155] hover:bg-slate-50'
+                  : 'bg-white border-[#cbd5e1] text-[#334155] hover:bg-[#FCFCFB]'
               }`}
             >
               <span className="material-symbols-outlined text-[13px] leading-none">grid_view</span>
@@ -736,7 +736,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                 className={`tabular-nums text-[10px] px-1 py-0.2 rounded-[2px] font-bold leading-none ${
                   activeFilter === 'all'
                     ? 'bg-white/20 text-white'
-                    : 'bg-slate-100 text-[#475569]'
+                    : 'bg-[#F6F6F4] text-[#475569]'
                 }`}
               >
                 <CashRegisterTicker value={tabCounts.all} />
@@ -779,7 +779,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
               className={`h-7 px-2.5 rounded-[4px] border text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-all shrink-0 whitespace-nowrap form-tab-btn btn-press ${
                 activeFilter === 'overdue'
                   ? 'bg-[#b45309] border-[#b45309] text-white shadow-2xs'
-                  : 'bg-white border-[#e2e8f0] text-[#334155] hover:bg-slate-50'
+                  : 'bg-white border-[#e2e8f0] text-[#334155] hover:bg-[#FCFCFB]'
               }`}
             >
               <span
@@ -811,7 +811,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
               className={`h-7 px-2.5 rounded-[4px] border text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-all shrink-0 whitespace-nowrap form-tab-btn btn-press ${
                 activeFilter === 'turnover'
                   ? 'bg-[#059669] border-[#059669] text-white shadow-2xs'
-                  : 'bg-white border-[#e2e8f0] text-[#334155] hover:bg-slate-50'
+                  : 'bg-white border-[#e2e8f0] text-[#334155] hover:bg-[#FCFCFB]'
               }`}
             >
               <span
@@ -846,7 +846,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                 className={`h-7 px-2 rounded-[4px] border text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-all shrink-0 whitespace-nowrap form-tab-btn btn-press ${
                   areaFilter !== 'all'
                     ? 'bg-[#f0f9ff] border-[#006494] text-[#006494]'
-                    : 'bg-white border-[#e2e8f0] text-[#475569] hover:bg-slate-50'
+                    : 'bg-white border-[#e2e8f0] text-[#475569] hover:bg-[#FCFCFB]'
                 }`}
                 title="点击切换桌台区域筛选"
               >
@@ -1287,7 +1287,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
                             className={`h-8 px-2.5 rounded-[4px] border text-[11.5px] font-bold flex items-center gap-1 cursor-pointer transition-all duration-300 shadow-2xs whitespace-nowrap btn-press ${
                               callingWaiterTableId === ticket.id
                                 ? 'bg-[#f0f9ff] border-[#006494] text-[#006494] ring-2 ring-[#006494]/20'
-                                : 'bg-white border-[#cbd5e1] hover:bg-slate-50 text-[#334155]'
+                                : 'bg-white border-[#cbd5e1] hover:bg-[#FCFCFB] text-[#334155]'
                             }`}
                           >
                             <span
@@ -1538,7 +1538,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
           className={`h-9 px-3.5 rounded-[5px] border text-[12px] font-bold flex items-center gap-1.5 cursor-pointer transition-all shrink-0 whitespace-nowrap btn-press ${
             isBatchMode
               ? 'bg-[#f0f9ff] border-[#006494] text-[#006494]'
-              : 'bg-white border-[#cbd5e1] text-[#1e293b] hover:bg-slate-50'
+              : 'bg-white border-[#cbd5e1] text-[#1e293b] hover:bg-[#FCFCFB]'
           }`}
         >
           <span className="material-symbols-outlined text-[16px] text-[#006494]">
@@ -1586,7 +1586,7 @@ export const KdsView: React.FC<KdsViewProps> = ({
               showToast('已同步最新后厨温控与档口划菜状态');
             }
           }}
-          className="w-9 h-9 rounded-[5px] border border-[#cbd5e1] bg-white hover:bg-slate-50 text-[#475569] flex items-center justify-center cursor-pointer transition-all shrink-0 btn-press"
+          className="w-9 h-9 rounded-[5px] border border-[#cbd5e1] bg-white hover:bg-[#FCFCFB] text-[#475569] flex items-center justify-center cursor-pointer transition-all shrink-0 btn-press"
           title="刷新并重置后厨划菜看板"
         >
           <span

@@ -535,10 +535,10 @@ export function TablePlaybackSimulator({
     const cls = !entry
       ? 'text-white/40'
       : !entry.ok
-      ? 'text-red-400'
+      ? 'text-[#d4736d]'
       : entry.changed
-      ? 'text-emerald-400'
-      : 'text-amber-300';
+      ? 'text-[#7fae76]'
+      : 'text-[#dcbd7e]';
     const title = entry
       ? `${label}: ${entry.ok ? '已注入' : '未命中'} · 命中 ${entry.hit}${entry.label ? ' 「' + entry.label + '」' : ''} · UI${entry.changed ? '已变化' : '未变化'} · 往返 ${entry.latencyMs}ms · 注入端耗时 ${entry.costMs}ms`
       : `${label}: 暂无回执`;
@@ -559,14 +559,14 @@ export function TablePlaybackSimulator({
     ? `命中 ${lastAck.label ? `「${lastAck.label}」` : lastAck.hit}`
     : '尚未产生操作';
   const ackHeadlineCls = hasPending
-    ? 'text-amber-300'
+    ? 'text-[#dcbd7e]'
     : !lastAck
     ? 'text-[#8A9096]'
     : !lastAck.ok
-    ? 'text-red-400'
+    ? 'text-[#d4736d]'
     : lastAck.changed
-    ? 'text-emerald-400'
-    : 'text-amber-300';
+    ? 'text-[#7fae76]'
+    : 'text-[#dcbd7e]';
 
   const channelLive = ackState.channelSeenAt
     ? `${Math.max(1, Math.round((Date.now() - ackState.channelSeenAt) / 1000))}s 前`
@@ -687,8 +687,8 @@ export function TablePlaybackSimulator({
               className="absolute left-0 top-0 pointer-events-none z-40 will-change-transform"
               style={{ opacity: 0, transform: 'translate3d(-999px, -999px, 0)' }}
             >
-              <MousePointer2 className="w-4 h-4 text-emerald-500 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]" />
-              <span className="absolute left-4 top-3 px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[9px] font-bold whitespace-nowrap shadow-lg">
+              <MousePointer2 className="w-4 h-4 text-[#4d7a45] drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]" />
+              <span className="absolute left-4 top-3 px-1.5 py-0.5 rounded bg-[#2b593f] text-white text-[9px] font-bold whitespace-nowrap shadow-lg">
                 店员代客
               </span>
             </div>
@@ -703,19 +703,19 @@ export function TablePlaybackSimulator({
                 <span
                   className={`absolute -left-4 -top-4 w-8 h-8 rounded-full border-2 animate-ping ${
                     ackPulse.ok && ackPulse.changed
-                      ? 'border-emerald-400'
+                      ? 'border-[#7fae76]'
                       : ackPulse.ok
-                      ? 'border-amber-400'
-                      : 'border-red-500'
+                      ? 'border-[#c99b3a]'
+                      : 'border-[#ba1a1a]'
                   }`}
                 />
                 <span
                   className={`absolute left-5 -top-5 px-1.5 py-0.5 rounded text-[9px] font-bold whitespace-nowrap shadow-lg ${
                     ackPulse.ok && ackPulse.changed
-                      ? 'bg-emerald-600 text-white'
+                      ? 'bg-[#2b593f] text-white'
                       : ackPulse.ok
-                      ? 'bg-amber-500 text-black'
-                      : 'bg-red-600 text-white'
+                      ? 'bg-[#c26d00] text-black'
+                      : 'bg-[#a01616] text-white'
                   }`}
                 >
                   {ackPulse.ok && ackPulse.changed ? '✓ 已生效' : ackPulse.ok ? '⚠ 界面未变' : '✗ 未命中'}
@@ -728,9 +728,9 @@ export function TablePlaybackSimulator({
             {isRequesting && (
               <div className="absolute inset-0 z-40 bg-black/75 flex flex-col items-center justify-center p-6 text-center text-white select-none">
                 <div className="relative flex items-center justify-center mb-4">
-                  <span className="w-20 h-20 rounded-full bg-emerald-500/25 animate-ping absolute" />
-                  <span className="w-12 h-12 rounded-full bg-emerald-500/40 animate-pulse absolute" />
-                  <div className="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center shadow-lg">
+                  <span className="w-20 h-20 rounded-full bg-[#4d7a45]/25 animate-ping absolute" />
+                  <span className="w-12 h-12 rounded-full bg-[#4d7a45]/40 animate-pulse absolute" />
+                  <div className="w-10 h-10 rounded-full bg-[#4d7a45] flex items-center justify-center shadow-lg">
                     <Radio className="w-5 h-5 text-white" />
                   </div>
                 </div>
@@ -763,8 +763,8 @@ export function TablePlaybackSimulator({
               onClick={() => setAssistDiagOpen((v) => !v)}
               className={`px-1.5 py-0.5 rounded text-[9px] tabular-nums font-bold border cursor-pointer transition-colors ${
                 assistDiag.ws === 'open' && assistDiag.bridge
-                  ? 'bg-black/60 text-emerald-300 border-emerald-500/40 hover:bg-black/80'
-                  : 'bg-black/60 text-amber-300 border-amber-500/40 hover:bg-black/80'
+                  ? 'bg-black/60 text-[#a3c79a] border-[#4d7a45]/40 hover:bg-black/80'
+                  : 'bg-black/60 text-[#dcbd7e] border-[#c26d00]/40 hover:bg-black/80'
               }`}
               title="协助通道诊断（点击展开）"
             >
@@ -777,16 +777,16 @@ export function TablePlaybackSimulator({
                   {assistDiag.ws === 'open' ? '✓' : assistDiag.ws === 'connecting' ? '…' : '✗'}
                 </div>
                 {assistDiag.ws !== 'open' && (
-                  <div className="text-amber-300">双击 print-bridge/start-assist-relay.cmd 启动</div>
+                  <div className="text-[#dcbd7e]">双击 print-bridge/start-assist-relay.cmd 启动</div>
                 )}
                 <div>
                   路由目标: {mirrorTableCode} 桌{' '}
                   {assistTarget ? (
-                    <span className="text-emerald-300">
+                    <span className="text-[#a3c79a]">
                       {assistTarget.isOwner ? '桌主' : '客人'} 已绑定（{assistTarget.count || 1} 端）
                     </span>
                   ) : (
-                    <span className="text-amber-300">未绑定客户端（该桌未开台/未连中继）</span>
+                    <span className="text-[#dcbd7e]">未绑定客户端（该桌未开台/未连中继）</span>
                   )}
                 </div>
                 <div className="text-white/60">
@@ -799,7 +799,7 @@ export function TablePlaybackSimulator({
           {/* 动作监视条 + 映射回执账本 */}
           <div className="flex-1 min-w-0 bg-cctv-surface-2 border border-cctv-line-inner rounded-xl px-3 py-2 shadow-xl flex items-center flex-wrap gap-x-4 gap-y-1 text-xs text-white">
             <div className="flex items-center gap-2 min-w-0 flex-1">
-              <span className={`w-2 h-2 rounded-full shrink-0 ${hasPending ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400'}`} />
+              <span className={`w-2 h-2 rounded-full shrink-0 ${hasPending ? 'bg-[#c99b3a] animate-pulse' : 'bg-[#7fae76]'}`} />
               <div className="min-w-0">
                 <span className="text-[10px] text-[#8A9096] block">当前正在映射</span>
                 <span className="font-bold text-[#F6F6F4] truncate block text-[11.5px]">
@@ -826,7 +826,7 @@ export function TablePlaybackSimulator({
 
             <div className="shrink-0 border-l border-[#5A5854]/80 pl-3 text-right">
               <span className="text-[10px] text-[#8A9096] block">距上步耗时</span>
-              <span className="font-bold text-emerald-400">{currentFrame?.deltaFormatted || '+0.0s'}</span>
+              <span className="font-bold text-[#7fae76]">{currentFrame?.deltaFormatted || '+0.0s'}</span>
             </div>
           </div>
         </div>

@@ -89,7 +89,7 @@ export const UserDataDiagnostics: React.FC<UserDataDiagnosticsProps> = ({
               Chrome ⇄ Safari 一致
             </span>
           </div>
-          <span className="w-6 h-6 rounded-[1px] bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+          <span className="w-6 h-6 rounded-[1px] bg-[#dfe9dc] text-[#244c35] flex items-center justify-center shrink-0">
             <CheckCircle2 className="w-4 h-4" />
           </span>
         </div>
@@ -103,8 +103,8 @@ export const UserDataDiagnostics: React.FC<UserDataDiagnosticsProps> = ({
               底层双重保险箱就绪
             </span>
           </div>
-          <span className="w-6 h-6 rounded-[1px] bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-            <ShieldAlert className="w-4 h-4 text-emerald-700" />
+          <span className="w-6 h-6 rounded-[1px] bg-[#dfe9dc] text-[#244c35] flex items-center justify-center shrink-0">
+            <ShieldAlert className="w-4 h-4 text-[#244c35]" />
           </span>
         </div>
 
@@ -117,7 +117,7 @@ export const UserDataDiagnostics: React.FC<UserDataDiagnosticsProps> = ({
               零阻力自动入库
             </span>
           </div>
-          <span className="w-6 h-6 rounded-[1px] bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+          <span className="w-6 h-6 rounded-[1px] bg-[#dbe6f5] text-[#174578] flex items-center justify-center shrink-0">
             <Zap className="w-4 h-4" />
           </span>
         </div>
@@ -127,7 +127,7 @@ export const UserDataDiagnostics: React.FC<UserDataDiagnosticsProps> = ({
       <div className="p-3 bg-[#111827] text-white rounded-[1px] border border-[#111827] space-y-2.5 shadow-xs">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 min-w-0">
-            <Terminal className="w-4 h-4 text-emerald-400 shrink-0" />
+            <Terminal className="w-4 h-4 text-[#7fae76] shrink-0" />
             <span className="text-xs font-bold text-[#F6F6F4] truncate whitespace-nowrap">
               无密码智能登录系统 · 现场测试沙箱
             </span>
@@ -145,9 +145,9 @@ export const UserDataDiagnostics: React.FC<UserDataDiagnosticsProps> = ({
             className="px-2.5 py-2 bg-[#111827] hover:bg-[#5A5854] active:bg-[#111827] border border-[#5A5854] rounded-[1px] text-xs font-bold text-[#E2E2DF] flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
             {runningType === 'anti_wipe' ? (
-              <RefreshCw className="w-3.5 h-3.5 animate-spin text-emerald-400" />
+              <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#7fae76]" />
             ) : (
-              <HardDrive className="w-3.5 h-3.5 text-emerald-400" />
+              <HardDrive className="w-3.5 h-3.5 text-[#7fae76]" />
             )}
             <span className="truncate">模拟清缓存自愈测试</span>
           </button>
@@ -159,9 +159,9 @@ export const UserDataDiagnostics: React.FC<UserDataDiagnosticsProps> = ({
             className="px-2.5 py-2 bg-[#111827] hover:bg-[#5A5854] active:bg-[#111827] border border-[#5A5854] rounded-[1px] text-xs font-bold text-[#E2E2DF] flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
             {runningType === 'cross_browser' ? (
-              <RefreshCw className="w-3.5 h-3.5 animate-spin text-sky-400" />
+              <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#7f9fc4]" />
             ) : (
-              <Layers className="w-3.5 h-3.5 text-sky-400" />
+              <Layers className="w-3.5 h-3.5 text-[#7f9fc4]" />
             )}
             <span className="truncate">模拟跨浏览器一致性</span>
           </button>
@@ -173,9 +173,9 @@ export const UserDataDiagnostics: React.FC<UserDataDiagnosticsProps> = ({
             className="px-2.5 py-2 bg-[#111827] hover:bg-[#5A5854] active:bg-[#111827] border border-[#5A5854] rounded-[1px] text-xs font-bold text-[#E2E2DF] flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
             {runningType === 'new_device' ? (
-              <RefreshCw className="w-3.5 h-3.5 animate-spin text-amber-400" />
+              <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#c99b3a]" />
             ) : (
-              <Play className="w-3.5 h-3.5 text-amber-400" />
+              <Play className="w-3.5 h-3.5 text-[#c99b3a]" />
             )}
             <span className="truncate">模拟新设备秒级建档</span>
           </button>
@@ -212,7 +212,7 @@ export const UserDataDiagnostics: React.FC<UserDataDiagnosticsProps> = ({
                     <span className="font-bold text-[#111827] truncate whitespace-nowrap">
                       {item.title}
                     </span>
-                    <span className="text-[9px] tabular-nums px-1.5 py-0.2 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-[1px] whitespace-nowrap shrink-0">
+                    <span className="text-[9px] tabular-nums px-1.5 py-0.2 bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc] rounded-[1px] whitespace-nowrap shrink-0">
                       置信度 {item.score}%
                     </span>
                     <span className="text-[10px] text-[#8A9096] tabular-nums whitespace-nowrap shrink-0">
@@ -224,7 +224,7 @@ export const UserDataDiagnostics: React.FC<UserDataDiagnosticsProps> = ({
                   </div>
                 </div>
 
-                <div className="shrink-0 flex items-center gap-1 text-emerald-600 font-bold text-xs whitespace-nowrap">
+                <div className="shrink-0 flex items-center gap-1 text-[#2b593f] font-bold text-xs whitespace-nowrap">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>PASS</span>
                 </div>

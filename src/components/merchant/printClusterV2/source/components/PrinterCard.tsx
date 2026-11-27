@@ -140,12 +140,12 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
             {printer.type === 'kitchen' && (
               <div className="flex flex-col items-center">
                 {/* Continuous emerging paper receipt */}
-                <div className="absolute top-1 z-20 w-14 bg-white border border-gray-300 shadow-sm rounded-xs p-1 anim-slide-paper flex flex-col gap-0.5">
-                  <div className="w-full h-1 bg-gray-700 rounded-full" />
-                  <div className="w-3/4 h-0.5 bg-gray-400 rounded-full" />
-                  <div className="w-1/2 h-0.5 bg-gray-400 rounded-full" />
-                  <div className="w-full border-b border-dashed border-gray-300 my-0.5" />
-                  <div className="w-2/3 h-0.5 bg-gray-400 rounded-full" />
+                <div className="absolute top-1 z-20 w-14 bg-white border border-[#D3D1CB] shadow-sm rounded-xs p-1 anim-slide-paper flex flex-col gap-0.5">
+                  <div className="w-full h-1 bg-[#5A5854] rounded-full" />
+                  <div className="w-3/4 h-0.5 bg-[#A8A6A1] rounded-full" />
+                  <div className="w-1/2 h-0.5 bg-[#A8A6A1] rounded-full" />
+                  <div className="w-full border-b border-dashed border-[#D3D1CB] my-0.5" />
+                  <div className="w-2/3 h-0.5 bg-[#A8A6A1] rounded-full" />
                 </div>
 
                 <div className="mt-3 flex items-center justify-center">
@@ -165,10 +165,10 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
             {printer.type === 'label' && (
               <div className="flex flex-col items-center relative w-full h-full justify-center">
                 {/* Die-cut yellow-bordered label sticker */}
-                <div className="w-16 h-12 bg-amber-50 border-2 border-dashed border-amber-300 rounded-[2px] p-1 flex flex-col justify-between items-center shadow-xs relative overflow-hidden">
+                <div className="w-16 h-12 bg-[#fdf6e3] border-2 border-dashed border-[#dcbd7e] rounded-[2px] p-1 flex flex-col justify-between items-center shadow-xs relative overflow-hidden">
                   <div className="w-full flex items-center justify-between">
-                    <span className="text-[7px] text-amber-800 font-bold">58x40</span>
-                    <span className="material-symbols-outlined text-[10px] text-amber-600">crop_free</span>
+                    <span className="text-[7px] text-[#7a4200] font-bold">58x40</span>
+                    <span className="material-symbols-outlined text-[10px] text-[#a85b00]">crop_free</span>
                   </div>
 
                   {/* Micro Barcode */}
@@ -181,7 +181,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                     <div className="w-1 h-full bg-black" />
                   </div>
 
-                  <span className="text-[6px] text-gray-500">2.0mm GAP</span>
+                  <span className="text-[6px] text-[#8A9096]">2.0mm GAP</span>
 
                   {/* Scanning Laser Line */}
                   <div className="absolute inset-x-0 h-0.5 bg-[#2C682C] shadow-[0_0_6px_#2C682C] anim-scan-laser pointer-events-none" />
@@ -872,7 +872,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
           <div
             className={`w-8 h-8 rounded-[3px] flex items-center justify-center relative overflow-hidden border shadow-xs ${
               isLowPaper
-                ? 'bg-amber-50 border-[#D97706]/50 text-[#B45309] anim-warning-shake'
+                ? 'bg-[#fdf6e3] border-[#D97706]/50 text-[#B45309] anim-warning-shake'
                 : isOffline
                 ? 'bg-[#ffdad6]/60 border-[#ba1a1a]/40 text-[#ba1a1a] anim-warning-shake'
                 : isStandby
@@ -1031,7 +1031,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
             className={`w-6 h-6 rounded-[2px] border flex items-center justify-center cursor-pointer transition-colors ${
               isPinned
                 ? 'bg-[#006494] text-white border-[#006494]'
-                : 'bg-white text-gray-400 hover:text-gray-700 border-gray-200'
+                : 'bg-white text-[#A8A6A1] hover:text-[#5A5854] border-[#E2E2DF]'
             }`}
           >
             <Pin size={11} className={isPinned ? 'rotate-45' : ''} />

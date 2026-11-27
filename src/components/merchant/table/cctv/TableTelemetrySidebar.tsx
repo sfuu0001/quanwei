@@ -103,7 +103,7 @@ export function TableTelemetrySidebar({
             1. 遥测状态与多端会话列
           </span>
         </div>
-        <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-cctv-ok/15 text-cctv-ok border border-emerald-500/30">
+        <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-cctv-ok/15 text-cctv-ok border border-[#4d7a45]/30">
           全息在网 100%
         </span>
       </div>
@@ -156,7 +156,7 @@ export function TableTelemetrySidebar({
             {/* 进度条 */}
             <div className="w-full h-1.5 bg-cctv-surface-5 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cctv-signal transition duration-slow"
+                className="h-full bg-gradient-to-r from-[#4d7a45] via-[#7f9fc4] to-cctv-signal transition duration-slow"
                 style={{ width: `${diagnostic.hesitationIndex}%` }}
               />
             </div>
@@ -183,7 +183,7 @@ export function TableTelemetrySidebar({
                 真实操作 IP 与网络遥测
               </span>
             </div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-cctv-ok/15 text-cctv-ok border border-emerald-500/30">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-cctv-ok/15 text-cctv-ok border border-[#4d7a45]/30">
               基站安全
             </span>
           </div>

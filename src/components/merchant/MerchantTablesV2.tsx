@@ -1599,7 +1599,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                               cancelWaitingTable(w.id);
                               showToast(`已取消等位 ${w.code}`);
                             }}
-                            className="sc-btn-press sc-btn-danger-glow h-6.5 px-2 bg-[var(--sc-surface-base)] hover:bg-rose-50 text-[var(--sc-ink-body)] hover:text-[var(--sc-state-danger)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-xs)] text-[11px] font-semibold cursor-pointer w-auto"
+                            className="sc-btn-press sc-btn-danger-glow h-6.5 px-2 bg-[var(--sc-surface-base)] hover:bg-[#fdf0ef] text-[var(--sc-ink-body)] hover:text-[var(--sc-state-danger)] border border-[var(--sc-line-strong)] rounded-[var(--sc-radius-xs)] text-[11px] font-semibold cursor-pointer w-auto"
                           >
                             取消
                           </motion.button>
@@ -1776,7 +1776,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                 e.stopPropagation();
                                 handleVoidOrderModal(tbl);
                               }}
-                              className="sc-icon-btn-press sc-btn-danger-glow p-1 hover:bg-rose-50 rounded-[var(--sc-radius-xs)] text-[var(--sc-ink-muted)] hover:text-[var(--sc-state-danger)] cursor-pointer"
+                              className="sc-icon-btn-press sc-btn-danger-glow p-1 hover:bg-[#fdf0ef] rounded-[var(--sc-radius-xs)] text-[var(--sc-ink-muted)] hover:text-[var(--sc-state-danger)] cursor-pointer"
                               title={`作废/撤销 ${tbl.code} 桌台订单`}
                             >
                               <Ban className="w-3.5 h-3.5" />
@@ -2255,7 +2255,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                           setOpenCardMenuTableId(null);
                                           handleVoidOrderModal(tbl);
                                         }}
-                                        className="sc-row-hover sc-btn-press w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[var(--sc-radius-sm)] text-xs font-medium text-[var(--sc-state-danger)] hover:bg-rose-50 cursor-pointer"
+                                        className="sc-row-hover sc-btn-press w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[var(--sc-radius-sm)] text-xs font-medium text-[var(--sc-state-danger)] hover:bg-[#fdf0ef] cursor-pointer"
                                       >
                                         <Ban className="w-3.5 h-3.5 text-[var(--sc-state-danger)]" />
                                         <span>退单</span>
@@ -2822,7 +2822,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   {/* 顶部工控标题 */}
                   <div className="p-3.5 bg-[var(--sc-brand-deep)] text-white border-b border-white/10 flex items-center justify-between shrink-0">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-[var(--sc-radius-sm)] bg-[var(--sc-state-danger)]/20 text-rose-400 flex items-center justify-center shrink-0 border border-[var(--sc-state-danger)]/40">
+                      <div className="w-7 h-7 rounded-[var(--sc-radius-sm)] bg-[var(--sc-state-danger)]/20 text-[#d4736d] flex items-center justify-center shrink-0 border border-[var(--sc-state-danger)]/40">
                         <AlertTriangle className="w-4 h-4" />
                       </div>
                       <div>

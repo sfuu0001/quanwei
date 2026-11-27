@@ -45,7 +45,7 @@ export const ReceiptLinePreview: React.FC<ReceiptLinePreviewProps> = ({
   const cssPerMm = paperPx / paperWidthMm;
   const px203 = (v: number) => (v / 203) * 25.4 * cssPerMm;
 
-  const sel = (key: string) => (selectedKey === key ? 'ring-1 ring-emerald-500/70 ring-offset-0' : '');
+  const sel = (key: string) => (selectedKey === key ? 'ring-1 ring-[#4d7a45]/70 ring-offset-0' : '');
 
   const renderQr = (matrix: number[][], qrScale = 4, key?: string) => {
     const n = matrix.length;
@@ -84,13 +84,13 @@ export const ReceiptLinePreview: React.FC<ReceiptLinePreviewProps> = ({
 
   return (
     <div
-      className="relative w-full bg-[#fffffb] border border-[#E2E2DF]/80 rounded-b-sm shadow-xl shadow-neutral-950/10"
+      className="relative w-full bg-[#fffffb] border border-[#E2E2DF]/80 rounded-b-sm shadow-xl shadow-[#001020]/10"
       style={{ maxWidth: `${paperPx}px` }}
     >
       {/* 非打印区 */}
       {deadPct > 0.1 && (
         <div
-          className="absolute top-0 bottom-0 right-0 z-10 pointer-events-none border-l border-dashed border-rose-300"
+          className="absolute top-0 bottom-0 right-0 z-10 pointer-events-none border-l border-dashed border-[#e5aba6]"
           style={{
             width: `${deadPct}%`,
             background: 'repeating-linear-gradient(45deg, rgba(244,63,94,0.10) 0 3px, rgba(244,63,94,0) 3px 7px)'
@@ -124,8 +124,8 @@ export const ReceiptLinePreview: React.FC<ReceiptLinePreviewProps> = ({
               key={key}
               data-element-key={key}
               onClick={clickable ? () => onSelect(key) : undefined}
-              className={`rounded transition-shadow ${clickable ? 'cursor-pointer hover:ring-1 hover:ring-emerald-300' : ''} ${sel(key)} ${
-                overrideKeys?.[key] ? 'outline-dotted outline-1 outline-amber-400/70' : ''
+              className={`rounded transition-shadow ${clickable ? 'cursor-pointer hover:ring-1 hover:ring-[#a3c79a]' : ''} ${sel(key)} ${
+                overrideKeys?.[key] ? 'outline-dotted outline-1 outline-[#c99b3a]/70' : ''
               } ${extra}`}
             >
               {children}

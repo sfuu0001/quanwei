@@ -31,46 +31,46 @@ export const NodeStatusModal: React.FC<NodeStatusModalProps> = ({ onClose }) => 
           </div>
           <button
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center rounded-[3px] text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="w-7 h-7 flex items-center justify-center rounded-[3px] text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
         </div>
 
-        <div className="p-4 space-y-3 tabular-nums text-[12px] text-slate-700">
+        <div className="p-4 space-y-3 tabular-nums text-[12px] text-[#5A5854]">
           <div className="p-2.5 bg-[#FAF9F7] rounded-[4px] space-y-1 border border-[#d1d5db]">
             <div className="flex justify-between items-center text-[11px]">
-              <span className="text-slate-500">RTK 差分高精度定位:</span>
+              <span className="text-[#8A9096]">RTK 差分高精度定位:</span>
               <span className="text-[#006699] font-bold">2.4cm (FIX 锁定)</span>
             </div>
             <div className="flex justify-between items-center text-[11px]">
-              <span className="text-slate-500">北斗/GPS 双频卫星:</span>
+              <span className="text-[#8A9096]">北斗/GPS 双频卫星:</span>
               <span className="text-[#0f172a]">28 颗在线</span>
             </div>
             <div className="flex justify-between items-center text-[11px]">
-              <span className="text-slate-500">网络往返延迟 (RTT):</span>
-              <span className="text-emerald-600 font-bold">14ms · 极优</span>
+              <span className="text-[#8A9096]">网络往返延迟 (RTT):</span>
+              <span className="text-[#2b593f] font-bold">14ms · 极优</span>
             </div>
           </div>
 
           <div className="p-2.5 bg-[#FAF9F7] rounded-[4px] space-y-1 border border-[#d1d5db]">
-            <div className="text-[11px] font-bold text-slate-500 mb-1">CAN 2.0B / URBAN-RADAR BUS</div>
+            <div className="text-[11px] font-bold text-[#8A9096] mb-1">CAN 2.0B / URBAN-RADAR BUS</div>
             <div className="flex justify-between items-center text-[11px]">
-              <span className="text-slate-500">总线负载率:</span>
+              <span className="text-[#8A9096]">总线负载率:</span>
               <span className="text-[#0f172a]">18.4% (500 kbps)</span>
             </div>
             <div className="flex justify-between items-center text-[11px]">
-              <span className="text-slate-500">恒温柜 PID 控温帧:</span>
+              <span className="text-[#8A9096]">恒温柜 PID 控温帧:</span>
               <span className="text-[#006699]">OK (周期 100ms)</span>
             </div>
             <div className="flex justify-between items-center text-[11px]">
-              <span className="text-slate-500">智能地磁感知站格:</span>
-              <span className="text-emerald-600">已就绪 (01号流动格)</span>
+              <span className="text-[#8A9096]">智能地磁感知站格:</span>
+              <span className="text-[#2b593f]">已就绪 (01号流动格)</span>
             </div>
           </div>
 
           <div className="p-2.5 bg-[#FAF9F7] rounded-[4px] space-y-1 border border-[#d1d5db]">
-            <div className="text-[11px] font-bold text-slate-500 mb-1">热敏集群通讯 (三机状态)</div>
+            <div className="text-[11px] font-bold text-[#8A9096] mb-1">热敏集群通讯 (三机状态)</div>
             <div className="grid grid-cols-3 gap-1 text-[10px] text-center pt-1">
               <div className="p-1 rounded-[3px] bg-white border border-[#d1d5db]">
                 <div>主厨热敏</div>

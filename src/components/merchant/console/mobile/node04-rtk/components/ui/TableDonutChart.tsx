@@ -39,12 +39,12 @@ export const TableDonutChart: React.FC<TableDonutChartProps> = ({
         <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-[#0f172a]">
           <span className="material-symbols-outlined text-[15px] text-[#006699]">analytics</span>
           <span>台位实时态势</span>
-          <span className="tabular-nums text-[10px] text-[#006699] bg-sky-50 border border-sky-200 px-1.5 py-0.2 rounded font-bold">
+          <span className="tabular-nums text-[10px] text-[#006699] bg-[#eef3fa] border border-[#c9d8ec] px-1.5 py-0.2 rounded font-bold">
             上座率 {metrics.rate}%
           </span>
         </div>
 
-        <div className="inline-flex items-center rounded-[4px] border border-[#cbd5e1] overflow-hidden divide-x divide-slate-200 bg-white shadow-2xs">
+        <div className="inline-flex items-center rounded-[4px] border border-[#cbd5e1] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs">
           {onSwitchToQueue && (
             <button
               type="button"
@@ -52,7 +52,7 @@ export const TableDonutChart: React.FC<TableDonutChartProps> = ({
                 sound.playTick();
                 onSwitchToQueue();
               }}
-              className="h-6.5 px-2 bg-white hover:bg-orange-50 text-orange-600 text-[10.5px] font-bold cursor-pointer flex items-center gap-1 transition-colors"
+              className="h-6.5 px-2 bg-white hover:bg-[#fdf6e3] text-[#a85b00] text-[10.5px] font-bold cursor-pointer flex items-center gap-1 transition-colors"
               title="进入等位调度工作区"
             >
               <span className="material-symbols-outlined text-[13px]">format_list_bulleted</span>
@@ -67,7 +67,7 @@ export const TableDonutChart: React.FC<TableDonutChartProps> = ({
                 sound.playTick();
                 onClose();
               }}
-              className="h-6.5 px-2 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-900 text-[10.5px] font-bold cursor-pointer flex items-center gap-1 transition-colors"
+              className="h-6.5 px-2 bg-white hover:bg-[#F6F6F4] text-[#71767B] hover:text-[#111827] text-[10.5px] font-bold cursor-pointer flex items-center gap-1 transition-colors"
               title="收拢折叠态势卡片"
             >
               <span className="material-symbols-outlined text-[13px]">expand_less</span>

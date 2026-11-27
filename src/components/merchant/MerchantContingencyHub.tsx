@@ -510,7 +510,7 @@ export const MerchantContingencyHub: React.FC<MerchantContingencyHubProps> = ({
                   : 'bg-dark-container border-dark-container hover:bg-dark-container-hover text-white'
               }`}
             >
-              <Zap className="w-3.5 h-3.5 text-amber-300" />
+              <Zap className="w-3.5 h-3.5 text-[#dcbd7e]" />
               <span>{fuseActive ? '熔断管理' : '紧急熔断'}</span>
             </button>
           </div>

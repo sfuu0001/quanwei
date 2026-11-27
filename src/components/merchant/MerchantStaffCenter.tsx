@@ -402,7 +402,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
         <span className="text-[#d9d9d6]">·</span>
         <div className="flex items-center gap-1.5">
           <span className="text-[#787774]">停用</span>
-          <span className="tabular-nums font-semibold text-amber-700">{stats.disabled}</span>
+          <span className="tabular-nums font-semibold text-[#8f4d00]">{stats.disabled}</span>
         </div>
         <span className="text-[#d9d9d6]">·</span>
         <div className="flex items-center gap-1.5">
@@ -427,7 +427,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
             <p className="mt-0.5 text-[11px] text-[#787774]">手机号短信验证的有效期，超过后设备快速登录需重新验证</p>
           </div>
           {!isHq && (
-            <span className="shrink-0 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-[3px] px-1.5 py-0.5">
+            <span className="shrink-0 text-[11px] text-[#8f4d00] bg-[#fdf6e3] border border-[#ecd9a8] rounded-[3px] px-1.5 py-0.5">
               仅总部账号可调整
             </span>
           )}
@@ -491,7 +491,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
             <p className="mt-0.5 text-[11px] text-[#787774]">改名后顾客端与商家端全端生效（云端保存）</p>
           </div>
           {!isHq && (
-            <span className="shrink-0 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-[3px] px-1.5 py-0.5">
+            <span className="shrink-0 text-[11px] text-[#8f4d00] bg-[#fdf6e3] border border-[#ecd9a8] rounded-[3px] px-1.5 py-0.5">
               仅总部账号可修改
             </span>
           )}
@@ -621,7 +621,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
                           : truckConfigs.find((t) => t.id === m.truck_id)?.name || m.truck_id || '-'}
                       </td>
                       <td className="px-3 py-2 border-b border-[#f0f0ee] whitespace-nowrap">
-                        <span className={active ? 'text-emerald-700' : 'text-[#9b9a97]'}>{active ? '在册' : '停用'}</span>
+                        <span className={active ? 'text-[#244c35]' : 'text-[#9b9a97]'}>{active ? '在册' : '停用'}</span>
                       </td>
                       <td className="px-3 py-2 border-b border-[#f0f0ee]">
                         <div className="flex items-center justify-end gap-1.5">
@@ -645,8 +645,8 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
                             onClick={() => void handleDelete(m)}
                             className={`px-2 py-1 rounded-[3px] border flex items-center gap-1 cursor-pointer transition-colors ${
                               confirmDelete
-                                ? 'border-red-300 bg-red-50 text-red-700'
-                                : 'border-[#e6e6e4] text-[#787774] hover:bg-red-50 hover:text-red-700 hover:border-red-200'
+                                ? 'border-[#e5aba6] bg-[#fdf0ef] text-[#881313]'
+                                : 'border-[#e6e6e4] text-[#787774] hover:bg-[#fdf0ef] hover:text-[#881313] hover:border-[#f0c9c6]'
                             }`}
                           >
                             <Trash2 className="w-3 h-3" />
@@ -687,7 +687,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
               <div className="p-4 space-y-3">
                 <label className="block">
                   <span className="block mb-1 text-[#787774]">
-                    手机号 <span className="text-red-600">*</span>
+                    手机号 <span className="text-[#a01616]">*</span>
                   </span>
                   <input
                     value={form.phone}
@@ -707,7 +707,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
 
                 <label className="block">
                   <span className="block mb-1 text-[#787774]">
-                    姓名 <span className="text-red-600">*</span>
+                    姓名 <span className="text-[#a01616]">*</span>
                   </span>
                   <input
                     value={form.name}

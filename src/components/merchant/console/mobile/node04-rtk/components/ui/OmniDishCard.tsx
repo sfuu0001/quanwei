@@ -380,7 +380,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
             <span className="material-symbols-outlined text-[16px] animate-flame-flicker">
               local_fire_department
             </span>
-            <span className="tabular-nums text-[9px] bg-red-700/90 px-1 rounded-full leading-none font-bold">
+            <span className="tabular-nums text-[9px] bg-[#881313]/90 px-1 rounded-full leading-none font-bold">
               <CashRegisterTicker value={localRushCount} />
             </span>
           </div>
@@ -397,7 +397,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
           transform: `translateX(-${effectiveOffset}px)`,
           transition: isDragging ? 'none' : 'transform 260ms cubic-bezier(0.16, 1, 0.3, 1)',
         }}
-        className={`relative z-10 w-full border border-slate-200/90 rounded-[6px] px-2.5 py-2 flex items-center justify-between gap-2 cursor-pointer transition-colors ${
+        className={`relative z-10 w-full border border-[#E2E2DF]/90 rounded-[6px] px-2.5 py-2 flex items-center justify-between gap-2 cursor-pointer transition-colors ${
           isServed
             ? 'bg-[#ecfdf5]'
             : isStruck
@@ -417,7 +417,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
             <span
               className={`tabular-nums font-bold tabular-nums shrink-0 ${
                 squeezeTier === 'dense'
-                  ? 'text-[10px] text-slate-400'
+                  ? 'text-[10px] text-[#A8A6A1]'
                   : squeezeTier === 'compact'
                   ? 'text-[11px] text-[#64748b]'
                   : 'text-[12px] text-[#64748b]'
@@ -468,9 +468,9 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
             <strong
               className={`font-bold tracking-tight truncate whitespace-nowrap min-w-0 transition-colors duration-300 ${dishNameClass} ${
                 isServed
-                  ? 'text-emerald-800 kds-strike-line'
+                  ? 'text-[#1f4230] kds-strike-line'
                   : isStruck
-                  ? 'text-slate-400 line-through kds-strike-line'
+                  ? 'text-[#A8A6A1] line-through kds-strike-line'
                   : 'text-[#0f172a] group-hover:text-[#006494]'
               }`}
             >
@@ -481,9 +481,9 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
             <span
               className={`tabular-nums font-bold shrink-0 whitespace-nowrap ${
                 squeezeTier === 'dense'
-                  ? 'text-[10.5px] text-slate-500'
+                  ? 'text-[10.5px] text-[#8A9096]'
                   : squeezeTier === 'compact'
-                  ? 'text-[11px] text-slate-600'
+                  ? 'text-[11px] text-[#71767B]'
                   : 'text-[12px] text-[#475569]'
               }`}
             >
@@ -503,7 +503,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
             {/* 7. 作废赠送补偿微标 (若存在) */}
             {item.strikeOffInfo && (
               <span
-                className={`rounded font-bold shrink-0 whitespace-nowrap bg-rose-50 border border-rose-200 text-rose-700 animate-stamp-pop ${
+                className={`rounded font-bold shrink-0 whitespace-nowrap bg-[#fdf0ef] border border-[#f0c9c6] text-[#881313] animate-stamp-pop ${
                   squeezeTier === 'dense'
                     ? 'text-[8.5px] px-1 py-0.2'
                     : 'text-[9.5px] px-1.5 py-0.2'
@@ -534,7 +534,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
                 <span className="truncate whitespace-nowrap">{statusLineText}</span>
               </span>
             ) : isStruck ? (
-              <span className="text-slate-400 flex items-center gap-1 truncate whitespace-nowrap min-w-0">
+              <span className="text-[#A8A6A1] flex items-center gap-1 truncate whitespace-nowrap min-w-0">
                 <span className="material-symbols-outlined text-[12px] shrink-0">cancel</span>
                 <span className="truncate whitespace-nowrap">{statusLineText}</span>
               </span>
@@ -562,7 +562,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
                 <span className="truncate whitespace-nowrap">{statusLineText}</span>
               </span>
             ) : (
-              <span className="text-slate-500 font-medium flex items-center gap-1 truncate whitespace-nowrap min-w-0">
+              <span className="text-[#8A9096] font-medium flex items-center gap-1 truncate whitespace-nowrap min-w-0">
                 <span className="material-symbols-outlined text-[12px] shrink-0">info</span>
                 <span className="truncate whitespace-nowrap">{statusLineText}</span>
               </span>
@@ -587,14 +587,14 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
               <span>已就席</span>
             </span>
           ) : isStruck ? (
-            <span className="h-6 px-2 rounded-full bg-slate-100 border border-slate-200 text-slate-500 text-[10.5px] font-bold flex items-center gap-0.5 whitespace-nowrap">
+            <span className="h-6 px-2 rounded-full bg-[#F6F6F4] border border-[#E2E2DF] text-[#8A9096] text-[10.5px] font-bold flex items-center gap-0.5 whitespace-nowrap">
               <span className="material-symbols-outlined text-[12px]">block</span>
               <span>已作废</span>
             </span>
           ) : (
             <span
               className={`tabular-nums font-bold text-[11px] ${
-                item.price ? 'text-[#0f172a]' : 'text-slate-400'
+                item.price ? 'text-[#0f172a]' : 'text-[#A8A6A1]'
               }`}
             >
               {item.price ? `¥${item.price}` : ''}

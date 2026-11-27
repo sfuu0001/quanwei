@@ -405,20 +405,20 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
   const getModuleIcon = (module: VersionModuleType) => {
     switch (module) {
       case 'dishes':
-        return <Utensils className="w-3.5 h-3.5 text-amber-600" />;
+        return <Utensils className="w-3.5 h-3.5 text-[#a85b00]" />;
       case 'materials':
-        return <Package className="w-3.5 h-3.5 text-blue-600" />;
+        return <Package className="w-3.5 h-3.5 text-[#1a4d88]" />;
       case 'coupons':
       case 'marketing':
-        return <Ticket className="w-3.5 h-3.5 text-emerald-600" />;
+        return <Ticket className="w-3.5 h-3.5 text-[#2b593f]" />;
       case 'delivery':
-        return <Truck className="w-3.5 h-3.5 text-indigo-600" />;
+        return <Truck className="w-3.5 h-3.5 text-[#1a4d88]" />;
       case 'staff':
-        return <Users className="w-3.5 h-3.5 text-purple-600" />;
+        return <Users className="w-3.5 h-3.5 text-[#3f4a5b]" />;
       case 'payments':
-        return <CreditCard className="w-3.5 h-3.5 text-teal-600" />;
+        return <CreditCard className="w-3.5 h-3.5 text-[#1a4d88]" />;
       default:
-        return <Layers className="w-3.5 h-3.5 text-slate-600" />;
+        return <Layers className="w-3.5 h-3.5 text-[#71767B]" />;
     }
   };
 
@@ -429,7 +429,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pb-3.5 border-b border-[#F6F6F4]">
           <div className="flex items-start sm:items-center gap-2.5">
             <div className="w-8 h-8 rounded-[3px] bg-[#111827] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
-              <GitBranch className="w-4 h-4 text-emerald-400" />
+              <GitBranch className="w-4 h-4 text-[#7fae76]" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
@@ -439,7 +439,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                 <span className="text-[10px] bg-[#EDF3EC] text-[#16a34a] border border-[#bbf7d0] px-1.5 py-0.2 rounded-[2px] tabular-nums font-semibold">
                   Git-Like 增量存证
                 </span>
-                <span className="text-[10px] bg-slate-100 text-slate-700 border border-slate-200 px-1.5 py-0.2 rounded-[2px] tabular-nums">
+                <span className="text-[10px] bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF] px-1.5 py-0.2 rounded-[2px] tabular-nums">
                   不可篡改哈希
                 </span>
               </div>
@@ -456,7 +456,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
               onClick={() => setIsSnapshotModalOpen(true)}
               className="px-3 py-1.5 bg-[#111827] hover:bg-black text-white rounded-[3px] font-semibold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs transition active:scale-95"
             >
-              <Plus className="w-3.5 h-3.5 text-emerald-400" />
+              <Plus className="w-3.5 h-3.5 text-[#7fae76]" />
               <span>打标安全快照 (Snapshot)</span>
             </button>
 
@@ -480,10 +480,10 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
               <div className="flex items-center gap-1.5 flex-wrap">
                 <span className="text-[11px] font-bold text-[#71767B]">当前操作员指针:</span>
                 <strong className="text-xs font-bold text-[#111827]">{activeOperator.name}</strong>
-                <span className="text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-300 px-1.5 py-0.2 rounded font-semibold">
+                <span className="text-[10px] bg-[#edf3ec] text-[#1f4230] border border-[#a3c79a] px-1.5 py-0.2 rounded font-semibold">
                   {activeOperator.roleName}
                 </span>
-                <span className="text-[10px] bg-white text-slate-600 border border-slate-200 px-1.5 py-0.2 rounded tabular-nums">
+                <span className="text-[10px] bg-white text-[#71767B] border border-[#E2E2DF] px-1.5 py-0.2 rounded tabular-nums">
                   {activeOperator.shiftBadge}
                 </span>
               </div>
@@ -505,7 +505,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                   className={`px-2 py-0.5 rounded text-[10.5px] font-medium transition cursor-pointer border ${
                     isCurrent
                       ? 'bg-[#111827] text-white border-[#111827] font-bold shadow-2xs'
-                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                      : 'bg-white text-[#5A5854] border-[#D3D1CB] hover:bg-[#F6F6F4]'
                   }`}
                   title={`${op.name} (${op.roleName})`}
                 >
@@ -521,7 +521,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
           <div className="p-2.5 bg-[#FCFCFB] rounded-[3px] border border-[#E2E2DF]">
             <span className="text-[10.5px] text-[#71767B] font-medium block">累计版本修订指针</span>
             <span className="text-base font-bold text-[#111827] tabular-nums mt-0.5 block flex items-center gap-1">
-              <GitCommit className="w-3.5 h-3.5 text-blue-600" />
+              <GitCommit className="w-3.5 h-3.5 text-[#1a4d88]" />
               <span>{stats.totalRevisions}</span>
               <span className="text-[10px] text-[#71767B] font-normal">commits</span>
             </span>
@@ -529,14 +529,14 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
 
           <div className="p-2.5 bg-[#FCFCFB] rounded-[3px] border border-[#E2E2DF]">
             <span className="text-[10.5px] text-[#71767B] font-medium block">今日数据修改记录</span>
-            <span className="text-base font-bold text-amber-600 tabular-nums mt-0.5 block">
+            <span className="text-base font-bold text-[#a85b00] tabular-nums mt-0.5 block">
               {stats.todayRevisions} <span className="text-xs text-[#71767B] font-normal">次</span>
             </span>
           </div>
 
           <div className="p-2.5 bg-[#FCFCFB] rounded-[3px] border border-[#E2E2DF]">
             <span className="text-[10.5px] text-[#71767B] font-medium block">回滚与精准修复</span>
-            <span className="text-base font-bold text-emerald-600 tabular-nums mt-0.5 block flex items-center gap-1">
+            <span className="text-base font-bold text-[#2b593f] tabular-nums mt-0.5 block flex items-center gap-1">
               <RotateCcw className="w-3.5 h-3.5" />
               <span>{stats.totalRollbacks}</span>
               <span className="text-xs text-[#71767B] font-normal">次</span>
@@ -552,10 +552,10 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
 
           <div className="p-2.5 bg-[#FCFCFB] rounded-[3px] border border-[#E2E2DF] col-span-2 sm:col-span-1">
             <span className="text-[10.5px] text-[#71767B] font-medium block">数据存证完整度</span>
-            <span className="text-base font-bold text-emerald-700 tabular-nums mt-0.5 block flex items-center gap-1">
+            <span className="text-base font-bold text-[#244c35] tabular-nums mt-0.5 block flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>{stats.integrityScore}</span>
-              <span className="text-[9px] bg-emerald-100 text-emerald-800 px-1 py-0.2 rounded font-sans">正常</span>
+              <span className="text-[9px] bg-[#dfe9dc] text-[#1f4230] px-1 py-0.2 rounded font-sans">正常</span>
             </span>
           </div>
         </div>
@@ -575,7 +575,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                 : 'bg-white text-[#71767B] hover:bg-[#FCFCFB] hover:text-[#111827]'
             }`}
           >
-            <History className="w-3.5 h-3.5 text-emerald-400" />
+            <History className="w-3.5 h-3.5 text-[#7fae76]" />
             <span>版本指针流水线 (Timeline)</span>
             <span className="tabular-nums text-[10px] bg-black/20 text-white px-1.5 rounded">
               {filteredPointers.length}
@@ -591,7 +591,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                 : 'bg-white text-[#71767B] hover:bg-[#FCFCFB] hover:text-[#111827]'
             }`}
           >
-            <HardDrive className="w-3.5 h-3.5 text-blue-400" />
+            <HardDrive className="w-3.5 h-3.5 text-[#7f9fc4]" />
             <span>里程碑快照灾备 (Milestones)</span>
             <span className="tabular-nums text-[10px] bg-black/20 text-white px-1.5 rounded">
               {snapshots.length}
@@ -607,7 +607,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                 : 'bg-white text-[#71767B] hover:bg-[#FCFCFB] hover:text-[#111827]'
             }`}
           >
-            <Users className="w-3.5 h-3.5 text-amber-400" />
+            <Users className="w-3.5 h-3.5 text-[#c99b3a]" />
             <span>商户人员操作溯源</span>
           </button>
 
@@ -620,7 +620,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                 : 'bg-white text-[#71767B] hover:bg-[#FCFCFB] hover:text-[#111827]'
             }`}
           >
-            <Play className="w-3.5 h-3.5 text-purple-400" />
+            <Play className="w-3.5 h-3.5 text-[#8a99ad]" />
             <span>实时演练沙盒 (Live Sandbox)</span>
           </button>
         </div>
@@ -714,9 +714,9 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                   key={pointer.pointerId}
                   className={`bg-white rounded-[4px] border p-3.5 shadow-xs transition relative overflow-hidden ${
                     isRollback
-                      ? 'border-emerald-300 bg-emerald-50/20'
+                      ? 'border-[#a3c79a] bg-[#edf3ec]/20'
                       : pointer.status === 'reverted'
-                      ? 'border-[#E2E2DF] bg-slate-50/50'
+                      ? 'border-[#E2E2DF] bg-[#FCFCFB]/50'
                       : 'border-[#E2E2DF] hover:border-[#8A9096]'
                   }`}
                 >
@@ -735,19 +735,19 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                       <span
                         className={`text-[10px] px-1.5 py-0.2 rounded font-bold tabular-nums border ${
                           pointer.actionType === 'rollback'
-                            ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                            ? 'bg-[#dfe9dc] text-[#1f4230] border-[#a3c79a]'
                             : pointer.actionType === 'create'
-                            ? 'bg-blue-50 text-blue-700 border-blue-200'
+                            ? 'bg-[#eef3fa] text-[#174578] border-[#c9d8ec]'
                             : pointer.actionType === 'delete'
-                            ? 'bg-red-50 text-red-700 border-red-200'
-                            : 'bg-amber-50 text-amber-800 border-amber-200'
+                            ? 'bg-[#fdf0ef] text-[#881313] border-[#f0c9c6]'
+                            : 'bg-[#fdf6e3] text-[#7a4200] border-[#ecd9a8]'
                         }`}
                       >
                         {pointer.actionName}
                       </span>
 
                       {pointer.status === 'reverted' && (
-                        <span className="text-[9.5px] bg-slate-200 text-slate-700 px-1.5 py-0.2 rounded font-semibold">
+                        <span className="text-[9.5px] bg-[#E2E2DF] text-[#5A5854] px-1.5 py-0.2 rounded font-semibold">
                           [已被后续回滚重置]
                         </span>
                       )}
@@ -798,10 +798,10 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                           <button
                             type="button"
                             onClick={() => setRollbackTargetPointer(pointer)}
-                            className="px-2.5 py-1 bg-emerald-700 hover:bg-emerald-800 text-white rounded-[3px] text-[10.5px] font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs active:scale-95"
+                            className="px-2.5 py-1 bg-[#244c35] hover:bg-[#1f4230] text-white rounded-[3px] text-[10.5px] font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs active:scale-95"
                             title="将数据撤销并回滚至此版本修改前"
                           >
-                            <RotateCcw className="w-3 h-3 text-emerald-200" />
+                            <RotateCcw className="w-3 h-3 text-[#c4dcbc]" />
                             <span>一键回滚此版本</span>
                           </button>
                         )}
@@ -816,12 +816,12 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                             key={idx}
                             className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] bg-[#FCFCFB] border border-[#E2E2DF] text-[10.5px]"
                           >
-                            <span className="font-semibold text-slate-700">{diff.fieldLabel}:</span>
-                            <span className="line-through text-red-600 tabular-nums text-[10px]">
+                            <span className="font-semibold text-[#5A5854]">{diff.fieldLabel}:</span>
+                            <span className="line-through text-[#a01616] tabular-nums text-[10px]">
                               {diff.oldValueDisplay}
                             </span>
-                            <ArrowRight className="w-2.5 h-2.5 text-slate-400" />
-                            <span className="font-bold text-emerald-700 tabular-nums">
+                            <ArrowRight className="w-2.5 h-2.5 text-[#A8A6A1]" />
+                            <span className="font-bold text-[#244c35] tabular-nums">
                               {diff.newValueDisplay}
                             </span>
                           </div>
@@ -834,7 +834,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                   <div className="mt-2.5 pt-1.5 border-t border-[#F6F6F4] flex items-center justify-between text-[10px] text-[#71767B]">
                     <span className="tabular-nums text-[9.5px]">
                       Hash:{' '}
-                      <strong className="text-slate-700 tabular-nums">
+                      <strong className="text-[#5A5854] tabular-nums">
                         {pointer.chainProof?.chainHash?.slice(0, 18) ?? pointer.integrityHash}
                       </strong>{' '}
                       · {integrityLabelOf(pointer)}
@@ -873,7 +873,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
               onClick={() => setIsSnapshotModalOpen(true)}
               className="px-3 py-1.5 bg-[#111827] hover:bg-black text-white rounded font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
-              <Plus className="w-3.5 h-3.5 text-emerald-400" />
+              <Plus className="w-3.5 h-3.5 text-[#7fae76]" />
               <span>新建里程碑快照</span>
             </button>
           </div>
@@ -887,12 +887,12 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-1.5">
-                      <HardDrive className="w-4 h-4 text-blue-600" />
+                      <HardDrive className="w-4 h-4 text-[#1a4d88]" />
                       <h4 className="font-bold text-xs sm:text-sm text-[#111827]">
                         {snap.title}
                       </h4>
                     </div>
-                    <span className="text-[10px] bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded font-bold">
+                    <span className="text-[10px] bg-[#eef3fa] text-[#174578] border border-[#c9d8ec] px-2 py-0.5 rounded font-bold">
                       {snap.tagLabel}
                     </span>
                   </div>
@@ -940,9 +940,9 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                   <button
                     type="button"
                     onClick={() => handleRestoreSnapshot(snap)}
-                    className="px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded text-xs font-bold flex items-center gap-1 cursor-pointer shadow-xs active:scale-95"
+                    className="px-3 py-1 bg-[#a01616] hover:bg-[#881313] text-white rounded text-xs font-bold flex items-center gap-1 cursor-pointer shadow-xs active:scale-95"
                   >
-                    <RotateCcw className="w-3 h-3 text-red-200" />
+                    <RotateCcw className="w-3 h-3 text-[#f0c9c6]" />
                     <span>灾备全量还原</span>
                   </button>
                 </div>
@@ -994,7 +994,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                       </div>
                     </div>
 
-                    <span className="text-[10px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded tabular-nums font-bold">
+                    <span className="text-[10px] bg-[#F6F6F4] text-[#5A5854] px-2 py-0.5 rounded tabular-nums font-bold">
                       {operator.shiftBadge}
                     </span>
                   </div>
@@ -1038,7 +1038,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
           <div className="bg-white rounded-[4px] border border-[#E2E2DF] p-4 shadow-xs space-y-4">
             <div>
             <h4 className="text-xs sm:text-sm font-bold text-[#111827] flex items-center gap-2">
-              <Play className="w-4 h-4 text-purple-600" />
+              <Play className="w-4 h-4 text-[#3f4a5b]" />
               <span>数据修改与指针追溯实时演练沙盒 (Mutation Sandbox)</span>
             </h4>
             <p className="text-[11px] text-[#71767B] mt-0.5">
@@ -1050,7 +1050,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
             {/* Box 1: Dish price adjust */}
             <div className="p-3.5 bg-[#FCFCFB] rounded-[3px] border border-[#E2E2DF] space-y-3">
               <div className="flex items-center gap-2 font-bold text-xs text-[#111827]">
-                <Utensils className="w-3.5 h-3.5 text-amber-600" />
+                <Utensils className="w-3.5 h-3.5 text-[#a85b00]" />
                 <span>1. 模拟菜品单价修改</span>
               </div>
               <p className="text-[11px] text-[#71767B]">
@@ -1068,7 +1068,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
               <button
                 type="button"
                 onClick={handleSimulateDishPriceChange}
-                className="w-full py-2 bg-amber-600 hover:bg-amber-700 text-white rounded font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition active:scale-95"
+                className="w-full py-2 bg-[#a85b00] hover:bg-[#8f4d00] text-white rounded font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition active:scale-95"
               >
                 <span>以【{activeOperator.name}】身份提交调价</span>
               </button>
@@ -1077,7 +1077,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
             {/* Box 2: Material stock adjust */}
             <div className="p-3.5 bg-[#FCFCFB] rounded-[3px] border border-[#E2E2DF] space-y-3">
               <div className="flex items-center gap-2 font-bold text-xs text-[#111827]">
-                <Package className="w-3.5 h-3.5 text-blue-600" />
+                <Package className="w-3.5 h-3.5 text-[#1a4d88]" />
                 <span>2. 模拟原料库存实盘调账</span>
               </div>
               <p className="text-[11px] text-[#71767B]">
@@ -1095,7 +1095,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
               <button
                 type="button"
                 onClick={handleSimulateMaterialStockChange}
-                className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition active:scale-95"
+                className="w-full py-2 bg-[#1a4d88] hover:bg-[#174578] text-white rounded font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition active:scale-95"
               >
                 <span>以【{activeOperator.name}】身份提交库存更新</span>
               </button>
@@ -1104,7 +1104,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
             {/* Box 3: Quick create snapshot */}
             <div className="p-3.5 bg-[#FCFCFB] rounded-[3px] border border-[#E2E2DF] space-y-3">
               <div className="flex items-center gap-2 font-bold text-xs text-[#111827]">
-                <HardDrive className="w-3.5 h-3.5 text-emerald-600" />
+                <HardDrive className="w-3.5 h-3.5 text-[#2b593f]" />
                 <span>3. 快速安全快照演练</span>
               </div>
               <p className="text-[11px] text-[#71767B]">
@@ -1139,7 +1139,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
             <div className="bg-white px-4 py-3 border-b border-[#E2E2DF] flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
                 <div className="w-6 h-6 rounded-[3px] bg-[#111827] text-white flex items-center justify-center">
-                  <GitCommit className="w-3.5 h-3.5 text-emerald-400" />
+                  <GitCommit className="w-3.5 h-3.5 text-[#7fae76]" />
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-[#111827]">
@@ -1181,9 +1181,9 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
               </div>
 
               {/* Summary */}
-              <div className="p-3 bg-amber-50/50 border border-amber-200 rounded-[3px]">
-                <span className="text-[10.5px] font-bold text-amber-900 block mb-0.5">修改说明摘要:</span>
-                <p className="text-xs text-amber-950 font-medium">{inspectingPointer.summary}</p>
+              <div className="p-3 bg-[#fdf6e3]/50 border border-[#ecd9a8] rounded-[3px]">
+                <span className="text-[10.5px] font-bold text-[#6b3900] block mb-0.5">修改说明摘要:</span>
+                <p className="text-xs text-[#5e3200] font-medium">{inspectingPointer.summary}</p>
               </div>
 
               {/* Field Diffs Side-by-Side Table with Surgical Rollback buttons */}
@@ -1207,7 +1207,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                           <button
                             type="button"
                             onClick={() => handleRollbackField(inspectingPointer.pointerId, diff.field)}
-                            className="px-2 py-0.5 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300 border border-slate-300 text-slate-700 rounded text-[10px] font-semibold cursor-pointer transition-colors"
+                            className="px-2 py-0.5 bg-[#F6F6F4] hover:bg-[#edf3ec] hover:text-[#244c35] hover:border-[#a3c79a] border border-[#D3D1CB] text-[#5A5854] rounded text-[10px] font-semibold cursor-pointer transition-colors"
                             title="单独恢复此属性至修改前"
                           >
                             单独恢复此字段
@@ -1215,15 +1215,15 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                         </div>
 
                         <div className="grid grid-cols-2 gap-2 text-[11px]">
-                          <div className="p-2 bg-red-50/60 border border-red-200 rounded text-red-950">
-                            <span className="text-[9.5px] font-bold text-red-700 block mb-0.5">
+                          <div className="p-2 bg-[#fdf0ef]/60 border border-[#f0c9c6] rounded text-[#570c0a]">
+                            <span className="text-[9.5px] font-bold text-[#881313] block mb-0.5">
                               [ 修改前 (Before) ]
                             </span>
                             <span className="tabular-nums text-xs font-semibold">{diff.oldValueDisplay}</span>
                           </div>
 
-                          <div className="p-2 bg-emerald-50/60 border border-emerald-200 rounded text-emerald-950">
-                            <span className="text-[9.5px] font-bold text-emerald-700 block mb-0.5">
+                          <div className="p-2 bg-[#edf3ec]/60 border border-[#c4dcbc] rounded text-[#16301f]">
+                            <span className="text-[9.5px] font-bold text-[#244c35] block mb-0.5">
                               [ 修改后 (After) ]
                             </span>
                             <span className="tabular-nums text-xs font-semibold">{diff.newValueDisplay}</span>
@@ -1240,11 +1240,11 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
               </div>
 
               {/* Raw JSON Snapshot Viewer */}
-              <div className="p-3 bg-[#111827] text-slate-200 rounded-[3px] space-y-1">
-                <span className="text-[10px] font-bold text-emerald-400 tabular-nums block">
+              <div className="p-3 bg-[#111827] text-[#E2E2DF] rounded-[3px] space-y-1">
+                <span className="text-[10px] font-bold text-[#7fae76] tabular-nums block">
                   SHA-256 INTEGRITY SIGNATURE
                 </span>
-                <div className="text-[10.5px] tabular-nums break-all text-slate-300">
+                <div className="text-[10.5px] tabular-nums break-all text-[#D3D1CB]">
                   {inspectingPointer.integrityHash}
                 </div>
               </div>
@@ -1266,7 +1266,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                   onClick={() => {
                     setRollbackTargetPointer(inspectingPointer);
                   }}
-                  className="px-4 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-4 py-1.5 bg-[#244c35] hover:bg-[#1f4230] text-white rounded font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>一键完整回滚此版本修改</span>
@@ -1281,26 +1281,26 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
       {rollbackTargetPointer && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/60 backdrop-blur-2xs animate-in fade-in">
           <div className="bg-white w-full max-w-md rounded-[4px] border border-[#E2E2DF] shadow-2xl overflow-hidden text-[#111827] animate-in zoom-in-95">
-            <div className="bg-red-50 px-4 py-3 border-b border-red-200 flex items-center justify-between">
+            <div className="bg-[#fdf0ef] px-4 py-3 border-b border-[#f0c9c6] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-[2px] bg-red-600 text-white flex items-center justify-center font-bold">
+                <div className="w-6 h-6 rounded-[2px] bg-[#a01616] text-white flex items-center justify-center font-bold">
                   <AlertTriangle className="w-3.5 h-3.5" />
                 </div>
-                <h3 className="text-sm font-bold text-red-900">
+                <h3 className="text-sm font-bold text-[#66100d]">
                   数据版本安全回滚确认 (Safety Rollback)
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setRollbackTargetPointer(null)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#A8A6A1] hover:text-[#71767B]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="p-4 space-y-3 text-xs">
-              <p className="text-slate-700 leading-relaxed">
+              <p className="text-[#5A5854] leading-relaxed">
                 您即将执行数据回滚操作。该操作将把目标对象恢复到以下版本修改前的历史状态：
               </p>
 
@@ -1319,7 +1319,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                 </div>
               </div>
 
-              <div className="p-2.5 bg-emerald-50 text-emerald-900 border border-emerald-200 rounded text-[10.5px]">
+              <div className="p-2.5 bg-[#edf3ec] text-[#1a3b29] border border-[#c4dcbc] rounded text-[10.5px]">
                 ✓ <strong>无损增量保护:</strong> 系统将自动生成一条全新的「回滚修复存证」记录，绝不丢失历史修改链条。
               </div>
             </div>
@@ -1337,7 +1337,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                 type="button"
                 onClick={handleExecuteRollback}
                 disabled={isRollbacking}
-                className="px-4 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
+                className="px-4 py-1.5 bg-[#244c35] hover:bg-[#1f4230] text-white rounded font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
               >
                 {isRollbacking ? (
                   <span>正在回滚数据中...</span>
@@ -1360,7 +1360,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
             <div className="bg-[#FCFCFB] px-4 py-3 border-b border-[#E2E2DF] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="w-6 h-6 rounded-[2px] bg-[#111827] text-white flex items-center justify-center font-bold">
-                  <HardDrive className="w-3.5 h-3.5 text-emerald-400" />
+                  <HardDrive className="w-3.5 h-3.5 text-[#7fae76]" />
                 </div>
                 <h3 className="text-sm font-bold text-[#111827]">
                   创建里程碑数据安全快照 (Create Snapshot)
@@ -1430,7 +1430,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                   type="submit"
                   className="px-4 py-1.5 bg-[#111827] hover:bg-black text-white rounded font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
-                  <HardDrive className="w-3.5 h-3.5 text-emerald-400" />
+                  <HardDrive className="w-3.5 h-3.5 text-[#7fae76]" />
                   <span>立即打包并生成快照</span>
                 </button>
               </div>

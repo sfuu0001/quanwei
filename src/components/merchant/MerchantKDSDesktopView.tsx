@@ -302,7 +302,7 @@ export const MerchantKDSDesktopView: React.FC<MerchantKDSDesktopViewProps> = ({
     const cardBorder = isUrgent
       ? 'border-deck-danger ring-1 ring-deck-danger/40'
       : isOvertime
-      ? 'border-deck-danger/80 shadow-rose-950/5'
+      ? 'border-deck-danger/80 shadow-[#570c0a]/5'
       : isPeak
       ? 'border-deck-warn-strong/70'
       : 'border-deck-line-1/80';

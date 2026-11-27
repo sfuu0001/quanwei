@@ -444,17 +444,17 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
           改动即时生效并写入变更留痕
         </span>
         <span className="inline-flex items-center gap-1 text-[11px] text-[#787774] font-normal">
-          <span className="inline-block w-0.5 h-0.5 bg-amber-500" />
+          <span className="inline-block w-0.5 h-0.5 bg-[#c26d00]" />
           左上角标 = 与岗位基线不同
         </span>
         {/* 跨级连带状态：由数据派生，0 项也要明示，否则店长会以为漏了警示 */}
         {crossLevelCount === 0 ? (
-          <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 font-normal">
+          <span className="inline-flex items-center gap-1 text-[11px] text-[#244c35] font-normal">
             <CheckCircle2 className="w-3 h-3" />
             无跨级连带
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 text-[11px] text-amber-700 font-normal">
+          <span className="inline-flex items-center gap-1 text-[11px] text-[#8f4d00] font-normal">
             <XCircle className="w-3 h-3" />
             {crossLevelCount} 项跨级连带（同一权限码连带高等级页签）
           </span>
@@ -480,7 +480,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                       </span>
                     )}
                     {row.sensitive && (
-                      <span className="px-1 py-0.5 rounded-[2px] border border-amber-200 bg-amber-50 text-amber-800 text-[10px] font-medium">
+                      <span className="px-1 py-0.5 rounded-[2px] border border-[#ecd9a8] bg-[#fdf6e3] text-[#7a4200] text-[10px] font-medium">
                         敏感
                       </span>
                     )}
@@ -498,7 +498,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                 </div>
                 <div
                   className={`text-[10px] font-normal leading-relaxed ${
-                    isRbacCrossLevelCode(row.code) ? 'text-amber-700' : 'text-[#a8a6a1]'
+                    isRbacCrossLevelCode(row.code) ? 'text-[#8f4d00]' : 'text-[#a8a6a1]'
                   }`}
                 >
                   {rbacTabGuardSummary(row.code)}
@@ -519,12 +519,12 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                         }${role === 'manager' ? '（店长恒有全部权限）' : ''}`}
                         className={`relative px-1.5 py-0.5 rounded-[2px] border font-medium transition-colors ${
                           granted
-                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                            ? 'bg-[#edf3ec] text-[#1f4230] border-[#c4dcbc]'
                             : 'bg-[#FCFCFB] text-[#8A9096] border-[#E2E2DF] line-through'
                         } ${locked ? 'cursor-default' : 'cursor-pointer hover:border-[#8A9096]'}`}
                       >
                         {overridden && (
-                          <span className="absolute top-0 left-0 w-0.5 h-0.5 bg-amber-500" aria-hidden="true" />
+                          <span className="absolute top-0 left-0 w-0.5 h-0.5 bg-[#c26d00]" aria-hidden="true" />
                         )}
                         {rbacRoleLabelOf(role)}
                       </button>
@@ -578,7 +578,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                     </tr>
                   )}
                   <tr className="hover:bg-[#fbfbfa]">
-                    <td className="py-2 px-3 font-normal text-slate-700 sticky left-0 bg-white z-10 border-r border-[#f1f1ef]">
+                    <td className="py-2 px-3 font-normal text-[#5A5854] sticky left-0 bg-white z-10 border-r border-[#f1f1ef]">
                       <div className="flex items-center gap-1.5">
                         <span>{row.label}</span>
                         {!hasRbacTabGuards(row.code) && !isRbacHandlerWired(row.code) && (
@@ -587,7 +587,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                           </span>
                         )}
                         {row.sensitive && (
-                          <span className="px-1 py-0.5 rounded-[2px] border border-amber-200 bg-amber-50 text-amber-800 text-[10px] font-medium">
+                          <span className="px-1 py-0.5 rounded-[2px] border border-[#ecd9a8] bg-[#fdf6e3] text-[#7a4200] text-[10px] font-medium">
                             敏感
                           </span>
                         )}
@@ -605,7 +605,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                       </div>
                       <div
                         className={`text-[10px] font-normal leading-relaxed mt-0.5 max-w-[380px] ${
-                          isRbacCrossLevelCode(row.code) ? 'text-amber-700' : 'text-[#a8a6a1]'
+                          isRbacCrossLevelCode(row.code) ? 'text-[#8f4d00]' : 'text-[#a8a6a1]'
                         }`}
                       >
                         {rbacTabGuardSummary(row.code)}
@@ -628,12 +628,12 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                             }`}
                             className={`relative inline-flex items-center justify-center w-6 h-6 rounded-[2px] border transition-colors ${
                               granted
-                                ? 'bg-emerald-50 text-emerald-600 border-emerald-200'
+                                ? 'bg-[#edf3ec] text-[#2b593f] border-[#c4dcbc]'
                                 : 'bg-white text-[#E2E2DF] border-[#e6e6e4]'
                             } ${locked ? 'cursor-default' : 'cursor-pointer hover:border-[#8A9096]'}`}
                           >
                             {overridden && (
-                              <span className="absolute top-0 left-0 w-0.5 h-0.5 bg-amber-500" aria-hidden="true" />
+                              <span className="absolute top-0 left-0 w-0.5 h-0.5 bg-[#c26d00]" aria-hidden="true" />
                             )}
                             {granted ? (
                               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -693,7 +693,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                         {rbacRoleLabelOf(record.targetRole)}
                       </span>
                       <span className="text-[11px] text-[#a8a6a1]">·</span>
-                      <span className="text-[11px] text-amber-700 font-medium tabular-nums shrink-0">
+                      <span className="text-[11px] text-[#8f4d00] font-medium tabular-nums shrink-0">
                         {record.changes.length} 项变更
                       </span>
                     </button>
@@ -710,7 +710,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                             <span className="text-[#a8a6a1]">→</span>
                             <span
                               className={`tabular-nums font-medium ${
-                                change.to ? 'text-emerald-700' : 'text-rose-600'
+                                change.to ? 'text-[#244c35]' : 'text-[#a01616]'
                               }`}
                             >
                               {change.to ? '已授予' : '未授予'}

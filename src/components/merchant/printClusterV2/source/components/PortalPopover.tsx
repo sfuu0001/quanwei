@@ -93,7 +93,7 @@ export const PortalPopover: React.FC<PortalPopoverProps> = ({
     <div
       ref={popRef}
       style={style}
-      className={`z-[70] rounded-xl backdrop-blur-xl bg-white/95 border border-[#E2E2DF]/90 shadow-xl shadow-neutral-950/15 p-1.5 ${
+      className={`z-[70] rounded-xl backdrop-blur-xl bg-white/95 border border-[#E2E2DF]/90 shadow-xl shadow-[#001020]/15 p-1.5 ${
         widthClass || ''
       }`}
     >

@@ -27,12 +27,12 @@ export function TableCardSynergyFooterAction({
       }}
       className={`shrink-0 py-1 px-1.5 sm:px-2 rounded-[3px] font-medium text-xs flex items-center justify-center gap-1 cursor-pointer transition-colors whitespace-nowrap ${
         pendingCount > 0
-          ? 'bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 animate-pulse'
-          : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200'
+          ? 'bg-[#f7e9c9] hover:bg-[#ecd9a8] text-[#6b3900] border border-[#dcbd7e] animate-pulse'
+          : 'bg-[#edf3ec] hover:bg-[#dfe9dc] text-[#1f4230] border border-[#c4dcbc]'
       }`}
       title={`协同监管：当前 ${participantCount} 人在线/在座${pendingCount > 0 ? `，${pendingCount}人待审批` : ''}`}
     >
-      <Users className="w-3 h-3 text-emerald-700 shrink-0" />
+      <Users className="w-3 h-3 text-[#244c35] shrink-0" />
       <span>协同{participantCount > 0 ? `(${participantCount})` : ''}</span>
     </button>
   );

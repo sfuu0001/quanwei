@@ -695,7 +695,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
               60 FPS · 实时存根
             </span>
           </div>
-          <div className="flex items-center justify-between text-[10px] text-slate-300">
+          <div className="flex items-center justify-between text-[10px] text-[#D3D1CB]">
             <span className="truncate mr-2">全流程冷链 -18.2℃ · 批批质检 · 鲜度封存</span>
             <span className="flex items-center gap-1 text-[#00d4ff] font-bold shrink-0 group-hover:scale-105 transition-transform">
               <Play className="w-2.5 h-2.5 fill-current" />
@@ -902,7 +902,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
             }}
             className="px-3.5 py-2 bg-[#000000] text-[#ffffff] rounded-none font-bold text-xs hover:bg-[#111827] transition-colors cursor-pointer shadow-sm active:scale-95 flex items-center gap-1.5"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <Sparkles className="w-3.5 h-3.5 text-[#c99b3a]" />
             <span>{editVariants.length > 0 ? '选规格' : '个性化定制'}</span>
           </button>
         </div>
@@ -1156,7 +1156,7 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
             }`}
             title="查看食客端点击选规格时弹出的个性化定制界面"
           >
-            <Sparkles className="w-3 h-3 text-amber-500" />
+            <Sparkles className="w-3 h-3 text-[#c26d00]" />
             <span>选规格预览</span>
           </button>
         </div>
@@ -1521,35 +1521,35 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
       {/* 5. 4K VIDEO TRACEABILITY SIMULATION MODAL (4K视频溯源存根播放器弹窗) */}
       {isVideoModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in duration-fast">
-          <div className="bg-[#111827] text-white border border-slate-700 w-full max-w-lg shadow-2xl overflow-hidden flex flex-col">
+          <div className="bg-[#111827] text-white border border-[#5A5854] w-full max-w-lg shadow-2xl overflow-hidden flex flex-col">
             {/* Modal Header */}
-            <div className="px-4 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+            <div className="px-4 py-3 bg-[#111827] border-b border-[#37352F] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Video className="w-4 h-4 text-[#00d4ff]" />
                 <span className="font-bold text-sm">4K原产地与出餐视频溯源存根</span>
-                <span className="text-[9px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.2 tabular-nums">
+                <span className="text-[9px] bg-[#4d7a45]/20 text-[#7fae76] px-1.5 py-0.2 tabular-nums">
                   LIVE STREAMING
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsVideoModalOpen(false)}
-                className="text-slate-400 hover:text-white cursor-pointer"
+                className="text-[#A8A6A1] hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Video Player Canvas Simulation */}
-            <div className="relative aspect-video bg-black flex flex-col justify-between p-3 overflow-hidden border-b border-slate-800">
+            <div className="relative aspect-video bg-black flex flex-col justify-between p-3 overflow-hidden border-b border-[#37352F]">
               {/* Top HUD Telemetry */}
               <div className="flex items-center justify-between text-[10px] tabular-nums text-[#00d4ff] z-10">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
+                  <span className="w-2 h-2 rounded-full bg-[#ba1a1a] animate-ping" />
                   <span className="text-white font-bold">CAM-01 牧场/原产工序存根</span>
                   <span>4K UHD · 60FPS</span>
                 </div>
-                <div className="text-slate-400">
+                <div className="text-[#A8A6A1]">
                   RTK: 31.2304°N, 121.4737°E
                 </div>
               </div>
@@ -1563,8 +1563,8 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
 
               {/* Play / Pause Central Indicator */}
               <div className="self-center my-auto z-10 flex flex-col items-center gap-2">
-                <div className="w-14 h-14 rounded-full bg-black/60 border-2 border-emerald-400 flex items-center justify-center cursor-pointer shadow-lg hover:scale-105 transition-transform">
-                  <Play className="w-6 h-6 text-emerald-400 fill-current ml-0.5" />
+                <div className="w-14 h-14 rounded-full bg-black/60 border-2 border-[#7fae76] flex items-center justify-center cursor-pointer shadow-lg hover:scale-105 transition-transform">
+                  <Play className="w-6 h-6 text-[#7fae76] fill-current ml-0.5" />
                 </div>
                 <div className="bg-black/70 px-2.5 py-1 text-xs tabular-nums font-bold text-white border border-white/20">
                   {context.dish.name} · 全流程溯源存根
@@ -1575,27 +1575,27 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
               <div className="z-10 space-y-1.5">
                 {/* Progress bar */}
                 <div className="w-full bg-white/20 h-1 rounded-full overflow-hidden">
-                  <div className="bg-emerald-400 h-full w-2/5 animate-pulse" />
+                  <div className="bg-[#7fae76] h-full w-2/5 animate-pulse" />
                 </div>
-                <div className="flex items-center justify-between text-[10px] tabular-nums text-slate-300">
+                <div className="flex items-center justify-between text-[10px] tabular-nums text-[#D3D1CB]">
                   <span>00:18 / 00:45</span>
-                  <span className="text-emerald-400">冷链温控: -18.2℃ 深冷锁鲜正常</span>
+                  <span className="text-[#7fae76]">冷链温控: -18.2℃ 深冷锁鲜正常</span>
                 </div>
               </div>
             </div>
 
             {/* Traceability Metadata Body */}
-            <div className="p-4 bg-slate-900/90 text-xs space-y-3">
+            <div className="p-4 bg-[#111827]/90 text-xs space-y-3">
               <div className="grid grid-cols-2 gap-2 text-[11px]">
-                <div className="p-2 bg-slate-800/60 border border-slate-700">
-                  <span className="text-slate-400 block text-[10px]">原产地认证:</span>
+                <div className="p-2 bg-[#37352F]/60 border border-[#5A5854]">
+                  <span className="text-[#A8A6A1] block text-[10px]">原产地认证:</span>
                   <span className="font-bold text-white flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#7fae76]" />
                     国家地理标志保护产品
                   </span>
                 </div>
-                <div className="p-2 bg-slate-800/60 border border-slate-700">
-                  <span className="text-slate-400 block text-[10px]">溯源码与质检编号:</span>
+                <div className="p-2 bg-[#37352F]/60 border border-[#5A5854]">
+                  <span className="text-[#A8A6A1] block text-[10px]">溯源码与质检编号:</span>
                   <span className="tabular-nums font-bold text-[#00d4ff] flex items-center gap-1">
                     <QrCode className="w-3.5 h-3.5" />
                     TR-2026-883921
@@ -1603,16 +1603,16 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
                 </div>
               </div>
 
-              <div className="text-[11px] text-slate-400 leading-relaxed">
+              <div className="text-[11px] text-[#A8A6A1] leading-relaxed">
                 食客可在前台通过微信扫码或点单弹窗点击视频存根，查看从食材养殖采摘、冷链运输、到餐车KDS现烹的4K影像。
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#37352F]">
                 <button
                   type="button"
                   onClick={() => setIsVideoModalOpen(false)}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-none font-bold text-xs cursor-pointer"
+                  className="px-4 py-2 bg-[#37352F] hover:bg-[#5A5854] text-[#D3D1CB] rounded-none font-bold text-xs cursor-pointer"
                 >
                   关闭预览
                 </button>
@@ -1622,7 +1622,7 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
                     setIsVideoModalOpen(false);
                     actions.onLocateLeftField('ingredient_trace', 'form_card_video_trace', '食材视频与照片存根');
                   }}
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-none font-bold text-xs cursor-pointer flex items-center gap-1.5 shadow-sm"
+                  className="px-4 py-2 bg-[#2b593f] hover:bg-[#4d7a45] text-white rounded-none font-bold text-xs cursor-pointer flex items-center gap-1.5 shadow-sm"
                 >
                   <Crosshair className="w-3.5 h-3.5" />
                   <span>定位左侧修改视频/食材溯源</span>

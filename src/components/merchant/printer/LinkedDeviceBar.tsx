@@ -67,7 +67,7 @@ export const LinkedDeviceBar: React.FC<LinkedDeviceBarProps> = ({
             <span className="text-xs font-bold tracking-tight text-[#001020] whitespace-nowrap">
               已链接设备常驻区
             </span>
-            <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#4d7a45] shrink-0 animate-pulse" />
           </span>
           <span className="text-[11px] font-bold text-[#111827] whitespace-nowrap shrink-0">
             已链接 {list.length} 台
@@ -169,7 +169,7 @@ const DeviceChip: React.FC<DeviceChipProps> = ({ device, refCount, refKnown, onR
       {/* 会话态：授权失效必须显式、可点击重新握手，绝不静默消失也绝不假装还在用 */}
       {sessionOk ? (
         <span
-          className={`${COUNT_BADGE} bg-emerald-50 text-emerald-700 border border-emerald-200/80`}
+          className={`${COUNT_BADGE} bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc]/80`}
         >
           <ShieldCheck className="w-3 h-3 inline-block mr-0.5 align-[-1px]" />
           会话有效
@@ -178,7 +178,7 @@ const DeviceChip: React.FC<DeviceChipProps> = ({ device, refCount, refKnown, onR
         <button
           type="button"
           onClick={() => onRehandshake?.(device)}
-          className={`${COUNT_BADGE} flex items-center gap-1 bg-amber-50 text-amber-700 border border-amber-300/80 ring-1.5 ring-amber-500/15 hover:bg-amber-100/70 touch-manipulation`}
+          className={`${COUNT_BADGE} flex items-center gap-1 bg-[#fdf6e3] text-[#8f4d00] border border-[#dcbd7e]/80 ring-1.5 ring-[#c26d00]/15 hover:bg-[#f7e9c9]/70 touch-manipulation`}
         >
           <ShieldAlert className="w-3 h-3 shrink-0" />
           <span>授权已失效，点击重新握手</span>
@@ -194,7 +194,7 @@ const DeviceChip: React.FC<DeviceChipProps> = ({ device, refCount, refKnown, onR
       <span
         className={`${COUNT_BADGE} ${
           refKnown && refCount === 0
-            ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
+            ? 'bg-[#fdf6e3] text-[#8f4d00] border border-[#ecd9a8]/80'
             : 'bg-[#111827]/[0.07] text-[#5A5854] border border-[#E2E2DF]/80'
         } tabular-nums`}
       >

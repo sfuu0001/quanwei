@@ -43,7 +43,7 @@ export const MobilePlaceholderView: React.FC<MobilePlaceholderViewProps> = ({
         <div className="relative mb-6">
           <div className="w-20 h-20 rounded-2xl bg-white border border-[#c4c7c8]/50 shadow-md flex items-center justify-center relative">
             <Smartphone size={38} className="text-[#006494]" />
-            <div className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] font-bold shadow-xs">
+            <div className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-[#c26d00] text-white flex items-center justify-center text-[10px] font-bold shadow-xs">
               !
             </div>
           </div>
@@ -53,7 +53,7 @@ export const MobilePlaceholderView: React.FC<MobilePlaceholderViewProps> = ({
         </div>
 
         {/* Status Badge */}
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#006494] text-[11px] font-semibold mb-3">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#eef3fa] border border-[#c9d8ec] text-[#006494] text-[11px] font-semibold mb-3">
           <span className="w-1.5 h-1.5 rounded-full bg-[#006494] animate-pulse" />
           <span>DESKTOP ONLY // 手机端占位符生效</span>
         </div>
@@ -83,12 +83,12 @@ export const MobilePlaceholderView: React.FC<MobilePlaceholderViewProps> = ({
           </div>
 
           <div className="pt-2.5 grid grid-cols-2 gap-2 text-[11px] text-[#5f6368]">
-            <div className="bg-[#f8f9fa] p-2 rounded-[2px] border border-gray-100">
-              <div className="text-[10px] text-gray-400">建议视口宽度</div>
+            <div className="bg-[#f8f9fa] p-2 rounded-[2px] border border-[#F6F6F4]">
+              <div className="text-[10px] text-[#A8A6A1]">建议视口宽度</div>
               <div className="font-bold text-[#1a1c1c] mt-0.5">≥ 768 px</div>
             </div>
-            <div className="bg-[#f8f9fa] p-2 rounded-[2px] border border-gray-100">
-              <div className="text-[10px] text-gray-400">工业协议</div>
+            <div className="bg-[#f8f9fa] p-2 rounded-[2px] border border-[#F6F6F4]">
+              <div className="text-[10px] text-[#A8A6A1]">工业协议</div>
               <div className="font-bold text-[#1a1c1c] mt-0.5">ESC/POS · TSPL</div>
             </div>
           </div>
@@ -108,7 +108,7 @@ export const MobilePlaceholderView: React.FC<MobilePlaceholderViewProps> = ({
         </button>
 
         {showTechDetails && (
-          <div className="w-full p-3 bg-white border border-gray-200 rounded-[3px] text-left text-[11px] text-[#444748] space-y-1.5 mb-4 shadow-2xs">
+          <div className="w-full p-3 bg-white border border-[#E2E2DF] rounded-[3px] text-left text-[11px] text-[#444748] space-y-1.5 mb-4 shadow-2xs">
             <div>• <b>隔离机制</b>: 移动端视口 (&lt; 768px) 自动挂起大开销 3D 渲染与滚轮交互。</div>
             <div>• <b>协议安全性</b>: 避免移动手持触摸误触切刀与热敏头重置指令。</div>
             <div>• <b>恢复通道</b>: 在大屏平板、工控触摸机或 PC 浏览器打开即可无缝进入主控台。</div>
@@ -120,7 +120,7 @@ export const MobilePlaceholderView: React.FC<MobilePlaceholderViewProps> = ({
           <button
             type="button"
             onClick={onForceDesktopPreview}
-            className="w-full h-9 rounded-[3px] bg-white hover:bg-gray-50 border border-[#c4c7c8] text-[#1a1c1c] text-[11px] font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
+            className="w-full h-9 rounded-[3px] bg-white hover:bg-[#FCFCFB] border border-[#c4c7c8] text-[#1a1c1c] text-[11px] font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
           >
             <Monitor size={14} className="text-[#006494]" />
             <span>临时以桌面视图强制展开 (调试用)</span>

@@ -687,16 +687,16 @@ export const MerchantKDSV2: React.FC<MerchantKDSV2Props> = ({
 
               {/* 三段 SLA 指示徽标 */}
               <div className="flex items-center gap-1 shrink-0 ml-auto text-[10.5px]">
-                <span className="flex items-center gap-1 text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 font-bold whitespace-nowrap shrink-0">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                <span className="flex items-center gap-1 text-[#1f4230] bg-[#edf3ec] px-2 py-0.5 rounded-full border border-[#c4dcbc] font-bold whitespace-nowrap shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] shrink-0" />
                   <span>&lt;8m 顺畅</span>
                 </span>
-                <span className="flex items-center gap-1 text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200 font-bold whitespace-nowrap shrink-0">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
+                <span className="flex items-center gap-1 text-[#7a4200] bg-[#fdf6e3] px-2 py-0.5 rounded-full border border-[#ecd9a8] font-bold whitespace-nowrap shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#c26d00] shrink-0" />
                   <span>8~15m 高峰</span>
                 </span>
-                <span className="flex items-center gap-1 text-rose-800 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200 font-bold whitespace-nowrap shrink-0">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-600 animate-pulse shrink-0" />
+                <span className="flex items-center gap-1 text-[#751010] bg-[#fdf0ef] px-2 py-0.5 rounded-full border border-[#f0c9c6] font-bold whitespace-nowrap shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#a01616] animate-pulse shrink-0" />
                   <span>&gt;15m 超时</span>
                 </span>
               </div>
@@ -851,7 +851,7 @@ export const MerchantKDSV2: React.FC<MerchantKDSV2Props> = ({
                   const cardBorderColor = isUrgent
                     ? 'border-deck-danger ring-1 ring-deck-danger/40'
                     : isOvertime
-                    ? 'border-deck-danger/80 shadow-rose-950/5'
+                    ? 'border-deck-danger/80 shadow-[#570c0a]/5'
                     : isPeak
                     ? 'border-deck-warn-strong/70'
                     : 'border-deck-line-1/70';

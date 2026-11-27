@@ -100,8 +100,8 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
                 <span
                   className={`text-[10px] font-bold px-1.5 py-0.2 rounded-[3px] ${
                     locker.targetTemp <= 10
-                      ? 'bg-teal-50 text-teal-800 border border-teal-200'
-                      : 'bg-amber-50 text-amber-900 border border-amber-200'
+                      ? 'bg-[#eef3fa] text-[#143c68] border border-[#c9d8ec]'
+                      : 'bg-[#fdf6e3] text-[#6b3900] border border-[#ecd9a8]'
                   }`}
                 >
                   {locker.targetTemp <= 10 ? '4°C 冷藏' : '55°C 恒温'}
@@ -146,7 +146,7 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="w-7 h-7 flex items-center justify-center rounded-[3px] text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center rounded-[3px] text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
               title="关闭单独作业界面"
             >
               <span className="material-symbols-outlined text-[18px]">close</span>
@@ -162,12 +162,12 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
               <div className="text-[11px] text-[#64748b]">当前实时温度</div>
               <div
                 className={`text-[20px] font-bold mt-0.5 ${
-                  locker.targetTemp <= 10 ? 'text-sky-600' : 'text-amber-700'
+                  locker.targetTemp <= 10 ? 'text-[#1a4d88]' : 'text-[#8f4d00]'
                 }`}
               >
                 {locker.temperature}°C
               </div>
-              <div className="text-[10px] text-slate-400 mt-0.5">目标 {locker.targetTemp}°C</div>
+              <div className="text-[10px] text-[#A8A6A1] mt-0.5">目标 {locker.targetTemp}°C</div>
             </div>
 
             <div>
@@ -175,7 +175,7 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
               <div className="text-[20px] font-bold text-[#0f172a] mt-0.5">
                 {locker.humidity}% <span className="text-[11px] font-normal text-[#64748b]">RH</span>
               </div>
-              <div className="text-[10px] text-emerald-600 font-semibold mt-0.5">恒湿微循环开启</div>
+              <div className="text-[10px] text-[#2b593f] font-semibold mt-0.5">恒湿微循环开启</div>
             </div>
 
             <div>
@@ -242,12 +242,12 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
 
               <div className="flex items-center justify-between text-[11px] text-[#64748b] tabular-nums pt-1">
                 <span>存入时间: {currentOrder?.createdAt || '12:35:00'}</span>
-                <span className="text-amber-700 font-bold">已恒温保护 18分钟</span>
+                <span className="text-[#8f4d00] font-bold">已恒温保护 18分钟</span>
               </div>
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center py-6 bg-[#FAF9F7] rounded-[4px] border border-dashed border-[#d1d5db] text-[#64748b] gap-1.5">
-              <span className="material-symbols-outlined text-[32px] text-slate-400">
+              <span className="material-symbols-outlined text-[32px] text-[#A8A6A1]">
                 inbox
               </span>
               <div className="text-[14px] font-bold text-[#0f172a]">该格位当前空闲可用</div>
@@ -267,7 +267,7 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
               showArrows={false}
               onClick={handleRemotePop}
               className={`h-10 !w-full justify-center !text-[12.5px] font-bold rounded-[4px] ${
-                isLockerOpen ? '!bg-amber-600 !text-white hover:!bg-amber-700' : ''
+                isLockerOpen ? '!bg-[#a85b00] !text-white hover:!bg-[#8f4d00]' : ''
               }`}
             >
               <span className="material-symbols-outlined text-[16px] mr-1 shrink-0">
@@ -318,7 +318,7 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
                   onResetLocker(locker.bayNumber);
                   onClose();
                 }}
-                className="text-rose-600 hover:underline font-bold cursor-pointer"
+                className="text-[#a01616] hover:underline font-bold cursor-pointer"
               >
                 清空复位
               </button>

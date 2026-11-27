@@ -47,14 +47,14 @@ export const LockerDepositModal: React.FC<LockerDepositModalProps> = ({ order, l
           </div>
           <button
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center rounded-[3px] text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="w-7 h-7 flex items-center justify-center rounded-[3px] text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
         </div>
 
-        <div className="p-4 space-y-3 text-[12px] text-slate-700">
-          <div className="text-[12px] text-slate-500 font-medium">
+        <div className="p-4 space-y-3 text-[12px] text-[#5A5854]">
+          <div className="text-[12px] text-[#8A9096] font-medium">
             选择目标恒温柜格位（55°C保温恒湿区）
           </div>
 
@@ -71,15 +71,15 @@ export const LockerDepositModal: React.FC<LockerDepositModalProps> = ({ order, l
                   onClick={() => setSelectedBay(locker.bayNumber)}
                   className={`h-16 p-2 rounded-[4px] border flex flex-col items-center justify-center transition-all cursor-pointer ${
                     isCurrent
-                      ? 'border-[#006699] bg-sky-50 text-[#006699] font-bold shadow-2xs'
+                      ? 'border-[#006699] bg-[#eef3fa] text-[#006699] font-bold shadow-2xs'
                       : isOccupied
-                      ? 'border-[#e2e8f0] bg-slate-100 text-slate-400 cursor-not-allowed'
-                      : 'border-[#d1d5db] bg-[#FAF9F7] text-slate-700 hover:bg-white'
+                      ? 'border-[#e2e8f0] bg-[#F6F6F4] text-[#A8A6A1] cursor-not-allowed'
+                      : 'border-[#d1d5db] bg-[#FAF9F7] text-[#5A5854] hover:bg-white'
                   }`}
                 >
                   <span className="text-[11px] tabular-nums">{locker.bayNumber}号仓</span>
                   <span className="text-[10px] tabular-nums text-[#006699] font-bold">{locker.temperature}°C</span>
-                  <span className="text-[9.5px] text-slate-500 mt-0.5">
+                  <span className="text-[9.5px] text-[#8A9096] mt-0.5">
                     {isOccupied ? '占用' : isCurrent ? '选中' : '空闲'}
                   </span>
                 </motion.button>
@@ -89,11 +89,11 @@ export const LockerDepositModal: React.FC<LockerDepositModalProps> = ({ order, l
 
           <div className="p-2.5 bg-[#FAF9F7] rounded-[4px] border border-[#d1d5db] text-[11px] space-y-1">
             <div className="flex justify-between">
-              <span className="text-slate-500">入柜餐品:</span>
+              <span className="text-[#8A9096]">入柜餐品:</span>
               <span className="font-bold text-[#0f172a]">{order.items.length}品 · {order.items.reduce((s, i) => s + i.quantity, 0)}件</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500">提货码规则:</span>
+              <span className="text-[#8A9096]">提货码规则:</span>
               <span className="tabular-nums text-[#006699] font-bold">自动下发 SMS 至顾客终端</span>
             </div>
           </div>
@@ -104,7 +104,7 @@ export const LockerDepositModal: React.FC<LockerDepositModalProps> = ({ order, l
             type="button"
             whileTap={{ scale: 0.96 }}
             onClick={onClose}
-            className="px-3.5 py-1.5 rounded-[4px] bg-white border border-[#d1d5db] text-slate-700 text-[12px] font-medium hover:bg-slate-50 transition-colors cursor-pointer"
+            className="px-3.5 py-1.5 rounded-[4px] bg-white border border-[#d1d5db] text-[#5A5854] text-[12px] font-medium hover:bg-[#FCFCFB] transition-colors cursor-pointer"
           >
             取消
           </motion.button>
