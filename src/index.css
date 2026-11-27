@@ -584,6 +584,84 @@
   font-family: 'Space Grotesk', -apple-system, sans-serif;
   font-variant-numeric: tabular-nums;
 }
+
+/* ============================================================
+   食客端字体归一（2026-11-27）—— 统一为「消息界面」系统字体母版
+   ----------------------------------------------------------------------------
+   审计结论：
+   · 母版基准 = 消息界面（chat/ 组件零字体声明）→ 纯系统字体栈
+   · 食客端现状 = body 继承 Space Grotesk + 三组金额 !important 强制
+     （.amount-text/.font-amount/... + 双类名提权 + [id*=Amount] 智能匹配）
+   · 本块两层反制：
+     ① #role-container-customer 根继承 + 容器内浮层（含扫码弹窗内联字体，
+        CSS !important 可压过非重要内联样式）
+     ② body 级 :not(.merchant-workspace-readable) 反制 —— 覆盖 React
+        portal 逃逸到 body 的元素（全屏媒体预览等）
+   · 商家端不受影响：.merchant-workspace-readable 的 Space Grotesk
+     !important 强制保持工控几何字体；radar-console 大屏在 body 直挂层，
+     其金额亦归一为系统栈（与消息界面同源，属预期）。
+   ============================================================ */
+:root {
+  --font-customer-text: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+#role-container-customer {
+  font-family: var(--font-customer-text);
+}
+
+/* ① 容器内全部浮层（购物车抽屉 / 弹窗 / 扫码枪 / 内联字体元素）统一 */
+#role-container-customer .fixed.inset-0 {
+  font-family: var(--font-customer-text) !important;
+}
+
+/* ② 金额三组规则的 body 级反制（portal 逃逸也命中；商家工作台内豁免） */
+body .amount-text:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body .font-amount:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body .font-price:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body .price-text:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body .price-tag:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body .price-value:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body .currency-amount:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body .font-price-grotesk:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body [data-amount='true']:not(.merchant-workspace-readable *):not(.merchant-workspace-readable) {
+  font-family: var(--font-customer-text) !important;
+}
+
+body .font-amount.font-amount:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body .amount-text.amount-text:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body .font-price.font-price:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body .price-text.price-text:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body .price-tag.price-tag:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body .price-value.price-value:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body .currency-amount.currency-amount:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body [data-amount='true'][data-amount='true']:not(.merchant-workspace-readable *):not(.merchant-workspace-readable) {
+  font-family: var(--font-customer-text) !important;
+}
+
+body [id*='Amount']:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body [id*='amount']:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body [id*='Price']:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body [id*='price']:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body [id*='Subtotal']:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body [id*='subtotal']:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body [id*='DeliveryFee']:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body [id*='deliveryFee']:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body [id*='Discount']:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body [id*='discount']:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body [id*='Balance']:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body [id*='balance']:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body [id*='Revenue']:not(.merchant-workspace-readable *):not(.merchant-workspace-readable),
+body [id*='revenue']:not(.merchant-workspace-readable *):not(.merchant-workspace-readable) {
+  font-family: var(--font-customer-text);
+}
+
+/* ③ font-hanken（Space Grotesk 别名类）在商家工作台外归一 */
+body .font-hanken:not(.merchant-workspace-readable *):not(.merchant-workspace-readable) {
+  font-family: var(--font-customer-text);
+}
+
+
 .btn-primary {
   background-color: #111111;
   color: #ffffff;
