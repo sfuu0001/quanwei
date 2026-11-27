@@ -519,6 +519,7 @@ export default function NativeSheet({
         </section>
 
         {/* Product Ingredients */}
+        {activeDish.ingredients.length > 0 && (
         <section
           id="portion-ingredients-section"
           className="py-4 border-b border-obs-border flex flex-col gap-3 obs-enter obs-delay-3"
@@ -641,6 +642,7 @@ export default function NativeSheet({
             </div>
           )}
         </section>
+        )}
 
         {/* Portion Selection */}
         <section className="py-4 border-b border-obs-border flex flex-col gap-2.5 obs-enter obs-delay-4">
@@ -771,6 +773,7 @@ export default function NativeSheet({
         </section>
 
         {/* Special Preferences / Seasoning Gram Specs */}
+        {activeDish.specs.length > 0 && (
         <section className="py-4 flex flex-col gap-2.5 obs-enter obs-delay-5">
           <div className="px-4 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -965,6 +968,7 @@ export default function NativeSheet({
             />
           )}
         </section>
+        )}
       </main>
 
       {/* Discount & Total Breakdown Sheet */}

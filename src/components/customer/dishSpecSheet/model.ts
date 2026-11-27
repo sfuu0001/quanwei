@@ -214,7 +214,8 @@ export function buildSpecSheetModel(dish: StoreDish, opts: BuildModelOptions = {
     name: ing.name || '配料',
     brand: (ing.brand || '').split(/[／/]/)[0].trim(),
     qty: String(ing.dosageGrams ?? ''),
-    imageUrl: ing.packagingPhotoUrl || dish.imageUrl || '',
+    // 无专属图即空串 → UI 层显示空图片占位（不再拿菜品主图凑数）
+    imageUrl: ing.packagingPhotoUrl || '',
   }));
 
   const variants = (dish.variants || []).filter(Boolean);
@@ -227,7 +228,7 @@ export function buildSpecSheetModel(dish: StoreDish, opts: BuildModelOptions = {
           extra: Number((Number(v.price) - basePrice).toFixed(2)),
           origExtra: Number((vOrig - origBase).toFixed(2)),
           subtitle: buildPortionSubtitle(v, ingredients),
-          imageUrl: v.imageUrl || dish.imageUrl || '',
+          imageUrl: v.imageUrl || '',
           disabled: v.available === false,
           isDefault: Boolean(v.isDefault),
           ingredients: (dish.ingredients || []).map((ing, i) =>
@@ -256,7 +257,7 @@ export function buildSpecSheetModel(dish: StoreDish, opts: BuildModelOptions = {
         extra: Number(c.extraPrice) || 0,
         origExtra: Number(c.extraPrice) || 0,
         subtitle,
-        imageUrl: c.imageUrl || dish.imageUrl || '',
+        imageUrl: c.imageUrl || '',
         disabled: false,
         isDefault: idx === 0,
         ingredients: ingredients.map((i) => i.qty),
@@ -272,7 +273,7 @@ export function buildSpecSheetModel(dish: StoreDish, opts: BuildModelOptions = {
       extra: 0,
       origExtra: 0,
       subtitle: '',
-      imageUrl: dish.imageUrl || '',
+      imageUrl: '',
       disabled: false,
       isDefault: true,
       ingredients: ingredients.map((i) => i.qty),
@@ -287,7 +288,7 @@ export function buildSpecSheetModel(dish: StoreDish, opts: BuildModelOptions = {
     step: Number(g.step) > 0 ? Number(g.step) : 5,
     grams: Number.isFinite(g.grams) ? Number(g.grams) : Number(g.max) || 0,
     zeroLabel: g.zeroLabel || '不加',
-    imageUrl: g.imageUrl || dish.imageUrl || '',
+    imageUrl: g.imageUrl || '',
     spiceMode: Boolean(g.spiceMode),
   }));
 

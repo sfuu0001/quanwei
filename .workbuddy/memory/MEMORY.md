@@ -179,3 +179,10 @@ node scripts/verify-prod-smoke.mjs <版本号>  # 冒烟：12 项，需传 build
 5. **凭证只写位置不写值**：`wbpk_` / `LTAI` / `SecretId` / `SecretKey` / 密码 → 只写「见服务器 `sms.env` / `Caddyfile`」；发现明文先脱敏再合并（2026-11-25 已脱敏 4 处）。
 6. **收尾跑自检**：`node scripts/memory-audit.mjs`（唯一性 / 凭证 / 入库 / 脏树 / 日志日期），FAIL 必须清零；过程记录写 `docs/sessions/`。
 7. 本目录**已纳入 git**（`.gitignore`：`.workbuddy/*` + `!.workbuddy/memory/`），改错可 `git diff` 回溯。
+
+## 菜品规格详情 V2 原生组件（2026-11-28 部署，commit d7e7c8d / v2.9.b2bf33f3）
+
+- AI Studio 全新源码（Downloads/untitled）移植到 `src/components/customer/dishSpecSheetV2/`，替代 V1 HTML 注入；**数据仍走 buildSpecSheetModel**，adapter 折算 DishConfig（basePrice=基准价−渠道立减）
+- App.tsx 三级回滚：`USE_NATIVE_DISH_SPEC_SHEET` → V2；false → V1 注入；`USE_NEW_DISH_SPEC_SHEET=false` → 老 DishDetailModal
+- 活动区无真实模型整块不渲染；领券走 code；加购复用 onAddToCart；新源码无备注/选项组区块（能力集取舍）
+- 验证：`.verify/v2-wired.mjs` + `v2-cart.mjs`（preview:4173 + playwright）；线上入口 index-f1qX3k-r.js
