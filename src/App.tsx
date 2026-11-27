@@ -5,6 +5,7 @@ import { TruckBanner } from './components/TruckBanner';
 import { DishCard } from './components/DishCard';
 import { DishListRow } from './components/DishListRow';
 import { DishDetailModal } from './components/DishDetailModal';
+import { DishSpecSheet } from './components/customer/DishSpecSheet';
 import { DeliveryCategorySidebar } from './components/DeliveryCategorySidebar';
 import { LinkedCategoryFloatingBar } from './components/LinkedCategoryFloatingBar';
 import { CartDrawer } from './components/CartDrawer';
@@ -54,6 +55,13 @@ import { installMirrorSyncRelayReceiver, shouldInstallMirrorRelay } from './util
 /** 性能档位：?perf=low（CCTV 镜像实例）——关闭装饰性无限动画，减轻同机双实例的合成负担 */
 const IS_PERF_LOW = typeof window !== 'undefined'
   && new URLSearchParams(window.location.search).get('perf') === 'low';
+
+/**
+ * 菜品规格选择界面替换开关（2026-11-28）
+ * true  = 使用新设计稿界面（暂未接线，交互跑设计稿演示数据）
+ * false = 回滚到原 DishDetailModal（完整购物车/规格链路）
+ */
+const USE_NEW_DISH_SPEC_SHEET = true;
 
 /** 角色持久化（embed 预览会话内不写 storage，避免污染宿主账号） */
 function persistUserRole(role: UserRole) {
@@ -5294,21 +5302,30 @@ function MainAppContent() {
       />
 
       {/* Modals & Drawers */}
-      <DishDetailModal
-        dish={selectedDishForDetail}
-        diningMode={diningMode}
-        isOpen={Boolean(selectedDishForDetail)}
-        onClose={() => setSelectedDishForDetail(null)}
-        onAddToCart={(d, qty, opts, price, variant) => handleAddToCart(d, qty, opts, price, true, variant)}
-        isOutOfRange={diningMode === 'delivery' && deliveryEvaluation.isOutOfRange}
-        deliveryRadiusKm={deliveryEvaluation.radiusKm}
-        currentDistanceKm={deliveryEvaluation.distanceKm}
-        onSwitchToPickup={() => {
-          setDiningMode('pickup');
-          toast.info('已切换为到车自提模式 (免配送费/无配送范围限制)');
-        }}
-        onChangeAddress={() => setIsAddressModalOpen(true)}
-      />
+      {/* 菜品规格选择界面（2026-11-28 设计稿替换）：暂未接线，交互跑设计稿演示数据。
+          回滚方式：把 USE_NEW_DISH_SPEC_SHEET 置 false 即恢复原 DishDetailModal。 */}
+      {USE_NEW_DISH_SPEC_SHEET ? (
+        <DishSpecSheet
+          dish={selectedDishForDetail}
+          onClose={() => setSelectedDishForDetail(null)}
+        />
+      ) : (
+        <DishDetailModal
+          dish={selectedDishForDetail}
+          diningMode={diningMode}
+          isOpen={Boolean(selectedDishForDetail)}
+          onClose={() => setSelectedDishForDetail(null)}
+          onAddToCart={(d, qty, opts, price, variant) => handleAddToCart(d, qty, opts, price, true, variant)}
+          isOutOfRange={diningMode === 'delivery' && deliveryEvaluation.isOutOfRange}
+          deliveryRadiusKm={deliveryEvaluation.radiusKm}
+          currentDistanceKm={deliveryEvaluation.distanceKm}
+          onSwitchToPickup={() => {
+            setDiningMode('pickup');
+            toast.info('已切换为到车自提模式 (免配送费/无配送范围限制)');
+          }}
+          onChangeAddress={() => setIsAddressModalOpen(true)}
+        />
+      )}
 
       {/* Delivery Range Diagnostic & Fleet Switching Modal */}
       <DeliveryRangeModal

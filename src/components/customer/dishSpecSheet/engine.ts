@@ -1,0 +1,849 @@
+/* 菜品规格选择界面 —— 交互引擎
+   来源：设计稿内置脚本（原 IIFE），此处包成 init 函数：
+     · addEventListener 统一登记，卸载时成对移除
+     · setTimeout / requestAnimationFrame 统一登记，卸载时取消
+   仅运行本组件内的 DOM 逻辑，不接任何业务数据。 */
+import { useEffect } from 'react';
+
+type Disposer = () => void;
+
+export function mountDishSpecSheetEngine(): Disposer {
+  const listeners: Array<() => void> = [];
+  const timers: number[] = [];
+  const frames: number[] = [];
+
+  function listen(target: any, type: string, handler: any, options?: any) {
+    target.addEventListener(type, handler, options);
+    listeners.push(() => target.removeEventListener(type, handler, options));
+  }
+  function later(fn: () => void, ms?: number) {
+    const id = window.setTimeout(fn, ms);
+    timers.push(id);
+    return id;
+  }
+  function frame(fn: FrameRequestCallback) {
+    const id = window.requestAnimationFrame(fn);
+    frames.push(id);
+    return id;
+  }
+  // DOM 取值助手：原脚本按浏览器 JS 写，属性访问不做类型收敛
+  const byId = (id: string): any => document.getElementById(id);
+  const one = (sel: string): any => document.querySelector(sel);
+  const all = (sel: string): any[] => Array.from(document.querySelectorAll(sel));
+
+  const promoModal = byId('promo-modal');
+        byId('open-promo-btn').addEventListener('click', function () {
+          promoModal.classList.remove('hidden');
+        });
+        byId('close-promo-btn').addEventListener('click', function () {
+          promoModal.classList.add('hidden');
+        });
+        all('.promo-tab').forEach(function (tab) {
+          listen(tab, 'click', function () {
+            all('.promo-tab').forEach(function (t) {
+              t.setAttribute('aria-selected', 'false');
+              t.classList.remove('bg-obs-ink', 'text-obs-bg');
+              t.classList.add('text-obs-muted');
+            });
+            tab.setAttribute('aria-selected', 'true');
+            tab.classList.add('bg-obs-ink', 'text-obs-bg');
+            tab.classList.remove('text-obs-muted');
+            const target = tab.getAttribute('data-tab');
+            byId('panel-activities').classList.toggle('hidden', target !== 'activities');
+            byId('panel-coupons').classList.toggle('hidden', target !== 'coupons');
+          });
+        });
+        all('.claim-coupon').forEach(function (btn) {
+          listen(btn, 'click', function () {
+            btn.textContent = '已领取';
+            btn.classList.remove('bg-obs-ink', 'text-obs-bg');
+            btn.classList.add('bg-obs-bg', 'border', 'border-obs-border', 'text-obs-muted');
+          });
+        });
+        const slides = [
+          { src: '/img/dish-noodle-braised-beef.webp', caption: '主图', counter: '1/2' },
+          { src: '/img/dish-noodle-beef-offal.webp', caption: '现熬骨汤', counter: '2/2' }
+        ];
+        let slideIdx = 0;
+        let basePrice = 10;
+        let origBase = 12.5;
+        let multiSelectMode = false;
+        let selectedLabels = ['小份'];
+        let lastFocusedLabel = '小份';
+        let qty = 1;
+
+        const portionBtns = Array.from(all('.obs-portion'));
+        const quickChips = Array.from(all('.quick-portion-chip'));
+        const quickMultiToggle = byId('quick-multi-toggle');
+        const quickMultiLabel = byId('quick-multi-label');
+        const addCartLabel = byId('obs-add-cart-label');
+
+        function getPortionData(label?: any) {
+          const btn = portionBtns.find(function (b) { return b.getAttribute('data-label') === label; });
+          return {
+            extra: btn ? Number(btn.getAttribute('data-extra') || 0) : 0,
+            ingredients: btn ? (btn.getAttribute('data-ingredients') || '').split('|') : []
+          };
+        }
+
+        const topLoaderBar = byId('obs-top-loader-bar');
+        function triggerTopLoader() {
+          if (!topLoaderBar) return;
+          topLoaderBar.classList.remove('animate-loader-sweep');
+          void topLoaderBar.offsetWidth;
+          topLoaderBar.classList.add('animate-loader-sweep');
+        }
+
+        function animatePricePop(el?: any) {
+          if (!el) return;
+          el.classList.remove('animate-price-pop');
+          void el.offsetWidth;
+          el.classList.add('animate-price-pop');
+        }
+
+        function updatePrices() {
+          const count = selectedLabels.length || 1;
+          const focusData = getPortionData(lastFocusedLabel);
+          const unit = basePrice + focusData.extra;
+          const orig = origBase + focusData.extra;
+          const discount = ((unit / orig) * 10).toFixed(1).replace(/\.0$/, '');
+
+          let sumExtra = 0;
+          selectedLabels.forEach(function (lbl) {
+            sumExtra += getPortionData(lbl).extra;
+          });
+
+          const totalOrig = origBase * count * qty;
+          const totalExtra = sumExtra * qty;
+          const totalSaved = (origBase - basePrice) * count * qty;
+          const finalTotal = (basePrice * count + sumExtra) * qty;
+          const extraSign = totalExtra >= 0 ? '+¥' : '-¥';
+          const portionSummary = selectedLabels.join(' + ');
+
+          const unitEl = byId('obs-unit-price');
+          const totalEl = byId('obs-total');
+          unitEl.textContent = '¥' + unit.toFixed(2);
+          byId('obs-orig-price').textContent = '¥' + orig.toFixed(2);
+          byId('obs-discount-tag').textContent = discount + '折';
+          totalEl.textContent = '¥' + finalTotal.toFixed(2);
+          animatePricePop(unitEl);
+          animatePricePop(totalEl);
+          byId('obs-saved-inline').textContent = count > 1
+            ? '已选' + count + '种 · 省¥' + totalSaved.toFixed(2)
+            : '已省¥' + totalSaved.toFixed(2);
+
+          byId('bd-discount-badge').textContent = discount + '折';
+          byId('bd-qty-label').textContent = count > 1 ? '×' + qty + '组 (' + (count * qty) + '碗)' : '×' + qty;
+          byId('bd-orig-total').textContent = '¥' + totalOrig.toFixed(2);
+          byId('bd-portion-label').textContent = '(' + portionSummary + ')';
+          byId('bd-extra-total').textContent = extraSign + Math.abs(totalExtra).toFixed(2);
+          byId('bd-discount-saved').textContent = '-¥' + totalSaved.toFixed(2);
+          byId('bd-final-total').textContent = '¥' + finalTotal.toFixed(2);
+
+          if (addCartLabel) {
+            const totalBowls = count * qty;
+            addCartLabel.textContent = totalBowls > 1 ? '加入购物车 (' + totalBowls + ')' : '加入购物车';
+          }
+        }
+
+        function syncPortionUI(focusLabel?: any) {
+          if (focusLabel) lastFocusedLabel = focusLabel;
+
+          portionBtns.forEach(function (b) {
+            const lbl = b.getAttribute('data-label');
+            const active = selectedLabels.indexOf(lbl) !== -1;
+            b.classList.toggle('bg-obs-ink', active);
+            b.classList.toggle('text-obs-bg', active);
+            b.classList.toggle('border-obs-ink', active);
+            b.classList.toggle('bg-obs-bg', !active);
+            b.classList.toggle('border-obs-border', !active);
+            b.classList.toggle('text-obs-ink', !active);
+            const sub = b.querySelector('p');
+            if (sub) {
+              sub.classList.toggle('opacity-80', active);
+              sub.classList.toggle('text-obs-muted', !active);
+            }
+          });
+
+          quickChips.forEach(function (chip) {
+            const lbl = chip.getAttribute('data-label');
+            const active = selectedLabels.indexOf(lbl) !== -1;
+            chip.classList.toggle('bg-obs-ink', active);
+            chip.classList.toggle('text-obs-bg', active);
+            chip.classList.toggle('border-obs-ink', active);
+            chip.classList.toggle('font-bold', active);
+            chip.classList.toggle('bg-obs-bg', !active);
+            chip.classList.toggle('text-obs-ink', !active);
+            chip.classList.toggle('border-obs-border', !active);
+            chip.classList.toggle('font-semibold', !active);
+          });
+
+          const focusData = getPortionData(lastFocusedLabel);
+          const ingPortionEl = byId('ing-portion-name');
+          if (ingPortionEl) {
+            ingPortionEl.textContent = selectedLabels.length > 1 ? selectedLabels.join(' + ') : lastFocusedLabel;
+          }
+          const ingIds = ['ing-noodles-qty', 'ing-beef-qty', 'ing-broth-qty', 'ing-greens-qty'];
+          ingIds.forEach(function (id, idx) {
+            const el = byId(id);
+            if (el && focusData.ingredients[idx]) el.textContent = focusData.ingredients[idx];
+          });
+
+          updatePrices();
+        }
+
+        function handlePortionSelect(label?: any) {
+          if (!label) return;
+          if (multiSelectMode) {
+            const idx = selectedLabels.indexOf(label);
+            if (idx !== -1) {
+              if (selectedLabels.length > 1) {
+                selectedLabels.splice(idx, 1);
+              }
+            } else {
+              selectedLabels.push(label);
+            }
+            const nextFocus = selectedLabels.indexOf(label) !== -1 ? label : selectedLabels[selectedLabels.length - 1];
+            syncPortionUI(nextFocus);
+          } else {
+            selectedLabels = [label];
+            syncPortionUI(label);
+          }
+        }
+
+        function renderSlide() {
+          const s = slides[slideIdx];
+          byId('obs-img').src = s.src;
+          byId('obs-caption').textContent = s.caption;
+          byId('obs-counter').textContent = s.counter;
+          byId('obs-dot-0').className = slideIdx === 0 ? 'w-3.5 h-1.5 rounded-full bg-obs-bg' : 'w-1.5 h-1.5 rounded-full bg-obs-bg/50';
+          byId('obs-dot-1').className = slideIdx === 1 ? 'w-3.5 h-1.5 rounded-full bg-obs-bg' : 'w-1.5 h-1.5 rounded-full bg-obs-bg/50';
+        }
+
+        byId('obs-prev').addEventListener('click', function () {
+          slideIdx = (slideIdx + 1) % slides.length;
+          renderSlide();
+        });
+        byId('obs-next').addEventListener('click', function () {
+          slideIdx = (slideIdx + 1) % slides.length;
+          renderSlide();
+        });
+
+        portionBtns.forEach(function (btn) {
+          listen(btn, 'click', function () {
+            handlePortionSelect(btn.getAttribute('data-label') || '小份');
+          });
+        });
+
+        quickChips.forEach(function (chip) {
+          listen(chip, 'click', function () {
+            handlePortionSelect(chip.getAttribute('data-label') || '小份');
+          });
+        });
+
+        if (quickMultiToggle) {
+          listen(quickMultiToggle, 'click', function () {
+            multiSelectMode = !multiSelectMode;
+            quickMultiToggle.setAttribute('aria-pressed', multiSelectMode ? 'true' : 'false');
+            quickMultiToggle.classList.toggle('bg-obs-ink', multiSelectMode);
+            quickMultiToggle.classList.toggle('text-obs-bg', multiSelectMode);
+            quickMultiToggle.classList.toggle('border-obs-ink', multiSelectMode);
+            quickMultiToggle.classList.toggle('bg-obs-bg', !multiSelectMode);
+            quickMultiToggle.classList.toggle('text-obs-ink', !multiSelectMode);
+            quickMultiToggle.classList.toggle('border-obs-border', !multiSelectMode);
+            if (quickMultiLabel) {
+              quickMultiLabel.textContent = multiSelectMode ? '多选中' : '多选';
+            }
+            if (!multiSelectMode && selectedLabels.length > 1) {
+              selectedLabels = [lastFocusedLabel];
+              syncPortionUI(lastFocusedLabel);
+            }
+          });
+        }
+
+        const ingTrack = byId('ing-track');
+        const ingFadeRight = byId('ing-fade-right');
+        const ingScrollBtn = byId('ing-scroll-btn');
+        const ingSwipeHint = byId('ing-swipe-hint');
+        const ingDots = byId('ing-dots');
+        const ingDot0 = byId('ing-dot-0');
+        const ingDot1 = byId('ing-dot-1');
+
+        if (ingTrack) {
+          const hasMoreIng = ingTrack.querySelectorAll('.ing-card').length > 4;
+          if (ingSwipeHint) ingSwipeHint.classList.toggle('hidden', !hasMoreIng);
+          if (ingFadeRight) ingFadeRight.classList.toggle('hidden', !hasMoreIng);
+          if (ingDots) ingDots.classList.toggle('hidden', !hasMoreIng);
+          if (!hasMoreIng) {
+            ingTrack.classList.remove('grid-flow-col', 'auto-cols-[23.5%]', 'overflow-x-auto', 'snap-x', 'snap-mandatory', 'animate-track-peek');
+            ingTrack.classList.add('grid-cols-4');
+          }
+          if (ingScrollBtn) {
+            listen(ingScrollBtn, 'click', function () {
+              ingTrack.scrollBy({ left: 160, behavior: 'smooth' });
+            });
+          }
+          listen(ingTrack, 'scroll', function () {
+            const maxScroll = ingTrack.scrollWidth - ingTrack.clientWidth;
+            const scrolled = ingTrack.scrollLeft;
+            const pastHalf = maxScroll > 0 && scrolled > maxScroll * 0.45;
+            const atEnd = maxScroll > 0 && scrolled >= maxScroll - 8;
+
+            if (ingDot0 && ingDot1) {
+              ingDot0.className = pastHalf
+                ? 'w-1.5 h-1.5 rounded-full bg-obs-border transition-all duration-200'
+                : 'w-4 h-1.5 rounded-full bg-obs-ink transition-all duration-200';
+              ingDot1.className = pastHalf
+                ? 'w-4 h-1.5 rounded-full bg-obs-ink transition-all duration-200'
+                : 'w-1.5 h-1.5 rounded-full bg-obs-border transition-all duration-200';
+            }
+            if (ingFadeRight) {
+              ingFadeRight.classList.toggle('opacity-0', atEnd);
+              ingFadeRight.classList.toggle('pointer-events-none', atEnd);
+            }
+            if (ingSwipeHint && scrolled > 12) {
+              ingSwipeHint.querySelectorAll('.animate-swipe-nudge').forEach(function (el) {
+                el.classList.remove('animate-swipe-nudge');
+              });
+            }
+          });
+        }
+
+        const specTrack = byId('spec-track');
+        const specFadeRight = byId('spec-fade-right');
+        const specScrollBtn = byId('spec-scroll-btn');
+        const specSwipeHint = byId('spec-swipe-hint');
+        const specDots = byId('spec-dots');
+        const specDot0 = byId('spec-dot-0');
+        const specDot1 = byId('spec-dot-1');
+
+        if (specTrack) {
+          const hasMoreSpec = specTrack.querySelectorAll('.obs-spec-card').length > 4;
+          if (specSwipeHint) specSwipeHint.classList.toggle('hidden', !hasMoreSpec);
+          if (specFadeRight) specFadeRight.classList.toggle('hidden', !hasMoreSpec);
+          if (specDots) specDots.classList.toggle('hidden', !hasMoreSpec);
+          if (!hasMoreSpec) {
+            specTrack.classList.remove('grid-flow-col', 'auto-cols-[23.5%]', 'overflow-x-auto', 'snap-x', 'snap-mandatory', 'animate-track-peek');
+            specTrack.classList.add('grid-cols-4');
+          }
+          if (specScrollBtn) {
+            listen(specScrollBtn, 'click', function () {
+              specTrack.scrollBy({ left: 160, behavior: 'smooth' });
+            });
+          }
+          listen(specTrack, 'scroll', function () {
+            const maxScroll = specTrack.scrollWidth - specTrack.clientWidth;
+            const scrolled = specTrack.scrollLeft;
+            const pastHalf = maxScroll > 0 && scrolled > maxScroll * 0.45;
+            const atEnd = maxScroll > 0 && scrolled >= maxScroll - 8;
+
+            if (specDot0 && specDot1) {
+              specDot0.className = pastHalf
+                ? 'w-1.5 h-1.5 rounded-full bg-obs-border transition-all duration-200'
+                : 'w-4 h-1.5 rounded-full bg-obs-ink transition-all duration-200';
+              specDot1.className = pastHalf
+                ? 'w-4 h-1.5 rounded-full bg-obs-ink transition-all duration-200'
+                : 'w-1.5 h-1.5 rounded-full bg-obs-border transition-all duration-200';
+            }
+            if (specFadeRight) {
+              specFadeRight.classList.toggle('opacity-0', atEnd);
+              specFadeRight.classList.toggle('pointer-events-none', atEnd);
+            }
+            if (specSwipeHint && scrolled > 12) {
+              specSwipeHint.querySelectorAll('.animate-swipe-nudge').forEach(function (el) {
+                el.classList.remove('animate-swipe-nudge');
+              });
+            }
+          });
+        }
+
+        const portionTrack = byId('portion-track');
+        const portionFadeRight = byId('portion-fade-right');
+        const portionScrollBtn = byId('portion-scroll-btn');
+        const portionSwipeHint = byId('portion-swipe-hint');
+        const portionDot0 = byId('portion-dot-0');
+        const portionDot1 = byId('portion-dot-1');
+
+        if (portionTrack && portionScrollBtn) {
+          listen(portionScrollBtn, 'click', function () {
+            portionTrack.scrollBy({ left: 180, behavior: 'smooth' });
+          });
+
+          listen(portionTrack, 'scroll', function () {
+            const maxScroll = portionTrack.scrollWidth - portionTrack.clientWidth;
+            const scrolled = portionTrack.scrollLeft;
+            const pastHalf = maxScroll > 0 && scrolled > maxScroll * 0.45;
+            const atEnd = maxScroll > 0 && scrolled >= maxScroll - 8;
+
+            if (portionDot0 && portionDot1) {
+              portionDot0.className = pastHalf
+                ? 'w-1.5 h-1.5 rounded-full bg-obs-border transition-all duration-200'
+                : 'w-4 h-1.5 rounded-full bg-obs-ink transition-all duration-200';
+              portionDot1.className = pastHalf
+                ? 'w-4 h-1.5 rounded-full bg-obs-ink transition-all duration-200'
+                : 'w-1.5 h-1.5 rounded-full bg-obs-border transition-all duration-200';
+            }
+            if (portionFadeRight) {
+              portionFadeRight.classList.toggle('opacity-0', atEnd);
+              portionFadeRight.classList.toggle('pointer-events-none', atEnd);
+            }
+            if (portionSwipeHint && scrolled > 12) {
+              portionSwipeHint.querySelectorAll('.animate-swipe-nudge').forEach(function (el) {
+                el.classList.remove('animate-swipe-nudge');
+              });
+            }
+          });
+        }
+
+        const specDropdown = byId('spec-dropdown');
+        const specTitle = byId('spec-dropdown-title');
+        const specDropdownVal = byId('spec-dropdown-val');
+        const specSlider = byId('spec-slider');
+        const specMinLabel = byId('spec-min-label');
+        const specMidLabel = byId('spec-mid-label');
+        const specMaxLabel = byId('spec-max-label');
+        const specZeroBtn = byId('spec-zero-btn');
+        const specCloseBtn = byId('spec-close-btn');
+        let activeSpecCard = null;
+
+        const specTreeSlider = byId('spec-tree-slider');
+        const specRippleThumb = byId('spec-ripple-thumb');
+        const specRippleRing = byId('spec-ripple-ring');
+        const specThumbDot = byId('spec-thumb-dot');
+        const specBars = all('#spec-tree-bars .spec-bar');
+        let barRandomOffsets = Array.from({ length: specBars.length }, function () {
+          return Math.random() * 7;
+        });
+
+        function randomizeLandingBars() {
+          barRandomOffsets = Array.from({ length: specBars.length }, function () {
+            return Math.random() * 7;
+          });
+        }
+
+        function renderTreeSlider(ratio?: any, selected?: any) {
+          const clampedRatio = Math.max(0, Math.min(1, ratio));
+
+          if (specRippleThumb && specBars.length > 1) {
+            const firstBar = specBars[0];
+            const lastBar = specBars[specBars.length - 1];
+            const firstCenter = firstBar.offsetLeft + firstBar.offsetWidth / 2;
+            const lastCenter = lastBar.offsetLeft + lastBar.offsetWidth / 2;
+            if (lastCenter > firstCenter) {
+              specRippleThumb.style.left = (firstCenter + clampedRatio * (lastCenter - firstCenter)).toFixed(2) + 'px';
+            } else {
+              specRippleThumb.style.left = (clampedRatio * 100) + '%';
+            }
+          }
+          if (specRippleRing && specThumbDot) {
+            specRippleRing.classList.toggle('bg-obs-green/35', selected);
+            specRippleRing.classList.toggle('bg-red-500/35', !selected);
+            specThumbDot.classList.toggle('bg-obs-green', selected);
+            specThumbDot.classList.toggle('bg-red-600', !selected);
+          }
+
+          const total = specBars.length;
+          specBars.forEach(function (bar, idx) {
+            const base = 9 + (barRandomOffsets[idx] || 0);
+            const pos = total > 1 ? idx / (total - 1) : 0;
+            const dist = Math.abs(pos - clampedRatio);
+            const rippleLift = Math.exp(-(dist * dist) / 0.01);
+            bar.style.height = (base + rippleLift * 18).toFixed(1) + 'px';
+
+            bar.classList.remove('bg-obs-green', 'bg-red-600', 'bg-obs-border', 'w-1', 'w-1.5');
+            if (!selected && idx === 0) {
+              bar.classList.add('bg-red-600', 'w-1.5');
+            } else if (selected && pos <= clampedRatio + 0.015) {
+              bar.classList.add('bg-obs-green', 'w-1.5');
+            } else {
+              bar.classList.add('bg-obs-border', 'w-1');
+            }
+          });
+        }
+
+        function updateSpecCardUI(card?: any, grams?: any, exactRatio?: any) {
+          const selected = grams > 0;
+          const redMask = card.querySelector('.obs-red-mask');
+          const gramPill = card.querySelector('.obs-gram-pill');
+          const gramVal = card.querySelector('.obs-gram-val');
+
+          card.setAttribute('data-grams', String(grams));
+          gramVal.textContent = grams + 'g';
+
+          if (selected) {
+            card.classList.remove('border', 'border-obs-border');
+            card.classList.add('border-2', 'border-obs-green');
+            redMask.classList.add('hidden');
+            gramPill.classList.remove('bg-red-50', 'text-red-700');
+            gramPill.classList.add('bg-obs-green', 'text-obs-bg');
+          } else {
+            card.classList.remove('border-2', 'border-obs-green');
+            card.classList.add('border', 'border-obs-border');
+            redMask.classList.remove('hidden');
+            gramPill.classList.remove('bg-obs-green', 'text-obs-bg');
+            gramPill.classList.add('bg-red-50', 'text-red-700');
+          }
+
+          if (card === activeSpecCard) {
+            const min = Number(card.getAttribute('data-min') || 0);
+            const max = Number(card.getAttribute('data-max') || 30);
+            const ratio = typeof exactRatio === 'number'
+              ? exactRatio
+              : (max > min ? (grams - min) / (max - min) : 0);
+
+            specDropdownVal.textContent = selected ? grams + 'g' : '0g (未选)';
+            if (selected) {
+              specDropdownVal.classList.remove('bg-red-50', 'text-red-700');
+              specDropdownVal.classList.add('bg-obs-green', 'text-obs-bg');
+            } else {
+              specDropdownVal.classList.remove('bg-obs-green', 'text-obs-bg');
+              specDropdownVal.classList.add('bg-red-50', 'text-red-700');
+            }
+            renderTreeSlider(ratio, selected);
+          }
+
+          if (card.getAttribute('data-key') === 'chili' && !isCustomSpiceActive) {
+            const defGrams = Number(card.getAttribute('data-default') || 10);
+            if (grams === 0) {
+              setSpiceModeUI('none');
+            } else if (grams === defGrams) {
+              setSpiceModeUI('default');
+            } else {
+              setSpiceModeUI('custom');
+            }
+          }
+        }
+
+        let isCustomSpiceActive = false;
+        const spiceModeBtns = Array.from(all('.spice-mode-btn'));
+        const chiliCard = one('.obs-spec-card[data-key="chili"]');
+
+        function setSpiceModeUI(mode?: any) {
+          spiceModeBtns.forEach(function (btn) {
+            const active = btn.getAttribute('data-spice-mode') === mode;
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.classList.toggle('bg-obs-ink', active);
+            btn.classList.toggle('text-obs-bg', active);
+            btn.classList.toggle('font-bold', active);
+            btn.classList.toggle('shadow-sm', active);
+            btn.classList.toggle('text-obs-muted', !active);
+            btn.classList.toggle('font-semibold', !active);
+          });
+        }
+
+        function openSpecCard(card?: any) {
+          all('.obs-spec-card').forEach(function (c) {
+            c.setAttribute('aria-expanded', 'false');
+            c.querySelector('.obs-chevron').classList.remove('rotate-180');
+          });
+
+          activeSpecCard = card;
+          card.setAttribute('aria-expanded', 'true');
+          card.querySelector('.obs-chevron').classList.add('rotate-180');
+
+          const name = card.getAttribute('data-name') || '';
+          const min = Number(card.getAttribute('data-min') || 0);
+          const max = Number(card.getAttribute('data-max') || 30);
+          const grams = Number(card.getAttribute('data-grams') || 0);
+
+          specTitle.textContent = name + '克重调节';
+          specSlider.min = String(min);
+          specSlider.max = String(max);
+          specSlider.step = '1';
+          specSlider.value = String(grams);
+          specMinLabel.textContent = min + 'g';
+          specMidLabel.textContent = Math.round((min + max) / 2) + 'g';
+          specMaxLabel.textContent = max + 'g';
+
+          specDropdown.classList.remove('hidden');
+          randomizeLandingBars();
+          updateSpecCardUI(card, grams);
+        }
+
+        spiceModeBtns.forEach(function (btn) {
+          listen(btn, 'click', function () {
+            const mode = btn.getAttribute('data-spice-mode');
+            if (!chiliCard) return;
+
+            if (mode === 'none') {
+              isCustomSpiceActive = false;
+              setSpiceModeUI('none');
+              updateSpecCardUI(chiliCard, 0, 0);
+              if (activeSpecCard === chiliCard) {
+                closeSpecDropdown();
+              }
+            } else if (mode === 'default') {
+              isCustomSpiceActive = false;
+              setSpiceModeUI('default');
+              const defGrams = Number(chiliCard.getAttribute('data-default') || 10);
+              updateSpecCardUI(chiliCard, defGrams);
+            } else if (mode === 'custom') {
+              isCustomSpiceActive = true;
+              setSpiceModeUI('custom');
+              const curGrams = Number(chiliCard.getAttribute('data-grams') || 0);
+              if (curGrams === 0) {
+                const defGrams = Number(chiliCard.getAttribute('data-default') || 10);
+                chiliCard.setAttribute('data-grams', String(defGrams));
+              }
+              openSpecCard(chiliCard);
+              isCustomSpiceActive = false;
+            }
+          });
+        });
+
+        function closeSpecDropdown() {
+          specDropdown.classList.add('hidden');
+          all('.obs-spec-card').forEach(function (c) {
+            c.setAttribute('aria-expanded', 'false');
+            c.querySelector('.obs-chevron').classList.remove('rotate-180');
+          });
+          activeSpecCard = null;
+        }
+
+        all('.obs-spec-card').forEach(function (card) {
+          listen(card, 'click', function () {
+            if (activeSpecCard === card && !specDropdown.classList.contains('hidden')) {
+              closeSpecDropdown();
+              return;
+            }
+            openSpecCard(card);
+          });
+        });
+
+        let currentRatio = 0;
+        let targetRatio = 0;
+        let dampFrameId = null;
+        let isDraggingSlider = false;
+
+        function runDampedLoop() {
+          if (!activeSpecCard) {
+            dampFrameId = null;
+            return;
+          }
+          const diff = targetRatio - currentRatio;
+          const damping = isDraggingSlider ? 0.34 : 0.2;
+          if (Math.abs(diff) < 0.001) {
+            currentRatio = targetRatio;
+            const min = Number(activeSpecCard.getAttribute('data-min') || 0);
+            const max = Number(activeSpecCard.getAttribute('data-max') || 30);
+            const grams = Math.round(min + currentRatio * (max - min));
+            specSlider.value = String(grams);
+            updateSpecCardUI(activeSpecCard, grams, currentRatio);
+            dampFrameId = null;
+            return;
+          }
+          currentRatio += diff * damping;
+          const min = Number(activeSpecCard.getAttribute('data-min') || 0);
+          const max = Number(activeSpecCard.getAttribute('data-max') || 30);
+          const grams = Math.round(min + currentRatio * (max - min));
+          specSlider.value = String(grams);
+          updateSpecCardUI(activeSpecCard, grams, currentRatio);
+          dampFrameId = frame(runDampedLoop);
+        }
+
+        function setTargetFromPointer(clientX?: any, snapToDetent?: any) {
+          if (!activeSpecCard || !specTreeSlider) return;
+          const rect = specTreeSlider.getBoundingClientRect();
+          let rawRatio = rect.width > 0 ? Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)) : 0;
+          const min = Number(activeSpecCard.getAttribute('data-min') || 0);
+          const max = Number(activeSpecCard.getAttribute('data-max') || 30);
+          const step = Number(activeSpecCard.getAttribute('data-step') || 5);
+          const rawGrams = min + rawRatio * (max - min);
+          const snappedGrams = Math.round(rawGrams / step) * step;
+          const snappedRatio = max > min ? (snappedGrams - min) / (max - min) : 0;
+
+          if (snapToDetent) {
+            targetRatio = snappedRatio;
+            randomizeLandingBars();
+          } else {
+            // Subtle magnetic pull toward nearest 5g detent while dragging
+            const distToDetent = Math.abs(rawRatio - snappedRatio);
+            const pull = distToDetent < 0.04 ? 0.45 : 0;
+            targetRatio = rawRatio + (snappedRatio - rawRatio) * pull;
+          }
+
+          if (!dampFrameId) {
+            dampFrameId = frame(runDampedLoop);
+          }
+        }
+
+        if (specTreeSlider) {
+          listen(specTreeSlider, 'pointerdown', function (e) {
+            if (activeSpecCard) {
+              const min = Number(activeSpecCard.getAttribute('data-min') || 0);
+              const max = Number(activeSpecCard.getAttribute('data-max') || 30);
+              const grams = Number(activeSpecCard.getAttribute('data-grams') || 0);
+              currentRatio = max > min ? (grams - min) / (max - min) : 0;
+            }
+            isDraggingSlider = true;
+            specTreeSlider.setPointerCapture(e.pointerId);
+            setTargetFromPointer(e.clientX, false);
+          });
+          listen(specTreeSlider, 'pointermove', function (e) {
+            if (!isDraggingSlider) return;
+            setTargetFromPointer(e.clientX, false);
+          });
+          listen(specTreeSlider, 'pointerup', function (e) {
+            if (!isDraggingSlider) return;
+            isDraggingSlider = false;
+            setTargetFromPointer(e.clientX, true);
+          });
+          listen(specTreeSlider, 'pointercancel', function (e) {
+            if (!isDraggingSlider) return;
+            isDraggingSlider = false;
+            setTargetFromPointer(e.clientX, true);
+          });
+        }
+
+        listen(specSlider, 'input', function () {
+          if (activeSpecCard) {
+            updateSpecCardUI(activeSpecCard, Number(specSlider.value));
+          }
+        });
+
+        listen(specZeroBtn, 'click', function () {
+          if (activeSpecCard) {
+            specSlider.value = '0';
+            updateSpecCardUI(activeSpecCard, 0);
+          }
+        });
+
+        listen(specCloseBtn, 'click', closeSpecDropdown);
+
+        byId('obs-minus').addEventListener('click', function () {
+          if (qty > 1) {
+            qty -= 1;
+            byId('obs-qty').textContent = String(qty);
+            updatePrices();
+          }
+        });
+
+        byId('obs-plus').addEventListener('click', function () {
+          qty += 1;
+          byId('obs-qty').textContent = String(qty);
+          updatePrices();
+        });
+
+        const breakdownSheet = byId('breakdown-sheet');
+        const toggleBreakdownBtn = byId('toggle-breakdown-btn');
+        const breakdownArrow = byId('breakdown-arrow');
+        const closeBreakdownBtn = byId('close-breakdown-btn');
+
+        function setBreakdownOpen(open?: any) {
+          breakdownSheet.classList.toggle('hidden', !open);
+          toggleBreakdownBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          breakdownArrow.classList.toggle('rotate-180', open);
+        }
+
+        listen(toggleBreakdownBtn, 'click', function () {
+          const isOpen = !breakdownSheet.classList.contains('hidden');
+          setBreakdownOpen(!isOpen);
+        });
+
+        listen(closeBreakdownBtn, 'click', function () {
+          setBreakdownOpen(false);
+        });
+
+        listen(breakdownSheet, 'click', function (e) {
+          if (e.target === breakdownSheet) {
+            setBreakdownOpen(false);
+          }
+        });
+
+        const dishTitleSection = byId('dish-title-section');
+        const heroScrollGuide = byId('hero-scroll-guide');
+
+        function scrollToDishTitle() {
+          if (!dishTitleSection) return;
+          const headerOffset = 58;
+          const targetY = dishTitleSection.getBoundingClientRect().top + window.scrollY - headerOffset;
+          window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+        }
+
+        if (heroScrollGuide) {
+          listen(heroScrollGuide, 'click', scrollToDishTitle);
+        }
+
+        if (dishTitleSection && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          later(function () {
+            if (window.scrollY < 16) {
+              scrollToDishTitle();
+            }
+          }, 900);
+        }
+
+        const addCartBtn = byId('obs-add-cart-btn');
+        const addCartIcon = byId('obs-add-cart-icon');
+        const cartToast = byId('obs-cart-toast');
+        const cartToastText = byId('obs-cart-toast-text');
+        let cartBusy = false;
+        let toastTimer = null;
+
+        if (addCartBtn && addCartIcon && addCartLabel) {
+          listen(addCartBtn, 'click', function () {
+            if (cartBusy) return;
+            cartBusy = true;
+            addCartBtn.setAttribute('aria-busy', 'true');
+            addCartBtn.disabled = true;
+            addCartIcon.textContent = 'progress_activity';
+            addCartIcon.classList.add('animate-obs-spin');
+            addCartLabel.textContent = '正在加入...';
+            triggerTopLoader();
+
+            later(function () {
+              addCartIcon.classList.remove('animate-obs-spin');
+              addCartIcon.textContent = 'check_circle';
+              addCartBtn.classList.remove('bg-obs-ink');
+              addCartBtn.classList.add('bg-obs-green');
+              addCartLabel.textContent = '已加入餐车';
+
+              if (cartToast && cartToastText) {
+                const summary = selectedLabels.join('+') + ' ×' + qty;
+                cartToastText.textContent = '已加入红烧牛肉面 (' + summary + ')';
+                cartToast.classList.remove('hidden');
+                if (toastTimer) window.clearTimeout(toastTimer);
+                toastTimer = later(function () {
+                  cartToast.classList.add('hidden');
+                }, 2200);
+              }
+
+              later(function () {
+                addCartBtn.disabled = false;
+                addCartBtn.removeAttribute('aria-busy');
+                addCartBtn.classList.remove('bg-obs-green');
+                addCartBtn.classList.add('bg-obs-ink');
+                addCartIcon.textContent = 'shopping_bag';
+                const totalBowls = (selectedLabels.length || 1) * qty;
+                addCartLabel.textContent = totalBowls > 1 ? '加入购物车 (' + totalBowls + ')' : '加入购物车';
+                cartBusy = false;
+              }, 1300);
+            }, 550);
+          });
+        }
+
+  return function dispose() {
+    listeners.forEach((off) => off());
+    timers.forEach((id) => window.clearTimeout(id));
+    frames.forEach((id) => window.cancelAnimationFrame(id));
+  };
+}
+
+/** 组件内使用：挂载后初始化，卸载时清理 */
+export function useDishSpecSheetEngine(active: boolean) {
+  useEffect(() => {
+    if (!active) return;
+    let dispose: Disposer | undefined;
+    // 等 DOM 真正插入后再跑（dangerouslySetInnerHTML 在 commit 阶段完成）
+    const id = window.setTimeout(() => {
+      try {
+        dispose = mountDishSpecSheetEngine();
+      } catch (err) {
+        console.error('[DishSpecSheet] 引擎初始化失败', err);
+      }
+    }, 0);
+    return () => {
+      window.clearTimeout(id);
+      dispose?.();
+    };
+  }, [active]);
+}

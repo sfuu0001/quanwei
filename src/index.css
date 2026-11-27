@@ -1703,6 +1703,16 @@ html[data-embed-lite='1'] *::after {
    ✅ INDUSTRIAL PRECISION CONSOLE — 商家端总控 全渠道供售与营业打样主控矩阵
    ============================================================================ */
 @theme {
+  /* 菜品规格选择界面（2026-11-28 设计稿接入）—— obs-* 语义色，仅该界面使用 */
+  --color-obs-bg: #FFFFFF;
+  --color-obs-surface: #F7F8FA;
+  --color-obs-chip: #F2F4F7;
+  --color-obs-ink: #0F131A;
+  --color-obs-muted: #6B7280;
+  --color-obs-border: #E5E7EB;
+  --color-obs-amber: #B45309;
+  --color-obs-green: #15803D;
+
   --color-console-bg: #f7f7f5;
   --color-console-card: #FFFFFF;
   --color-console-dark: #001020;
