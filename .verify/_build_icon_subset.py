@@ -35,6 +35,10 @@ names = set()
 pat = re.compile(r'material-symbols-outlined[^>]*>\s*([a-z0-9_]{2,60})\s*<')
 # 动态图标名：数据对象里的 icon / iconName / symbol / glyph 字段
 pat_dyn = re.compile(r'(?:icon|iconName|symbol|glyph)\s*[:=]\s*[\'"]([a-z0-9_]{2,60})[\'"]')
+# 引擎里运行时写入的图标名（textContent = 'xxx' / textContent = "xxx"）
+pat_txt = re.compile(r'textContent\s*=\s*[\'"]([a-z0-9_]{2,60})[\'"]')
+# 兜底：交互过程中会换的图标，静态扫不到的在这里显式列出
+MANUAL_ICONS = {'progress_activity', 'check_circle', 'shopping_bag', 'block', 'storefront'}
 
 files = []
 for ext in ('tsx', 'ts', 'jsx', 'js'):
@@ -54,6 +58,9 @@ for f in files:
     d2 = pat_dyn.findall(text)
     dyn += len(d2)
     names.update(d2)
+    names.update(pat_txt.findall(text))
+
+names.update(MANUAL_ICONS)
 
 print('扫描文件 %d 个，图标名 %d 个（静态 %d / 数据字段 %d）'
       % (len(files), len(names), stat, dyn))

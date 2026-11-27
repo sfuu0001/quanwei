@@ -2,12 +2,39 @@
    来源：设计稿内置脚本（原 IIFE），此处包成 init 函数：
      · addEventListener 统一登记，卸载时成对移除
      · setTimeout / requestAnimationFrame 统一登记，卸载时取消
-   仅运行本组件内的 DOM 逻辑，不接任何业务数据。 */
+   2026-11-28 接线：数据由 model 注入，价格口径与旧 DishDetailModal 一致，
+   加购时通过 actions.onAddToCart 回调业务层。 */
 import { useEffect } from 'react';
+import type { SpecSheetModel } from './model';
 
 type Disposer = () => void;
 
-export function mountDishSpecSheetEngine(): Disposer {
+export interface SpecAddLine {
+  portionId: string;
+  portionLabel: string;
+  options: Record<string, string>;
+  total: number;
+}
+
+export interface SpecAddPayload {
+  qty: number;
+  lines: SpecAddLine[];
+  summary: string;
+}
+
+export interface SpecSheetActions {
+  onAddToCart?: (payload: SpecAddPayload) => void;
+  onOpenQr?: () => void;
+  onSwitchToPickup?: () => void;
+  /** 领券：返回业务层结果（失败要拦下 UI） */
+  onClaimCoupon?: (code: string) => { success: boolean; message?: string } | void;
+  onToast?: (title: string, desc?: string) => void;
+}
+
+export function mountDishSpecSheetEngine(
+  model: SpecSheetModel,
+  actions: SpecSheetActions = {},
+): Disposer {
   const listeners: Array<() => void> = [];
   const timers: number[] = [];
   const frames: number[] = [];
@@ -55,22 +82,42 @@ export function mountDishSpecSheetEngine(): Disposer {
         });
         all('.claim-coupon').forEach(function (btn) {
           listen(btn, 'click', function () {
-            btn.textContent = '已领取';
+            if (btn.getAttribute('data-claimed') === '1') return;
+            const code = btn.getAttribute('data-code') || '';
+            const res = actions.onClaimCoupon ? actions.onClaimCoupon(code) : undefined;
+            if (res && res.success === false) {
+              actions.onToast && actions.onToast('领取失败', res.message);
+              return;
+            }
+            btn.textContent = '已在券包';
+            btn.setAttribute('data-claimed', '1');
             btn.classList.remove('bg-obs-ink', 'text-obs-bg');
             btn.classList.add('bg-obs-bg', 'border', 'border-obs-border', 'text-obs-muted');
+            actions.onToast && actions.onToast('领取成功', '已放入可用券包');
           });
         });
-        const slides = [
-          { src: '/img/dish-noodle-braised-beef.webp', caption: '主图', counter: '1/2' },
-          { src: '/img/dish-noodle-beef-offal.webp', caption: '现熬骨汤', counter: '2/2' }
-        ];
+        const slides = model.slides.map(function (s, i) {
+          return { src: s.src, caption: s.caption, counter: (i + 1) + '/' + model.slides.length };
+        });
         let slideIdx = 0;
-        let basePrice = 10;
-        let origBase = 12.5;
+        const basePrice = model.basePrice;
+        const origBase = model.origBase;
+        const channelDiscount = model.channelDiscount;
         let multiSelectMode = false;
-        let selectedLabels = ['小份'];
-        let lastFocusedLabel = '小份';
+        const defaultPortion = model.portions.filter(function (p) { return p.isDefault && !p.disabled; })[0]
+          || model.portions.filter(function (p) { return !p.disabled; })[0]
+          || model.portions[0];
+        let selectedLabels = [defaultPortion ? defaultPortion.label : ''];
+        let lastFocusedLabel = defaultPortion ? defaultPortion.label : '';
         let qty = 1;
+
+        // 规格选项（加料 / 口味 / 出餐方式 / 辣度）：组内单选，组间独立
+        const optionState: Record<string, string> = {};
+        model.optionGroups.forEach(function (g) {
+          const first = g.choices.filter(function (c) { return c.label === g.defaultLabel; })[0] || g.choices[0];
+          if (first) optionState[g.name] = first.label;
+        });
+        const remarkState: string[] = [];
 
         const portionBtns = Array.from(all('.obs-portion'));
         const quickChips = Array.from(all('.quick-portion-chip'));
@@ -82,8 +129,43 @@ export function mountDishSpecSheetEngine(): Disposer {
           const btn = portionBtns.find(function (b) { return b.getAttribute('data-label') === label; });
           return {
             extra: btn ? Number(btn.getAttribute('data-extra') || 0) : 0,
+            id: btn ? (btn.getAttribute('data-id') || '') : '',
             ingredients: btn ? (btn.getAttribute('data-ingredients') || '').split('|') : []
           };
+        }
+
+        /** 选项加价：所选每个选项组当前项的 extraPrice 之和（按份计） */
+        function optionsExtra() {
+          let sum = 0;
+          model.optionGroups.forEach(function (g) {
+            const picked = optionState[g.name];
+            const hit = g.choices.filter(function (c) { return c.label === picked; })[0];
+            if (hit) sum += Number(hit.extraPrice) || 0;
+          });
+          return sum;
+        }
+
+        /** 组装购物车选项串：键必须稳定，值要顾客可读 */
+        function buildOptions(label: string) {
+          const opts: Record<string, string> = {};
+          if (label) opts['规格'] = label;
+          model.optionGroups.forEach(function (g) {
+            const picked = optionState[g.name];
+            if (picked) opts[g.name] = picked;
+          });
+          model.weights.forEach(function (w) {
+            const btn = one('.obs-spec-card[data-key="' + w.id + '"]');
+            const grams = btn ? Number(btn.getAttribute('data-grams') || 0) : w.grams;
+            // 购物车只渲染选项「值」，所以值要自解释：辣椒10g / 不加香菜
+            opts[w.name] = grams > 0 ? w.name + grams + 'g' : '不加' + w.name;
+          });
+          if (remarkState.length > 0) opts['备注'] = remarkState.join('、');
+          return opts;
+        }
+
+        /** 单份单价：基准价 + 规格加价 − 渠道立减 + 选项加价 */
+        function unitPriceOf(label: string) {
+          return Math.max(0, basePrice + getPortionData(label).extra - channelDiscount + optionsExtra());
         }
 
         const topLoaderBar = byId('obs-top-loader-bar');
@@ -104,9 +186,16 @@ export function mountDishSpecSheetEngine(): Disposer {
         function updatePrices() {
           const count = selectedLabels.length || 1;
           const focusData = getPortionData(lastFocusedLabel);
-          const unit = basePrice + focusData.extra;
+          const optExtra = optionsExtra();
+
+          // 单份单价 = 基准价 + 规格加价 − 渠道立减 + 选项加价（与旧弹窗同口径）
+          const unit = Math.max(0, basePrice + focusData.extra - channelDiscount + optExtra);
           const orig = origBase + focusData.extra;
-          const discount = ((unit / orig) * 10).toFixed(1).replace(/\.0$/, '');
+          // 折扣只看菜品本身的划线价，不因加料/规格加价而漂移
+          const baseDiscount = Math.max(0, origBase - basePrice);
+          const discount = baseDiscount > 0 && origBase > 0
+            ? (Math.max(0, basePrice - channelDiscount) / origBase * 10).toFixed(1).replace(/\.0$/, '')
+            : '';
 
           let sumExtra = 0;
           selectedLabels.forEach(function (lbl) {
@@ -115,32 +204,55 @@ export function mountDishSpecSheetEngine(): Disposer {
 
           const totalOrig = origBase * count * qty;
           const totalExtra = sumExtra * qty;
-          const totalSaved = (origBase - basePrice) * count * qty;
-          const finalTotal = (basePrice * count + sumExtra) * qty;
-          const extraSign = totalExtra >= 0 ? '+¥' : '-¥';
+          const totalOption = optExtra * count * qty;
+          const totalChannel = channelDiscount * count * qty;
+          const totalBaseDiscount = baseDiscount * count * qty;
+          const finalTotal = Math.max(
+            0,
+            (basePrice - channelDiscount) * count * qty + (sumExtra + optExtra * count) * qty,
+          );
+          const totalSaved = totalBaseDiscount + totalChannel;
           const portionSummary = selectedLabels.join(' + ');
 
           const unitEl = byId('obs-unit-price');
           const totalEl = byId('obs-total');
-          unitEl.textContent = '¥' + unit.toFixed(2);
-          byId('obs-orig-price').textContent = '¥' + orig.toFixed(2);
-          byId('obs-discount-tag').textContent = discount + '折';
-          totalEl.textContent = '¥' + finalTotal.toFixed(2);
+          if (unitEl) unitEl.textContent = '¥' + unit.toFixed(2);
+          const origEl = byId('obs-orig-price');
+          if (origEl) origEl.textContent = '¥' + orig.toFixed(2);
+          const tagEl = byId('obs-discount-tag');
+          if (tagEl) {
+            if (discount) tagEl.textContent = discount + '折';
+            else tagEl.classList.add('hidden');
+          }
+          if (totalEl) totalEl.textContent = '¥' + finalTotal.toFixed(2);
           animatePricePop(unitEl);
           animatePricePop(totalEl);
-          byId('obs-saved-inline').textContent = count > 1
-            ? '已选' + count + '种 · 省¥' + totalSaved.toFixed(2)
-            : '已省¥' + totalSaved.toFixed(2);
+          const savedEl = byId('obs-saved-inline');
+          if (savedEl) {
+            savedEl.textContent = count > 1
+              ? '已选' + count + '种 · 省¥' + totalSaved.toFixed(2)
+              : '已省¥' + totalSaved.toFixed(2);
+          }
 
-          byId('bd-discount-badge').textContent = discount + '折';
-          byId('bd-qty-label').textContent = count > 1 ? '×' + qty + '组 (' + (count * qty) + '碗)' : '×' + qty;
-          byId('bd-orig-total').textContent = '¥' + totalOrig.toFixed(2);
-          byId('bd-portion-label').textContent = '(' + portionSummary + ')';
-          byId('bd-extra-total').textContent = extraSign + Math.abs(totalExtra).toFixed(2);
-          byId('bd-discount-saved').textContent = '-¥' + totalSaved.toFixed(2);
-          byId('bd-final-total').textContent = '¥' + finalTotal.toFixed(2);
+          const bdBadge = byId('bd-discount-badge');
+          if (bdBadge) {
+            if (discount) bdBadge.textContent = discount + '折';
+            else bdBadge.classList.add('hidden');
+          }
+          const setIf = function (id: string, v: string) {
+            const el = byId(id);
+            if (el) el.textContent = v;
+          };
+          setIf('bd-qty-label', count > 1 ? '×' + qty + '组 (' + (count * qty) + '碗)' : '×' + qty);
+          setIf('bd-orig-total', '¥' + totalOrig.toFixed(2));
+          setIf('bd-portion-label', '(' + portionSummary + ')');
+          setIf('bd-extra-total', (totalExtra >= 0 ? '+¥' : '-¥') + Math.abs(totalExtra).toFixed(2));
+          setIf('bd-option-total', '+¥' + totalOption.toFixed(2));
+          setIf('bd-channel-saved', '-¥' + totalChannel.toFixed(2));
+          setIf('bd-discount-saved', (totalBaseDiscount > 0 ? '-¥' : '¥') + totalBaseDiscount.toFixed(2));
+          setIf('bd-final-total', '¥' + finalTotal.toFixed(2));
 
-          if (addCartLabel) {
+          if (addCartLabel && !model.soldOut && !model.outOfRange) {
             const totalBowls = count * qty;
             addCartLabel.textContent = totalBowls > 1 ? '加入购物车 (' + totalBowls + ')' : '加入购物车';
           }
@@ -163,6 +275,14 @@ export function mountDishSpecSheetEngine(): Disposer {
               sub.classList.toggle('opacity-80', active);
               sub.classList.toggle('text-obs-muted', !active);
             }
+            const check = b.querySelector('.obs-check');
+            if (check) check.classList.toggle('hidden', !active);
+            const tag = b.querySelector('.obs-price-tag');
+            if (tag) {
+              tag.classList.toggle('text-obs-amber', !active && !tag.textContent?.startsWith('-'));
+              tag.classList.toggle('text-obs-green', !active && Boolean(tag.textContent?.startsWith('-')));
+              tag.classList.toggle('text-obs-bg', active);
+            }
           });
 
           quickChips.forEach(function (chip) {
@@ -183,10 +303,11 @@ export function mountDishSpecSheetEngine(): Disposer {
           if (ingPortionEl) {
             ingPortionEl.textContent = selectedLabels.length > 1 ? selectedLabels.join(' + ') : lastFocusedLabel;
           }
-          const ingIds = ['ing-noodles-qty', 'ing-beef-qty', 'ing-broth-qty', 'ing-greens-qty'];
-          ingIds.forEach(function (id, idx) {
-            const el = byId(id);
-            if (el && focusData.ingredients[idx]) el.textContent = focusData.ingredients[idx];
+          // 配料用量随份量走：按卡片顺序取该规格的用量数组（数量由数据决定，不再写死 4 个 id）
+          all('.ing-card').forEach(function (card, idx) {
+            const qty = focusData.ingredients[idx];
+            const el = card.querySelector('.obs-ing-qty');
+            if (el && qty) el.textContent = qty;
           });
 
           updatePrices();
@@ -213,21 +334,35 @@ export function mountDishSpecSheetEngine(): Disposer {
 
         function renderSlide() {
           const s = slides[slideIdx];
-          byId('obs-img').src = s.src;
-          byId('obs-caption').textContent = s.caption;
-          byId('obs-counter').textContent = s.counter;
-          byId('obs-dot-0').className = slideIdx === 0 ? 'w-3.5 h-1.5 rounded-full bg-obs-bg' : 'w-1.5 h-1.5 rounded-full bg-obs-bg/50';
-          byId('obs-dot-1').className = slideIdx === 1 ? 'w-3.5 h-1.5 rounded-full bg-obs-bg' : 'w-1.5 h-1.5 rounded-full bg-obs-bg/50';
+          if (!s) return;
+          const img = byId('obs-img');
+          if (img) {
+            img.src = s.src;
+            img.alt = model.dishName;
+          }
+          const cap = byId('obs-caption');
+          if (cap) cap.textContent = s.caption;
+          const counter = byId('obs-counter');
+          if (counter) counter.textContent = s.counter;
+          all('.obs-dot').forEach(function (d, i) {
+            d.className = i === slideIdx ? 'obs-dot w-3.5 h-1.5 rounded-full bg-obs-bg' : 'obs-dot w-1.5 h-1.5 rounded-full bg-obs-bg/50';
+          });
         }
 
-        byId('obs-prev').addEventListener('click', function () {
-          slideIdx = (slideIdx + 1) % slides.length;
-          renderSlide();
-        });
-        byId('obs-next').addEventListener('click', function () {
-          slideIdx = (slideIdx + 1) % slides.length;
-          renderSlide();
-        });
+        const prevBtn = byId('obs-prev');
+        const nextBtn = byId('obs-next');
+        if (prevBtn) {
+          listen(prevBtn, 'click', function () {
+            slideIdx = (slideIdx - 1 + slides.length) % slides.length;
+            renderSlide();
+          });
+        }
+        if (nextBtn) {
+          listen(nextBtn, 'click', function () {
+            slideIdx = (slideIdx + 1) % slides.length;
+            renderSlide();
+          });
+        }
 
         portionBtns.forEach(function (btn) {
           listen(btn, 'click', function () {
@@ -240,6 +375,56 @@ export function mountDishSpecSheetEngine(): Disposer {
             handlePortionSelect(chip.getAttribute('data-label') || '小份');
           });
         });
+
+        // 规格选项（加料 / 口味 / 出餐方式 / 辣度）：同组内单选
+        all('.obs-option-chip').forEach(function (chip) {
+          listen(chip, 'click', function () {
+            const gi = Number(chip.getAttribute('data-group') || 0);
+            const group = model.optionGroups[gi];
+            if (!group) return;
+            const label = chip.getAttribute('data-label') || '';
+            optionState[group.name] = label;
+            all('.obs-option-chip[data-group="' + gi + '"]').forEach(function (c) {
+              const on = c === chip;
+              c.setAttribute('aria-pressed', on ? 'true' : 'false');
+              c.classList.toggle('bg-obs-ink', on);
+              c.classList.toggle('text-obs-bg', on);
+              c.classList.toggle('border-obs-ink', on);
+              c.classList.toggle('font-bold', on);
+              c.classList.toggle('bg-obs-bg', !on);
+              c.classList.toggle('text-obs-ink', !on);
+              c.classList.toggle('border-obs-border', !on);
+              c.classList.toggle('font-semibold', !on);
+            });
+            updatePrices();
+          });
+        });
+
+        // 特别偏好（备注）：可多选
+        all('.obs-remark-chip').forEach(function (chip) {
+          listen(chip, 'click', function () {
+            const text = chip.getAttribute('data-remark') || '';
+            const idx = remarkState.indexOf(text);
+            if (idx >= 0) remarkState.splice(idx, 1);
+            else remarkState.push(text);
+            const on = remarkState.indexOf(text) >= 0;
+            chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+            chip.classList.toggle('bg-obs-ink', on);
+            chip.classList.toggle('text-obs-bg', on);
+            chip.classList.toggle('border-obs-ink', on);
+            chip.classList.toggle('bg-obs-bg', !on);
+            chip.classList.toggle('text-obs-ink', !on);
+            chip.classList.toggle('border-obs-border', !on);
+          });
+        });
+
+        // 菜品专属二维码
+        const qrBtn = byId('obs-qr-btn');
+        if (qrBtn && actions.onOpenQr) {
+          listen(qrBtn, 'click', function () {
+            actions.onOpenQr && actions.onOpenQr();
+          });
+        }
 
         if (quickMultiToggle) {
           listen(quickMultiToggle, 'click', function () {
@@ -779,9 +964,27 @@ export function mountDishSpecSheetEngine(): Disposer {
         let cartBusy = false;
         let toastTimer = null;
 
+        // 售罄 / 超出配送范围：先把底部按钮锁掉，避免顾客点了才发现下不了单
+        if (model.soldOut) {
+          if (addCartBtn) {
+            addCartBtn.disabled = true;
+            addCartBtn.classList.remove('bg-obs-ink');
+            addCartBtn.classList.add('bg-obs-muted', 'cursor-not-allowed');
+          }
+          if (addCartLabel) addCartLabel.textContent = '已售罄';
+          if (addCartIcon) addCartIcon.textContent = 'block';
+        } else if (model.outOfRange) {
+          if (addCartLabel) addCartLabel.textContent = '超出配送范围 · 改自提';
+          if (addCartIcon) addCartIcon.textContent = 'storefront';
+        }
+
         if (addCartBtn && addCartIcon && addCartLabel) {
           listen(addCartBtn, 'click', function () {
-            if (cartBusy) return;
+            if (cartBusy || model.soldOut) return;
+            if (model.outOfRange) {
+              actions.onSwitchToPickup && actions.onSwitchToPickup();
+              return;
+            }
             cartBusy = true;
             addCartBtn.setAttribute('aria-busy', 'true');
             addCartBtn.disabled = true;
@@ -789,6 +992,20 @@ export function mountDishSpecSheetEngine(): Disposer {
             addCartIcon.classList.add('animate-obs-spin');
             addCartLabel.textContent = '正在加入...';
             triggerTopLoader();
+
+            // 组装业务载荷：每个选中规格各一行（多选时逐行入车）
+            const lines = selectedLabels.map(function (label) {
+              const p = getPortionData(label);
+              return {
+                portionId: p.id,
+                portionLabel: label,
+                options: buildOptions(label),
+                total: Number((unitPriceOf(label) * qty).toFixed(2)),
+              };
+            });
+            const grandTotal = lines.reduce(function (s, l) { return s + l.total; }, 0);
+            const summary = selectedLabels.join('+') + ' ×' + qty + ' · ¥' + grandTotal.toFixed(2);
+            actions.onAddToCart && actions.onAddToCart({ qty, lines, summary });
 
             later(function () {
               addCartIcon.classList.remove('animate-obs-spin');
@@ -798,8 +1015,7 @@ export function mountDishSpecSheetEngine(): Disposer {
               addCartLabel.textContent = '已加入餐车';
 
               if (cartToast && cartToastText) {
-                const summary = selectedLabels.join('+') + ' ×' + qty;
-                cartToastText.textContent = '已加入红烧牛肉面 (' + summary + ')';
+                cartToastText.textContent = '已加入' + model.dishName + ' (' + summary + ')';
                 cartToast.classList.remove('hidden');
                 if (toastTimer) window.clearTimeout(toastTimer);
                 toastTimer = later(function () {
@@ -821,6 +1037,10 @@ export function mountDishSpecSheetEngine(): Disposer {
           });
         }
 
+        // 初始渲染：把设计稿里的静态文案换成真实数据
+        renderSlide();
+        syncPortionUI(lastFocusedLabel);
+
   return function dispose() {
     listeners.forEach((off) => off());
     timers.forEach((id) => window.clearTimeout(id));
@@ -828,15 +1048,20 @@ export function mountDishSpecSheetEngine(): Disposer {
   };
 }
 
-/** 组件内使用：挂载后初始化，卸载时清理 */
-export function useDishSpecSheetEngine(active: boolean) {
+/** 组件内使用：DOM 就绪后初始化，DOM 重建或卸载时清理 */
+export function useDishSpecSheetEngine(
+  active: boolean,
+  model: SpecSheetModel | null,
+  actions: SpecSheetActions = {},
+  htmlKey = '',
+) {
   useEffect(() => {
-    if (!active) return;
+    if (!active || !model) return;
     let dispose: Disposer | undefined;
     // 等 DOM 真正插入后再跑（dangerouslySetInnerHTML 在 commit 阶段完成）
     const id = window.setTimeout(() => {
       try {
-        dispose = mountDishSpecSheetEngine();
+        dispose = mountDishSpecSheetEngine(model, actions);
       } catch (err) {
         console.error('[DishSpecSheet] 引擎初始化失败', err);
       }
@@ -845,5 +1070,7 @@ export function useDishSpecSheetEngine(active: boolean) {
       window.clearTimeout(id);
       dispose?.();
     };
-  }, [active]);
+    // htmlKey 变化 = innerHTML 被整体替换，旧监听全部失效，必须重挂
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, htmlKey]);
 }

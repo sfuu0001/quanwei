@@ -1,6 +1,10 @@
 /* 菜品规格选择界面（设计稿自带样式）
    仅 .material-symbols-outlined / .no-scrollbar 作用域化，其余类名本就唯一。 */
 .dish-spec-sheet .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+/* 上面的 display 会压过 Tailwind 的 .hidden，这里补一条同等优先级的隐藏规则 */
+.dish-spec-sheet .material-symbols-outlined.hidden { display: none !important; }
+/* inline-flex / grid 等工具类的声明序在 .hidden 之后，会把隐藏顶掉；作用域内统一兜底 */
+.dish-spec-sheet .hidden { display: none !important; }
     .dish-spec-sheet .no-scrollbar::-webkit-scrollbar { display: none; }
     .dish-spec-sheet .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes swipe-nudge {

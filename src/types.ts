@@ -128,6 +128,34 @@ export interface DishVariant {
   coreTemp?: string; // 核心温控 (如 TEMP 58°C)
   /** 规格专属演示视频 (可选，直传云存储或外部 URL)；未设置时规格仅展示图片 */
   videoUrl?: string;
+  /**
+   * 份量 × 配料用量覆盖（2026-11-28 菜品规格界面接线）
+   * key = DishIngredientItem.id，value = 该份量下的展示用量（如 '350g' / '5块'）
+   * 未设置的配料沿用 ingredients[].dosageGrams
+   */
+  ingredientOverrides?: Record<string, string>;
+}
+
+/**
+ * 按克重调配的佐料规格（2026-11-28 菜品规格界面接线）
+ *
+ * 与 optionGroups 的区别：
+ *  - optionGroups 是「多选一」的加料/口味，选中有额外加价；
+ *  - weightGroups 是「每种佐料可调克重」，0 克表示不加，不加价。
+ * 例：葱花 0-25g（默认 10g）、酱汁 0-50g（默认 25g）、辣椒 0-30g（默认 10g，走辣度三档）
+ */
+export interface DishWeightGroup {
+  id: string;
+  name: string; // 佐料名 (如 '葱花')
+  min: number; // 最小克重 (通常 0)
+  max: number; // 最大克重
+  step?: number; // 步长，默认 5
+  grams?: number; // 默认克重（顾客端初始值）
+  /** 是否由辣度快捷三档（统一不辣 / 默认辣 / 用户自加辣）托管 */
+  spiceMode?: boolean;
+  /** 0 克时的按钮文案，默认「不加」 */
+  zeroLabel?: string;
+  imageUrl?: string; // 佐料实物图（缺省用菜品主图）
 }
 
 /**
@@ -263,6 +291,8 @@ export interface DishItem {
   fieldSelectorMediaMap?: Record<string, FieldSelectorMediaItem>; // 口味风格、配菜、变体等字段选择器专属图库与线稿映射池
   // --- 食材产地溯源与商品配方 SOP 扩展 ---
   ingredients?: DishIngredientItem[]; // 食材原料配方清单
+  /** 佐料克重规格（2026-11-28 菜品规格界面）：葱花 0-25g / 酱汁 0-50g 等可调项 */
+  weightGroups?: DishWeightGroup[];
   inspectionBatchNo?: string; // 食品检验检疫批号/报告编号
   coldChainTemp?: string; // 冷链储运温控标准 (如: '全程 ≤ -18℃ 恒温深冷')
   supplierName?: string; // 供货商 / 品牌资质单位

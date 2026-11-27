@@ -6,6 +6,7 @@ import { DishCard } from './components/DishCard';
 import { DishListRow } from './components/DishListRow';
 import { DishDetailModal } from './components/DishDetailModal';
 import { DishSpecSheet } from './components/customer/DishSpecSheet';
+import { DishQrCodeModal } from './components/common/DishQrCodeModal';
 import { DeliveryCategorySidebar } from './components/DeliveryCategorySidebar';
 import { LinkedCategoryFloatingBar } from './components/LinkedCategoryFloatingBar';
 import { CartDrawer } from './components/CartDrawer';
@@ -1130,6 +1131,8 @@ function MainAppContent() {
 
   // Active modals & Navigation tabs
   const [selectedDishForDetail, setSelectedDishForDetail] = useState<DishItem | null>(null);
+  /** 规格界面里点「专属码」时打开的菜品（与详情弹窗解耦，避免互相盖住） */
+  const [qrDishForSheet, setQrDishForSheet] = useState<DishItem | null>(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isVIPModalOpen, setIsVIPModalOpen] = useState(false);
   // 2026-11-19：首屏新人礼包（商家端不弹；seen 标记 + 已领记录双保险在 shouldShowWelcome 内）
@@ -5305,10 +5308,29 @@ function MainAppContent() {
       {/* 菜品规格选择界面（2026-11-28 设计稿替换）：暂未接线，交互跑设计稿演示数据。
           回滚方式：把 USE_NEW_DISH_SPEC_SHEET 置 false 即恢复原 DishDetailModal。 */}
       {USE_NEW_DISH_SPEC_SHEET ? (
-        <DishSpecSheet
-          dish={selectedDishForDetail}
-          onClose={() => setSelectedDishForDetail(null)}
-        />
+        <>
+          <DishSpecSheet
+            dish={selectedDishForDetail}
+            diningMode={diningMode}
+            onClose={() => setSelectedDishForDetail(null)}
+            onAddToCart={(d, qty, opts, price, variant) => handleAddToCart(d, qty, opts, price, true, variant)}
+            isOutOfRange={diningMode === 'delivery' && deliveryEvaluation.isOutOfRange}
+            deliveryRadiusKm={deliveryEvaluation.radiusKm}
+            currentDistanceKm={deliveryEvaluation.distanceKm}
+            onSwitchToPickup={() => {
+              setDiningMode('pickup');
+              toast.info('已切换为到车自提模式 (免配送费/无配送范围限制)');
+            }}
+            onOpenQr={() => setQrDishForSheet(selectedDishForDetail)}
+            onToast={(title, desc) => toast.info(title, desc)}
+          />
+          <DishQrCodeModal
+            isOpen={Boolean(qrDishForSheet)}
+            onClose={() => setQrDishForSheet(null)}
+            dish={qrDishForSheet}
+            showToast={(title, desc) => toast.info(title, desc)}
+          />
+        </>
       ) : (
         <DishDetailModal
           dish={selectedDishForDetail}

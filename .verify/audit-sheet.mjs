@@ -29,7 +29,7 @@ const fonts = await p.evaluate(() => {
     '角标1/2': byId('obs-counter'),
     '合计': byId('obs-total'),
     '数量': byId('obs-qty'),
-    '克重徽章': byId('ing-noodles-qty'),
+    '克重徽章': fam(document.querySelector('.obs-ing-qty')),
     '份量加价+¥3': byText('+¥3'),
     '菜品原价行': byId('bd-orig-total'),
     '正文描述': fam(document.querySelector('[id="dish-title-section"]')?.parentElement),
