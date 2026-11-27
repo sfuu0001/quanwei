@@ -229,9 +229,15 @@ export function mountDishSpecSheetEngine(
           animatePricePop(totalEl);
           const savedEl = byId('obs-saved-inline');
           if (savedEl) {
-            savedEl.textContent = count > 1
-              ? '已选' + count + '种 · 省¥' + totalSaved.toFixed(2)
-              : '已省¥' + totalSaved.toFixed(2);
+            if (totalSaved <= 0) {
+              savedEl.classList.add('hidden');
+              savedEl.textContent = '';
+            } else {
+              savedEl.classList.remove('hidden');
+              savedEl.textContent = count > 1
+                ? '已选' + count + '种 · 省¥' + totalSaved.toFixed(2)
+                : '已省¥' + totalSaved.toFixed(2);
+            }
           }
 
           const bdBadge = byId('bd-discount-badge');

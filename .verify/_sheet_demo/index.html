@@ -16,7 +16,7 @@
     import { claimCouponByCode } from '/src/utils/couponEngine.ts';
 
     // 一份「业务侧最完整」的菜品：6 规格 / 5 配料 / 5 佐料克重 / 加料组 / 备注
-    const dish = {
+    let dish = {
       id: 'demo-noodle-wired',
       name: '红烧牛肉面',
       enName: 'BRAISED BEEF NOODLE',
@@ -69,7 +69,34 @@
     };
 
     const qs = new URLSearchParams(location.search);
+    // 复刻线上那道「份量做成选项组」的菜
+    const prodDish = {
+      id: 'demo-prod', name: '红烧牛肉面',
+      description: '牛骨高汤小火慢炖 4 小时，牛腩切块厚实软烂，碱水面现煮弹牙，汤浓面香一碗见底。',
+      price: 10, category: 'noodles', orderType: 'both', typeTag: '堂食', prepTime: '8m',
+      badgeText: '招牌', isChefSpecial: true,
+      imageUrl: '/img/dish-noodle-braised-beef.webp',
+      galleryImages: [{ url: '/img/dish-noodle-beef-offal.webp', label: '现熬骨汤' }],
+      available: true,
+      optionGroups: [
+        { name: '份量', required: true, choices: [
+          { label: '小份（约250g面+3块牛腩）', extraPrice: 0 },
+          { label: '大份（约350g面+5块牛腩）', extraPrice: 3 },
+        ] },
+      ],
+      remarkPresets: ['少放辣', '免葱花', '免香菜', '酱汁另装', '打包加厚'],
+    };
+    if (qs.get('prod') === '1') { dish = prodDish; }
     if (qs.get('disc')) dish.deliveryDiscount = Number(qs.get('disc'));
+    if (qs.get('noimg') === 'variants') {
+      dish.variants.forEach((v) => { v.imageUrl = ''; });
+    }
+    if (qs.get('noimg') === '1') {
+      dish.imageUrl = '';
+      dish.galleryImages = [];
+      dish.variants.forEach((v) => { v.imageUrl = ''; });
+      dish.ingredients.forEach((i) => { i.packagingPhotoUrl = ''; });
+    }
     if (qs.get('sold') === '1') { dish.storeSoldOut = true; dish.soldOutReason = '今日份已售完'; dish.available = false; }
     const outOfRange = qs.get('range') === '1';
 

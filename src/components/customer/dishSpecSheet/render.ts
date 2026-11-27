@@ -36,8 +36,17 @@ export function renderSheetHtml(model: SpecSheetModel): string {
   const slides = model.slides;
   const heroImg = q<HTMLImageElement>('#obs-img');
   if (heroImg) {
-    heroImg.src = slides[0]?.src || '';
-    heroImg.alt = model.dishName;
+    if (slides[0]?.src) {
+      heroImg.src = slides[0].src;
+      heroImg.alt = model.dishName;
+    } else {
+      // 连主图都没有：换成占位块，别让浏览器画裂图符号
+      const ph = doc.createElement('div');
+      ph.id = 'obs-img';
+      ph.className = 'w-full h-64 bg-obs-surface grid place-items-center text-obs-muted/60';
+      ph.innerHTML = '<span class="material-symbols-outlined text-4xl" aria-hidden="true">image</span>';
+      heroImg.replaceWith(ph);
+    }
   }
   text('#obs-caption', slides[0]?.caption || '主图');
   text('#obs-counter', `1/${Math.max(1, slides.length)}`);
@@ -102,10 +111,11 @@ export function renderSheetHtml(model: SpecSheetModel): string {
     ingTrack.innerHTML = model.ingredients
       .map((ing, i) => ingredientCard(ing, i, active?.ingredients[i] ?? ing.qty))
       .join('\n');
-    // 4 张以内取消横向滚动，铺满一行
+    // 4 张以内取消横向滚动，按实际数量等分铺满
     if (model.ingredients.length <= 4) {
       ingTrack.classList.remove('grid-flow-col', 'auto-cols-[23.5%]', 'overflow-x-auto', 'snap-x', 'snap-mandatory', 'animate-track-peek');
-      ingTrack.classList.add('grid-cols-4');
+      ingTrack.classList.add('grid-rows-1');
+      ingTrack.style.gridTemplateColumns = `repeat(${Math.max(1, model.ingredients.length)}, minmax(0, 1fr))`;
       hide(q('#ing-swipe-hint'));
       hide(q('#ing-fade-right'));
       hide(q('#ing-dots'));
@@ -123,6 +133,14 @@ export function renderSheetHtml(model: SpecSheetModel): string {
   if (!model.showPortionSection) {
     hide(portionSection);
     hide(q('#quick-portion-dock'));
+  } else if (model.portions.length <= 2 && portionTrack) {
+    // 只有 1~2 个份量时不必 2 行横滑：改成并排铺满，右侧不留半屏空白
+    portionTrack.classList.remove('grid-rows-2');
+    portionTrack.classList.add('grid-rows-1');
+    portionTrack.style.gridAutoColumns = 'calc(50% - 6px)';
+    hide(q('#portion-swipe-hint'));
+    hide(q('#portion-fade-right'));
+    hide(q('#portion-dot-0')?.parentElement);
   }
 
   // ---------- 5. 规格选项（加料 / 口味 / 出餐方式 / 辣度）----------
@@ -145,7 +163,8 @@ export function renderSheetHtml(model: SpecSheetModel): string {
     }
     if (model.weights.length <= 4) {
       specTrack?.classList.remove('grid-flow-col', 'auto-cols-[23.5%]', 'overflow-x-auto', 'snap-x', 'snap-mandatory', 'animate-track-peek');
-      specTrack?.classList.add('grid-cols-4');
+      specTrack?.classList.add('grid-rows-1');
+      if (specTrack) specTrack.style.gridTemplateColumns = `repeat(${Math.max(1, model.weights.length)}, minmax(0, 1fr))`;
       hide(q('#spec-swipe-hint'));
       hide(q('#spec-fade-right'));
       hide(q('#spec-dots'));

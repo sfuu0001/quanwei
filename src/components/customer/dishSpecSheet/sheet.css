@@ -5,6 +5,8 @@
 .dish-spec-sheet .material-symbols-outlined.hidden { display: none !important; }
 /* inline-flex / grid 等工具类的声明序在 .hidden 之后，会把隐藏顶掉；作用域内统一兜底 */
 .dish-spec-sheet .hidden { display: none !important; }
+/* 图片 404 时浏览器会把 alt 文字画进图框、撑破卡片；置透明后只剩底色块 */
+.dish-spec-sheet img { color: transparent; }
     .dish-spec-sheet .no-scrollbar::-webkit-scrollbar { display: none; }
     .dish-spec-sheet .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes swipe-nudge {

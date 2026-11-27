@@ -18,6 +18,16 @@ const esc = (v: unknown): string => String(v ?? '').replace(/[&<>"']/g, (c) => E
 
 const money = (n: number): string => (Math.abs(n) % 1 === 0 ? String(Math.abs(n)) : Math.abs(n).toFixed(1));
 
+/** 无图占位块：菜品还没传图时，避免浏览器裂图符号 + alt 文字撑破卡片 */
+function imgBox(src: string, alt: string, cls: string, fit: 'cover' | 'contain' = 'cover'): string {
+  if (!src) {
+    return `<div class="${cls} bg-obs-surface shrink-0 grid place-items-center text-obs-muted/70" aria-label="${esc(alt)}">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">image</span>
+              </div>`;
+  }
+  return `<img src="${esc(src)}" alt="${esc(alt)}" class="${cls} ${fit === 'contain' ? 'object-contain mix-blend-multiply brightness-105 contrast-105' : 'object-cover'}">`;
+}
+
 /** 份量卡（网格内一张，含图/名称/加价/副标题） */
 export function portionCard(p: SpecPortion, active: boolean): string {
   const base = active
@@ -31,7 +41,7 @@ export function portionCard(p: SpecPortion, active: boolean): string {
       : `<span class="obs-price-tag font-customer-mono text-[11px] font-bold ${p.extra > 0 ? 'text-obs-amber' : 'text-obs-green'} shrink-0">${p.extra > 0 ? '+' : '-'}¥${money(p.extra)}</span>`;
   const check = `<span class="obs-check material-symbols-outlined text-sm shrink-0${active ? '' : ' hidden'}" aria-hidden="true">check_circle</span>`;
   return `<button type="button" data-id="${esc(p.id)}" data-extra="${p.extra}" data-label="${esc(p.label)}" data-disabled="${p.disabled ? '1' : '0'}" data-ingredients="${esc(p.ingredients.join('|'))}" class="obs-portion snap-start relative p-2 rounded-2xl ${base} text-left flex items-center gap-2 transition-colors${disabled}">
-              <img src="${esc(p.imageUrl)}" alt="${esc(p.label)}" class="w-11 h-11 rounded-xl object-cover shrink-0 bg-obs-surface">
+              ${imgBox(p.imageUrl, p.label, 'w-11 h-11 rounded-xl')}
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-1">
                   <span class="text-xs font-bold truncate">${esc(p.label)}</span>
@@ -63,7 +73,7 @@ export function ingredientCard(ing: SpecIngredient, idx: number, qty: string): s
   return `<div class="ing-card snap-start relative p-1.5 rounded-2xl bg-obs-bg flex flex-col items-center gap-1.5 text-obs-ink" data-idx="${idx}" data-ing-id="${esc(ing.id)}">
               ${brand}
               <div class="w-16 h-16 rounded-xl overflow-hidden bg-obs-bg shrink-0">
-                <img src="${esc(ing.imageUrl)}" alt="${esc(ing.name)}" class="w-full h-full object-contain mix-blend-multiply brightness-105 contrast-105">
+                ${imgBox(ing.imageUrl, ing.name, 'w-full h-full', 'contain')}
               </div>
               <span class="text-xs font-bold text-obs-ink leading-none truncate max-w-full">${esc(ing.name)}</span>
               <span class="obs-ing-qty px-1.5 py-0.5 rounded-full bg-obs-surface border border-obs-border text-obs-ink font-display tracking-tight text-[11px] font-bold leading-none tabular-nums">${esc(qty)}</span>
@@ -78,7 +88,7 @@ export function weightCard(w: SpecWeight): string {
   const mask = on ? 'hidden' : '';
   return `<button type="button" data-key="${esc(w.id)}" data-name="${esc(w.name)}" data-min="${w.min}" data-max="${w.max}" data-step="${w.step}" data-grams="${w.grams}" data-default="${w.grams}" data-spice="${w.spiceMode ? '1' : '0'}" aria-expanded="false" class="obs-spec-card p-1.5 rounded-2xl bg-obs-bg ${border} flex flex-col items-center gap-1.5 text-obs-ink transition-colors">
             <div class="relative w-16 h-16 rounded-xl overflow-hidden bg-obs-surface shrink-0">
-              <img src="${esc(w.imageUrl)}" alt="${esc(w.name)}" class="w-full h-full object-cover">
+              ${imgBox(w.imageUrl, w.name, 'w-full h-full')}
               <div class="obs-red-mask ${mask} absolute inset-0 bg-red-600/80 flex items-center justify-center">
                 <span class="material-symbols-outlined text-lg text-white" aria-hidden="true">block</span>
               </div>

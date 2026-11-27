@@ -38,7 +38,7 @@ pat_dyn = re.compile(r'(?:icon|iconName|symbol|glyph)\s*[:=]\s*[\'"]([a-z0-9_]{2
 # 引擎里运行时写入的图标名（textContent = 'xxx' / textContent = "xxx"）
 pat_txt = re.compile(r'textContent\s*=\s*[\'"]([a-z0-9_]{2,60})[\'"]')
 # 兜底：交互过程中会换的图标，静态扫不到的在这里显式列出
-MANUAL_ICONS = {'progress_activity', 'check_circle', 'shopping_bag', 'block', 'storefront'}
+MANUAL_ICONS = {'progress_activity', 'check_circle', 'shopping_bag', 'block', 'storefront', 'image'}
 
 files = []
 for ext in ('tsx', 'ts', 'jsx', 'js'):

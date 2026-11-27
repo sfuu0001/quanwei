@@ -61,6 +61,7 @@ export interface SpecWeight {
 export interface SpecOptionChoice {
   label: string;
   extraPrice: number;
+  imageUrl?: string;
 }
 
 export interface SpecOptionGroup {
@@ -135,6 +136,17 @@ export interface SpecSheetModel {
 
 const DEFAULT_REMARK_PRESETS = ['少放辣', '免葱花', '免香菜', '酱汁另装', '打包加厚'];
 
+/** 语义上是「份量/规格」的选项组：老数据里很常见（商家把份量建成选项组而不是 variants） */
+const PORTION_GROUP_RE = /(份量|规格|分量|大小|尺寸|portions?|sizes?)/i;
+
+/** 把「小份（约250g面+3块牛腩）」拆成 名称 + 副标题 */
+function splitPortionLabel(raw: string): { label: string; subtitle: string } {
+  const text = String(raw || '').trim();
+  const m = text.match(/^(.+?)\s*[（(]\s*(.+?)\s*[)）]\s*$/);
+  if (m) return { label: m[1].trim(), subtitle: m[2].trim() };
+  return { label: text, subtitle: '' };
+}
+
 /** 规格卡片副标题：优先用变体自述，其次用「用量+单位」拼装 */
 function buildPortionSubtitle(variant: DishVariant, ingredients: SpecIngredient[]): string {
   const desc = (variant.description || '').trim();
@@ -206,7 +218,7 @@ export function buildSpecSheetModel(dish: StoreDish, opts: BuildModelOptions = {
   }));
 
   const variants = (dish.variants || []).filter(Boolean);
-  const portions: SpecPortion[] = variants.length
+  let portions: SpecPortion[] = variants.length
     ? variants.map((v, idx) => {
         const vOrig = Number(v.originalPrice ?? origBase) || origBase;
         return {
@@ -224,6 +236,33 @@ export function buildSpecSheetModel(dish: StoreDish, opts: BuildModelOptions = {
         };
       })
     : [];
+
+  /**
+   * 份量组的归一化（2026-11-28）
+   * 老数据/部分门店把份量建成 optionGroups（组名「份量」，选项「小份（约250g面+3块牛腩）」），
+   * 设计稿的份量卡才是正确呈现，因此这里把它折算成 portions：
+   *  - 没有 variants（或只有 1 个）时，用该组填充份量区，并从选项组里摘除
+   *  - 已有多个 variants 时，直接摘除该组，避免同一件事出现两次
+   */
+  const rawGroups = dish.optionGroups || [];
+  const portionGroupIdx = rawGroups.findIndex((g) => g?.name && PORTION_GROUP_RE.test(g.name) && (g.choices?.length || 0) >= 2);
+  if (portionGroupIdx >= 0 && portions.length <= 1) {
+    const g = rawGroups[portionGroupIdx];
+    portions = g.choices.map((c, idx) => {
+      const { label, subtitle } = splitPortionLabel(c.label);
+      return {
+        id: `opt-${idx}-${label}`,
+        label,
+        extra: Number(c.extraPrice) || 0,
+        origExtra: Number(c.extraPrice) || 0,
+        subtitle,
+        imageUrl: c.imageUrl || dish.imageUrl || '',
+        disabled: false,
+        isDefault: idx === 0,
+        ingredients: ingredients.map((i) => i.qty),
+      };
+    });
+  }
 
   // 无规格时用单一隐式规格，保证「份量」区不出现空壳
   if (portions.length === 0) {
@@ -260,12 +299,14 @@ export function buildSpecSheetModel(dish: StoreDish, opts: BuildModelOptions = {
 
   // 选项组：optionGroups 全量；风味/出餐方式按旧弹窗规则去重后补在后面
   const optionGroups: SpecOptionGroup[] = [];
-  (dish.optionGroups || []).forEach((g) => {
+  (dish.optionGroups || []).forEach((g, gi) => {
     if (!g?.choices?.length) return;
+    // 已被折算成份量卡的组不再重复渲染
+    if (gi === portionGroupIdx && portions.length > 1) return;
     optionGroups.push({
       name: g.name,
       required: g.required !== false,
-      choices: g.choices.map((c) => ({ label: c.label, extraPrice: Number(c.extraPrice) || 0 })),
+      choices: g.choices.map((c) => ({ label: c.label, extraPrice: Number(c.extraPrice) || 0, imageUrl: c.imageUrl })),
       defaultLabel: g.choices[0].label,
     });
   });
@@ -338,7 +379,7 @@ export function buildSpecSheetModel(dish: StoreDish, opts: BuildModelOptions = {
     deliveryRadiusKm: Number(opts.deliveryRadiusKm ?? 3),
     distanceKm: Number(opts.distanceKm ?? 0),
 
-    showPortionSection: variants.length > 1,
+    showPortionSection: portions.length > 1,
     showIngredientSection: ingredients.length > 0,
     showWeightSection: weights.length > 0,
     showOptionSection: optionGroups.length > 0,
