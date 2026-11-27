@@ -300,41 +300,95 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
         </div>
       </section>
 
-      {/* KPI Stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-card-bg p-3.5 sm:p-4 rounded-console border border-border-main">
-          <span className="text-xs text-text-muted block">全店储值沉淀资金</span>
-          <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-xs text-signal-amber-strong font-semibold">¥</span>
-            <span className="font-headline-lg text-text-secondary font-bold tabular-nums">{totalMemberBalance.toFixed(2)}</span>
+      {/* KPI 指标卡 —— 母版指标卡同构（与 15 营收分析完全平行） */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-space-md">
+        <div className="bg-card-bg p-space-md border border-border-main rounded-console flex flex-col justify-between relative overflow-hidden">
+          <div className="flex items-start justify-between gap-space-sm">
+            <div className="flex flex-col min-w-0">
+              <span className="font-label-micro uppercase tracking-wider font-bold text-signal-amber-strong">TOTAL STORED VALUE</span>
+              <span className="font-headline-sm text-text-prominent font-bold mt-0.5">全店储值沉淀资金</span>
+            </div>
+            <span className="font-label-micro px-2 py-0.5 bg-page-bg border border-border-main text-text-secondary font-bold rounded-console shrink-0">存量口径</span>
+          </div>
+          <div className="my-space-md flex items-baseline gap-2">
+            <span className="font-headline-lg leading-none font-bold text-text-prominent tabular-nums">¥{totalMemberBalance.toFixed(2)}</span>
+            <span className="font-label-sm text-text-body">账内余额</span>
+          </div>
+          <div className="space-y-1 pt-space-xs">
+            <div className="flex justify-between font-label-micro text-text-muted">
+              <span>在册会员</span>
+              <span className="font-bold text-text-prominent">{members.length} 人</span>
+            </div>
+            <div className="flex justify-between font-label-micro text-text-muted">
+              <span>等级分层</span>
+              <span className="font-bold text-text-prominent">白银 / 黄金 / 黑钻</span>
+            </div>
           </div>
         </div>
 
-        <div className="bg-card-bg p-3.5 sm:p-4 rounded-console border border-border-main">
-          <span className="text-xs text-text-muted block">本月累计充值实收</span>
-          <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-xs text-signal-live-text font-semibold">¥</span>
-            <span className="font-headline-lg text-signal-live-text font-bold tabular-nums">{totalRechargeCash.toFixed(2)}</span>
+        <div className="bg-card-bg p-space-md border border-border-main rounded-console flex flex-col justify-between relative overflow-hidden">
+          <div className="flex items-start justify-between gap-space-sm">
+            <div className="flex flex-col min-w-0">
+              <span className="font-label-micro uppercase tracking-wider font-bold text-signal-live-text">MONTHLY RECHARGE</span>
+              <span className="font-headline-sm text-text-prominent font-bold mt-0.5">本月累计充值实收</span>
+            </div>
+          </div>
+          <div className="my-space-md flex items-baseline gap-2">
+            <span className="font-headline-lg leading-none font-bold text-signal-live-text tabular-nums">¥{totalRechargeCash.toFixed(2)}</span>
+            <span className="font-label-sm text-text-body">本月实收</span>
+          </div>
+          <div className="space-y-1 pt-space-xs">
+            <div className="flex justify-between font-label-micro text-text-muted">
+              <span>口径</span>
+              <span className="font-bold text-text-prominent">充值流水实付金额合计</span>
+            </div>
           </div>
         </div>
 
-        <div className="bg-card-bg p-3.5 sm:p-4 rounded-console border border-border-main">
-          <span className="text-xs text-text-muted block">黑钻/黄金高净值会员</span>
-          <div className="flex items-baseline gap-1 mt-1">
-            <span className="font-headline-lg text-text-secondary font-bold tabular-nums">
+        <div className="bg-card-bg p-space-md border border-border-main rounded-console flex flex-col justify-between relative overflow-hidden">
+          <div className="flex items-start justify-between gap-space-sm">
+            <div className="flex flex-col min-w-0">
+              <span className="font-label-micro uppercase tracking-wider font-bold text-text-muted">HIGH-TIER MEMBERS</span>
+              <span className="font-headline-sm text-text-prominent font-bold mt-0.5">黑钻/黄金高净值会员</span>
+            </div>
+            <span className="font-label-micro px-2 py-0.5 bg-signal-live-surface border border-signal-live-border text-signal-live-text font-bold rounded-console shrink-0">HIGH VALUE</span>
+          </div>
+          <div className="my-space-md flex items-baseline gap-2">
+            <span className="font-headline-lg leading-none font-bold text-text-prominent tabular-nums">
               {members.filter(m => m.tier === 'diamond' || m.tier === 'gold').length}
             </span>
-            <span className="text-xs text-text-muted">位 (占比 {Math.round((members.filter(m => m.tier === 'diamond' || m.tier === 'gold').length / (members.length || 1)) * 100)}%)</span>
+            <span className="font-label-sm text-text-body">位</span>
+            <span className="font-label-micro text-text-muted ml-auto">
+              占比 {Math.round((members.filter(m => m.tier === 'diamond' || m.tier === 'gold').length / (members.length || 1)) * 100)}%
+            </span>
+          </div>
+          <div className="space-y-1 pt-space-xs">
+            <div className="flex justify-between font-label-micro text-text-muted">
+              <span>专属折扣</span>
+              <span className="font-bold text-text-prominent">黑钻 85 折 · 黄金 90 折</span>
+            </div>
           </div>
         </div>
 
-        <div className="bg-card-bg p-3.5 sm:p-4 rounded-console border border-border-main">
-          <span className="text-xs text-text-muted block">会员积分总池</span>
-          <div className="flex items-baseline gap-1 mt-1">
-            <span className="font-headline-lg text-text-secondary font-bold tabular-nums">
+        <div className="bg-card-bg p-space-md border border-border-main rounded-console flex flex-col justify-between relative overflow-hidden">
+          <div className="flex items-start justify-between gap-space-sm">
+            <div className="flex flex-col min-w-0">
+              <span className="font-label-micro uppercase tracking-wider font-bold text-signal-amber-strong">POINTS POOL</span>
+              <span className="font-headline-sm text-text-prominent font-bold mt-0.5">会员积分总池</span>
+            </div>
+            <span className="font-label-micro px-2 py-0.5 bg-signal-amber-bg border border-signal-amber-border text-signal-amber-strong font-bold rounded-console shrink-0">可抵 ¥{(members.reduce((s, m) => s + m.points, 0) / 100).toFixed(0)}</span>
+          </div>
+          <div className="my-space-md flex items-baseline gap-2">
+            <span className="font-headline-lg leading-none font-bold text-text-prominent tabular-nums">
               {members.reduce((s, m) => s + m.points, 0).toLocaleString()}
             </span>
-            <span className="text-xs text-text-muted">分 (可抵 ¥{(members.reduce((s, m) => s + m.points, 0) / 100).toFixed(0)})</span>
+            <span className="font-label-sm text-text-body">分</span>
+          </div>
+          <div className="space-y-1 pt-space-xs">
+            <div className="flex justify-between font-label-micro text-text-muted">
+              <span>抵扣比例</span>
+              <span className="font-bold text-text-prominent">100 分 = ¥1</span>
+            </div>
           </div>
         </div>
       </div>
@@ -414,7 +468,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
               {filteredMembers.map(m => (
                 <div
                   key={m.id}
-                  className="p-3 bg-card-bg border border-border-main rounded-console space-y-2.5 hover:border-[#37352f] transition-colors"
+                  className="p-3 bg-card-bg border border-border-main rounded-console space-y-2.5 hover:border-text-prominent transition-colors"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -422,7 +476,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                         <span className="font-headline-sm text-text-secondary font-bold">{m.name}</span>
                         <span className={`px-1.5 py-0.2 rounded-console text-[10px] font-medium border inline-flex items-center gap-0.5 ${
                           m.tier === 'diamond'
-                            ? 'bg-dark-container text-white border-[#37352f]'
+                            ? 'bg-dark-container text-white border-dark-container-border'
                             : m.tier === 'gold'
                             ? 'bg-signal-amber-bg text-signal-amber-strong border-signal-amber-border'
                             : m.tier === 'silver'
@@ -505,7 +559,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                       <td className="py-3 px-3">
                         <span className={`px-2 py-0.5 rounded-console text-[11px] font-medium border inline-flex items-center gap-1 ${
                           m.tier === 'diamond'
-                            ? 'bg-dark-container text-white border-[#37352f]'
+                            ? 'bg-dark-container text-white border-dark-container-border'
                             : m.tier === 'gold'
                             ? 'bg-signal-amber-bg text-signal-amber-strong border-signal-amber-border'
                             : m.tier === 'silver'
@@ -751,7 +805,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                       }}
                       className={`p-2 rounded-console border text-center cursor-pointer transition-colors ${
                         rechargeAmount === p.pay && bonusAmount === p.bonus
-                          ? 'bg-dark-container text-white border-[#37352f]'
+                          ? 'bg-dark-container text-white border-dark-container-border'
                           : 'bg-page-bg border-border-main hover:bg-page-bg text-text-secondary'
                       }`}
                     >
@@ -801,7 +855,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                       onClick={() => setPaymentMethod(m.id as any)}
                       className={`py-1.5 rounded-console border text-center cursor-pointer transition-colors text-xs ${
                         paymentMethod === m.id
-                          ? 'bg-dark-container text-white border-[#37352f] font-medium'
+                          ? 'bg-dark-container text-white border-dark-container-border font-medium'
                           : 'bg-page-bg border-border-main hover:bg-page-bg text-text-secondary'
                       }`}
                     >
