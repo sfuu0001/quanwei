@@ -57,7 +57,7 @@ export const CartServiceCard: React.FC<CartServiceCardProps> = ({
         <span className="text-xs font-bold inline-flex items-center gap-1 shrink-0">
           <span
             key={couponDiscount}
-            className={`qty-pop tabular-nums ${
+            className={`font-customer-amount qty-pop tabular-nums ${
               couponDiscount > 0 ? 'text-[#244c35]' : 'text-[#8A9096]'
             }`}
           >

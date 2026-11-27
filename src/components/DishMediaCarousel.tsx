@@ -252,7 +252,7 @@ export const DishMediaCarousel: React.FC<Props> = ({ dish, alt = '', variant = '
 
       {/* 计数徽标 */}
       {count > 1 && (
-        <span className="pointer-events-none absolute right-1.5 top-1.5 z-[5] rounded-[2px] bg-black/50 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-white backdrop-blur">
+        <span className="font-customer-mono pointer-events-none absolute right-1.5 top-1.5 z-[5] rounded-[2px] bg-black/50 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-white backdrop-blur">
           {clamp(index) + 1}/{count}
         </span>
       )}
@@ -266,7 +266,7 @@ export const DishMediaCarousel: React.FC<Props> = ({ dish, alt = '', variant = '
             role="dialog"
             aria-modal="true"
             aria-label={`${alt || '菜品'}大图查看`}
-            className="fixed inset-0 z-[95] flex items-center justify-center p-4"
+            className="customer-font-scope fixed inset-0 z-[95] flex items-center justify-center p-4"
             style={{ backgroundColor: '#000' }}
             onClick={() => setZoomOpen(false)}
           >
@@ -317,7 +317,7 @@ export const DishMediaCarousel: React.FC<Props> = ({ dish, alt = '', variant = '
               />
             )}
             {count > 1 && (
-              <span className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 rounded-[2px] bg-white/15 px-2 py-1 text-[11px] font-bold tabular-nums text-white backdrop-blur">
+              <span className="font-customer-mono pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 rounded-[2px] bg-white/15 px-2 py-1 text-[11px] font-bold tabular-nums text-white backdrop-blur">
                 {clamp(index) + 1}/{count}
               </span>
             )}

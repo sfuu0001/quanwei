@@ -586,7 +586,7 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
             >
               <ShieldCheck className="w-4 h-4 text-[#2b593f] shrink-0" />
               <div className="flex items-center gap-1.5 truncate">
-                <span className="font-bold text-sm text-[#111827] font-sans tracking-tight">
+                <span className="font-customer-amount font-bold text-sm text-[#111827] tracking-tight">
                   ¥{totalAmount.toFixed(2)}
                 </span>
                 <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#1f4230] bg-[#dfe9dc]/70 px-1.5 py-0.5 rounded-md shrink-0">
@@ -788,13 +788,13 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                           className="flex items-center justify-between text-[11px] bg-[#fcfcfb] px-2.5 py-1.5 rounded-lg border border-[#F6F6F4]"
                         >
                           <div className="flex items-center gap-2 min-w-0">
-                            <span className="w-4 h-4 rounded-full bg-[#edf3ec] text-[#00B96B] font-sans text-[10px] font-bold flex items-center justify-center shrink-0">
+                            <span className="font-customer-mono w-4 h-4 rounded-full bg-[#edf3ec] text-[#00B96B] text-[10px] font-bold flex items-center justify-center shrink-0">
                               {i + 1}
                             </span>
                             <span className="text-[#111827] font-medium truncate">{d.name}</span>
-                            <span className="text-[#A8A6A1] text-[10px] font-sans">x{d.count}</span>
+                            <span className="font-customer-mono text-[#A8A6A1] text-[10px]">x{d.count}</span>
                           </div>
-                          <span className="font-sans font-bold text-[#111827] shrink-0">
+                          <span className="font-customer-amount font-bold text-[#111827] shrink-0">
                             ¥{d.price.toFixed(2)}
                           </span>
                         </div>
@@ -874,14 +874,14 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                       )}
                     </div>
                     <div
-                      className={`tabular-nums text-2xl font-bold tracking-[0.25em] text-[#111827] ${
+                      className={`font-customer-mono tabular-nums text-2xl font-bold tracking-[0.25em] text-[#111827] ${
                         effectiveVerifiedAt ? 'line-through opacity-60' : ''
                       }`}
                     >
                       {displayCode}
                     </div>
                     {effectiveVerifiedAt && (
-                      <div className="text-[10px] text-[#00B96B] mt-0.5 tabular-nums">
+                      <div className="font-customer-mono text-[10px] text-[#00B96B] mt-0.5 tabular-nums">
                         已于 {effectiveVerifiedAt} 核对
                       </div>
                     )}

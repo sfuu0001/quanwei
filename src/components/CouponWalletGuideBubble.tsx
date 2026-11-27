@@ -123,7 +123,7 @@ export const CouponWalletGuideBubble: React.FC<CouponWalletGuideBubbleProps> = (
             onClick={onOpenWallet}
             animate={{ y: [0, -4, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            className="relative block text-left rounded-2xl px-3.5 py-2.5 shadow-[0_10px_32px_rgba(0,0,0,0.28)] cursor-pointer border border-white/25 overflow-hidden"
+            className="customer-font-scope relative block text-left rounded-2xl px-3.5 py-2.5 shadow-[0_10px_32px_rgba(0,0,0,0.28)] cursor-pointer border border-white/25 overflow-hidden"
             style={{ backgroundColor: accentColor }}
           >
             <div className="flex items-center gap-2.5 relative z-10">

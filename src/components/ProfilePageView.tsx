@@ -1215,7 +1215,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                   value={smsPhone}
                                   onChange={(e) => setSmsPhone(e.target.value.replace(/\D/g, '').slice(0, 11))}
                                   placeholder="请输入 11 位手机号"
-                                  className="w-full h-10 bg-card-bg border border-border-main rounded-console-xl px-3 text-xs font-medium text-[#111111] outline-none focus:bg-white focus:border-status-olive tabular-nums"
+                                  className="font-customer-mono w-full h-10 bg-card-bg border border-border-main rounded-console-xl px-3 text-xs font-medium text-[#111111] outline-none focus:bg-white focus:border-status-olive tabular-nums"
                                 />
                               </div>
 
@@ -1230,7 +1230,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                     value={smsCode}
                                     onChange={(e) => setSmsCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                                     placeholder="6 位数字验证码"
-                                    className="flex-1 h-10 bg-card-bg border border-border-main rounded-console-xl px-3 text-xs font-medium text-[#111111] outline-none focus:bg-white focus:border-status-olive tracking-widest tabular-nums"
+                                    className="font-customer-mono flex-1 h-10 bg-card-bg border border-border-main rounded-console-xl px-3 text-xs font-medium text-[#111111] outline-none focus:bg-white focus:border-status-olive tracking-widest tabular-nums"
                                   />
                                   <button
                                     type="button"
@@ -1280,7 +1280,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                   value={pwdPhone}
                                   onChange={(e) => setPwdPhone(e.target.value.replace(/\D/g, '').slice(0, 11))}
                                   placeholder="请输入 11 位手机号"
-                                  className="w-full h-10 bg-card-bg border border-border-main rounded-console-xl px-3 text-xs font-medium text-[#111111] outline-none focus:bg-white focus:border-status-olive tabular-nums"
+                                  className="font-customer-mono w-full h-10 bg-card-bg border border-border-main rounded-console-xl px-3 text-xs font-medium text-[#111111] outline-none focus:bg-white focus:border-status-olive tabular-nums"
                                 />
                               </div>
 
@@ -1398,7 +1398,10 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                   {INITIAL_USER_PROFILE.nickname}
                                 </span>
                                 <span className="text-[11px] text-text-body tabular-nums">
-                                  VIP · ¥{INITIAL_USER_PROFILE.balance.toFixed(2)}
+                                  VIP ·{' '}
+                                  <span className="font-customer-amount">
+                                    ¥{INITIAL_USER_PROFILE.balance.toFixed(2)}
+                                  </span>
                                 </span>
                               </button>
                               <button
@@ -1419,7 +1422,8 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                   林夕 · 黑曜石尝鲜
                                 </span>
                                 <span className="text-[11px] text-text-body tabular-nums">
-                                  139****5678 · ¥88.00
+                                  <span className="font-customer-mono">139****5678</span> ·{' '}
+                                  <span className="font-customer-amount">¥88.00</span>
                                 </span>
                               </button>
                             </div>
@@ -1751,15 +1755,21 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                       {isGuestIdentity ? 'L0 访客食客' : currentTier.fullName}
                     </h2>
                     <p className="text-[11px] text-[#9C9C9C] mt-1 tabular-nums">
-                      {isGuestIdentity
-                        ? '登录后自动累积成长积分'
-                        : `已累积 ${currentPoints.toLocaleString()} 成长积分`}
+                      {isGuestIdentity ? (
+                        '登录后自动累积成长积分'
+                      ) : (
+                        <>
+                          已累积{' '}
+                          <span className="font-customer-mono">{currentPoints.toLocaleString()}</span>{' '}
+                          成长积分
+                        </>
+                      )}
                     </p>
                   </div>
 
                   <div className="text-right shrink-0">
                     <div className="flex items-baseline justify-end gap-0.5 leading-none">
-                      <span className="text-[32px] font-black tracking-tight text-signal-live tabular-nums">
+                      <span className="font-customer-mono text-[32px] font-black tracking-tight text-signal-live tabular-nums">
                         {isGuestIdentity ? '原价' : currentTier.discountNum}
                       </span>
                       {!isGuestIdentity && (
@@ -1782,7 +1792,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                           ? `再积 ${pointsToNextTier.toLocaleString()} 分升级至 ${nextTier.code} ${nextTier.shortName} (${nextTier.discountLabel})`
                           : '已解锁全阶梯最高折扣特权'}
                     </span>
-                    <span className="font-bold text-white shrink-0 ml-2">
+                    <span className="font-customer-mono font-bold text-white shrink-0 ml-2">
                       {nextTier
                         ? `${currentPoints.toLocaleString()} / ${nextTier.minPoints.toLocaleString()}`
                         : `${currentPoints.toLocaleString()} MAX`}
@@ -1796,7 +1806,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                     />
                   </div>
 
-                  <div className="grid grid-cols-4 text-[11px] text-text-muted tabular-nums pt-0.5">
+                  <div className="font-customer-mono grid grid-cols-4 text-[11px] text-text-muted tabular-nums pt-0.5">
                     {MEMBERSHIP_TIERS.map((tier, idx) => {
                       const reached = !isGuestIdentity && currentPoints >= tier.minPoints;
                       const alignClass =
@@ -1899,7 +1909,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                               {tier.code} {tier.shortName}
                             </span>
                             <span
-                              className={`text-xs font-black tabular-nums ${
+                              className={`font-customer-mono text-xs font-black tabular-nums ${
                                 isSelected ? 'text-status-olive' : 'text-text-secondary'
                               }`}
                             >
@@ -1914,7 +1924,13 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                     : 'text-text-muted/80'
                               }`}
                             >
-                              {isCurrent ? '当前阶梯' : `${tier.minPoints}+分`}
+                              {isCurrent ? (
+                                '当前阶梯'
+                              ) : (
+                                <>
+                                  <span className="font-customer-mono">{tier.minPoints}</span>+分
+                                </>
+                              )}
                             </span>
                           </button>
                         );
@@ -1930,7 +1946,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                       <h3 className="text-sm font-black text-[#111111] tracking-tight">
                         {inspectedTier.fullName}
                       </h3>
-                      <span className="text-xs font-extrabold text-status-olive tabular-nums">
+                      <span className="font-customer-mono text-xs font-extrabold text-status-olive tabular-nums">
                         {inspectedTier.discountLabel}
                       </span>
                     </div>
@@ -1947,11 +1963,15 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                           : 'text-status-terracotta'
                     }`}
                   >
-                    {isInspectedCurrent
-                      ? '当前所在阶梯'
-                      : isInspectedUnlocked
-                        ? '已解锁权益'
-                        : `差 ${inspectedGap.toLocaleString()} 分解锁`}
+                    {isInspectedCurrent ? (
+                      '当前所在阶梯'
+                    ) : isInspectedUnlocked ? (
+                      '已解锁权益'
+                    ) : (
+                      <>
+                        差 <span className="font-customer-mono">{inspectedGap.toLocaleString()}</span> 分解锁
+                      </>
+                    )}
                   </span>
                 </div>
 
@@ -1959,7 +1979,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                 <div className="grid grid-cols-3 divide-x divide-black/[0.07] py-3 border-y border-black/[0.06]">
                   <div className="pr-2.5">
                     <div className="text-[11px] text-text-muted font-medium">全单折扣</div>
-                    <div className="text-sm font-black text-[#111111] mt-1 tabular-nums whitespace-nowrap">
+                    <div className="font-customer-mono text-sm font-black text-[#111111] mt-1 tabular-nums whitespace-nowrap">
                       {inspectedTier.discountLabel}
                     </div>
                   </div>
@@ -1971,7 +1991,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                   </div>
                   <div className="pl-2.5">
                     <div className="text-[11px] text-text-muted font-medium">积分返还</div>
-                    <div className="text-sm font-black text-[#111111] mt-1 tabular-nums whitespace-nowrap">
+                    <div className="font-customer-mono text-sm font-black text-[#111111] mt-1 tabular-nums whitespace-nowrap">
                       {inspectedTier.pointsMultiplier}
                     </div>
                   </div>
@@ -2080,11 +2100,11 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                   {isSignedOut ? '访客食客 (未登录)' : userProfile.nickname || '黑曜石先锋食客 #7F72E5'}
                 </span>
                 <span className="text-[11px] whitespace-nowrap shrink-0 text-text-muted font-medium tabular-nums">
-                  · UID {isGuestIdentity ? 'GUEST' : uidTail4}
+                  · UID <span className="font-customer-mono">{isGuestIdentity ? 'GUEST' : uidTail4}</span>
                 </span>
               </div>
               <div className="flex items-center gap-1.5 text-[11px] text-text-body mt-1 min-w-0">
-                <span className="font-medium whitespace-nowrap tabular-nums">
+                <span className="font-customer-mono font-medium whitespace-nowrap tabular-nums">
                   {isSignedOut ? '未绑定手机号' : userProfile.phone || '138-0000-6357'}
                 </span>
                 <span className="text-[#9C9C9C] shrink-0">·</span>
@@ -2111,7 +2131,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
               title="查看储值余额与账单明细"
               className="text-right px-1.5 py-1 -my-1 rounded-console-xl hover:bg-[#f7f7f5] transition cursor-pointer group"
             >
-              <div className="text-base font-black text-[#111111] leading-none tabular-nums">
+              <div className="font-customer-amount text-base font-black text-[#111111] leading-none tabular-nums">
                 ¥{isGuestIdentity ? '0.00' : userProfile.balance.toFixed(2)}
               </div>
               <div className="text-[11px] text-text-muted group-hover:text-status-olive mt-1 inline-flex items-center justify-end gap-0.5 transition-colors">
@@ -2149,11 +2169,15 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                 <span className="text-xs font-extrabold tracking-tight text-white shrink-0">
                   黑曜石会员卡
                 </span>
-                <span className="text-[11px] font-bold text-[#dcbd7e] shrink-0 tabular-nums">
+                <span className="font-customer-mono text-[11px] font-bold text-[#dcbd7e] shrink-0 tabular-nums">
                   · {isGuestIdentity ? 'L0 访客' : `${currentTier.code} ${currentTier.discountLabel}`}
                 </span>
                 <span className="text-[11px] text-[#9C9C9C] tabular-nums truncate">
-                  · {currentPoints.toLocaleString()} / {(nextTier?.minPoints ?? 5000).toLocaleString()} 分
+                  · <span className="font-customer-mono">{currentPoints.toLocaleString()}</span> /{' '}
+                  <span className="font-customer-mono">
+                    {(nextTier?.minPoints ?? 5000).toLocaleString()}
+                  </span>{' '}
+                  分
                 </span>
               </div>
             </div>
@@ -2266,7 +2290,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                     <rect x="80" y="1" width="4" height="18" fill="currentColor" />
                     <rect x="86" y="1" width="2" height="18" fill="currentColor" />
                   </svg>
-                  <span className="text-[11px] tracking-wider text-white/75 font-bold leading-none tabular-nums">
+                  <span className="font-customer-mono text-[11px] tracking-wider text-white/75 font-bold leading-none tabular-nums">
                     #{uidTail4} · 8892
                   </span>
                 </div>
@@ -2278,7 +2302,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                   <span className="font-medium">
                     {nextTier ? `距 ${nextTier.code} ${nextTier.shortName}成长进度` : '已达最高传奇等级'}
                   </span>
-                  <span className="text-white/75 font-semibold tabular-nums">
+                  <span className="font-customer-mono text-white/75 font-semibold tabular-nums">
                     <strong className="text-white font-bold">{currentPoints.toLocaleString()}</strong> / {(nextTier?.minPoints ?? 5000).toLocaleString()}
                   </span>
                 </div>
@@ -2309,7 +2333,14 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                     线下餐车核销码
                   </span>
                   <span className="text-[11px] font-semibold text-[#dcbd7e] tabular-nums">
-                    · {isGuestIdentity ? '访客态' : `${currentTier.code} 生效中`}
+                    ·{' '}
+                    {isGuestIdentity ? (
+                      '访客态'
+                    ) : (
+                      <>
+                        <span className="font-customer-mono">{currentTier.code}</span> 生效中
+                      </>
+                    )}
                   </span>
                 </div>
 
@@ -2340,16 +2371,21 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                 <div className="flex flex-col gap-1 text-left">
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] text-text-muted">会员编号</span>
-                    <span className="text-xs font-bold text-[#dcbd7e] tabular-nums">
+                    <span className="font-customer-mono text-xs font-bold text-[#dcbd7e] tabular-nums">
                       #{uidTail6}
                     </span>
                   </div>
                   <div className="text-xs text-white/75 flex flex-col gap-0.5">
                     <span className="font-bold text-white">到站出示自动核销权益</span>
                     <span className="text-[11px] text-signal-live font-medium">
-                      {isGuestIdentity
-                        ? '登录后解锁全单阶梯折扣'
-                        : `全单 ${currentTier.discountLabel} · 极速出餐免排队`}
+                      {isGuestIdentity ? (
+                        '登录后解锁全单阶梯折扣'
+                      ) : (
+                        <>
+                          全单 <span className="font-customer-mono">{currentTier.discountLabel}</span> ·
+                          极速出餐免排队
+                        </>
+                      )}
                     </span>
                   </div>
                 </div>
@@ -2361,7 +2397,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
 
               <div className="pt-2 relative z-10 border-t border-white/10 flex items-center justify-between text-[11px] text-[#9C9C9C]">
                 <div>
-                  有效期至 <span className="text-[#dcbd7e] font-bold tabular-nums">2026/12/31</span>
+                  有效期至 <span className="font-customer-mono text-[#dcbd7e] font-bold tabular-nums">2026/12/31</span>
                 </div>
                 <div className="text-signal-live font-semibold">全城通用</div>
               </div>
@@ -2488,7 +2524,13 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                           : 'text-status-terracotta'
                     }`}
                   >
-                    {isGuestIdentity ? '访客未激活' : `${activeCount} / 4 生效中`}
+                    {isGuestIdentity ? (
+                      '访客未激活'
+                    ) : (
+                      <>
+                        <span className="font-customer-mono">{activeCount}</span> / 4 生效中
+                      </>
+                    )}
                   </span>
                 </div>
 
@@ -2731,7 +2773,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs font-bold text-[#111111]">我的优惠券包</span>
                         <span className="text-[11px] font-semibold text-status-terracotta tabular-nums">
-                          · {availableCouponsCount} 张可用
+                          · <span className="font-customer-mono">{availableCouponsCount}</span> 张可用
                         </span>
                       </div>
                       <p className="text-[11px] text-text-muted mt-0.5 truncate">
@@ -2758,7 +2800,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs font-bold text-[#111111]">储值余额与财务对账</span>
-                        <span className="text-[11px] font-bold text-status-olive tabular-nums">
+                        <span className="font-customer-amount text-[11px] font-bold text-status-olive tabular-nums">
                           · ¥{isGuestIdentity ? '0.00' : userProfile.balance.toFixed(2)}
                         </span>
                       </div>
@@ -2820,7 +2862,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5 text-xs text-text-body font-semibold flex-shrink-0 ml-2">
-                    <span className="text-[11px] font-bold text-[#111111] bg-[#f7f7f5] px-2 py-0.5 rounded-md tabular-nums tracking-wider">
+                    <span className="font-customer-mono text-[11px] font-bold text-[#111111] bg-[#f7f7f5] px-2 py-0.5 rounded-md tabular-nums tracking-wider">
                       {deviceCodeLabel || 'DEMO01'}
                     </span>
                     <ChevronRight className="w-4 h-4 text-text-muted" />
@@ -2849,7 +2891,12 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                     </div>
                   </div>
                   <div className="flex items-center gap-1 text-xs text-text-body font-semibold flex-shrink-0 ml-2 tabular-nums">
-                    <span>{isGuestIdentity ? 0 : (userProfile.addresses?.length ?? 0)} 个地址</span>
+                    <span>
+                      <span className="font-customer-mono">
+                        {isGuestIdentity ? 0 : (userProfile.addresses?.length ?? 0)}
+                      </span>{' '}
+                      个地址
+                    </span>
                     <ChevronRight className="w-4 h-4 text-text-muted" />
                   </div>
                 </button>
@@ -2939,7 +2986,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                         <span className="text-xs font-bold text-[#111111] truncate">
                           {TCB_CLOUD_ENABLED ? '云端实时拉取与版本自愈' : '本地数据与版本自愈'}
                         </span>
-                        <span className="text-[11px] font-semibold text-status-olive tabular-nums shrink-0">
+                        <span className="font-customer-mono text-[11px] font-semibold text-status-olive tabular-nums shrink-0">
                           {ACTIVE_BUILD_VERSION}
                         </span>
                       </div>

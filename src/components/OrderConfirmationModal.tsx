@@ -219,10 +219,10 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
                     {item.name}
                   </span>
                   <div className="flex items-center gap-6 shrink-0">
-                    <span className="text-[#73736c] font-medium text-[13px]">
+                    <span className="font-customer-mono text-[#73736c] font-medium text-[13px]">
                       {item.quantity}x
                     </span>
-                    <span className="font-bold text-[#1c1c1c] min-w-[54px] text-right">
+                    <span className="font-customer-amount font-bold text-[#1c1c1c] min-w-[54px] text-right">
                       ${item.price.toFixed(2)}
                     </span>
                   </div>

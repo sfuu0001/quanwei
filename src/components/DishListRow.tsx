@@ -267,7 +267,7 @@ export const DishListRow: React.FC<DishListRowProps> = ({
               />
             </div>
           )}
-          <span className="absolute bottom-0 right-0 bg-black/80 text-[#E2E2DF] font-sans text-[8.5px] sm:text-[9px] px-1 font-semibold leading-tight">
+          <span className="font-customer-amount absolute bottom-0 right-0 bg-black/80 text-[#E2E2DF] text-[8.5px] sm:text-[9px] px-1 font-semibold leading-tight">
             {getSpecRatioLabel()}
           </span>
 

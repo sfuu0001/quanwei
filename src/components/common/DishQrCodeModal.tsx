@@ -169,7 +169,7 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
                 <h3 className="text-xs font-bold text-[#111827] truncate">
                   {dish.name}
                 </h3>
-                <span className="text-xs font-extrabold text-[#a85b00] tabular-nums">
+                <span className="font-customer-amount text-xs font-extrabold text-[#a85b00] tabular-nums">
                   ¥{effectivePrice}
                 </span>
               </div>
@@ -261,7 +261,7 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
               >
                 -
               </button>
-              <span className="text-xs font-bold tabular-nums px-1.5">{quantity}</span>
+              <span className="font-customer-mono text-xs font-bold tabular-nums px-1.5">{quantity}</span>
               <button
                 type="button"
                 onClick={() => setQuantity(quantity + 1)}

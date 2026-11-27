@@ -126,11 +126,11 @@ export const CartItemListSection: React.FC<CartItemListSectionProps> = ({
 
             <div className="flex items-center justify-between gap-2 pt-1.5">
               <div className="flex items-baseline gap-2 tabular-nums">
-                <span key={lineTotal} className="qty-pop text-[13px] font-black text-[#141413]">
+                <span key={lineTotal} className="font-customer-amount qty-pop text-[13px] font-black text-[#141413]">
                   ¥{lineTotal.toFixed(2)}
                 </span>
                 {item.quantity > 1 && (
-                  <span className="text-[11px] text-[#A8A6A1]">
+                  <span className="font-customer-amount text-[11px] text-[#A8A6A1]">
                     ¥{item.calculatedPrice.toFixed(2)}/份
                   </span>
                 )}
@@ -154,7 +154,7 @@ export const CartItemListSection: React.FC<CartItemListSectionProps> = ({
                     <Minus className="w-3.5 h-3.5" />
                   )}
                 </button>
-                <span key={item.quantity} className="qty-pop w-7 text-center text-xs font-extrabold text-[#141413] tabular-nums select-none">
+                <span key={item.quantity} className="font-customer-mono qty-pop w-7 text-center text-xs font-extrabold text-[#141413] tabular-nums select-none">
                   {item.quantity}
                 </span>
                 <button
@@ -183,7 +183,7 @@ export const CartItemListSection: React.FC<CartItemListSectionProps> = ({
       <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-black/[0.06]">
         <div className="flex items-baseline gap-2">
           <h2 className="text-xs font-black text-[#141413]">已点餐品明细</h2>
-          <span key={totalCount} className="qty-pop text-[11px] text-[#8A9096] tabular-nums">
+          <span key={totalCount} className="font-customer-mono qty-pop text-[11px] text-[#8A9096] tabular-nums">
             共 {totalCount} 份
           </span>
         </div>
@@ -244,7 +244,7 @@ export const CartItemListSection: React.FC<CartItemListSectionProps> = ({
                     <span className="text-[#A8A6A1] font-normal">· 已离开桌台</span>
                   )}
                 </div>
-                <span className="text-[11px] font-bold text-[#71767B] tabular-nums">
+                <span className="font-customer-amount text-[11px] font-bold text-[#71767B] tabular-nums">
                   分单小计 ¥{group.subtotal.toFixed(2)}
                 </span>
               </div>

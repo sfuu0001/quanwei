@@ -4671,7 +4671,7 @@ function MainAppContent() {
       {mountedRoles.customer && (
       <div
         id="role-container-customer"
-        className={`w-full h-full ${currentRole === 'customer' ? 'block' : 'hidden'}`}
+        className={`customer-font-scope w-full h-full ${currentRole === 'customer' ? 'block' : 'hidden'}`}
         style={{ display: currentRole === 'customer' ? 'block' : 'none' }}
       >
         {/* ⛔ 分辨率锁定 RESOLUTION LOCK（产品负责人 2026-09-16 指定）：

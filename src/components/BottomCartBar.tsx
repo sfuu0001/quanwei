@@ -53,7 +53,7 @@ export const BottomCartBar: React.FC<BottomCartBarProps> = ({
           <div className="relative w-8 h-8 bg-[#181818] flex items-center justify-center text-white shrink-0 rounded-xs">
             <ShoppingBag className="w-4 h-4 stroke-current" />
             {hasItems && (
-              <span className="absolute -top-1.5 -right-1.5 bg-[#FF3B30] text-white tabular-nums text-[9px] font-bold px-1 rounded-full border border-white leading-tight">
+              <span className="font-customer-mono absolute -top-1.5 -right-1.5 bg-[#FF3B30] text-white tabular-nums text-[9px] font-bold px-1 rounded-full border border-white leading-tight">
                 {cartCount > 99 ? '99+' : cartCount}
               </span>
             )}
@@ -68,7 +68,8 @@ export const BottomCartBar: React.FC<BottomCartBarProps> = ({
             {/* 同桌拆分：让每个人一眼分清「桌上总共多少」和「自己点了多少」 */}
             {hasItems && (memberCount || 0) > 1 && (
               <span className="text-[8.5px] sm:text-[9px] tabular-nums text-[#8C93A0] leading-tight truncate">
-                同桌 {memberCount} 人 · 其中我 ¥{(myTotal || 0).toFixed(2)}
+                同桌 <span className="font-customer-mono">{memberCount}</span> 人 · 其中我{' '}
+                <span className="font-customer-amount">¥{(myTotal || 0).toFixed(2)}</span>
               </span>
             )}
           </div>

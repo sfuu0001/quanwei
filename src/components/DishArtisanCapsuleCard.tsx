@@ -182,7 +182,7 @@ export const DishArtisanDropdownCard: React.FC<DishArtisanDropdownCardProps> = (
                     份量比例
                   </span>
                 </div>
-                <div className="font-sans text-[11px] sm:text-xs font-bold text-[#111827] leading-tight">
+                <div className="font-customer-amount text-[11px] sm:text-xs font-bold text-[#111827] leading-tight">
                   {getSpecRatioLabel()}
                 </div>
                 <div className="text-[8.5px] text-[#8A9096] mt-0.5 truncate">

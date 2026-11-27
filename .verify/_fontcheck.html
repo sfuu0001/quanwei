@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Customer Font Check</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; }
+  #stage { position: absolute; inset: 0; width: 1280px; height: 900px; border: 0; }
+  #FONTOUT { position: fixed; right: 0; bottom: 0; z-index: 9; color: #0f0; font: 11px/1.4 monospace; background: #000; padding: 6px; max-height: 48%; overflow: auto; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<iframe id="stage" src="/"></iframe>
+<pre id="FONTOUT">PENDING</pre>
+<script>
+// 用法：起 vite:3000 后 chrome --headless --dump-dom /.verify/_fontcheck.html
+// 四层字体级联断言 + MiSans 中文覆盖断言 + 商家端隔离断言
+(function () {
+  var results = [];
+  function firstFamily(v) { return String(v || '').replace(/["']/g, '').split(',')[0].trim(); }
+
+  function run() {
+    var frame = document.getElementById('stage');
+    var doc;
+    try { doc = frame.contentDocument; } catch (e) { doc = null; }
+    var root = doc && doc.querySelector('#role-container-customer');
+    if (!doc || !root) { setTimeout(run, 1200); return; }
+
+    results.length = 0;
+
+    // 探针容器：置于食客端根容器内，模拟真实节点位置
+    var host = doc.createElement('div');
+    host.id = '__fontprobe__';
+    host.style.cssText = 'position:absolute;left:-9999px;top:0;';
+    var cases = [
+      ['L1 正文-裸span', '<span>x</span>', 'Reddit Sans'],
+      ['L1 正文-h3标题', '<h3>x</h3>', 'Reddit Sans'],
+      ['L1 正文-.font-sans', '<span class="font-sans">x</span>', 'Reddit Sans'],
+      ['L1 正文-.font-display', '<span class="font-display">x</span>', 'Reddit Sans'],
+      ['L2 金额-.font-amount(旧)', '<span class="font-amount">¥12.00</span>', 'Space Grotesk'],
+      ['L2 金额-.font-customer-amount', '<span class="font-customer-amount">¥12.00</span>', 'Space Grotesk'],
+      ['L3 等宽-.font-customer-mono', '<span class="font-customer-mono">1/2</span>', 'Source Code Pro'],
+      ['L4 图标-Material Symbols', '<span class="material-symbols-outlined">home</span>', 'Material Symbols Outlined']
+    ];
+    var nodes = [];
+    cases.forEach(function (c) {
+      var wrap = doc.createElement('div');
+      wrap.innerHTML = c[1];
+      var el = wrap.firstChild;
+      host.appendChild(el);
+      nodes.push({ label: c[0], expect: c[2], el: el });
+    });
+    root.appendChild(host);
+
+    results.push('=== 级联断言（真实文档内）===');
+    nodes.forEach(function (n) {
+      var cs = doc.defaultView.getComputedStyle(n.el);
+      var fam = firstFamily(cs.fontFamily);
+      results.push(
+        (fam === n.expect ? 'PASS' : 'FAIL') + ' | ' + n.label +
+        ' | expect=' + n.expect + ' | got=' + fam + ' | size=' + cs.fontSize
+      );
+    });
+
+    results.push('=== 西文三族是否真正加载 ===');
+    try {
+      var loaded = {};
+      doc.fonts.forEach(function (f) { if (f.status === 'loaded') loaded[f.family] = 1; });
+      ['Reddit Sans', 'Space Grotesk', 'Source Code Pro'].forEach(function (fam) {
+        results.push((loaded[fam] ? 'PASS' : 'WARN') + ' | loaded | ' + fam);
+      });
+      results.push('INFO | Material Symbols 按需加载（首次用到才拉取）');
+    } catch (e) { results.push('ERR ' + e.message); }
+
+    results.push('=== 中文命中 MiSans ===');
+    var rootFam = doc.defaultView.getComputedStyle(root).fontFamily;
+    results.push((rootFam.indexOf('MiSans') > -1 ? 'PASS' : 'FAIL') + ' | 根栈含 MiSans | got=' + rootFam.slice(0, 58));
+
+    // MiSans 按 unicode-range 按需下载：先显式 load 触发，再断言覆盖
+    var probeText = '黑松露和牛堡满减优惠套餐';
+    var jobs = ['400', '500', '600', '700'].map(function (w) {
+      return doc.fonts.load(w + ' 16px MiSans', probeText).then(function (faces) {
+        var ok = faces.length > 0 && doc.fonts.check(w + ' 16px MiSans', probeText);
+        results.push((ok ? 'PASS' : 'FAIL') + ' | MiSans ' + w + ' 覆盖「' + probeText + '」' +
+          (ok ? '' : ' (faces=' + faces.length + ')'));
+      }).catch(function (e) {
+        results.push('ERR | MiSans ' + w + ' | ' + e.message);
+      });
+    });
+
+    Promise.all(jobs).then(function () {
+      // 商家端隔离：食客类不得影响商家子树
+      results.push('=== 商家端隔离 ===');
+      var m = doc.querySelector('.merchant-workspace-readable');
+      if (m) {
+        var p = doc.createElement('span');
+        p.className = 'font-customer-amount';
+        p.textContent = '¥1';
+        m.appendChild(p);
+        var fam2 = firstFamily(doc.defaultView.getComputedStyle(p).fontFamily);
+        results.push((fam2 === 'Space Grotesk' ? 'PASS' : 'FAIL') +
+          ' | 商家子树内 .font-customer-amount 应保持 Space Grotesk | got=' + fam2);
+        p.remove();
+      } else {
+        results.push('SKIP | 商家容器不在 DOM（食客视角）');
+      }
+
+      host.remove();
+      document.getElementById('FONTOUT').textContent = results.join('\n') + '\nDONE';
+    });
+  }
+
+  var frame = document.getElementById('stage');
+  frame.addEventListener('load', function () { setTimeout(run, 2200); });
+  setTimeout(run, 3000);
+})();
+</script>
+</body>
+</html>

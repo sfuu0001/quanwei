@@ -741,7 +741,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                               <h4 className="font-bold text-xs text-[#1a1a17] truncate">
                                 {item.dish?.name}
                               </h4>
-                              <span className="tabular-nums font-bold text-xs text-[#1a1a17] ml-2 shrink-0">
+                              <span className="font-customer-amount tabular-nums font-bold text-xs text-[#1a1a17] ml-2 shrink-0">
                                 ¥{item.calculatedPrice.toFixed(2)}
                               </span>
                             </div>
@@ -770,7 +770,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                                 >
                                   {item.quantity <= 1 ? <Trash2 className="w-3 h-3" /> : <Minus className="w-3 h-3" />}
                                 </button>
-                                <span className="tabular-nums font-bold text-xs px-1 text-[#1a1a17]">
+                                <span className="font-customer-mono tabular-nums font-bold text-xs px-1 text-[#1a1a17]">
                                   {item.quantity}
                                 </span>
                                 <button
@@ -1113,7 +1113,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                   <span className="text-[11px] opacity-90 block">
                     向商户「黑曜石流动餐车（大悦城站）」付款
                   </span>
-                  <div className="text-3xl font-black tabular-nums tracking-tight mt-0.5 flex items-baseline gap-1">
+                  <div className="font-amount text-3xl font-black tabular-nums tracking-tight mt-0.5 flex items-baseline gap-1">
                     <span className="text-xl">¥</span>
                     <span>{finalAmount.toFixed(2)}</span>
                   </div>

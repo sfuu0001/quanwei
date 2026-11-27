@@ -315,7 +315,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                 当前可用优惠券
               </span>
               <div className="flex items-baseline gap-1 mt-0.5">
-                <span className="text-lg sm:text-xl font-black text-black tabular-nums">
+                <span className="font-customer-mono text-lg sm:text-xl font-black text-black tabular-nums">
                   {availableCoupons.length}
                 </span>
                 <span className="text-[10px] font-bold text-black">有效可用</span>
@@ -328,7 +328,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                 预计累计可省
               </span>
               <div className="mt-0.5">
-                <span className="text-lg sm:text-xl font-black text-[#2b593f] tabular-nums">
+                <span className="font-customer-amount text-lg sm:text-xl font-black text-[#2b593f] tabular-nums">
                   ¥{totalPotentialSavings > 0 ? totalPotentialSavings.toFixed(0) : '50'}
                 </span>
               </div>
@@ -349,7 +349,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                 placeholder="输入兑换码 (如 UR-VIP5)..."
                 value={couponInput}
                 onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                className="w-full text-xs font-medium text-black placeholder-[#8c8b84] bg-transparent outline-none uppercase tabular-nums"
+                className="font-customer-mono w-full text-xs font-medium text-black placeholder-[#8c8b84] bg-transparent outline-none uppercase tabular-nums"
               />
             </div>
 
@@ -369,7 +369,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                 key={code}
                 type="button"
                 onClick={() => handleRedeemCode(undefined, code)}
-                className="bg-[#e9e9e6] hover:bg-[#deded9] active:scale-95 text-[#333] px-1.5 py-0.5 rounded tabular-nums font-bold whitespace-nowrap transition-colors cursor-pointer"
+                className="font-customer-mono bg-[#e9e9e6] hover:bg-[#deded9] active:scale-95 text-[#333] px-1.5 py-0.5 rounded tabular-nums font-bold whitespace-nowrap transition-colors cursor-pointer"
               >
                 +{code}
               </button>
@@ -387,7 +387,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
             }`}
           >
             <span>可使用</span>
-            <span className="bg-black text-white text-[9px] font-black w-3.5 h-3.5 rounded-full flex items-center justify-center tabular-nums">
+            <span className="font-customer-mono bg-black text-white text-[9px] font-black w-3.5 h-3.5 rounded-full flex items-center justify-center tabular-nums">
               {availableCoupons.length}
             </span>
             {activeTab === 'available' && (
@@ -477,7 +477,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                     <div className="shrink-0 min-w-[56px] pt-0.5">
                       {coupon.couponType === 'discount_percent' ? (
                         <div className="flex items-baseline gap-0.5">
-                          <span className="text-xl font-black text-black tabular-nums leading-none tracking-tight">
+                          <span className="font-customer-mono text-xl font-black text-black tabular-nums leading-none tracking-tight">
                             {((1 - coupon.discountValue) * 100).toFixed(0)}
                           </span>
                           <span className="text-[9.5px] font-black text-black leading-none">
@@ -494,7 +494,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                       ) : (
                         <div className="flex items-baseline">
                           <span className="text-xs font-bold text-black mr-0.5">¥</span>
-                          <span className="text-xl font-black text-black tabular-nums leading-none tracking-tight">
+                          <span className="font-customer-mono text-xl font-black text-black tabular-nums leading-none tracking-tight">
                             {coupon.discountValue}
                           </span>
                         </div>
@@ -503,7 +503,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                       {/* Cap limit subtitle for percent coupons */}
                       {coupon.maxDiscountCap && (
                         <span className="text-[8px] text-[#8c8b84] font-medium block mt-0.5">
-                          封顶减¥{coupon.maxDiscountCap}
+                          封顶减<span className="font-customer-amount">¥{coupon.maxDiscountCap}</span>
                         </span>
                       )}
                     </div>
@@ -530,7 +530,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                             e.stopPropagation();
                             handleCopyCode(coupon.code);
                           }}
-                          className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-[#f7f7f5] hover:bg-[#eaeae6] border border-[#e2e2df] text-[9px] tabular-nums font-bold text-[#37352f] cursor-pointer transition-colors"
+                          className="font-customer-mono inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-[#f7f7f5] hover:bg-[#eaeae6] border border-[#e2e2df] text-[9px] tabular-nums font-bold text-[#37352f] cursor-pointer transition-colors"
                           title="点击复制券码"
                         >
                           {copiedCode === coupon.code ? (
@@ -634,7 +634,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#4d7a45]"></span>
                               </span>
                               <span className="font-bold text-[#37352F]">真实动态核销小组件</span>
-                              <span className="text-[#8a8a82] tabular-nums text-[9.5px]">
+                              <span className="font-customer-mono text-[#8a8a82] tabular-nums text-[9.5px]">
                                 (刷新倒计时: {Math.floor(qrRefreshCountdown / 60)}:{(qrRefreshCountdown % 60).toString().padStart(2, '0')})
                               </span>
                             </div>
@@ -707,7 +707,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                             </div>
 
                             <div className="flex items-center justify-center gap-2 pt-0.5">
-                              <span className="tabular-nums font-black text-sm tracking-widest text-black select-all">
+                              <span className="font-customer-mono tabular-nums font-black text-sm tracking-widest text-black select-all">
                                 {coupon.code}
                               </span>
                               <button
@@ -780,7 +780,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
               <div className="p-3 bg-[#fcfcfb] rounded-xl border border-[#e2e2df]">
                 <span className="font-bold text-black block">{selectedRuleDetail.title}</span>
                 <span className="text-[11px] text-[#71767b] tabular-nums mt-0.5 block">
-                  优惠券编码: {selectedRuleDetail.code}
+                  优惠券编码: <span className="font-customer-mono">{selectedRuleDetail.code}</span>
                 </span>
               </div>
 
@@ -840,7 +840,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
             <div>
               <div className="text-sm font-bold text-black">{selectedQrCoupon.title}</div>
               <div className="flex items-center justify-center gap-1.5 mt-1">
-                <span className="text-xs tabular-nums font-bold text-[#666] tracking-wider select-all">
+                <span className="font-customer-mono text-xs tabular-nums font-bold text-[#666] tracking-wider select-all">
                   {selectedQrCoupon.code}
                 </span>
                 <button

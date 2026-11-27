@@ -152,9 +152,14 @@ export const CouponWalletPanel: React.FC<CouponWalletPanelProps> = ({
             <div>
               <div className="text-[13.5px] font-bold tracking-tight leading-tight">我的优惠券包</div>
               <div className="text-[10px] text-white/60 mt-0.5 tabular-nums">
-                {grouped.available.length > 0
-                  ? `${grouped.available.length} 张可用 · 下单结算时自动抵扣`
-                  : '暂无可用券 · 逛逛菜单或领取新券'}
+                {grouped.available.length > 0 ? (
+                  <>
+                    <span className="font-customer-mono">{grouped.available.length}</span> 张可用 ·
+                    下单结算时自动抵扣
+                  </>
+                ) : (
+                  '暂无可用券 · 逛逛菜单或领取新券'
+                )}
               </div>
             </div>
           </div>
@@ -185,7 +190,7 @@ export const CouponWalletPanel: React.FC<CouponWalletPanelProps> = ({
           <div className="flex items-center gap-2">
             <Ticket className="w-3.5 h-3.5 text-[#B87700]" />
             <span className="text-[11px] font-semibold text-[#7A5200]">
-              有 <span className="tabular-nums font-bold">{claimableCount}</span> 张商家新券可领取
+              有 <span className="font-customer-mono tabular-nums font-bold">{claimableCount}</span> 张商家新券可领取
             </span>
           </div>
           <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#B87700] group-hover:translate-x-0.5 transition-transform">
@@ -289,7 +294,7 @@ export const CouponWalletPanel: React.FC<CouponWalletPanelProps> = ({
                       {c.badgeText}
                     </span>
                   )}
-                  <span className={`font-bold tabular-nums leading-none ${isAvailable ? 'text-[20px] mt-2' : 'text-[18px]'}`}>
+                  <span className={`font-customer-mono font-bold tabular-nums leading-none ${isAvailable ? 'text-[20px] mt-2' : 'text-[18px]'}`}>
                     {renderCouponValue(rec)}
                   </span>
                   <span className={`text-[9px] leading-tight ${isAvailable ? 'text-white/70' : 'text-[#A8A6A1]'}`}>
@@ -316,14 +321,14 @@ export const CouponWalletPanel: React.FC<CouponWalletPanelProps> = ({
                   </div>
                   <div className="flex items-center justify-between gap-2 min-w-0">
                     <div className="min-w-0">
-                      <div className={`text-[9px] tabular-nums ${isAvailable ? 'text-[#A8A6A1]' : 'text-[#D3D1CB]'}`}>
+                      <div className={`font-customer-mono text-[9px] tabular-nums ${isAvailable ? 'text-[#A8A6A1]' : 'text-[#D3D1CB]'}`}>
                         {fmtExpire(rec)}
                       </div>
                       <button
                         type="button"
                         onClick={() => handleCopyCode(c?.code || '')}
                         title="点击复制券码"
-                        className={`mt-0.5 inline-flex items-center gap-1 text-[9px] tabular-nums cursor-pointer transition-colors ${
+                        className={`font-customer-mono mt-0.5 inline-flex items-center gap-1 text-[9px] tabular-nums cursor-pointer transition-colors ${
                           isAvailable ? 'text-[#71767b] hover:text-black' : 'text-[#D3D1CB] cursor-default'
                         }`}
                       >

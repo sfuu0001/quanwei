@@ -579,7 +579,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                             >
                               <Minus className="w-2.5 h-2.5" />
                             </button>
-                            <span className="text-xs font-black text-black min-w-[16px] text-center">
+                            <span className="font-customer-mono text-xs font-black text-black min-w-[16px] text-center tabular-nums">
                               {item.quantity}
                             </span>
                             <button

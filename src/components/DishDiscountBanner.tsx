@@ -203,8 +203,8 @@ export const DishDiscountBanner: React.FC<DishDiscountBannerProps> = ({
           <Sparkles className="w-2.5 h-2.5 text-[#c99b3a] shrink-0" />
         )}
 
-        <span className="text-white/85 font-medium truncate shrink min-w-0">{currentMsg.text}</span>
-        <span className="text-[#dcbd7e] font-extrabold shrink-0">{currentMsg.highlight}</span>
+        <span className="font-customer-mono text-white/85 font-medium truncate shrink min-w-0">{currentMsg.text}</span>
+        <span className="font-customer-amount text-[#dcbd7e] font-extrabold shrink-0">{currentMsg.highlight}</span>
       </div>
     </div>
   );

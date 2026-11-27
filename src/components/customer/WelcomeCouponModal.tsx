@@ -81,7 +81,7 @@ export const WelcomeCouponModal: React.FC<Props> = ({ mode, onClose, onGoCoupons
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[90] bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4"
+      className="customer-font-scope fixed inset-0 z-[90] bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4"
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div className="bg-white w-full max-w-[420px] rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95">
@@ -123,7 +123,7 @@ export const WelcomeCouponModal: React.FC<Props> = ({ mode, onClose, onGoCoupons
                   <span className="text-[10px] uppercase tracking-wider text-[#8a8a82]">
                     {c.couponType === 'discount_percent' ? '折扣' : c.couponType === 'delivery_free' ? '免配送' : '立减'}
                   </span>
-                  <span className="text-[26px] leading-none font-bold text-[#111] tabular-nums mt-0.5">{faceText(c)}</span>
+                  <span className="font-customer-mono text-[26px] leading-none font-bold text-[#111] tabular-nums mt-0.5">{faceText(c)}</span>
                   <span className="text-[10px] text-[#8a8a82] mt-1">
                     {c.minSpend === 0 ? '无门槛' : `满¥${c.minSpend}`}
                   </span>

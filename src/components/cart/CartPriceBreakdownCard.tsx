@@ -34,14 +34,14 @@ export const CartPriceBreakdownCard: React.FC<CartPriceBreakdownCardProps> = ({
           <Receipt className="w-4 h-4 text-[#8A9096] shrink-0" />
           <span className="text-xs font-bold text-[#141413] shrink-0">费用明细</span>
           {!expanded && totals.totalDiscount > 0 && (
-            <span className="text-[11px] font-bold text-[#244c35] tabular-nums truncate">
+            <span className="font-customer-mono text-[11px] font-bold text-[#244c35] tabular-nums truncate">
               共省 ¥{totals.totalDiscount.toFixed(2)}
             </span>
           )}
         </div>
 
         <div className="flex items-center gap-1.5 text-[#8A9096] shrink-0">
-          <span key={totals.finalTotal} className="qty-pop text-xs font-extrabold text-[#141413] tabular-nums">
+          <span key={totals.finalTotal} className="font-customer-mono qty-pop text-xs font-extrabold text-[#141413] tabular-nums">
             ¥{totals.finalTotal.toFixed(2)}
           </span>
           <ChevronDown
@@ -56,7 +56,7 @@ export const CartPriceBreakdownCard: React.FC<CartPriceBreakdownCardProps> = ({
         <div className="accordion-panel-enter px-3.5 pb-3 pt-2 border-t border-black/[0.05] bg-[#fafafa]/80 backdrop-blur-sm space-y-1.5 text-[11px]">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[#8A9096]">餐品小计</span>
-            <span className="font-bold text-[#141413] tabular-nums">
+            <span className="font-customer-mono font-bold text-[#141413] tabular-nums">
               ¥{totals.itemsSubtotal.toFixed(2)}
             </span>
           </div>
@@ -71,7 +71,7 @@ export const CartPriceBreakdownCard: React.FC<CartPriceBreakdownCardProps> = ({
                   </span>
                 )}
               </span>
-              <span className="font-bold text-[#141413] tabular-nums">
+              <span className="font-customer-mono font-bold text-[#141413] tabular-nums">
                 ¥{totals.deliveryFee.toFixed(2)}
               </span>
             </div>
@@ -82,7 +82,7 @@ export const CartPriceBreakdownCard: React.FC<CartPriceBreakdownCardProps> = ({
               <span className="text-[#8A9096]">
                 优惠券{selectedCouponCode ? ` (${selectedCouponCode})` : ''}
               </span>
-              <span className="font-bold text-[#244c35] tabular-nums">
+              <span className="font-customer-mono font-bold text-[#244c35] tabular-nums">
                 -¥{totals.couponDiscount.toFixed(2)}
               </span>
             </div>
@@ -91,7 +91,7 @@ export const CartPriceBreakdownCard: React.FC<CartPriceBreakdownCardProps> = ({
           {totals.vipDiscount > 0 && (
             <div className="flex items-center justify-between gap-2">
               <span className="text-[#8A9096]">VIP 专享权益</span>
-              <span className="font-bold text-[#244c35] tabular-nums">
+              <span className="font-customer-mono font-bold text-[#244c35] tabular-nums">
                 -¥{totals.vipDiscount.toFixed(2)}
               </span>
             </div>
@@ -104,7 +104,7 @@ export const CartPriceBreakdownCard: React.FC<CartPriceBreakdownCardProps> = ({
                   ? totals.tieredActivityLabel
                   : totals.channelDiscountLabel}
               </span>
-              <span className="font-bold text-[#244c35] tabular-nums">
+              <span className="font-customer-mono font-bold text-[#244c35] tabular-nums">
                 -¥{activityAndChannelDiscount.toFixed(2)}
               </span>
             </div>
@@ -114,12 +114,12 @@ export const CartPriceBreakdownCard: React.FC<CartPriceBreakdownCardProps> = ({
             <span className="text-[#71767B] font-semibold">
               实付合计
               {diningMode === 'delivery' && (
-                <span className="ml-1.5 text-[10px] font-normal text-[#A8A6A1] tabular-nums">
+                <span className="font-customer-mono ml-1.5 text-[10px] font-normal text-[#A8A6A1] tabular-nums">
                   (起送计价 ¥{totals.postDiscountDishAmount.toFixed(2)})
                 </span>
               )}
             </span>
-            <span className="text-xs font-black text-[#141413] tabular-nums">
+            <span className="font-customer-mono text-xs font-black text-[#141413] tabular-nums">
               ¥{totals.finalTotal.toFixed(2)}
             </span>
           </div>

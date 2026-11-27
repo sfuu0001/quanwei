@@ -94,12 +94,43 @@
            阻塞请求就多一次往返。已合并为单个 /fonts/fonts.css，并：
              - 剔除 Inter 的 8 条 @font-face（产物 CSS 中 'Inter' 使用次数为 0）
              - 给 Material Symbols 补上缺失的 font-display: block
+         · 2026-11-28：接入 MiSans（食客端中文字体）unicode-range 分片表，
+           224 条规则合并进同一张 fonts.css；浏览器只下载覆盖当前文本的分片。
+           预加载各字重的「常用字」首片，让中文首屏直接命中 MiSans 而不是系统字体。
            合并表由 scripts/gen-fonts-css.mjs 生成，勿手改。 -->
     <link
       rel="preload"
       as="font"
       type="font/woff2"
       href="/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/reddit-sans-latin.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/source-code-pro-latin.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/misans/MiSans-Regular.3a6e471c7bda67a3.0.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/misans/MiSans-Bold.1e0c5833949db956.0.woff2"
       crossorigin
     />
     <link href="/fonts/fonts.css" rel="stylesheet">

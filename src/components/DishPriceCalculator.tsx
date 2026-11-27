@@ -57,7 +57,7 @@ export const DishPriceCalculator: React.FC<DishPriceCalculatorProps> = ({
   let trendNode: React.ReactNode = null;
   if (isMomDrop) {
     trendNode = (
-      <span className="inline-flex items-center gap-0.5 text-[8.5px] sm:text-[9px] font-bold text-[#174578] bg-[#eef3fa]/90 border border-[#c9d8ec]/80 px-1.5 py-0.5 rounded-none leading-none shrink-0 whitespace-nowrap">
+      <span className="font-customer-mono inline-flex items-center gap-0.5 text-[8.5px] sm:text-[9px] font-bold text-[#174578] bg-[#eef3fa]/90 border border-[#c9d8ec]/80 px-1.5 py-0.5 rounded-none leading-none shrink-0 whitespace-nowrap">
         <TrendingDown className="w-2.5 h-2.5 shrink-0 text-[#1a4d88] stroke-[2.5]" />
         <span>
           环比-¥{Math.abs(momDiff).toFixed(0)}
@@ -67,14 +67,14 @@ export const DishPriceCalculator: React.FC<DishPriceCalculatorProps> = ({
     );
   } else if (isMomRise) {
     trendNode = (
-      <span className="inline-flex items-center gap-0.5 text-[8.5px] sm:text-[9px] font-bold text-[#881313] bg-[#fdf0ef]/90 border border-[#f0c9c6]/80 px-1.5 py-0.5 rounded-none leading-none shrink-0 whitespace-nowrap">
+      <span className="font-customer-mono inline-flex items-center gap-0.5 text-[8.5px] sm:text-[9px] font-bold text-[#881313] bg-[#fdf0ef]/90 border border-[#f0c9c6]/80 px-1.5 py-0.5 rounded-none leading-none shrink-0 whitespace-nowrap">
         <TrendingUp className="w-2.5 h-2.5 shrink-0 text-[#a01616] stroke-[2.5]" />
         <span>环比+¥{momDiff.toFixed(0)}</span>
       </span>
     );
   } else if (hasOriginalPrice) {
     trendNode = (
-      <span className="inline-flex items-center gap-0.5 text-[8.5px] sm:text-[9px] font-bold text-[#6b3900] bg-[#fdf6e3]/90 border border-[#ecd9a8]/80 px-1.5 py-0.5 rounded-none leading-none shrink-0 whitespace-nowrap">
+      <span className="font-customer-mono inline-flex items-center gap-0.5 text-[8.5px] sm:text-[9px] font-bold text-[#6b3900] bg-[#fdf6e3]/90 border border-[#ecd9a8]/80 px-1.5 py-0.5 rounded-none leading-none shrink-0 whitespace-nowrap">
         <Sparkles className="w-2.5 h-2.5 text-[#a85b00] shrink-0" />
         <span>{discountRate} · 立省¥{discountAmount.toFixed(0)}</span>
       </span>
@@ -94,7 +94,7 @@ export const DishPriceCalculator: React.FC<DishPriceCalculatorProps> = ({
       {/* 规则标签 */}
       {currentRuleTag && (
         <span
-          className={`inline-flex items-center gap-0.5 text-[8.5px] sm:text-[9px] font-semibold px-1.5 py-0.5 rounded-none leading-none shrink-0 whitespace-nowrap ${
+          className={`font-customer-amount inline-flex items-center gap-0.5 text-[8.5px] sm:text-[9px] font-semibold px-1.5 py-0.5 rounded-none leading-none shrink-0 whitespace-nowrap ${
             currentRuleIsDineIn
               ? 'text-[#6b3900] bg-[#fdf6e3]/90 border border-[#ecd9a8]/80'
               : 'text-[#113258] bg-[#eef3fa]/90 border border-[#c9d8ec]/80'

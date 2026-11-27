@@ -418,7 +418,7 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
           >
             <div className={`flex items-baseline justify-center gap-0.5 leading-none ${stubTheme.value}`}>
               {val.prefix && <span className="text-sm font-extrabold">{val.prefix}</span>}
-              <span className="text-[26px] font-black tracking-tight tabular-nums leading-none">
+              <span className="font-customer-mono text-[26px] font-black tracking-tight tabular-nums leading-none">
                 {val.main}
               </span>
               {val.suffix && <span className="text-xs font-extrabold">{val.suffix}</span>}
@@ -549,7 +549,7 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
             {coupon.maxDiscountCap && (
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[#A8A6A1]">最高优惠封顶</span>
-                <span className="font-bold text-[#141413] tabular-nums">
+                <span className="font-customer-amount font-bold text-[#141413] tabular-nums">
                   ¥{coupon.maxDiscountCap.toFixed(0)}
                 </span>
               </div>
@@ -595,7 +595,7 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
           >
             <div className={`flex items-baseline justify-center gap-0.5 leading-none ${stubTheme.value}`}>
               {val.prefix && <span className="text-sm font-extrabold">{val.prefix}</span>}
-              <span className="text-[26px] font-black tracking-tight tabular-nums leading-none">
+              <span className="font-customer-mono text-[26px] font-black tracking-tight tabular-nums leading-none">
                 {val.main}
               </span>
               {val.suffix && <span className="text-xs font-extrabold">{val.suffix}</span>}
@@ -700,7 +700,7 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
                 黑曜石会员礼券中心 · {isVIPActive ? 'VIP 尊享折扣叠加' : '标准账户'}
               </div>
               <div className="mt-2.5 flex items-baseline gap-2">
-                <span key={totalPotentialSavings} className="qty-pop text-[34px] font-black tracking-tight text-white tabular-nums leading-none">
+                <span key={totalPotentialSavings} className="font-customer-amount qty-pop text-[34px] font-black tracking-tight text-white tabular-nums leading-none">
                   ¥{totalPotentialSavings.toFixed(0)}
                 </span>
                 <span className="text-xs font-medium text-[#D3D1CB]">

@@ -355,7 +355,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                           >
                             <span className="truncate">{v.name}</span>
                             {diff !== 0 && (
-                              <span className={`shrink-0 ${isSelected ? 'text-[#dcbd7e]' : 'text-[#A8A6A1]'}`}>
+                              <span className={`font-customer-mono shrink-0 ${isSelected ? 'text-[#dcbd7e]' : 'text-[#A8A6A1]'}`}>
                                 {diff > 0 ? `+¥${diff}` : `-¥${Math.abs(diff)}`}
                               </span>
                             )}
@@ -392,7 +392,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                         <span>{v.name}</span>
                         {diff !== 0 && (
                           <span
-                            className={`text-[10px] font-bold ${
+                            className={`font-customer-mono text-[10px] font-bold ${
                               isSelected ? 'text-[#dcbd7e]' : 'text-[#A8A6A1]'
                             }`}
                           >
@@ -461,7 +461,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                             >
                               <span className="truncate">{choice.label}</span>
                               {Boolean(choice.extraPrice && choice.extraPrice > 0) && (
-                                <span className={`shrink-0 ${isSelected ? 'text-[#dcbd7e]' : 'text-[#A8A6A1]'}`}>
+                                <span className={`font-customer-amount shrink-0 ${isSelected ? 'text-[#dcbd7e]' : 'text-[#A8A6A1]'}`}>
                                   +¥{choice.extraPrice}
                                 </span>
                               )}
@@ -507,7 +507,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                             <span>{choice.label}</span>
                             {Boolean(choice.extraPrice && choice.extraPrice > 0) && (
                               <span
-                                className={`text-[10px] font-bold ${
+                                className={`font-customer-amount text-[10px] font-bold ${
                                   isSelected ? 'text-[#dcbd7e]' : 'text-[#A8A6A1]'
                                 }`}
                               >
@@ -709,7 +709,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
               >
                 <Minus className="w-3.5 h-3.5" />
               </button>
-              <span className="w-8 text-center font-bold text-sm text-[#111827] tabular-nums select-none">
+              <span className="font-customer-mono w-8 text-center font-bold text-sm text-[#111827] tabular-nums select-none">
                 {quantity}
               </span>
               <button

@@ -248,7 +248,7 @@ export const DishCard: React.FC<DishCardProps> = ({
             />
           </div>
         )}
-        <span className="absolute bottom-0 right-0 bg-black/80 text-[#E2E2DF] font-sans text-[8px] px-1 font-semibold">
+        <span className="font-customer-amount absolute bottom-0 right-0 bg-black/80 text-[#E2E2DF] text-[8px] px-1 font-semibold">
           {getSpecRatioLabel()}
         </span>
 

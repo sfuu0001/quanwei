@@ -9,7 +9,7 @@
  *   1. 剔除 Inter 的 8 条 @font-face —— 产物 CSS（index-*.css）里 'Inter' 出现 0 次，纯浪费。
  *   2. 给 Material Symbols 补 font-display: block —— 原本缺失，默认 auto 会阻塞文字渲染最多 3 秒。
  *
- * 幂等：可重复执行，每次从 3 个源文件重新生成。
+ * 幂等：可重复执行，每次从 5 个源文件重新生成。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,7 +32,7 @@ function parseFaces(css, sourceLabel) {
     const between = css.slice(last, m.index).trim();
     // between 一般是 "/* latin */" 这类切片说明注释
     const block = m[1];
-    const family = (block.match(/font-family:\s*'([^']+)'/) || [, ''])[1];
+    const family = (block.match(/font-family:\s*['"]?([^'";}]+)['"]?/) || [, ''])[1].trim();
     items.push({ family, comment: between, block, source: sourceLabel });
     last = m.index + block.length;
   }
@@ -48,6 +48,8 @@ const DROP = new Set(['Inter']);
 
 const groups = [
   { label: 'Space Grotesk / Manrope（正文）', items: parseFaces(read('fonts-main.css'), 'fonts-main') },
+  { label: 'Reddit Sans / Source Code Pro（食客端）', items: parseFaces(read('fonts-customer.css'), 'fonts-customer') },
+  { label: 'MiSans（食客端中文，unicode-range 分片）', items: parseFaces(read('fonts-misans.css'), 'fonts-misans') },
   { label: 'Hanken Grotesk（局部界面）', items: parseFaces(read('fonts-hanken.css'), 'fonts-hanken') },
   { label: 'Material Symbols（图标，font-display: block）', items: parseFaces(read('fonts-symbols.css'), 'fonts-symbols') },
 ];
@@ -80,8 +82,8 @@ const header = `/* =============================================================
    合并字体样式表（自动生成 · 请勿手改；改源文件后重跑 node scripts/gen-fonts-css.mjs）
    生成时间：${now.toISOString()}
    ----------------------------------------------------------------------------
-   合并来源：fonts-main.css + fonts-hanken.css + fonts-symbols.css
-   目的：把 3 个渲染阻塞请求压成 1 个（丢包链路上省 2 次往返）
+   合并来源：fonts-main.css + fonts-customer.css + fonts-misans.css + fonts-hanken.css + fonts-symbols.css
+   目的：把 5 个渲染阻塞请求压成 1 个（丢包链路上省 4 次往返）
    本表保留 ${kept.length} 条 @font-face 规则，覆盖字族：${families.join(' / ')}
    已剔除：Inter ×${dropped.length}（产物 CSS 中 'Inter' 使用次数为 0）
    全部规则均显式声明 font-display
