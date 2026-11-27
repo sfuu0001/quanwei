@@ -35,7 +35,7 @@ export const TrackingTimelineLogs: React.FC<TrackingTimelineLogsProps> = ({
           </span>
         </div>
         <div className="flex items-center gap-0.5 shrink-0 ml-1">
-          <span className="text-[12px] text-[#787770]">展开详情 ({logs.length}条)</span>
+          <span className="text-[12px] text-[#71767b]">展开详情 ({logs.length}条)</span>
           <motion.div animate={{ rotate: isExpanded ? 90 : 0 }} transition={{ duration: 0.2 }}>
             <ChevronRight className="w-4 h-4 text-[#888880]" />
           </motion.div>

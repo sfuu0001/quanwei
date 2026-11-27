@@ -113,7 +113,7 @@ const PAYMENT_OPTION_BASE: Array<
   { key: 'wechat', channelId: 'wechat', name: '微信支付', defaultBadge: '推荐 · 首单立减', desc: '官方安全直连 · 支持指纹 / 面容免密', iconBg: '#07c160', iconColor: '#ffffff' },
   { key: 'alipay', channelId: 'alipay', name: '支付宝', defaultBadge: '芝麻免密 · 花呗分期', desc: '蚂蚁保驾护航 · 快捷转账与红包直抵', iconBg: '#1677ff', iconColor: '#ffffff' },
   { key: 'unionpay', channelId: 'card', name: '银联 / 云闪付 · Apple Pay', defaultBadge: 'NFC 碰一碰', desc: '招商银行储蓄卡(9201) · 笔笔立减随机返', iconBg: '#d92d20', iconColor: '#ffffff' },
-  { key: 'ecny', channelId: 'dcep', name: '数字人民币 (e-CNY)', defaultBadge: '央行0费率 · 双离线', desc: '国家法定数字货币 · 硬钱包智能合约收兑', iconBg: '#e11d48', iconColor: '#ffffff' },
+  { key: 'ecny', channelId: 'dcep', name: '数字人民币 (e-CNY)', defaultBadge: '央行0费率 · 双离线', desc: '国家法定数字货币 · 硬钱包智能合约收兑', iconBg: '#a01616', iconColor: '#ffffff' },
   { key: 'corp', channelId: 'enterprise', name: '大悦城企业餐补直扣', defaultBadge: '白名单免密', desc: '企业授信额度结存：¥348.50 · 每月自动报销', iconBg: '#1a1a17', iconColor: '#ffffff' }
 ];
 
@@ -438,14 +438,14 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
   // 购物车为空视图
   if (items.length === 0 && !isPaidSuccess) {
     return (
-      <div className="w-full h-full bg-[#f9f9f7] flex items-center justify-center p-4">
+      <div className="w-full h-full bg-[#fcfcfb] flex items-center justify-center p-4">
         <div className="max-w-[430px] w-full bg-white border border-[#e2e2dc] rounded-[5px] p-8 text-center space-y-4 shadow-sm">
-          <div className="w-14 h-14 rounded-[5px] bg-[#f4f4f2] border border-[#e2e2dc] flex items-center justify-center mx-auto text-[#787770]">
+          <div className="w-14 h-14 rounded-[5px] bg-[#f7f7f5] border border-[#e2e2dc] flex items-center justify-center mx-auto text-[#71767b]">
             <ShoppingBag className="w-7 h-7" />
           </div>
           <div className="space-y-1">
             <h3 className="text-base font-bold text-[#1a1a17]">选购清单暂无餐品</h3>
-            <p className="text-xs text-[#787770] leading-relaxed">
+            <p className="text-xs text-[#71767b] leading-relaxed">
               黑曜石 01 号移动餐车已就绪，快去菜单挑选炭火现制招牌美味吧！
             </p>
           </div>
@@ -463,17 +463,17 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
   }
 
   return (
-    <div className="w-full h-full flex flex-col bg-[#f9f9f7] relative overflow-hidden select-none">
+    <div className="w-full h-full flex flex-col bg-[#fcfcfb] relative overflow-hidden select-none">
       {/* ========================================================
           TOP STATUS & GLOBAL NAVIGATION
          ======================================================== */}
-      <header className="shrink-0 z-30 bg-[#f9f9f7]/95 backdrop-blur-md px-4 pt-3 pb-0 border-b border-[#e2e2dc]">
+      <header className="shrink-0 z-30 bg-[#fcfcfb]/95 backdrop-blur-md px-4 pt-3 pb-0 border-b border-[#e2e2dc]">
           {/* 系统状态条 */}
-          <div className="flex justify-between items-center text-[10px] text-[#787770] tabular-nums pb-2">
+          <div className="flex justify-between items-center text-[10px] text-[#71767b] tabular-nums pb-2">
             <span>09:41</span>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-[#059669] font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#059669] animate-pulse" />
+              <span className="inline-flex items-center gap-1 text-[#2b593f] font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f] animate-pulse" />
                 专线连接
               </span>
               <span>5G · 100%</span>
@@ -493,7 +493,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                     onBackToMenu();
                   }
                 }}
-                className="w-8 h-8 rounded-[5px] bg-white border border-[#e2e2dc] flex items-center justify-center text-[#1a1a17] hover:bg-[#f4f4f2] active:scale-95 transition shadow-2xs cursor-pointer"
+                className="w-8 h-8 rounded-[5px] bg-white border border-[#e2e2dc] flex items-center justify-center text-[#1a1a17] hover:bg-[#f7f7f5] active:scale-95 transition shadow-2xs cursor-pointer"
                 title="返回"
               >
                 <ArrowLeft className="w-4 h-4" />
@@ -502,7 +502,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                 <h1 className="text-base font-black tracking-tight text-[#1a1a17]">
                   {activeStage === 1 ? '订单结算' : '安全收兑'}
                 </h1>
-                <p className="text-[10.5px] text-[#787770]">
+                <p className="text-[10.5px] text-[#71767b]">
                   {activeStage === 1
                     ? '黑曜石流动餐车 · 极速专线'
                     : `${currentMethod.name} · 官方安全收单`}
@@ -511,8 +511,8 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
             </div>
 
             {/* 加密保障徽章 */}
-            <div className="flex items-center gap-1 bg-[#eafaf1] text-[#059669] border border-[#bbf0d4] px-2 py-0.5 rounded-[5px] text-[10px] font-medium shadow-2xs">
-              <ShieldCheck className="w-3 h-3 text-[#059669]" />
+            <div className="flex items-center gap-1 bg-[#eafaf1] text-[#2b593f] border border-[#bbf0d4] px-2 py-0.5 rounded-[5px] text-[10px] font-medium shadow-2xs">
+              <ShieldCheck className="w-3 h-3 text-[#2b593f]" />
               <span>加密保障</span>
             </div>
           </div>
@@ -528,7 +528,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
               className={`pb-2 border-b-2 transition cursor-pointer ${
                 activeStage === 1
                   ? 'border-[#1a1a17] font-bold text-[#1a1a17]'
-                  : 'border-transparent text-[#787770] hover:text-[#1a1a17]'
+                  : 'border-transparent text-[#71767b] hover:text-[#1a1a17]'
               }`}
             >
               1. 确认明细
@@ -540,7 +540,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
               className={`pb-2 border-b-2 transition cursor-pointer ${
                 activeStage === 2
                   ? 'border-[#1a1a17] font-bold text-[#1a1a17]'
-                  : 'border-transparent text-[#787770] hover:text-[#1a1a17]'
+                  : 'border-transparent text-[#71767b] hover:text-[#1a1a17]'
               }`}
             >
               2. 安全收兑
@@ -567,7 +567,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                   className={`px-3.5 py-1.5 rounded-[5px] transition cursor-pointer ${
                     diningMode === 'delivery'
                       ? 'bg-[#1a1a17] text-white shadow-xs'
-                      : 'bg-white text-[#787770] border border-[#e2e2dc] hover:text-[#1a1a17]'
+                      : 'bg-white text-[#71767b] border border-[#e2e2dc] hover:text-[#1a1a17]'
                   }`}
                 >
                   外卖配送
@@ -578,7 +578,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                   className={`px-3.5 py-1.5 rounded-[5px] transition cursor-pointer ${
                     diningMode === 'pickup'
                       ? 'bg-[#1a1a17] text-white shadow-xs'
-                      : 'bg-white text-[#787770] border border-[#e2e2dc] hover:text-[#1a1a17]'
+                      : 'bg-white text-[#71767b] border border-[#e2e2dc] hover:text-[#1a1a17]'
                   }`}
                 >
                   到车自提
@@ -589,7 +589,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                   className={`px-3.5 py-1.5 rounded-[5px] transition cursor-pointer ${
                     diningMode === 'dine_in'
                       ? 'bg-[#1a1a17] text-white shadow-xs'
-                      : 'bg-white text-[#787770] border border-[#e2e2dc] hover:text-[#1a1a17]'
+                      : 'bg-white text-[#71767b] border border-[#e2e2dc] hover:text-[#1a1a17]'
                   }`}
                 >
                   堂食餐位
@@ -610,7 +610,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                             {deliveryAddress || '静安大悦城 · 商务座 16F 前台'}
                           </span>
                         </div>
-                        <p className="text-xs text-[#787770]">
+                        <p className="text-xs text-[#71767b]">
                           李先生 (先锋食客) <span className="tabular-nums ml-1">138****9201</span>
                         </p>
                       </div>
@@ -628,7 +628,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                         修改
                       </button>
                     </div>
-                    <div className="flex items-center gap-1.5 text-[11px] text-[#059669] bg-[#eafaf1] px-2 py-1 rounded-[5px] font-medium">
+                    <div className="flex items-center gap-1.5 text-[11px] text-[#2b593f] bg-[#eafaf1] px-2 py-1 rounded-[5px] font-medium">
                       <Clock className="w-3.5 h-3.5" />
                       <span>极速出餐专线：预计 12 分钟内 骑手送达</span>
                     </div>
@@ -645,12 +645,12 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                             黑曜石流动餐车 01 号（大悦城北座中庭）
                           </span>
                         </div>
-                        <p className="text-xs text-[#787770]">
+                        <p className="text-xs text-[#71767b]">
                           餐车当前泊位：大悦城北广场下沉庭院 · 距您 120 米
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-1.5 text-[11px] text-[#059669] bg-[#eafaf1] px-2 py-1 rounded-[5px] font-medium">
+                    <div className="flex items-center gap-1.5 text-[11px] text-[#2b593f] bg-[#eafaf1] px-2 py-1 rounded-[5px] font-medium">
                       <Zap className="w-3.5 h-3.5" />
                       <span>到车出示提货码即取 · 炭火恒温柜免排队</span>
                     </div>
@@ -671,7 +671,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                               : '尚未绑定堂食餐位'}
                           </span>
                         </div>
-                        <p className="text-xs text-[#787770]">
+                        <p className="text-xs text-[#71767b]">
                           {tableSession.activeSession
                             ? `会话 ${tableSession.activeSession.sessionId.slice(-6)} · 你的身份 ${tableSession.myParticipant?.maskedId ?? '—'}${
                                 tableSession.myParticipant?.role === 'owner' ? '（桌主）' : ''
@@ -689,7 +689,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                         {tableSession.activeSession || boundTable ? '更换餐位' : '绑定餐台'}
                       </button>
                     </div>
-                    <div className="flex items-center gap-1.5 text-[11px] text-[#059669] bg-[#eafaf1] px-2 py-1 rounded-[5px] font-medium">
+                    <div className="flex items-center gap-1.5 text-[11px] text-[#2b593f] bg-[#eafaf1] px-2 py-1 rounded-[5px] font-medium">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>主厨现烹现传 · 约 8-10 分钟直接送至座位</span>
                     </div>
@@ -710,16 +710,16 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                         const trk = getActiveTruckConfig();
                         const logo = trk?.logo || trk?.image;
                         return logo ? (
-                          <span className="w-4 h-4 rounded-xs overflow-hidden border border-emerald-500/50 inline-block shrink-0">
+                          <span className="w-4 h-4 rounded-xs overflow-hidden border border-[#4d7a45]/50 inline-block shrink-0">
                             <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async" src={logo} alt="Logo" className="w-full h-full object-cover" />
                           </span>
                         ) : (
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f]" />
                         );
                       })()}
                       {getActiveTruckConfig()?.name || '黑曜石餐车'} · 主厨现制订单
                     </span>
-                    <span className="tabular-nums text-[#787770] text-[11px]">ORD-89214</span>
+                    <span className="tabular-nums text-[#71767b] text-[11px]">ORD-89214</span>
                   </div>
 
                   {/* 餐品列表 */}
@@ -734,7 +734,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                           <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                             src={imageSrc}
                             alt={item.dish?.name}
-                            className="w-12 h-12 rounded-[5px] object-cover bg-[#f4f4f2] shrink-0 border border-[#e2e2dc]"
+                            className="w-12 h-12 rounded-[5px] object-cover bg-[#f7f7f5] shrink-0 border border-[#e2e2dc]"
                           />
                           <div className="flex-1 min-w-0">
                             <div className="flex justify-between items-start">
@@ -745,17 +745,17 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                                 ¥{item.calculatedPrice.toFixed(2)}
                               </span>
                             </div>
-                            <p className="text-[10.5px] text-[#787770] truncate mt-0.5">
+                            <p className="text-[10.5px] text-[#71767b] truncate mt-0.5">
                               {itemOptions.length > 0
                                 ? itemOptions.join(' · ')
                                 : '主厨秘制配方 · 现点现做'}
                             </p>
                             <div className="flex justify-between items-center mt-1.5">
-                              <span className="bg-[#f4f4f2] text-[#1a1a17] text-[9.5px] px-1 py-0.5 rounded-[5px] font-medium border border-[#e2e2dc]">
+                              <span className="bg-[#f7f7f5] text-[#1a1a17] text-[9.5px] px-1 py-0.5 rounded-[5px] font-medium border border-[#e2e2dc]">
                                 主厨热卖
                               </span>
                               {/* 数量调整步进器 */}
-                              <div className="flex items-center gap-1.5 bg-[#f9f9f7] border border-[#e2e2dc] rounded-[5px] px-1 py-0.5 text-xs">
+                              <div className="flex items-center gap-1.5 bg-[#fcfcfb] border border-[#e2e2dc] rounded-[5px] px-1 py-0.5 text-xs">
                                 <button
                                   type="button"
                                   onClick={() => {
@@ -766,7 +766,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                                       onUpdateCartQuantity(item.cartItemId, item.quantity - 1);
                                     }
                                   }}
-                                  className="w-4 h-4 flex items-center justify-center text-[#787770] hover:text-[#1a1a17] active:scale-90"
+                                  className="w-4 h-4 flex items-center justify-center text-[#71767b] hover:text-[#1a1a17] active:scale-90"
                                 >
                                   {item.quantity <= 1 ? <Trash2 className="w-3 h-3" /> : <Minus className="w-3 h-3" />}
                                 </button>
@@ -776,7 +776,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => onUpdateCartQuantity(item.cartItemId, item.quantity + 1)}
-                                  className="w-4 h-4 flex items-center justify-center text-[#787770] hover:text-[#1a1a17] active:scale-90"
+                                  className="w-4 h-4 flex items-center justify-center text-[#71767b] hover:text-[#1a1a17] active:scale-90"
                                 >
                                   <Plus className="w-3 h-3" />
                                 </button>
@@ -789,7 +789,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                   </div>
 
                   {/* 费用明细行 */}
-                  <div className="pt-3 mt-2 border-t border-[#f0f0eb] space-y-1.5 text-xs text-[#787770]">
+                  <div className="pt-3 mt-2 border-t border-[#f0f0eb] space-y-1.5 text-xs text-[#71767b]">
                     <div className="flex justify-between items-center">
                       <span>环保降解餐盒与保温袋</span>
                       <span className="font-amount text-[#1a1a17]">¥{packagingFee.toFixed(2)}</span>
@@ -798,7 +798,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                       <div className="flex items-center gap-1">
                         <span>专线配送费</span>
                         {subtotal >= freeDeliveryThreshold && (
-                          <span className="text-[10px] text-[#059669] bg-[#eafaf1] px-1 rounded-[5px]">
+                          <span className="text-[10px] text-[#2b593f] bg-[#eafaf1] px-1 rounded-[5px]">
                             满 ¥{freeDeliveryThreshold} 免配送
                           </span>
                         )}
@@ -806,8 +806,8 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                       <span className="font-amount text-[#1a1a17]">
                         {activeDeliveryFee === 0 ? (
                           <>
-                            <span className="line-through text-[#787770] mr-1 text-[11px] font-amount">¥{getDeliverySettings().deliveryFee.toFixed(2)}</span>
-                            <span className="text-[#059669] font-bold font-amount">¥0.00</span>
+                            <span className="line-through text-[#71767b] mr-1 text-[11px] font-amount">¥{getDeliverySettings().deliveryFee.toFixed(2)}</span>
+                            <span className="text-[#2b593f] font-bold font-amount">¥0.00</span>
                           </>
                         ) : (
                           `¥${activeDeliveryFee.toFixed(2)}`
@@ -831,27 +831,27 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                   </div>
                   {/* 优惠互斥说明（一行灰字，不弹窗、不阻塞支付） */}
                   {totals.stackingConflict && totals.stackingNote && (
-                    <p className="text-[10px] text-[#787770] pt-1.5">{totals.stackingNote}</p>
+                    <p className="text-[10px] text-[#71767b] pt-1.5">{totals.stackingNote}</p>
                   )}
                 </div>
 
                 {/* ---------------- 第二子区块：折扣券与偏好 ---------------- */}
-                <div className="p-3 bg-[#f9f9f7]/50 border-t border-[#f0f0eb] space-y-2 text-xs">
+                <div className="p-3 bg-[#fcfcfb]/50 border-t border-[#f0f0eb] space-y-2 text-xs">
                   {/* 餐车专属折扣券 */}
                   <div className="flex justify-between items-center">
                     <div className="flex items-center gap-1 text-[#1a1a17] font-medium">
-                      <Tag className="w-3.5 h-3.5 text-[#059669]" />
+                      <Tag className="w-3.5 h-3.5 text-[#2b593f]" />
                       <span>餐车专属折扣券</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setIsCouponModalOpen(true)}
-                      className="font-medium text-[#059669] flex items-center gap-1 hover:underline cursor-pointer"
+                      className="font-medium text-[#2b593f] flex items-center gap-1 hover:underline cursor-pointer"
                     >
                       {effectiveCouponDiscount > 0 ? (
                         <>已立减 -¥{effectiveCouponDiscount.toFixed(2)}</>
                       ) : (
-                        <span className="text-[#787770]">暂无选用 · 点此选择</span>
+                        <span className="text-[#71767b]">暂无选用 · 点此选择</span>
                       )}
                       <ChevronDown className="w-3 h-3" />
                     </button>
@@ -859,11 +859,11 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
 
                   {/* 企业餐补 / 满减抵扣 */}
                   <div className="flex justify-between items-center">
-                    <span className="text-[#787770] flex items-center gap-1">
-                      <Gift className="w-3.5 h-3.5 text-[#787770]" />
+                    <span className="text-[#71767b] flex items-center gap-1">
+                      <Gift className="w-3.5 h-3.5 text-[#71767b]" />
                       <span>渠道直减 & 阶梯满减</span>
                     </span>
-                    <span className="tabular-nums text-[#059669] font-semibold">
+                    <span className="tabular-nums text-[#2b593f] font-semibold">
                       -¥{(totals.paymentDiscount + totals.vipDiscount).toFixed(2)}
                     </span>
                   </div>
@@ -871,7 +871,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                   {/* 备注与偏好设置 */}
                   <div className="pt-2 border-t border-[#f0f0eb]">
                     <div className="flex justify-between items-center mb-1.5">
-                      <span className="text-[#787770] font-medium">备注与忌口偏好</span>
+                      <span className="text-[#71767b] font-medium">备注与忌口偏好</span>
                       <button
                         type="button"
                         onClick={() => setIsRemarkOpen((v) => !v)}
@@ -893,7 +893,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                             className={`text-[10.5px] px-2 py-0.5 rounded-[5px] border transition cursor-pointer ${
                               isSelected
                                 ? 'bg-[#1a1a17] text-white border-[#1a1a17]'
-                                : 'bg-white text-[#787770] border-[#e2e2dc] hover:text-[#1a1a17]'
+                                : 'bg-white text-[#71767b] border-[#e2e2dc] hover:text-[#1a1a17]'
                             }`}
                           >
                             {tag}
@@ -910,7 +910,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                           value={remarkInput}
                           onChange={(e) => setRemarkInput(e.target.value)}
                           placeholder="填写其他特殊打包或配送偏好要求（如放挂钩、敲门放门把手等）"
-                          className="w-full text-xs p-2 bg-white border border-[#e2e2dc] rounded-[5px] text-[#1a1a17] placeholder:text-[#787770] focus:outline-none focus:border-[#1a1a17] resize-none"
+                          className="w-full text-xs p-2 bg-white border border-[#e2e2dc] rounded-[5px] text-[#1a1a17] placeholder:text-[#71767b] focus:outline-none focus:border-[#1a1a17] resize-none"
                         />
                       </div>
                     )}
@@ -937,13 +937,13 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                   <div className="p-3 border-t border-[#f0f0eb] relative">
                   <div className="flex justify-between items-center mb-2">
                     <span className="text-xs font-bold text-[#1a1a17]">支付渠道选择</span>
-                    <span className="text-[10.5px] text-[#787770]">已启用极速双重验密收兑</span>
+                    <span className="text-[10.5px] text-[#71767b]">已启用极速双重验密收兑</span>
                   </div>
 
                   {/* 默认/选中支付方式入口 */}
                   <div
                     onClick={() => setIsMethodDropdownOpen((v) => !v)}
-                    className="flex items-center justify-between p-2.5 bg-[#f9f9f7] border border-[#e2e2dc] rounded-[5px] cursor-pointer hover:border-[#1a1a17] transition shadow-2xs"
+                    className="flex items-center justify-between p-2.5 bg-[#fcfcfb] border border-[#e2e2dc] rounded-[5px] cursor-pointer hover:border-[#1a1a17] transition shadow-2xs"
                   >
                     <div className="flex items-center gap-2.5">
                       <div
@@ -965,16 +965,16 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                       <div>
                         <div className="flex items-center gap-1.5">
                           <span className="text-xs font-bold text-[#1a1a17]">{currentMethod.name}</span>
-                          <span className="text-[9.5px] bg-[#eafaf1] text-[#059669] px-1.5 py-0.2 rounded-[5px] font-medium">
+                          <span className="text-[9.5px] bg-[#eafaf1] text-[#2b593f] px-1.5 py-0.2 rounded-[5px] font-medium">
                             {currentMethod.badge}
                           </span>
                         </div>
-                        <p className="text-[10px] text-[#787770] truncate max-w-[210px]">
+                        <p className="text-[10px] text-[#71767b] truncate max-w-[210px]">
                           {currentMethod.desc}
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-1 text-xs text-[#787770]">
+                    <div className="flex items-center gap-1 text-xs text-[#71767b]">
                       <span className="text-[11px] font-medium">切换渠道</span>
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-normal ${
@@ -1005,7 +1005,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                                 toast.success(`已切换支付方式为：${opt.name}`);
                               }}
                               className={`w-full flex items-center justify-between p-2 rounded-[5px] transition text-left cursor-pointer ${
-                                isSelected ? 'bg-[#f4f4f2] border border-[#e2e2dc]' : 'hover:bg-[#f9f9f7]'
+                                isSelected ? 'bg-[#f7f7f5] border border-[#e2e2dc]' : 'hover:bg-[#fcfcfb]'
                               }`}
                             >
                               <div className="flex items-center gap-2.5">
@@ -1028,11 +1028,11 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                                 <div>
                                   <div className="flex items-center gap-1.5">
                                     <span className="text-xs font-bold text-[#1a1a17]">{opt.name}</span>
-                                    <span className="text-[9px] bg-[#eafaf1] text-[#059669] px-1 py-0.2 rounded-[5px]">
+                                    <span className="text-[9px] bg-[#eafaf1] text-[#2b593f] px-1 py-0.2 rounded-[5px]">
                                       {opt.badge}
                                     </span>
                                   </div>
-                                  <p className="text-[10px] text-[#787770]">{opt.desc}</p>
+                                  <p className="text-[10px] text-[#71767b]">{opt.desc}</p>
                                 </div>
                               </div>
                               <div className="shrink-0 pl-2">
@@ -1088,7 +1088,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                       : selectedMethodKey === 'alipay'
                       ? '#1677ff'
                       : selectedMethodKey === 'ecny'
-                      ? '#e11d48'
+                      ? '#a01616'
                       : selectedMethodKey === 'unionpay'
                       ? '#d92d20'
                       : '#1a1a17'
@@ -1126,7 +1126,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                   <h3 className="text-sm font-bold text-[#1a1a17]">
                     出示付款码或直接手机扫码
                   </h3>
-                  <p className="text-[11px] text-[#787770]">
+                  <p className="text-[11px] text-[#71767b]">
                     支持微信“扫一扫”、云闪付或长按识别直接收兑
                   </p>
                 </div>
@@ -1209,7 +1209,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                   </svg>
 
                   {/* 倒计时刷新胶囊 */}
-                  <div className="absolute bottom-1 right-1 bg-[#f4f4f2] text-[#787770] tabular-nums text-[9px] px-1.5 py-0.5 rounded-[5px] border border-[#e2e2dc] flex items-center gap-1">
+                  <div className="absolute bottom-1 right-1 bg-[#f7f7f5] text-[#71767b] tabular-nums text-[9px] px-1.5 py-0.5 rounded-[5px] border border-[#e2e2dc] flex items-center gap-1">
                     <RefreshCw className="w-2.5 h-2.5 animate-spin" />
                     <span>{qrCountdown}s 自动更新</span>
                   </div>
@@ -1217,11 +1217,11 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
 
                 {/* 订单防伪校验码 */}
                 <div className="space-y-1">
-                  <div className="tabular-nums text-[10.5px] text-[#787770]">
+                  <div className="tabular-nums text-[10.5px] text-[#71767b]">
                     TX-20250519-89214732948-WXPAY
                   </div>
-                  <div className="flex items-center justify-center gap-1.5 text-xs text-[#059669] bg-[#eafaf1] py-1.5 px-3 rounded-[5px] font-medium border border-[#bbf0d4]">
-                    <span className="w-2 h-2 rounded-full bg-[#059669] animate-pulse" />
+                  <div className="flex items-center justify-center gap-1.5 text-xs text-[#2b593f] bg-[#eafaf1] py-1.5 px-3 rounded-[5px] font-medium border border-[#bbf0d4]">
+                    <span className="w-2 h-2 rounded-full bg-[#2b593f] animate-pulse" />
                     <span>4G 云音箱与车载打印机已连线待出单</span>
                   </div>
                 </div>
@@ -1238,14 +1238,14 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
             缺这个标记时，控件会停在 bottom:16px，直接压住「去支付」按钮右侧约 100px，
             点那里触发的是缩放而不是支付（2026-11-20 实测截图发现）。
            ======================================================== */}
-        <footer data-purpose="checkout-bar" className="shrink-0 z-30 bg-[#f9f9f7]/95 backdrop-blur-md border-t border-[#e2e2dc] p-3">
+        <footer data-purpose="checkout-bar" className="shrink-0 z-30 bg-[#fcfcfb]/95 backdrop-blur-md border-t border-[#e2e2dc] p-3">
           {activeStage === 1 ? (
             <div id="footer-stage1" className="flex items-center justify-between gap-3">
               <div>
-                <div className="text-xs text-[#787770] flex items-center gap-1">
+                <div className="text-xs text-[#71767b] flex items-center gap-1">
                   <span>应付总额</span>
                   {totalDiscount > 0 && (
-                    <span className="text-[10px] text-[#059669] bg-[#eafaf1] px-1 rounded-[5px] font-medium font-amount">
+                    <span className="text-[10px] text-[#2b593f] bg-[#eafaf1] px-1 rounded-[5px] font-medium font-amount">
                       省¥{totalDiscount.toFixed(2)}
                     </span>
                   )}
@@ -1272,7 +1272,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                 type="button"
                 id="btn-back-to-stage1"
                 onClick={() => setActiveStage(1)}
-                className="px-3.5 py-2.5 bg-white border border-[#e2e2dc] text-[#1a1a17] rounded-[5px] text-xs font-semibold hover:bg-[#f4f4f2] active:scale-95 transition cursor-pointer"
+                className="px-3.5 py-2.5 bg-white border border-[#e2e2dc] text-[#1a1a17] rounded-[5px] text-xs font-semibold hover:bg-[#f7f7f5] active:scale-95 transition cursor-pointer"
               >
                 返回明细
               </button>
@@ -1346,7 +1346,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                 exit={{ scale: 0.95, opacity: 0, y: 10 }}
                 className="bg-white border border-[#e2e2dc] rounded-[5px] p-6 max-w-xs w-full text-center space-y-4 shadow-xl"
               >
-                <div className="w-12 h-12 bg-[#eafaf1] text-[#059669] rounded-[5px] border border-[#bbf0d4] flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 bg-[#eafaf1] text-[#2b593f] rounded-[5px] border border-[#bbf0d4] flex items-center justify-center mx-auto">
                   <Check className="w-6 h-6 stroke-[3]" />
                 </div>
 
@@ -1354,7 +1354,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                   <h3 className="font-black text-base text-[#1a1a17]">
                     {isOfflineOrder ? '下单成功 · 待商家核对收款' : '支付成功 · 正在配餐'}
                   </h3>
-                  <p className="text-xs text-[#787770]">
+                  <p className="text-xs text-[#71767b]">
                     {isOfflineOrder ? (
                       `餐费到店由商家核对收取 · 实付 ¥${paidAmountSnapshot.toFixed(2)}`
                     ) : (
@@ -1370,13 +1370,13 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
 
                 {/* 取餐核对码大字块（防止跑单，向店员报码核销） */}
                 {pickupCodeSnapshot && (
-                  <div className="p-3 bg-[#f4f4f2] rounded-[5px] border border-[#e2e2dc] space-y-1.5">
-                    <div className="text-[10px] text-[#787770] font-medium text-left">取餐核对码</div>
-                    <div className="font-mono text-3xl tracking-[0.3em] text-[#1a1a17] font-black text-center">
+                  <div className="p-3 bg-[#f7f7f5] rounded-[5px] border border-[#e2e2dc] space-y-1.5">
+                    <div className="text-[10px] text-[#71767b] font-medium text-left">取餐核对码</div>
+                    <div className="tabular-nums text-3xl tracking-[0.3em] text-[#1a1a17] font-black text-center">
                       {pickupCodeSnapshot}
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] text-[#787770]">向店员出示或报码核对，防止跑单</span>
+                      <span className="text-[10px] text-[#71767b]">向店员出示或报码核对，防止跑单</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -1385,7 +1385,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                             .then(() => toast.info('取餐核对码已复制', pickupCodeSnapshot))
                             .catch(() => toast.warning('复制失败，请手动记录', pickupCodeSnapshot));
                         }}
-                        className="text-[10px] text-[#059669] font-semibold underline cursor-pointer shrink-0"
+                        className="text-[10px] text-[#2b593f] font-semibold underline cursor-pointer shrink-0"
                       >
                         复制
                       </button>
@@ -1394,14 +1394,14 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                 )}
 
                 {/* 存证防伪标签 */}
-                <div className="p-2 bg-[#f9f9f7] rounded-[5px] border border-[#e2e2dc] text-left text-[11px] space-y-1">
-                  <div className="flex justify-between text-[#787770]">
+                <div className="p-2 bg-[#fcfcfb] rounded-[5px] border border-[#e2e2dc] text-left text-[11px] space-y-1">
+                  <div className="flex justify-between text-[#71767b]">
                     <span>订单流水</span>
                     <span className="tabular-nums text-[#1a1a17]">{createdOrderNo || 'ORD-89214'}</span>
                   </div>
-                  <div className="flex justify-between text-[#787770]">
+                  <div className="flex justify-between text-[#71767b]">
                     <span>支付渠道</span>
-                    <span className="text-[#059669] font-medium">
+                    <span className="text-[#2b593f] font-medium">
                       {isOfflineOrder ? '现金 · 到店支付' : currentMethod.name}
                     </span>
                   </div>
@@ -1422,7 +1422,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsVoucherModalOpen(true)}
-                      className="w-full py-2 bg-white hover:bg-[#f4f4f2] text-[#1a1a17] border border-[#e2e2dc] text-xs font-semibold rounded-[5px] cursor-pointer"
+                      className="w-full py-2 bg-white hover:bg-[#f7f7f5] text-[#1a1a17] border border-[#e2e2dc] text-xs font-semibold rounded-[5px] cursor-pointer"
                     >
                       查看防伪电子凭据
                     </button>
@@ -1453,7 +1453,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsCouponModalOpen(false)}
-                    className="text-[#787770] hover:text-[#1a1a17]"
+                    className="text-[#71767b] hover:text-[#1a1a17]"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -1500,17 +1500,17 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                         }}
                         className={`p-2.5 rounded-[5px] border cursor-pointer transition ${
                           isSelected
-                            ? 'border-[#059669] bg-[#eafaf1]'
+                            ? 'border-[#2b593f] bg-[#eafaf1]'
                             : 'border-[#e2e2dc] bg-white hover:border-[#1a1a17]'
                         }`}
                       >
                         <div className="flex justify-between items-center">
                           <div>
                             <h4 className="font-bold text-xs">{item.coupon.title}</h4>
-                            <p className="text-[10px] text-[#787770]">满 ¥{item.coupon.minSpend} 可用</p>
+                            <p className="text-[10px] text-[#71767b]">满 ¥{item.coupon.minSpend} 可用</p>
                           </div>
                           <div className="text-right">
-                            <span className="tabular-nums font-bold text-sm text-[#059669]">
+                            <span className="tabular-nums font-bold text-sm text-[#2b593f]">
                               ¥{item.coupon.discountValue}
                             </span>
                           </div>
@@ -1525,7 +1525,7 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
                       toast.info('已取消选用优惠券');
                       setIsCouponModalOpen(false);
                     }}
-                    className="w-full py-1.5 text-center text-xs text-[#787770] hover:text-[#1a1a17] border border-dashed border-[#e2e2dc] rounded-[5px]"
+                    className="w-full py-1.5 text-center text-xs text-[#71767b] hover:text-[#1a1a17] border border-dashed border-[#e2e2dc] rounded-[5px]"
                   >
                     不使用优惠券
                   </button>

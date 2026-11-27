@@ -9,57 +9,57 @@
 .rtk-scope {
   /* 基础变量（源 :root，降级为作用域） */
     /* 品牌主调色 (浅色模式) */
-    --brand-primary: #006494;
+    --brand-primary: #3f4a5b;
     --brand-primary-hover: #016b9d;
     --brand-primary-light: #cbe6ff;
     --brand-primary-fg: #ffffff;
     /* 基础与结构色阶 (浅色模式) */
-    --app-bg: #f8fafc;
+    --app-bg: #fcfcfb;
     --app-card: #ffffff;
-    --app-card-muted: #f8fafc;
-    --app-subtle: #f1f5f9;
-    --app-border: #cbd5e1;
-    --app-border-subtle: #e2e8f0;
+    --app-card-muted: #fcfcfb;
+    --app-subtle: #f6f6f4;
+    --app-border: #d3d1cb;
+    --app-border-subtle: #e2e2df;
     /* 文字色阶 */
-    --app-text: #1a1c1c;
-    --app-text-muted: #475569;
-    --app-text-subtle: #64748b;
+    --app-text: #111827;
+    --app-text-muted: #5a5854;
+    --app-text-subtle: #71767b;
     /* 渠道分类胶囊 (浅色模式) */
     --channel-dinein-bg: #cbe6ff;
     --channel-dinein-fg: #001e30;
-    --channel-pickup-bg: #e2e8f0;
-    --channel-pickup-fg: #1a1c1c;
-    --channel-delivery-bg: #dbeafe;
+    --channel-pickup-bg: #e2e2df;
+    --channel-pickup-fg: #111827;
+    --channel-delivery-bg: #eef3fa;
     --channel-delivery-fg: #1e40af;
     /* 状态机流转胶囊 (浅色模式) */
     --status-making-bg: #f0f9ff;
-    --status-making-fg: #0369a1;
-    --status-making-dot: #0284c7;
-    --status-making-border: #bae6fd;
-    --status-ready-bg: #fffbeb;
+    --status-making-fg: #35404e;
+    --status-making-dot: #3f4a5b;
+    --status-making-border: #c9d8ec;
+    --status-ready-bg: #fdf6e3;
     --status-ready-fg: #b45309;
-    --status-ready-dot: #d97706;
-    --status-ready-border: #fde68a;
+    --status-ready-dot: #c26d00;
+    --status-ready-border: #ecd9a8;
     --status-delivering-bg: #eef2ff;
     --status-delivering-fg: #4338ca;
-    --status-delivering-dot: #6366f1;
-    --status-delivering-border: #c7d2fe;
-    --status-done-bg: #ecfdf5;
-    --status-done-fg: #047857;
-    --status-done-dot: #10b981;
-    --status-done-border: #a7f3d0;
-    --status-pending-bg: #fff7ed;
-    --status-pending-fg: #c2410c;
-    --status-pending-dot: #ea580c;
-    --status-pending-border: #fed7aa;
+    --status-delivering-dot: #4a5568;
+    --status-delivering-border: #c9d8ec;
+    --status-done-bg: #edf3ec;
+    --status-done-fg: #244c35;
+    --status-done-dot: #2b593f;
+    --status-done-border: #c4dcbc;
+    --status-pending-bg: #fdf6e3;
+    --status-pending-fg: #8f4d00;
+    --status-pending-dot: #a85b00;
+    --status-pending-border: #f7e9c9;
     --status-rush-bg: #ffdad6;
     --status-rush-fg: #93000a;
-    --status-rush-dot: #dc2626;
+    --status-rush-dot: #a01616;
     /* 底部抽屉与工控节点 (浅色模式) */
-    --dock-bg: #f1f5f9;
+    --dock-bg: #f6f6f4;
     --dock-card: #ffffff;
-    --dock-border: #e2e8f0;
-    --dock-text: #334155;
+    --dock-border: #e2e2df;
+    --dock-text: #37352f;
   /* @theme 语义令牌 */
   --color-brand-primary: var(--brand-primary);
   --color-brand-primary-hover: var(--brand-primary-hover);
@@ -108,14 +108,14 @@
   --color-dock-border: var(--dock-border);
   --color-dock-text: var(--dock-text);
   --color-surface-bright: #f9f9f9;
-  --color-on-surface-variant: #444748;
+  --color-on-surface-variant: #5a5854;
   --color-on-error: #ffffff;
-  --color-on-tertiary-fixed: #1a1c1c;
+  --color-on-tertiary-fixed: #111827;
   --color-primary-container: #f7f7f7;
   --color-surface-container-high: #e8e8e8;
   --color-surface: #f9f9f9;
   --color-surface-tint: #5d5f5f;
-  --color-outline-variant: #c4c7c8;
+  --color-outline-variant: #d3d1cb;
   --color-tertiary-container: #f7f7f7;
   --color-error-container: #ffdad6;
   --color-tertiary-fixed: #e2e2e2;
@@ -126,10 +126,10 @@
   --color-outline: #747878;
   --color-primary-fixed: #e2e2e2;
   --color-inverse-primary: #c6c6c7;
-  --color-on-primary-fixed: #1a1c1c;
+  --color-on-primary-fixed: #111827;
   --color-secondary-fixed-dim: #8fcdff;
   --color-on-primary: #ffffff;
-  --color-on-background: #1a1c1c;
+  --color-on-background: #111827;
   --color-inverse-surface: #2f3131;
   --color-tertiary: #5d5f5f;
   --color-surface-container: #eeeeee;
@@ -141,9 +141,9 @@
   --color-on-secondary-fixed-variant: #004b71;
   --color-on-tertiary-fixed-variant: #454747;
   --color-primary-fixed-dim: #c6c6c7;
-  --color-secondary: #006494;
+  --color-secondary: #3f4a5b;
   --color-primary: #5d5f5f;
-  --color-on-surface: #1a1c1c;
+  --color-on-surface: #111827;
   --color-surface-container-highest: #e2e2e2;
   --color-on-secondary-container: #004366;
   --color-error: #ba1a1a;
@@ -154,75 +154,75 @@
   --color-on-primary-container: #707171;
   --color-inverse-on-surface: #f0f1f1;
   --color-secondary-fixed: #cbe6ff;
-  --color-deck-surface-0: #f8fafc;
-  --color-deck-surface-1: #f1f5f9;
-  --color-deck-line-1: #cbd5e1;
-  --color-deck-ink-1: #334155;
-  --color-deck-danger: #dc2626;
+  --color-deck-surface-0: #fcfcfb;
+  --color-deck-surface-1: #f6f6f4;
+  --color-deck-line-1: #d3d1cb;
+  --color-deck-ink-1: #37352f;
+  --color-deck-danger: #a01616;
   --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-headline: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'Space Grotesk', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   /* 局部排版基线（替代被丢弃的全局 html/body 规则） */
   font-family: var(--font-body, 'Hanken Grotesk');
-  color: var(--app-text, #1e293b);
+  color: var(--app-text, #1a1a17);
   background-color: var(--app-bg, #f4f6f8);
 }
 
 .rtk-scope[data-theme="dark"],
 .rtk-scope.dark {
     /* 品牌主调色 (深色模式) */
-    --brand-primary: #38bdf8;
+    --brand-primary: #8a99ad;
     --brand-primary-hover: #7dd3fc;
     --brand-primary-light: #0c4a6e;
     --brand-primary-fg: #082f49;
     /* 基础与结构色阶 (深色模式) */
     --app-bg: #0b1120;
-    --app-card: #1e293b;
+    --app-card: #1a1a17;
     --app-card-muted: #141e30;
-    --app-subtle: #1e293b;
-    --app-border: #334155;
-    --app-border-subtle: #1e293b;
+    --app-subtle: #1a1a17;
+    --app-border: #37352f;
+    --app-border-subtle: #1a1a17;
     /* 文字色阶 (深色模式) */
-    --app-text: #f8fafc;
-    --app-text-muted: #94a3b8;
-    --app-text-subtle: #64748b;
+    --app-text: #fcfcfb;
+    --app-text-muted: #8a9096;
+    --app-text-subtle: #71767b;
     /* 渠道分类胶囊 (深色模式) */
-    --channel-dinein-bg: #0369a1;
-    --channel-dinein-fg: #e0f2fe;
-    --channel-pickup-bg: #334155;
-    --channel-pickup-fg: #f1f5f9;
+    --channel-dinein-bg: #35404e;
+    --channel-dinein-fg: #eef3fa;
+    --channel-pickup-bg: #37352f;
+    --channel-pickup-fg: #f6f6f4;
     --channel-delivery-bg: #1e3a8a;
-    --channel-delivery-fg: #bfdbfe;
+    --channel-delivery-fg: #c9d8ec;
     /* 状态机流转胶囊 (深色模式) */
     --status-making-bg: #082f49;
-    --status-making-fg: #38bdf8;
-    --status-making-dot: #38bdf8;
-    --status-making-border: #0369a1;
+    --status-making-fg: #8a99ad;
+    --status-making-dot: #8a99ad;
+    --status-making-border: #35404e;
     --status-ready-bg: #451a03;
-    --status-ready-fg: #fcd34d;
-    --status-ready-dot: #f59e0b;
+    --status-ready-fg: #dcbd7e;
+    --status-ready-dot: #c26d00;
     --status-ready-border: #92400e;
     --status-delivering-bg: #1e1b4b;
-    --status-delivering-fg: #a5b4fc;
-    --status-delivering-dot: #818cf8;
+    --status-delivering-fg: #adc4dd;
+    --status-delivering-dot: #8a99ad;
     --status-delivering-border: #3730a3;
     --status-done-bg: #064e3b;
-    --status-done-fg: #6ee7b7;
-    --status-done-dot: #34d399;
-    --status-done-border: #047857;
+    --status-done-fg: #a3c79a;
+    --status-done-dot: #7fae76;
+    --status-done-border: #244c35;
     --status-pending-bg: #431407;
-    --status-pending-fg: #fdba74;
-    --status-pending-dot: #fb923c;
+    --status-pending-fg: #dcbd7e;
+    --status-pending-dot: #c99b3a;
     --status-pending-border: #9a3412;
     --status-rush-bg: #7f1d1d;
-    --status-rush-fg: #fecaca;
-    --status-rush-dot: #ef4444;
+    --status-rush-fg: #f0c9c6;
+    --status-rush-dot: #ba1a1a;
     /* 底部抽屉与工控节点 (深色模式) */
-    --dock-bg: #0f172a;
-    --dock-card: #1e293b;
-    --dock-border: #334155;
-    --dock-text: #94a3b8;
+    --dock-bg: #111827;
+    --dock-card: #1a1a17;
+    --dock-border: #37352f;
+    --dock-text: #8a9096;
 }
 
 
@@ -274,7 +274,7 @@
   transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .rtk-scope .deck-btn:hover {
-  background-color: #f1f5f9;
+  background-color: #f6f6f4;
 }
 .rtk-scope .deck-btn:active {
   transform: scale(0.92);
@@ -381,17 +381,17 @@
 /* 4. 营收数字刷新与翡翠绿闪烁 */
 @keyframes number-flash {
   0% {
-    color: #006494;
+    color: #3f4a5b;
     transform: scale(1);
     filter: drop-shadow(0 0 0px rgba(5,150,105,0));
   }
   35% {
-    color: #059669;
+    color: #2b593f;
     transform: scale(1.12);
     filter: drop-shadow(0 2px 10px rgba(5,150,105,0.35));
   }
   100% {
-    color: #006494;
+    color: #3f4a5b;
     transform: scale(1);
     filter: drop-shadow(0 0 0px rgba(5,150,105,0));
   }
@@ -660,7 +660,7 @@
 .rtk-scope .form-input-glow:focus {
   transform: translateY(-1px);
   box-shadow: 0 0 0 3px rgba(0, 102, 153, 0.18);
-  border-color: #006699;
+  border-color: #35404e;
   background-color: #ffffff;
 }
 
@@ -669,7 +669,7 @@
 }
 .rtk-scope .form-select-focus:focus {
   box-shadow: 0 0 0 3px rgba(0, 100, 148, 0.18);
-  border-color: #006494;
+  border-color: #3f4a5b;
 }
 
 /* 表单分段选择胶囊微弹动 */
@@ -770,7 +770,7 @@
   left: 0;
   top: 52%;
   height: 2px;
-  background-color: #94a3b8;
+  background-color: #8a9096;
   animation: strikethrough-reveal 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -911,8 +911,8 @@
     transform: scale(1);
   }
   50% {
-    background-color: #fee2e2;
-    border-color: #ef4444;
+    background-color: #f7dcda;
+    border-color: #ba1a1a;
     transform: scale(1.02);
   }
 }
@@ -1046,7 +1046,7 @@
   background-color: #f0f9ff;
   border-radius: 2px !important;
   font-weight: 700;
-  color: #006699;
+  color: #35404e;
   box-shadow: 0 0 0 1px #b9e6fe;
   cursor: pointer;
   overflow: hidden;
@@ -1060,7 +1060,7 @@
   position: absolute;
   width: 14px;
   height: 14px;
-  fill: #006699;
+  fill: #35404e;
   z-index: 9;
   transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -1095,7 +1095,7 @@
 }
 
 .rtk-scope .animated-button:hover {
-  color: #0f172a;
+  color: #111827;
   border-radius: 2px !important;
 }
 
@@ -1112,12 +1112,12 @@
 }
 
 .rtk-scope .animated-button:hover svg {
-  fill: #006699;
+  fill: #35404e;
 }
 
 .rtk-scope .animated-button:active {
   border-radius: 2px !important;
-  box-shadow: 0 0 0 2px #10b981;
+  box-shadow: 0 0 0 2px #2b593f;
 }
 
 .rtk-scope .animated-button:hover .circle {
@@ -1154,7 +1154,7 @@
 
 /* Primary Dark Variant */
 .rtk-scope .animated-button-dark {
-  background-color: #006699;
+  background-color: #35404e;
   color: #ffffff;
   box-shadow: 0 0 0 1px #005580;
   border-radius: 2px !important;
@@ -1163,41 +1163,41 @@
   fill: #ffffff;
 }
 .rtk-scope .animated-button-dark:hover svg {
-  fill: #006699;
+  fill: #35404e;
 }
 .rtk-scope .animated-button-dark .circle {
-  background-color: #bae6fd;
+  background-color: #c9d8ec;
 }
 .rtk-scope .animated-button-dark:hover {
-  color: #006699;
+  color: #35404e;
   border-radius: 2px !important;
 }
 
 /* White Beautified CCTV Variant (Upright 2px corners, interactive hover/active glow) */
 .rtk-scope .animated-button-white {
   background-color: #ffffff;
-  color: #1e293b;
-  box-shadow: 0 0 0 1px #e2e8f0, 0 1px 2px rgba(15, 23, 42, 0.05);
+  color: #1a1a17;
+  box-shadow: 0 0 0 1px #e2e2df, 0 1px 2px rgba(15, 23, 42, 0.05);
   border-radius: 2px !important;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .rtk-scope .animated-button-white svg {
-  fill: #006699;
+  fill: #35404e;
 }
 .rtk-scope .animated-button-white:hover svg {
-  fill: #006699;
+  fill: #35404e;
 }
 .rtk-scope .animated-button-white .circle {
   background-color: #f0f9ff;
 }
 .rtk-scope .animated-button-white:hover {
   background-color: #ffffff;
-  color: #006699;
-  box-shadow: 0 0 0 1px #006699, 0 2px 8px -1px rgba(0, 102, 153, 0.16);
+  color: #35404e;
+  box-shadow: 0 0 0 1px #35404e, 0 2px 8px -1px rgba(0, 102, 153, 0.16);
   border-radius: 2px !important;
 }
 .rtk-scope .animated-button-white:active {
-  box-shadow: 0 0 0 2px #006699;
+  box-shadow: 0 0 0 2px #35404e;
   border-radius: 2px !important;
   transform: scale(0.97);
 }
@@ -1205,47 +1205,47 @@
 /* Backward-compatible fallback for previously black buttons: upgraded to clean white */
 .rtk-scope .animated-button-black {
   background-color: #ffffff;
-  color: #1e293b;
-  box-shadow: 0 0 0 1px #e2e8f0, 0 1px 2px rgba(15, 23, 42, 0.05);
+  color: #1a1a17;
+  box-shadow: 0 0 0 1px #e2e2df, 0 1px 2px rgba(15, 23, 42, 0.05);
   border-radius: 2px !important;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .rtk-scope .animated-button-black svg {
-  fill: #006699;
+  fill: #35404e;
 }
 .rtk-scope .animated-button-black:hover svg {
-  fill: #006699;
+  fill: #35404e;
 }
 .rtk-scope .animated-button-black .circle {
   background-color: #f0f9ff;
 }
 .rtk-scope .animated-button-black:hover {
   background-color: #ffffff;
-  color: #006699;
-  box-shadow: 0 0 0 1px #006699, 0 2px 8px -1px rgba(0, 102, 153, 0.16);
+  color: #35404e;
+  box-shadow: 0 0 0 1px #35404e, 0 2px 8px -1px rgba(0, 102, 153, 0.16);
   border-radius: 2px !important;
 }
 .rtk-scope .animated-button-black:active {
-  box-shadow: 0 0 0 2px #006699;
+  box-shadow: 0 0 0 2px #35404e;
   border-radius: 2px !important;
   transform: scale(0.97);
 }
 
 /* Emerald Success Variant */
 .rtk-scope .animated-button-emerald {
-  background-color: #ecfdf5;
-  color: #047857;
-  box-shadow: 0 0 0 1px #a7f3d0;
+  background-color: #edf3ec;
+  color: #244c35;
+  box-shadow: 0 0 0 1px #c4dcbc;
   border-radius: 2px !important;
 }
 .rtk-scope .animated-button-emerald svg {
-  fill: #047857;
+  fill: #244c35;
 }
 .rtk-scope .animated-button-emerald:hover svg {
   fill: #ffffff;
 }
 .rtk-scope .animated-button-emerald .circle {
-  background-color: #059669;
+  background-color: #2b593f;
 }
 .rtk-scope .animated-button-emerald:hover {
   color: #ffffff;
@@ -1255,47 +1255,47 @@
 /* Outline Neutral Variant */
 .rtk-scope .animated-button-outline {
   background-color: #ffffff;
-  color: #1e293b;
-  box-shadow: 0 0 0 1px #cbd5e1;
+  color: #1a1a17;
+  box-shadow: 0 0 0 1px #d3d1cb;
   border-radius: 2px !important;
 }
 .rtk-scope .animated-button-outline svg {
-  fill: #006699;
+  fill: #35404e;
 }
 .rtk-scope .animated-button-outline:hover svg {
-  fill: #006699;
+  fill: #35404e;
 }
 .rtk-scope .animated-button-outline .circle {
-  background-color: #f1f5f9;
+  background-color: #f6f6f4;
 }
 .rtk-scope .animated-button-outline:hover {
-  color: #006699;
-  box-shadow: 0 0 0 1px #94a3b8;
+  color: #35404e;
+  box-shadow: 0 0 0 1px #8a9096;
   border-radius: 2px !important;
 }
 
 /* Danger / Emergency Alert Variant (2px upright corners) */
 .rtk-scope .animated-button-danger {
-  background-color: #dc2626;
+  background-color: #a01616;
   color: #ffffff;
-  box-shadow: 0 0 0 1px #b91c1c;
+  box-shadow: 0 0 0 1px #881313;
   border-radius: 2px !important;
 }
 .rtk-scope .animated-button-danger svg {
   fill: #ffffff;
 }
 .rtk-scope .animated-button-danger:hover svg {
-  fill: #dc2626;
+  fill: #a01616;
 }
 .rtk-scope .animated-button-danger .circle {
-  background-color: #fee2e2;
+  background-color: #f7dcda;
 }
 .rtk-scope .animated-button-danger:hover {
-  color: #b91c1c;
+  color: #881313;
   border-radius: 2px !important;
 }
 .rtk-scope .animated-button-danger:active {
-  box-shadow: 0 0 0 2px #f87171;
+  box-shadow: 0 0 0 2px #d4736d;
   border-radius: 2px !important;
 }
 
@@ -1416,7 +1416,7 @@
   left: 0;
   top: 50%;
   height: 2px;
-  background: linear-gradient(90deg, #94a3b8 0%, #006699 50%, #10b981 100%);
+  background: linear-gradient(90deg, #8a9096 0%, #35404e 50%, #2b593f 100%);
   animation: strike-draw 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   pointer-events: none;
 }

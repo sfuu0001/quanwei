@@ -22,7 +22,7 @@ export const TrackingHeader: React.FC<TrackingHeaderProps> = ({
   onToggleNotification
 }) => {
   return (
-    <header className="relative z-10 bg-white border-b border-[#e6e6e4] px-3.5 py-2.5 space-y-2 shadow-2xs">
+    <header className="relative z-10 bg-white border-b border-[#e2e2df] px-3.5 py-2.5 space-y-2 shadow-2xs">
       {/* 1. Top row: Back button, Order Tag, Timestamp, GPS tag & Notification Bell */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0 text-xs">
@@ -36,7 +36,7 @@ export const TrackingHeader: React.FC<TrackingHeaderProps> = ({
               <ArrowLeft className="w-3.5 h-3.5 stroke-[2.2]" />
             </button>
           )}
-          <span className="bg-[#f0f0ee] text-[#2c2d2a] font-bold px-2 py-0.5 text-[11.5px] font-sans rounded-none border border-[#e5e5df] shrink-0">
+          <span className="bg-[#f6f6f4] text-[#2c2d2a] font-bold px-2 py-0.5 text-[11.5px] font-sans rounded-none border border-[#e5e5df] shrink-0">
             {orderId}
           </span>
           <span className="text-[#888880] text-[11px] shrink-0">{orderTime}</span>
@@ -92,7 +92,7 @@ export const TrackingHeader: React.FC<TrackingHeaderProps> = ({
               <span className="text-[13.5px] font-bold tracking-tight text-white">
                 Est. {remainingMinutes + 3} mins
               </span>
-              <span className="bg-[#059669]/30 text-[#34d399] text-[10px] font-bold px-1.5 py-0.2 border border-[#059669]/40 rounded-full shrink-0">
+              <span className="bg-[#2b593f]/30 text-[#7fae76] text-[10px] font-bold px-1.5 py-0.2 border border-[#2b593f]/40 rounded-full shrink-0">
                 极速达
               </span>
             </div>
@@ -104,8 +104,8 @@ export const TrackingHeader: React.FC<TrackingHeaderProps> = ({
 
         {/* Timeout Compensation */}
         <div className="text-right shrink-0 pl-2">
-          <div className="flex items-center justify-end gap-1 text-[11px] font-bold text-[#10b981]">
-            <Sparkles className="w-3 h-3 fill-[#10b981]" />
+          <div className="flex items-center justify-end gap-1 text-[11px] font-bold text-[#2b593f]">
+            <Sparkles className="w-3 h-3 fill-[#2b593f]" />
             <span>超时赔付</span>
           </div>
           <div className="text-[9.5px] text-[#73736c]">

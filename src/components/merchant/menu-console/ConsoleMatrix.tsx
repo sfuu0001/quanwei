@@ -270,7 +270,7 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
         <div className="overflow-x-auto console-view-fade-in">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-page-bg border-b border-border-main text-xs font-semibold text-[#787774] uppercase tracking-wide sticky top-0 z-20">
+              <tr className="bg-page-bg border-b border-border-main text-xs font-semibold text-[#71767b] uppercase tracking-wide sticky top-0 z-20">
                 <th className="p-space-md w-10 text-center">
                   <input
                     type="checkbox"

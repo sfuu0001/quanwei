@@ -158,7 +158,7 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
                 Geofence & Dispatch
               </span>
             </div>
-            <p className="text-[11px] text-[#A8A6A1]">
+            <p className="text-[11px] text-[#8a9096]">
               精准网格授权半径 · 越界违规即时拦截 · 音乐节/市集出摊联合报备
             </p>
           </div>
@@ -345,7 +345,7 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
                   </p>
                 </div>
                 <div className="pt-2 border-t border-[#F6F6F4] space-y-1">
-                  <span className="text-[10px] text-[#A8A6A1] font-medium block">准入核心点位:</span>
+                  <span className="text-[10px] text-[#8a9096] font-medium block">准入核心点位:</span>
                   {cfg.allowedGridPoints.map((pt, i) => (
                     <div key={i} className="flex items-center justify-between text-[11px] text-[#5A5854]">
                       <span>• {pt.name}</span>
@@ -402,15 +402,15 @@ export const FranchiseGeofenceTab: React.FC<FranchiseGeofenceTabProps> = ({ cont
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-[#FCFCFB] p-2.5">
                   <div>
-                    <span className="text-[#A8A6A1] block text-[10px]">出摊目标地址:</span>
+                    <span className="text-[#8a9096] block text-[10px]">出摊目标地址:</span>
                     <strong className="text-[#37352F]">{p.targetLocationName}</strong>
                   </div>
                   <div>
-                    <span className="text-[#A8A6A1] block text-[10px]">特批营运时间窗:</span>
+                    <span className="text-[#8a9096] block text-[10px]">特批营运时间窗:</span>
                     <strong className="text-[#37352F]">{p.startTime} 至 {p.endTime}</strong>
                   </div>
                   <div>
-                    <span className="text-[#A8A6A1] block text-[10px]">预估出摊营业额:</span>
+                    <span className="text-[#8a9096] block text-[10px]">预估出摊营业额:</span>
                     <strong className="text-[#244c35] tabular-nums font-black">¥{p.estimatedRevenue.toLocaleString()}</strong>
                   </div>
                 </div>

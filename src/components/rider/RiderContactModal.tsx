@@ -133,36 +133,36 @@ export const RiderContactModal: React.FC<RiderContactModalProps> = ({
     <div className="fixed inset-0 z-50 overflow-hidden flex items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-xs animate-in fade-in duration-fast">
       <div className="bg-white text-[#37352f] w-full max-w-md rounded-3xl border border-[#d3d1cb] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="px-4 py-3 bg-[#181816] text-white border-b border-neutral-800 flex items-center justify-between">
+        <div className="px-4 py-3 bg-[#181816] text-white border-b border-[#37352F] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-neutral-800 text-emerald-400 flex items-center justify-center border border-neutral-700">
+            <div className="w-8 h-8 rounded-full bg-[#37352F] text-[#7fae76] flex items-center justify-center border border-[#5A5854]">
               <Bike className="w-4 h-4" />
             </div>
             <div>
               <span className="font-bold text-xs text-white block">
                 {targetRole === 'customer' ? `联系顾客 · ${targetName}` : `联系餐车站 · ${targetName}`}
               </span>
-              <span className="text-[10px] text-neutral-400 font-mono">关联订单: {orderNo}</span>
+              <span className="text-[10px] text-[#A8A6A1] tabular-nums">关联订单: {orderNo}</span>
             </div>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 transition-colors cursor-pointer"
+            className="p-1 rounded-xl bg-[#37352F] hover:bg-[#5A5854] text-[#D3D1CB] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Tab switch */}
-        <div className="flex border-b border-[#e6e6e4] bg-[#fbfbfa] text-xs font-semibold">
+        <div className="flex border-b border-[#e2e2df] bg-[#fcfcfb] text-xs font-semibold">
           <button
             type="button"
             onClick={() => setActiveTab('chat')}
-            className="flex-1 py-2.5 flex items-center justify-center gap-1.5 border-b-2 border-transparent text-[#787774] hover:text-black cursor-pointer"
+            className="flex-1 py-2.5 flex items-center justify-center gap-1.5 border-b-2 border-transparent text-[#71767b] hover:text-black cursor-pointer"
           >
-            <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
+            <MessageSquare className="w-3.5 h-3.5 text-[#2b593f]" />
             <span>三端气泡聊天</span>
           </button>
           <button
@@ -171,7 +171,7 @@ export const RiderContactModal: React.FC<RiderContactModalProps> = ({
             className={`flex-1 py-2.5 flex items-center justify-center gap-1.5 border-b-2 cursor-pointer transition-colors ${
               activeTab === 'call'
                 ? 'border-[#2b593f] text-[#2b593f] bg-white'
-                : 'border-transparent text-[#787774] hover:text-[#37352f]'
+                : 'border-transparent text-[#71767b] hover:text-[#37352f]'
             }`}
           >
             <Phone className="w-3.5 h-3.5" />
@@ -183,7 +183,7 @@ export const RiderContactModal: React.FC<RiderContactModalProps> = ({
             className={`flex-1 py-2.5 flex items-center justify-center gap-1.5 border-b-2 cursor-pointer transition-colors ${
               activeTab === 'sms'
                 ? 'border-[#2b593f] text-[#2b593f] bg-white'
-                : 'border-transparent text-[#787774] hover:text-[#37352f]'
+                : 'border-transparent text-[#71767b] hover:text-[#37352f]'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -202,7 +202,7 @@ export const RiderContactModal: React.FC<RiderContactModalProps> = ({
                   </div>
                   <div className="space-y-1">
                     <h4 className="font-bold text-sm text-[#37352f]">{targetName}</h4>
-                    <p className="font-mono text-xs text-[#787774]">{targetPhone}</p>
+                    <p className="tabular-nums text-xs text-[#71767b]">{targetPhone}</p>
                     <p className="text-[11px] text-[#9b9a97]">双向号码隐藏 · 通话全程录音保障配送服务质量</p>
                   </div>
 
@@ -239,7 +239,7 @@ export const RiderContactModal: React.FC<RiderContactModalProps> = ({
                   </div>
                   <div className="space-y-1">
                     <h4 className="font-bold text-sm text-[#37352f]">{targetName} (通话中)</h4>
-                    <p className="font-mono font-bold text-base text-[#2b593f]">
+                    <p className="tabular-nums font-bold text-base text-[#2b593f]">
                       {formatSeconds(callDuration)}
                     </p>
                     <p className="text-[10.5px] text-[#4dab63]">HD 高清数字降噪通话</p>
@@ -258,10 +258,10 @@ export const RiderContactModal: React.FC<RiderContactModalProps> = ({
 
               {callState === 'ended' && (
                 <div className="space-y-2 py-4">
-                  <div className="w-12 h-12 rounded-full bg-[#f1f1ef] mx-auto flex items-center justify-center">
-                    <PhoneOff className="w-6 h-6 text-[#787774]" />
+                  <div className="w-12 h-12 rounded-full bg-[#f6f6f4] mx-auto flex items-center justify-center">
+                    <PhoneOff className="w-6 h-6 text-[#71767b]" />
                   </div>
-                  <p className="text-xs font-bold text-[#787774]">通话已结束</p>
+                  <p className="text-xs font-bold text-[#71767b]">通话已结束</p>
                 </div>
               )}
             </div>
@@ -270,14 +270,14 @@ export const RiderContactModal: React.FC<RiderContactModalProps> = ({
           {activeTab === 'sms' && (
             <div className="space-y-3">
               <div className="space-y-1.5">
-                <span className="text-[11px] font-bold text-[#787774] block">常用极速模版 (点击即发):</span>
+                <span className="text-[11px] font-bold text-[#71767b] block">常用极速模版 (点击即发):</span>
                 <div className="space-y-1.5">
                   {presets.map((msg, idx) => (
                     <button
                       key={idx}
                       type="button"
                       onClick={() => handleSendPreset(msg)}
-                      className="w-full text-left p-2.5 rounded-xl border border-[#e6e6e4] hover:border-[#2b593f] hover:bg-[#edf3ec] text-xs text-[#37352f] transition cursor-pointer flex items-start gap-2"
+                      className="w-full text-left p-2.5 rounded-xl border border-[#e2e2df] hover:border-[#2b593f] hover:bg-[#edf3ec] text-xs text-[#37352f] transition cursor-pointer flex items-start gap-2"
                     >
                       <Sparkles className="w-3.5 h-3.5 text-[#2b593f] shrink-0 mt-0.5" />
                       <span className="flex-1 leading-snug">{msg}</span>
@@ -288,10 +288,10 @@ export const RiderContactModal: React.FC<RiderContactModalProps> = ({
 
               {sentMessages.length > 0 && (
                 <div className="pt-2 border-t border-[#efefed] space-y-1.5">
-                  <span className="text-[11px] font-bold text-[#787774] block">本次任务已发短信:</span>
+                  <span className="text-[11px] font-bold text-[#71767b] block">本次任务已发短信:</span>
                   <div className="space-y-1 max-h-24 overflow-y-auto">
                     {sentMessages.map((m, i) => (
-                      <div key={i} className="p-2 bg-[#f1f1ef] rounded-lg text-[11px] text-[#5a5854] flex items-center justify-between">
+                      <div key={i} className="p-2 bg-[#f6f6f4] rounded-lg text-[11px] text-[#5a5854] flex items-center justify-between">
                         <span className="truncate pr-2">{m}</span>
                         <span className="text-[10px] text-[#4dab63] font-semibold shrink-0">✓ 已送达</span>
                       </div>

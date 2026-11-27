@@ -29,7 +29,7 @@ import { Order } from '../../../../types';
  *   ① 顶行：勾选框 + 状态竖条 + `#单号`(Space Grotesk) + 展开箭头 + 渠道胶囊
  *          + 右侧进度胶囊（n/m 道 · %，制作中带 halo 点）+ 状态微标
  *   ② 2.5px 流光进度条（progress-shimmer-bar + animate-progress-grow）
- *   ③ 上下文条（桌台 / 存餐柜 / 骑手 + 下单时刻，暖白底 #fafaf8）
+ *   ③ 上下文条（桌台 / 存餐柜 / 骑手 + 下单时刻，暖白底 #fcfcfb）
  *   ④ 菜品行（序号 + 站点圆点标签 + 菜名 ×数量 + 金额；次行现制口味 + 温控徽标）
  *   ⑤ 底部统合操作行（实付 + 净额 + 叫号/打印/沟通/更多 + 单一主动作）
  *   ⑥ 取餐核对码块（自提/堂食未核销时，浅黄底 + 码 + 未核对徽标 + 核对出餐）
@@ -109,23 +109,23 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
     : order.totalAmount - (order.platformFee || 0) - (order.riderFee || 0);
 
   // 状态竖条配色（对齐手机版 indicatorBarColor）
-  const indicatorColor = isCompleted ? 'bg-[#10b981]' : isRefund ? 'bg-[#be123c]' : order.status === 'pending' ? 'bg-[#ea580c]' : 'bg-[#0284c7]';
+  const indicatorColor = isCompleted ? 'bg-[#2b593f]' : isRefund ? 'bg-[#881313]' : order.status === 'pending' ? 'bg-[#a85b00]' : 'bg-[#3f4a5b]';
 
   const channelChip = isDineIn
-    ? { label: compact ? '堂食' : '堂食外摆', cls: 'bg-[#cbe6ff] text-[#0b4a63] border-[#bae6fd]' }
+    ? { label: compact ? '堂食' : '堂食外摆', cls: 'bg-[#cbe6ff] text-[#0b4a63] border-[#c9d8ec]' }
     : isPickup
     ? { label: compact ? '自提' : '到车自提', cls: 'bg-[#f0efea] text-[#3a3a34] border-[#e5e5e0]' }
-    : { label: compact ? '专送' : '专送外卖', cls: 'bg-[#e0f2fe] text-[#0369a1] border-[#bae6fd]' };
+    : { label: compact ? '专送' : '专送外卖', cls: 'bg-[#eef3fa] text-[#35404e] border-[#c9d8ec]' };
 
   const statusChip = isCompleted
-    ? { label: compact ? '结清' : '已结清', cls: 'bg-[#ecfdf5] border-[#a7f3d0] text-[#047857]' }
+    ? { label: compact ? '结清' : '已结清', cls: 'bg-[#edf3ec] border-[#c4dcbc] text-[#244c35]' }
     : isRefund
-    ? { label: compact ? '退审' : '退单审核', cls: 'bg-[#fff1f2] border-[#fecdd3] text-[#be123c]' }
+    ? { label: compact ? '退审' : '退单审核', cls: 'bg-[#fdf0ef] border-[#f0c9c6] text-[#881313]' }
     : order.status === 'pending'
-    ? { label: compact ? '待接' : '待接单', cls: 'bg-[#fffbeb] border-[#fde68a] text-[#b45309]' }
+    ? { label: compact ? '待接' : '待接单', cls: 'bg-[#fdf6e3] border-[#ecd9a8] text-[#b45309]' }
     : isDelivery && !isCooking
-    ? { label: compact ? '配送' : '外卖配送', cls: 'bg-[#ecfdf5] border-[#a7f3d0] text-[#047857]' }
-    : { label: compact ? '现制' : '后厨现制', cls: 'bg-[#e0f2fe] border-[#bae6fd] text-[#0369a1]' };
+    ? { label: compact ? '配送' : '外卖配送', cls: 'bg-[#edf3ec] border-[#c4dcbc] text-[#244c35]' }
+    : { label: compact ? '现制' : '后厨现制', cls: 'bg-[#eef3fa] border-[#c9d8ec] text-[#35404e]' };
 
   const primaryLabel = isDineIn ? '上桌' : isPickup ? '出餐' : '呼叫骑手';
   const handlePrimary = () => {
@@ -138,7 +138,7 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
   return (
     <div
       className={`bg-white rounded-xl border p-2.5 flex flex-col gap-2 transition-all overflow-hidden shadow-sm hover:shadow-md ${
-        selected ? 'ring-2 ring-[#006494] border-[#006494]' : 'border-[#e8e8e4] hover:border-[#dcdcd6]'
+        selected ? 'ring-2 ring-[#3f4a5b] border-[#3f4a5b]' : 'border-[#e8e8e4] hover:border-[#dcdcd6]'
       }`}
     >
       {/* ① 顶行 */}
@@ -148,7 +148,7 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
             type="checkbox"
             checked={selected}
             onChange={() => onToggleSelect?.(order.id)}
-            className="w-3.5 h-3.5 accent-[#006494] rounded cursor-pointer shrink-0"
+            className="w-3.5 h-3.5 accent-[#3f4a5b] rounded cursor-pointer shrink-0"
             title="勾选加入批量合并打印"
           />
           <span className={`w-1.5 h-4.5 rounded-full shrink-0 transition-colors duration-500 ${indicatorColor}`} />
@@ -156,7 +156,7 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
           <button
             type="button"
             onClick={() => setIsDrillOpen((v) => !v)}
-            className="font-['Space_Grotesk'] text-[14px] font-bold text-[#2b2b26] hover:text-[#006494] flex items-center gap-0.5 cursor-pointer tracking-tight shrink-0 whitespace-nowrap"
+            className="font-['Space_Grotesk'] text-[14px] font-bold text-[#2b2b26] hover:text-[#3f4a5b] flex items-center gap-0.5 cursor-pointer tracking-tight shrink-0 whitespace-nowrap"
             title="展开订单穿透信息"
           >
             <span className="tabular-nums">#{order.orderNo?.replace(/^#/, '') || order.id.slice(-4)}</span>
@@ -177,13 +177,13 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
         <div className="flex items-center gap-1.5 shrink-0 flex-nowrap whitespace-nowrap">
           <span
             className={`px-2 py-0.5 rounded-full tabular-nums text-[10px] font-bold flex items-center gap-1 shrink-0 whitespace-nowrap border ${
-              isCompleted ? 'bg-[#ecfdf5] border-[#a7f3d0] text-[#047857]' : 'bg-[#e0f2fe] text-[#0369a1] border-[#bae6fd]'
+              isCompleted ? 'bg-[#edf3ec] border-[#c4dcbc] text-[#244c35]' : 'bg-[#eef3fa] text-[#35404e] border-[#c9d8ec]'
             }`}
           >
             {isCompleted ? (
               <CheckCircle2 className="w-3 h-3" />
             ) : (
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0284c7] animate-making-halo shrink-0" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#3f4a5b] animate-making-halo shrink-0" />
             )}
             <span className="tabular-nums">
               {servedDishes}/{totalDishes}
@@ -192,9 +192,9 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
           </span>
 
           <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none border shrink-0 whitespace-nowrap ${statusChip.cls}`}>
-            {order.status === 'pending' && <span className="w-1.5 h-1.5 rounded-full bg-[#d97706] animate-pulse shrink-0" />}
-            {isRefund && <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48] animate-ping shrink-0" />}
-            {order.status === 'cooking' && <span className="w-1.5 h-1.5 rounded-full bg-[#0284c7] animate-making-halo shrink-0" />}
+            {order.status === 'pending' && <span className="w-1.5 h-1.5 rounded-full bg-[#c26d00] animate-pulse shrink-0" />}
+            {isRefund && <span className="w-1.5 h-1.5 rounded-full bg-[#a01616] animate-ping shrink-0" />}
+            {order.status === 'cooking' && <span className="w-1.5 h-1.5 rounded-full bg-[#3f4a5b] animate-making-halo shrink-0" />}
             <span>{statusChip.label}</span>
           </span>
         </div>
@@ -203,14 +203,14 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
       {/* ② 流光进度条 */}
       <div className="w-full h-[2.5px] bg-[#e8e8e4] flex overflow-hidden rounded-full animate-progress-grow">
         <div
-          className={`h-full transition-all duration-700 ease-out progress-shimmer-bar ${isCompleted ? 'bg-[#10b981]' : 'bg-[#006494]'}`}
+          className={`h-full transition-all duration-700 ease-out progress-shimmer-bar ${isCompleted ? 'bg-[#2b593f]' : 'bg-[#3f4a5b]'}`}
           style={{ width: `${progressPercent}%` }}
         />
       </div>
 
       {/* 探针信息（点击单号展开，替代手机版行内穿透条） */}
       {isDrillOpen && (
-        <div className="animate-intro-down bg-[#fafaf8] border border-[#e8e8e4] rounded-xl px-2 py-1.5 text-[11px] text-[#5f5f58] space-y-1">
+        <div className="animate-intro-down bg-[#fcfcfb] border border-[#e8e8e4] rounded-xl px-2 py-1.5 text-[11px] text-[#5f5f58] space-y-1">
           <div className="flex justify-between gap-2">
             <span>订单 ID</span>
             <span className="tabular-nums text-[#2b2b26] truncate">{order.id}</span>
@@ -226,7 +226,7 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
           <button
             type="button"
             onClick={() => onShowDetail?.(order)}
-            className="w-full mt-0.5 py-1 rounded-full bg-white border border-[#e5e5e0] hover:border-[#006494] hover:text-[#006494] text-[11px] font-bold transition-colors"
+            className="w-full mt-0.5 py-1 rounded-full bg-white border border-[#e5e5e0] hover:border-[#3f4a5b] hover:text-[#3f4a5b] text-[11px] font-bold transition-colors"
           >
             打开工单审计详情
           </button>
@@ -234,7 +234,7 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
       )}
 
       {/* ③ 上下文条 */}
-      <div className="bg-[#fafaf8] rounded-xl border border-[#e8e8e4] px-2 py-1 flex items-center justify-between gap-1.5 text-[11px] flex-nowrap whitespace-nowrap min-w-0 overflow-hidden">
+      <div className="bg-[#fcfcfb] rounded-xl border border-[#e8e8e4] px-2 py-1 flex items-center justify-between gap-1.5 text-[11px] flex-nowrap whitespace-nowrap min-w-0 overflow-hidden">
         <div className="truncate text-[#5f5f58] font-medium flex items-center gap-1 min-w-0">
           {isDineIn && (
             <>
@@ -248,20 +248,20 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
           )}
           {isPickup && (
             <>
-              <Archive className="w-3 h-3 text-[#006494] shrink-0" />
+              <Archive className="w-3 h-3 text-[#3f4a5b] shrink-0" />
               <span className="truncate">
-                存餐柜: <strong className="text-[#006494] font-bold">{order.pickupLocker || '未分配存餐柜'}</strong>
+                存餐柜: <strong className="text-[#3f4a5b] font-bold">{order.pickupLocker || '未分配存餐柜'}</strong>
                 {' · '}码: <strong className="tabular-nums text-[#2b2b26] font-bold">{order.pickupCode || '—'}</strong>
               </span>
             </>
           )}
           {isDelivery && (
             <>
-              <span className="w-7 h-7 -my-1 rounded-xl shrink-0 bg-[#ecfdf5] border border-[#a7f3d0] text-[#047857] flex items-center justify-center">
+              <span className="w-7 h-7 -my-1 rounded-xl shrink-0 bg-[#edf3ec] border border-[#c4dcbc] text-[#244c35] flex items-center justify-center">
                 <Truck className="w-3.5 h-3.5" />
               </span>
               <span className="truncate">
-                骑手: <strong className="text-[#047857] font-bold">{order.riderName || '待分配'}</strong>
+                骑手: <strong className="text-[#244c35] font-bold">{order.riderName || '待分配'}</strong>
                 {order.etaMinutes ? ` (${order.etaMinutes} 分钟)` : ''}
                 {!compact && order.deliveryAddress ? <span className="text-[#707068]"> · {order.deliveryAddress}</span> : null}
               </span>
@@ -282,8 +282,8 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
               <span className="tabular-nums text-[10px] text-[#707068] shrink-0 tabular-nums">
                 {String(idx + 1).padStart(2, '0')}
               </span>
-              <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isCooking ? 'bg-[#0284c7] animate-making-halo' : 'bg-[#10b981]'}`} />
-              <span className="px-1.5 py-0.5 rounded-full bg-[#e0f2fe] text-[#0369a1] text-[9.5px] font-bold shrink-0">
+              <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isCooking ? 'bg-[#3f4a5b] animate-making-halo' : 'bg-[#2b593f]'}`} />
+              <span className="px-1.5 py-0.5 rounded-full bg-[#eef3fa] text-[#35404e] text-[9.5px] font-bold shrink-0">
                 {isDineIn ? (idx % 2 === 0 ? '现炙烤台' : '西点烘焙') : isPickup ? '恒温取餐柜' : '餐车吧台'}
               </span>
               <span className="text-[12px] font-bold text-[#2b2b26] truncate min-w-0">{item.name}</span>
@@ -297,14 +297,14 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
               <span className="text-[10px] text-[#5f5f58] truncate min-w-0">
                 现制: {item.options || '标准出餐'}
               </span>
-              <span className="text-[9.5px] text-[#707068] bg-[#fafaf8] border border-[#e5e5e0] rounded-full px-1.5 shrink-0">
+              <span className="text-[9.5px] text-[#707068] bg-[#fcfcfb] border border-[#e5e5e0] rounded-full px-1.5 shrink-0">
                 温控 55°C
               </span>
               {onItemCompensate && (
                 <button
                   type="button"
                   onClick={() => onItemCompensate(order.id, item.name)}
-                  className="ml-auto text-[9.5px] font-bold text-[#be123c] bg-[#fff1f2] border border-[#fecdd3] rounded-full px-1.5 py-0.5 hover:bg-[#f7dcda] transition-colors shrink-0"
+                  className="ml-auto text-[9.5px] font-bold text-[#881313] bg-[#fdf0ef] border border-[#f0c9c6] rounded-full px-1.5 py-0.5 hover:bg-[#f7dcda] transition-colors shrink-0"
                 >
                   划菜补偿
                 </button>
@@ -322,7 +322,7 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
             <strong className="font-['Space_Grotesk'] text-[#2b2b26] text-[13.5px] font-bold tracking-tight tabular-nums">
               ¥{order.totalAmount.toFixed(0)}
             </strong>
-            <span className="text-[#047857] tabular-nums font-bold text-[9.5px] bg-[#ecfdf5] px-1.5 rounded-full border border-[#a7f3d0] ml-0.5 tabular-nums">
+            <span className="text-[#244c35] tabular-nums font-bold text-[9.5px] bg-[#edf3ec] px-1.5 rounded-full border border-[#c4dcbc] ml-0.5 tabular-nums">
               净¥{netEarnings.toFixed(0)}
             </span>
           </div>
@@ -335,13 +335,13 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
             className="h-7 px-2 rounded-full bg-white border border-[#e5e5e0] hover:border-[#dcbd7e] hover:bg-[#fdf6e3] text-[#4a4a44] text-[10.5px] font-bold flex items-center gap-0.5 transition-colors"
             title="广播叫号"
           >
-            <Volume2 className="w-3.5 h-3.5 text-[#c2410c]" />
+            <Volume2 className="w-3.5 h-3.5 text-[#8f4d00]" />
             <span className="tabular-nums text-[#707068]">x0</span>
           </button>
           <button
             type="button"
             onClick={() => onPrintReceipt?.(order)}
-            className="w-7 h-7 rounded-full bg-white border border-[#e5e5e0] text-[#4a4a44] hover:text-[#006494] hover:border-[#006494] flex items-center justify-center transition-colors"
+            className="w-7 h-7 rounded-full bg-white border border-[#e5e5e0] text-[#4a4a44] hover:text-[#3f4a5b] hover:border-[#3f4a5b] flex items-center justify-center transition-colors"
             title="打印小票"
           >
             <Printer className="w-3.5 h-3.5" />
@@ -349,7 +349,7 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
           <button
             type="button"
             onClick={() => onShowDetail?.(order)}
-            className="w-7 h-7 rounded-full bg-[#e0f2fe] border border-[#bae6fd] text-[#0369a1] hover:bg-[#dbe6f5] flex items-center justify-center transition-colors"
+            className="w-7 h-7 rounded-full bg-[#eef3fa] border border-[#c9d8ec] text-[#35404e] hover:bg-[#dbe6f5] flex items-center justify-center transition-colors"
             title="联系食客/骑手"
           >
             <MessageSquare className="w-3.5 h-3.5" />
@@ -360,7 +360,7 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
               type="button"
               onClick={() => setIsMoreOpen((v) => !v)}
               className={`w-7 h-7 rounded-full border flex items-center justify-center transition-colors ${
-                isMoreOpen ? 'bg-[#006494] border-[#006494] text-white' : 'bg-white border-[#e5e5e0] text-[#4a4a44] hover:bg-[#fafaf8]'
+                isMoreOpen ? 'bg-[#3f4a5b] border-[#3f4a5b] text-white' : 'bg-white border-[#e5e5e0] text-[#4a4a44] hover:bg-[#fcfcfb]'
               }`}
               title="更多操作"
             >
@@ -370,16 +370,16 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
               <>
                 <div className="fixed inset-0 z-30" onClick={() => setIsMoreOpen(false)} />
                 <div className="absolute right-0 bottom-full mb-1 w-36 bg-white rounded-xl border border-[#e5e5e0] shadow-lg py-1 z-40 text-[11px] font-medium animate-intro-up">
-                  <button type="button" onClick={() => { setIsMoreOpen(false); onModifyOrder?.(order); }} className="w-full px-2.5 py-1.5 text-left hover:bg-[#fafaf8] flex items-center gap-1.5 text-[#3a3a34]">
+                  <button type="button" onClick={() => { setIsMoreOpen(false); onModifyOrder?.(order); }} className="w-full px-2.5 py-1.5 text-left hover:bg-[#fcfcfb] flex items-center gap-1.5 text-[#3a3a34]">
                     <FileEdit className="w-3 h-3" />编辑工单
                   </button>
-                  <button type="button" onClick={() => { setIsMoreOpen(false); onAdvanceStatus?.(order.orderNo || order.id); }} className="w-full px-2.5 py-1.5 text-left hover:bg-[#ecfdf5] flex items-center gap-1.5 text-[#047857]">
+                  <button type="button" onClick={() => { setIsMoreOpen(false); onAdvanceStatus?.(order.orderNo || order.id); }} className="w-full px-2.5 py-1.5 text-left hover:bg-[#edf3ec] flex items-center gap-1.5 text-[#244c35]">
                     <ArrowLeftRight className="w-3 h-3" />流转下一状态
                   </button>
-                  <button type="button" onClick={() => { setIsMoreOpen(false); onVoidOrder?.(order); }} className="w-full px-2.5 py-1.5 text-left hover:bg-[#fdf0ef] flex items-center gap-1.5 text-[#be123c]">
+                  <button type="button" onClick={() => { setIsMoreOpen(false); onVoidOrder?.(order); }} className="w-full px-2.5 py-1.5 text-left hover:bg-[#fdf0ef] flex items-center gap-1.5 text-[#881313]">
                     <Ban className="w-3 h-3" />作废工单
                   </button>
-                  <button type="button" onClick={() => { setIsMoreOpen(false); onDeleteOrder?.(order.id); }} className="w-full px-2.5 py-1.5 text-left hover:bg-[#fdf0ef] flex items-center gap-1.5 text-[#be123c]">
+                  <button type="button" onClick={() => { setIsMoreOpen(false); onDeleteOrder?.(order.id); }} className="w-full px-2.5 py-1.5 text-left hover:bg-[#fdf0ef] flex items-center gap-1.5 text-[#881313]">
                     <Trash2 className="w-3 h-3" />删除工单
                   </button>
                 </div>
@@ -390,7 +390,7 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
           <button
             type="button"
             onClick={handlePrimary}
-            className="h-7 ml-0.5 px-3 rounded-full bg-[#006494] hover:bg-[#016b9d] active:scale-[0.98] text-white text-[11px] font-bold flex items-center gap-1 transition-all shadow-sm"
+            className="h-7 ml-0.5 px-3 rounded-full bg-[#3f4a5b] hover:bg-[#016b9d] active:scale-[0.98] text-white text-[11px] font-bold flex items-center gap-1 transition-all shadow-sm"
           >
             {isDelivery ? <Bike className="w-3.5 h-3.5" /> : <UtensilsCrossed className="w-3.5 h-3.5" />}
             {primaryLabel}
@@ -400,13 +400,13 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
 
       {/* ⑥ 取餐核对码块（自提/堂食未核销） */}
       {showPickupCode && (
-        <div className="bg-[#fffbeb] border border-[#fde68a] rounded-xl px-2 py-1.5 space-y-1">
+        <div className="bg-[#fdf6e3] border border-[#ecd9a8] rounded-xl px-2 py-1.5 space-y-1">
           <div className="flex items-center justify-between text-[11px]">
             <span className="text-[#707068]">取餐核对码</span>
             <span className="tabular-nums font-black text-[#2b2b26] tracking-wider tabular-nums">{order.pickupCode}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 text-[#b45309] font-bold bg-[#fffbeb] border border-[#fde68a] px-1.5 py-0.5 rounded-full text-[10px]">
+            <span className="inline-flex items-center gap-1 text-[#b45309] font-bold bg-[#fdf6e3] border border-[#ecd9a8] px-1.5 py-0.5 rounded-full text-[10px]">
               <Clock className="w-3 h-3" />未核对
             </span>
             <button
@@ -422,7 +422,7 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
 
       {/* 已完成态：核对信息（只读） */}
       {order.pickupVerifiedAt && (
-        <div className="flex items-center gap-1 text-[10px] text-[#047857] bg-[#ecfdf5] border border-[#a7f3d0] rounded-full px-2 py-1">
+        <div className="flex items-center gap-1 text-[10px] text-[#244c35] bg-[#edf3ec] border border-[#c4dcbc] rounded-full px-2 py-1">
           <CheckCircle2 className="w-3 h-3" />
           已核对 · <span className="tabular-nums">{order.pickupVerifiedBy || '商家手工核销'}</span>
         </div>
@@ -430,7 +430,7 @@ export const DesktopOrderMatrixCard: React.FC<DesktopOrderMatrixCardProps> = ({
 
       {/* 配送定位提示（外卖） */}
       {isDelivery && !compact && (
-        <div className="flex items-center gap-1 text-[10px] text-[#4a4a44] bg-[#fafaf8] border border-[#e8e8e4] rounded-full px-2 py-1">
+        <div className="flex items-center gap-1 text-[10px] text-[#4a4a44] bg-[#fcfcfb] border border-[#e8e8e4] rounded-full px-2 py-1">
           <MapPin className="w-3 h-3 text-[#707068]" />
           <span className="truncate">{order.deliveryAddress || '未填写配送地址'}</span>
         </div>

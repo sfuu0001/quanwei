@@ -67,22 +67,22 @@ const INITIAL_MOBILE_TICKETS: MobileTicket[] = [
         name: '极炙炭烤和牛排 300g',
         qty: '×1',
         badgeText: '已封温箱',
-        badgeColorClass: 'bg-[#edfff7] text-[#006d36] font-semibold',
-        dotColor: 'bg-[#006d36]',
+        badgeColorClass: 'bg-[#edfff7] text-[#2b593f] font-semibold',
+        dotColor: 'bg-[#2b593f]',
       },
       {
         name: '炭烤和牛小汉堡双重奏',
         qty: '×1',
         badgeText: '已封温箱',
-        badgeColorClass: 'bg-[#f5ffed] text-[#006d36] font-semibold',
-        dotColor: 'bg-[#006d36]',
+        badgeColorClass: 'bg-[#f5ffed] text-[#2b593f] font-semibold',
+        dotColor: 'bg-[#2b593f]',
       },
       {
         name: '暗夜虚空冷萃冰浓缩',
         qty: '×2',
         badgeText: '4.2℃冷藏区',
         badgeColorClass: 'bg-[#f0faff] text-[#466478] font-semibold',
-        dotColor: 'bg-[#006d36]',
+        dotColor: 'bg-[#2b593f]',
       },
     ],
     telemetryRibbon: {
@@ -101,12 +101,12 @@ const INITIAL_MOBILE_TICKETS: MobileTicket[] = [
     rightStatusText: '制作中 0/3',
     rightStatusColor: 'text-[#d9730d]',
     row2Icon: 'skillet',
-    row2IconColor: 'text-[#006494]',
+    row2IconColor: 'text-[#3f4a5b]',
     row2Text: '后厨负载率: 45% · 预估出餐 4m',
     amount: '¥248.00',
     row3Left: '客席已就座 08m30s',
     row3Right: '茶歇已供应',
-    row3RightColor: 'text-[#006d36]',
+    row3RightColor: 'text-[#2b593f]',
     dishes: [
       {
         name: '澳洲纯血和牛胸口肉 250g',
@@ -118,13 +118,13 @@ const INITIAL_MOBILE_TICKETS: MobileTicket[] = [
         name: '手工羽衣甘蓝牛油果轻沙拉',
         qty: '',
         badgeText: '备餐队列中',
-        badgeColorClass: 'text-[#444748]',
+        badgeColorClass: 'text-[#5a5854]',
       },
       {
         name: '西班牙金星果香原酿 500ml',
         qty: '',
         badgeText: '待起盖上桌',
-        badgeColorClass: 'text-[#444748]',
+        badgeColorClass: 'text-[#5a5854]',
       },
     ],
     actionType: 'dine-in-ops',
@@ -136,9 +136,9 @@ const INITIAL_MOBILE_TICKETS: MobileTicket[] = [
     badgeClass: 'bg-[#cbe6ff] text-[#001e30]',
     subType: 'A1桌',
     rightStatusText: '出餐中 2/3',
-    rightStatusColor: 'text-[#006d36]',
+    rightStatusColor: 'text-[#2b593f]',
     row2Icon: 'check_circle',
-    row2IconColor: 'text-[#006d36]',
+    row2IconColor: 'text-[#2b593f]',
     row2Text: '主菜已呈递 · 剩余末道甜点',
     amount: '¥186.00',
     dishes: [
@@ -146,7 +146,7 @@ const INITIAL_MOBILE_TICKETS: MobileTicket[] = [
         name: '法式焦糖香草舒芙蕾',
         qty: '',
         badgeText: '烤制倒计时 01m20s',
-        badgeColorClass: 'text-[#006d36] font-semibold',
+        badgeColorClass: 'text-[#2b593f] font-semibold',
       },
     ],
     actionType: 'none',
@@ -158,9 +158,9 @@ const INITIAL_MOBILE_TICKETS: MobileTicket[] = [
     badgeClass: 'bg-[#cbe6ff] text-[#004b71]',
     subType: '04号格口',
     rightStatusText: '待取餐 65.4℃',
-    rightStatusColor: 'text-[#006d36]',
+    rightStatusColor: 'text-[#2b593f]',
     row2Icon: 'lock_clock',
-    row2IconColor: 'text-[#006494]',
+    row2IconColor: 'text-[#3f4a5b]',
     row2Text: '柜内存放 14m · 取餐码推送正常',
     amount: '¥106.00',
     pickupPhone: '顾客手机: 139****9012 (尾号9012)',
@@ -170,7 +170,7 @@ const INITIAL_MOBILE_TICKETS: MobileTicket[] = [
     id: '#UR-IN-1002',
     categories: ['takeout'],
     badgeText: '兜底',
-    badgeClass: 'bg-[#e8e8e8] text-[#1a1c1c]',
+    badgeClass: 'bg-[#e8e8e8] text-[#111827]',
     subType: '平台溢出单',
     rightStatusText: '耗时 02m45s',
     rightStatusColor: 'text-[#466478]',
@@ -207,13 +207,13 @@ const toMobileTicket = (o: RadarOrderWithHost): MobileTicket => {
     error: 'bg-[#ffdad6] text-[#93000a]',
     warning: 'bg-[#fff4d6] text-[#7a4d00]',
     info: 'bg-[#cbe6ff] text-[#001e30]',
-    neutral: 'bg-[#e8e8e8] text-[#1a1c1c]',
+    neutral: 'bg-[#e8e8e8] text-[#111827]',
   };
   const rightStatusColorBySev: Record<typeof sev, string> = {
     error: 'text-[#ba1a1a]',
     warning: 'text-[#d9730d]',
     info: 'text-[#466478]',
-    neutral: 'text-[#006d36]',
+    neutral: 'text-[#2b593f]',
   };
 
   const subType =
@@ -224,7 +224,7 @@ const toMobileTicket = (o: RadarOrderWithHost): MobileTicket => {
     qty: d.qty ? `×${d.qty}` : '',
     badgeText: d.status || '已封装保温',
     badgeColorClass: 'text-[#d9730d] font-semibold',
-    dotColor: 'bg-[#006d36]',
+    dotColor: 'bg-[#2b593f]',
   }));
 
   const actionType: MobileTicket['actionType'] = o.refundPending
@@ -250,7 +250,7 @@ const toMobileTicket = (o: RadarOrderWithHost): MobileTicket => {
     rightStatusText: o.statusBadge,
     rightStatusColor: rightStatusColorBySev[sev],
     row2Icon: qa?.icon || 'monitoring',
-    row2IconColor: qa?.isError ? 'text-[#ba1a1a]' : 'text-[#006494]',
+    row2IconColor: qa?.isError ? 'text-[#ba1a1a]' : 'text-[#3f4a5b]',
     row2Text: qa?.text || '状态机流转正常',
     row2TextBold: !!qa?.isError,
     amount: String(o.amount),
@@ -417,7 +417,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
   ];
 
   const shellContent = (
-    <div className="mobile-isolated-shell relative w-full min-h-screen bg-[#f9f9f9] text-[#1a1c1c] antialiased select-none">
+    <div className="mobile-isolated-shell relative w-full min-h-screen bg-[#f9f9f9] text-[#111827] antialiased select-none">
 
       {/* Main Mobile Content Area（2026-10-11 用户裁决：不再保留自带头部，
           频道筛选 chips 留在内容区，与其它手机页导航一致） */}
@@ -432,23 +432,23 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
               <div className="bg-[#ffffff] p-2.5 rounded-[3px] border border-[#eeeeee] shadow-2xs flex flex-col justify-between divide-y divide-[#f0f0f0]">
                 <div className="pb-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-[#444748] uppercase text-[10px] tracking-wider">
+                    <span className="font-semibold text-[#5a5854] uppercase text-[10px] tracking-wider">
                       ACTIVE PIPELINE
                     </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#006d36] animate-pulse"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f] animate-pulse"></span>
                   </div>
                   <div className="flex items-baseline gap-1 mt-1">
-                    <span className="font-mono tabular-nums text-[16px] leading-[24px] font-bold text-[#1a1c1c]">
+                    <span className="tabular-nums text-[16px] leading-[24px] font-bold text-[#111827]">
                       08
                     </span>
-                    <span className="text-[12px] leading-[16px] text-[#444748]">
+                    <span className="text-[12px] leading-[16px] text-[#5a5854]">
                       / 全节点在线
                     </span>
                   </div>
                 </div>
                 <div className="pt-1.5">
                   <div className="w-full bg-[#eeeeee] h-1 rounded-full overflow-hidden">
-                    <div className="bg-[#006d36] h-full w-[82%]"></div>
+                    <div className="bg-[#2b593f] h-full w-[82%]"></div>
                   </div>
                 </div>
               </div>
@@ -457,13 +457,13 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
               <div className="bg-[#ffffff] p-2.5 rounded-[3px] border border-[#eeeeee] shadow-2xs flex flex-col justify-between divide-y divide-[#f0f0f0]">
                 <div className="pb-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-[#444748] uppercase text-[10px] tracking-wider">
+                    <span className="font-semibold text-[#5a5854] uppercase text-[10px] tracking-wider">
                       EXCEPTION SLA
                     </span>
                     <span className="w-1.5 h-1.5 rounded-full bg-[#ba1a1a] animate-ping"></span>
                   </div>
                   <div className="flex items-baseline gap-1 mt-1">
-                    <span className="font-mono tabular-nums text-[16px] leading-[24px] font-bold text-[#ba1a1a]">
+                    <span className="tabular-nums text-[16px] leading-[24px] font-bold text-[#ba1a1a]">
                       1.42%
                     </span>
                     <span className="text-[12px] leading-[16px] text-[#ba1a1a] font-medium">
@@ -482,23 +482,23 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
               <div className="bg-[#ffffff] p-2.5 rounded-[3px] border border-[#eeeeee] shadow-2xs flex flex-col justify-between divide-y divide-[#f0f0f0]">
                 <div className="pb-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-[#444748] uppercase text-[10px] tracking-wider">
+                    <span className="font-semibold text-[#5a5854] uppercase text-[10px] tracking-wider">
                       AVG INTERV.
                     </span>
-                    <span className="font-mono tabular-nums text-[10px] text-[#466478]">
+                    <span className="tabular-nums text-[10px] text-[#466478]">
                       99.2% RT
                     </span>
                   </div>
                   <div className="flex items-baseline gap-1 mt-1">
-                    <span className="font-mono tabular-nums text-[16px] leading-[24px] font-bold text-[#1a1c1c]">
+                    <span className="tabular-nums text-[16px] leading-[24px] font-bold text-[#111827]">
                       1.8
                     </span>
-                    <span className="font-mono tabular-nums text-[12px] leading-[16px] text-[#444748]">
+                    <span className="tabular-nums text-[12px] leading-[16px] text-[#5a5854]">
                       min
                     </span>
                   </div>
                 </div>
-                <span className="text-[10px] text-[#444748] pt-1.5 truncate">
+                <span className="text-[10px] text-[#5a5854] pt-1.5 truncate">
                   双核RTK仲裁引擎生效中
                 </span>
               </div>
@@ -507,10 +507,10 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
               <div className="bg-[#ffffff] p-2.5 rounded-[3px] border border-[#eeeeee] shadow-2xs flex flex-col justify-between divide-y divide-[#f0f0f0]">
                 <div className="pb-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-[#444748] uppercase text-[10px] tracking-wider">
+                    <span className="font-semibold text-[#5a5854] uppercase text-[10px] tracking-wider">
                       ATTRIBUTION
                     </span>
-                    <span className="font-mono tabular-nums text-[10px] text-[#d9730d]">
+                    <span className="tabular-nums text-[10px] text-[#d9730d]">
                       TRAFFIC
                     </span>
                   </div>
@@ -528,7 +528,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                     </div>
                   </div>
                 </div>
-                <span className="text-[10px] text-[#444748] pt-1.5 truncate">
+                <span className="text-[10px] text-[#5a5854] pt-1.5 truncate">
                   主因: 外环主干道管控
                 </span>
               </div>
@@ -547,10 +547,10 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                     onClick={() => setActiveFilter(btn.id)}
                     className={`px-2.5 py-1 rounded-[12px] text-[11px] font-semibold shrink-0 transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#ffffff] text-[#000000] border border-[#1a1c1c] shadow-2xs'
+                        ? 'bg-[#ffffff] text-[#000000] border border-[#111827] shadow-2xs'
                         : btn.isErrorText
                         ? 'bg-[#ffffff] text-[#ba1a1a] border border-[#e5e7eb]'
-                        : 'bg-[#ffffff] text-[#444748] border border-[#e5e7eb]'
+                        : 'bg-[#ffffff] text-[#5a5854] border border-[#e5e7eb]'
                     }`}
                   >
                     {btn.label}
@@ -558,7 +558,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                 );
               })}
               {!isHostMode && (
-                <span className="shrink-0 px-1 py-0.5 rounded-[2px] bg-[#fff4d6] text-[#7a4d00] text-[10px] font-mono tabular-nums font-bold tracking-wide leading-none">
+                <span className="shrink-0 px-1 py-0.5 rounded-[2px] bg-[#fff4d6] text-[#7a4d00] text-[10px] tabular-nums font-bold tracking-wide leading-none">
                   演示数据
                 </span>
               )}
@@ -567,7 +567,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
             <button
               type="button"
               onClick={toggleAllDrawers}
-              className="shrink-0 flex items-center gap-0.5 px-2 py-1 rounded-[3px] bg-[#ffffff] text-[#1a1c1c] text-[11px] font-semibold active:scale-95 transition cursor-pointer"
+              className="shrink-0 flex items-center gap-0.5 px-2 py-1 rounded-[3px] bg-[#ffffff] text-[#111827] text-[11px] font-semibold active:scale-95 transition cursor-pointer"
             >
               <span className="material-symbols-outlined text-[14px]">
                 {allExpanded ? 'unfold_less' : 'unfold_more'}
@@ -595,25 +595,25 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5 min-w-0">
                         <span
-                          className={`px-1.5 py-0.5 rounded-[12px] text-[10px] font-mono tabular-nums font-bold shrink-0 ${ticket.badgeClass}`}
+                          className={`px-1.5 py-0.5 rounded-[12px] text-[10px] tabular-nums font-bold shrink-0 ${ticket.badgeClass}`}
                         >
                           {ticket.badgeText}
                         </span>
-                        <span className="font-mono tabular-nums text-[12px] leading-[16px] font-bold text-[#1a1c1c]">
+                        <span className="tabular-nums text-[12px] leading-[16px] font-bold text-[#111827]">
                           {ticket.id}
                         </span>
-                        <span className="text-[11px] text-[#444748] shrink-0">
+                        <span className="text-[11px] text-[#5a5854] shrink-0">
                           {ticket.subType}
                         </span>
                       </div>
                       <div className="flex items-center gap-1 shrink-0">
                         <span
-                          className={`font-mono tabular-nums text-[12px] leading-[16px] font-bold ${ticket.rightStatusColor}`}
+                          className={`tabular-nums text-[12px] leading-[16px] font-bold ${ticket.rightStatusColor}`}
                         >
                           {ticket.rightStatusText}
                         </span>
                         <span
-                          className={`material-symbols-outlined text-[18px] text-[#444748] transition-transform duration-normal ${
+                          className={`material-symbols-outlined text-[18px] text-[#5a5854] transition-transform duration-normal ${
                             isExpanded ? 'rotate-180' : 'rotate-0'
                           }`}
                         >
@@ -626,8 +626,8 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                       <div
                         className={`flex items-center gap-1 min-w-0 ${
                           ticket.row2TextBold
-                            ? 'text-[#1a1c1c]'
-                            : 'text-[#444748]'
+                            ? 'text-[#111827]'
+                            : 'text-[#5a5854]'
                         }`}
                       >
                         <span
@@ -643,13 +643,13 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                           {ticket.row2Text}
                         </span>
                       </div>
-                      <span className="font-mono tabular-nums font-bold text-[#1a1c1c] shrink-0">
+                      <span className="tabular-nums font-bold text-[#111827] shrink-0">
                         {ticket.amount}
                       </span>
                     </div>
 
                     {ticket.row3Left && (
-                      <div className="flex items-center justify-between text-[11px] text-[#444748] font-mono tabular-nums pt-1.5 mt-0.5 border-t border-[#f0f0f0]">
+                      <div className="flex items-center justify-between text-[11px] text-[#5a5854] tabular-nums pt-1.5 mt-0.5 border-t border-[#f0f0f0]">
                         <span className="truncate">{ticket.row3Left}</span>
                         {ticket.row3Right && (
                           <span
@@ -670,7 +670,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                       {ticket.dishes && (
                         <div className="flex flex-col divide-y divide-[#eeeeee] pb-1">
                           {ticket.dishesHeader && (
-                            <span className="font-semibold text-[11px] text-[#444748] uppercase tracking-wider pb-2">
+                            <span className="font-semibold text-[11px] text-[#5a5854] uppercase tracking-wider pb-2">
                               {ticket.dishesHeader}
                             </span>
                           )}
@@ -688,18 +688,18 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                                 <span
                                   className={`${
                                     dish.dotColor ? 'font-semibold' : ''
-                                  } text-[#1a1c1c] truncate`}
+                                  } text-[#111827] truncate`}
                                 >
                                   {dish.name}
                                 </span>
                                 {dish.qty && (
-                                  <span className="font-mono tabular-nums text-[11px] text-[#444748]">
+                                  <span className="tabular-nums text-[11px] text-[#5a5854]">
                                     {dish.qty}
                                   </span>
                                 )}
                               </div>
                               <span
-                                className={`px-1.5 py-0.5 rounded-[2px] text-[10px] font-mono tabular-nums ${dish.badgeColorClass}`}
+                                className={`px-1.5 py-0.5 rounded-[2px] text-[10px] tabular-nums ${dish.badgeColorClass}`}
                               >
                                 {dish.badgeText}
                               </span>
@@ -709,7 +709,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                       )}
 
                       {ticket.telemetryRibbon && (
-                        <div className="flex items-center justify-between bg-[#ffffff] px-1 py-2.5 text-[11px] font-mono tabular-nums text-[#444748]">
+                        <div className="flex items-center justify-between bg-[#ffffff] px-1 py-2.5 text-[11px] tabular-nums text-[#5a5854]">
                           <span className="flex items-center gap-1">
                             <span className="material-symbols-outlined text-[13px] text-[#d9730d]">
                               sensors
@@ -780,7 +780,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                                       </span>
                                       <span>+加码转派 ¥3.0</span>
                                     </span>
-                                    <span className="text-[9.5px] font-mono tabular-nums px-1 py-0.5 rounded-[2px] bg-[#ffdad6] text-[#93000a] font-bold">
+                                    <span className="text-[9.5px] tabular-nums px-1 py-0.5 rounded-[2px] bg-[#ffdad6] text-[#93000a] font-bold">
                                       优先
                                     </span>
                                   </button>
@@ -793,9 +793,9 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                                       setOpenActionMenuId(null);
                                       openArbitrationModal(ticket.id);
                                     }}
-                                    className="w-full px-3 py-2 text-left text-[11.5px] font-semibold text-[#1a1c1c] hover:bg-[#fafafa] flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                                    className="w-full px-3 py-2 text-left text-[11.5px] font-semibold text-[#111827] hover:bg-[#fafafa] flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                                   >
-                                    <span className="material-symbols-outlined text-[14px] text-[#006494]">
+                                    <span className="material-symbols-outlined text-[14px] text-[#3f4a5b]">
                                       balance
                                     </span>
                                     <span>进入仲裁工作台</span>
@@ -811,9 +811,9 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                                         '正在通过保密专线呼叫骑手陈志远(R-8821)...'
                                       );
                                     }}
-                                    className="w-full px-3 py-2 text-left text-[11.5px] font-semibold text-[#1a1c1c] hover:bg-[#fafafa] flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                                    className="w-full px-3 py-2 text-left text-[11.5px] font-semibold text-[#111827] hover:bg-[#fafafa] flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                                   >
-                                    <span className="material-symbols-outlined text-[14px] text-[#444748]">
+                                    <span className="material-symbols-outlined text-[14px] text-[#5a5854]">
                                       call
                                     </span>
                                     <span>联络骑手(陈)</span>
@@ -829,9 +829,9 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                                         '已向驻站主理人手持终端发送直达震动提醒'
                                       );
                                     }}
-                                    className="w-full px-3 py-2 text-left text-[11.5px] font-semibold text-[#1a1c1c] hover:bg-[#fafafa] flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                                    className="w-full px-3 py-2 text-left text-[11.5px] font-semibold text-[#111827] hover:bg-[#fafafa] flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                                   >
-                                    <span className="material-symbols-outlined text-[14px] text-[#444748]">
+                                    <span className="material-symbols-outlined text-[14px] text-[#5a5854]">
                                       support_agent
                                     </span>
                                     <span>呼叫驻站主理人</span>
@@ -856,14 +856,14 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                                   prev === ticket.id ? null : ticket.id
                                 );
                               }}
-                              className="w-fit shrink-0 h-7 px-2.5 inline-flex items-center justify-center gap-1 rounded-[3px] bg-[#ffffff] border border-[#e5e7eb] text-[#1a1c1c] text-[11px] font-semibold whitespace-nowrap shadow-2xs cursor-pointer"
+                              className="w-fit shrink-0 h-7 px-2.5 inline-flex items-center justify-center gap-1 rounded-[3px] bg-[#ffffff] border border-[#e5e7eb] text-[#111827] text-[11px] font-semibold whitespace-nowrap shadow-2xs cursor-pointer"
                             >
-                              <span className="material-symbols-outlined text-[13px] text-[#006494]">
+                              <span className="material-symbols-outlined text-[13px] text-[#3f4a5b]">
                                 skillet
                               </span>
                               <span>堂食调度操作</span>
                               <span
-                                className={`material-symbols-outlined text-[14px] text-[#444748] transition-transform duration-normal ${
+                                className={`material-symbols-outlined text-[14px] text-[#5a5854] transition-transform duration-normal ${
                                   openActionMenuId === ticket.id ? 'rotate-180' : ''
                                 }`}
                               >
@@ -894,7 +894,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                                         `已向KDS发送 ${ticket.id} 加急催餐指令`
                                       );
                                     }}
-                                    className="w-full px-3 py-2 text-left text-[11px] font-semibold text-[#1a1c1c] hover:bg-[#fafafa] flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                                    className="w-full px-3 py-2 text-left text-[11px] font-semibold text-[#111827] hover:bg-[#fafafa] flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                                   >
                                     <span className="material-symbols-outlined text-[14px] text-[#d9730d]">
                                       notifications_active
@@ -911,9 +911,9 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                                         `已打开 ${ticket.subType} 桌台改派面板`
                                       );
                                     }}
-                                    className="w-full px-3 py-2 text-left text-[11px] font-semibold text-[#1a1c1c] hover:bg-[#fafafa] flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                                    className="w-full px-3 py-2 text-left text-[11px] font-semibold text-[#111827] hover:bg-[#fafafa] flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                                   >
-                                    <span className="material-symbols-outlined text-[14px] text-[#006494]">
+                                    <span className="material-symbols-outlined text-[14px] text-[#3f4a5b]">
                                       swap_horiz
                                     </span>
                                     <span>改派桌台</span>
@@ -927,7 +927,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
 
                       {ticket.actionType === 'pickup-sms' && !ticket.hostOrderNo && (
                         <div className="flex items-center justify-between text-[12px] bg-[#ffffff] pt-2 px-1">
-                          <span className="text-[#1a1c1c]">
+                          <span className="text-[#111827]">
                             {ticket.pickupPhone}
                           </span>
                           <button
@@ -935,7 +935,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                             onClick={() =>
                               triggerToast('已向尾号9012顾客重新下发取件码短信')
                             }
-                            className="px-2 py-0.5 rounded-[2px] bg-[#ffffff] border border-[#e5e7eb] text-[#1a1c1c] text-[10px] font-semibold cursor-pointer"
+                            className="px-2 py-0.5 rounded-[2px] bg-[#ffffff] border border-[#e5e7eb] text-[#111827] text-[10px] font-semibold cursor-pointer"
                           >
                             重发取件短信
                           </button>
@@ -943,7 +943,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                       )}
 
                       {ticket.actionType === 'info-only' && !ticket.hostOrderNo && ticket.infoNote && (
-                        <div className="text-[11px] text-[#444748] leading-relaxed pt-2">
+                        <div className="text-[11px] text-[#5a5854] leading-relaxed pt-2">
                           {ticket.infoNote}
                         </div>
                       )}
@@ -964,9 +964,9 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                                           `正在联络 ${ticket.id} 顾客...`
                                       )
                                     }
-                                    className="w-fit shrink-0 h-7 px-2.5 rounded-[3px] bg-[#ffffff] border border-[#e5e7eb] text-[#1a1c1c] text-[11px] font-semibold whitespace-nowrap shadow-2xs active:opacity-90 cursor-pointer"
+                                    className="w-fit shrink-0 h-7 px-2.5 rounded-[3px] bg-[#ffffff] border border-[#e5e7eb] text-[#111827] text-[11px] font-semibold whitespace-nowrap shadow-2xs active:opacity-90 cursor-pointer"
                                   >
-                                    <span className="material-symbols-outlined text-[13px] text-[#444748] align-middle mr-1">
+                                    <span className="material-symbols-outlined text-[13px] text-[#5a5854] align-middle mr-1">
                                       call
                                     </span>
                                     联络顾客
@@ -978,9 +978,9 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                                     onClick={() =>
                                       runHostFallback(act, ticket.hostOrderNo!)
                                     }
-                                    className="w-fit shrink-0 h-7 px-2.5 rounded-[3px] bg-[#ffffff] border border-[#e5e7eb] text-[#1a1c1c] text-[11px] font-semibold whitespace-nowrap shadow-2xs active:opacity-90 cursor-pointer"
+                                    className="w-fit shrink-0 h-7 px-2.5 rounded-[3px] bg-[#ffffff] border border-[#e5e7eb] text-[#111827] text-[11px] font-semibold whitespace-nowrap shadow-2xs active:opacity-90 cursor-pointer"
                                   >
-                                    <span className="material-symbols-outlined text-[13px] text-[#006494] align-middle mr-1">
+                                    <span className="material-symbols-outlined text-[13px] text-[#3f4a5b] align-middle mr-1">
                                       bolt
                                     </span>
                                     {act}
@@ -1027,11 +1027,11 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
               <span className="text-[13px] font-bold tracking-tight text-[#ff3c3c] bg-[#ffffff]">
                 即时仲裁决策工坊
               </span>
-              <span className="px-1.5 py-0.5 rounded-[2px] bg-[#ffeaea] text-[#f8000b] text-[10px] font-mono tabular-nums font-bold">
+              <span className="px-1.5 py-0.5 rounded-[2px] bg-[#ffeaea] text-[#f8000b] text-[10px] tabular-nums font-bold">
                 1 待介入
               </span>
             </div>
-            <div className="flex items-center gap-0.5 text-[#e8e8e8] text-[11px] font-mono tabular-nums">
+            <div className="flex items-center gap-0.5 text-[#e8e8e8] text-[11px] tabular-nums">
               <span className="text-[#000000]">{activeArbitrationTicketId}</span>
               <span className="material-symbols-outlined text-[16px] bg-[#000000]">
                 arrow_upward
@@ -1043,7 +1043,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
         {/* Instant Arbitration Workshop Overlay Sheet */}
         <div
           onClick={() => setIsArbitrationSheetOpen(false)}
-          className={`fixed inset-0 bg-[#1a1c1c]/40 backdrop-blur-xs z-50 transition-opacity duration-normal ${
+          className={`fixed inset-0 bg-[#111827]/40 backdrop-blur-xs z-50 transition-opacity duration-normal ${
             isArbitrationSheetOpen
               ? 'opacity-100'
               : 'opacity-0 pointer-events-none'
@@ -1067,21 +1067,21 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
           <div className="px-3 pb-2 border-b border-[#eeeeee] flex items-center justify-between">
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
-                <span className="text-[16px] leading-[24px] font-bold text-[#1a1c1c]">
+                <span className="text-[16px] leading-[24px] font-bold text-[#111827]">
                   即时仲裁决策工坊
                 </span>
-                <span className="px-1 py-0.5 rounded-[2px] text-[9px] font-mono tabular-nums bg-[#ffdad6] text-[#93000a] font-bold">
+                <span className="px-1 py-0.5 rounded-[2px] text-[9px] tabular-nums bg-[#ffdad6] text-[#93000a] font-bold">
                   CRITICAL
                 </span>
               </div>
-              <span className="font-mono tabular-nums text-[11px] text-[#444748]">
+              <span className="tabular-nums text-[11px] text-[#5a5854]">
                 TICKET ID: {activeArbitrationTicketId} · 骑手陈志远(R-8821)
               </span>
             </div>
             <button
               type="button"
               onClick={() => setIsArbitrationSheetOpen(false)}
-              className="w-8 h-8 rounded-full bg-[#eeeeee] flex items-center justify-center text-[#1a1c1c] cursor-pointer"
+              className="w-8 h-8 rounded-full bg-[#eeeeee] flex items-center justify-center text-[#111827] cursor-pointer"
             >
               <span className="material-symbols-outlined text-[18px]">
                 close
@@ -1100,8 +1100,8 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                   backgroundImage: `url('${HOTLINK_MAP_IMAGE}')`,
                 }}
               ></div>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1a1c1c]/80 via-transparent to-transparent flex flex-col justify-end p-2 text-[#ffffff]">
-                <div className="flex items-center justify-between font-mono tabular-nums text-[10px]">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111827]/80 via-transparent to-transparent flex flex-col justify-end p-2 text-[#ffffff]">
+                <div className="flex items-center justify-between tabular-nums text-[10px]">
                   <span className="flex items-center gap-1">
                     <span className="w-2 h-2 rounded-full bg-[#ba1a1a] animate-ping"></span>
                     RTK坐标: 22.5401°N, 113.9345°E
@@ -1114,17 +1114,17 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
             {/* Live Curves & Sensor Diagnostics */}
             <div className="bg-[#ffffff] p-2.5 rounded-[3px] border border-[#eeeeee] flex flex-col divide-y divide-[#eeeeee]">
               <div className="flex items-center justify-between pb-2">
-                <span className="text-[11px] text-[#1a1c1c] font-semibold">
+                <span className="text-[11px] text-[#111827] font-semibold">
                   恒温箱传感器遥测曲线
                 </span>
-                <span className="font-mono tabular-nums text-[11px] text-[#006d36] font-bold">
+                <span className="tabular-nums text-[11px] text-[#2b593f] font-bold">
                   当前 63.8℃ (合格阈值&gt;60℃)
                 </span>
               </div>
               {/* Inline SVG Sparkline */}
               <div className="w-full h-12 bg-[#ffffff] py-1.5 px-1 flex items-end">
                 <svg
-                  className="w-full h-full text-[#006494]"
+                  className="w-full h-full text-[#3f4a5b]"
                   preserveAspectRatio="none"
                   viewBox="0 0 100 24"
                 >
@@ -1142,7 +1142,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
                   ></circle>
                 </svg>
               </div>
-              <div className="flex justify-between font-mono tabular-nums text-[9px] text-[#444748] pt-1.5">
+              <div className="flex justify-between tabular-nums text-[9px] text-[#5a5854] pt-1.5">
                 <span>出餐封盒 (68.2℃)</span>
                 <span>装车起运 (65.5℃)</span>
                 <span>当前阻滞点 (63.8℃)</span>
@@ -1150,22 +1150,22 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
             </div>
 
             {/* Blockchain CRC32 Evidence Ledger */}
-            <div className="bg-[#ffffff] p-2.5 rounded-[3px] border border-[#eeeeee] flex flex-col divide-y divide-[#eeeeee] font-mono tabular-nums text-[11px]">
-              <span className="font-semibold text-[10px] text-[#444748] uppercase tracking-wider pb-1.5">
+            <div className="bg-[#ffffff] p-2.5 rounded-[3px] border border-[#eeeeee] flex flex-col divide-y divide-[#eeeeee] tabular-nums text-[11px]">
+              <span className="font-semibold text-[10px] text-[#5a5854] uppercase tracking-wider pb-1.5">
                 证据链存证哈希 (CRC32 LEDGER)
               </span>
-              <div className="flex items-center justify-between text-[#1a1c1c] py-1.5">
-                <span className="text-[#444748]">时间戳:</span>
+              <div className="flex items-center justify-between text-[#111827] py-1.5">
+                <span className="text-[#5a5854]">时间戳:</span>
                 <span>2023-11-20 12:44:18.902 CST</span>
               </div>
-              <div className="flex items-center justify-between text-[#1a1c1c] py-1.5">
-                <span className="text-[#444748]">事件特征码:</span>
+              <div className="flex items-center justify-between text-[#111827] py-1.5">
+                <span className="text-[#5a5854]">事件特征码:</span>
                 <span className="truncate max-w-[200px]">
                   0x8F3C_D29A_TRAFFIC_CONGESTION
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[#1a1c1c] pt-1.5">
-                <span className="text-[#444748]">责任预判定:</span>
+              <div className="flex items-center justify-between text-[#111827] pt-1.5">
+                <span className="text-[#5a5854]">责任预判定:</span>
                 <span className="text-[#d9730d] font-semibold">
                   外延道路工程阻断 (非主观骑手怠工)
                 </span>
@@ -1187,7 +1187,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
               <button
                 type="button"
                 onClick={() => executeArbitration('coupon')}
-                className="w-fit shrink-0 h-8 px-2.5 rounded-[3px] bg-[#e2e2e2] text-[#1a1c1c] font-semibold text-[11px] inline-flex items-center justify-center gap-1 whitespace-nowrap active:bg-[#eeeeee] cursor-pointer"
+                className="w-fit shrink-0 h-8 px-2.5 rounded-[3px] bg-[#e2e2e2] text-[#111827] font-semibold text-[11px] inline-flex items-center justify-center gap-1 whitespace-nowrap active:bg-[#eeeeee] cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[14px] text-[#d9730d]">
                   confirmation_number
@@ -1197,7 +1197,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
               <button
                 type="button"
                 onClick={() => executeArbitration('refund')}
-                className="w-fit shrink-0 h-8 px-2.5 rounded-[3px] bg-[#e2e2e2] text-[#1a1c1c] font-semibold text-[11px] inline-flex items-center justify-center gap-1 whitespace-nowrap active:bg-[#eeeeee] cursor-pointer"
+                className="w-fit shrink-0 h-8 px-2.5 rounded-[3px] bg-[#e2e2e2] text-[#111827] font-semibold text-[11px] inline-flex items-center justify-center gap-1 whitespace-nowrap active:bg-[#eeeeee] cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[14px] text-[#ba1a1a]">
                   currency_exchange
@@ -1207,7 +1207,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
               <button
                 type="button"
                 onClick={() => executeArbitration('reject')}
-                className="w-fit shrink-0 h-8 px-2.5 rounded-[3px] bg-[#eeeeee] text-[#444748] font-semibold text-[11px] inline-flex items-center justify-center gap-1 whitespace-nowrap active:bg-[#e8e8e8] cursor-pointer"
+                className="w-fit shrink-0 h-8 px-2.5 rounded-[3px] bg-[#eeeeee] text-[#5a5854] font-semibold text-[11px] inline-flex items-center justify-center gap-1 whitespace-nowrap active:bg-[#e8e8e8] cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[14px]">
                   shield
@@ -1221,7 +1221,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
 
         {/* Micro-interaction Toast */}
         <div
-          className={`fixed top-20 left-1/2 -translate-x-1/2 z-50 px-3 py-1.5 rounded-[3px] bg-[#1a1c1c] text-[#ffffff] text-[12px] font-semibold shadow-md transition duration-slow whitespace-nowrap ${
+          className={`fixed top-20 left-1/2 -translate-x-1/2 z-50 px-3 py-1.5 rounded-[3px] bg-[#111827] text-[#ffffff] text-[12px] font-semibold shadow-md transition duration-slow whitespace-nowrap ${
             toastMessage
               ? 'opacity-100 pointer-events-auto'
               : 'opacity-0 pointer-events-none'
@@ -1246,8 +1246,8 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
             }}
             className={`w-16 h-12 flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${
               activeBottomTab === 'dispatch-orders'
-                ? 'text-[#006494] font-semibold'
-                : 'text-[#444748] hover:text-[#1a1c1c]'
+                ? 'text-[#3f4a5b] font-semibold'
+                : 'text-[#5a5854] hover:text-[#111827]'
             }`}
           >
             <span className="material-symbols-outlined text-[20px]">
@@ -1264,8 +1264,8 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
             }}
             className={`w-16 h-12 flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${
               activeBottomTab === 'arbitration-studio'
-                ? 'text-[#006494] font-semibold'
-                : 'text-[#444748] hover:text-[#1a1c1c]'
+                ? 'text-[#3f4a5b] font-semibold'
+                : 'text-[#5a5854] hover:text-[#111827]'
             }`}
           >
             <span className="material-symbols-outlined text-[20px]">gavel</span>
@@ -1281,8 +1281,8 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
             }}
             className={`w-16 h-12 flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${
               activeBottomTab === 'vehicle-telemetry'
-                ? 'text-[#006494] font-semibold'
-                : 'text-[#444748] hover:text-[#1a1c1c]'
+                ? 'text-[#3f4a5b] font-semibold'
+                : 'text-[#5a5854] hover:text-[#111827]'
             }`}
           >
             <span className="material-symbols-outlined text-[20px]">radar</span>
@@ -1296,8 +1296,8 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
             }}
             className={`w-16 h-12 flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${
               activeBottomTab === 'console-settings'
-                ? 'text-[#006494] font-semibold'
-                : 'text-[#444748] hover:text-[#1a1c1c]'
+                ? 'text-[#3f4a5b] font-semibold'
+                : 'text-[#5a5854] hover:text-[#111827]'
             }`}
           >
             <span className="material-symbols-outlined text-[20px]">tune</span>
@@ -1313,9 +1313,9 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
     return (
       <div className="min-h-screen w-full bg-[#eef2f6] flex flex-col items-center py-6 px-4 select-none">
         {/* Isolated Mobile Shell Control Header */}
-        <div className="w-full max-w-[412px] mb-3 px-3.5 py-2 rounded-[6px] bg-white/90 backdrop-blur-xl border border-[#cbd5e1] shadow-xs flex items-center justify-between text-[12px] font-mono tabular-nums">
-          <div className="flex items-center gap-2 text-[#0f172a] font-semibold">
-            <span className="material-symbols-outlined text-[#006494]">
+        <div className="w-full max-w-[412px] mb-3 px-3.5 py-2 rounded-[6px] bg-white/90 backdrop-blur-xl border border-[#d3d1cb] shadow-xs flex items-center justify-between text-[12px] tabular-nums">
+          <div className="flex items-center gap-2 text-[#111827] font-semibold">
+            <span className="material-symbols-outlined text-[#3f4a5b]">
               smartphone
             </span>
             <span>手机端隔离界面 (390×844)</span>
@@ -1325,7 +1325,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
               <button
                 type="button"
                 onClick={onToggleFrameMode}
-                className="h-7 px-2.5 rounded-[4px] bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#334155] text-[11px] font-semibold cursor-pointer transition-colors"
+                className="h-7 px-2.5 rounded-[4px] bg-[#f6f6f4] hover:bg-[#e2e2df] text-[#37352f] text-[11px] font-semibold cursor-pointer transition-colors"
               >
                 全屏铺满
               </button>
@@ -1333,7 +1333,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
             <button
               type="button"
               onClick={onExitMobilePreview}
-              className="h-7 px-2.5 rounded-[4px] bg-[#006494] text-white text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer hover:bg-[#004b71] transition-colors"
+              className="h-7 px-2.5 rounded-[4px] bg-[#3f4a5b] text-white text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer hover:bg-[#004b71] transition-colors"
             >
               <span className="material-symbols-outlined text-[13px]">
                 desktop_windows
@@ -1344,7 +1344,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
         </div>
 
         {/* Isolated Mobile Viewport Frame */}
-        <div className="w-full max-w-[412px] rounded-[20px] overflow-hidden shadow-[0_20px_50px_rgba(15,23,42,0.16)] border-[6px] border-[#1a1c1c] bg-[#f9f9f9] relative">
+        <div className="w-full max-w-[412px] rounded-[20px] overflow-hidden shadow-[0_20px_50px_rgba(15,23,42,0.16)] border-[6px] border-[#111827] bg-[#f9f9f9] relative">
           {shellContent}
         </div>
       </div>
@@ -1359,7 +1359,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
             <button
               type="button"
               onClick={onToggleFrameMode}
-              className="h-7 px-2.5 rounded-full bg-[#1a1c1c]/85 text-white text-[11px] font-mono tabular-nums font-semibold backdrop-blur-md shadow-md inline-flex items-center gap-1 cursor-pointer hover:bg-[#1a1c1c]"
+              className="h-7 px-2.5 rounded-full bg-[#111827]/85 text-white text-[11px] tabular-nums font-semibold backdrop-blur-md shadow-md inline-flex items-center gap-1 cursor-pointer hover:bg-[#111827]"
             >
               <span className="material-symbols-outlined text-[13px]">
                 stay_current_portrait
@@ -1370,7 +1370,7 @@ export const MobileConsole: React.FC<MobileConsoleProps> = ({
           <button
             type="button"
             onClick={onExitMobilePreview}
-            className="h-7 px-2.5 rounded-full bg-[#006494] text-white text-[11px] font-mono tabular-nums font-semibold shadow-md inline-flex items-center gap-1 cursor-pointer hover:bg-[#004b71]"
+            className="h-7 px-2.5 rounded-full bg-[#3f4a5b] text-white text-[11px] tabular-nums font-semibold shadow-md inline-flex items-center gap-1 cursor-pointer hover:bg-[#004b71]"
           >
             <span className="material-symbols-outlined text-[13px]">
               desktop_windows

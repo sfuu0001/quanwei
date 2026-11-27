@@ -47,7 +47,7 @@ const CategoryThemedIcon: React.FC<{
   isActive: boolean;
   className?: string;
 }> = ({ catKey, isActive, className = 'w-4 h-4' }) => {
-  const iconColor = isActive ? 'text-white' : 'text-gray-500';
+  const iconColor = isActive ? 'text-white' : 'text-[#8A9096]';
 
   switch (catKey) {
     case 'popular':
@@ -388,8 +388,8 @@ export const DeliveryCategorySidebar: React.FC<DeliveryCategorySidebarProps> = (
           className="py-1 px-1 sm:px-2 text-center border-b border-[#E2E4E8] flex items-center justify-center space-x-1 text-[10px] tabular-nums sticky top-0 bg-white z-10"
         >
           <span className="font-bold text-black">{effectiveActiveIndex >= 0 ? effectiveActiveIndex + 1 : 1}</span>
-          <span className="text-gray-400">/</span>
-          <span className="text-gray-500">{categories.length}</span>
+          <span className="text-[#A8A6A1]">/</span>
+          <span className="text-[#8A9096]">{categories.length}</span>
           <button
             type="button"
             onClick={onToggleSoundFeedback}
@@ -436,7 +436,7 @@ export const DeliveryCategorySidebar: React.FC<DeliveryCategorySidebarProps> = (
                 }}
                 className={`py-2 px-0.5 sm:px-1 flex flex-col items-center justify-center relative cursor-pointer select-none transition-colors duration-fast ${
                   isHoverPreview ? 'scale-[1.03] z-20 ring-1 ring-white/70' : ''
-                } ${isActive ? 'text-white' : 'text-gray-700 hover:bg-neutral-50'}`}
+                } ${isActive ? 'text-white' : 'text-[#5A5854] hover:bg-[#FCFCFB]'}`}
               >
                 {/* 类别切换滑块 (平滑垂直滑动背景块 + 右侧白色高亮柱) */}
                 {isActive && (
@@ -455,24 +455,24 @@ export const DeliveryCategorySidebar: React.FC<DeliveryCategorySidebarProps> = (
 
                 <div className="relative z-10 flex flex-col items-center justify-center w-full">
                   <div className={`w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center transition-colors ${
-                    isActive ? 'text-white' : 'text-gray-500'
+                    isActive ? 'text-white' : 'text-[#8A9096]'
                   }`}>
                     <CategoryThemedIcon
                       catKey={catKey}
                       isActive={isActive}
                       className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform ${
-                        isActive ? 'text-white' : 'text-gray-500'
+                        isActive ? 'text-white' : 'text-[#8A9096]'
                       } ${isHoverPreview ? 'scale-110' : ''}`}
                     />
                   </div>
-                  <span className="text-[7.5px] sm:text-[8px] tabular-nums text-gray-400 mt-0.5">{indexStr}</span>
+                  <span className="text-[7.5px] sm:text-[8px] tabular-nums text-[#A8A6A1] mt-0.5">{indexStr}</span>
                   <span className={`text-[9.5px] sm:text-[10px] font-bold tracking-tight truncate w-full px-0.5 text-center transition-colors ${
-                    isActive ? 'text-white' : 'text-gray-700'
+                    isActive ? 'text-white' : 'text-[#5A5854]'
                   }`}>
                     {displayName}
                   </span>
                   <span className={`text-[7.5px] sm:text-[8px] scale-90 leading-none mt-0.5 font-medium transition-colors ${
-                    isActive ? 'text-white/80' : 'text-gray-400'
+                    isActive ? 'text-white/80' : 'text-[#A8A6A1]'
                   }`}>
                     {dishCount}款
                   </span>
@@ -511,7 +511,7 @@ export const DeliveryCategorySidebar: React.FC<DeliveryCategorySidebarProps> = (
               ...(couponWalletActive ? {} : { borderColor: `${couponWalletColor}55` })
             }}
             className={`mt-1.5 py-2 px-0.5 sm:px-1 flex flex-col items-center justify-center relative cursor-pointer select-none transition-colors duration-fast border-t border-dashed ${
-              couponWalletActive ? 'text-white hover:bg-black/5' : 'hover:bg-neutral-50'
+              couponWalletActive ? 'text-white hover:bg-black/5' : 'hover:bg-[#FCFCFB]'
             }`}
           >
             {/* 激活滑块 (与分类切换共用同一块平滑滑动黑块；底色跟随商家自定义主题色) */}
@@ -540,7 +540,7 @@ export const DeliveryCategorySidebar: React.FC<DeliveryCategorySidebarProps> = (
                   couponWalletActive ? 'text-white scale-105' : ''
                 }`} style={couponWalletActive ? undefined : { color: couponWalletColor }} />
               </div>
-              <span className="text-[7.5px] sm:text-[8px] tabular-nums text-gray-400 mt-0.5">
+              <span className="text-[7.5px] sm:text-[8px] tabular-nums text-[#A8A6A1] mt-0.5">
                 #{String(categories.length + 1).padStart(2, '0')}
               </span>
               <span className={`text-[9.5px] sm:text-[10px] font-bold tracking-tight truncate w-full px-0.5 text-center transition-colors ${
@@ -586,7 +586,7 @@ export const DeliveryCategorySidebar: React.FC<DeliveryCategorySidebarProps> = (
             {/* 左侧微光指向三角标 (瞄准侧边栏当前手指划过的分类项) */}
             <div
               className={`w-0 h-0 border-y-[6px] border-y-transparent border-r-[8px] transition-colors duration-fast shrink-0 ${
-                isCancelZone ? 'border-r-red-600' : 'border-r-white'
+                isCancelZone ? 'border-r-[#a01616]' : 'border-r-white'
               }`}
             />
 
@@ -594,16 +594,16 @@ export const DeliveryCategorySidebar: React.FC<DeliveryCategorySidebarProps> = (
             <div
               className={`flex items-center gap-2.5 px-3 py-2 rounded-xl backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.45)] border text-xs whitespace-nowrap transition-colors duration-fast ${
                 isCancelZone
-                  ? 'bg-red-950/95 border-red-500/80 text-red-100 shadow-[0_6px_20px_rgba(239,68,68,0.4)]'
+                  ? 'bg-[#570c0a]/95 border-[#ba1a1a]/80 text-[#f7dcda] shadow-[0_6px_20px_rgba(239,68,68,0.4)]'
                   : 'bg-[#121417]/95 border-white/30 text-white shadow-[0_6px_24px_rgba(0,0,0,0.35)]'
               }`}
             >
               {isCancelZone ? (
                 <div className="flex items-center gap-2">
-                  <XCircle className="w-4 h-4 text-red-400 shrink-0 animate-pulse" />
+                  <XCircle className="w-4 h-4 text-[#d4736d] shrink-0 animate-pulse" />
                   <div className="flex flex-col text-left">
-                    <span className="font-bold text-xs text-red-100">松开取消切换</span>
-                    <span className="text-[9px] text-red-300">手指移回左侧列表即可恢复</span>
+                    <span className="font-bold text-xs text-[#f7dcda]">松开取消切换</span>
+                    <span className="text-[9px] text-[#e5aba6]">手指移回左侧列表即可恢复</span>
                   </div>
                 </div>
               ) : (
@@ -632,10 +632,10 @@ export const DeliveryCategorySidebar: React.FC<DeliveryCategorySidebarProps> = (
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-2 text-[9.5px] text-gray-400 mt-0.5">
+                    <div className="flex items-center gap-2 text-[9.5px] text-[#A8A6A1] mt-0.5">
                       <span className="text-white/90 font-medium">{previewDishCount} 款菜品</span>
-                      <span className="text-gray-500">·</span>
-                      <span className="text-emerald-400 font-medium">松开即刻直达</span>
+                      <span className="text-[#8A9096]">·</span>
+                      <span className="text-[#7fae76] font-medium">松开即刻直达</span>
                     </div>
                   </div>
 

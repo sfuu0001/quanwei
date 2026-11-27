@@ -261,17 +261,17 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
 
   return (
     <div
-      className="mt-2.5 bg-[#fcfcfb] rounded-xl border border-neutral-300/80 overflow-hidden shadow-xs flex flex-col text-xs animate-in fade-in zoom-in-98 duration-normal"
+      className="mt-2.5 bg-[#fcfcfb] rounded-xl border border-[#D3D1CB]/80 overflow-hidden shadow-xs flex flex-col text-xs animate-in fade-in zoom-in-98 duration-normal"
       onClick={(e) => e.stopPropagation()}
     >
       {/* 1. Embedded Header Bar */}
-      <div className="bg-neutral-900 text-white px-3 py-2 flex items-center justify-between gap-2 border-b border-neutral-800">
+      <div className="bg-[#111827] text-white px-3 py-2 flex items-center justify-between gap-2 border-b border-[#37352F]">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-          <span className="font-bold text-[11px] sm:text-xs text-neutral-100 truncate">
+          <div className="w-2 h-2 rounded-full bg-[#7fae76] animate-pulse shrink-0" />
+          <span className="font-bold text-[11px] sm:text-xs text-[#F6F6F4] truncate">
             在线协同通讯 · 订单 #{cleanOrderNo}
           </span>
-          <span className="hidden xs:inline-flex items-center gap-1 px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] tabular-nums border border-emerald-400/30 shrink-0">
+          <span className="hidden xs:inline-flex items-center gap-1 px-1.5 py-0.2 rounded-full bg-[#4d7a45]/20 text-[#a3c79a] text-[10px] tabular-nums border border-[#7fae76]/30 shrink-0">
             <ShieldCheck className="w-2.5 h-2.5" />
             三端加密
           </span>
@@ -285,7 +285,7 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
               className="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[10.5px] font-medium flex items-center gap-1 transition-colors cursor-pointer"
               title="切换至全屏大窗模式"
             >
-              <ExternalLink className="w-3 h-3 text-emerald-300" />
+              <ExternalLink className="w-3 h-3 text-[#a3c79a]" />
               <span className="hidden sm:inline">全屏模式</span>
             </button>
           )}
@@ -294,7 +294,7 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-neutral-300 hover:text-white transition-colors cursor-pointer"
+              className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-[#D3D1CB] hover:text-white transition-colors cursor-pointer"
               title="收起嵌入式在线消息"
             >
               <ChevronUp className="w-3.5 h-3.5" />
@@ -304,9 +304,9 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
       </div>
 
       {/* 2. Channel Filter & SLA Bar */}
-      <div className="bg-white px-3 py-1.5 border-b border-neutral-200 flex items-center justify-between gap-2 flex-wrap text-[11px]">
+      <div className="bg-white px-3 py-1.5 border-b border-[#E2E2DF] flex items-center justify-between gap-2 flex-wrap text-[11px]">
         <div className="flex items-center gap-1">
-          <span className="text-neutral-600 font-bold text-[10.5px] mr-1">频道:</span>
+          <span className="text-[#71767B] font-bold text-[10.5px] mr-1">频道:</span>
           {[
             { id: 'all', label: '全部' },
             { id: 'rider', label: '骑手' },
@@ -319,8 +319,8 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
               onClick={() => setFilterRole(tab.id as any)}
               className={`px-2 py-0.5 rounded-full text-[10.5px] font-bold transition-colors cursor-pointer ${
                 filterRole === tab.id
-                  ? 'bg-neutral-900 text-white'
-                  : 'bg-neutral-100 hover:bg-neutral-200 text-neutral-600'
+                  ? 'bg-[#111827] text-white'
+                  : 'bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#71767B]'
               }`}
             >
               {tab.label}
@@ -328,20 +328,20 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
           ))}
         </div>
 
-        <div className="flex items-center gap-1.5 text-[10px] text-neutral-600">
-          <Clock className="w-3 h-3 text-neutral-600" />
+        <div className="flex items-center gap-1.5 text-[10px] text-[#71767B]">
+          <Clock className="w-3 h-3 text-[#71767B]" />
           <span>响应评级:</span>
-          <span className="font-bold tabular-nums text-emerald-800 bg-emerald-100 px-1 rounded">
+          <span className="font-bold tabular-nums text-[#1f4230] bg-[#dfe9dc] px-1 rounded">
             {slaStatus.slaTier}级 ({slaStatus.responseRatePercent}%)
           </span>
         </div>
       </div>
 
       {/* 3. Messages Stream */}
-      <div className="p-3 space-y-2.5 max-h-[260px] sm:max-h-[300px] overflow-y-auto bg-[#fafaf8]">
+      <div className="p-3 space-y-2.5 max-h-[260px] sm:max-h-[300px] overflow-y-auto bg-[#fcfcfb]">
         {filteredMessages.length === 0 ? (
-          <div className="py-6 text-center text-neutral-600">
-            <MessageSquareText className="w-6 h-6 mx-auto mb-1 text-neutral-500" />
+          <div className="py-6 text-center text-[#71767B]">
+            <MessageSquareText className="w-6 h-6 mx-auto mb-1 text-[#8A9096]" />
             <p className="text-[11px]">该频道暂无消息记录</p>
           </div>
         ) : (
@@ -352,8 +352,8 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
             if (isSystem) {
               return (
                 <div key={msg.id} className="flex justify-center my-1">
-                  <div className="bg-neutral-200/80 text-neutral-700 px-2.5 py-1 rounded-full text-[10px] flex items-center gap-1 border border-neutral-300/50 max-w-[95%] text-center">
-                    <ShieldCheck className="w-3 h-3 text-emerald-600 shrink-0" />
+                  <div className="bg-[#E2E2DF]/80 text-[#5A5854] px-2.5 py-1 rounded-full text-[10px] flex items-center gap-1 border border-[#D3D1CB]/50 max-w-[95%] text-center">
+                    <ShieldCheck className="w-3 h-3 text-[#2b593f] shrink-0" />
                     <span>{msg.text}</span>
                   </div>
                 </div>
@@ -362,21 +362,21 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
 
             if (msg.type === 'status_change' && msg.statusChangeInfo) {
               return (
-                <div key={msg.id} className="bg-amber-50/90 border border-amber-200/90 rounded-xl p-2.5 shadow-2xs">
+                <div key={msg.id} className="bg-[#fdf6e3]/90 border border-[#ecd9a8]/90 rounded-xl p-2.5 shadow-2xs">
                   <div className="flex items-center justify-between gap-1.5 mb-1">
                     <div className="flex items-center gap-1.5">
-                      <div className="w-5 h-5 rounded-md bg-amber-500 text-white flex items-center justify-center font-bold text-[10px]">
+                      <div className="w-5 h-5 rounded-md bg-[#c26d00] text-white flex items-center justify-center font-bold text-[10px]">
                         <Flame className="w-3 h-3" />
                       </div>
-                      <span className="font-bold text-[11px] text-amber-950">
+                      <span className="font-bold text-[11px] text-[#5e3200]">
                         {msg.statusChangeInfo.title}
                       </span>
                     </div>
-                    <span className="text-[9.5px] tabular-nums text-amber-700">
+                    <span className="text-[9.5px] tabular-nums text-[#8f4d00]">
                       {msg.time}
                     </span>
                   </div>
-                  <p className="text-[10.5px] text-amber-900 leading-relaxed">
+                  <p className="text-[10.5px] text-[#6b3900] leading-relaxed">
                     {msg.statusChangeInfo.description}
                   </p>
                 </div>
@@ -392,12 +392,12 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
                 <div
                   className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 shadow-2xs ${
                     msg.senderRole === 'rider'
-                      ? 'bg-sky-600 text-white'
+                      ? 'bg-[#1a4d88] text-white'
                       : msg.senderRole === 'merchant'
-                      ? 'bg-neutral-800 text-white'
+                      ? 'bg-[#37352F] text-white'
                       : msg.senderRole === 'platform'
-                      ? 'bg-purple-600 text-white'
-                      : 'bg-emerald-600 text-white'
+                      ? 'bg-[#3f4a5b] text-white'
+                      : 'bg-[#2b593f] text-white'
                   }`}
                   title={msg.senderName}
                 >
@@ -415,10 +415,10 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
                 {/* Message Bubble */}
                 <div className={`max-w-[80%] flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
                   <div className="flex items-center gap-1.5 mb-0.5 px-0.5">
-                    <span className="text-[10px] text-neutral-600 font-medium">
+                    <span className="text-[10px] text-[#71767B] font-medium">
                       {msg.senderName}
                     </span>
-                    <span className="text-[9px] text-neutral-600 tabular-nums">
+                    <span className="text-[9px] text-[#71767B] tabular-nums">
                       {msg.time}
                     </span>
                   </div>
@@ -429,14 +429,14 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
                       onClick={() => togglePlayVoice(msg)}
                       className={`p-2.5 rounded-2xl flex items-center gap-2 cursor-pointer transition ${
                         isMe
-                          ? 'bg-neutral-900 text-white rounded-tr-xs'
-                          : 'bg-white text-neutral-900 border border-neutral-200 shadow-2xs rounded-tl-xs'
+                          ? 'bg-[#111827] text-white rounded-tr-xs'
+                          : 'bg-white text-[#111827] border border-[#E2E2DF] shadow-2xs rounded-tl-xs'
                       }`}
                     >
                       {playingVoiceId === msg.id ? (
-                        <Volume2 className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
+                        <Volume2 className="w-3.5 h-3.5 text-[#7fae76] animate-pulse" />
                       ) : (
-                        <VolumeX className="w-3.5 h-3.5 text-neutral-400" />
+                        <VolumeX className="w-3.5 h-3.5 text-[#A8A6A1]" />
                       )}
                       <div className="flex items-center gap-0.5 h-3">
                         {(msg.voiceWaveform || [20, 60, 90, 40, 80, 50, 70]).map((h, i) => (
@@ -444,10 +444,10 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
                             key={i}
                             className={`w-0.5 rounded-full ${
                               playingVoiceId === msg.id
-                                ? 'bg-emerald-400 animate-bounce'
+                                ? 'bg-[#7fae76] animate-bounce'
                                 : isMe
-                                ? 'bg-neutral-400'
-                                : 'bg-neutral-300'
+                                ? 'bg-[#A8A6A1]'
+                                : 'bg-[#D3D1CB]'
                             }`}
                             style={{
                               height: `${Math.max(4, (h / 100) * 12)}px`,
@@ -462,8 +462,8 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
                     <div
                       className={`px-3 py-2 rounded-2xl text-[11px] sm:text-xs leading-relaxed shadow-2xs ${
                         isMe
-                          ? 'bg-neutral-900 text-white rounded-tr-xs'
-                          : 'bg-white text-neutral-900 border border-neutral-200 rounded-tl-xs'
+                          ? 'bg-[#111827] text-white rounded-tr-xs'
+                          : 'bg-white text-[#111827] border border-[#E2E2DF] rounded-tl-xs'
                       }`}
                     >
                       {msg.text}
@@ -471,7 +471,7 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
                   )}
 
                   {msg.voiceTranscribed && (
-                    <div className="text-[9.5px] text-neutral-600 mt-0.5 italic px-1">
+                    <div className="text-[9.5px] text-[#71767B] mt-0.5 italic px-1">
                       {msg.voiceTranscribed}
                     </div>
                   )}
@@ -484,9 +484,9 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
       </div>
 
       {/* 4. Quick Preset Replies Horizontal Scroller */}
-      <div className="px-2.5 py-1.5 bg-neutral-100/90 border-t border-neutral-200 flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
-        <span className="text-[10px] text-neutral-600 font-bold shrink-0 flex items-center gap-0.5">
-          <Zap className="w-2.5 h-2.5 text-amber-600" />
+      <div className="px-2.5 py-1.5 bg-[#F6F6F4]/90 border-t border-[#E2E2DF] flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
+        <span className="text-[10px] text-[#71767B] font-bold shrink-0 flex items-center gap-0.5">
+          <Zap className="w-2.5 h-2.5 text-[#a85b00]" />
           快捷:
         </span>
         {quickReplies.map((reply, idx) => (
@@ -494,7 +494,7 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
             key={idx}
             type="button"
             onClick={() => handleSendMessage(reply)}
-            className="px-2 py-0.5 rounded-full bg-white hover:bg-neutral-200 border border-neutral-300 text-neutral-700 hover:text-neutral-900 text-[10px] font-medium whitespace-nowrap transition-colors cursor-pointer shadow-2xs shrink-0"
+            className="px-2 py-0.5 rounded-full bg-white hover:bg-[#E2E2DF] border border-[#D3D1CB] text-[#5A5854] hover:text-[#111827] text-[10px] font-medium whitespace-nowrap transition-colors cursor-pointer shadow-2xs shrink-0"
           >
             {reply}
           </button>
@@ -503,10 +503,10 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
 
       {/* Voice Recording Status Dock */}
       {isRecording && (
-        <div className="px-3 py-2 bg-rose-50 border-t border-rose-200 flex flex-col gap-1.5 animate-in fade-in duration-fast">
-          <div className="flex items-center justify-between text-[11px] text-rose-900 font-bold">
+        <div className="px-3 py-2 bg-[#fdf0ef] border-t border-[#f0c9c6] flex flex-col gap-1.5 animate-in fade-in duration-fast">
+          <div className="flex items-center justify-between text-[11px] text-[#66100d] font-bold">
             <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+              <span className="w-2 h-2 rounded-full bg-[#ba1a1a] animate-ping" />
               <span>录音中 ({recordSeconds}s / 60s)</span>
             </div>
             <button
@@ -516,7 +516,7 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
                 setIsRecording(false);
                 voiceMessageEngine.stopRecording();
               }}
-              className="text-rose-600 hover:text-rose-800 text-[10px] cursor-pointer"
+              className="text-[#a01616] hover:text-[#751010] text-[10px] cursor-pointer"
             >
               取消
             </button>
@@ -525,20 +525,20 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
             {liveWaveform.map((h, i) => (
               <div
                 key={i}
-                className="w-1 bg-rose-500 rounded-full transition duration-75"
+                className="w-1 bg-[#ba1a1a] rounded-full transition duration-75"
                 style={{ height: `${Math.max(4, h / 5)}px` }}
               />
             ))}
           </div>
-          <div className="text-[10.5px] text-neutral-700 bg-white/90 p-1.5 rounded-lg border border-neutral-200 flex items-center gap-1">
-            <FileText className="w-3 h-3 text-neutral-600 stroke-[1.5] shrink-0" />
+          <div className="text-[10.5px] text-[#5A5854] bg-white/90 p-1.5 rounded-lg border border-[#E2E2DF] flex items-center gap-1">
+            <FileText className="w-3 h-3 text-[#71767B] stroke-[1.5] shrink-0" />
             <span className="truncate">{liveTranscript || '正在采集您的语音输入...'}</span>
           </div>
         </div>
       )}
 
       {/* 5. Message Input Bar */}
-      <div className="p-2 bg-white border-t border-neutral-200 flex items-center gap-1.5">
+      <div className="p-2 bg-white border-t border-[#E2E2DF] flex items-center gap-1.5">
         <button
           type="button"
           onClick={() => {
@@ -550,8 +550,8 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
           }}
           className={`p-1.5 sm:px-2 sm:py-1.5 rounded-xl border transition cursor-pointer shrink-0 flex items-center gap-1 ${
             isRecording
-              ? 'bg-rose-600 text-white border-rose-700 animate-pulse'
-              : 'bg-neutral-100 hover:bg-neutral-200 text-neutral-700 border-neutral-300'
+              ? 'bg-[#a01616] text-white border-[#881313] animate-pulse'
+              : 'bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] border-[#D3D1CB]'
           }`}
           title={isRecording ? '点击停止并发送语音' : '点击录制语音消息'}
         >
@@ -570,16 +570,16 @@ export const EmbeddedOrderChat: React.FC<EmbeddedOrderChatProps> = ({
             }
           }}
           placeholder="输入实时消息 / 催单 / 备注..."
-          className="flex-1 px-3 py-1.5 rounded-xl border border-neutral-300 focus:border-neutral-900 focus:outline-none text-[11px] sm:text-xs text-neutral-900 bg-neutral-50/50"
+          className="flex-1 px-3 py-1.5 rounded-xl border border-[#D3D1CB] focus:border-[#111827] focus:outline-none text-[11px] sm:text-xs text-[#111827] bg-[#FCFCFB]/50"
         />
 
         <button
           type="button"
           onClick={() => handleSendMessage()}
           disabled={!inputText.trim()}
-          className="px-3 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-[11px] flex items-center gap-1 transition shadow-xs cursor-pointer active:scale-95 shrink-0"
+          className="px-3 py-1.5 rounded-xl bg-[#111827] hover:bg-[#37352F] disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-[11px] flex items-center gap-1 transition shadow-xs cursor-pointer active:scale-95 shrink-0"
         >
-          <Send className="w-3 h-3 text-emerald-400" />
+          <Send className="w-3 h-3 text-[#7fae76]" />
           <span>发送</span>
         </button>
       </div>

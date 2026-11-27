@@ -249,25 +249,25 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
   return (
     <div className="space-y-3 p-3 sm:p-4 bg-white select-none">
       {/* 1. 核心取餐凭证卡片 (防伪流动光栅 + 动态防伪时间戳) */}
-      <div className="bg-gradient-to-br from-[#1c1c1a] via-[#242421] to-[#2c2c28] text-white p-4 sm:p-5 shadow-lg border border-neutral-800 space-y-3 relative overflow-hidden">
+      <div className="bg-gradient-to-br from-[#1c1c1a] via-[#242421] to-[#2c2c28] text-white p-4 sm:p-5 shadow-lg border border-[#37352F] space-y-3 relative overflow-hidden">
         {/* 彩色防伪流动光栅条纹 */}
-        <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-500 via-amber-400 to-teal-400 opacity-90 animate-pulse" />
+        <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#4d7a45] via-[#c99b3a] to-[#7f9fc4] opacity-90 animate-pulse" />
 
         {/* 动态防伪水印光圈 */}
-        <div className="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none" />
+        <div className="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-[#4d7a45]/10 blur-2xl pointer-events-none" />
 
         {/* 顶部标题、防伪毫秒时钟与当前状态徽章 */}
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <div className="flex items-center gap-1.5 text-[10.5px] uppercase font-bold text-emerald-400">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <div className="flex items-center gap-1.5 text-[10.5px] uppercase font-bold text-[#7fae76]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#7fae76] shrink-0" />
               <span className="truncate">官方防伪取餐凭据</span>
-              <span className="text-neutral-500">|</span>
-              <span className="font-sans text-neutral-300 shrink-0">
+              <span className="text-[#8A9096]">|</span>
+              <span className="font-sans text-[#D3D1CB] shrink-0">
                 {currentTime.timeStr}:{currentTime.msStr}
               </span>
             </div>
-            <h2 className="text-xs sm:text-sm font-bold text-neutral-200 mt-0.5 truncate">
+            <h2 className="text-xs sm:text-sm font-bold text-[#E2E2DF] mt-0.5 truncate">
               到店自提 · 凭码核销取餐
             </h2>
           </div>
@@ -276,10 +276,10 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
             <span
               className={`text-[11px] font-bold px-2.5 py-1 rounded-full border flex items-center gap-1.5 whitespace-nowrap shadow-2xs ${
                 isCompleted
-                  ? 'bg-blue-500/20 text-blue-300 border-blue-500/40'
+                  ? 'bg-[#1c5598]/20 text-[#adc4dd] border-[#1c5598]/40'
                   : isReady
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 animate-pulse'
-                  : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                  ? 'bg-[#4d7a45]/20 text-[#a3c79a] border-[#4d7a45]/40 animate-pulse'
+                  : 'bg-[#c26d00]/20 text-[#dcbd7e] border-[#c26d00]/40'
               }`}
             >
               <span className="w-1.5 h-1.5 rounded-full bg-current animate-ping" />
@@ -296,14 +296,14 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
             {/* 左侧：专属叫号码与水平操作胶囊组 */}
             <div className="space-y-2 min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="text-[10.5px] text-neutral-400 font-medium">您的专属自提叫号码</span>
-                <span className="text-[9.5px] px-1.5 py-0.2 bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 rounded-xs font-sans whitespace-nowrap">
+                <span className="text-[10.5px] text-[#A8A6A1] font-medium">您的专属自提叫号码</span>
+                <span className="text-[9.5px] px-1.5 py-0.2 bg-[#16301f]/80 text-[#a3c79a] border border-[#4d7a45]/30 rounded-xs font-sans whitespace-nowrap">
                   ● 65℃恒温锁鲜
                 </span>
               </div>
 
               {/* 大字取餐码 (单行大号突出) */}
-              <div className="font-sans text-3xl sm:text-4xl font-black tracking-widest text-emerald-400 drop-shadow-md select-all leading-none py-0.5">
+              <div className="font-sans text-3xl sm:text-4xl font-black tracking-widest text-[#7fae76] drop-shadow-md select-all leading-none py-0.5">
                 #{pickupCode}
               </div>
 
@@ -313,12 +313,12 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
                   type="button"
                   id="pickup-copy-code-btn"
                   onClick={handleCopyCode}
-                  className="text-[11px] text-neutral-300 hover:text-white flex items-center gap-1.5 py-1.5 px-3 rounded-md bg-white/10 hover:bg-white/15 transition cursor-pointer border border-white/15 active:scale-95 whitespace-nowrap shadow-2xs"
+                  className="text-[11px] text-[#D3D1CB] hover:text-white flex items-center gap-1.5 py-1.5 px-3 rounded-md bg-white/10 hover:bg-white/15 transition cursor-pointer border border-white/15 active:scale-95 whitespace-nowrap shadow-2xs"
                 >
                   {copiedCode ? (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#7fae76] shrink-0" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+                    <Copy className="w-3.5 h-3.5 text-[#A8A6A1] shrink-0" />
                   )}
                   <span className="font-medium">{copiedCode ? '已复制' : '复制号码'}</span>
                 </button>
@@ -327,12 +327,12 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
                   type="button"
                   id="pickup-voice-broadcast-btn"
                   onClick={handleBroadcastMyCode}
-                  className="text-[11px] text-amber-300 hover:text-amber-200 flex items-center gap-1.5 py-1.5 px-3 rounded-md bg-amber-500/20 hover:bg-amber-500/30 transition cursor-pointer border border-amber-500/35 active:scale-95 whitespace-nowrap shadow-2xs font-bold"
+                  className="text-[11px] text-[#dcbd7e] hover:text-[#ecd9a8] flex items-center gap-1.5 py-1.5 px-3 rounded-md bg-[#c26d00]/20 hover:bg-[#c26d00]/30 transition cursor-pointer border border-[#c26d00]/35 active:scale-95 whitespace-nowrap shadow-2xs font-bold"
                   title="模拟餐车广播叫号"
                 >
                   <Volume2
                     className={`w-3.5 h-3.5 shrink-0 ${
-                      isBroadcastingVoice ? 'animate-bounce text-amber-400' : 'text-amber-300'
+                      isBroadcastingVoice ? 'animate-bounce text-[#c99b3a]' : 'text-[#dcbd7e]'
                     }`}
                   />
                   <span>{isBroadcastingVoice ? '广播呼叫中…' : '播报叫号'}</span>
@@ -346,20 +346,20 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
                 type="button"
                 id="pickup-show-barcode-btn"
                 onClick={() => setIsQrModalOpen(true)}
-                className="w-full sm:w-auto flex sm:flex-col items-center justify-center gap-2 px-4 py-3 bg-white/8 hover:bg-white/15 border border-white/20 hover:border-emerald-500/50 rounded-lg text-white transition cursor-pointer group active:scale-95 shadow-sm"
+                className="w-full sm:w-auto flex sm:flex-col items-center justify-center gap-2 px-4 py-3 bg-white/8 hover:bg-white/15 border border-white/20 hover:border-[#4d7a45]/50 rounded-lg text-white transition cursor-pointer group active:scale-95 shadow-sm"
               >
-                <div className="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-[#4d7a45]/15 border border-[#4d7a45]/30 flex items-center justify-center text-[#7fae76] group-hover:scale-105 transition-transform shrink-0">
                   <QrCode className="w-5 h-5" />
                 </div>
                 <div className="text-left sm:text-center min-w-0">
-                  <span className="block text-xs font-bold leading-tight group-hover:text-emerald-300 transition-colors whitespace-nowrap">
+                  <span className="block text-xs font-bold leading-tight group-hover:text-[#a3c79a] transition-colors whitespace-nowrap">
                     出示核销码
                   </span>
-                  <span className="text-[10px] text-neutral-400 block font-normal mt-0.5 whitespace-nowrap">
+                  <span className="text-[10px] text-[#A8A6A1] block font-normal mt-0.5 whitespace-nowrap">
                     对准柜机扫描口
                   </span>
                 </div>
-                <Maximize2 className="w-3.5 h-3.5 text-neutral-400 ml-auto sm:ml-0 sm:mt-0.5 group-hover:text-white transition-colors" />
+                <Maximize2 className="w-3.5 h-3.5 text-[#A8A6A1] ml-auto sm:ml-0 sm:mt-0.5 group-hover:text-white transition-colors" />
               </button>
             </div>
           </div>
@@ -370,19 +370,19 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
           {/* 第 1 层：完整展示格位名称与恒温状态，彻底防止省略号截断 */}
           <div className="flex items-center justify-between gap-2 pb-1 border-b border-white/10">
             <div className="flex items-center gap-2 min-w-0 flex-1">
-              <div className="w-6 h-6 bg-amber-400/20 rounded-md flex items-center justify-center shrink-0">
-                <ThermometerSnowflake className="w-3.5 h-3.5 text-amber-400" />
+              <div className="w-6 h-6 bg-[#c99b3a]/20 rounded-md flex items-center justify-center shrink-0">
+                <ThermometerSnowflake className="w-3.5 h-3.5 text-[#c99b3a]" />
               </div>
               <div className="min-w-0 flex-1">
-                <span className="text-[10px] text-neutral-400 block leading-tight">取餐窗口 / 保温格位</span>
+                <span className="text-[10px] text-[#A8A6A1] block leading-tight">取餐窗口 / 保温格位</span>
                 <span className="font-bold text-white text-xs truncate block mt-0.5">
                   {lockerShelf}
                 </span>
               </div>
             </div>
 
-            <span className="text-[10px] font-sans text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-full shrink-0 flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-[10px] font-sans text-[#7fae76] bg-[#16301f]/60 border border-[#4d7a45]/30 px-2 py-0.5 rounded-full shrink-0 flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7fae76] animate-pulse" />
               <span>恒温锁鲜中</span>
             </span>
           </div>
@@ -391,7 +391,7 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
           <div className="flex items-center gap-2">
             {lockerDoorState === 'open' ? (
               <div className="flex items-center justify-between gap-2 w-full">
-                <span className="text-xs text-emerald-400 font-sans font-bold flex items-center gap-1.5 animate-pulse">
+                <span className="text-xs text-[#7fae76] font-sans font-bold flex items-center gap-1.5 animate-pulse">
                   <Unlock className="w-4 h-4" />
                   <span>柜门已弹开 ({doorCountDown}s)</span>
                 </span>
@@ -399,15 +399,15 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
                   type="button"
                   id="pickup-confirm-collected-btn"
                   onClick={handleConfirmCollected}
-                  className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-md cursor-pointer transition active:scale-95 flex items-center gap-1.5 shadow-md"
+                  className="bg-[#2b593f] hover:bg-[#4d7a45] text-white text-xs font-bold px-3.5 py-2 rounded-md cursor-pointer transition active:scale-95 flex items-center gap-1.5 shadow-md"
                 >
                   <CheckCheck className="w-4 h-4" />
                   <span>取出餐品完成</span>
                 </button>
               </div>
             ) : isCompleted ? (
-              <div className="w-full py-1.5 text-center text-xs text-neutral-400 font-medium flex items-center justify-center gap-1.5 bg-white/5 rounded-md border border-white/10">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <div className="w-full py-1.5 text-center text-xs text-[#A8A6A1] font-medium flex items-center justify-center gap-1.5 bg-white/5 rounded-md border border-white/10">
+                <CheckCircle2 className="w-4 h-4 text-[#7fae76]" />
                 <span>该单已核销提货完成</span>
               </div>
             ) : (
@@ -417,7 +417,7 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
                   id="pickup-remote-unlock-btn"
                   onClick={handleRemoteUnlockLocker}
                   disabled={lockerDoorState === 'unlocking'}
-                  className="flex-1 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white text-xs font-bold py-2 px-3 rounded-md cursor-pointer transition flex items-center justify-center gap-1.5 shadow-md disabled:opacity-60"
+                  className="flex-1 bg-[#2b593f] hover:bg-[#4d7a45] active:scale-[0.98] text-white text-xs font-bold py-2 px-3 rounded-md cursor-pointer transition flex items-center justify-center gap-1.5 shadow-md disabled:opacity-60"
                 >
                   {lockerDoorState === 'unlocking' ? (
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -431,10 +431,10 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
                   type="button"
                   id="pickup-share-voucher-btn"
                   onClick={() => setIsShareModalOpen(true)}
-                  className="bg-white/10 hover:bg-white/20 text-neutral-200 text-xs font-semibold py-2 px-3 rounded-md cursor-pointer transition flex items-center justify-center gap-1.5 border border-white/15 active:scale-[0.98] shrink-0"
+                  className="bg-white/10 hover:bg-white/20 text-[#E2E2DF] text-xs font-semibold py-2 px-3 rounded-md cursor-pointer transition flex items-center justify-center gap-1.5 border border-white/15 active:scale-[0.98] shrink-0"
                   title="生成好友代取凭证"
                 >
-                  <Share2 className="w-3.5 h-3.5 text-neutral-300" />
+                  <Share2 className="w-3.5 h-3.5 text-[#D3D1CB]" />
                   <span>好友代取</span>
                 </button>
               </>
@@ -444,27 +444,27 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
       </div>
 
       {/* 2. 出餐打包与制作明细矩阵 */}
-      <div className="bg-white border border-[#e2e3e1] p-3 sm:p-3.5 shadow-2xs space-y-3">
+      <div className="bg-white border border-[#e2e2df] p-3 sm:p-3.5 shadow-2xs space-y-3">
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-[#1a1c1b] flex items-center gap-1.5">
-              <PackageCheck className="w-4 h-4 text-emerald-600" />
+            <span className="font-bold text-[#111827] flex items-center gap-1.5">
+              <PackageCheck className="w-4 h-4 text-[#2b593f]" />
               <span>自提出餐打包与制作进展</span>
             </span>
-            <span className="font-sans font-bold text-xs text-emerald-700">
+            <span className="font-sans font-bold text-xs text-[#244c35]">
               {isCompleted ? '已全部提取 (100%)' : isReady ? '出餐就绪 (100%)' : '炭火备料制作中 (60%)'}
             </span>
           </div>
 
           <div className="h-2 w-full bg-[#f0f0ed] rounded-full overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 transition duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-[#2b593f] to-[#1c5598] transition duration-500"
               style={{ width: isCompleted ? '100%' : isReady ? '100%' : '60%' }}
             />
           </div>
 
-          <div className="flex items-center justify-between text-[11px] text-[#787774] pt-0.5">
-            <span className="flex items-center gap-1 text-emerald-700 font-bold">
+          <div className="flex items-center justify-between text-[11px] text-[#71767b] pt-0.5">
+            <span className="flex items-center gap-1 text-[#244c35] font-bold">
               <CheckCircle2 className="w-3 h-3" />
               <span>{isCompleted ? '已完成核销取餐' : `保温柜存储: ${pickupDishes.length} 份`}</span>
             </span>
@@ -481,23 +481,23 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
             >
               <div className="flex items-start gap-2.5 min-w-0">
                 <div className="w-8 h-8 bg-[#edf3ec] text-[#2b593f] flex items-center justify-center shrink-0 mt-0.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+                  <CheckCircle2 className="w-4 h-4 text-[#244c35]" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs sm:text-[13px] font-bold text-[#1a1c1b] leading-tight">
+                  <h4 className="text-xs sm:text-[13px] font-bold text-[#111827] leading-tight">
                     {dish.name}
                   </h4>
                   {dish.options && (
-                    <p className="text-[10px] text-[#787774] mt-0.5">
+                    <p className="text-[10px] text-[#71767b] mt-0.5">
                       规格: {dish.options}
                     </p>
                   )}
-                  <div className="flex items-center gap-2 mt-1 text-[10px] font-sans text-[#787774]">
+                  <div className="flex items-center gap-2 mt-1 text-[10px] font-sans text-[#71767b]">
                     <span>单价 ¥{dish.price.toFixed(2)}</span>
                     <span>·</span>
-                    <span className="font-bold text-[#1a1c1b]">x{dish.quantity} 份</span>
+                    <span className="font-bold text-[#111827]">x{dish.quantity} 份</span>
                     <span>·</span>
-                    <span className="font-bold text-emerald-800">
+                    <span className="font-bold text-[#1f4230]">
                       小计 ¥{(dish.price * dish.quantity).toFixed(2)}
                     </span>
                   </div>
@@ -506,10 +506,10 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
 
               <div className="text-right shrink-0 space-y-0.5">
                 <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc]">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                  <CheckCircle2 className="w-3 h-3 text-[#2b593f]" />
                   <span>{isCompleted ? '已提取' : '已入柜保温'}</span>
                 </span>
-                <p className="text-[9px] font-sans text-neutral-400">{dish.station || '01号智能格'}</p>
+                <p className="text-[9px] font-sans text-[#A8A6A1]">{dish.station || '01号智能格'}</p>
               </div>
             </div>
           ))}
@@ -521,7 +521,7 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
             type="button"
             onClick={handleUrgePickup}
             disabled={isUrging || isCompleted}
-            className="py-2 px-2 text-xs font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs active:scale-95 disabled:opacity-50"
+            className="py-2 px-2 text-xs font-bold bg-[#fdf6e3] text-[#7a4200] hover:bg-[#f7e9c9] border border-[#ecd9a8] flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs active:scale-95 disabled:opacity-50"
             title="通知餐车吧台加急处理"
           >
             <AlertCircle className={`w-3.5 h-3.5 ${isUrging ? 'animate-spin' : ''}`} />
@@ -531,10 +531,10 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
           <button
             type="button"
             onClick={handleNavigateToTruck}
-            className="py-2 px-2 text-xs font-bold bg-[#f4f4f2] hover:bg-[#ebebe7] text-[#1a1c1b] border border-[#deded8] flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs active:scale-95"
+            className="py-2 px-2 text-xs font-bold bg-[#f7f7f5] hover:bg-[#ebebe7] text-[#111827] border border-[#deded8] flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs active:scale-95"
             title="高德步行导航至餐车自提点"
           >
-            <Navigation className="w-3.5 h-3.5 text-emerald-600" />
+            <Navigation className="w-3.5 h-3.5 text-[#2b593f]" />
             <span>高德步行导航</span>
           </button>
 
@@ -551,13 +551,13 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
       </div>
 
       {/* 3. 自提状态流转 5 步全流程可溯 */}
-      <div className="bg-white border border-[#e2e3e1] p-3 sm:p-3.5 shadow-2xs space-y-3">
+      <div className="bg-white border border-[#e2e2df] p-3 sm:p-3.5 shadow-2xs space-y-3">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-bold text-[#1a1c1b] flex items-center gap-1.5">
-            <Layers className="w-4 h-4 text-emerald-700" />
+          <span className="font-bold text-[#111827] flex items-center gap-1.5">
+            <Layers className="w-4 h-4 text-[#244c35]" />
             <span>到店自提状态流转节点</span>
           </span>
-          <span className="text-[10px] bg-neutral-100 text-neutral-600 px-1.5 py-0.5 font-medium">
+          <span className="text-[10px] bg-[#F6F6F4] text-[#71767B] px-1.5 py-0.5 font-medium">
             5步全流程可溯
           </span>
         </div>
@@ -572,10 +572,10 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
                 <div
                   className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 border transition ${
                     isStepCompleted
-                      ? 'bg-emerald-700 text-white border-emerald-700'
+                      ? 'bg-[#244c35] text-white border-[#244c35]'
                       : isCurrent
-                      ? 'bg-white text-emerald-700 border-2 border-emerald-700 ring-2 ring-emerald-100 scale-105'
-                      : 'bg-[#f4f4f2] text-[#8c8b84] border-[#d8d8d3]'
+                      ? 'bg-white text-[#244c35] border-2 border-[#244c35] ring-2 ring-[#dfe9dc] scale-105'
+                      : 'bg-[#f7f7f5] text-[#8c8b84] border-[#d8d8d3]'
                   }`}
                 >
                   {isStepCompleted ? (
@@ -588,24 +588,24 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
                 <div
                   className={`flex-1 p-2 border transition ${
                     isCurrent
-                      ? 'bg-emerald-50/70 border-emerald-200'
+                      ? 'bg-[#edf3ec]/70 border-[#c4dcbc]'
                       : isStepCompleted
-                      ? 'bg-neutral-50/60 border-neutral-200/80'
+                      ? 'bg-[#FCFCFB]/60 border-[#E2E2DF]/80'
                       : 'bg-white border-[#ecece8]'
                   }`}
                 >
                   <div className="flex items-center justify-between text-xs">
-                    <span className={`font-bold ${isCurrent ? 'text-emerald-800' : 'text-[#1a1c1b]'}`}>
+                    <span className={`font-bold ${isCurrent ? 'text-[#1f4230]' : 'text-[#111827]'}`}>
                       {step.title}
                     </span>
-                    <span className="text-[10px] font-sans text-[#787774]">
+                    <span className="text-[10px] font-sans text-[#71767b]">
                       {step.defaultTime}
                     </span>
                   </div>
-                  <p className="text-[10.5px] text-[#787774] mt-0.5 leading-relaxed">{step.desc}</p>
-                  <div className="flex items-center justify-between text-[9.5px] text-neutral-400 mt-1 pt-1 border-t border-neutral-100">
+                  <p className="text-[10.5px] text-[#71767b] mt-0.5 leading-relaxed">{step.desc}</p>
+                  <div className="flex items-center justify-between text-[9.5px] text-[#A8A6A1] mt-1 pt-1 border-t border-[#F6F6F4]">
                     <span>处理主体: {step.operator}</span>
-                    <span className={`font-bold ${isStepCompleted ? 'text-emerald-700' : isCurrent ? 'text-amber-600' : 'text-neutral-400'}`}>
+                    <span className={`font-bold ${isStepCompleted ? 'text-[#244c35]' : isCurrent ? 'text-[#a85b00]' : 'text-[#A8A6A1]'}`}>
                       {isStepCompleted ? '● 已达成' : isCurrent ? '● 进行中' : '○ 待核销'}
                     </span>
                   </div>
@@ -618,21 +618,21 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
 
       {/* 4. 自提餐车站台位置与高德测距 */}
       <div className="p-3 bg-[#f8f9fa] border border-[#e5e7eb] text-xs space-y-1.5">
-        <div className="flex items-center justify-between text-[#787774] font-medium">
+        <div className="flex items-center justify-between text-[#71767b] font-medium">
           <span className="flex items-center gap-1">
-            <MapPin className="w-3.5 h-3.5 text-emerald-600" />
+            <MapPin className="w-3.5 h-3.5 text-[#2b593f]" />
             <span>自提餐车站台位置</span>
           </span>
           <button
             type="button"
             onClick={handleNavigateToTruck}
-            className="font-sans text-[10px] text-blue-600 hover:text-blue-800 font-bold flex items-center gap-0.5 underline cursor-pointer"
+            className="font-sans text-[10px] text-[#1a4d88] hover:text-[#143c68] font-bold flex items-center gap-0.5 underline cursor-pointer"
           >
             <span>高德测距约 280m (步行 3 分钟)</span>
             <ChevronRight className="w-3 h-3" />
           </button>
         </div>
-        <p className="text-xs font-bold text-[#1a1c1b]">{truckName}</p>
+        <p className="text-xs font-bold text-[#111827]">{truckName}</p>
         <p className="text-[11px] text-[#4b5563]">{truckLocation}</p>
       </div>
 
@@ -654,13 +654,13 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
               className={`w-full max-w-sm rounded-none p-6 text-center space-y-4 shadow-2xl relative ${
-                brightnessMode ? 'bg-white text-black border border-neutral-300' : 'bg-white text-black'
+                brightnessMode ? 'bg-white text-black border border-[#D3D1CB]' : 'bg-white text-black'
               }`}
             >
               <button
                 type="button"
                 onClick={() => setIsQrModalOpen(false)}
-                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-600 transition-colors cursor-pointer"
+                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#F6F6F4] hover:bg-[#E2E2DF] flex items-center justify-center text-[#71767B] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -670,15 +670,15 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setBrightnessMode(!brightnessMode)}
-                  className="px-2.5 py-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-[10.5px] font-bold flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#37352F] text-[10.5px] font-bold flex items-center gap-1 cursor-pointer"
                 >
-                  <Sun className="w-3 h-3 text-amber-500" />
+                  <Sun className="w-3 h-3 text-[#c26d00]" />
                   <span>{brightnessMode ? '恢复正常亮度' : '高亮防反光扫码'}</span>
                 </button>
               </div>
 
               <div>
-                <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider block">
+                <span className="text-xs font-bold text-[#244c35] uppercase tracking-wider block">
                   智能保温柜扫码核销凭据
                 </span>
                 <h3 className="text-lg font-black text-black mt-0.5">请对准取餐柜扫码口</h3>
@@ -689,13 +689,13 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
                 <span className="font-sans text-5xl font-black text-black tracking-widest">
                   #{pickupCode}
                 </span>
-                <p className="text-xs text-neutral-500 font-medium mt-1">
+                <p className="text-xs text-[#8A9096] font-medium mt-1">
                   格位：{lockerShelf}
                 </p>
               </div>
 
               {/* 动态条形码 (根据真实 pickupCode 映射生成) */}
-              <div className="bg-neutral-50 p-4 border border-neutral-200 flex flex-col items-center justify-center">
+              <div className="bg-[#FCFCFB] p-4 border border-[#E2E2DF] flex flex-col items-center justify-center">
                 <div className="h-16 w-64 flex items-center justify-between px-2">
                   {pickupCode.split('').concat(['P', 'I', 'C', 'K']).map((char, charIdx) => {
                     const codeVal = char.charCodeAt(0);
@@ -708,7 +708,7 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
                     );
                   })}
                 </div>
-                <span className="font-sans text-xs text-neutral-700 font-bold tracking-widest mt-2">
+                <span className="font-sans text-xs text-[#5A5854] font-bold tracking-widest mt-2">
                   * {pickupCode} - SMART - LOCKER *
                 </span>
               </div>
@@ -721,7 +721,7 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
                     setIsQrModalOpen(false);
                     handleRemoteUnlockLocker();
                   }}
-                  className="w-full py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2.5 bg-[#244c35] hover:bg-[#1f4230] text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Unlock className="w-4 h-4" />
                   <span>无需扫码，直接一键蓝牙弹开柜门</span>
@@ -730,7 +730,7 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsQrModalOpen(false)}
-                  className="w-full py-2 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-semibold cursor-pointer"
+                  className="w-full py-2 bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] text-xs font-semibold cursor-pointer"
                 >
                   返回自提追踪页
                 </button>
@@ -748,38 +748,38 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-sm bg-white p-5 space-y-4 shadow-2xl relative border border-neutral-300"
+              className="w-full max-w-sm bg-white p-5 space-y-4 shadow-2xl relative border border-[#D3D1CB]"
             >
-              <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
+              <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-3">
                 <div className="flex items-center gap-1.5">
-                  <Share2 className="w-4 h-4 text-emerald-600" />
-                  <h3 className="font-bold text-sm text-neutral-900">好友代取凭证</h3>
+                  <Share2 className="w-4 h-4 text-[#2b593f]" />
+                  <h3 className="font-bold text-sm text-[#111827]">好友代取凭证</h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsShareModalOpen(false)}
-                  className="text-neutral-500 hover:text-black font-sans text-sm cursor-pointer"
+                  className="text-[#8A9096] hover:text-black font-sans text-sm cursor-pointer"
                 >
                   ✕
                 </button>
               </div>
 
-              <div className="bg-neutral-50 p-3.5 border border-neutral-200 space-y-2 text-xs">
-                <div className="flex items-baseline justify-between border-b border-neutral-200 pb-2">
-                  <span className="text-neutral-500">取餐校验码</span>
-                  <span className="font-sans text-2xl font-black text-emerald-700">#{pickupCode}</span>
+              <div className="bg-[#FCFCFB] p-3.5 border border-[#E2E2DF] space-y-2 text-xs">
+                <div className="flex items-baseline justify-between border-b border-[#E2E2DF] pb-2">
+                  <span className="text-[#8A9096]">取餐校验码</span>
+                  <span className="font-sans text-2xl font-black text-[#244c35]">#{pickupCode}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-neutral-500">保温格位:</span>
-                  <span className="font-bold text-neutral-800">{lockerShelf}</span>
+                  <span className="text-[#8A9096]">保温格位:</span>
+                  <span className="font-bold text-[#37352F]">{lockerShelf}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-neutral-500">餐车站台:</span>
-                  <span className="font-medium text-neutral-800 text-right truncate max-w-[200px]">{truckLocation}</span>
+                  <span className="text-[#8A9096]">餐车站台:</span>
+                  <span className="font-medium text-[#37352F] text-right truncate max-w-[200px]">{truckLocation}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-neutral-500">餐品数量:</span>
-                  <span className="font-sans font-bold text-neutral-800">{pickupDishes.length} 份</span>
+                  <span className="text-[#8A9096]">餐品数量:</span>
+                  <span className="font-sans font-bold text-[#37352F]">{pickupDishes.length} 份</span>
                 </div>
               </div>
 
@@ -787,7 +787,7 @@ export const PickupTrackingSection: React.FC<PickupTrackingSectionProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyShareText}
-                  className="flex-1 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-95"
+                  className="flex-1 py-2.5 bg-[#244c35] hover:bg-[#1f4230] text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-95"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>一键复制代取信息发给好友</span>

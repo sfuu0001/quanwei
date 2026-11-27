@@ -42,10 +42,10 @@ interface PrinterCardProps {
 
 /** 出单去向药丸的配色（三位一体：边框 / 图标 / 文字同色） */
 const OUTBOUND_TONE: Record<OutboundTone, string> = {
-  takeover: 'bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]',
-  self: 'bg-[#EEF7EE] text-[#2C682C] border-[#C6E2C6]',
+  takeover: 'bg-[#f7e9c9] text-[#92400E] border-[#dcbd7e]',
+  self: 'bg-[#EEF7EE] text-[#2b593f] border-[#C6E2C6]',
   // 未指定：白底 + 琥珀虚线边框 —— 虚线即"待配置"的视觉语言
-  unbound: 'bg-white text-[#92400E] border-dashed border-[#D97706]/70',
+  unbound: 'bg-white text-[#92400E] border-dashed border-[#c26d00]/70',
   blocked: 'bg-[#ffdad6] text-[#93000a] border-[#ba1a1a]/40',
 };
 const OUTBOUND_ICON: Record<OutboundTone, string> = {
@@ -90,10 +90,10 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
   const isOffline = printer.status === 'OFFLINE';
 
   const cardBorderClass = isLowPaper
-    ? 'border-[#D97706]/50 anim-amber-glow hover:border-[#D97706]'
+    ? 'border-[#c26d00]/50 anim-amber-glow hover:border-[#c26d00]'
     : isOffline
     ? 'border-[#ba1a1a]/40 hover:border-[#ba1a1a]'
-    : 'border-[#c4c7c8]/40 hover:border-[#006494]/60';
+    : 'border-[#d3d1cb]/40 hover:border-[#3f4a5b]/60';
 
   // Card flip trigger: hovered or pinned
   const isFlipped = isHovered || isPinned;
@@ -101,22 +101,22 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
   // Render Front: Centered Large Animated Icon & Hot-updating Device Visual
   const renderFrontLargeGraphic = () => {
     return (
-      <div className="relative w-full h-[256px] bg-gradient-to-b from-[#fafbfc] to-[#f2f4f6] border border-[#c4c7c8]/40 rounded-[3px] p-3 flex flex-col justify-between items-center overflow-hidden shadow-2xs select-none">
+      <div className="relative w-full h-[256px] bg-gradient-to-b from-[#fafbfc] to-[#f2f4f6] border border-[#d3d1cb]/40 rounded-[3px] p-3 flex flex-col justify-between items-center overflow-hidden shadow-2xs select-none">
         {/* Engineering blueprint subtle grid background */}
-        <div className="absolute inset-0 bg-[radial-gradient(#c4c7c8_1px,transparent_1px)] [background-size:12px_12px] opacity-40 pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(#d3d1cb_1px,transparent_1px)] [background-size:12px_12px] opacity-40 pointer-events-none" />
 
         {/* Top Live Bar */}
         <div className="w-full flex items-center justify-between text-[10px] z-10">
-          <span className="flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] bg-white border border-[#c4c7c8]/40 text-[#444748] font-semibold">
+          <span className="flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] bg-white border border-[#d3d1cb]/40 text-[#5a5854] font-semibold">
             <span
               className={`w-1.5 h-1.5 rounded-full ${
-                isOffline ? 'bg-[#ba1a1a]' : isLowPaper ? 'bg-[#D97706]' : 'bg-[#2C682C]'
+                isOffline ? 'bg-[#ba1a1a]' : isLowPaper ? 'bg-[#c26d00]' : 'bg-[#2b593f]'
               }`}
             />
             {printer.protocol}
           </span>
 
-          <span className="text-[#006494] font-semibold bg-[#cbe6ff]/40 px-1.5 py-0.5 rounded-[2px] border border-[#006494]/20 flex items-center gap-1">
+          <span className="text-[#3f4a5b] font-semibold bg-[#cbe6ff]/40 px-1.5 py-0.5 rounded-[2px] border border-[#3f4a5b]/20 flex items-center gap-1">
             <span className="material-symbols-outlined text-[10px] animate-spin">sync</span>
             {/*
               【2026-09-27 如实化】此处原为写死的三分支文案 —— pos 卡片无条件显示
@@ -130,7 +130,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
         {/* Center: Large Hardware Icon with Real-time Hot-updating Animation */}
         <div className="flex flex-col items-center justify-center my-auto relative z-10">
           {/* Large Device Enclosure Illustration */}
-          <div className="relative w-28 h-24 rounded-xl bg-white border-2 border-[#c4c7c8]/60 shadow-md flex items-center justify-center overflow-hidden">
+          <div className="relative w-28 h-24 rounded-xl bg-white border-2 border-[#d3d1cb]/60 shadow-md flex items-center justify-center overflow-hidden">
             {/* Top Paper Ejection Slot with Metallic Finish */}
             <div className="absolute top-1.5 inset-x-3 h-2 bg-[#2d3135] rounded-xs flex items-center justify-center">
               <div className="w-full h-0.5 bg-[#4f565e]" />
@@ -142,22 +142,22 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 {/* Continuous emerging paper receipt */}
                 <div className="absolute top-1 z-20 w-14 bg-white border border-[#D3D1CB] shadow-sm rounded-xs p-1 anim-slide-paper flex flex-col gap-0.5">
                   <div className="w-full h-1 bg-[#5A5854] rounded-full" />
-                  <div className="w-3/4 h-0.5 bg-[#A8A6A1] rounded-full" />
-                  <div className="w-1/2 h-0.5 bg-[#A8A6A1] rounded-full" />
+                  <div className="w-3/4 h-0.5 bg-[#8a9096] rounded-full" />
+                  <div className="w-1/2 h-0.5 bg-[#8a9096] rounded-full" />
                   <div className="w-full border-b border-dashed border-[#D3D1CB] my-0.5" />
-                  <div className="w-2/3 h-0.5 bg-[#A8A6A1] rounded-full" />
+                  <div className="w-2/3 h-0.5 bg-[#8a9096] rounded-full" />
                 </div>
 
                 <div className="mt-3 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-[36px] text-[#006494]">print</span>
+                  <span className="material-symbols-outlined text-[36px] text-[#3f4a5b]">print</span>
                 </div>
 
                 {/* Laser / Cutter Ready Ring */}
                 <div className="absolute bottom-1 right-2 flex items-center gap-0.5">
-                  <span className="material-symbols-outlined text-[12px] text-[#2C682C] animate-spin">
+                  <span className="material-symbols-outlined text-[12px] text-[#2b593f] animate-spin">
                     settings
                   </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2C682C] anim-radar-wave" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f] anim-radar-wave" />
                 </div>
               </div>
             )}
@@ -184,32 +184,32 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                   <span className="text-[6px] text-[#8A9096]">2.0mm GAP</span>
 
                   {/* Scanning Laser Line */}
-                  <div className="absolute inset-x-0 h-0.5 bg-[#2C682C] shadow-[0_0_6px_#2C682C] anim-scan-laser pointer-events-none" />
+                  <div className="absolute inset-x-0 h-0.5 bg-[#2b593f] shadow-[0_0_6px_#2b593f] anim-scan-laser pointer-events-none" />
                 </div>
 
                 <div className="absolute bottom-1 right-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2C682C] anim-radar-wave inline-block" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f] anim-radar-wave inline-block" />
                 </div>
               </div>
             )}
 
             {printer.type === 'pos' && (
               <div className="flex flex-col items-center">
-                <span className="material-symbols-outlined text-[36px] text-[#006494]">
+                <span className="material-symbols-outlined text-[36px] text-[#3f4a5b]">
                   point_of_sale
                 </span>
-                <span className="absolute bottom-1 inset-x-4 h-0.5 bg-[#006494] anim-pulse-badge" />
-                <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#006494] anim-radar-wave" />
+                <span className="absolute bottom-1 inset-x-4 h-0.5 bg-[#3f4a5b] anim-pulse-badge" />
+                <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#3f4a5b] anim-radar-wave" />
               </div>
             )}
 
             {printer.type === 'drink' && (
               <div className="flex flex-col items-center">
-                <span className="material-symbols-outlined text-[36px] text-[#D97706]">
+                <span className="material-symbols-outlined text-[36px] text-[#c26d00]">
                   local_cafe
                 </span>
-                <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#D97706] anim-radar-wave" />
-                <span className="absolute bottom-1 inset-x-5 h-0.5 bg-[#D97706] rounded-full" />
+                <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#c26d00] anim-radar-wave" />
+                <span className="absolute bottom-1 inset-x-5 h-0.5 bg-[#c26d00] rounded-full" />
               </div>
             )}
 
@@ -228,10 +228,10 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
 
           {/* Real-time Status Text directly beneath icon */}
           <div className="mt-2 text-center">
-            <div className="flex items-center justify-center gap-1.5 text-[11px] font-bold text-[#1a1c1c]">
+            <div className="flex items-center justify-center gap-1.5 text-[11px] font-bold text-[#111827]">
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  isOffline ? 'bg-[#ba1a1a]' : isLowPaper ? 'bg-[#D97706]' : 'bg-[#2C682C]'
+                  isOffline ? 'bg-[#ba1a1a]' : isLowPaper ? 'bg-[#c26d00]' : 'bg-[#2b593f]'
                 }`}
               />
               <span>{printer.statusLabel}</span>
@@ -243,12 +243,12 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
         </div>
 
         {/* Bottom Hover Cue Strip */}
-        <div className="w-full flex items-center justify-between pt-2 border-t border-[#c4c7c8]/30 text-[10px] z-10">
-          <span className="text-[#444748]">
-            纸卷余量: <b className="text-[#1a1c1c]">{printer.paperRemaining}%</b>
+        <div className="w-full flex items-center justify-between pt-2 border-t border-[#d3d1cb]/30 text-[10px] z-10">
+          <span className="text-[#5a5854]">
+            纸卷余量: <b className="text-[#111827]">{printer.paperRemaining}%</b>
           </span>
 
-          <div className="flex items-center gap-1 px-2.5 py-0.5 bg-white border border-[#006494]/30 rounded-full text-[#006494] font-semibold shadow-2xs group-hover:bg-[#006494] group-hover:text-white transition-colors duration-normal cursor-pointer">
+          <div className="flex items-center gap-1 px-2.5 py-0.5 bg-white border border-[#3f4a5b]/30 rounded-full text-[#3f4a5b] font-semibold shadow-2xs group-hover:bg-[#3f4a5b] group-hover:text-white transition-colors duration-normal cursor-pointer">
             <RotateCcw size={10} className="animate-spin" />
             <span>悬停翻页展开控制中枢</span>
           </div>
@@ -260,28 +260,28 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
   // Render Back: The Original Hardware Panel from Screenshot
   const renderBackHardwarePanel = () => {
     return (
-      <div className="relative w-full h-[256px] bg-white border border-[#c4c7c8]/50 rounded-[3px] p-2.5 flex flex-col justify-between space-y-2 shadow-xs select-none">
+      <div className="relative w-full h-[256px] bg-white border border-[#d3d1cb]/50 rounded-[3px] p-2.5 flex flex-col justify-between space-y-2 shadow-xs select-none">
         {/* Visual Hardware Centerpiece (Unit Specific Animation) */}
         {isPrinting && (
           <div className="p-2 bg-[#f3f3f4]/80 rounded-[3px] border border-[#C6E2C6]/60 flex items-center justify-between relative overflow-hidden shadow-inner">
             <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#EEF7EE]/50 to-transparent pointer-events-none" />
             <div className="flex items-center gap-2.5 relative z-10">
               <div className="w-9 h-9 rounded-[3px] bg-[#EEF7EE] border border-[#C6E2C6] flex items-center justify-center relative overflow-hidden shadow-xs shrink-0">
-                <span className="material-symbols-outlined text-[20px] text-[#2C682C]">print</span>
-                <span className="material-symbols-outlined text-[13px] text-[#2C682C] absolute anim-slide-paper">
+                <span className="material-symbols-outlined text-[20px] text-[#2b593f]">print</span>
+                <span className="material-symbols-outlined text-[13px] text-[#2b593f] absolute anim-slide-paper">
                   receipt_long
                 </span>
-                <span className="absolute bottom-0 inset-x-0 h-0.5 bg-[#2C682C] anim-pulse-badge" />
+                <span className="absolute bottom-0 inset-x-0 h-0.5 bg-[#2b593f] anim-pulse-badge" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[11px] font-bold text-[#1a1c1c]">
+                  <span className="text-[11px] font-bold text-[#111827]">
                     热敏头实时步进吐纸中
                   </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2C682C] anim-pulse-badge" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f] anim-pulse-badge" />
                 </div>
-                <span className="text-[10px] text-[#444748] flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[11px] text-[#2C682C] animate-spin">
+                <span className="text-[10px] text-[#5a5854] flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[11px] text-[#2b593f] animate-spin">
                     sync
                   </span>
                   {printer.speedOrRssi}
@@ -289,11 +289,11 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
               </div>
             </div>
             <div className="flex flex-col items-end z-10">
-              <span className="text-[9px] px-1.5 py-0.5 bg-[#EEF7EE] text-[#2C682C] rounded-[2px] font-bold border border-[#C6E2C6]">
+              <span className="text-[9px] px-1.5 py-0.5 bg-[#EEF7EE] text-[#2b593f] rounded-[2px] font-bold border border-[#C6E2C6]">
                 DISPATCHING
               </span>
-              <span className="text-[9px] text-[#444748] mt-0.5 flex items-center gap-1">
-                <span className="w-1 h-1 rounded-full bg-[#2C682C]" />
+              <span className="text-[9px] text-[#5a5854] mt-0.5 flex items-center gap-1">
+                <span className="w-1 h-1 rounded-full bg-[#2b593f]" />
                 {printer.activeJob || 'JOB #8841-A'}
               </span>
             </div>
@@ -301,24 +301,24 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
         )}
 
         {isStandby && (
-          <div className="p-2 bg-[#f3f3f4]/80 rounded-[3px] border border-[#c4c7c8]/30 flex items-center justify-between relative overflow-hidden shadow-inner">
+          <div className="p-2 bg-[#f3f3f4]/80 rounded-[3px] border border-[#d3d1cb]/30 flex items-center justify-between relative overflow-hidden shadow-inner">
             <div className="flex items-center gap-2.5 relative z-10">
-              <div className="w-9 h-9 rounded-[3px] bg-[#cbe6ff]/40 border border-[#006494]/20 flex items-center justify-center relative overflow-hidden shadow-xs shrink-0">
-                <span className="material-symbols-outlined text-[20px] text-[#006494]">
+              <div className="w-9 h-9 rounded-[3px] bg-[#cbe6ff]/40 border border-[#3f4a5b]/20 flex items-center justify-center relative overflow-hidden shadow-xs shrink-0">
+                <span className="material-symbols-outlined text-[20px] text-[#3f4a5b]">
                   bluetooth_searching
                 </span>
-                <span className="absolute inset-0 rounded-full border border-[#006494] anim-radar-ping pointer-events-none" />
-                <span className="absolute -bottom-1 -right-1 w-2 h-2 rounded-full bg-[#006494] anim-pulse-badge" />
+                <span className="absolute inset-0 rounded-full border border-[#3f4a5b] anim-radar-ping pointer-events-none" />
+                <span className="absolute -bottom-1 -right-1 w-2 h-2 rounded-full bg-[#3f4a5b] anim-pulse-badge" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[11px] font-bold text-[#1a1c1c]">
+                  <span className="text-[11px] font-bold text-[#111827]">
                     BLE 5.2 链路就绪待命中
                   </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#006494] anim-pulse-badge" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#3f4a5b] anim-pulse-badge" />
                 </div>
-                <span className="text-[10px] text-[#444748] flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[11px] text-[#006494] anim-pulse-badge">
+                <span className="text-[10px] text-[#5a5854] flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[11px] text-[#3f4a5b] anim-pulse-badge">
                     radar
                   </span>
                   {printer.speedOrRssi}
@@ -326,19 +326,19 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
               </div>
             </div>
             <div className="flex flex-col items-end z-10">
-              <span className="text-[9px] px-1.5 py-0.5 bg-[#EEF7EE] text-[#2C682C] rounded-[2px] font-bold border border-[#C6E2C6]">
+              <span className="text-[9px] px-1.5 py-0.5 bg-[#EEF7EE] text-[#2b593f] rounded-[2px] font-bold border border-[#C6E2C6]">
                 STANDBY
               </span>
-              <span className="text-[9px] text-[#444748] mt-0.5">HEARTBEAT 1s</span>
+              <span className="text-[9px] text-[#5a5854] mt-0.5">HEARTBEAT 1s</span>
             </div>
           </div>
         )}
 
         {isLowPaper && (
-          <div className="p-2 bg-[#FEF3C7]/40 rounded-[3px] border border-[#FCD34D] flex items-center justify-between relative overflow-hidden shadow-inner">
+          <div className="p-2 bg-[#f7e9c9]/40 rounded-[3px] border border-[#dcbd7e] flex items-center justify-between relative overflow-hidden shadow-inner">
             <div className="flex items-center gap-2.5 relative z-10">
-              <div className="w-9 h-9 rounded-[3px] bg-[#FEF3C7] border border-[#FCD34D] flex items-center justify-center relative overflow-hidden anim-warning-shake shadow-xs shrink-0">
-                <span className="material-symbols-outlined text-[20px] text-[#D97706]">
+              <div className="w-9 h-9 rounded-[3px] bg-[#f7e9c9] border border-[#dcbd7e] flex items-center justify-center relative overflow-hidden anim-warning-shake shadow-xs shrink-0">
+                <span className="material-symbols-outlined text-[20px] text-[#c26d00]">
                   production_quantity_limits
                 </span>
                 <span className="absolute -top-0.5 right-0.5 text-[10px] text-[#B45309] font-bold">
@@ -350,7 +350,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                   <span className="text-[11px] font-bold text-[#92400E]">
                     纸仓红外传感器告警
                   </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D97706] anim-pulse-badge" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#c26d00] anim-pulse-badge" />
                 </div>
                 <span className="text-[10px] text-[#B45309] flex items-center gap-1">
                   <span className="material-symbols-outlined text-[11px]">warning</span>
@@ -359,7 +359,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
               </div>
             </div>
             <div className="flex flex-col items-end z-10">
-              <span className="text-[9px] px-1.5 py-0.5 bg-[#FDE68A] text-[#92400E] rounded-[2px] font-bold border border-[#FCD34D] anim-pulse-badge">
+              <span className="text-[9px] px-1.5 py-0.5 bg-[#ecd9a8] text-[#92400E] rounded-[2px] font-bold border border-[#dcbd7e] anim-pulse-badge">
                 LOW_PAPER
               </span>
               <span className="text-[9px] text-[#B45309] mt-0.5 font-bold">REFILL SOON</span>
@@ -368,30 +368,30 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
         )}
 
         {isGapLocked && (
-          <div className="p-2 bg-[#f3f3f4]/80 rounded-[3px] border border-[#c4c7c8]/40 flex items-center justify-between relative overflow-hidden shadow-inner">
+          <div className="p-2 bg-[#f3f3f4]/80 rounded-[3px] border border-[#d3d1cb]/40 flex items-center justify-between relative overflow-hidden shadow-inner">
             <div className="flex items-center gap-2.5 relative z-10">
-              <div className="w-9 h-9 rounded-[3px] bg-[#eeeeee] border border-[#c4c7c8] flex items-center justify-center relative overflow-hidden shadow-xs shrink-0">
-                <span className="material-symbols-outlined text-[20px] text-[#006494]">center_focus_strong</span>
-                <div className="absolute inset-0 border border-[#006494]/30 anim-scan-laser pointer-events-none" />
+              <div className="w-9 h-9 rounded-[3px] bg-[#eeeeee] border border-[#d3d1cb] flex items-center justify-center relative overflow-hidden shadow-xs shrink-0">
+                <span className="material-symbols-outlined text-[20px] text-[#3f4a5b]">center_focus_strong</span>
+                <div className="absolute inset-0 border border-[#3f4a5b]/30 anim-scan-laser pointer-events-none" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[11px] font-bold text-[#1a1c1c]">
+                  <span className="text-[11px] font-bold text-[#111827]">
                     穿透缝隙传感器锁定 2.0mm
                   </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#006494] anim-pulse-badge" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#3f4a5b] anim-pulse-badge" />
                 </div>
-                <span className="text-[10px] text-[#444748] flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[11px] text-[#006494]">crop_free</span>
+                <span className="text-[10px] text-[#5a5854] flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[11px] text-[#3f4a5b]">crop_free</span>
                   58×40mm 易撕标签缝对齐标准
                 </span>
               </div>
             </div>
             <div className="flex flex-col items-end z-10">
-              <span className="text-[9px] px-1.5 py-0.5 bg-[#EEF7EE] text-[#2C682C] rounded-[2px] font-bold border border-[#C6E2C6]">
+              <span className="text-[9px] px-1.5 py-0.5 bg-[#EEF7EE] text-[#2b593f] rounded-[2px] font-bold border border-[#C6E2C6]">
                 GAP_LOCKED
               </span>
-              <span className="text-[9px] text-[#444748] mt-0.5">DARKNESS: 12</span>
+              <span className="text-[9px] text-[#5a5854] mt-0.5">DARKNESS: 12</span>
             </div>
           </div>
         )}
@@ -406,12 +406,12 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[11px] font-bold text-[#1a1c1c]">
+                  <span className="text-[11px] font-bold text-[#111827]">
                     蓝牙链路失联待唤醒
                   </span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#ba1a1a] anim-red-beacon" />
                 </div>
-                <span className="text-[10px] text-[#444748]">
+                <span className="text-[10px] text-[#5a5854]">
                   离线超时 14m · 电量84% (约9h)
                 </span>
               </div>
@@ -428,11 +428,11 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
         {/* Advanced Telemetry 2x2 Grid */}
         <div
           className={`grid grid-cols-2 gap-1.5 text-[11px] p-2 rounded-[3px] ${
-            isLowPaper ? 'bg-[#FFFBEB] border border-[#FDE68A]' : 'bg-[#f3f3f4]/70'
+            isLowPaper ? 'bg-[#fdf6e3] border border-[#ecd9a8]' : 'bg-[#f3f3f4]/70'
           }`}
         >
           <div className="flex flex-col">
-            <span className="text-[#444748] text-[9px]">
+            <span className="text-[#5a5854] text-[9px]">
               {printer.type === 'kitchen'
                 ? '规格 / 切刀模式'
                 : printer.type === 'pos'
@@ -443,11 +443,11 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 ? '标签尺寸标准'
                 : '锂电池电量'}
             </span>
-            <span className="font-semibold text-[#1a1c1c] truncate">{printer.paperSpec}</span>
+            <span className="font-semibold text-[#111827] truncate">{printer.paperSpec}</span>
           </div>
 
           <div className="flex flex-col">
-            <span className="text-[#444748] text-[9px]">
+            <span className="text-[#5a5854] text-[9px]">
               {printer.type === 'kitchen'
                 ? '热敏头工作温度'
                 : printer.type === 'pos'
@@ -460,7 +460,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
             </span>
             <span
               className={`font-semibold truncate ${
-                isLowPaper ? 'text-[#B45309]' : 'text-[#1a1c1c]'
+                isLowPaper ? 'text-[#B45309]' : 'text-[#111827]'
               }`}
             >
               {printer.tempOrDarkness}
@@ -468,7 +468,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
           </div>
 
           <div className="flex flex-col">
-            <span className="text-[#444748] text-[9px]">
+            <span className="text-[#5a5854] text-[9px]">
               {printer.type === 'kitchen'
                 ? '切刀累计行程'
                 : printer.type === 'pos'
@@ -481,7 +481,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
             </span>
             <span
               className={`font-semibold truncate ${
-                isLowPaper ? 'text-[#B45309]' : 'text-[#1a1c1c]'
+                isLowPaper ? 'text-[#B45309]' : 'text-[#111827]'
               }`}
             >
               {printer.strokeOrBattery}
@@ -489,7 +489,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
           </div>
 
           <div className="flex flex-col">
-            <span className="text-[#444748] text-[9px]">
+            <span className="text-[#5a5854] text-[9px]">
               {printer.type === 'kitchen'
                 ? '纸卷余量 (约310张)'
                 : printer.type === 'pos'
@@ -502,7 +502,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
             </span>
             <span
               className={`font-semibold truncate ${
-                isLowPaper ? 'text-[#B45309]' : 'text-[#1a1c1c]'
+                isLowPaper ? 'text-[#B45309]' : 'text-[#111827]'
               }`}
             >
               {printer.rollCountDesc}
@@ -514,7 +514,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
         <div className="space-y-0.5">
           <div
             className={`flex justify-between text-[10px] ${
-              isLowPaper ? 'text-[#B45309]' : 'text-[#444748]'
+              isLowPaper ? 'text-[#B45309]' : 'text-[#5a5854]'
             }`}
           >
             <span>
@@ -526,14 +526,14 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 ? '需补充 58mm 热敏卷'
                 : '热敏纸卷仓消耗'}
             </span>
-            <span className="font-semibold text-[#1a1c1c]">
+            <span className="font-semibold text-[#111827]">
               {printer.paperRemainingText}
             </span>
           </div>
           <div className="h-1.5 w-full bg-[#eeeeee] rounded-full overflow-hidden relative">
             <div
               className={`h-full rounded-full transition duration-500 ${
-                isLowPaper ? 'bg-[#D97706]' : 'bg-[#006494]'
+                isLowPaper ? 'bg-[#c26d00]' : 'bg-[#3f4a5b]'
               }`}
               style={{ width: `${printer.paperRemaining}%` }}
             />
@@ -549,7 +549,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
               title={binding.outbound.detail}
               className={`min-w-0 flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] border text-[10px] font-bold whitespace-nowrap ${
                 OUTBOUND_TONE[binding.outbound.tone]
-              } ${binding.outbound.tone === 'unbound' ? 'cursor-pointer hover:bg-[#FFFBEB]' : 'cursor-help'}`}
+              } ${binding.outbound.tone === 'unbound' ? 'cursor-pointer hover:bg-[#fdf6e3]' : 'cursor-help'}`}
             >
               <span className="material-symbols-outlined text-[12px] shrink-0">
                 {OUTBOUND_ICON[binding.outbound.tone]}
@@ -563,7 +563,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                   type="button"
                   onClick={() => setBindOpen((v) => !v)}
                   title="给这条分单规则指定一台真实打印机（随时可解绑）"
-                  className="h-7 px-1.5 rounded-[3px] border bg-white text-[#006494] border-[#006494]/40 hover:bg-[#cbe6ff]/40 text-[10px] font-bold flex items-center gap-0.5 cursor-pointer whitespace-nowrap shadow-2xs"
+                  className="h-7 px-1.5 rounded-[3px] border bg-white text-[#3f4a5b] border-[#3f4a5b]/40 hover:bg-[#cbe6ff]/40 text-[10px] font-bold flex items-center gap-0.5 cursor-pointer whitespace-nowrap shadow-2xs"
                 >
                   <span className="material-symbols-outlined text-[12px]">link</span>
                   绑定设备
@@ -574,7 +574,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                   type="button"
                   onClick={binding.onUnbind}
                   title="解绑后本条分单规则保留，仅出单去向变为未指定"
-                  className="h-7 px-1.5 rounded-[3px] border bg-white text-[#ba1a1a] border-[#ba1a1a]/40 hover:bg-[#FEF2F2] text-[10px] font-bold flex items-center gap-0.5 cursor-pointer whitespace-nowrap shadow-2xs"
+                  className="h-7 px-1.5 rounded-[3px] border bg-white text-[#ba1a1a] border-[#ba1a1a]/40 hover:bg-[#fdf0ef] text-[10px] font-bold flex items-center gap-0.5 cursor-pointer whitespace-nowrap shadow-2xs"
                 >
                   <span className="material-symbols-outlined text-[12px]">link_off</span>
                   解绑
@@ -623,7 +623,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                             <span
                               title={live ? '当前会话可用' : '需重新授权（浏览器授权仅当前页面会话有效）'}
                               className={`w-1.5 h-1.5 rounded-full ${
-                                live ? 'bg-[#2C682C]' : 'bg-[#D97706]'
+                                live ? 'bg-[#2b593f]' : 'bg-[#c26d00]'
                               }`}
                             />
                           </span>
@@ -637,7 +637,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                       binding.onNewDevice();
                       setBindOpen(false);
                     }}
-                    className="w-full mt-1 px-2.5 py-2 rounded-lg border border-dashed border-[#E2E2DF] hover:bg-[#FCFCFB] text-[11px] font-bold text-[#006494] flex items-center gap-1.5 cursor-pointer"
+                    className="w-full mt-1 px-2.5 py-2 rounded-lg border border-dashed border-[#E2E2DF] hover:bg-[#FCFCFB] text-[11px] font-bold text-[#3f4a5b] flex items-center gap-1.5 cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-[14px]">add_link</span>
                     新链接一台设备…
@@ -648,7 +648,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
         )}
 
         {/* Control Action Buttons Strip - React Bits FuseButton Architecture */}
-        <div className="flex items-center justify-between pt-1 border-t border-[#c4c7c8]/30 gap-1.5">
+        <div className="flex items-center justify-between pt-1 border-t border-[#d3d1cb]/30 gap-1.5">
           {printer.type === 'kitchen' && (
             <>
               <FuseButton
@@ -658,7 +658,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 fusingLabel="出单中 (撤销)"
                 doneLabel="已出单 ✓"
                 fuseDuration={1500}
-                fuseColor="#006494"
+                fuseColor="#3f4a5b"
                 commitOn="press"
                 onCommit={() => onPrintTest(printer)}
               />
@@ -669,7 +669,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 fusingLabel="复位中 (中止)"
                 doneLabel="已复位 ✓"
                 fuseDuration={1500}
-                fuseColor="#2C682C"
+                fuseColor="#2b593f"
                 commitOn="press"
                 onCommit={() => onResetCutter(printer)}
               />
@@ -680,7 +680,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 fusingLabel="步进中 (停止)"
                 doneLabel="进纸完成 ✓"
                 fuseDuration={1300}
-                fuseColor="#006494"
+                fuseColor="#3f4a5b"
                 commitOn="press"
                 onCommit={() => onFeedPaper(printer)}
               />
@@ -696,7 +696,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 fusingLabel="出单中 (撤销)"
                 doneLabel="已出单 ✓"
                 fuseDuration={1500}
-                fuseColor="#006494"
+                fuseColor="#3f4a5b"
                 commitOn="press"
                 onCommit={() => onPrintTest(printer)}
               />
@@ -707,7 +707,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 fusingLabel="握手中 (断开)"
                 doneLabel="握手成功 ✓"
                 fuseDuration={1600}
-                fuseColor="#006494"
+                fuseColor="#3f4a5b"
                 commitOn="press"
                 onCommit={() => onRePairBle(printer)}
               />
@@ -718,7 +718,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 fusingLabel="加载中..."
                 doneLabel="已预览 ✓"
                 fuseDuration={1200}
-                fuseColor="#006494"
+                fuseColor="#3f4a5b"
                 commitOn="press"
                 onCommit={() => onPreviewTicket(printer)}
               />
@@ -734,7 +734,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 fusingLabel="装填中 (撤回)"
                 doneLabel="纸卷就绪 ✓"
                 fuseDuration={1600}
-                fuseColor="#D97706"
+                fuseColor="#c26d00"
                 commitOn="press"
                 onCommit={() => onRefillPaper(printer)}
               />
@@ -745,7 +745,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 fusingLabel="静音中..."
                 doneLabel="已静音 ✓"
                 fuseDuration={1200}
-                fuseColor="#D97706"
+                fuseColor="#c26d00"
                 commitOn="press"
                 onCommit={() => onSilenceBuzzer(printer)}
               />
@@ -756,7 +756,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 fusingLabel="出票中 (撤销)"
                 doneLabel="出票成功 ✓"
                 fuseDuration={1500}
-                fuseColor="#D97706"
+                fuseColor="#c26d00"
                 commitOn="press"
                 onCommit={() => onPrintTest(printer)}
               />
@@ -772,7 +772,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 fusingLabel="打标中 (撤回)"
                 doneLabel="打标完成 ✓"
                 fuseDuration={1500}
-                fuseColor="#006494"
+                fuseColor="#3f4a5b"
                 commitOn="press"
                 onCommit={() => onPrintTest(printer)}
               />
@@ -783,7 +783,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 fusingLabel="标定中 (中止)"
                 doneLabel="已校准 ✓"
                 fuseDuration={1600}
-                fuseColor="#2C682C"
+                fuseColor="#2b593f"
                 commitOn="press"
                 onCommit={() => onCalibrateGap(printer)}
               />
@@ -794,7 +794,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 fusingLabel="步进中..."
                 doneLabel="对齐完成 ✓"
                 fuseDuration={1300}
-                fuseColor="#006494"
+                fuseColor="#3f4a5b"
                 commitOn="press"
                 onCommit={() => onFeedPaper(printer)}
               />
@@ -821,7 +821,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 fusingLabel="寻向中..."
                 doneLabel="信号已锁 ✓"
                 fuseDuration={1500}
-                fuseColor="#006494"
+                fuseColor="#3f4a5b"
                 commitOn="press"
                 onCommit={() => onLocateDevice(printer)}
               />
@@ -832,7 +832,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                 fusingLabel="配对中 (停止)"
                 doneLabel="配对成功 ✓"
                 fuseDuration={1600}
-                fuseColor="#006494"
+                fuseColor="#3f4a5b"
                 commitOn="press"
                 onCommit={() => onRePairBle(printer)}
               />
@@ -845,7 +845,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
             icon="settings"
             title="更多硬件设置"
             fuseDuration={350}
-            fuseColor="#444748"
+            fuseColor="#5a5854"
             doneLabel="✓"
             onCommit={() => onOpenSettings(printer)}
           />
@@ -872,30 +872,30 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
           <div
             className={`w-8 h-8 rounded-[3px] flex items-center justify-center relative overflow-hidden border shadow-xs ${
               isLowPaper
-                ? 'bg-[#fdf6e3] border-[#D97706]/50 text-[#B45309] anim-warning-shake'
+                ? 'bg-[#fdf6e3] border-[#c26d00]/50 text-[#B45309] anim-warning-shake'
                 : isOffline
                 ? 'bg-[#ffdad6]/60 border-[#ba1a1a]/40 text-[#ba1a1a] anim-warning-shake'
                 : isStandby
-                ? 'bg-[#cbe6ff]/40 border-[#006494]/20 text-[#006494]'
+                ? 'bg-[#cbe6ff]/40 border-[#3f4a5b]/20 text-[#3f4a5b]'
                 : isGapLocked
-                ? 'bg-[#eeeeee] border-[#c4c7c8]/50 text-[#006494]'
-                : 'bg-[#006494]/10 border-[#006494]/20 text-[#006494]'
+                ? 'bg-[#eeeeee] border-[#d3d1cb]/50 text-[#3f4a5b]'
+                : 'bg-[#3f4a5b]/10 border-[#3f4a5b]/20 text-[#3f4a5b]'
             }`}
           >
             {printer.type === 'kitchen' && (
               <>
-                <span className="material-symbols-outlined text-[20px] text-[#006494]">print</span>
-                <span className="material-symbols-outlined text-[13px] text-[#006494] absolute anim-slide-paper">
+                <span className="material-symbols-outlined text-[20px] text-[#3f4a5b]">print</span>
+                <span className="material-symbols-outlined text-[13px] text-[#3f4a5b] absolute anim-slide-paper">
                   receipt
                 </span>
               </>
             )}
             {printer.type === 'pos' && (
               <>
-                <span className="material-symbols-outlined text-[20px] text-[#006494]">point_of_sale</span>
+                <span className="material-symbols-outlined text-[20px] text-[#3f4a5b]">point_of_sale</span>
                 <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                  <span className="anim-radar-wave absolute inline-flex h-full w-full rounded-full bg-[#006494] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-[#006494]" />
+                  <span className="anim-radar-wave absolute inline-flex h-full w-full rounded-full bg-[#3f4a5b] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-[#3f4a5b]" />
                 </span>
               </>
             )}
@@ -903,15 +903,15 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
               <>
                 <span className="material-symbols-outlined text-[20px]">local_cafe</span>
                 <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                  <span className="anim-radar-wave absolute inline-flex h-full w-full rounded-full bg-[#D97706] opacity-90" />
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-[#D97706]" />
+                  <span className="anim-radar-wave absolute inline-flex h-full w-full rounded-full bg-[#c26d00] opacity-90" />
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-[#c26d00]" />
                 </span>
               </>
             )}
             {printer.type === 'label' && (
               <>
                 <span className="material-symbols-outlined text-[20px]">qr_code_2</span>
-                <span className="material-symbols-outlined text-[12px] text-[#006494] absolute -top-0.5 right-1">
+                <span className="material-symbols-outlined text-[12px] text-[#3f4a5b] absolute -top-0.5 right-1">
                   sticky_note_2
                 </span>
               </>
@@ -930,11 +930,11 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
           {/* Node Name & Address */}
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-['Space_Grotesk'] text-[15px] font-bold text-[#1a1c1c] truncate max-w-full" title={printer.name}>
+              <span className="font-['Space_Grotesk'] text-[15px] font-bold text-[#111827] truncate max-w-full" title={printer.name}>
                 {printer.name}
               </span>
               <span
-                className="px-1.5 py-0.5 rounded-[2px] bg-[#e8e8e8] text-[#1a1c1c] text-[10px] font-bold"
+                className="px-1.5 py-0.5 rounded-[2px] bg-[#e8e8e8] text-[#111827] text-[10px] font-bold"
                 title="本卡是一个虚拟打印接口（订单分配规则），可选择性链接真实打印机"
               >
                 {printer.tag}
@@ -942,7 +942,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
               {/* 虚拟接口层：未绑定真实机是合法状态——它仍是一条有效的分单规则 */}
               {printer.boundToRealDevice === false && (
                 <span
-                  className="px-1.5 py-0.5 rounded-[2px] bg-[#FEF3C7] text-[#92400E] text-[10px] font-bold flex items-center gap-1 whitespace-nowrap"
+                  className="px-1.5 py-0.5 rounded-[2px] bg-[#f7e9c9] text-[#92400E] text-[10px] font-bold flex items-center gap-1 whitespace-nowrap"
                   title="该虚拟接口尚未链接真实打印机；派发给它的订单将在本接口排队"
                 >
                   <span className="material-symbols-outlined text-[11px]">link_off</span>
@@ -966,7 +966,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
                   ? 'text-[#B45309] font-semibold'
                   : isOffline
                   ? 'text-[#ba1a1a] font-semibold'
-                  : 'text-[#444748]'
+                  : 'text-[#5a5854]'
               }`}
             >
               {printer.address}
@@ -979,7 +979,7 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
           {/* 单机接管：本卡出单已被接管（维护按钮保持可用） */}
           {takeoverDimmed && (
             <span
-              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#FEF3C7] text-[#92400E] border border-[#FCD34D] shadow-xs whitespace-nowrap"
+              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#f7e9c9] text-[#92400E] border border-[#dcbd7e] shadow-xs whitespace-nowrap"
               title={`本档口出单已暂停，由${takeoverMasterName ? `「${takeoverMasterName}」` : '接管机'}代为出纸；切刀/换纸等维护操作仍可用`}
             >
               <span className="material-symbols-outlined text-[12px]">alt_route</span>
@@ -987,29 +987,29 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
             </span>
           )}
           {isPrinting && (
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#EEF7EE] text-[#2C682C] border border-[#C6E2C6] shadow-xs">
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#EEF7EE] text-[#2b593f] border border-[#C6E2C6] shadow-xs">
               <span className="relative flex h-2 w-2">
-                <span className="anim-radar-wave absolute inline-flex h-full w-full rounded-full bg-[#2C682C] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2C682C]" />
+                <span className="anim-radar-wave absolute inline-flex h-full w-full rounded-full bg-[#2b593f] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2b593f]" />
               </span>
               工作中
             </span>
           )}
           {isStandby && (
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#EEF7EE] text-[#2C682C] border border-[#C6E2C6]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2C682C]" />
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#EEF7EE] text-[#2b593f] border border-[#C6E2C6]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f]" />
               就绪
             </span>
           )}
           {isLowPaper && (
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#FEF3C7] text-[#92400E] border border-[#FCD34D] anim-warning-shake shadow-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D97706] anim-pulse-badge" />
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#f7e9c9] text-[#92400E] border border-[#dcbd7e] anim-warning-shake shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#c26d00] anim-pulse-badge" />
               缺纸
             </span>
           )}
           {isGapLocked && (
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#EEF7EE] text-[#2C682C] border border-[#C6E2C6] shadow-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2C682C]" />
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#EEF7EE] text-[#2b593f] border border-[#C6E2C6] shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f]" />
               已标定
             </span>
           )}
@@ -1030,8 +1030,8 @@ export const PrinterCard: React.FC<PrinterCardProps> = ({
             title={isPinned ? '已固定展开控制面板 (点击恢复悬停翻页)' : '固定展开控制面板'}
             className={`w-6 h-6 rounded-[2px] border flex items-center justify-center cursor-pointer transition-colors ${
               isPinned
-                ? 'bg-[#006494] text-white border-[#006494]'
-                : 'bg-white text-[#A8A6A1] hover:text-[#5A5854] border-[#E2E2DF]'
+                ? 'bg-[#3f4a5b] text-white border-[#3f4a5b]'
+                : 'bg-white text-[#8a9096] hover:text-[#5A5854] border-[#E2E2DF]'
             }`}
           >
             <Pin size={11} className={isPinned ? 'rotate-45' : ''} />

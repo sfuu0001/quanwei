@@ -48,13 +48,13 @@ export const CartCategoryTreeCards: React.FC<CartCategoryTreeCardsProps> = ({
       {/* Title Bar with Clean Typography */}
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-2">
-          <div className="w-5 h-5 rounded-md bg-neutral-900 text-amber-400 flex items-center justify-center shadow-2xs">
+          <div className="w-5 h-5 rounded-md bg-[#111827] text-[#c99b3a] flex items-center justify-center shadow-2xs">
             <Layers className="w-3.2 h-3.2" />
           </div>
-          <h3 className="text-xs sm:text-sm font-black text-neutral-900 tracking-tight">
+          <h3 className="text-xs sm:text-sm font-black text-[#111827] tracking-tight">
             餐车品类推荐
           </h3>
-          <span className="text-[10px] text-neutral-400 font-medium hidden sm:inline">
+          <span className="text-[10px] text-[#A8A6A1] font-medium hidden sm:inline">
             精选现制风味 · 快速点单
           </span>
         </div>
@@ -63,7 +63,7 @@ export const CartCategoryTreeCards: React.FC<CartCategoryTreeCardsProps> = ({
           <button
             type="button"
             onClick={onGoToMenu}
-            className="text-[11px] font-bold text-neutral-600 hover:text-black flex items-center gap-0.5 cursor-pointer group transition-colors"
+            className="text-[11px] font-bold text-[#71767B] hover:text-black flex items-center gap-0.5 cursor-pointer group transition-colors"
           >
             <span>完整菜单</span>
             <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -93,27 +93,27 @@ export const CartCategoryTreeCards: React.FC<CartCategoryTreeCardsProps> = ({
               }}
               className={`rounded-2xl border transition duration-normal cursor-pointer overflow-hidden flex flex-col justify-between ${
                 isExpanded
-                  ? 'bg-white border-neutral-900 shadow-md ring-1 ring-neutral-900/15'
-                  : 'bg-white hover:bg-neutral-50/80 border-[#e5e5e2] hover:border-neutral-400 shadow-2xs'
+                  ? 'bg-white border-[#111827] shadow-md ring-1 ring-[#111827]/15'
+                  : 'bg-white hover:bg-[#FCFCFB]/80 border-[#e2e2df] hover:border-[#A8A6A1] shadow-2xs'
               }`}
             >
               {/* Card Header & Content */}
               <div className="p-3 sm:p-3.5 space-y-2">
                 {/* Top Row: Icon + Badges */}
                 <div className="flex items-center justify-between gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-neutral-100 border border-neutral-200/80 flex items-center justify-center text-base shrink-0 shadow-2xs">
+                  <div className="w-8 h-8 rounded-xl bg-[#F6F6F4] border border-[#E2E2DF]/80 flex items-center justify-center text-base shrink-0 shadow-2xs">
                     {cat.icon}
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0">
                     {cat.badge && (
-                      <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-900 border border-amber-200/80 whitespace-nowrap">
+                      <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-md bg-[#fdf6e3] text-[#6b3900] border border-[#ecd9a8]/80 whitespace-nowrap">
                         {cat.badge}
                       </span>
                     )}
                     <ChevronDown
-                      className={`w-3.5 h-3.5 text-neutral-400 transition-transform duration-normal ${
-                        isExpanded ? 'rotate-180 text-neutral-900' : ''
+                      className={`w-3.5 h-3.5 text-[#A8A6A1] transition-transform duration-normal ${
+                        isExpanded ? 'rotate-180 text-[#111827]' : ''
                       }`}
                     />
                   </div>
@@ -121,16 +121,16 @@ export const CartCategoryTreeCards: React.FC<CartCategoryTreeCardsProps> = ({
 
                 {/* Category Title & English */}
                 <div>
-                  <h4 className="text-xs sm:text-[13px] font-black text-neutral-900 leading-tight">
+                  <h4 className="text-xs sm:text-[13px] font-black text-[#111827] leading-tight">
                     {cat.name}
                   </h4>
-                  <p className="text-[10px] text-neutral-400 tabular-nums mt-0.5 truncate">
+                  <p className="text-[10px] text-[#A8A6A1] tabular-nums mt-0.5 truncate">
                     {cat.enName}
                   </p>
                 </div>
 
                 {/* Clean Description */}
-                <p className="text-[11px] text-neutral-600 line-clamp-1 leading-relaxed">
+                <p className="text-[11px] text-[#71767B] line-clamp-1 leading-relaxed">
                   {cat.desc}
                 </p>
 
@@ -145,20 +145,20 @@ export const CartCategoryTreeCards: React.FC<CartCategoryTreeCardsProps> = ({
                           e.stopPropagation();
                           onGoToCategory?.(cat.id, sub.id);
                         }}
-                        className="px-1.5 py-0.5 rounded-md bg-neutral-100 hover:bg-neutral-200 text-neutral-700 hover:text-black text-[10px] font-medium transition-colors truncate max-w-[120px]"
+                        className="px-1.5 py-0.5 rounded-md bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] hover:text-black text-[10px] font-medium transition-colors truncate max-w-[120px]"
                       >
                         {sub.name.replace(/全部|经典/g, '') || sub.name}
                       </button>
                     ))}
                     {!isExpanded && cat.subCategories.length > 3 && (
-                      <span className="px-1 py-0.5 text-[9.5px] text-neutral-400 tabular-nums">
+                      <span className="px-1 py-0.5 text-[9.5px] text-[#A8A6A1] tabular-nums">
                         +{cat.subCategories.length - 3}
                       </span>
                     )}
                   </div>
                 ) : (
                   <div className="pt-1">
-                    <span className="inline-block px-1.5 py-0.5 rounded-md bg-neutral-100 text-neutral-600 text-[10px]">
+                    <span className="inline-block px-1.5 py-0.5 rounded-md bg-[#F6F6F4] text-[#71767B] text-[10px]">
                       {cat.tagline ? cat.tagline.split('·')[0] : '黑曜石招牌现制'}
                     </span>
                   </div>
@@ -172,29 +172,29 @@ export const CartCategoryTreeCards: React.FC<CartCategoryTreeCardsProps> = ({
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.18 }}
-                      className="pt-2.5 border-t border-neutral-100 space-y-1.5"
+                      className="pt-2.5 border-t border-[#F6F6F4] space-y-1.5"
                     >
-                      <div className="flex items-center justify-between text-[10px] font-bold text-neutral-400">
+                      <div className="flex items-center justify-between text-[10px] font-bold text-[#A8A6A1]">
                         <span>招牌现制菜品</span>
-                        <span className="text-neutral-500">点击 + 快速加购</span>
+                        <span className="text-[#8A9096]">点击 + 快速加购</span>
                       </div>
                       <div className="space-y-1">
                         {categoryDishes.map((dish) => (
                           <div
                             key={`tree-dish-${dish.id}`}
-                            className="flex items-center justify-between gap-1.5 bg-neutral-50 p-1.5 rounded-xl border border-neutral-200/60 hover:bg-white hover:border-neutral-300 transition-colors"
+                            className="flex items-center justify-between gap-1.5 bg-[#FCFCFB] p-1.5 rounded-xl border border-[#E2E2DF]/60 hover:bg-white hover:border-[#D3D1CB] transition-colors"
                           >
                             <div className="flex items-center gap-1.5 min-w-0">
                               <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                                 src={matchDishImageUrl({ name: dish.name, imageUrl: dish.imageUrl })}
                                 alt={dish.name}
-                                className="w-7 h-7 rounded-lg object-cover border border-neutral-200 shrink-0"
+                                className="w-7 h-7 rounded-lg object-cover border border-[#E2E2DF] shrink-0"
                               />
                               <div className="min-w-0">
-                                <p className="text-[11px] font-bold text-neutral-900 truncate">
+                                <p className="text-[11px] font-bold text-[#111827] truncate">
                                   {dish.name}
                                 </p>
-                                <span className="text-[10px] tabular-nums font-bold text-neutral-800">
+                                <span className="text-[10px] tabular-nums font-bold text-[#37352F]">
                                   ¥{dish.price}
                                 </span>
                               </div>
@@ -205,8 +205,8 @@ export const CartCategoryTreeCards: React.FC<CartCategoryTreeCardsProps> = ({
                               onClick={(e) => handleAddDishClick(dish, e)}
                               className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold transition cursor-pointer shrink-0 shadow-2xs ${
                                 addedDishId === dish.id
-                                  ? 'bg-emerald-600 text-white'
-                                  : 'bg-neutral-900 hover:bg-black text-white active:scale-95'
+                                  ? 'bg-[#2b593f] text-white'
+                                  : 'bg-[#111827] hover:bg-black text-white active:scale-95'
                               }`}
                               title="加入餐车"
                             >
@@ -225,8 +225,8 @@ export const CartCategoryTreeCards: React.FC<CartCategoryTreeCardsProps> = ({
               </div>
 
               {/* Bottom Quick Action Footer */}
-              <div className="px-3 py-2 bg-neutral-50 border-t border-neutral-100 flex items-center justify-between text-[10.5px]">
-                <span className="text-neutral-400 font-medium">
+              <div className="px-3 py-2 bg-[#FCFCFB] border-t border-[#F6F6F4] flex items-center justify-between text-[10.5px]">
+                <span className="text-[#A8A6A1] font-medium">
                   {subCount > 0 ? `${subCount} 个分类子项` : '招牌直达'}
                 </span>
                 <button
@@ -235,7 +235,7 @@ export const CartCategoryTreeCards: React.FC<CartCategoryTreeCardsProps> = ({
                     e.stopPropagation();
                     onGoToCategory?.(cat.id);
                   }}
-                  className="font-bold text-neutral-900 hover:text-black flex items-center gap-0.5 cursor-pointer group"
+                  className="font-bold text-[#111827] hover:text-black flex items-center gap-0.5 cursor-pointer group"
                 >
                   <span>进入分类</span>
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />

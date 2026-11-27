@@ -615,7 +615,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                   <span className="font-headline-sm text-[#111827] whitespace-nowrap">
                     功能导航
                   </span>
-                  <span className="px-1.5 py-0.5 rounded-[2px] bg-[#006494] text-white text-[9.5px] font-bold leading-none tabular-nums whitespace-nowrap">
+                  <span className="px-1.5 py-0.5 rounded-[2px] bg-[#3f4a5b] text-white text-[9.5px] font-bold leading-none tabular-nums whitespace-nowrap">
                     {tabsConfig.length}模块
                   </span>
                 </div>
@@ -679,7 +679,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                 icon={Search}
                 wrapperClassName="absolute left-2.5 pointer-events-none z-10"
                 className={`w-3.5 h-3.5 transition-colors duration-150 ${
-                  isSearchFocused ? 'text-[#006494]' : 'text-[#71767B]'
+                  isSearchFocused ? 'text-[#3f4a5b]' : 'text-[#71767B]'
                 }`}
                 drawKey={searchDrawKey}
                 staggerMs={55}
@@ -703,12 +703,12 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                   }
                 }}
                 placeholder="搜索模块名称 / 编码..."
-                className="w-full pl-8 pr-7 py-1.5 bg-[#F6F6F4] focus:bg-[#FCFCFB] border border-[#E2E2DF] focus:border-[#006494] rounded-[3px] font-label-micro text-[#111827] placeholder:text-[#8A9096] outline-none transition-colors"
+                className="w-full pl-8 pr-7 py-1.5 bg-[#F6F6F4] focus:bg-[#FCFCFB] border border-[#E2E2DF] focus:border-[#3f4a5b] rounded-[3px] font-label-micro text-[#111827] placeholder:text-[#8A9096] outline-none transition-colors"
               />
               {/* Bottom Search Focus Hairline Trace */}
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#006494] origin-left transition-transform duration-200 ease-out ${
+                className={`pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#3f4a5b] origin-left transition-transform duration-200 ease-out ${
                   isSearchFocused ? 'scale-x-100' : 'scale-x-0'
                 }`}
               />
@@ -722,7 +722,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                     transition={{ duration: 0.14, ease: PRECISION_EASE }}
                     className="absolute right-2 flex items-center gap-1"
                   >
-                    <span className="text-[9.5px] tabular-nums text-[#006494] bg-[#E8F3FA] px-1 py-0.5 rounded-[2px] leading-none">
+                    <span className="text-[9.5px] tabular-nums text-[#3f4a5b] bg-[#E8F3FA] px-1 py-0.5 rounded-[2px] leading-none">
                       {filteredTabs.length}
                     </span>
                     <button
@@ -786,7 +786,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                       isActiveCat
                         ? 'text-white border-[#001020]'
                         : isScrollLinked
-                        ? 'specular-card bg-[#E8F3FA] text-[#006494] border-[#006494]'
+                        ? 'specular-card bg-[#E8F3FA] text-[#3f4a5b] border-[#3f4a5b]'
                         : 'specular-card bg-[#F8F8F6] hover:bg-[#EAEAE8] text-[#71767B] hover:text-[#111827] border-[#E2E2DF]'
                     }`}
                   >
@@ -802,7 +802,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                       <motion.span
                         layoutId={`cat-spy-${instanceKey}`}
                         transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                        className="absolute bottom-0 left-1 right-1 h-[2px] bg-[#006494] rounded-full z-10"
+                        className="absolute bottom-0 left-1 right-1 h-[2px] bg-[#3f4a5b] rounded-full z-10"
                       />
                     )}
                     <span className="relative z-10 inline-flex items-center gap-1">
@@ -828,7 +828,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
             className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] bg-[#E2E2DF]/40 z-30"
           >
             <div
-              className="h-full origin-left bg-gradient-to-r from-[#006494] to-[#3BB4FE] transition-transform duration-100 ease-out"
+              className="h-full origin-left bg-gradient-to-r from-[#3f4a5b] to-[#3BB4FE] transition-transform duration-100 ease-out"
               style={{ transform: `scaleX(${Math.max(0.04, scrollPercentage / 100)})` }}
             />
           </div>
@@ -847,7 +847,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
               title="向上滚动"
               aria-label="向上滚动"
             >
-              <ChevronUp className="w-3 h-3 text-[#006494] scroll-hint-up" />
+              <ChevronUp className="w-3 h-3 text-[#3f4a5b] scroll-hint-up" />
             </motion.button>
           )}
         </AnimatePresence>
@@ -931,10 +931,10 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                             isRevealed ? 'brick-enter' : 'brick-hidden'
                           } ${
                             isSelected
-                              ? 'bg-[#FCFCFB] border-transparent text-[#006494]'
+                              ? 'bg-[#FCFCFB] border-transparent text-[#3f4a5b]'
                               : isRestricted
                               ? 'bg-[#F6F6F4] border-[#E2E2DF] text-[#8A9096] hover:border-[#CCCCCC]'
-                              : 'bg-[#FCFCFB] border-[#E2E2DF] text-[#111827] hover:border-[#006494] hover:bg-[#F5F8FA]'
+                              : 'bg-[#FCFCFB] border-[#E2E2DF] text-[#111827] hover:border-[#3f4a5b] hover:bg-[#F5F8FA]'
                           }`}
                         >
                           <span className="specular-sweep" aria-hidden="true" />
@@ -958,7 +958,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                                   height="38.5"
                                   rx="2.5"
                                   fill="none"
-                                  stroke="#006494"
+                                  stroke="#3f4a5b"
                                   strokeWidth="1.25"
                                   pathLength={1}
                                   className="svg-border-trace"
@@ -978,14 +978,14 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                             breathe={isSelected}
                           />
                           {isRestricted && (
-                            <Lock className="w-2.5 h-2.5 text-[#C26D00] absolute top-1 left-1 z-10" />
+                            <Lock className="w-2.5 h-2.5 text-[#c26d00] absolute top-1 left-1 z-10" />
                           )}
                           {tab.badge !== undefined && tab.badge > 0 && (
                             <span
                               className={`absolute -top-1 -right-1 min-w-[14px] h-[14px] px-1 rounded-[2px] text-[9.5px] font-bold tabular-nums flex items-center justify-center z-10 ${
                                 tab.badgeAlert
                                   ? 'bg-[#D32F2F] text-white live-alert-pulse'
-                                  : 'bg-[#006494] text-white'
+                                  : 'bg-[#3f4a5b] text-white'
                               }`}
                             >
                               {tab.badge}
@@ -1008,7 +1008,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                   type="button"
                   onClick={() => toggleCategory(cat)}
                   disabled={selectedCategory !== 'all'}
-                  className={`sticky top-0 z-10 w-full px-3 py-1.5 bg-[#F4F4F2]/95 backdrop-blur-xs border-b border-[#E2E2DF] ${
+                  className={`sticky top-0 z-10 w-full px-3 py-1.5 bg-[#f6f6f4]/95 backdrop-blur-xs border-b border-[#E2E2DF] ${
                     catIdx > 0 ? 'border-t' : ''
                   } ${
                     isPinnedCat ? 'sticky-header-shadow' : ''
@@ -1021,7 +1021,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                     aria-hidden="true"
                     style={{ animationDelay: `${catIdx * 45}ms` }}
                     className={`pointer-events-none absolute bottom-0 left-0 right-0 h-[1px] line-trace-x ${
-                      isPinnedCat ? 'bg-[#006494]/60' : 'bg-[#006494]/25'
+                      isPinnedCat ? 'bg-[#3f4a5b]/60' : 'bg-[#3f4a5b]/25'
                     }`}
                   />
                   <div className="flex items-center gap-2 min-w-0">
@@ -1029,7 +1029,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                       key={`cat-bar-${cat}-${animEpoch}`}
                       style={{ animationDelay: `${catIdx * 45}ms` }}
                       className={`w-[3px] h-3.5 rounded-[2px] shrink-0 bar-trace-y transition-colors duration-150 ${
-                        isPinnedCat ? 'bg-[#006494]' : 'bg-[#001020]'
+                        isPinnedCat ? 'bg-[#3f4a5b]' : 'bg-[#001020]'
                       }`}
                     />
                     <span className="font-label-sm text-[#111827] truncate">
@@ -1116,12 +1116,15 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                               title={`${cellIndex} · ${tab.label} · ${tab.category}${
                                 isRestricted ? '（已锁定：需更高权限或店长放行）' : ''
                               }`}
-                              className={`specular-card w-full h-[68px] rounded-[3px] border flex flex-col items-center justify-between px-1.5 pt-1.5 pb-2 transition-colors duration-150 select-none relative overflow-hidden ${isRestricted ? 'cursor-not-allowed' : 'cursor-pointer'} focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#006494] ${
+                              className={`specular-card w-full h-[68px] rounded-[3px] border flex flex-col items-center justify-between px-1.5 pt-1.5 pb-2 transition-colors duration-150 select-none relative overflow-hidden ${isRestricted ? 'cursor-not-allowed' : 'cursor-pointer'} focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#3f4a5b] ${
                                 isSelected
-                                  ? 'bg-[#FCFCFB] border-transparent'
+                                  ? /* 选中用「浅蓝填充 + 品牌蓝描边」而不是纯白底：
+                                       纯白底只留一圈细线，缩在网格里看不出选中；
+                                       而右上角的置顶图钉也是蓝色小方块，填充态才分得清谁是真选中。 */
+                                    'bg-[#F1F7FB] border-[#3f4a5b]/35'
                                   : isRestricted
                                   ? 'bg-[#F6F6F4] border-[#E2E2DF] hover:border-[#CCCCCC] opacity-70'
-                                  : 'bg-[#FCFCFB] border-[#E2E2DF] hover:border-[#006494]/70 hover:bg-[#F5F8FA]'
+                                  : 'bg-[#FCFCFB] border-[#E2E2DF] hover:border-[#3f4a5b]/70 hover:bg-[#F5F8FA]'
                               }`}
                             >
                               {/* Specular Diagonal Mirror Sheen */}
@@ -1138,7 +1141,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                               {!isSelected && (
                                 <span
                                   aria-hidden="true"
-                                  className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] bg-[#006494]/65 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-200 ease-out"
+                                  className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] bg-[#3f4a5b]/65 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-200 ease-out"
                                 />
                               )}
 
@@ -1164,7 +1167,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                                       height="66.5"
                                       rx="2.5"
                                       fill="none"
-                                      stroke="#006494"
+                                      stroke="#3f4a5b"
                                       strokeWidth="1.25"
                                       vectorEffect="non-scaling-stroke"
                                       pathLength={1}
@@ -1206,10 +1209,10 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                                 wrapperClassName="relative z-10"
                                 className={`w-4 h-4 shrink-0 transition-colors duration-150 ${
                                   isSelected
-                                    ? 'text-[#006494]'
+                                    ? 'text-[#3f4a5b]'
                                     : isRestricted
                                     ? 'text-[#8A9096]'
-                                    : 'text-[#111827] group-hover:text-[#006494]'
+                                    : 'text-[#111827] group-hover:text-[#3f4a5b]'
                                 }`}
                                 drawKey={`${animEpoch}-${redrawCount}`}
                                 paused={!isRevealed}
@@ -1224,7 +1227,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                               <span
                                 className={`w-full text-center text-[11px] leading-[15px] tracking-[0.01em] truncate transition-colors duration-150 relative z-10 ${
                                   isSelected
-                                    ? 'font-semibold text-[#006494]'
+                                    ? 'font-semibold text-[#3f4a5b]'
                                     : isRestricted
                                     ? 'font-normal text-[#8A9096]'
                                     : 'font-medium text-[#111827]'
@@ -1240,7 +1243,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                                 title="岗位受限: 需更高权限或店长临时放行"
                                 className={`pointer-events-none absolute top-1.5 right-1.5 z-20 flex items-center justify-center ${
                                   onTogglePinTab ? 'group-hover:opacity-0 transition-opacity' : ''
-                                } text-[#C26D00]`}
+                                } text-[#c26d00]`}
                               >
                                 <Lock className="w-2.5 h-2.5" />
                               </span>
@@ -1249,7 +1252,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                             {isRestricted && (isPinned || hasBadge) && (
                               <span
                                 title="岗位受限"
-                                className="pointer-events-none absolute top-1.5 left-6 z-20 text-[#C26D00]"
+                                className="pointer-events-none absolute top-1.5 left-6 z-20 text-[#c26d00]"
                               >
                                 <Lock className="w-2.5 h-2.5" />
                               </span>
@@ -1264,7 +1267,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                                   tab.badgeAlert
                                     ? 'bg-[#D32F2F] text-white live-alert-pulse'
                                     : isSelected
-                                    ? 'bg-[#006494] text-white'
+                                    ? 'bg-[#3f4a5b] text-white'
                                     : 'bg-[#EAEAE8] text-[#111827]'
                                 }`}
                               >
@@ -1282,14 +1285,16 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                                   onTogglePinTab(tab.id);
                                 }}
                                 className={`absolute top-1 right-1 z-20 w-4 h-4 rounded-[2px] flex items-center justify-center transition-opacity cursor-pointer ${
+                                  /* 有告警数徽章时，置顶图钉不再常驻（两者都在右上角，会重叠）；
+                                     改为悬停时临时浮现，徽章位置让给告警数。 */
                                   isPinned
                                     ? hasBadge
-                                      ? 'opacity-0 group-hover:opacity-100'
+                                      ? 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100'
                                       : 'opacity-100'
                                     : 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100'
                                 } ${
                                   isPinned
-                                    ? 'text-[#006494] bg-[#E8F3FA] border border-[#006494]/40'
+                                    ? 'text-[#3f4a5b] bg-[#E8F3FA] border border-[#3f4a5b]/40'
                                     : 'text-[#71767B] hover:text-[#111827] hover:bg-[#EAEAE8]'
                                 }`}
                                 title={isPinned ? '取消固定常用模块' : '固定到顶部快捷栏'}
@@ -1340,7 +1345,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                   setSearchQuery('');
                   handleSelectCategory('all');
                 }}
-                className="text-[11px] font-bold text-[#006494] hover:underline underline-offset-2 cursor-pointer"
+                className="text-[11px] font-bold text-[#3f4a5b] hover:underline underline-offset-2 cursor-pointer"
               >
                 重置筛选
               </button>
@@ -1362,7 +1367,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                 title="向下滚动查看更多模块"
                 aria-label="向下滚动"
               >
-                <ChevronDown className="w-3 h-3 text-[#006494] scroll-hint-down" />
+                <ChevronDown className="w-3 h-3 text-[#3f4a5b] scroll-hint-down" />
               </motion.button>
             </div>
           )}
@@ -1382,7 +1387,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                 className={`absolute left-0 right-0 rounded-full transition-[top,background-color] duration-75 ${
                   isDragging
                     ? 'bg-[#3BB4FE] scroll-thumb-glow'
-                    : 'bg-[#006494] scroll-thumb-glow'
+                    : 'bg-[#3f4a5b] scroll-thumb-glow'
                 }`}
                 style={{
                   height: `${scrollThumbMetrics.heightPct}%`,
@@ -1444,7 +1449,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                   exit={{ opacity: 0, y: -3 }}
                   transition={{ duration: 0.14 }}
                   className={` text-[10px] font-bold uppercase shrink-0 inline-flex items-center gap-1.5 ${
-                    activeAccessCheck.allowed ? 'text-[#006494]' : 'text-[#C26D00]'
+                    activeAccessCheck.allowed ? 'text-[#3f4a5b]' : 'text-[#c26d00]'
                   }`}
                 >
                   <span className="relative flex items-center justify-center w-1.5 h-1.5">
@@ -1453,7 +1458,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                     )}
                     <span
                       className={`w-1.5 h-1.5 rounded-full ${
-                        activeAccessCheck.allowed ? 'bg-[#3BB4FE]' : 'bg-[#C26D00]'
+                        activeAccessCheck.allowed ? 'bg-[#3BB4FE]' : 'bg-[#c26d00]'
                       }`}
                     />
                   </span>
@@ -1482,7 +1487,7 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
               </span>
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  activeAccessCheck.allowed ? 'bg-[#3BB4FE]' : 'bg-[#C26D00]'
+                  activeAccessCheck.allowed ? 'bg-[#3BB4FE]' : 'bg-[#c26d00]'
                 }`}
               />
             </motion.button>
@@ -1530,10 +1535,10 @@ export const MerchantSidebar: React.FC<MerchantSidebarProps> = ({
                 <div className="text-[11px] font-bold text-[#111827] flex items-center gap-1.5">
                   <span>{hoveredRailItem.tab.label}</span>
                   {hoveredRailItem.isRestricted && (
-                    <span className="text-[9.5px] font-normal text-[#C26D00]">受限</span>
+                    <span className="text-[9.5px] font-normal text-[#c26d00]">受限</span>
                   )}
                   {hoveredRailItem.isPinned && (
-                    <span className="text-[9.5px] font-normal text-[#006494]">已置顶</span>
+                    <span className="text-[9.5px] font-normal text-[#3f4a5b]">已置顶</span>
                   )}
                 </div>
                 <div className="text-[9.5px] text-[#71767B]">

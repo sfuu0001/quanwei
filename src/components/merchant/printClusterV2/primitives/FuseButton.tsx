@@ -77,8 +77,8 @@ const TONES: Record<FuseTone, ToneToken> = {
     firedBg: 'bg-[#edf3ec]'
   },
   danger: {
-    fuse: '#e11d48',
-    spark: '#fb923c',
+    fuse: '#a01616',
+    spark: '#c99b3a',
     wash: 'rgba(225, 29, 72, 0.07)',
     idleText: 'text-[#881313]',
     idleBorder: 'border-[#f0c9c6]',
@@ -89,7 +89,7 @@ const TONES: Record<FuseTone, ToneToken> = {
     firedBg: 'bg-[#fdf0ef]'
   },
   success: {
-    fuse: '#059669',
+    fuse: '#2b593f',
     spark: '#facc15',
     wash: 'rgba(5, 150, 105, 0.07)',
     idleText: 'text-[#244c35]',

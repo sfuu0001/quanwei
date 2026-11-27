@@ -161,7 +161,7 @@ export const CouponWalletPanel: React.FC<CouponWalletPanelProps> = ({
           <button
             type="button"
             onClick={onBackToMenu}
-            className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white text-black text-[10.5px] font-bold cursor-pointer hover:bg-neutral-200 transition-colors"
+            className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white text-black text-[10.5px] font-bold cursor-pointer hover:bg-[#E2E2DF] transition-colors"
           >
             去使用
             <ArrowRight className="w-3 h-3" />
@@ -208,11 +208,11 @@ export const CouponWalletPanel: React.FC<CouponWalletPanelProps> = ({
               className={`px-3 py-1.5 rounded-full text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                 isActive
                   ? 'bg-[#181818] text-white shadow-xs'
-                  : 'bg-white text-gray-500 border border-[#E2E4E8] hover:border-[#c9cbce]'
+                  : 'bg-white text-[#8A9096] border border-[#E2E4E8] hover:border-[#c9cbce]'
               }`}
             >
               <span>{t.label}</span>
-              <span className={`tabular-nums text-[9.5px] px-1.5 py-px rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-neutral-100 text-gray-400'}`}>
+              <span className={`tabular-nums text-[9.5px] px-1.5 py-px rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-[#F6F6F4] text-[#A8A6A1]'}`}>
                 {n}
               </span>
             </button>
@@ -230,19 +230,19 @@ export const CouponWalletPanel: React.FC<CouponWalletPanelProps> = ({
             transition={{ duration: 0.3 }}
             className="rounded-2xl border border-[#E2E4E8] bg-white px-6 py-10 flex flex-col items-center justify-center text-center gap-3"
           >
-            <div className="w-14 h-14 rounded-2xl bg-neutral-100 flex items-center justify-center text-[#787770]">
+            <div className="w-14 h-14 rounded-2xl bg-[#F6F6F4] flex items-center justify-center text-[#71767b]">
               <Ticket className="w-7 h-7" strokeWidth={1.6} />
             </div>
             <div>
               <div className="text-[13px] font-bold text-black">券包还是空的</div>
-              <p className="text-[11px] text-[#787770] mt-1 leading-relaxed">
+              <p className="text-[11px] text-[#71767b] mt-1 leading-relaxed">
                 领取商家优惠券后，结算时选择即可立减
               </p>
             </div>
             <button
               type="button"
               onClick={onBackToMenu}
-              className="mt-1 px-4 py-2 bg-black text-white text-[11px] font-semibold rounded-xl hover:bg-neutral-800 transition-colors cursor-pointer inline-flex items-center gap-1.5"
+              className="mt-1 px-4 py-2 bg-black text-white text-[11px] font-semibold rounded-xl hover:bg-[#37352F] transition-colors cursor-pointer inline-flex items-center gap-1.5"
             >
               回菜单逛逛
               <ArrowRight className="w-3 h-3" />
@@ -255,8 +255,8 @@ export const CouponWalletPanel: React.FC<CouponWalletPanelProps> = ({
             transition={{ duration: 0.3 }}
             className="rounded-2xl border border-dashed border-[#E2E4E8] bg-white px-6 py-9 flex flex-col items-center justify-center text-center gap-2"
           >
-            <RefreshCw className="w-5 h-5 text-gray-300" />
-            <div className="text-[11.5px] text-gray-400">
+            <RefreshCw className="w-5 h-5 text-[#D3D1CB]" />
+            <div className="text-[11.5px] text-[#A8A6A1]">
               {activeTab === 'used' ? '还没有使用过的券' : activeTab === 'expired' ? '没有过期或作废的券' : '暂无可用券'}
             </div>
           </motion.div>
@@ -275,13 +275,13 @@ export const CouponWalletPanel: React.FC<CouponWalletPanelProps> = ({
                 className={`relative flex rounded-2xl overflow-hidden border transition-colors ${
                   isAvailable
                     ? 'border-[#E2E4E8] bg-white shadow-2xs'
-                    : 'border-[#ECEEF1] bg-neutral-50/80'
+                    : 'border-[#ECEEF1] bg-[#FCFCFB]/80'
                 }`}
               >
                 {/* 左侧票根面额区 */}
                 <div
                   className={`w-[92px] shrink-0 flex flex-col items-center justify-center gap-0.5 relative ${
-                    isAvailable ? 'bg-[#181818] text-white' : 'bg-neutral-200 text-gray-400'
+                    isAvailable ? 'bg-[#181818] text-white' : 'bg-[#E2E2DF] text-[#A8A6A1]'
                   }`}
                 >
                   {c?.badgeText && isAvailable && (
@@ -292,43 +292,43 @@ export const CouponWalletPanel: React.FC<CouponWalletPanelProps> = ({
                   <span className={`font-bold tabular-nums leading-none ${isAvailable ? 'text-[20px] mt-2' : 'text-[18px]'}`}>
                     {renderCouponValue(rec)}
                   </span>
-                  <span className={`text-[9px] leading-tight ${isAvailable ? 'text-white/70' : 'text-gray-400'}`}>
+                  <span className={`text-[9px] leading-tight ${isAvailable ? 'text-white/70' : 'text-[#A8A6A1]'}`}>
                     {renderThreshold(rec)}
                   </span>
                 </div>
 
                 {/* 打孔虚线分隔 */}
                 <div className="relative w-px">
-                  <div className={`absolute inset-y-0 left-0 border-l border-dashed ${isAvailable ? 'border-white/25' : 'border-neutral-300'}`} />
-                  <span className={`absolute -top-1.5 -left-[7px] w-3.5 h-3.5 rounded-full ${isAvailable ? 'bg-white' : 'bg-neutral-100'}`} />
-                  <span className={`absolute -bottom-1.5 -left-[7px] w-3.5 h-3.5 rounded-full ${isAvailable ? 'bg-white' : 'bg-neutral-100'}`} />
+                  <div className={`absolute inset-y-0 left-0 border-l border-dashed ${isAvailable ? 'border-white/25' : 'border-[#D3D1CB]'}`} />
+                  <span className={`absolute -top-1.5 -left-[7px] w-3.5 h-3.5 rounded-full ${isAvailable ? 'bg-white' : 'bg-[#F6F6F4]'}`} />
+                  <span className={`absolute -bottom-1.5 -left-[7px] w-3.5 h-3.5 rounded-full ${isAvailable ? 'bg-white' : 'bg-[#F6F6F4]'}`} />
                 </div>
 
                 {/* 右侧信息区 */}
                 <div className="flex-1 min-w-0 px-3 py-2.5 flex flex-col justify-between gap-1.5">
                   <div className="min-w-0">
-                    <div className={`text-[12px] font-bold truncate ${isAvailable ? 'text-black' : 'text-gray-400'}`}>
+                    <div className={`text-[12px] font-bold truncate ${isAvailable ? 'text-black' : 'text-[#A8A6A1]'}`}>
                       {c?.title || '优惠券'}
                     </div>
-                    <div className={`text-[9.5px] mt-0.5 truncate ${isAvailable ? 'text-[#787770]' : 'text-gray-400'}`}>
+                    <div className={`text-[9.5px] mt-0.5 truncate ${isAvailable ? 'text-[#71767b]' : 'text-[#A8A6A1]'}`}>
                       {c?.subtitle || '黑曜石流动餐车通用'}
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-2 min-w-0">
                     <div className="min-w-0">
-                      <div className={`text-[9px] tabular-nums ${isAvailable ? 'text-gray-400' : 'text-gray-300'}`}>
+                      <div className={`text-[9px] tabular-nums ${isAvailable ? 'text-[#A8A6A1]' : 'text-[#D3D1CB]'}`}>
                         {fmtExpire(rec)}
                       </div>
                       <button
                         type="button"
                         onClick={() => handleCopyCode(c?.code || '')}
                         title="点击复制券码"
-                        className={`mt-0.5 inline-flex items-center gap-1 text-[9px] font-mono tabular-nums cursor-pointer transition-colors ${
-                          isAvailable ? 'text-[#787770] hover:text-black' : 'text-gray-300 cursor-default'
+                        className={`mt-0.5 inline-flex items-center gap-1 text-[9px] tabular-nums cursor-pointer transition-colors ${
+                          isAvailable ? 'text-[#71767b] hover:text-black' : 'text-[#D3D1CB] cursor-default'
                         }`}
                       >
                         {copiedCode === c?.code ? (
-                          <><Check className="w-2.5 h-2.5 text-green-600" /> 已复制</>
+                          <><Check className="w-2.5 h-2.5 text-[#2b593f]" /> 已复制</>
                         ) : (
                           <><Copy className="w-2.5 h-2.5" /> {c?.code || '----'}</>
                         )}
@@ -338,13 +338,13 @@ export const CouponWalletPanel: React.FC<CouponWalletPanelProps> = ({
                       <button
                         type="button"
                         onClick={onBackToMenu}
-                        className="shrink-0 px-2.5 py-1.5 rounded-lg bg-black text-white text-[10px] font-bold cursor-pointer hover:bg-neutral-800 transition-colors inline-flex items-center gap-1"
+                        className="shrink-0 px-2.5 py-1.5 rounded-lg bg-black text-white text-[10px] font-bold cursor-pointer hover:bg-[#37352F] transition-colors inline-flex items-center gap-1"
                       >
                         去使用
                         <ArrowRight className="w-2.5 h-2.5" />
                       </button>
                     ) : (
-                      <span className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-neutral-200 text-gray-400 text-[9.5px] font-bold">
+                      <span className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[#E2E2DF] text-[#A8A6A1] text-[9.5px] font-bold">
                         {isUsed ? (
                           <>已核销</>
                         ) : isRevoked ? (
@@ -363,9 +363,9 @@ export const CouponWalletPanel: React.FC<CouponWalletPanelProps> = ({
       </div>
 
       {/* ===== 底部规则说明 ===== */}
-      <div className="mx-2 mb-4 sm:mx-3 rounded-xl bg-neutral-50 border border-[#ECEEF1] px-3.5 py-3">
-        <div className="text-[10px] font-bold text-[#787770] mb-1.5">用券说明</div>
-        <ul className="text-[9.5px] text-gray-400 leading-relaxed space-y-1 tabular-nums">
+      <div className="mx-2 mb-4 sm:mx-3 rounded-xl bg-[#FCFCFB] border border-[#ECEEF1] px-3.5 py-3">
+        <div className="text-[10px] font-bold text-[#71767b] mb-1.5">用券说明</div>
+        <ul className="text-[9.5px] text-[#A8A6A1] leading-relaxed space-y-1 tabular-nums">
           <li>· 结算页选择优惠券后自动抵扣，每单限用一张</li>
           <li>· 券码可在扫码核销时出示，或由店员手动输入核销</li>
           <li>· 过期券与作废券不可恢复，请留意券面有效期</li>

@@ -187,20 +187,20 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
   return (
     <div className="space-y-2.5">
       {/* Top Banner with Guide */}
-      <div className="bg-white rounded-[2px] p-3 border border-[#e6e6e4] flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="bg-white rounded-[3px] p-3 border border-[#e2e2df] flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="space-y-0.5 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="w-6 h-6 rounded-[2px] bg-[#fbfbfa] border border-[#e6e6e4] text-[#787774] flex items-center justify-center shrink-0">
+            <div className="w-6 h-6 rounded-[3px] bg-[#fcfcfb] border border-[#e2e2df] text-[#71767b] flex items-center justify-center shrink-0">
               <Sparkles className="w-3.5 h-3.5 text-[#a85b00]" />
             </div>
-            <h2 className="text-xs font-medium text-[#111827] tracking-tight whitespace-nowrap">
+            <h2 className="font-headline-lg-mobile lg:font-headline-lg text-text-prominent uppercase tracking-tight font-bold">
               分类品牌弹窗与类目故事管理中枢
             </h2>
-            <span className="text-[10px] font-medium bg-[#f1f1ef] text-[#787774] border border-[#e6e6e4] px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">
+            <span className="text-[10px] font-medium bg-[#f6f6f4] text-[#71767b] border border-[#e2e2df] px-1.5 py-0.5 rounded-[3px] whitespace-nowrap">
               三大核心品类 + 自定义大类
             </span>
           </div>
-          <p className="text-[11px] text-[#787774] max-w-2xl leading-relaxed">
+          <p className="text-[11px] text-[#71767b] max-w-2xl leading-relaxed">
             管理顾客在客户端切换分类时展示的品牌故事、专属工艺标准及限时优惠。支持设置第一次切换弹出、每次重复切换弹出或每日首次弹出防打扰策略。
           </p>
         </div>
@@ -212,7 +212,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
               resetAllCategorySeenRecords();
               showToast('已重置所有分类的顾客查看记录，刷新客户端或切换分类将重新触发弹窗！');
             }}
-            className="px-2.5 py-1.5 bg-[#fbfbfa] hover:bg-[#f1f1ef] text-[#787774] text-xs font-medium rounded-[2px] border border-[#e6e6e4] transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+            className="px-2.5 py-1.5 bg-[#fcfcfb] hover:bg-[#f6f6f4] text-[#71767b] text-xs font-medium rounded-[3px] border border-[#e2e2df] transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
             title="清除本地浏览缓存记录以便快速测试"
           >
             <RotateCcw className="w-3.5 h-3.5 text-[#a85b00]" />
@@ -221,15 +221,15 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
           <button
             type="button"
             onClick={() => setPreviewConfig(currentConfig)}
-            className="px-2.5 py-1.5 bg-[#fbfbfa] hover:bg-[#f1f1ef] text-[#111827] text-xs font-medium rounded-[2px] border border-[#e6e6e4] transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+            className="px-2.5 py-1.5 bg-[#fcfcfb] hover:bg-[#f6f6f4] text-[#111827] text-xs font-medium rounded-[3px] border border-[#e2e2df] transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
           >
-            <Eye className="w-3.5 h-3.5 text-[#787774]" />
+            <Eye className="w-3.5 h-3.5 text-[#71767b]" />
             <span>预览当前分类弹窗</span>
           </button>
           <button
             type="button"
             onClick={handleSaveAll}
-            className="px-3 py-1.5 bg-[#111827] hover:bg-[#111827] text-white text-xs font-medium rounded-[2px] transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap shadow-xs"
+            className="px-3 py-1.5 bg-[#111827] hover:bg-[#111827] text-white text-xs font-medium rounded-[3px] transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap shadow-xs"
           >
             <Save className="w-3.5 h-3.5" />
             <span>保存全部分类设置</span>
@@ -238,10 +238,10 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
       </div>
 
       {/* Category Tabs Switcher */}
-      <div className="bg-white rounded-[2px] p-2.5 border border-[#e6e6e4] space-y-2">
+      <div className="bg-white rounded-[3px] p-2.5 border border-[#e2e2df] space-y-2">
         <div className="flex items-center justify-between">
-          <div className="text-xs font-medium text-[#787774] flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-[#787774]" />
+          <div className="text-xs font-medium text-[#71767b] flex items-center gap-1.5">
+            <Layers className="w-3.5 h-3.5 text-[#71767b]" />
             <span>选择要配置的大类分类:</span>
           </div>
           <button
@@ -266,7 +266,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
                 className={`px-3 py-1 rounded-full text-xs font-medium transition shrink-0 flex items-center gap-1.5 cursor-pointer bg-white border ${
                   isSelected
                     ? 'border-[#111827] text-[#111827] font-semibold shadow-2xs'
-                    : 'border-[#e6e6e4] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
+                    : 'border-[#e2e2df] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
                 }`}
               >
                 <span>{cfg.categoryIcon || '✨'}</span>
@@ -278,7 +278,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
                   title={isEnabled ? '已启用品牌弹窗' : '已停用'}
                 />
                 {cfg.isCustom && (
-                  <span className="text-[9px] tabular-nums px-1.5 py-0.2 rounded-full bg-[#f1f1ef] text-[#787774] border border-[#e6e6e4]">
+                  <span className="text-[9px] tabular-nums px-1.5 py-0.2 rounded-full bg-[#f6f6f4] text-[#71767b] border border-[#e2e2df]">
                     自建
                   </span>
                 )}
@@ -290,16 +290,16 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
 
       {/* Adding Custom Category Dialog Box */}
       {isAddingNewCategory && (
-        <div className="bg-[#fbfbfa] border border-[#e6e6e4] rounded-[2px] p-3 space-y-2.5">
-          <div className="flex items-center justify-between pb-1.5 border-b border-[#f1f1ef]">
+        <div className="bg-[#fcfcfb] border border-[#e2e2df] rounded-[3px] p-3 space-y-2.5">
+          <div className="flex items-center justify-between pb-1.5 border-b border-[#f6f6f4]">
             <div className="text-xs font-medium text-[#111827] flex items-center gap-1.5">
-              <Plus className="w-3.5 h-3.5 text-[#787774]" />
+              <Plus className="w-3.5 h-3.5 text-[#71767b]" />
               <span>新增自定义大类品牌弹窗配置</span>
             </div>
             <button
               type="button"
               onClick={() => setIsAddingNewCategory(false)}
-              className="text-[#787774] hover:text-[#111827] cursor-pointer"
+              className="text-[#71767b] hover:text-[#111827] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -307,39 +307,39 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label className="text-[10px] font-medium text-[#787774] block mb-1">大类显示名称 (如: 特调清补凉 / 川香卤味)</label>
+              <label className="text-[10px] font-medium text-[#71767b] block mb-1">大类显示名称 (如: 特调清补凉 / 川香卤味)</label>
               <input
                 type="text"
                 value={newCatName}
                 onChange={(e) => setNewCatName(e.target.value)}
                 placeholder="例如: 现熬热汤 / 精酿啤酒"
-                className="w-full text-xs px-2.5 py-1.5 bg-white rounded-[2px] border border-[#e6e6e4] text-[#111827] focus:outline-none focus:border-[#111827]"
+                className="w-full text-xs px-2.5 py-1.5 bg-white rounded-[3px] border border-[#e2e2df] text-[#111827] focus:outline-none focus:border-[#111827]"
               />
             </div>
             <div>
-              <label className="text-[10px] font-medium text-[#787774] block mb-1">大类英文标识码 (唯一编码，可选填)</label>
+              <label className="text-[10px] font-medium text-[#71767b] block mb-1">大类英文标识码 (唯一编码，可选填)</label>
               <input
                 type="text"
                 value={newCatKey}
                 onChange={(e) => setNewCatKey(e.target.value)}
                 placeholder="例如: soups / craft_beer (不填自动生成)"
-                className="w-full text-xs px-2.5 py-1.5 bg-white rounded-[2px] border border-[#e6e6e4] tabular-nums text-[#111827] focus:outline-none focus:border-[#111827]"
+                className="w-full text-xs px-2.5 py-1.5 bg-white rounded-[3px] border border-[#e2e2df] tabular-nums text-[#111827] focus:outline-none focus:border-[#111827]"
               />
             </div>
           </div>
 
-          <div className="flex justify-end gap-2 pt-1 border-t border-[#f1f1ef]">
+          <div className="flex justify-end gap-2 pt-1 border-t border-[#f6f6f4]">
             <button
               type="button"
               onClick={() => setIsAddingNewCategory(false)}
-              className="px-3 py-1.5 rounded-[2px] text-xs font-medium bg-white text-[#787774] border border-[#e6e6e4] hover:bg-[#f1f1ef] cursor-pointer"
+              className="px-3 py-1.5 rounded-[3px] text-xs font-medium bg-white text-[#71767b] border border-[#e2e2df] hover:bg-[#f6f6f4] cursor-pointer"
             >
               取消
             </button>
             <button
               type="button"
               onClick={handleCreateCustomCategory}
-              className="px-3 py-1.5 rounded-[2px] text-xs font-medium bg-[#111827] hover:bg-[#111827] text-white cursor-pointer"
+              className="px-3 py-1.5 rounded-[3px] text-xs font-medium bg-[#111827] hover:bg-[#111827] text-white cursor-pointer"
             >
               确认创建并开始配置
             </button>
@@ -348,9 +348,9 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
       )}
 
       {/* Main Editing Card for Selected Category */}
-      <div className="bg-white rounded-[2px] p-3 border border-[#e6e6e4] space-y-3">
+      <div className="bg-white rounded-[3px] p-3 border border-[#e2e2df] space-y-3">
         {/* Header & Status Toggle */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2.5 border-b border-[#f1f1ef] gap-2.5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2.5 border-b border-[#f6f6f4] gap-2.5">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="text-xl shrink-0">{currentConfig.categoryIcon || '🍢'}</span>
             <div className="min-w-0">
@@ -370,7 +370,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
                   </button>
                 )}
               </div>
-              <p className="text-[10px] text-[#787774] truncate">
+              <p className="text-[10px] text-[#71767b] truncate">
                 分类标识: <code className="tabular-nums text-[#111827]">{currentConfig.categoryId}</code> · 控制顾客进入或切换至该分类时的品牌展示
               </p>
             </div>
@@ -379,12 +379,12 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
           {/* Quick Enable Toggle */}
           <div className="flex items-center gap-3 shrink-0">
             <div className="flex items-center gap-1.5">
-              <span className="text-xs font-medium text-[#787774]">启用品牌弹窗:</span>
+              <span className="text-xs font-medium text-[#71767b]">启用品牌弹窗:</span>
               <input
                 type="checkbox"
                 checked={currentConfig.enabled}
                 onChange={(e) => updateCurrentConfig({ enabled: e.target.checked })}
-                className="w-3.5 h-3.5 accent-[#111827] rounded-[2px] cursor-pointer"
+                className="w-3.5 h-3.5 accent-[#111827] rounded-[3px] cursor-pointer"
               />
             </div>
             <button
@@ -393,7 +393,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
                 resetSingleCategorySeenRecord(currentConfig.categoryId);
                 showToast(`已重置【${currentConfig.categoryName}】查看记录`);
               }}
-              className="px-2 py-1 text-xs font-medium text-[#787774] hover:text-[#111827] bg-[#fbfbfa] hover:bg-[#f1f1ef] rounded-[2px] border border-[#e6e6e4] transition-colors cursor-pointer whitespace-nowrap"
+              className="px-2 py-1 text-xs font-medium text-[#71767b] hover:text-[#111827] bg-[#fcfcfb] hover:bg-[#f6f6f4] rounded-[3px] border border-[#e2e2df] transition-colors cursor-pointer whitespace-nowrap"
             >
               清除本类目查看记录
             </button>
@@ -403,7 +403,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
         {/* 1. Trigger Policy Mode */}
         <div className="space-y-1.5">
           <label className="text-xs font-medium text-[#111827] flex items-center gap-1">
-            <SlidersHorizontal className="w-3.5 h-3.5 text-[#787774]" />
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[#71767b]" />
             <span>切换分类时触发策略 (核心防打扰机制):</span>
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
@@ -439,24 +439,24 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
                   key={mode.id}
                   type="button"
                   onClick={() => updateCurrentConfig({ triggerMode: mode.id })}
-                  className={`p-2.5 rounded-[2px] border text-left transition cursor-pointer flex flex-col justify-between ${
+                  className={`p-2.5 rounded-[3px] border text-left transition cursor-pointer flex flex-col justify-between ${
                     isSelected
-                      ? 'bg-[#fbfbfa] border-[#111827] ring-1 ring-[#111827]'
-                      : 'bg-white hover:bg-[#fbfbfa] border-[#e6e6e4]'
+                      ? 'bg-[#fcfcfb] border-[#111827] ring-1 ring-[#111827]'
+                      : 'bg-white hover:bg-[#fcfcfb] border-[#e2e2df]'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-1 mb-1">
                       <span className="text-xs font-medium text-[#111827]">{mode.title}</span>
                       <span
-                        className={`text-[9px] font-medium px-1.5 py-0.2 rounded-[2px] border ${
-                          isSelected ? 'bg-[#111827] text-white border-[#111827]' : 'bg-[#f1f1ef] text-[#787774] border-[#e6e6e4]'
+                        className={`text-[9px] font-medium px-1.5 py-0.2 rounded-[3px] border ${
+                          isSelected ? 'bg-[#111827] text-white border-[#111827]' : 'bg-[#f6f6f4] text-[#71767b] border-[#e2e2df]'
                         }`}
                       >
                         {mode.badge}
                       </span>
                     </div>
-                    <p className="text-[11px] leading-snug text-[#787774]">
+                    <p className="text-[11px] leading-snug text-[#71767b]">
                       {mode.sub}
                     </p>
                   </div>
@@ -470,57 +470,57 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <div className="space-y-2.5">
             <div>
-              <label className="text-[10px] font-medium text-[#787774] block mb-1">品牌大标题</label>
+              <label className="text-[10px] font-medium text-[#71767b] block mb-1">品牌大标题</label>
               <input
                 type="text"
                 value={currentConfig.brandTitle}
                 onChange={(e) => updateCurrentConfig({ brandTitle: e.target.value })}
-                className="w-full text-xs px-2.5 py-1.5 rounded-[2px] border border-[#e6e6e4] bg-[#fbfbfa] text-[#111827] focus:outline-none focus:border-[#111827]"
+                className="w-full text-xs px-2.5 py-1.5 rounded-[3px] border border-[#e2e2df] bg-[#fcfcfb] text-[#111827] focus:outline-none focus:border-[#111827]"
                 placeholder="例如: 黑曜石 · 果木炭烤工坊"
               />
             </div>
 
             <div>
-              <label className="text-[10px] font-medium text-[#787774] block mb-1">品牌副标题 / 核心Slogan</label>
+              <label className="text-[10px] font-medium text-[#71767b] block mb-1">品牌副标题 / 核心Slogan</label>
               <input
                 type="text"
                 value={currentConfig.brandSubtitle}
                 onChange={(e) => updateCurrentConfig({ brandSubtitle: e.target.value })}
-                className="w-full text-xs px-2.5 py-1.5 rounded-[2px] border border-[#e6e6e4] bg-[#fbfbfa] text-[#111827] focus:outline-none focus:border-[#111827]"
+                className="w-full text-xs px-2.5 py-1.5 rounded-[3px] border border-[#e2e2df] bg-[#fcfcfb] text-[#111827] focus:outline-none focus:border-[#111827]"
                 placeholder="例如: 280℃果木菊花炭现点现烤 · 独家秘制九味干碟"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="text-[10px] font-medium text-[#787774] block mb-1">角标亮点标签</label>
+                <label className="text-[10px] font-medium text-[#71767b] block mb-1">角标亮点标签</label>
                 <input
                   type="text"
                   value={currentConfig.badgeText}
                   onChange={(e) => updateCurrentConfig({ badgeText: e.target.value })}
-                  className="w-full text-xs px-2.5 py-1.5 rounded-[2px] border border-[#e6e6e4] bg-[#fbfbfa] text-[#111827] focus:outline-none focus:border-[#111827]"
+                  className="w-full text-xs px-2.5 py-1.5 rounded-[3px] border border-[#e2e2df] bg-[#fcfcfb] text-[#111827] focus:outline-none focus:border-[#111827]"
                   placeholder="例如: 🔥 果木现烤"
                 />
               </div>
               <div>
-                <label className="text-[10px] font-medium text-[#787774] block mb-1">引导按钮文案</label>
+                <label className="text-[10px] font-medium text-[#71767b] block mb-1">引导按钮文案</label>
                 <input
                   type="text"
                   value={currentConfig.buttonText}
                   onChange={(e) => updateCurrentConfig({ buttonText: e.target.value })}
-                  className="w-full text-xs px-2.5 py-1.5 rounded-[2px] border border-[#e6e6e4] bg-[#fbfbfa] text-[#111827] focus:outline-none focus:border-[#111827]"
+                  className="w-full text-xs px-2.5 py-1.5 rounded-[3px] border border-[#e2e2df] bg-[#fcfcfb] text-[#111827] focus:outline-none focus:border-[#111827]"
                   placeholder="例如: 开始选购炭烤串串"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-[10px] font-medium text-[#787774] block mb-1">专属优惠/特惠权益提示</label>
+              <label className="text-[10px] font-medium text-[#71767b] block mb-1">专属优惠/特惠权益提示</label>
               <input
                 type="text"
                 value={currentConfig.couponText || ''}
                 onChange={(e) => updateCurrentConfig({ couponText: e.target.value })}
-                className="w-full text-xs px-2.5 py-1.5 rounded-[2px] border border-[#e6e6e4] bg-[#fbfbfa] text-[#111827] focus:outline-none focus:border-[#111827]"
+                className="w-full text-xs px-2.5 py-1.5 rounded-[3px] border border-[#e2e2df] bg-[#fcfcfb] text-[#111827] focus:outline-none focus:border-[#111827]"
                 placeholder="例如: 炭烤专区专享：满¥35立减¥5 · 免费赠送秘制干碟"
               />
             </div>
@@ -528,23 +528,23 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
 
           <div className="space-y-2.5">
             <div>
-              <label className="text-[10px] font-medium text-[#787774] block mb-1">品类风味故事与制作工艺标准说明</label>
+              <label className="text-[10px] font-medium text-[#71767b] block mb-1">品类风味故事与制作工艺标准说明</label>
               <textarea
                 rows={4}
                 value={currentConfig.storyDescription}
                 onChange={(e) => updateCurrentConfig({ storyDescription: e.target.value })}
-                className="w-full text-xs px-2.5 py-1.5 rounded-[2px] border border-[#e6e6e4] bg-[#fbfbfa] text-[#111827] focus:outline-none focus:border-[#111827] leading-relaxed"
+                className="w-full text-xs px-2.5 py-1.5 rounded-[3px] border border-[#e2e2df] bg-[#fcfcfb] text-[#111827] focus:outline-none focus:border-[#111827] leading-relaxed"
                 placeholder="详细说明该品类的选材标准、烤制温度、独家秘方及口感特色..."
               />
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="text-[10px] font-medium text-[#787774] block mb-1">自动关闭倒计时</label>
+                <label className="text-[10px] font-medium text-[#71767b] block mb-1">自动关闭倒计时</label>
                 <select
                   value={currentConfig.autoCloseSeconds || 0}
                   onChange={(e) => updateCurrentConfig({ autoCloseSeconds: Number(e.target.value) })}
-                  className="w-full text-xs px-2 py-1.5 rounded-[2px] border border-[#e6e6e4] bg-[#fbfbfa] text-[#111827] focus:outline-none"
+                  className="w-full text-xs px-2 py-1.5 rounded-[3px] border border-[#e2e2df] bg-[#fcfcfb] text-[#111827] focus:outline-none"
                 >
                   <option value={0}>常开 (需顾客主动点击)</option>
                   <option value={3}>3 秒后自动收起</option>
@@ -554,11 +554,11 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
               </div>
 
               <div>
-                <label className="text-[10px] font-medium text-[#787774] block mb-1">主题主色调</label>
+                <label className="text-[10px] font-medium text-[#71767b] block mb-1">主题主色调</label>
                 <select
                   value={currentConfig.accentColor || 'orange'}
                   onChange={(e) => updateCurrentConfig({ accentColor: e.target.value as any })}
-                  className="w-full text-xs px-2 py-1.5 rounded-[2px] border border-[#e6e6e4] bg-[#fbfbfa] text-[#111827] focus:outline-none"
+                  className="w-full text-xs px-2 py-1.5 rounded-[3px] border border-[#e2e2df] bg-[#fcfcfb] text-[#111827] focus:outline-none"
                 >
                   <option value="orange">炭烤烈焰橙 (Orange)</option>
                   <option value="amber">居酒屋琥珀金 (Amber)</option>
@@ -573,23 +573,23 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
         </div>
 
         {/* 3. Craft Highlights Chips Editor */}
-        <div className="pt-2 border-t border-[#f1f1ef] space-y-2">
+        <div className="pt-2 border-t border-[#f6f6f4] space-y-2">
           <label className="text-xs font-medium text-[#111827] flex items-center justify-between">
             <span>工匠标准与甄选特色标签 (弹窗中展示的4大亮点):</span>
-            <span className="text-[11px] font-normal text-[#787774]">已配置 {currentConfig.craftHighlights?.length || 0} 个</span>
+            <span className="text-[11px] font-normal text-[#71767b]">已配置 {currentConfig.craftHighlights?.length || 0} 个</span>
           </label>
           <div className="flex flex-wrap items-center gap-1.5">
             {(currentConfig.craftHighlights || []).map((tag, idx) => (
               <span
                 key={idx}
-                className="px-2 py-0.5 rounded-[2px] bg-[#fbfbfa] text-[#111827] text-xs font-normal border border-[#e6e6e4] flex items-center gap-1.5"
+                className="px-2 py-0.5 rounded-[3px] bg-[#fcfcfb] text-[#111827] text-xs font-normal border border-[#e2e2df] flex items-center gap-1.5"
               >
                 <CheckCircle2 className="w-3 h-3 text-[#2b593f] shrink-0" />
                 <span>{tag}</span>
                 <button
                   type="button"
                   onClick={() => handleRemoveCraftTag(idx)}
-                  className="w-3.5 h-3.5 rounded-[2px] hover:bg-[#f1f1ef] text-[#787774] hover:text-[#111827] flex items-center justify-center cursor-pointer"
+                  className="w-3.5 h-3.5 rounded-[3px] hover:bg-[#f6f6f4] text-[#71767b] hover:text-[#111827] flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-2.5 h-2.5" />
                 </button>
@@ -608,12 +608,12 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
                   }
                 }}
                 placeholder="新增亮点如: 现烤锁鲜"
-                className="text-xs px-2 py-1 rounded-[2px] border border-[#e6e6e4] focus:outline-none focus:border-[#111827] w-32 bg-white text-[#111827]"
+                className="text-xs px-2 py-1 rounded-[3px] border border-[#e2e2df] focus:outline-none focus:border-[#111827] w-32 bg-white text-[#111827]"
               />
               <button
                 type="button"
                 onClick={handleAddCraftTag}
-                className="px-2 py-1 bg-[#111827] text-white text-xs font-medium rounded-[2px] cursor-pointer hover:bg-[#111827]"
+                className="px-2 py-1 bg-[#111827] text-white text-xs font-medium rounded-[3px] cursor-pointer hover:bg-[#111827]"
               >
                 添加
               </button>
@@ -622,7 +622,7 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
         </div>
 
         {/* 4. Cover Image Selection & Custom URL */}
-        <div className="pt-2 border-t border-[#f1f1ef] space-y-2">
+        <div className="pt-2 border-t border-[#f6f6f4] space-y-2">
           <label className="text-xs font-medium text-[#111827] block">
             封面大图选择 (可点击预设高清摄影图或输入自定义图床链接):
           </label>
@@ -633,8 +633,8 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
                 <div
                   key={i}
                   onClick={() => updateCurrentConfig({ coverImageUrl: img.url })}
-                  className={`group relative h-18 rounded-[2px] overflow-hidden cursor-pointer border transition ${
-                    isCurrent ? 'border-[#111827] ring-1 ring-[#111827]' : 'border-[#e6e6e4] hover:border-[#8A9096]'
+                  className={`group relative h-18 rounded-[3px] overflow-hidden cursor-pointer border transition ${
+                    isCurrent ? 'border-[#111827] ring-1 ring-[#111827]' : 'border-[#e2e2df] hover:border-[#8A9096]'
                   }`}
                 >
                   <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async" src={img.url} alt={img.label} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
@@ -656,18 +656,18 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
               type="text"
               value={currentConfig.coverImageUrl}
               onChange={(e) => updateCurrentConfig({ coverImageUrl: e.target.value })}
-              className="w-full text-xs px-2.5 py-1.5 rounded-[2px] border border-[#e6e6e4] bg-[#fbfbfa] focus:outline-none focus:border-[#111827] tabular-nums text-[#111827]"
+              className="w-full text-xs px-2.5 py-1.5 rounded-[3px] border border-[#e2e2df] bg-[#fcfcfb] focus:outline-none focus:border-[#111827] tabular-nums text-[#111827]"
               placeholder="自定义高清图片 URL (如: https://...)"
             />
           </div>
         </div>
 
         {/* Bottom Actions Bar */}
-        <div className="pt-2.5 border-t border-[#f1f1ef] flex items-center justify-between flex-wrap gap-2">
+        <div className="pt-2.5 border-t border-[#f6f6f4] flex items-center justify-between flex-wrap gap-2">
           <button
             type="button"
             onClick={handleResetToDefault}
-            className="text-xs font-medium text-[#787774] hover:text-[#111827] transition-colors cursor-pointer"
+            className="text-xs font-medium text-[#71767b] hover:text-[#111827] transition-colors cursor-pointer"
           >
             恢复官方出厂默认配置
           </button>
@@ -676,15 +676,15 @@ export const MerchantCategoryBrandSettings: React.FC<MerchantCategoryBrandSettin
             <button
               type="button"
               onClick={() => setPreviewConfig(currentConfig)}
-              className="px-3 py-1.5 bg-[#fbfbfa] hover:bg-[#f1f1ef] text-[#111827] text-xs font-medium rounded-[2px] border border-[#e6e6e4] transition cursor-pointer flex items-center gap-1.5"
+              className="px-3 py-1.5 bg-[#fcfcfb] hover:bg-[#f6f6f4] text-[#111827] text-xs font-medium rounded-[3px] border border-[#e2e2df] transition cursor-pointer flex items-center gap-1.5"
             >
-              <Eye className="w-3.5 h-3.5 text-[#787774]" />
+              <Eye className="w-3.5 h-3.5 text-[#71767b]" />
               <span>实时测试预览</span>
             </button>
             <button
               type="button"
               onClick={handleSaveAll}
-              className="px-3.5 py-1.5 bg-[#111827] hover:bg-[#111827] text-white text-xs font-medium rounded-[2px] transition shadow-xs cursor-pointer flex items-center gap-1.5"
+              className="px-3.5 py-1.5 bg-[#111827] hover:bg-[#111827] text-white text-xs font-medium rounded-[3px] transition shadow-xs cursor-pointer flex items-center gap-1.5"
             >
               <Save className="w-3.5 h-3.5" />
               <span>保存配置生效</span>

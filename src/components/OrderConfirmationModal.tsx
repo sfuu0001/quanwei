@@ -90,7 +90,7 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
                 const rad = (angle * Math.PI) / 180;
                 const tx = Math.cos(rad) * distance;
                 const ty = Math.sin(rad) * distance;
-                const colors = ['#2b593f', '#10b981', '#34d399', '#fbf3db', '#d97706', '#ffffff'];
+                const colors = ['#2b593f', '#2b593f', '#7fae76', '#fbf3db', '#c26d00', '#ffffff'];
                 const color = colors[i % colors.length];
 
                 return (
@@ -117,8 +117,8 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
             </div>
 
             {/* SVG Checkmark Path Drawing Animation */}
-            <div className="w-20 h-20 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(16,185,129,0.3)]">
-              <svg className="w-10 h-10 text-emerald-400" viewBox="0 0 24 24" fill="none">
+            <div className="w-20 h-20 rounded-full bg-[#4d7a45]/20 border-2 border-[#7fae76] flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(16,185,129,0.3)]">
+              <svg className="w-10 h-10 text-[#7fae76]" viewBox="0 0 24 24" fill="none">
                 <motion.circle
                   cx="12"
                   cy="12"
@@ -149,16 +149,16 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
               className="space-y-1"
             >
               <h3 className="text-xl font-black text-white">支付成功！</h3>
-              <p className="text-xs text-neutral-300">订单已发送至厨房后厨实时接单制作</p>
+              <p className="text-xs text-[#D3D1CB]">订单已发送至厨房后厨实时接单制作</p>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* Main Container */}
-      <div className="w-full sm:max-w-[400px] min-h-screen sm:min-h-0 bg-[#fbfbfa] sm:rounded-2xl shadow-2xl border-0 sm:border border-[#e6e6e2] flex flex-col justify-between overflow-hidden select-none animate-in zoom-in-95 duration-fast">
+      <div className="w-full sm:max-w-[400px] min-h-screen sm:min-h-0 bg-[#fcfcfb] sm:rounded-2xl shadow-2xl border-0 sm:border border-[#e6e6e2] flex flex-col justify-between overflow-hidden select-none animate-in zoom-in-95 duration-fast">
         {/* Top Header */}
-        <header className="px-5 py-3.5 border-b border-[#ebebe8] flex items-center justify-between bg-[#fbfbfa] shrink-0">
+        <header className="px-5 py-3.5 border-b border-[#ebebe8] flex items-center justify-between bg-[#fcfcfb] shrink-0">
           <button
             type="button"
             onClick={onBackToCart || onClose}
@@ -276,7 +276,7 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
             <div className="px-4 py-3 bg-[#f2f2ef] rounded-xl border border-[#e8e8e4] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 {/* Clean Credit Card Icon */}
-                <div className="w-[22px] h-[16px] rounded-[3px] border-[1.8px] border-[#1c1c1c] flex flex-col justify-between p-[1.5px] bg-[#fbfbfa] shrink-0">
+                <div className="w-[22px] h-[16px] rounded-[3px] border-[1.8px] border-[#1c1c1c] flex flex-col justify-between p-[1.5px] bg-[#fcfcfb] shrink-0">
                   <div className="w-full h-[2px] bg-[#1c1c1c] rounded-xs" />
                   <div className="w-1.5 h-[1.5px] bg-[#1c1c1c] rounded-xs" />
                 </div>
@@ -309,7 +309,7 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
                     setIsChangingPayment(false);
                   }}
                   className={`w-full p-2.5 rounded-lg text-xs font-bold flex items-center justify-between cursor-pointer ${
-                    selectedPayment === 'card' ? 'bg-[#18181b] text-white' : 'hover:bg-neutral-100 text-[#1c1c1c]'
+                    selectedPayment === 'card' ? 'bg-[#18181b] text-white' : 'hover:bg-[#F6F6F4] text-[#1c1c1c]'
                   }`}
                 >
                   <span>•••• 4242 (Visa / 银联信用卡)</span>
@@ -323,7 +323,7 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
                     setIsChangingPayment(false);
                   }}
                   className={`w-full p-2.5 rounded-lg text-xs font-bold flex items-center justify-between cursor-pointer ${
-                    selectedPayment === 'wechat' ? 'bg-[#18181b] text-white' : 'hover:bg-neutral-100 text-[#1c1c1c]'
+                    selectedPayment === 'wechat' ? 'bg-[#18181b] text-white' : 'hover:bg-[#F6F6F4] text-[#1c1c1c]'
                   }`}
                 >
                   <span>微信支付 (免密 / 快捷支付)</span>
@@ -337,7 +337,7 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
                     setIsChangingPayment(false);
                   }}
                   className={`w-full p-2.5 rounded-lg text-xs font-bold flex items-center justify-between cursor-pointer ${
-                    selectedPayment === 'alipay' ? 'bg-[#18181b] text-white' : 'hover:bg-neutral-100 text-[#1c1c1c]'
+                    selectedPayment === 'alipay' ? 'bg-[#18181b] text-white' : 'hover:bg-[#F6F6F4] text-[#1c1c1c]'
                   }`}
                 >
                   <span>支付宝 (花呗 / 快捷支付)</span>

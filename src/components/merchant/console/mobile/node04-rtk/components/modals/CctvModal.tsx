@@ -95,7 +95,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
               sound.playTick();
               onClose();
             }}
-            className="p-1 rounded text-[#A8A6A1] hover:text-white transition-colors cursor-pointer"
+            className="p-1 rounded text-[#8a9096] hover:text-white transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[16px]">close</span>
           </button>
@@ -118,7 +118,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
           </div>
 
           {/* Grid lines overlay */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b22_1px,transparent_1px),linear-gradient(to_bottom,#1e293b22_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#1a1a1722_1px,transparent_1px),linear-gradient(to_bottom,#1a1a1722_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
 
           {/* Telemetry info top-left */}
           <div className="absolute top-2.5 left-3 tabular-nums text-[9px] text-[#7fae76]/90 leading-tight z-10">
@@ -128,7 +128,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
           </div>
 
           {/* Telemetry info top-right */}
-          <div className="absolute top-2.5 right-3 tabular-nums text-[9px] text-[#A8A6A1] text-right z-10">
+          <div className="absolute top-2.5 right-3 tabular-nums text-[9px] text-[#8a9096] text-right z-10">
             <div>PTZ PAN: {panOffset}°</div>
             <div>GPS: 31.2304°N, 121.4737°E</div>
             <div className="text-[#7fae76]">CAN-BUS: SYNCED</div>
@@ -173,7 +173,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
               <div className="text-[11.5px] font-bold text-[#E2E2DF]">
                 {initialTableId ? `正在聚焦视察 [${initialTableId}] 动态` : '智能多目云台实时巡视'}
               </div>
-              <div className="text-[9.5px] text-[#A8A6A1] max-w-[260px]">
+              <div className="text-[9.5px] text-[#8a9096] max-w-[260px]">
                 全景视差融合 · 自动跟踪宾客起座与上餐时序
               </div>
             </div>
@@ -197,7 +197,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
               >
                 ◀
               </button>
-              <span className="text-[#A8A6A1]">PAN</span>
+              <span className="text-[#8a9096]">PAN</span>
               <button
                 type="button"
                 onClick={() => handlePan(5)}
@@ -248,7 +248,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
               }}
               className={`px-2 py-1 rounded text-[10.5px] font-semibold transition-all cursor-pointer ${
                 activeCam === 'patio'
-                  ? 'bg-[#006699] text-white shadow-2xs font-bold'
+                  ? 'bg-[#35404e] text-white shadow-2xs font-bold'
                   : 'bg-[#37352F]/80 text-[#D3D1CB] hover:bg-[#5A5854]'
               }`}
             >
@@ -262,7 +262,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
               }}
               className={`px-2 py-1 rounded text-[10.5px] font-semibold transition-all cursor-pointer ${
                 activeCam === 'bar'
-                  ? 'bg-[#006699] text-white shadow-2xs font-bold'
+                  ? 'bg-[#35404e] text-white shadow-2xs font-bold'
                   : 'bg-[#37352F]/80 text-[#D3D1CB] hover:bg-[#5A5854]'
               }`}
             >
@@ -276,7 +276,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
               }}
               className={`px-2 py-1 rounded text-[10.5px] font-semibold transition-all cursor-pointer ${
                 activeCam === 'queue'
-                  ? 'bg-[#006699] text-white shadow-2xs font-bold'
+                  ? 'bg-[#35404e] text-white shadow-2xs font-bold'
                   : 'bg-[#37352F]/80 text-[#D3D1CB] hover:bg-[#5A5854]'
               }`}
             >
@@ -292,7 +292,7 @@ export const CctvModal: React.FC<CctvModalProps> = ({
               sound.playCompleteChime();
               onClose();
             }}
-            leftIcon={<span className="material-symbols-outlined text-[13px] text-[#006699]">check</span>}
+            leftIcon={<span className="material-symbols-outlined text-[13px] text-[#35404e]">check</span>}
             className="h-7 text-[10.5px] font-bold border border-[#5A5854] text-[#111827] shadow-xs"
           >
             完成巡视

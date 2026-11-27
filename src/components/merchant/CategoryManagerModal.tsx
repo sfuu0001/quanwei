@@ -89,8 +89,8 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ dish
         <div className="flex items-center justify-between px-4 py-3 border-b border-[#e5e5e0] shrink-0">
           <div className="flex items-center gap-2">
             <Tag className="w-4 h-4 text-[#2b593f]" />
-            <span className="text-sm font-bold text-[#111110]">品类管理</span>
-            <span className="text-[11px] text-[#787774]">
+            <span className="text-sm font-bold text-[#111827]">品类管理</span>
+            <span className="text-[11px] text-[#71767b]">
               共 {categories.length} 个品类
             </span>
           </div>
@@ -109,13 +109,13 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ dish
               onClick={onClose}
               className="w-7 h-7 rounded-[3px] hover:bg-[#f5f5f3] flex items-center justify-center cursor-pointer"
             >
-              <X className="w-4 h-4 text-[#787774]" />
+              <X className="w-4 h-4 text-[#71767b]" />
             </button>
           </div>
         </div>
 
         {/* 新增区 */}
-        <div className="px-4 py-3 border-b border-[#f0f0ee] shrink-0 bg-[#fbfbfa]">
+        <div className="px-4 py-3 border-b border-[#f6f6f4] shrink-0 bg-[#fcfcfb]">
           <div className="flex items-center gap-2">
             <input
               value={newName}
@@ -123,7 +123,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ dish
               onKeyDown={(e) => { if (e.key === 'Enter') handleAdd(); }}
               placeholder="输入新品类名称，如：卤味 / 烧烤拼盘"
               maxLength={12}
-              className="flex-1 h-8 px-2.5 rounded-[3px] border border-[#e5e5e0] bg-white text-xs text-[#111110] placeholder:text-[#b4b2a9] outline-none focus:border-[#2b593f]"
+              className="flex-1 h-8 px-2.5 rounded-[3px] border border-[#e5e5e0] bg-white text-xs text-[#111827] placeholder:text-[#b4b2a9] outline-none focus:border-[#2b593f]"
             />
             <button
               type="button"
@@ -148,7 +148,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ dish
             return (
               <div
                 key={cat.id}
-                className="flex items-center gap-2 px-2 py-2 rounded-[3px] hover:bg-[#fafaf8] group"
+                className="flex items-center gap-2 px-2 py-2 rounded-[3px] hover:bg-[#fcfcfb] group"
               >
                 <span className="text-[15px] w-6 text-center shrink-0">{cat.icon || '🏷️'}</span>
 
@@ -179,15 +179,15 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ dish
                       className="w-7 h-7 rounded-[3px] border border-[#e5e5e0] flex items-center justify-center cursor-pointer"
                       title="取消"
                     >
-                      <X className="w-3.5 h-3.5 text-[#787774]" />
+                      <X className="w-3.5 h-3.5 text-[#71767b]" />
                     </button>
                   </>
                 ) : (
                   <>
                     <div className="flex-1 min-w-0 flex items-center gap-1.5">
-                      <span className="text-xs font-medium text-[#111110] truncate">{cat.name}</span>
+                      <span className="text-xs font-medium text-[#111827] truncate">{cat.name}</span>
                       {cat.builtin && (
-                        <span className="shrink-0 inline-flex items-center gap-0.5 px-1 py-[1px] rounded-[2px] bg-[#f0f0ee] text-[9.5px] text-[#787774]">
+                        <span className="shrink-0 inline-flex items-center gap-0.5 px-1 py-[1px] rounded-[2px] bg-[#f6f6f4] text-[9.5px] text-[#71767b]">
                           <Lock className="w-2.5 h-2.5" />
                           内置
                         </span>
@@ -200,7 +200,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ dish
                     <button
                       type="button"
                       onClick={() => { setEditingId(cat.id); setEditingName(cat.name); }}
-                      className="w-6 h-6 rounded-[3px] hover:bg-[#f0f0ee] flex items-center justify-center cursor-pointer opacity-0 group-hover:opacity-100"
+                      className="w-6 h-6 rounded-[3px] hover:bg-[#f6f6f4] flex items-center justify-center cursor-pointer opacity-0 group-hover:opacity-100"
                       title="改名"
                     >
                       <Pencil className="w-3 h-3 text-[#5f5e5a]" />
@@ -216,7 +216,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ dish
                       }`}
                       title={cat.builtin ? '内置品类不可删除' : used > 0 ? `该品类下还有 ${used} 道菜品` : '删除'}
                     >
-                      <Trash2 className={`w-3 h-3 ${cat.builtin ? 'text-[#c4c2bb]' : 'text-[#be123c]'}`} />
+                      <Trash2 className={`w-3 h-3 ${cat.builtin ? 'text-[#c4c2bb]' : 'text-[#881313]'}`} />
                     </button>
                   </>
                 )}
@@ -226,7 +226,7 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({ dish
         </div>
 
         {/* 底部 */}
-        <div className="px-4 py-2.5 border-t border-[#e5e5e0] bg-[#fbfbfa] shrink-0">
+        <div className="px-4 py-2.5 border-t border-[#e5e5e0] bg-[#fcfcfb] shrink-0">
           <p className="text-[10.5px] text-[#9a9a96] leading-relaxed">
             内置品类只能改名不能删除（菜品数据以 id 关联）；自定义品类在该品类下有菜品时会拒绝删除。
           </p>

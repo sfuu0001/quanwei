@@ -59,15 +59,15 @@ export function tableStatusLabel(status: string | null | undefined): string {
 export function tableStatusTone(status: string | null | undefined): string {
   switch (status) {
     case 'dining':
-      return 'text-emerald-700 bg-emerald-50 border-emerald-200';
+      return 'text-[#244c35] bg-[#edf3ec] border-[#c4dcbc]';
     case 'preparing':
-      return 'text-amber-700 bg-amber-50 border-amber-200';
+      return 'text-[#8f4d00] bg-[#fdf6e3] border-[#ecd9a8]';
     case 'cleaning':
-      return 'text-sky-700 bg-sky-50 border-sky-200';
+      return 'text-[#174578] bg-[#eef3fa] border-[#c9d8ec]';
     case 'settling':
-      return 'text-violet-700 bg-violet-50 border-violet-200';
+      return 'text-[#35404e] bg-[#eef3fa] border-[#c9d8ec]';
     default:
-      return 'text-slate-600 bg-slate-50 border-slate-200';
+      return 'text-[#71767B] bg-[#FCFCFB] border-[#E2E2DF]';
   }
 }
 

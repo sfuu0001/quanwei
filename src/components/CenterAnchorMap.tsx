@@ -148,9 +148,9 @@ export const CenterAnchorMap: React.FC<CenterAnchorMapProps> = ({
         if (accRef.current) mapRef.current.removeLayer(accRef.current);
         accRef.current = window.L.circle([res.latitude, res.longitude], {
           radius: Math.max(res.accuracy, 20),
-          color: '#1a1c1b',
+          color: '#111827',
           weight: 1.2,
-          fillColor: '#1a1c1b',
+          fillColor: '#111827',
           fillOpacity: 0.1
         }).addTo(mapRef.current);
         setGpsAcc(res.accuracy);
@@ -202,9 +202,9 @@ export const CenterAnchorMap: React.FC<CenterAnchorMapProps> = ({
       if (accRef.current) mapRef.current.removeLayer(accRef.current);
       accRef.current = window.L.circle([res.latitude, res.longitude], {
         radius: Math.max(res.accuracy, 20),
-        color: '#1a1c1b',
+        color: '#111827',
         weight: 1.2,
-        fillColor: '#1a1c1b',
+        fillColor: '#111827',
         fillOpacity: 0.1
       }).addTo(mapRef.current);
       setGpsAcc(res.accuracy);
@@ -222,17 +222,17 @@ export const CenterAnchorMap: React.FC<CenterAnchorMapProps> = ({
   };
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-[#e6e6e4]" style={{ height }}>
+    <div className="relative overflow-hidden rounded-xl border border-[#e2e2df]" style={{ height }}>
       <div ref={containerRef} className="w-full h-full z-0 bg-[#eef0f2]" />
 
       {status === 'loading' && (
         <div className="absolute inset-0 flex items-center justify-center bg-white/70 z-[500]">
-          <Loader2 className="w-5 h-5 animate-spin text-emerald-700" />
+          <Loader2 className="w-5 h-5 animate-spin text-[#244c35]" />
           <span className="ml-2 text-xs text-[#5a5854]">地图加载中…</span>
         </div>
       )}
       {status === 'fail' && (
-        <div className="absolute inset-0 flex items-center justify-center bg-[#fbfbfa] z-[500] p-3 text-center text-[11px] text-[#787774]">
+        <div className="absolute inset-0 flex items-center justify-center bg-[#fcfcfb] z-[500] p-3 text-center text-[11px] text-[#71767b]">
           地图加载失败(网络受限), 仍可用搜索选点保存。
         </div>
       )}
@@ -241,17 +241,17 @@ export const CenterAnchorMap: React.FC<CenterAnchorMapProps> = ({
       {status === 'ready' && (
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full pointer-events-none z-[400]">
           <div className="relative flex flex-col items-center">
-            <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-neutral-800/10 animate-ping pointer-events-none" />
+            <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#37352F]/10 animate-ping pointer-events-none" />
             <svg width="30" height="42" viewBox="0 0 38 52" xmlns="http://www.w3.org/2000/svg" className="drop-shadow">
               <path
                 d="M19 2 C8.5 2 4 11 4 20.5 C4 31 15 40 19 50 C23 40 34 31 34 20.5 C34 11 29.5 2 19 2 Z"
-                fill="#1A1C1B"
+                fill="#111827"
                 stroke="#ffffff"
                 strokeWidth="2.5"
               />
-              <circle cx="19" cy="19" r="7" fill="#ffffff" stroke="#1A1C1B" strokeWidth="2" />
+              <circle cx="19" cy="19" r="7" fill="#ffffff" stroke="#111827" strokeWidth="2" />
             </svg>
-            <div className="-mt-1 w-0.5 h-4 bg-neutral-800/70" />
+            <div className="-mt-1 w-0.5 h-4 bg-[#37352F]/70" />
           </div>
         </div>
       )}
@@ -259,13 +259,13 @@ export const CenterAnchorMap: React.FC<CenterAnchorMapProps> = ({
       {/* 逆地理状态 */}
       {status === 'ready' && resolving && (
         <div className="absolute top-2 left-1/2 -translate-x-1/2 bg-black/80 text-white text-[10px] font-bold rounded-full px-2.5 py-1 flex items-center gap-1.5 z-[500] shadow pointer-events-none whitespace-nowrap">
-          <Loader2 className="w-3 h-3 animate-spin text-emerald-300" />
+          <Loader2 className="w-3 h-3 animate-spin text-[#a3c79a]" />
           识别中…
         </div>
       )}
       {status === 'ready' && !resolving && resolvedName && (
-        <div className="absolute top-2 left-1/2 -translate-x-1/2 max-w-[78%] bg-white/95 border border-[#e6e6e4] rounded-full px-3 py-1 flex items-center gap-1.5 z-[500] shadow pointer-events-none">
-          <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
+        <div className="absolute top-2 left-1/2 -translate-x-1/2 max-w-[78%] bg-white/95 border border-[#e2e2df] rounded-full px-3 py-1 flex items-center gap-1.5 z-[500] shadow pointer-events-none">
+          <CheckCircle2 className="w-3 h-3 text-[#2b593f] shrink-0" />
           <span className="text-[10px] font-bold text-[#37352f] truncate">{resolvedName}</span>
         </div>
       )}
@@ -276,20 +276,20 @@ export const CenterAnchorMap: React.FC<CenterAnchorMapProps> = ({
           type="button"
           onClick={handleGpsBtn}
           disabled={gpsState === 'locating'}
-          className="absolute bottom-2 right-2 bg-white/95 hover:bg-white border border-[#e6e6e4] rounded-lg px-2 py-1.5 text-[10px] font-bold text-[#37352f] flex items-center gap-1 shadow cursor-pointer disabled:opacity-50 z-[500]"
+          className="absolute bottom-2 right-2 bg-white/95 hover:bg-white border border-[#e2e2df] rounded-lg px-2 py-1.5 text-[10px] font-bold text-[#37352f] flex items-center gap-1 shadow cursor-pointer disabled:opacity-50 z-[500]"
         >
-          <LocateFixed className={`w-3 h-3 text-emerald-700 ${gpsState === 'locating' ? 'animate-spin' : ''}`} />
+          <LocateFixed className={`w-3 h-3 text-[#244c35] ${gpsState === 'locating' ? 'animate-spin' : ''}`} />
           {gpsState === 'locating' ? '定位中…' : '定位到我'}
         </button>
       )}
       {gpsAcc !== undefined && status === 'ready' && (
-        <div className="absolute bottom-2 left-2 bg-emerald-700/90 text-white rounded-md px-2 py-0.5 text-[9px] font-bold z-[500] flex items-center gap-1 shadow">
+        <div className="absolute bottom-2 left-2 bg-[#244c35]/90 text-white rounded-md px-2 py-0.5 text-[9px] font-bold z-[500] flex items-center gap-1 shadow">
           <LocateFixed className="w-2.5 h-2.5" /> ±{Math.round(gpsAcc)}m
         </div>
       )}
       {status === 'ready' && (
         <div className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/60 text-white rounded-md px-2 py-0.5 text-[9px] z-[500] flex items-center gap-1 pointer-events-none shadow whitespace-nowrap">
-          <Crosshair className="w-2.5 h-2.5 text-emerald-300" />
+          <Crosshair className="w-2.5 h-2.5 text-[#a3c79a]" />
           拖动地图选点
         </div>
       )}

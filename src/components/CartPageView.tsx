@@ -534,7 +534,7 @@ export const CartPageView: React.FC<CartPageViewProps> = ({
     '--ipc-border': 'rgba(20, 20, 19, 0.07)',
     '--ipc-ink': '#141413',
     '--ipc-ink-muted': '#71717a',
-    '--ipc-accent': '#059669',
+    '--ipc-accent': '#2b593f',
     '--ipc-radius': '16px'
   } as React.CSSProperties;
 

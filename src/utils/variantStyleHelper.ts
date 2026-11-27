@@ -28,13 +28,13 @@ export function getVariantBorderClass(border?: DishVariantImageStyle['borderStyl
     case 'none':
       return 'border border-transparent';
     case 'purple':
-      return 'border-2 border-purple-500 ring-2 ring-purple-200/70 shadow-xs';
+      return 'border-2 border-[#4a5568] ring-2 ring-[#c9d8ec]/70 shadow-xs';
     case 'amber':
-      return 'border-2 border-amber-500 ring-2 ring-amber-200/70 shadow-xs';
+      return 'border-2 border-[#c26d00] ring-2 ring-[#ecd9a8]/70 shadow-xs';
     case 'emerald':
-      return 'border-2 border-emerald-500 ring-2 ring-emerald-200/70 shadow-xs';
+      return 'border-2 border-[#4d7a45] ring-2 ring-[#c4dcbc]/70 shadow-xs';
     case 'dashed':
-      return 'border-2 border-dashed border-purple-400';
+      return 'border-2 border-dashed border-[#8a99ad]';
     case 'subtle':
     default:
       return 'border border-[#d3d1cb]';
@@ -58,7 +58,7 @@ export function getVariantFilterClass(filter?: DishVariantImageStyle['filter']):
 export function getVariantFitClass(fit?: DishVariantImageStyle['fitMode']): string {
   switch (fit) {
     case 'contain':
-      return 'object-contain bg-neutral-900/5';
+      return 'object-contain bg-[#111827]/5';
     case 'cover':
     default:
       return 'object-cover';
@@ -73,34 +73,34 @@ export function getVariantBadgeClasses(color?: DishVariantImageStyle['badgeColor
   switch (color) {
     case 'amber':
       return {
-        bg: 'bg-amber-600',
+        bg: 'bg-[#a85b00]',
         text: 'text-white',
-        border: 'border-amber-400'
+        border: 'border-[#c99b3a]'
       };
     case 'emerald':
       return {
-        bg: 'bg-emerald-600',
+        bg: 'bg-[#2b593f]',
         text: 'text-white',
-        border: 'border-emerald-400'
+        border: 'border-[#7fae76]'
       };
     case 'red':
       return {
-        bg: 'bg-rose-600',
+        bg: 'bg-[#a01616]',
         text: 'text-white',
-        border: 'border-rose-300'
+        border: 'border-[#e5aba6]'
       };
     case 'neutral':
       return {
-        bg: 'bg-neutral-800',
+        bg: 'bg-[#37352F]',
         text: 'text-white',
-        border: 'border-neutral-600'
+        border: 'border-[#71767B]'
       };
     case 'purple':
     default:
       return {
-        bg: 'bg-purple-600',
+        bg: 'bg-[#3f4a5b]',
         text: 'text-white',
-        border: 'border-purple-400'
+        border: 'border-[#8a99ad]'
       };
   }
 }

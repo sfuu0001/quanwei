@@ -396,7 +396,7 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f4f4f2] text-[#1a1a17] font-sans antialiased selection:bg-[#1a1a17] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#f7f7f5] text-[#1a1a17] font-sans antialiased selection:bg-[#1a1a17] selection:text-white">
       {/* 1. Header 级联导航栏 */}
       <CascadeMatrixHeader
         isMatrixOpen={isMatrixOpen}
@@ -455,19 +455,19 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                   <h2 className="text-base sm:text-lg font-bold tracking-tight text-[#1a1a17]">
                     岗位矩阵与组件细粒度授权总成
                   </h2>
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold">
+                  <span className="text-[10px] tabular-nums px-1.5 py-0.5 rounded bg-[#edf3ec] text-[#1f4230] border border-[#c4dcbc] font-bold">
                     全量 5 大类 / 15 项核心权限
                   </span>
                 </div>
-                <p className="text-xs text-[#787774] mt-1">
+                <p className="text-xs text-[#71767b] mt-1">
                   当前穿透对象：
                   <span className="font-bold text-[#1a1a17]">{currentDistrict.name}</span>
                   <span className="mx-1">➔</span>
-                  <span className="font-bold text-blue-700">{currentDirector.name}</span>
+                  <span className="font-bold text-[#174578]">{currentDirector.name}</span>
                   <span className="mx-1">➔</span>
-                  <span className="font-bold text-orange-700">{currentTruck.name}</span>
+                  <span className="font-bold text-[#8f4d00]">{currentTruck.name}</span>
                   <span className="mx-1">➔</span>
-                  <span className="font-bold text-emerald-700">{currentRider.name}</span>
+                  <span className="font-bold text-[#244c35]">{currentRider.name}</span>
                 </p>
               </div>
 
@@ -475,28 +475,28 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
               <div className="flex items-center gap-2 flex-wrap">
                 <button
                   onClick={handleApplyGoldRider}
-                  className="px-2.5 py-1.5 rounded-lg border border-[#e4e4df] bg-[#fafaf9] hover:bg-white text-xs font-bold text-[#37352f] hover:text-[#1a1a17] transition cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                  className="px-2.5 py-1.5 rounded-lg border border-[#e4e4df] bg-[#fcfcfb] hover:bg-white text-xs font-bold text-[#37352f] hover:text-[#1a1a17] transition cursor-pointer flex items-center gap-1.5 shadow-2xs"
                 >
-                  <CheckSquare className="w-3.5 h-3.5 text-emerald-600" />
+                  <CheckSquare className="w-3.5 h-3.5 text-[#2b593f]" />
                   金牌骑手基准
                 </button>
                 <button
                   onClick={handleApplyAllOpen}
-                  className="px-2.5 py-1.5 rounded-lg border border-[#e4e4df] bg-[#fafaf9] hover:bg-white text-xs font-bold text-[#37352f] hover:text-[#1a1a17] transition cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                  className="px-2.5 py-1.5 rounded-lg border border-[#e4e4df] bg-[#fcfcfb] hover:bg-white text-xs font-bold text-[#37352f] hover:text-[#1a1a17] transition cursor-pointer flex items-center gap-1.5 shadow-2xs"
                 >
-                  <Flame className="w-3.5 h-3.5 text-amber-600" />
+                  <Flame className="w-3.5 h-3.5 text-[#a85b00]" />
                   一键全开特权
                 </button>
                 <button
                   onClick={handleResetBaseline}
-                  className="px-2.5 py-1.5 rounded-lg border border-[#e4e4df] bg-[#fafaf9] hover:bg-white text-xs font-medium text-[#787774] hover:text-[#1a1a17] transition cursor-pointer flex items-center gap-1.5"
+                  className="px-2.5 py-1.5 rounded-lg border border-[#e4e4df] bg-[#fcfcfb] hover:bg-white text-xs font-medium text-[#71767b] hover:text-[#1a1a17] transition cursor-pointer flex items-center gap-1.5"
                 >
                   <RefreshCw className="w-3 h-3" />
                   重置基线
                 </button>
                 <button
                   onClick={() => setIsDeptSyncModalOpen(true)}
-                  className="px-2.5 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-xs font-bold text-blue-700 hover:bg-blue-100 transition cursor-pointer flex items-center gap-1.5"
+                  className="px-2.5 py-1.5 rounded-lg bg-[#eef3fa] border border-[#c9d8ec] text-xs font-bold text-[#174578] hover:bg-[#dbe6f5] transition cursor-pointer flex items-center gap-1.5"
                 >
                   <Layers className="w-3.5 h-3.5" />
                   全部门基线同步
@@ -519,11 +519,11 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                   className={`px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
                     filterTab === 'all'
                       ? 'bg-white text-[#1a1a17] shadow-2xs'
-                      : 'text-[#787774] hover:text-[#1a1a17]'
+                      : 'text-[#71767b] hover:text-[#1a1a17]'
                   }`}
                 >
                   <span>全部权限</span>
-                  <span className="text-[10px] font-mono px-1 rounded bg-[#e4e4df]/70">
+                  <span className="text-[10px] tabular-nums px-1 rounded bg-[#e4e4df]/70">
                     {permissions.length}
                   </span>
                 </button>
@@ -531,14 +531,14 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                   onClick={() => setFilterTab('granted')}
                   className={`px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
                     filterTab === 'granted'
-                      ? 'bg-emerald-600 text-white shadow-2xs'
-                      : 'text-[#787774] hover:text-[#1a1a17]'
+                      ? 'bg-[#2b593f] text-white shadow-2xs'
+                      : 'text-[#71767b] hover:text-[#1a1a17]'
                   }`}
                 >
                   <span>已放权 / 生效</span>
                   <span
-                    className={`text-[10px] font-mono px-1 rounded ${
-                      filterTab === 'granted' ? 'bg-emerald-700' : 'bg-emerald-100 text-emerald-800'
+                    className={`text-[10px] tabular-nums px-1 rounded ${
+                      filterTab === 'granted' ? 'bg-[#244c35]' : 'bg-[#dfe9dc] text-[#1f4230]'
                     }`}
                   >
                     {grantedCount}
@@ -549,13 +549,13 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                   className={`px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
                     filterTab === 'restricted'
                       ? 'bg-[#1a1a17] text-white shadow-2xs'
-                      : 'text-[#787774] hover:text-[#1a1a17]'
+                      : 'text-[#71767b] hover:text-[#1a1a17]'
                   }`}
                 >
                   <span>受限 / 锁定</span>
                   <span
-                    className={`text-[10px] font-mono px-1 rounded ${
-                      filterTab === 'restricted' ? 'bg-black/30' : 'bg-[#e4e4df]/70 text-[#787774]'
+                    className={`text-[10px] tabular-nums px-1 rounded ${
+                      filterTab === 'restricted' ? 'bg-black/30' : 'bg-[#e4e4df]/70 text-[#71767b]'
                     }`}
                   >
                     {restrictedCount}
@@ -579,7 +579,7 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                     className={`px-2 py-0.8 rounded-md text-xs font-medium border transition cursor-pointer shrink-0 whitespace-nowrap ${
                       categoryFilter === cat.id
                         ? 'bg-[#1a1a17] text-white border-[#1a1a17] font-bold'
-                        : 'bg-[#fafaf9] border-[#e4e4df] text-[#787774] hover:text-[#1a1a17]'
+                        : 'bg-[#fcfcfb] border-[#e4e4df] text-[#71767b] hover:text-[#1a1a17]'
                     }`}
                   >
                     {cat.label} ({cat.count})
@@ -611,7 +611,7 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
               {/* Name & CODE Search */}
               <div className="sm:col-span-4">
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-[#787774] absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-3.5 h-3.5 text-[#71767b] absolute left-2.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="检索组件名称、CODE、徽章..."
@@ -622,7 +622,7 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                   {searchQuery && (
                     <button
                       onClick={() => setSearchQuery('')}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#787774] hover:text-[#1a1a17] cursor-pointer"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#71767b] hover:text-[#1a1a17] cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -648,7 +648,7 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
               {/* Rule & Scope Search */}
               <div className="sm:col-span-3">
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-[#787774] absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-3.5 h-3.5 text-[#71767b] absolute left-2.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="检索判定规则与作用域..."
@@ -659,7 +659,7 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                   {ruleFilter && (
                     <button
                       onClick={() => setRuleFilter('')}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#787774] hover:text-[#1a1a17] cursor-pointer"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#71767b] hover:text-[#1a1a17] cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -672,20 +672,20 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
           {/* 3. Permissions Matrix Table (Enhanced with sticky switch column & zero-overflow) */}
           <div className="bg-white rounded-xl border border-[#e4e4df] shadow-xs flex flex-col">
             {/* Table top indicator banner */}
-            <div className="px-4 py-2 bg-[#fafaf9] border-b border-[#e4e4df] flex items-center justify-between text-[11px] text-[#787774]">
+            <div className="px-4 py-2 bg-[#fcfcfb] border-b border-[#e4e4df] flex items-center justify-between text-[11px] text-[#71767b]">
               <div className="flex items-center gap-2">
                 <span className="font-bold text-[#1a1a17]">
                   展示 {filteredPermissions.length} 项细粒度权限
                 </span>
                 {filterTab !== 'all' && (
-                  <span className="font-mono text-[10px] text-blue-700 bg-blue-50 px-1 rounded">
+                  <span className="tabular-nums text-[10px] text-[#174578] bg-[#eef3fa] px-1 rounded">
                     筛选状态: {filterTab === 'granted' ? '已放权' : '受限'}
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-1.5 text-[10px] text-[#787774]">
+              <div className="flex items-center gap-1.5 text-[10px] text-[#71767b]">
                 <span className="hidden sm:inline">可左右滑动查看全部 6 列</span>
-                <span className="text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                <span className="text-[#244c35] font-bold bg-[#edf3ec] px-1.5 py-0.5 rounded border border-[#c4dcbc]">
                   授权开关已固定右侧
                 </span>
               </div>
@@ -695,7 +695,7 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
             <div className="overflow-x-auto w-full">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[#e4e4df] bg-[#f7f6f3] text-[11px] font-bold text-[#787774]">
+                  <tr className="border-b border-[#e4e4df] bg-[#f7f6f3] text-[11px] font-bold text-[#71767b]">
                     <th className="py-2.5 px-4 w-32 shrink-0">权限分类</th>
                     <th className="py-2.5 px-4 min-w-[200px]">功能组件与 CODE</th>
                     <th className="py-2.5 px-3 w-28 shrink-0">控制等级</th>
@@ -710,7 +710,7 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                 <tbody className="divide-y divide-[#f0f0ed]">
                   {filteredPermissions.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-12 text-center text-[#787774] text-xs">
+                      <td colSpan={6} className="py-12 text-center text-[#71767b] text-xs">
                         未匹配到符合条件的权限项，请尝试清除搜索条件
                       </td>
                     </tr>
@@ -718,31 +718,31 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                     filteredPermissions.map((item) => (
                       <tr
                         key={item.id}
-                        className={`hover:bg-[#fafaf9] transition-colors group ${
-                          item.enabled ? 'bg-white' : 'bg-neutral-50/40 text-[#787774]'
+                        className={`hover:bg-[#fcfcfb] transition-colors group ${
+                          item.enabled ? 'bg-white' : 'bg-[#FCFCFB]/40 text-[#71767b]'
                         }`}
                       >
                         {/* 1. Category */}
                         <td className="py-3 px-4 font-medium align-top">
                           <div className="font-bold text-[#1a1a17] flex items-center gap-1.5">
                             {item.category === 'dispatch' && (
-                              <span className="w-2 h-2 rounded-full bg-blue-600"></span>
+                              <span className="w-2 h-2 rounded-full bg-[#1a4d88]"></span>
                             )}
                             {item.category === 'comm' && (
-                              <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
+                              <span className="w-2 h-2 rounded-full bg-[#2b593f]"></span>
                             )}
                             {item.category === 'approval' && (
-                              <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                              <span className="w-2 h-2 rounded-full bg-[#a01616]"></span>
                             )}
                             {item.category === 'ops' && (
-                              <span className="w-2 h-2 rounded-full bg-purple-600"></span>
+                              <span className="w-2 h-2 rounded-full bg-[#3f4a5b]"></span>
                             )}
                             {item.category === 'finance' && (
-                              <span className="w-2 h-2 rounded-full bg-amber-600"></span>
+                              <span className="w-2 h-2 rounded-full bg-[#a85b00]"></span>
                             )}
                             <span>{item.categoryLabel}</span>
                           </div>
-                          <div className="text-[10px] text-[#787774] font-mono mt-0.5">
+                          <div className="text-[10px] text-[#71767b] tabular-nums mt-0.5">
                             {item.categorySub}
                           </div>
                         </td>
@@ -752,16 +752,16 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span
                               className={`font-bold text-xs ${
-                                item.enabled ? 'text-[#1a1a17]' : 'text-[#787774]'
+                                item.enabled ? 'text-[#1a1a17]' : 'text-[#71767b]'
                               }`}
                             >
                               {item.name}
                             </span>
-                            <span className="text-[9.5px] px-1 py-0.2 rounded font-mono bg-[#f0f0ed] text-[#787774] border border-[#e4e4df]">
+                            <span className="text-[9.5px] px-1 py-0.2 rounded tabular-nums bg-[#f0f0ed] text-[#71767b] border border-[#e4e4df]">
                               {item.badge}
                             </span>
                           </div>
-                          <div className="text-[10px] font-mono text-[#787774] mt-0.5 break-all">
+                          <div className="text-[10px] tabular-nums text-[#71767b] mt-0.5 break-all">
                             {item.code}
                           </div>
                         </td>
@@ -769,14 +769,14 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                         {/* 3. Security Level */}
                         <td className="py-3 px-3 align-top">
                           <span
-                            className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-sm inline-block ${
+                            className={`text-[10px] tabular-nums font-bold px-1.5 py-0.5 rounded-sm inline-block ${
                               item.level === 'SEC-L1'
-                                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                                ? 'bg-[#edf3ec] text-[#1f4230] border border-[#c4dcbc]'
                                 : item.level === 'SEC-L2'
-                                ? 'bg-blue-50 text-blue-800 border border-blue-200'
+                                ? 'bg-[#eef3fa] text-[#143c68] border border-[#c9d8ec]'
                                 : item.level === 'SEC-L3'
-                                ? 'bg-orange-50 text-orange-800 border border-orange-200'
-                                : 'bg-purple-50 text-purple-800 border border-purple-200'
+                                ? 'bg-[#fdf6e3] text-[#7a4200] border border-[#ecd9a8]'
+                                : 'bg-[#eef3fa] text-[#2b3440] border border-[#c9d8ec]'
                             }`}
                           >
                             {item.levelLabel}
@@ -787,13 +787,13 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                         <td className="py-3 px-4 align-top">
                           <p className="text-xs leading-relaxed text-[#37352f]">{item.rule}</p>
                           {item.requiresApproval && (
-                            <div className="text-[10px] text-orange-700 font-bold mt-1 flex items-center gap-1">
+                            <div className="text-[10px] text-[#8f4d00] font-bold mt-1 flex items-center gap-1">
                               <span>需签批：</span>
-                              <span className="font-mono">{item.approvalSigner}</span>
+                              <span className="tabular-nums">{item.approvalSigner}</span>
                             </div>
                           )}
                           {item.locked && (
-                            <div className="text-[10px] text-rose-700 font-bold mt-1 flex items-center gap-1">
+                            <div className="text-[10px] text-[#881313] font-bold mt-1 flex items-center gap-1">
                               <Lock className="w-3 h-3" />
                               <span>{item.lockReason || '系统策略受控'}</span>
                             </div>
@@ -801,17 +801,17 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                         </td>
 
                         {/* 5. Scope */}
-                        <td className="py-3 px-3 align-top text-[11px] font-mono text-[#787774]">
+                        <td className="py-3 px-3 align-top text-[11px] tabular-nums text-[#71767b]">
                           {item.scope}
                         </td>
 
                         {/* 6. STICKY RIGHT COLUMN: 授权开关 */}
-                        <td className="py-3 px-4 align-top text-center sticky right-0 bg-white group-hover:bg-[#fafaf9] shadow-[-6px_0_12px_rgba(0,0,0,0.03)] border-l border-[#e4e4df] z-10">
+                        <td className="py-3 px-4 align-top text-center sticky right-0 bg-white group-hover:bg-[#fcfcfb] shadow-[-6px_0_12px_rgba(0,0,0,0.03)] border-l border-[#e4e4df] z-10">
                           {item.locked ? (
                             <button
                               onClick={() => handleToggle(item)}
                               title="受控锁定项，点击申请临时提权"
-                              className="inline-flex items-center justify-center w-11 h-6 rounded-full bg-neutral-200 text-[#787774] cursor-pointer hover:bg-rose-100 hover:text-rose-700 transition-colors"
+                              className="inline-flex items-center justify-center w-11 h-6 rounded-full bg-[#E2E2DF] text-[#71767b] cursor-pointer hover:bg-[#f7dcda] hover:text-[#881313] transition-colors"
                             >
                               <Lock className="w-3.5 h-3.5" />
                             </button>
@@ -819,7 +819,7 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                             <button
                               onClick={() => handleToggle(item)}
                               className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-normal ease-in-out focus:outline-hidden ${
-                                item.enabled ? 'bg-emerald-600' : 'bg-[#d2d2cd]'
+                                item.enabled ? 'bg-[#2b593f]' : 'bg-[#d2d2cd]'
                               }`}
                             >
                               <span
@@ -839,22 +839,22 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
           </div>
 
           {/* 4. Associated Work Order Box (#AUTH-9902) */}
-          <div className="p-4 rounded-xl bg-white border border-amber-200 shadow-xs space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-amber-100">
+          <div className="p-4 rounded-xl bg-white border border-[#ecd9a8] shadow-xs space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[#f7e9c9]">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">
+                <span className="tabular-nums text-xs font-bold px-1.5 py-0.5 rounded bg-[#f7e9c9] text-[#6b3900] border border-[#dcbd7e]">
                   {workOrder.id}
                 </span>
                 <h3 className="text-sm font-bold text-[#1a1a17]">{workOrder.title}</h3>
               </div>
               <div className="flex items-center gap-2">
                 <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full font-mono ${
+                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full tabular-nums ${
                     workOrder.status === 'approved'
-                      ? 'bg-emerald-100 text-emerald-800'
+                      ? 'bg-[#dfe9dc] text-[#1f4230]'
                       : workOrder.status === 'rejected'
-                      ? 'bg-rose-100 text-rose-800'
-                      : 'bg-amber-100 text-amber-900'
+                      ? 'bg-[#f7dcda] text-[#751010]'
+                      : 'bg-[#f7e9c9] text-[#6b3900]'
                   }`}
                 >
                   {workOrder.status === 'approved'
@@ -863,39 +863,39 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                     ? '已驳回'
                     : '待L5签批'}
                 </span>
-                <span className="text-[10px] text-[#787774] font-mono">{workOrder.proposerTime}</span>
+                <span className="text-[10px] text-[#71767b] tabular-nums">{workOrder.proposerTime}</span>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-[#37352f]">
               <div className="space-y-1">
-                <span className="text-[10px] text-[#787774] block">申请理由与提报人</span>
+                <span className="text-[10px] text-[#71767b] block">申请理由与提报人</span>
                 <p className="leading-relaxed font-medium">发起人: {workOrder.proposer}</p>
-                <p className="text-[11px] text-[#787774]">{workOrder.expectedBenefit}</p>
+                <p className="text-[11px] text-[#71767b]">{workOrder.expectedBenefit}</p>
               </div>
               <div className="space-y-1">
-                <span className="text-[10px] text-[#787774] block">流转路由与涉及车端</span>
-                <p className="font-mono font-bold text-[#1a1a17]">{workOrder.target}</p>
-                <span className="text-[10px] text-orange-700 block">
+                <span className="text-[10px] text-[#71767b] block">流转路由与涉及车端</span>
+                <p className="tabular-nums font-bold text-[#1a1a17]">{workOrder.target}</p>
+                <span className="text-[10px] text-[#8f4d00] block">
                   {workOrder.urgency === 'high' ? '高危紧急 (需即时分流)' : '常规'}
                 </span>
               </div>
               <div className="space-y-1">
-                <span className="text-[10px] text-[#787774] block">风控模型评级与核准人</span>
-                <div className="font-bold text-emerald-700">{workOrder.requiresLevel}</div>
-                <div className="text-[10px] text-[#787774]">
+                <span className="text-[10px] text-[#71767b] block">风控模型评级与核准人</span>
+                <div className="font-bold text-[#244c35]">{workOrder.requiresLevel}</div>
+                <div className="text-[10px] text-[#71767b]">
                   核准席: {workOrder.approver || '方敏慧 (L5 独立审计)'}
                 </div>
               </div>
             </div>
 
             {/* Work Order Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2 border-t border-amber-100">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2 border-t border-[#f7e9c9]">
               <button
                 onClick={() => setIsTraceModalOpen(true)}
-                className="px-3 py-1.5 rounded-lg border border-[#d2d2cd] bg-white text-xs font-medium text-[#37352f] hover:bg-[#fafaf9] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                className="px-3 py-1.5 rounded-lg border border-[#d2d2cd] bg-white text-xs font-medium text-[#37352f] hover:bg-[#fcfcfb] flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
               >
-                <Zap className="w-3.5 h-3.5 text-amber-600" />
+                <Zap className="w-3.5 h-3.5 text-[#a85b00]" />
                 查看工单全景流转
               </button>
 
@@ -904,7 +904,7 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                   <>
                     <button
                       onClick={() => handleWorkOrderAction('rejected')}
-                      className="px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 text-xs font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg border border-[#f0c9c6] bg-[#fdf0ef] text-xs font-bold text-[#881313] hover:bg-[#f7dcda] cursor-pointer"
                     >
                       驳回申请
                     </button>
@@ -918,7 +918,7 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
                 ) : (
                   <button
                     onClick={() => handleWorkOrderAction('pending')}
-                    className="px-3 py-1.5 rounded-lg border border-[#d2d2cd] bg-white text-xs font-medium text-[#787774] hover:text-[#1a1a17] cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-[#d2d2cd] bg-white text-xs font-medium text-[#71767b] hover:text-[#1a1a17] cursor-pointer"
                   >
                     重新审核
                   </button>
@@ -931,17 +931,17 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
 
       {/* 5. Sticky Footer Action Bar */}
       <footer className="bg-white border-t border-[#e4e4df] sticky bottom-0 z-30 px-4 sm:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
-        <div className="flex items-center gap-3 text-xs text-[#787774] w-full sm:w-auto justify-between sm:justify-start">
-          <div className="flex items-center gap-1.5 font-mono">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <div className="flex items-center gap-3 text-xs text-[#71767b] w-full sm:w-auto justify-between sm:justify-start">
+          <div className="flex items-center gap-1.5 tabular-nums">
+            <span className="w-2 h-2 rounded-full bg-[#4d7a45] animate-pulse"></span>
             <span>IDEM: {idemToken}</span>
           </div>
           <span className="hidden md:inline">|</span>
-          <div className="hidden md:flex items-center gap-1 font-mono">
-            <Clock className="w-3.5 h-3.5 text-[#787774]" />
+          <div className="hidden md:flex items-center gap-1 tabular-nums">
+            <Clock className="w-3.5 h-3.5 text-[#71767b]" />
             <span>{clockStr}</span>
           </div>
-          <span className="hidden lg:inline text-[11px] text-purple-700 font-bold bg-purple-50 px-1.5 py-0.5 rounded border border-purple-200">
+          <span className="hidden lg:inline text-[11px] text-[#35404e] font-bold bg-[#eef3fa] px-1.5 py-0.5 rounded border border-[#c9d8ec]">
             L5 独立审计在线
           </span>
         </div>
@@ -949,14 +949,14 @@ export const HeadquartersPermissionAndFlowMatrix: React.FC<HeadquartersPermissio
         <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end flex-wrap">
           <button
             onClick={() => setIsAuditModalOpen(true)}
-            className="px-3 py-1.5 rounded-lg border border-[#d2d2cd] text-xs font-medium text-[#37352f] hover:bg-[#fafaf9] flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 rounded-lg border border-[#d2d2cd] text-xs font-medium text-[#37352f] hover:bg-[#fcfcfb] flex items-center gap-1.5 cursor-pointer"
           >
             <History className="w-3.5 h-3.5" />
             查看权限变更日志 (90天)
           </button>
           <button
             onClick={() => setIsTemplateModalOpen(true)}
-            className="px-3 py-1.5 rounded-lg border border-[#d2d2cd] text-xs font-medium text-[#37352f] hover:bg-[#fafaf9] flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 rounded-lg border border-[#d2d2cd] text-xs font-medium text-[#37352f] hover:bg-[#fcfcfb] flex items-center gap-1.5 cursor-pointer"
           >
             <Share2 className="w-3.5 h-3.5" />
             分发当前权限模板

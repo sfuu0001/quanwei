@@ -182,12 +182,12 @@ export const GlobalTacticalCommandPalette: React.FC<GlobalTacticalCommandPalette
   return (
     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-start justify-center pt-20 p-4 animate-fade-in select-none">
       <div 
-        className="w-full max-w-xl bg-white rounded-lg border border-[#e6e6e4] shadow-2xl overflow-hidden text-[#37352f] flex flex-col font-sans"
+        className="w-full max-w-xl bg-white rounded-lg border border-[#e2e2df] shadow-2xl overflow-hidden text-[#37352f] flex flex-col font-sans"
         onKeyDown={handleKeyDown}
       >
         {/* 顶部搜索框 */}
-        <div className="p-3.5 border-b border-[#efefed] flex items-center gap-3 bg-[#fafaf9]">
-          <Search className="w-4 h-4 text-[#787774] shrink-0" />
+        <div className="p-3.5 border-b border-[#efefed] flex items-center gap-3 bg-[#fcfcfb]">
+          <Search className="w-4 h-4 text-[#71767b] shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -205,7 +205,7 @@ export const GlobalTacticalCommandPalette: React.FC<GlobalTacticalCommandPalette
               <X className="w-3.5 h-3.5" />
             </button>
           )}
-          <span className="text-[10px] font-mono text-[#787774] bg-[#f1f1ef] px-1.5 py-0.5 rounded border border-[#e6e6e4] shrink-0">
+          <span className="text-[10px] tabular-nums text-[#71767b] bg-[#f6f6f4] px-1.5 py-0.5 rounded border border-[#e2e2df] shrink-0">
             ESC 退出
           </span>
         </div>
@@ -236,19 +236,19 @@ export const GlobalTacticalCommandPalette: React.FC<GlobalTacticalCommandPalette
                   }}
                   className={`px-3 py-2.5 rounded-[4px] flex items-center justify-between gap-3 text-xs transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#edf6f1] text-[#2b593f] font-semibold'
+                      ? 'bg-[#edf3ec] text-[#2b593f] font-semibold'
                       : 'hover:bg-[#f7f7f5] text-[#37352f]'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className={`w-7 h-7 rounded-[3px] flex items-center justify-center shrink-0 ${
-                      isSelected ? 'bg-[#2b593f] text-white shadow-2xs' : 'bg-[#f1f1ef] text-[#787774]'
+                      isSelected ? 'bg-[#2b593f] text-white shadow-2xs' : 'bg-[#f6f6f4] text-[#71767b]'
                     }`}>
                       <Icon className="w-3.5 h-3.5" />
                     </div>
                     <div className="truncate">
                       <span className="block truncate">{cmd.title}</span>
-                      <span className="text-[10px] text-[#787774] font-normal font-mono">
+                      <span className="text-[10px] text-[#71767b] font-normal tabular-nums">
                         分类: {cmd.category} · 快捷码: {cmd.shortcut}
                       </span>
                     </div>
@@ -256,7 +256,7 @@ export const GlobalTacticalCommandPalette: React.FC<GlobalTacticalCommandPalette
 
                   <div className="flex items-center gap-1 shrink-0">
                     {cmd.shortcut && (
-                      <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#f1f1ef] text-[#787774] border border-[#e6e6e4]">
+                      <span className="tabular-nums text-[10px] px-1.5 py-0.5 rounded bg-[#f6f6f4] text-[#71767b] border border-[#e2e2df]">
                         {cmd.shortcut}
                       </span>
                     )}
@@ -271,7 +271,7 @@ export const GlobalTacticalCommandPalette: React.FC<GlobalTacticalCommandPalette
         </div>
 
         {/* 底部按键提示栏 */}
-        <div className="p-2.5 bg-[#f7f7f5] border-t border-[#efefed] flex items-center justify-between text-[11px] text-[#787774] font-mono px-3">
+        <div className="p-2.5 bg-[#f7f7f5] border-t border-[#efefed] flex items-center justify-between text-[11px] text-[#71767b] tabular-nums px-3">
           <div className="flex items-center gap-3">
             <span>↑↓ 切换选择</span>
             <span>↵ 确认跳转</span>

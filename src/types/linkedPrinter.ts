@@ -148,13 +148,13 @@ export function deviceLabelDistinct(d?: LinkedPrinterDevice | null, all?: Linked
 
 /** 协议 → 徽章文案与配色（与工控令牌同族） */
 export const PROTOCOL_META: Record<PrinterProtocol, { label: string; short: string; tone: string }> = {
-  bluetooth: { label: '蓝牙 BLE', short: 'BLE', tone: 'bg-[#cbe6ff] text-[#001e30] border-[#006494]/30' },
-  usb: { label: 'USB 直连', short: 'USB', tone: 'bg-[#EEF7EE] text-[#2C682C] border-[#C6E2C6]' },
-  network: { label: '网口 LAN', short: 'LAN', tone: 'bg-[#e8e8e8] text-[#1a1c1c] border-[#c4c7c8]/60' },
-  wifi: { label: 'WiFi 无线', short: 'WiFi', tone: 'bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]' },
+  bluetooth: { label: '蓝牙 BLE', short: 'BLE', tone: 'bg-[#cbe6ff] text-[#001e30] border-[#3f4a5b]/30' },
+  usb: { label: 'USB 直连', short: 'USB', tone: 'bg-[#EEF7EE] text-[#2b593f] border-[#C6E2C6]' },
+  network: { label: '网口 LAN', short: 'LAN', tone: 'bg-[#e8e8e8] text-[#111827] border-[#d3d1cb]/60' },
+  wifi: { label: 'WiFi 无线', short: 'WiFi', tone: 'bg-[#f7e9c9] text-[#92400E] border-[#dcbd7e]' },
   serial: { label: '串口 COM', short: 'COM', tone: 'bg-[#F3E8FF] text-[#6B21A8] border-[#D8B4FE]' },
   /** 本机打印桥：走 Windows 打印队列 GDI，唯一能稳定出纸的通道 */
-  bridge: { label: '本机打印桥', short: 'GDI', tone: 'bg-[#EEF7EE] text-[#2C682C] border-[#2C682C]/40' },
+  bridge: { label: '本机打印桥', short: 'GDI', tone: 'bg-[#EEF7EE] text-[#2b593f] border-[#2b593f]/40' },
 };
 
 /** 网口 / WiFi 必须经由本机打印桥代连 TCP（浏览器无法发起任意 TCP 连接） */

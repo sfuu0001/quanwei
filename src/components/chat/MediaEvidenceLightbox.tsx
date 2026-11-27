@@ -87,17 +87,17 @@ export const MediaEvidenceLightbox: React.FC<MediaEvidenceLightboxProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-emerald-400">
+          <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-[#7fae76]">
             <ShieldCheck className="w-4 h-4 stroke-[1.5]" />
           </div>
           <div>
             <div className="text-sm font-semibold tracking-tight flex items-center gap-2">
               <span>{title}</span>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="text-[10px] tabular-nums px-1.5 py-0.2 rounded bg-[#4d7a45]/20 text-[#a3c79a] border border-[#4d7a45]/30">
                 可信存证
               </span>
             </div>
-            <div className="text-[11px] text-white/50 font-mono flex items-center gap-2">
+            <div className="text-[11px] text-white/50 tabular-nums flex items-center gap-2">
               <span>单号 #{orderNo}</span>
               <span>·</span>
               <span>{operatorName}</span>
@@ -116,7 +116,7 @@ export const MediaEvidenceLightbox: React.FC<MediaEvidenceLightboxProps> = ({
           >
             <ZoomOut className="w-4 h-4 stroke-[1.5]" />
           </button>
-          <span className="text-xs font-mono w-10 text-center text-white/90">
+          <span className="text-xs tabular-nums w-10 text-center text-white/90">
             {Math.round(scale * 100)}%
           </span>
           <button
@@ -149,7 +149,7 @@ export const MediaEvidenceLightbox: React.FC<MediaEvidenceLightboxProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-white/80 hover:text-rose-400 rounded-full hover:bg-white/10 cursor-pointer transition"
+            className="p-1.5 text-white/80 hover:text-[#d4736d] rounded-full hover:bg-white/10 cursor-pointer transition"
             title="关闭 (Esc)"
           >
             <X className="w-4 h-4 stroke-[1.5]" />
@@ -173,17 +173,17 @@ export const MediaEvidenceLightbox: React.FC<MediaEvidenceLightboxProps> = ({
           />
 
           {/* 画面内微距观察线框瞄准引导 */}
-          <div className="absolute top-3 left-3 pointer-events-none bg-black/60 backdrop-blur-xs text-white/70 border border-white/20 rounded px-2 py-0.5 text-[10px] font-mono">
+          <div className="absolute top-3 left-3 pointer-events-none bg-black/60 backdrop-blur-xs text-white/70 border border-white/20 rounded px-2 py-0.5 text-[10px] tabular-nums">
             微距检视模式 · 支持双指捏合或鼠标滚轮
           </div>
         </div>
 
         {/* 右下角叠加防伪时空水印 (密码级存证规范) */}
         <div
-          className="absolute bottom-4 right-4 pointer-events-none bg-black/75 backdrop-blur-md border border-white/20 rounded-xl p-3 text-white max-w-sm shadow-2xl text-[11px] font-mono leading-relaxed space-y-1 z-20"
+          className="absolute bottom-4 right-4 pointer-events-none bg-black/75 backdrop-blur-md border border-white/20 rounded-xl p-3 text-white max-w-sm shadow-2xl text-[11px] tabular-nums leading-relaxed space-y-1 z-20"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-center gap-1.5 text-emerald-400 font-semibold border-b border-white/10 pb-1 text-[11px]">
+          <div className="flex items-center gap-1.5 text-[#7fae76] font-semibold border-b border-white/10 pb-1 text-[11px]">
             <Fingerprint className="w-3.5 h-3.5 stroke-[1.5]" />
             <span>URBAN RADAR 时空数字存证</span>
           </div>
@@ -205,7 +205,7 @@ export const MediaEvidenceLightbox: React.FC<MediaEvidenceLightboxProps> = ({
 
       {/* 底栏状态与操作 */}
       <footer
-        className="w-full px-4 py-2.5 flex items-center justify-between text-white/70 border-t border-white/10 bg-black/40 backdrop-blur-md text-xs z-10 font-mono"
+        className="w-full px-4 py-2.5 flex items-center justify-between text-white/70 border-t border-white/10 bg-black/40 backdrop-blur-md text-xs z-10 tabular-nums"
         onClick={(e) => e.stopPropagation()}
       >
         <div>

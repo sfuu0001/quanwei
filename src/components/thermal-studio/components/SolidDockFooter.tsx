@@ -225,20 +225,20 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
             className="w-full flex justify-center pt-2 pb-2.5 px-4 bg-transparent pointer-events-none"
           >
             <div
-              className="w-full max-w-full md:w-1/3 min-w-[340px] bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-3xl p-4 shadow-[0_12px_36px_-6px_rgba(0,0,0,0.08),0_4px_16px_-2px_rgba(0,0,0,0.03)] flex flex-col transition pointer-events-auto"
+              className="w-full max-w-full md:w-1/3 min-w-[340px] bg-white/95 backdrop-blur-md border border-[#E2E2DF]/90 rounded-3xl p-4 shadow-[0_12px_36px_-6px_rgba(0,0,0,0.08),0_4px_16px_-2px_rgba(0,0,0,0.03)] flex flex-col transition pointer-events-auto"
             >
               {/* 1. 经营联别体系 */}
               {activeTab === 'copies' && (
                 <div className="flex flex-col gap-2.5">
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
                     <div className="flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-[18px] text-slate-700">layers</span>
-                      <span className="font-mono text-xs font-bold text-slate-800">
+                      <span className="material-symbols-outlined text-[18px] text-[#5A5854]">layers</span>
+                      <span className="tabular-nums text-xs font-bold text-[#37352F]">
                         经营联别体系 (7 Copies)
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-700 font-semibold">
+                      <span className="tabular-nums text-[10px] px-2 py-0.5 rounded-md bg-[#F6F6F4] border border-[#E2E2DF] text-[#5A5854] font-semibold">
                         统一平铺 · 1排3列
                       </span>
                       {/* 折叠收起按钮 */}
@@ -249,7 +249,7 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                           setIsExpanded(false);
                         }}
                         title="收起容器"
-                        className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer flex items-center"
+                        className="text-[#A8A6A1] hover:text-[#5A5854] transition-colors cursor-pointer flex items-center"
                       >
                         <span className="material-symbols-outlined text-[18px]">expand_more</span>
                       </button>
@@ -309,16 +309,16 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                               className={`checkbox-tile w-full h-[142px] min-h-[142px] max-h-[142px] box-border p-3 rounded-[22px] flex flex-col justify-between items-center text-center cursor-pointer relative transition duration-normal overflow-hidden ${
                                 isActive
                                   ? '!border-[#2260ff] !bg-white/85 !backdrop-blur-md shadow-[0_8px_24px_-4px_rgba(34,96,255,0.22),0_4px_12px_rgba(0,0,0,0.06)] ring-2 ring-[#2260ff]/30 text-[#2260ff]'
-                                  : 'bg-white hover:border-[#2260ff]/70 border-slate-200 text-slate-700 shadow-2xs hover:shadow-md'
+                                  : 'bg-white hover:border-[#2260ff]/70 border-[#E2E2DF] text-[#5A5854] shadow-2xs hover:shadow-md'
                               }`}
                             >
                               {/* 顶部微型标头: 左侧 #编号 (避让勾选圆圈), 右侧 业务标签 */}
                               <div className="w-full h-4.5 flex items-center justify-between pointer-events-none shrink-0 pl-6.5 pr-0.5">
                                 <span
-                                  className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md font-bold leading-none ${
+                                  className={`tabular-nums text-[10px] px-1.5 py-0.5 rounded-md font-bold leading-none ${
                                     isActive
                                       ? 'bg-[#2260ff]/10 text-[#2260ff] border border-[#2260ff]/30'
-                                      : 'bg-slate-100 text-slate-600 border border-slate-200'
+                                      : 'bg-[#F6F6F4] text-[#71767B] border border-[#E2E2DF]'
                                   }`}
                                 >
                                   #{copy.number}
@@ -327,7 +327,7 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                                 <div className="h-4 flex items-center justify-end shrink-0">
                                   <span
                                     className={`font-sans text-[11px] font-semibold leading-none ${
-                                      isActive ? 'text-[#2260ff]' : 'text-slate-400'
+                                      isActive ? 'text-[#2260ff]' : 'text-[#A8A6A1]'
                                     }`}
                                   >
                                     {copy.tag}
@@ -346,7 +346,7 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                                 </div>
                                 <span
                                   className={`text-[12.5px] font-bold tracking-tight leading-snug line-clamp-1 shrink-0 checkbox-label transition-colors duration-normal ${
-                                    isActive ? 'text-[#2260ff]' : 'text-slate-800'
+                                    isActive ? 'text-[#2260ff]' : 'text-[#37352F]'
                                   }`}
                                 >
                                   {copy.title.replace(/^\d+\.\s*/, '')}
@@ -354,10 +354,10 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                               </div>
 
                               {/* 底部微小状态 (正在编辑 / 就绪 / 硬件自检) */}
-                              <div className="w-full h-4 flex items-center justify-center border-t border-slate-100/90 pt-1 shrink-0 leading-none">
+                              <div className="w-full h-4 flex items-center justify-center border-t border-[#F6F6F4]/90 pt-1 shrink-0 leading-none">
                                 <span
                                   className={`text-[10px] tracking-wide leading-none ${
-                                    isActive ? 'text-[#2260ff] font-semibold' : 'text-slate-400 font-normal'
+                                    isActive ? 'text-[#2260ff] font-semibold' : 'text-[#A8A6A1] font-normal'
                                   }`}
                                 >
                                   {isActive ? '正在编辑' : copy.tag === '测试' ? '硬件自检' : '就绪'}
@@ -375,28 +375,28 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
               {/* 2. 美学预设库 (8 Presets) */}
               {activeTab === 'presets' && (
                 <div className="flex flex-col gap-2.5">
-                  <div className="flex items-center justify-between pb-2 border-b border-gray-100">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
                     <div className="flex items-center gap-1.5">
                       <span className="material-symbols-outlined text-[18px] text-black">
                         grid_view
                       </span>
-                      <span className="font-mono text-xs font-bold text-black">
+                      <span className="tabular-nums text-xs font-bold text-black">
                         美学预设库 (8 Presets)
                       </span>
                     </div>
-                    <div className="flex items-center gap-2 font-mono text-[11px]">
+                    <div className="flex items-center gap-2 tabular-nums text-[11px]">
                       <button
                         type="button"
                         onClick={onSavePreset}
-                        className="text-gray-500 hover:text-black font-medium transition-colors cursor-pointer"
+                        className="text-[#8A9096] hover:text-black font-medium transition-colors cursor-pointer"
                       >
                         另存
                       </button>
-                      <span className="text-gray-300">/</span>
+                      <span className="text-[#D3D1CB]">/</span>
                       <button
                         type="button"
                         onClick={onResetPreset}
-                        className="text-gray-500 hover:text-black font-medium transition-colors cursor-pointer"
+                        className="text-[#8A9096] hover:text-black font-medium transition-colors cursor-pointer"
                       >
                         重置
                       </button>
@@ -407,7 +407,7 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                           setIsExpanded(false);
                         }}
                         title="收起容器"
-                        className="text-gray-400 hover:text-black transition-colors cursor-pointer flex items-center ml-1"
+                        className="text-[#A8A6A1] hover:text-black transition-colors cursor-pointer flex items-center ml-1"
                       >
                         <span className="material-symbols-outlined text-[18px]">expand_more</span>
                       </button>
@@ -433,22 +433,22 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                           }}
                           className={`aspect-square p-3.5 rounded-[22px] transition duration-normal border flex flex-col justify-between items-center text-center cursor-pointer relative shadow-2xs hover:shadow-md ${
                             isActive
-                              ? 'bg-slate-50 text-slate-800 border-slate-400 z-10 shadow-xs ring-2 ring-slate-300/80'
-                              : 'bg-white hover:bg-slate-50/80 border-slate-200 text-slate-700'
+                              ? 'bg-[#FCFCFB] text-[#37352F] border-[#A8A6A1] z-10 shadow-xs ring-2 ring-[#D3D1CB]/80'
+                              : 'bg-white hover:bg-[#FCFCFB]/80 border-[#E2E2DF] text-[#5A5854]'
                           }`}
                         >
                           <div className="w-full flex items-center justify-between">
                             <span
-                              className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md font-bold ${
+                              className={`tabular-nums text-[10px] px-1.5 py-0.5 rounded-md font-bold ${
                                 isActive
-                                  ? 'bg-slate-200/80 text-slate-800 border border-slate-300'
-                                  : 'bg-slate-100 text-slate-600 border border-slate-200'
+                                  ? 'bg-[#E2E2DF]/80 text-[#37352F] border border-[#D3D1CB]'
+                                  : 'bg-[#F6F6F4] text-[#71767B] border border-[#E2E2DF]'
                               }`}
                             >
                               {preset.fontType.toUpperCase()}
                             </span>
                             {isActive && (
-                              <span className="w-2.5 h-2.5 rounded-full bg-[#10b981] shrink-0 shadow-[0_0_8px_#10b981]"></span>
+                              <span className="w-2.5 h-2.5 rounded-full bg-[#2b593f] shrink-0 shadow-[0_0_8px_#2b593f]"></span>
                             )}
                           </div>
 
@@ -469,19 +469,19 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                                     }
                               }
                               className={`material-symbols-outlined text-[36px] leading-none select-none inline-block origin-center transform-gpu ${
-                                isActive ? 'text-slate-800' : 'text-slate-700'
+                                isActive ? 'text-[#37352F]' : 'text-[#5A5854]'
                               }`}
                             >
                               {getPresetIcon(preset.id)}
                             </motion.span>
-                            <span className="text-[13px] font-bold tracking-tight leading-snug text-slate-800">
+                            <span className="text-[13px] font-bold tracking-tight leading-snug text-[#37352F]">
                               {preset.name}
                             </span>
                           </div>
 
                           <span
                             className={`text-[10px] tracking-wide truncate w-full ${
-                              isActive ? 'text-slate-500 font-semibold' : 'text-slate-400 font-normal'
+                              isActive ? 'text-[#8A9096] font-semibold' : 'text-[#A8A6A1] font-normal'
                             }`}
                           >
                             {preset.desc.split('·')[0]}
@@ -496,15 +496,15 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
               {/* 3. 联别内容要素控制 */}
               {activeTab === 'elements' && (
                 <div className="flex flex-col gap-2.5">
-                  <div className="flex items-center justify-between pb-2 border-b border-gray-100">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
                     <div className="flex items-center gap-1.5">
                       <span className="material-symbols-outlined text-[18px] text-black">tune</span>
-                      <span className="font-mono text-xs font-bold text-black truncate">
+                      <span className="tabular-nums text-xs font-bold text-black truncate">
                         要素控制 · {activeCopy.title}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] text-gray-400">
+                      <span className="tabular-nums text-[10px] text-[#A8A6A1]">
                         {activeCopy.nodes.length} 个要素
                       </span>
                       <button
@@ -514,7 +514,7 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                           setIsExpanded(false);
                         }}
                         title="收起容器"
-                        className="text-gray-400 hover:text-black transition-colors cursor-pointer flex items-center ml-1"
+                        className="text-[#A8A6A1] hover:text-black transition-colors cursor-pointer flex items-center ml-1"
                       >
                         <span className="material-symbols-outlined text-[18px]">expand_more</span>
                       </button>
@@ -537,20 +537,20 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                           onClick={() => onSelectNode(node.id)}
                           className={`aspect-square p-3 rounded-[22px] border transition duration-normal flex flex-col justify-between items-center text-center relative shadow-2xs hover:shadow-md cursor-pointer ${
                             isSelected
-                              ? 'bg-slate-50 text-slate-800 border-slate-400 z-10 shadow-xs ring-2 ring-slate-300/80'
-                              : 'bg-white hover:bg-slate-50/80 border-slate-200 text-slate-700'
+                              ? 'bg-[#FCFCFB] text-[#37352F] border-[#A8A6A1] z-10 shadow-xs ring-2 ring-[#D3D1CB]/80'
+                              : 'bg-white hover:bg-[#FCFCFB]/80 border-[#E2E2DF] text-[#5A5854]'
                           }`}
                         >
                           <div className="w-full flex items-center justify-between pointer-events-none">
                             <span
-                              className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md font-bold ${
-                                isSelected ? 'bg-slate-200/80 text-slate-800 border border-slate-300' : 'bg-slate-100 text-slate-600 border border-slate-200'
+                              className={`tabular-nums text-[10px] px-1.5 py-0.5 rounded-md font-bold ${
+                                isSelected ? 'bg-[#E2E2DF]/80 text-[#37352F] border border-[#D3D1CB]' : 'bg-[#F6F6F4] text-[#71767B] border border-[#E2E2DF]'
                               }`}
                             >
                               #{node.type}
                             </span>
                             {isSelected && (
-                              <span className="w-2.5 h-2.5 rounded-full bg-[#10b981] shadow-[0_0_8px_#10b981]"></span>
+                              <span className="w-2.5 h-2.5 rounded-full bg-[#2b593f] shadow-[0_0_8px_#2b593f]"></span>
                             )}
                           </div>
 
@@ -564,7 +564,7 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                                 type="text"
                                 value={quickInput}
                                 onChange={(e) => setQuickInput(e.target.value)}
-                                className="w-full bg-slate-50 text-slate-800 font-mono text-[10px] px-1 py-0.5 rounded border border-slate-300 focus:outline-none text-center"
+                                className="w-full bg-[#FCFCFB] text-[#37352F] tabular-nums text-[10px] px-1 py-0.5 rounded border border-[#D3D1CB] focus:outline-none text-center"
                                 autoFocus
                               />
                               <button
@@ -574,7 +574,7 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                                   setEditingNodeId(null);
                                   onShowToast(`已更新 [${node.name}] 文案`);
                                 }}
-                                className="bg-emerald-600 text-white px-2 py-0.5 rounded font-mono text-[9px] font-semibold cursor-pointer"
+                                className="bg-[#2b593f] text-white px-2 py-0.5 rounded tabular-nums text-[9px] font-semibold cursor-pointer"
                               >
                                 保存
                               </button>
@@ -605,19 +605,19 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                                       }
                                 }
                                 className={`material-symbols-outlined text-[36px] leading-none select-none inline-block origin-center transform-gpu ${
-                                  isSelected ? 'text-slate-800' : 'text-slate-700'
+                                  isSelected ? 'text-[#37352F]' : 'text-[#5A5854]'
                                 }`}
                               >
                                 {getNodeIcon(node.type)}
                               </motion.span>
-                              <span className="text-[12px] font-bold truncate w-full text-slate-800">
+                              <span className="text-[12px] font-bold truncate w-full text-[#37352F]">
                                 {node.name}
                               </span>
                             </div>
                           )}
 
                           {/* 底部微调切换 */}
-                          <div className="w-full flex items-center justify-between pt-1 border-t border-slate-100 text-[9px] font-mono">
+                          <div className="w-full flex items-center justify-between pt-1 border-t border-[#F6F6F4] text-[9px] tabular-nums">
                             <button
                               type="button"
                               onClick={(e) => {
@@ -627,8 +627,8 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                               }}
                               className={`px-1.5 py-0.5 rounded transition-colors cursor-pointer ${
                                 node.invertPrint
-                                  ? 'bg-slate-200 text-slate-800 font-semibold border border-slate-300'
-                                  : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200'
+                                  ? 'bg-[#E2E2DF] text-[#37352F] font-semibold border border-[#D3D1CB]'
+                                  : 'bg-white hover:bg-[#FCFCFB] text-[#71767B] border border-[#E2E2DF]'
                               }`}
                             >
                               {node.invertPrint ? '反白' : '正显'}
@@ -642,8 +642,8 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                               }}
                               className={`px-1.5 py-0.5 rounded transition-colors cursor-pointer ${
                                 node.doubleStrike
-                                  ? 'bg-slate-200 text-slate-800 font-semibold border border-slate-300'
-                                  : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200'
+                                  ? 'bg-[#E2E2DF] text-[#37352F] font-semibold border border-[#D3D1CB]'
+                                  : 'bg-white hover:bg-[#FCFCFB] text-[#71767B] border border-[#E2E2DF]'
                               }`}
                             >
                               {node.doubleStrike ? '粗体' : '常规'}
@@ -659,17 +659,17 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
               {/* 4. 点阵字库 */}
               {activeTab === 'fonts' && (
                 <div className="flex flex-col gap-2.5">
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
                     <div className="flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-[18px] text-slate-700">
+                      <span className="material-symbols-outlined text-[18px] text-[#5A5854]">
                         spellcheck
                       </span>
-                      <span className="font-mono text-xs font-bold text-slate-800">
+                      <span className="tabular-nums text-xs font-bold text-[#37352F]">
                         点阵字库选择
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] text-slate-400">1排3个字模</span>
+                      <span className="tabular-nums text-[10px] text-[#A8A6A1]">1排3个字模</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -677,7 +677,7 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                           setIsExpanded(false);
                         }}
                         title="收起容器"
-                        className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer flex items-center ml-1"
+                        className="text-[#A8A6A1] hover:text-[#5A5854] transition-colors cursor-pointer flex items-center ml-1"
                       >
                         <span className="material-symbols-outlined text-[18px]">expand_more</span>
                       </button>
@@ -704,22 +704,22 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                           }}
                           className={`aspect-square p-3.5 rounded-[22px] transition duration-normal border flex flex-col justify-between items-center text-center cursor-pointer relative shadow-2xs hover:shadow-md ${
                             isActive
-                              ? 'bg-slate-50 text-slate-800 border-slate-400 z-10 shadow-xs ring-2 ring-slate-300/80'
-                              : 'bg-white hover:bg-slate-50/80 border-slate-200 text-slate-700'
+                              ? 'bg-[#FCFCFB] text-[#37352F] border-[#A8A6A1] z-10 shadow-xs ring-2 ring-[#D3D1CB]/80'
+                              : 'bg-white hover:bg-[#FCFCFB]/80 border-[#E2E2DF] text-[#5A5854]'
                           }`}
                         >
                           <div className="w-full flex items-center justify-between">
                             <span
-                              className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md font-bold ${
+                              className={`tabular-nums text-[10px] px-1.5 py-0.5 rounded-md font-bold ${
                                 isActive
-                                  ? 'bg-slate-200/80 text-slate-800 border border-slate-300'
-                                  : 'bg-slate-100 text-slate-600 border border-slate-200'
+                                  ? 'bg-[#E2E2DF]/80 text-[#37352F] border border-[#D3D1CB]'
+                                  : 'bg-[#F6F6F4] text-[#71767B] border border-[#E2E2DF]'
                               }`}
                             >
                               #{f.tag}
                             </span>
                             {isActive && (
-                              <span className="w-2.5 h-2.5 rounded-full bg-[#10b981] shadow-[0_0_8px_#10b981]"></span>
+                              <span className="w-2.5 h-2.5 rounded-full bg-[#2b593f] shadow-[0_0_8px_#2b593f]"></span>
                             )}
                           </div>
 
@@ -740,19 +740,19 @@ export const SolidDockFooter: React.FC<SolidDockFooterProps> = ({
                                     }
                               }
                               className={`material-symbols-outlined text-[36px] leading-none select-none inline-block origin-center transform-gpu ${
-                                isActive ? 'text-slate-800' : 'text-slate-700'
+                                isActive ? 'text-[#37352F]' : 'text-[#5A5854]'
                               }`}
                             >
                               {f.icon}
                             </motion.span>
-                            <span className="text-[13px] font-bold tracking-tight leading-snug text-slate-800">
+                            <span className="text-[13px] font-bold tracking-tight leading-snug text-[#37352F]">
                               {f.name}
                             </span>
                           </div>
 
                           <span
                             className={`text-[10px] tracking-wide truncate w-full ${
-                              isActive ? 'text-slate-500 font-semibold' : 'text-slate-400 font-normal'
+                              isActive ? 'text-[#8A9096] font-semibold' : 'text-[#A8A6A1] font-normal'
                             }`}
                           >
                             {f.sample}

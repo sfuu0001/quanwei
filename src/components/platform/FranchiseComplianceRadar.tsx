@@ -129,33 +129,33 @@ export const FranchiseComplianceRadar: React.FC<FranchiseComplianceRadarProps> =
       <div className="bg-white border border-[#e3e2e0] rounded-xl p-4 shadow-2xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-red-50 border border-red-200 text-red-600 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#fdf0ef] border border-[#f0c9c6] text-[#a01616] flex items-center justify-center shrink-0">
               <ShieldAlert className="w-5 h-5" />
             </div>
             <div>
               <h2 className="text-base font-bold text-[#1a1a17]">
                 加盟商违规脱圈与品控合规雷达
               </h2>
-              <p className="text-xs text-[#787774]">
+              <p className="text-xs text-[#71767b]">
                 基于物理电子围栏、BOM 原料采销对账与指导价强锁定进行 24 小时合规审计
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800 border border-red-200">
+            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#f7dcda] text-[#751010] border border-[#f0c9c6]">
               待处置严重违规: {records.filter((r) => r.currentStatus === 'pending_penalty').length} 起
             </span>
           </div>
         </div>
 
         {/* 筛选分类 */}
-        <div className="flex items-center gap-2 mt-4 pt-3 border-t border-[#f1f1ef] overflow-x-auto">
+        <div className="flex items-center gap-2 mt-4 pt-3 border-t border-[#f6f6f4] overflow-x-auto">
           <button
             type="button"
             onClick={() => setFilterType('all')}
             className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
-              filterType === 'all' ? 'bg-[#37352f] text-white' : 'text-[#787774] hover:bg-[#f7f7f5]'
+              filterType === 'all' ? 'bg-[#37352f] text-white' : 'text-[#71767b] hover:bg-[#f7f7f5]'
             }`}
           >
             全部违规
@@ -164,7 +164,7 @@ export const FranchiseComplianceRadar: React.FC<FranchiseComplianceRadarProps> =
             type="button"
             onClick={() => setFilterType('GEOFENCE_DRIFT')}
             className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
-              filterType === 'GEOFENCE_DRIFT' ? 'bg-[#37352f] text-white' : 'text-[#787774] hover:bg-[#f7f7f5]'
+              filterType === 'GEOFENCE_DRIFT' ? 'bg-[#37352f] text-white' : 'text-[#71767b] hover:bg-[#f7f7f5]'
             }`}
           >
             脱圈违章摆摊
@@ -173,7 +173,7 @@ export const FranchiseComplianceRadar: React.FC<FranchiseComplianceRadarProps> =
             type="button"
             onClick={() => setFilterType('BOM_ANOMALY')}
             className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
-              filterType === 'BOM_ANOMALY' ? 'bg-[#37352f] text-white' : 'text-[#787774] hover:bg-[#f7f7f5]'
+              filterType === 'BOM_ANOMALY' ? 'bg-[#37352f] text-white' : 'text-[#71767b] hover:bg-[#f7f7f5]'
             }`}
           >
             私采原料黑料
@@ -182,7 +182,7 @@ export const FranchiseComplianceRadar: React.FC<FranchiseComplianceRadarProps> =
             type="button"
             onClick={() => setFilterType('PRICE_TAMPER')}
             className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
-              filterType === 'PRICE_TAMPER' ? 'bg-[#37352f] text-white' : 'text-[#787774] hover:bg-[#f7f7f5]'
+              filterType === 'PRICE_TAMPER' ? 'bg-[#37352f] text-white' : 'text-[#71767b] hover:bg-[#f7f7f5]'
             }`}
           >
             擅自私调价格
@@ -196,7 +196,7 @@ export const FranchiseComplianceRadar: React.FC<FranchiseComplianceRadarProps> =
           <div
             key={record.id}
             className={`bg-white border rounded-xl p-4 shadow-2xs space-y-3 transition ${
-              record.level === 'critical' ? 'border-red-300' : 'border-[#e3e2e0]'
+              record.level === 'critical' ? 'border-[#e5aba6]' : 'border-[#e3e2e0]'
             }`}
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -204,54 +204,54 @@ export const FranchiseComplianceRadar: React.FC<FranchiseComplianceRadarProps> =
                 <span
                   className={`px-2 py-0.5 rounded text-[11px] font-bold ${
                     record.level === 'critical'
-                      ? 'bg-red-500 text-white'
+                      ? 'bg-[#ba1a1a] text-white'
                       : record.level === 'high'
-                      ? 'bg-orange-500 text-white'
-                      : 'bg-amber-100 text-amber-800'
+                      ? 'bg-[#c26d00] text-white'
+                      : 'bg-[#f7e9c9] text-[#7a4200]'
                   }`}
                 >
                   {record.level === 'critical' ? '红线告警' : record.level === 'high' ? '严重违章' : '中度预警'}
                 </span>
-                <span className="font-mono text-xs font-bold text-[#1a1a17]">{record.id}</span>
+                <span className="tabular-nums text-xs font-bold text-[#1a1a17]">{record.id}</span>
                 <h3 className="text-sm font-bold text-[#1a1a17]">{record.title}</h3>
-                <span className="text-xs text-[#787774]">· {record.truckName}</span>
+                <span className="text-xs text-[#71767b]">· {record.truckName}</span>
               </div>
-              <span className="text-xs text-[#787774] font-mono">{record.occurredAt}</span>
+              <span className="text-xs text-[#71767b] tabular-nums">{record.occurredAt}</span>
             </div>
 
-            <p className="text-xs text-[#5a5854] bg-[#fbfbfa] p-3 rounded-lg border border-[#ecebe8]">
+            <p className="text-xs text-[#5a5854] bg-[#fcfcfb] p-3 rounded-lg border border-[#ecebe8]">
               {record.details}
             </p>
 
             {record.penaltyApplied && (
-              <div className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+              <div className="text-xs text-[#1f4230] bg-[#edf3ec] border border-[#c4dcbc] p-2.5 rounded-lg flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#2b593f]" />
                 <span>处置已生效：{record.penaltyApplied}</span>
               </div>
             )}
 
             {record.currentStatus === 'pending_penalty' && (
-              <div className="pt-2 border-t border-[#f1f1ef] flex items-center justify-between flex-wrap gap-2">
-                <span className="text-xs text-[#787774]">选择平台合规处置手段：</span>
+              <div className="pt-2 border-t border-[#f6f6f4] flex items-center justify-between flex-wrap gap-2">
+                <span className="text-xs text-[#71767b]">选择平台合规处置手段：</span>
                 <div className="flex items-center gap-2 flex-wrap">
                   <button
                     type="button"
                     onClick={() => handleApplyPenalty(record.id, 'fine')}
-                    className="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer"
+                    className="px-2.5 py-1 rounded bg-[#a85b00] hover:bg-[#8f4d00] text-white text-xs font-bold cursor-pointer"
                   >
                     下发扣款罚单 (¥500)
                   </button>
                   <button
                     type="button"
                     onClick={() => handleApplyPenalty(record.id, 'pause_dispatch')}
-                    className="px-2.5 py-1 rounded bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold cursor-pointer"
+                    className="px-2.5 py-1 rounded bg-[#a85b00] hover:bg-[#8f4d00] text-white text-xs font-bold cursor-pointer"
                   >
                     熔断暂停专送接单
                   </button>
                   <button
                     type="button"
                     onClick={() => handleApplyPenalty(record.id, 'freeze_pos')}
-                    className="px-2.5 py-1 rounded bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer"
+                    className="px-2.5 py-1 rounded bg-[#a01616] hover:bg-[#881313] text-white text-xs font-bold cursor-pointer"
                   >
                     强制锁定 POS 终端
                   </button>

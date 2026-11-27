@@ -121,7 +121,7 @@ export const DeviceIdentityCard: React.FC<DeviceIdentityCardProps> = ({
       {!embedded ? (
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-console-lg bg-[#F4F4F2] text-[#111111] flex items-center justify-center">
+            <div className="w-7 h-7 rounded-console-lg bg-[#f7f7f5] text-[#111111] flex items-center justify-center">
               <Smartphone className="w-3.5 h-3.5" />
             </div>
             <div>
@@ -175,8 +175,8 @@ export const DeviceIdentityCard: React.FC<DeviceIdentityCardProps> = ({
             disabled={busy || input.length !== 6 || inSession}
             className={`h-10 px-3.5 rounded-console-xl text-xs font-bold inline-flex items-center gap-1.5 transition shrink-0 ${
               busy || input.length !== 6 || inSession
-                ? 'bg-[#F4F4F2] text-text-muted cursor-not-allowed'
-                : 'bg-[#111111] hover:bg-neutral-800 text-white cursor-pointer active:scale-95'
+                ? 'bg-[#f7f7f5] text-text-muted cursor-not-allowed'
+                : 'bg-[#111111] hover:bg-[#37352F] text-white cursor-pointer active:scale-95'
             }`}
           >
             <Link2 className="w-3.5 h-3.5" />

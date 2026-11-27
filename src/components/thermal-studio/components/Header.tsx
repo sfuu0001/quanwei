@@ -75,14 +75,14 @@ export const Header: React.FC<HeaderProps> = ({
         )}
 
         <div className="flex items-center space-x-2">
-          <div className="w-6 h-6 rounded bg-[#18181B] text-white flex items-center justify-center font-mono text-[11px] font-bold tracking-tighter shadow-2xs">
+          <div className="w-6 h-6 rounded bg-[#18181B] text-white flex items-center justify-center tabular-nums text-[11px] font-bold tracking-tighter shadow-2xs">
             TS
           </div>
           <div className="flex items-baseline space-x-1.5">
             <span className="font-bold tracking-tight text-[#18181B] text-[13px] whitespace-nowrap">
               Thermal Studio
             </span>
-            <span className="hidden xl:inline text-[10px] text-[#A9A496] font-mono tracking-wider uppercase">
+            <span className="hidden xl:inline text-[10px] text-[#A9A496] tabular-nums tracking-wider uppercase">
               Typographer IDE
             </span>
           </div>
@@ -90,7 +90,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         <div className="h-3.5 w-px bg-[#E5E2D9] hidden md:block"></div>
         <div className="hidden md:flex items-center space-x-1.5 text-[11px] text-[#7B776C]">
-          <span className="px-1.5 py-0.5 rounded bg-[#F4F2EC] text-[#524F47] font-mono text-[10px] whitespace-nowrap">
+          <span className="px-1.5 py-0.5 rounded bg-[#F4F2EC] text-[#524F47] tabular-nums text-[10px] whitespace-nowrap">
             v3.4 Minimal
           </span>
           <span className="hidden lg:inline">/</span>
@@ -170,7 +170,7 @@ export const Header: React.FC<HeaderProps> = ({
               printerAudio.playBeep();
               onOpenHex();
             }}
-            className="px-2 sm:px-2.5 py-1 rounded-md text-[#7B776C] hover:text-[#201F1C] font-mono text-[10px] transition cursor-pointer"
+            className="px-2 sm:px-2.5 py-1 rounded-md text-[#7B776C] hover:text-[#201F1C] tabular-nums text-[10px] transition cursor-pointer"
           >
             <span className="sm:hidden">ESC</span>
             <span className="hidden sm:inline">ESC 汇编</span>
@@ -187,10 +187,10 @@ export const Header: React.FC<HeaderProps> = ({
           title="点击切换 80mm / 58mm 热敏纸宽"
           className="flex items-center space-x-1 sm:space-x-1.5 bg-white border border-[#E5E2D9] hover:border-[#D5D0C3] px-2 sm:px-2.5 py-1 rounded-lg text-[11px] transition cursor-pointer shadow-2xs shrink-0"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45]"></span>
           <span className="font-medium text-[#34322C]">{rollWidth}mm</span>
           <span className="text-[#D5D0C3] hidden md:inline">·</span>
-          <span className="text-[#A9A496] font-mono text-[10px] hidden md:inline">
+          <span className="text-[#A9A496] tabular-nums text-[10px] hidden md:inline">
             {rollWidth === '80' ? '576 dots' : '384 dots'}
           </span>
         </button>
@@ -241,9 +241,9 @@ export const Header: React.FC<HeaderProps> = ({
             className="flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-3 py-1.5 rounded-lg border border-[#E5E2D9] hover:bg-[#F4F2EC]/80 text-[#18181B] text-[11px] font-medium transition cursor-pointer shadow-2xs"
             title="查看 Thermal Studio 全景组件架构手册与工程设计说明"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-600 inline-block animate-pulse"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#1a4d88] inline-block animate-pulse"></span>
             <span className="hidden sm:inline font-semibold">组件手册</span>
-            <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-slate-100 text-slate-500">Docs</span>
+            <span className="text-[9px] tabular-nums px-1 py-0.2 rounded bg-[#F6F6F4] text-[#8A9096]">Docs</span>
           </button>
         )}
 
@@ -274,7 +274,7 @@ export const Header: React.FC<HeaderProps> = ({
             className="flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-3 py-1.5 rounded-lg bg-[#F4F2EC] border border-[#E5E2D9] text-[#201F1C] text-[11px] font-medium hover:bg-[#EFECE3] transition cursor-pointer shadow-2xs"
             title="查看 7 套小票模板全景展台"
           >
-            <span className="w-2 h-2 rounded-full bg-amber-600 inline-block"></span>
+            <span className="w-2 h-2 rounded-full bg-[#a85b00] inline-block"></span>
             <span className="hidden sm:inline">7套全案</span>
             <span className="sm:hidden">全案</span>
           </button>
@@ -290,7 +290,7 @@ export const Header: React.FC<HeaderProps> = ({
           className="flex items-center space-x-1 sm:space-x-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-[#18181B] hover:bg-black text-white text-[11px] font-medium shadow-xs transition cursor-pointer shrink-0"
           title="生成 203 DPI 硬件实体打印样张"
         >
-          <svg className="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+          <svg className="w-3.5 h-3.5 text-[#7fae76]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
           </svg>
           <span className="hidden sm:inline">硬件实体打样</span>

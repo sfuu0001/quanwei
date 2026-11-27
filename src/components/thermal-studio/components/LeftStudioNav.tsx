@@ -261,7 +261,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
           className="px-3.5 py-2.5 border-b border-[#E5E2D9] flex items-center justify-between bg-white hover:bg-[#FAF9F6] transition-colors cursor-pointer"
         >
           <div className="flex items-center space-x-2">
-            <span className="w-5 h-5 rounded bg-[#18181B] text-white font-mono text-[10px] flex items-center justify-center font-bold">
+            <span className="w-5 h-5 rounded bg-[#18181B] text-white tabular-nums text-[10px] flex items-center justify-center font-bold">
               {copies.findIndex((c) => c.id === activeCopyId) + 1 || 1}
             </span>
             <div>
@@ -292,7 +292,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
         {/* Copy selector popover */}
         {isCopyDropdownOpen && (
           <div className="absolute top-full left-0 right-0 bg-white/95 backdrop-blur-md border-b border-[#E5E2D9] shadow-xl z-30 p-2 space-y-1 max-h-60 overflow-y-auto">
-            <div className="text-[10px] text-[#A9A496] px-2 py-0.5 font-mono uppercase">
+            <div className="text-[10px] text-[#A9A496] px-2 py-0.5 tabular-nums uppercase">
               选择套系联别 ({copies.length} 联)
             </div>
             {copies.map((c, i) => (
@@ -310,10 +310,10 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
                 }`}
               >
                 <div className="flex items-center space-x-2">
-                  <span className="font-mono text-[10px] opacity-70">#{i + 1}</span>
+                  <span className="tabular-nums text-[10px] opacity-70">#{i + 1}</span>
                   <span>{c.title}</span>
                 </div>
-                <span className="text-[9px] font-mono opacity-80">{c.tag}</span>
+                <span className="text-[9px] tabular-nums opacity-80">{c.tag}</span>
               </div>
             ))}
           </div>
@@ -357,7 +357,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
                         isContainerActive ? 'bg-[#18181B]' : 'bg-[#D5D0C3]'
                       }`}
                     ></span>
-                    <span className="font-mono text-[10px] text-[#A9A496]">
+                    <span className="tabular-nums text-[10px] text-[#A9A496]">
                       {getContainerIndex(idx)}
                     </span>
                     <span className="truncate max-w-[170px]">
@@ -365,7 +365,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
                     </span>
                   </div>
                   <div className="flex items-center space-x-1.5">
-                    <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#EFECE3] text-[#524F47] font-mono">
+                    <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#EFECE3] text-[#524F47] tabular-nums">
                       {containerNodes.length} Item{containerNodes.length !== 1 ? 's' : ''}
                     </span>
                     <button
@@ -411,7 +411,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
                         >
                           <div className="flex items-center space-x-1.5 truncate max-w-[150px]">
                             {node.invertPrint && (
-                              <span className="text-[9px] px-1 rounded bg-[#18181B] text-white font-mono shrink-0">
+                              <span className="text-[9px] px-1 rounded bg-[#18181B] text-white tabular-nums shrink-0">
                                 反白
                               </span>
                             )}
@@ -458,7 +458,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
                                     e.stopPropagation();
                                     onDuplicateNode(node.id);
                                   }}
-                                  className="w-4 h-4 rounded text-[#524F47] hover:bg-[#F4F2EC] hover:text-blue-700 flex items-center justify-center text-[10px] cursor-pointer font-mono"
+                                  className="w-4 h-4 rounded text-[#524F47] hover:bg-[#F4F2EC] hover:text-[#174578] flex items-center justify-center text-[10px] cursor-pointer tabular-nums"
                                 >
                                   ⧉
                                 </button>
@@ -486,7 +486,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
                                     e.stopPropagation();
                                     onRemoveNode(node.id);
                                   }}
-                                  className="w-4 h-4 rounded text-[#A9A496] hover:bg-rose-50 hover:text-rose-600 flex items-center justify-center text-[10px] transition-colors cursor-pointer"
+                                  className="w-4 h-4 rounded text-[#A9A496] hover:bg-[#fdf0ef] hover:text-[#a01616] flex items-center justify-center text-[10px] transition-colors cursor-pointer"
                                 >
                                   ✕
                                 </button>
@@ -494,7 +494,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
                             </div>
 
                             {/* Byte Count (Visible when not hovered) */}
-                            <span className="group-hover/row:hidden text-[10px] text-[#A9A496] font-mono">
+                            <span className="group-hover/row:hidden text-[10px] text-[#A9A496] tabular-nums">
                               {byteCount}b
                             </span>
                           </div>
@@ -537,7 +537,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedCategory('ALL')}
-                className={`px-2 py-0.5 rounded text-[10px] font-mono whitespace-nowrap transition cursor-pointer ${
+                className={`px-2 py-0.5 rounded text-[10px] tabular-nums whitespace-nowrap transition cursor-pointer ${
                   selectedCategory === 'ALL'
                     ? 'bg-[#18181B] text-white font-semibold'
                     : 'bg-white border border-[#E5E2D9] text-[#7B776C] hover:border-[#18181B]'
@@ -548,10 +548,10 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedCategory('STARRED')}
-                className={`px-2 py-0.5 rounded text-[10px] font-mono whitespace-nowrap transition cursor-pointer flex items-center gap-1 ${
+                className={`px-2 py-0.5 rounded text-[10px] tabular-nums whitespace-nowrap transition cursor-pointer flex items-center gap-1 ${
                   selectedCategory === 'STARRED'
-                    ? 'bg-amber-500 text-white font-semibold'
-                    : 'bg-white border border-amber-300 text-amber-800 hover:border-amber-500'
+                    ? 'bg-[#c26d00] text-white font-semibold'
+                    : 'bg-white border border-[#dcbd7e] text-[#7a4200] hover:border-[#c26d00]'
                 }`}
               >
                 <span>★ 常用收藏</span>
@@ -562,7 +562,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
                   key={cat.key}
                   type="button"
                   onClick={() => setSelectedCategory(cat.key)}
-                  className={`px-2 py-0.5 rounded text-[10px] font-mono whitespace-nowrap transition cursor-pointer ${
+                  className={`px-2 py-0.5 rounded text-[10px] tabular-nums whitespace-nowrap transition cursor-pointer ${
                     selectedCategory === cat.key
                       ? 'bg-[#18181B] text-white font-semibold'
                       : 'bg-white border border-[#E5E2D9] text-[#7B776C] hover:border-[#18181B]'
@@ -605,26 +605,26 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
                           title={isStarred ? '取消常用收藏' : '标星为常用收藏'}
                           className={`w-5 h-5 rounded flex items-center justify-center text-xs shrink-0 cursor-pointer transition-colors ${
                             isStarred
-                              ? 'text-amber-500 bg-amber-50'
-                              : 'text-[#C5C0B3] hover:text-amber-500 bg-[#FAF9F6]'
+                              ? 'text-[#c26d00] bg-[#fdf6e3]'
+                              : 'text-[#C5C0B3] hover:text-[#c26d00] bg-[#FAF9F6]'
                           }`}
                         >
                           {isStarred ? '★' : '☆'}
                         </button>
-                        <span className="w-5 h-5 rounded bg-[#FAF9F6] border border-[#E5E2D9] flex items-center justify-center font-mono font-bold text-xs shrink-0">
+                        <span className="w-5 h-5 rounded bg-[#FAF9F6] border border-[#E5E2D9] flex items-center justify-center tabular-nums font-bold text-xs shrink-0">
                           {comp.icon}
                         </span>
                         <div className="truncate">
                           <span className="font-semibold text-[#18181B] text-[11px] block truncate">
                             {comp.name}
                           </span>
-                          <span className="text-[9px] font-mono text-[#A9A496] block truncate">
+                          <span className="text-[9px] tabular-nums text-[#A9A496] block truncate">
                             {comp.scenario}
                           </span>
                         </div>
                       </div>
                       <div className="flex items-center space-x-1 shrink-0">
-                        <span className="text-[9px] font-mono bg-[#EFECE3] px-1 rounded text-[#524F47]">
+                        <span className="text-[9px] tabular-nums bg-[#EFECE3] px-1 rounded text-[#524F47]">
                           {comp.byteCount}b
                         </span>
                         {existingNode ? (
@@ -636,7 +636,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
                                 onSelectNode(existingNode.id);
                                 if (onShowToast) onShowToast(`已在当前版面定位构件: [${existingNode.name}]`);
                               }}
-                              className="text-[9px] px-1.5 py-0.5 rounded font-mono font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors"
+                              className="text-[9px] px-1.5 py-0.5 rounded tabular-nums font-medium bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc] hover:bg-[#dfe9dc] transition-colors"
                               title="在小票中聚焦此构件"
                             >
                               定位
@@ -648,7 +648,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
                                   e.stopPropagation();
                                   onRemoveNode(existingNode.id);
                                 }}
-                                className="text-[9px] px-1.5 py-0.5 rounded font-mono font-medium bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 transition-colors"
+                                className="text-[9px] px-1.5 py-0.5 rounded tabular-nums font-medium bg-[#fdf0ef] text-[#a01616] border border-[#f0c9c6] hover:bg-[#f7dcda] transition-colors"
                                 title="取消注入 / 移出当前联别"
                               >
                                 取消注入
@@ -662,7 +662,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
                               e.stopPropagation();
                               handlePaletteClick(comp);
                             }}
-                            className="text-[9px] px-2 py-0.5 rounded font-mono font-medium bg-[#18181B] text-white hover:bg-black transition-colors"
+                            className="text-[9px] px-2 py-0.5 rounded tabular-nums font-medium bg-[#18181B] text-white hover:bg-black transition-colors"
                             title="注入此构件至当前小票分区"
                           >
                             + 注入
@@ -677,7 +677,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
                     </div>
 
                     {/* Mini Code/Hardware Spec Hint */}
-                    <div className="mt-1 pt-1 border-t border-[#F4F2EC] flex items-center justify-between text-[8px] font-mono text-[#A9A496]">
+                    <div className="mt-1 pt-1 border-t border-[#F4F2EC] flex items-center justify-between text-[8px] tabular-nums text-[#A9A496]">
                       <span>分区: {comp.categoryLabel}</span>
                       <span>
                         {comp.templateNode.wrapStyle !== 'none'
@@ -705,7 +705,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
             className="p-1.5 rounded-md bg-white border border-[#E5E2D9] hover:border-[#7B776C] text-[#34322C] flex flex-col items-center cursor-pointer transition shadow-2xs"
             title="反白通栏图元"
           >
-            <span className="font-mono font-bold text-xs">◐</span>
+            <span className="tabular-nums font-bold text-xs">◐</span>
             <span className="mt-0.5">反白条</span>
           </button>
           <button
@@ -714,7 +714,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
             className="p-1.5 rounded-md bg-white border border-[#E5E2D9] hover:border-[#7B776C] text-[#34322C] flex flex-col items-center cursor-pointer transition shadow-2xs"
             title="三列商品明细表"
           >
-            <span className="font-mono font-bold text-xs">☷</span>
+            <span className="tabular-nums font-bold text-xs">☷</span>
             <span className="mt-0.5">三列网格</span>
           </button>
           <button
@@ -723,7 +723,7 @@ export const LeftStudioNav: React.FC<LeftStudioNavProps> = ({
             className="p-1.5 rounded-md bg-white border border-[#E5E2D9] hover:border-[#7B776C] text-[#34322C] flex flex-col items-center cursor-pointer transition shadow-2xs"
             title="点阵二维码"
           >
-            <span className="font-mono font-bold text-xs">▣</span>
+            <span className="tabular-nums font-bold text-xs">▣</span>
             <span className="mt-0.5">点阵二维码</span>
           </button>
         </div>

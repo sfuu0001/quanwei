@@ -77,16 +77,16 @@ export const RiderIncidentWaiverModal: React.FC<RiderIncidentWaiverModalProps> =
   return (
     <div className="space-y-4">
       {/* 顶部 SOS 应急转单求助快速入口 */}
-      <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-2xs">
+      <div className="bg-[#fdf0ef] border border-[#f0c9c6] rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-2xs">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 animate-pulse">
+          <div className="w-10 h-10 rounded-xl bg-[#a01616] text-white flex items-center justify-center shrink-0 animate-pulse">
             <LifeBuoy className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-red-900">
+            <h3 className="text-sm font-bold text-[#66100d]">
               车辆抛锚 / 爆胎 / 突发事故 SOS 转单求助
             </h3>
-            <p className="text-xs text-red-700 mt-0.5">
+            <p className="text-xs text-[#881313] mt-0.5">
               遇到不可抗力无法继续骑行时，一键将挂载订单释放给附近空闲骑手救援
             </p>
           </div>
@@ -95,7 +95,7 @@ export const RiderIncidentWaiverModal: React.FC<RiderIncidentWaiverModalProps> =
         <button
           type="button"
           onClick={handleSosEmergency}
-          className="px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shrink-0 cursor-pointer shadow-2xs"
+          className="px-3.5 py-1.5 rounded-lg bg-[#a01616] hover:bg-[#881313] text-white text-xs font-bold shrink-0 cursor-pointer shadow-2xs"
         >
           一键广播 SOS 转单救援
         </button>
@@ -103,8 +103,8 @@ export const RiderIncidentWaiverModal: React.FC<RiderIncidentWaiverModalProps> =
 
       {/* 现场拍照举证与一键免责申报表单 */}
       <div className="bg-white border border-[#e3e2e0] rounded-xl p-4 shadow-2xs space-y-4">
-        <div className="flex items-center gap-2 pb-2 border-b border-[#f1f1ef]">
-          <ShieldAlert className="w-4 h-4 text-purple-600" />
+        <div className="flex items-center gap-2 pb-2 border-b border-[#f6f6f4]">
+          <ShieldAlert className="w-4 h-4 text-[#3f4a5b]" />
           <h3 className="text-sm font-bold text-[#1a1a17]">
             在途异常现场取证与一键免责报备 (Zero-Penalty Ticket)
           </h3>
@@ -117,7 +117,7 @@ export const RiderIncidentWaiverModal: React.FC<RiderIncidentWaiverModalProps> =
               <select
                 value={selectedOrderNo}
                 onChange={(e) => setSelectedOrderNo(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#d3d1cb] bg-[#fbfbfa] text-xs font-mono font-bold"
+                className="w-full px-3 py-2 rounded-lg border border-[#d3d1cb] bg-[#fcfcfb] text-xs tabular-nums font-bold"
               >
                 {activeOrders.map((o) => (
                   <option key={o.id} value={o.orderNo}>
@@ -135,7 +135,7 @@ export const RiderIncidentWaiverModal: React.FC<RiderIncidentWaiverModalProps> =
                   onClick={() => setIncidentType('KITCHEN_SLOW')}
                   className={`p-2 rounded-lg border text-left cursor-pointer transition ${
                     incidentType === 'KITCHEN_SLOW'
-                      ? 'border-purple-500 bg-purple-50 text-purple-900 font-bold'
+                      ? 'border-[#4a5568] bg-[#eef3fa] text-[#232b35] font-bold'
                       : 'border-[#e8e7e4] text-[#5a5854]'
                   }`}
                 >
@@ -146,7 +146,7 @@ export const RiderIncidentWaiverModal: React.FC<RiderIncidentWaiverModalProps> =
                   onClick={() => setIncidentType('SECURITY_BLOCKED')}
                   className={`p-2 rounded-lg border text-left cursor-pointer transition ${
                     incidentType === 'SECURITY_BLOCKED'
-                      ? 'border-purple-500 bg-purple-50 text-purple-900 font-bold'
+                      ? 'border-[#4a5568] bg-[#eef3fa] text-[#232b35] font-bold'
                       : 'border-[#e8e7e4] text-[#5a5854]'
                   }`}
                 >
@@ -157,7 +157,7 @@ export const RiderIncidentWaiverModal: React.FC<RiderIncidentWaiverModalProps> =
                   onClick={() => setIncidentType('BAD_WEATHER')}
                   className={`p-2 rounded-lg border text-left cursor-pointer transition ${
                     incidentType === 'BAD_WEATHER'
-                      ? 'border-purple-500 bg-purple-50 text-purple-900 font-bold'
+                      ? 'border-[#4a5568] bg-[#eef3fa] text-[#232b35] font-bold'
                       : 'border-[#e8e7e4] text-[#5a5854]'
                   }`}
                 >
@@ -168,7 +168,7 @@ export const RiderIncidentWaiverModal: React.FC<RiderIncidentWaiverModalProps> =
                   onClick={() => setIncidentType('FLAT_TIRE')}
                   className={`p-2 rounded-lg border text-left cursor-pointer transition ${
                     incidentType === 'FLAT_TIRE'
-                      ? 'border-purple-500 bg-purple-50 text-purple-900 font-bold'
+                      ? 'border-[#4a5568] bg-[#eef3fa] text-[#232b35] font-bold'
                       : 'border-[#e8e7e4] text-[#5a5854]'
                   }`}
                 >
@@ -184,7 +184,7 @@ export const RiderIncidentWaiverModal: React.FC<RiderIncidentWaiverModalProps> =
                 placeholder="简短描述现场情况，例如：客梯维保中需步行上18楼..."
                 value={remark}
                 onChange={(e) => setRemark(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#d3d1cb] bg-[#fbfbfa] text-xs"
+                className="w-full px-3 py-2 rounded-lg border border-[#d3d1cb] bg-[#fcfcfb] text-xs"
               />
             </div>
           </div>
@@ -199,18 +199,18 @@ export const RiderIncidentWaiverModal: React.FC<RiderIncidentWaiverModalProps> =
                 }}
                 className={`border-2 border-dashed rounded-xl p-5 text-center cursor-pointer transition ${
                   photoUploaded
-                    ? 'border-emerald-500 bg-emerald-50/50'
-                    : 'border-[#d3d1cb] hover:border-purple-500 bg-[#fafafa]'
+                    ? 'border-[#4d7a45] bg-[#edf3ec]/50'
+                    : 'border-[#d3d1cb] hover:border-[#4a5568] bg-[#fafafa]'
                 }`}
               >
                 {photoUploaded ? (
-                  <div className="space-y-1 text-emerald-800">
-                    <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
+                  <div className="space-y-1 text-[#1f4230]">
+                    <CheckCircle2 className="w-8 h-8 text-[#2b593f] mx-auto" />
                     <div className="font-bold">现场水印照片已上传</div>
-                    <div className="text-[11px] text-emerald-700">含 GPS 经纬度及精确至秒时间戳</div>
+                    <div className="text-[11px] text-[#244c35]">含 GPS 经纬度及精确至秒时间戳</div>
                   </div>
                 ) : (
-                  <div className="space-y-1 text-[#787774]">
+                  <div className="space-y-1 text-[#71767b]">
                     <Camera className="w-8 h-8 text-[#9a9996] mx-auto" />
                     <div className="font-bold text-[#37352f]">点击调起相机拍照举证</div>
                     <div className="text-[11px]">拍摄后厨排队号单或门禁现场</div>
@@ -222,7 +222,7 @@ export const RiderIncidentWaiverModal: React.FC<RiderIncidentWaiverModalProps> =
             <button
               type="button"
               onClick={handleSubmitWaiver}
-              className="w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+              className="w-full py-2.5 rounded-xl bg-[#35404e] hover:bg-[#2b3440] text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
             >
               <Send className="w-3.5 h-3.5" />
               <span>提交审核并一键免除超时惩罚</span>
@@ -238,18 +238,18 @@ export const RiderIncidentWaiverModal: React.FC<RiderIncidentWaiverModalProps> =
           {waiverHistory.map((t) => (
             <div
               key={t.id}
-              className="p-3 bg-[#fbfbfa] rounded-lg border border-[#e8e7e4] flex items-center justify-between text-xs"
+              className="p-3 bg-[#fcfcfb] rounded-lg border border-[#e8e7e4] flex items-center justify-between text-xs"
             >
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono font-bold text-[#1a1a17]">{t.orderNo}</span>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                  <span className="tabular-nums font-bold text-[#1a1a17]">{t.orderNo}</span>
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#dfe9dc] text-[#1f4230]">
                     {t.exemptionType}
                   </span>
                 </div>
-                <div className="text-[11px] text-[#787774]">{t.description}</div>
+                <div className="text-[11px] text-[#71767b]">{t.description}</div>
               </div>
-              <span className="text-[11px] font-mono text-[#9a9996]">{t.submittedAt}</span>
+              <span className="text-[11px] tabular-nums text-[#9a9996]">{t.submittedAt}</span>
             </div>
           ))}
         </div>

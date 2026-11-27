@@ -105,19 +105,19 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-2 sm:p-4 font-sans">
-      <div className="bg-white border border-slate-200/90 rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/50 backdrop-blur-xs p-2 sm:p-4 font-sans">
+      <div className="bg-white border border-[#E2E2DF]/90 rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div className="px-5 py-3.5 bg-[#FCFCFB] border-b border-[#E2E2DF] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-mono text-sm font-bold shadow-xs">
+            <div className="w-8 h-8 rounded-lg bg-[#111827] text-white flex items-center justify-center tabular-nums text-sm font-bold shadow-xs">
               0x
             </div>
             <div className="flex flex-col">
-              <span className="font-mono text-sm font-bold text-slate-900 tracking-wider">
+              <span className="tabular-nums text-sm font-bold text-[#111827] tracking-wider">
                 ESC/POS 指令流调试与逆向反编译 (Hex & Opcode Studio)
               </span>
-              <span className="font-mono text-[10px] text-slate-500">
+              <span className="tabular-nums text-[10px] text-[#8A9096]">
                 联别: {activeCopy.title} · 编码: GB18030 / UTF-8 · 203 DPI (8 dots/mm)
               </span>
             </div>
@@ -125,15 +125,15 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 flex items-center justify-center transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-lg text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#E2E2DF]/60 flex items-center justify-center transition-colors cursor-pointer"
           >
             ✕
           </button>
         </div>
 
         {/* Tab Switcher & Search Bar */}
-        <div className="px-5 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between gap-3 flex-wrap">
-          <div className="inline-flex p-0.5 bg-slate-100 rounded-lg text-xs font-medium">
+        <div className="px-5 py-2.5 bg-white border-b border-[#E2E2DF] flex items-center justify-between gap-3 flex-wrap">
+          <div className="inline-flex p-0.5 bg-[#F6F6F4] rounded-lg text-xs font-medium">
             <button
               type="button"
               onClick={() => {
@@ -142,8 +142,8 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
               }}
               className={`px-3 py-1 rounded-md transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'disassembly'
-                  ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#111827] font-semibold shadow-2xs'
+                  : 'text-[#71767B] hover:text-[#111827]'
               }`}
             >
               <span className="material-symbols-outlined text-[15px]">terminal</span>
@@ -157,8 +157,8 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
               }}
               className={`px-3 py-1 rounded-md transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'import'
-                  ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#111827] font-semibold shadow-2xs'
+                  : 'text-[#71767B] hover:text-[#111827]'
               }`}
             >
               <span className="material-symbols-outlined text-[15px]">settings_backup_restore</span>
@@ -173,16 +173,16 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
                 placeholder="搜索操作码 (如 GS !, GS B, 1B 45)..."
                 value={searchOpcode}
                 onChange={(e) => setSearchOpcode(e.target.value)}
-                className="w-full pl-7 pr-3 py-1 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-slate-800"
+                className="w-full pl-7 pr-3 py-1 text-xs bg-[#FCFCFB] border border-[#E2E2DF] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#37352F]"
               />
-              <span className="material-symbols-outlined text-[14px] text-slate-400 absolute left-2 top-1.5">
+              <span className="material-symbols-outlined text-[14px] text-[#A8A6A1] absolute left-2 top-1.5">
                 search
               </span>
               {searchOpcode && (
                 <button
                   type="button"
                   onClick={() => setSearchOpcode('')}
-                  className="absolute right-2 top-1 text-xs text-slate-400 hover:text-slate-600"
+                  className="absolute right-2 top-1 text-xs text-[#A8A6A1] hover:text-[#71767B]"
                 >
                   ✕
                 </button>
@@ -194,7 +194,7 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
         {/* Modal Body */}
         {activeTab === 'disassembly' ? (
           /* TAB 1: Disassembly & Hex View */
-          <div className="p-4 overflow-y-auto flex-1 space-y-2.5 bg-[#111827] text-gray-200 font-mono text-xs">
+          <div className="p-4 overflow-y-auto flex-1 space-y-2.5 bg-[#111827] text-[#E2E2DF] tabular-nums text-xs">
             {filteredBlocks.map((block, idx) => (
               <div
                 key={idx}
@@ -207,52 +207,52 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
                 }}
                 className={`p-2.5 rounded-xl border flex flex-col gap-1.5 transition ${
                   block.nodeId
-                    ? 'bg-[#1f2937] hover:bg-[#283548] border-gray-700/80 hover:border-emerald-500 cursor-pointer shadow-xs'
-                    : 'bg-[#1f2937]/70 border-gray-700/50'
+                    ? 'bg-[#1f2937] hover:bg-[#283548] border-[#5A5854]/80 hover:border-[#4d7a45] cursor-pointer shadow-xs'
+                    : 'bg-[#1f2937]/70 border-[#5A5854]/50'
                 }`}
               >
-                <div className="flex items-center justify-between text-[11px] text-emerald-400 font-semibold border-b border-gray-700/70 pb-1">
+                <div className="flex items-center justify-between text-[11px] text-[#7fae76] font-semibold border-b border-[#5A5854]/70 pb-1">
                   <span className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#7fae76]"></span>
                     <span>{block.title}</span>
                     {block.nodeId && (
-                      <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+                      <span className="text-[9px] tabular-nums px-1 py-0.2 rounded bg-[#16301f] text-[#a3c79a] border border-[#1f4230]">
                         点击定位画布
                       </span>
                     )}
                   </span>
-                  <span className="text-[10px] text-gray-400 font-normal">
+                  <span className="text-[10px] text-[#A8A6A1] font-normal">
                     OFFSET: +{(idx * 16).toString(16).toUpperCase()}B
                   </span>
                 </div>
-                <div className="text-[11px] text-amber-300 font-bold tracking-widest break-all select-all py-0.5">
+                <div className="text-[11px] text-[#dcbd7e] font-bold tracking-widest break-all select-all py-0.5">
                   {block.hex}
                 </div>
-                <div className="text-[10px] text-gray-400 italic">
+                <div className="text-[10px] text-[#A8A6A1] italic">
                   ↳ {block.decoded}
                 </div>
               </div>
             ))}
 
             {filteredBlocks.length === 0 && (
-              <div className="py-12 text-center text-gray-500 text-xs">
+              <div className="py-12 text-center text-[#8A9096] text-xs">
                 未找到匹配的操作码或十六进制指令
               </div>
             )}
           </div>
         ) : (
           /* TAB 2: Reverse Decompiler & Import */
-          <div className="p-5 overflow-y-auto flex-1 space-y-4 bg-slate-50 text-xs">
-            <div className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+          <div className="p-5 overflow-y-auto flex-1 space-y-4 bg-[#FCFCFB] text-xs">
+            <div className="bg-white p-3.5 rounded-xl border border-[#E2E2DF] space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-[16px] text-blue-600">upload_file</span>
+                <span className="font-bold text-[#111827] text-xs flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-[16px] text-[#1a4d88]">upload_file</span>
                   <span>粘贴十六进制指令流或上传 .bin 固件打印包</span>
                 </span>
                 <button
                   type="button"
                   onClick={loadSampleHex}
-                  className="text-xs text-blue-600 hover:text-blue-800 font-medium underline cursor-pointer"
+                  className="text-xs text-[#1a4d88] hover:text-[#143c68] font-medium underline cursor-pointer"
                 >
                   填入示例小票十六进制流
                 </button>
@@ -263,12 +263,12 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
                 value={hexInput}
                 onChange={(e) => handleParseInput(e.target.value)}
                 placeholder="例如: 1B 40 1B 61 01 1D 42 01 54 45 53 54 1D 42 00 0A..."
-                className="w-full p-2.5 font-mono text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-slate-800 break-all"
+                className="w-full p-2.5 tabular-nums text-xs bg-[#FCFCFB] border border-[#E2E2DF] rounded-lg focus:outline-none focus:border-[#37352F] break-all"
               />
 
-              <div className="flex items-center justify-between text-slate-500 text-[11px]">
+              <div className="flex items-center justify-between text-[#8A9096] text-[11px]">
                 <span>支持格式: 0x1B, \x1B, 空格分隔的十六进制字节串</span>
-                <label className="px-2.5 py-1 rounded bg-slate-100 border border-slate-200 hover:bg-slate-200 cursor-pointer font-medium text-slate-700">
+                <label className="px-2.5 py-1 rounded bg-[#F6F6F4] border border-[#E2E2DF] hover:bg-[#E2E2DF] cursor-pointer font-medium text-[#5A5854]">
                   <span>上传 .bin 文件</span>
                   <input type="file" accept=".bin,.dat,.txt" onChange={handleFileUpload} className="hidden" />
                 </label>
@@ -276,14 +276,14 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
             </div>
 
             {/* Parsed Nodes Preview */}
-            <div className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+            <div className="bg-white p-3.5 rounded-xl border border-[#E2E2DF] space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-[16px] text-emerald-600">inventory_2</span>
+                <span className="font-bold text-[#111827] text-xs flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-[16px] text-[#2b593f]">inventory_2</span>
                   <span>逆向解析图元预览 ({parsedPreviewNodes.length} 个构件)</span>
                 </span>
                 {parsedPreviewNodes.length > 0 && (
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span className="text-[10px] tabular-nums px-2 py-0.5 rounded bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc]">
                     解析就绪
                   </span>
                 )}
@@ -294,10 +294,10 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
                   {parsedPreviewNodes.map((n, idx) => (
                     <div
                       key={idx}
-                      className="p-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between text-xs"
+                      className="p-2 rounded-lg bg-[#FCFCFB] border border-[#E2E2DF] flex items-center justify-between text-xs"
                     >
                       <div className="flex items-center gap-2 truncate">
-                        <span className="w-5 h-5 rounded bg-slate-200 text-slate-700 font-mono text-[10px] flex items-center justify-center shrink-0">
+                        <span className="w-5 h-5 rounded bg-[#E2E2DF] text-[#5A5854] tabular-nums text-[10px] flex items-center justify-center shrink-0">
                           {idx + 1}
                         </span>
                         {n.invertPrint && (
@@ -305,16 +305,16 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
                             反白
                           </span>
                         )}
-                        <span className="font-bold text-slate-800 truncate">{n.text}</span>
+                        <span className="font-bold text-[#37352F] truncate">{n.text}</span>
                       </div>
-                      <span className="text-[10px] font-mono text-slate-400 shrink-0">
+                      <span className="text-[10px] tabular-nums text-[#A8A6A1] shrink-0">
                         {n.align} · {n.scale}
                       </span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="py-6 text-center text-slate-400 text-xs font-mono">
+                <div className="py-6 text-center text-[#A8A6A1] text-xs tabular-nums">
                   暂无解析数据，请在上方粘贴十六进制流或点击「填入示例小票十六进制流」
                 </div>
               )}
@@ -323,10 +323,10 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
         )}
 
         {/* Footer Actions */}
-        <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between flex-wrap gap-2">
+        <div className="p-4 bg-[#FCFCFB] border-t border-[#E2E2DF] flex items-center justify-between flex-wrap gap-2">
           {activeTab === 'disassembly' ? (
             <>
-              <span className="font-mono text-[11px] text-slate-500">
+              <span className="tabular-nums text-[11px] text-[#8A9096]">
                 总指令块: {blocks.length} 组 · 数据包大小: ~{fullHex.split(' ').length}B
               </span>
 
@@ -334,7 +334,7 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-800 transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-3.5 py-1.5 rounded-xl bg-white border border-[#E2E2DF] hover:bg-[#F6F6F4] text-xs font-semibold text-[#37352F] transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <span className="material-symbols-outlined text-[15px]">content_copy</span>
                   <span>{copied ? '已复制！' : '复制 HEX 指令'}</span>
@@ -346,7 +346,7 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
                     downloadEscPosBinary(activeCopy.nodes, settings, `escpos_${activeCopy.id}.bin`);
                     onShowToast('✓ ESC/POS 二进制文件已下载');
                   }}
-                  className="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-black transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-3.5 py-1.5 rounded-xl bg-[#111827] text-white text-xs font-semibold hover:bg-black transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <span className="material-symbols-outlined text-[15px]">download</span>
                   <span>下载 .BIN</span>
@@ -355,7 +355,7 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
             </>
           ) : (
             <>
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-[#8A9096]">
                 导入后将无缝追加到当前小票 [{activeCopy.title}] 的数据大纲中
               </span>
 
@@ -366,7 +366,7 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
                     setHexInput('');
                     setParsedPreviewNodes([]);
                   }}
-                  className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-600 hover:bg-slate-100 cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl border border-[#E2E2DF] text-xs text-[#71767B] hover:bg-[#F6F6F4] cursor-pointer"
                 >
                   清空
                 </button>
@@ -377,8 +377,8 @@ export const EscposHexModal: React.FC<EscposHexModalProps> = ({
                   disabled={parsedPreviewNodes.length === 0}
                   className={`px-4 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition shadow-xs ${
                     parsedPreviewNodes.length > 0
-                      ? 'bg-slate-900 hover:bg-black text-white cursor-pointer'
-                      : 'bg-slate-300 text-slate-500 cursor-not-allowed'
+                      ? 'bg-[#111827] hover:bg-black text-white cursor-pointer'
+                      : 'bg-[#D3D1CB] text-[#8A9096] cursor-not-allowed'
                   }`}
                 >
                   <span className="material-symbols-outlined text-[15px]">check_circle</span>

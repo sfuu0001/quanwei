@@ -97,7 +97,7 @@ export const INITIAL_MOCK_CARDS: KdsCardData[] = [
     channel: 'dine_in',
     title: '外摆 A1 桌',
     statusTag: '就餐中',
-    statusTagColor: 'bg-[#006494]/10 text-[#006494]',
+    statusTagColor: 'bg-[#3f4a5b]/10 text-[#3f4a5b]',
     orderTime: '18:14:00',
     elapsedSeconds: 374, // 06:14
     elapsedMinutes: 6,
@@ -180,7 +180,7 @@ export const INITIAL_MOCK_CARDS: KdsCardData[] = [
     channel: 'delivery',
     title: '美团专送 · 望京SOHO',
     statusTag: '急制待取',
-    statusTagColor: 'bg-[#006494]/10 text-[#006494]',
+    statusTagColor: 'bg-[#3f4a5b]/10 text-[#3f4a5b]',
     orderTime: '18:08:00',
     elapsedSeconds: 734, // 12:14
     elapsedMinutes: 12,
@@ -461,7 +461,7 @@ export function mapTicketToCardData(ticket: KdsTicket, nowSec: number = 0): KdsC
 
   // 状态微标与背景色
   let statusTag = '制作中';
-  let statusTagColor = 'bg-[#006494]/10 text-[#006494]';
+  let statusTagColor = 'bg-[#3f4a5b]/10 text-[#3f4a5b]';
   if (isUrgent) {
     statusTag = `加急催单 · ${elapsedMinutes}m`;
     statusTagColor = 'bg-[#FFDAD6] text-[#93000A] animate-bounce';
@@ -470,13 +470,13 @@ export function mapTicketToCardData(ticket: KdsTicket, nowSec: number = 0): KdsC
     statusTagColor = 'bg-[#FFDAD6] text-[#93000A] animate-pulse';
   } else if (isWarning) {
     statusTag = `高峰出餐 · ${elapsedMinutes}m`;
-    statusTagColor = 'bg-[#FEF3C7] text-[#92400E]';
+    statusTagColor = 'bg-[#f7e9c9] text-[#92400E]';
   } else if (ticket.channelType === 'pickup') {
     statusTag = '待取餐';
     statusTagColor = 'bg-[#EEEEEE] text-[#44474C]';
   } else if (ticket.channelType === 'delivery') {
     statusTag = '骑手在途';
-    statusTagColor = 'bg-[#006494]/10 text-[#006494]';
+    statusTagColor = 'bg-[#3f4a5b]/10 text-[#3f4a5b]';
   }
 
   const pCode = getOrGeneratePickupCode(ticket.ticketNo, ticket.pickupCode);

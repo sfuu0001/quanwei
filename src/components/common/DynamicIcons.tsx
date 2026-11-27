@@ -31,13 +31,13 @@ export function DynamicGpsBeacon({ className = '', size = 16, active = true }: D
     <div className={`relative inline-flex items-center justify-center shrink-0 ${className}`} style={{ width: size + 8, height: size + 8 }}>
       {active && (
         <>
-          <span className="absolute inset-0 rounded-full bg-emerald-500/25 animate-ping" />
-          <span className="absolute inset-1 rounded-full bg-emerald-400/20 blur-[1px]" />
+          <span className="absolute inset-0 rounded-full bg-[#4d7a45]/25 animate-ping" />
+          <span className="absolute inset-1 rounded-full bg-[#7fae76]/20 blur-[1px]" />
         </>
       )}
-      <MapPin className={`relative z-10 transition-colors ${active ? 'text-emerald-600' : 'text-neutral-400'}`} style={{ width: size, height: size }} />
+      <MapPin className={`relative z-10 transition-colors ${active ? 'text-[#2b593f]' : 'text-[#A8A6A1]'}`} style={{ width: size, height: size }} />
       {active && (
-        <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500 ring-2 ring-white animate-pulse z-20" />
+        <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#4d7a45] ring-2 ring-white animate-pulse z-20" />
       )}
     </div>
   );
@@ -52,7 +52,7 @@ export function DynamicAudioWave({ className = '', active = true }: { className?
     <div className={`inline-flex items-center justify-center gap-[2.5px] h-4 shrink-0 px-1 ${className}`}>
       <span
         className={`w-[2.5px] rounded-full transition duration-slow ${
-          active ? 'bg-amber-500 animate-pulse' : 'bg-neutral-300 h-1.5'
+          active ? 'bg-[#c26d00] animate-pulse' : 'bg-[#D3D1CB] h-1.5'
         }`}
         style={{
           height: active ? '12px' : '4px',
@@ -62,7 +62,7 @@ export function DynamicAudioWave({ className = '', active = true }: { className?
       />
       <span
         className={`w-[2.5px] rounded-full transition duration-slow ${
-          active ? 'bg-amber-600 animate-pulse' : 'bg-neutral-300 h-2'
+          active ? 'bg-[#a85b00] animate-pulse' : 'bg-[#D3D1CB] h-2'
         }`}
         style={{
           height: active ? '16px' : '6px',
@@ -72,7 +72,7 @@ export function DynamicAudioWave({ className = '', active = true }: { className?
       />
       <span
         className={`w-[2.5px] rounded-full transition duration-slow ${
-          active ? 'bg-amber-500 animate-pulse' : 'bg-neutral-300 h-1.5'
+          active ? 'bg-[#c26d00] animate-pulse' : 'bg-[#D3D1CB] h-1.5'
         }`}
         style={{
           height: active ? '14px' : '5px',
@@ -82,7 +82,7 @@ export function DynamicAudioWave({ className = '', active = true }: { className?
       />
       <span
         className={`w-[2.5px] rounded-full transition duration-slow ${
-          active ? 'bg-amber-600 animate-pulse' : 'bg-neutral-300 h-1'
+          active ? 'bg-[#a85b00] animate-pulse' : 'bg-[#D3D1CB] h-1'
         }`}
         style={{
           height: active ? '10px' : '3px',
@@ -102,13 +102,13 @@ export function DynamicCameraShutter({ className = '', size = 16, triggered = fa
   return (
     <div className={`relative inline-flex items-center justify-center shrink-0 ${className}`} style={{ width: size + 6, height: size + 6 }}>
       {/* 光学对焦角标 */}
-      <span className="absolute inset-0 rounded border border-dashed border-emerald-500/40 pointer-events-none transition-transform duration-slow scale-95 group-hover:scale-105" />
+      <span className="absolute inset-0 rounded border border-dashed border-[#4d7a45]/40 pointer-events-none transition-transform duration-slow scale-95 group-hover:scale-105" />
       <Camera
-        className={`relative z-10 transition-transform ${triggered ? 'animate-aperture-twist text-emerald-600' : 'text-neutral-700'}`}
+        className={`relative z-10 transition-transform ${triggered ? 'animate-aperture-twist text-[#2b593f]' : 'text-[#5A5854]'}`}
         style={{ width: size, height: size }}
       />
       {triggered && (
-        <Sparkles className="absolute -top-1 -right-1 w-3 h-3 text-amber-500 animate-ping z-20" />
+        <Sparkles className="absolute -top-1 -right-1 w-3 h-3 text-[#c26d00] animate-ping z-20" />
       )}
     </div>
   );
@@ -122,14 +122,14 @@ export function DynamicEmergencyStrobe({ className = '', size = 15, active = tru
   return (
     <div className={`relative inline-flex items-center justify-center shrink-0 ${className}`} style={{ width: size + 6, height: size + 6 }}>
       {active && (
-        <span className="absolute inset-0 rounded-full bg-rose-500/20 animate-emergency-strobe" />
+        <span className="absolute inset-0 rounded-full bg-[#ba1a1a]/20 animate-emergency-strobe" />
       )}
       <Zap
-        className={`relative z-10 transition-colors ${active ? 'text-rose-600 animate-bounce' : 'text-neutral-400'}`}
+        className={`relative z-10 transition-colors ${active ? 'text-[#a01616] animate-bounce' : 'text-[#A8A6A1]'}`}
         style={{ width: size, height: size, animationDuration: '1.2s' }}
       />
       {active && (
-        <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-rose-600 animate-ping z-20" />
+        <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#a01616] animate-ping z-20" />
       )}
     </div>
   );
@@ -143,7 +143,7 @@ export function DynamicBiDirectionFlow({ className = '', size = 15, rotating = t
   return (
     <div className={`relative inline-flex items-center justify-center shrink-0 ${className}`} style={{ width: size + 6, height: size + 6 }}>
       <RefreshCw
-        className={`transition-colors ${rotating ? 'animate-spin text-purple-600' : 'text-neutral-400'}`}
+        className={`transition-colors ${rotating ? 'animate-spin text-[#3f4a5b]' : 'text-[#A8A6A1]'}`}
         style={{ width: size, height: size, animationDuration: '3s' }}
       />
     </div>
@@ -159,14 +159,14 @@ export function DynamicAntennaRadar({ className = '', size = 16, online = true }
     <div className={`relative inline-flex items-center justify-center shrink-0 ${className}`} style={{ width: size + 8, height: size + 8 }}>
       {online ? (
         <>
-          <span className="absolute inset-0 rounded-full bg-blue-500/20 animate-antenna-ping" />
-          <Wifi className="relative z-10 text-sky-600" style={{ width: size, height: size }} />
-          <span className="absolute bottom-0 right-0 w-1.5 h-1.5 rounded-full bg-emerald-500 ring-1 ring-white" />
+          <span className="absolute inset-0 rounded-full bg-[#1c5598]/20 animate-antenna-ping" />
+          <Wifi className="relative z-10 text-[#1a4d88]" style={{ width: size, height: size }} />
+          <span className="absolute bottom-0 right-0 w-1.5 h-1.5 rounded-full bg-[#4d7a45] ring-1 ring-white" />
         </>
       ) : (
         <>
-          <WifiOff className="relative z-10 text-neutral-400" style={{ width: size, height: size }} />
-          <span className="absolute bottom-0 right-0 w-1.5 h-1.5 rounded-full bg-amber-500 ring-1 ring-white animate-pulse" />
+          <WifiOff className="relative z-10 text-[#A8A6A1]" style={{ width: size, height: size }} />
+          <span className="absolute bottom-0 right-0 w-1.5 h-1.5 rounded-full bg-[#c26d00] ring-1 ring-white animate-pulse" />
         </>
       )}
     </div>
@@ -190,17 +190,17 @@ export function DynamicThermalIndicator({
   return (
     <div className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border transition-colors shrink-0 ${
       alert
-        ? 'bg-rose-50 border-rose-300 text-rose-700 animate-emergency-strobe'
+        ? 'bg-[#fdf0ef] border-[#e5aba6] text-[#881313] animate-emergency-strobe'
         : isWarm
-        ? 'bg-amber-50/90 border-amber-200/90 text-amber-700'
-        : 'bg-sky-50/90 border-sky-200/90 text-sky-700'
+        ? 'bg-[#fdf6e3]/90 border-[#ecd9a8]/90 text-[#8f4d00]'
+        : 'bg-[#eef3fa]/90 border-[#c9d8ec]/90 text-[#174578]'
     }`}>
       {alert ? (
-        <ShieldAlert className="w-3.5 h-3.5 text-rose-600 animate-bounce" />
+        <ShieldAlert className="w-3.5 h-3.5 text-[#a01616] animate-bounce" />
       ) : isWarm ? (
-        <Flame className="w-3.5 h-3.5 text-amber-500 animate-pulse" />
+        <Flame className="w-3.5 h-3.5 text-[#c26d00] animate-pulse" />
       ) : (
-        <Snowflake className="w-3.5 h-3.5 text-sky-500 animate-spin-slow" />
+        <Snowflake className="w-3.5 h-3.5 text-[#1c5598] animate-spin-slow" />
       )}
       <span className="tracking-tight">{temperature}°C {isWarm ? '恒温保温' : '保鲜冷链'}</span>
     </div>

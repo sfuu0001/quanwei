@@ -241,25 +241,25 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       />
 
       {/* Sheet Container: Square edges / no rounded corners on cart container */}
-      <div className="relative w-full sm:w-[480px] md:w-[500px] max-h-[92vh] sm:max-h-full sm:h-full bg-[#fcfcfb] rounded-none shadow-2xl border-t sm:border-t-0 sm:border-l border-[#e2e3e1] flex flex-col z-10 animate-in slide-in-from-bottom-6 sm:slide-in-from-right duration-250">
+      <div className="relative w-full sm:w-[480px] md:w-[500px] max-h-[92vh] sm:max-h-full sm:h-full bg-[#fcfcfb] rounded-none shadow-2xl border-t sm:border-t-0 sm:border-l border-[#e2e2df] flex flex-col z-10 animate-in slide-in-from-bottom-6 sm:slide-in-from-right duration-250">
         {/* Mobile Pull Handle Indicator */}
         <div className="sm:hidden w-full pt-3 pb-1 flex justify-center cursor-grab shrink-0">
-          <div className="w-10 h-1 rounded-none bg-neutral-300" />
+          <div className="w-10 h-1 rounded-none bg-[#D3D1CB]" />
         </div>
 
         {/* Integrated Drawer Header: Title + Clear + Close */}
-        <div className="px-3.5 py-2.5 sm:px-4 sm:py-3 border-b border-[#e2e3e1] bg-white shrink-0 space-y-2">
+        <div className="px-3.5 py-2.5 sm:px-4 sm:py-3 border-b border-[#e2e2df] bg-white shrink-0 space-y-2">
           {/* Top Row: Title + Status + Action Buttons */}
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="text-sm sm:text-base font-black text-[#1a1c1b] truncate">餐车选购清单</h2>
-                <span className="px-2 py-0.5 rounded-none bg-[#f4f4f2] border border-[#e2e3e1] text-[10.5px] font-bold text-[#1a1c1b] shrink-0">
+                <h2 className="text-sm sm:text-base font-black text-[#111827] truncate">餐车选购清单</h2>
+                <span className="px-2 py-0.5 rounded-none bg-[#f7f7f5] border border-[#e2e2df] text-[10.5px] font-bold text-[#111827] shrink-0">
                   {totalCount} 件餐品
                 </span>
               </div>
-              <p className="text-[10.5px] text-[#787770] truncate mt-0.5 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-none bg-emerald-500 shrink-0 inline-block"></span>
+              <p className="text-[10.5px] text-[#71767b] truncate mt-0.5 flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-none bg-[#4d7a45] shrink-0 inline-block"></span>
                 黑曜石 01 号车 · 实时制作配送
               </p>
             </div>
@@ -269,7 +269,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowClearConfirm(true)}
-                  className="text-xs font-semibold text-[#787770] hover:text-red-600 p-1 rounded-lg hover:bg-red-50 transition-colors cursor-pointer"
+                  className="text-xs font-semibold text-[#71767b] hover:text-[#a01616] p-1 rounded-lg hover:bg-[#fdf0ef] transition-colors cursor-pointer"
                   title="清空选购单"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -278,7 +278,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-6.5 h-6.5 rounded-full bg-[#f4f4f2] hover:bg-[#e8e8e6] text-[#1a1c1b] flex items-center justify-center transition-colors cursor-pointer border border-[#e2e3e1]"
+                className="w-6.5 h-6.5 rounded-full bg-[#f7f7f5] hover:bg-[#e8e8e6] text-[#111827] flex items-center justify-center transition-colors cursor-pointer border border-[#e2e2df]"
                 title="关闭抽屉"
               >
                 <X className="w-3.5 h-3.5" />
@@ -289,17 +289,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           {/* Integrated Capsule Bar inside Drawer: [外卖 | 堂食 | 自提] + [客户端 ⌄] */}
           <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#f0f0ed]">
             {/* Dining Mode Segmented Selector (外卖 / 堂食 / 自提) */}
-            <div className="flex items-center bg-[#1a1c1b] p-0.5 rounded-none shadow-xs flex-1 max-w-[270px] gap-0.5">
+            <div className="flex items-center bg-[#111827] p-0.5 rounded-none shadow-xs flex-1 max-w-[270px] gap-0.5">
               <button
                 type="button"
                 onClick={() => handleModeSelect('delivery')}
                 className={`flex-1 flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-xs transition cursor-pointer select-none border-2 ${
                   diningMode === 'delivery'
-                    ? 'bg-white text-sky-600 border-sky-500 font-black shadow-xs'
-                    : 'text-neutral-300 hover:text-white border-transparent font-medium'
+                    ? 'bg-white text-[#1a4d88] border-[#1c5598] font-black shadow-xs'
+                    : 'text-[#D3D1CB] hover:text-white border-transparent font-medium'
                 }`}
               >
-                <Bike className={`w-3.5 h-3.5 ${diningMode === 'delivery' ? 'text-sky-600' : ''}`} />
+                <Bike className={`w-3.5 h-3.5 ${diningMode === 'delivery' ? 'text-[#1a4d88]' : ''}`} />
                 <span>外卖</span>
               </button>
 
@@ -308,11 +308,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 onClick={() => handleModeSelect('dine_in')}
                 className={`flex-1 flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-xs transition cursor-pointer select-none border-2 ${
                   diningMode === 'dine_in'
-                    ? 'bg-white text-amber-600 border-amber-500 font-black shadow-xs'
-                    : 'text-neutral-300 hover:text-white border-transparent font-medium'
+                    ? 'bg-white text-[#a85b00] border-[#c26d00] font-black shadow-xs'
+                    : 'text-[#D3D1CB] hover:text-white border-transparent font-medium'
                 }`}
               >
-                <Utensils className={`w-3.5 h-3.5 ${diningMode === 'dine_in' ? 'text-amber-600' : ''}`} />
+                <Utensils className={`w-3.5 h-3.5 ${diningMode === 'dine_in' ? 'text-[#a85b00]' : ''}`} />
                 <span>堂食</span>
               </button>
 
@@ -321,11 +321,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 onClick={() => handleModeSelect('pickup')}
                 className={`flex-1 flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-xs transition cursor-pointer select-none border-2 ${
                   diningMode === 'pickup'
-                    ? 'bg-white text-emerald-600 border-emerald-500 font-black shadow-xs'
-                    : 'text-neutral-300 hover:text-white border-transparent font-medium'
+                    ? 'bg-white text-[#2b593f] border-[#4d7a45] font-black shadow-xs'
+                    : 'text-[#D3D1CB] hover:text-white border-transparent font-medium'
                 }`}
               >
-                <ShoppingBag className={`w-3.5 h-3.5 ${diningMode === 'pickup' ? 'text-emerald-600' : ''}`} />
+                <ShoppingBag className={`w-3.5 h-3.5 ${diningMode === 'pickup' ? 'text-[#2b593f]' : ''}`} />
                 <span>自提</span>
               </button>
             </div>
@@ -336,15 +336,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsRoleDropdownOpen((prev) => !prev)}
-                  className="flex items-center gap-1 px-2 py-1 rounded-xl bg-[#1a1c1b] text-white text-xs font-bold hover:bg-neutral-800 transition-colors cursor-pointer border border-neutral-700 shadow-xs"
+                  className="flex items-center gap-1 px-2 py-1 rounded-xl bg-[#111827] text-white text-xs font-bold hover:bg-[#37352F] transition-colors cursor-pointer border border-[#5A5854] shadow-xs"
                 >
-                  <Smartphone className="w-3 h-3 text-neutral-300" />
+                  <Smartphone className="w-3 h-3 text-[#D3D1CB]" />
                   <span>{currentRole === 'merchant' ? '商家端' : currentRole === 'rider' ? '骑手端' : '客户端'}</span>
-                  <ChevronDown className={`w-3 h-3 text-neutral-400 transition-transform duration-normal ${isRoleDropdownOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-3 h-3 text-[#A8A6A1] transition-transform duration-normal ${isRoleDropdownOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 {isRoleDropdownOpen && (
-                  <div className="absolute right-0 mt-1 w-36 bg-white rounded-none shadow-xl border border-[#e2e3e1] py-1 z-30 animate-in fade-in zoom-in-95 duration-fast">
+                  <div className="absolute right-0 mt-1 w-36 bg-white rounded-none shadow-xl border border-[#e2e2df] py-1 z-30 animate-in fade-in zoom-in-95 duration-fast">
                     {roles.map((r) => {
                       const Icon = r.icon;
                       const isActive = currentRole === r.key;
@@ -357,14 +357,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                             setIsRoleDropdownOpen(false);
                           }}
                           className={`w-full px-2.5 py-1.5 text-xs flex items-center justify-between text-left transition-colors cursor-pointer ${
-                            isActive ? 'bg-black text-white font-bold' : 'text-[#1a1c1b] hover:bg-[#f4f4f2]'
+                            isActive ? 'bg-black text-white font-bold' : 'text-[#111827] hover:bg-[#f7f7f5]'
                           }`}
                         >
                           <div className="flex items-center gap-2">
                             <Icon className="w-3.5 h-3.5" />
                             <span>{r.label}</span>
                           </div>
-                          {isActive && <div className="w-1.5 h-1.5 rounded-none bg-emerald-400" />}
+                          {isActive && <div className="w-1.5 h-1.5 rounded-none bg-[#7fae76]" />}
                         </button>
                       );
                     })}
@@ -377,13 +377,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {/* Clear Confirmation Modal Bar */}
         {showClearConfirm && (
-          <div className="bg-red-50 border-b border-red-200 px-3.5 py-2 flex items-center justify-between text-xs text-red-900 animate-in fade-in duration-fast shrink-0">
+          <div className="bg-[#fdf0ef] border-b border-[#f0c9c6] px-3.5 py-2 flex items-center justify-between text-xs text-[#66100d] animate-in fade-in duration-fast shrink-0">
             <span className="font-semibold">确定要清空全部餐品吗？</span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setShowClearConfirm(false)}
-                className="px-2 py-0.5 rounded bg-white border border-red-200 text-red-700 font-bold hover:bg-neutral-50 cursor-pointer text-[11px]"
+                className="px-2 py-0.5 rounded bg-white border border-[#f0c9c6] text-[#881313] font-bold hover:bg-[#FCFCFB] cursor-pointer text-[11px]"
               >
                 取消
               </button>
@@ -393,7 +393,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   onClearCart();
                   setShowClearConfirm(false);
                 }}
-                className="px-2 py-0.5 rounded bg-red-600 text-white font-bold hover:bg-red-700 cursor-pointer shadow-2xs text-[11px]"
+                className="px-2 py-0.5 rounded bg-[#a01616] text-white font-bold hover:bg-[#881313] cursor-pointer shadow-2xs text-[11px]"
               >
                 确定清空
               </button>
@@ -405,7 +405,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         {items.length > 0 && (
           <div className="px-3.5 py-1.5 bg-[#f5fbf7] border-b border-[#d8eee1] flex items-center justify-between text-xs text-[#0f5132] shrink-0">
             <div className="flex items-center gap-1.5 min-w-0 flex-1">
-              <MapPin className="w-3.5 h-3.5 text-[#006d36] shrink-0" />
+              <MapPin className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />
               <span className="font-bold shrink-0">
                 {diningMode === 'delivery'
                   ? '送至:'
@@ -429,7 +429,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsTableBindModalOpen(true)}
-                  className="px-2 py-0.5 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 rounded text-[10.5px] font-bold cursor-pointer transition-colors"
+                  className="px-2 py-0.5 bg-[#f7e9c9] hover:bg-[#ecd9a8] text-[#6b3900] border border-[#dcbd7e] rounded text-[10.5px] font-bold cursor-pointer transition-colors"
                 >
                   {boundTable ? `${boundTable.code}号桌 换桌` : '选座/扫码'}
                 </button>
@@ -448,18 +448,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         <div className="flex-1 overflow-y-auto p-3 sm:p-3.5 space-y-2.5 hide-scrollbar">
           {items.length === 0 ? (
             <div className="space-y-3">
-              <div className="h-full min-h-[180px] flex flex-col items-center justify-center text-center p-4 text-[#787770]">
-                <div className="w-12 h-12 rounded-none bg-white border border-[#e2e3e1] flex items-center justify-center mb-2 text-neutral-400 shadow-xs">
+              <div className="h-full min-h-[180px] flex flex-col items-center justify-center text-center p-4 text-[#71767b]">
+                <div className="w-12 h-12 rounded-none bg-white border border-[#e2e2df] flex items-center justify-center mb-2 text-[#A8A6A1] shadow-xs">
                   <ShoppingBag className="w-6 h-6" />
                 </div>
-                <p className="text-sm font-bold text-[#1a1c1b] mb-0.5">餐车清单还是空的</p>
-                <p className="text-xs max-w-[220px] mb-3 text-[#787770]">
+                <p className="text-sm font-bold text-[#111827] mb-0.5">餐车清单还是空的</p>
+                <p className="text-xs max-w-[220px] mb-3 text-[#71767b]">
                   快去探索黑曜石招牌炭烤汉堡、黑松露薯条或暗夜冷萃咖啡！
                 </p>
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 bg-black text-white text-xs font-bold rounded-xl hover:bg-neutral-800 transition active:scale-95 shadow-sm cursor-pointer"
+                  className="px-4 py-2 bg-black text-white text-xs font-bold rounded-xl hover:bg-[#37352F] transition active:scale-95 shadow-sm cursor-pointer"
                 >
                   探索餐车菜品
                 </button>
@@ -467,9 +467,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             </div>
           ) : (
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold text-[#1a1c1b] px-0.5">
+              <div className="flex items-center justify-between text-xs font-bold text-[#111827] px-0.5">
                 <span>已点餐品明细</span>
-                <span className="text-[10.5px] text-[#787770] font-normal">
+                <span className="text-[10.5px] text-[#71767b] font-normal">
                   共 {totalCount} 份
                 </span>
               </div>
@@ -483,27 +483,27 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, x: -30, height: 0, overflow: 'hidden', padding: 0, marginBottom: 0 }}
                     transition={{ duration: 0.22 }}
-                    className={`p-2.5 bg-white rounded-none border border-[#e2e3e1] shadow-2xs flex items-start gap-2.5 transition-colors ${item.ownerLeft ? 'opacity-60' : ''}`}
+                    className={`p-2.5 bg-white rounded-none border border-[#e2e2df] shadow-2xs flex items-start gap-2.5 transition-colors ${item.ownerLeft ? 'opacity-60' : ''}`}
                   >
                     <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                       src={item.selectedVariant?.imageUrl || item.dish.imageUrl}
                       alt={item.selectedVariant ? `${item.dish.name} - ${item.selectedVariant.name}` : item.dish.name}
-                      className="w-14 h-14 rounded-none object-cover shrink-0 border border-[#e2e3e1]"
+                      className="w-14 h-14 rounded-none object-cover shrink-0 border border-[#e2e2df]"
                     />
                     <div className="flex-grow min-w-0 flex flex-col justify-between self-stretch">
                       <div>
-                        <h4 className="text-xs sm:text-sm font-bold text-[#1a1c1b] truncate">
+                        <h4 className="text-xs sm:text-sm font-bold text-[#111827] truncate">
                           {item.dish.name}
                         </h4>
 
                         {/* Variant Badge */}
                         {item.selectedVariant && (
                           <div className="flex items-center gap-1 mt-0.5">
-                            <span className="inline-block text-[9.5px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.2 rounded-none border border-purple-200">
+                            <span className="inline-block text-[9.5px] font-bold text-[#2b3440] bg-[#dbe6f5] px-1.5 py-0.2 rounded-none border border-[#c9d8ec]">
                               🍱 {item.selectedVariant.name}
                             </span>
                             {item.selectedVariant.imageUrl && (
-                              <span className="text-[9px] text-purple-600 font-medium">专属图</span>
+                              <span className="text-[9px] text-[#3f4a5b] font-medium">专属图</span>
                             )}
                           </div>
                         )}
@@ -514,14 +514,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                             {Object.entries(item.selectedOptions).map(([key, val]) => (
                               <span
                                 key={key}
-                                className="inline-block text-[9.5px] text-[#474741] bg-[#f4f4f2] px-1.5 py-0.2 rounded-none border border-[#e2e3e1]"
+                                className="inline-block text-[9.5px] text-[#5a5854] bg-[#f7f7f5] px-1.5 py-0.2 rounded-none border border-[#e2e2df]"
                               >
                                 {val}
                               </span>
                             ))}
                           </div>
                         ) : (
-                          <p className="text-[9.5px] text-[#787770] line-clamp-1 mt-0.5">
+                          <p className="text-[9.5px] text-[#71767b] line-clamp-1 mt-0.5">
                             {item.dish.enName}
                           </p>
                         )}
@@ -540,7 +540,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                                 : '桌主(你)');
                             if (!emoji && !name) return null;
                             return (
-                              <span className="inline-flex items-center gap-1 text-[9.5px] text-neutral-600 bg-neutral-100 px-1.5 py-0.2 rounded border border-neutral-200">
+                              <span className="inline-flex items-center gap-1 text-[9.5px] text-[#71767B] bg-[#F6F6F4] px-1.5 py-0.2 rounded border border-[#E2E2DF]">
                                 {emoji && <span className="text-[11px] leading-none">{emoji}</span>}
                                 <span>由 {name} 添加</span>
                               </span>
@@ -555,7 +555,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           <span className="text-xs sm:text-sm font-black text-black">
                             ¥{item.calculatedPrice.toFixed(2)}
                           </span>
-                          <span className="text-[9.5px] text-[#787770]">
+                          <span className="text-[9.5px] text-[#71767b]">
                             (¥{item.dish.price.toFixed(2)}/份)
                           </span>
                         </div>
@@ -565,17 +565,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           <button
                             type="button"
                             onClick={() => onRemoveItem(item.cartItemId)}
-                            className="w-5 h-5 rounded-md text-neutral-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition-colors cursor-pointer"
+                            className="w-5 h-5 rounded-md text-[#A8A6A1] hover:text-[#ba1a1a] hover:bg-[#fdf0ef] flex items-center justify-center transition-colors cursor-pointer"
                             title="删除餐品"
                           >
                             <X className="w-3 h-3" />
                           </button>
 
-                          <div className="flex items-center gap-1.5 bg-[#f4f4f2] rounded-none border border-[#e2e3e1] px-1 py-0.5 shadow-2xs">
+                          <div className="flex items-center gap-1.5 bg-[#f7f7f5] rounded-none border border-[#e2e2df] px-1 py-0.5 shadow-2xs">
                             <button
                               type="button"
                               onClick={() => onUpdateQuantity(item.cartItemId, item.quantity - 1)}
-                              className="w-5 h-5 rounded bg-white border border-[#e2e3e1] text-neutral-700 hover:text-black flex items-center justify-center transition-colors active:scale-90 cursor-pointer shadow-2xs"
+                              className="w-5 h-5 rounded bg-white border border-[#e2e2df] text-[#5A5854] hover:text-black flex items-center justify-center transition-colors active:scale-90 cursor-pointer shadow-2xs"
                             >
                               <Minus className="w-2.5 h-2.5" />
                             </button>
@@ -585,7 +585,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                             <button
                               type="button"
                               onClick={() => onUpdateQuantity(item.cartItemId, item.quantity + 1)}
-                              className="w-5 h-5 rounded bg-white border border-[#e2e3e1] text-neutral-700 hover:text-black flex items-center justify-center transition-colors active:scale-90 cursor-pointer shadow-2xs"
+                              className="w-5 h-5 rounded bg-white border border-[#e2e2df] text-[#5A5854] hover:text-black flex items-center justify-center transition-colors active:scale-90 cursor-pointer shadow-2xs"
                             >
                               <Plus className="w-2.5 h-2.5" />
                             </button>
@@ -602,10 +602,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {/* Footer Checkout Summary Panel with Integrated Collapsible Options */}
         {items.length > 0 && (
-          <div className="p-3.5 sm:p-4 bg-white border-t border-[#e2e3e1] shadow-[0px_-10px_25px_rgba(0,0,0,0.04)] space-y-2.5 shrink-0 rounded-none pb-safe">
+          <div className="p-3.5 sm:p-4 bg-white border-t border-[#e2e2df] shadow-[0px_-10px_25px_rgba(0,0,0,0.04)] space-y-2.5 shrink-0 rounded-none pb-safe">
             {/* Minimum Threshold notice for delivery */}
             {!isEligible && (
-              <div className="bg-amber-50 text-amber-900 text-xs px-3 py-2 rounded-none border border-amber-200 flex justify-between items-center">
+              <div className="bg-[#fdf6e3] text-[#6b3900] text-xs px-3 py-2 rounded-none border border-[#ecd9a8] flex justify-between items-center">
                 <span>
                   外送还差 <strong className="font-black">¥{amountNeeded.toFixed(2)}</strong>{' '}
                   达到起送金额 (¥{minDeliveryAmount})
@@ -613,7 +613,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="font-bold underline cursor-pointer text-amber-950"
+                  className="font-bold underline cursor-pointer text-[#5e3200]"
                 >
                   去凑单
                 </button>
@@ -621,47 +621,47 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             )}
 
             {/* Integrated Accordion Controls: Coupons, Packaging, Order Notes (Default collapsed) */}
-            <div className="space-y-1 bg-[#fafaf8] p-1.5 rounded-none border border-[#e2e3e1]">
+            <div className="space-y-1 bg-[#fcfcfb] p-1.5 rounded-none border border-[#e2e2df]">
               {/* 1. Coupon Accordion Trigger */}
               <div>
                 <button
                   type="button"
                   onClick={() => toggleDrawer('coupon')}
-                  className="w-full flex items-center justify-between py-1 px-1.5 text-xs text-[#1a1c1b] hover:bg-[#f0f0ed] rounded-lg transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between py-1 px-1.5 text-xs text-[#111827] hover:bg-[#f0f0ed] rounded-lg transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-1.5 font-medium">
-                    <Ticket className="w-3.5 h-3.5 text-[#006d36]" />
+                    <Ticket className="w-3.5 h-3.5 text-[#2b593f]" />
                     <span>专属优惠券</span>
                   </span>
                   <div className="flex items-center gap-1">
                     {appliedCoupon ? (
-                      <span className="text-[#006d36] font-bold text-[10.5px]">
+                      <span className="text-[#2b593f] font-bold text-[10.5px]">
                         已立减 ¥{orderTotals.couponDiscount.toFixed(2)}
                       </span>
                     ) : (
-                      <span className="text-[10.5px] text-[#787770]">去兑换/选择</span>
+                      <span className="text-[10.5px] text-[#71767b]">去兑换/选择</span>
                     )}
                     {activeDrawer === 'coupon' ? (
-                      <ChevronDown className="w-3.5 h-3.5 text-[#787770]" />
+                      <ChevronDown className="w-3.5 h-3.5 text-[#71767b]" />
                     ) : (
-                      <ChevronRight className="w-3.5 h-3.5 text-[#787770]" />
+                      <ChevronRight className="w-3.5 h-3.5 text-[#71767b]" />
                     )}
                   </div>
                 </button>
                 {activeDrawer === 'coupon' && (
-                  <div className="p-2 mt-1 bg-white rounded-none border border-[#e2e3e1] space-y-1.5 animate-in fade-in duration-fast">
+                  <div className="p-2 mt-1 bg-white rounded-none border border-[#e2e2df] space-y-1.5 animate-in fade-in duration-fast">
                     <div className="flex gap-1.5">
                       <input
                         type="text"
                         placeholder="输入券码 (如 UR-VIP5)"
                         value={couponCode}
                         onChange={(e) => setCouponCode(e.target.value)}
-                        className="flex-1 px-2 py-1 text-xs rounded-none border border-[#e2e3e1] bg-[#f9f9f7] outline-none focus:border-black"
+                        className="flex-1 px-2 py-1 text-xs rounded-none border border-[#e2e2df] bg-[#fcfcfb] outline-none focus:border-black"
                       />
                       <button
                         type="button"
                         onClick={handleApplyCoupon}
-                        className="px-2.5 py-1 bg-black text-white rounded-lg text-xs font-bold hover:bg-neutral-800 cursor-pointer"
+                        className="px-2.5 py-1 bg-black text-white rounded-lg text-xs font-bold hover:bg-[#37352F] cursor-pointer"
                       >
                         兑换
                       </button>
@@ -675,26 +675,26 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <button
                   type="button"
                   onClick={() => toggleDrawer('packaging')}
-                  className="w-full flex items-center justify-between py-1 px-1.5 text-xs text-[#1a1c1b] hover:bg-[#f0f0ed] rounded-lg transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between py-1 px-1.5 text-xs text-[#111827] hover:bg-[#f0f0ed] rounded-lg transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-1.5 font-medium">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#2b593f]" />
                     <span>餐具与包装要求</span>
                   </span>
                   <div className="flex items-center gap-1">
-                    <span className="text-[10.5px] text-[#006d36] font-medium">
+                    <span className="text-[10.5px] text-[#2b593f] font-medium">
                       {packagingPreference === 'eco' ? '环保：无需餐具' : '需要餐具'}
                     </span>
                     {activeDrawer === 'packaging' ? (
-                      <ChevronDown className="w-3.5 h-3.5 text-[#787770]" />
+                      <ChevronDown className="w-3.5 h-3.5 text-[#71767b]" />
                     ) : (
-                      <ChevronRight className="w-3.5 h-3.5 text-[#787770]" />
+                      <ChevronRight className="w-3.5 h-3.5 text-[#71767b]" />
                     )}
                   </div>
                 </button>
                 {activeDrawer === 'packaging' && (
-                  <div className="p-2 mt-1 bg-white rounded-none border border-[#e2e3e1] flex items-center justify-between animate-in fade-in duration-fast">
-                    <span className="text-[10.5px] text-[#787770]">
+                  <div className="p-2 mt-1 bg-white rounded-none border border-[#e2e2df] flex items-center justify-between animate-in fade-in duration-fast">
+                    <span className="text-[10.5px] text-[#71767b]">
                       {packagingPreference === 'eco'
                         ? '支持环保：不消耗一次性餐具'
                         : '需要按用餐人数提供环保餐具'}
@@ -706,7 +706,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           prev === 'eco' ? 'standard' : 'eco'
                         )
                       }
-                      className="px-2 py-0.5 rounded-md text-[11px] font-bold border border-[#e2e3e1] bg-[#f4f4f2] text-black hover:bg-white cursor-pointer"
+                      className="px-2 py-0.5 rounded-md text-[11px] font-bold border border-[#e2e2df] bg-[#f7f7f5] text-black hover:bg-white cursor-pointer"
                     >
                       {packagingPreference === 'eco' ? '改为需要餐具' : '改为无需餐具'}
                     </button>
@@ -719,31 +719,31 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <button
                   type="button"
                   onClick={() => toggleDrawer('notes')}
-                  className="w-full flex items-center justify-between py-1 px-1.5 text-xs text-[#1a1c1b] hover:bg-[#f0f0ed] rounded-lg transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between py-1 px-1.5 text-xs text-[#111827] hover:bg-[#f0f0ed] rounded-lg transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-1.5 font-medium">
-                    <MessageSquare className="w-3.5 h-3.5 text-neutral-600" />
+                    <MessageSquare className="w-3.5 h-3.5 text-[#71767B]" />
                     <span>订单备注</span>
                   </span>
                   <div className="flex items-center gap-1">
-                    <span className="text-[10.5px] text-[#787770] truncate max-w-[120px]">
+                    <span className="text-[10.5px] text-[#71767b] truncate max-w-[120px]">
                       {orderNotes || '口味偏好 / 放置地点'}
                     </span>
                     {activeDrawer === 'notes' ? (
-                      <ChevronDown className="w-3.5 h-3.5 text-[#787770]" />
+                      <ChevronDown className="w-3.5 h-3.5 text-[#71767b]" />
                     ) : (
-                      <ChevronRight className="w-3.5 h-3.5 text-[#787770]" />
+                      <ChevronRight className="w-3.5 h-3.5 text-[#71767b]" />
                     )}
                   </div>
                 </button>
                 {activeDrawer === 'notes' && (
-                  <div className="p-2 mt-1 bg-white rounded-none border border-[#e2e3e1] animate-in fade-in duration-fast">
+                  <div className="p-2 mt-1 bg-white rounded-none border border-[#e2e2df] animate-in fade-in duration-fast">
                     <input
                       type="text"
                       value={orderNotes}
                       onChange={(e) => setOrderNotes(e.target.value)}
                       placeholder="例如: 汉堡不要生洋葱，放12楼前台"
-                      className="w-full px-2 py-1 text-xs rounded-none border border-[#e2e3e1] bg-[#f9f9f7] outline-none focus:border-black focus:bg-white"
+                      className="w-full px-2 py-1 text-xs rounded-none border border-[#e2e2df] bg-[#fcfcfb] outline-none focus:border-black focus:bg-white"
                     />
                   </div>
                 )}
@@ -751,7 +751,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             </div>
 
             {/* Fee Breakdown Summary */}
-            <div className="space-y-1 text-xs text-[#474741]">
+            <div className="space-y-1 text-xs text-[#5a5854]">
               <div className="flex justify-between">
                 <span>商品原价小计 ({totalCount}件)</span>
                 <span className="font-bold text-black font-amount">¥{subtotal.toFixed(2)}</span>
@@ -766,9 +766,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </span>
                 <span>
                   {diningMode !== 'delivery' ? (
-                    <span className="text-[#006d36] font-bold">免配送费</span>
+                    <span className="text-[#2b593f] font-bold">免配送费</span>
                   ) : effectiveDeliveryFee === 0 ? (
-                    <span className="text-[#006d36] font-bold font-amount">免费配送 (满 ¥{freeDeliveryThreshold})</span>
+                    <span className="text-[#2b593f] font-bold font-amount">免费配送 (满 ¥{freeDeliveryThreshold})</span>
                   ) : (
                     <span className="font-amount">¥{effectiveDeliveryFee.toFixed(2)}</span>
                   )}
@@ -777,45 +777,45 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               {discount > 0 && (
                 <>
                   {orderTotals.activityDiscount > 0 && (
-                    <div className="flex justify-between text-[#006d36]">
+                    <div className="flex justify-between text-[#2b593f]">
                       <span>满减活动</span>
                       <span className="font-bold font-amount">-¥{orderTotals.activityDiscount.toFixed(2)}</span>
                     </div>
                   )}
                   {orderTotals.couponDiscount > 0 && (
-                    <div className="flex justify-between text-[#006d36]">
+                    <div className="flex justify-between text-[#2b593f]">
                       <span>{appliedCoupon ? `专属优惠券 [${appliedCoupon}]` : '优惠券'}</span>
                       <span className="font-bold font-amount">-¥{orderTotals.couponDiscount.toFixed(2)}</span>
                     </div>
                   )}
                   {orderTotals.paymentDiscount > 0 && (
-                    <div className="flex justify-between text-[#006d36]">
+                    <div className="flex justify-between text-[#2b593f]">
                       <span>支付立减</span>
                       <span className="font-bold font-amount">-¥{orderTotals.paymentDiscount.toFixed(2)}</span>
                     </div>
                   )}
                   {orderTotals.vipDiscount > 0 && (
-                    <div className="flex justify-between text-[#006d36]">
+                    <div className="flex justify-between text-[#2b593f]">
                       <span>VIP 专享减免</span>
                       <span className="font-bold font-amount">-¥{orderTotals.vipDiscount.toFixed(2)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between text-[#006d36] font-semibold pt-1 border-t border-[#f0f0ed]">
+                  <div className="flex justify-between text-[#2b593f] font-semibold pt-1 border-t border-[#f0f0ed]">
                     <span>优惠合计</span>
                     <span className="font-bold font-amount">-¥{discount.toFixed(2)}</span>
                   </div>
                 </>
               )}
               {diningMode === 'delivery' && (
-                <div className="flex justify-between text-[11px] text-[#787770]">
+                <div className="flex justify-between text-[11px] text-[#71767b]">
                   <span>剔除优惠后菜品实付</span>
-                  <span className="font-bold text-neutral-800 font-amount">¥{actualAmount.toFixed(2)}</span>
+                  <span className="font-bold text-[#37352F] font-amount">¥{actualAmount.toFixed(2)}</span>
                 </div>
               )}
               <div className="flex justify-between items-baseline pt-1.5 border-t border-[#f0f0ed]">
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs sm:text-sm font-black text-black">实付总计</span>
-                  <span className="text-[9.5px] text-[#787770] bg-[#f4f4f2] px-1 py-0.2 rounded-none border border-[#e8e8e6]">
+                  <span className="text-[9.5px] text-[#71767b] bg-[#f7f7f5] px-1 py-0.2 rounded-none border border-[#e8e8e6]">
                     含环保包装与配送
                   </span>
                 </div>
@@ -834,8 +834,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               disabled={isSubmitting}
               className={`w-full py-2.5 sm:py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-md cursor-pointer ${
                 isEligible
-                  ? 'bg-black text-white hover:bg-neutral-800 active:scale-98 shadow-neutral-900/20'
-                  : 'bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200'
+                  ? 'bg-black text-white hover:bg-[#37352F] active:scale-98 shadow-[#111827]/20'
+                  : 'bg-[#f7e9c9] text-[#6b3900] border border-[#dcbd7e] hover:bg-[#ecd9a8]'
               }`}
             >
               {isSubmitting ? (
@@ -848,7 +848,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </>
               ) : (
                 <>
-                  <AlertCircle className="w-4 h-4 text-amber-700" />
+                  <AlertCircle className="w-4 h-4 text-[#8f4d00]" />
                   <span>还差 <span className="font-amount font-bold">¥{amountNeeded.toFixed(2)}</span> 起送 (实付需满 <span className="font-amount font-bold">¥{minDeliveryAmount}</span>)</span>
                 </>
               )}

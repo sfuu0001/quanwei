@@ -59,12 +59,12 @@ export const FeishuReadReceiptCapsule: React.FC<FeishuReadReceiptCapsuleProps> =
   // 飞书式双色/环形微徽标
   const renderFeishuRingIcon = () => {
     if (summary.isAllRead) {
-      return <CheckCheck className="w-2.5 h-2.5 text-emerald-600 stroke-[2]" />;
+      return <CheckCheck className="w-2.5 h-2.5 text-[#2b593f] stroke-[2]" />;
     }
     if (summary.readCount > 0) {
       // 部分已读：类似飞书/钉钉的已读进度环
       return (
-        <svg className="w-2.5 h-2.5 text-amber-600 -rotate-90" viewBox="0 0 16 16">
+        <svg className="w-2.5 h-2.5 text-[#a85b00] -rotate-90" viewBox="0 0 16 16">
           <circle
             cx="8"
             cy="8"
@@ -72,7 +72,7 @@ export const FeishuReadReceiptCapsule: React.FC<FeishuReadReceiptCapsuleProps> =
             stroke="currentColor"
             strokeWidth="2.5"
             fill="transparent"
-            className="text-neutral-200"
+            className="text-[#E2E2DF]"
           />
           <circle
             cx="8"
@@ -83,12 +83,12 @@ export const FeishuReadReceiptCapsule: React.FC<FeishuReadReceiptCapsuleProps> =
             fill="transparent"
             strokeDasharray={37.7}
             strokeDashoffset={37.7 * (1 - summary.readCount / Math.max(1, summary.totalParticipants))}
-            className="text-amber-500 transition duration-slow"
+            className="text-[#c26d00] transition duration-slow"
           />
         </svg>
       );
     }
-    return <Check className="w-2.5 h-2.5 text-neutral-400 stroke-[1.5]" />;
+    return <Check className="w-2.5 h-2.5 text-[#A8A6A1] stroke-[1.5]" />;
   };
 
   return (
@@ -101,10 +101,10 @@ export const FeishuReadReceiptCapsule: React.FC<FeishuReadReceiptCapsuleProps> =
             onClick={handleOpenDetail}
             className={`group inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9.5px] tabular-nums tracking-tight transition duration-fast cursor-pointer select-none border backdrop-blur-xs shadow-3xs active:scale-95 ${
               summary.isAllRead
-                ? 'bg-emerald-50/80 hover:bg-emerald-100/90 text-emerald-800 border-emerald-200/80'
+                ? 'bg-[#edf3ec]/80 hover:bg-[#dfe9dc]/90 text-[#1f4230] border-[#c4dcbc]/80'
                 : summary.readCount > 0
-                ? 'bg-amber-50/80 hover:bg-amber-100/90 text-amber-900 border-amber-200/80'
-                : 'bg-neutral-100/80 hover:bg-neutral-200/90 text-neutral-600 border-neutral-200/80'
+                ? 'bg-[#fdf6e3]/80 hover:bg-[#f7e9c9]/90 text-[#6b3900] border-[#ecd9a8]/80'
+                : 'bg-[#F6F6F4]/80 hover:bg-[#E2E2DF]/90 text-[#71767B] border-[#E2E2DF]/80'
             }`}
             title={`点击查看已读详情 (${summary.readCount}/${summary.totalParticipants})`}
           >
@@ -119,10 +119,10 @@ export const FeishuReadReceiptCapsule: React.FC<FeishuReadReceiptCapsuleProps> =
             onClick={handleOpenDetail}
             className={`group inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] tabular-nums tracking-tight transition duration-fast cursor-pointer select-none border shadow-2xs backdrop-blur-xs active:scale-95 ${
               summary.isAllRead
-                ? 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-800 border-emerald-200/80 hover:border-emerald-300'
+                ? 'bg-[#edf3ec]/90 hover:bg-[#dfe9dc] text-[#1f4230] border-[#c4dcbc]/80 hover:border-[#a3c79a]'
                 : summary.readCount > 0
-                ? 'bg-amber-50/90 hover:bg-amber-100 text-amber-900 border-amber-200/80 hover:border-amber-300'
-                : 'bg-neutral-100/90 hover:bg-neutral-200 text-neutral-600 border-neutral-200/80'
+                ? 'bg-[#fdf6e3]/90 hover:bg-[#f7e9c9] text-[#6b3900] border-[#ecd9a8]/80 hover:border-[#dcbd7e]'
+                : 'bg-[#F6F6F4]/90 hover:bg-[#E2E2DF] text-[#71767B] border-[#E2E2DF]/80'
             }`}
             title="点击查看各角色详细已读时间与未读催阅明细"
           >
@@ -143,18 +143,18 @@ export const FeishuReadReceiptCapsule: React.FC<FeishuReadReceiptCapsuleProps> =
 
         {/* 若为首条消息 (订单创建 / 商家接单启动锚点)，展示钉钉/飞书风格的【三端全链路触达看板】 */}
         {isFirstMessage && (
-          <div className="mt-2 w-full max-w-sm rounded-2xl bg-white/90 backdrop-blur-xl border border-neutral-200/80 p-3 shadow-sm space-y-2 text-left">
-            <div className="flex items-center justify-between border-b border-neutral-100 pb-1.5">
+          <div className="mt-2 w-full max-w-sm rounded-2xl bg-white/90 backdrop-blur-xl border border-[#E2E2DF]/80 p-3 shadow-sm space-y-2 text-left">
+            <div className="flex items-center justify-between border-b border-[#F6F6F4] pb-1.5">
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[11px] font-bold text-neutral-900 tracking-tight">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] animate-pulse" />
+                <span className="text-[11px] font-bold text-[#111827] tracking-tight">
                   首条协同启动 · 三端已读态
                 </span>
               </div>
               <button
                 type="button"
                 onClick={handleOpenDetail}
-                className="text-[10px] text-neutral-500 hover:text-neutral-900 tabular-nums flex items-center gap-0.5 cursor-pointer font-medium"
+                className="text-[10px] text-[#8A9096] hover:text-[#111827] tabular-nums flex items-center gap-0.5 cursor-pointer font-medium"
               >
                 <span>明细</span>
                 <ChevronRight className="w-3 h-3 stroke-[1.5]" />
@@ -172,30 +172,30 @@ export const FeishuReadReceiptCapsule: React.FC<FeishuReadReceiptCapsuleProps> =
                     onClick={handleOpenDetail}
                     className={`p-2 rounded-xl border flex flex-col justify-between transition cursor-pointer shadow-3xs backdrop-blur-xs ${
                       member.isRead
-                        ? 'bg-emerald-50/60 border-emerald-200/80 hover:bg-emerald-50/90'
-                        : 'bg-amber-50/60 border-amber-200/80 hover:bg-amber-50/90'
+                        ? 'bg-[#edf3ec]/60 border-[#c4dcbc]/80 hover:bg-[#edf3ec]/90'
+                        : 'bg-[#fdf6e3]/60 border-[#ecd9a8]/80 hover:bg-[#fdf6e3]/90'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-neutral-800 truncate">
+                      <span className="text-[10px] font-bold text-[#37352F] truncate">
                         {member.roleLabel.replace('端', '')}
                       </span>
                       {member.isRead ? (
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                        <span className="w-2 h-2 rounded-full bg-[#4d7a45] shrink-0" />
                       ) : (
-                        <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
+                        <span className="w-2 h-2 rounded-full bg-[#c26d00] shrink-0" />
                       )}
                     </div>
                     <div className="mt-1 flex items-center justify-between text-[9.5px] tabular-nums">
                       {member.isRead ? (
-                        <span className="text-emerald-700 font-medium">
+                        <span className="text-[#244c35] font-medium">
                           {member.readTimeStr ? member.readTimeStr.slice(0, 5) : '已读'}
                         </span>
                       ) : (
-                        <span className="text-amber-700 font-medium">未读</span>
+                        <span className="text-[#8f4d00] font-medium">未读</span>
                       )}
                       {!member.isRead && member.role !== activeRole && (
-                        <span className="text-[8.5px] text-amber-800 underline">DING</span>
+                        <span className="text-[8.5px] text-[#7a4200] underline">DING</span>
                       )}
                     </div>
                   </div>

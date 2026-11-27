@@ -232,7 +232,7 @@ export function TableScanLanding({
               value={manualCode}
               onChange={(e) => setManualCode(e.target.value)}
               placeholder="短码，如 A1-8FZ4"
-              className="flex-1 h-11 px-3 rounded-console bg-page-bg border border-border-main text-text-prominent text-sm font-mono focus:outline-none focus:border-accent-orange"
+              className="flex-1 h-11 px-3 rounded-console bg-page-bg border border-border-main text-text-prominent text-sm tabular-nums focus:outline-none focus:border-accent-orange"
             />
             <button
               onClick={handleRetry}
@@ -306,7 +306,7 @@ export function TableScanLanding({
               value={manualCode}
               onChange={(e) => setManualCode(e.target.value)}
               placeholder="输入立牌短码，如 A1-8FZ4"
-              className="flex-1 h-11 px-3 rounded-console bg-page-bg border border-border-main text-text-prominent text-sm font-mono focus:outline-none focus:border-accent-orange"
+              className="flex-1 h-11 px-3 rounded-console bg-page-bg border border-border-main text-text-prominent text-sm tabular-nums focus:outline-none focus:border-accent-orange"
             />
             <button
               onClick={handleRetry}

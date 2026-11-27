@@ -45,7 +45,7 @@ const HOT_PROMO_TICKER = [
   {
     id: 'p1',
     tag: '限时秒杀',
-    tagBg: 'bg-rose-50 text-rose-600 border-rose-200',
+    tagBg: 'bg-[#fdf0ef] text-[#a01616] border-[#f0c9c6]',
     icon: Flame,
     title: '黑松露和牛汉堡 2件享8折',
     subText: '现烤直送 · 今日已抢280份',
@@ -54,7 +54,7 @@ const HOT_PROMO_TICKER = [
   {
     id: 'p3',
     tag: '买一赠一',
-    tagBg: 'bg-purple-50 text-purple-600 border-purple-200',
+    tagBg: 'bg-[#eef3fa] text-[#3f4a5b] border-[#c9d8ec]',
     icon: Gift,
     title: '暗夜冷萃生椰拿铁 领券买一送一',
     subText: '限量200杯 · 现萃特调',
@@ -63,7 +63,7 @@ const HOT_PROMO_TICKER = [
   {
     id: 'p4',
     tag: '爆款尝鲜',
-    tagBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    tagBg: 'bg-[#edf3ec] text-[#244c35] border-[#c4dcbc]',
     icon: Sparkles,
     title: '果木烟熏脆皮烤五花肉 现点现切',
     subText: '热度TOP1 · 主厨特制酱',
@@ -72,7 +72,7 @@ const HOT_PROMO_TICKER = [
   {
     id: 'p5',
     tag: '双人狂欢',
-    tagBg: 'bg-blue-50 text-blue-600 border-blue-200',
+    tagBg: 'bg-[#eef3fa] text-[#1a4d88] border-[#c9d8ec]',
     icon: Tag,
     title: '周末炭烤双人野餐套餐 享75折',
     subText: '赠特调饮品2杯 · 送野餐垫',
@@ -272,7 +272,7 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
     const p2 = {
       id: 'p2',
       tag: '大额满减',
-      tagBg: 'bg-amber-50 text-amber-700 border-amber-200',
+      tagBg: 'bg-[#fdf6e3] text-[#8f4d00] border-[#ecd9a8]',
       icon: Zap,
       title: `全场满¥${threshold}立减¥${cut}，满¥${freeThreshold}免配送费`,
       subText: '全品类通用 · 自动抵扣',
@@ -327,18 +327,18 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
           <div className="flex items-center gap-2 flex-1 min-w-0 select-none">
             <div
               onClick={() => setIsExpanded((prev) => !prev)}
-              className="p-1.5 bg-emerald-50 hover:bg-emerald-100 rounded-lg text-[#006d36] shrink-0 transition-colors shadow-2xs cursor-pointer"
+              className="p-1.5 bg-[#edf3ec] hover:bg-[#dfe9dc] rounded-lg text-[#2b593f] shrink-0 transition-colors shadow-2xs cursor-pointer"
             >
               <Truck className="w-4 h-4" />
             </div>
             <div className="flex items-center gap-1.5 min-w-0 flex-wrap sm:flex-nowrap">
               <h2
                 onClick={() => setIsTruckPickerOpen((prev) => !prev)}
-                className="text-xs sm:text-sm font-black text-[#1a1c1b] hover:text-emerald-800 tracking-tight transition-colors truncate cursor-pointer flex items-center gap-1 max-w-[140px] xs:max-w-[180px] sm:max-w-none"
+                className="text-xs sm:text-sm font-black text-[#111827] hover:text-[#1f4230] tracking-tight transition-colors truncate cursor-pointer flex items-center gap-1 max-w-[140px] xs:max-w-[180px] sm:max-w-none"
                 title="点击切换当前选购餐车"
               >
                 <span className="truncate">{truck.name}</span>
-                <span className="text-[10px] text-neutral-500 font-normal bg-neutral-100 px-1 py-0.2 rounded hover:bg-neutral-200 shrink-0">
+                <span className="text-[10px] text-[#8A9096] font-normal bg-[#F6F6F4] px-1 py-0.2 rounded hover:bg-[#E2E2DF] shrink-0">
                   [换车]
                 </span>
               </h2>
@@ -346,13 +346,13 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
                 <span
                   className={`text-[10px] font-bold inline-flex items-center gap-1 px-2 py-0.5 rounded-full border shrink-0 ${
                     currentTruckStatus.isOpen
-                      ? 'text-[#006d36] bg-emerald-50 border-emerald-200'
-                      : 'text-rose-700 bg-rose-50 border-rose-200'
+                      ? 'text-[#2b593f] bg-[#edf3ec] border-[#c4dcbc]'
+                      : 'text-[#881313] bg-[#fdf0ef] border-[#f0c9c6]'
                   }`}
                 >
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      currentTruckStatus.isOpen ? 'bg-emerald-500 animate-ping' : 'bg-rose-500'
+                      currentTruckStatus.isOpen ? 'bg-[#4d7a45] animate-ping' : 'bg-[#ba1a1a]'
                     }`}
                   />
                   {currentTruckStatus.isOpen ? '营业中' : '已打烊'}
@@ -364,8 +364,8 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
                     <span
                       className={`px-1 py-0.2 rounded-[2px] ${
                         currentTruckStatus.dineInOpen !== false
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-neutral-100 text-neutral-400 line-through'
+                          ? 'bg-[#dfe9dc] text-[#1f4230]'
+                          : 'bg-[#F6F6F4] text-[#A8A6A1] line-through'
                       }`}
                       title={currentTruckStatus.dineInOpen !== false ? '堂食正常' : '堂食暂停'}
                     >
@@ -374,8 +374,8 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
                     <span
                       className={`px-1 py-0.2 rounded-[2px] ${
                         currentTruckStatus.deliveryOpen !== false
-                          ? 'bg-blue-100 text-blue-800'
-                          : 'bg-neutral-100 text-neutral-400 line-through'
+                          ? 'bg-[#dbe6f5] text-[#143c68]'
+                          : 'bg-[#F6F6F4] text-[#A8A6A1] line-through'
                       }`}
                       title={currentTruckStatus.deliveryOpen !== false ? '外卖正常' : '外卖暂停'}
                     >
@@ -384,8 +384,8 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
                     <span
                       className={`px-1 py-0.2 rounded-[2px] ${
                         currentTruckStatus.pickupOpen !== false
-                          ? 'bg-amber-100 text-amber-800'
-                          : 'bg-neutral-100 text-neutral-400 line-through'
+                          ? 'bg-[#f7e9c9] text-[#7a4200]'
+                          : 'bg-[#F6F6F4] text-[#A8A6A1] line-through'
                       }`}
                       title={currentTruckStatus.pickupOpen !== false ? '自提正常' : '自提暂停'}
                     >
@@ -402,19 +402,19 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
             <button
               type="button"
               onClick={onOpenRadar}
-              className="flex items-center gap-1 text-[#474741] text-xs hover:text-black transition-colors px-2 py-1 rounded-lg hover:bg-neutral-100 cursor-pointer shrink-0"
+              className="flex items-center gap-1 text-[#5a5854] text-xs hover:text-black transition-colors px-2 py-1 rounded-lg hover:bg-[#F6F6F4] cursor-pointer shrink-0"
               title="查看餐车雷达距离与停靠路线"
             >
-              <MapPin className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+              <MapPin className="w-3.5 h-3.5 text-[#244c35] shrink-0" />
               <span className="font-extrabold text-black">{truck.distanceKm} km</span>
-              <Compass className="w-3 h-3 text-[#787770] ml-0.5 shrink-0" />
+              <Compass className="w-3 h-3 text-[#71767b] ml-0.5 shrink-0" />
             </button>
 
             {/* Expand / Collapse Button */}
             <button
               type="button"
               onClick={() => setIsExpanded((prev) => !prev)}
-              className="p-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-600 hover:text-black transition cursor-pointer shadow-2xs flex items-center justify-center"
+              className="p-1 rounded-lg bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#71767B] hover:text-black transition cursor-pointer shadow-2xs flex items-center justify-center"
               title={isExpanded ? '收起榜单' : '展开热门活动与优惠券排行'}
             >
               {isExpanded ? (
@@ -428,20 +428,20 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
 
         {/* Multi-Truck Picker Popover Bar */}
         {isTruckPickerOpen && (
-          <div className="mt-2 p-2.5 bg-neutral-50 rounded-xl border border-neutral-200 space-y-2 animate-in fade-in slide-in-from-top-1 duration-fast">
-            <div className="flex items-center justify-between text-[11px] font-bold text-neutral-700">
+          <div className="mt-2 p-2.5 bg-[#FCFCFB] rounded-xl border border-[#E2E2DF] space-y-2 animate-in fade-in slide-in-from-top-1 duration-fast">
+            <div className="flex items-center justify-between text-[11px] font-bold text-[#5A5854]">
               <span className="flex items-center gap-1">
-                <Truck className="w-3.5 h-3.5 text-emerald-600" />
+                <Truck className="w-3.5 h-3.5 text-[#2b593f]" />
                 <span>选择附近服务餐车（按距离排序）</span>
               </span>
               <button
                 onClick={() => setIsTruckPickerOpen(false)}
-                className="text-neutral-400 hover:text-neutral-600 cursor-pointer text-xs"
+                className="text-[#A8A6A1] hover:text-[#71767B] cursor-pointer text-xs"
               >
                 关闭
               </button>
             </div>
-            <div className="divide-y divide-neutral-200 border border-neutral-200 rounded bg-white overflow-hidden">
+            <div className="divide-y divide-[#E2E2DF] border border-[#E2E2DF] rounded bg-white overflow-hidden">
               {truckList.map((t) => {
                 const dist = calculateGeodesicDistanceKm(userCoord.latitude, userCoord.longitude, t.latitude, t.longitude);
                 const isCurrent = t.name === truck.name || (truck.code && t.code === truck.code);
@@ -458,39 +458,39 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
                     }}
                     className={`p-2 sm:px-3 text-left cursor-pointer transition-colors flex items-center justify-between gap-2.5 ${
                       isCurrent
-                        ? 'bg-emerald-50/50 border-l-4 border-l-emerald-600 font-bold'
-                        : 'hover:bg-neutral-50'
+                        ? 'bg-[#edf3ec]/50 border-l-4 border-l-[#2b593f] font-bold'
+                        : 'hover:bg-[#FCFCFB]'
                     }`}
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 text-xs">
-                        <span className="font-bold text-neutral-900 truncate">{t.name}</span>
+                        <span className="font-bold text-[#111827] truncate">{t.name}</span>
                         {isCurrent && (
-                          <span className="text-[9px] bg-emerald-700 text-white px-1.5 py-0.2 rounded font-semibold">
+                          <span className="text-[9px] bg-[#244c35] text-white px-1.5 py-0.2 rounded font-semibold">
                             当前服务
                           </span>
                         )}
                         <span
                           className={`text-[9px] px-1.5 py-0.2 rounded font-semibold ${
                             tStatus.isOpen
-                              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                              : 'bg-rose-50 text-rose-800 border border-rose-200'
+                              ? 'bg-[#edf3ec] text-[#1f4230] border border-[#c4dcbc]'
+                              : 'bg-[#fdf0ef] text-[#751010] border border-[#f0c9c6]'
                           }`}
                         >
                           {tStatus.isOpen ? '营业中' : '打烊'}
                         </span>
                       </div>
-                      <div className="text-[10.5px] text-neutral-500 truncate mt-0.5">
+                      <div className="text-[10.5px] text-[#8A9096] truncate mt-0.5">
                         {t.locationName} · 起送 ¥{t.minDeliveryAmount} · 半径 {t.deliveryRadiusKm}km
                       </div>
                     </div>
                     <div className="text-right shrink-0 flex items-center gap-2">
                       <div>
-                        <div className="text-xs font-bold text-neutral-900">
+                        <div className="text-xs font-bold text-[#111827]">
                           {dist.toFixed(1)} km
                         </div>
                         <span className={`text-[9px] px-1 py-0.2 rounded font-semibold block mt-0.5 ${
-                          inRange ? 'text-emerald-700 bg-emerald-50' : 'text-rose-700 bg-rose-50'
+                          inRange ? 'text-[#244c35] bg-[#edf3ec]' : 'text-[#881313] bg-[#fdf0ef]'
                         }`}>
                           {inRange ? '可极速达' : '超出范围'}
                         </span>
@@ -498,7 +498,7 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
                       {!isCurrent && (
                         <button
                           type="button"
-                          className="text-[10px] px-2 py-1 rounded bg-neutral-900 text-white font-semibold hover:bg-black transition-colors"
+                          className="text-[10px] px-2 py-1 rounded bg-[#111827] text-white font-semibold hover:bg-black transition-colors"
                         >
                           切换
                         </button>
@@ -513,14 +513,14 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
 
         {/* Closed Announcement Banner if master switch is turned OFF for active truck */}
         {!currentTruckStatus.isOpen && (
-          <div className="mt-1.5 p-2 bg-rose-50 border border-rose-200 rounded text-xs text-rose-800 flex items-center justify-between gap-2">
+          <div className="mt-1.5 p-2 bg-[#fdf0ef] border border-[#f0c9c6] rounded text-xs text-[#751010] flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 min-w-0">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-[#a01616] shrink-0" />
               <span className="font-bold truncate">
                 该餐车已打烊：{currentTruckStatus.closeReason || '暂停接单中'}
               </span>
             </div>
-            <span className="text-[10px] tabular-nums text-rose-600 shrink-0 bg-white px-1.5 py-0.5 rounded border border-rose-200">
+            <span className="text-[10px] tabular-nums text-[#a01616] shrink-0 bg-white px-1.5 py-0.5 rounded border border-[#f0c9c6]">
               预计恢复: {currentTruckStatus.reopenTime}
             </span>
           </div>
@@ -558,7 +558,7 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
                 </span>
 
                 {/* Discount Badge Bubble */}
-                <span className="text-[10px] text-amber-300 tabular-nums font-bold shrink-0 bg-transparent px-2 py-0.5 rounded-none border border-amber-400/60 shadow-2xs flex items-center gap-0.5">
+                <span className="text-[10px] text-[#dcbd7e] tabular-nums font-bold shrink-0 bg-transparent px-2 py-0.5 rounded-none border border-[#c99b3a]/60 shadow-2xs flex items-center gap-0.5">
                   <span>{currentPromo.discount}</span>
                 </span>
               </motion.div>
@@ -566,11 +566,11 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
           </div>
 
           {/* Prompt to Click & Expand */}
-          <div className="flex items-center gap-1 text-[10px] text-gray-300 group-hover:text-white shrink-0 ml-2 font-semibold">
+          <div className="flex items-center gap-1 text-[10px] text-[#D3D1CB] group-hover:text-white shrink-0 ml-2 font-semibold">
             <span className="hidden sm:inline">排行详情</span>
             <ChevronDown
               className={`w-3.5 h-3.5 transition-transform duration-normal ${
-                isExpanded ? 'rotate-180 text-white' : 'text-gray-400 group-hover:text-white'
+                isExpanded ? 'rotate-180 text-white' : 'text-[#A8A6A1] group-hover:text-white'
               }`}
             />
           </div>
@@ -585,7 +585,7 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.28, ease: 'easeInOut' }}
-            className="border-t border-[#e8e8e4] bg-[#fafaf8] overflow-hidden"
+            className="border-t border-[#e8e8e4] bg-[#fcfcfb] overflow-hidden"
           >
             <div className="p-3 sm:p-4 space-y-3">
               {/* Tabs Switcher: 最新活动热度排行 VS 优惠券折扣力度排名 */}
@@ -597,10 +597,10 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
                     className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-black transition cursor-pointer select-none ${
                       activeTab === 'hotness'
                         ? 'bg-black text-white shadow-xs'
-                        : 'text-neutral-600 hover:text-black'
+                        : 'text-[#71767B] hover:text-black'
                     }`}
                   >
-                    <Flame className="w-3.5 h-3.5 text-amber-400" />
+                    <Flame className="w-3.5 h-3.5 text-[#c99b3a]" />
                     <span>最新活动热度排行</span>
                   </button>
 
@@ -610,20 +610,20 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
                     className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-black transition cursor-pointer select-none ${
                       activeTab === 'coupons'
                         ? 'bg-black text-white shadow-xs'
-                        : 'text-neutral-600 hover:text-black'
+                        : 'text-[#71767B] hover:text-black'
                     }`}
                   >
-                    <Percent className="w-3.5 h-3.5 text-rose-400" />
+                    <Percent className="w-3.5 h-3.5 text-[#d4736d]" />
                     <span>优惠券折扣力度排名</span>
                   </button>
                 </div>
 
                 <span className="flex items-center gap-1.5 shrink-0">
-                  <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5">
+                  <span className="text-[10px] font-bold text-[#8f4d00] bg-[#fdf6e3] border border-[#ecd9a8] rounded px-1.5 py-0.5">
                     演示数据
                   </span>
-                  <span className="text-[10px] text-[#787770] tabular-nums hidden sm:inline-flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-neutral-400" />
+                  <span className="text-[10px] text-[#71767b] tabular-nums hidden sm:inline-flex items-center gap-1">
+                    <Clock className="w-3 h-3 text-[#A8A6A1]" />
                     人气榜单 · 演示数据（非实时）
                   </span>
                 </span>
@@ -642,12 +642,12 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
                         <div
                           className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${
                             item.rank === 1
-                              ? 'bg-amber-400 text-black shadow-xs ring-2 ring-amber-200'
+                              ? 'bg-[#c99b3a] text-black shadow-xs ring-2 ring-[#ecd9a8]'
                               : item.rank === 2
-                              ? 'bg-neutral-300 text-black shadow-xs ring-1 ring-neutral-200'
+                              ? 'bg-[#D3D1CB] text-black shadow-xs ring-1 ring-[#E2E2DF]'
                               : item.rank === 3
-                              ? 'bg-amber-700 text-white shadow-xs'
-                              : 'bg-neutral-100 text-neutral-600'
+                              ? 'bg-[#8f4d00] text-white shadow-xs'
+                              : 'bg-[#F6F6F4] text-[#71767B]'
                           }`}
                         >
                           {item.rank}
@@ -656,15 +656,15 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
                         {/* Info Body */}
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-1">
-                            <h4 className="text-xs font-black text-[#1a1c1b] truncate group-hover:text-black">
+                            <h4 className="text-xs font-black text-[#111827] truncate group-hover:text-black">
                               {item.title}
                             </h4>
-                            <span className="text-[10px] font-bold text-rose-600 bg-rose-50 px-1 py-0.2 rounded shrink-0">
+                            <span className="text-[10px] font-bold text-[#a01616] bg-[#fdf0ef] px-1 py-0.2 rounded shrink-0">
                               {item.trend}
                             </span>
                           </div>
 
-                          <p className="text-[10px] text-[#787770] truncate mt-0.5">
+                          <p className="text-[10px] text-[#71767b] truncate mt-0.5">
                             {item.highlight}
                           </p>
 
@@ -681,14 +681,14 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
                             </div>
 
                             <div className="flex items-center gap-1.5">
-                              <span className="text-[10px] text-[#787770] tabular-nums flex items-center gap-0.5">
-                                <Flame className="w-2.5 h-2.5 text-rose-500" />
+                              <span className="text-[10px] text-[#71767b] tabular-nums flex items-center gap-0.5">
+                                <Flame className="w-2.5 h-2.5 text-[#ba1a1a]" />
                                 {item.hotnessScore}
                               </span>
                               <button
                                 type="button"
                                 onClick={onScrollToMenu}
-                                className="px-2 py-0.5 rounded-md bg-black text-white text-[10px] font-bold hover:bg-neutral-800 transition-colors cursor-pointer"
+                                className="px-2 py-0.5 rounded-md bg-black text-white text-[10px] font-bold hover:bg-[#37352F] transition-colors cursor-pointer"
                               >
                                 去点单
                               </button>
@@ -719,12 +719,12 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
                             <div
                               className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${
                                 cp.rank === 1
-                                  ? 'bg-rose-500 text-white shadow-xs ring-2 ring-rose-200'
+                                  ? 'bg-[#ba1a1a] text-white shadow-xs ring-2 ring-[#f0c9c6]'
                                   : cp.rank === 2
-                                  ? 'bg-amber-500 text-white shadow-xs'
+                                  ? 'bg-[#c26d00] text-white shadow-xs'
                                   : cp.rank === 3
-                                  ? 'bg-purple-500 text-white shadow-xs'
-                                  : 'bg-neutral-100 text-neutral-700'
+                                  ? 'bg-[#4a5568] text-white shadow-xs'
+                                  : 'bg-[#F6F6F4] text-[#5A5854]'
                               }`}
                             >
                               {cp.rank}
@@ -732,16 +732,16 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
 
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center gap-1.5">
-                                <span className="text-xs font-black text-rose-600 tabular-nums">
+                                <span className="text-xs font-black text-[#a01616] tabular-nums">
                                   {cp.discountType}
                                 </span>
-                                <h4 className="text-xs font-black text-[#1a1c1b] truncate">
+                                <h4 className="text-xs font-black text-[#111827] truncate">
                                   {cp.name}
                                 </h4>
                               </div>
 
-                              <div className="flex items-center gap-2 text-[10px] text-[#787770] mt-0.5 flex-wrap">
-                                <span className="text-[#006d36] font-bold">{cp.condition}</span>
+                              <div className="flex items-center gap-2 text-[10px] text-[#71767b] mt-0.5 flex-wrap">
+                                <span className="text-[#2b593f] font-bold">{cp.condition}</span>
                                 <span>·</span>
                                 <span>{cp.maxDeduct}</span>
                                 <span>·</span>
@@ -753,12 +753,12 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
                           {/* Discount Strength Bar & Action Button */}
                           <div className="flex items-center gap-2 shrink-0">
                             <div className="text-right hidden xs:block">
-                              <div className="text-[10px] font-bold text-neutral-500">
+                              <div className="text-[10px] font-bold text-[#8A9096]">
                                 折扣力度
                               </div>
-                              <div className="w-14 h-1.5 bg-neutral-100 rounded-full overflow-hidden mt-0.5 border border-neutral-200">
+                              <div className="w-14 h-1.5 bg-[#F6F6F4] rounded-full overflow-hidden mt-0.5 border border-[#E2E2DF]">
                                 <div
-                                  className="h-full bg-gradient-to-r from-amber-500 to-rose-500 rounded-full"
+                                  className="h-full bg-gradient-to-r from-[#c26d00] to-[#ba1a1a] rounded-full"
                                   style={{ width: `${cp.discountStrength}%` }}
                                 />
                               </div>
@@ -769,10 +769,10 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
                               onClick={(e) => handleClaimCoupon(cp.code, e)}
                               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1 shadow-2xs ${
                                 isJustCopied
-                                  ? 'bg-emerald-600 text-white'
+                                  ? 'bg-[#2b593f] text-white'
                                   : isClaimed
-                                  ? 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
-                                  : 'bg-black text-white hover:bg-neutral-800 active:scale-95'
+                                  ? 'bg-[#F6F6F4] text-[#71767B] hover:bg-[#E2E2DF]'
+                                  : 'bg-black text-white hover:bg-[#37352F] active:scale-95'
                               }`}
                             >
                               {isJustCopied ? (
@@ -796,13 +796,13 @@ export const TruckBanner: React.FC<TruckBannerProps> = ({
 
               {/* Bottom Quick Jump Action */}
               <div className="flex items-center justify-between pt-2 border-t border-[#e5e5e0] text-xs">
-                <span className="text-[11px] text-[#787770]">
+                <span className="text-[11px] text-[#71767b]">
                   🔥 专属优惠抵扣在选购清单中自动生效
                 </span>
                 <button
                   type="button"
                   onClick={onScrollToMenu}
-                  className="font-bold text-black hover:text-emerald-700 flex items-center gap-1 cursor-pointer transition-colors"
+                  className="font-bold text-black hover:text-[#244c35] flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <span>立即去选购点餐</span>
                   <ArrowRight className="w-3.5 h-3.5" />

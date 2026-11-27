@@ -512,20 +512,20 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
     : '12:48:22';
 
   return (
-    <div id="order-tracking-container" className="w-full flex justify-center p-0 relative bg-[#FAFAFA] min-h-full flex-1 text-slate-900 antialiased selection:bg-[#00B96B] selection:text-white pb-20 sm:pb-28">
+    <div id="order-tracking-container" className="w-full flex justify-center p-0 relative bg-[#FAFAFA] min-h-full flex-1 text-[#111827] antialiased selection:bg-[#00B96B] selection:text-white pb-20 sm:pb-28">
       {/* Full-Screen Real-Time Order Dashboard */}
       <div
         id="order-tracking-card"
-        className="w-full max-w-5xl min-h-full flex-1 bg-[#FAFAFA] flex flex-col relative overflow-hidden pb-8 sm:pb-12 border-0 sm:border-x sm:border-gray-200 shadow-none"
+        className="w-full max-w-5xl min-h-full flex-1 bg-[#FAFAFA] flex flex-col relative overflow-hidden pb-8 sm:pb-12 border-0 sm:border-x sm:border-[#E2E2DF] shadow-none"
       >
         {/* BEGIN: TopBar */}
-        <header className="pt-3 pb-2 px-3.5 bg-white border-b border-gray-100 flex items-center justify-between sticky top-0 z-30 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <header className="pt-3 pb-2 px-3.5 bg-white border-b border-[#F6F6F4] flex items-center justify-between sticky top-0 z-30 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           <div className="flex items-center space-x-2">
             {/* Back Button */}
             <button
               aria-label="返回上一页"
               onClick={onBackToMenu}
-              className="w-8 h-8 flex items-center justify-center rounded-full active:bg-gray-100 text-gray-700 transition-colors cursor-pointer"
+              className="w-8 h-8 flex items-center justify-center rounded-full active:bg-[#F6F6F4] text-[#5A5854] transition-colors cursor-pointer"
               type="button"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -535,16 +535,16 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
 
             {/* Order Meta */}
             <div className="flex items-center space-x-1.5 text-xs min-w-0 flex-1 overflow-hidden">
-              <div className="inline-flex items-center bg-gray-100 border border-gray-200/70 rounded-full px-2 py-0.5 space-x-1.5 flex-shrink-0 shadow-sm">
-                <span className="font-sans font-bold text-[11px] text-gray-900 tracking-tight">
+              <div className="inline-flex items-center bg-[#F6F6F4] border border-[#E2E2DF]/70 rounded-full px-2 py-0.5 space-x-1.5 flex-shrink-0 shadow-sm">
+                <span className="font-sans font-bold text-[11px] text-[#111827] tracking-tight">
                   #{cleanOrderNo.replace(/^#/, '')}
                 </span>
-                <span className="w-0.5 h-2.5 bg-gray-300" />
-                <span className="font-sans text-[10px] text-gray-500 font-medium">
+                <span className="w-0.5 h-2.5 bg-[#D3D1CB]" />
+                <span className="font-sans text-[10px] text-[#8A9096] font-medium">
                   {currentOrderTime}
                 </span>
               </div>
-              <div className="inline-flex items-center space-x-1 bg-emerald-50 border border-emerald-200 text-emerald-800 px-2 py-0.5 rounded-full text-[10px] font-medium flex-shrink-0 truncate">
+              <div className="inline-flex items-center space-x-1 bg-[#edf3ec] border border-[#c4dcbc] text-[#1f4230] px-2 py-0.5 rounded-full text-[10px] font-medium flex-shrink-0 truncate">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#00B96B] animate-pulse-dot inline-block mr-0.5" />
                 <span className="truncate">
                   {isDineIn ? '堂食点单' : isPickup ? '到店自提' : '餐车专送'}
@@ -557,7 +557,7 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
           <button
             aria-label="查看通知"
             onClick={() => showToast('已开启订单状态即时声音与震动提醒')}
-            className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 active:bg-gray-100 transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#FCFCFB] flex items-center justify-center text-[#71767B] active:bg-[#F6F6F4] transition-colors cursor-pointer"
             type="button"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -573,7 +573,7 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
         {/* END: TopBar */}
 
         {/* BEGIN: PaymentGuarantee (Enhanced with Dropdown Menu & Collapsible Accordion) */}
-        <div className="bg-neutral-50 border-y border-neutral-200/80 transition" data-purpose="payment-guarantee-accordion-hub">
+        <div className="bg-[#FCFCFB] border-y border-[#E2E2DF]/80 transition" data-purpose="payment-guarantee-accordion-hub">
           {/* Main Top Header Bar: Accordion Toggle Button + Voucher Dropdown Menu */}
           <div className="px-3.5 py-2 flex items-center justify-between gap-3">
             {/* Left: Collapsible Trigger Button */}
@@ -581,19 +581,19 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
               id="toggle-order-detail-collapse-btn"
               type="button"
               onClick={() => setIsOrderDetailOpen((prev) => !prev)}
-              className="flex items-center gap-2 text-xs text-neutral-800 font-medium cursor-pointer text-left active:opacity-80 transition-opacity flex-1 min-w-0"
+              className="flex items-center gap-2 text-xs text-[#37352F] font-medium cursor-pointer text-left active:opacity-80 transition-opacity flex-1 min-w-0"
               title="点击展开/收起订单餐品、费用与资金保全折叠抽屉"
             >
-              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#2b593f] shrink-0" />
               <div className="flex items-center gap-1.5 truncate">
-                <span className="font-bold text-sm text-neutral-900 font-sans tracking-tight">
+                <span className="font-bold text-sm text-[#111827] font-sans tracking-tight">
                   ¥{totalAmount.toFixed(2)}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-800 bg-emerald-100/70 px-1.5 py-0.5 rounded-md shrink-0">
+                <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#1f4230] bg-[#dfe9dc]/70 px-1.5 py-0.5 rounded-md shrink-0">
                   <span>双轨保全入账</span>
                 </span>
               </div>
-              <div className="flex items-center gap-0.5 text-xs text-neutral-500 hover:text-neutral-900 ml-1 shrink-0 font-normal">
+              <div className="flex items-center gap-0.5 text-xs text-[#8A9096] hover:text-[#111827] ml-1 shrink-0 font-normal">
                 <span>{isOrderDetailOpen ? '收起' : '明细'}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-normal ${
@@ -611,18 +611,18 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                 onClick={() => setIsVoucherDropdownOpen((prev) => !prev)}
                 className={`text-xs font-medium px-2.5 py-1.5 rounded-lg border transition flex items-center gap-1.5 cursor-pointer select-none shrink-0 whitespace-nowrap ${
                   isVoucherDropdownOpen
-                    ? 'bg-neutral-900 text-white border-neutral-900 shadow-xs'
-                    : 'bg-white text-neutral-800 border-neutral-200 hover:bg-neutral-100/80 active:scale-95 shadow-2xs'
+                    ? 'bg-[#111827] text-white border-[#111827] shadow-xs'
+                    : 'bg-white text-[#37352F] border-[#E2E2DF] hover:bg-[#F6F6F4]/80 active:scale-95 shadow-2xs'
                 }`}
                 aria-haspopup="true"
                 aria-expanded={isVoucherDropdownOpen}
                 title="点击展开凭证与发票服务下拉菜单"
               >
-                <Receipt className={`w-3.5 h-3.5 ${isVoucherDropdownOpen ? 'text-white' : 'text-neutral-600'}`} />
+                <Receipt className={`w-3.5 h-3.5 ${isVoucherDropdownOpen ? 'text-white' : 'text-[#71767B]'}`} />
                 <span>凭证与服务</span>
                 <ChevronDown
                   className={`w-3 h-3 transition-transform duration-normal ${
-                    isVoucherDropdownOpen ? 'rotate-180 text-white' : 'text-neutral-400'
+                    isVoucherDropdownOpen ? 'rotate-180 text-white' : 'text-[#A8A6A1]'
                   }`}
                 />
               </button>
@@ -635,11 +635,11 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 4, scale: 0.95 }}
                     transition={{ duration: 0.15, ease: 'easeOut' }}
-                    className="absolute top-full right-0 mt-1.5 z-50 w-64 bg-white rounded-xl shadow-xl border border-gray-100 p-2 text-left divide-y divide-gray-100"
+                    className="absolute top-full right-0 mt-1.5 z-50 w-64 bg-white rounded-xl shadow-xl border border-[#F6F6F4] p-2 text-left divide-y divide-[#F6F6F4]"
                     onClick={(e) => e.stopPropagation()}
                   >
                     {/* Top Triangle Indicator */}
-                    <div className="absolute -top-1.5 right-6 w-3 h-3 bg-white border-t border-l border-gray-100 rotate-45 pointer-events-none" />
+                    <div className="absolute -top-1.5 right-6 w-3 h-3 bg-white border-t border-l border-[#F6F6F4] rotate-45 pointer-events-none" />
 
                     {/* Menu Item 1: Electronic Payment Voucher */}
                     <div className="py-1">
@@ -650,19 +650,19 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                           setIsVoucherModalOpen(true);
                           setIsVoucherDropdownOpen(false);
                         }}
-                        className="w-full px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer flex items-center gap-2 hover:bg-emerald-50/70 text-gray-800 group"
+                        className="w-full px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer flex items-center gap-2 hover:bg-[#edf3ec]/70 text-[#37352F] group"
                       >
-                        <div className="w-6 h-6 rounded-md bg-emerald-100/70 text-[#00B96B] flex items-center justify-center shrink-0">
+                        <div className="w-6 h-6 rounded-md bg-[#dfe9dc]/70 text-[#00B96B] flex items-center justify-center shrink-0">
                           <ShieldCheck className="w-3.5 h-3.5" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="text-xs font-bold text-gray-900 flex items-center justify-between">
+                          <div className="text-xs font-bold text-[#111827] flex items-center justify-between">
                             <span>电子支付凭证</span>
-                            <span className="text-[9px] font-sans font-bold text-[#00B96B] bg-emerald-50 px-1.5 py-0.2 rounded">
+                            <span className="text-[9px] font-sans font-bold text-[#00B96B] bg-[#edf3ec] px-1.5 py-0.2 rounded">
                               已签章
                             </span>
                           </div>
-                          <p className="text-[10px] text-gray-400 truncate">双联电子票据 · 资金托管入账</p>
+                          <p className="text-[10px] text-[#A8A6A1] truncate">双联电子票据 · 资金托管入账</p>
                         </div>
                       </button>
                     </div>
@@ -676,17 +676,17 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                           setIsVoucherDropdownOpen(false);
                           showToast('电子增值税普通发票申请已受理，开票后将自动推送至注册邮箱');
                         }}
-                        className="w-full px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer flex items-center gap-2 hover:bg-gray-50 text-gray-800 group"
+                        className="w-full px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer flex items-center gap-2 hover:bg-[#FCFCFB] text-[#37352F] group"
                       >
-                        <div className="w-6 h-6 rounded-md bg-amber-100/70 text-amber-600 flex items-center justify-center shrink-0">
+                        <div className="w-6 h-6 rounded-md bg-[#f7e9c9]/70 text-[#a85b00] flex items-center justify-center shrink-0">
                           <FileText className="w-3.5 h-3.5" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="text-xs font-bold text-gray-900 flex items-center justify-between">
+                          <div className="text-xs font-bold text-[#111827] flex items-center justify-between">
                             <span>申请数电发票</span>
-                            <span className="text-[9px] text-amber-600 font-medium">即时开具</span>
+                            <span className="text-[9px] text-[#a85b00] font-medium">即时开具</span>
                           </div>
-                          <p className="text-[10px] text-gray-400 truncate">企业报销抬头 · 微信卡包归集</p>
+                          <p className="text-[10px] text-[#A8A6A1] truncate">企业报销抬头 · 微信卡包归集</p>
                         </div>
                       </button>
                     </div>
@@ -703,17 +703,17 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                           setIsVoucherDropdownOpen(false);
                           showToast(`已复制结算流水号: ${paymentVoucher?.voucherNo || cleanOrderNo}`);
                         }}
-                        className="w-full px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer flex items-center gap-2 hover:bg-gray-50 text-gray-800 group"
+                        className="w-full px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer flex items-center gap-2 hover:bg-[#FCFCFB] text-[#37352F] group"
                       >
-                        <div className="w-6 h-6 rounded-md bg-sky-100/70 text-sky-600 flex items-center justify-center shrink-0">
+                        <div className="w-6 h-6 rounded-md bg-[#dbe6f5]/70 text-[#1a4d88] flex items-center justify-center shrink-0">
                           <Copy className="w-3.5 h-3.5" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="text-xs font-bold text-gray-900 flex items-center justify-between">
+                          <div className="text-xs font-bold text-[#111827] flex items-center justify-between">
                             <span>复制流水单号</span>
-                            <span className="text-[9px] font-sans text-gray-400">存证哈希</span>
+                            <span className="text-[9px] font-sans text-[#A8A6A1]">存证哈希</span>
                           </div>
-                          <p className="text-[10px] text-gray-400 font-sans truncate">
+                          <p className="text-[10px] text-[#A8A6A1] font-sans truncate">
                             {paymentVoucher?.voucherNo || cleanOrderNo}
                           </p>
                         </div>
@@ -734,18 +734,18 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.22, ease: 'easeOut' }}
-                className="overflow-hidden bg-white/95 border-t border-[#D1EFE2] text-xs text-gray-700"
+                className="overflow-hidden bg-white/95 border-t border-[#D1EFE2] text-xs text-[#5A5854]"
               >
                 <div className="px-3.5 py-2.5 space-y-2.5">
                   {/* Internal Segmented Accordion Tabs (折叠分段选择器，避免冗长文字平铺) */}
-                  <div className="flex items-center gap-1 bg-[#f4f4f2] p-0.5 rounded-lg text-[11px] font-bold">
+                  <div className="flex items-center gap-1 bg-[#f7f7f5] p-0.5 rounded-lg text-[11px] font-bold">
                     <button
                       type="button"
                       onClick={() => setActiveCollapseTab('dishes')}
                       className={`flex-1 py-1 px-2 rounded-md transition cursor-pointer flex items-center justify-center gap-1 ${
                         activeCollapseTab === 'dishes'
-                          ? 'bg-white text-gray-900 shadow-2xs'
-                          : 'text-gray-500 hover:text-gray-900'
+                          ? 'bg-white text-[#111827] shadow-2xs'
+                          : 'text-[#8A9096] hover:text-[#111827]'
                       }`}
                     >
                       <UtensilsCrossed className="w-3 h-3" />
@@ -757,8 +757,8 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                       onClick={() => setActiveCollapseTab('fees')}
                       className={`flex-1 py-1 px-2 rounded-md transition cursor-pointer flex items-center justify-center gap-1 ${
                         activeCollapseTab === 'fees'
-                          ? 'bg-white text-gray-900 shadow-2xs'
-                          : 'text-gray-500 hover:text-gray-900'
+                          ? 'bg-white text-[#111827] shadow-2xs'
+                          : 'text-[#8A9096] hover:text-[#111827]'
                       }`}
                     >
                       <Receipt className="w-3 h-3" />
@@ -770,8 +770,8 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                       onClick={() => setActiveCollapseTab('escrow')}
                       className={`flex-1 py-1 px-2 rounded-md transition cursor-pointer flex items-center justify-center gap-1 ${
                         activeCollapseTab === 'escrow'
-                          ? 'bg-white text-gray-900 shadow-2xs'
-                          : 'text-gray-500 hover:text-gray-900'
+                          ? 'bg-white text-[#111827] shadow-2xs'
+                          : 'text-[#8A9096] hover:text-[#111827]'
                       }`}
                     >
                       <ShieldCheck className="w-3 h-3 text-[#00B96B]" />
@@ -785,16 +785,16 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                       {dishes.map((d, i) => (
                         <div
                           key={i}
-                          className="flex items-center justify-between text-[11px] bg-[#fafaf8] px-2.5 py-1.5 rounded-lg border border-gray-100"
+                          className="flex items-center justify-between text-[11px] bg-[#fcfcfb] px-2.5 py-1.5 rounded-lg border border-[#F6F6F4]"
                         >
                           <div className="flex items-center gap-2 min-w-0">
-                            <span className="w-4 h-4 rounded-full bg-emerald-50 text-[#00B96B] font-sans text-[10px] font-bold flex items-center justify-center shrink-0">
+                            <span className="w-4 h-4 rounded-full bg-[#edf3ec] text-[#00B96B] font-sans text-[10px] font-bold flex items-center justify-center shrink-0">
                               {i + 1}
                             </span>
-                            <span className="text-gray-900 font-medium truncate">{d.name}</span>
-                            <span className="text-gray-400 text-[10px] font-sans">x{d.count}</span>
+                            <span className="text-[#111827] font-medium truncate">{d.name}</span>
+                            <span className="text-[#A8A6A1] text-[10px] font-sans">x{d.count}</span>
                           </div>
-                          <span className="font-sans font-bold text-gray-900 shrink-0">
+                          <span className="font-sans font-bold text-[#111827] shrink-0">
                             ¥{d.price.toFixed(2)}
                           </span>
                         </div>
@@ -804,22 +804,22 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
 
                   {/* Tab 2: 费用与抵扣分摊折叠区 (精炼结构，消除冗长长句) */}
                   {activeCollapseTab === 'fees' && (
-                    <div className="bg-[#fafaf8] p-2.5 rounded-xl border border-gray-100 space-y-1.5 text-[11px]">
-                      <div className="flex items-center justify-between text-gray-600">
+                    <div className="bg-[#fcfcfb] p-2.5 rounded-xl border border-[#F6F6F4] space-y-1.5 text-[11px]">
+                      <div className="flex items-center justify-between text-[#71767B]">
                         <span>餐品原价小计</span>
                         <span className="font-amount">¥{(totalAmount - packageFee).toFixed(2)}</span>
                       </div>
-                      <div className="flex items-center justify-between text-gray-600">
+                      <div className="flex items-center justify-between text-[#71767B]">
                         <span>专线恒温配送费 & 锁鲜包材</span>
                         <span className="font-amount">¥{packageFee.toFixed(2)}</span>
                       </div>
                       {(order as any)?.couponDiscount ? (
-                        <div className="flex items-center justify-between text-emerald-700 font-medium">
+                        <div className="flex items-center justify-between text-[#244c35] font-medium">
                           <span>卡券减免抵扣</span>
                           <span className="font-amount">-¥{Number((order as any).couponDiscount).toFixed(2)}</span>
                         </div>
                       ) : null}
-                      <div className="pt-1.5 border-t border-gray-200/80 flex items-center justify-between text-xs font-bold text-gray-900">
+                      <div className="pt-1.5 border-t border-[#E2E2DF]/80 flex items-center justify-between text-xs font-bold text-[#111827]">
                         <span>微信支付实结金额</span>
                         <span className="font-amount text-[#00B96B] text-sm">¥{totalAmount.toFixed(2)}</span>
                       </div>
@@ -828,20 +828,20 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
 
                   {/* Tab 3: 资金保全细节 (将原本平铺的长篇大论收纳为结构化微卡片) */}
                   {activeCollapseTab === 'escrow' && (
-                    <div className="bg-[#fafaf8] p-2.5 rounded-xl border border-gray-100 space-y-2 text-[11px]">
+                    <div className="bg-[#fcfcfb] p-2.5 rounded-xl border border-[#F6F6F4] space-y-2 text-[11px]">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-gray-900 flex items-center gap-1">
+                        <span className="font-bold text-[#111827] flex items-center gap-1">
                           <Check className="w-3.5 h-3.5 text-[#00B96B]" />
                           <span>履约清算专户监管状态</span>
                         </span>
-                        <span className="text-[10px] font-sans text-emerald-800 bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded font-bold">
+                        <span className="text-[10px] font-sans text-[#1f4230] bg-[#edf3ec] border border-[#c4dcbc] px-1.5 py-0.2 rounded font-bold">
                           资金锁定中
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-gray-500 leading-snug">
+                      <p className="text-[10.5px] text-[#8A9096] leading-snug">
                         资金全额由银行专户托管。骑手妥投扫码核销后清算至商户，未履约可随时极速原路退回。
                       </p>
-                      <div className="pt-1 border-t border-gray-200/60 flex items-center justify-between text-[10px] text-gray-400 font-sans">
+                      <div className="pt-1 border-t border-[#E2E2DF]/60 flex items-center justify-between text-[10px] text-[#A8A6A1] font-sans">
                         <span>存证流水: {paymentVoucher?.voucherNo?.slice(0, 16) || cleanOrderNo}...</span>
                         <span className="text-[#00B96B] font-medium">区块链已防伪存证</span>
                       </div>
@@ -858,23 +858,23 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
         {(((isDineIn || isPickup) && !isRefunded) ||
           paymentSettlement === 'offline_pending' ||
           paymentSettlement === 'offline_confirmed') && (
-          <div className="px-3.5 py-2.5 bg-white border-b border-neutral-200/80">
-            <div className="flex items-center gap-3 bg-[#fafaf8] border border-neutral-200 rounded-xl px-3 py-2.5">
+          <div className="px-3.5 py-2.5 bg-white border-b border-[#E2E2DF]/80">
+            <div className="flex items-center gap-3 bg-[#fcfcfb] border border-[#E2E2DF] rounded-xl px-3 py-2.5">
               <div className="min-w-0 flex-1">
                 {(isDineIn || isPickup) && !isRefunded && (
                   <>
                     <div className="flex items-center gap-1.5 mb-1 flex-wrap">
-                      <span className="text-[11px] font-bold text-neutral-600">取餐核对码</span>
+                      <span className="text-[11px] font-bold text-[#71767B]">取餐核对码</span>
                       {effectiveVerifiedAt ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#00B96B] bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded-full">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#00B96B] bg-[#edf3ec] border border-[#c4dcbc] px-1.5 py-0.2 rounded-full">
                           已核对 ✓
                         </span>
                       ) : (
-                        <span className="text-[10px] text-neutral-400">取餐时向店员出示此码</span>
+                        <span className="text-[10px] text-[#A8A6A1]">取餐时向店员出示此码</span>
                       )}
                     </div>
                     <div
-                      className={`font-mono text-2xl font-bold tracking-[0.25em] text-neutral-900 ${
+                      className={`tabular-nums text-2xl font-bold tracking-[0.25em] text-[#111827] ${
                         effectiveVerifiedAt ? 'line-through opacity-60' : ''
                       }`}
                     >
@@ -891,8 +891,8 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                   <span
                     className={`inline-flex items-center gap-1 text-[11px] font-bold px-2 py-1 rounded-full whitespace-nowrap ${
                       paymentSettlement === 'offline_pending'
-                        ? 'text-amber-700 bg-amber-50 border border-amber-200'
-                        : 'text-[#00B96B] bg-emerald-50 border border-emerald-200'
+                        ? 'text-[#8f4d00] bg-[#fdf6e3] border border-[#ecd9a8]'
+                        : 'text-[#00B96B] bg-[#edf3ec] border border-[#c4dcbc]'
                     }`}
                   >
                     {paymentSettlement === 'offline_pending' ? '到店支付 · 待商家核对收款' : '已收款 ✓'}
@@ -908,7 +908,7 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                     }
                     showToast('取餐核对码已复制');
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-neutral-200 text-neutral-600 hover:text-black hover:bg-neutral-50 active:scale-95 transition cursor-pointer text-[10.5px] font-bold shadow-2xs shrink-0"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-[#E2E2DF] text-[#71767B] hover:text-black hover:bg-[#FCFCFB] active:scale-95 transition cursor-pointer text-[10.5px] font-bold shadow-2xs shrink-0"
                   title="复制取餐核对码"
                 >
                   <Copy className="w-3 h-3" />
@@ -974,11 +974,11 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
             {/* END: MapBoard */}
 
             {/* BEGIN: RiderProfileCard */}
-            <section className="bg-white px-3.5 py-3 border-b border-gray-100 flex items-center justify-between">
+            <section className="bg-white px-3.5 py-3 border-b border-[#F6F6F4] flex items-center justify-between">
               <div className="flex items-center space-x-3 min-w-0 flex-1 mr-2">
                 <div className="relative flex-shrink-0">
-                  <div className="w-12 h-12 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-gray-600">
-                    <svg className="w-7 h-7 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-12 h-12 rounded-full bg-[#F6F6F4] border border-[#E2E2DF] flex items-center justify-center text-[#71767B]">
+                    <svg className="w-7 h-7 text-[#5A5854]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <circle cx="5.5" cy="17.5" r="3.5" strokeWidth="1.8" />
                       <circle cx="18.5" cy="17.5" r="3.5" strokeWidth="1.8" />
                       <path d="M15 6h-3l-2.5 4H5.5M12 17.5V11l4-3.5h3" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
@@ -1004,15 +1004,15 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                       >
                         <div className="flex items-center space-x-1.5 truncate">
                           <span className="w-2 h-2 rounded-full bg-[#FF7D00] animate-pulse-dot inline-block flex-shrink-0" />
-                          <h2 className="font-bold text-gray-900 text-sm tracking-tight truncate">
+                          <h2 className="font-bold text-[#111827] text-sm tracking-tight truncate">
                             骑手配送中 · 极速专送
                           </h2>
                         </div>
                         <div className="flex items-center space-x-1.5 mt-1">
-                          <span className="bg-emerald-50 text-[#00B96B] border border-emerald-200 text-[10px] px-1.5 py-0.2 rounded font-medium flex-shrink-0">
+                          <span className="bg-[#edf3ec] text-[#00B96B] border border-[#c4dcbc] text-[10px] px-1.5 py-0.2 rounded font-medium flex-shrink-0">
                             保温箱已消毒
                           </span>
-                          <span className="text-[10px] text-gray-400 truncate">
+                          <span className="text-[10px] text-[#A8A6A1] truncate">
                             专线绿波飞驰中
                           </span>
                         </div>
@@ -1027,12 +1027,12 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                         className="h-12 flex flex-col justify-center min-w-0"
                       >
                         <div className="flex items-center space-x-1 truncate">
-                          <h2 className="font-bold text-gray-900 text-sm truncate">{courierData.name}</h2>
-                          <span className="text-xs text-gray-500 font-normal truncate">(专线骑手 R-8821)</span>
+                          <h2 className="font-bold text-[#111827] text-sm truncate">{courierData.name}</h2>
+                          <span className="text-xs text-[#8A9096] font-normal truncate">(专线骑手 R-8821)</span>
                         </div>
                         <div className="flex items-center space-x-2 mt-0.5">
-                          <span className="inline-flex items-center text-amber-500 text-xs font-semibold">★ 4.99</span>
-                          <span className="text-[11px] text-gray-400 truncate">已安全完成 {courierData.completedOrders} 单</span>
+                          <span className="inline-flex items-center text-[#c26d00] text-xs font-semibold">★ 4.99</span>
+                          <span className="text-[11px] text-[#A8A6A1] truncate">已安全完成 {courierData.completedOrders} 单</span>
                         </div>
                       </motion.div>
                     )}
@@ -1049,15 +1049,15 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                   }}
                   className="bg-[#1A1A17] hover:bg-black active:scale-95 text-white text-xs py-1.5 px-2 rounded-full font-medium flex items-center justify-center space-x-1 transition cursor-pointer"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#7fae76]" />
                   <span>在线联系</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => showToast(`正在拨通专线骑手 ${courierData.name} (${courierData.phone})`)}
-                  className="bg-gray-100 text-gray-800 text-xs py-1.5 px-2 rounded-full font-medium flex items-center justify-center space-x-1 hover:bg-gray-200 active:bg-gray-300 active:scale-95 transition cursor-pointer"
+                  className="bg-[#F6F6F4] text-[#37352F] text-xs py-1.5 px-2 rounded-full font-medium flex items-center justify-center space-x-1 hover:bg-[#E2E2DF] active:bg-[#D3D1CB] active:scale-95 transition cursor-pointer"
                 >
-                  <svg className="w-3 h-3 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                  <svg className="w-3 h-3 text-[#71767B]" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                   </svg>
                   <span>电话联系</span>
@@ -1067,43 +1067,43 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
             {/* END: RiderProfileCard */}
 
             {/* BEGIN: AddressRoute */}
-            <section className="bg-white px-3.5 py-2.5 border-b border-gray-100 flex items-center justify-between text-xs">
-              <div className="flex items-center space-x-1.5 font-bold text-gray-800 truncate flex-1 min-w-0">
+            <section className="bg-white px-3.5 py-2.5 border-b border-[#F6F6F4] flex items-center justify-between text-xs">
+              <div className="flex items-center space-x-1.5 font-bold text-[#37352F] truncate flex-1 min-w-0">
                 <span className="text-sm flex-shrink-0">🏠</span>
                 <span className="truncate">{order?.truckName || truck?.name || '黑曜石 01 号流动餐车'}</span>
               </div>
-              <div className="flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-medium mx-2 flex-shrink-0">
+              <div className="flex items-center px-2.5 py-0.5 rounded-full bg-[#edf3ec] border border-[#c4dcbc] text-[#1f4230] text-[11px] font-medium mx-2 flex-shrink-0">
                 <span className="text-[10px] mr-1">↗</span> 高德测距 {truck?.distanceKm || 0.65} km
               </div>
-              <div className="flex items-center justify-end space-x-1 font-bold text-gray-800 truncate flex-1 min-w-0">
-                <span className="text-rose-500 font-bold flex-shrink-0">📍</span>
+              <div className="flex items-center justify-end space-x-1 font-bold text-[#37352F] truncate flex-1 min-w-0">
+                <span className="text-[#ba1a1a] font-bold flex-shrink-0">📍</span>
                 <span className="truncate">{order?.deliveryAddress || deliveryAddress}</span>
               </div>
             </section>
             {/* END: AddressRoute */}
 
             {/* BEGIN: FulfillmentPipeline */}
-            <section className="bg-white px-3.5 py-3.5 mt-2 border-t border-b border-gray-100">
+            <section className="bg-white px-3.5 py-3.5 mt-2 border-t border-b border-[#F6F6F4]">
               {/* Header: Title, Pipeline tag, Locked node badge */}
               <div className="flex items-center justify-between pb-3">
                 <div className="flex items-center space-x-2">
                   <span className="w-2 h-2 rounded-full bg-[#00B96B] animate-pulse-dot inline-block" />
-                  <span className="text-xs font-semibold tracking-wider text-gray-900 uppercase">状态</span>
-                  <span className="text-[10px] font-sans text-gray-500 bg-gray-100 px-2 py-0.5 rounded border border-gray-200">
+                  <span className="text-xs font-semibold tracking-wider text-[#111827] uppercase">状态</span>
+                  <span className="text-[10px] font-sans text-[#8A9096] bg-[#F6F6F4] px-2 py-0.5 rounded border border-[#E2E2DF]">
                     UR-PIPELINE // 7 STAGES
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsPipelineModalOpen(true)}
-                  className="flex items-center space-x-1 text-[11px] text-[#067A4B] font-medium bg-[#EBF7F2] hover:bg-emerald-50 active:scale-[0.98] px-2.5 py-1 rounded-full border border-[#D1EFE2] shadow-sm transition cursor-pointer group"
+                  className="flex items-center space-x-1 text-[11px] text-[#067A4B] font-medium bg-[#EBF7F2] hover:bg-[#edf3ec] active:scale-[0.98] px-2.5 py-1 rounded-full border border-[#D1EFE2] shadow-sm transition cursor-pointer group"
                 >
                   <svg className="w-3.5 h-3.5 text-[#00B96B] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                     <path clipRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" fillRule="evenodd" />
                   </svg>
                   <span className="font-bold">实时流转 0{realStep}</span>
-                  <span className="text-gray-300">·</span>
-                  <span className="text-[10px] text-emerald-800 flex items-center">
+                  <span className="text-[#D3D1CB]">·</span>
+                  <span className="text-[10px] text-[#1f4230] flex items-center">
                     7阶段明细
                     <svg className="w-3 h-3 ml-0.5 transform group-hover:translate-x-0.5 transition-transform text-[#00B96B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" />
@@ -1115,7 +1115,7 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
               {/* 4-Milestone Progress Component */}
               <div className="relative pt-2 pb-2">
                 {/* Connecting Lines with dynamic progress extension */}
-                <div className="absolute top-[28px] left-[10%] right-[10%] h-[3px] bg-gray-200 -z-0 rounded-full" />
+                <div className="absolute top-[28px] left-[10%] right-[10%] h-[3px] bg-[#E2E2DF] -z-0 rounded-full" />
                 <div
                   className="absolute top-[28px] left-[10%] h-[3px] bg-[#00B96B] -z-0 rounded-full transition duration-700 ease-out"
                   style={{ width: overallProgressWidth }}
@@ -1131,12 +1131,12 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                       </svg>
                     </div>
                     <div className="mt-2 flex items-center space-x-1">
-                      <span className="text-[9px] font-sans text-emerald-800 bg-emerald-50 px-1 py-0.2 rounded font-bold border border-emerald-200">
+                      <span className="text-[9px] font-sans text-[#1f4230] bg-[#edf3ec] px-1 py-0.2 rounded font-bold border border-[#c4dcbc]">
                         01
                       </span>
-                      <span className="text-[11px] font-bold text-gray-900 whitespace-nowrap">用户下单</span>
+                      <span className="text-[11px] font-bold text-[#111827] whitespace-nowrap">用户下单</span>
                     </div>
-                    <span className="text-[9px] text-gray-500 mt-0.5 whitespace-nowrap">资金存管入账</span>
+                    <span className="text-[9px] text-[#8A9096] mt-0.5 whitespace-nowrap">资金存管入账</span>
                     <div className="flex items-center space-x-1 mt-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#00B96B]" />
                     </div>
@@ -1147,7 +1147,7 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                     <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shadow-sm ${
                       realStep >= 2
                         ? 'bg-[#EBF7F2] border-2 border-[#00B96B] text-[#00B96B]'
-                        : 'bg-white border-2 border-dashed border-gray-300 text-gray-400'
+                        : 'bg-white border-2 border-dashed border-[#D3D1CB] text-[#A8A6A1]'
                     }`}>
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" />
@@ -1156,20 +1156,20 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                     <div className="mt-2 flex items-center space-x-1">
                       <span className={`text-[9px] font-sans px-1 py-0.2 rounded font-bold ${
                         realStep >= 2
-                          ? 'text-emerald-800 bg-emerald-50 border border-emerald-200'
-                          : 'text-gray-400 bg-gray-100'
+                          ? 'text-[#1f4230] bg-[#edf3ec] border border-[#c4dcbc]'
+                          : 'text-[#A8A6A1] bg-[#F6F6F4]'
                       }`}>
                         02
                       </span>
-                      <span className={`text-[11px] whitespace-nowrap ${realStep >= 2 ? 'font-bold text-gray-900' : 'font-medium text-gray-500'}`}>
+                      <span className={`text-[11px] whitespace-nowrap ${realStep >= 2 ? 'font-bold text-[#111827]' : 'font-medium text-[#8A9096]'}`}>
                         商家接单
                       </span>
                     </div>
-                    <span className="text-[9px] text-gray-500 mt-0.5 whitespace-nowrap">
+                    <span className="text-[9px] text-[#8A9096] mt-0.5 whitespace-nowrap">
                       {realStep >= 2 ? '车载排单确认' : '等待餐车接单'}
                     </span>
                     <div className="flex items-center space-x-1 mt-1.5">
-                      <span className={`w-1.5 h-1.5 rounded-full ${realStep >= 2 ? 'bg-[#00B96B]' : 'bg-gray-300'}`} />
+                      <span className={`w-1.5 h-1.5 rounded-full ${realStep >= 2 ? 'bg-[#00B96B]' : 'bg-[#D3D1CB]'}`} />
                     </div>
                   </div>
 
@@ -1190,7 +1190,7 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                     title={isSimulationAllowed ? "开发者模式：点击推进后台真实订单状态并触发热更新" : `当前履约节点：${activeDyn.badge} · 锁定后台数据`}
                   >
                     <div className="relative">
-                      <div className="w-12 h-12 rounded-2xl bg-[#1A1A17] border-2 border-gray-800 flex items-center justify-center text-white shadow-lg">
+                      <div className="w-12 h-12 rounded-2xl bg-[#1A1A17] border-2 border-[#37352F] flex items-center justify-center text-white shadow-lg">
                         {activeDyn.step === 3 && (
                           /* 制作中：工业锁鲜现烤料理锅与三道优雅升腾热气 */
                           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1250,7 +1250,7 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                           <span className="text-[9px] font-sans text-white bg-[#FF7D00] px-1 py-0.2 rounded font-bold">
                             {activeDyn.badge}
                           </span>
-                          <span className="text-[11px] font-extrabold text-gray-900 whitespace-nowrap">
+                          <span className="text-[11px] font-extrabold text-[#111827] whitespace-nowrap">
                             {activeDyn.title}
                           </span>
                         </div>
@@ -1262,10 +1262,10 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
 
                     {/* 步骤 3-7 动态进度指示点 (依据真实 realStep 精确点亮) */}
                     <div className="flex items-center space-x-1 mt-1.5">
-                      <span className={`w-1.5 h-1.5 rounded-full ${realStep >= 3 ? 'bg-[#00B96B]' : 'bg-gray-300'}`} />
-                      <span className={`w-1.5 h-1.5 rounded-full ${realStep >= 4 ? 'bg-[#00B96B]' : 'bg-gray-300'}`} />
-                      <span className={`w-1.5 h-1.5 rounded-full ${realStep >= 5 ? 'bg-[#00B96B]' : 'bg-gray-300'}`} />
-                      <span className={`w-1.5 h-1.5 rounded-full ${realStep >= 6 ? (realStep >= 7 ? 'bg-[#00B96B]' : 'bg-[#FF7D00] animate-pulse-dot') : 'bg-gray-300'}`} />
+                      <span className={`w-1.5 h-1.5 rounded-full ${realStep >= 3 ? 'bg-[#00B96B]' : 'bg-[#D3D1CB]'}`} />
+                      <span className={`w-1.5 h-1.5 rounded-full ${realStep >= 4 ? 'bg-[#00B96B]' : 'bg-[#D3D1CB]'}`} />
+                      <span className={`w-1.5 h-1.5 rounded-full ${realStep >= 5 ? 'bg-[#00B96B]' : 'bg-[#D3D1CB]'}`} />
+                      <span className={`w-1.5 h-1.5 rounded-full ${realStep >= 6 ? (realStep >= 7 ? 'bg-[#00B96B]' : 'bg-[#FF7D00] animate-pulse-dot') : 'bg-[#D3D1CB]'}`} />
                     </div>
                   </div>
 
@@ -1274,14 +1274,14 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                     <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shadow-sm transition ${
                       realStep >= 7
                         ? 'bg-[#EBF7F2] border-2 border-[#00B96B] text-[#00B96B]'
-                        : 'bg-white border-2 border-dashed border-gray-300 text-gray-400'
+                        : 'bg-white border-2 border-dashed border-[#D3D1CB] text-[#A8A6A1]'
                     }`}>
                       {realStep >= 7 ? (
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" />
                         </svg>
                       ) : (
-                        <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-5 h-5 text-[#A8A6A1]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
                           <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
                         </svg>
@@ -1290,51 +1290,51 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                     <div className="mt-2 flex items-center space-x-1">
                       <span className={`text-[9px] font-sans px-1 py-0.2 rounded font-bold ${
                         realStep >= 7
-                          ? 'text-emerald-800 bg-emerald-50 border border-emerald-200'
-                          : 'text-gray-400 bg-gray-100'
+                          ? 'text-[#1f4230] bg-[#edf3ec] border border-[#c4dcbc]'
+                          : 'text-[#A8A6A1] bg-[#F6F6F4]'
                       }`}>
                         07
                       </span>
-                      <span className={`text-[11px] whitespace-nowrap ${realStep >= 7 ? 'font-bold text-gray-900' : 'font-medium text-gray-600'}`}>
+                      <span className={`text-[11px] whitespace-nowrap ${realStep >= 7 ? 'font-bold text-[#111827]' : 'font-medium text-[#71767B]'}`}>
                         确认送达
                       </span>
                     </div>
-                    <span className="text-[9px] text-gray-400 mt-0.5 whitespace-nowrap">
+                    <span className="text-[9px] text-[#A8A6A1] mt-0.5 whitespace-nowrap">
                       {realStep >= 7 ? '妥投签收已入账' : '目的地无接触签收'}
                     </span>
                     <div className="flex items-center space-x-1 mt-1.5">
-                      <span className={`w-1.5 h-1.5 rounded-full ${realStep >= 7 ? 'bg-[#00B96B]' : 'bg-gray-300'}`} />
+                      <span className={`w-1.5 h-1.5 rounded-full ${realStep >= 7 ? 'bg-[#00B96B]' : 'bg-[#D3D1CB]'}`} />
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Bottom Telemetry Info Row */}
-              <div className="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between text-[11px]">
-                <div className="flex items-center space-x-1 text-gray-600 truncate">
+              <div className="mt-3 pt-2 border-t border-[#F6F6F4] flex items-center justify-between text-[11px]">
+                <div className="flex items-center space-x-1 text-[#71767B] truncate">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#FF7D00] inline-block flex-shrink-0" />
                   <span>当前专线骑手配送时速</span>
-                  <span className="font-bold font-sans text-gray-900">{isSimulating ? '36 km/h' : '——'}</span>
-                  <span className="text-gray-400">，预计剩余</span>
+                  <span className="font-bold font-sans text-[#111827]">{isSimulating ? '36 km/h' : '——'}</span>
+                  <span className="text-[#A8A6A1]">，预计剩余</span>
                   <span className="text-[#FF7D00] font-bold font-sans">6 分钟</span>
-                  <span className="text-gray-400">送达</span>
+                  <span className="text-[#A8A6A1]">送达</span>
                 </div>
-                <div className="flex items-center space-x-2 text-gray-700 flex-shrink-0 text-[11px]">
+                <div className="flex items-center space-x-2 text-[#5A5854] flex-shrink-0 text-[11px]">
                   <button
                     type="button"
                     onClick={() => setIsPipelineModalOpen(true)}
-                    className="hover:text-gray-900 cursor-pointer transition-colors"
+                    className="hover:text-[#111827] cursor-pointer transition-colors"
                   >
                     展开节点时间轴
                   </button>
-                  <span className="text-gray-300">|</span>
+                  <span className="text-[#D3D1CB]">|</span>
                   <button
                     type="button"
                     onClick={() => {
                       setIsChatModalOpen(true);
                       onContactCourier?.();
                     }}
-                    className="hover:text-gray-900 cursor-pointer transition-colors"
+                    className="hover:text-[#111827] cursor-pointer transition-colors"
                   >
                     联系专送员
                   </button>
@@ -1346,7 +1346,7 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
         )}
 
         {/* BEGIN: BottomActions */}
-        <footer className="mt-4 px-4 flex items-center justify-between text-xs text-gray-600">
+        <footer className="mt-4 px-4 flex items-center justify-between text-xs text-[#71767B]">
           <div className="flex items-center space-x-3">
             {/* Expedite Service */}
             <button
@@ -1355,9 +1355,9 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                 onUrgeOrder?.();
                 showToast('已转接专属人工催单客服与流动餐车调度中枢');
               }}
-              className="flex items-center space-x-1 hover:text-gray-900 active:opacity-75 transition-colors cursor-pointer"
+              className="flex items-center space-x-1 hover:text-[#111827] active:opacity-75 transition-colors cursor-pointer"
             >
-              <svg className="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-3.5 h-3.5 text-[#A8A6A1]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="10" strokeWidth="2" />
                 <path d="M12 6v6l4 2" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
               </svg>
@@ -1368,7 +1368,7 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
             <button
               type="button"
               onClick={() => setIsCancelModalOpen(true)}
-              className="flex items-center space-x-1 text-[#F53F3F] font-medium hover:text-red-700 active:opacity-75 transition-colors cursor-pointer"
+              className="flex items-center space-x-1 text-[#F53F3F] font-medium hover:text-[#881313] active:opacity-75 transition-colors cursor-pointer"
             >
               <svg className="w-3.5 h-3.5 text-[#F53F3F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="10" strokeWidth="2" />
@@ -1382,9 +1382,9 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
           <button
             type="button"
             onClick={handleShareTracking}
-            className="flex items-center space-x-1 text-gray-600 hover:text-gray-900 active:opacity-75 transition-colors cursor-pointer"
+            className="flex items-center space-x-1 text-[#71767B] hover:text-[#111827] active:opacity-75 transition-colors cursor-pointer"
           >
-            <svg className="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-3.5 h-3.5 text-[#8A9096]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
             </svg>
             <span>分享轨迹</span>
@@ -1404,10 +1404,10 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                 animate={{ y: 0 }}
                 exit={{ y: '100%' }}
                 transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-                className="bg-white rounded-t-2xl shadow-2xl border-t border-gray-200 flex flex-col max-h-[85%] overflow-hidden"
+                className="bg-white rounded-t-2xl shadow-2xl border-t border-[#E2E2DF] flex flex-col max-h-[85%] overflow-hidden"
               >
                 {/* Header */}
-                <div className="px-4 pt-3.5 pb-2.5 border-b border-gray-100 flex items-center justify-between bg-gray-50/80">
+                <div className="px-4 pt-3.5 pb-2.5 border-b border-[#F6F6F4] flex items-center justify-between bg-[#FCFCFB]/80">
                   <div className="flex items-center space-x-2">
                     <div className="w-7 h-7 rounded-lg bg-[#EBF7F2] border border-[#D1EFE2] flex items-center justify-center text-[#00B96B]">
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1416,12 +1416,12 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                     </div>
                     <div>
                       <div className="flex items-center space-x-1.5">
-                        <h3 className="text-xs font-bold text-gray-900">流转节点存证状态机</h3>
+                        <h3 className="text-xs font-bold text-[#111827]">流转节点存证状态机</h3>
                         <span className="bg-[#00B96B]/10 text-[#00B96B] border border-[#00B96B]/30 text-[9px] font-bold px-1.5 py-0.2 rounded font-sans">
                           UR-7 STAGES
                         </span>
                       </div>
-                      <p className="text-[10px] text-gray-500 mt-0.5 font-sans">
+                      <p className="text-[10px] text-[#8A9096] mt-0.5 font-sans">
                         节点存证码已生成 · 实时监控中
                       </p>
                     </div>
@@ -1429,7 +1429,7 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsPipelineModalOpen(false)}
-                    className="w-7 h-7 rounded-full bg-gray-200/80 hover:bg-gray-300 text-gray-600 flex items-center justify-center text-xs font-bold transition-colors cursor-pointer"
+                    className="w-7 h-7 rounded-full bg-[#E2E2DF]/80 hover:bg-[#D3D1CB] text-[#71767B] flex items-center justify-center text-xs font-bold transition-colors cursor-pointer"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path d="M6 18L18 6M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
@@ -1449,40 +1449,40 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                             ✓
                           </div>
                         ) : (
-                          <div className="w-3.5 h-3.5 rounded-full bg-gray-200 border border-gray-300 flex items-center justify-center text-gray-400 text-[9px]">
+                          <div className="w-3.5 h-3.5 rounded-full bg-[#E2E2DF] border border-[#D3D1CB] flex items-center justify-center text-[#A8A6A1] text-[9px]">
                             ○
                           </div>
                         )}
                         {idx < pipelineStages.length - 1 && (
-                          <div className="w-0.5 h-10 bg-gray-200 mt-1" />
+                          <div className="w-0.5 h-10 bg-[#E2E2DF] mt-1" />
                         )}
                       </div>
 
                       <div
                         className={`flex-1 rounded-lg p-2.5 ${
                           stage.isActive
-                            ? 'bg-amber-500/10 border border-yellow-500/20'
-                            : 'bg-gray-50 border border-gray-200/70'
+                            ? 'bg-[#c26d00]/10 border border-[#c26d00]/20'
+                            : 'bg-[#FCFCFB] border border-[#E2E2DF]/70'
                         }`}
                       >
                         <div className="flex items-center justify-between">
                           <span
                             className={`text-[11px] ${
-                              stage.isActive ? 'font-bold text-gray-900' : 'font-medium text-gray-800'
+                              stage.isActive ? 'font-bold text-[#111827]' : 'font-medium text-[#37352F]'
                             }`}
                           >
                             {stage.title}
                           </span>
                           <span
                             className={`text-[10px] font-sans ${
-                              stage.isActive ? 'text-[#FF7D00] font-semibold' : 'text-gray-400'
+                              stage.isActive ? 'text-[#FF7D00] font-semibold' : 'text-[#A8A6A1]'
                             }`}
                           >
                             {stage.time}
                           </span>
                         </div>
-                        <p className="text-[11px] text-gray-700 mt-1">{stage.desc}</p>
-                        <div className="mt-1.5 text-[9px] font-sans text-gray-400 bg-white/70 px-1.5 py-0.5 rounded flex items-center justify-between">
+                        <p className="text-[11px] text-[#5A5854] mt-1">{stage.desc}</p>
+                        <div className="mt-1.5 text-[9px] font-sans text-[#A8A6A1] bg-white/70 px-1.5 py-0.5 rounded flex items-center justify-between">
                           <span>存证哈希: {stage.hash}</span>
                           <span className="text-[#00B96B] font-bold">✓ 校验一致</span>
                         </div>
@@ -1492,8 +1492,8 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                 </div>
 
                 {/* Footer */}
-                <div className="p-3 border-t border-gray-100 bg-white flex items-center justify-between">
-                  <span className="text-[11px] text-gray-400 font-sans">UR-TRACE // BLOCK-HEIGHT #9821</span>
+                <div className="p-3 border-t border-[#F6F6F4] bg-white flex items-center justify-between">
+                  <span className="text-[11px] text-[#A8A6A1] font-sans">UR-TRACE // BLOCK-HEIGHT #9821</span>
                   <button
                     type="button"
                     onClick={() => setIsPipelineModalOpen(false)}
@@ -1527,31 +1527,31 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white w-full max-w-sm rounded-2xl border border-gray-200 shadow-2xl overflow-hidden text-xs"
+              className="bg-white w-full max-w-sm rounded-2xl border border-[#E2E2DF] shadow-2xl overflow-hidden text-xs"
             >
               {/* Header */}
-              <div className="p-3.5 bg-rose-50 border-b border-rose-100 flex items-center justify-between">
-                <div className="flex items-center gap-2 text-rose-950 font-bold text-sm">
-                  <Ban className="w-4.5 h-4.5 text-rose-600" />
+              <div className="p-3.5 bg-[#fdf0ef] border-b border-[#f7dcda] flex items-center justify-between">
+                <div className="flex items-center gap-2 text-[#570c0a] font-bold text-sm">
+                  <Ban className="w-4.5 h-4.5 text-[#a01616]" />
                   <span>申请终止订单 (发起退款)</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsCancelModalOpen(false)}
-                  className="text-neutral-400 hover:text-black cursor-pointer"
+                  className="text-[#A8A6A1] hover:text-black cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
               {/* Form Body */}
-              <div className="p-4 space-y-3.5 text-neutral-700">
-                <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-xl text-[11px] text-amber-900 leading-relaxed">
+              <div className="p-4 space-y-3.5 text-[#5A5854]">
+                <div className="p-2.5 bg-[#fdf6e3] border border-[#ecd9a8] rounded-xl text-[11px] text-[#6b3900] leading-relaxed">
                   <strong>温馨提示：</strong> 当前订单已进入【{statusConfig.label}】流程。若餐车主理人已在烤制备餐，将结合食材损耗确认审核。
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="font-bold text-neutral-800 text-[11.5px]">选择终止原因：</label>
+                  <label className="font-bold text-[#37352F] text-[11.5px]">选择终止原因：</label>
                   <div className="space-y-1">
                     {[
                       '制作或等待配送时间过长',
@@ -1564,8 +1564,8 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                         key={reason}
                         className={`flex items-center gap-2 p-2 rounded-xl border cursor-pointer transition ${
                           cancelReason === reason
-                            ? 'bg-rose-50 border-rose-300 text-rose-950 font-medium'
-                            : 'bg-neutral-50 border-neutral-200 hover:bg-neutral-100'
+                            ? 'bg-[#fdf0ef] border-[#e5aba6] text-[#570c0a] font-medium'
+                            : 'bg-[#FCFCFB] border-[#E2E2DF] hover:bg-[#F6F6F4]'
                         }`}
                       >
                         <input
@@ -1573,7 +1573,7 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                           name="cancel_reason"
                           checked={cancelReason === reason}
                           onChange={() => setCancelReason(reason)}
-                          className="accent-rose-600"
+                          className="accent-[#a01616]"
                         />
                         <span className="text-[11px]">{reason}</span>
                       </label>
@@ -1582,30 +1582,30 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-neutral-800 text-[11.5px]">补充说明 (选填)：</label>
+                  <label className="font-bold text-[#37352F] text-[11.5px]">补充说明 (选填)：</label>
                   <textarea
                     rows={2}
                     value={cancelNote}
                     onChange={(e) => setCancelNote(e.target.value)}
                     placeholder="请输入详细诉求，主理人将加急跟进处理..."
-                    className="w-full p-2 border border-neutral-300 rounded-xl text-xs resize-none outline-none focus:border-black"
+                    className="w-full p-2 border border-[#D3D1CB] rounded-xl text-xs resize-none outline-none focus:border-black"
                   />
                 </div>
               </div>
 
               {/* Footer Actions */}
-              <div className="p-3 bg-neutral-50 border-t border-neutral-200 flex items-center justify-end gap-2">
+              <div className="p-3 bg-[#FCFCFB] border-t border-[#E2E2DF] flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setIsCancelModalOpen(false)}
-                  className="px-3 py-1.5 rounded-full border border-neutral-300 hover:bg-neutral-100 text-neutral-700 font-semibold cursor-pointer"
+                  className="px-3 py-1.5 rounded-full border border-[#D3D1CB] hover:bg-[#F6F6F4] text-[#5A5854] font-semibold cursor-pointer"
                 >
                   暂不取消
                 </button>
                 <button
                   type="button"
                   onClick={handleSubmitCancelRequest}
-                  className="px-4 py-1.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-bold cursor-pointer shadow-xs"
+                  className="px-4 py-1.5 rounded-full bg-[#a01616] hover:bg-[#881313] text-white font-bold cursor-pointer shadow-xs"
                 >
                   确认提交申请
                 </button>

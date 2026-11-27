@@ -41,12 +41,12 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.94, y: 14 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[390px] bg-white rounded-[6px] border border-[#d1d5db] shadow-2xl overflow-hidden flex flex-col"
+        className="w-full max-w-[390px] bg-white rounded-[6px] border border-[#d3d1cb] shadow-2xl overflow-hidden flex flex-col"
       >
         {/* Header */}
-        <div className="px-3.5 py-2.5 bg-[#006494] text-white flex items-center justify-between">
+        <div className="px-3.5 py-2.5 bg-[#3f4a5b] text-white flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-[13px] font-bold">
-            <span className="material-symbols-outlined text-[17px] text-[#38bdf8]">
+            <span className="material-symbols-outlined text-[17px] text-[#8a99ad]">
               qr_code_scanner
             </span>
             <span>MobileCameraScanner · 光学/扫码枪中枢</span>
@@ -54,7 +54,7 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
           <button
             type="button"
             onClick={onClose}
-            className="w-6 h-6 rounded flex items-center justify-center text-[#A8A6A1] hover:text-white cursor-pointer"
+            className="w-6 h-6 rounded flex items-center justify-center text-[#8a9096] hover:text-white cursor-pointer"
           >
             <span className="material-symbols-outlined text-[17px]">close</span>
           </button>
@@ -67,29 +67,29 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
             className="absolute inset-0 opacity-20"
             style={{
               backgroundImage:
-                'linear-gradient(to right, #38bdf8 1px, transparent 1px), linear-gradient(to bottom, #38bdf8 1px, transparent 1px)',
+                'linear-gradient(to right, #8a99ad 1px, transparent 1px), linear-gradient(to bottom, #8a99ad 1px, transparent 1px)',
               backgroundSize: '24px 24px',
             }}
           />
           {/* Reticle */}
-          <div className="relative w-36 h-36 border border-[#38bdf8]/40 rounded-[6px] flex items-center justify-center">
-            <span className="absolute -top-0.5 -left-0.5 w-4 h-4 border-t-2 border-l-2 border-[#10b981]" />
-            <span className="absolute -top-0.5 -right-0.5 w-4 h-4 border-t-2 border-r-2 border-[#10b981]" />
-            <span className="absolute -bottom-0.5 -left-0.5 w-4 h-4 border-b-2 border-l-2 border-[#10b981]" />
-            <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 border-b-2 border-r-2 border-[#10b981]" />
+          <div className="relative w-36 h-36 border border-[#8a99ad]/40 rounded-[6px] flex items-center justify-center">
+            <span className="absolute -top-0.5 -left-0.5 w-4 h-4 border-t-2 border-l-2 border-[#2b593f]" />
+            <span className="absolute -top-0.5 -right-0.5 w-4 h-4 border-t-2 border-r-2 border-[#2b593f]" />
+            <span className="absolute -bottom-0.5 -left-0.5 w-4 h-4 border-b-2 border-l-2 border-[#2b593f]" />
+            <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 border-b-2 border-r-2 border-[#2b593f]" />
 
             {/* Laser line */}
             <motion.div
               animate={{ y: [-55, 55, -55] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-full h-[2px] bg-gradient-to-r from-transparent via-[#10b981] to-transparent shadow-[0_0_8px_#10b981]"
+              className="w-full h-[2px] bg-gradient-to-r from-transparent via-[#2b593f] to-transparent shadow-[0_0_8px_#2b593f]"
             />
 
             <span className="material-symbols-outlined text-[42px] text-white/25">qr_code_2</span>
           </div>
 
           <div className="mt-2.5 flex items-center gap-2 text-[10.5px] tabular-nums text-[#D3D1CB] z-10">
-            <span className="w-2 h-2 rounded-full bg-[#10b981] animate-ping" />
+            <span className="w-2 h-2 rounded-full bg-[#2b593f] animate-ping" />
             <span>
               {isSimulatingScan
                 ? '光学解码成功 · 正在解锁柜门...'
@@ -114,7 +114,7 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
                   key={`${chip.code}-${idx}`}
                   type="button"
                   onClick={() => triggerSimulatedScan(chip.code)}
-                  className="py-1.5 px-2 rounded-[4px] bg-white border border-[#cbd5e1] hover:border-[#006494] text-[#006494] tabular-nums text-[10.5px] font-bold cursor-pointer shadow-2xs active:scale-95 transition-all truncate"
+                  className="py-1.5 px-2 rounded-[4px] bg-white border border-[#d3d1cb] hover:border-[#3f4a5b] text-[#3f4a5b] tabular-nums text-[10.5px] font-bold cursor-pointer shadow-2xs active:scale-95 transition-all truncate"
                 >
                   {chip.label}
                 </button>
@@ -132,12 +132,12 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
                 value={manualInput}
                 onChange={(e) => setManualInput(e.target.value.toUpperCase())}
                 placeholder="输入单号如 UR-PK-6688 或 PK-6688"
-                className="flex-1 h-8 px-2.5 rounded-[4px] bg-white border border-[#cbd5e1] tabular-nums text-[12px] font-bold text-[#0f172a] outline-none focus:border-[#006494]"
+                className="flex-1 h-8 px-2.5 rounded-[4px] bg-white border border-[#d3d1cb] tabular-nums text-[12px] font-bold text-[#111827] outline-none focus:border-[#3f4a5b]"
               />
               <button
                 type="button"
                 onClick={() => triggerSimulatedScan(manualInput)}
-                className="h-8 px-3 rounded-[4px] bg-[#006494] hover:bg-[#004e75] text-white text-[11.5px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
+                className="h-8 px-3 rounded-[4px] bg-[#3f4a5b] hover:bg-[#004e75] text-white text-[11.5px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
               >
                 <span className="material-symbols-outlined text-[14px]">verified</span>
                 <span>立即核销</span>
@@ -200,10 +200,10 @@ export const MerchantStrikeOffCompensationModal: React.FC<
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 12 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[400px] bg-white rounded-[6px] border border-[#cbd5e1] shadow-2xl overflow-hidden flex flex-col"
+        className="w-full max-w-[400px] bg-white rounded-[6px] border border-[#d3d1cb] shadow-2xl overflow-hidden flex flex-col"
       >
-        <div className="px-4 py-2.5 bg-[#fff1f2] border-b border-[#fecdd3] flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-[#be123c] font-bold text-[13px]">
+        <div className="px-4 py-2.5 bg-[#fdf0ef] border-b border-[#f0c9c6] flex items-center justify-between">
+          <div className="flex items-center gap-1.5 text-[#881313] font-bold text-[13px]">
             <span className="material-symbols-outlined text-[17px]">Remove_shopping_cart</span>
             <span>划菜作废与致歉补偿 · #{order.id}</span>
           </div>
@@ -217,12 +217,12 @@ export const MerchantStrikeOffCompensationModal: React.FC<
         </div>
 
         <div className="p-4 space-y-3 text-[12px] text-[#5A5854]">
-          <div className="p-2.5 rounded-[4px] bg-[#FAF9F7] border border-[#e2e8f0] flex items-center justify-between">
+          <div className="p-2.5 rounded-[4px] bg-[#FAF9F7] border border-[#e2e2df] flex items-center justify-between">
             <div>
-              <div className="font-bold text-[#0f172a] text-[13px]">{item.name}</div>
+              <div className="font-bold text-[#111827] text-[13px]">{item.name}</div>
               <div className="text-[11px] text-[#8A9096]">{item.spec}</div>
             </div>
-            <span className="tabular-nums font-bold text-[13px] text-[#be123c]">
+            <span className="tabular-nums font-bold text-[13px] text-[#881313]">
               作废 x<CashRegisterTicker value={item.quantity} />
             </span>
           </div>
@@ -243,7 +243,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<
                   }}
                   className={`px-2 py-0.5 rounded-[3px] text-[10.5px] border cursor-pointer transition-colors ${
                     reason === r
-                      ? 'bg-[#006494] text-white border-[#006494] font-bold'
+                      ? 'bg-[#3f4a5b] text-white border-[#3f4a5b] font-bold'
                       : 'bg-[#FCFCFB] text-[#71767B] border-[#E2E2DF] hover:bg-[#F6F6F4]'
                   }`}
                 >
@@ -255,7 +255,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<
               type="text"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full h-8 px-2.5 rounded-[4px] border border-[#cbd5e1] text-[12px] outline-none focus:border-[#006494]"
+              className="w-full h-8 px-2.5 rounded-[4px] border border-[#d3d1cb] text-[12px] outline-none focus:border-[#3f4a5b]"
             />
           </div>
 
@@ -265,7 +265,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<
               <label className="text-[11.5px] font-bold text-[#5A5854]">
                 致歉现金补偿金额（¥0 起步）：
               </label>
-              <span className="tabular-nums font-bold text-[13px] text-[#059669]">
+              <span className="tabular-nums font-bold text-[13px] text-[#2b593f]">
                 ¥<CashRegisterTicker value={compAmount} />
               </span>
             </div>
@@ -280,7 +280,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<
                   }}
                   className={`h-7 rounded-[4px] tabular-nums text-[11.5px] font-bold border cursor-pointer transition-all ${
                     compAmount === amt
-                      ? 'bg-[#059669] text-white border-[#059669] shadow-2xs'
+                      ? 'bg-[#2b593f] text-white border-[#2b593f] shadow-2xs'
                       : 'bg-white text-[#5A5854] border-[#E2E2DF] hover:bg-[#FCFCFB]'
                   }`}
                 >
@@ -298,7 +298,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<
             <select
               value={compGift}
               onChange={(e) => setCompGift(e.target.value)}
-              className="w-full h-8 px-2 rounded-[4px] border border-[#cbd5e1] bg-white text-[12px] text-[#37352F] outline-none focus:border-[#006494]"
+              className="w-full h-8 px-2 rounded-[4px] border border-[#d3d1cb] bg-white text-[12px] text-[#37352F] outline-none focus:border-[#3f4a5b]"
             >
               {presetGifts.map((g) => (
                 <option key={g} value={g}>
@@ -309,7 +309,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<
           </div>
         </div>
 
-        <div className="px-4 py-2.5 bg-[#FAF9F7] border-t border-[#e2e8f0] flex items-center justify-end gap-2">
+        <div className="px-4 py-2.5 bg-[#FAF9F7] border-t border-[#e2e2df] flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onClose}
@@ -324,7 +324,7 @@ export const MerchantStrikeOffCompensationModal: React.FC<
               onConfirmStrikeOff(order.id, item.id, reason, compAmount, compGift);
               onClose();
             }}
-            className="h-8 px-3.5 rounded-[4px] bg-[#be123c] hover:bg-[#9f1239] text-white text-[12px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
+            className="h-8 px-3.5 rounded-[4px] bg-[#881313] hover:bg-[#9f1239] text-white text-[12px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
           >
             <span className="material-symbols-outlined text-[15px]">gavel</span>
             <span>确认作废并下发补偿</span>
@@ -388,11 +388,11 @@ export const RejectOrRefundAuditModal: React.FC<RejectOrRefundAuditModalProps> =
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 12 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[395px] bg-white rounded-[6px] border border-[#cbd5e1] shadow-2xl overflow-hidden flex flex-col"
+        className="w-full max-w-[395px] bg-white rounded-[6px] border border-[#d3d1cb] shadow-2xl overflow-hidden flex flex-col"
       >
-        <div className="px-4 py-2.5 bg-[#FAF9F7] border-b border-[#e2e8f0] flex items-center justify-between">
-          <div className="flex items-center gap-1.5 font-bold text-[#0f172a] text-[13px]">
-            <span className="material-symbols-outlined text-[17px] text-[#dc2626]">
+        <div className="px-4 py-2.5 bg-[#FAF9F7] border-b border-[#e2e2df] flex items-center justify-between">
+          <div className="flex items-center gap-1.5 font-bold text-[#111827] text-[13px]">
+            <span className="material-symbols-outlined text-[17px] text-[#a01616]">
               {mode === 'reject_order' ? 'block' : 'policy'}
             </span>
             <span>
@@ -404,7 +404,7 @@ export const RejectOrRefundAuditModal: React.FC<RejectOrRefundAuditModalProps> =
           <button
             type="button"
             onClick={onClose}
-            className="w-6 h-6 rounded flex items-center justify-center text-[#A8A6A1] hover:text-[#5A5854] cursor-pointer"
+            className="w-6 h-6 rounded flex items-center justify-center text-[#8a9096] hover:text-[#5A5854] cursor-pointer"
           >
             <span className="material-symbols-outlined text-[17px]">close</span>
           </button>
@@ -412,8 +412,8 @@ export const RejectOrRefundAuditModal: React.FC<RejectOrRefundAuditModalProps> =
 
         <div className="p-4 space-y-3 text-[12px] text-[#5A5854]">
           {mode === 'audit_refund' && order.refundRequest && (
-            <div className="p-2.5 rounded-[4px] bg-[#fff7ed] border border-[#fed7aa] space-y-1">
-              <div className="flex items-center justify-between font-bold text-[#c2410c]">
+            <div className="p-2.5 rounded-[4px] bg-[#fdf6e3] border border-[#f7e9c9] space-y-1">
+              <div className="flex items-center justify-between font-bold text-[#8f4d00]">
                 <span>食客申请退单原因：{order.refundRequest.reason}</span>
                 <span className="tabular-nums">¥{order.refundRequest.amount.toFixed(2)}</span>
               </div>
@@ -440,7 +440,7 @@ export const RejectOrRefundAuditModal: React.FC<RejectOrRefundAuditModalProps> =
                   }}
                   className={`px-2 py-0.5 rounded-[3px] text-[10.5px] border cursor-pointer transition-colors ${
                     reason === p
-                      ? 'bg-[#006494] text-white border-[#006494] font-bold'
+                      ? 'bg-[#3f4a5b] text-white border-[#3f4a5b] font-bold'
                       : 'bg-[#FCFCFB] text-[#71767B] border-[#E2E2DF] hover:bg-[#F6F6F4]'
                   }`}
                 >
@@ -452,12 +452,12 @@ export const RejectOrRefundAuditModal: React.FC<RejectOrRefundAuditModalProps> =
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               rows={2}
-              className="w-full p-2 rounded-[4px] border border-[#cbd5e1] text-[12px] outline-none focus:border-[#006494]"
+              className="w-full p-2 rounded-[4px] border border-[#d3d1cb] text-[12px] outline-none focus:border-[#3f4a5b]"
             />
           </div>
         </div>
 
-        <div className="px-4 py-2.5 bg-[#FAF9F7] border-t border-[#e2e8f0] flex items-center justify-end gap-2">
+        <div className="px-4 py-2.5 bg-[#FAF9F7] border-t border-[#e2e2df] flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onClose}
@@ -474,7 +474,7 @@ export const RejectOrRefundAuditModal: React.FC<RejectOrRefundAuditModalProps> =
                 onConfirmRejectOrder?.(order.id, reason.trim() || '食材售罄，无法现制');
                 onClose();
               }}
-              className="h-8 px-3.5 rounded-[4px] bg-[#dc2626] hover:bg-[#b91c1c] text-white text-[11.5px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
+              className="h-8 px-3.5 rounded-[4px] bg-[#a01616] hover:bg-[#881313] text-white text-[11.5px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
             >
               <span className="material-symbols-outlined text-[14px]">cancel</span>
               <span>确认拒单并原路退回</span>
@@ -488,7 +488,7 @@ export const RejectOrRefundAuditModal: React.FC<RejectOrRefundAuditModalProps> =
                   onRejectRefund?.(order.id, reason.trim() || '餐品已制作完成，不支持退单');
                   onClose();
                 }}
-                className="h-8 px-3 rounded-[4px] bg-[#fff1f2] border border-[#fecdd3] text-[#be123c] hover:bg-[#ffe4e6] text-[11.5px] font-bold cursor-pointer"
+                className="h-8 px-3 rounded-[4px] bg-[#fdf0ef] border border-[#f0c9c6] text-[#881313] hover:bg-[#f7dcda] text-[11.5px] font-bold cursor-pointer"
               >
                 驳回申请
               </button>
@@ -499,7 +499,7 @@ export const RejectOrRefundAuditModal: React.FC<RejectOrRefundAuditModalProps> =
                   onApproveRefund?.(order.id);
                   onClose();
                 }}
-                className="h-8 px-3.5 rounded-[4px] bg-[#059669] hover:bg-[#047857] text-white text-[11.5px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
+                className="h-8 px-3.5 rounded-[4px] bg-[#2b593f] hover:bg-[#244c35] text-white text-[11.5px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
               >
                 <span className="material-symbols-outlined text-[14px]">check_circle</span>
                 <span>同意退单并原路退款</span>
@@ -553,9 +553,9 @@ export const DeleteOrderWithSnapshotModal: React.FC<DeleteOrderWithSnapshotModal
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 12 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[390px] bg-white rounded-[6px] border border-[#cbd5e1] shadow-2xl overflow-hidden flex flex-col"
+        className="w-full max-w-[390px] bg-white rounded-[6px] border border-[#d3d1cb] shadow-2xl overflow-hidden flex flex-col"
       >
-        <div className="px-4 py-2.5 bg-[#fef2f2] border-b border-[#fecaca] flex items-center justify-between">
+        <div className="px-4 py-2.5 bg-[#fdf0ef] border-b border-[#f0c9c6] flex items-center justify-between">
           <div className="flex items-center gap-1.5 font-bold text-[#991b1b] text-[13px]">
             <span className="material-symbols-outlined text-[17px]">delete_forever</span>
             <span>高危工单删除 · #{order.id}</span>
@@ -578,12 +578,12 @@ export const DeleteOrderWithSnapshotModal: React.FC<DeleteOrderWithSnapshotModal
             }}
             className={`p-2.5 rounded-[4px] border flex items-center justify-between cursor-pointer transition-all ${
               createSnapshot
-                ? 'bg-[#ecfdf5] border-[#a7f3d0] text-[#065f46]'
+                ? 'bg-[#edf3ec] border-[#c4dcbc] text-[#065f46]'
                 : 'bg-[#FCFCFB] border-[#E2E2DF] text-[#71767B]'
             }`}
           >
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[18px] text-[#059669]">
+              <span className="material-symbols-outlined text-[18px] text-[#2b593f]">
                 backup
               </span>
               <div>
@@ -595,7 +595,7 @@ export const DeleteOrderWithSnapshotModal: React.FC<DeleteOrderWithSnapshotModal
             </div>
             <span
               className={`px-2 py-0.5 rounded tabular-nums text-[10px] font-bold ${
-                createSnapshot ? 'bg-[#059669] text-white' : 'bg-[#E2E2DF] text-[#71767B]'
+                createSnapshot ? 'bg-[#2b593f] text-white' : 'bg-[#E2E2DF] text-[#71767B]'
               }`}
             >
               {createSnapshot ? 'ON 开启' : 'OFF 关闭'}
@@ -614,13 +614,13 @@ export const DeleteOrderWithSnapshotModal: React.FC<DeleteOrderWithSnapshotModal
                 setErrorMsg('');
               }}
               placeholder="请输入删除该笔工单的具体原因..."
-              className="w-full h-8 px-2.5 rounded-[4px] border border-[#cbd5e1] text-[12px] outline-none focus:border-[#dc2626]"
+              className="w-full h-8 px-2.5 rounded-[4px] border border-[#d3d1cb] text-[12px] outline-none focus:border-[#a01616]"
             />
-            {errorMsg && <p className="text-[11px] text-[#dc2626] mt-1 font-bold">{errorMsg}</p>}
+            {errorMsg && <p className="text-[11px] text-[#a01616] mt-1 font-bold">{errorMsg}</p>}
           </div>
         </div>
 
-        <div className="px-4 py-2.5 bg-[#FAF9F7] border-t border-[#e2e8f0] flex items-center justify-end gap-2">
+        <div className="px-4 py-2.5 bg-[#FAF9F7] border-t border-[#e2e2df] flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onClose}
@@ -631,7 +631,7 @@ export const DeleteOrderWithSnapshotModal: React.FC<DeleteOrderWithSnapshotModal
           <button
             type="button"
             onClick={handleConfirm}
-            className="h-8 px-3.5 rounded-[4px] bg-[#dc2626] hover:bg-[#b91c1c] text-white text-[11.5px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
+            className="h-8 px-3.5 rounded-[4px] bg-[#a01616] hover:bg-[#881313] text-white text-[11.5px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
           >
             <span className="material-symbols-outlined text-[14px]">delete</span>
             <span>{createSnapshot ? '创建快照并删除' : '强制删除'}</span>
@@ -675,9 +675,9 @@ export const TransferToDeliveryAuditModal: React.FC<TransferToDeliveryAuditModal
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 12 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[395px] bg-white rounded-[6px] border border-[#cbd5e1] shadow-2xl overflow-hidden flex flex-col"
+        className="w-full max-w-[395px] bg-white rounded-[6px] border border-[#d3d1cb] shadow-2xl overflow-hidden flex flex-col"
       >
-        <div className="px-4 py-2.5 bg-[#eef2ff] border-b border-[#c7d2fe] flex items-center justify-between">
+        <div className="px-4 py-2.5 bg-[#eef2ff] border-b border-[#c9d8ec] flex items-center justify-between">
           <div className="flex items-center gap-1.5 font-bold text-[#3730a3] text-[13px]">
             <span className="material-symbols-outlined text-[17px]">delivery_dining</span>
             <span>堂食转外卖专送审批 · #{order.id}</span>
@@ -692,9 +692,9 @@ export const TransferToDeliveryAuditModal: React.FC<TransferToDeliveryAuditModal
         </div>
 
         <div className="p-4 space-y-3 text-[12px] text-[#5A5854]">
-          <div className="p-2.5 rounded-[4px] bg-[#f8fafc] border border-[#e2e8f0] flex items-center justify-between">
+          <div className="p-2.5 rounded-[4px] bg-[#fcfcfb] border border-[#e2e2df] flex items-center justify-between">
             <span>原堂食台位：<strong>{order.tableInfo?.table || 'A4号露台桌'}</strong></span>
-            <span className="tabular-nums text-[#006494] font-bold">转出为：专送·GPS</span>
+            <span className="tabular-nums text-[#3f4a5b] font-bold">转出为：专送·GPS</span>
           </div>
 
           <div>
@@ -705,7 +705,7 @@ export const TransferToDeliveryAuditModal: React.FC<TransferToDeliveryAuditModal
               type="text"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              className="w-full h-8 px-2.5 rounded-[4px] border border-[#cbd5e1] text-[12px] outline-none focus:border-[#4338ca]"
+              className="w-full h-8 px-2.5 rounded-[4px] border border-[#d3d1cb] text-[12px] outline-none focus:border-[#4338ca]"
             />
           </div>
 
@@ -718,7 +718,7 @@ export const TransferToDeliveryAuditModal: React.FC<TransferToDeliveryAuditModal
                 type="text"
                 value={riderName}
                 onChange={(e) => setRiderName(e.target.value)}
-                className="w-full h-8 px-2.5 rounded-[4px] border border-[#cbd5e1] text-[12px] outline-none"
+                className="w-full h-8 px-2.5 rounded-[4px] border border-[#d3d1cb] text-[12px] outline-none"
               />
             </div>
             <div>
@@ -729,13 +729,13 @@ export const TransferToDeliveryAuditModal: React.FC<TransferToDeliveryAuditModal
                 type="number"
                 value={fee}
                 onChange={(e) => setFee(Number(e.target.value))}
-                className="w-full h-8 px-2.5 rounded-[4px] border border-[#cbd5e1] tabular-nums text-[12px] outline-none"
+                className="w-full h-8 px-2.5 rounded-[4px] border border-[#d3d1cb] tabular-nums text-[12px] outline-none"
               />
             </div>
           </div>
         </div>
 
-        <div className="px-4 py-2.5 bg-[#FAF9F7] border-t border-[#e2e8f0] flex items-center justify-end gap-2">
+        <div className="px-4 py-2.5 bg-[#FAF9F7] border-t border-[#e2e2df] flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onClose}
@@ -827,9 +827,9 @@ export const UnifiedOmniChatModal: React.FC<UnifiedOmniChatModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 12 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[400px] bg-white rounded-[6px] border border-[#cbd5e1] shadow-2xl overflow-hidden flex flex-col"
+        className="w-full max-w-[400px] bg-white rounded-[6px] border border-[#d3d1cb] shadow-2xl overflow-hidden flex flex-col"
       >
-        <div className="px-3.5 py-2.5 bg-[#006494] text-white flex items-center justify-between">
+        <div className="px-3.5 py-2.5 bg-[#3f4a5b] text-white flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-[13px] font-bold">
             <span className="material-symbols-outlined text-[17px]">forum</span>
             <span>UnifiedOmniChat · 工单 #{order.id} 会话</span>
@@ -844,7 +844,7 @@ export const UnifiedOmniChatModal: React.FC<UnifiedOmniChatModalProps> = ({
         </div>
 
         {/* Context Banner */}
-        <div className="px-3 py-1.5 bg-[#f0f9ff] border-b border-[#bae6fd] flex items-center justify-between text-[11px] text-[#0369a1]">
+        <div className="px-3 py-1.5 bg-[#f0f9ff] border-b border-[#c9d8ec] flex items-center justify-between text-[11px] text-[#35404e]">
           <span>
             渠道：<strong>{order.channelLabel}</strong> · {order.uid || 'UID-102938'}
           </span>
@@ -862,13 +862,13 @@ export const UnifiedOmniChatModal: React.FC<UnifiedOmniChatModalProps> = ({
                   isMerchant ? 'self-end items-end' : 'self-start items-start'
                 }`}
               >
-                <span className="text-[9.5px] text-[#A8A6A1] mb-0.5">
+                <span className="text-[9.5px] text-[#8a9096] mb-0.5">
                   {m.name} · {m.time}
                 </span>
                 <div
                   className={`px-2.5 py-1.5 rounded-[5px] text-[12px] leading-snug ${
                     isMerchant
-                      ? 'bg-[#006494] text-white'
+                      ? 'bg-[#3f4a5b] text-white'
                       : 'bg-white border border-[#E2E2DF] text-[#37352F]'
                   }`}
                 >
@@ -886,7 +886,7 @@ export const UnifiedOmniChatModal: React.FC<UnifiedOmniChatModalProps> = ({
               key={qr}
               type="button"
               onClick={() => handleSend(qr)}
-              className="px-2 py-0.5 rounded-full bg-[#F6F6F4] hover:bg-[#eef3fa] hover:text-[#006494] text-[#71767B] text-[10px] whitespace-nowrap cursor-pointer transition-colors"
+              className="px-2 py-0.5 rounded-full bg-[#F6F6F4] hover:bg-[#eef3fa] hover:text-[#3f4a5b] text-[#71767B] text-[10px] whitespace-nowrap cursor-pointer transition-colors"
             >
               {qr}
             </button>
@@ -901,12 +901,12 @@ export const UnifiedOmniChatModal: React.FC<UnifiedOmniChatModalProps> = ({
             onChange={(e) => setInputText(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSend(inputText)}
             placeholder="输入回复食客/骑手消息..."
-            className="flex-1 h-8 px-2.5 rounded-[4px] border border-[#cbd5e1] text-[12px] outline-none focus:border-[#006494]"
+            className="flex-1 h-8 px-2.5 rounded-[4px] border border-[#d3d1cb] text-[12px] outline-none focus:border-[#3f4a5b]"
           />
           <button
             type="button"
             onClick={() => handleSend(inputText)}
-            className="h-8 px-3 rounded-[4px] bg-[#006494] text-white text-[11.5px] font-bold flex items-center gap-1 cursor-pointer"
+            className="h-8 px-3 rounded-[4px] bg-[#3f4a5b] text-white text-[11.5px] font-bold flex items-center gap-1 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[14px]">send</span>
             <span>发送</span>
@@ -954,29 +954,29 @@ export const BatchMergePrintModal: React.FC<BatchMergePrintModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 12 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[395px] bg-white rounded-[6px] border border-[#cbd5e1] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
+        className="w-full max-w-[395px] bg-white rounded-[6px] border border-[#d3d1cb] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
       >
-        <div className="px-4 py-2.5 bg-[#FAF9F7] border-b border-[#d1d5db] flex items-center justify-between">
-          <div className="flex items-center gap-1.5 font-bold text-[#0f172a] text-[13px]">
-            <span className="material-symbols-outlined text-[18px] text-[#006494]">print</span>
+        <div className="px-4 py-2.5 bg-[#FAF9F7] border-b border-[#d3d1cb] flex items-center justify-between">
+          <div className="flex items-center gap-1.5 font-bold text-[#111827] text-[13px]">
+            <span className="material-symbols-outlined text-[18px] text-[#3f4a5b]">print</span>
             <span>合并批量打印热敏联单 ({orders.length} 笔)</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-6 h-6 rounded flex items-center justify-center text-[#A8A6A1] hover:text-[#5A5854] cursor-pointer"
+            className="w-6 h-6 rounded flex items-center justify-center text-[#8a9096] hover:text-[#5A5854] cursor-pointer"
           >
             <span className="material-symbols-outlined text-[17px]">close</span>
           </button>
         </div>
 
-        <div className="p-3.5 overflow-y-auto tabular-nums text-[11.5px] bg-[#FAF9F7] border border-dashed border-[#A8A6A1] m-3 rounded-[4px] space-y-2.5 animate-receipt">
-          <div className="text-center font-bold text-[13px] pb-1.5 border-b border-dashed border-[#A8A6A1]">
+        <div className="p-3.5 overflow-y-auto tabular-nums text-[11.5px] bg-[#FAF9F7] border border-dashed border-[#8a9096] m-3 rounded-[4px] space-y-2.5 animate-receipt">
+          <div className="text-center font-bold text-[13px] pb-1.5 border-b border-dashed border-[#8a9096]">
             黑曜石餐车 · 批量合并汇总联 ({orders.length}单)
           </div>
           {orders.map((o, idx) => (
             <div key={o.id} className="pb-2 border-b border-dashed border-[#D3D1CB] space-y-0.5">
-              <div className="flex justify-between font-bold text-[#0f172a]">
+              <div className="flex justify-between font-bold text-[#111827]">
                 <span>
                   {idx + 1}. #{o.id} [{o.channelLabel}]
                 </span>
@@ -987,13 +987,13 @@ export const BatchMergePrintModal: React.FC<BatchMergePrintModalProps> = ({
               </div>
             </div>
           ))}
-          <div className="flex justify-between font-bold text-[13px] pt-1 text-[#006494]">
+          <div className="flex justify-between font-bold text-[13px] pt-1 text-[#3f4a5b]">
             <span>合并实收总额</span>
             <span>¥<CashRegisterTicker value={totalSum.toFixed(2)} /></span>
           </div>
         </div>
 
-        <div className="px-4 py-2.5 bg-[#FAF9F7] border-t border-[#e2e8f0] flex items-center justify-end gap-2">
+        <div className="px-4 py-2.5 bg-[#FAF9F7] border-t border-[#e2e2df] flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onClose}
@@ -1004,7 +1004,7 @@ export const BatchMergePrintModal: React.FC<BatchMergePrintModalProps> = ({
           <button
             type="button"
             onClick={handleBatchPrint}
-            className="h-8 px-3.5 rounded-[4px] bg-[#006494] hover:bg-[#004e75] text-white text-[11.5px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
+            className="h-8 px-3.5 rounded-[4px] bg-[#3f4a5b] hover:bg-[#004e75] text-white text-[11.5px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
           >
             <span className="material-symbols-outlined text-[15px]">print</span>
             <span>{printing ? '高速吐纸中...' : `立即合并打印 (${orders.length}笔)`}</span>

@@ -161,49 +161,49 @@ export const ROLE_LEVEL_META: Record<StaffRole, { name: string; tier: string; ba
   manager: {
     name: '店长 / 运营总管',
     tier: 'Tier 1 · 核心支配者',
-    badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
+    badgeColor: 'bg-[#f7e9c9] text-[#6b3900] border-[#dcbd7e]',
     description: '掌控餐车全生命周期：定价调幅、全额退款、财务损益净利、人员权限调度及系统应急容灾。'
   },
   cashier: {
     name: '前台领班 / 收银员',
     tier: 'Tier 2 · 营业窗口',
-    badgeColor: 'bg-blue-50 text-blue-800 border-blue-200',
+    badgeColor: 'bg-[#eef3fa] text-[#143c68] border-[#c9d8ec]',
     description: '负责堂食接待、桌台矩阵维护、POS开单结账、小票打印及等位叫号流转。'
   },
   grill_chef: {
     name: '炭烤档口主厨',
     tier: 'Tier 3 · 生产出品',
-    badgeColor: 'bg-orange-50 text-orange-900 border-orange-200',
+    badgeColor: 'bg-[#fdf6e3] text-[#6b3900] border-[#ecd9a8]',
     description: '专注于KDS出餐看板划单、炭火炉温控制、标准工艺配方执行与初加工出肉率登记。'
   },
   barista: {
     name: '特调水吧师',
     tier: 'Tier 3 · 饮品出品',
-    badgeColor: 'bg-cyan-50 text-cyan-900 border-cyan-200',
+    badgeColor: 'bg-[#eef3fa] text-[#113258] border-[#c9d8ec]',
     description: '负责冷萃咖啡、特调气泡水制作划单，管理水吧工器具与原料损耗。'
   },
   hq_admin: {
     name: '总部超级管理员',
     tier: 'Tier 5 · 总部联邦',
-    badgeColor: 'bg-emerald-50 text-emerald-900 border-emerald-300',
+    badgeColor: 'bg-[#edf3ec] text-[#1a3b29] border-[#a3c79a]',
     description: '掌控特许加盟联邦：全国爆品配方与价格强锁定、分账提成费率、督导巡检扣罚及全网经营透视。'
   },
   hq_finance: {
     name: '总部财务专员',
     tier: 'Tier 5 · 总部财务',
-    badgeColor: 'bg-violet-50 text-violet-900 border-violet-300',
+    badgeColor: 'bg-[#eef3fa] text-[#232b35] border-[#adc4dd]',
     description: '负责周期结算单划付、加盟商分账打款确认、财务损益审计与报表导出，不参与门店运营调度。'
   },
   franchisee_owner: {
     name: '加盟商主账号',
     tier: 'Tier 6 · 加盟经营',
-    badgeColor: 'bg-teal-50 text-teal-900 border-teal-300',
+    badgeColor: 'bg-[#eef3fa] text-[#113258] border-[#adc4dd]',
     description: '查看辖下多车经营流水与利润、提交供应链订货单、核对总部对账单；不含改价、退款与人事权限。'
   },
   rider: {
     name: '流动专送骑士',
     tier: 'Tier 4 · 物流履约',
-    badgeColor: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+    badgeColor: 'bg-[#edf3ec] text-[#1a3b29] border-[#c4dcbc]',
     description: '负责雷达指派订单配送、在途轨迹上报、驻点保温箱监控与客商联络。'
   }
 };

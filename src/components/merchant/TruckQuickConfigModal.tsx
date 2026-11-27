@@ -417,7 +417,7 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
       dayRestrictionLabel: '全周有效',
       designStyle: 'minimal_silver',
       badgeText: '专属特惠',
-      themeColor: '#059669',
+      themeColor: '#2b593f',
       totalQuantity: 500,
       issuedCount: 120,
       usedCount: 45,
@@ -730,7 +730,7 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                     )}
                     <div className="relative px-2 pt-1.5 pb-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="tabular-nums text-[10px] font-bold text-[#006494]">#{currentTruck.id}</span>
+                        <span className="tabular-nums text-[10px] font-bold text-[#3f4a5b]">#{currentTruck.id}</span>
                         <span className="text-[8.5px] font-bold px-1 py-[2px] rounded-[2px] border text-[#244c35] bg-[#edf3ec] border-[#c4dcbc]">
                           服务中
                         </span>
@@ -796,7 +796,7 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                     />
                   )}
                   <div className="relative px-2.5 pt-2 pb-2">
-                    <div className="flex items-center gap-1 tabular-nums text-[7px] uppercase tracking-[0.14em] text-[#A8A6A1]">
+                    <div className="flex items-center gap-1 tabular-nums text-[7px] uppercase tracking-[0.14em] text-[#8a9096]">
                       <span className="w-1 h-1 rounded-full bg-[#4d7a45] animate-pulse" />
                       BASELINE DECK · 基准指挥台
                     </div>
@@ -815,10 +815,10 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                         { k: 'RADIUS', v: '2.5', u: 'km' }
                       ].map((c) => (
                         <div key={c.k} className="pt-1.5 px-1.5 first:pl-0 last:pr-0">
-                          <div className="tabular-nums text-[6.5px] uppercase tracking-[0.1em] text-[#A8A6A1]">{c.k}</div>
+                          <div className="tabular-nums text-[6.5px] uppercase tracking-[0.1em] text-[#8a9096]">{c.k}</div>
                           <div className="mt-0.5 tabular-nums text-[12px] font-bold text-[#111827] leading-none">
                             {c.v}
-                            {c.u && <span className="text-[7px] text-[#A8A6A1] ml-0.5">{c.u}</span>}
+                            {c.u && <span className="text-[7px] text-[#8a9096] ml-0.5">{c.u}</span>}
                           </div>
                         </div>
                       ))}

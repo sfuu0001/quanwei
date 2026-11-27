@@ -28,14 +28,14 @@ export const DevFloatingDock: React.FC = () => {
             initial={{ opacity: 0, y: 10, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.9 }}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-900/95 text-amber-300 border border-amber-500/50 shadow-xl backdrop-blur-md text-[11px] font-bold"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111827]/95 text-[#dcbd7e] border border-[#c26d00]/50 shadow-xl backdrop-blur-md text-[11px] font-bold"
           >
-            <Eye className="w-3.5 h-3.5 text-amber-400" />
+            <Eye className="w-3.5 h-3.5 text-[#c99b3a]" />
             <span>普通食客纯净视角中 (模拟已锁定)</span>
             <button
               type="button"
               onClick={togglePreviewAsConsumer}
-              className="px-2 py-0.5 rounded-full bg-amber-500 hover:bg-amber-400 text-black text-[10px] font-black cursor-pointer transition-colors"
+              className="px-2 py-0.5 rounded-full bg-[#c26d00] hover:bg-[#c99b3a] text-black text-[10px] font-black cursor-pointer transition-colors"
             >
               恢复开发
             </button>
@@ -45,31 +45,31 @@ export const DevFloatingDock: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="flex items-center gap-1 bg-[#111213]/90 backdrop-blur-md p-1 pl-2.5 rounded-2xl border border-neutral-700/80 shadow-2xl text-white group"
+            className="flex items-center gap-1 bg-[#111213]/90 backdrop-blur-md p-1 pl-2.5 rounded-2xl border border-[#5A5854]/80 shadow-2xl text-white group"
           >
             <div className="flex items-center gap-2 cursor-pointer" onClick={openDevControlCenter}>
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#7fae76] animate-pulse" />
               <div className="flex flex-col">
                 <div className="flex items-center gap-1.5">
                   <span className="text-[11px] font-black tracking-tight text-white">
                     模拟调试控制台
                   </span>
-                  <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-amber-500/20 text-amber-300 font-bold">
+                  <span className="text-[9px] tabular-nums px-1 py-0.2 rounded bg-[#c26d00]/20 text-[#dcbd7e] font-bold">
                     DEV
                   </span>
                 </div>
-                <span className="text-[9px] text-neutral-400">
+                <span className="text-[9px] text-[#A8A6A1]">
                   Ctrl+Shift+D 唤出
                 </span>
               </div>
             </div>
 
-            <div className="h-6 w-px bg-neutral-800 mx-1" />
+            <div className="h-6 w-px bg-[#37352F] mx-1" />
 
             <button
               type="button"
               onClick={openDevControlCenter}
-              className="p-1.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-xl bg-[#37352F] hover:bg-[#5A5854] text-[#E2E2DF] hover:text-white transition-colors cursor-pointer"
               title="打开状态流转与功能性实验调试中枢"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -78,10 +78,10 @@ export const DevFloatingDock: React.FC = () => {
             <button
               type="button"
               onClick={togglePreviewAsConsumer}
-              className="p-1.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-xl bg-[#37352F] hover:bg-[#5A5854] text-[#E2E2DF] hover:text-white transition-colors cursor-pointer"
               title="立即切换为普通食客纯净视角"
             >
-              <EyeOff className="w-3.5 h-3.5 text-amber-400" />
+              <EyeOff className="w-3.5 h-3.5 text-[#c99b3a]" />
             </button>
           </motion.div>
         )}

@@ -189,27 +189,27 @@ export const CloudAuthCard: React.FC = () => {
   };
 
   const inputCls =
-    'w-full bg-white/70 ring-1 ring-black/[0.08] rounded-lg px-3 py-2 text-sm outline-none transition focus:bg-white focus:ring-black/25 focus:shadow-[0_0_0_3px_rgba(20,24,28,0.06)] placeholder:text-neutral-400';
+    'w-full bg-white/70 ring-1 ring-black/[0.08] rounded-lg px-3 py-2 text-sm outline-none transition focus:bg-white focus:ring-black/25 focus:shadow-[0_0_0_3px_rgba(20,24,28,0.06)] placeholder:text-[#A8A6A1]';
 
   return (
     <section data-purpose="cloud-auth" className="w-full">
-      <h3 className="text-base font-black tracking-tight text-neutral-900 mb-2">账号（可选）</h3>
+      <h3 className="text-base font-black tracking-tight text-[#111827] mb-2">账号（可选）</h3>
       <div className="bg-white/72 backdrop-blur-xl rounded-2xl ring-1 ring-black/[0.07] shadow-[0_12px_32px_-16px_rgba(17,24,39,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] p-3.5">
         {user ? (
           <div className="space-y-2.5">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span className="text-xs font-bold text-neutral-900">已登录</span>
-              <span className="ml-auto text-[11px] text-neutral-500 truncate max-w-[55%]">{user.email}</span>
+              <ShieldCheck className="w-4 h-4 text-[#2b593f]" />
+              <span className="text-xs font-bold text-[#111827]">已登录</span>
+              <span className="ml-auto text-[11px] text-[#8A9096] truncate max-w-[55%]">{user.email}</span>
             </div>
-            <p className="text-[10px] text-neutral-500 leading-relaxed">
+            <p className="text-[10px] text-[#8A9096] leading-relaxed">
               同一账号在任何手机、任何浏览器都会被认成同一个人，换设备开台也能接着同桌的菜单继续点。
             </p>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={handleChangePassword}
-                className="flex-1 py-2 rounded-lg bg-white/70 ring-1 ring-black/[0.08] text-xs font-bold text-neutral-700 active:scale-95 transition"
+                className="flex-1 py-2 rounded-lg bg-white/70 ring-1 ring-black/[0.08] text-xs font-bold text-[#5A5854] active:scale-95 transition"
               >
                 修改密码
               </button>
@@ -223,7 +223,7 @@ export const CloudAuthCard: React.FC = () => {
                 退出登录
               </button>
             </div>
-            {msg && <p className="text-[10px] text-neutral-500">{msg}</p>}
+            {msg && <p className="text-[10px] text-[#8A9096]">{msg}</p>}
           </div>
         ) : (
           <>
@@ -239,8 +239,8 @@ export const CloudAuthCard: React.FC = () => {
                   onClick={() => { setTab(key); reset(); setMsg(''); }}
                   className={`flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-all duration-normal ${
                     tab === key
-                      ? 'bg-white text-neutral-900 shadow-[0_2px_8px_-2px_rgba(17,24,39,0.18)] ring-1 ring-black/[0.05]'
-                      : 'text-neutral-500 hover:text-neutral-800'
+                      ? 'bg-white text-[#111827] shadow-[0_2px_8px_-2px_rgba(17,24,39,0.18)] ring-1 ring-black/[0.05]'
+                      : 'text-[#8A9096] hover:text-[#37352F]'
                   }`}
                 >
                   {label}
@@ -250,7 +250,7 @@ export const CloudAuthCard: React.FC = () => {
 
             <div className="space-y-2">
               <div className="relative">
-                <Mail className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <Mail className="w-3.5 h-3.5 text-[#A8A6A1] absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -261,7 +261,7 @@ export const CloudAuthCard: React.FC = () => {
 
               {(tab === 'password' || tab === 'signup') && (
                 <div className="relative">
-                  <Lock className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-3.5 h-3.5 text-[#A8A6A1] absolute left-2.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
                     value={password}
@@ -306,7 +306,7 @@ export const CloudAuthCard: React.FC = () => {
                     <button
                       type="button"
                       onClick={reset}
-                      className="px-3 py-2 rounded-lg bg-white/70 ring-1 ring-black/[0.08] text-xs font-bold text-neutral-600"
+                      className="px-3 py-2 rounded-lg bg-white/70 ring-1 ring-black/[0.08] text-xs font-bold text-[#71767B]"
                     >
                       重来
                     </button>
@@ -328,13 +328,13 @@ export const CloudAuthCard: React.FC = () => {
               <button
                 type="button"
                 onClick={handleResetPassword}
-                className="text-[10px] text-neutral-500 underline"
+                className="text-[10px] text-[#8A9096] underline"
               >
                 忘记密码？
               </button>
 
-              {msg && <p className="text-[10px] text-neutral-500">{msg}</p>}
-              <p className="text-[10px] text-neutral-400 leading-relaxed">
+              {msg && <p className="text-[10px] text-[#8A9096]">{msg}</p>}
+              <p className="text-[10px] text-[#A8A6A1] leading-relaxed">
                 不登录也可以扫码开台点餐；登录只是为了让多台设备认出同一个人。
               </p>
             </div>

@@ -52,12 +52,12 @@ export const GalleryCustomizer: React.FC<GalleryCustomizerProps> = ({
           <span className="font-bold text-[13px] tracking-wide text-white">
             定制属性面板
           </span>
-          <span className="hidden sm:inline-flex text-[11px] text-[#A8A6A1] bg-white/5 px-2 py-0.5 rounded border border-white/5">
+          <span className="hidden sm:inline-flex text-[11px] text-[#8a9096] bg-white/5 px-2 py-0.5 rounded border border-white/5">
             CIRCULAR GALLERY WIDGET
           </span>
 
           {/* Quick Summary Pill Tags when collapsed */}
-          <div className="hidden md:flex items-center gap-1.5 text-[11px] text-[#A8A6A1] ml-1">
+          <div className="hidden md:flex items-center gap-1.5 text-[11px] text-[#8a9096] ml-1">
             <span className="bg-[#37352F]/80 px-2 py-0.5 rounded text-[#D3D1CB] border border-white/5">
               弯曲: {config.bend}
             </span>
@@ -77,11 +77,11 @@ export const GalleryCustomizer: React.FC<GalleryCustomizerProps> = ({
         <div className="flex items-center gap-3" onClick={(e) => e.stopPropagation()}>
           <button
             onClick={onReset}
-            className="flex items-center gap-1 text-[11px] text-[#A8A6A1] hover:text-white transition-colors cursor-pointer px-2 py-1 rounded hover:bg-white/5"
+            className="flex items-center gap-1 text-[11px] text-[#8a9096] hover:text-white transition-colors cursor-pointer px-2 py-1 rounded hover:bg-white/5"
             type="button"
             title="恢复预设参数"
           >
-            <RotateCcw size={12} className="text-[#A8A6A1]" />
+            <RotateCcw size={12} className="text-[#8a9096]" />
             <span>重置</span>
           </button>
 
@@ -121,7 +121,7 @@ export const GalleryCustomizer: React.FC<GalleryCustomizerProps> = ({
                 </select>
                 <ChevronDown
                   size={14}
-                  className="text-[#A8A6A1] pointer-events-none absolute right-0"
+                  className="text-[#8a9096] pointer-events-none absolute right-0"
                 />
               </div>
             </div>
@@ -203,7 +203,7 @@ export const GalleryCustomizer: React.FC<GalleryCustomizerProps> = ({
             </div>
 
             {/* Row 2, Col 3: 提示与快捷操作 */}
-            <div className="bg-[#27272a]/40 border border-white/5 rounded-md px-3.5 py-2 flex items-center justify-between text-[11px] text-[#A8A6A1]">
+            <div className="bg-[#27272a]/40 border border-white/5 rounded-md px-3.5 py-2 flex items-center justify-between text-[11px] text-[#8a9096]">
               <span className="flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#7fae76] animate-pulse"></span>
                 滚轮滚动 / 点击边缘切换

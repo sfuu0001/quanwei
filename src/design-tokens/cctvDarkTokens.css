@@ -40,14 +40,14 @@
 
   /* ---- 信号/品牌 ---- */
   --color-cctv-signal: #3bb4fe;
-  --color-cctv-brand: #006494;
+  --color-cctv-brand: #3f4a5b;
   --color-cctv-wechat: #07c160;
   --color-cctv-inv: #f8f8f6; /* 深色舱体内偶用的浅色贴片 */
 
   /* ---- 状态 ---- */
-  --color-cctv-ok: #34d399;
-  --color-cctv-warn: #fbbf24;
-  --color-cctv-danger: #f87171;
+  --color-cctv-ok: #7fae76;
+  --color-cctv-warn: #dcbd7e;
+  --color-cctv-danger: #d4736d;
 
   /* ---- 遮罩（替代全屏 backdrop-blur，降低低配机 GPU 负担）---- */
   --color-cctv-scrim: rgba(0, 0, 0, 0.86);

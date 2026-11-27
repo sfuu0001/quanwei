@@ -39,17 +39,17 @@ export const PrintModal: React.FC<PrintModalProps> = ({ order, onClose }) => {
         exit={{ opacity: 0, scale: 0.94, y: 16 }}
         transition={{ type: 'spring', damping: 26, stiffness: 380 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-white max-w-sm w-full rounded-[4px] shadow-2xl border border-[#d1d5db] overflow-hidden flex flex-col max-h-[90vh]"
+        className="bg-white max-w-sm w-full rounded-[4px] shadow-2xl border border-[#d3d1cb] overflow-hidden flex flex-col max-h-[90vh]"
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-4 py-2.5 bg-[#FAF9F7] border-b border-[#d1d5db]">
-          <div className="flex items-center gap-1.5 font-bold text-[#0f172a] text-[13px]">
-            <span className="material-symbols-outlined text-[18px] text-[#006699]">print</span>
+        <div className="flex items-center justify-between px-4 py-2.5 bg-[#FAF9F7] border-b border-[#d3d1cb]">
+          <div className="flex items-center gap-1.5 font-bold text-[#111827] text-[13px]">
+            <span className="material-symbols-outlined text-[18px] text-[#35404e]">print</span>
             <span>热敏小票指令预览</span>
           </div>
           <button
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center rounded-[3px] text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
+            className="w-7 h-7 flex items-center justify-center rounded-[3px] text-[#8a9096] hover:text-[#5A5854] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
@@ -60,9 +60,9 @@ export const PrintModal: React.FC<PrintModalProps> = ({ order, onClose }) => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
-          className="p-4 overflow-y-auto tabular-nums text-[12px] bg-[#FAF9F7] text-[#111827] border mx-4 my-3 shadow-2xs rounded-[3px] border-dashed border-[#A8A6A1] animate-receipt"
+          className="p-4 overflow-y-auto tabular-nums text-[12px] bg-[#FAF9F7] text-[#111827] border mx-4 my-3 shadow-2xs rounded-[3px] border-dashed border-[#8a9096] animate-receipt"
         >
-          <div className="text-center font-bold text-[14px] tracking-widest pb-1 border-b border-dashed border-[#A8A6A1]">
+          <div className="text-center font-bold text-[14px] tracking-widest pb-1 border-b border-dashed border-[#8a9096]">
             黑曜石流动餐车 01号
           </div>
           <div className="text-center text-[10px] text-[#8A9096] pt-0.5 pb-2">
@@ -100,7 +100,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({ order, onClose }) => {
           </div>
 
           {/* Dish item list */}
-          <div className="border-t border-b border-dashed border-[#A8A6A1] py-1.5 my-1.5 space-y-1">
+          <div className="border-t border-b border-dashed border-[#8a9096] py-1.5 my-1.5 space-y-1">
             {order.items.map((item) => (
               <div key={item.id} className="flex justify-between items-start text-[11px]">
                 <div className="flex-1 pr-2">
@@ -114,15 +114,15 @@ export const PrintModal: React.FC<PrintModalProps> = ({ order, onClose }) => {
 
           <div className="flex justify-between text-[12px] font-bold pt-1">
             <span>实收金额</span>
-            <span className="text-[14px] text-[#006699]">¥{order.netAmount.toFixed(2)}</span>
+            <span className="text-[14px] text-[#35404e]">¥{order.netAmount.toFixed(2)}</span>
           </div>
           <div className="text-[10px] text-[#8A9096] pt-0.5">
             支付渠道: {order.paymentMethod}
           </div>
 
           {/* Simulated Barcode */}
-          <div className="mt-3 pt-2 border-t border-dashed border-[#A8A6A1] text-center">
-            <div className="tabular-nums tracking-widest text-[9px] text-[#A8A6A1]">
+          <div className="mt-3 pt-2 border-t border-dashed border-[#8a9096] text-center">
+            <div className="tabular-nums tracking-widest text-[9px] text-[#8a9096]">
               ||| | |||| | ||| |||| || | |||| |||
             </div>
             <div className="text-[9px] text-[#8A9096] tracking-wider">
@@ -132,7 +132,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({ order, onClose }) => {
         </motion.div>
 
         {/* Modal Actions */}
-        <div className="flex items-center justify-between p-3 bg-[#FAF9F7] border-t border-[#d1d5db] gap-2">
+        <div className="flex items-center justify-between p-3 bg-[#FAF9F7] border-t border-[#d3d1cb] gap-2">
           <div className="flex items-center gap-1.5 text-[#8A9096] text-[11px]">
             <span className="w-2 h-2 rounded-full bg-[#4d7a45] animate-pulse"></span>
             <span>主厨热敏: 就绪</span>
@@ -143,7 +143,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({ order, onClose }) => {
               whileTap={{ scale: 0.96 }}
               onClick={onClose}
               disabled={printing}
-              className="px-3.5 py-1.5 rounded-[4px] bg-white border border-[#d1d5db] text-[#5A5854] text-[12px] font-medium hover:bg-[#FCFCFB] transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 rounded-[4px] bg-white border border-[#d3d1cb] text-[#5A5854] text-[12px] font-medium hover:bg-[#FCFCFB] transition-colors cursor-pointer"
             >
               取消
             </motion.button>
@@ -153,7 +153,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({ order, onClose }) => {
               whileTap={{ scale: 0.96 }}
               onClick={handlePrint}
               disabled={printing}
-              className="flex items-center gap-1 px-4 py-1.5 rounded-[4px] bg-[#006699] text-white text-[12px] font-bold hover:bg-[#005580] transition-all disabled:opacity-50 shadow-2xs cursor-pointer"
+              className="flex items-center gap-1 px-4 py-1.5 rounded-[4px] bg-[#35404e] text-white text-[12px] font-bold hover:bg-[#005580] transition-all disabled:opacity-50 shadow-2xs cursor-pointer"
             >
               <span className={`material-symbols-outlined text-[16px] ${printing ? 'animate-spin' : ''}`}>
                 {printed ? 'check' : 'print'}

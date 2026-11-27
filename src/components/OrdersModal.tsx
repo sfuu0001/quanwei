@@ -226,7 +226,7 @@ export const OrdersModal: React.FC<OrdersModalProps> = ({
         <div className="relative flex items-center justify-between">
           <div className="absolute top-2.5 left-4 right-4 h-[2px] bg-[#e5e5e0] z-0" />
           <div
-            className="absolute top-2.5 left-4 h-[2px] bg-[#15803d] z-0 transition duration-slow"
+            className="absolute top-2.5 left-4 h-[2px] bg-[#2b593f] z-0 transition duration-slow"
             style={{ width: progressWidth }}
           />
 
@@ -238,16 +238,16 @@ export const OrdersModal: React.FC<OrdersModalProps> = ({
                 <div
                   className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black transition ${
                     isCompleted
-                      ? 'bg-[#15803d] text-white shadow-xs'
+                      ? 'bg-[#2b593f] text-white shadow-xs'
                       : isCurrent
-                      ? 'bg-black text-white ring-2 ring-emerald-500 ring-offset-1 scale-110 shadow-xs'
+                      ? 'bg-black text-white ring-2 ring-[#4d7a45] ring-offset-1 scale-110 shadow-xs'
                       : 'bg-[#eeeee9] text-[#888880]'
                   }`}
                 >
                   {isCompleted ? (
                     <Check className="w-3 h-3 stroke-[3]" />
                   ) : isCurrent ? (
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#7fae76] animate-ping" />
                   ) : (
                     <span className="w-1.5 h-1.5 rounded-full bg-[#aaa9a0]" />
                   )}
@@ -257,7 +257,7 @@ export const OrdersModal: React.FC<OrdersModalProps> = ({
                     isCurrent
                       ? 'text-black font-black'
                       : isCompleted
-                      ? 'text-[#15803d]'
+                      ? 'text-[#2b593f]'
                       : 'text-[#888880]'
                   }`}
                 >
@@ -279,9 +279,9 @@ export const OrdersModal: React.FC<OrdersModalProps> = ({
         onClick={onClose}
       />
 
-      <div className="relative bg-[#f9f9f7] w-full max-w-md max-h-[92vh] rounded-3xl shadow-2xl border border-[#e2e3e1] flex flex-col overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-normal">
+      <div className="relative bg-[#fcfcfb] w-full max-w-md max-h-[92vh] rounded-3xl shadow-2xl border border-[#e2e2df] flex flex-col overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-normal">
         {/* Header matching Urban Radar replica */}
-        <div className="px-5 pt-4 pb-3 flex items-center justify-between shrink-0 bg-[#f9f9f7]">
+        <div className="px-5 pt-4 pb-3 flex items-center justify-between shrink-0 bg-[#fcfcfb]">
           <button
             type="button"
             onClick={() => {
@@ -301,7 +301,7 @@ export const OrdersModal: React.FC<OrdersModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white border border-[#e2e3e1] hover:bg-neutral-100 text-black flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-white border border-[#e2e2df] hover:bg-[#F6F6F4] text-black flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -362,21 +362,21 @@ export const OrdersModal: React.FC<OrdersModalProps> = ({
           {currentDisplayList.map((order, idx) => (
             <div
               key={`orders-modal-${order.id || order.orderNo || idx}-${idx}`}
-              className="bg-white rounded-2xl border border-[#e2e3e1] shadow-[0px_2px_12px_rgba(0,0,0,0.03)] relative overflow-hidden transition duration-normal hover:shadow-md"
+              className="bg-white rounded-2xl border border-[#e2e2df] shadow-[0px_2px_12px_rgba(0,0,0,0.03)] relative overflow-hidden transition duration-normal hover:shadow-md"
             >
               {/* Top green accent border if en route */}
               {order.hasTopAccent && (
-                <div className="h-1 bg-[#15803d] w-full absolute top-0 left-0 right-0" />
+                <div className="h-1 bg-[#2b593f] w-full absolute top-0 left-0 right-0" />
               )}
 
               <div className="p-4 sm:p-5 space-y-3.5">
                 {/* Header Row: Title & Subtitle + Status Badge */}
                 <div className="flex items-start justify-between gap-2 mb-[3px]">
                   <div className="min-w-0">
-                    <h4 className="text-base sm:text-[17px] font-black text-[#1a1c1b] leading-tight truncate">
+                    <h4 className="text-base sm:text-[17px] font-black text-[#111827] leading-tight truncate">
                       {order.title}
                     </h4>
-                    <p className="text-xs text-[#787770] font-medium mt-0.5">
+                    <p className="text-xs text-[#71767b] font-medium mt-0.5">
                       Order #{order.orderNo}
                     </p>
                   </div>
@@ -384,52 +384,52 @@ export const OrdersModal: React.FC<OrdersModalProps> = ({
                   {/* Status Badge */}
                   <div className="shrink-0 flex items-center gap-1.5">
                     {order.statusType === 'en_route' ? (
-                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#e6f4ea] text-[#15803d] text-[11px] font-black tracking-wider uppercase transition duration-slow ${order.isRecentlyUpdated ? 'ring-2 ring-emerald-400/50 shadow-xs' : ''}`}>
+                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#e6f4ea] text-[#2b593f] text-[11px] font-black tracking-wider uppercase transition duration-slow ${order.isRecentlyUpdated ? 'ring-2 ring-[#7fae76]/50 shadow-xs' : ''}`}>
                         {order.isRecentlyUpdated ? (
                           <span className="relative flex h-2 w-2 shrink-0 items-center justify-center">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500 animate-pulse-dot" />
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7fae76] opacity-75" />
+                            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#4d7a45] animate-pulse-dot" />
                           </span>
                         ) : (
                           <Truck className="w-3.5 h-3.5 fill-current" />
                         )}
                         <span>EN ROUTE</span>
                         {order.isRecentlyUpdated && (
-                          <span className="text-[9px] font-black text-emerald-700 bg-emerald-100/90 px-1 py-0.2 rounded-full leading-none normal-case animate-pulse">
+                          <span className="text-[9px] font-black text-[#244c35] bg-[#dfe9dc]/90 px-1 py-0.2 rounded-full leading-none normal-case animate-pulse">
                             刚刚更新
                           </span>
                         )}
                       </span>
                     ) : order.statusType === 'preparing' ? (
-                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#f0f0ed] text-[#4b5563] text-[11px] font-black tracking-wider uppercase transition duration-slow ${order.isRecentlyUpdated ? 'ring-2 ring-amber-400/50 shadow-xs' : ''}`}>
+                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#f0f0ed] text-[#4b5563] text-[11px] font-black tracking-wider uppercase transition duration-slow ${order.isRecentlyUpdated ? 'ring-2 ring-[#c99b3a]/50 shadow-xs' : ''}`}>
                         {order.isRecentlyUpdated ? (
                           <span className="relative flex h-2 w-2 shrink-0 items-center justify-center">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-                            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-amber-500 animate-pulse-dot" />
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c99b3a] opacity-75" />
+                            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#c26d00] animate-pulse-dot" />
                           </span>
                         ) : (
                           <CookingPot className="w-3.5 h-3.5" />
                         )}
                         <span>PREPARING</span>
                         {order.isRecentlyUpdated && (
-                          <span className="text-[9px] font-black text-amber-700 bg-amber-100/90 px-1 py-0.2 rounded-full leading-none normal-case animate-pulse">
+                          <span className="text-[9px] font-black text-[#8f4d00] bg-[#f7e9c9]/90 px-1 py-0.2 rounded-full leading-none normal-case animate-pulse">
                             刚刚更新
                           </span>
                         )}
                       </span>
                     ) : (
-                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#e6f4ea] text-[#15803d] text-[11px] font-black tracking-wider uppercase transition duration-slow ${order.isRecentlyUpdated ? 'ring-2 ring-emerald-400/50 shadow-xs' : ''}`}>
+                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#e6f4ea] text-[#2b593f] text-[11px] font-black tracking-wider uppercase transition duration-slow ${order.isRecentlyUpdated ? 'ring-2 ring-[#7fae76]/50 shadow-xs' : ''}`}>
                         {order.isRecentlyUpdated ? (
                           <span className="relative flex h-2 w-2 shrink-0 items-center justify-center">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500 animate-pulse-dot" />
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7fae76] opacity-75" />
+                            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#4d7a45] animate-pulse-dot" />
                           </span>
                         ) : (
                           <CheckCircle2 className="w-3.5 h-3.5" />
                         )}
                         <span>DELIVERED</span>
                         {order.isRecentlyUpdated && (
-                          <span className="text-[9px] font-black text-emerald-700 bg-emerald-100/90 px-1 py-0.2 rounded-full leading-none normal-case animate-pulse">
+                          <span className="text-[9px] font-black text-[#244c35] bg-[#dfe9dc]/90 px-1 py-0.2 rounded-full leading-none normal-case animate-pulse">
                             刚刚更新
                           </span>
                         )}
@@ -439,8 +439,8 @@ export const OrdersModal: React.FC<OrdersModalProps> = ({
                 </div>
 
                 {/* Total Order Amount Only (只显示订单总金额) */}
-                <div className="flex items-center justify-between px-3.5 py-1 mb-[10px] bg-[#f9f9f7] rounded-xl border border-[#ecece8]">
-                  <span className="text-xs text-[#787770] font-medium">
+                <div className="flex items-center justify-between px-3.5 py-1 mb-[10px] bg-[#fcfcfb] rounded-xl border border-[#ecece8]">
+                  <span className="text-xs text-[#71767b] font-medium">
                     订单总金额:
                   </span>
                   <span className="text-base font-black text-black tracking-tight">
@@ -458,28 +458,28 @@ export const OrdersModal: React.FC<OrdersModalProps> = ({
                   {/* 3-Column Metrics Grid */}
                   <div className="grid grid-cols-3 text-center sm:text-left gap-1 pt-2.5">
                     <div>
-                      <span className="block text-[10px] tracking-wider text-[#787770] font-bold uppercase mb-0.5">
+                      <span className="block text-[10px] tracking-wider text-[#71767b] font-bold uppercase mb-0.5">
                         EST. ARRIVAL
                       </span>
-                      <span className="text-sm font-black text-[#1a1c1b]">
+                      <span className="text-sm font-black text-[#111827]">
                         {order.estArrival}
                       </span>
                     </div>
 
                     <div className="border-x sm:border-x-0 border-[#f0f0ed] px-1 sm:px-0">
-                      <span className="block text-[10px] tracking-wider text-[#787770] font-bold uppercase mb-0.5">
+                      <span className="block text-[10px] tracking-wider text-[#71767b] font-bold uppercase mb-0.5">
                         DISTANCE
                       </span>
-                      <span className="text-sm font-black text-[#1a1c1b]">
+                      <span className="text-sm font-black text-[#111827]">
                         {order.distance}
                       </span>
                     </div>
 
                     <div>
-                      <span className="block text-[10px] tracking-wider text-[#787770] font-bold uppercase mb-0.5">
+                      <span className="block text-[10px] tracking-wider text-[#71767b] font-bold uppercase mb-0.5">
                         ITEMS
                       </span>
-                      <span className="text-sm font-black text-[#1a1c1b]">
+                      <span className="text-sm font-black text-[#111827]">
                         {order.itemsCount}
                       </span>
                     </div>
@@ -495,7 +495,7 @@ export const OrdersModal: React.FC<OrdersModalProps> = ({
                         onClose();
                         if (onOpenRadar) onOpenRadar();
                       }}
-                      className="w-full pt-[7px] pb-[6px] px-4 bg-black text-white text-xs sm:text-sm font-black rounded-xl hover:bg-neutral-800 active:scale-[0.99] transition shadow-xs flex items-center justify-center cursor-pointer"
+                      className="w-full pt-[7px] pb-[6px] px-4 bg-black text-white text-xs sm:text-sm font-black rounded-xl hover:bg-[#37352F] active:scale-[0.99] transition shadow-xs flex items-center justify-center cursor-pointer"
                     >
                       Track Radar
                     </button>
@@ -503,7 +503,7 @@ export const OrdersModal: React.FC<OrdersModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setSelectedOrder(order)}
-                      className="w-full pt-[7px] pb-[6px] px-4 bg-[#e8e8e6] text-[#1a1c1b] text-xs sm:text-sm font-black rounded-xl hover:bg-[#dededc] active:scale-[0.99] transition flex items-center justify-center cursor-pointer"
+                      className="w-full pt-[7px] pb-[6px] px-4 bg-[#e8e8e6] text-[#111827] text-xs sm:text-sm font-black rounded-xl hover:bg-[#dededc] active:scale-[0.99] transition flex items-center justify-center cursor-pointer"
                     >
                       View Details
                     </button>
@@ -519,35 +519,35 @@ export const OrdersModal: React.FC<OrdersModalProps> = ({
               onClose();
               if (onOpenVIP) onOpenVIP();
             }}
-            className="bg-black text-white rounded-2xl p-4 sm:p-5 shadow-lg flex items-center justify-between cursor-pointer hover:bg-neutral-900 transition-colors mt-2"
+            className="bg-black text-white rounded-2xl p-4 sm:p-5 shadow-lg flex items-center justify-between cursor-pointer hover:bg-[#111827] transition-colors mt-2"
           >
             <div className="space-y-0.5 pr-2">
               <h4 className="text-sm sm:text-base font-black text-white tracking-tight">
                 Need it faster?
               </h4>
-              <p className="text-[11px] sm:text-xs text-neutral-400 font-medium">
+              <p className="text-[11px] sm:text-xs text-[#A8A6A1] font-medium">
                 Upgrade to priority routing on your next order.
               </p>
             </div>
 
-            <div className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0">
-              <Zap className="w-5 h-5 text-[#22c55e] fill-[#22c55e]" />
+            <div className="w-9 h-9 rounded-xl bg-[#111827] border border-[#37352F] flex items-center justify-center shrink-0">
+              <Zap className="w-5 h-5 text-[#4d7a45] fill-[#4d7a45]" />
             </div>
           </div>
         </div>
 
         {/* Selected Order Detail Modal */}
         {selectedOrder && (
-          <div className="absolute inset-0 bg-[#f9f9f7] z-20 p-5 flex flex-col animate-in fade-in slide-in-from-bottom duration-normal">
-            <div className="flex items-center justify-between border-b border-[#e2e3e1] pb-3 mb-4">
+          <div className="absolute inset-0 bg-[#fcfcfb] z-20 p-5 flex flex-col animate-in fade-in slide-in-from-bottom duration-normal">
+            <div className="flex items-center justify-between border-b border-[#e2e2df] pb-3 mb-4">
               <div>
                 <h4 className="text-base font-bold text-black">{selectedOrder.title}</h4>
-                <p className="text-xs text-[#787770]">订单编号 #{selectedOrder.orderNo}</p>
+                <p className="text-xs text-[#71767b]">订单编号 #{selectedOrder.orderNo}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedOrder(null)}
-                className="w-8 h-8 rounded-full bg-white border border-[#e2e3e1] flex items-center justify-center text-black hover:bg-neutral-100 cursor-pointer"
+                className="w-8 h-8 rounded-full bg-white border border-[#e2e2df] flex items-center justify-center text-black hover:bg-[#F6F6F4] cursor-pointer"
               >
                 ✕
               </button>
@@ -559,31 +559,31 @@ export const OrdersModal: React.FC<OrdersModalProps> = ({
             </div>
 
             <div className="flex-1 overflow-y-auto space-y-3 text-xs">
-              <div className="p-3 bg-white rounded-xl border border-[#e2e3e1] space-y-2">
+              <div className="p-3 bg-white rounded-xl border border-[#e2e2df] space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-[#787770]">订单状态</span>
-                  <span className="font-bold text-emerald-700">{selectedOrder.status}</span>
+                  <span className="text-[#71767b]">订单状态</span>
+                  <span className="font-bold text-[#244c35]">{selectedOrder.status}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#787770]">预计送达</span>
+                  <span className="text-[#71767b]">预计送达</span>
                   <span className="font-bold text-black">{selectedOrder.estArrival}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#787770]">订单总金额</span>
+                  <span className="text-[#71767b]">订单总金额</span>
                   <span className="font-black text-black text-sm">¥{Number(selectedOrder.totalAmount || 0).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#787770]">餐品详情</span>
+                  <span className="text-[#71767b]">餐品详情</span>
                   <span className="font-medium text-black max-w-[200px] text-right truncate">
                     {selectedOrder.itemsSummary}
                   </span>
                 </div>
               </div>
 
-              <div className="p-3 bg-white rounded-xl border border-[#e2e3e1] flex items-center justify-between">
+              <div className="p-3 bg-white rounded-xl border border-[#e2e2df] flex items-center justify-between">
                 <div>
                   <span className="font-bold text-black block">{selectedOrder.courierName}</span>
-                  <span className="text-[10px] text-[#787770]">{selectedOrder.courierPhone}</span>
+                  <span className="text-[10px] text-[#71767b]">{selectedOrder.courierPhone}</span>
                 </div>
                 <a
                   href={`tel:${selectedOrder.courierPhone}`}

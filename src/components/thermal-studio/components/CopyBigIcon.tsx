@@ -8,8 +8,8 @@ interface CopyIconProps {
 }
 
 export const CopyBigIcon: React.FC<CopyIconProps> = ({ id, isActive, isHovered }) => {
-  const strokeColor = isActive ? '#2260ff' : isHovered ? '#1e293b' : '#64748b';
-  const fillColor = isActive ? '#2260ff' : isHovered ? '#1e293b' : '#64748b';
+  const strokeColor = isActive ? '#2260ff' : isHovered ? '#1a1a17' : '#71767b';
+  const fillColor = isActive ? '#2260ff' : isHovered ? '#1a1a17' : '#71767b';
   const accentColor = '#2260ff';
 
   // 悬停动态：轻微上浮与微缩放，容器高度严格锁定在外部 h-8 内，绝不增加外部容器高度

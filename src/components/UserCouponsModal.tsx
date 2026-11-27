@@ -231,7 +231,7 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-3 bg-black/75 backdrop-blur-sm animate-in fade-in select-none">
-      <div className="bg-[#f9f9f7] w-full max-w-2xl max-h-[90vh] rounded-2xl border border-[#e2e3e1] shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95">
+      <div className="bg-[#fcfcfb] w-full max-w-2xl max-h-[90vh] rounded-2xl border border-[#e2e2df] shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95">
         {/* Toast Notification */}
         <AnimatePresence>
           {toastMessage && (
@@ -239,18 +239,18 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
-              className="absolute top-4 left-1/2 -translate-x-1/2 z-50 bg-[#0d0d0e] text-white text-xs px-3 py-1.5 rounded-full shadow-xl border border-neutral-700 flex items-center gap-1.5"
+              className="absolute top-4 left-1/2 -translate-x-1/2 z-50 bg-[#0d0d0e] text-white text-xs px-3 py-1.5 rounded-full shadow-xl border border-[#5A5854] flex items-center gap-1.5"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <Sparkles className="w-3.5 h-3.5 text-[#c99b3a]" />
               <span>{toastMessage}</span>
             </motion.div>
           )}
         </AnimatePresence>
 
         {/* Modal Header */}
-        <div className="bg-[#0d0d0e] text-white p-3 sm:p-3.5 flex items-center justify-between border-b border-neutral-800 shrink-0">
+        <div className="bg-[#0d0d0e] text-white p-3 sm:p-3.5 flex items-center justify-between border-b border-[#37352F] shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-amber-400 text-black flex items-center justify-center font-black shadow-sm shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-[#c99b3a] text-black flex items-center justify-center font-black shadow-sm shrink-0">
               <Ticket className="w-4 h-4" />
             </div>
             <div>
@@ -258,12 +258,12 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
                 <h3 className="text-sm sm:text-base font-black tracking-tight text-white">
                   优惠券管理中心
                 </h3>
-                <span className="text-[9.5px] bg-amber-400 text-black px-1.5 py-0.2 rounded-full tabular-nums font-bold">
+                <span className="text-[9.5px] bg-[#c99b3a] text-black px-1.5 py-0.2 rounded-full tabular-nums font-bold">
                   {availableCoupons.length} 张可用
                 </span>
               </div>
-              <p className="text-[11px] text-neutral-400 mt-0.5">
-                累计最高可省 <span className="text-amber-400 font-bold">¥{totalPotentialSavings.toFixed(0)}</span>，自动匹配结算最优方案
+              <p className="text-[11px] text-[#A8A6A1] mt-0.5">
+                累计最高可省 <span className="text-[#c99b3a] font-bold">¥{totalPotentialSavings.toFixed(0)}</span>，自动匹配结算最优方案
               </p>
             </div>
           </div>
@@ -271,29 +271,29 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-[#D3D1CB] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Promo Code Input Bar */}
-        <div className="p-2.5 bg-white border-b border-[#e2e3e1] shrink-0">
+        <div className="p-2.5 bg-white border-b border-[#e2e2df] shrink-0">
           <form
             onSubmit={(e) => handleRedeemCode(e)}
-            className="flex items-center gap-2 bg-[#f4f4f2] border border-[#e2e3e1] rounded-xl p-1"
+            className="flex items-center gap-2 bg-[#f7f7f5] border border-[#e2e2df] rounded-xl p-1"
           >
-            <Tag className="w-3.5 h-3.5 text-amber-500 ml-1.5 shrink-0" />
+            <Tag className="w-3.5 h-3.5 text-[#c26d00] ml-1.5 shrink-0" />
             <input
               type="text"
               placeholder="输入优惠券兑换码 (如：UR-VIP5、UR-LUNCH10、UR-DRINK88)..."
               value={couponInput}
               onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-              className="flex-1 text-xs bg-transparent outline-none tabular-nums uppercase px-1.5 text-black placeholder:text-neutral-400"
+              className="flex-1 text-xs bg-transparent outline-none tabular-nums uppercase px-1.5 text-black placeholder:text-[#A8A6A1]"
             />
             <button
               type="submit"
-              className="px-3 py-1 bg-black hover:bg-neutral-800 text-white rounded-lg text-xs font-bold transition-colors cursor-pointer shadow-xs"
+              className="px-3 py-1 bg-black hover:bg-[#37352F] text-white rounded-lg text-xs font-bold transition-colors cursor-pointer shadow-xs"
             >
               兑换
             </button>
@@ -301,14 +301,14 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
         </div>
 
         {/* Tabs Bar */}
-        <div className="px-3 pt-2 pb-1.5 bg-[#f9f9f7] flex items-center gap-1.5 border-b border-[#e8e8e4] shrink-0">
+        <div className="px-3 pt-2 pb-1.5 bg-[#fcfcfb] flex items-center gap-1.5 border-b border-[#e8e8e4] shrink-0">
           <button
             type="button"
             onClick={() => setActiveTab('available')}
             className={`px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'available'
                 ? 'bg-black text-white'
-                : 'text-[#5a5854] hover:text-black hover:bg-neutral-200/60'
+                : 'text-[#5a5854] hover:text-black hover:bg-[#E2E2DF]/60'
             }`}
           >
             <span>可使用</span>
@@ -321,10 +321,10 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
             className={`px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'market'
                 ? 'bg-black text-white'
-                : 'text-[#5a5854] hover:text-black hover:bg-neutral-200/60'
+                : 'text-[#5a5854] hover:text-black hover:bg-[#E2E2DF]/60'
             }`}
           >
-            <Sparkles className="w-3 h-3 text-amber-500" />
+            <Sparkles className="w-3 h-3 text-[#c26d00]" />
             <span>领券中心</span>
           </button>
 
@@ -334,7 +334,7 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
             className={`px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'used'
                 ? 'bg-black text-white'
-                : 'text-[#5a5854] hover:text-black hover:bg-neutral-200/60'
+                : 'text-[#5a5854] hover:text-black hover:bg-[#E2E2DF]/60'
             }`}
           >
             <span>已使用</span>
@@ -347,7 +347,7 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
             className={`px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'expired'
                 ? 'bg-black text-white'
-                : 'text-[#5a5854] hover:text-black hover:bg-neutral-200/60'
+                : 'text-[#5a5854] hover:text-black hover:bg-[#E2E2DF]/60'
             }`}
           >
             <span>已过期</span>
@@ -359,9 +359,9 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
         <div className="flex-1 overflow-y-auto p-3 space-y-2.5">
           {activeTab === 'market' ? (
             <div className="space-y-2.5">
-              <div className="bg-amber-50 p-2.5 rounded-xl border border-amber-200 text-xs text-amber-900 flex items-center justify-between">
+              <div className="bg-[#fdf6e3] p-2.5 rounded-xl border border-[#ecd9a8] text-xs text-[#6b3900] flex items-center justify-between">
                 <span className="font-bold">黑曜石餐车福利派发专区</span>
-                <span className="text-[9.5px] text-amber-700">每位会员均可一键免费领取</span>
+                <span className="text-[9.5px] text-[#8f4d00]">每位会员均可一键免费领取</span>
               </div>
 
               <div className="space-y-2">
@@ -372,22 +372,22 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
                   return (
                     <div
                       key={coupon.id}
-                      className="bg-white rounded-xl border border-[#e2e3e1] p-2.5 sm:p-3 flex items-center justify-between gap-2.5 shadow-2xs"
+                      className="bg-white rounded-xl border border-[#e2e2df] p-2.5 sm:p-3 flex items-center justify-between gap-2.5 shadow-2xs"
                     >
                       <div className="flex items-center gap-2.5">
                         <div className="w-12 h-12 rounded-lg bg-black text-white flex flex-col items-center justify-center shrink-0">
                           {coupon.couponType === 'discount_percent' ? (
-                            <span className="text-sm font-black text-amber-400 tabular-nums">
+                            <span className="text-sm font-black text-[#c99b3a] tabular-nums">
                               {(coupon.discountValue * 10).toFixed(1)}折
                             </span>
                           ) : coupon.couponType === 'delivery_free' ? (
-                            <span className="text-[11px] font-black text-sky-400">免运费</span>
+                            <span className="text-[11px] font-black text-[#7f9fc4]">免运费</span>
                           ) : (
-                            <span className="text-sm font-black text-amber-400 tabular-nums">
+                            <span className="text-sm font-black text-[#c99b3a] tabular-nums">
                               ¥{coupon.discountValue}
                             </span>
                           )}
-                          <span className="text-[7.5px] text-neutral-400">
+                          <span className="text-[7.5px] text-[#A8A6A1]">
                             {coupon.minSpend === 0 ? '无门槛' : `满¥${coupon.minSpend}`}
                           </span>
                         </div>
@@ -396,13 +396,13 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
                           <div className="flex items-center gap-1.5">
                             <h4 className="text-xs font-bold text-black">{coupon.title}</h4>
                             {coupon.badgeText && (
-                              <span className="text-[8px] bg-black text-amber-300 px-1 py-0.2 rounded tabular-nums font-bold">
+                              <span className="text-[8px] bg-black text-[#dcbd7e] px-1 py-0.2 rounded tabular-nums font-bold">
                                 {coupon.badgeText}
                               </span>
                             )}
                           </div>
-                          <p className="text-[10px] text-[#787770] mt-0.5">{coupon.subtitle}</p>
-                          <div className="text-[9px] text-neutral-500 mt-0.5">
+                          <p className="text-[10px] text-[#71767b] mt-0.5">{coupon.subtitle}</p>
+                          <div className="text-[9px] text-[#8A9096] mt-0.5">
                             {coupon.timeSlotLabel} · {coupon.dayRestrictionLabel}
                           </div>
                         </div>
@@ -414,8 +414,8 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
                         onClick={() => handleClaimMarketCoupon(coupon)}
                         className={`px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer transition shrink-0 ${
                           isClaimed
-                            ? 'bg-neutral-100 text-neutral-400 cursor-not-allowed'
-                            : 'bg-black hover:bg-neutral-800 text-white shadow-xs'
+                            ? 'bg-[#F6F6F4] text-[#A8A6A1] cursor-not-allowed'
+                            : 'bg-black hover:bg-[#37352F] text-white shadow-xs'
                         }`}
                       >
                         {isClaimed ? '已在券包' : '免费领取'}
@@ -426,8 +426,8 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
               </div>
             </div>
           ) : currentList.length === 0 ? (
-            <div className="py-10 text-center text-xs text-[#787770] space-y-1.5">
-              <Ticket className="w-7 h-7 text-neutral-300 mx-auto" />
+            <div className="py-10 text-center text-xs text-[#71767b] space-y-1.5">
+              <Ticket className="w-7 h-7 text-[#D3D1CB] mx-auto" />
               <p>暂无相关卡券记录</p>
             </div>
           ) : (
@@ -440,24 +440,24 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
                   <div
                     key={item.userCouponId}
                     className={`bg-white rounded-xl border p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-2xs transition ${
-                      isAvailable ? 'border-[#e2e3e1]' : 'border-neutral-200 opacity-60'
+                      isAvailable ? 'border-[#e2e2df]' : 'border-[#E2E2DF] opacity-60'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       {/* Value pill */}
                       <div
                         className={`w-12 h-12 rounded-lg flex flex-col items-center justify-center shrink-0 ${
-                          isAvailable ? 'bg-black text-white' : 'bg-neutral-200 text-neutral-600'
+                          isAvailable ? 'bg-black text-white' : 'bg-[#E2E2DF] text-[#71767B]'
                         }`}
                       >
                         {coupon.couponType === 'discount_percent' ? (
-                          <span className="text-sm font-black text-amber-400 tabular-nums">
+                          <span className="text-sm font-black text-[#c99b3a] tabular-nums">
                             {(coupon.discountValue * 10).toFixed(1)}折
                           </span>
                         ) : coupon.couponType === 'delivery_free' ? (
-                          <span className="text-[11px] font-black text-sky-400">免运费</span>
+                          <span className="text-[11px] font-black text-[#7f9fc4]">免运费</span>
                         ) : (
-                          <span className="text-sm font-black text-amber-400 tabular-nums">
+                          <span className="text-sm font-black text-[#c99b3a] tabular-nums">
                             ¥{coupon.discountValue}
                           </span>
                         )}
@@ -471,22 +471,22 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
                         <div className="flex items-center gap-1.5">
                           <h4 className="text-xs font-bold text-black">{coupon.title}</h4>
                           {coupon.badgeText && (
-                            <span className="text-[8px] bg-black text-amber-300 px-1 py-0.2 rounded tabular-nums font-bold">
+                            <span className="text-[8px] bg-black text-[#dcbd7e] px-1 py-0.2 rounded tabular-nums font-bold">
                               {coupon.badgeText}
                             </span>
                           )}
                         </div>
-                        <p className="text-[10px] text-[#787770]">{coupon.subtitle}</p>
+                        <p className="text-[10px] text-[#71767b]">{coupon.subtitle}</p>
                         
                         {/* Complete tags */}
                         <div className="flex flex-wrap items-center gap-1 text-[9px]">
-                          <span className="tabular-nums font-bold bg-[#f4f4f2] text-[#444] px-1 py-0.2 rounded border border-[#e2e3e1]">
+                          <span className="tabular-nums font-bold bg-[#f7f7f5] text-[#444] px-1 py-0.2 rounded border border-[#e2e2df]">
                             {coupon.code}
                           </span>
-                          <span className="text-neutral-500 bg-[#f7f7f5] px-1 py-0.2 rounded border border-[#e8e8e4]">
+                          <span className="text-[#8A9096] bg-[#f7f7f5] px-1 py-0.2 rounded border border-[#e8e8e4]">
                             {coupon.scopeType === 'all_dishes' ? '全品类通用' : coupon.scopeCategoryNames?.join('/') || '限定品类'}
                           </span>
-                          <span className="text-neutral-500">
+                          <span className="text-[#8A9096]">
                             至 {coupon.expireDate} 有效 · {coupon.timeSlotLabel || '全天'}
                           </span>
                         </div>
@@ -500,7 +500,7 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
                           <button
                             type="button"
                             onClick={() => handleCopyCode(coupon.code)}
-                            className="p-1 rounded-lg text-neutral-400 hover:text-black hover:bg-neutral-100 transition-colors"
+                            className="p-1 rounded-lg text-[#A8A6A1] hover:text-black hover:bg-[#F6F6F4] transition-colors"
                             title="复制券码"
                           >
                             <Copy className="w-3.5 h-3.5" />
@@ -508,13 +508,13 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
                           <button
                             type="button"
                             onClick={() => handleUseCoupon(coupon)}
-                            className="px-3 py-1 bg-black hover:bg-neutral-800 text-white rounded-lg text-xs font-bold transition cursor-pointer shadow-xs"
+                            className="px-3 py-1 bg-black hover:bg-[#37352F] text-white rounded-lg text-xs font-bold transition cursor-pointer shadow-xs"
                           >
                             立即使用
                           </button>
                         </>
                       ) : (
-                        <span className="text-xs font-medium text-neutral-400">
+                        <span className="text-xs font-medium text-[#A8A6A1]">
                           {status === 'used' ? '已核销' : '已过期'}
                         </span>
                       )}
@@ -527,12 +527,12 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-2.5 bg-[#f0f0ed] border-t border-[#e2e3e1] flex items-center justify-between text-xs text-[#787770] shrink-0">
+        <div className="p-2.5 bg-[#f0f0ed] border-t border-[#e2e2df] flex items-center justify-between text-xs text-[#71767b] shrink-0">
           <span className="text-[11px]">黑曜石餐车网络 · 结算时自动推荐最佳抵扣券</span>
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-1 bg-white border border-[#e2e3e1] hover:bg-neutral-100 text-black font-bold rounded-lg transition-colors cursor-pointer text-xs"
+            className="px-3 py-1 bg-white border border-[#e2e2df] hover:bg-[#F6F6F4] text-black font-bold rounded-lg transition-colors cursor-pointer text-xs"
           >
             关闭
           </button>

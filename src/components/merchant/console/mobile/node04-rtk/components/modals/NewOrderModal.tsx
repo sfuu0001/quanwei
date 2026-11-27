@@ -154,16 +154,16 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
         exit={{ opacity: 0, scale: 0.94, y: 16 }}
         transition={{ type: 'spring', damping: 26, stiffness: 380 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-white max-w-sm w-full rounded-[4px] shadow-2xl border border-[#d1d5db] overflow-hidden flex flex-col"
+        className="bg-white max-w-sm w-full rounded-[4px] shadow-2xl border border-[#d3d1cb] overflow-hidden flex flex-col"
       >
-        <div className="flex items-center justify-between px-4 py-2.5 bg-[#FAF9F7] border-b border-[#d1d5db]">
-          <div className="flex items-center gap-1.5 font-bold text-[#0f172a] text-[13px]">
-            <span className="material-symbols-outlined text-[18px] text-[#006699]">add_task</span>
+        <div className="flex items-center justify-between px-4 py-2.5 bg-[#FAF9F7] border-b border-[#d3d1cb]">
+          <div className="flex items-center gap-1.5 font-bold text-[#111827] text-[13px]">
+            <span className="material-symbols-outlined text-[18px] text-[#35404e]">add_task</span>
             <span>模拟实时进单 / 手动插单</span>
           </div>
           <button
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center rounded-[3px] text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
+            className="w-7 h-7 flex items-center justify-center rounded-[3px] text-[#8a9096] hover:text-[#5A5854] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
@@ -179,8 +179,8 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
                 onClick={() => setType('dine-in')}
                 className={`py-1.5 rounded-[4px] text-center text-[12px] font-medium border transition-colors cursor-pointer ${
                   type === 'dine-in'
-                    ? 'border-[#006699] bg-[#006699] text-white font-bold shadow-2xs'
-                    : 'border-[#d1d5db] bg-[#FAF9F7] text-[#5A5854] hover:bg-white'
+                    ? 'border-[#35404e] bg-[#35404e] text-white font-bold shadow-2xs'
+                    : 'border-[#d3d1cb] bg-[#FAF9F7] text-[#5A5854] hover:bg-white'
                 }`}
               >
                 堂食外摆
@@ -191,8 +191,8 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
                 onClick={() => setType('pickup')}
                 className={`py-1.5 rounded-[4px] text-center text-[12px] font-medium border transition-colors cursor-pointer ${
                   type === 'pickup'
-                    ? 'border-[#006699] bg-[#006699] text-white font-bold shadow-2xs'
-                    : 'border-[#d1d5db] bg-[#FAF9F7] text-[#5A5854] hover:bg-white'
+                    ? 'border-[#35404e] bg-[#35404e] text-white font-bold shadow-2xs'
+                    : 'border-[#d3d1cb] bg-[#FAF9F7] text-[#5A5854] hover:bg-white'
                 }`}
               >
                 到车自提
@@ -203,8 +203,8 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
                 onClick={() => setType('delivery')}
                 className={`py-1.5 rounded-[4px] text-center text-[12px] font-medium border transition-colors cursor-pointer ${
                   type === 'delivery'
-                    ? 'border-[#006699] bg-[#006699] text-white font-bold shadow-2xs'
-                    : 'border-[#d1d5db] bg-[#FAF9F7] text-[#5A5854] hover:bg-white'
+                    ? 'border-[#35404e] bg-[#35404e] text-white font-bold shadow-2xs'
+                    : 'border-[#d3d1cb] bg-[#FAF9F7] text-[#5A5854] hover:bg-white'
                 }`}
               >
                 外卖专送
@@ -223,7 +223,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
                 type="text"
                 value={tableName}
                 onChange={(e) => setTableName(e.target.value)}
-                className="w-full px-3 py-1.5 bg-[#FAF9F7] border border-[#d1d5db] rounded-[4px] tabular-nums text-[13px] text-[#0f172a] focus:outline-hidden focus:border-[#006699]"
+                className="w-full px-3 py-1.5 bg-[#FAF9F7] border border-[#d3d1cb] rounded-[4px] tabular-nums text-[13px] text-[#111827] focus:outline-hidden focus:border-[#35404e]"
               />
             </motion.div>
           )}
@@ -241,7 +241,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
                   type="text"
                   value={riderName}
                   onChange={(e) => setRiderName(e.target.value)}
-                  className="w-full px-3 py-1.5 bg-[#FAF9F7] border border-[#d1d5db] rounded-[4px] tabular-nums text-[13px] text-[#0f172a] focus:outline-hidden focus:border-[#006699]"
+                  className="w-full px-3 py-1.5 bg-[#FAF9F7] border border-[#d3d1cb] rounded-[4px] tabular-nums text-[13px] text-[#111827] focus:outline-hidden focus:border-[#35404e]"
                 />
               </div>
               <div>
@@ -250,22 +250,22 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
                   type="text"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  className="w-full px-3 py-1.5 bg-[#FAF9F7] border border-[#d1d5db] rounded-[4px] text-[12px] text-[#0f172a] focus:outline-hidden focus:border-[#006699]"
+                  className="w-full px-3 py-1.5 bg-[#FAF9F7] border border-[#d3d1cb] rounded-[4px] text-[12px] text-[#111827] focus:outline-hidden focus:border-[#35404e]"
                 />
               </div>
             </motion.div>
           )}
 
-          <div className="p-2.5 bg-[#FAF9F7] rounded-[4px] border border-[#d1d5db] text-[11px] text-[#8A9096]">
+          <div className="p-2.5 bg-[#FAF9F7] rounded-[4px] border border-[#d3d1cb] text-[11px] text-[#8A9096]">
             提示: 提交后将自动触发厨房接单、热敏打印协议及流水声效，并实时计入今日营收。
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2 p-3 bg-[#FAF9F7] border-t border-[#d1d5db]">
+        <div className="flex items-center justify-end gap-2 p-3 bg-[#FAF9F7] border-t border-[#d3d1cb]">
           <motion.button
             whileTap={{ scale: 0.96 }}
             onClick={onClose}
-            className="px-3.5 py-1.5 rounded-[4px] bg-white border border-[#d1d5db] text-[#5A5854] text-[12px] font-medium hover:bg-[#FCFCFB] transition-colors cursor-pointer"
+            className="px-3.5 py-1.5 rounded-[4px] bg-white border border-[#d3d1cb] text-[#5A5854] text-[12px] font-medium hover:bg-[#FCFCFB] transition-colors cursor-pointer"
           >
             取消
           </motion.button>
@@ -273,7 +273,7 @@ export const NewOrderModal: React.FC<NewOrderModalProps> = ({ onClose, onAddOrde
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.96 }}
             onClick={handleCreate}
-            className="flex items-center gap-1 px-4 py-1.5 rounded-[4px] bg-[#006699] text-white text-[12px] font-bold hover:bg-[#005580] shadow-2xs cursor-pointer"
+            className="flex items-center gap-1 px-4 py-1.5 rounded-[4px] bg-[#35404e] text-white text-[12px] font-bold hover:bg-[#005580] shadow-2xs cursor-pointer"
           >
             <span className="material-symbols-outlined text-[16px]">notifications</span>
             <span>触发进单</span>

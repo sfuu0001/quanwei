@@ -39,17 +39,17 @@ export const HardwareSettingsModal: React.FC<HardwareSettingsModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-[#2f3131]/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-white border border-[#c4c7c8]/60 rounded-[3px] w-full max-w-lg shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-normal text-[12px]">
+      <div className="bg-white border border-[#d3d1cb]/60 rounded-[3px] w-full max-w-lg shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-normal text-[12px]">
         {/* Header */}
-        <div className="px-3.5 py-2.5 bg-[#f3f3f4] border-b border-[#c4c7c8]/30 flex items-center justify-between">
+        <div className="px-3.5 py-2.5 bg-[#f3f3f4] border-b border-[#d3d1cb]/30 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[18px] text-[#006494]">settings</span>
-            <span className="font-['Space_Grotesk'] text-[15px] font-bold text-[#1a1c1c]">
+            <span className="material-symbols-outlined text-[18px] text-[#3f4a5b]">settings</span>
+            <span className="font-['Space_Grotesk'] text-[15px] font-bold text-[#111827]">
               硬件参数配置 — {printer.id}
             </span>
           </div>
           <button
-            className="w-7 h-7 text-[#444748] hover:text-[#1a1c1c] flex items-center justify-center rounded-[2px] hover:bg-[#E2E2DF] transition-colors cursor-pointer"
+            className="w-7 h-7 text-[#5a5854] hover:text-[#111827] flex items-center justify-center rounded-[2px] hover:bg-[#E2E2DF] transition-colors cursor-pointer"
             onClick={onClose}
             type="button"
           >
@@ -61,32 +61,32 @@ export const HardwareSettingsModal: React.FC<HardwareSettingsModalProps> = ({
         <div className="p-4 space-y-3.5">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] text-[#444748] mb-1">节点名称</label>
+              <label className="block text-[11px] text-[#5a5854] mb-1">节点名称</label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full h-8 px-2.5 bg-white border border-[#c4c7c8]/50 rounded-[3px] text-[12px] text-[#1a1c1c] focus:outline-none focus:border-[#006494]"
+                className="w-full h-8 px-2.5 bg-white border border-[#d3d1cb]/50 rounded-[3px] text-[12px] text-[#111827] focus:outline-none focus:border-[#3f4a5b]"
               />
             </div>
             <div>
-              <label className="block text-[11px] text-[#444748] mb-1">通信地址 (IP / MAC)</label>
+              <label className="block text-[11px] text-[#5a5854] mb-1">通信地址 (IP / MAC)</label>
               <input
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="w-full h-8 px-2.5 bg-white border border-[#c4c7c8]/50 rounded-[3px] text-[12px] text-[#1a1c1c] focus:outline-none focus:border-[#006494]"
+                className="w-full h-8 px-2.5 bg-white border border-[#d3d1cb]/50 rounded-[3px] text-[12px] text-[#111827] focus:outline-none focus:border-[#3f4a5b]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] text-[#444748] mb-1">切刀动作模式</label>
+              <label className="block text-[11px] text-[#5a5854] mb-1">切刀动作模式</label>
               <select
                 value={cutterMode}
                 onChange={(e) => setCutterMode(e.target.value)}
-                className="w-full h-8 px-2 bg-white border border-[#c4c7c8]/50 rounded-[3px] text-[12px] text-[#1a1c1c] focus:outline-none focus:border-[#006494]"
+                className="w-full h-8 px-2 bg-white border border-[#d3d1cb]/50 rounded-[3px] text-[12px] text-[#111827] focus:outline-none focus:border-[#3f4a5b]"
               >
                 <option value="全切带留底">全切带留底 (Partial Cut 2mm)</option>
                 <option value="完全切断">完全切断 (Full Cut 0mm)</option>
@@ -94,7 +94,7 @@ export const HardwareSettingsModal: React.FC<HardwareSettingsModalProps> = ({
               </select>
             </div>
             <div>
-              <label className="block text-[11px] text-[#444748] mb-1">
+              <label className="block text-[11px] text-[#5a5854] mb-1">
                 热敏浓度校准 ({darkness}/15)
               </label>
               <input
@@ -103,18 +103,18 @@ export const HardwareSettingsModal: React.FC<HardwareSettingsModalProps> = ({
                 max="15"
                 value={darkness}
                 onChange={(e) => setDarkness(Number(e.target.value))}
-                className="w-full h-8 accent-[#006494] cursor-pointer"
+                className="w-full h-8 accent-[#3f4a5b] cursor-pointer"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] text-[#444748] mb-1">串口波特率 / MTU</label>
+              <label className="block text-[11px] text-[#5a5854] mb-1">串口波特率 / MTU</label>
               <select
                 value={baud}
                 onChange={(e) => setBaud(e.target.value)}
-                className="w-full h-8 px-2 bg-white border border-[#c4c7c8]/50 rounded-[3px] text-[12px] text-[#1a1c1c] focus:outline-none focus:border-[#006494]"
+                className="w-full h-8 px-2 bg-white border border-[#d3d1cb]/50 rounded-[3px] text-[12px] text-[#111827] focus:outline-none focus:border-[#3f4a5b]"
               >
                 <option value="115200">115200 BAUD / MTU 512</option>
                 <option value="38400">38400 BAUD</option>
@@ -122,13 +122,13 @@ export const HardwareSettingsModal: React.FC<HardwareSettingsModalProps> = ({
               </select>
             </div>
             <div>
-              <label className="block text-[11px] text-[#444748] mb-1">低纸卷蜂鸣报警</label>
+              <label className="block text-[11px] text-[#5a5854] mb-1">低纸卷蜂鸣报警</label>
               <div className="h-8 flex items-center gap-3">
                 <label className="flex items-center gap-1.5 cursor-pointer">
                   <input
                     type="checkbox"
                     defaultChecked={printer.isBuzzerActive}
-                    className="accent-[#006494]"
+                    className="accent-[#3f4a5b]"
                   />
                   <span>启用机身蜂鸣提示</span>
                 </label>
@@ -136,7 +136,7 @@ export const HardwareSettingsModal: React.FC<HardwareSettingsModalProps> = ({
             </div>
           </div>
 
-          <div className="pt-2 border-t border-[#c4c7c8]/30 flex items-center justify-between">
+          <div className="pt-2 border-t border-[#d3d1cb]/30 flex items-center justify-between">
             <button
               type="button"
               onClick={() => {
@@ -153,16 +153,16 @@ export const HardwareSettingsModal: React.FC<HardwareSettingsModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-3.5 py-2.5 bg-[#f3f3f4] border-t border-[#c4c7c8]/30 flex items-center justify-end gap-2">
+        <div className="px-3.5 py-2.5 bg-[#f3f3f4] border-t border-[#d3d1cb]/30 flex items-center justify-end gap-2">
           <button
-            className="h-7 px-3 bg-white border border-[#c4c7c8]/40 text-[#1a1c1c] rounded-[3px] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
+            className="h-7 px-3 bg-white border border-[#d3d1cb]/40 text-[#111827] rounded-[3px] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
             onClick={onClose}
             type="button"
           >
             取消
           </button>
           <button
-            className="h-7 px-3.5 bg-[#006494] text-white rounded-[3px] font-bold hover:bg-[#006494]/90 cursor-pointer shadow-xs active:translate-y-px"
+            className="h-7 px-3.5 bg-[#3f4a5b] text-white rounded-[3px] font-bold hover:bg-[#3f4a5b]/90 cursor-pointer shadow-xs active:translate-y-px"
             onClick={handleSave}
             type="button"
           >

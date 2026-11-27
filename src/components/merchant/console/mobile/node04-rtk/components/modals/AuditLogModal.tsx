@@ -115,19 +115,19 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[420px] max-h-[90vh] bg-white rounded-[4px] shadow-2xl border border-[#d1d5db] flex flex-col overflow-hidden text-[#37352F] animate-in zoom-in-95 duration-150"
+        className="w-full max-w-[420px] max-h-[90vh] bg-white rounded-[4px] shadow-2xl border border-[#d3d1cb] flex flex-col overflow-hidden text-[#37352F] animate-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* 1. Header */}
-        <div className="px-3.5 py-3 border-b border-[#d1d5db] flex items-center justify-between bg-[#FAF9F7]">
+        <div className="px-3.5 py-3 border-b border-[#d3d1cb] flex items-center justify-between bg-[#FAF9F7]">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-[4px] bg-[#006699]/10 text-[#006699] flex items-center justify-center">
+            <div className="w-7 h-7 rounded-[4px] bg-[#35404e]/10 text-[#35404e] flex items-center justify-center">
               <span className="material-symbols-outlined text-[17px]">verified_user</span>
             </div>
             <div>
               <div className="flex items-center gap-1.5">
                 <h3 className="text-[13px] font-bold text-[#111827] leading-tight">全域审计与合规风控留痕</h3>
-                <span className="tabular-nums text-[9px] bg-[#dbe6f5] text-[#006699] px-1 rounded-[2px] font-bold">
+                <span className="tabular-nums text-[9px] bg-[#dbe6f5] text-[#35404e] px-1 rounded-[2px] font-bold">
                   AUDIT
                 </span>
               </div>
@@ -140,7 +140,7 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-7 h-7 rounded-full flex items-center justify-center text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#E2E2DF]/60 transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-full flex items-center justify-center text-[#8a9096] hover:text-[#5A5854] hover:bg-[#E2E2DF]/60 transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
@@ -149,7 +149,7 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
         {/* 2. Top Banner: 实时审计风控态势统计 */}
         <div className="grid grid-cols-4 gap-1.5 p-2.5 bg-[#FCFCFB]/50 border-b border-[#F6F6F4] text-center">
           <div className="bg-white p-1.5 rounded-lg border border-[#E2E2DF]/80 shadow-2xs">
-            <span className="text-[9.5px] text-[#A8A6A1] block font-medium">总留痕条数</span>
+            <span className="text-[9.5px] text-[#8a9096] block font-medium">总留痕条数</span>
             <span className="tabular-nums text-[14px] font-bold text-[#37352F]">{logs.length}</span>
           </div>
           <div className="bg-white p-1.5 rounded-lg border border-[#E2E2DF]/80 shadow-2xs">
@@ -176,8 +176,8 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
         {/* 3. Search Bar & Category Filter */}
         <div className="p-2.5 flex flex-col gap-2 border-b border-[#F6F6F4] bg-white">
           {/* 搜索框 */}
-          <div className="relative flex items-center bg-[#FCFCFB] rounded-[6px] border border-[#E2E2DF] shadow-2xs focus-within:border-[#006699] focus-within:ring-2 focus-within:ring-[#006699]/15 focus-within:bg-white transition-all">
-            <span className="material-symbols-outlined text-[15px] text-[#A8A6A1] pl-2 pointer-events-none shrink-0">
+          <div className="relative flex items-center bg-[#FCFCFB] rounded-[6px] border border-[#E2E2DF] shadow-2xs focus-within:border-[#35404e] focus-within:ring-2 focus-within:ring-[#35404e]/15 focus-within:bg-white transition-all">
+            <span className="material-symbols-outlined text-[15px] text-[#8a9096] pl-2 pointer-events-none shrink-0">
               search
             </span>
             <input
@@ -185,7 +185,7 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="搜索操作动作/操作员/单号/仓号/说明..."
-              className="w-full pl-2 pr-12 h-7.5 bg-transparent text-[11.5px] font-medium text-[#37352F] placeholder:text-[#A8A6A1] outline-none"
+              className="w-full pl-2 pr-12 h-7.5 bg-transparent text-[11.5px] font-medium text-[#37352F] placeholder:text-[#8a9096] outline-none"
             />
             {searchQuery && (
               <button
@@ -213,7 +213,7 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
                     }}
                     className={`px-2 py-1 rounded-[5px] text-[10.5px] font-medium whitespace-nowrap cursor-pointer transition-all flex items-center gap-1 border ${
                       isActive
-                        ? 'bg-[#006699] text-white border-[#006699] shadow-2xs font-bold'
+                        ? 'bg-[#35404e] text-white border-[#35404e] shadow-2xs font-bold'
                         : 'bg-white hover:bg-[#F6F6F4] text-[#71767B] border-[#E2E2DF]'
                     }`}
                   >
@@ -240,7 +240,7 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
         {/* 4. Logs List */}
         <div className="flex-1 overflow-y-auto p-2.5 flex flex-col gap-2 min-h-[260px] max-h-[380px] bg-[#FCFCFB]/40">
           {filteredLogs.length === 0 ? (
-            <div className="py-12 flex flex-col items-center justify-center text-[#A8A6A1] text-[11px] gap-1.5">
+            <div className="py-12 flex flex-col items-center justify-center text-[#8a9096] text-[11px] gap-1.5">
               <span className="material-symbols-outlined text-[28px] text-[#D3D1CB]">find_in_page</span>
               <span>暂无匹配的审计留痕记录</span>
             </div>
@@ -256,7 +256,7 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
                   }}
                   className={`p-2.5 rounded-[8px] bg-white border transition-all cursor-pointer ${
                     isSelected
-                      ? 'border-[#006699] shadow-xs ring-1 ring-[#006699]/30 bg-[#eef3fa]/20'
+                      ? 'border-[#35404e] shadow-xs ring-1 ring-[#35404e]/30 bg-[#eef3fa]/20'
                       : 'border-[#E2E2DF]/80 hover:border-[#D3D1CB] shadow-2xs'
                   }`}
                 >
@@ -264,11 +264,11 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
                   <div className="flex items-center justify-between pb-1.5 border-b border-[#F6F6F4] text-[11px]">
                     <div className="flex items-center gap-1.5">
                       <span className="tabular-nums text-[11px] font-bold text-[#5A5854] flex items-center gap-0.5">
-                        <span className="material-symbols-outlined text-[12px] text-[#A8A6A1]">schedule</span>
+                        <span className="material-symbols-outlined text-[12px] text-[#8a9096]">schedule</span>
                         {log.timestamp}
                       </span>
                       <span className="text-[#D3D1CB]">·</span>
-                      <span className="text-[10px] font-semibold text-[#006699] bg-[#eef3fa] px-1 rounded">
+                      <span className="text-[10px] font-semibold text-[#35404e] bg-[#eef3fa] px-1 rounded">
                         {log.categoryLabel}
                       </span>
                     </div>
@@ -296,7 +296,7 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
                   <p className="text-[10.5px] text-[#71767B] mt-1 leading-snug">{log.description}</p>
 
                   {/* Row 4: Operator & Terminal */}
-                  <div className="flex items-center justify-between pt-1.5 mt-1.5 border-t border-[#FCFCFB] text-[10px] text-[#A8A6A1]">
+                  <div className="flex items-center justify-between pt-1.5 mt-1.5 border-t border-[#FCFCFB] text-[10px] text-[#8a9096]">
                     <div className="flex items-center gap-1 text-[#8A9096]">
                       <span className="material-symbols-outlined text-[12px]">person</span>
                       <span>
@@ -342,7 +342,7 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
                                 <span className="text-[#8A9096] font-medium">{df.label}:</span>
                                 <div className="flex items-center gap-1.5 tabular-nums">
                                   <span className="line-through text-[#ba1a1a]">{String(df.before)}</span>
-                                  <span className="material-symbols-outlined text-[10px] text-[#A8A6A1]">
+                                  <span className="material-symbols-outlined text-[10px] text-[#8a9096]">
                                     arrow_forward
                                   </span>
                                   <span className="font-bold text-[#2b593f]">{String(df.after)}</span>
@@ -361,15 +361,15 @@ export const AuditLogModal: React.FC<AuditLogModalProps> = ({
         </div>
 
         {/* 5. Footer */}
-        <div className="px-3.5 py-2.5 border-t border-[#d1d5db] flex items-center justify-between bg-[#FAF9F7] text-[11px]">
-          <span className="text-[#A8A6A1] text-[10px] flex items-center gap-1">
+        <div className="px-3.5 py-2.5 border-t border-[#d3d1cb] flex items-center justify-between bg-[#FAF9F7] text-[11px]">
+          <span className="text-[#8a9096] text-[10px] flex items-center gap-1">
             <span className="material-symbols-outlined text-[13px] text-[#2b593f]">security</span>
             <span>操作不可撤销覆盖，已启用硬件安全哈希留痕</span>
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-3.5 py-1.5 rounded-[4px] bg-[#006699] hover:bg-[#005580] text-white font-bold cursor-pointer transition-colors shadow-2xs"
+            className="px-3.5 py-1.5 rounded-[4px] bg-[#35404e] hover:bg-[#005580] text-white font-bold cursor-pointer transition-colors shadow-2xs"
           >
             完成查看
           </button>

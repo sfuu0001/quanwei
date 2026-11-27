@@ -126,14 +126,14 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
         className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-[#E2E2DF] flex flex-col max-h-[90vh]"
       >
         {/* Header */}
-        <div className="px-4 py-3.5 bg-white border-b border-[#e6e6e4] text-[#201f1d] flex items-center justify-between shrink-0">
+        <div className="px-4 py-3.5 bg-white border-b border-[#e2e2df] text-[#1a1a17] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-full bg-white border border-[#1a1918] text-[#1a1918] flex items-center justify-center shrink-0 shadow-2xs">
               <Edit3 className="w-3.5 h-3.5 text-[#1a1918]" />
             </div>
             <div>
-              <h3 className="font-normal text-sm text-[#201f1d] tracking-tight">商家修改订单内容中枢</h3>
-              <p className="text-[11px] tabular-nums text-[#787774]">
+              <h3 className="font-normal text-sm text-[#1a1a17] tracking-tight">商家修改订单内容中枢</h3>
+              <p className="text-[11px] tabular-nums text-[#71767b]">
                 订单 #{order.orderNo?.replace(/^#/, '')} · 桌台 {order.tableCode || 'A1'}
               </p>
             </div>
@@ -141,7 +141,7 @@ export const MerchantOrderEditModal: React.FC<MerchantOrderEditModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full text-[#787774] hover:text-[#201f1d] hover:bg-[#F6F6F4] transition cursor-pointer"
+            className="p-1.5 rounded-full text-[#71767b] hover:text-[#1a1a17] hover:bg-[#F6F6F4] transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

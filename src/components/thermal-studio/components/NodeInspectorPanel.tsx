@@ -19,10 +19,10 @@ export const NodeInspectorPanel: React.FC<NodeInspectorPanelProps> = ({
     return (
       <SpotlightCard
         spotlightColor="rgba(0, 0, 0, 0.05)"
-        className={`p-4 flex flex-col gap-3 bg-white/95 backdrop-blur-sm border-gray-200 h-full justify-center items-center text-center w-[300px] max-w-full ${className}`}
+        className={`p-4 flex flex-col gap-3 bg-white/95 backdrop-blur-sm border-[#E2E2DF] h-full justify-center items-center text-center w-[300px] max-w-full ${className}`}
       >
-        <span className="material-symbols-outlined text-[32px] text-gray-300">touch_app</span>
-        <div className="text-xs text-gray-500 font-mono">
+        <span className="material-symbols-outlined text-[32px] text-[#D3D1CB]">touch_app</span>
+        <div className="text-xs text-[#8A9096] tabular-nums">
           Select node in DOM tree or receipt
         </div>
       </SpotlightCard>
@@ -34,28 +34,28 @@ export const NodeInspectorPanel: React.FC<NodeInspectorPanelProps> = ({
   return (
     <SpotlightCard
       spotlightColor="rgba(0, 0, 0, 0.05)"
-      className={`p-4 flex flex-col gap-3 bg-white/95 backdrop-blur-sm border-gray-200 h-full w-[300px] max-w-full ${className}`}
+      className={`p-4 flex flex-col gap-3 bg-white/95 backdrop-blur-sm border-[#E2E2DF] h-full w-[300px] max-w-full ${className}`}
     >
       {/* Header */}
-      <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+      <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-[19px] text-slate-700">tune</span>
-          <span className="font-mono text-xs font-bold text-slate-800 uppercase tracking-wider">
+          <span className="material-symbols-outlined text-[19px] text-[#5A5854]">tune</span>
+          <span className="tabular-nums text-xs font-bold text-[#37352F] uppercase tracking-wider">
             Node Inspector
           </span>
         </div>
-        <span className="font-mono text-xs px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 font-semibold shadow-2xs">
+        <span className="tabular-nums text-xs px-2.5 py-0.5 rounded-lg bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF] font-semibold shadow-2xs">
           ESC-0x1D
         </span>
       </div>
 
       {/* 节点层级指示器 */}
-      <div className="flex items-center justify-between bg-slate-50 border border-slate-200/90 p-2 rounded-xl font-mono text-xs">
-        <span className="font-semibold text-slate-800 flex items-center gap-1.5 truncate pr-1">
-          <span className="material-symbols-outlined text-[16px] shrink-0 text-slate-600">data_object</span>
+      <div className="flex items-center justify-between bg-[#FCFCFB] border border-[#E2E2DF]/90 p-2 rounded-xl tabular-nums text-xs">
+        <span className="font-semibold text-[#37352F] flex items-center gap-1.5 truncate pr-1">
+          <span className="material-symbols-outlined text-[16px] shrink-0 text-[#71767B]">data_object</span>
           <span className="truncate">Node #{node.id.replace('node-', '')}: {node.name}</span>
         </span>
-        <span className="text-[11px] text-slate-500 shrink-0 font-medium px-1.5 py-0.5 rounded bg-slate-200/60">
+        <span className="text-[11px] text-[#8A9096] shrink-0 font-medium px-1.5 py-0.5 rounded bg-[#E2E2DF]/60">
           {node.path}
         </span>
       </div>
@@ -63,22 +63,22 @@ export const NodeInspectorPanel: React.FC<NodeInspectorPanelProps> = ({
       {/* 文本内容快速编辑 */}
       <div className="flex flex-col gap-1">
         <div className="flex justify-between items-center text-xs">
-          <span className="text-slate-600 font-medium">ESC/POS Buffer</span>
-          <span className="font-mono text-[11px] text-slate-500">
-            GB18030: <strong className="text-slate-800 font-semibold">{byteCount}</strong> bytes
+          <span className="text-[#71767B] font-medium">ESC/POS Buffer</span>
+          <span className="tabular-nums text-[11px] text-[#8A9096]">
+            GB18030: <strong className="text-[#37352F] font-semibold">{byteCount}</strong> bytes
           </span>
         </div>
         <textarea
           rows={2}
           value={node.text}
           onChange={(e) => onUpdateNode({ text: e.target.value })}
-          className="w-full bg-slate-50 border border-slate-200 font-mono text-xs p-2 rounded-xl focus:outline-none focus:border-slate-400 focus:ring-1 focus:ring-slate-200 text-slate-800 resize-none transition"
+          className="w-full bg-[#FCFCFB] border border-[#E2E2DF] tabular-nums text-xs p-2 rounded-xl focus:outline-none focus:border-[#A8A6A1] focus:ring-1 focus:ring-[#E2E2DF] text-[#37352F] resize-none transition"
         />
       </div>
 
       {/* 排版对齐 (ESC a n) - 仅保留图标，统一 30x30px */}
       <div className="flex flex-col gap-1">
-        <span className="text-xs text-slate-600 font-medium">Align (ESC a n)</span>
+        <span className="text-xs text-[#71767B] font-medium">Align (ESC a n)</span>
         <div className="flex items-center gap-1.5">
           {(['left', 'center', 'right'] as NodeAlign[]).map((align) => (
             <button
@@ -90,10 +90,10 @@ export const NodeInspectorPanel: React.FC<NodeInspectorPanelProps> = ({
                 onUpdateNode({ align });
               }}
               style={{ width: '30px', height: '30px' }}
-              className={`w-[30px] h-[30px] shrink-0 text-xs font-mono rounded-lg transition cursor-pointer flex items-center justify-center p-0 ${
+              className={`w-[30px] h-[30px] shrink-0 text-xs tabular-nums rounded-lg transition cursor-pointer flex items-center justify-center p-0 ${
                 node.align === align
-                  ? 'bg-slate-100 text-slate-800 border-slate-300 font-semibold shadow-2xs'
-                  : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 font-medium'
+                  ? 'bg-[#F6F6F4] text-[#37352F] border-[#D3D1CB] font-semibold shadow-2xs'
+                  : 'bg-white hover:bg-[#FCFCFB] text-[#71767B] border border-[#E2E2DF] font-medium'
               }`}
             >
               <span className={`material-symbols-outlined text-[17px] leading-none ${node.align === align ? 'font-bold scale-105' : ''}`}>
@@ -106,7 +106,7 @@ export const NodeInspectorPanel: React.FC<NodeInspectorPanelProps> = ({
 
       {/* 字形缩放倍数 (GS ! n) - 宽度统一 30px */}
       <div className="flex flex-col gap-1">
-        <span className="text-xs text-slate-600 font-medium">Scale (GS ! n)</span>
+        <span className="text-xs text-[#71767B] font-medium">Scale (GS ! n)</span>
         <div className="flex items-center gap-1.5">
           {(['1x', '2x', '3x'] as NodeScale[]).map((scale) => (
             <button
@@ -117,10 +117,10 @@ export const NodeInspectorPanel: React.FC<NodeInspectorPanelProps> = ({
                 onUpdateNode({ scale });
               }}
               style={{ width: '30px', height: '30px' }}
-              className={`w-[30px] h-[30px] shrink-0 text-xs font-mono rounded-lg transition cursor-pointer flex items-center justify-center p-0 ${
+              className={`w-[30px] h-[30px] shrink-0 text-xs tabular-nums rounded-lg transition cursor-pointer flex items-center justify-center p-0 ${
                 node.scale === scale
-                  ? 'bg-slate-100 text-slate-800 border-slate-300 font-semibold shadow-2xs'
-                  : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 font-medium'
+                  ? 'bg-[#F6F6F4] text-[#37352F] border-[#D3D1CB] font-semibold shadow-2xs'
+                  : 'bg-white hover:bg-[#FCFCFB] text-[#71767B] border border-[#E2E2DF] font-medium'
               }`}
             >
               {scale.toUpperCase()}
@@ -130,7 +130,7 @@ export const NodeInspectorPanel: React.FC<NodeInspectorPanelProps> = ({
       </div>
 
       {/* 硬件强调：反白与重打 - 统一 30x30px */}
-      <div className="flex items-center gap-2 pt-1 border-t border-slate-100">
+      <div className="flex items-center gap-2 pt-1 border-t border-[#F6F6F4]">
         <button
           type="button"
           title="GS B Invert / Reverse Print"
@@ -139,10 +139,10 @@ export const NodeInspectorPanel: React.FC<NodeInspectorPanelProps> = ({
             onUpdateNode({ invertPrint: !node.invertPrint });
           }}
           style={{ width: '30px', height: '30px' }}
-          className={`w-[30px] h-[30px] shrink-0 rounded-lg text-xs font-mono transition cursor-pointer flex items-center justify-center p-0 ${
+          className={`w-[30px] h-[30px] shrink-0 rounded-lg text-xs tabular-nums transition cursor-pointer flex items-center justify-center p-0 ${
             node.invertPrint
-              ? 'bg-slate-100 text-slate-800 border-slate-300 font-semibold shadow-2xs'
-              : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 font-medium'
+              ? 'bg-[#F6F6F4] text-[#37352F] border-[#D3D1CB] font-semibold shadow-2xs'
+              : 'bg-white hover:bg-[#FCFCFB] text-[#71767B] border border-[#E2E2DF] font-medium'
           }`}
         >
           <span className={`material-symbols-outlined text-[17px] leading-none ${node.invertPrint ? 'scale-105' : ''}`}>contrast</span>
@@ -156,10 +156,10 @@ export const NodeInspectorPanel: React.FC<NodeInspectorPanelProps> = ({
             onUpdateNode({ doubleStrike: !node.doubleStrike });
           }}
           style={{ width: '30px', height: '30px' }}
-          className={`w-[30px] h-[30px] shrink-0 rounded-lg text-xs font-mono transition cursor-pointer flex items-center justify-center p-0 ${
+          className={`w-[30px] h-[30px] shrink-0 rounded-lg text-xs tabular-nums transition cursor-pointer flex items-center justify-center p-0 ${
             node.doubleStrike
-              ? 'bg-slate-100 text-slate-800 border-slate-300 font-semibold shadow-2xs'
-              : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 font-medium'
+              ? 'bg-[#F6F6F4] text-[#37352F] border-[#D3D1CB] font-semibold shadow-2xs'
+              : 'bg-white hover:bg-[#FCFCFB] text-[#71767B] border border-[#E2E2DF] font-medium'
           }`}
         >
           <span className={`material-symbols-outlined text-[17px] leading-none ${node.doubleStrike ? 'scale-105' : ''}`}>format_bold</span>
@@ -167,12 +167,12 @@ export const NodeInspectorPanel: React.FC<NodeInspectorPanelProps> = ({
       </div>
 
       {/* 包装容器风格 - 纯英国际化 */}
-      <div className="flex flex-col gap-1 pt-1 border-t border-slate-100">
-        <span className="text-xs text-slate-600 font-medium">Wrap Style</span>
+      <div className="flex flex-col gap-1 pt-1 border-t border-[#F6F6F4]">
+        <span className="text-xs text-[#71767B] font-medium">Wrap Style</span>
         <select
           value={node.wrapStyle || 'none'}
           onChange={(e) => onUpdateNode({ wrapStyle: e.target.value as NodeWrapStyle })}
-          className="w-full bg-slate-50 border border-slate-200 font-mono text-xs p-1.5 rounded-xl focus:outline-none focus:border-slate-400 text-slate-800 cursor-pointer"
+          className="w-full bg-[#FCFCFB] border border-[#E2E2DF] tabular-nums text-xs p-1.5 rounded-xl focus:outline-none focus:border-[#A8A6A1] text-[#37352F] cursor-pointer"
         >
           <option value="none">None (Standard)</option>
           <option value="standard_border">1px Solid Border</option>

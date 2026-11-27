@@ -256,7 +256,7 @@ export function AnimatedList<T>({
         }}
         className={`w-full overflow-y-auto overscroll-contain px-0.5 py-1.5 scroll-smooth no-scrollbar ${
           displayScrollbar
-            ? '[&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-track]:bg-[#e2e8f0]/40 [&::-webkit-scrollbar-thumb]:bg-[#94a3b8] [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-[#64748b]'
+            ? '[&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-track]:bg-[#e2e2df]/40 [&::-webkit-scrollbar-thumb]:bg-[#8a9096] [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-[#71767b]'
             : '[&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar]:w-0 [&::-webkit-scrollbar]:h-0'
         } ${listClassName}`}
       >

@@ -42,15 +42,15 @@ export const RiderSettlementModal: React.FC<RiderSettlementModalProps> = ({
               DELIVERY COMPLETED · 妥投成功
             </span>
             <h3 className="text-lg font-black text-[#37352f]">专送工单已圆满履约</h3>
-            <p className="font-mono text-xs text-[#787774]">{order.orderNo}</p>
+            <p className="tabular-nums text-xs text-[#71767b]">{order.orderNo}</p>
           </div>
         </div>
 
         {/* Earnings Card */}
         <div className="p-4 space-y-3.5 flex-1 overflow-y-auto">
-          <div className="p-4 bg-[#fbfbfa] rounded-[4px] border border-[#e6e6e4] text-center space-y-1">
-            <span className="text-xs text-[#787774]">本次专送结算总收入</span>
-            <div className="font-mono font-black text-3xl text-[#2b593f]">
+          <div className="p-4 bg-[#fcfcfb] rounded-[4px] border border-[#e2e2df] text-center space-y-1">
+            <span className="text-xs text-[#71767b]">本次专送结算总收入</span>
+            <div className="tabular-nums font-black text-3xl text-[#2b593f]">
               +¥{order.courierEarnings.toFixed(2)}
             </div>
             <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#4dab63] bg-[#edf3ec] border border-[#c4dcbc] px-2 py-0.5 rounded-full">
@@ -61,11 +61,11 @@ export const RiderSettlementModal: React.FC<RiderSettlementModalProps> = ({
 
           {/* Breakdown Items */}
           <div className="space-y-1.5 text-xs">
-            <span className="text-[11px] font-bold text-[#787774] block">收入明细拆解:</span>
+            <span className="text-[11px] font-bold text-[#71767b] block">收入明细拆解:</span>
             <div className="p-3 bg-white rounded-[4px] border border-[#efefed] space-y-2">
               <div className="flex items-center justify-between text-[#5a5854]">
                 <span>基础专送骑行费 (0.52km)</span>
-                <span className="font-mono font-bold text-[#37352f]">¥5.50</span>
+                <span className="tabular-nums font-bold text-[#37352f]">¥5.50</span>
               </div>
               <div className="flex items-center justify-between text-[#d9730d]">
                 <span className="flex items-center gap-1">
@@ -88,7 +88,7 @@ export const RiderSettlementModal: React.FC<RiderSettlementModalProps> = ({
                 <Award className="w-3.5 h-3.5" />
                 <span>顾客极速好评</span>
               </span>
-              <div className="flex text-amber-500">
+              <div className="flex text-[#c26d00]">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-3 h-3 fill-current" />
                 ))}
@@ -101,7 +101,7 @@ export const RiderSettlementModal: React.FC<RiderSettlementModalProps> = ({
         </div>
 
         {/* Bottom Actions */}
-        <div className="p-3 bg-[#f7f7f5] border-t border-[#e6e6e4] space-y-2">
+        <div className="p-3 bg-[#f7f7f5] border-t border-[#e2e2df] space-y-2">
           <button
             type="button"
             onClick={() => {
@@ -129,7 +129,7 @@ export const RiderSettlementModal: React.FC<RiderSettlementModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-1.5 bg-[#f1f1ef] hover:bg-[#e8e8e6] text-[#787774] hover:text-[#37352f] rounded-[3px] font-semibold text-xs cursor-pointer transition-colors"
+              className="px-4 py-1.5 bg-[#f6f6f4] hover:bg-[#e8e8e6] text-[#71767b] hover:text-[#37352f] rounded-[3px] font-semibold text-xs cursor-pointer transition-colors"
             >
               关闭
             </button>

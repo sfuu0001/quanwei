@@ -846,7 +846,7 @@ export const DEFAULT_MESH_IDENTITIES: Record<MeshTierLevel, ActiveMeshIdentity> 
     nodeId: 'SUPER-01',
     avatarChar: '张',
     verifiedSm4: true,
-    colorClass: 'bg-purple-900 text-purple-100 border-purple-700'
+    colorClass: 'bg-[#232b35] text-[#dbe6f5] border-[#35404e]'
   },
   L1: {
     tier: 'L1',
@@ -858,7 +858,7 @@ export const DEFAULT_MESH_IDENTITIES: Record<MeshTierLevel, ActiveMeshIdentity> 
     nodeId: 'CTRL-01',
     avatarChar: '陈',
     verifiedSm4: true,
-    colorClass: 'bg-stone-900 text-stone-100 border-stone-700'
+    colorClass: 'bg-[#111827] text-[#F6F6F4] border-[#5A5854]'
   },
   L2: {
     tier: 'L2',
@@ -870,7 +870,7 @@ export const DEFAULT_MESH_IDENTITIES: Record<MeshTierLevel, ActiveMeshIdentity> 
     nodeId: 'DIR-ZHAO',
     avatarChar: '赵',
     verifiedSm4: true,
-    colorClass: 'bg-blue-900 text-blue-100 border-blue-700'
+    colorClass: 'bg-[#113258] text-[#dbe6f5] border-[#174578]'
   },
   L3: {
     tier: 'L3',
@@ -882,7 +882,7 @@ export const DEFAULT_MESH_IDENTITIES: Record<MeshTierLevel, ActiveMeshIdentity> 
     nodeId: 'TRUCK-03',
     avatarChar: '张',
     verifiedSm4: true,
-    colorClass: 'bg-orange-900 text-orange-100 border-orange-700'
+    colorClass: 'bg-[#6b3900] text-[#f7e9c9] border-[#8f4d00]'
   },
   L4: {
     tier: 'L4',
@@ -894,7 +894,7 @@ export const DEFAULT_MESH_IDENTITIES: Record<MeshTierLevel, ActiveMeshIdentity> 
     nodeId: 'RIDER-ZHOU',
     avatarChar: '陈',
     verifiedSm4: true,
-    colorClass: 'bg-emerald-900 text-emerald-100 border-emerald-700'
+    colorClass: 'bg-[#1a3b29] text-[#dfe9dc] border-[#244c35]'
   },
   L5: {
     tier: 'L5',
@@ -906,7 +906,7 @@ export const DEFAULT_MESH_IDENTITIES: Record<MeshTierLevel, ActiveMeshIdentity> 
     nodeId: 'AUD-FANG',
     avatarChar: '方',
     verifiedSm4: true,
-    colorClass: 'bg-indigo-900 text-indigo-100 border-indigo-700'
+    colorClass: 'bg-[#113258] text-[#dbe6f5] border-[#174578]'
   },
   CUSTOMER: {
     tier: 'CUSTOMER',
@@ -918,7 +918,7 @@ export const DEFAULT_MESH_IDENTITIES: Record<MeshTierLevel, ActiveMeshIdentity> 
     nodeId: 'CUST-01',
     avatarChar: '客',
     verifiedSm4: false,
-    colorClass: 'bg-stone-800 text-stone-200 border-stone-600'
+    colorClass: 'bg-[#37352F] text-[#E2E2DF] border-[#71767B]'
   }
 };
 
@@ -939,7 +939,7 @@ export function getL3IdentityFromSession(session?: MerchantSession | null): Acti
       nodeId: 'TRUCK-03',
       avatarChar: rawName ? rawName.slice(0, 1) : '张',
       verifiedSm4: true,
-      colorClass: 'bg-orange-900 text-orange-100 border-orange-700'
+      colorClass: 'bg-[#6b3900] text-[#f7e9c9] border-[#8f4d00]'
     };
   }
   return {
@@ -952,7 +952,7 @@ export function getL3IdentityFromSession(session?: MerchantSession | null): Acti
     nodeId: 'TRUCK-03',
     avatarChar: '张',
     verifiedSm4: true,
-    colorClass: 'bg-orange-900 text-orange-100 border-orange-700'
+    colorClass: 'bg-[#6b3900] text-[#f7e9c9] border-[#8f4d00]'
   };
 }
 
@@ -973,7 +973,7 @@ export function getL4IdentityFromSession(session?: RiderSession | null): ActiveM
       nodeId: 'RIDER-ZHOU',
       avatarChar: rawName ? rawName.slice(0, 1) : '陈',
       verifiedSm4: true,
-      colorClass: 'bg-emerald-900 text-emerald-100 border-emerald-700'
+      colorClass: 'bg-[#1a3b29] text-[#dfe9dc] border-[#244c35]'
     };
   }
   return {
@@ -986,7 +986,7 @@ export function getL4IdentityFromSession(session?: RiderSession | null): ActiveM
     nodeId: 'RIDER-ZHOU',
     avatarChar: '陈',
     verifiedSm4: true,
-    colorClass: 'bg-emerald-900 text-emerald-100 border-emerald-700'
+    colorClass: 'bg-[#1a3b29] text-[#dfe9dc] border-[#244c35]'
   };
 }
 

@@ -55,21 +55,21 @@ export const Toolbar: React.FC<ToolbarProps> = ({
   // Glide Select Options for Status Filter
   const statusFilterOptions: GlideOption[] = [
     { id: 'all', label: '全部', badge: totalPrintersCount },
-    { id: 'printing', label: '出单中', dotColor: '#2C682C', badge: printingCount },
-    { id: 'standby', label: '待命中', dotColor: '#006494', badge: standbyCount },
-    { id: 'warning', label: '需换纸', dotColor: '#D97706', badge: warningCount },
+    { id: 'printing', label: '出单中', dotColor: '#2b593f', badge: printingCount },
+    { id: 'standby', label: '待命中', dotColor: '#3f4a5b', badge: standbyCount },
+    { id: 'warning', label: '需换纸', dotColor: '#c26d00', badge: warningCount },
     { id: 'offline', label: '离线', dotColor: '#ba1a1a', badge: offlineCount },
   ];
 
   return (
-    <div className="bg-white border border-[#c4c7c8]/50 rounded-[4px] p-3 shadow-xs space-y-2.5 select-none">
+    <div className="bg-white border border-[#d3d1cb]/50 rounded-[4px] p-3 shadow-xs space-y-2.5 select-none">
       {/* Upper Track: View Mode, Kinetic Toggles, Search & Global Actions */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         {/* Left Side: View Mode GlideSelect & Unified Kinetics Cluster */}
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Label */}
-          <span className="text-[11px] font-bold text-[#444748] tracking-wider uppercase hidden sm:flex items-center gap-1 shrink-0">
-            <span className="material-symbols-outlined text-[15px] text-[#006494]">tune</span>
+          <span className="text-[11px] font-bold text-[#5a5854] tracking-wider uppercase hidden sm:flex items-center gap-1 shrink-0">
+            <span className="material-symbols-outlined text-[15px] text-[#3f4a5b]">tune</span>
             视图模式
           </span>
 
@@ -84,7 +84,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
           />
 
           {/* Unified Kinetics Switch Cluster */}
-          <div className="hidden sm:flex items-center gap-1 p-0.5 bg-[#f3f4f6] border border-[#c4c7c8]/40 rounded-[4px]">
+          <div className="hidden sm:flex items-center gap-1 p-0.5 bg-[#f3f4f6] border border-[#d3d1cb]/40 rounded-[4px]">
             {/* 3D Tilt Toggle */}
             <button
               type="button"
@@ -93,12 +93,12 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               className={`h-7 px-2 rounded-[3px] flex items-center gap-1.5 text-[11px] transition-colors cursor-pointer ${
                 tiltedHoverEnabled
                   ? 'bg-white text-[#001e30] font-bold shadow-2xs'
-                  : 'text-[#5f6368] hover:text-[#1a1c1c]'
+                  : 'text-[#5f6368] hover:text-[#111827]'
               }`}
             >
               <span
                 className={`material-symbols-outlined text-[14px] ${
-                  tiltedHoverEnabled ? 'text-[#006494]' : 'text-[#A8A6A1]'
+                  tiltedHoverEnabled ? 'text-[#3f4a5b]' : 'text-[#8a9096]'
                 }`}
               >
                 3d_rotation
@@ -106,7 +106,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               <span>3D倾斜</span>
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  tiltedHoverEnabled ? 'bg-[#006494]' : 'bg-[#D3D1CB]'
+                  tiltedHoverEnabled ? 'bg-[#3f4a5b]' : 'bg-[#D3D1CB]'
                 }`}
               />
             </button>
@@ -119,12 +119,12 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               className={`h-7 px-2 rounded-[3px] flex items-center gap-1.5 text-[11px] transition-colors cursor-pointer ${
                 gridMotionEnabled
                   ? 'bg-white text-[#001e30] font-bold shadow-2xs'
-                  : 'text-[#5f6368] hover:text-[#1a1c1c]'
+                  : 'text-[#5f6368] hover:text-[#111827]'
               }`}
             >
               <span
                 className={`material-symbols-outlined text-[14px] ${
-                  gridMotionEnabled ? 'text-[#006494]' : 'text-[#A8A6A1]'
+                  gridMotionEnabled ? 'text-[#3f4a5b]' : 'text-[#8a9096]'
                 }`}
               >
                 grid_4x4
@@ -132,7 +132,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               <span>网格交错</span>
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  gridMotionEnabled ? 'bg-[#006494]' : 'bg-[#D3D1CB]'
+                  gridMotionEnabled ? 'bg-[#3f4a5b]' : 'bg-[#D3D1CB]'
                 }`}
               />
             </button>
@@ -149,7 +149,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               value={searchQuery}
               onChange={(e) => onSearchQueryChange(e.target.value)}
               style={{ backgroundColor: '#ffffff' }}
-              className="h-8 pl-7 pr-7 border border-[#c4c7c8]/50 rounded-[3px] text-[11px] text-[#1a1c1c] placeholder:text-[#747878] focus:outline-none focus:border-[#006494] w-36 sm:w-44 transition-colors"
+              className="h-8 pl-7 pr-7 border border-[#d3d1cb]/50 rounded-[3px] text-[11px] text-[#111827] placeholder:text-[#747878] focus:outline-none focus:border-[#3f4a5b] w-36 sm:w-44 transition-colors"
             />
             <span className="material-symbols-outlined absolute left-1.5 top-2 text-[14px] text-[#747878] pointer-events-none">
               search
@@ -158,7 +158,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               <button
                 type="button"
                 onClick={() => onSearchQueryChange('')}
-                className="absolute right-2 top-2 text-[12px] text-[#A8A6A1] hover:text-[#71767B] cursor-pointer"
+                className="absolute right-2 top-2 text-[12px] text-[#8a9096] hover:text-[#71767B] cursor-pointer"
               >
                 ×
               </button>
@@ -173,7 +173,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             doneLabel="全网通畅 ✓"
             size="md"
             fuseDuration={1500}
-            fuseColor="#006494"
+            fuseColor="#3f4a5b"
             commitOn="press"
             onCommit={onPingAll}
             title="对全网在线打印机并发执行双向握手"
@@ -188,7 +188,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             doneLabel="切刀正常 ✓"
             size="md"
             fuseDuration={1800}
-            fuseColor="#2C682C"
+            fuseColor="#2b593f"
             commitOn="press"
             onCommit={onAutocutCheck}
             title="对各节点切刀步进电机进行依次巡检行程自检"
@@ -208,7 +208,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
 
           {/* Primary Action Button: Pair New Printer */}
           <button
-            className="h-8 px-3.5 bg-[#006494] text-white hover:bg-[#004e75] text-[12px] font-bold rounded-[3px] flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer active:translate-y-px shrink-0"
+            className="h-8 px-3.5 bg-[#3f4a5b] text-white hover:bg-[#004e75] text-[12px] font-bold rounded-[3px] flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer active:translate-y-px shrink-0"
             onClick={onOpenPairModal}
             type="button"
             title="广播扫描并添加新的打印机节点"
@@ -220,11 +220,11 @@ export const Toolbar: React.FC<ToolbarProps> = ({
       </div>
 
       {/* Lower Track: Status Bus GlideSelect Filter & Live Cluster Summary */}
-      <div className="pt-2.5 border-t border-[#c4c7c8]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div className="pt-2.5 border-t border-[#d3d1cb]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         {/* Left: Glide Select Status Filter */}
         <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
           <span className="text-[10px] text-[#5f6368] font-semibold uppercase tracking-wider flex items-center gap-1 shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#006494]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#3f4a5b]" />
             状态过滤:
           </span>
 
@@ -242,7 +242,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             <button
               type="button"
               onClick={() => onStatusFilterChange('all')}
-              className="text-[10px] text-[#006494] hover:underline cursor-pointer ml-1 shrink-0"
+              className="text-[10px] text-[#3f4a5b] hover:underline cursor-pointer ml-1 shrink-0"
             >
               重置过滤
             </button>
@@ -252,11 +252,11 @@ export const Toolbar: React.FC<ToolbarProps> = ({
         {/* Right: Live Filter Indicator Telemetry */}
         <div className="hidden md:flex items-center gap-2 text-[10px] text-[#747878] shrink-0">
           <span>
-            已纳管 <b className="text-[#1a1c1c]">{totalPrintersCount}</b> 节点
+            已纳管 <b className="text-[#111827]">{totalPrintersCount}</b> 节点
           </span>
           <span>•</span>
-          <span className="text-[#2C682C] font-semibold flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2C682C]" />
+          <span className="text-[#2b593f] font-semibold flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f]" />
             {printingCount + standbyCount} 在线就绪
           </span>
         </div>

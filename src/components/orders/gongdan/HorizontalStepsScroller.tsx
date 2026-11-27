@@ -179,7 +179,7 @@ export const HorizontalStepsScroller: React.FC<HorizontalStepsScrollerProps> = (
             transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
             className="flex items-center justify-center"
           >
-            <ShoppingBag className="w-5 h-5 text-amber-300 drop-shadow-[0_0_8px_rgba(252,211,77,0.9)]" />
+            <ShoppingBag className="w-5 h-5 text-[#dcbd7e] drop-shadow-[0_0_8px_rgba(252,211,77,0.9)]" />
           </motion.div>
         );
       case 1:
@@ -190,9 +190,9 @@ export const HorizontalStepsScroller: React.FC<HorizontalStepsScrollerProps> = (
             className="flex items-center justify-center"
           >
             {isDineIn || isPickup ? (
-              <ChefHat className="w-5 h-5 text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.9)]" />
+              <ChefHat className="w-5 h-5 text-[#c99b3a] drop-shadow-[0_0_8px_rgba(251,191,36,0.9)]" />
             ) : (
-              <CookingPot className="w-5 h-5 text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.9)]" />
+              <CookingPot className="w-5 h-5 text-[#c99b3a] drop-shadow-[0_0_8px_rgba(251,191,36,0.9)]" />
             )}
           </motion.div>
         );
@@ -204,9 +204,9 @@ export const HorizontalStepsScroller: React.FC<HorizontalStepsScrollerProps> = (
             className="flex items-center justify-center"
           >
             {isDineIn || isPickup ? (
-              <Flame className="w-5 h-5 text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.95)]" />
+              <Flame className="w-5 h-5 text-[#c99b3a] drop-shadow-[0_0_8px_rgba(251,191,36,0.95)]" />
             ) : (
-              <Package className="w-5 h-5 text-sky-300 drop-shadow-[0_0_8px_rgba(125,211,252,0.95)]" />
+              <Package className="w-5 h-5 text-[#adc4dd] drop-shadow-[0_0_8px_rgba(125,211,252,0.95)]" />
             )}
           </motion.div>
         );
@@ -218,11 +218,11 @@ export const HorizontalStepsScroller: React.FC<HorizontalStepsScrollerProps> = (
             className="flex items-center justify-center"
           >
             {isDineIn ? (
-              <UtensilsCrossed className="w-5 h-5 text-emerald-300 drop-shadow-[0_0_8px_rgba(110,231,183,0.9)]" />
+              <UtensilsCrossed className="w-5 h-5 text-[#a3c79a] drop-shadow-[0_0_8px_rgba(110,231,183,0.9)]" />
             ) : isPickup ? (
-              <PackageCheck className="w-5 h-5 text-emerald-300 drop-shadow-[0_0_8px_rgba(110,231,183,0.9)]" />
+              <PackageCheck className="w-5 h-5 text-[#a3c79a] drop-shadow-[0_0_8px_rgba(110,231,183,0.9)]" />
             ) : (
-              <Bike className="w-5 h-5 text-emerald-300 drop-shadow-[0_0_8px_rgba(110,231,183,0.9)]" />
+              <Bike className="w-5 h-5 text-[#a3c79a] drop-shadow-[0_0_8px_rgba(110,231,183,0.9)]" />
             )}
           </motion.div>
         );
@@ -233,7 +233,7 @@ export const HorizontalStepsScroller: React.FC<HorizontalStepsScrollerProps> = (
             transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
             className="flex items-center justify-center"
           >
-            <CheckCircle2 className="w-5 h-5 text-emerald-300 drop-shadow-[0_0_10px_rgba(110,231,183,1)]" />
+            <CheckCircle2 className="w-5 h-5 text-[#a3c79a] drop-shadow-[0_0_10px_rgba(110,231,183,1)]" />
           </motion.div>
         );
       default:
@@ -246,8 +246,8 @@ export const HorizontalStepsScroller: React.FC<HorizontalStepsScrollerProps> = (
       {/* 左右滑动探索微型状态指示胶囊 (含 10s 自动回位指示) */}
       <div className="flex items-center justify-between px-1 mb-2 text-[10px]">
         <div className="flex items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 text-[#059669] font-black tracking-tight">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse" />
+          <span className="inline-flex items-center gap-1 text-[#2b593f] font-black tracking-tight">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f] animate-pulse" />
             <span>履约时序流转</span>
           </span>
           <span className="text-[#888880] text-[9.5px]">（支持左右横滑 · 视口聚焦3节点）</span>
@@ -263,7 +263,7 @@ export const HorizontalStepsScroller: React.FC<HorizontalStepsScrollerProps> = (
                 if (timerRef.current) clearTimeout(timerRef.current);
                 if (countdownIntervalRef.current) clearInterval(countdownIntervalRef.current);
               }}
-              className="inline-flex items-center gap-1 bg-[#fff7ed] border border-[#fed7aa] text-[#c2410c] px-2 py-0.5 rounded-full tabular-nums text-[9.5px] font-bold active:scale-95 transition-transform cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-1 bg-[#fdf6e3] border border-[#f7e9c9] text-[#8f4d00] px-2 py-0.5 rounded-full tabular-nums text-[9.5px] font-bold active:scale-95 transition-transform cursor-pointer shadow-2xs"
               title="点击立即回正到当前执行状态"
             >
               <RotateCcw className="w-2.5 h-2.5 animate-spin" style={{ animationDuration: '4s' }} />
@@ -273,7 +273,7 @@ export const HorizontalStepsScroller: React.FC<HorizontalStepsScrollerProps> = (
             <button
               type="button"
               onClick={() => centerActiveNode(true)}
-              className="text-[9.5px] text-[#787770] hover:text-black font-medium flex items-center gap-0.5 transition-colors cursor-pointer"
+              className="text-[9.5px] text-[#71767b] hover:text-black font-medium flex items-center gap-0.5 transition-colors cursor-pointer"
             >
               <span>聚焦当前</span>
               <ChevronRight className="w-3 h-3 text-[#9c9b94]" />
@@ -284,7 +284,7 @@ export const HorizontalStepsScroller: React.FC<HorizontalStepsScrollerProps> = (
             <button
               type="button"
               onClick={onToggleViewMode}
-              className="text-[9.5px] text-[#787770] hover:text-black font-semibold flex items-center gap-0.5 px-1.5 py-0.5 rounded border border-[#e5e5e0] bg-white transition-colors cursor-pointer"
+              className="text-[9.5px] text-[#71767b] hover:text-black font-semibold flex items-center gap-0.5 px-1.5 py-0.5 rounded border border-[#e5e5e0] bg-white transition-colors cursor-pointer"
               title="点击切换为旋转木马视图"
             >
               <span>切为木马</span>
@@ -328,7 +328,7 @@ export const HorizontalStepsScroller: React.FC<HorizontalStepsScrollerProps> = (
 
           {/* 动态点亮的翡翠色流转进度线 */}
           <motion.div
-            className="absolute top-[48px] h-[2.5px] bg-gradient-to-r from-[#059669] to-[#10b981] rounded-full z-0 pointer-events-none shadow-[0_0_6px_rgba(16,185,129,0.5)]"
+            className="absolute top-[48px] h-[2.5px] bg-gradient-to-r from-[#2b593f] to-[#2b593f] rounded-full z-0 pointer-events-none shadow-[0_0_6px_rgba(16,185,129,0.5)]"
             style={{
               left: '16.666%'
             }}
@@ -363,11 +363,11 @@ export const HorizontalStepsScroller: React.FC<HorizontalStepsScrollerProps> = (
                 {/* 顶部时间戳胶囊 */}
                 <div className="h-5 flex items-center justify-center mb-1">
                   {isCurrent ? (
-                    <span className="text-[10px] tabular-nums font-black text-[#059669] bg-[#ecfdf5] border border-[#a7f3d0] px-2 py-0.5 rounded-full shadow-2xs whitespace-nowrap">
+                    <span className="text-[10px] tabular-nums font-black text-[#2b593f] bg-[#edf3ec] border border-[#c4dcbc] px-2 py-0.5 rounded-full shadow-2xs whitespace-nowrap">
                       {timeText}
                     </span>
                   ) : isCompleted ? (
-                    <span className="text-[8.5px] tabular-nums font-bold text-[#059669]/80 whitespace-nowrap">
+                    <span className="text-[8.5px] tabular-nums font-bold text-[#2b593f]/80 whitespace-nowrap">
                       {timeText}
                     </span>
                   ) : (
@@ -382,17 +382,17 @@ export const HorizontalStepsScroller: React.FC<HorizontalStepsScrollerProps> = (
                   {isCurrent ? (
                     <div className="relative flex items-center justify-center">
                       {/* 外层优雅的脉冲发光光圈 */}
-                      <span className="absolute -inset-1.5 rounded-full bg-[#10b981]/25 animate-ping pointer-events-none" />
-                      <div className="relative w-11 h-11 rounded-full bg-gradient-to-b from-[#1c1c1a] to-[#0c0c0b] text-white flex items-center justify-center ring-2 ring-[#059669] ring-offset-2 ring-offset-white shadow-md border border-white/15">
+                      <span className="absolute -inset-1.5 rounded-full bg-[#2b593f]/25 animate-ping pointer-events-none" />
+                      <div className="relative w-11 h-11 rounded-full bg-gradient-to-b from-[#1c1c1a] to-[#0c0c0b] text-white flex items-center justify-center ring-2 ring-[#2b593f] ring-offset-2 ring-offset-white shadow-md border border-white/15">
                         {renderCurrentStepIcon(idx)}
                       </div>
                     </div>
                   ) : isCompleted ? (
-                    <div className="w-6 h-6 rounded-full bg-[#059669] text-white flex items-center justify-center shadow-2xs border border-[#047857] transition-transform group-hover:scale-110">
+                    <div className="w-6 h-6 rounded-full bg-[#2b593f] text-white flex items-center justify-center shadow-2xs border border-[#244c35] transition-transform group-hover:scale-110">
                       <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                     </div>
                   ) : (
-                    <div className="w-5.5 h-5.5 rounded-full bg-[#f4f4f2] border border-[#d6d6ce] text-[#9c9a92] flex items-center justify-center text-[9px] tabular-nums font-bold transition group-hover:bg-[#ebebe7] group-hover:text-black">
+                    <div className="w-5.5 h-5.5 rounded-full bg-[#f7f7f5] border border-[#d6d6ce] text-[#9c9a92] flex items-center justify-center text-[9px] tabular-nums font-bold transition group-hover:bg-[#ebebe7] group-hover:text-black">
                       {idx + 1}
                     </div>
                   )}
@@ -405,7 +405,7 @@ export const HorizontalStepsScroller: React.FC<HorizontalStepsScrollerProps> = (
                       isCurrent
                         ? 'text-[12.5px] font-black text-obsidian tracking-tight'
                         : isCompleted
-                        ? 'text-[10px] font-bold text-[#059669]'
+                        ? 'text-[10px] font-bold text-[#2b593f]'
                         : 'text-[10px] font-medium text-[#7c7c75] group-hover:text-black'
                     }`}
                   >
@@ -414,7 +414,7 @@ export const HorizontalStepsScroller: React.FC<HorizontalStepsScrollerProps> = (
 
                   {/* 当前节点专属微标签 */}
                   {isCurrent && (
-                    <span className="text-[9px] font-bold text-[#ea580c] bg-[#fff7ed] border border-[#fed7aa] px-1.5 py-0.2 rounded-full mt-0.5 whitespace-nowrap shadow-2xs">
+                    <span className="text-[9px] font-bold text-[#a85b00] bg-[#fdf6e3] border border-[#f7e9c9] px-1.5 py-0.2 rounded-full mt-0.5 whitespace-nowrap shadow-2xs">
                       当前阶段
                     </span>
                   )}

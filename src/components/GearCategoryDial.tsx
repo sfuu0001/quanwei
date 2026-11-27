@@ -290,14 +290,14 @@ export const GearCategoryDial: React.FC<GearCategoryDialProps> = ({
         <button
           type="button"
           onClick={() => setIsCollapsed(false)}
-          className="flex items-center gap-1.5 px-2 py-1.5 bg-black/40 text-white rounded-xl border border-amber-500/80 shadow-[0_6px_20px_rgba(0,0,0,0.3)] backdrop-blur-xs hover:bg-black/60 transition-transform active:scale-95 cursor-pointer"
+          className="flex items-center gap-1.5 px-2 py-1.5 bg-black/40 text-white rounded-xl border border-[#c26d00]/80 shadow-[0_6px_20px_rgba(0,0,0,0.3)] backdrop-blur-xs hover:bg-black/60 transition-transform active:scale-95 cursor-pointer"
           title="展开齿轮选择器"
         >
-          <Cog className="w-3.5 h-3.5 text-amber-400 animate-spin" />
-          <span className="text-[10px] font-black text-amber-300 truncate max-w-[55px] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+          <Cog className="w-3.5 h-3.5 text-[#c99b3a] animate-spin" />
+          <span className="text-[10px] font-black text-[#dcbd7e] truncate max-w-[55px] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
             {subCategoryList[activeIndex]?.name || '齿轮'}
           </span>
-          <Maximize2 className="w-2.5 h-2.5 text-neutral-300" />
+          <Maximize2 className="w-2.5 h-2.5 text-[#D3D1CB]" />
         </button>
       </div>
     );
@@ -316,35 +316,35 @@ export const GearCategoryDial: React.FC<GearCategoryDialProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9, y: -6 }}
             transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-            className="absolute -top-2 left-0 w-[230px] sm:w-[250px] z-50 p-2.5 bg-neutral-950/95 text-white rounded-xl border border-rose-500 shadow-[0_12px_28px_rgba(244,63,94,0.4)] backdrop-blur-md"
+            className="absolute -top-2 left-0 w-[230px] sm:w-[250px] z-50 p-2.5 bg-[#001020]/95 text-white rounded-xl border border-[#ba1a1a] shadow-[0_12px_28px_rgba(244,63,94,0.4)] backdrop-blur-md"
           >
             <div className="flex items-start justify-between gap-1.5">
               <div className="flex items-center gap-1.5 min-w-0">
                 <span className="relative flex h-2.5 w-2.5 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#d4736d] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#ba1a1a]" />
                 </span>
                 <h4 className="text-[11px] font-black text-white flex items-center gap-1 truncate">
-                  <Cog className="w-3 h-3 text-rose-400 animate-spin shrink-0" />
+                  <Cog className="w-3 h-3 text-[#d4736d] animate-spin shrink-0" />
                   <span>齿轮极速切换 · 新手引导</span>
                 </h4>
               </div>
               <button
                 type="button"
                 onClick={handleDismissGuide}
-                className="w-4 h-4 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-300 flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                className="w-4 h-4 rounded-full bg-[#37352F] hover:bg-[#5A5854] text-[#D3D1CB] flex items-center justify-center cursor-pointer transition-colors shrink-0"
                 title="关闭"
               >
                 <X className="w-3 h-3" />
               </button>
             </div>
 
-            <p className="text-[10px] text-neutral-300 leading-relaxed mt-1.5 font-medium">
-              左侧齿轮选择器支持<strong className="text-amber-300 font-bold">即时换挡</strong>。在齿轮上<strong className="text-white font-bold">上下滑动</strong>，即可模拟实体机械按键即刻切换二级分类。
+            <p className="text-[10px] text-[#D3D1CB] leading-relaxed mt-1.5 font-medium">
+              左侧齿轮选择器支持<strong className="text-[#dcbd7e] font-bold">即时换挡</strong>。在齿轮上<strong className="text-white font-bold">上下滑动</strong>，即可模拟实体机械按键即刻切换二级分类。
             </p>
 
-            <div className="mt-2 p-1.5 bg-black/60 rounded-lg border border-neutral-800 flex items-center justify-between gap-1">
-              <div className="text-[9.5px] text-neutral-300 truncate">
+            <div className="mt-2 p-1.5 bg-black/60 rounded-lg border border-[#37352F] flex items-center justify-between gap-1">
+              <div className="text-[9.5px] text-[#D3D1CB] truncate">
                 👆 随滑随切 / 即刻生效
               </div>
               <div className="flex items-center gap-1 shrink-0">
@@ -352,14 +352,14 @@ export const GearCategoryDial: React.FC<GearCategoryDialProps> = ({
                   type="button"
                   onClick={handleRunDemo}
                   disabled={isDemoing}
-                  className="px-2 py-0.5 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-[9.5px] font-bold rounded border border-neutral-700 transition-colors cursor-pointer disabled:opacity-50"
+                  className="px-2 py-0.5 bg-[#37352F] hover:bg-[#5A5854] text-[#E2E2DF] text-[9.5px] font-bold rounded border border-[#5A5854] transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {isDemoing ? '...' : '试一试'}
                 </button>
                 <button
                   type="button"
                   onClick={handleDismissGuide}
-                  className="px-2 py-0.5 bg-rose-600 hover:bg-rose-500 text-white text-[9.5px] font-black rounded shadow-xs transition-colors cursor-pointer"
+                  className="px-2 py-0.5 bg-[#a01616] hover:bg-[#ba1a1a] text-white text-[9.5px] font-black rounded shadow-xs transition-colors cursor-pointer"
                 >
                   知道了
                 </button>
@@ -380,21 +380,21 @@ export const GearCategoryDial: React.FC<GearCategoryDialProps> = ({
         }}
         className={`relative w-full h-[min(504px,calc(100vh-130px))] flex flex-col border transition duration-slow ${
           showNoviceGuide
-            ? 'ring-2 ring-rose-500/30'
+            ? 'ring-2 ring-[#ba1a1a]/30'
             : theme === 'dark'
-            ? 'hover:border-amber-400/50 shadow-[0_4px_16px_rgba(0,0,0,0.2)]'
-            : 'hover:border-amber-400/80 shadow-[0_4px_16px_rgba(0,0,0,0.06)]'
+            ? 'hover:border-[#c99b3a]/50 shadow-[0_4px_16px_rgba(0,0,0,0.2)]'
+            : 'hover:border-[#c99b3a]/80 shadow-[0_4px_16px_rgba(0,0,0,0.06)]'
         } overflow-hidden`}
       >
         {/* Chassis Top Bar */}
-        <div className={`px-1 sm:px-1.5 py-1 shrink-0 ${theme === 'dark' ? 'bg-black/60 border-b border-white/20' : 'bg-neutral-50/90 border-b border-neutral-200'} flex items-center justify-between gap-0.5 sm:gap-1`}>
+        <div className={`px-1 sm:px-1.5 py-1 shrink-0 ${theme === 'dark' ? 'bg-black/60 border-b border-white/20' : 'bg-[#FCFCFB]/90 border-b border-[#E2E2DF]'} flex items-center justify-between gap-0.5 sm:gap-1`}>
           <div className="flex items-center gap-0.5 sm:gap-1 min-w-0">
             <Cog
-              className={`w-2.5 h-2.5 sm:w-3 sm:h-3 ${theme === 'dark' ? 'text-amber-400 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]' : 'text-amber-500'} shrink-0 transition-transform ${
+              className={`w-2.5 h-2.5 sm:w-3 sm:h-3 ${theme === 'dark' ? 'text-[#c99b3a] drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]' : 'text-[#c26d00]'} shrink-0 transition-transform ${
                 isDragging ? 'animate-spin' : ''
               }`}
             />
-            <span className={`text-[9px] sm:text-[10px] font-bold ${theme === 'dark' ? 'text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]' : 'text-neutral-900'} tracking-tight truncate`}>
+            <span className={`text-[9px] sm:text-[10px] font-bold ${theme === 'dark' ? 'text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]' : 'text-[#111827]'} tracking-tight truncate`}>
               2级分类
             </span>
           </div>
@@ -409,8 +409,8 @@ export const GearCategoryDial: React.FC<GearCategoryDialProps> = ({
               }}
               className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded flex items-center justify-center transition-colors cursor-pointer ${
                 isAudioOff
-                  ? (theme === 'dark' ? 'bg-black/40 text-neutral-400 hover:text-neutral-200' : 'bg-neutral-200/80 text-neutral-400 hover:text-neutral-600')
-                  : (theme === 'dark' ? 'bg-black/40 text-amber-400 hover:text-amber-300' : 'bg-amber-100 text-amber-700 hover:bg-amber-200')
+                  ? (theme === 'dark' ? 'bg-black/40 text-[#A8A6A1] hover:text-[#E2E2DF]' : 'bg-[#E2E2DF]/80 text-[#A8A6A1] hover:text-[#71767B]')
+                  : (theme === 'dark' ? 'bg-black/40 text-[#c99b3a] hover:text-[#dcbd7e]' : 'bg-[#f7e9c9] text-[#8f4d00] hover:bg-[#ecd9a8]')
               }`}
               title={isAudioOff ? '开启机械按键音效' : '关闭机械按键音效'}
             >
@@ -418,12 +418,12 @@ export const GearCategoryDial: React.FC<GearCategoryDialProps> = ({
             </button>
 
             {/* Step Arrows */}
-            <div className={`flex items-center ${theme === 'dark' ? 'bg-black/40 rounded border border-white/15' : 'bg-neutral-100 rounded border border-neutral-300'} p-0.2`}>
+            <div className={`flex items-center ${theme === 'dark' ? 'bg-black/40 rounded border border-white/15' : 'bg-[#F6F6F4] rounded border border-[#D3D1CB]'} p-0.2`}>
               <button
                 type="button"
                 onClick={handleStepUp}
                 disabled={activeIndex <= 0}
-                className={`w-3 h-3 sm:w-3.5 sm:h-3.5 flex items-center justify-center ${theme === 'dark' ? 'text-neutral-300 hover:text-white' : 'text-neutral-700 hover:text-black'} disabled:opacity-20 transition-colors cursor-pointer`}
+                className={`w-3 h-3 sm:w-3.5 sm:h-3.5 flex items-center justify-center ${theme === 'dark' ? 'text-[#D3D1CB] hover:text-white' : 'text-[#5A5854] hover:text-black'} disabled:opacity-20 transition-colors cursor-pointer`}
                 title="上一个 (▲)"
               >
                 <ChevronUp className="w-2 h-2 sm:w-2.5 sm:h-2.5" />
@@ -432,7 +432,7 @@ export const GearCategoryDial: React.FC<GearCategoryDialProps> = ({
                 type="button"
                 onClick={handleStepDown}
                 disabled={activeIndex >= subCategoryList.length - 1}
-                className={`w-3 h-3 sm:w-3.5 sm:h-3.5 flex items-center justify-center ${theme === 'dark' ? 'text-neutral-300 hover:text-white' : 'text-neutral-700 hover:text-black'} disabled:opacity-20 transition-colors cursor-pointer`}
+                className={`w-3 h-3 sm:w-3.5 sm:h-3.5 flex items-center justify-center ${theme === 'dark' ? 'text-[#D3D1CB] hover:text-white' : 'text-[#5A5854] hover:text-black'} disabled:opacity-20 transition-colors cursor-pointer`}
                 title="下一个 (▼)"
               >
                 <ChevronDown className="w-2 h-2 sm:w-2.5 sm:h-2.5" />
@@ -443,7 +443,7 @@ export const GearCategoryDial: React.FC<GearCategoryDialProps> = ({
             <button
               type="button"
               onClick={() => setIsCollapsed(true)}
-              className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded ${theme === 'dark' ? 'bg-black/40 hover:bg-black/60 text-neutral-300 hover:text-white' : 'bg-neutral-200/80 hover:bg-neutral-300 text-neutral-600 hover:text-neutral-900'} flex items-center justify-center transition-colors cursor-pointer`}
+              className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded ${theme === 'dark' ? 'bg-black/40 hover:bg-black/60 text-[#D3D1CB] hover:text-white' : 'bg-[#E2E2DF]/80 hover:bg-[#D3D1CB] text-[#71767B] hover:text-[#111827]'} flex items-center justify-center transition-colors cursor-pointer`}
               title="折叠齿轮机"
             >
               <Minimize2 className="w-2 h-2 sm:w-2.5 sm:h-2.5" />
@@ -464,11 +464,11 @@ export const GearCategoryDial: React.FC<GearCategoryDialProps> = ({
           className="relative flex-1 min-h-0 bg-transparent cursor-grab active:cursor-grabbing overflow-hidden select-none touch-none overscroll-contain flex"
         >
           {/* Center Active Optical Reticle */}
-          <div className={`absolute top-1/2 -translate-y-1/2 left-0 right-0 h-[36px] ${theme === 'dark' ? 'bg-amber-500/15 border-y border-amber-400/80 shadow-[0_0_12px_rgba(245,158,11,0.25)]' : 'bg-amber-500/10 border-y border-amber-400/60'} pointer-events-none z-10 flex items-center justify-between px-1.5`}>
+          <div className={`absolute top-1/2 -translate-y-1/2 left-0 right-0 h-[36px] ${theme === 'dark' ? 'bg-[#c26d00]/15 border-y border-[#c99b3a]/80 shadow-[0_0_12px_rgba(245,158,11,0.25)]' : 'bg-[#c26d00]/10 border-y border-[#c99b3a]/60'} pointer-events-none z-10 flex items-center justify-between px-1.5`}>
             <div className="flex items-center gap-0.5">
-              <div className="w-0.8 h-2 rounded-full bg-amber-500 animate-pulse shadow-[0_0_4px_rgba(245,158,11,0.8)]" />
+              <div className="w-0.8 h-2 rounded-full bg-[#c26d00] animate-pulse shadow-[0_0_4px_rgba(245,158,11,0.8)]" />
             </div>
-            <div className={`text-[8px] tabular-nums font-bold ${theme === 'dark' ? 'text-amber-300 bg-black/50 border-amber-500/40' : 'text-amber-800 bg-white/90 border-amber-300 shadow-2xs'} px-1 py-0.2 rounded border`}>
+            <div className={`text-[8px] tabular-nums font-bold ${theme === 'dark' ? 'text-[#dcbd7e] bg-black/50 border-[#c26d00]/40' : 'text-[#7a4200] bg-white/90 border-[#dcbd7e] shadow-2xs'} px-1 py-0.2 rounded border`}>
               {activeIndex + 1}/{subCategoryList.length}
             </div>
           </div>
@@ -512,8 +512,8 @@ export const GearCategoryDial: React.FC<GearCategoryDialProps> = ({
                     onClick={() => selectIndex(idx, true)}
                     className={`w-full flex items-center justify-between px-1 sm:px-1.5 rounded-lg text-left transition-colors cursor-pointer select-none ${
                       isSelected
-                        ? (theme === 'dark' ? 'text-white font-black' : 'bg-amber-100/90 text-neutral-900 font-bold border border-amber-300/80 shadow-2xs')
-                        : (theme === 'dark' ? 'text-white/80 hover:text-white font-semibold' : 'text-neutral-700 hover:text-neutral-950 font-medium')
+                        ? (theme === 'dark' ? 'text-white font-black' : 'bg-[#f7e9c9]/90 text-[#111827] font-bold border border-[#dcbd7e]/80 shadow-2xs')
+                        : (theme === 'dark' ? 'text-white/80 hover:text-white font-semibold' : 'text-[#5A5854] hover:text-[#001020] font-medium')
                     }`}
                   >
                     <div className="flex items-center gap-0.5 sm:gap-1 min-w-0">
@@ -524,8 +524,8 @@ export const GearCategoryDial: React.FC<GearCategoryDialProps> = ({
                         <span
                           className={`text-[10px] sm:text-[11px] truncate block ${
                             isSelected
-                              ? (theme === 'dark' ? 'text-amber-300 font-black drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]' : 'text-amber-950 font-bold')
-                              : (theme === 'dark' ? 'text-white font-bold drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]' : 'text-neutral-800 font-medium')
+                              ? (theme === 'dark' ? 'text-[#dcbd7e] font-black drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]' : 'text-[#5e3200] font-bold')
+                              : (theme === 'dark' ? 'text-white font-bold drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]' : 'text-[#37352F] font-medium')
                           }`}
                         >
                           {item.name}
@@ -538,8 +538,8 @@ export const GearCategoryDial: React.FC<GearCategoryDialProps> = ({
                         <span
                           className={`text-[8px] sm:text-[8.5px] tabular-nums px-0.8 sm:px-1 py-0.2 rounded-full font-bold shadow-xs ${
                             isSelected
-                              ? 'bg-amber-500 text-black'
-                              : (theme === 'dark' ? 'bg-black/50 text-white border border-white/20' : 'bg-neutral-100 text-neutral-700 border border-neutral-300')
+                              ? 'bg-[#c26d00] text-black'
+                              : (theme === 'dark' ? 'bg-black/50 text-white border border-white/20' : 'bg-[#F6F6F4] text-[#5A5854] border border-[#D3D1CB]')
                           }`}
                         >
                           {count}

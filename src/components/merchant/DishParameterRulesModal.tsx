@@ -739,9 +739,9 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
             const el = document.getElementById(elementId);
             if (el) {
               el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              el.classList.add('ring-2', 'ring-[#006d36]', 'bg-[#e6f4ea]/40');
+              el.classList.add('ring-2', 'ring-[#2b593f]', 'bg-[#e6f4ea]/40');
               setTimeout(() => {
-                el.classList.remove('ring-2', 'ring-[#006d36]', 'bg-[#e6f4ea]/40');
+                el.classList.remove('ring-2', 'ring-[#2b593f]', 'bg-[#e6f4ea]/40');
               }, 2000);
             }
           }, 120);
@@ -974,27 +974,27 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
       }}
     >
       <div
-        className="w-full max-w-[1600px] h-[95vh] max-h-[1050px] bg-[#fcf9f0] border border-[#d3d1cb] shadow-2xl flex flex-col overflow-hidden text-[#1a1c1b] font-['Manrope',sans-serif] relative"
+        className="w-full max-w-[1600px] h-[95vh] max-h-[1050px] bg-[#fcf9f0] border border-[#d3d1cb] shadow-2xl flex flex-col overflow-hidden text-[#111827] font-['Manrope',sans-serif] relative"
         onClick={(e) => e.stopPropagation()}
       >
         {/* 1. TOP CONTEXT HEADER BAR */}
-        <header className="h-14 sm:h-16 bg-[#ffffff]/95 backdrop-blur-md border-b border-[#e2e3e1] z-40 flex items-center justify-between px-4 sm:px-6 shadow-[0_1px_8px_rgba(0,0,0,0.04)] shrink-0">
+        <header className="h-14 sm:h-16 bg-[#ffffff]/95 backdrop-blur-md border-b border-[#e2e2df] z-40 flex items-center justify-between px-4 sm:px-6 shadow-[0_1px_8px_rgba(0,0,0,0.04)] shrink-0">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <div className="flex flex-col min-w-0">
-              <span className="font-headline-sm text-sm sm:text-base text-[#1a1c1b] font-bold tracking-tight truncate">
+              <span className="font-headline-sm text-sm sm:text-base text-[#111827] font-bold tracking-tight truncate">
                 URBAN RADAR · 工艺中台
               </span>
-              <span className="font-label-sm text-[10px] sm:text-[11px] text-[#787770] truncate">
+              <span className="font-label-sm text-[10px] sm:text-[11px] text-[#71767b] truncate">
                 餐品运营 / 菜品参数与运营规则配置
               </span>
             </div>
-            <div className="h-6 w-px bg-[#e2e3e1] hidden sm:block shrink-0" />
+            <div className="h-6 w-px bg-[#e2e2df] hidden sm:block shrink-0" />
             <div className="hidden sm:flex items-center gap-2 shrink-0">
               <div className="h-5 px-2 bg-[#e6f4ea] border border-[#a8dab5] rounded flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#006d36] animate-pulse" />
-                <span className="font-label-micro text-[9px] text-[#006d36] tabular-nums">RTK 5G · 18ms</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f] animate-pulse" />
+                <span className="font-label-micro text-[9px] text-[#2b593f] tabular-nums">RTK 5G · 18ms</span>
               </div>
-              <div className="h-5 px-2 bg-[#fff8e1] border border-[#fde68a] rounded flex items-center gap-1.5">
+              <div className="h-5 px-2 bg-[#fff8e1] border border-[#ecd9a8] rounded flex items-center gap-1.5">
                 <Lock className="w-3 h-3 text-[#d9730d]" />
                 <span className="font-label-micro text-[9px] text-[#d9730d] tabular-nums">HQ FRANCHISE LOCKED</span>
               </div>
@@ -1002,10 +1002,10 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <div className="hidden md:flex items-center bg-[#f6f3eb] border border-[#d3d1cb] rounded px-2.5 py-1 text-[#787770]">
+            <div className="hidden md:flex items-center bg-[#f6f3eb] border border-[#d3d1cb] rounded px-2.5 py-1 text-[#71767b]">
               <Search className="w-3.5 h-3.5 mr-1" />
               <span className="font-label-sm text-[10.5px]">SKU / 编号 / 指令</span>
-              <span className="ml-3 font-label-micro text-[9px] border border-[#e2e3e1] px-1 rounded bg-[#ffffff]">
+              <span className="ml-3 font-label-micro text-[9px] border border-[#e2e2df] px-1 rounded bg-[#ffffff]">
                 ⌘K
               </span>
             </div>
@@ -1015,7 +1015,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
               onClick={() => {
                 showToast('正在调取云端策略中心最新参数...');
               }}
-              className="h-8 px-3 bg-[#f6f3eb] border border-[#d3d1cb] text-[#1a1c1b] rounded font-label-md text-xs hover:bg-[#ebe8df] transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="h-8 px-3 bg-[#f6f3eb] border border-[#d3d1cb] text-[#111827] rounded font-label-md text-xs hover:bg-[#ebe8df] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">执行同步</span>
@@ -1030,15 +1030,15 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
               <span>提交发布</span>
             </button>
 
-            <div className="h-6 w-px bg-[#e2e3e1] hidden sm:block" />
+            <div className="h-6 w-px bg-[#e2e2df] hidden sm:block" />
 
             <div className="hidden lg:flex items-center gap-2">
               <div className="w-7 h-7 rounded-full bg-[#000000] text-white flex items-center justify-center font-bold text-xs">
                 U
               </div>
               <div className="flex flex-col">
-                <span className="font-label-sm text-[10px] text-[#1a1c1b] leading-none font-bold">ENG-09</span>
-                <span className="font-label-micro text-[8px] text-[#787770]">工艺总架构</span>
+                <span className="font-label-sm text-[10px] text-[#111827] leading-none font-bold">ENG-09</span>
+                <span className="font-label-micro text-[8px] text-[#71767b]">工艺总架构</span>
               </div>
             </div>
 
@@ -1047,7 +1047,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
               onClick={() => {
                 if (requestDiscardConfirm()) onClose();
               }}
-              className="w-8 h-8 rounded flex items-center justify-center text-[#787770] hover:text-[#1a1c1b] hover:bg-[#ebe8df] transition-colors cursor-pointer ml-1"
+              className="w-8 h-8 rounded flex items-center justify-center text-[#71767b] hover:text-[#111827] hover:bg-[#ebe8df] transition-colors cursor-pointer ml-1"
               title="关闭"
             >
               <X className="w-4 h-4" />
@@ -1056,35 +1056,35 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
         </header>
 
         {/* 2. TOP CONTEXT BANNER & BREADCRUMB LOCK BAR */}
-        <div className="bg-[#fff8e1] px-4 py-1.5 border-b border-[#fde68a] flex items-center justify-between text-xs shrink-0 flex-wrap gap-2">
+        <div className="bg-[#fff8e1] px-4 py-1.5 border-b border-[#ecd9a8] flex items-center justify-between text-xs shrink-0 flex-wrap gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <Lock className="w-3.5 h-3.5 text-[#d9730d] shrink-0" />
             <span className="font-label-sm text-[11px] text-[#d9730d] font-bold shrink-0">
               HQ FRANCHISE LOCKED // 总部核心爆品强管控
             </span>
-            <span className="font-label-micro text-[9.5px] text-[#474741] bg-[#ffffff] px-2 py-0.5 rounded border border-[#fde68a]/60 truncate">
+            <span className="font-label-micro text-[9.5px] text-[#5a5854] bg-[#ffffff] px-2 py-0.5 rounded border border-[#ecd9a8]/60 truncate">
               全国统一定价 ¥{parseFloat(editPrice || '0').toFixed(2)} · 加盟商受控模式 · 仅开放运营风控阈值微调
             </span>
           </div>
-          <div className="hidden sm:flex items-center gap-4 text-[#787770] tabular-nums text-[10px] shrink-0 ml-auto">
+          <div className="hidden sm:flex items-center gap-4 text-[#71767b] tabular-nums text-[10px] shrink-0 ml-auto">
             <span>
-              PARAM-SYNC HASH: <strong className="text-[#1a1c1b]">SHA-256:7e9a0c4</strong>
+              PARAM-SYNC HASH: <strong className="text-[#111827]">SHA-256:7e9a0c4</strong>
             </span>
-            <span className="text-[#006d36] flex items-center gap-1 font-bold">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#006d36] animate-ping" />
+            <span className="text-[#2b593f] flex items-center gap-1 font-bold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f] animate-ping" />
               RTK-5G CAR-NODE-SZ49 ONLINE
             </span>
           </div>
         </div>
 
         {/* 3. PRODUCT HEADER WORKSTATION HUD CARD */}
-        <section className="bg-[#ffffff] p-4 sm:p-5 border-b border-[#e2e3e1] shadow-xs shrink-0">
+        <section className="bg-[#ffffff] p-4 sm:p-5 border-b border-[#e2e2df] shadow-xs shrink-0">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5 min-w-0">
               {/* Thumbnail with magnifier trigger */}
               <div
                 onClick={() => onPreviewZoom && onPreviewZoom(dish)}
-                className="relative group w-18 h-18 sm:w-20 sm:h-20 bg-[#f4f4f2] flex-shrink-0 overflow-hidden shadow-inner border border-[#d3d1cb] cursor-pointer"
+                className="relative group w-18 h-18 sm:w-20 sm:h-20 bg-[#f6f6f4] flex-shrink-0 overflow-hidden shadow-inner border border-[#d3d1cb] cursor-pointer"
                 title="点击查看高清实拍原图"
               >
                 <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
@@ -1104,47 +1104,47 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
               <div className="flex flex-col min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="font-headline-md text-base sm:text-lg text-[#1a1c1b] uppercase tracking-tight font-bold truncate">
+                  <h1 className="font-headline-md text-base sm:text-lg text-[#111827] uppercase tracking-tight font-bold truncate">
                     {dish.name}
                   </h1>
-                  <span className="font-label-sm text-[11px] text-[#787770] tabular-nums">
+                  <span className="font-label-sm text-[11px] text-[#71767b] tabular-nums">
                     {dish.enName || 'CHARCOAL WAGYU BURGER'}
                   </span>
                   <div className="h-5 px-2 bg-[#e6f4ea] border border-[#a8dab5] flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#006d36]" />
-                    <span className="font-label-micro text-[9px] text-[#006d36] font-bold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f]" />
+                    <span className="font-label-micro text-[9px] text-[#2b593f] font-bold">
                       {dish.available !== false ? '全渠道在售中' : '全网沽清中'}
                     </span>
                   </div>
                   <div className="h-5 px-2 bg-[#e5e2da] flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-[#474741]" />
-                    <span className="font-label-micro text-[9px] text-[#474741] font-bold">
+                    <Clock className="w-3 h-3 text-[#5a5854]" />
+                    <span className="font-label-micro text-[9px] text-[#5a5854] font-bold">
                       出餐约 {editPrepTime}
                     </span>
                   </div>
                 </div>
 
-                <div className="mt-1 flex items-center gap-4 flex-wrap text-xs text-[#474741]">
+                <div className="mt-1 flex items-center gap-4 flex-wrap text-xs text-[#5a5854]">
                   <div className="flex items-baseline gap-1">
-                    <span className="font-label-micro text-[9px] text-[#787770]">基准全国售价:</span>
+                    <span className="font-label-micro text-[9px] text-[#71767b]">基准全国售价:</span>
                     <span className="font-headline-sm text-sm font-bold text-[#000000]">
                       ¥{parseFloat(editPrice || '0').toFixed(2)}
                     </span>
-                    <span className="font-label-micro text-[9px] text-[#787770] line-through">
+                    <span className="font-label-micro text-[9px] text-[#71767b] line-through">
                       ¥{parseFloat(editOriginalPrice || '45').toFixed(2)}
                     </span>
                   </div>
-                  <div className="h-3 w-px bg-[#e2e3e1]" />
+                  <div className="h-3 w-px bg-[#e2e2df]" />
                   <div className="flex items-center gap-1">
-                    <span className="font-label-micro text-[9px] text-[#787770]">条码:</span>
-                    <span className="font-label-sm text-[10.5px] font-bold tabular-nums text-[#1a1c1b]">
+                    <span className="font-label-micro text-[9px] text-[#71767b]">条码:</span>
+                    <span className="font-label-sm text-[10.5px] font-bold tabular-nums text-[#111827]">
                       {editBarcode || '6972049182301'}
                     </span>
                   </div>
-                  <div className="h-3 w-px bg-[#e2e3e1] hidden sm:block" />
+                  <div className="h-3 w-px bg-[#e2e2df] hidden sm:block" />
                   <div className="hidden sm:flex items-center gap-1">
-                    <span className="font-label-micro text-[9px] text-[#787770]">温控槽位:</span>
-                    <span className="font-label-sm text-[10.5px] tabular-nums text-[#1a1c1b] font-semibold">
+                    <span className="font-label-micro text-[9px] text-[#71767b]">温控槽位:</span>
+                    <span className="font-label-sm text-[10.5px] tabular-nums text-[#111827] font-semibold">
                       GRILL-STATION #02 (230℃)
                     </span>
                   </div>
@@ -1154,20 +1154,20 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
             {/* Quick Telemetry Mini-Badges */}
             <div className="flex items-center gap-3 self-end lg:self-center shrink-0">
-              <div className="bg-[#f9f9f7] border border-[#e2e3e1] p-2 flex flex-col items-end shadow-inner min-w-[100px]">
-                <span className="font-label-micro text-[8.5px] text-[#787770]">当日实时出餐配额</span>
+              <div className="bg-[#fcfcfb] border border-[#e2e2df] p-2 flex flex-col items-end shadow-inner min-w-[100px]">
+                <span className="font-label-micro text-[8.5px] text-[#71767b]">当日实时出餐配额</span>
                 <div className="flex items-baseline gap-1">
-                  <span className="font-headline-sm text-sm text-[#006d36] font-bold">
+                  <span className="font-headline-sm text-sm text-[#2b593f] font-bold">
                     {dailyQuotaEnabled ? Math.max(0, dailyQuota - 12) : 38}
                   </span>
-                  <span className="font-label-micro text-[9px] text-[#787770]">
+                  <span className="font-label-micro text-[9px] text-[#71767b]">
                     / {dailyQuotaEnabled ? dailyQuota : 50} 份
                   </span>
                 </div>
               </div>
-              <div className="bg-[#f9f9f7] border border-[#e2e3e1] p-2 flex flex-col items-end shadow-inner min-w-[100px]">
-                <span className="font-label-micro text-[8.5px] text-[#787770]">风控熔断保护</span>
-                <span className="font-label-sm text-[10.5px] text-[#006d36] font-bold flex items-center gap-1 tabular-nums">
+              <div className="bg-[#fcfcfb] border border-[#e2e2df] p-2 flex flex-col items-end shadow-inner min-w-[100px]">
+                <span className="font-label-micro text-[8.5px] text-[#71767b]">风控熔断保护</span>
+                <span className="font-label-sm text-[10.5px] text-[#2b593f] font-bold flex items-center gap-1 tabular-nums">
                   <Shield className="w-3.5 h-3.5" /> ARM 待命
                 </span>
               </div>
@@ -1176,13 +1176,13 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
         </section>
 
         {/* 4. MASTER WORKBENCH: DUAL PANE ARCHITECTURE */}
-        <div className="flex-1 min-h-0 grid grid-cols-1 xl:grid-cols-12 overflow-hidden bg-[#f9f9f7]">
+        <div className="flex-1 min-h-0 grid grid-cols-1 xl:grid-cols-12 overflow-hidden bg-[#fcfcfb]">
           {/* LEFT CONFIGURATION WORKSPACE (8 COLUMNS) */}
-          <div className="xl:col-span-8 flex min-h-0 border-r border-[#e2e3e1] overflow-hidden bg-[#f9f9f7]">
+          <div className="xl:col-span-8 flex min-h-0 border-r border-[#e2e2df] overflow-hidden bg-[#fcfcfb]">
             {/* 方向一重构: 平铺模式的左侧垂直模块导航栏（scroll-spy 跟随 + 点击聚焦） */}
             {isTiledView && (
               <nav
-                className="w-[104px] shrink-0 bg-[#ffffff] border-r border-[#e2e3e1] p-1.5 space-y-1 overflow-y-auto hide-scrollbar"
+                className="w-[104px] shrink-0 bg-[#ffffff] border-r border-[#e2e2df] p-1.5 space-y-1 overflow-y-auto hide-scrollbar"
                 aria-label="配置模块导航"
               >
                 {MODULE_TABS.map((tab, ti) => {
@@ -1196,7 +1196,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                       type="button"
                       onClick={() => jumpToPane(tab.id as string)}
                       className={`w-full p-1.5 rounded-[3px] flex flex-col items-center gap-1 text-center transition-colors cursor-pointer relative ${
-                        isActive ? 'bg-[#000000] text-white' : 'text-[#474741] hover:bg-[#f4f4f2]'
+                        isActive ? 'bg-[#000000] text-white' : 'text-[#5a5854] hover:bg-[#f6f6f4]'
                       }`}
                       title={tab.label}
                     >
@@ -1212,13 +1212,13 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                     </button>
                   );
                 })}
-                <div className="pt-2 mt-1 border-t border-[#e2e3e1] flex flex-col gap-1">
+                <div className="pt-2 mt-1 border-t border-[#e2e2df] flex flex-col gap-1">
                   <button
                     type="button"
                     aria-pressed={!isTiledView}
                     onClick={() => setIsTiledView(false)}
                     className={`w-full py-1.5 rounded-[3px] flex flex-col items-center gap-0.5 text-[9.5px] font-bold transition-colors cursor-pointer ${
-                      !isTiledView ? 'bg-[#000000] text-white' : 'text-[#787770] hover:bg-[#f4f4f2]'
+                      !isTiledView ? 'bg-[#000000] text-white' : 'text-[#71767b] hover:bg-[#f6f6f4]'
                     }`}
                   >
                     <PanelRight className="w-3.5 h-3.5" />
@@ -1229,7 +1229,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                     aria-pressed={isTiledView}
                     onClick={() => setIsTiledView(true)}
                     className={`w-full py-1.5 rounded-[3px] flex flex-col items-center gap-0.5 text-[9.5px] font-bold transition-colors cursor-pointer ${
-                      isTiledView ? 'bg-[#000000] text-white' : 'text-[#787770] hover:bg-[#f4f4f2]'
+                      isTiledView ? 'bg-[#000000] text-white' : 'text-[#71767b] hover:bg-[#f6f6f4]'
                     }`}
                   >
                     <ListFilter className="w-3.5 h-3.5" />
@@ -1241,7 +1241,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
             <div className="flex-1 flex flex-col min-h-0 min-w-0">
             {/* TAB NAVIGATION SCROLL BAR */}
             {!isTiledView && (
-            <div className="bg-[#ffffff] p-2 border-b border-[#e2e3e1] shadow-xs flex items-center justify-between shrink-0 select-none">
+            <div className="bg-[#ffffff] p-2 border-b border-[#e2e2df] shadow-xs flex items-center justify-between shrink-0 select-none">
               <div className="flex items-center gap-1.5 overflow-x-auto py-0.5 hide-scrollbar flex-1 min-w-0">
                 {MODULE_TABS.map((tab) => {
                   const Icon = tab.icon;
@@ -1259,7 +1259,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                       className={`px-3 py-1.5 font-label-md text-xs transition-colors flex items-center gap-1.5 flex-shrink-0 cursor-pointer ${
                         isActive && !isTiledView
                           ? 'bg-[#000000] text-white shadow-sm'
-                          : 'bg-[#f4f4f2] text-[#1a1c1b] hover:bg-[#e5e2da]'
+                          : 'bg-[#f6f6f4] text-[#111827] hover:bg-[#e5e2da]'
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5" />
@@ -1280,10 +1280,10 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                 })}
               </div>
 
-              <div className="flex items-center pl-2 border-l border-[#e2e3e1] shrink-0 ml-1">
+              <div className="flex items-center pl-2 border-l border-[#e2e2df] shrink-0 ml-1">
                 {/* 方向补充: 平铺状态按钮修复 —— 由图标方钮升级为带文案的双态分段控件 */}
                 <div
-                  className="flex items-center bg-[#f4f4f2] border border-[#d3d1cb] p-0.5"
+                  className="flex items-center bg-[#f6f6f4] border border-[#d3d1cb] p-0.5"
                   role="group"
                   aria-label="表单视窗模式切换"
                 >
@@ -1294,7 +1294,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                     className={`h-7 px-2.5 flex items-center gap-1 font-label-md text-[11px] font-bold transition-colors cursor-pointer ${
                       !isTiledView
                         ? 'bg-[#000000] text-white shadow-sm'
-                        : 'text-[#787770] hover:text-[#1a1c1b] hover:bg-[#e5e2da]'
+                        : 'text-[#71767b] hover:text-[#111827] hover:bg-[#e5e2da]'
                     }`}
                     title="按模块分页查看，右侧预览跟随当前模块"
                   >
@@ -1308,7 +1308,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                     className={`h-7 px-2.5 flex items-center gap-1 font-label-md text-[11px] font-bold transition-colors cursor-pointer ${
                       isTiledView
                         ? 'bg-[#000000] text-white shadow-sm'
-                        : 'text-[#787770] hover:text-[#1a1c1b] hover:bg-[#e5e2da]'
+                        : 'text-[#71767b] hover:text-[#111827] hover:bg-[#e5e2da]'
                     }`}
                     title="8 个配置模块全部平铺展开，一次总览"
                   >
@@ -1324,25 +1324,25 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
             <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-6 text-xs hide-scrollbar">
               {/* SECTION 1: SPICE & FLAVOR */}
               {(isTiledView || activeTab === 'parameters') && (
-                <div id="tab-pane-spice-flavor" className="bg-[#ffffff] p-5 border border-[#e2e3e1] shadow-xs space-y-4">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#e2e3e1] bg-[#f9f9f7] p-2.5">
+                <div id="tab-pane-spice-flavor" className="bg-[#ffffff] p-5 border border-[#e2e2df] shadow-xs space-y-4">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#e2e2df] bg-[#fcfcfb] p-2.5">
                     <div className="flex items-center gap-2">
                       <Flame className="w-4 h-4 text-[#ba1a1a]" />
-                      <span className="font-headline-sm text-sm uppercase text-[#1a1c1b] font-bold">
+                      <span className="font-headline-sm text-sm uppercase text-[#111827] font-bold">
                         01. 默认推荐辣度与风味口感池
                       </span>
-                      <span className="font-label-micro text-[9px] text-[#787770] tabular-nums">
+                      <span className="font-label-micro text-[9px] text-[#71767b] tabular-nums">
                         SPICINESS & FLAVOR ATTRIBUTES
                       </span>
                     </div>
-                    <span className="font-label-micro text-[9px] text-[#006d36] bg-[#e6f4ea] px-2 py-0.5 font-bold tabular-nums">
+                    <span className="font-label-micro text-[9px] text-[#2b593f] bg-[#e6f4ea] px-2 py-0.5 font-bold tabular-nums">
                       FRONTEND-SYNCED
                     </span>
                   </div>
 
                   {/* Spice Preset Radio Matrix */}
                   <div>
-                    <label className="font-label-sm text-xs text-[#474741] block mb-2 font-bold">
+                    <label className="font-label-sm text-xs text-[#5a5854] block mb-2 font-bold">
                       默认推荐辣度 (DEFAULT PRESET LEVEL):
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center" id="spice-preset-group">
@@ -1362,12 +1362,12 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                             className={`p-3 font-label-sm text-xs flex flex-col items-center gap-1 transition cursor-pointer border ${
                               isCur
                                 ? 'bg-[#000000] text-white border-[#000000] shadow-sm'
-                                : 'bg-[#f4f4f2] hover:bg-[#e5e2da] text-[#1a1c1b] border-[#e2e3e1]'
+                                : 'bg-[#f6f6f4] hover:bg-[#e5e2da] text-[#111827] border-[#e2e2df]'
                             }`}
                           >
-                            <item.icon className={`w-4 h-4 ${isCur ? 'text-[#ffb782]' : 'text-[#787770]'}`} />
+                            <item.icon className={`w-4 h-4 ${isCur ? 'text-[#ffb782]' : 'text-[#71767b]'}`} />
                             <span className="font-bold">{item.label}</span>
-                            <span className="font-label-micro text-[8.5px] tabular-nums text-[#787770]">
+                            <span className="font-label-micro text-[8.5px] tabular-nums text-[#71767b]">
                               {item.shu}
                             </span>
                           </button>
@@ -1377,8 +1377,8 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                   </div>
 
                   {/* 【2026-11-09】出餐方式：新鲜现制 / 快速预制 */}
-                  <div className="pt-3 border-t border-[#e2e3e1]" id="preparation-mode-group">
-                    <label className="font-label-sm text-xs text-[#474741] block mb-2 font-bold">
+                  <div className="pt-3 border-t border-[#e2e2df]" id="preparation-mode-group">
+                    <label className="font-label-sm text-xs text-[#5a5854] block mb-2 font-bold">
                       出餐方式 (PREPARATION MODE):
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1396,16 +1396,16 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                             className={`p-3 text-left transition cursor-pointer border flex items-start gap-2 ${
                               isCur
                                 ? 'bg-[#000000] text-white border-[#000000] shadow-sm'
-                                : 'bg-[#f4f4f2] hover:bg-[#e5e2da] text-[#1a1c1b] border-[#e2e3e1]'
+                                : 'bg-[#f6f6f4] hover:bg-[#e5e2da] text-[#111827] border-[#e2e2df]'
                             }`}
                           >
-                            <item.icon className={`w-4 h-4 mt-0.5 shrink-0 ${isCur ? 'text-[#ffb782]' : 'text-[#787770]'}`} />
+                            <item.icon className={`w-4 h-4 mt-0.5 shrink-0 ${isCur ? 'text-[#ffb782]' : 'text-[#71767b]'}`} />
                             <span className="min-w-0">
                               <span className="block font-bold text-xs">{item.label}</span>
                               <span className="block font-label-micro text-[8.5px] tabular-nums mt-0.5 opacity-70">
                                 {item.en}
                               </span>
-                              <span className={`block text-[10px] mt-1 leading-snug ${isCur ? 'text-white/80' : 'text-[#787770]'}`}>
+                              <span className={`block text-[10px] mt-1 leading-snug ${isCur ? 'text-white/80' : 'text-[#71767b]'}`}>
                                 {item.desc}
                               </span>
                             </span>
@@ -1413,20 +1413,20 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                         );
                       })}
                     </div>
-                    <p className="mt-1.5 text-[10px] text-[#787770] leading-snug">
+                    <p className="mt-1.5 text-[10px] text-[#71767b] leading-snug">
                       「快速预制」只用于出餐说明与备餐排程，不代表品质降级；随时可改回新鲜现制。
                     </p>
 
                     {/* 【2026-11-09】顾客端可见性开关：关掉则顾客完全不看到此选项 */}
-                    <div className="mt-3 p-3 bg-[#f9f9f7] border border-[#e2e3e1] flex items-start justify-between gap-3">
+                    <div className="mt-3 p-3 bg-[#fcfcfb] border border-[#e2e2df] flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-[#1a1c1b] flex items-center gap-1.5">
+                        <div className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
                           开放给顾客自选
-                          <span className="font-label-micro text-[8.5px] tabular-nums px-1 py-0.2 rounded-[2px] bg-[#e5e2da] text-[#474741]">
+                          <span className="font-label-micro text-[8.5px] tabular-nums px-1 py-0.2 rounded-[2px] bg-[#e5e2da] text-[#5a5854]">
                             {editPreparationSelectable ? 'SHOWN TO CUSTOMER' : 'HIDDEN'}
                           </span>
                         </div>
-                        <p className="text-[10px] text-[#787770] mt-1 leading-snug">
+                        <p className="text-[10px] text-[#71767b] mt-1 leading-snug">
                           开启后，顾客在菜品详情页可自行选择「新鲜现制 / 快速预制」；关闭则顾客端完全不显示此项，仅按上面的默认值内部处理。
                         </p>
                       </div>
@@ -1452,24 +1452,24 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                   {/* Customer Configurable Spicy Options Tag Pool */}
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <label className="font-label-sm text-xs text-[#474741] font-bold">
+                      <label className="font-label-sm text-xs text-[#5a5854] font-bold">
                         顾客前台可选辣度池 (CUSTOMER SELECTABLE OPTIONS):
                       </label>
-                      <span className="font-label-micro text-[9px] text-[#787770]">
+                      <span className="font-label-micro text-[9px] text-[#71767b]">
                         已选 {editSpicinessOptions.length} 项
                       </span>
                     </div>
-                    <div className="flex flex-wrap gap-2 p-3 bg-[#f9f9f7] border border-[#e2e3e1]">
+                    <div className="flex flex-wrap gap-2 p-3 bg-[#fcfcfb] border border-[#e2e2df]">
                       {editSpicinessOptions.map((tag) => (
                         <span
                           key={tag}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#ffffff] text-[#1a1c1b] font-label-sm text-xs border border-[#d3d1cb] shadow-xs"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#ffffff] text-[#111827] font-label-sm text-xs border border-[#d3d1cb] shadow-xs"
                         >
                           <span>{tag}</span>
                           <button
                             type="button"
                             onClick={() => setEditSpicinessOptions(editSpicinessOptions.filter((t) => t !== tag))}
-                            className="text-[#787770] hover:text-[#ba1a1a] cursor-pointer"
+                            className="text-[#71767b] hover:text-[#ba1a1a] cursor-pointer"
                           >
                             <X className="w-3 h-3" />
                           </button>
@@ -1490,7 +1490,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                             }
                           }}
                           placeholder="+ 添加新辣度标签"
-                          className="px-2.5 py-1 bg-[#ffffff] font-label-sm text-xs text-[#1a1c1b] outline-none border border-[#d3d1cb] focus:border-[#000000] w-36 shadow-xs"
+                          className="px-2.5 py-1 bg-[#ffffff] font-label-sm text-xs text-[#111827] outline-none border border-[#d3d1cb] focus:border-[#000000] w-36 shadow-xs"
                         />
                         <button
                           type="button"
@@ -1511,10 +1511,10 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                   {/* Master Flavors Segment —— 主理人口味风格标签（可增删改 + 可选中） */}
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <label className="font-label-sm text-xs text-[#474741] font-bold">
+                      <label className="font-label-sm text-xs text-[#5a5854] font-bold">
                         主理人口味风格标签 (MASTER TASTE PROFILES):
                       </label>
-                      <span className="font-label-micro text-[9px] text-[#787770] tabular-nums">
+                      <span className="font-label-micro text-[9px] text-[#71767b] tabular-nums">
                         可重命名 · 可删除 · 可新增
                       </span>
                     </div>
@@ -1529,13 +1529,13 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                             className={`flex items-center gap-1.5 border p-1.5 transition-colors ${
                               isSelected
                                 ? 'bg-[#000000] border-[#000000]'
-                                : 'bg-[#f4f4f2] border-[#e2e3e1] hover:bg-[#e5e2da]'
+                                : 'bg-[#f6f6f4] border-[#e2e2df] hover:bg-[#e5e2da]'
                             }`}
                           >
                             <button
                               type="button"
                               onClick={() => setFlavorImagePickerTarget(flavor)}
-                              className="w-7 h-7 shrink-0 border border-[#d3d1cb] bg-[#f4f4f2] overflow-hidden cursor-pointer hover:border-[#000000] transition-colors flex items-center justify-center"
+                              className="w-7 h-7 shrink-0 border border-[#d3d1cb] bg-[#f6f6f4] overflow-hidden cursor-pointer hover:border-[#000000] transition-colors flex items-center justify-center"
                               title="设置该口味的专属变体图片（从素材库选用，一次入库全店复用）"
                             >
                               {editFlavorOptionImages[flavor] ? (
@@ -1582,12 +1582,12 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                                   }
                                   if (e.key === 'Escape') setRenamingOptionIndex(null);
                                 }}
-                                className="flex-1 px-1.5 py-0.5 text-xs font-bold bg-white text-[#1a1c1b] border border-[#000000] outline-none"
+                                className="flex-1 px-1.5 py-0.5 text-xs font-bold bg-white text-[#111827] border border-[#000000] outline-none"
                               />
                             ) : (
                               <span
                                 className={`flex-1 font-bold text-xs truncate cursor-pointer ${
-                                  isSelected ? 'text-white' : 'text-[#1a1c1b]'
+                                  isSelected ? 'text-white' : 'text-[#111827]'
                                 }`}
                                 onDoubleClick={() => {
                                   setRenamingDraft(flavor);
@@ -1610,7 +1610,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                                   className={`w-6 h-6 flex items-center justify-center rounded transition-colors cursor-pointer shrink-0 ${
                                     isSelected
                                       ? 'text-white/80 hover:text-white hover:bg-white/10'
-                                      : 'text-[#787770] hover:text-[#1a1c1b] hover:bg-[#dcd9d1]'
+                                      : 'text-[#71767b] hover:text-[#111827] hover:bg-[#dcd9d1]'
                                   }`}
                                   title="重命名该口味风格"
                                 >
@@ -1696,27 +1696,27 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
               {/* SECTION 2: PRICE & CHANNEL DISCOUNTS */}
               {(isTiledView || activeTab === 'price_discount') && (
-                <div id="tab-pane-price-channel" className="bg-[#ffffff] p-5 border border-[#e2e3e1] shadow-xs space-y-4">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#e2e3e1] bg-[#f9f9f7] p-2.5">
+                <div id="tab-pane-price-channel" className="bg-[#ffffff] p-5 border border-[#e2e2df] shadow-xs space-y-4">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#e2e2df] bg-[#fcfcfb] p-2.5">
                     <div className="flex items-center gap-2">
                       <SlidersHorizontal className="w-4 h-4 text-[#000000]" />
-                      <span className="font-headline-sm text-sm uppercase text-[#1a1c1b] font-bold">
+                      <span className="font-headline-sm text-sm uppercase text-[#111827] font-bold">
                         02. 价格参数与全渠道立减配置
                       </span>
-                      <span className="font-label-micro text-[9px] text-[#787770] tabular-nums">
+                      <span className="font-label-micro text-[9px] text-[#71767b] tabular-nums">
                         PRICING TIERS & CHANNEL PROMOTIONS
                       </span>
                     </div>
-                    <span className="font-label-micro text-[9px] text-[#d9730d] bg-[#fff8e1] border border-[#fde68a] px-2 py-0.5 font-bold tabular-nums">
+                    <span className="font-label-micro text-[9px] text-[#d9730d] bg-[#fff8e1] border border-[#ecd9a8] px-2 py-0.5 font-bold tabular-nums">
                       HQ LOCKED TIERS
                     </span>
                   </div>
 
                   {/* Base Price Triple Group */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <div className="bg-[#f9f9f7] p-3.5 border border-[#e2e3e1] shadow-inner space-y-1">
+                    <div className="bg-[#fcfcfb] p-3.5 border border-[#e2e2df] shadow-inner space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="font-label-sm text-xs text-[#787770]">全国统一定价</span>
+                        <span className="font-label-sm text-xs text-[#71767b]">全国统一定价</span>
                         <span className="font-label-micro text-[8px] bg-[#000000] text-white px-1 tabular-nums">
                           CORE
                         </span>
@@ -1728,53 +1728,53 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                           step="0.1"
                           value={editPrice}
                           onChange={(e) => setEditPrice(e.target.value)}
-                          className="font-headline-lg text-xl font-bold text-[#1a1c1b] bg-transparent outline-none w-28"
+                          className="font-headline-lg text-xl font-bold text-[#111827] bg-transparent outline-none w-28"
                         />
-                        <span className="font-label-micro text-[9px] text-[#787770]">CNY / 份</span>
+                        <span className="font-label-micro text-[9px] text-[#71767b]">CNY / 份</span>
                       </div>
-                      <p className="font-body-sm text-[10.5px] text-[#787770]">
+                      <p className="font-body-sm text-[10.5px] text-[#71767b]">
                         云端策略中心锁定，加盟节点不可上调
                       </p>
                     </div>
 
-                    <div className="bg-[#f9f9f7] p-3.5 border border-[#e2e3e1] shadow-inner space-y-1">
+                    <div className="bg-[#fcfcfb] p-3.5 border border-[#e2e2df] shadow-inner space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="font-label-sm text-xs text-[#787770]">划线原价 (STRIKETHROUGH)</span>
-                        <span className="font-label-micro text-[8px] text-[#787770] tabular-nums">DISPLAY</span>
+                        <span className="font-label-sm text-xs text-[#71767b]">划线原价 (STRIKETHROUGH)</span>
+                        <span className="font-label-micro text-[8px] text-[#71767b] tabular-nums">DISPLAY</span>
                       </div>
                       <div className="flex items-baseline gap-1">
-                        <span className="text-sm font-bold text-[#787770]">¥</span>
+                        <span className="text-sm font-bold text-[#71767b]">¥</span>
                         <input
                           type="number"
                           step="0.1"
                           value={editOriginalPrice}
                           onChange={(e) => setEditOriginalPrice(e.target.value)}
-                          className="font-headline-lg text-xl font-bold text-[#787770] line-through bg-transparent outline-none w-28"
+                          className="font-headline-lg text-xl font-bold text-[#71767b] line-through bg-transparent outline-none w-28"
                         />
-                        <span className="font-label-micro text-[9px] text-[#787770]">CNY</span>
+                        <span className="font-label-micro text-[9px] text-[#71767b]">CNY</span>
                       </div>
-                      <p className="font-body-sm text-[10.5px] text-[#787770]">
+                      <p className="font-body-sm text-[10.5px] text-[#71767b]">
                         展示于前台菜单及外卖应用立减前视窗
                       </p>
                     </div>
 
-                    <div className="bg-[#f9f9f7] p-3.5 border border-[#e2e3e1] shadow-inner space-y-1">
+                    <div className="bg-[#fcfcfb] p-3.5 border border-[#e2e2df] shadow-inner space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="font-label-sm text-xs text-[#787770]">竞品对比价 (ANCHOR)</span>
-                        <span className="font-label-micro text-[8px] text-[#787770] tabular-nums">MARKET</span>
+                        <span className="font-label-sm text-xs text-[#71767b]">竞品对比价 (ANCHOR)</span>
+                        <span className="font-label-micro text-[8px] text-[#71767b] tabular-nums">MARKET</span>
                       </div>
                       <div className="flex items-baseline gap-1">
-                        <span className="text-sm font-bold text-[#474741]">¥</span>
+                        <span className="text-sm font-bold text-[#5a5854]">¥</span>
                         <input
                           type="number"
                           step="0.1"
                           value={editPrevPrice}
                           onChange={(e) => setEditPrevPrice(e.target.value)}
-                          className="font-headline-lg text-xl font-bold text-[#474741] bg-transparent outline-none w-28"
+                          className="font-headline-lg text-xl font-bold text-[#5a5854] bg-transparent outline-none w-28"
                         />
-                        <span className="font-label-micro text-[9px] text-[#787770]">周边同级</span>
+                        <span className="font-label-micro text-[9px] text-[#71767b]">周边同级</span>
                       </div>
-                      <p className="font-body-sm text-[10.5px] text-[#787770]">
+                      <p className="font-body-sm text-[10.5px] text-[#71767b]">
                         商圈同级和牛类手工汉堡锚定均价
                       </p>
                     </div>
@@ -1796,8 +1796,8 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                     const tone = isZero
                       ? { bg: 'bg-[#fdecea]', bd: 'border-[#f09595]', tx: 'text-[#a32d2d]', chip: 'bg-[#f09595] text-white' }
                       : isRisk
-                        ? { bg: 'bg-[#fff8e1]', bd: 'border-[#fde68a]', tx: 'text-[#854f0b]', chip: 'bg-[#ef9f27] text-white' }
-                        : { bg: 'bg-[#f4f7f6]', bd: 'border-[#d3d1cb]', tx: 'text-[#1a1c1b]', chip: 'bg-[#006d36] text-white' };
+                        ? { bg: 'bg-[#fff8e1]', bd: 'border-[#ecd9a8]', tx: 'text-[#854f0b]', chip: 'bg-[#ef9f27] text-white' }
+                        : { bg: 'bg-[#f4f7f6]', bd: 'border-[#d3d1cb]', tx: 'text-[#111827]', chip: 'bg-[#2b593f] text-white' };
                     const origMissing = !(editOriginalPrice || '').trim() || orig <= 0;
                     const origInvalid = orig > 0 && orig <= base;
                     const applyDiscountRate = (r: number) => {
@@ -1827,34 +1827,34 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                         </div>
 
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
-                          <div className="bg-[#ffffff]/70 border border-[#e2e3e1] p-2.5 space-y-0.5">
-                            <span className="font-label-micro text-[9px] text-[#787770] block">外卖到手价</span>
+                          <div className="bg-[#ffffff]/70 border border-[#e2e2df] p-2.5 space-y-0.5">
+                            <span className="font-label-micro text-[9px] text-[#71767b] block">外卖到手价</span>
                             <span className={`font-headline-lg text-lg font-bold tabular-nums ${netDel <= 0 ? 'text-[#a32d2d]' : 'text-[#000000]'}`}>
                               ¥{netDel.toFixed(2)}
                             </span>
                           </div>
-                          <div className="bg-[#ffffff]/70 border border-[#e2e3e1] p-2.5 space-y-0.5">
-                            <span className="font-label-micro text-[9px] text-[#787770] block">堂食到手价</span>
+                          <div className="bg-[#ffffff]/70 border border-[#e2e2df] p-2.5 space-y-0.5">
+                            <span className="font-label-micro text-[9px] text-[#71767b] block">堂食到手价</span>
                             <span className={`font-headline-lg text-lg font-bold tabular-nums ${netDine <= 0 ? 'text-[#a32d2d]' : 'text-[#000000]'}`}>
                               ¥{netDine.toFixed(2)}
                             </span>
                           </div>
-                          <div className="bg-[#ffffff]/70 border border-[#e2e3e1] p-2.5 space-y-0.5">
-                            <span className="font-label-micro text-[9px] text-[#787770] block">综合折扣率</span>
+                          <div className="bg-[#ffffff]/70 border border-[#e2e2df] p-2.5 space-y-0.5">
+                            <span className="font-label-micro text-[9px] text-[#71767b] block">综合折扣率</span>
                             <span className="font-headline-lg text-lg font-bold tabular-nums text-[#000000]">
                               {rateText}
                             </span>
                           </div>
-                          <div className="bg-[#ffffff]/70 border border-[#e2e3e1] p-2.5 space-y-0.5">
-                            <span className="font-label-micro text-[9px] text-[#787770] block">毛利红线 ({marginFloorPercent}%)</span>
-                            <span className="font-headline-lg text-lg font-bold tabular-nums text-[#787770]">
+                          <div className="bg-[#ffffff]/70 border border-[#e2e2df] p-2.5 space-y-0.5">
+                            <span className="font-label-micro text-[9px] text-[#71767b] block">毛利红线 ({marginFloorPercent}%)</span>
+                            <span className="font-headline-lg text-lg font-bold tabular-nums text-[#71767b]">
                               ¥{marginFloor.toFixed(2)}
                             </span>
                           </div>
                         </div>
 
                         {(isZero || isRisk) && (
-                          <div className={`text-[11px] leading-relaxed p-2 border ${isZero ? 'bg-[#ffffff] border-[#f09595] text-[#a32d2d]' : 'bg-[#ffffff] border-[#fde68a] text-[#854f0b]'}`}>
+                          <div className={`text-[11px] leading-relaxed p-2 border ${isZero ? 'bg-[#ffffff] border-[#f09595] text-[#a32d2d]' : 'bg-[#ffffff] border-[#ecd9a8] text-[#854f0b]'}`}>
                             {isZero
                               ? '⚠️ 立减金额已大于或等于定价，到手价 ≤ 0。请立即下调立减金，否则该菜品无法参与外卖/堂食上单。'
                               : `⚠️ 到手价已低于定价 50% 的毛利红线（¥${marginFloor.toFixed(2)}），存在亏本售出风险。请复核渠道补贴策略。`}
@@ -1862,7 +1862,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                         )}
 
                         {(origMissing || origInvalid) && (
-                          <div className="text-[11px] leading-relaxed p-2 bg-[#ffffff] border border-[#fde68a] text-[#854f0b]">
+                          <div className="text-[11px] leading-relaxed p-2 bg-[#ffffff] border border-[#ecd9a8] text-[#854f0b]">
                             {origMissing
                               ? '⚠️ 合规提示：未填写「划线原价」。电商平台要求划线价必须有真实成交依据，建议填写历史售价或直接留空，避免虚构原价违规。'
                               : `⚠️ 合规提示：划线原价（¥${orig.toFixed(2)}）不高于全国统一定价（¥${base.toFixed(2)}），构成虚构原价风险，请上调划线价或下调定价。`}
@@ -1870,25 +1870,25 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                         )}
 
                         <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                          <span className="font-label-micro text-[9px] text-[#787770]">智能定价助手:</span>
+                          <span className="font-label-micro text-[9px] text-[#71767b]">智能定价助手:</span>
                           <button
                             type="button"
                             onClick={() => applyDiscountRate(0.85)}
-                            className="h-6 px-2.5 bg-[#ffffff] border border-[#d3d1cb] hover:border-[#000000] text-[#1a1c1b] font-label-micro text-[10px] font-bold cursor-pointer transition-colors"
+                            className="h-6 px-2.5 bg-[#ffffff] border border-[#d3d1cb] hover:border-[#000000] text-[#111827] font-label-micro text-[10px] font-bold cursor-pointer transition-colors"
                           >
                             一键 8.5 折
                           </button>
                           <button
                             type="button"
                             onClick={() => applyDiscountRate(0.9)}
-                            className="h-6 px-2.5 bg-[#ffffff] border border-[#d3d1cb] hover:border-[#000000] text-[#1a1c1b] font-label-micro text-[10px] font-bold cursor-pointer transition-colors"
+                            className="h-6 px-2.5 bg-[#ffffff] border border-[#d3d1cb] hover:border-[#000000] text-[#111827] font-label-micro text-[10px] font-bold cursor-pointer transition-colors"
                           >
                             一键 9 折
                           </button>
                           <button
                             type="button"
                             onClick={applyRoundDown}
-                            className="h-6 px-2.5 bg-[#ffffff] border border-[#d3d1cb] hover:border-[#000000] text-[#1a1c1b] font-label-micro text-[10px] font-bold cursor-pointer transition-colors"
+                            className="h-6 px-2.5 bg-[#ffffff] border border-[#d3d1cb] hover:border-[#000000] text-[#111827] font-label-micro text-[10px] font-bold cursor-pointer transition-colors"
                           >
                             一键抹零到整数
                           </button>
@@ -1900,7 +1900,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                               setEditOriginalPrice(String(dish.originalPrice ?? ''));
                               showToast('价格与立减参数已还原为云端初始值');
                             }}
-                            className="h-6 px-2.5 bg-[#f9f9f7] border border-[#d3d1cb] hover:border-[#000000] text-[#787770] font-label-micro text-[10px] font-bold cursor-pointer transition-colors ml-auto"
+                            className="h-6 px-2.5 bg-[#fcfcfb] border border-[#d3d1cb] hover:border-[#000000] text-[#71767b] font-label-micro text-[10px] font-bold cursor-pointer transition-colors ml-auto"
                           >
                             还原本品价格参数
                           </button>
@@ -1911,12 +1911,12 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
                   {/* Channel Independent Instant Discount */}
                   <div className="space-y-3 pt-2">
-                    <span className="font-label-sm text-xs text-[#474741] block font-bold">
+                    <span className="font-label-sm text-xs text-[#5a5854] block font-bold">
                       全渠道独立立减补贴与到手价结算 (CHANNEL SPECIFIC DEDUCTION)
                     </span>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {/* Delivery Channel */}
-                      <div className="p-4 bg-[#f9f9f7] border border-[#e2e3e1] space-y-2.5 shadow-xs">
+                      <div className="p-4 bg-[#fcfcfb] border border-[#e2e2df] space-y-2.5 shadow-xs">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             <Bike className="w-4 h-4 text-[#000000]" />
@@ -1924,12 +1924,12 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                               外卖配送渠道 (DELIVERY)
                             </span>
                           </div>
-                          <span className="font-label-micro text-[9px] text-[#006d36] bg-[#e6f4ea] px-1.5 py-0.5 font-bold">
+                          <span className="font-label-micro text-[9px] text-[#2b593f] bg-[#e6f4ea] px-1.5 py-0.5 font-bold">
                             通道开启
                           </span>
                         </div>
                         <div className="flex items-center justify-between pt-1">
-                          <span className="font-body-md text-xs text-[#474741]">专享立减金:</span>
+                          <span className="font-body-md text-xs text-[#5a5854]">专享立减金:</span>
                           <div className="flex items-center gap-1">
                             <span className="font-label-sm text-xs text-[#ba1a1a] font-bold">- ¥</span>
                             <input
@@ -1941,7 +1941,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                             />
                           </div>
                         </div>
-                        <div className="flex items-center justify-between text-[#787770] font-label-micro text-[10px] pt-1 border-t border-[#e2e3e1]">
+                        <div className="flex items-center justify-between text-[#71767b] font-label-micro text-[10px] pt-1 border-t border-[#e2e2df]">
                           <span>顾客到手参考价:</span>
                           <span className="text-[#000000] font-bold tabular-nums text-xs">
                             ¥{Math.max(0, parseFloat(editPrice || '0') - (parseFloat(editDeliveryDiscount) || 0)).toFixed(2)}
@@ -1950,7 +1950,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                       </div>
 
                       {/* Dine-In Channel */}
-                      <div className="p-4 bg-[#f9f9f7] border border-[#e2e3e1] space-y-2.5 shadow-xs">
+                      <div className="p-4 bg-[#fcfcfb] border border-[#e2e2df] space-y-2.5 shadow-xs">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             <Utensils className="w-4 h-4 text-[#000000]" />
@@ -1958,12 +1958,12 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                               餐车现场堂食 (TRUCK DINE-IN)
                             </span>
                           </div>
-                          <span className="font-label-micro text-[9px] text-[#006d36] bg-[#e6f4ea] px-1.5 py-0.5 font-bold">
+                          <span className="font-label-micro text-[9px] text-[#2b593f] bg-[#e6f4ea] px-1.5 py-0.5 font-bold">
                             通道开启
                           </span>
                         </div>
                         <div className="flex items-center justify-between pt-1">
-                          <span className="font-body-md text-xs text-[#474741]">专享立减金:</span>
+                          <span className="font-body-md text-xs text-[#5a5854]">专享立减金:</span>
                           <div className="flex items-center gap-1">
                             <span className="font-label-sm text-xs text-[#ba1a1a] font-bold">- ¥</span>
                             <input
@@ -1975,7 +1975,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                             />
                           </div>
                         </div>
-                        <div className="flex items-center justify-between text-[#787770] font-label-micro text-[10px] pt-1 border-t border-[#e2e3e1]">
+                        <div className="flex items-center justify-between text-[#71767b] font-label-micro text-[10px] pt-1 border-t border-[#e2e2df]">
                           <span>顾客到手参考价:</span>
                           <span className="text-[#000000] font-bold tabular-nums text-xs">
                             ¥{Math.max(0, parseFloat(editPrice || '0') - (parseFloat(editDineInDiscount) || 0)).toFixed(2)}
@@ -1989,24 +1989,24 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
               {/* SECTION 3: RISK & FLOW CONTROL */}
               {(isTiledView || activeTab === 'operating_rules') && (
-                <div id="tab-pane-risk-flow" className="bg-[#ffffff] p-5 border border-[#e2e3e1] shadow-xs space-y-4">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#e2e3e1] bg-[#f9f9f7] p-2.5">
+                <div id="tab-pane-risk-flow" className="bg-[#ffffff] p-5 border border-[#e2e2df] shadow-xs space-y-4">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#e2e2df] bg-[#fcfcfb] p-2.5">
                     <div className="flex items-center gap-2">
                       <Shield className="w-4 h-4 text-[#ba1a1a]" />
-                      <span className="font-headline-sm text-sm uppercase text-[#1a1c1b] font-bold">
+                      <span className="font-headline-sm text-sm uppercase text-[#111827] font-bold">
                         03. 流动餐车全渠道供售通断与限流风控矩阵
                       </span>
                       <span className="font-label-micro text-[9px] text-[#ba1a1a] font-bold tabular-nums">
                         CRITICAL DEFENSE ENGINE
                       </span>
                     </div>
-                    <span className="font-label-micro text-[9px] text-[#006d36] bg-[#e6f4ea] px-2 py-0.5 font-bold tabular-nums">
+                    <span className="font-label-micro text-[9px] text-[#2b593f] bg-[#e6f4ea] px-2 py-0.5 font-bold tabular-nums">
                       AUTO-REGULATING
                     </span>
                   </div>
 
                   {/* 方向二: 毛利红线比例可配置 */}
-                  <div className="flex items-center justify-between gap-2 p-2.5 bg-[#fff8e1] border border-[#fde68a]">
+                  <div className="flex items-center justify-between gap-2 p-2.5 bg-[#fff8e1] border border-[#ecd9a8]">
                     <div className="min-w-0">
                       <div className="font-label-sm text-xs font-bold text-[#854f0b]">毛利红线比例 (MARGIN FLOOR)</div>
                       <div className="text-[10px] text-[#854f0b]/80 leading-snug">
@@ -2031,16 +2031,16 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
                   {/* Channel Circuit Breakers */}
                   <div>
-                    <label className="font-label-sm text-xs text-[#474741] block mb-2 font-bold">
+                    <label className="font-label-sm text-xs text-[#5a5854] block mb-2 font-bold">
                       三端渠道独立供售切断器 (CHANNEL CIRCUIT BREAKERS):
                     </label>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                      <div className="p-3 bg-[#f9f9f7] border border-[#e2e3e1] flex items-center justify-between">
+                      <div className="p-3 bg-[#fcfcfb] border border-[#e2e2df] flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <Bike className="w-4 h-4 text-[#006d36]" />
+                          <Bike className="w-4 h-4 text-[#2b593f]" />
                           <div className="flex flex-col">
                             <span className="font-body-md text-xs font-bold">外卖专送渠道</span>
-                            <span className="font-label-micro text-[8.5px] text-[#787770]">
+                            <span className="font-label-micro text-[8.5px] text-[#71767b]">
                               MEITUAN / ELEME
                             </span>
                           </div>
@@ -2056,12 +2056,12 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                         />
                       </div>
 
-                      <div className="p-3 bg-[#f9f9f7] border border-[#e2e3e1] flex items-center justify-between">
+                      <div className="p-3 bg-[#fcfcfb] border border-[#e2e2df] flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <Utensils className="w-4 h-4 text-[#006d36]" />
+                          <Utensils className="w-4 h-4 text-[#2b593f]" />
                           <div className="flex flex-col">
                             <span className="font-body-md text-xs font-bold">餐车现场堂食</span>
-                            <span className="font-label-micro text-[8.5px] text-[#787770]">
+                            <span className="font-label-micro text-[8.5px] text-[#71767b]">
                               ON-SITE COUNTER
                             </span>
                           </div>
@@ -2077,12 +2077,12 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                         />
                       </div>
 
-                      <div className="p-3 bg-[#f9f9f7] border border-[#e2e3e1] flex items-center justify-between">
+                      <div className="p-3 bg-[#fcfcfb] border border-[#e2e2df] flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <ShoppingBag className="w-4 h-4 text-[#006d36]" />
+                          <ShoppingBag className="w-4 h-4 text-[#2b593f]" />
                           <div className="flex flex-col">
                             <span className="font-body-md text-xs font-bold">预约到车自提</span>
-                            <span className="font-label-micro text-[8.5px] text-[#787770]">
+                            <span className="font-label-micro text-[8.5px] text-[#71767b]">
                               PRE-ORDER PICKUP
                             </span>
                           </div>
@@ -2102,13 +2102,13 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
                   {/* Dual Slider Control Matrix */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="bg-[#f9f9f7] p-3.5 border border-[#e2e3e1] shadow-inner space-y-2">
+                    <div className="bg-[#fcfcfb] p-3.5 border border-[#e2e2df] shadow-inner space-y-2">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
                           <Radio className="w-3.5 h-3.5 text-[#ba1a1a]" />
                           <span className="font-headline-sm text-xs font-bold">15分钟峰值限流保护</span>
                         </div>
-                        <span className="tabular-nums font-bold text-[#1a1c1b] text-xs">
+                        <span className="tabular-nums font-bold text-[#111827] text-xs">
                           {peakThrottleLimit} 份 / 15m
                         </span>
                       </div>
@@ -2121,18 +2121,18 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                         onChange={(e) => setPeakThrottleLimit(Number(e.target.value))}
                         className="w-full accent-black cursor-pointer"
                       />
-                      <p className="font-body-sm text-[10px] text-[#787770]">
+                      <p className="font-body-sm text-[10px] text-[#71767b]">
                         当15分钟内涌入订单达到阈值时，自动触发前台出餐排队延时提示与降频限单
                       </p>
                     </div>
 
-                    <div className="bg-[#f9f9f7] p-3.5 border border-[#e2e3e1] shadow-inner space-y-2">
+                    <div className="bg-[#fcfcfb] p-3.5 border border-[#e2e2df] shadow-inner space-y-2">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
                           <AlertCircle className="w-3.5 h-3.5 text-[#d9730d]" />
                           <span className="font-headline-sm text-xs font-bold">安全库存自动沽清</span>
                         </div>
-                        <span className="tabular-nums font-bold text-[#1a1c1b] text-xs">
+                        <span className="tabular-nums font-bold text-[#111827] text-xs">
                           ≤ {autoSoldOutThreshold} 份触发
                         </span>
                       </div>
@@ -2144,7 +2144,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                         onChange={(e) => setAutoSoldOutThreshold(Number(e.target.value))}
                         className="w-full accent-black cursor-pointer"
                       />
-                      <p className="font-body-sm text-[10px] text-[#787770]">
+                      <p className="font-body-sm text-[10px] text-[#71767b]">
                         车载冷链储位低于阈值时，各渠道自动转为「库存紧张」并预警补给中心
                       </p>
                     </div>
@@ -2152,10 +2152,10 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
                   {/* Operational Risk Toggles */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
-                    <div className="flex items-center justify-between p-3 bg-[#f9f9f7] border border-[#e2e3e1]">
+                    <div className="flex items-center justify-between p-3 bg-[#fcfcfb] border border-[#e2e2df]">
                       <div className="flex flex-col">
                         <span className="font-body-md text-xs font-bold">晚市定时自动下架防过载</span>
-                        <span className="font-label-micro text-[9px] text-[#787770]">
+                        <span className="font-label-micro text-[9px] text-[#71767b]">
                           锁定每日结束营业前清算周期
                         </span>
                       </div>
@@ -2175,10 +2175,10 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between p-3 bg-[#f9f9f7] border border-[#e2e3e1]">
+                    <div className="flex items-center justify-between p-3 bg-[#fcfcfb] border border-[#e2e2df]">
                       <div className="flex flex-col">
                         <span className="font-body-md text-xs font-bold">单日限量供应配额控制</span>
-                        <span className="font-label-micro text-[9px] text-[#787770]">
+                        <span className="font-label-micro text-[9px] text-[#71767b]">
                           由中央物料配给箱每日定量直发
                         </span>
                       </div>
@@ -2198,10 +2198,10 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between p-3 bg-[#f9f9f7] border border-[#e2e3e1]">
+                    <div className="flex items-center justify-between p-3 bg-[#fcfcfb] border border-[#e2e2df]">
                       <div className="flex flex-col">
                         <span className="font-body-md text-xs font-bold">售罄自动推荐备选平替品</span>
-                        <span className="font-label-micro text-[9px] text-[#787770]">
+                        <span className="font-label-micro text-[9px] text-[#71767b]">
                           沽清时无缝弹窗推荐备选汉堡
                         </span>
                       </div>
@@ -2213,10 +2213,10 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                       />
                     </div>
 
-                    <div className="flex items-center justify-between p-3 bg-[#f9f9f7] border border-[#e2e3e1]">
+                    <div className="flex items-center justify-between p-3 bg-[#fcfcfb] border border-[#e2e2df]">
                       <div className="flex flex-col">
                         <span className="font-body-md text-xs font-bold">烤台超负荷动态延时补偿</span>
-                        <span className="font-label-micro text-[9px] text-[#787770]">
+                        <span className="font-label-micro text-[9px] text-[#71767b]">
                           测温超过260℃自动出餐延时 +3m
                         </span>
                       </div>
@@ -2233,14 +2233,14 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
               {/* SECTION 4: SPECIFICATION VARIANTS */}
               {(isTiledView || activeTab === 'variants') && (
-                <div id="tab-pane-spec-variants" className="bg-[#ffffff] p-5 border border-[#e2e3e1] shadow-xs space-y-4">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#e2e3e1] bg-[#f9f9f7] p-2.5">
+                <div id="tab-pane-spec-variants" className="bg-[#ffffff] p-5 border border-[#e2e2df] shadow-xs space-y-4">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#e2e2df] bg-[#fcfcfb] p-2.5">
                     <div className="flex items-center gap-2">
                       <Layers className="w-4 h-4 text-[#000000]" />
-                      <span className="font-headline-sm text-sm uppercase text-[#1a1c1b] font-bold">
+                      <span className="font-headline-sm text-sm uppercase text-[#111827] font-bold">
                         04. 多规格变体与独立定价矩阵
                       </span>
-                      <span className="font-label-micro text-[9px] text-[#787770] tabular-nums">
+                      <span className="font-label-micro text-[9px] text-[#71767b] tabular-nums">
                         PORTION & MULTI-SPECIFICATION MATRIX
                       </span>
                     </div>
@@ -2265,9 +2265,9 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                     </button>
                   </div>
 
-                  <div className="overflow-x-auto border border-[#e2e3e1]">
+                  <div className="overflow-x-auto border border-[#e2e2df]">
                     <table className="w-full text-left font-body-sm text-xs">
-                      <thead className="bg-[#f4f4f2] font-label-micro text-[9.5px] text-[#787770] border-b border-[#e2e3e1]">
+                      <thead className="bg-[#f6f6f4] font-label-micro text-[9.5px] text-[#71767b] border-b border-[#e2e2df]">
                         <tr>
                           <th className="p-2.5">规格编码</th>
                           <th className="p-2.5">规格名称</th>
@@ -2279,17 +2279,17 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                           <th className="p-2.5 text-right">默认推荐 / 操作</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#e2e3e1]">
+                      <tbody className="divide-y divide-[#e2e2df]">
                         {editVariants.map((v, i) => {
                           const isDefault = rightActiveVariantIndex === i;
                           return (
                             <tr
                               key={v.id || i}
                               className={`transition-colors ${
-                                isDefault ? 'bg-[#e6f4ea]/30 font-bold' : 'hover:bg-[#f9f9f7]'
+                                isDefault ? 'bg-[#e6f4ea]/30 font-bold' : 'hover:bg-[#fcfcfb]'
                               } ${v.available === false ? 'opacity-60' : ''}`}
                             >
-                              <td className="p-2.5 tabular-nums text-[11px] text-[#787770]">{v.id}</td>
+                              <td className="p-2.5 tabular-nums text-[11px] text-[#71767b]">{v.id}</td>
                               <td className="p-2.5">
                                 <input
                                   type="text"
@@ -2311,7 +2311,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                                     next[i].specRatio = e.target.value;
                                     setEditVariants(next);
                                   }}
-                                  className="text-[16px] md:text-xs text-[#474741] bg-transparent border-b border-dashed border-[#c8c7be] focus:border-[#000000] outline-none w-28 touch-manipulation"
+                                  className="text-[16px] md:text-xs text-[#5a5854] bg-transparent border-b border-dashed border-[#c8c7be] focus:border-[#000000] outline-none w-28 touch-manipulation"
                                 />
                               </td>
                               <td className="p-2.5 tabular-nums">
@@ -2332,7 +2332,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                               {/* 方向补充: 按份售卖参数（一份 N 串/份 · 最低加购 M） */}
                               <td className="p-2.5">
                                 <div className="flex items-center gap-1">
-                                  <span className="text-[9.5px] text-[#787770] shrink-0">一份</span>
+                                  <span className="text-[9.5px] text-[#71767b] shrink-0">一份</span>
                                   <input
                                     type="number"
                                     min={1}
@@ -2356,7 +2356,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                                     className="w-8 px-1 py-0.5 text-[11px] text-center bg-white border border-[#d3d1cb] outline-none focus:border-[#000000]"
                                     title="售卖单位（份/串/杯）"
                                   />
-                                  <span className="text-[9.5px] text-[#787770] shrink-0">起购</span>
+                                  <span className="text-[9.5px] text-[#71767b] shrink-0">起购</span>
                                   <input
                                     type="number"
                                     min={1}
@@ -2376,7 +2376,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                                 <button
                                   type="button"
                                   onClick={() => setVariantImagePickerIndex(i)}
-                                  className="block w-10 h-10 border border-[#d3d1cb] bg-[#f4f4f2] overflow-hidden cursor-pointer hover:border-[#000000] transition-colors"
+                                  className="block w-10 h-10 border border-[#d3d1cb] bg-[#f6f6f4] overflow-hidden cursor-pointer hover:border-[#000000] transition-colors"
                                   title="设置该规格的专属变体图片（可从素材库选用，一次入库全店复用）"
                                 >
                                   {v.imageUrl ? (
@@ -2407,7 +2407,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                                         className={`w-full py-0.5 border font-label-micro text-[9px] leading-none cursor-pointer ${
                                           active
                                             ? 'bg-[#1a1a17] text-white border-[#1a1a17]'
-                                            : 'bg-white text-[#5a5854] border-[#d3d1cb] hover:bg-[#f4f4f2]'
+                                            : 'bg-white text-[#5a5854] border-[#d3d1cb] hover:bg-[#f6f6f4]'
                                         }`}
                                         title={`该规格在顾客端的呈现方式：${label}`}
                                       >
@@ -2419,7 +2419,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                               </td>
                               <td className="p-2.5 text-right space-x-2">
                                 {v.available === false && (
-                                  <span className="font-label-micro text-[8.5px] text-[#d9730d] bg-[#fff8e1] border border-[#fde68a] px-1.5 py-0.5 font-bold">
+                                  <span className="font-label-micro text-[8.5px] text-[#d9730d] bg-[#fff8e1] border border-[#ecd9a8] px-1.5 py-0.5 font-bold">
                                     沽清
                                   </span>
                                 )}
@@ -2437,7 +2437,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                                     setEditVariants(next);
                                     showToast(`已克隆「${v.name}」，可直接微调价格与克重`);
                                   }}
-                                  className="font-label-micro text-[9px] text-[#006d36] hover:underline cursor-pointer"
+                                  className="font-label-micro text-[9px] text-[#2b593f] hover:underline cursor-pointer"
                                 >
                                   复制
                                 </button>
@@ -2455,7 +2455,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                                     );
                                   }}
                                   className={`font-label-micro text-[9px] cursor-pointer hover:underline ${
-                                    v.available === false ? 'text-[#006d36]' : 'text-[#d9730d]'
+                                    v.available === false ? 'text-[#2b593f]' : 'text-[#d9730d]'
                                   }`}
                                 >
                                   {v.available === false ? '恢复供售' : '临时沽清'}
@@ -2472,7 +2472,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                                       idx === i ? i - 1 : idx === i - 1 ? i : idx
                                     );
                                   }}
-                                  className="font-label-micro text-[9px] text-[#787770] hover:text-[#000000] cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+                                  className="font-label-micro text-[9px] text-[#71767b] hover:text-[#000000] cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
                                 >
                                   上移
                                 </button>
@@ -2488,19 +2488,19 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                                       idx === i ? i + 1 : idx === i + 1 ? i : idx
                                     );
                                   }}
-                                  className="font-label-micro text-[9px] text-[#787770] hover:text-[#000000] cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+                                  className="font-label-micro text-[9px] text-[#71767b] hover:text-[#000000] cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
                                 >
                                   下移
                                 </button>
                                 {isDefault ? (
-                                  <span className="font-label-micro text-[8.5px] text-[#006d36] bg-[#e6f4ea] px-1.5 py-0.5 font-bold">
+                                  <span className="font-label-micro text-[8.5px] text-[#2b593f] bg-[#e6f4ea] px-1.5 py-0.5 font-bold">
                                     DEFAULT
                                   </span>
                                 ) : (
                                   <button
                                     type="button"
                                     onClick={() => setRightActiveVariantIndex(i)}
-                                    className="font-label-micro text-[9px] text-[#787770] hover:text-[#000000] cursor-pointer"
+                                    className="font-label-micro text-[9px] text-[#71767b] hover:text-[#000000] cursor-pointer"
                                   >
                                     设为默认
                                   </button>
@@ -2527,17 +2527,17 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
               {/* SECTION 4.4: 选项组呈现方式（文字胶囊 / 图文胶囊 / 纯图卡，商家自设） */}
               {(isTiledView || activeTab === 'variants') && (
-                <div id="tab-pane-option-display" className="bg-[#ffffff] p-5 border border-[#e2e3e1] shadow-xs space-y-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-[#e2e3e1] gap-1">
-                    <span className="font-label-sm text-xs text-[#474741] font-bold">
+                <div id="tab-pane-option-display" className="bg-[#ffffff] p-5 border border-[#e2e2df] shadow-xs space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-[#e2e2df] gap-1">
+                    <span className="font-label-sm text-xs text-[#5a5854] font-bold">
                       选项组呈现方式 (OPTION DISPLAY MODE)
                     </span>
-                    <span className="font-label-micro text-[9px] text-[#787770]">
+                    <span className="font-label-micro text-[9px] text-[#71767b]">
                       文字胶囊省空间 · 图文胶囊信息全 · 纯图卡靠卖相决策
                     </span>
                   </div>
                   {editOptionGroups.length === 0 ? (
-                    <p className="font-label-sm text-[11px] text-[#787770]">
+                    <p className="font-label-sm text-[11px] text-[#71767b]">
                       当前菜品没有选项组（蘸酱 / 口味 / 份量等）。选项组在菜品库中维护后，这里可单独设置呈现方式。
                     </p>
                   ) : (
@@ -2545,11 +2545,11 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                       const autoMode: DishOptionGroupDisplayMode = group.choices.some((c) => c.imageUrl) ? 'both' : 'text';
                       const currentMode = group.displayMode ?? autoMode;
                       return (
-                        <div key={group.name} className="border border-[#e2e3e1] bg-[#f9f9f7] p-2.5 space-y-2">
+                        <div key={group.name} className="border border-[#e2e2df] bg-[#fcfcfb] p-2.5 space-y-2">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="font-label-sm text-[11px] font-bold text-[#1a1a17]">
                               {group.name}
-                              <span className="font-label-micro text-[9px] text-[#787770] ml-1.5 font-normal">
+                              <span className="font-label-micro text-[9px] text-[#71767b] ml-1.5 font-normal">
                                 {group.required ? '必选' : '可选'} · {group.choices.length} 项
                               </span>
                             </span>
@@ -2573,7 +2573,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                                     className={`px-2 py-0.5 border font-label-micro text-[10px] cursor-pointer transition-colors ${
                                       active
                                         ? 'bg-[#1a1a17] text-white border-[#1a1a17]'
-                                        : 'bg-white text-[#5a5854] border-[#d3d1cb] hover:bg-[#f4f4f2]'
+                                        : 'bg-white text-[#5a5854] border-[#d3d1cb] hover:bg-[#f6f6f4]'
                                     }`}
                                   >
                                     {label}
@@ -2591,7 +2591,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                                 <button
                                   type="button"
                                   onClick={() => setOptionChoiceImgTarget({ gi, ci })}
-                                  className="w-7 h-7 shrink-0 border border-[#d3d1cb] bg-[#f4f4f2] overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#1a1a17] transition-colors"
+                                  className="w-7 h-7 shrink-0 border border-[#d3d1cb] bg-[#f6f6f4] overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#1a1a17] transition-colors"
                                   title="为该选项设置实物图（从素材库选用，一次入库全店复用）"
                                 >
                                   {choice.imageUrl ? (
@@ -2610,7 +2610,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                                   {choice.label}
                                 </span>
                                 {Boolean(choice.extraPrice && choice.extraPrice > 0) && (
-                                  <span className="font-label-micro text-[9px] text-[#787770]">
+                                  <span className="font-label-micro text-[9px] text-[#71767b]">
                                     +¥{choice.extraPrice}
                                   </span>
                                 )}
@@ -2626,12 +2626,12 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
               {/* SECTION 4.45: 快捷备注（特别偏好）文案与配图 */}
               {(isTiledView || activeTab === 'variants') && (
-                <div id="tab-pane-remark-presets" className="bg-[#ffffff] p-5 border border-[#e2e3e1] shadow-xs space-y-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-[#e2e3e1] gap-1">
-                    <span className="font-label-sm text-xs text-[#474741] font-bold">
+                <div id="tab-pane-remark-presets" className="bg-[#ffffff] p-5 border border-[#e2e2df] shadow-xs space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-[#e2e2df] gap-1">
+                    <span className="font-label-sm text-xs text-[#5a5854] font-bold">
                       快捷备注与配图 (QUICK REMARKS)
                     </span>
-                    <span className="font-label-micro text-[9px] text-[#787770]">
+                    <span className="font-label-micro text-[9px] text-[#71767b]">
                       顾客端「特别偏好备注」的芯片 · 可改文案 · 可逐项配图
                     </span>
                   </div>
@@ -2639,12 +2639,12 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                     {editRemarkPresets.map((preset, ri) => (
                       <div
                         key={ri}
-                        className="flex items-center gap-1.5 border border-[#d3d1cb] bg-[#f9f9f7] px-1.5 py-1"
+                        className="flex items-center gap-1.5 border border-[#d3d1cb] bg-[#fcfcfb] px-1.5 py-1"
                       >
                         <button
                           type="button"
                           onClick={() => setRemarkPresetImgTarget(ri)}
-                          className="w-7 h-7 shrink-0 border border-[#d3d1cb] bg-[#f4f4f2] overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#1a1a17] transition-colors"
+                          className="w-7 h-7 shrink-0 border border-[#d3d1cb] bg-[#f6f6f4] overflow-hidden flex items-center justify-center cursor-pointer hover:border-[#1a1a17] transition-colors"
                           title="为该备注设置配图（从素材库选用）"
                         >
                           {editRemarkImgByIdx[ri] ? (
@@ -2704,12 +2704,12 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
               {/* SECTION 4.5: MEDIA CAROUSEL（图片/GIF/视频旋转木马管理） */}
               {(isTiledView || activeTab === 'media') && (
-                <div id="tab-pane-media" className="bg-[#ffffff] p-5 border border-[#e2e3e1] shadow-xs space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-[#e2e3e1] bg-[#f9f9f7] p-2.5 gap-2">
+                <div id="tab-pane-media" className="bg-[#ffffff] p-5 border border-[#e2e2df] shadow-xs space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-[#e2e2df] bg-[#fcfcfb] p-2.5 gap-2">
                     <div className="flex items-center gap-2">
-                      <Film className="h-4 w-4 text-[#006494]" />
+                      <Film className="h-4 w-4 text-[#3f4a5b]" />
                       <div>
-                        <h3 className="text-sm font-bold text-[#1a1c1b]">媒体轮播管理</h3>
+                        <h3 className="text-sm font-bold text-[#111827]">媒体轮播管理</h3>
                         <p className="text-[11px] text-[#71716b]">
                           食客端菜品卡旋转木马展示；顺序即展示顺序；不配置时回落主图
                         </p>
@@ -2748,12 +2748,12 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                         value={mediaUrlInput}
                         onChange={(e) => setMediaUrlInput(e.target.value)}
                         placeholder="或粘贴图片/视频 URL（mp4/webm/mov 自动识别为视频）"
-                        className="flex-1 h-9 px-3 rounded-[4px] border border-[#d3d1cb] bg-white text-xs outline-none focus:border-[#006494] min-w-0"
+                        className="flex-1 h-9 px-3 rounded-[4px] border border-[#d3d1cb] bg-white text-xs outline-none focus:border-[#3f4a5b] min-w-0"
                       />
                       <button
                         type="button"
                         onClick={handleMediaAddUrl}
-                        className="h-9 px-3 rounded-[4px] border border-[#d3d1cb] bg-white text-xs font-bold hover:bg-[#f9f9f7] cursor-pointer transition-colors shrink-0"
+                        className="h-9 px-3 rounded-[4px] border border-[#d3d1cb] bg-white text-xs font-bold hover:bg-[#fcfcfb] cursor-pointer transition-colors shrink-0"
                       >
                         添加
                       </button>
@@ -2773,7 +2773,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                       {editMediaList.map((m, idx) => (
                         <div
                           key={m.id}
-                          className="flex items-center gap-2.5 p-2 rounded-[4px] border border-[#e2e3e1] bg-[#fcf9f0]"
+                          className="flex items-center gap-2.5 p-2 rounded-[4px] border border-[#e2e2df] bg-[#fcf9f0]"
                         >
                           <span className="h-10 w-10 rounded-[3px] overflow-hidden bg-[#111111] shrink-0 flex items-center justify-center">
                             {m.type === 'video' ? (
@@ -2790,7 +2790,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                           </span>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-1.5">
-                              <span className="text-[9px] font-bold px-1 py-0.5 rounded-[2px] bg-[#e8f1f7] text-[#006494] tabular-nums uppercase">
+                              <span className="text-[9px] font-bold px-1 py-0.5 rounded-[2px] bg-[#e8f1f7] text-[#3f4a5b] tabular-nums uppercase">
                                 {m.type}
                               </span>
                               <span className="text-[10px] text-[#71716b] tabular-nums truncate max-w-[220px]">
@@ -2807,7 +2807,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                                 )
                               }
                               placeholder="标签（如：成品图 / 炭火烤制）"
-                              className="mt-1 h-7 w-full sm:w-56 px-2 rounded-[3px] border border-[#d3d1cb] bg-white text-[11px] outline-none focus:border-[#006494]"
+                              className="mt-1 h-7 w-full sm:w-56 px-2 rounded-[3px] border border-[#d3d1cb] bg-white text-[11px] outline-none focus:border-[#3f4a5b]"
                             />
                           </div>
                           <div className="flex items-center gap-1 shrink-0">
@@ -2816,7 +2816,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                               onClick={() => handleMediaMove(idx, -1)}
                               disabled={idx === 0}
                               title="上移"
-                              className="h-7 w-7 rounded-[3px] border border-[#d3d1cb] bg-white flex items-center justify-center disabled:opacity-30 hover:bg-[#f9f9f7] cursor-pointer transition-colors"
+                              className="h-7 w-7 rounded-[3px] border border-[#d3d1cb] bg-white flex items-center justify-center disabled:opacity-30 hover:bg-[#fcfcfb] cursor-pointer transition-colors"
                             >
                               <ArrowUp className="h-3 w-3" />
                             </button>
@@ -2825,7 +2825,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                               onClick={() => handleMediaMove(idx, 1)}
                               disabled={idx === editMediaList.length - 1}
                               title="下移"
-                              className="h-7 w-7 rounded-[3px] border border-[#d3d1cb] bg-white flex items-center justify-center disabled:opacity-30 hover:bg-[#f9f9f7] cursor-pointer transition-colors"
+                              className="h-7 w-7 rounded-[3px] border border-[#d3d1cb] bg-white flex items-center justify-center disabled:opacity-30 hover:bg-[#fcfcfb] cursor-pointer transition-colors"
                             >
                               <ArrowDown className="h-3 w-3" />
                             </button>
@@ -2833,7 +2833,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                               type="button"
                               onClick={() => handleMediaRemove(m.id)}
                               title="删除"
-                              className="h-7 w-7 rounded-[3px] border border-[#fca5a5] bg-white text-[#dc2626] flex items-center justify-center hover:bg-[#fef2f2] cursor-pointer transition-colors"
+                              className="h-7 w-7 rounded-[3px] border border-[#e5aba6] bg-white text-[#a01616] flex items-center justify-center hover:bg-[#fdf0ef] cursor-pointer transition-colors"
                             >
                               <Trash2 className="h-3 w-3" />
                             </button>
@@ -2845,17 +2845,17 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
                   {/* 规格演示视频（可选） */}
                   {editVariants.length > 0 && (
-                    <div className="pt-3 border-t border-[#e2e3e1] space-y-2">
+                    <div className="pt-3 border-t border-[#e2e2df] space-y-2">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <Film className="h-3.5 w-3.5 text-[#006494]" />
-                        <span className="text-xs font-bold text-[#1a1c1b]">规格演示视频（可选）</span>
+                        <Film className="h-3.5 w-3.5 text-[#3f4a5b]" />
+                        <span className="text-xs font-bold text-[#111827]">规格演示视频（可选）</span>
                         <span className="text-[10px] text-[#71716b]">
                           为规格单独配视频；为空时规格仅用图片
                         </span>
                       </div>
                       {editVariants.map((v, idx) => (
                         <div key={v.id || idx} className="flex items-center gap-2 min-w-0">
-                          <span className="w-28 shrink-0 truncate text-[11px] font-medium text-[#1a1c1b]">
+                          <span className="w-28 shrink-0 truncate text-[11px] font-medium text-[#111827]">
                             {v.name}
                           </span>
                           <input
@@ -2870,7 +2870,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                               })
                             }
                             placeholder="视频 URL（mp4/webm/mov）"
-                            className="flex-1 h-8 px-2 rounded-[3px] border border-[#d3d1cb] bg-white text-[11px] tabular-nums outline-none focus:border-[#006494] min-w-0"
+                            className="flex-1 h-8 px-2 rounded-[3px] border border-[#d3d1cb] bg-white text-[11px] tabular-nums outline-none focus:border-[#3f4a5b] min-w-0"
                           />
                         </div>
                       ))}
@@ -2881,11 +2881,11 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
               {/* SECTION 5: SELECTOR MEDIA & BLUEPRINTS CAD */}
               {(isTiledView || activeTab === 'selector_media') && (
-                <div id="tab-pane-blueprint-cad" className="bg-[#ffffff] p-5 border border-[#e2e3e1] shadow-xs space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-[#e2e3e1] bg-[#f9f9f7] p-2.5 gap-2">
+                <div id="tab-pane-blueprint-cad" className="bg-[#ffffff] p-5 border border-[#e2e2df] shadow-xs space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-[#e2e2df] bg-[#fcfcfb] p-2.5 gap-2">
                     <div className="flex items-center gap-2">
                       <Camera className="w-4 h-4 text-[#00d4ff]" />
-                      <span className="font-headline-sm text-sm uppercase text-[#1a1c1b] font-bold">
+                      <span className="font-headline-sm text-sm uppercase text-[#111827] font-bold">
                         05. 字段选择器图纸与线稿自动化管理
                       </span>
                       <span className="font-label-micro text-[9px] text-[#00d4ff] bg-[#041224] px-2 py-0.5 tabular-nums">
@@ -2917,7 +2917,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                         className={`px-2.5 py-1 font-label-micro text-[9.5px] cursor-pointer transition-colors ${
                           selectorCategoryFilter === tab.id
                             ? 'bg-[#000000] text-white font-bold'
-                            : 'bg-[#f4f4f2] text-[#474741] hover:bg-[#e5e2da]'
+                            : 'bg-[#f6f6f4] text-[#5a5854] hover:bg-[#e5e2da]'
                         }`}
                       >
                         {tab.label}
@@ -3021,30 +3021,30 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                     </div>
 
                     {/* Blueprint Card 3 */}
-                    <div className="bg-[#f9f9f7] p-3 flex flex-col justify-between h-48 shadow-inner border border-[#e2e3e1]">
+                    <div className="bg-[#fcfcfb] p-3 flex flex-col justify-between h-48 shadow-inner border border-[#e2e2df]">
                       <div className="flex items-center justify-between">
-                        <span className="font-label-micro text-[8.5px] text-[#787770] tabular-nums">
+                        <span className="font-label-micro text-[8.5px] text-[#71767b] tabular-nums">
                           VECTOR #03 · 酱料喷涂轨迹
                         </span>
-                        <span className="font-label-micro text-[8px] text-[#006d36] bg-[#e6f4ea] px-1 font-bold">
+                        <span className="font-label-micro text-[8px] text-[#2b593f] bg-[#e6f4ea] px-1 font-bold">
                           AI-GENERATED
                         </span>
                       </div>
                       <div className="flex flex-col items-center justify-center text-center py-2">
-                        <Activity className="w-8 h-8 text-[#787770] mb-1 opacity-60" />
-                        <span className="font-headline-sm text-xs text-[#1a1c1b] font-bold">
+                        <Activity className="w-8 h-8 text-[#71767b] mb-1 opacity-60" />
+                        <span className="font-headline-sm text-xs text-[#111827] font-bold">
                           秘制黑椒喷射半径
                         </span>
-                        <span className="font-label-micro text-[8.5px] text-[#787770] tabular-nums">
+                        <span className="font-label-micro text-[8.5px] text-[#71767b] tabular-nums">
                           NOZZLE CALIBRATION 15ml
                         </span>
                       </div>
-                      <div className="flex items-center justify-between pt-2 border-t border-[#e2e3e1]">
-                        <span className="font-label-micro text-[9px] text-[#474741]">状态: 已关联配方</span>
+                      <div className="flex items-center justify-between pt-2 border-t border-[#e2e2df]">
+                        <span className="font-label-micro text-[9px] text-[#5a5854]">状态: 已关联配方</span>
                         <button
                           type="button"
                           onClick={() => showToast('已重新校准喷头坐标参数 (X:120 Y:45)')}
-                          className="px-2 py-0.5 bg-[#f4f4f2] text-[#1a1c1b] font-label-micro text-[9px] hover:bg-[#e5e2da] transition-colors cursor-pointer border border-[#d3d1cb]"
+                          className="px-2 py-0.5 bg-[#f6f6f4] text-[#111827] font-label-micro text-[9px] hover:bg-[#e5e2da] transition-colors cursor-pointer border border-[#d3d1cb]"
                         >
                           校准坐标
                         </button>
@@ -3056,20 +3056,20 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
               {/* SECTION 6: BARCODE & HARDWARE SCANNER LINK */}
               {(isTiledView || activeTab === 'barcode') && (
-                <div id="tab-pane-barcode-hardware" className="bg-[#ffffff] p-5 border border-[#e2e3e1] shadow-xs space-y-4">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#e2e3e1] bg-[#f9f9f7] p-2.5">
+                <div id="tab-pane-barcode-hardware" className="bg-[#ffffff] p-5 border border-[#e2e2df] shadow-xs space-y-4">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#e2e2df] bg-[#fcfcfb] p-2.5">
                     <div className="flex items-center gap-2">
                       <Barcode className="w-4 h-4 text-[#000000]" />
-                      <span className="font-headline-sm text-sm uppercase text-[#1a1c1b] font-bold">
+                      <span className="font-headline-sm text-sm uppercase text-[#111827] font-bold">
                         06. 69商品条码与无线扫码枪硬件联动
                       </span>
-                      <span className="font-label-micro text-[9px] text-[#787770] tabular-nums">
+                      <span className="font-label-micro text-[9px] text-[#71767b] tabular-nums">
                         HARDWARE TELEMETRY & BARCODE LINK
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-[#006d36] animate-pulse" />
-                      <span className="font-label-micro text-[9px] text-[#006d36] tabular-nums font-bold">
+                      <span className="w-2 h-2 rounded-full bg-[#2b593f] animate-pulse" />
+                      <span className="font-label-micro text-[9px] text-[#2b593f] tabular-nums font-bold">
                         USB-HID CONNECTED
                       </span>
                     </div>
@@ -3077,7 +3077,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
                     <div className="space-y-2">
-                      <label className="font-label-sm text-xs text-[#474741] block font-bold">
+                      <label className="font-label-sm text-xs text-[#5a5854] block font-bold">
                         国际 69 标准条码编码 (EAN-13):
                       </label>
                       <div className="flex items-center gap-2">
@@ -3085,26 +3085,26 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                           type="text"
                           value={editBarcode}
                           onChange={(e) => setEditBarcode(e.target.value)}
-                          className="flex-1 px-3 py-2 bg-[#f9f9f7] tabular-nums font-bold text-[#1a1c1b] outline-none border border-[#d3d1cb] focus:border-[#000000] shadow-inner text-sm"
+                          className="flex-1 px-3 py-2 bg-[#fcfcfb] tabular-nums font-bold text-[#111827] outline-none border border-[#d3d1cb] focus:border-[#000000] shadow-inner text-sm"
                         />
                         <button
                           type="button"
                           onClick={handleCopyBarcode}
-                          className="h-9 px-3 bg-[#f4f4f2] hover:bg-[#e5e2da] text-[#1a1c1b] font-label-sm text-xs transition-colors flex items-center gap-1 border border-[#d3d1cb] cursor-pointer"
+                          className="h-9 px-3 bg-[#f6f6f4] hover:bg-[#e5e2da] text-[#111827] font-label-sm text-xs transition-colors flex items-center gap-1 border border-[#d3d1cb] cursor-pointer"
                         >
                           <Copy className="w-3.5 h-3.5" />
                           <span>复制</span>
                         </button>
                       </div>
-                      <p className="font-body-sm text-[10.5px] text-[#787770]">
+                      <p className="font-body-sm text-[10.5px] text-[#71767b]">
                         扫码枪扫描到此条码时，车载收银 POS 与保温出餐灯箱将自动调取本配方工艺
                       </p>
                     </div>
 
-                    <div className="bg-[#f9f9f7] p-3.5 border border-[#e2e3e1] shadow-inner flex flex-col justify-between space-y-2">
+                    <div className="bg-[#fcfcfb] p-3.5 border border-[#e2e2df] shadow-inner flex flex-col justify-between space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="font-label-sm text-xs text-[#474741] font-bold">硬件扫码模拟器</span>
-                        <span className="font-label-micro text-[8.5px] text-[#787770] tabular-nums">
+                        <span className="font-label-sm text-xs text-[#5a5854] font-bold">硬件扫码模拟器</span>
+                        <span className="font-label-micro text-[8.5px] text-[#71767b] tabular-nums">
                           LISTENING PORT 9100
                         </span>
                       </div>
@@ -3131,9 +3131,9 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                           模拟扫码
                         </button>
                       </div>
-                      <div className="text-[#787770] font-label-micro text-[9px] flex items-center justify-between pt-1 border-t border-[#e2e3e1]">
+                      <div className="text-[#71767b] font-label-micro text-[9px] flex items-center justify-between pt-1 border-t border-[#e2e2df]">
                         <span>最近识别响应: {lastScanLatency}</span>
-                        <span className="text-[#006d36] font-bold tabular-nums">校验码和位: 1 (VALID)</span>
+                        <span className="text-[#2b593f] font-bold tabular-nums">校验码和位: 1 (VALID)</span>
                       </div>
                     </div>
                   </div>
@@ -3142,14 +3142,14 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
               {/* SECTION 7: SOP MATRIX */}
               {(isTiledView || activeTab === 'cooking_sop') && (
-                <div id="tab-pane-sop-matrix" className="bg-[#ffffff] p-5 border border-[#e2e3e1] shadow-xs space-y-4">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#e2e3e1] bg-[#f9f9f7] p-2.5">
+                <div id="tab-pane-sop-matrix" className="bg-[#ffffff] p-5 border border-[#e2e2df] shadow-xs space-y-4">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#e2e2df] bg-[#fcfcfb] p-2.5">
                     <div className="flex items-center gap-2">
                       <ChefHat className="w-4 h-4 text-[#000000]" />
-                      <span className="font-headline-sm text-sm uppercase text-[#1a1c1b] font-bold">
+                      <span className="font-headline-sm text-sm uppercase text-[#111827] font-bold">
                         07. SOP 工艺操作步骤流水
                       </span>
-                      <span className="font-label-micro text-[9px] text-[#787770] tabular-nums">
+                      <span className="font-label-micro text-[9px] text-[#71767b] tabular-nums">
                         STANDARD OPERATING PROCEDURE
                       </span>
                     </div>
@@ -3159,55 +3159,55 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                   </div>
 
                   <div className="space-y-2">
-                    <div className="p-3 bg-[#f9f9f7] border border-[#e2e3e1] flex items-center justify-between">
+                    <div className="p-3 bg-[#fcfcfb] border border-[#e2e2df] flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <span className="w-6 h-6 rounded-full bg-[#000000] text-white flex items-center justify-center tabular-nums font-bold text-xs">
                           1
                         </span>
                         <div>
-                          <h2 className="font-body-md text-xs font-bold text-[#1a1c1b]">
+                          <h2 className="font-body-md text-xs font-bold text-[#111827]">
                             面团醒发与黄油烘烤 (BRIOCHE BUN TOAST)
                           </h2>
-                          <p className="font-body-sm text-[10.5px] text-[#787770]">
+                          <p className="font-body-sm text-[10.5px] text-[#71767b]">
                             下压式扒炉 180℃，双面黄油轻烤 45 秒，至边缘轻微焦褐感
                           </p>
                         </div>
                       </div>
-                      <span className="tabular-nums text-xs text-[#474741] font-bold">00:45s</span>
+                      <span className="tabular-nums text-xs text-[#5a5854] font-bold">00:45s</span>
                     </div>
 
-                    <div className="p-3 bg-[#f9f9f7] border border-[#e2e3e1] flex items-center justify-between">
+                    <div className="p-3 bg-[#fcfcfb] border border-[#e2e2df] flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <span className="w-6 h-6 rounded-full bg-[#000000] text-white flex items-center justify-center tabular-nums font-bold text-xs">
                           2
                         </span>
                         <div>
-                          <h2 className="font-body-md text-xs font-bold text-[#1a1c1b]">
+                          <h2 className="font-body-md text-xs font-bold text-[#111827]">
                             和牛排果木炭烤 (CHARCOAL SEARING)
                           </h2>
-                          <p className="font-body-sm text-[10.5px] text-[#787770]">
+                          <p className="font-body-sm text-[10.5px] text-[#71767b]">
                             专用炭火烤台 230℃，单面封边 90 秒后翻面，中心温度达到 65℃
                           </p>
                         </div>
                       </div>
-                      <span className="tabular-nums text-xs text-[#006d36] font-bold">03:30s</span>
+                      <span className="tabular-nums text-xs text-[#2b593f] font-bold">03:30s</span>
                     </div>
 
-                    <div className="p-3 bg-[#f9f9f7] border border-[#e2e3e1] flex items-center justify-between">
+                    <div className="p-3 bg-[#fcfcfb] border border-[#e2e2df] flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <span className="w-6 h-6 rounded-full bg-[#000000] text-white flex items-center justify-center tabular-nums font-bold text-xs">
                           3
                         </span>
                         <div>
-                          <h2 className="font-body-md text-xs font-bold text-[#1a1c1b]">
+                          <h2 className="font-body-md text-xs font-bold text-[#111827]">
                             酱料定量喷涂与组装 (ASSEMBLY & DRESSING)
                           </h2>
-                          <p className="font-body-sm text-[10.5px] text-[#787770]">
+                          <p className="font-body-sm text-[10.5px] text-[#71767b]">
                             依次放置车达芝士片、酸黄瓜 3 片、喷射秘制黑椒酱 15ml、加盖顶层面包
                           </p>
                         </div>
                       </div>
-                      <span className="tabular-nums text-xs text-[#474741] font-bold">00:30s</span>
+                      <span className="tabular-nums text-xs text-[#5a5854] font-bold">00:30s</span>
                     </div>
                   </div>
                 </div>
@@ -3215,39 +3215,39 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
               {/* SECTION 8: TRACEABILITY */}
               {(isTiledView || activeTab === 'ingredient_trace') && (
-                <div id="tab-pane-traceability" className="bg-[#ffffff] p-5 border border-[#e2e3e1] shadow-xs space-y-4">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#e2e3e1] bg-[#f9f9f7] p-2.5">
+                <div id="tab-pane-traceability" className="bg-[#ffffff] p-5 border border-[#e2e2df] shadow-xs space-y-4">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#e2e2df] bg-[#fcfcfb] p-2.5">
                     <div className="flex items-center gap-2">
-                      <FileSpreadsheet className="w-4 h-4 text-[#006d36]" />
-                      <span className="font-headline-sm text-sm uppercase text-[#1a1c1b] font-bold">
+                      <FileSpreadsheet className="w-4 h-4 text-[#2b593f]" />
+                      <span className="font-headline-sm text-sm uppercase text-[#111827] font-bold">
                         08. 食材区块链溯源与冷链温控记录
                       </span>
-                      <span className="font-label-micro text-[9px] text-[#787770] tabular-nums">
+                      <span className="font-label-micro text-[9px] text-[#71767b] tabular-nums">
                         COLD-CHAIN AUDIT LOG
                       </span>
                     </div>
-                    <span className="font-label-micro text-[9px] text-[#006d36] bg-[#e6f4ea] px-2 py-0.5 font-bold tabular-nums">
+                    <span className="font-label-micro text-[9px] text-[#2b593f] bg-[#e6f4ea] px-2 py-0.5 font-bold tabular-nums">
                       BLOCK #189283
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                    <div className="p-3 bg-[#f9f9f7] border border-[#e2e3e1] space-y-1">
-                      <span className="font-label-micro text-[8.5px] text-[#787770]">牛肉产地来源</span>
-                      <p className="font-body-md text-xs font-bold text-[#1a1c1b]">{editOriginSource}</p>
-                      <span className="tabular-nums text-[9px] text-[#474741]">
+                    <div className="p-3 bg-[#fcfcfb] border border-[#e2e2df] space-y-1">
+                      <span className="font-label-micro text-[8.5px] text-[#71767b]">牛肉产地来源</span>
+                      <p className="font-body-md text-xs font-bold text-[#111827]">{editOriginSource}</p>
+                      <span className="tabular-nums text-[9px] text-[#5a5854]">
                         BATCH: {editInspectionBatchNo}
                       </span>
                     </div>
-                    <div className="p-3 bg-[#f9f9f7] border border-[#e2e3e1] space-y-1">
-                      <span className="font-label-micro text-[8.5px] text-[#787770]">车载冷柜瞬时温度</span>
-                      <p className="tabular-nums text-xs font-bold text-[#006d36]">{editColdChainTemp}</p>
-                      <span className="tabular-nums text-[9px] text-[#474741]">SENSOR: SINK-COLD-A</span>
+                    <div className="p-3 bg-[#fcfcfb] border border-[#e2e2df] space-y-1">
+                      <span className="font-label-micro text-[8.5px] text-[#71767b]">车载冷柜瞬时温度</span>
+                      <p className="tabular-nums text-xs font-bold text-[#2b593f]">{editColdChainTemp}</p>
+                      <span className="tabular-nums text-[9px] text-[#5a5854]">SENSOR: SINK-COLD-A</span>
                     </div>
-                    <div className="p-3 bg-[#f9f9f7] border border-[#e2e3e1] space-y-1">
-                      <span className="font-label-micro text-[8.5px] text-[#787770]">检疫合格证明</span>
-                      <p className="font-body-md text-xs font-bold text-[#1a1c1b]">海关动植检检验通过</p>
-                      <span className="tabular-nums text-[9px] text-[#474741]">
+                    <div className="p-3 bg-[#fcfcfb] border border-[#e2e2df] space-y-1">
+                      <span className="font-label-micro text-[8.5px] text-[#71767b]">检疫合格证明</span>
+                      <p className="font-body-md text-xs font-bold text-[#111827]">海关动植检检验通过</p>
+                      <span className="tabular-nums text-[9px] text-[#5a5854]">
                         SUPPLIER: {editSupplierName}
                       </span>
                     </div>
@@ -3277,17 +3277,17 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
           </div>
 
           {/* RIGHT FIXED LIVE SIMULATOR VIEWPORT (4 COLUMNS) */}
-          <div className="xl:col-span-4 flex flex-col min-h-0 bg-[#f9f9f7] p-4 sm:p-5 overflow-y-auto hide-scrollbar gap-3 border-t xl:border-t-0">
+          <div className="xl:col-span-4 flex flex-col min-h-0 bg-[#fcfcfb] p-4 sm:p-5 overflow-y-auto hide-scrollbar gap-3 border-t xl:border-t-0">
             {/* SIMULATOR CONTROL BAR */}
-            <div className="bg-[#ffffff] p-2 border border-[#e2e3e1] shadow-xs flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-1 bg-[#f9f9f7] p-1 border border-[#e2e3e1]">
+            <div className="bg-[#ffffff] p-2 border border-[#e2e2df] shadow-xs flex items-center justify-between shrink-0">
+              <div className="flex items-center gap-1 bg-[#fcfcfb] p-1 border border-[#e2e2df]">
                 <button
                   type="button"
                   onClick={() => dynamicSlotActions.onSwitchChannel('delivery')}
                   className={`px-3 py-1 font-label-micro text-[10px] flex items-center gap-1 cursor-pointer transition-colors ${
                     rightPreviewChannel === 'delivery'
                       ? 'bg-[#000000] text-white shadow-xs font-bold'
-                      : 'text-[#1a1c1b] hover:bg-[#eaeae8]'
+                      : 'text-[#111827] hover:bg-[#eaeae8]'
                   }`}
                 >
                   <Bike className="w-3.5 h-3.5" />
@@ -3299,7 +3299,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                   className={`px-3 py-1 font-label-micro text-[10px] flex items-center gap-1 cursor-pointer transition-colors ${
                     rightPreviewChannel === 'dine_in'
                       ? 'bg-[#000000] text-white shadow-xs font-bold'
-                      : 'text-[#1a1c1b] hover:bg-[#eaeae8]'
+                      : 'text-[#111827] hover:bg-[#eaeae8]'
                   }`}
                 >
                   <Utensils className="w-3.5 h-3.5" />
@@ -3311,10 +3311,10 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                 <button
                   type="button"
                   onClick={() => dynamicSlotActions.onToggleBlueprintMode()}
-                  className="h-7 px-2.5 bg-[#f4f4f2] hover:bg-[#e5e2da] border border-[#d3d1cb] font-label-micro text-[10px] flex items-center gap-1 cursor-pointer font-bold"
+                  className="h-7 px-2.5 bg-[#f6f6f4] hover:bg-[#e5e2da] border border-[#d3d1cb] font-label-micro text-[10px] flex items-center gap-1 cursor-pointer font-bold"
                   title="切换 CAD 线稿透视模式"
                 >
-                  <Zap className="w-3 h-3 text-[#006d36]" />
+                  <Zap className="w-3 h-3 text-[#2b593f]" />
                   <span>{previewBlueprintMode === 'blueprint' ? 'CAD蓝图' : '实物图'}</span>
                 </button>
               </div>
@@ -3322,7 +3322,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
             {/* Toast simulated notification */}
             {previewToastMessage && (
-              <div className="p-2.5 bg-[#e6f4ea] text-[#006d36] border border-[#a8dab5] text-xs font-bold flex items-center justify-between shadow-xs animate-in fade-in duration-fast shrink-0">
+              <div className="p-2.5 bg-[#e6f4ea] text-[#2b593f] border border-[#a8dab5] text-xs font-bold flex items-center justify-between shadow-xs animate-in fade-in duration-fast shrink-0">
                 <span className="flex items-center gap-1.5 truncate">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span className="truncate">{previewToastMessage}</span>
@@ -3330,7 +3330,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                 <button
                   type="button"
                   onClick={() => setPreviewToastMessage(null)}
-                  className="text-[#006d36] cursor-pointer ml-1"
+                  className="text-[#2b593f] cursor-pointer ml-1"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -3340,15 +3340,15 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
             {/* HARDWARE EMULATION CLIENT SCREEN (PHONE/TABLET HUD SIMULATOR) */}
             <div className="bg-[#ffffff] border border-[#d3d1cb] shadow-md overflow-hidden relative shrink-0">
               {/* Live Client Header Bar */}
-              <div className="bg-[#f4f4f2] px-4 py-1.5 flex items-center justify-between border-b border-[#e2e3e1]">
+              <div className="bg-[#f6f6f4] px-4 py-1.5 flex items-center justify-between border-b border-[#e2e2df]">
                 <div className="flex items-center gap-1">
                   <span className="tabular-nums text-[9px] font-bold">9:41</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#006d36]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f]" />
                 </div>
-                <span className="font-label-micro text-[8.5px] uppercase font-bold tracking-wider text-[#474741]">
+                <span className="font-label-micro text-[8.5px] uppercase font-bold tracking-wider text-[#5a5854]">
                   URBAN RADAR FOODCRAFT
                 </span>
-                <div className="flex items-center gap-1 tabular-nums text-[9px] text-[#474741]">
+                <div className="flex items-center gap-1 tabular-nums text-[9px] text-[#5a5854]">
                   <Wifi className="w-3 h-3" />
                   <span>5G</span>
                 </div>
@@ -3395,7 +3395,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                     {rightPreviewChannel === 'delivery' ? '外卖专享渠道 🛵' : '餐车堂食端 🍽️'}
                   </span>
                 </div>
-                <div className="absolute bottom-2 right-2 px-2 py-0.5 bg-[#ffffff]/90 text-[#1a1c1b] font-label-micro text-[9px] backdrop-blur-sm shadow border border-[#e2e3e1]">
+                <div className="absolute bottom-2 right-2 px-2 py-0.5 bg-[#ffffff]/90 text-[#111827] font-label-micro text-[9px] backdrop-blur-sm shadow border border-[#e2e2df]">
                   出餐预计: <span className="font-bold tabular-nums">{editPrepTime}</span>
                 </div>
               </div>
@@ -3404,8 +3404,8 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
               <div className="p-4 space-y-3">
                 <div className="flex items-start justify-between">
                   <div>
-                    <h2 className="font-headline-sm text-sm font-bold text-[#1a1c1b]">{dish.name}</h2>
-                    <p className="font-body-sm text-[10.5px] text-[#787770]">
+                    <h2 className="font-headline-sm text-sm font-bold text-[#111827]">{dish.name}</h2>
+                    <p className="font-body-sm text-[10.5px] text-[#71767b]">
                       {dish.ingredients && dish.ingredients.length > 0
                         ? dish.ingredients.map((i) => i.name).join(' · ')
                         : '澳洲黑毛和牛 · 手工打制 · 现烤布里欧修'}
@@ -3416,7 +3416,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                       <span className="font-headline-sm text-sm font-bold text-[#000000]">
                         ¥{finalUnitPrice.toFixed(2)}
                       </span>
-                      <span className="font-label-micro text-[9px] text-[#787770] line-through">
+                      <span className="font-label-micro text-[9px] text-[#71767b] line-through">
                         ¥{parseFloat(editOriginalPrice || '45').toFixed(2)}
                       </span>
                     </div>
@@ -3430,7 +3430,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
 
                 {/* Interactive Options in Simulator */}
                 <div className="pt-1 space-y-1">
-                  <span className="font-label-micro text-[9px] text-[#474741] block font-bold">
+                  <span className="font-label-micro text-[9px] text-[#5a5854] block font-bold">
                     选择辣度口感 (联动表单项)
                   </span>
                   <div className="grid grid-cols-4 gap-1 text-center font-label-micro text-[9px]">
@@ -3444,7 +3444,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                           className={`py-1 transition-colors cursor-pointer border ${
                             isSel
                               ? 'bg-[#000000] text-white font-bold shadow-xs border-[#000000]'
-                              : 'bg-[#f4f4f2] text-[#1a1c1b] border-[#e2e3e1] hover:bg-[#e5e2da]'
+                              : 'bg-[#f6f6f4] text-[#111827] border-[#e2e2df] hover:bg-[#e5e2da]'
                           }`}
                         >
                           {spice.replace(/\s*\(.*?\)/, '')}
@@ -3455,7 +3455,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                 </div>
 
                 <div className="pt-1 space-y-1">
-                  <span className="font-label-micro text-[9px] text-[#474741] block font-bold">
+                  <span className="font-label-micro text-[9px] text-[#5a5854] block font-bold">
                     选择主理人酱汁
                   </span>
                   <div className="flex items-center gap-1 text-center font-label-micro text-[9px]">
@@ -3469,7 +3469,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                           className={`flex-1 py-1 transition-colors cursor-pointer border ${
                             isFlv
                               ? 'bg-[#000000] text-white font-bold shadow-xs border-[#000000]'
-                              : 'bg-[#f4f4f2] text-[#1a1c1b] border-[#e2e3e1] hover:bg-[#e5e2da]'
+                              : 'bg-[#f6f6f4] text-[#111827] border-[#e2e2df] hover:bg-[#e5e2da]'
                           }`}
                         >
                           {flv}
@@ -3480,12 +3480,12 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                 </div>
 
                 {/* Quantity Stepper & Add To Cart */}
-                <div className="pt-2 flex items-center justify-between border-t border-[#e2e3e1]">
-                  <div className="flex items-center bg-[#f9f9f7] p-1 shadow-inner border border-[#d3d1cb]">
+                <div className="pt-2 flex items-center justify-between border-t border-[#e2e2df]">
+                  <div className="flex items-center bg-[#fcfcfb] p-1 shadow-inner border border-[#d3d1cb]">
                     <button
                       type="button"
                       onClick={() => dynamicSlotActions.onUpdateQuantity(-1)}
-                      className="w-6 h-6 flex items-center justify-center bg-[#ffffff] text-[#1a1c1b] font-bold hover:bg-[#f4f4f2] cursor-pointer border border-[#d3d1cb]"
+                      className="w-6 h-6 flex items-center justify-center bg-[#ffffff] text-[#111827] font-bold hover:bg-[#f6f6f4] cursor-pointer border border-[#d3d1cb]"
                     >
                       -
                     </button>
@@ -3495,7 +3495,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                     <button
                       type="button"
                       onClick={() => dynamicSlotActions.onUpdateQuantity(1)}
-                      className="w-6 h-6 flex items-center justify-center bg-[#ffffff] text-[#1a1c1b] font-bold hover:bg-[#f4f4f2] cursor-pointer border border-[#d3d1cb]"
+                      className="w-6 h-6 flex items-center justify-center bg-[#ffffff] text-[#111827] font-bold hover:bg-[#f6f6f4] cursor-pointer border border-[#d3d1cb]"
                     >
                       +
                     </button>
@@ -3512,14 +3512,14 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
               </div>
 
               {/* Simulated Risk & Telemetry Indicator Strip */}
-              <div className="bg-[#f9f9f7] p-2.5 space-y-1 font-label-micro text-[9px] text-[#787770] border-t border-[#e2e3e1]">
+              <div className="bg-[#fcfcfb] p-2.5 space-y-1 font-label-micro text-[9px] text-[#71767b] border-t border-[#e2e2df]">
                 <div className="flex items-center justify-between">
                   <span>车载节点当前出餐负荷:</span>
-                  <span className="text-[#006d36] tabular-nums font-bold">NORMAL (62%)</span>
+                  <span className="text-[#2b593f] tabular-nums font-bold">NORMAL (62%)</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>扫码枪条码校验和:</span>
-                  <span className="tabular-nums text-[#1a1c1b] font-bold">
+                  <span className="tabular-nums text-[#111827] font-bold">
                     {editBarcode || '6972049182301'} OK
                   </span>
                 </div>
@@ -3527,8 +3527,8 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
             </div>
 
             {/* REVERSE FOCUS INSPECTION HINT */}
-            <div className="bg-[#f9f9f7] p-2.5 border border-[#e2e3e1] shadow-inner flex items-center gap-2 text-[#474741] shrink-0">
-              <RefreshCw className="w-3.5 h-3.5 text-[#006d36] shrink-0" />
+            <div className="bg-[#fcfcfb] p-2.5 border border-[#e2e2df] shadow-inner flex items-center gap-2 text-[#5a5854] shrink-0">
+              <RefreshCw className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />
               <span className="font-label-micro text-[9.5px]">
                 提示：双栏实时双向同步。在左侧调整立减或辣度池，真机视图即刻刷新渲染。
               </span>
@@ -3537,18 +3537,18 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
         </div>
 
         {/* 5. WORKBENCH BOTTOM PERSISTENT ACTION FOOTER */}
-        <footer className="bg-[#ffffff] p-3 sm:p-4 border-t border-[#e2e3e1] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+        <footer className="bg-[#ffffff] p-3 sm:p-4 border-t border-[#e2e2df] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#006d36] animate-pulse" />
-              <span className="font-label-sm text-xs text-[#1a1c1b] font-bold">流动餐车中台就绪</span>
+              <span className="w-2 h-2 rounded-full bg-[#2b593f] animate-pulse" />
+              <span className="font-label-sm text-xs text-[#111827] font-bold">流动餐车中台就绪</span>
             </div>
-            <div className="h-4 w-px bg-[#e2e3e1] hidden sm:block" />
-            <span className="font-label-micro text-[9.5px] text-[#787770]">
+            <div className="h-4 w-px bg-[#e2e2df] hidden sm:block" />
+            <span className="font-label-micro text-[9.5px] text-[#71767b]">
               未提交的草稿改动:{' '}
               <span
                 className={`tabular-nums font-bold ${
-                  dirtyCount > 0 ? 'text-[#d9730d]' : 'text-[#006d36]'
+                  dirtyCount > 0 ? 'text-[#d9730d]' : 'text-[#2b593f]'
                 }`}
               >
                 {dirtyCount} 处属性变更
@@ -3565,7 +3565,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
               onClick={() => {
                 if (requestDiscardConfirm()) onClose();
               }}
-              className="h-9 px-4 bg-[#f9f9f7] hover:bg-[#f4f4f2] border border-[#d3d1cb] text-[#1a1c1b] font-label-md text-xs transition-colors flex items-center gap-1 cursor-pointer font-bold"
+              className="h-9 px-4 bg-[#fcfcfb] hover:bg-[#f6f6f4] border border-[#d3d1cb] text-[#111827] font-label-md text-xs transition-colors flex items-center gap-1 cursor-pointer font-bold"
             >
               放弃重置
             </button>

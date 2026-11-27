@@ -435,7 +435,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
   return (
     <div className="space-y-4 text-xs">
       {/* 1. Header Sub-tab Controller */}
-      <div className="bg-white p-2.5 sm:p-3 rounded-[4px] border border-[#e6e6e4] flex items-center justify-between gap-2.5 sm:gap-3 flex-wrap shadow-2xs">
+      <div className="bg-white p-2.5 sm:p-3 rounded-[4px] border border-[#e2e2df] flex items-center justify-between gap-2.5 sm:gap-3 flex-wrap shadow-2xs">
         <div className="flex items-center gap-1.5 flex-wrap">
           <button
             type="button"
@@ -443,14 +443,14 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
             className={`px-3 py-1.5 rounded-full font-medium text-xs transition cursor-pointer flex items-center gap-1.5 bg-white border ${
               subTab === 'shift'
                 ? 'border-[#111827] text-[#111827] font-semibold shadow-2xs'
-                : 'border-[#e6e6e4] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
+                : 'border-[#e2e2df] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
             }`}
           >
             <RotateCcw className="w-3.5 h-3.5 shrink-0 text-[#5A5854]" />
             <span className="hidden sm:inline">收银交接班与钱箱对账 (Shift Handover)</span>
             <span className="sm:hidden">交接班对账</span>
             <span className={`tabular-nums text-[10px] px-1.5 py-0.2 rounded-full ${
-              subTab === 'shift' ? 'bg-[#111827] text-white' : 'bg-[#f0f0ee] text-[#5a5854] border border-[#e6e6e4]'
+              subTab === 'shift' ? 'bg-[#111827] text-white' : 'bg-[#f6f6f4] text-[#5a5854] border border-[#e2e2df]'
             }`}>
               {shifts.length}
             </span>
@@ -462,14 +462,14 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
             className={`px-3 py-1.5 rounded-full font-medium text-xs transition cursor-pointer flex items-center gap-1.5 bg-white border ${
               subTab === 'refund'
                 ? 'border-[#111827] text-[#111827] font-semibold shadow-2xs'
-                : 'border-[#e6e6e4] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
+                : 'border-[#e2e2df] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
             }`}
           >
             <CreditCard className="w-3.5 h-3.5 text-[#d44333] shrink-0" />
             <span className="hidden sm:inline">POS 内部退款台账</span>
             <span className="sm:hidden">POS退款</span>
             <span className={`tabular-nums text-[10px] px-1.5 py-0.2 rounded-full ${
-              subTab === 'refund' ? 'bg-[#111827] text-white' : 'bg-[#f0f0ee] text-[#5a5854] border border-[#e6e6e4]'
+              subTab === 'refund' ? 'bg-[#111827] text-white' : 'bg-[#f6f6f4] text-[#5a5854] border border-[#e2e2df]'
             }`}>
               {refunds.length}
             </span>
@@ -481,7 +481,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
             className={`px-3 py-1.5 rounded-full font-medium text-xs transition cursor-pointer flex items-center gap-1.5 bg-white border ${
               subTab === 'customer_refund'
                 ? 'border-[#111827] text-[#111827] font-semibold shadow-2xs'
-                : 'border-[#e6e6e4] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
+                : 'border-[#e2e2df] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
             }`}
           >
             <AlertCircle className="w-3.5 h-3.5 text-[#c26d00] shrink-0" />
@@ -493,7 +493,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
               </span>
             ) : (
               <span className={`tabular-nums text-[10px] px-1.5 py-0.2 rounded-full ${
-                subTab === 'customer_refund' ? 'bg-[#111827] text-white' : 'bg-[#f0f0ee] text-[#5a5854] border border-[#e6e6e4]'
+                subTab === 'customer_refund' ? 'bg-[#111827] text-white' : 'bg-[#f6f6f4] text-[#5a5854] border border-[#e2e2df]'
               }`}>
                 {allRefundOrders.length}
               </span>
@@ -506,14 +506,14 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
             className={`px-3 py-1.5 rounded-full font-medium text-xs transition cursor-pointer flex items-center gap-1.5 bg-white border ${
               subTab === 'reservation'
                 ? 'border-[#111827] text-[#111827] font-semibold shadow-2xs'
-                : 'border-[#e6e6e4] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
+                : 'border-[#e2e2df] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
             }`}
           >
             <CalendarCheck className="w-3.5 h-3.5 text-[#1c5598] shrink-0" />
             <span className="hidden sm:inline">桌台预定 Pipeline (Reservations)</span>
             <span className="sm:hidden">桌台预定</span>
             <span className={`tabular-nums text-[10px] px-1.5 py-0.2 rounded-full ${
-              subTab === 'reservation' ? 'bg-[#111827] text-white' : 'bg-[#f0f0ee] text-[#5a5854] border border-[#e6e6e4]'
+              subTab === 'reservation' ? 'bg-[#111827] text-white' : 'bg-[#f6f6f4] text-[#5a5854] border border-[#e2e2df]'
             }`}>
               {reservations.length}
             </span>
@@ -525,7 +525,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
           <button
             type="button"
             onClick={handleExportCsv}
-            className="px-3 py-1.5 bg-white hover:bg-[#f1f1ef] text-[#37352f] border border-[#e6e6e4] rounded-[2px] font-medium text-xs flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+            className="px-3 py-1.5 bg-white hover:bg-[#f6f6f4] text-[#37352f] border border-[#e2e2df] rounded-[2px] font-medium text-xs flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
             title="一键导出当前报表为标准 CSV/Excel 格式"
           >
             <Download className="w-3.5 h-3.5 text-[#5a5854]" />
@@ -573,14 +573,14 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
         return (
         <form
           onSubmit={handleCloseShiftSubmit}
-          className="bg-[#fbfbfa] p-4 rounded-[4px] border border-[#2b593f] space-y-3 shadow-2xs animate-in fade-in duration-fast"
+          className="bg-[#fcfcfb] p-4 rounded-[4px] border border-[#2b593f] space-y-3 shadow-2xs animate-in fade-in duration-fast"
         >
-          <div className="flex items-center justify-between border-b border-[#e6e6e4] pb-2">
+          <div className="flex items-center justify-between border-b border-[#e2e2df] pb-2">
             <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1.5">
               <RotateCcw className="w-3.5 h-3.5 text-[#2b593f]" />
               <span>办理当班收银交接与实点现金对账</span>
             </h4>
-            <span className="text-[10px] text-[#787774]">
+            <span className="text-[10px] text-[#71767b]">
               系统将比对钱箱实点现金并生成交班小票
             </span>
           </div>
@@ -616,7 +616,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 type="text"
                 value={closedBy}
                 onChange={(e) => setClosedBy(e.target.value)}
-                className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
+                className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
                 required
               />
             </div>
@@ -629,7 +629,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 type="text"
                 value={successor}
                 onChange={(e) => setSuccessor(e.target.value)}
-                className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
+                className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
                 required
               />
             </div>
@@ -643,7 +643,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 step="0.1"
                 value={actualCashInput}
                 onChange={(e) => setActualCashInput(e.target.value)}
-                className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums outline-none"
+                className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums outline-none"
                 required
               />
             </div>
@@ -655,7 +655,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
               <select
                 value={diffReason}
                 onChange={(e) => setDiffReason(e.target.value as any)}
-                className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
+                className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
               >
                 <option value="none">无差异 (吻合)</option>
                 <option value="count_error">点钞清点误差</option>
@@ -673,7 +673,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 type="text"
                 value={shiftNote}
                 onChange={(e) => setShiftNote(e.target.value)}
-                className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
+                className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
               />
             </div>
           </div>
@@ -682,7 +682,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
             <button
               type="button"
               onClick={() => setIsClosingShift(false)}
-              className="px-3 py-1 bg-[#efefed] hover:bg-[#e6e6e4] text-[#5a5854] rounded-[2px] font-medium text-xs cursor-pointer"
+              className="px-3 py-1 bg-[#efefed] hover:bg-[#e2e2df] text-[#5a5854] rounded-[2px] font-medium text-xs cursor-pointer"
             >
               取消
             </button>
@@ -702,14 +702,14 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
       {isCreatingRefund && subTab === 'refund' && (
         <form
           onSubmit={handleCreateRefundSubmit}
-          className="bg-[#fbfbfa] p-4 rounded-[4px] border border-[#d44333] space-y-3 shadow-2xs animate-in fade-in duration-fast"
+          className="bg-[#fcfcfb] p-4 rounded-[4px] border border-[#d44333] space-y-3 shadow-2xs animate-in fade-in duration-fast"
         >
-          <div className="flex items-center justify-between border-b border-[#e6e6e4] pb-2">
+          <div className="flex items-center justify-between border-b border-[#e2e2df] pb-2">
             <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1.5">
               <CreditCard className="w-3.5 h-3.5 text-[#d44333]" />
               <span>发起原路退款 / 退菜审计申请</span>
             </h4>
-            <span className="text-[10px] text-[#787774]">
+            <span className="text-[10px] text-[#71767b]">
               超 ¥200 触发主管授权 · 已制作退菜自动记入损耗
             </span>
           </div>
@@ -721,7 +721,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 type="text"
                 value={refundOrderNo}
                 onChange={(e) => setRefundOrderNo(e.target.value)}
-                className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums outline-none"
+                className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums outline-none"
                 required
               />
             </div>
@@ -735,7 +735,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 step="0.1"
                 value={refundAmount}
                 onChange={(e) => setRefundAmount(e.target.value)}
-                className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums outline-none"
+                className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums outline-none"
                 required
               />
             </div>
@@ -745,7 +745,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
               <select
                 value={refundReasonCategory}
                 onChange={(e) => setRefundReasonCategory(e.target.value)}
-                className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
+                className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
               >
                 <option value="taste_dislike">口味不适 / 咸淡要求</option>
                 <option value="timeout">后厨上菜超时催单</option>
@@ -761,7 +761,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 type="text"
                 value={refundReasonNote}
                 onChange={(e) => setRefundReasonNote(e.target.value)}
-                className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
+                className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
                 required
               />
             </div>
@@ -775,7 +775,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 value={managerAuthPin}
                 onChange={(e) => setManagerAuthPin(e.target.value)}
                 placeholder="输入 4 位主管 PIN"
-                className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums outline-none"
+                className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums outline-none"
               />
             </div>
           </div>
@@ -806,7 +806,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
             <button
               type="button"
               onClick={() => setIsCreatingRefund(false)}
-              className="px-3 py-1 bg-[#efefed] hover:bg-[#e6e6e4] text-[#5a5854] rounded-[2px] font-medium text-xs cursor-pointer"
+              className="px-3 py-1 bg-[#efefed] hover:bg-[#e2e2df] text-[#5a5854] rounded-[2px] font-medium text-xs cursor-pointer"
             >
               取消
             </button>
@@ -824,14 +824,14 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
       {isAddingReservation && subTab === 'reservation' && (
         <form
           onSubmit={handleAddReservationSubmit}
-          className="bg-[#fbfbfa] p-4 rounded-[4px] border border-[#1c5598] space-y-3 shadow-2xs animate-in fade-in duration-fast"
+          className="bg-[#fcfcfb] p-4 rounded-[4px] border border-[#1c5598] space-y-3 shadow-2xs animate-in fade-in duration-fast"
         >
-          <div className="flex items-center justify-between border-b border-[#e6e6e4] pb-2">
+          <div className="flex items-center justify-between border-b border-[#e2e2df] pb-2">
             <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1.5">
               <CalendarCheck className="w-3.5 h-3.5 text-[#1c5598]" />
               <span>录入桌台预约 Pipeline (Reservations)</span>
             </h4>
-            <span className="text-[10px] text-[#787774]">
+            <span className="text-[10px] text-[#71767b]">
               支持提前锁定餐位、收取订金与到店提醒
             </span>
           </div>
@@ -843,7 +843,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 type="text"
                 value={resName}
                 onChange={(e) => setResName(e.target.value)}
-                className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
+                className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
                 required
               />
             </div>
@@ -854,7 +854,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 type="text"
                 value={resPhone}
                 onChange={(e) => setResPhone(e.target.value)}
-                className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
+                className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
                 required
               />
             </div>
@@ -865,7 +865,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 type="number"
                 value={resCount}
                 onChange={(e) => setResCount(e.target.value)}
-                className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums outline-none"
+                className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums outline-none"
                 required
               />
             </div>
@@ -876,7 +876,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 type="text"
                 value={resTable}
                 onChange={(e) => setResTable(e.target.value)}
-                className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums outline-none"
+                className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums outline-none"
                 required
               />
             </div>
@@ -887,7 +887,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 type="text"
                 value={resTime}
                 onChange={(e) => setResTime(e.target.value)}
-                className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums outline-none"
+                className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums outline-none"
                 required
               />
             </div>
@@ -900,7 +900,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 type="number"
                 value={resDeposit}
                 onChange={(e) => setResDeposit(e.target.value)}
-                className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums outline-none"
+                className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] tabular-nums outline-none"
                 required
               />
             </div>
@@ -912,7 +912,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
               type="text"
               value={resNote}
               onChange={(e) => setResNote(e.target.value)}
-              className="w-full bg-white border border-[#e6e6e4] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
+              className="w-full bg-white border border-[#e2e2df] focus:border-[#37352f] rounded-[2px] px-2 py-1.5 text-xs text-[#37352f] outline-none"
             />
           </div>
 
@@ -920,7 +920,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
             <button
               type="button"
               onClick={() => setIsAddingReservation(false)}
-              className="px-3 py-1 bg-[#efefed] hover:bg-[#e6e6e4] text-[#5a5854] rounded-[2px] font-medium text-xs cursor-pointer"
+              className="px-3 py-1 bg-[#efefed] hover:bg-[#e2e2df] text-[#5a5854] rounded-[2px] font-medium text-xs cursor-pointer"
             >
               取消
             </button>
@@ -953,8 +953,8 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
             legendLabels={['无班次', '轻量交接', '平账达标', '高峰稳健', '差异/超额']}
           />
 
-          <div className="bg-white rounded-[4px] border border-[#e6e6e4] overflow-hidden shadow-2xs">
-            <div className="p-3 bg-[#f7f7f5] border-b border-[#e6e6e4] flex items-center justify-between flex-wrap gap-2">
+          <div className="bg-white rounded-[4px] border border-[#e2e2df] overflow-hidden shadow-2xs">
+            <div className="p-3 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2 flex-wrap">
                 <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1.5">
                   <RotateCcw className="w-3.5 h-3.5 text-[#2b593f]" />
@@ -973,18 +973,18 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                   </span>
                 )}
               </div>
-              <span className="text-[10px] text-[#787774]">T+0 实时结交 · 差异自动入账</span>
+              <span className="text-[10px] text-[#71767b]">T+0 实时结交 · 差异自动入账</span>
             </div>
 
             {/* Mobile Card List (< md) */}
             <div className="md:hidden divide-y divide-[#efefed]">
               {displayedShifts.map((s) => (
-                <div key={s.id} className="p-3 space-y-2 hover:bg-[#fbfbfa]">
+                <div key={s.id} className="p-3 space-y-2 hover:bg-[#fcfcfb]">
                   <div className="flex items-center justify-between gap-2">
                     <span className="tabular-nums font-semibold text-xs text-[#37352f]">{s.shiftNo}</span>
                     <span className="tabular-nums font-semibold text-sm text-[#2b593f]">¥{s.grossSales.toFixed(2)}</span>
                   </div>
-                  <div className="text-[11px] text-[#787774] flex items-center justify-between">
+                  <div className="text-[11px] text-[#71767b] flex items-center justify-between">
                     <span>{s.startTime} - {s.endTime} ({s.orderCount}单)</span>
                     <span className="text-[#37352f] font-medium">{s.closedBy} → 接班: {s.successor}</span>
                   </div>
@@ -993,7 +993,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                       <span>微: ¥{s.wechatSales.toFixed(1)} / 支: ¥{s.alipaySales.toFixed(1)}</span>
                       <span>现: ¥{s.cashSales.toFixed(1)}</span>
                     </div>
-                    <div className="flex justify-between border-t border-[#e6e6e4] pt-1">
+                    <div className="flex justify-between border-t border-[#e2e2df] pt-1">
                       <span className="text-[#37352f]">实点现金: ¥{s.actualCash.toFixed(1)}</span>
                       <span className={`font-semibold ${s.cashDiff === 0 ? 'text-[#2b593f]' : 'text-[#d44333]'}`}>
                         {s.cashDiff === 0 ? '平账 0.0' : `差异 ¥${s.cashDiff.toFixed(1)}`}
@@ -1005,7 +1005,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                     <button
                       type="button"
                       onClick={() => openShiftReceiptModal(s)}
-                      className="px-2 py-1 bg-[#f1f1ef] hover:bg-[#e8e8e6] text-[#37352f] rounded-[2px] font-medium text-[10.5px] flex items-center gap-1 cursor-pointer shrink-0 active:scale-95"
+                      className="px-2 py-1 bg-[#f6f6f4] hover:bg-[#e8e8e6] text-[#37352f] rounded-[2px] font-medium text-[10.5px] flex items-center gap-1 cursor-pointer shrink-0 active:scale-95"
                     >
                       <Printer className="w-3 h-3" />
                       <span>补打小票</span>
@@ -1019,7 +1019,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[#e6e6e4] bg-[#fbfbfa] text-[#787774] text-[10.5px]">
+                  <tr className="border-b border-[#e2e2df] bg-[#fcfcfb] text-[#71767b] text-[10.5px]">
                     <th className="p-2.5 font-semibold">班次/时间</th>
                     <th className="p-2.5 font-semibold">交接人员</th>
                     <th className="p-2.5 font-semibold">班次总营收</th>
@@ -1031,17 +1031,17 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 </thead>
                 <tbody className="divide-y divide-[#efefed]">
                   {displayedShifts.map((s) => (
-                  <tr key={s.id} className="hover:bg-[#fbfbfa] transition-colors">
+                  <tr key={s.id} className="hover:bg-[#fcfcfb] transition-colors">
                     <td className="p-2.5">
                       <span className="tabular-nums font-semibold text-xs text-[#37352f] block">{s.shiftNo}</span>
-                      <span className="text-[10px] text-[#787774]">
+                      <span className="text-[10px] text-[#71767b]">
                         {s.startTime} - {s.endTime} ({s.orderCount}单)
                       </span>
                     </td>
 
                     <td className="p-2.5 text-xs">
                       <span className="text-[#37352f] font-medium">{s.closedBy}</span>
-                      <span className="text-[#787774] block text-[10px]">
+                      <span className="text-[#71767b] block text-[10px]">
                         接班: {s.successor}
                       </span>
                     </td>
@@ -1074,14 +1074,14 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
 
                     <td className="p-2.5 text-xs text-[#5a5854] max-w-xs">
                       <span className="block text-[10.5px]">{s.diffReasonText}</span>
-                      {s.note && <span className="text-[10px] text-[#787774] italic">{s.note}</span>}
+                      {s.note && <span className="text-[10px] text-[#71767b] italic">{s.note}</span>}
                     </td>
 
                     <td className="p-2.5">
                       <button
                         type="button"
                         onClick={() => openShiftReceiptModal(s)}
-                        className="px-2 py-1 bg-[#f1f1ef] hover:bg-[#e8e8e6] text-[#37352f] rounded-[2px] font-medium text-[11px] flex items-center gap-1 cursor-pointer active:scale-95 shadow-2xs"
+                        className="px-2 py-1 bg-[#f6f6f4] hover:bg-[#e8e8e6] text-[#37352f] rounded-[2px] font-medium text-[11px] flex items-center gap-1 cursor-pointer active:scale-95 shadow-2xs"
                       >
                         <Printer className="w-3 h-3" />
                         <span>补打</span>
@@ -1098,35 +1098,35 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
 
       {/* 6. Refund List View */}
       {subTab === 'refund' && (
-        <div className="bg-white rounded-[4px] border border-[#e6e6e4] overflow-hidden shadow-2xs">
-          <div className="p-3 bg-[#f7f7f5] border-b border-[#e6e6e4] flex items-center justify-between">
+        <div className="bg-white rounded-[4px] border border-[#e2e2df] overflow-hidden shadow-2xs">
+          <div className="p-3 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center justify-between">
             <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1.5">
               <CreditCard className="w-3.5 h-3.5 text-[#d44333]" />
               <span>退款退菜审批与授权明细 (Refund &amp; Return Logs)</span>
             </h4>
-            <span className="text-[10px] text-[#787774]">已制作退菜自动记入损耗</span>
+            <span className="text-[10px] text-[#71767b]">已制作退菜自动记入损耗</span>
           </div>
 
           {/* Mobile Card List (< md) */}
           <div className="md:hidden divide-y divide-[#efefed]">
             {refunds.map((r) => (
-              <div key={r.id} className="p-3 space-y-2 hover:bg-[#fbfbfa]">
+              <div key={r.id} className="p-3 space-y-2 hover:bg-[#fcfcfb]">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
                     <span className="tabular-nums font-semibold text-xs text-[#37352f]">{r.refundNo}</span>
-                    <span className="text-[10px] text-[#787774]">{r.date}</span>
+                    <span className="text-[10px] text-[#71767b]">{r.date}</span>
                   </div>
                   <span className="tabular-nums font-semibold text-sm text-[#d44333]">¥{r.amount.toFixed(2)}</span>
                 </div>
                 <div className="text-[11px] text-[#5a5854] flex items-center justify-between">
                   <span>订单: <span className="tabular-nums font-semibold text-[#37352f]">{r.orderNo}</span></span>
-                  <span className="text-[10px] bg-[#f1f1ef] px-1.5 py-0.5 rounded-[2px]">{r.method}</span>
+                  <span className="text-[10px] bg-[#f6f6f4] px-1.5 py-0.5 rounded-[2px]">{r.method}</span>
                 </div>
                 <div className="bg-[#f7f7f5] rounded-[2px] p-2 text-[10.5px] space-y-1">
                   <div className="font-semibold text-[#37352f]">
                     原因: {r.reasonCategory === 'taste_dislike' ? '口味不适' : r.reasonCategory === 'customer_cancel' ? '顾客取消' : '其他原因'}
                   </div>
-                  <div className="text-[#787774]">{r.reasonNote}</div>
+                  <div className="text-[#71767b]">{r.reasonNote}</div>
                 </div>
                 <div className="flex items-center justify-between text-[10px]">
                   <span className="flex items-center gap-1 text-[#37352f] font-medium">
@@ -1151,7 +1151,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#e6e6e4] bg-[#fbfbfa] text-[#787774] text-[10.5px]">
+                <tr className="border-b border-[#e2e2df] bg-[#fcfcfb] text-[#71767b] text-[10.5px]">
                   <th className="p-2.5 font-semibold">退款单号/时间</th>
                   <th className="p-2.5 font-semibold">工单号</th>
                   <th className="p-2.5 font-semibold">退款金额 &amp; 方式</th>
@@ -1162,10 +1162,10 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
               </thead>
               <tbody className="divide-y divide-[#efefed]">
                 {refunds.map((r) => (
-                  <tr key={r.id} className="hover:bg-[#fbfbfa] transition-colors">
+                  <tr key={r.id} className="hover:bg-[#fcfcfb] transition-colors">
                     <td className="p-2.5">
                       <span className="tabular-nums font-semibold text-xs text-[#37352f] block">{r.refundNo}</span>
-                      <span className="text-[10px] text-[#787774]">{r.date}</span>
+                      <span className="text-[10px] text-[#71767b]">{r.date}</span>
                     </td>
 
                     <td className="p-2.5 tabular-nums text-xs font-semibold text-[#37352f]">
@@ -1176,7 +1176,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                       <span className="tabular-nums font-semibold text-sm text-[#d44333] block">
                         ¥{r.amount.toFixed(2)}
                       </span>
-                      <span className="text-[10px] text-[#787774]">{r.method}</span>
+                      <span className="text-[10px] text-[#71767b]">{r.method}</span>
                     </td>
 
                     <td className="p-2.5 text-xs text-[#5a5854] max-w-xs">
@@ -1187,7 +1187,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                           ? '顾客取消'
                           : '其他原因'}
                       </span>
-                      <span className="text-[10.5px] text-[#787774]">{r.reasonNote}</span>
+                      <span className="text-[10.5px] text-[#71767b]">{r.reasonNote}</span>
                     </td>
 
                     <td className="p-2.5 text-xs text-[#37352f]">
@@ -1218,23 +1218,23 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
 
       {/* 7. Reservation List View */}
       {subTab === 'reservation' && (
-        <div className="bg-white rounded-[4px] border border-[#e6e6e4] overflow-hidden shadow-2xs">
-          <div className="p-3 bg-[#f7f7f5] border-b border-[#e6e6e4] flex items-center justify-between">
+        <div className="bg-white rounded-[4px] border border-[#e2e2df] overflow-hidden shadow-2xs">
+          <div className="p-3 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center justify-between">
             <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1.5">
               <CalendarCheck className="w-3.5 h-3.5 text-[#1c5598]" />
               <span>桌台预约与定金预收管线 (Reservation Pipeline)</span>
             </h4>
-            <span className="text-[10px] text-[#787774]">支持提前锁定与到店提醒</span>
+            <span className="text-[10px] text-[#71767b]">支持提前锁定与到店提醒</span>
           </div>
 
           {/* Mobile Card List (< md) */}
           <div className="md:hidden divide-y divide-[#efefed]">
             {reservations.map((res) => (
-              <div key={res.id} className="p-3 space-y-2 hover:bg-[#fbfbfa]">
+              <div key={res.id} className="p-3 space-y-2 hover:bg-[#fcfcfb]">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-xs text-[#37352f]">{res.guestName}</span>
-                    <span className="text-[10.5px] text-[#787774]">({res.guestCount} 位)</span>
+                    <span className="text-[10.5px] text-[#71767b]">({res.guestCount} 位)</span>
                   </div>
                   <span className="tabular-nums font-semibold text-xs bg-[#37352f] text-white px-2 py-0.5 rounded-[2px]">
                     桌台 {res.tableCode}
@@ -1253,7 +1253,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                       </span>
                     )}
                   </div>
-                  {res.note && <span className="text-[#787774] truncate max-w-[150px]">{res.note}</span>}
+                  {res.note && <span className="text-[#71767b] truncate max-w-[150px]">{res.note}</span>}
                 </div>
                 <div className="flex justify-end pt-0.5">
                   {res.status === 'confirmed' ? (
@@ -1285,7 +1285,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#e6e6e4] bg-[#fbfbfa] text-[#787774] text-[10.5px]">
+                <tr className="border-b border-[#e2e2df] bg-[#fcfcfb] text-[#71767b] text-[10.5px]">
                   <th className="p-2.5 font-semibold">顾客姓名/人数</th>
                   <th className="p-2.5 font-semibold">联系电话</th>
                   <th className="p-2.5 font-semibold">锁定桌台</th>
@@ -1297,10 +1297,10 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
               </thead>
               <tbody className="divide-y divide-[#efefed]">
                 {reservations.map((res) => (
-                  <tr key={res.id} className="hover:bg-[#fbfbfa] transition-colors">
+                  <tr key={res.id} className="hover:bg-[#fcfcfb] transition-colors">
                     <td className="p-2.5">
                       <span className="font-semibold text-xs text-[#37352f] block">{res.guestName}</span>
-                      <span className="text-[10px] text-[#787774]">{res.guestCount} 位贵宾</span>
+                      <span className="text-[10px] text-[#71767b]">{res.guestCount} 位贵宾</span>
                     </td>
 
                     <td className="p-2.5 tabular-nums text-xs text-[#5a5854]">
@@ -1401,8 +1401,8 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
           </div>
 
           {/* Pending Refunds Table */}
-          <div className="bg-white rounded-[4px] border border-[#e6e6e4] overflow-hidden shadow-2xs">
-            <div className="p-3 bg-[#f7f7f5] border-b border-[#e6e6e4] flex items-center justify-between">
+          <div className="bg-white rounded-[4px] border border-[#e2e2df] overflow-hidden shadow-2xs">
+            <div className="p-3 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center justify-between">
               <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5 text-[#a01616]" />
                 <span>待审核顾客退款申请 ({pendingCustomerRefunds.length})</span>
@@ -1486,7 +1486,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 <div className="hidden md:block overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-[#e6e6e4] bg-[#fbfbfa] text-[#787774] text-[10.5px]">
+                      <tr className="border-b border-[#e2e2df] bg-[#fcfcfb] text-[#71767b] text-[10.5px]">
                         <th className="p-2.5 font-semibold">订单流水 / 顾客</th>
                         <th className="p-2.5 font-semibold">下单时间</th>
                         <th className="p-2.5 font-semibold">退款金额 &amp; 支付原路</th>
@@ -1567,23 +1567,23 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
           </div>
 
           {/* Historical Audited Refunds Table */}
-          <div className="bg-white rounded-[4px] border border-[#e6e6e4] overflow-hidden shadow-2xs">
-            <div className="p-3 bg-[#f7f7f5] border-b border-[#e6e6e4] flex items-center justify-between">
+          <div className="bg-white rounded-[4px] border border-[#e2e2df] overflow-hidden shadow-2xs">
+            <div className="p-3 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center justify-between">
               <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#1c5598]" />
                 <span>已审核退款与售后处理流水 ({allRefundOrders.length})</span>
               </h4>
-              <span className="text-[10px] text-[#787774]">双向对账数据 · 已存档</span>
+              <span className="text-[10px] text-[#71767b]">双向对账数据 · 已存档</span>
             </div>
 
             {/* Mobile Card List (< md) */}
             <div className="md:hidden divide-y divide-[#efefed]">
               {allRefundOrders.map((o) => (
-                <div key={o.id} className="p-3 space-y-2 hover:bg-[#fbfbfa]">
+                <div key={o.id} className="p-3 space-y-2 hover:bg-[#fcfcfb]">
                   <div className="flex items-center justify-between gap-2">
                     <div>
                       <span className="tabular-nums font-semibold text-xs text-[#37352f] block">{o.orderNo}</span>
-                      <span className="text-[10px] text-[#787774]">
+                      <span className="text-[10px] text-[#71767b]">
                         {o.customerName || '顾客'} ({o.userPhone || '到店客'})
                       </span>
                     </div>
@@ -1591,14 +1591,14 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                       <span className="tabular-nums font-semibold text-sm text-[#37352f] block">
                         ¥{o.totalAmount.toFixed(2)}
                       </span>
-                      <span className="text-[9.5px] text-[#787774]">
+                      <span className="text-[9.5px] text-[#71767b]">
                         {o.paymentMethod === 'alipay' ? '支付宝' : '微信支付'}
                       </span>
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between text-[10.5px]">
-                    <span className="text-[#787774]">处理状态:</span>
+                    <span className="text-[#71767b]">处理状态:</span>
                     {o.refundStatus === 'approved' ? (
                       <span className="px-1.5 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc]">
                         已原路全额退款
@@ -1608,7 +1608,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                         已驳回退款
                       </span>
                     ) : (
-                      <span className="px-1.5 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#fef3d6] text-[#b06000] border border-[#fae2a0]">
+                      <span className="px-1.5 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#fef3d6] text-[#b06000] border border-[#ecd9a8]">
                         待商家审核
                       </span>
                     )}
@@ -1619,7 +1619,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                       <strong className="text-[#37352f] font-medium">顾客申请:</strong> {o.refundReason || '未填写'}
                     </p>
                     {o.refundRejectReason && (
-                      <p className="text-[#d44333] border-t border-[#e6e6e4] pt-1">
+                      <p className="text-[#d44333] border-t border-[#e2e2df] pt-1">
                         <strong className="font-medium">驳回说明:</strong> {o.refundRejectReason}
                       </p>
                     )}
@@ -1632,7 +1632,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[#e6e6e4] bg-[#fbfbfa] text-[#787774] text-[10.5px]">
+                  <tr className="border-b border-[#e2e2df] bg-[#fcfcfb] text-[#71767b] text-[10.5px]">
                     <th className="p-2.5 font-semibold">订单号 / 顾客</th>
                     <th className="p-2.5 font-semibold">订单金额</th>
                     <th className="p-2.5 font-semibold">原支付方式</th>
@@ -1642,10 +1642,10 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 </thead>
                 <tbody className="divide-y divide-[#efefed]">
                   {allRefundOrders.map((o) => (
-                    <tr key={o.id} className="hover:bg-[#fbfbfa] transition-colors">
+                    <tr key={o.id} className="hover:bg-[#fcfcfb] transition-colors">
                       <td className="p-2.5">
                         <span className="tabular-nums font-semibold text-xs text-[#37352f]">{o.orderNo}</span>
-                        <span className="text-[10.5px] text-[#787774] block">
+                        <span className="text-[10.5px] text-[#71767b] block">
                           {o.customerName || '顾客'} ({o.userPhone || '到店客'})
                         </span>
                       </td>
@@ -1670,7 +1670,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                             已驳回退款
                           </span>
                         ) : (
-                          <span className="px-2 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#fef3d6] text-[#b06000] border border-[#fae2a0]">
+                          <span className="px-2 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#fef3d6] text-[#b06000] border border-[#ecd9a8]">
                             待商家审核
                           </span>
                         )}
@@ -1696,8 +1696,8 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
       {/* Reject Refund Modal */}
       {rejectModalOrder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-fast">
-          <div className="bg-white rounded-[4px] border border-[#e6e6e4] shadow-xl max-w-md w-full p-4 space-y-3">
-            <div className="flex items-center justify-between border-b pb-2 border-[#e6e6e4]">
+          <div className="bg-white rounded-[4px] border border-[#e2e2df] shadow-xl max-w-md w-full p-4 space-y-3">
+            <div className="flex items-center justify-between border-b pb-2 border-[#e2e2df]">
               <h4 className="font-semibold text-sm text-[#37352f] flex items-center gap-1.5">
                 <AlertTriangle className="w-4 h-4 text-[#d44333]" />
                 <span>驳回顾客退款申请 · {rejectModalOrder.orderNo}</span>
@@ -1705,13 +1705,13 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
               <button
                 type="button"
                 onClick={() => setRejectModalOrder(null)}
-                className="text-[#787774] hover:text-[#37352f] p-1 cursor-pointer"
+                className="text-[#71767b] hover:text-[#37352f] p-1 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="bg-[#f7f7f5] p-2.5 rounded-[2px] text-xs space-y-1 text-[#5a5854] border border-[#e6e6e4]">
+            <div className="bg-[#f7f7f5] p-2.5 rounded-[2px] text-xs space-y-1 text-[#5a5854] border border-[#e2e2df]">
               <p><strong className="text-[#37352f] font-medium">顾客称呼:</strong> {rejectModalOrder.customerName || '先锋食客'} ({rejectModalOrder.userPhone || '无电话'})</p>
               <p><strong className="text-[#37352f] font-medium">申请退款金额:</strong> ¥{rejectModalOrder.totalAmount.toFixed(2)}</p>
               <p><strong className="text-[#37352f] font-medium">顾客退款理由:</strong> {rejectModalOrder.refundReason || '未填写'}</p>
@@ -1734,7 +1734,7 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                     key={idx}
                     type="button"
                     onClick={() => setRejectReasonInput(preset)}
-                    className="text-[10px] bg-[#f1f1ef] hover:bg-[#e8e8e6] text-[#37352f] px-2 py-0.8 rounded-[2px] border border-[#e6e6e4] cursor-pointer"
+                    className="text-[10px] bg-[#f6f6f4] hover:bg-[#e8e8e6] text-[#37352f] px-2 py-0.8 rounded-[2px] border border-[#e2e2df] cursor-pointer"
                   >
                     {preset}
                   </button>
@@ -1745,16 +1745,16 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 value={rejectReasonInput}
                 onChange={(e) => setRejectReasonInput(e.target.value)}
                 rows={3}
-                className="w-full bg-white border border-[#e6e6e4] rounded-[2px] p-2 text-xs text-[#37352f] focus:outline-none focus:border-[#37352f]"
+                className="w-full bg-white border border-[#e2e2df] rounded-[2px] p-2 text-xs text-[#37352f] focus:outline-none focus:border-[#37352f]"
                 placeholder="请输入详细的驳回原因..."
               />
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#e6e6e4]">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#e2e2df]">
               <button
                 type="button"
                 onClick={() => setRejectModalOrder(null)}
-                className="px-3 py-1.5 bg-[#f1f1ef] hover:bg-[#e8e8e6] text-[#37352f] rounded-[2px] font-medium text-xs cursor-pointer"
+                className="px-3 py-1.5 bg-[#f6f6f4] hover:bg-[#e8e8e6] text-[#37352f] rounded-[2px] font-medium text-xs cursor-pointer"
               >
                 取消
               </button>
@@ -1785,13 +1785,13 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
                 audioHaptics.playMicroClick();
                 setReceiptModalData(null);
               }}
-              className="absolute top-3 right-3 p-1.5 text-[#787774] hover:text-[#201f1d] hover:bg-[#efefed] cursor-pointer rounded-full transition-colors"
+              className="absolute top-3 right-3 p-1.5 text-[#71767b] hover:text-[#1a1a17] hover:bg-[#efefed] cursor-pointer rounded-full transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
             <div className="mb-3 text-center">
               <h4 className="font-bold text-xs text-[#37352f] tracking-wide">拟真热敏凭证小票预览</h4>
-              <p className="text-[10.5px] text-[#787774]">工业微凹热敏纸纹理 · 物理锯齿撕纸与声触触觉反馈</p>
+              <p className="text-[10.5px] text-[#71767b]">工业微凹热敏纸纹理 · 物理锯齿撕纸与声触触觉反馈</p>
             </div>
             <ThermalReceiptTicket
               {...receiptModalData}

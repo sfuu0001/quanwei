@@ -4615,7 +4615,7 @@ function MainAppContent() {
       {mountedRoles.platform && (
         <div
           id="role-container-platform"
-          className={`min-h-screen bg-[#f9f9f7] text-[#1a1c1b] flex flex-col antialiased ${currentRole === 'platform' ? 'flex' : 'hidden'}`}
+          className={`min-h-screen bg-[#fcfcfb] text-[#111827] flex flex-col antialiased ${currentRole === 'platform' ? 'flex' : 'hidden'}`}
           style={{ display: currentRole === 'platform' ? 'flex' : 'none' }}
         >
           <Header
@@ -5047,13 +5047,13 @@ function MainAppContent() {
               {isLoadingMenu ? (
                 <DishSkeletonGrid count={6} viewMode={viewMode} />
               ) : categorySections.length === 0 ? (
-                <div className="bg-white rounded-2xl p-8 sm:p-12 text-center border border-[#e2e3e1] space-y-3.5 shadow-xs">
-                  <div className="w-14 h-14 rounded-2xl bg-neutral-100 flex items-center justify-center mx-auto text-[#787770] shadow-2xs">
+                <div className="bg-white rounded-2xl p-8 sm:p-12 text-center border border-[#e2e2df] space-y-3.5 shadow-xs">
+                  <div className="w-14 h-14 rounded-2xl bg-[#F6F6F4] flex items-center justify-center mx-auto text-[#71767b] shadow-2xs">
                     <FilterX className="w-7 h-7" />
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-black">未找到符合条件的菜品</h3>
-                    <p className="text-xs text-[#787770] max-w-sm mx-auto mt-1">
+                    <p className="text-xs text-[#71767b] max-w-sm mx-auto mt-1">
                       {onlyDiscountFilter
                         ? '当前分类下暂无专属特惠菜品，可重置特惠筛选或查看全部'
                         : '尝试清除搜索关键词或重置筛选条件，查看黑曜石餐车全部招牌佳肴。'}
@@ -5069,14 +5069,14 @@ function MainAppContent() {
                         setFilterOptions(INITIAL_FILTER_OPTIONS);
                         toast.info('已重置所有筛选条件');
                       }}
-                      className="px-4 py-2 bg-black text-white text-xs font-semibold rounded-xl hover:bg-neutral-800 transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-xs"
+                      className="px-4 py-2 bg-black text-white text-xs font-semibold rounded-xl hover:bg-[#37352F] transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-xs"
                     >
                       <span>重置并查看全部</span>
                     </button>
                     <button
                       type="button"
                       onClick={handleRefreshMenu}
-                      className="px-3.5 py-2 bg-neutral-100 text-neutral-800 text-xs font-semibold rounded-xl hover:bg-neutral-200 transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                      className="px-3.5 py-2 bg-[#F6F6F4] text-[#37352F] text-xs font-semibold rounded-xl hover:bg-[#E2E2DF] transition-colors cursor-pointer inline-flex items-center gap-1.5"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>刷新数据</span>
@@ -5137,7 +5137,7 @@ function MainAppContent() {
                           {sectionIdx > 0 && (
                             <div className="pt-3 pb-1 px-3 flex items-center gap-2 select-none opacity-40">
                               <div className="h-[1px] flex-1 bg-[#E2E4E8]" />
-                              <span className="text-[9px] tabular-nums uppercase tracking-wider text-gray-400">
+                              <span className="text-[9px] tabular-nums uppercase tracking-wider text-[#A8A6A1]">
                                 {storeCategoryLabels[section.catKey]?.trim() || section.category.name}
                               </span>
                               <div className="h-[1px] flex-1 bg-[#E2E4E8]" />
@@ -5217,13 +5217,13 @@ function MainAppContent() {
                     })}
 
                     {/* End of Menu Obsidian Guarantee Card */}
-                    <div className="pt-6 pb-6 text-center flex flex-col items-center justify-center gap-2 text-gray-400 select-none">
-                      <div className="h-[1px] w-28 bg-gray-200" />
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-white border border-[#E2E4E8] text-[11px] font-semibold text-gray-700 shadow-2xs">
+                    <div className="pt-6 pb-6 text-center flex flex-col items-center justify-center gap-2 text-[#A8A6A1] select-none">
+                      <div className="h-[1px] w-28 bg-[#E2E2DF]" />
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-white border border-[#E2E4E8] text-[11px] font-semibold text-[#5A5854] shadow-2xs">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#FF9900]" />
                         <span>黑曜石 01 号餐车 · 现制热食全品类已浏览完毕</span>
                       </div>
-                      <p className="text-[10px] text-gray-400 tabular-nums">
+                      <p className="text-[10px] text-[#A8A6A1] tabular-nums">
                         全单即点现烹 · 优质食材锁鲜直达
                       </p>
                     </div>
@@ -5260,13 +5260,13 @@ function MainAppContent() {
             transition={{ type: 'spring', stiffness: 500, damping: 28 }}
             className="fixed top-14 sm:top-16 left-1/2 -translate-x-1/2 z-45 pointer-events-none"
           >
-            <div className="flex items-center gap-2 px-3.5 py-1.5 bg-neutral-950/92 backdrop-blur-md text-white rounded-full shadow-xl border border-neutral-700/80 text-xs font-semibold">
+            <div className="flex items-center gap-2 px-3.5 py-1.5 bg-[#001020]/92 backdrop-blur-md text-white rounded-full shadow-xl border border-[#5A5854]/80 text-xs font-semibold">
               <span className="text-sm select-none">{linkageToastInfo.icon}</span>
-              <span className="text-amber-400 font-bold">{linkageToastInfo.catName}</span>
-              <span className="text-neutral-400 text-[10.5px] tabular-nums">
+              <span className="text-[#c99b3a] font-bold">{linkageToastInfo.catName}</span>
+              <span className="text-[#A8A6A1] text-[10.5px] tabular-nums">
                 共 {linkageToastInfo.count} 款 · 浏览 {Math.round(categoryScrollProgress * 100)}%
               </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#c99b3a] animate-pulse" />
             </div>
           </motion.div>
         )}

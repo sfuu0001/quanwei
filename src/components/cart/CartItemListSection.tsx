@@ -86,7 +86,7 @@ export const CartItemListSection: React.FC<CartItemListSectionProps> = ({
         key={item.cartItemId}
         style={{ '--stagger-index': idx } as React.CSSProperties}
         className={`stagger-card-enter py-3 flex items-start justify-between gap-2.5 transition-all duration-200 ${
-          isLeft ? 'opacity-60 bg-neutral-50/80 -mx-3.5 px-3.5' : ''
+          isLeft ? 'opacity-60 bg-[#FCFCFB]/80 -mx-3.5 px-3.5' : ''
         }`}
       >
         <div className="flex items-start gap-3 min-w-0 flex-1">
@@ -108,16 +108,16 @@ export const CartItemListSection: React.FC<CartItemListSectionProps> = ({
             </div>
 
             {optionsSummary && (
-              <p className="text-[11px] text-neutral-500 leading-snug break-words">
+              <p className="text-[11px] text-[#8A9096] leading-snug break-words">
                 {optionsSummary}
               </p>
             )}
 
             {showParticipantLine && (
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-neutral-400">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#A8A6A1]">
                 {item.participantName && <span>由 {item.participantName} 添加</span>}
                 {isLeft && (
-                  <span className="text-neutral-500 font-semibold">
+                  <span className="text-[#8A9096] font-semibold">
                     · 已退桌 (保留对账)
                   </span>
                 )}
@@ -130,7 +130,7 @@ export const CartItemListSection: React.FC<CartItemListSectionProps> = ({
                   ¥{lineTotal.toFixed(2)}
                 </span>
                 {item.quantity > 1 && (
-                  <span className="text-[11px] text-neutral-400">
+                  <span className="text-[11px] text-[#A8A6A1]">
                     ¥{item.calculatedPrice.toFixed(2)}/份
                   </span>
                 )}
@@ -146,10 +146,10 @@ export const CartItemListSection: React.FC<CartItemListSectionProps> = ({
                       : onUpdateQuantity(item.cartItemId, -1)
                   }
                   aria-label={item.quantity <= 1 ? `删除 ${item.dish.name}` : `减少 ${item.dish.name} 数量`}
-                  className="w-8 h-8 flex items-center justify-center text-neutral-600 hover:bg-[#f4f4f5] hover:text-[#141413] tap-feedback cursor-pointer"
+                  className="w-8 h-8 flex items-center justify-center text-[#71767B] hover:bg-[#f4f4f5] hover:text-[#141413] tap-feedback cursor-pointer"
                 >
                   {item.quantity <= 1 ? (
-                    <Trash2 className="w-3.5 h-3.5 text-neutral-500" />
+                    <Trash2 className="w-3.5 h-3.5 text-[#8A9096]" />
                   ) : (
                     <Minus className="w-3.5 h-3.5" />
                   )}
@@ -161,7 +161,7 @@ export const CartItemListSection: React.FC<CartItemListSectionProps> = ({
                   type="button"
                   onClick={() => onUpdateQuantity(item.cartItemId, 1)}
                   aria-label={`增加 ${item.dish.name} 数量`}
-                  className="w-8 h-8 flex items-center justify-center bg-[#141413] text-white hover:bg-neutral-800 tap-feedback cursor-pointer"
+                  className="w-8 h-8 flex items-center justify-center bg-[#141413] text-white hover:bg-[#37352F] tap-feedback cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
@@ -183,7 +183,7 @@ export const CartItemListSection: React.FC<CartItemListSectionProps> = ({
       <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-black/[0.06]">
         <div className="flex items-baseline gap-2">
           <h2 className="text-xs font-black text-[#141413]">已点餐品明细</h2>
-          <span key={totalCount} className="qty-pop text-[11px] text-neutral-500 tabular-nums">
+          <span key={totalCount} className="qty-pop text-[11px] text-[#8A9096] tabular-nums">
             共 {totalCount} 份
           </span>
         </div>
@@ -196,7 +196,7 @@ export const CartItemListSection: React.FC<CartItemListSectionProps> = ({
             className={`h-7 px-2.5 rounded-[10px] text-[11px] font-bold inline-flex items-center gap-1 tap-feedback cursor-pointer ${
               displayMode === 'rich'
                 ? 'bg-white text-[#141413] shadow-2xs tab-switch-pop'
-                : 'text-neutral-500 hover:text-[#141413]'
+                : 'text-[#8A9096] hover:text-[#141413]'
             }`}
           >
             <LayoutGrid className="w-3 h-3" />
@@ -208,7 +208,7 @@ export const CartItemListSection: React.FC<CartItemListSectionProps> = ({
             className={`h-7 px-2.5 rounded-[10px] text-[11px] font-bold inline-flex items-center gap-1 tap-feedback cursor-pointer ${
               displayMode === 'text'
                 ? 'bg-white text-[#141413] shadow-2xs tab-switch-pop'
-                : 'text-neutral-500 hover:text-[#141413]'
+                : 'text-[#8A9096] hover:text-[#141413]'
             }`}
           >
             <AlignLeft className="w-3 h-3" />
@@ -221,13 +221,13 @@ export const CartItemListSection: React.FC<CartItemListSectionProps> = ({
       {items.length === 0 ? (
         <div className="py-10 text-center space-y-2.5">
           <div className="text-sm font-bold text-[#141413]">选购清单暂无餐品</div>
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-[#8A9096]">
             请返回餐车菜单挑选现烤美味
           </p>
           <button
             type="button"
             onClick={onBackToMenu}
-            className="h-9 px-4 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-xs font-bold cursor-pointer tap-feedback"
+            className="h-9 px-4 rounded-xl bg-[#141413] hover:bg-[#37352F] text-white text-xs font-bold cursor-pointer tap-feedback"
           >
             去挑选餐品
           </button>
@@ -238,13 +238,13 @@ export const CartItemListSection: React.FC<CartItemListSectionProps> = ({
             <div key={group.participantId} className="pt-3 first:pt-2">
               <div className="flex items-center justify-between gap-2 mb-1">
                 <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#141413]">
-                  <Users className="w-3.5 h-3.5 text-emerald-600" />
+                  <Users className="w-3.5 h-3.5 text-[#2b593f]" />
                   <span>{group.participantName}</span>
                   {group.ownerLeft && (
-                    <span className="text-neutral-400 font-normal">· 已离开桌台</span>
+                    <span className="text-[#A8A6A1] font-normal">· 已离开桌台</span>
                   )}
                 </div>
-                <span className="text-[11px] font-bold text-neutral-600 tabular-nums">
+                <span className="text-[11px] font-bold text-[#71767B] tabular-nums">
                   分单小计 ¥{group.subtotal.toFixed(2)}
                 </span>
               </div>

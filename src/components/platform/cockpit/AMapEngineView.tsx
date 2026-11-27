@@ -400,12 +400,12 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
         const path = polygonPointsToLngLats(zone.polygonPoints);
         const polygon = new AMap.Polygon({
           path,
-          strokeColor: '#1a1c1b',
+          strokeColor: '#111827',
           strokeWeight: 1.5,
           strokeOpacity: 0.85,
           strokeStyle: 'dashed',
           strokeDasharray: [6, 4],
-          fillColor: '#f4f4f2',
+          fillColor: '#f7f7f5',
           fillOpacity: 0.28,
           zIndex: 12,
           cursor: 'pointer'
@@ -426,10 +426,10 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
             'padding': '4px 10px',
             'border-radius': '6px',
             'background-color': 'rgba(255, 255, 255, 0.94)',
-            'border': '1px solid #1a1c1b',
+            'border': '1px solid #111827',
             'font-size': '10px',
             'font-weight': 'bold',
-            'color': '#1a1c1b',
+            'color': '#111827',
             'box-shadow': '0 2px 8px rgba(0,0,0,0.08)',
             'text-align': 'center',
             'cursor': 'pointer'
@@ -457,12 +457,12 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
           const outerRadiusCircle = new AMap.Circle({
             center: lngLat,
             radius: maxRadius,
-            strokeColor: '#d97706',
+            strokeColor: '#c26d00',
             strokeWeight: 1.8,
             strokeOpacity: 0.85,
             strokeStyle: 'dashed',
             strokeDasharray: [6, 4],
-            fillColor: '#d97706',
+            fillColor: '#c26d00',
             fillOpacity: 0.08,
             zIndex: 15
           });
@@ -470,12 +470,12 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
           const midRadiusCircle = new AMap.Circle({
             center: lngLat,
             radius: Math.round(maxRadius * 0.625),
-            strokeColor: '#d97706',
+            strokeColor: '#c26d00',
             strokeWeight: 1.2,
             strokeOpacity: 0.6,
             strokeStyle: 'dashed',
             strokeDasharray: [4, 4],
-            fillColor: '#d97706',
+            fillColor: '#c26d00',
             fillOpacity: 0.04,
             zIndex: 14
           });
@@ -483,11 +483,11 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
           const innerRadiusCircle = new AMap.Circle({
             center: lngLat,
             radius: Math.round(maxRadius * 0.312),
-            strokeColor: '#d97706',
+            strokeColor: '#c26d00',
             strokeWeight: 1,
             strokeOpacity: 0.45,
             strokeStyle: 'solid',
-            fillColor: '#d97706',
+            fillColor: '#c26d00',
             fillOpacity: 0.03,
             zIndex: 13
           });
@@ -502,20 +502,20 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
         content.innerHTML = `
           <div style="display: flex; align-items: center; gap: 8px;">
             <!-- 琥珀金店铺靶环锚点 -->
-            <div style="position: relative; width: 30px; height: 30px; border-radius: 50%; background: #ffffff; border: 2.5px solid #d97706; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35); flex-shrink: 0;">
-              <div style="position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid #d97706; opacity: 0.45;"></div>
-              <div style="width: 11px; height: 11px; border-radius: 50%; background: #d97706;"></div>
+            <div style="position: relative; width: 30px; height: 30px; border-radius: 50%; background: #ffffff; border: 2.5px solid #c26d00; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35); flex-shrink: 0;">
+              <div style="position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid #c26d00; opacity: 0.45;"></div>
+              <div style="width: 11px; height: 11px; border-radius: 50%; background: #c26d00;"></div>
             </div>
             <!-- 店铺营业情况小组件 (紧凑胶囊) -->
-            <div style="padding: 4px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.98); border: 1.5px solid #d97706; box-shadow: 0 4px 14px rgba(0,0,0,0.12); display: flex; flex-direction: column; gap: 2px; white-space: nowrap;">
+            <div style="padding: 4px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.98); border: 1.5px solid #c26d00; box-shadow: 0 4px 14px rgba(0,0,0,0.12); display: flex; flex-direction: column; gap: 2px; white-space: nowrap;">
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
-                <span style="font-size: 11px; font-weight: 800; color: #1a1c1b;">${store.name}</span>
-                <span style="font-size: 8.5px; font-weight: 700; padding: 1px 4px; border-radius: 4px; background: #eaf7ee; color: #006d36;">
+                <span style="font-size: 11px; font-weight: 800; color: #111827;">${store.name}</span>
+                <span style="font-size: 8.5px; font-weight: 700; padding: 1px 4px; border-radius: 4px; background: #eaf7ee; color: #2b593f;">
                   ● ${store.status === 'open' ? '营业中' : store.status === 'paused' ? '暂停' : '异常'}
                 </span>
               </div>
-              <div style="display: flex; align-items: center; gap: 5px; font-size: 9px; color: #474741; font-family: 'Space Grotesk', sans-serif;">
-                <span style="color: #006d36; font-weight: 700;">¥${store.revenue.toLocaleString()}</span>
+              <div style="display: flex; align-items: center; gap: 5px; font-size: 9px; color: #5a5854; font-family: 'Space Grotesk', sans-serif;">
+                <span style="color: #2b593f; font-weight: 700;">¥${store.revenue.toLocaleString()}</span>
                 <span style="color: #d5d5d0;">|</span>
                 <span>${store.todayOrders}单</span>
                 <span style="color: #d5d5d0;">|</span>
@@ -569,12 +569,12 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
           const truckRadiusCircle = new AMap.Circle({
             center: lngLat,
             radius: truck.coverageRadiusMeters || 350,
-            strokeColor: isFault ? '#ba1a1a' : '#006d36',
+            strokeColor: isFault ? '#ba1a1a' : '#2b593f',
             strokeWeight: 1.2,
             strokeOpacity: 0.65,
             strokeStyle: 'dashed',
             strokeDasharray: [4, 3],
-            fillColor: isFault ? '#ba1a1a' : '#006d36',
+            fillColor: isFault ? '#ba1a1a' : '#2b593f',
             fillOpacity: 0.05,
             zIndex: 16
           });
@@ -587,19 +587,19 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
         content.style.transition = 'transform 0.18s cubic-bezier(0.16, 1, 0.3, 1)';
         content.innerHTML = `
           <div style="display: flex; flex-direction: column; align-items: center;">
-            <div style="position: relative; width: 32px; height: 32px; border-radius: 9px; background: ${isFault ? '#ba1a1a' : '#1a1c1b'}; border: 2px solid ${isOpen ? '#006d36' : '#787770'}; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,0.28);">
+            <div style="position: relative; width: 32px; height: 32px; border-radius: 9px; background: ${isFault ? '#ba1a1a' : '#111827'}; border: 2px solid ${isOpen ? '#2b593f' : '#71767b'}; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,0.28);">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="1" y="3" width="15" height="13"></rect>
                 <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
                 <circle cx="5.5" cy="18.5" r="2.5"></circle>
                 <circle cx="18.5" cy="18.5" r="2.5"></circle>
               </svg>
-              ${isOpen ? `<span style="position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: #006d36; border: 2px solid #ffffff; box-shadow: 0 0 6px #006d36;"></span>` : ''}
+              ${isOpen ? `<span style="position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: #2b593f; border: 2px solid #ffffff; box-shadow: 0 0 6px #2b593f;"></span>` : ''}
             </div>
-            <div style="margin-top: 3px; padding: 2px 7px; border-radius: 5px; background: rgba(255, 255, 255, 0.96); border: 1px solid ${isFault ? '#ba1a1a' : '#006d36'}; font-size: 9px; font-weight: 700; color: #1a1c1b; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 4px;">
-              <span style="color: ${isOpen ? '#006d36' : '#787770'};">●</span>
+            <div style="margin-top: 3px; padding: 2px 7px; border-radius: 5px; background: rgba(255, 255, 255, 0.96); border: 1px solid ${isFault ? '#ba1a1a' : '#2b593f'}; font-size: 9px; font-weight: 700; color: #111827; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 4px;">
+              <span style="color: ${isOpen ? '#2b593f' : '#71767b'};">●</span>
               <span>${truck.name}</span>
-              <span style="font-size: 8px; padding: 0.5px 3px; border-radius: 3px; background: ${isFault ? '#ffebee' : '#f0fdf4'}; color: ${isFault ? '#ba1a1a' : '#006d36'}; font-family: 'Space Grotesk', sans-serif;">
+              <span style="font-size: 8px; padding: 0.5px 3px; border-radius: 3px; background: ${isFault ? '#ffebee' : '#edf3ec'}; color: ${isFault ? '#ba1a1a' : '#2b593f'}; font-family: 'Space Grotesk', sans-serif;">
                 ${truck.pendingQueue > 0 ? `${truck.pendingQueue}单排队` : '在岗出餐'}
               </span>
             </div>
@@ -644,16 +644,16 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
         content.innerHTML = `
           <div style="display: flex; flex-direction: column; align-items: center; position: relative;">
             ${isSelected ? `
-              <div style="position: absolute; top: -7px; left: -7px; width: 40px; height: 40px; border-radius: 50%; border: 2px dashed #d97706; animation: spin 4s linear infinite; pointer-events: none;"></div>
+              <div style="position: absolute; top: -7px; left: -7px; width: 40px; height: 40px; border-radius: 50%; border: 2px dashed #c26d00; animation: spin 4s linear infinite; pointer-events: none;"></div>
             ` : ''}
-            <div style="position: relative; width: ${isSelected ? '28px' : '26px'}; height: ${isSelected ? '28px' : '26px'}; border-radius: 50%; background: ${isSelected ? '#d97706' : '#1a1c1b'}; border: 2.5px solid #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: ${isSelected ? '0 0 16px rgba(217, 119, 6, 0.6)' : '0 4px 12px rgba(0,0,0,0.22)'};">
+            <div style="position: relative; width: ${isSelected ? '28px' : '26px'}; height: ${isSelected ? '28px' : '26px'}; border-radius: 50%; background: ${isSelected ? '#c26d00' : '#111827'}; border: 2.5px solid #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: ${isSelected ? '0 0 16px rgba(217, 119, 6, 0.6)' : '0 4px 12px rgba(0,0,0,0.22)'};">
               <span style="font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 800; color: #ffffff;">${rider.code.replace('RD-', '')}</span>
-              ${hasOrders ? `<span style="position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 50%; background: #006d36; border: 1.5px solid #ffffff;"></span>` : ''}
+              ${hasOrders ? `<span style="position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 50%; background: #2b593f; border: 1.5px solid #ffffff;"></span>` : ''}
             </div>
-            <div style="margin-top: 2px; padding: 1px 6px; border-radius: 4px; background: ${isSelected ? '#d97706' : '#1a1c1b'}; color: #ffffff; font-size: 8.5px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; white-space: nowrap; display: flex; align-items: center; gap: 3px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+            <div style="margin-top: 2px; padding: 1px 6px; border-radius: 4px; background: ${isSelected ? '#c26d00' : '#111827'}; color: #ffffff; font-size: 8.5px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; white-space: nowrap; display: flex; align-items: center; gap: 3px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
               <span>${rider.name}</span>
-              <span style="color: ${isSelected ? '#fef3c7' : '#4ade80'};">${rider.speedKmh}km/h</span>
-              ${isSelected ? `<span style="background: #ffffff; color: #d97706; font-size: 7.5px; padding: 0 3px; border-radius: 2px;">追踪中</span>` : ''}
+              <span style="color: ${isSelected ? '#f7e9c9' : '#7fae76'};">${rider.speedKmh}km/h</span>
+              ${isSelected ? `<span style="background: #ffffff; color: #c26d00; font-size: 7.5px; padding: 0 3px; border-radius: 2px;">追踪中</span>` : ''}
             </div>
           </div>
         `;
@@ -694,7 +694,7 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
                 ];
             const polyline = new AMap.Polyline({
               path,
-              strokeColor: isSelected ? '#d97706' : '#1a1c1b',
+              strokeColor: isSelected ? '#c26d00' : '#111827',
               strokeWeight: isSelected ? 3.5 : 2,
               strokeOpacity: isSelected ? 0.95 : 0.65,
               strokeStyle: 'dashed',
@@ -760,7 +760,7 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
           const circle = new AMap.CircleMarker({
             center: lngLat,
             radius: 3.5,
-            fillColor: '#2563eb',
+            fillColor: '#3f4a5b',
             fillOpacity: 0.65,
             strokeColor: '#ffffff',
             strokeWeight: 1.2,
@@ -791,9 +791,9 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
           radius: 38,
           opacity: [0, 0.72],
           gradient: {
-            0.4: '#3b82f6',
-            0.65: '#10b981',
-            0.85: '#f59e0b',
+            0.4: '#4a5568',
+            0.65: '#2b593f',
+            0.85: '#c26d00',
             1.0: '#ba1a1a'
           },
           zIndex: 18
@@ -819,12 +819,12 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
         content.style.transition = 'transform 0.18s cubic-bezier(0.16, 1, 0.3, 1)';
         content.innerHTML = `
           <div style="display: flex; flex-direction: column; align-items: center;">
-            <div style="position: relative; width: 24px; height: 24px; transform: rotate(45deg); background: #1a1c1b; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,0.35);">
+            <div style="position: relative; width: 24px; height: 24px; transform: rotate(45deg); background: #111827; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,0.35);">
               <span style="transform: rotate(-45deg); color: #ffffff; font-size: 11px; font-weight: 900; line-height: 1;">✕</span>
             </div>
-            <div style="margin-top: 5px; padding: 2px 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.96); border: 1px solid #1a1c1b; font-size: 9px; font-weight: 800; color: #1a1c1b; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 4px;">
+            <div style="margin-top: 5px; padding: 2px 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.96); border: 1px solid #111827; font-size: 9px; font-weight: 800; color: #111827; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 4px;">
               <span>${c.name}</span>
-              <span style="font-size: 7.5px; padding: 0.5px 3px; border-radius: 2px; ${isHigh ? 'background: #ba1a1a; color: #ffffff;' : 'background: #f4f4f2; color: #474741;'}">
+              <span style="font-size: 7.5px; padding: 0.5px 3px; border-radius: 2px; ${isHigh ? 'background: #ba1a1a; color: #ffffff;' : 'background: #f7f7f5; color: #5a5854;'}">
                 ${isHigh ? '高威胁' : '中威胁'}
               </span>
             </div>
@@ -872,7 +872,7 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
       if (drawLngLats.length >= 2) {
         const drawPolyline = new AMap.Polyline({
           path: drawLngLats,
-          strokeColor: '#006d36',
+          strokeColor: '#2b593f',
           strokeWeight: 2.5,
           strokeOpacity: 0.9,
           strokeStyle: 'dashed',
@@ -887,7 +887,7 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
       drawingPoints.forEach((pt, idx) => {
         const ptContent = document.createElement('div');
         ptContent.innerHTML = `
-          <div style="width: 14px; height: 14px; border-radius: 50%; background: #006d36; border: 2.5px solid #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; color: #ffffff; font-size: 7.5px; font-weight: 800;">
+          <div style="width: 14px; height: 14px; border-radius: 50%; background: #2b593f; border: 2.5px solid #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; color: #ffffff; font-size: 7.5px; font-weight: 800;">
             ${idx + 1}
           </div>
         `;
@@ -956,10 +956,10 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
 
       {/* 顶部微态势控制条 (高德引擎激活) */}
       <div className="absolute top-3 left-16 z-30 flex items-center gap-2 pointer-events-auto">
-        <div className="px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-sm flex items-center gap-2 text-[#1a1c1b] text-xs">
-          <span className="w-2 h-2 rounded-full bg-[#006d36] animate-pulse" />
+        <div className="px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-sm flex items-center gap-2 text-[#111827] text-xs">
+          <span className="w-2 h-2 rounded-full bg-[#2b593f] animate-pulse" />
           <span className="font-bold">高德地图 2.0 (AMap Web API)</span>
-          <span className="text-[10px] text-[#787770] font-mono">GCJ-02 · 白模路网</span>
+          <span className="text-[10px] text-[#71767b] tabular-nums">GCJ-02 · 白模路网</span>
           <button
             type="button"
             onClick={() => {
@@ -967,7 +967,7 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
               setInputSec(currentSecurityCode);
               setShowKeyConfigModal(true);
             }}
-            className="ml-1 p-1 hover:bg-[#f4f4f2] rounded-md text-[#787770] hover:text-[#1a1c1b] transition-colors cursor-pointer"
+            className="ml-1 p-1 hover:bg-[#f7f7f5] rounded-md text-[#71767b] hover:text-[#111827] transition-colors cursor-pointer"
             title="配置/更新高德 API Key 与安全密钥"
           >
             <Key className="w-3.5 h-3.5" />
@@ -991,8 +991,8 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
           }}
           className={`px-2.5 py-1.5 rounded-xl border shadow-sm text-xs font-semibold cursor-pointer transition flex items-center gap-1.5 ${
             viewPerspective === '3d'
-              ? 'bg-[#1a1c1b] text-white border-[#1a1c1b]'
-              : 'bg-white/95 backdrop-blur border-[#e4e2dc] text-[#1a1c1b] hover:bg-[#f4f4f2]'
+              ? 'bg-[#111827] text-white border-[#111827]'
+              : 'bg-white/95 backdrop-blur border-[#e4e2dc] text-[#111827] hover:bg-[#f7f7f5]'
           }`}
           title="切换 2D 垂直俯视 / 3D 倾角鸟瞰视角"
         >
@@ -1003,7 +1003,7 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
         <button
           type="button"
           onClick={handleFitAllViews}
-          className="px-2.5 py-1.5 rounded-xl bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-sm text-xs font-medium text-[#1a1c1b] hover:bg-[#f4f4f2] cursor-pointer transition-colors flex items-center gap-1.5"
+          className="px-2.5 py-1.5 rounded-xl bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-sm text-xs font-medium text-[#111827] hover:bg-[#f7f7f5] cursor-pointer transition-colors flex items-center gap-1.5"
           title="全域自适应居中视角"
         >
           <Crosshair className="w-3.5 h-3.5" />
@@ -1013,14 +1013,14 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
         <button
           type="button"
           onClick={onSwitchToSandbox}
-          className="px-2.5 py-1.5 rounded-xl bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-sm text-xs font-medium text-[#1a1c1b] hover:bg-[#f4f4f2] cursor-pointer transition-colors"
+          className="px-2.5 py-1.5 rounded-xl bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-sm text-xs font-medium text-[#111827] hover:bg-[#f7f7f5] cursor-pointer transition-colors"
           title="切回高帧率数字孪生仿真沙盘"
         >
           切回仿真沙盘
         </button>
 
         {activeTool === 'draw_polygon' && (
-          <div className="px-2.5 py-1.5 rounded-xl bg-[#006d36] text-white text-xs font-bold shadow-sm flex items-center gap-1.5 animate-pulse">
+          <div className="px-2.5 py-1.5 rounded-xl bg-[#2b593f] text-white text-xs font-bold shadow-sm flex items-center gap-1.5 animate-pulse">
             <PenTool className="w-3.5 h-3.5" />
             <span>网格钢笔绘制中: 已落点 {drawingPoints.length} 处</span>
           </div>
@@ -1030,20 +1030,20 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
       {/* 加载状态指示 */}
       {mapStatus === 'loading' && (
         <div className="absolute inset-0 z-20 bg-white/85 backdrop-blur-xs flex flex-col items-center justify-center gap-3">
-          <RefreshCw className="w-8 h-8 text-[#1a1c1b] animate-spin" />
-          <div className="text-sm font-bold text-[#1a1c1b]">正在加载高德地图 2.0 矢量底图引擎...</div>
-          <p className="text-xs text-[#787770]">正在载入上海静安·苏河湾全域 GCJ-02 路网与网格坐标系</p>
+          <RefreshCw className="w-8 h-8 text-[#111827] animate-spin" />
+          <div className="text-sm font-bold text-[#111827]">正在加载高德地图 2.0 矢量底图引擎...</div>
+          <p className="text-xs text-[#71767b]">正在载入上海静安·苏河湾全域 GCJ-02 路网与网格坐标系</p>
         </div>
       )}
 
       {/* 异常提示与一键降级面板 */}
       {mapStatus === 'error' && (
         <div className="absolute inset-0 z-20 bg-white/95 flex flex-col items-center justify-center p-6 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-[#f4f4f2] border border-[#e4e2dc] flex items-center justify-center mb-3">
-            <AlertCircle className="w-6 h-6 text-[#1a1c1b]" />
+          <div className="w-12 h-12 rounded-2xl bg-[#f7f7f5] border border-[#e4e2dc] flex items-center justify-center mb-3">
+            <AlertCircle className="w-6 h-6 text-[#111827]" />
           </div>
-          <h3 className="text-base font-bold text-[#1a1c1b] mb-1">高德地图服务初始化提示</h3>
-          <p className="text-xs text-[#787770] max-w-md mb-4 leading-relaxed">
+          <h3 className="text-base font-bold text-[#111827] mb-1">高德地图服务初始化提示</h3>
+          <p className="text-xs text-[#71767b] max-w-md mb-4 leading-relaxed">
             {errorMessage || '当前环境尚未配置高德 JS API 开发者 Key，或密钥权限限制访问。'}
           </p>
 
@@ -1055,7 +1055,7 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
                 setInputSec(currentSecurityCode);
                 setShowKeyConfigModal(true);
               }}
-              className="px-4 py-2 rounded-xl bg-[#1a1c1b] hover:bg-black text-white text-xs font-bold shadow-xs cursor-pointer flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl bg-[#111827] hover:bg-black text-white text-xs font-bold shadow-xs cursor-pointer flex items-center gap-1.5"
             >
               <Key className="w-3.5 h-3.5" />
               配置高德 Key / 安全密钥
@@ -1063,7 +1063,7 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
             <button
               type="button"
               onClick={onSwitchToSandbox}
-              className="px-4 py-2 rounded-xl bg-white border border-[#e4e2dc] hover:bg-[#f4f4f2] text-[#1a1c1b] text-xs font-bold shadow-xs cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-white border border-[#e4e2dc] hover:bg-[#f7f7f5] text-[#111827] text-xs font-bold shadow-xs cursor-pointer"
             >
               立即使用内置数字孪生沙盘
             </button>
@@ -1074,16 +1074,16 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
       {/* 高德 Key 配置弹窗 */}
       {showKeyConfigModal && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl border border-[#e4e2dc] shadow-2xl w-full max-w-md p-5 text-[#1a1c1b] animate-in fade-in zoom-in-95">
+          <div className="bg-white rounded-2xl border border-[#e4e2dc] shadow-2xl w-full max-w-md p-5 text-[#111827] animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-[#e4e2dc]">
               <div className="flex items-center gap-2">
-                <Key className="w-4 h-4 text-[#1a1c1b]" />
-                <h3 className="font-bold text-sm text-[#1a1c1b]">高德开放平台凭证配置</h3>
+                <Key className="w-4 h-4 text-[#111827]" />
+                <h3 className="font-bold text-sm text-[#111827]">高德开放平台凭证配置</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowKeyConfigModal(false)}
-                className="w-6 h-6 rounded-lg flex items-center justify-center hover:bg-[#f4f4f2] text-[#787770] hover:text-[#1a1c1b] cursor-pointer"
+                className="w-6 h-6 rounded-lg flex items-center justify-center hover:bg-[#f7f7f5] text-[#71767b] hover:text-[#111827] cursor-pointer"
               >
                 ✕
               </button>
@@ -1091,7 +1091,7 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
 
             <form onSubmit={handleSaveKeys} className="pt-4 flex flex-col gap-3.5 text-xs">
               <div>
-                <label className="block text-[#474741] font-medium mb-1">
+                <label className="block text-[#5a5854] font-medium mb-1">
                   高德 Web 端 (JS API) Key:
                 </label>
                 <input
@@ -1100,12 +1100,12 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
                   placeholder="例如：68a183... (高德开放平台控制台申请)"
                   value={inputKey}
                   onChange={(e) => setInputKey(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-[#e4e2dc] text-[#1a1c1b] focus:outline-none focus:border-[#1a1c1b]"
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-[#e4e2dc] text-[#111827] focus:outline-none focus:border-[#111827]"
                 />
               </div>
 
               <div>
-                <label className="block text-[#474741] font-medium mb-1">
+                <label className="block text-[#5a5854] font-medium mb-1">
                   高德安全密钥 (Security Code):
                 </label>
                 <input
@@ -1113,14 +1113,14 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
                   placeholder="2021年12月后新申请Key必填对应安全密钥"
                   value={inputSec}
                   onChange={(e) => setInputSec(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-[#e4e2dc] text-[#1a1c1b] focus:outline-none focus:border-[#1a1c1b]"
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-[#e4e2dc] text-[#111827] focus:outline-none focus:border-[#111827]"
                 />
               </div>
 
-              <div className="p-2.5 rounded-xl bg-[#f9f9f7] border border-[#e4e2dc] text-[11px] text-[#787770] leading-relaxed flex items-start gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#1a1c1b] shrink-0 mt-0.5" />
+              <div className="p-2.5 rounded-xl bg-[#fcfcfb] border border-[#e4e2dc] text-[11px] text-[#71767b] leading-relaxed flex items-start gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#111827] shrink-0 mt-0.5" />
                 <span>
-                  本系统支持将密钥保存在本地浏览器环境并即时生效。您也可以在项目根目录 <code className="font-mono text-[#1a1c1b]">.env</code> 中配置 <code className="font-mono text-[#1a1c1b]">VITE_AMAP_KEY</code> 与 <code className="font-mono text-[#1a1c1b]">VITE_AMAP_SECURITY_CODE</code>。
+                  本系统支持将密钥保存在本地浏览器环境并即时生效。您也可以在项目根目录 <code className="tabular-nums text-[#111827]">.env</code> 中配置 <code className="tabular-nums text-[#111827]">VITE_AMAP_KEY</code> 与 <code className="tabular-nums text-[#111827]">VITE_AMAP_SECURITY_CODE</code>。
                 </span>
               </div>
 
@@ -1128,13 +1128,13 @@ export const AMapEngineView: React.FC<AMapEngineViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowKeyConfigModal(false)}
-                  className="px-3.5 py-1.5 rounded-xl border border-[#e4e2dc] hover:bg-[#f4f4f2] text-[#474741] font-medium cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-xl border border-[#e4e2dc] hover:bg-[#f7f7f5] text-[#5a5854] font-medium cursor-pointer"
                 >
                   取消
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded-xl bg-[#1a1c1b] hover:bg-black text-white font-bold cursor-pointer shadow-xs"
+                  className="px-4 py-1.5 rounded-xl bg-[#111827] hover:bg-black text-white font-bold cursor-pointer shadow-xs"
                 >
                   保存并加载引擎
                 </button>

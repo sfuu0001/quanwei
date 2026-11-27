@@ -634,38 +634,38 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
         transition={{ type: 'spring', stiffness: 360, damping: 28 }}
         className={`relative rounded-2xl border transition ${
           isMerchantView
-            ? 'border-emerald-300 bg-linear-to-r from-emerald-50/70 via-white to-neutral-50 shadow-xs'
-            : 'border-neutral-200/90 bg-white/95 backdrop-blur-md shadow-xs'
+            ? 'border-[#a3c79a] bg-linear-to-r from-[#edf3ec]/70 via-white to-[#FCFCFB] shadow-xs'
+            : 'border-[#E2E2DF]/90 bg-white/95 backdrop-blur-md shadow-xs'
         } ${isExpanded ? 'overflow-visible' : 'overflow-hidden'}`}
       >
         {/* 顶部标题条 */}
         <div
           onClick={() => setIsExpanded(!isExpanded)}
-          className="px-3.5 py-2.5 flex items-center justify-between cursor-pointer hover:bg-neutral-50/80 transition-colors select-none"
+          className="px-3.5 py-2.5 flex items-center justify-between cursor-pointer hover:bg-[#FCFCFB]/80 transition-colors select-none"
         >
           <div className="flex items-center space-x-2.5 min-w-0">
             {/* 呼吸绿点徽标 */}
             <div className="relative flex items-center justify-center shrink-0">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-              <span className="absolute w-4 h-4 rounded-full bg-emerald-400/40 animate-ping" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#4d7a45]" />
+              <span className="absolute w-4 h-4 rounded-full bg-[#7fae76]/40 animate-ping" />
             </div>
 
             {/* 桌号与同桌人数 */}
             <div className="flex items-center space-x-1.5 sm:space-x-2 min-w-0 flex-nowrap">
               {isMerchantView && (
-                <span className="text-[9.5px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-600 text-white shrink-0">
+                <span className="text-[9.5px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#2b593f] text-white shrink-0">
                   商家端·双向监管
                 </span>
               )}
-              <span className="font-extrabold text-xs sm:text-sm text-neutral-900 tracking-tight font-mono shrink-0">
+              <span className="font-extrabold text-xs sm:text-sm text-[#111827] tracking-tight tabular-nums shrink-0">
                 {activeTableCode} 号桌
               </span>
-              <span className="w-1 h-1 rounded-full bg-neutral-300 shrink-0" />
-              <span className="text-[11px] sm:text-xs font-bold text-orange-700 bg-orange-50 px-1.5 sm:px-2 py-0.5 rounded-full border border-orange-200 flex items-center gap-1 shrink-0 whitespace-nowrap">
+              <span className="w-1 h-1 rounded-full bg-[#D3D1CB] shrink-0" />
+              <span className="text-[11px] sm:text-xs font-bold text-[#8f4d00] bg-[#fdf6e3] px-1.5 sm:px-2 py-0.5 rounded-full border border-[#ecd9a8] flex items-center gap-1 shrink-0 whitespace-nowrap">
                 <Users className="w-3 h-3" />
                 {activeParticipants.length}人
               </span>
-              <span className="hidden sm:inline-block text-xs text-neutral-500 truncate">
+              <span className="hidden sm:inline-block text-xs text-[#8A9096] truncate">
                 {tableTotalCartItems > 0
                   ? `已选 ${tableTotalCartItems} 件 · ¥${tableTotalCartAmount.toFixed(2)}`
                   : '多人协同中'}
@@ -688,7 +688,7 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
             </div>
             <button
               type="button"
-              className="w-6 h-6 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-500 hover:text-neutral-900 transition-transform cursor-pointer"
+              className="w-6 h-6 rounded-full bg-[#F6F6F4] flex items-center justify-center text-[#8A9096] hover:text-[#111827] transition-transform cursor-pointer"
               title={isExpanded ? '收起' : '展开同桌点餐面板'}
             >
               {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -703,16 +703,16 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="bg-emerald-50 border-t border-emerald-200 px-3.5 py-1.5 text-xs text-emerald-800 font-medium flex items-center justify-between"
+              className="bg-[#edf3ec] border-t border-[#c4dcbc] px-3.5 py-1.5 text-xs text-[#1f4230] font-medium flex items-center justify-between"
             >
               <div className="flex items-center gap-1.5 truncate">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />
                 <span className="truncate">{inlineFeedback}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setInlineFeedback(null)}
-                className="text-emerald-600 hover:text-emerald-900 cursor-pointer"
+                className="text-[#2b593f] hover:text-[#1a3b29] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -728,31 +728,31 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2, ease: 'easeInOut' }}
-              className="border-t border-neutral-100 px-3 pt-2 pb-2.5 space-y-2"
+              className="border-t border-[#F6F6F4] px-3 pt-2 pb-2.5 space-y-2"
             >
               {/* 顶部控制栏：自动补齐中段空白、两端紧凑收拢 */}
-              <div className="flex items-center pb-1.5 border-b border-neutral-100 flex-nowrap gap-1.5 w-full">
+              <div className="flex items-center pb-1.5 border-b border-[#F6F6F4] flex-nowrap gap-1.5 w-full">
                 {/* 左侧：收拢所有操作的下拉菜单按钮 */}
                 <button
                   ref={actionsButtonRef}
                   type="button"
                   onClick={toggleActionsDropdown}
-                  className="px-2.5 py-1 rounded-xl text-xs font-bold bg-neutral-50 hover:bg-neutral-100 active:scale-95 text-neutral-800 border border-neutral-200 transition flex items-center space-x-1 whitespace-nowrap shrink-0 cursor-pointer shadow-2xs"
+                  className="px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFCFB] hover:bg-[#F6F6F4] active:scale-95 text-[#37352F] border border-[#E2E2DF] transition flex items-center space-x-1 whitespace-nowrap shrink-0 cursor-pointer shadow-2xs"
                   title="桌台操作与换桌"
                 >
-                  <Shuffle className="w-3 h-3 text-orange-600 shrink-0" />
-                  <span className="whitespace-nowrap font-mono">桌台操作</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0" />
+                  <Shuffle className="w-3 h-3 text-[#a85b00] shrink-0" />
+                  <span className="whitespace-nowrap tabular-nums">桌台操作</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#c26d00] shrink-0" />
                   <ChevronDown
-                    className={`w-3 h-3 text-neutral-400 transition-transform duration-normal shrink-0 ${
-                      isActionsDropdownOpen ? 'rotate-180 text-orange-600' : ''
+                    className={`w-3 h-3 text-[#A8A6A1] transition-transform duration-normal shrink-0 ${
+                      isActionsDropdownOpen ? 'rotate-180 text-[#a85b00]' : ''
                     }`}
                   />
                 </button>
 
                 {/* 中间：自动补齐填满空白区域的整桌加购状态条 */}
-                <div className="flex-1 min-w-0 px-2 py-1 rounded-xl text-xs font-mono font-extrabold bg-orange-50/90 border border-orange-200 text-orange-800 flex items-center justify-center space-x-1 whitespace-nowrap shadow-2xs">
-                  <ShoppingBag className="w-3 h-3 text-orange-600 shrink-0" />
+                <div className="flex-1 min-w-0 px-2 py-1 rounded-xl text-xs tabular-nums font-extrabold bg-[#fdf6e3]/90 border border-[#ecd9a8] text-[#7a4200] flex items-center justify-center space-x-1 whitespace-nowrap shadow-2xs">
+                  <ShoppingBag className="w-3 h-3 text-[#a85b00] shrink-0" />
                   <span className="truncate">加购: {tableTotalCartItems}件 · ¥{tableTotalCartAmount.toFixed(2)}</span>
                 </div>
 
@@ -760,7 +760,7 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                 <button
                   type="button"
                   onClick={() => setIsExpanded(false)}
-                  className="px-2 py-1 rounded-xl text-xs font-medium text-neutral-500 hover:text-neutral-800 hover:bg-neutral-100 border border-neutral-200/80 transition flex items-center space-x-0.5 whitespace-nowrap shrink-0 cursor-pointer shadow-2xs"
+                  className="px-2 py-1 rounded-xl text-xs font-medium text-[#8A9096] hover:text-[#37352F] hover:bg-[#F6F6F4] border border-[#E2E2DF]/80 transition flex items-center space-x-0.5 whitespace-nowrap shrink-0 cursor-pointer shadow-2xs"
                   title="收拢关闭面板"
                 >
                   <ChevronUp className="w-3.5 h-3.5 shrink-0" />
@@ -769,17 +769,17 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
               </div>
 
               {/* 标签切换栏：紧凑填充、绝不换行 */}
-              <div className="flex items-center space-x-1 p-0.5 bg-neutral-100/80 rounded-xl text-xs font-medium w-full flex-nowrap">
+              <div className="flex items-center space-x-1 p-0.5 bg-[#F6F6F4]/80 rounded-xl text-xs font-medium w-full flex-nowrap">
                 <button
                   type="button"
                   onClick={() => setEmbeddedTab('status_flow')}
                   className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center space-x-1 cursor-pointer whitespace-nowrap shrink-0 ${
                     embeddedTab === 'status_flow'
-                      ? 'bg-white text-neutral-900 shadow-2xs'
-                      : 'text-neutral-500 hover:text-neutral-800'
+                      ? 'bg-white text-[#111827] shadow-2xs'
+                      : 'text-[#8A9096] hover:text-[#37352F]'
                   }`}
                 >
-                  <Radio className="w-3 h-3 text-emerald-600 animate-pulse shrink-0" />
+                  <Radio className="w-3 h-3 text-[#2b593f] animate-pulse shrink-0" />
                   <span className="whitespace-nowrap">协同状态 ({activeParticipants.length}人)</span>
                 </button>
 
@@ -788,14 +788,14 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                   onClick={() => setEmbeddedTab('auth_management')}
                   className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center space-x-1 cursor-pointer whitespace-nowrap shrink-0 ${
                     embeddedTab === 'auth_management'
-                      ? 'bg-white text-neutral-900 shadow-2xs'
-                      : 'text-neutral-500 hover:text-neutral-800'
+                      ? 'bg-white text-[#111827] shadow-2xs'
+                      : 'text-[#8A9096] hover:text-[#37352F]'
                   }`}
                 >
-                  <ShieldCheck className="w-3 h-3 text-amber-500 shrink-0" />
+                  <ShieldCheck className="w-3 h-3 text-[#c26d00] shrink-0" />
                   <span className="whitespace-nowrap">桌主授权</span>
                   {pendingRequests.length > 0 && (
-                    <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-red-500 text-white font-mono shrink-0 ml-1">
+                    <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[#ba1a1a] text-white tabular-nums shrink-0 ml-1">
                       {pendingRequests.length}
                     </span>
                   )}
@@ -806,19 +806,19 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
               {embeddedTab === 'status_flow' && (
                 <div className="space-y-1.5">
                   {/* 整桌协同加购汇聚横幅：紧凑收拢间距，横向自适应补齐 */}
-                  <div className="py-1.5 px-2.5 rounded-xl bg-linear-to-r from-orange-50/70 via-amber-50/50 to-white border border-orange-200/80 flex items-center justify-between text-xs gap-2">
+                  <div className="py-1.5 px-2.5 rounded-xl bg-linear-to-r from-[#fdf6e3]/70 via-[#fdf6e3]/50 to-white border border-[#ecd9a8]/80 flex items-center justify-between text-xs gap-2">
                     <div className="flex items-center space-x-1.5 min-w-0 flex-1">
-                      <Sparkles className="w-3.5 h-3.5 text-orange-600 shrink-0" />
+                      <Sparkles className="w-3.5 h-3.5 text-[#a85b00] shrink-0" />
                       <div className="min-w-0 flex-1 flex items-center">
-                        <span className="font-bold text-neutral-900 whitespace-nowrap shrink-0">同桌协同池：</span>
-                        <span className="text-neutral-600 text-[11px] truncate block flex-1">
+                        <span className="font-bold text-[#111827] whitespace-nowrap shrink-0">同桌协同池：</span>
+                        <span className="text-[#71767B] text-[11px] truncate block flex-1">
                           {activeParticipants.length > 1
                             ? `各就餐人加购实时汇总，桌主或食客统一核对`
                             : `扫桌码或点餐口令即可并入本桌协同`}
                         </span>
                       </div>
                     </div>
-                    <div className="font-mono font-extrabold text-orange-700 shrink-0 text-sm whitespace-nowrap">
+                    <div className="tabular-nums font-extrabold text-[#8f4d00] shrink-0 text-sm whitespace-nowrap">
                       ¥{tableTotalCartAmount.toFixed(2)}
                     </div>
                   </div>
@@ -853,42 +853,42 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                     return (
                       <div
                         key={p.participantId}
-                        className="py-2 px-2.5 rounded-xl border border-neutral-100 bg-neutral-50/70 hover:bg-neutral-100/70 transition flex items-center justify-between gap-2"
+                        className="py-2 px-2.5 rounded-xl border border-[#F6F6F4] bg-[#FCFCFB]/70 hover:bg-[#F6F6F4]/70 transition flex items-center justify-between gap-2"
                       >
                         <div className="flex items-center space-x-2.5 min-w-0">
                           <div className="relative shrink-0">
                             <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                               src={getMemberAvatar(p.participantId, idx)}
                               alt={p.displayName}
-                              className="w-8 h-8 rounded-full object-cover border border-neutral-200"
+                              className="w-8 h-8 rounded-full object-cover border border-[#E2E2DF]"
                             />
                             {p.role === 'owner' ? (
                               <span
-                                className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-amber-500 text-white flex items-center justify-center text-[9px] font-bold shadow-2xs"
+                                className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#c26d00] text-white flex items-center justify-center text-[9px] font-bold shadow-2xs"
                                 title="桌主"
                               >
                                 ★
                               </span>
                             ) : (
-                              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white" />
+                              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#4d7a45] border-2 border-white" />
                             )}
                           </div>
 
                           <div className="min-w-0">
                             <div className="flex items-center space-x-2 flex-wrap">
-                              <span className="text-xs font-bold text-neutral-900 truncate">
-                                {p.displayName} {isMe && <span className="text-orange-600 font-extrabold">(我)</span>}
+                              <span className="text-xs font-bold text-[#111827] truncate">
+                                {p.displayName} {isMe && <span className="text-[#a85b00] font-extrabold">(我)</span>}
                               </span>
-                              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-white text-neutral-600 border border-neutral-200">
+                              <span className="text-[10px] tabular-nums px-1.5 py-0.2 rounded bg-white text-[#71767B] border border-[#E2E2DF]">
                                 #CART-{activeTableCode}-{p.participantId.slice(-4).toUpperCase()}
                               </span>
                             </div>
 
-                            <p className="text-[11px] text-neutral-600 mt-0.5 truncate flex items-center gap-1">
-                              {statusBadge === 'adding' && <ShoppingBag className="w-3 h-3 text-orange-600 shrink-0" />}
-                              {statusBadge === 'browsing' && <Eye className="w-3 h-3 text-blue-500 shrink-0" />}
-                              {statusBadge === 'submitted' && <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />}
-                              {statusBadge === 'idle' && <Clock className="w-3 h-3 text-neutral-400 shrink-0" />}
+                            <p className="text-[11px] text-[#71767B] mt-0.5 truncate flex items-center gap-1">
+                              {statusBadge === 'adding' && <ShoppingBag className="w-3 h-3 text-[#a85b00] shrink-0" />}
+                              {statusBadge === 'browsing' && <Eye className="w-3 h-3 text-[#1c5598] shrink-0" />}
+                              {statusBadge === 'submitted' && <CheckCircle2 className="w-3 h-3 text-[#2b593f] shrink-0" />}
+                              {statusBadge === 'idle' && <Clock className="w-3 h-3 text-[#A8A6A1] shrink-0" />}
                               <span>{statusLabel}</span>
                             </p>
                           </div>
@@ -901,16 +901,16 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                               <button
                                 type="button"
                                 onClick={() => handleSimulateMemberBrowsing(p.participantId, p.displayName)}
-                                className="px-1.5 py-0.8 rounded-lg text-[10.5px] font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200 border border-neutral-300 transition cursor-pointer flex items-center gap-0.5"
+                                className="px-1.5 py-0.8 rounded-lg text-[10.5px] font-semibold text-[#5A5854] bg-[#F6F6F4] hover:bg-[#E2E2DF] border border-[#D3D1CB] transition cursor-pointer flex items-center gap-0.5"
                                 title="模拟该同桌好友正在浏览某道菜品"
                               >
-                                <Eye className="w-2.8 h-2.8 text-neutral-500" />
+                                <Eye className="w-2.8 h-2.8 text-[#8A9096]" />
                                 <span>看菜品</span>
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleSimulateMemberCart(p.participantId, p.displayName)}
-                                className="px-2 py-0.8 rounded-lg text-[10.5px] font-semibold text-orange-700 bg-orange-50 hover:bg-orange-100 border border-orange-200 transition cursor-pointer"
+                                className="px-2 py-0.8 rounded-lg text-[10.5px] font-semibold text-[#8f4d00] bg-[#fdf6e3] hover:bg-[#f7e9c9] border border-[#ecd9a8] transition cursor-pointer"
                                 title="模拟该同桌好友加购一件餐品"
                               >
                                 + 加购
@@ -919,14 +919,14 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                           )}
 
                           <div className="text-right">
-                            <span className="text-[10px] text-neutral-400 block font-mono">
+                            <span className="text-[10px] text-[#A8A6A1] block tabular-nums">
                               {formatRelativeTime(p.lastSeenAt || p.joinedAt)}
                             </span>
                             <span
                               className={`inline-block mt-0.5 text-[9.5px] px-1.5 py-0.2 rounded font-medium ${
                                 p.role === 'owner'
-                                  ? 'bg-amber-100 text-amber-800'
-                                  : 'bg-emerald-100 text-emerald-800'
+                                  ? 'bg-[#f7e9c9] text-[#7a4200]'
+                                  : 'bg-[#dfe9dc] text-[#1f4230]'
                               }`}
                             >
                               {p.role === 'owner' ? '桌主席位' : '已授权就座'}
@@ -941,30 +941,30 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
 
               {/* 内容区域 2：真实桌主授权管理面板 */}
               {embeddedTab === 'auth_management' && (
-                <div className="space-y-3 bg-neutral-50/70 p-3 rounded-2xl border border-neutral-200/80">
+                <div className="space-y-3 bg-[#FCFCFB]/70 p-3 rounded-2xl border border-[#E2E2DF]/80">
                   {/* 待审批的新食客入座卡片 */}
                   {pendingRequests.length > 0 && (
                     <div className="space-y-2">
-                      <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-                        <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
+                      <div className="text-xs font-bold text-[#6b3900] flex items-center gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5 text-[#a85b00]" />
                         <span>待桌主审批的入座申请 ({pendingRequests.length})</span>
                       </div>
                       {pendingRequests.map((req) => (
                         <div
                           key={req.requestId}
-                          className="p-3 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-2"
+                          className="p-3 rounded-xl bg-[#fdf6e3] border border-[#dcbd7e] flex items-center justify-between gap-2"
                         >
                           <div className="flex items-center space-x-2.5 min-w-0">
                             <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                               src={getMemberAvatar(req.requesterId, 0)}
                               alt={req.requesterName}
-                              className="w-8 h-8 rounded-full object-cover border border-amber-300"
+                              className="w-8 h-8 rounded-full object-cover border border-[#dcbd7e]"
                             />
                             <div className="min-w-0">
-                              <div className="text-xs font-bold text-amber-900 truncate">
+                              <div className="text-xs font-bold text-[#6b3900] truncate">
                                 {req.requesterName || '新食客'} 申请加入
                               </div>
-                              <div className="text-[10.5px] text-amber-700">
+                              <div className="text-[10.5px] text-[#8f4d00]">
                                 正在扫描 {activeTableCode} 号桌申请协同点单
                               </div>
                             </div>
@@ -973,14 +973,14 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                             <button
                               type="button"
                               onClick={() => handleApproveRequest(req)}
-                              className="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white transition cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#c26d00] hover:bg-[#a85b00] text-white transition cursor-pointer"
                             >
                               同意
                             </button>
                             <button
                               type="button"
                               onClick={() => handleRejectRequest(req)}
-                              className="px-2.5 py-1 rounded-lg text-xs font-medium text-neutral-600 hover:bg-neutral-200 bg-white border border-neutral-200 transition cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg text-xs font-medium text-[#71767B] hover:bg-[#E2E2DF] bg-white border border-[#E2E2DF] transition cursor-pointer"
                             >
                               拒绝
                             </button>
@@ -992,9 +992,9 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
 
                   {/* 真实成员名单管理 */}
                   <div className="space-y-1.5">
-                    <div className="text-[11px] font-bold text-neutral-600 px-1 flex items-center justify-between">
+                    <div className="text-[11px] font-bold text-[#71767B] px-1 flex items-center justify-between">
                       <span>同桌已授权成员名单 ({activeParticipants.length} 人)</span>
-                      <span className="text-neutral-400 font-normal text-[10px]">
+                      <span className="text-[#A8A6A1] font-normal text-[10px]">
                         {hasManageAuth ? '您拥有桌台管理权限' : '仅桌主可变更席位权限'}
                       </span>
                     </div>
@@ -1004,30 +1004,30 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                       return (
                         <div
                           key={m.participantId}
-                          className="p-2 rounded-xl bg-white border border-neutral-200 flex items-center justify-between gap-2"
+                          className="p-2 rounded-xl bg-white border border-[#E2E2DF] flex items-center justify-between gap-2"
                         >
                           <div className="flex items-center space-x-2 min-w-0">
                             <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                               src={getMemberAvatar(m.participantId, idx)}
                               alt={m.displayName}
-                              className="w-7 h-7 rounded-full object-cover border border-neutral-200"
+                              className="w-7 h-7 rounded-full object-cover border border-[#E2E2DF]"
                             />
                             <div className="min-w-0">
-                              <div className="text-xs font-bold text-neutral-900 truncate flex items-center gap-1">
+                              <div className="text-xs font-bold text-[#111827] truncate flex items-center gap-1">
                                 <span>{m.displayName}</span>
-                                {isMe && <span className="text-orange-600 text-[10.5px] font-bold">(我)</span>}
+                                {isMe && <span className="text-[#a85b00] text-[10.5px] font-bold">(我)</span>}
                                 {m.role === 'owner' && (
-                                  <span className="text-[9.5px] px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-medium">
+                                  <span className="text-[9.5px] px-1.5 py-0.2 rounded bg-[#f7e9c9] text-[#7a4200] font-medium">
                                     桌主
                                   </span>
                                 )}
                                 {m.authority === 'manage' && m.role !== 'owner' && (
-                                  <span className="text-[9.5px] px-1.5 py-0.2 rounded bg-blue-100 text-blue-800 font-medium">
+                                  <span className="text-[9.5px] px-1.5 py-0.2 rounded bg-[#dbe6f5] text-[#143c68] font-medium">
                                     协管
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[10px] text-neutral-400 font-mono">
+                              <div className="text-[10px] text-[#A8A6A1] tabular-nums">
                                 #CART-{activeTableCode}-{m.participantId.slice(-4).toUpperCase()}
                               </div>
                             </div>
@@ -1039,7 +1039,7 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                               <button
                                 type="button"
                                 onClick={() => handleTransferOwnership(m.participantId, m.displayName)}
-                                className="px-2 py-0.8 rounded-lg text-[10.5px] font-medium text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition cursor-pointer"
+                                className="px-2 py-0.8 rounded-lg text-[10.5px] font-medium text-[#7a4200] bg-[#fdf6e3] hover:bg-[#f7e9c9] border border-[#ecd9a8] transition cursor-pointer"
                                 title="将桌主身份移交给该成员"
                               >
                                 设为桌主
@@ -1047,7 +1047,7 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                               <button
                                 type="button"
                                 onClick={() => handleToggleAuthority(m.participantId, m.authority)}
-                                className="px-2 py-0.8 rounded-lg text-[10.5px] font-medium text-neutral-700 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 transition cursor-pointer"
+                                className="px-2 py-0.8 rounded-lg text-[10.5px] font-medium text-[#5A5854] bg-[#FCFCFB] hover:bg-[#F6F6F4] border border-[#E2E2DF] transition cursor-pointer"
                                 title="切换协管与普通权限"
                               >
                                 {m.authority === 'manage' ? '降为点单' : '设为协管'}
@@ -1055,7 +1055,7 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                               <button
                                 type="button"
                                 onClick={() => handleRemoveMember(m.participantId, m.displayName)}
-                                className="p-1 rounded-lg text-neutral-400 hover:text-red-600 hover:bg-red-50 transition cursor-pointer"
+                                className="p-1 rounded-lg text-[#A8A6A1] hover:text-[#a01616] hover:bg-[#fdf0ef] transition cursor-pointer"
                                 title="移出同桌点餐"
                               >
                                 <UserMinus className="w-3.5 h-3.5" />
@@ -1069,7 +1069,7 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                               <button
                                 type="button"
                                 onClick={() => void handleSelfLeave(true)}
-                                className="px-2 py-0.8 rounded-lg text-[10.5px] font-medium text-neutral-600 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 transition cursor-pointer"
+                                className="px-2 py-0.8 rounded-lg text-[10.5px] font-medium text-[#71767B] bg-[#FCFCFB] hover:bg-[#F6F6F4] border border-[#E2E2DF] transition cursor-pointer"
                                 title="退出本桌，我点过的菜保留给同桌"
                               >
                                 退桌·留菜
@@ -1077,7 +1077,7 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                               <button
                                 type="button"
                                 onClick={() => void handleSelfLeave(false)}
-                                className="px-2 py-0.8 rounded-lg text-[10.5px] font-medium text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 transition cursor-pointer"
+                                className="px-2 py-0.8 rounded-lg text-[10.5px] font-medium text-[#a01616] bg-[#fdf0ef] hover:bg-[#f7dcda] border border-[#f0c9c6] transition cursor-pointer"
                                 title="退出本桌并删除我加购的菜品"
                               >
                                 退桌·清菜
@@ -1086,7 +1086,7 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                           )}
 
                           {isMe && activeParticipants.length <= 1 && (
-                            <span className="text-[10.5px] text-neutral-400 px-2 py-0.5 font-medium">
+                            <span className="text-[10.5px] text-[#A8A6A1] px-2 py-0.5 font-medium">
                               当前设备席位
                             </span>
                           )}
@@ -1098,33 +1098,33 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
               )}
 
               {/* 底部真实接入同桌就餐人快捷操作栏：自动补齐横向空白 */}
-              <div className="pt-1.5 border-t border-neutral-100 flex items-center text-xs flex-nowrap gap-1.5 w-full">
-                <span className="text-neutral-500 text-[11px] whitespace-nowrap shrink-0">
+              <div className="pt-1.5 border-t border-[#F6F6F4] flex items-center text-xs flex-nowrap gap-1.5 w-full">
+                <span className="text-[#8A9096] text-[11px] whitespace-nowrap shrink-0">
                   快捷入座:
                 </span>
                 <div className="flex-1 flex items-center gap-1.5 min-w-0">
                   <button
                     type="button"
                     onClick={() => handleAddRealCompanion('同桌食客 · 小林')}
-                    className="flex-1 min-w-0 py-1 px-1 rounded-lg text-xs font-semibold text-neutral-700 hover:text-black bg-white hover:bg-neutral-100 border border-neutral-200 shadow-2xs flex items-center justify-center space-x-1 transition cursor-pointer whitespace-nowrap"
+                    className="flex-1 min-w-0 py-1 px-1 rounded-lg text-xs font-semibold text-[#5A5854] hover:text-black bg-white hover:bg-[#F6F6F4] border border-[#E2E2DF] shadow-2xs flex items-center justify-center space-x-1 transition cursor-pointer whitespace-nowrap"
                   >
-                    <UserPlus className="w-3.5 h-3.5 text-orange-600 shrink-0" />
+                    <UserPlus className="w-3.5 h-3.5 text-[#a85b00] shrink-0" />
                     <span className="truncate">+ 小林</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleAddRealCompanion('同桌食客 · 阿强')}
-                    className="flex-1 min-w-0 py-1 px-1 rounded-lg text-xs font-semibold text-neutral-700 hover:text-black bg-white hover:bg-neutral-100 border border-neutral-200 shadow-2xs flex items-center justify-center space-x-1 transition cursor-pointer whitespace-nowrap"
+                    className="flex-1 min-w-0 py-1 px-1 rounded-lg text-xs font-semibold text-[#5A5854] hover:text-black bg-white hover:bg-[#F6F6F4] border border-[#E2E2DF] shadow-2xs flex items-center justify-center space-x-1 transition cursor-pointer whitespace-nowrap"
                   >
-                    <UserPlus className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                    <UserPlus className="w-3.5 h-3.5 text-[#1a4d88] shrink-0" />
                     <span className="truncate">+ 阿强</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleAddRealCompanion('同桌食客 · 小雅')}
-                    className="flex-1 min-w-0 py-1 px-1 rounded-lg text-xs font-semibold text-neutral-700 hover:text-black bg-white hover:bg-neutral-100 border border-neutral-200 shadow-2xs flex items-center justify-center space-x-1 transition cursor-pointer whitespace-nowrap"
+                    className="flex-1 min-w-0 py-1 px-1 rounded-lg text-xs font-semibold text-[#5A5854] hover:text-black bg-white hover:bg-[#F6F6F4] border border-[#E2E2DF] shadow-2xs flex items-center justify-center space-x-1 transition cursor-pointer whitespace-nowrap"
                   >
-                    <UserPlus className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <UserPlus className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />
                     <span className="truncate">+ 小雅</span>
                   </button>
                 </div>
@@ -1142,43 +1142,43 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-6 max-w-xs w-full shadow-2xl border border-neutral-200 text-center relative"
+              className="bg-white rounded-3xl p-6 max-w-xs w-full shadow-2xl border border-[#E2E2DF] text-center relative"
             >
               <button
                 type="button"
                 onClick={() => setShowQrModal(false)}
-                className="absolute top-4 right-4 text-neutral-400 hover:text-neutral-700 cursor-pointer"
+                className="absolute top-4 right-4 text-[#A8A6A1] hover:text-[#5A5854] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="w-10 h-10 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mx-auto mb-3">
+              <div className="w-10 h-10 rounded-2xl bg-[#f7e9c9] text-[#a85b00] flex items-center justify-center mx-auto mb-3">
                 <QrCode className="w-5 h-5" />
               </div>
 
-              <h3 className="text-base font-extrabold text-neutral-900">
+              <h3 className="text-base font-extrabold text-[#111827]">
                 {activeTableCode} 号桌专属点餐码
               </h3>
-              <p className="text-xs text-neutral-500 mt-1 mb-4">
+              <p className="text-xs text-[#8A9096] mt-1 mb-4">
                 好友扫码或凭借点餐口令，即可实时同桌协同选购餐品
               </p>
 
               {qrDataUrl ? (
-                <div className="bg-neutral-50 p-3 rounded-2xl border border-neutral-200 inline-block mb-4">
+                <div className="bg-[#FCFCFB] p-3 rounded-2xl border border-[#E2E2DF] inline-block mb-4">
                   <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async" src={qrDataUrl} alt="桌台二维码" className="w-48 h-48 rounded-lg mx-auto" />
                 </div>
               ) : (
-                <div className="w-48 h-48 bg-neutral-100 rounded-2xl flex items-center justify-center mx-auto mb-4 text-xs text-neutral-400">
+                <div className="w-48 h-48 bg-[#F6F6F4] rounded-2xl flex items-center justify-center mx-auto mb-4 text-xs text-[#A8A6A1]">
                   生成二维码中...
                 </div>
               )}
 
-              <div className="bg-neutral-100 px-3 py-2 rounded-xl flex items-center justify-between text-xs font-mono font-bold text-neutral-800 mb-4">
+              <div className="bg-[#F6F6F4] px-3 py-2 rounded-xl flex items-center justify-between text-xs tabular-nums font-bold text-[#37352F] mb-4">
                 <span>点餐口令: {shortCode}</span>
                 <button
                   type="button"
                   onClick={handleCopyInviteText}
-                  className="text-orange-600 hover:text-orange-700 cursor-pointer text-xs"
+                  className="text-[#a85b00] hover:text-[#8f4d00] cursor-pointer text-xs"
                 >
                   {copiedCode ? '已复制' : '复制'}
                 </button>
@@ -1187,7 +1187,7 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
               <button
                 type="button"
                 onClick={() => setShowQrModal(false)}
-                className="w-full py-2.5 rounded-xl bg-neutral-900 hover:bg-black text-white text-xs font-bold transition cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-[#111827] hover:bg-black text-white text-xs font-bold transition cursor-pointer"
               >
                 关闭窗口
               </button>
@@ -1211,22 +1211,22 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
               top: `${actionsDropdownCoords.top}px`,
               left: `${actionsDropdownCoords.left}px`
             }}
-            className="fixed z-[121] w-64 bg-white/98 backdrop-blur-md rounded-2xl shadow-xl border border-neutral-200 p-2.5 space-y-2 text-xs select-none animate-in fade-in zoom-in-95 duration-fast"
+            className="fixed z-[121] w-64 bg-white/98 backdrop-blur-md rounded-2xl shadow-xl border border-[#E2E2DF] p-2.5 space-y-2 text-xs select-none animate-in fade-in zoom-in-95 duration-fast"
           >
             {/* 当前桌号状态条 */}
-            <div className="flex items-center justify-between px-1 pb-1.5 border-b border-neutral-100">
+            <div className="flex items-center justify-between px-1 pb-1.5 border-b border-[#F6F6F4]">
               <div className="flex items-center space-x-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span className="font-extrabold text-neutral-900 font-mono">{activeTableCode} 号桌</span>
+                <span className="w-2 h-2 rounded-full bg-[#4d7a45]" />
+                <span className="font-extrabold text-[#111827] tabular-nums">{activeTableCode} 号桌</span>
               </div>
-              <span className="text-[10px] font-bold text-orange-600 bg-orange-50 px-1.5 py-0.5 rounded border border-orange-200">
+              <span className="text-[10px] font-bold text-[#a85b00] bg-[#fdf6e3] px-1.5 py-0.5 rounded border border-[#ecd9a8]">
                 堂食协同
               </span>
             </div>
 
             {/* 快速换桌 */}
             <div>
-              <div className="text-[10px] font-bold text-neutral-500 px-1 mb-1.5 flex items-center justify-between">
+              <div className="text-[10px] font-bold text-[#8A9096] px-1 mb-1.5 flex items-center justify-between">
                 <span>快速换桌</span>
                 {onSwitchTable && (
                   <button
@@ -1235,7 +1235,7 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                       setIsActionsDropdownOpen(false);
                       onSwitchTable();
                     }}
-                    className="text-orange-600 hover:text-orange-700 font-bold cursor-pointer text-[10px]"
+                    className="text-[#a85b00] hover:text-[#8f4d00] font-bold cursor-pointer text-[10px]"
                   >
                     全部桌位 &gt;
                   </button>
@@ -1255,10 +1255,10 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                         }
                         setIsActionsDropdownOpen(false);
                       }}
-                      className={`py-1.5 px-1 rounded-xl text-center font-mono font-bold text-xs transition cursor-pointer ${
+                      className={`py-1.5 px-1 rounded-xl text-center tabular-nums font-bold text-xs transition cursor-pointer ${
                         isCurr
-                          ? 'bg-orange-500 text-white shadow-2xs'
-                          : 'bg-neutral-50 hover:bg-neutral-100 text-neutral-800 border border-neutral-200/70'
+                          ? 'bg-[#c26d00] text-white shadow-2xs'
+                          : 'bg-[#FCFCFB] hover:bg-[#F6F6F4] text-[#37352F] border border-[#E2E2DF]/70'
                       }`}
                     >
                       {t.code}
@@ -1269,22 +1269,22 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
             </div>
 
             {/* 快捷功能列表 */}
-            <div className="pt-1.5 border-t border-neutral-100 space-y-1">
+            <div className="pt-1.5 border-t border-[#F6F6F4] space-y-1">
               <button
                 type="button"
                 onClick={() => {
                   setIsActionsDropdownOpen(false);
                   handleOpenQrCode();
                 }}
-                className="w-full px-2 py-1.5 rounded-xl hover:bg-neutral-50 flex items-center justify-between text-neutral-700 hover:text-neutral-900 transition cursor-pointer text-left"
+                className="w-full px-2 py-1.5 rounded-xl hover:bg-[#FCFCFB] flex items-center justify-between text-[#5A5854] hover:text-[#111827] transition cursor-pointer text-left"
               >
                 <div className="flex items-center space-x-2">
-                  <div className="w-6 h-6 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center">
+                  <div className="w-6 h-6 rounded-lg bg-[#fdf6e3] text-[#a85b00] flex items-center justify-center">
                     <QrCode className="w-3.5 h-3.5" />
                   </div>
                   <span className="font-semibold text-xs">出示桌台二维码</span>
                 </div>
-                <ChevronRight className="w-3 h-3 text-neutral-400" />
+                <ChevronRight className="w-3 h-3 text-[#A8A6A1]" />
               </button>
 
               <button
@@ -1293,15 +1293,15 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                   setIsActionsDropdownOpen(false);
                   handleCopyInviteText();
                 }}
-                className="w-full px-2 py-1.5 rounded-xl hover:bg-neutral-50 flex items-center justify-between text-neutral-700 hover:text-neutral-900 transition cursor-pointer text-left"
+                className="w-full px-2 py-1.5 rounded-xl hover:bg-[#FCFCFB] flex items-center justify-between text-[#5A5854] hover:text-[#111827] transition cursor-pointer text-left"
               >
                 <div className="flex items-center space-x-2">
-                  <div className="w-6 h-6 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-                    {copiedCode ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  <div className="w-6 h-6 rounded-lg bg-[#eef3fa] text-[#1a4d88] flex items-center justify-center">
+                    {copiedCode ? <Check className="w-3.5 h-3.5 text-[#2b593f]" /> : <Copy className="w-3.5 h-3.5" />}
                   </div>
                   <span className="font-semibold text-xs">复制同桌邀请口令</span>
                 </div>
-                <span className="text-[10px] text-neutral-400 font-mono font-bold bg-neutral-100 px-1.5 py-0.5 rounded">
+                <span className="text-[10px] text-[#A8A6A1] tabular-nums font-bold bg-[#F6F6F4] px-1.5 py-0.5 rounded">
                   {shortCode}
                 </span>
               </button>
@@ -1313,9 +1313,9 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                     setIsActionsDropdownOpen(false);
                     handleMerchantResetSession();
                   }}
-                  className="w-full px-2 py-1.5 rounded-xl hover:bg-red-50 text-red-700 transition cursor-pointer flex items-center space-x-2 text-left"
+                  className="w-full px-2 py-1.5 rounded-xl hover:bg-[#fdf0ef] text-[#881313] transition cursor-pointer flex items-center space-x-2 text-left"
                 >
-                  <div className="w-6 h-6 rounded-lg bg-red-50 text-red-600 flex items-center justify-center">
+                  <div className="w-6 h-6 rounded-lg bg-[#fdf0ef] text-[#a01616] flex items-center justify-center">
                     <X className="w-3.5 h-3.5" />
                   </div>
                   <span className="font-semibold text-xs">商家清台重置</span>
@@ -1329,10 +1329,10 @@ export const DynamicTableMorphWidget: React.FC<DynamicTableMorphWidgetProps> = (
                   setIsActionsDropdownOpen(false);
                   setIsExpanded(false);
                 }}
-                className="w-full px-2 py-1.5 rounded-xl hover:bg-neutral-100 text-neutral-600 transition cursor-pointer flex items-center justify-between text-left"
+                className="w-full px-2 py-1.5 rounded-xl hover:bg-[#F6F6F4] text-[#71767B] transition cursor-pointer flex items-center justify-between text-left"
               >
                 <div className="flex items-center space-x-2">
-                  <div className="w-6 h-6 rounded-lg bg-neutral-100 text-neutral-600 flex items-center justify-center">
+                  <div className="w-6 h-6 rounded-lg bg-[#F6F6F4] text-[#71767B] flex items-center justify-center">
                     <ChevronUp className="w-3.5 h-3.5" />
                   </div>
                   <span className="font-medium text-xs">收拢关闭面板</span>

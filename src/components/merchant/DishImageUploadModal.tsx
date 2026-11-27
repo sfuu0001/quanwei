@@ -326,7 +326,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
     <div className="fixed inset-0 z-110 bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-fast">
       <div className="bg-white w-full max-w-2xl rounded-[4px] border border-[#d3d1cb] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="p-3.5 bg-[#f7f7f5] border-b border-[#e6e6e4] flex items-center justify-between shrink-0">
+        <div className="p-3.5 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded overflow-hidden border border-[#d3d1cb] bg-[#eeeeec] shrink-0">
               {displayCurrentImg ? (
@@ -346,7 +346,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
               <div className="font-bold text-sm text-[#37352f] flex items-center gap-1.5">
                 <span>{customTitle || `更换 / 重新上传【${displayName}】菜品图片`}</span>
               </div>
-              <div className="text-[10.5px] text-[#787774]">
+              <div className="text-[10.5px] text-[#71767b]">
                 {customSubtitle || '支持本地文件极速上传、外链替换及系统高清水印美食库一键选用'}
               </div>
             </div>
@@ -355,21 +355,21 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="text-[#787774] hover:text-black p-1 rounded hover:bg-[#E2E2DF] cursor-pointer"
+            className="text-[#71767b] hover:text-black p-1 rounded hover:bg-[#E2E2DF] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex items-center bg-[#f1f1ef] px-3 pt-1 border-b border-[#e6e6e4] gap-1 shrink-0 text-xs font-semibold">
+        <div className="flex items-center bg-[#f6f6f4] px-3 pt-1 border-b border-[#e2e2df] gap-1 shrink-0 text-xs font-semibold">
           <button
             type="button"
             onClick={() => setActiveTab('upload')}
             className={`px-3 py-1.5 rounded-t-[3px] transition-colors cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'upload'
-                ? 'bg-white text-[#2b593f] border-t border-x border-[#e6e6e4] -mb-[1px] font-bold'
-                : 'text-[#787774] hover:text-black'
+                ? 'bg-white text-[#2b593f] border-t border-x border-[#e2e2df] -mb-[1px] font-bold'
+                : 'text-[#71767b] hover:text-black'
             }`}
           >
             <Upload className="w-3.5 h-3.5 text-[#2b593f]" />
@@ -381,8 +381,8 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
             onClick={() => setActiveTab('gallery')}
             className={`px-3 py-1.5 rounded-t-[3px] transition-colors cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'gallery'
-                ? 'bg-white text-[#2b593f] border-t border-x border-[#e6e6e4] -mb-[1px] font-bold'
-                : 'text-[#787774] hover:text-black'
+                ? 'bg-white text-[#2b593f] border-t border-x border-[#e2e2df] -mb-[1px] font-bold'
+                : 'text-[#71767b] hover:text-black'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5 text-[#a85b00]" />
@@ -394,8 +394,8 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
             onClick={() => setActiveTab('url')}
             className={`px-3 py-1.5 rounded-t-[3px] transition-colors cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'url'
-                ? 'bg-white text-[#2b593f] border-t border-x border-[#e6e6e4] -mb-[1px] font-bold'
-                : 'text-[#787774] hover:text-black'
+                ? 'bg-white text-[#2b593f] border-t border-x border-[#e2e2df] -mb-[1px] font-bold'
+                : 'text-[#71767b] hover:text-black'
             }`}
           >
             <Link className="w-3.5 h-3.5 text-[#1a4d88]" />
@@ -406,10 +406,10 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
         {/* Modal Body */}
         <div className="p-4 space-y-4 text-xs overflow-y-auto flex-1 hide-scrollbar">
           {/* Main Visual Comparison: Current Live vs Proposed New */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-[#fafaf8] rounded-[3px] border border-[#e6e6e4]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-[#fcfcfb] rounded-[3px] border border-[#e2e2df]">
             {/* Old Picture */}
             <div className="space-y-1 text-center">
-              <div className="text-[11px] font-bold text-[#787774] flex items-center justify-center gap-1">
+              <div className="text-[11px] font-bold text-[#71767b] flex items-center justify-center gap-1">
                 <span>当前线上主图</span>
               </div>
               <div className="relative w-full h-32 rounded overflow-hidden border border-[#d3d1cb] bg-[#eeeeec]">
@@ -472,7 +472,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                 className={`p-6 border-2 border-dashed rounded-[4px] text-center cursor-pointer transition flex flex-col items-center justify-center gap-2 ${
                   isDragOver
                     ? 'border-[#2b593f] bg-[#edf3ec] text-[#1a3b29] scale-[1.01]'
-                    : 'border-[#d3d1cb] hover:border-[#2b593f] bg-[#fbfbfa] hover:bg-white text-[#5A5854]'
+                    : 'border-[#d3d1cb] hover:border-[#2b593f] bg-[#fcfcfb] hover:bg-white text-[#5A5854]'
                 }`}
               >
                 <div className="w-10 h-10 rounded-full bg-[#dfe9dc]/80 text-[#1f4230] flex items-center justify-center shadow-xs">
@@ -483,7 +483,7 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                   <div className="font-bold text-sm text-[#37352f]">
                     点击选择图片，或将本地文件拖拽至此处
                   </div>
-                  <p className="text-[11px] text-[#787774]">
+                  <p className="text-[11px] text-[#71767b]">
                     支持 JPG, PNG, WEBP, HEIC 格式高清实拍图 (建议比例 4:3 或 1:1，大小 10MB 以内)
                   </p>
                 </div>
@@ -582,11 +582,11 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
                             loading="lazy"
                           />
                         </div>
-                        <div className="p-1.5 bg-white border-t border-[#f1f1ef]">
+                        <div className="p-1.5 bg-white border-t border-[#f6f6f4]">
                           <div className="font-bold text-[11px] text-[#37352f] truncate">
                             {item.title}
                           </div>
-                          <div className="text-[9.5px] text-[#787774] truncate">{item.desc}</div>
+                          <div className="text-[9.5px] text-[#71767b] truncate">{item.desc}</div>
                         </div>
 
                         {isChosen && (
@@ -635,8 +635,8 @@ export const DishImageUploadModal: React.FC<DishImageUploadModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-[#f7f7f5] border-t border-[#e6e6e4] flex items-center justify-between shrink-0">
-          <div className="text-[11px] text-[#787774]">
+        <div className="p-3 bg-[#f7f7f5] border-t border-[#e2e2df] flex items-center justify-between shrink-0">
+          <div className="text-[11px] text-[#71767b]">
             点击确认后将立即替换此菜品在顾客端、外卖端及堂食点单机的图片展示。
           </div>
 

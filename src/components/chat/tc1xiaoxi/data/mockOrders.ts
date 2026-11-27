@@ -22,9 +22,9 @@ export const INITIAL_ORDERS: Order[] = [
       { label: '划齐', status: 'pending' },
     ],
     telemetryBar: [
-      { icon: 'table_restaurant', text: 'T-09(4席)', color: 'text-slate-700' },
-      { icon: 'skillet', text: '平扒炉 234.5°C PID稳态', color: 'text-amber-700' },
-      { icon: 'sensors', text: '5G 12ms 实时', color: 'text-[#006494]' },
+      { icon: 'table_restaurant', text: 'T-09(4席)', color: 'text-[#5A5854]' },
+      { icon: 'skillet', text: '平扒炉 234.5°C PID稳态', color: 'text-[#8f4d00]' },
+      { icon: 'sensors', text: '5G 12ms 实时', color: 'text-[#3f4a5b]' },
     ],
     sla: {
       standard: '标准 15min',
@@ -91,8 +91,8 @@ export const INITIAL_ORDERS: Order[] = [
       { label: '核销', status: 'pending' },
     ],
     telemetryBar: [
-      { icon: 'thermostat', text: '恒温箱 55.4°C', color: 'text-amber-700' },
-      { icon: 'verified', text: '取单SLA在控', color: 'text-emerald-700' },
+      { icon: 'thermostat', text: '恒温箱 55.4°C', color: 'text-[#8f4d00]' },
+      { icon: 'verified', text: '取单SLA在控', color: 'text-[#244c35]' },
     ],
     dishes: [
       {
@@ -142,8 +142,8 @@ export const INITIAL_ORDERS: Order[] = [
       { label: '签收', status: 'pending' },
     ],
     telemetryBar: [
-      { icon: 'navigation', text: '24.2 km/h · 科技园B座9F', color: 'text-sky-700' },
-      { icon: 'schedule', text: '余 7分', color: 'text-sky-700' },
+      { icon: 'navigation', text: '24.2 km/h · 科技园B座9F', color: 'text-[#174578]' },
+      { icon: 'schedule', text: '余 7分', color: 'text-[#174578]' },
     ],
     dishes: [
       {

@@ -71,14 +71,14 @@ export const RiderCameraModal: React.FC<RiderCameraModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-fast">
-      <div className="bg-[#181816] text-white w-full max-w-md rounded-[6px] border border-neutral-700 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-[#181816] text-white w-full max-w-md rounded-[6px] border border-[#5A5854] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="px-4 py-3 bg-[#201f1d] border-b border-neutral-700 flex items-center justify-between">
+        <div className="px-4 py-3 bg-[#1a1a17] border-b border-[#5A5854] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-[3px] bg-emerald-700 text-white flex items-center justify-center">
+            <div className="w-6 h-6 rounded-[3px] bg-[#244c35] text-white flex items-center justify-center">
               <Camera className="w-3.5 h-3.5" />
             </div>
-            <span className="font-bold text-xs text-neutral-200">
+            <span className="font-bold text-xs text-[#E2E2DF]">
               妥投拍照存证 (防漏防损防丢核验)
             </span>
           </div>
@@ -86,7 +86,7 @@ export const RiderCameraModal: React.FC<RiderCameraModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-[3px] bg-neutral-800 hover:bg-neutral-700 text-neutral-400 hover:text-white transition-colors cursor-pointer"
+            className="p-1 rounded-[3px] bg-[#37352F] hover:bg-[#5A5854] text-[#A8A6A1] hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -94,7 +94,7 @@ export const RiderCameraModal: React.FC<RiderCameraModalProps> = ({
 
         {/* Viewfinder Frame */}
         <div className="p-4 space-y-3 flex-1 overflow-y-auto">
-          <div className="relative w-full aspect-4/3 bg-neutral-900 rounded-[4px] border-2 border-dashed border-neutral-700 overflow-hidden flex flex-col justify-between p-3">
+          <div className="relative w-full aspect-4/3 bg-[#111827] rounded-[4px] border-2 border-dashed border-[#5A5854] overflow-hidden flex flex-col justify-between p-3">
             {/* Shutter Flash overlay */}
             <AnimatePresence>
               {isFlashing && (
@@ -109,15 +109,15 @@ export const RiderCameraModal: React.FC<RiderCameraModalProps> = ({
             </AnimatePresence>
 
             {/* Corner Viewfinder Brackets */}
-            <div className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-emerald-400" />
-            <div className="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-emerald-400" />
-            <div className="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-emerald-400" />
-            <div className="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-emerald-400" />
+            <div className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-[#7fae76]" />
+            <div className="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-[#7fae76]" />
+            <div className="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-[#7fae76]" />
+            <div className="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-[#7fae76]" />
 
             {/* Top Viewfinder Info */}
-            <div className="relative z-10 flex items-center justify-between text-[10px] text-emerald-400 font-mono">
+            <div className="relative z-10 flex items-center justify-between text-[10px] text-[#7fae76] tabular-nums">
               <span className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#7fae76] animate-pulse" />
                 <span>CAMERA LIVE 1080P</span>
               </span>
               <span>BEIDOU RTK HIGH-PRECISION</span>
@@ -136,37 +136,37 @@ export const RiderCameraModal: React.FC<RiderCameraModalProps> = ({
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ type: 'spring', stiffness: 400, damping: 15, delay: 0.1 }}
-                    className="w-12 h-12 bg-emerald-900/60 border border-emerald-500 rounded-full flex items-center justify-center mx-auto"
+                    className="w-12 h-12 bg-[#1a3b29]/60 border border-[#4d7a45] rounded-full flex items-center justify-center mx-auto"
                   >
-                    <CheckCircle2 className="w-6 h-6 text-emerald-400" />
+                    <CheckCircle2 className="w-6 h-6 text-[#7fae76]" />
                   </motion.div>
-                  <p className="text-xs font-bold text-emerald-300">
+                  <p className="text-xs font-bold text-[#a3c79a]">
                     妥投实景照片已捕获
                   </p>
-                  <p className="text-[10.5px] text-neutral-400">
+                  <p className="text-[10.5px] text-[#A8A6A1]">
                     餐品外包装完整 · 保温袋完好无损
                   </p>
                 </div>
               </motion.div>
             ) : (
               <div className="text-center my-auto space-y-1">
-                <Camera className="w-10 h-10 text-neutral-600 mx-auto" />
-                <p className="text-xs text-neutral-400">请对准妥投放置点或顾客签收现场</p>
+                <Camera className="w-10 h-10 text-[#71767B] mx-auto" />
+                <p className="text-xs text-[#A8A6A1]">请对准妥投放置点或顾客签收现场</p>
               </div>
             )}
 
             {/* Watermark Overlay at Bottom of Photo */}
-            <div className="relative z-10 bg-black/80 backdrop-blur-xs p-2 rounded-[3px] border border-white/10 text-[10px] space-y-0.5 font-mono text-neutral-300">
-              <div className="flex items-center justify-between text-emerald-400 font-bold">
+            <div className="relative z-10 bg-black/80 backdrop-blur-xs p-2 rounded-[3px] border border-white/10 text-[10px] space-y-0.5 tabular-nums text-[#D3D1CB]">
+              <div className="flex items-center justify-between text-[#7fae76] font-bold">
                 <span>防伪单号: {orderNo}</span>
                 <span>{selectedTag}</span>
               </div>
               <p className="truncate flex items-center gap-1 text-white">
-                <MapPin className="w-3 h-3 text-emerald-400 shrink-0" />
+                <MapPin className="w-3 h-3 text-[#7fae76] shrink-0" />
                 <span>{deliveryAddress}</span>
               </p>
-              <p className="text-neutral-400 flex items-center gap-1">
-                <Clock className="w-3 h-3 text-neutral-400 shrink-0" />
+              <p className="text-[#A8A6A1] flex items-center gap-1">
+                <Clock className="w-3 h-3 text-[#A8A6A1] shrink-0" />
                 <span>拍摄时间: {nowString} (121.4737°E, 31.2304°N)</span>
               </p>
             </div>
@@ -174,7 +174,7 @@ export const RiderCameraModal: React.FC<RiderCameraModalProps> = ({
 
           {/* Location Spot Selector */}
           <div className="space-y-1.5 pt-1">
-            <span className="text-[11px] font-bold text-neutral-300 block">选择妥投放置位置:</span>
+            <span className="text-[11px] font-bold text-[#D3D1CB] block">选择妥投放置位置:</span>
             <div className="grid grid-cols-2 gap-1.5">
               {locationTags.map((tag) => (
                 <button
@@ -183,8 +183,8 @@ export const RiderCameraModal: React.FC<RiderCameraModalProps> = ({
                   onClick={() => setSelectedTag(tag)}
                   className={`p-2 rounded-[3px] text-xs font-medium text-left transition cursor-pointer border ${
                     selectedTag === tag
-                      ? 'bg-emerald-950 border-emerald-500 text-emerald-300 font-bold'
-                      : 'bg-neutral-800 border-neutral-700 text-neutral-300 hover:bg-neutral-700'
+                      ? 'bg-[#16301f] border-[#4d7a45] text-[#a3c79a] font-bold'
+                      : 'bg-[#37352F] border-[#5A5854] text-[#D3D1CB] hover:bg-[#5A5854]'
                   }`}
                 >
                   {tag}
@@ -195,12 +195,12 @@ export const RiderCameraModal: React.FC<RiderCameraModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-3 bg-[#201f1d] border-t border-neutral-700 flex items-center justify-between gap-2.5">
+        <div className="p-3 bg-[#1a1a17] border-t border-[#5A5854] flex items-center justify-between gap-2.5">
           {!photoTaken ? (
             <button
               type="button"
               onClick={handleCapture}
-              className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 active:scale-98 text-white rounded-[4px] font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-md transition group"
+              className="w-full py-2.5 bg-[#2b593f] hover:bg-[#4d7a45] active:scale-98 text-white rounded-[4px] font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-md transition group"
             >
               <DynamicCameraShutter size={15} triggered={photoTaken} />
               <span>按下快门 · 拍照存证</span>
@@ -210,7 +210,7 @@ export const RiderCameraModal: React.FC<RiderCameraModalProps> = ({
               <button
                 type="button"
                 onClick={() => setPhotoTaken(false)}
-                className="px-3 py-2 bg-neutral-800 hover:bg-neutral-700 text-neutral-300 rounded-[4px] font-semibold text-xs flex items-center gap-1 cursor-pointer transition"
+                className="px-3 py-2 bg-[#37352F] hover:bg-[#5A5854] text-[#D3D1CB] rounded-[4px] font-semibold text-xs flex items-center gap-1 cursor-pointer transition"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>重拍</span>
@@ -219,7 +219,7 @@ export const RiderCameraModal: React.FC<RiderCameraModalProps> = ({
               <button
                 type="button"
                 onClick={handleConfirm}
-                className="flex-1 py-2 bg-emerald-600 hover:bg-emerald-500 active:scale-98 text-white rounded-[4px] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-md transition"
+                className="flex-1 py-2 bg-[#2b593f] hover:bg-[#4d7a45] active:scale-98 text-white rounded-[4px] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-md transition"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>确认使用并上传存证</span>

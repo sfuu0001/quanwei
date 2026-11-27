@@ -136,7 +136,7 @@ export function TableLinkAlertDialog({ onResolved, showToast }: TableLinkAlertDi
               {phase === 'deciding' && (
                 <>
                   <p className="text-center mb-1">
-                    <span className="text-lg font-bold text-text-prominent font-mono">
+                    <span className="text-lg font-bold text-text-prominent tabular-nums">
                       {current.requesterMaskedId}
                     </span>
                     <span className="text-sm text-text-secondary ml-1">请求加入</span>
@@ -182,7 +182,7 @@ export function TableLinkAlertDialog({ onResolved, showToast }: TableLinkAlertDi
                   <div className="text-5xl mb-3">✅</div>
                   <p className="text-base font-bold text-text-prominent mb-1">已授权</p>
                   <p className="text-sm text-text-secondary">
-                    本次授权由 <span className="font-mono">{lastSettledBy ?? '你'}</span> 处理
+                    本次授权由 <span className="tabular-nums">{lastSettledBy ?? '你'}</span> 处理
                   </p>
                 </div>
               )}

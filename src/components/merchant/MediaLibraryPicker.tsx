@@ -80,20 +80,20 @@ export function MediaLibraryPicker({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-[#ffffff] w-full max-w-3xl max-h-[86vh] flex flex-col border border-[#e2e3e1] shadow-lg">
+      <div className="bg-[#ffffff] w-full max-w-3xl max-h-[86vh] flex flex-col border border-[#e2e2df] shadow-lg">
         {/* Header */}
-        <div className="flex items-center justify-between p-3 border-b border-[#e2e3e1] bg-[#f9f9f7] shrink-0">
+        <div className="flex items-center justify-between p-3 border-b border-[#e2e2df] bg-[#fcfcfb] shrink-0">
           <div className="flex items-center gap-2">
             <ImageIcon className="w-4 h-4 text-[#000000]" />
-            <span className="font-headline-sm text-sm font-bold text-[#1a1c1b]">{title}</span>
-            <span className="font-label-micro text-[9px] text-[#787770] tabular-nums">
+            <span className="font-headline-sm text-sm font-bold text-[#111827]">{title}</span>
+            <span className="font-label-micro text-[9px] text-[#71767b] tabular-nums">
               库存 {items.length} 张 · 上传一次全店复用
             </span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center text-[#787770] hover:text-[#1a1c1b] hover:bg-[#f0efec] cursor-pointer"
+            className="w-7 h-7 flex items-center justify-center text-[#71767b] hover:text-[#111827] hover:bg-[#f0efec] cursor-pointer"
             title="关闭素材库"
           >
             <X className="w-4 h-4" />
@@ -101,18 +101,18 @@ export function MediaLibraryPicker({
         </div>
 
         {/* Upload zone */}
-        <div className="p-3 border-b border-[#e2e3e1] space-y-2 shrink-0">
+        <div className="p-3 border-b border-[#e2e2df] space-y-2 shrink-0">
           <div
-            className="border border-dashed border-[#c8c7be] bg-[#f9f9f7] p-3 flex items-center justify-between gap-3 cursor-pointer hover:border-[#000000] transition-colors"
+            className="border border-dashed border-[#c8c7be] bg-[#fcfcfb] p-3 flex items-center justify-between gap-3 cursor-pointer hover:border-[#000000] transition-colors"
             onClick={() => fileRef.current?.click()}
           >
             <div className="flex items-center gap-2 min-w-0">
-              <Upload className="w-4 h-4 text-[#474741] shrink-0" />
+              <Upload className="w-4 h-4 text-[#5a5854] shrink-0" />
               <div className="min-w-0">
-                <div className="font-bold text-xs text-[#1a1c1b] truncate">
+                <div className="font-bold text-xs text-[#111827] truncate">
                   {busy ? '正在读取图片规格…' : '点击或拖拽图片到此入库（支持多选）'}
                 </div>
-                <div className="text-[10px] text-[#787770] tabular-nums">
+                <div className="text-[10px] text-[#71767b] tabular-nums">
                   建议方形 1:1 / 1024×1024 以上 · 单张 ≤900KB · 自动去重并记录分辨率
                 </div>
               </div>
@@ -130,7 +130,7 @@ export function MediaLibraryPicker({
             onChange={(e) => handleFiles(e.target.files)}
           />
           {notice && (
-            <div className="flex items-start gap-1.5 text-[10.5px] p-2 bg-[#f4f7f6] border border-[#d3d1cb] text-[#1a1c1b]">
+            <div className="flex items-start gap-1.5 text-[10.5px] p-2 bg-[#f4f7f6] border border-[#d3d1cb] text-[#111827]">
               <Info className="w-3 h-3 mt-0.5 shrink-0 text-[#2b593f]" />
               <span className="tabular-nums break-all">{notice}</span>
             </div>
@@ -140,7 +140,7 @@ export function MediaLibraryPicker({
         {/* Grid */}
         <div className="flex-1 min-h-0 overflow-y-auto p-3 custom-scrollbar">
           {items.length === 0 ? (
-            <div className="py-10 text-center text-xs text-[#787770] border border-dashed border-[#d3d1cb]">
+            <div className="py-10 text-center text-xs text-[#71767b] border border-dashed border-[#d3d1cb]">
               素材库为空：上传一张图片后，即可在所有菜品、变体与口味中反复调用
             </div>
           ) : (
@@ -151,13 +151,13 @@ export function MediaLibraryPicker({
                   <div
                     key={it.id}
                     className={`border p-1.5 space-y-1 transition-colors ${
-                      isActive ? 'border-[#000000] bg-[#f4f7f6]' : 'border-[#e2e3e1] hover:border-[#b8b6ae] bg-[#f9f9f7]'
+                      isActive ? 'border-[#000000] bg-[#f4f7f6]' : 'border-[#e2e2df] hover:border-[#b8b6ae] bg-[#fcfcfb]'
                     }`}
                   >
                     <div className="aspect-square bg-[#e8e7e2] overflow-hidden flex items-center justify-center">
                       <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async" src={it.dataUrl} alt={it.name} className="w-full h-full object-cover" />
                     </div>
-                    <div className="text-[9.5px] text-[#787770] tabular-nums truncate" title={it.name}>
+                    <div className="text-[9.5px] text-[#71767b] tabular-nums truncate" title={it.name}>
                       {it.name}
                     </div>
                     <div className="text-[9px] text-[#a8a6a0] tabular-nums">{describeSpec(it)}</div>
@@ -171,7 +171,7 @@ export function MediaLibraryPicker({
                         }}
                         className={`flex-1 h-6 flex items-center justify-center gap-0.5 text-[10px] font-bold cursor-pointer transition-colors ${
                           isActive
-                            ? 'bg-[#006d36] text-white'
+                            ? 'bg-[#2b593f] text-white'
                             : 'bg-[#000000] text-white hover:bg-[#111827]'
                         }`}
                       >

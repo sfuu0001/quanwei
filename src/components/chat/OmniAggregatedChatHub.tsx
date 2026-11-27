@@ -342,7 +342,7 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
   };
 
   return (
-    <div className={`flex flex-col bg-[#fbfbfa] text-[#37352f] ${isModalMode ? 'h-full max-h-[88vh]' : 'min-h-[600px] md:min-h-[720px] rounded-xl border border-[#e9e9e7] shadow-2xs overflow-hidden'}`}>
+    <div className={`flex flex-col bg-[#fcfcfb] text-[#37352f] ${isModalMode ? 'h-full max-h-[88vh]' : 'min-h-[600px] md:min-h-[720px] rounded-xl border border-[#e9e9e7] shadow-2xs overflow-hidden'}`}>
       {/* 1. Header Bar: Notion Token Style */}
       <div className="px-3 sm:px-4 py-2.5 bg-white border-b border-[#e9e9e7] flex items-center justify-between gap-2.5">
         <div className="flex items-center gap-2 min-w-0">
@@ -351,14 +351,14 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <h2 className="text-xs sm:text-sm font-black tracking-tight text-[#201f1d] truncate">
+              <h2 className="text-xs sm:text-sm font-black tracking-tight text-[#1a1a17] truncate">
                 全网三端即时联络聚合总成 (Omni Tri-Party Hub)
               </h2>
-              <span className="text-[9.5px] font-mono font-bold px-1.5 py-0.2 rounded bg-[#eef4f0] text-[#2b593f] border border-[#d2e4d7]">
+              <span className="text-[9.5px] tabular-nums font-bold px-1.5 py-0.2 rounded bg-[#eef4f0] text-[#2b593f] border border-[#d2e4d7]">
                 LIVE 4-WAY SYNC
               </span>
             </div>
-            <p className="text-[11px] text-[#787774] hidden sm:block">
+            <p className="text-[11px] text-[#71767b] hidden sm:block">
               骑手 (Rider) · 商家 (Merchant) · 客户 (Customer) · 平台仲裁 (Platform) 全流聚合
             </p>
           </div>
@@ -367,14 +367,14 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
         {/* Live SLA Badge & Global Indicator */}
         <div className="flex items-center gap-2 shrink-0">
           <div className="hidden sm:flex items-center gap-2 bg-[#f7f6f3] px-2.5 py-1 rounded-lg border border-[#e3e2de] text-xs">
-            <div className="flex items-center gap-1 text-[#787774]">
+            <div className="flex items-center gap-1 text-[#71767b]">
               <span>平均SLA:</span>
-              <strong className="font-mono text-[#2b593f]">{formatSlaSafe(globalSLASummary.avgResponseTimeSec)}</strong>
+              <strong className="tabular-nums text-[#2b593f]">{formatSlaSafe(globalSLASummary.avgResponseTimeSec)}</strong>
             </div>
             <div className="w-px h-3 bg-[#e3e2de]" />
-            <div className="flex items-center gap-1 text-[#787774]">
+            <div className="flex items-center gap-1 text-[#71767b]">
               <span>达标率:</span>
-              <strong className="font-mono text-[#2b593f]">{globalSLASummary.complianceRatePercent}%</strong>
+              <strong className="tabular-nums text-[#2b593f]">{globalSLASummary.complianceRatePercent}%</strong>
             </div>
             {globalSLASummary.overdueCount > 0 && (
               <>
@@ -390,7 +390,7 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-1 rounded-md text-[#787774] hover:bg-[#f1f1ef] hover:text-[#37352f] transition-colors cursor-pointer"
+              className="p-1 rounded-md text-[#71767b] hover:bg-[#f6f6f4] hover:text-[#37352f] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -403,7 +403,7 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
         {/* Left Sidebar: All Orders & Filter */}
         <div className="w-full md:w-80 border-b md:border-b-0 md:border-r border-[#e9e9e7] bg-white flex flex-col flex-shrink-0 max-h-48 md:max-h-none">
           {/* Search & Filter */}
-          <div className="p-2.5 border-b border-[#f1f1ef] space-y-2">
+          <div className="p-2.5 border-b border-[#f6f6f4] space-y-2">
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-[#9b9a97] absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
@@ -431,7 +431,7 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
                   className={`px-2 py-0.5 rounded-[2px] whitespace-nowrap transition-colors cursor-pointer ${
                     channelFilter === pill.id
                       ? 'bg-[#2b593f] text-white font-bold'
-                      : 'text-[#787774] hover:bg-[#f1f1ef] hover:text-[#37352f]'
+                      : 'text-[#71767b] hover:bg-[#f6f6f4] hover:text-[#37352f]'
                   }`}
                 >
                   {pill.label}
@@ -441,7 +441,7 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
           </div>
 
           {/* Orders List */}
-          <div className="flex-1 overflow-y-auto divide-y divide-[#f1f1ef]">
+          <div className="flex-1 overflow-y-auto divide-y divide-[#f6f6f4]">
             {filteredOrders.length === 0 ? (
               <div className="p-6 text-center text-[#9b9a97] text-xs">
                 暂无符合筛选条件的三端联络会话
@@ -469,34 +469,34 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
                   >
                     <div className="flex items-center justify-between mb-1">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono font-bold text-[#201f1d]">#{cNo}</span>
-                        <span className="text-[10px] px-1 py-0.2 rounded-[2px] bg-[#f1f1ef] text-[#787774]">
+                        <span className="tabular-nums font-bold text-[#1a1a17]">#{cNo}</span>
+                        <span className="text-[10px] px-1 py-0.2 rounded-[2px] bg-[#f6f6f4] text-[#71767b]">
                           {ord.status === 'delivering' ? '配送中' : ord.status === 'cooking' ? '制作中' : '待履约'}
                         </span>
                       </div>
-                      <span className="text-[10px] text-[#9b9a97] font-mono">{lastMsgTime}</span>
+                      <span className="text-[10px] text-[#9b9a97] tabular-nums">{lastMsgTime}</span>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-[#787774] mb-1">
+                    <div className="flex items-center justify-between text-[11px] text-[#71767b] mb-1">
                       <span className="truncate max-w-[140px] font-medium text-[#37352f]">
                         {ord.customerName || '食客'} · {ord.truckName || '餐车'}
                       </span>
                       {unread > 0 && (
-                        <span className="bg-[#9f2b2b] text-white font-mono text-[9px] px-1.5 py-0.2 rounded-full font-bold">
+                        <span className="bg-[#9f2b2b] text-white tabular-nums text-[9px] px-1.5 py-0.2 rounded-full font-bold">
                           {unread}
                         </span>
                       )}
                     </div>
 
                     {/* Last message preview */}
-                    <div className="text-[11px] text-[#787774] truncate flex items-center justify-between">
+                    <div className="text-[11px] text-[#71767b] truncate flex items-center justify-between">
                       <span className="truncate pr-2">{lastMsgText}</span>
                       {sla.isOverdue ? (
-                        <span className="text-[9px] bg-[#fbe4e4] text-[#9f2b2b] px-1 rounded-[2px] font-bold font-mono">
+                        <span className="text-[9px] bg-[#fbe4e4] text-[#9f2b2b] px-1 rounded-[2px] font-bold tabular-nums">
                           超时
                         </span>
                       ) : sla.isWarning ? (
-                        <span className="text-[9px] bg-[#fbf3db] text-[#8f6b00] px-1 rounded-[2px] font-bold font-mono">
+                        <span className="text-[9px] bg-[#fbf3db] text-[#8f6b00] px-1 rounded-[2px] font-bold tabular-nums">
                           {sla.remainingSeconds}s
                         </span>
                       ) : null}
@@ -509,31 +509,31 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
         </div>
 
         {/* Right Area: Active Tri-Party Conversation Stream */}
-        <div className="flex-1 flex flex-col bg-[#fbfbfa] overflow-hidden">
+        <div className="flex-1 flex flex-col bg-[#fcfcfb] overflow-hidden">
           {/* Order Header Detail Banner */}
           {currentOrder && (
             <div className="px-4 py-2.5 bg-white border-b border-[#e9e9e7] flex flex-wrap items-center justify-between gap-2 shadow-2xs">
               <div className="flex items-center gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-black text-sm text-[#201f1d]">
+                    <span className="tabular-nums font-black text-sm text-[#1a1a17]">
                       #{activeCleanNo}
                     </span>
                     <span className="text-[11px] font-semibold text-[#2b593f] bg-[#eef4f0] px-2 py-0.5 rounded-[2px] border border-[#d2e4d7]">
                       {currentOrder.truckName}
                     </span>
-                    <span className="text-xs text-[#787774]">
+                    <span className="text-xs text-[#71767b]">
                       食客: <strong className="text-[#37352f]">{currentOrder.customerName}</strong>
                     </span>
                     {currentOrder.courierName && (
-                      <span className="text-xs text-[#787774] flex items-center gap-1">
-                        <Bike className="w-3 h-3 text-[#d97706]" />
+                      <span className="text-xs text-[#71767b] flex items-center gap-1">
+                        <Bike className="w-3 h-3 text-[#c26d00]" />
                         <strong className="text-[#37352f]">{currentOrder.courierName}</strong>
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-[#787774] mt-0.5 flex items-center gap-3">
-                    <span>总额: <strong className="text-[#201f1d]">¥{currentOrder.totalAmount.toFixed(2)}</strong></span>
+                  <div className="text-[11px] text-[#71767b] mt-0.5 flex items-center gap-3">
+                    <span>总额: <strong className="text-[#1a1a17]">¥{currentOrder.totalAmount.toFixed(2)}</strong></span>
                     <span>地址: {currentOrder.deliveryAddress}</span>
                     <span>预计耗时: {currentOrder.estimatedDeliveryTime || '约 10 分钟'}</span>
                   </div>
@@ -543,8 +543,8 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
               {/* Actions & SLA Timer */}
               <div className="flex items-center gap-2">
                 <div className="text-right">
-                  <div className="text-[10px] text-[#787774]">当前会话 SLA 响应</div>
-                  <div className={`text-xs font-mono font-bold ${currentSLA.isOverdue ? 'text-[#9f2b2b]' : currentSLA.isWarning ? 'text-[#8f6b00]' : 'text-[#2b593f]'}`}>
+                  <div className="text-[10px] text-[#71767b]">当前会话 SLA 响应</div>
+                  <div className={`text-xs tabular-nums font-bold ${currentSLA.isOverdue ? 'text-[#9f2b2b]' : currentSLA.isWarning ? 'text-[#8f6b00]' : 'text-[#2b593f]'}`}>
                     {currentSLA.isOverdue ? '⚠️ 严重超时' : `倒计时 ${currentSLA.formattedTimer}`}
                   </div>
                 </div>
@@ -560,7 +560,7 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
                     setCallActive(true);
                     setCallDuration(0);
                   }}
-                  className="px-2.5 py-1 text-xs rounded-[3px] bg-[#f7f6f3] border border-[#e3e2de] text-[#37352f] hover:bg-[#f1f1ef] flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 text-xs rounded-[3px] bg-[#f7f6f3] border border-[#e3e2de] text-[#37352f] hover:bg-[#f6f6f4] flex items-center gap-1 cursor-pointer"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#2b593f]" />
                   <span>拨号联络</span>
@@ -580,7 +580,7 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
                 rider: { label: '专线骑手', color: 'bg-[#fbf3db] text-[#8f6b00] border-[#f5e6b3]', icon: Bike },
                 user: { label: '下单食客', color: 'bg-[#edf3fc] text-[#285eaf] border-[#d0e1f9]', icon: User },
                 platform: { label: '平台总控', color: 'bg-[#f3e8ff] text-[#6b21a8] border-[#e9d5ff]', icon: ShieldCheck },
-                system: { label: '系统通知', color: 'bg-[#f1f1ef] text-[#787774] border-[#e3e2de]', icon: Bell }
+                system: { label: '系统通知', color: 'bg-[#f6f6f4] text-[#71767b] border-[#e3e2de]', icon: Bell }
               }[msg.senderRole] || { label: '成员', color: 'bg-white text-[#37352f] border-[#e3e2de]', icon: User };
 
               const RoleIcon = roleConfig.icon;
@@ -597,7 +597,7 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
                       <span>{roleConfig.label}</span>
                     </span>
                     <span className="font-semibold text-[#37352f]">{msg.senderName}</span>
-                    <span className="text-[#9b9a97] font-mono text-[10px]">
+                    <span className="text-[#9b9a97] tabular-nums text-[10px]">
                       {msg.timeExact || msg.time}
                     </span>
                   </div>
@@ -628,11 +628,11 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
                           ) : (
                             <Volume2 className="w-3.5 h-3.5" />
                           )}
-                          <span className="font-mono font-bold text-xs">{msg.voiceDuration || 3}″</span>
+                          <span className="tabular-nums font-bold text-xs">{msg.voiceDuration || 3}″</span>
                           <span className="text-[10px] opacity-80">点击播放语音</span>
                         </button>
                         {msg.voiceTranscribed && (
-                          <div className={`text-[11px] italic mt-1 pt-1 border-t ${isMe ? 'border-white/20 text-white/90' : 'border-[#e9e9e7] text-[#787774]'}`}>
+                          <div className={`text-[11px] italic mt-1 pt-1 border-t ${isMe ? 'border-white/20 text-white/90' : 'border-[#e9e9e7] text-[#71767b]'}`}>
                             转写: “{msg.voiceTranscribed}”
                           </div>
                         )}
@@ -643,13 +643,13 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
                     {msg.type === 'status_change' && msg.statusChangeInfo && (
                       <div className="space-y-1">
                         <div className="font-bold flex items-center gap-1.5">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#7fae76]" />
                           <span>{msg.statusChangeInfo.title}</span>
                         </div>
-                        <div className={`text-[11px] ${isMe ? 'text-white/80' : 'text-[#787774]'}`}>
+                        <div className={`text-[11px] ${isMe ? 'text-white/80' : 'text-[#71767b]'}`}>
                           {msg.statusChangeInfo.description}
                         </div>
-                        <div className={`text-[10px] font-mono ${isMe ? 'text-white/60' : 'text-[#9b9a97]'}`}>
+                        <div className={`text-[10px] tabular-nums ${isMe ? 'text-white/60' : 'text-[#9b9a97]'}`}>
                           操作员: {msg.statusChangeInfo.actionOperator}
                         </div>
                       </div>
@@ -657,12 +657,12 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
 
                     {/* Platform Arbitration / Compensation */}
                     {msg.type === 'platform_arbitration' && (
-                      <div className="space-y-1 text-emerald-800 bg-emerald-50 p-2 rounded-[3px] border border-emerald-200">
-                        <div className="font-bold flex items-center gap-1.5 text-emerald-900">
-                          <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                      <div className="space-y-1 text-[#1f4230] bg-[#edf3ec] p-2 rounded-[3px] border border-[#c4dcbc]">
+                        <div className="font-bold flex items-center gap-1.5 text-[#1a3b29]">
+                          <ShieldCheck className="w-4 h-4 text-[#2b593f]" />
                           <span>极速先行赔付凭证已生效</span>
                         </div>
-                        <div className="text-[11px] text-emerald-700">{msg.text}</div>
+                        <div className="text-[11px] text-[#244c35]">{msg.text}</div>
                       </div>
                     )}
                   </div>
@@ -674,8 +674,8 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
 
           {/* Quick Presets Bar */}
           <div className="px-4 py-1.5 bg-[#f7f6f3] border-t border-[#e9e9e7] flex items-center gap-1.5 overflow-x-auto">
-            <span className="text-[10px] text-[#787774] font-medium whitespace-nowrap flex items-center gap-1">
-              <Zap className="w-3 h-3 text-[#d97706] stroke-[1.5]" /> 快捷响应:
+            <span className="text-[10px] text-[#71767b] font-medium whitespace-nowrap flex items-center gap-1">
+              <Zap className="w-3 h-3 text-[#c26d00] stroke-[1.5]" /> 快捷响应:
             </span>
             {rolePresets.map((preset, idx) => (
               <button
@@ -706,7 +706,7 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsDrawerOpen(false)}
-                    className="text-[11px] text-[#787774] hover:text-black flex items-center gap-0.5 cursor-pointer"
+                    className="text-[11px] text-[#71767b] hover:text-black flex items-center gap-0.5 cursor-pointer"
                   >
                     <ChevronDown className="w-3.5 h-3.5" />
                     <span>向下收起</span>
@@ -721,7 +721,7 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
                     }}
                     className="p-1.5 bg-white border border-[#e3e2de] rounded-[3px] text-center hover:bg-[#eef4f0] hover:text-[#2b593f] cursor-pointer"
                   >
-                    <Radio className="w-3.5 h-3.5 mx-auto text-sky-600 mb-0.5" />
+                    <Radio className="w-3.5 h-3.5 mx-auto text-[#1a4d88] mb-0.5" />
                     <span>对讲广播</span>
                   </button>
                   <button
@@ -732,7 +732,7 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
                     }}
                     className="p-1.5 bg-white border border-[#e3e2de] rounded-[3px] text-center hover:bg-[#eef4f0] hover:text-[#2b593f] cursor-pointer"
                   >
-                    <Camera className="w-3.5 h-3.5 mx-auto text-emerald-600 mb-0.5" />
+                    <Camera className="w-3.5 h-3.5 mx-auto text-[#2b593f] mb-0.5" />
                     <span>拍照存证</span>
                   </button>
                   <button
@@ -743,7 +743,7 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
                     }}
                     className="p-1.5 bg-white border border-[#e3e2de] rounded-[3px] text-center hover:bg-[#eef4f0] hover:text-[#2b593f] cursor-pointer"
                   >
-                    <MapPin className="w-3.5 h-3.5 mx-auto text-amber-600 mb-0.5" />
+                    <MapPin className="w-3.5 h-3.5 mx-auto text-[#a85b00] mb-0.5" />
                     <span>发送定位</span>
                   </button>
                   <button
@@ -752,9 +752,9 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
                       handleSendMessage('【加急催单】：客户在催问进度，后厨与骑手请优先保障！');
                       setIsDrawerOpen(false);
                     }}
-                    className="p-1.5 bg-[#fef2f2] border border-red-200 rounded-[3px] text-center hover:bg-red-100 text-red-700 cursor-pointer"
+                    className="p-1.5 bg-[#fdf0ef] border border-[#f0c9c6] rounded-[3px] text-center hover:bg-[#f7dcda] text-[#881313] cursor-pointer"
                   >
-                    <Zap className="w-3.5 h-3.5 mx-auto text-red-600 mb-0.5" />
+                    <Zap className="w-3.5 h-3.5 mx-auto text-[#a01616] mb-0.5" />
                     <span>加急催单</span>
                   </button>
                 </div>
@@ -777,7 +777,7 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
               className={`p-2 rounded-[3px] transition-colors cursor-pointer flex items-center justify-center ${
                 isRecording
                   ? 'bg-[#9f2b2b] text-white animate-pulse'
-                  : 'bg-[#f7f6f3] border border-[#e3e2de] text-[#37352f] hover:bg-[#f1f1ef] hover:text-[#2b593f]'
+                  : 'bg-[#f7f6f3] border border-[#e3e2de] text-[#37352f] hover:bg-[#f6f6f4] hover:text-[#2b593f]'
               }`}
               title={isRecording ? '点击结束并发送真实录音' : '点击开启真实麦克风录音 (智能降噪与实时转写)'}
             >
@@ -795,7 +795,7 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
                   <button
                     type="button"
                     onClick={() => handleStopVoice(false)}
-                    className="px-2 py-0.5 text-[10px] rounded-[2px] bg-white text-[#787774] border border-[#e3e2de] cursor-pointer"
+                    className="px-2 py-0.5 text-[10px] rounded-[2px] bg-white text-[#71767b] border border-[#e3e2de] cursor-pointer"
                   >
                     取消
                   </button>
@@ -831,7 +831,7 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
                   className={`p-1.5 rounded-[3px] border transition-colors cursor-pointer flex items-center justify-center ${
                     isDrawerOpen
                       ? 'bg-[#2b593f] text-white border-[#2b593f]'
-                      : 'bg-[#f7f6f3] border-[#e3e2de] text-[#787774] hover:text-black hover:bg-[#f1f1ef]'
+                      : 'bg-[#f7f6f3] border-[#e3e2de] text-[#71767b] hover:text-black hover:bg-[#f6f6f4]'
                   }`}
                   title={isDrawerOpen ? '向下收起功能抽屉' : '向上展开协同抽屉面板'}
                 >
@@ -859,14 +859,14 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
       {/* Simulated Phone Call Overlay */}
       {callActive && callTarget && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#201f1d] text-white rounded-[6px] p-6 max-w-sm w-full text-center space-y-4 border border-white/10 shadow-2xl">
+          <div className="bg-[#1a1a17] text-white rounded-[6px] p-6 max-w-sm w-full text-center space-y-4 border border-white/10 shadow-2xl">
             <div className="w-16 h-16 rounded-full bg-[#2b593f] text-white mx-auto flex items-center justify-center animate-pulse">
               <Phone className="w-8 h-8" />
             </div>
             <div>
               <div className="text-lg font-black">{callTarget.name}</div>
-              <div className="text-xs text-neutral-400 mt-0.5">三方加密虚拟号通话 · {callTarget.phone}</div>
-              <div className="text-xl font-mono text-emerald-400 mt-2">
+              <div className="text-xs text-[#A8A6A1] mt-0.5">三方加密虚拟号通话 · {callTarget.phone}</div>
+              <div className="text-xl tabular-nums text-[#7fae76] mt-2">
                 {Math.floor(callDuration / 60).toString().padStart(2, '0')}:{(callDuration % 60).toString().padStart(2, '0')}
               </div>
             </div>
@@ -874,7 +874,7 @@ export const OmniAggregatedChatHub: React.FC<OmniAggregatedChatHubProps> = ({
               <button
                 type="button"
                 onClick={() => setCallActive(false)}
-                className="px-6 py-2 rounded-full bg-rose-600 text-white font-bold text-xs hover:bg-rose-700 cursor-pointer shadow-lg"
+                className="px-6 py-2 rounded-full bg-[#a01616] text-white font-bold text-xs hover:bg-[#881313] cursor-pointer shadow-lg"
               >
                 挂断通话
               </button>

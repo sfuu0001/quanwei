@@ -108,11 +108,11 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-none border border-[#cbd5e1] shadow-2xl w-full max-w-xl overflow-hidden flex flex-col max-h-[92vh]"
+        className="bg-white rounded-none border border-[#d3d1cb] shadow-2xl w-full max-w-xl overflow-hidden flex flex-col max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-3.5 sm:p-4 border-b border-[#e2e8f0] bg-[#0f172a] text-white flex items-center justify-between shrink-0">
+        <div className="p-3.5 sm:p-4 border-b border-[#e2e2df] bg-[#111827] text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-none bg-[#2b593f]/30 border border-[#4d7a45] flex items-center justify-center shrink-0">
               <Scale className="w-4 h-4 text-[#7fae76]" />
@@ -126,7 +126,7 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
                   精密除算模型
                 </span>
               </div>
-              <p className="text-[11px] text-[#A8A6A1] mt-0.5">
+              <p className="text-[11px] text-[#8a9096] mt-0.5">
                 支持自定义公斤数除以数量，精准核算单串净肉克重、串成本及定价毛利率
               </p>
             </div>
@@ -134,7 +134,7 @@ export const WeightSkewerCalculatorModal: React.FC<WeightSkewerCalculatorModalPr
           <button
             type="button"
             onClick={onClose}
-            className="text-[#A8A6A1] hover:text-white p-1 rounded-none transition-colors cursor-pointer"
+            className="text-[#8a9096] hover:text-white p-1 rounded-none transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>

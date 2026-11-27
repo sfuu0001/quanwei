@@ -169,40 +169,40 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
           !matchesFilter ? 'opacity-35 grayscale-[20%] hover:opacity-90' : 'opacity-100'
         } ${
           isSelected
-            ? 'ring-2 ring-[#006699] ring-offset-1 border-[#006699] shadow-md z-10'
-            : 'border-[#d1d5db] hover:border-[#94a3b8]'
+            ? 'ring-2 ring-[#35404e] ring-offset-1 border-[#35404e] shadow-md z-10'
+            : 'border-[#d3d1cb] hover:border-[#8a9096]'
         } ${
           isOpen
-            ? 'bg-[#fef2f2] text-[#dc2626] border-[#f87171] ring-2 ring-[#ef4444]/40 shadow-xs animate-locker-pop'
+            ? 'bg-[#fdf0ef] text-[#a01616] border-[#d4736d] ring-2 ring-[#ba1a1a]/40 shadow-xs animate-locker-pop'
             : locker.status === 'ready'
-            ? 'bg-[#f0f9ff] border-[#0284c7] text-[#0284c7] shadow-2xs'
+            ? 'bg-[#f0f9ff] border-[#3f4a5b] text-[#3f4a5b] shadow-2xs'
             : locker.status === 'holding'
-            ? 'bg-[#fffbeb] border-[#f59e0b] text-[#b45309]'
+            ? 'bg-[#fdf6e3] border-[#c26d00] text-[#b45309]'
             : isCold
-            ? 'bg-[#f0fdfa] border-[#0d9488] text-[#0f766e]'
-            : 'bg-[#FAF9F7] text-[#475569] border-[#d1d5db] hover:bg-white'
+            ? 'bg-[#f0fdfa] border-[#3f4a5b] text-[#0f766e]'
+            : 'bg-[#FAF9F7] text-[#5a5854] border-[#d3d1cb] hover:bg-white'
         }`}
       >
         {/* 顶栏: 仓号 + 状态 */}
         <div className="flex items-center justify-between w-full h-4.5 shrink-0">
           <div className="flex items-baseline gap-0.5">
-            <span className="tabular-nums font-bold text-[14px] sm:text-[15px] text-[#0f172a] leading-none">
+            <span className="tabular-nums font-bold text-[14px] sm:text-[15px] text-[#111827] leading-none">
               <CashRegisterTicker value={locker.bayNumber} />
             </span>
-            <span className="text-[9px] tabular-nums text-[#64748b] leading-none">仓</span>
+            <span className="text-[9px] tabular-nums text-[#71767b] leading-none">仓</span>
           </div>
 
           <span
             className={`text-[9px] tabular-nums font-bold px-1.5 py-0.2 rounded-[3px] leading-tight flex items-center justify-center shrink-0 ${
               isOpen
-                ? 'bg-[#dc2626] text-white animate-rush-flash'
+                ? 'bg-[#a01616] text-white animate-rush-flash'
                 : locker.status === 'ready'
-                ? 'bg-[#0284c7] text-white shadow-2xs animate-status-breath'
+                ? 'bg-[#3f4a5b] text-white shadow-2xs animate-status-breath'
                 : locker.status === 'holding'
-                ? 'bg-[#fff7ed] text-[#b45309] border border-[#dcbd7e]'
+                ? 'bg-[#fdf6e3] text-[#b45309] border border-[#dcbd7e]'
                 : isCold
                 ? 'bg-[#0f766e] text-white animate-status-breath'
-                : 'bg-[#f1f5f9] text-[#64748b] border border-[#e2e8f0]'
+                : 'bg-[#f6f6f4] text-[#71767b] border border-[#e2e2df]'
             }`}
           >
             {isOpen ? (
@@ -221,8 +221,8 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
             ) : locker.status === 'holding' ? (
               <span className="flex items-center gap-0.5">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-radar-sweep absolute inline-flex h-full w-full rounded-full bg-[#f59e0b] opacity-80" />
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#f59e0b]" />
+                  <span className="animate-radar-sweep absolute inline-flex h-full w-full rounded-full bg-[#c26d00] opacity-80" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#c26d00]" />
                 </span>
                 <span>保温</span>
               </span>
@@ -244,11 +244,11 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
         <div className="flex-1 flex flex-col items-center justify-center my-auto py-0.5 min-h-0 gap-0.5">
           <div className="h-6 flex items-center justify-center shrink-0">
             {isOpen ? (
-              <span className="material-symbols-outlined text-[20px] text-[#dc2626] animate-pulse">
+              <span className="material-symbols-outlined text-[20px] text-[#a01616] animate-pulse">
                 meeting_room
               </span>
             ) : locker.status === 'ready' ? (
-              <span className="material-symbols-outlined text-[20px] text-[#0284c7] animate-pulse">
+              <span className="material-symbols-outlined text-[20px] text-[#3f4a5b] animate-pulse">
                 dinner_dining
               </span>
             ) : locker.status === 'holding' ? (
@@ -256,11 +256,11 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                 heat
               </span>
             ) : isCold ? (
-              <span className="material-symbols-outlined text-[20px] text-[#0d9488] animate-pulse">
+              <span className="material-symbols-outlined text-[20px] text-[#3f4a5b] animate-pulse">
                 ac_unit
               </span>
             ) : (
-              <span className="material-symbols-outlined text-[19px] text-[#94a3b8]">
+              <span className="material-symbols-outlined text-[19px] text-[#8a9096]">
                 door_front
               </span>
             )}
@@ -268,11 +268,11 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
 
           <div className="h-4 flex items-center justify-center shrink-0">
             {isOpen ? (
-              <span className="text-[9px] tabular-nums font-bold text-[#dc2626] leading-none animate-pulse">
+              <span className="text-[9px] tabular-nums font-bold text-[#a01616] leading-none animate-pulse">
                 已弹开
               </span>
             ) : locker.status === 'ready' && locker.pickupCode ? (
-              <span className="text-[9.5px] tabular-nums font-bold bg-[#006699] px-1.5 py-0.2 rounded-[2px] text-white tracking-wider leading-none shadow-2xs animate-status-glow">
+              <span className="text-[9.5px] tabular-nums font-bold bg-[#35404e] px-1.5 py-0.2 rounded-[2px] text-white tracking-wider leading-none shadow-2xs animate-status-glow">
                 <CashRegisterTicker value={`#${locker.pickupCode}`} />
               </span>
             ) : locker.status === 'holding' && locker.orderId ? (
@@ -284,7 +284,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                 <CashRegisterTicker value="4°C冷藏" />
               </span>
             ) : (
-              <span className="text-[9px] tabular-nums text-[#94a3b8] leading-none">
+              <span className="text-[9px] tabular-nums text-[#8a9096] leading-none">
                 空闲
               </span>
             )}
@@ -292,23 +292,23 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
         </div>
 
         {/* 底栏: 温度与门锁 (动态遥测心跳) */}
-        <div className="h-4 shrink-0 flex items-center justify-between w-full text-[9.5px] tabular-nums border-t border-[#f1f5f9] pt-0.5 mt-auto">
+        <div className="h-4 shrink-0 flex items-center justify-between w-full text-[9.5px] tabular-nums border-t border-[#f6f6f4] pt-0.5 mt-auto">
           <div className="flex items-center gap-1">
             <span
               className={`w-1.5 h-1.5 rounded-full ${
                 isCold
-                  ? 'bg-[#0d9488] animate-pulse'
+                  ? 'bg-[#3f4a5b] animate-pulse'
                   : locker.status === 'holding'
-                  ? 'bg-[#f59e0b] animate-pulse'
+                  ? 'bg-[#c26d00] animate-pulse'
                   : locker.status === 'ready'
-                  ? 'bg-[#0284c7] animate-ping'
-                  : 'bg-[#10b981]'
+                  ? 'bg-[#3f4a5b] animate-ping'
+                  : 'bg-[#2b593f]'
               }`}
             />
-            <span className="font-bold text-[#1e293b]"><CashRegisterTicker value={`${locker.temperature}°C`} /></span>
+            <span className="font-bold text-[#1a1a17]"><CashRegisterTicker value={`${locker.temperature}°C`} /></span>
           </div>
 
-          <span className={`material-symbols-outlined text-[12px] ${isOpen ? 'text-[#dc2626]' : 'text-[#64748b]'}`}>
+          <span className={`material-symbols-outlined text-[12px] ${isOpen ? 'text-[#a01616]' : 'text-[#71767b]'}`}>
             {isOpen ? 'lock_open' : 'lock'}
           </span>
         </div>
@@ -321,14 +321,14 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
   }, [lockers, selectedBayNumber, displayLockers]);
 
   return (
-    <div className="flex flex-col w-full bg-[#FAFAF9] pb-[58px] min-h-full text-[#1e293b] select-none">
+    <div className="flex flex-col w-full bg-[#fcfcfb] pb-[58px] min-h-full text-[#1a1a17] select-none">
       {/* 1. Header Bar: 极简双字 + 统一 h-7 交互 */}
-      <div className="sticky top-12 z-20 bg-white border-b border-[#d1d5db] shadow-2xs px-2 py-1.5 flex flex-col gap-1.5">
+      <div className="sticky top-12 z-20 bg-white border-b border-[#d3d1cb] shadow-2xs px-2 py-1.5 flex flex-col gap-1.5">
         {/* Row 1: Title & Main Switchers */}
         <div className="flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
           <div className="flex items-center gap-1 shrink-0">
-            <div className="h-7 px-2.5 rounded-[4px] border border-[#006699] bg-white text-[#1e293b] text-[11px] font-bold shadow-2xs flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-              <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span>
+            <div className="h-7 px-2.5 rounded-[4px] border border-[#35404e] bg-white text-[#1a1a17] text-[11px] font-bold shadow-2xs flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+              <span className="w-2 h-2 rounded-full bg-[#2b593f] animate-pulse"></span>
               <span>柜位</span>
             </div>
           </div>
@@ -343,8 +343,8 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
               }}
               className={`h-7 px-2.5 rounded-[4px] border text-[11px] font-bold shadow-2xs flex items-center gap-1.5 shrink-0 whitespace-nowrap cursor-pointer transition-all active:scale-95 ${
                 isActionsDropdownOpen
-                  ? 'border-[#006699] bg-[#006699] text-white shadow-xs'
-                  : 'border-[#b9e6fe] bg-[#f0f9ff] text-[#006699] hover:bg-[#e0f2fe]'
+                  ? 'border-[#35404e] bg-[#35404e] text-white shadow-xs'
+                  : 'border-[#b9e6fe] bg-[#f0f9ff] text-[#35404e] hover:bg-[#eef3fa]'
               }`}
               title="快捷操作菜单"
             >
@@ -362,9 +362,9 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
             {/* 下拉浮层 */}
             {isActionsDropdownOpen && (
               <div className="absolute right-0 top-full mt-1.5 w-52 bg-white rounded-md shadow-lg border border-[#E2E2DF] p-1.5 z-40 flex flex-col gap-1 animate-in fade-in zoom-in-95 text-left">
-                <div className="px-2 py-1 text-[9.5px] font-semibold text-[#A8A6A1] border-b border-[#F6F6F4] flex items-center justify-between">
+                <div className="px-2 py-1 text-[9.5px] font-semibold text-[#8a9096] border-b border-[#F6F6F4] flex items-center justify-between">
                   <span>柜位与车载操作</span>
-                  <span className="tabular-nums text-[9px] text-[#006699]">{activeTab === 'lockers' ? '九宫格' : '餐车'}</span>
+                  <span className="tabular-nums text-[9px] text-[#35404e]">{activeTab === 'lockers' ? '九宫格' : '餐车'}</span>
                 </div>
 
                 {/* 1. 批量弹开待取仓 */}
@@ -374,13 +374,13 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                     setIsActionsDropdownOpen(false);
                     handleOpenAllReadyBays();
                   }}
-                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-[3px] text-[11px] hover:bg-[#eef3fa] text-[#5A5854] hover:text-[#006699] cursor-pointer transition-colors"
+                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-[3px] text-[11px] hover:bg-[#eef3fa] text-[#5A5854] hover:text-[#35404e] cursor-pointer transition-colors"
                 >
                   <div className="flex items-center gap-1.5 font-medium">
-                    <span className="material-symbols-outlined text-[14px] text-[#0284c7]">lock_open</span>
+                    <span className="material-symbols-outlined text-[14px] text-[#3f4a5b]">lock_open</span>
                     <span>一键弹开待取</span>
                   </div>
-                  <span className="tabular-nums text-[9.5px] bg-[#f0f9ff] text-[#0284c7] px-1.5 py-0.2 rounded font-bold">
+                  <span className="tabular-nums text-[9.5px] bg-[#f0f9ff] text-[#3f4a5b] px-1.5 py-0.2 rounded font-bold">
                     {counts.ready}仓
                   </span>
                 </button>
@@ -398,7 +398,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                     className="w-full flex items-center justify-between px-2 py-1.5 rounded-[3px] text-[11px] hover:bg-[#FCFCFB] text-[#5A5854] cursor-pointer transition-colors"
                   >
                     <div className="flex items-center gap-1.5 font-medium">
-                      <span className="material-symbols-outlined text-[14px] text-[#006699]">swap_vert</span>
+                      <span className="material-symbols-outlined text-[14px] text-[#35404e]">swap_vert</span>
                       <span>切换单元 ({activeUnit === 'A' ? '切至B组' : '切至A组'})</span>
                     </div>
                     <span className="tabular-nums text-[9.5px] bg-[#F6F6F4] text-[#71767B] px-1.5 py-0.2 rounded font-bold">
@@ -419,12 +419,12 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                   className="w-full flex items-center justify-between px-2 py-1.5 rounded-[3px] text-[11px] hover:bg-[#FCFCFB] text-[#5A5854] cursor-pointer transition-colors"
                 >
                   <div className="flex items-center gap-1.5 font-medium">
-                    <span className="material-symbols-outlined text-[14px] text-[#006699]">
+                    <span className="material-symbols-outlined text-[14px] text-[#35404e]">
                       {activeTab === 'lockers' ? 'electric_car' : 'grid_view'}
                     </span>
                     <span>{activeTab === 'lockers' ? '餐车站格与遥测' : '返回机柜九宫格'}</span>
                   </div>
-                  <span className="tabular-nums text-[9.5px] text-[#A8A6A1]">
+                  <span className="tabular-nums text-[9.5px] text-[#8a9096]">
                     {activeTab === 'lockers' ? '车载' : '机柜'}
                   </span>
                 </button>
@@ -460,11 +460,11 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
             <div className="relative shrink-0" ref={filterDropdownRef}>
               {(() => {
                 const filterOptions = [
-                  { id: 'all' as const, label: '全部格口', count: counts.total, countColor: 'text-[#10b981]' },
-                  { id: 'ready' as const, label: '待取餐口', count: counts.ready, countColor: 'text-[#0284c7]' },
+                  { id: 'all' as const, label: '全部格口', count: counts.total, countColor: 'text-[#2b593f]' },
+                  { id: 'ready' as const, label: '待取餐口', count: counts.ready, countColor: 'text-[#3f4a5b]' },
                   { id: 'holding' as const, label: '恒温保温', count: counts.holding, countColor: 'text-[#b45309]' },
-                  { id: 'empty' as const, label: '空闲可用', count: counts.empty, countColor: 'text-[#10b981]' },
-                  { id: 'cold' as const, label: '冷藏储鲜', count: counts.cold, countColor: 'text-[#0d9488]' },
+                  { id: 'empty' as const, label: '空闲可用', count: counts.empty, countColor: 'text-[#2b593f]' },
+                  { id: 'cold' as const, label: '冷藏储鲜', count: counts.cold, countColor: 'text-[#3f4a5b]' },
                 ];
                 const current = filterOptions.find((f) => f.id === filterType) || filterOptions[0];
 
@@ -478,26 +478,26 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                       }}
                       className={`h-7 px-2.5 rounded-[5px] border text-[11px] font-bold shadow-2xs flex items-center gap-1.5 cursor-pointer transition-all active:scale-95 ${
                         filterType !== 'all'
-                          ? 'border-[#006699] bg-[#f0f9ff] text-[#006699]'
+                          ? 'border-[#35404e] bg-[#f0f9ff] text-[#35404e]'
                           : 'border-[#E2E2DF] bg-white hover:bg-[#FCFCFB] text-[#37352F]'
                       }`}
                       title="点击切换格口分类筛选"
                     >
-                      <span className="material-symbols-outlined text-[14px] text-[#006699] leading-none shrink-0">
+                      <span className="material-symbols-outlined text-[14px] text-[#35404e] leading-none shrink-0">
                         filter_list
                       </span>
                       <span className="leading-none">{current.label}</span>
                       <span
                         className={`tabular-nums text-[9.5px] px-1.5 py-0.2 rounded font-bold leading-none ${
                           filterType !== 'all'
-                            ? 'bg-[#006699] text-white'
-                            : `bg-[#f1f5f9] ${current.countColor}`
+                            ? 'bg-[#35404e] text-white'
+                            : `bg-[#f6f6f4] ${current.countColor}`
                         }`}
                       >
                         <CashRegisterTicker value={current.count} />
                       </span>
                       <span
-                        className={`material-symbols-outlined text-[13px] text-[#A8A6A1] transition-transform duration-200 ${
+                        className={`material-symbols-outlined text-[13px] text-[#8a9096] transition-transform duration-200 ${
                           isFilterDropdownOpen ? 'rotate-180' : ''
                         }`}
                       >
@@ -507,9 +507,9 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
 
                     {isFilterDropdownOpen && (
                       <div className="absolute top-full left-0 mt-1 z-30 w-44 bg-white rounded-[6px] shadow-lg border border-[#E2E2DF] p-1 flex flex-col gap-0.5 animate-in fade-in zoom-in-95 text-left">
-                        <div className="px-2 py-1 text-[9.5px] font-semibold text-[#A8A6A1] border-b border-[#F6F6F4] flex items-center justify-between">
+                        <div className="px-2 py-1 text-[9.5px] font-semibold text-[#8a9096] border-b border-[#F6F6F4] flex items-center justify-between">
                           <span>格口分类</span>
-                          <span className="tabular-nums text-[9px] text-[#006699]">CATEGORY</span>
+                          <span className="tabular-nums text-[9px] text-[#35404e]">CATEGORY</span>
                         </div>
                         {filterOptions.map((opt) => {
                           const isSelected = filterType === opt.id;
@@ -537,14 +537,14 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                               }}
                               className={`w-full flex items-center justify-between px-2 py-1.5 rounded-[3px] text-[11px] cursor-pointer transition-colors ${
                                 isSelected
-                                  ? 'bg-[#eef3fa] text-[#006699] font-bold'
+                                  ? 'bg-[#eef3fa] text-[#35404e] font-bold'
                                   : 'hover:bg-[#FCFCFB] text-[#5A5854] font-medium'
                               }`}
                             >
                               <div className="flex items-center gap-1.5">
                                 <span
                                   className={`w-1.5 h-1.5 rounded-full ${
-                                    isSelected ? 'bg-[#006699]' : 'bg-transparent'
+                                    isSelected ? 'bg-[#35404e]' : 'bg-transparent'
                                   }`}
                                 />
                                 <span>{opt.label}</span>
@@ -552,8 +552,8 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                               <span
                                 className={`tabular-nums text-[9.5px] px-1.5 py-0.2 rounded font-bold ${
                                   isSelected
-                                    ? 'bg-[#006699] text-white'
-                                    : `bg-[#f1f5f9] ${opt.countColor}`
+                                    ? 'bg-[#35404e] text-white'
+                                    : `bg-[#f6f6f4] ${opt.countColor}`
                                 }`}
                               >
                                 {opt.count}
@@ -569,8 +569,8 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
             </div>
 
             {/* 右侧：美化搜索框 (统一标高h-7、精致边框、聚焦光晕、匹配计数与清空按钮) */}
-            <div className="relative flex items-center flex-1 max-w-[190px] sm:max-w-[240px] bg-white rounded-[4px] border border-[#d1d5db] shadow-2xs hover:border-[#A8A6A1] focus-within:border-[#006699] transition-all group">
-              <span className="material-symbols-outlined text-[14px] text-[#A8A6A1] group-focus-within:text-[#006699] pl-2 pointer-events-none transition-colors shrink-0">
+            <div className="relative flex items-center flex-1 max-w-[190px] sm:max-w-[240px] bg-white rounded-[4px] border border-[#d3d1cb] shadow-2xs hover:border-[#8a9096] focus-within:border-[#35404e] transition-all group">
+              <span className="material-symbols-outlined text-[14px] text-[#8a9096] group-focus-within:text-[#35404e] pl-2 pointer-events-none transition-colors shrink-0">
                 search
               </span>
               <input
@@ -578,11 +578,11 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="搜索仓号/取餐码..."
-                className="w-full pl-1.5 pr-14 h-7 bg-transparent text-[11px] font-medium text-[#37352F] placeholder:text-[#A8A6A1] outline-none"
+                className="w-full pl-1.5 pr-14 h-7 bg-transparent text-[11px] font-medium text-[#37352F] placeholder:text-[#8a9096] outline-none"
               />
               {searchQuery && (
                 <div className="absolute right-1 flex items-center gap-0.5">
-                  <span className="tabular-nums text-[9px] text-[#006699] font-bold bg-[#eef3fa] px-1 py-0.2 rounded leading-none">
+                  <span className="tabular-nums text-[9px] text-[#35404e] font-bold bg-[#eef3fa] px-1 py-0.2 rounded leading-none">
                     <CashRegisterTicker value={`${filteredLockers.length}仓`} />
                   </span>
                   <button
@@ -602,34 +602,34 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
 
       {/* 2. 实时态势紧凑指标条 (收拢单行设计，节省超 40px 垂直高度) */}
       <div className="px-1.5 pt-1.5 animate-intro-up">
-        <div className="bg-[#FAF9F7] rounded-[4px] border border-[#d1d5db] px-2 py-1.5 shadow-2xs flex items-center justify-between text-[11px] gap-2">
+        <div className="bg-[#FAF9F7] rounded-[4px] border border-[#d3d1cb] px-2 py-1.5 shadow-2xs flex items-center justify-between text-[11px] gap-2">
           {/* 左侧：核心指标流 */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar font-['Hanken_Grotesk'] text-[#334155] shrink-0">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar font-['Hanken_Grotesk'] text-[#37352f] shrink-0">
             <div className="flex items-center gap-0.5 shrink-0">
-              <span className="text-[#64748b] text-[10px]">总数</span>
-              <strong className="tabular-nums text-[#0f172a] text-[11px]"><CashRegisterTicker value={lockers.length} /></strong>
+              <span className="text-[#71767b] text-[10px]">总数</span>
+              <strong className="tabular-nums text-[#111827] text-[11px]"><CashRegisterTicker value={lockers.length} /></strong>
             </div>
             <span className="text-[#E2E2DF]">|</span>
             <div className="flex items-center gap-0.5 shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0284c7]"></span>
-              <span className="text-[#64748b] text-[10px]">待取</span>
-              <strong className="tabular-nums text-[#0284c7] text-[11px] font-bold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#3f4a5b]"></span>
+              <span className="text-[#71767b] text-[10px]">待取</span>
+              <strong className="tabular-nums text-[#3f4a5b] text-[11px] font-bold">
                 <CashRegisterTicker value={counts.ready} />
               </strong>
             </div>
             <span className="text-[#E2E2DF]">|</span>
             <div className="flex items-center gap-0.5 shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#f59e0b]"></span>
-              <span className="text-[#64748b] text-[10px]">保温</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#c26d00]"></span>
+              <span className="text-[#71767b] text-[10px]">保温</span>
               <strong className="tabular-nums text-[#b45309] text-[11px] font-bold">
                 <CashRegisterTicker value={counts.holding} />
               </strong>
             </div>
             <span className="text-[#E2E2DF]">|</span>
             <div className="flex items-center gap-0.5 shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
-              <span className="text-[#64748b] text-[10px]">空闲</span>
-              <strong className="tabular-nums text-[#047857] text-[11px] font-bold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f]"></span>
+              <span className="text-[#71767b] text-[10px]">空闲</span>
+              <strong className="tabular-nums text-[#244c35] text-[11px] font-bold">
                 <CashRegisterTicker value={counts.empty} />
               </strong>
             </div>
@@ -637,14 +637,14 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
 
           {/* 右侧：CAN 总线响应率进度条 */}
           <div className="flex items-center gap-1.5 shrink-0 ml-auto">
-            <span className="text-[#64748b] text-[10px]">响应</span>
-            <div className="w-14 sm:w-20 h-1.5 rounded-full bg-[#e2e8f0] overflow-hidden">
+            <span className="text-[#71767b] text-[10px]">响应</span>
+            <div className="w-14 sm:w-20 h-1.5 rounded-full bg-[#e2e2df] overflow-hidden">
               <div
-                className="h-full bg-[#006699] rounded-full transition-all duration-300"
+                className="h-full bg-[#35404e] rounded-full transition-all duration-300"
                 style={{ width: '99.8%' }}
               />
             </div>
-            <span className="tabular-nums font-bold text-[#006699] text-[10.5px]"><CashRegisterTicker value="99.8%" /></span>
+            <span className="tabular-nums font-bold text-[#35404e] text-[10.5px]"><CashRegisterTicker value="99.8%" /></span>
           </div>
         </div>
       </div>
@@ -653,18 +653,18 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
       {activeTab === 'lockers' && (
         <div className="flex-1 flex flex-col gap-2 px-1.5 pt-1.5">
           {/* 3×3 九宫格机柜卡片 */}
-          <section className="flex flex-col w-full bg-white rounded-[4px] p-2.5 text-[#1e293b] shadow-2xs border border-[#d1d5db]">
+          <section className="flex flex-col w-full bg-white rounded-[4px] p-2.5 text-[#1a1a17] shadow-2xs border border-[#d3d1cb]">
             {/* 机柜顶栏 */}
             <div className="flex items-center justify-between pb-1.5 border-b border-[#f1f3f5] text-[11px] tabular-nums shrink-0">
               <div className="flex items-center gap-1.5 min-w-0">
                 <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10b981] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10b981]"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2b593f] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2b593f]"></span>
                 </span>
-                <span className="font-bold tracking-tight text-[#0f172a] truncate">
+                <span className="font-bold tracking-tight text-[#111827] truncate">
                   九宫格 · {activeUnit}组
                 </span>
-                <span className="text-[10px] text-[#A8A6A1] font-sans">
+                <span className="text-[10px] text-[#8a9096] font-sans">
                   聚焦: <CashRegisterTicker value={`${selectedBayNumber}仓`} />
                 </span>
               </div>
@@ -674,7 +674,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                 <button
                   type="button"
                   onClick={handleOpenAllReadyBays}
-                  className="h-6 px-2 rounded-[3px] bg-[#f0f9ff] border border-[#b9e6fe] hover:bg-[#e0f2fe] text-[#006699] text-[10.5px] font-bold flex items-center gap-0.5 cursor-pointer active:scale-95"
+                  className="h-6 px-2 rounded-[3px] bg-[#f0f9ff] border border-[#b9e6fe] hover:bg-[#eef3fa] text-[#35404e] text-[10.5px] font-bold flex items-center gap-0.5 cursor-pointer active:scale-95"
                   title="一键弹开全部待取餐格门"
                 >
                   <span className="material-symbols-outlined text-[12px]">lock_open</span>
@@ -687,7 +687,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                     sound.playTick();
                     setIsCabinetCollapsed(!isCabinetCollapsed);
                   }}
-                  className="h-6 px-2 rounded-[3px] bg-[#f8fafc] border border-[#d1d5db] hover:bg-[#f1f5f9] text-[#475569] text-[10.5px] font-semibold flex items-center gap-0.5 cursor-pointer active:scale-95"
+                  className="h-6 px-2 rounded-[3px] bg-[#fcfcfb] border border-[#d3d1cb] hover:bg-[#f6f6f4] text-[#5a5854] text-[10.5px] font-semibold flex items-center gap-0.5 cursor-pointer active:scale-95"
                   title={isCabinetCollapsed ? '展开九宫格' : '收纳九宫格'}
                 >
                   <span className="material-symbols-outlined text-[12px]">
@@ -705,15 +705,15 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                   sound.playTick();
                   setIsCabinetCollapsed(false);
                 }}
-                className="flex items-center justify-between py-2 px-2 text-[11px] text-[#475569] cursor-pointer hover:bg-[#f8fafc] rounded-[4px] transition-colors mt-1"
+                className="flex items-center justify-between py-2 px-2 text-[11px] text-[#5a5854] cursor-pointer hover:bg-[#fcfcfb] rounded-[4px] transition-colors mt-1"
               >
                 <div className="flex items-center gap-1.5 tabular-nums">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
-                  <span className="text-[#006699] font-bold">{selectedBayNumber}仓</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f]"></span>
+                  <span className="text-[#35404e] font-bold">{selectedBayNumber}仓</span>
                   <span className="text-[#D3D1CB]">·</span>
                   <span>{lockers.find((l) => l.bayNumber === selectedBayNumber)?.temperature}°C</span>
                 </div>
-                <div className="flex items-center gap-0.5 text-[#006699] font-bold text-[10.5px]">
+                <div className="flex items-center gap-0.5 text-[#35404e] font-bold text-[10.5px]">
                   <span>展开九宫格</span>
                   <span className="material-symbols-outlined text-[13px]">expand_more</span>
                 </div>
@@ -734,35 +734,35 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.18 }}
-              className="bg-white rounded-[4px] border border-[#d1d5db] p-2.5 shadow-2xs flex flex-col gap-1.5 relative"
+              className="bg-white rounded-[4px] border border-[#d3d1cb] p-2.5 shadow-2xs flex flex-col gap-1.5 relative"
             >
               <div className="flex items-center justify-between gap-1.5">
                 <div className="flex items-center gap-1.5">
                   <span className="relative flex h-2 w-2 shrink-0">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#006699] opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#006699]"></span>
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#35404e] opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#35404e]"></span>
                   </span>
-                  <span className="tabular-nums text-[14px] font-bold text-[#0f172a]">
+                  <span className="tabular-nums text-[14px] font-bold text-[#111827]">
                     <CashRegisterTicker value={`${selectedLocker.bayNumber}仓`} />
                   </span>
                   <span
                     className={`text-[9.5px] font-bold px-1.5 py-0.2 rounded-[2px] flex items-center gap-1 ${
                       selectedLocker.status === 'ready'
-                        ? 'bg-[#e0f2fe] text-[#006699] border border-[#c9d8ec]'
+                        ? 'bg-[#eef3fa] text-[#35404e] border border-[#c9d8ec]'
                         : selectedLocker.status === 'holding'
-                        ? 'bg-[#fff7ed] text-[#b45309] border border-[#ecd9a8]'
+                        ? 'bg-[#fdf6e3] text-[#b45309] border border-[#ecd9a8]'
                         : selectedLocker.targetTemp <= 10
-                        ? 'bg-[#f0fdfa] text-[#0d9488] border border-[#c9d8ec]'
-                        : 'bg-[#f1f5f9] text-[#64748b] border border-[#e2e8f0]'
+                        ? 'bg-[#f0fdfa] text-[#3f4a5b] border border-[#c9d8ec]'
+                        : 'bg-[#f6f6f4] text-[#71767b] border border-[#e2e2df]'
                     }`}
                   >
                     <span
                       className={`w-1 h-1 rounded-full ${
                         selectedLocker.status === 'ready'
-                          ? 'bg-[#006699] animate-pulse'
+                          ? 'bg-[#35404e] animate-pulse'
                           : selectedLocker.status === 'holding'
                           ? 'bg-[#b45309] animate-pulse'
-                          : 'bg-[#0d9488]'
+                          : 'bg-[#3f4a5b]'
                       }`}
                     />
                     <span>
@@ -777,28 +777,28 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1 tabular-nums text-[11px] text-[#0f172a] shrink-0">
-                  <span className="text-[#64748b]">温湿度:</span>
-                  <strong className="text-[#006699] flex items-center gap-0.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#006699] animate-pulse"></span>
+                <div className="flex items-center gap-1 tabular-nums text-[11px] text-[#111827] shrink-0">
+                  <span className="text-[#71767b]">温湿度:</span>
+                  <strong className="text-[#35404e] flex items-center gap-0.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#35404e] animate-pulse"></span>
                     <CashRegisterTicker value={`${selectedLocker.temperature}°C`} />
                   </strong>
                   <span className="text-[#D3D1CB]">/</span>
-                  <strong className="text-[#047857]"><CashRegisterTicker value={`${selectedLocker.humidity}%`} /></strong>
+                  <strong className="text-[#244c35]"><CashRegisterTicker value={`${selectedLocker.humidity}%`} /></strong>
                 </div>
               </div>
 
               {/* 订单信息 (如有) */}
               {selectedLocker.orderId && (
-                <div className="flex items-center justify-between gap-1 bg-[#f8fafc] px-2 py-1 rounded-[3px] border border-[#f1f5f9] text-[11px]">
+                <div className="flex items-center justify-between gap-1 bg-[#fcfcfb] px-2 py-1 rounded-[3px] border border-[#f6f6f4] text-[11px]">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[#64748b]">工单:</span>
-                    <span className="tabular-nums font-bold text-[#0f172a]"><CashRegisterTicker value={`#${selectedLocker.orderId}`} /></span>
+                    <span className="text-[#71767b]">工单:</span>
+                    <span className="tabular-nums font-bold text-[#111827]"><CashRegisterTicker value={`#${selectedLocker.orderId}`} /></span>
                   </div>
                   {selectedLocker.pickupCode && (
                     <div className="flex items-center gap-1 ml-auto">
-                      <span className="text-[#64748b]">取餐码:</span>
-                      <span className="tabular-nums font-bold bg-[#006699] text-white px-1.5 py-0.2 rounded text-[10.5px] shadow-2xs">
+                      <span className="text-[#71767b]">取餐码:</span>
+                      <span className="tabular-nums font-bold bg-[#35404e] text-white px-1.5 py-0.2 rounded text-[10.5px] shadow-2xs">
                         <CashRegisterTicker value={selectedLocker.pickupCode} />
                       </span>
                     </div>
@@ -818,7 +818,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onResetLocker(selectedLocker.bayNumber)}
-                    className="h-7 rounded-[3px] border border-[#e2e8f0] hover:bg-[#f8fafc] text-[#5A5854] text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                    className="h-7 rounded-[3px] border border-[#e2e2df] hover:bg-[#fcfcfb] text-[#5A5854] text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors"
                     title="重置格位"
                   >
                     <span className="material-symbols-outlined text-[13px]">refresh</span>
@@ -829,7 +829,7 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveModalLocker(selectedLocker)}
-                  className="h-7 rounded-[3px] border border-[#e2e8f0] hover:bg-[#f8fafc] text-[#006699] text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                  className="h-7 rounded-[3px] border border-[#e2e2df] hover:bg-[#fcfcfb] text-[#35404e] text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors"
                   title="查看详情作业"
                 >
                   <span className="material-symbols-outlined text-[13px]">open_in_new</span>
@@ -858,54 +858,54 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
           <div className="bg-white p-3 rounded-[6px] border border-[#e5e7eb] shadow-2xs space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#10b981] animate-ping"></span>
-                <span className="text-[13px] font-bold text-[#0f172a]">
+                <span className="w-2 h-2 rounded-full bg-[#2b593f] animate-ping"></span>
+                <span className="text-[13px] font-bold text-[#111827]">
                   5G·RTK 车载定位
                 </span>
               </div>
-              <span className="tabular-nums text-[10px] bg-[#ecfdf5] border border-[#a7f3d0] text-[#047857] px-1.5 py-0.2 rounded font-bold">
+              <span className="tabular-nums text-[10px] bg-[#edf3ec] border border-[#c4dcbc] text-[#244c35] px-1.5 py-0.2 rounded font-bold">
                 FIX 锁定
               </span>
             </div>
 
-            <div className="p-2.5 bg-[#f8fafc] rounded-[4px] border border-[#f1f5f9] space-y-1.5 tabular-nums text-[11px]">
-              <div className="flex justify-between text-[#475569]">
+            <div className="p-2.5 bg-[#fcfcfb] rounded-[4px] border border-[#f6f6f4] space-y-1.5 tabular-nums text-[11px]">
+              <div className="flex justify-between text-[#5a5854]">
                 <span>驻车经纬度:</span>
-                <span className="text-[#0f172a] font-bold"><CashRegisterTicker value="31.24285° N, 121.46820° E" /></span>
+                <span className="text-[#111827] font-bold"><CashRegisterTicker value="31.24285° N, 121.46820° E" /></span>
               </div>
-              <div className="flex justify-between text-[#475569]">
+              <div className="flex justify-between text-[#5a5854]">
                 <span>驻合格位:</span>
-                <span className="text-[#006699] font-bold">静安大悦城 <CashRegisterTicker value="01" />号站格</span>
+                <span className="text-[#35404e] font-bold">静安大悦城 <CashRegisterTicker value="01" />号站格</span>
               </div>
-              <div className="flex justify-between text-[#475569]">
+              <div className="flex justify-between text-[#5a5854]">
                 <span>定位精度:</span>
-                <span className="text-[#047857] font-bold"><CashRegisterTicker value="± 2.4 cm" /></span>
+                <span className="text-[#244c35] font-bold"><CashRegisterTicker value="± 2.4 cm" /></span>
               </div>
-              <div className="flex justify-between text-[#475569]">
+              <div className="flex justify-between text-[#5a5854]">
                 <span>围栏合规:</span>
-                <span className="text-[#047857] font-bold">VERIFIED (准许营业)</span>
+                <span className="text-[#244c35] font-bold">VERIFIED (准许营业)</span>
               </div>
             </div>
 
             {/* 市电与电池（从左往右砌筑） */}
             <div className="grid grid-cols-2 gap-1.5 text-[11px] masonry-row-ltr">
-              <div className="p-2 bg-[#f8fafc] rounded-[4px] border border-[#f1f5f9] flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[18px] text-[#047857]">
+              <div className="p-2 bg-[#fcfcfb] rounded-[4px] border border-[#f6f6f4] flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-[18px] text-[#244c35]">
                   electric_car
                 </span>
                 <div>
-                  <div className="text-[9.5px] text-[#64748b]">市电接入</div>
-                  <div className="font-bold text-[#0f172a]"><CashRegisterTicker value="220V 32A" /> 正常</div>
+                  <div className="text-[9.5px] text-[#71767b]">市电接入</div>
+                  <div className="font-bold text-[#111827]"><CashRegisterTicker value="220V 32A" /> 正常</div>
                 </div>
               </div>
 
-              <div className="p-2 bg-[#f8fafc] rounded-[4px] border border-[#f1f5f9] flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[18px] text-[#006699]">
+              <div className="p-2 bg-[#fcfcfb] rounded-[4px] border border-[#f6f6f4] flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-[18px] text-[#35404e]">
                   battery_charging_full
                 </span>
                 <div>
-                  <div className="text-[9.5px] text-[#64748b]">备用储能</div>
-                  <div className="font-bold text-[#006699]"><CashRegisterTicker value="96%" /> (续航<CashRegisterTicker value="8h" />)</div>
+                  <div className="text-[9.5px] text-[#71767b]">备用储能</div>
+                  <div className="font-bold text-[#35404e]"><CashRegisterTicker value="96%" /> (续航<CashRegisterTicker value="8h" />)</div>
                 </div>
               </div>
             </div>
@@ -913,30 +913,30 @@ export const BayMonitoringView: React.FC<BayMonitoringViewProps> = ({
 
           {/* 地磁车位感知卡片 */}
           <div className="bg-white p-3 rounded-[6px] border border-[#e5e7eb] shadow-2xs space-y-1.5">
-            <div className="flex items-center justify-between font-bold text-[12px] text-[#0f172a]">
+            <div className="flex items-center justify-between font-bold text-[12px] text-[#111827]">
               <span>地磁泊位感知</span>
-              <span className="text-[10px] text-[#64748b] font-normal tabular-nums">
+              <span className="text-[10px] text-[#71767b] font-normal tabular-nums">
                 LoRaWAN 节点
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-1.5 text-[11px] masonry-row-ltr">
-              <div className="p-2 bg-[#f8fafc] rounded-[4px] border border-[#c4dcbc]">
+              <div className="p-2 bg-[#fcfcfb] rounded-[4px] border border-[#c4dcbc]">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#0f172a]">P-01 (主格)</span>
-                  <span className="text-[9.5px] text-[#047857] font-bold">餐车占用</span>
+                  <span className="font-bold text-[#111827]">P-01 (主格)</span>
+                  <span className="text-[9.5px] text-[#244c35] font-bold">餐车占用</span>
                 </div>
-                <div className="text-[9.5px] text-[#64748b] mt-0.5 tabular-nums">
+                <div className="text-[9.5px] text-[#71767b] mt-0.5 tabular-nums">
                   信号 -68dBm
                 </div>
               </div>
 
-              <div className="p-2 bg-[#f8fafc] rounded-[4px] border border-[#e5e7eb]">
+              <div className="p-2 bg-[#fcfcfb] rounded-[4px] border border-[#e5e7eb]">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#0f172a]">P-02 (即停)</span>
-                  <span className="text-[9.5px] text-[#006699] font-bold">空闲可泊</span>
+                  <span className="font-bold text-[#111827]">P-02 (即停)</span>
+                  <span className="text-[9.5px] text-[#35404e] font-bold">空闲可泊</span>
                 </div>
-                <div className="text-[9.5px] text-[#64748b] mt-0.5">限时 15 分钟</div>
+                <div className="text-[9.5px] text-[#71767b] mt-0.5">限时 15 分钟</div>
               </div>
             </div>
           </div>

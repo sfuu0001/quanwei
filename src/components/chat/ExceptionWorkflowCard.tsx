@@ -55,20 +55,20 @@ export const ExceptionWorkflowCard: React.FC<ExceptionWorkflowCardProps> = ({
     };
 
     return (
-      <div className="w-[280px] sm:w-[320px] bg-white/95 backdrop-blur-md rounded-2xl border border-neutral-200/90 shadow-sm overflow-hidden font-sans text-neutral-800 animate-in fade-in duration-fast">
+      <div className="w-[280px] sm:w-[320px] bg-white/95 backdrop-blur-md rounded-2xl border border-[#E2E2DF]/90 shadow-sm overflow-hidden font-sans text-[#37352F] animate-in fade-in duration-fast">
         {/* 卡片顶栏 */}
-        <div className="px-3 py-2 bg-amber-50/80 border-b border-amber-100 flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900 tracking-tight">
-            <UtensilsCrossed className="w-3.5 h-3.5 text-amber-700 stroke-[1.5]" />
+        <div className="px-3 py-2 bg-[#fdf6e3]/80 border-b border-[#f7e9c9] flex items-center justify-between">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#6b3900] tracking-tight">
+            <UtensilsCrossed className="w-3.5 h-3.5 text-[#8f4d00] stroke-[1.5]" />
             <span>异常工单 · 备料告罄换餐协商</span>
           </div>
           <span
             className={`text-[10px] tabular-nums font-semibold px-1.5 py-0.2 rounded border shadow-3xs ${
               isPending
-                ? 'bg-amber-100/80 text-amber-800 border-amber-300'
+                ? 'bg-[#f7e9c9]/80 text-[#7a4200] border-[#dcbd7e]'
                 : isAccepted
-                ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                : 'bg-neutral-100 text-neutral-700 border-neutral-300'
+                ? 'bg-[#dfe9dc] text-[#1f4230] border-[#a3c79a]'
+                : 'bg-[#F6F6F4] text-[#5A5854] border-[#D3D1CB]'
             }`}
           >
             {isPending ? '待食客确认' : isAccepted ? '已同意换餐' : '已申请退款'}
@@ -77,28 +77,28 @@ export const ExceptionWorkflowCard: React.FC<ExceptionWorkflowCardProps> = ({
 
         {/* 核心内容区：菜品对比 */}
         <div className="p-3 space-y-2.5">
-          <p className="text-xs text-neutral-600 leading-relaxed font-normal">
+          <p className="text-xs text-[#71767B] leading-relaxed font-normal">
             {workflow.description ||
               '原餐品备料已售罄，为不耽误您用餐，餐车申请更换为现烤汉堡，免收差价并优先现制配送！'}
           </p>
 
-          <div className="grid grid-cols-2 gap-2 bg-neutral-50/80 p-2.5 rounded-xl border border-neutral-100 text-xs">
+          <div className="grid grid-cols-2 gap-2 bg-[#FCFCFB]/80 p-2.5 rounded-xl border border-[#F6F6F4] text-xs">
             <div className="space-y-0.5">
-              <span className="text-[10px] text-neutral-400 tabular-nums font-medium block">原订餐品</span>
-              <span className="font-semibold text-neutral-800 line-through truncate block">
+              <span className="text-[10px] text-[#A8A6A1] tabular-nums font-medium block">原订餐品</span>
+              <span className="font-semibold text-[#37352F] line-through truncate block">
                 {orig.name}
               </span>
-              <span className="text-[11px] tabular-nums text-neutral-500 font-medium">¥{orig.price}</span>
+              <span className="text-[11px] tabular-nums text-[#8A9096] font-medium">¥{orig.price}</span>
             </div>
-            <div className="space-y-0.5 border-l border-neutral-200 pl-2">
-              <span className="text-[10px] text-emerald-600 tabular-nums font-semibold block">
+            <div className="space-y-0.5 border-l border-[#E2E2DF] pl-2">
+              <span className="text-[10px] text-[#2b593f] tabular-nums font-semibold block">
                 建议替换 (免差价)
               </span>
-              <span className="font-bold text-emerald-800 truncate block">
+              <span className="font-bold text-[#1f4230] truncate block">
                 {repl.name}
               </span>
-              <span className="text-[11px] tabular-nums text-emerald-600 font-bold">
-                ¥{repl.price} <span className="text-[9px] font-normal text-neutral-500">(原价)</span>
+              <span className="text-[11px] tabular-nums text-[#2b593f] font-bold">
+                ¥{repl.price} <span className="text-[9px] font-normal text-[#8A9096]">(原价)</span>
               </span>
             </div>
           </div>
@@ -110,7 +110,7 @@ export const ExceptionWorkflowCard: React.FC<ExceptionWorkflowCardProps> = ({
                 <button
                   type="button"
                   onClick={handleAccept}
-                  className="flex-1 py-1.5 px-2.5 rounded-xl bg-neutral-900 hover:bg-black text-white text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition active:scale-95 shadow-xs"
+                  className="flex-1 py-1.5 px-2.5 rounded-xl bg-[#111827] hover:bg-black text-white text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition active:scale-95 shadow-xs"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5 stroke-[2]" />
                   <span>同意替换 (免差价)</span>
@@ -118,25 +118,25 @@ export const ExceptionWorkflowCard: React.FC<ExceptionWorkflowCardProps> = ({
                 <button
                   type="button"
                   onClick={handleRefund}
-                  className="py-1.5 px-2.5 rounded-xl bg-neutral-100/90 hover:bg-neutral-200 text-neutral-700 text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer transition active:scale-95 border border-neutral-200 shadow-3xs"
+                  className="py-1.5 px-2.5 rounded-xl bg-[#F6F6F4]/90 hover:bg-[#E2E2DF] text-[#5A5854] text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer transition active:scale-95 border border-[#E2E2DF] shadow-3xs"
                 >
                   <DollarSign className="w-3.5 h-3.5 stroke-[1.5]" />
                   <span>退差价</span>
                 </button>
               </div>
             ) : (
-              <div className="text-[11px] text-neutral-500 bg-neutral-100/70 p-2 rounded-xl text-center tabular-nums font-medium">
+              <div className="text-[11px] text-[#8A9096] bg-[#F6F6F4]/70 p-2 rounded-xl text-center tabular-nums font-medium">
                 ⏳ 等待食客端确认选择中...
               </div>
             )
           ) : isAccepted ? (
-            <div className="flex items-center gap-1.5 text-xs text-emerald-700 bg-emerald-50/80 p-2 rounded-xl border border-emerald-200/80 font-medium">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 stroke-[1.5]" />
+            <div className="flex items-center gap-1.5 text-xs text-[#244c35] bg-[#edf3ec]/80 p-2 rounded-xl border border-[#c4dcbc]/80 font-medium">
+              <CheckCircle2 className="w-4 h-4 text-[#2b593f] shrink-0 stroke-[1.5]" />
               <span>食客已同意换餐，后厨现烤优先插单出餐！</span>
             </div>
           ) : (
-            <div className="flex items-center gap-1.5 text-xs text-neutral-700 bg-neutral-100 p-2 rounded-xl border border-neutral-200 font-medium">
-              <DollarSign className="w-4 h-4 text-amber-600 shrink-0 stroke-[1.5]" />
+            <div className="flex items-center gap-1.5 text-xs text-[#5A5854] bg-[#F6F6F4] p-2 rounded-xl border border-[#E2E2DF] font-medium">
+              <DollarSign className="w-4 h-4 text-[#a85b00] shrink-0 stroke-[1.5]" />
               <span>食客已选择申请原路退款，财务系统已处理。</span>
             </div>
           )}
@@ -157,29 +157,29 @@ export const ExceptionWorkflowCard: React.FC<ExceptionWorkflowCardProps> = ({
     };
 
     return (
-      <div className="w-[280px] sm:w-[320px] bg-white/95 backdrop-blur-md rounded-2xl border border-neutral-200/90 shadow-sm overflow-hidden font-sans text-neutral-800 animate-in fade-in duration-fast">
-        <div className="px-3 py-2 bg-blue-50/80 border-b border-blue-100 flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-blue-900 tracking-tight">
-            <Navigation className="w-3.5 h-3.5 text-blue-700 stroke-[1.5]" />
+      <div className="w-[280px] sm:w-[320px] bg-white/95 backdrop-blur-md rounded-2xl border border-[#E2E2DF]/90 shadow-sm overflow-hidden font-sans text-[#37352F] animate-in fade-in duration-fast">
+        <div className="px-3 py-2 bg-[#eef3fa]/80 border-b border-[#dbe6f5] flex items-center justify-between">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#113258] tracking-tight">
+            <Navigation className="w-3.5 h-3.5 text-[#174578] stroke-[1.5]" />
             <span>餐车雷达即时泊位微调指引</span>
           </div>
-          <span className="text-[10px] tabular-nums font-semibold px-1.5 py-0.2 rounded bg-blue-100/90 text-blue-800 border border-blue-200 shadow-3xs">
+          <span className="text-[10px] tabular-nums font-semibold px-1.5 py-0.2 rounded bg-[#dbe6f5]/90 text-[#143c68] border border-[#c9d8ec] shadow-3xs">
             微移 {berth.distanceDeltaMeters}m
           </span>
         </div>
 
         <div className="p-3 space-y-2.5">
-          <p className="text-xs text-neutral-600 leading-relaxed font-normal">
+          <p className="text-xs text-[#71767B] leading-relaxed font-normal">
             {berth.note || '为配合现场路况微调，餐车已向东北微移 65米，骑手与自提食客请按新动线前往。'}
           </p>
 
-          <div className="space-y-1.5 bg-neutral-50/80 p-2.5 rounded-xl border border-neutral-100 text-xs tabular-nums">
-            <div className="flex items-center gap-1.5 text-neutral-400">
-              <span className="w-2 h-2 rounded-full bg-neutral-300 shrink-0" />
+          <div className="space-y-1.5 bg-[#FCFCFB]/80 p-2.5 rounded-xl border border-[#F6F6F4] text-xs tabular-nums">
+            <div className="flex items-center gap-1.5 text-[#A8A6A1]">
+              <span className="w-2 h-2 rounded-full bg-[#D3D1CB] shrink-0" />
               <span className="line-through truncate font-normal">原泊位：{berth.fromLocation}</span>
             </div>
-            <div className="flex items-center gap-1.5 text-blue-900 font-semibold">
-              <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0" />
+            <div className="flex items-center gap-1.5 text-[#113258] font-semibold">
+              <span className="w-2 h-2 rounded-full bg-[#1a4d88] shrink-0" />
               <span className="truncate">新泊位：{berth.toLocation}</span>
             </div>
           </div>
@@ -191,7 +191,7 @@ export const ExceptionWorkflowCard: React.FC<ExceptionWorkflowCardProps> = ({
               showToast('已调起泊位雷达指引', `新泊位：${berth.toLocation}`);
               if (onAction) onAction('view_berth', berth);
             }}
-            className="w-full py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95 shadow-xs"
+            className="w-full py-2 px-3 rounded-xl bg-[#1a4d88] hover:bg-[#174578] text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95 shadow-xs"
           >
             <MapPin className="w-3.5 h-3.5 stroke-[1.5]" />
             <span>查看新泊位雷达指引动线</span>

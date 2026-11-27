@@ -44,10 +44,10 @@ export const TrackingRouteBar: React.FC<TrackingRouteBarProps> = ({
       <button
         type="button"
         onClick={handleOpenNav}
-        className="bg-[#f0f0ee] hover:bg-[#e6e6e2] active:scale-95 text-[#333] text-[11px] font-bold px-2.5 py-1 flex items-center gap-1 font-sans shrink-0 rounded-full cursor-pointer border border-[#e0e0dc] transition"
+        className="bg-[#f6f6f4] hover:bg-[#e6e6e2] active:scale-95 text-[#333] text-[11px] font-bold px-2.5 py-1 flex items-center gap-1 font-sans shrink-0 rounded-full cursor-pointer border border-[#e0e0dc] transition"
         title="点击打开高德地图专线路径"
       >
-        <Navigation className="w-3 h-3 text-emerald-600 fill-emerald-600" />
+        <Navigation className="w-3 h-3 text-[#2b593f] fill-[#2b593f]" />
         <span>高德测距 {distanceKm} km</span>
       </button>
 
@@ -57,8 +57,8 @@ export const TrackingRouteBar: React.FC<TrackingRouteBarProps> = ({
         className="flex items-center gap-1 min-w-0 flex-1 justify-end text-right cursor-pointer group"
         title="点击在高德地图中查看配送点"
       >
-        <MapPin className="w-3.5 h-3.5 text-rose-500 fill-rose-500 shrink-0 group-hover:scale-110 transition-transform" />
-        <div className="font-medium text-[#222] text-[12px] truncate text-right group-hover:text-blue-600 group-hover:underline">
+        <MapPin className="w-3.5 h-3.5 text-[#ba1a1a] fill-[#ba1a1a] shrink-0 group-hover:scale-110 transition-transform" />
+        <div className="font-medium text-[#222] text-[12px] truncate text-right group-hover:text-[#1a4d88] group-hover:underline">
           {destinationAddress}
         </div>
       </div>

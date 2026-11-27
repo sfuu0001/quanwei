@@ -45,19 +45,19 @@ export const DispatchDecisionDialog: React.FC<DispatchDecisionDialogProps> = ({
       onClick={onCancel}
     >
       <div
-        className="bg-white border border-[#c4c7c8]/60 rounded-[3px] w-full max-w-md shadow-2xl overflow-hidden"
+        className="bg-white border border-[#d3d1cb]/60 rounded-[3px] w-full max-w-md shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-3.5 py-2.5 bg-[#f3f3f4] border-b border-[#c4c7c8]/30 flex items-center gap-2">
-          <span className="material-symbols-outlined text-[16px] text-[#D97706]">help</span>
-          <span className="font-['Space_Grotesk'] text-[14px] font-bold text-[#1a1c1c]">
+        <div className="px-3.5 py-2.5 bg-[#f3f3f4] border-b border-[#d3d1cb]/30 flex items-center gap-2">
+          <span className="material-symbols-outlined text-[16px] text-[#c26d00]">help</span>
+          <span className="font-['Space_Grotesk'] text-[14px] font-bold text-[#111827]">
             这台接口还没指定出单去向
           </span>
         </div>
 
         <div className="p-3.5 space-y-3 text-[12px]">
-          <div className="p-2.5 rounded-[3px] border border-[#FCD34D] bg-[#FFFBEB] text-[11px] leading-relaxed text-[#92400E]">
+          <div className="p-2.5 rounded-[3px] border border-[#dcbd7e] bg-[#fdf6e3] text-[11px] leading-relaxed text-[#92400E]">
             <div className="font-bold">
               {masterUnbound
                 ? '「单机接管总控」尚未绑定设备'
@@ -66,7 +66,7 @@ export const DispatchDecisionDialog: React.FC<DispatchDecisionDialogProps> = ({
             <div className="mt-1">{detail}</div>
           </div>
 
-          <div className="text-[11px] text-[#444748] leading-relaxed">
+          <div className="text-[11px] text-[#5a5854] leading-relaxed">
             本接口本体<b>不需要</b>自己绑机也能出纸 —— 选一条路即可：
           </div>
 
@@ -74,13 +74,13 @@ export const DispatchDecisionDialog: React.FC<DispatchDecisionDialogProps> = ({
           <button
             type="button"
             onClick={onPickTakeover}
-            className="w-full text-left p-2.5 rounded-[3px] border border-[#006494]/40 bg-white hover:bg-[#cbe6ff]/30 transition-colors cursor-pointer"
+            className="w-full text-left p-2.5 rounded-[3px] border border-[#3f4a5b]/40 bg-white hover:bg-[#cbe6ff]/30 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-1.5 font-bold text-[12px] text-[#001e30]">
-              <span className="material-symbols-outlined text-[15px] text-[#006494]">alt_route</span>
+              <span className="material-symbols-outlined text-[15px] text-[#3f4a5b]">alt_route</span>
               ① {takeoverEnabled ? '沿用「单机接管总控」代打' : '打开「单机接管总控」并指定一台设备'}
             </div>
-            <div className="mt-1 text-[11px] text-[#444748] leading-relaxed">
+            <div className="mt-1 text-[11px] text-[#5a5854] leading-relaxed">
               {takeoverEnabled
                 ? '接管已开启：本接口的出单会直接交给总控绑定的那台设备，无需为它单独绑机。'
                 : '接管未开启：先为总控选定一台设备，之后所有被收纳接口的出单都由它代打。'}
@@ -93,18 +93,18 @@ export const DispatchDecisionDialog: React.FC<DispatchDecisionDialogProps> = ({
             onClick={onPickBind}
             className="w-full text-left p-2.5 rounded-[3px] border border-[#C6E2C6] bg-white hover:bg-[#EEF7EE]/60 transition-colors cursor-pointer"
           >
-            <div className="flex items-center gap-1.5 font-bold text-[12px] text-[#2C682C]">
-              <span className="material-symbols-outlined text-[15px] text-[#2C682C]">link</span>
+            <div className="flex items-center gap-1.5 font-bold text-[12px] text-[#2b593f]">
+              <span className="material-symbols-outlined text-[15px] text-[#2b593f]">link</span>
               ② 给本接口自主绑定一台真实设备
             </div>
-            <div className="mt-1 text-[11px] text-[#444748] leading-relaxed">
+            <div className="mt-1 text-[11px] text-[#5a5854] leading-relaxed">
               适合本档口要独立出纸的场景。会打开配对弹窗（默认「本机打印桥」页签），
               绑定后这条分单规则的出单去向即固定为它。
             </div>
           </button>
 
           <div className="text-[10px] text-[#5f6368] flex items-start gap-1 leading-relaxed">
-            <span className="material-symbols-outlined text-[13px] text-[#006494] shrink-0">info</span>
+            <span className="material-symbols-outlined text-[13px] text-[#3f4a5b] shrink-0">info</span>
             <span>
               本次点击<b>没有发出任何打印请求</b>（未指定去向时不试探、不乱打）。
               选完①或②后会自动重放刚才那次「测试出单」。
@@ -113,11 +113,11 @@ export const DispatchDecisionDialog: React.FC<DispatchDecisionDialogProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-3.5 py-2 bg-[#f3f3f4] border-t border-[#c4c7c8]/30 flex items-center justify-end gap-2">
+        <div className="px-3.5 py-2 bg-[#f3f3f4] border-t border-[#d3d1cb]/30 flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onCancel}
-            className="h-7 px-3 bg-white border border-[#c4c7c8]/40 text-[#1a1c1c] rounded-[3px] hover:bg-[#F6F6F4] transition-colors cursor-pointer text-[11px]"
+            className="h-7 px-3 bg-white border border-[#d3d1cb]/40 text-[#111827] rounded-[3px] hover:bg-[#F6F6F4] transition-colors cursor-pointer text-[11px]"
           >
             先不打印
           </button>

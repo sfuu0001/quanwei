@@ -86,21 +86,21 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
   return (
     <SpotlightCard
       spotlightColor="rgba(0, 0, 0, 0.05)"
-      className="p-3.5 flex flex-col gap-2.5 bg-white/95 backdrop-blur-sm border-gray-200 h-full"
+      className="p-3.5 flex flex-col gap-2.5 bg-white/95 backdrop-blur-sm border-[#E2E2DF] h-full"
     >
       {/* Header and View Mode Switcher */}
-      <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+      <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
         <div className="flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-[18px] text-amber-600">
+          <span className="material-symbols-outlined text-[18px] text-[#a85b00]">
             {activeTab === 'grid' ? 'grid_view' : activeTab === 'tree' ? 'account_tree' : 'font_download'}
           </span>
-          <span className="font-mono text-xs font-bold text-slate-800 uppercase tracking-wider">
+          <span className="tabular-nums text-xs font-bold text-[#37352F] uppercase tracking-wider">
             {activeTab === 'grid' ? '一级网格与二级布局' : activeTab === 'tree' ? '节点大纲树' : 'GB18030 字库'}
           </span>
         </div>
 
         {/* Tab switch buttons */}
-        <div className="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[10px] font-mono">
+        <div className="flex items-center bg-[#F6F6F4] p-0.5 rounded-lg border border-[#E2E2DF] text-[10px] tabular-nums">
           <button
             type="button"
             onClick={() => {
@@ -109,8 +109,8 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
             }}
             className={`px-2 py-0.5 rounded-md font-semibold transition cursor-pointer ${
               activeTab === 'grid'
-                ? 'bg-white text-slate-900 shadow-2xs'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-white text-[#111827] shadow-2xs'
+                : 'text-[#8A9096] hover:text-[#37352F]'
             }`}
           >
             结构网格
@@ -123,8 +123,8 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
             }}
             className={`px-2 py-0.5 rounded-md font-semibold transition cursor-pointer ${
               activeTab === 'tree'
-                ? 'bg-white text-slate-900 shadow-2xs'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-white text-[#111827] shadow-2xs'
+                : 'text-[#8A9096] hover:text-[#37352F]'
             }`}
           >
             大纲树
@@ -137,8 +137,8 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
             }}
             className={`px-2 py-0.5 rounded-md font-semibold transition cursor-pointer ${
               activeTab === 'chars'
-                ? 'bg-white text-slate-900 shadow-2xs'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-white text-[#111827] shadow-2xs'
+                : 'text-[#8A9096] hover:text-[#37352F]'
             }`}
           >
             字库
@@ -147,13 +147,13 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
       </div>
 
       {/* Copy Context indicator */}
-      <div className="bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200/80 flex items-center justify-between text-[10px] font-mono">
+      <div className="bg-[#FCFCFB] px-2.5 py-1.5 rounded-xl border border-[#E2E2DF]/80 flex items-center justify-between text-[10px] tabular-nums">
         <div className="flex items-center gap-1.5 truncate">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
-          <span className="text-slate-500">网格来源:</span>
-          <span className="font-bold text-slate-800 truncate">{activeCopyTitle}</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#c26d00] shrink-0"></span>
+          <span className="text-[#8A9096]">网格来源:</span>
+          <span className="font-bold text-[#37352F] truncate">{activeCopyTitle}</span>
         </div>
-        <span className="px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 font-bold shrink-0">
+        <span className="px-1.5 py-0.2 rounded bg-[#f7e9c9] text-[#6b3900] font-bold shrink-0">
           {activeCopyTag}
         </span>
       </div>
@@ -165,12 +165,12 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
         <div className="flex-1 flex flex-col gap-3 overflow-y-auto pr-1">
           {/* 一级结构网格 (Primary Container Level Grid) */}
           <div className="flex flex-col gap-1.5">
-            <div className="flex items-center justify-between text-[11px] font-mono">
-              <span className="font-bold text-slate-700 flex items-center gap-1">
-                <span className="material-symbols-outlined text-[14px] text-amber-600">view_compact</span>
+            <div className="flex items-center justify-between text-[11px] tabular-nums">
+              <span className="font-bold text-[#5A5854] flex items-center gap-1">
+                <span className="material-symbols-outlined text-[14px] text-[#a85b00]">view_compact</span>
                 <span>一级结构容器网格 ({containers.length} 容器)</span>
               </span>
-              <span className="text-[9px] text-slate-400">点击聚焦查看二级布局</span>
+              <span className="text-[9px] text-[#A8A6A1]">点击聚焦查看二级布局</span>
             </div>
 
             <div className="grid grid-cols-2 gap-1.5">
@@ -189,25 +189,25 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
                     }}
                     className={`text-left p-2.5 rounded-xl border transition cursor-pointer flex flex-col justify-between ${
                       isContainerSelected || hasActiveNode
-                        ? 'bg-amber-50/80 border-amber-400 text-slate-900 shadow-2xs ring-2 ring-amber-300'
-                        : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'
+                        ? 'bg-[#fdf6e3]/80 border-[#c99b3a] text-[#111827] shadow-2xs ring-2 ring-[#dcbd7e]'
+                        : 'bg-white hover:bg-[#FCFCFB] border-[#E2E2DF] text-[#5A5854]'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
                       <div className="flex items-center gap-1">
-                        <span className="material-symbols-outlined text-[15px] text-slate-600">
+                        <span className="material-symbols-outlined text-[15px] text-[#71767B]">
                           {c.icon}
                         </span>
-                        <span className="font-mono text-[9px] font-bold px-1 rounded bg-slate-100 text-slate-700">
+                        <span className="tabular-nums text-[9px] font-bold px-1 rounded bg-[#F6F6F4] text-[#5A5854]">
                           {c.tag}
                         </span>
                       </div>
-                      <span className="font-mono text-[9px] text-slate-400 font-medium">
+                      <span className="tabular-nums text-[9px] text-[#A8A6A1] font-medium">
                         {c.nodeIds.length} 元素
                       </span>
                     </div>
 
-                    <div className="font-bold text-[11px] truncate leading-tight text-slate-900">
+                    <div className="font-bold text-[11px] truncate leading-tight text-[#111827]">
                       {c.name}
                     </div>
 
@@ -216,7 +216,7 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
                         {c.hardwareOpcodes.map((op, i) => (
                           <span
                             key={i}
-                            className="font-mono text-[8px] px-1 py-0.2 rounded bg-slate-100 border border-slate-200 text-slate-600"
+                            className="tabular-nums text-[8px] px-1 py-0.2 rounded bg-[#F6F6F4] border border-[#E2E2DF] text-[#71767B]"
                           >
                             {op}
                           </span>
@@ -224,9 +224,9 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
                       </div>
                     )}
 
-                    <div className="flex items-center justify-between text-[9px] font-mono text-slate-400 mt-1 pt-1 border-t border-slate-100">
+                    <div className="flex items-center justify-between text-[9px] tabular-nums text-[#A8A6A1] mt-1 pt-1 border-t border-[#F6F6F4]">
                       <span>Dot {c.startDotRow}~{c.startDotRow + c.heightDots}</span>
-                      <span className="text-amber-700 font-bold">{c.heightDots}d</span>
+                      <span className="text-[#8f4d00] font-bold">{c.heightDots}d</span>
                     </div>
                   </button>
                 );
@@ -235,18 +235,18 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
           </div>
 
           {/* 分隔装饰线 */}
-          <div className="border-b border-dashed border-slate-200"></div>
+          <div className="border-b border-dashed border-[#E2E2DF]"></div>
 
           {/* 二级结构布局 (Secondary Element Layout for Active Container) */}
           <div className="flex-1 flex flex-col gap-1.5">
-            <div className="flex items-center justify-between text-[11px] font-mono">
-              <span className="font-bold text-slate-700 flex items-center gap-1">
-                <span className="material-symbols-outlined text-[14px] text-amber-600">account_tree</span>
+            <div className="flex items-center justify-between text-[11px] tabular-nums">
+              <span className="font-bold text-[#5A5854] flex items-center gap-1">
+                <span className="material-symbols-outlined text-[14px] text-[#a85b00]">account_tree</span>
                 <span>
-                  二级元素布局: <strong className="text-slate-900">{currentContainer?.name || '容器元素'}</strong>
+                  二级元素布局: <strong className="text-[#111827]">{currentContainer?.name || '容器元素'}</strong>
                 </span>
               </span>
-              <span className="text-[9px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 font-mono">
+              <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#F6F6F4] text-[#71767B] tabular-nums">
                 {containerChildNodes.length} 元素原子
               </span>
             </div>
@@ -265,17 +265,17 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
                       }
                       onSelectNode(node.id);
                     }}
-                    className={`p-2.5 rounded-xl border text-xs font-mono transition duration-fast cursor-pointer flex flex-col gap-1 ${
+                    className={`p-2.5 rounded-xl border text-xs tabular-nums transition duration-fast cursor-pointer flex flex-col gap-1 ${
                       isNodeActive
-                        ? 'bg-slate-900 text-white border-slate-900 shadow-xs ring-2 ring-slate-400/40'
-                        : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
+                        ? 'bg-[#111827] text-white border-[#111827] shadow-xs ring-2 ring-[#A8A6A1]/40'
+                        : 'bg-white hover:bg-[#FCFCFB] text-[#5A5854] border-[#E2E2DF]'
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5">
                         <span
                           className={`material-symbols-outlined text-[15px] ${
-                            isNodeActive ? 'text-amber-400' : 'text-slate-600'
+                            isNodeActive ? 'text-[#c99b3a]' : 'text-[#71767B]'
                           }`}
                         >
                           {getNodeIcon(node.type)}
@@ -288,7 +288,7 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
                       <div className="flex items-center gap-1">
                         <span
                           className={`text-[9px] px-1 py-0.2 rounded font-bold uppercase ${
-                            isNodeActive ? 'bg-slate-800 text-amber-400' : 'bg-slate-100 text-slate-700'
+                            isNodeActive ? 'bg-[#37352F] text-[#c99b3a]' : 'bg-[#F6F6F4] text-[#5A5854]'
                           }`}
                         >
                           {node.type}
@@ -297,11 +297,11 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
                           className={`text-[9px] px-1 py-0.2 rounded font-bold ${
                             node.invertPrint
                               ? isNodeActive
-                                ? 'bg-amber-400 text-black'
+                                ? 'bg-[#c99b3a] text-black'
                                 : 'bg-black text-white'
                               : isNodeActive
-                              ? 'bg-slate-800 text-slate-300'
-                              : 'bg-slate-100 text-slate-600'
+                              ? 'bg-[#37352F] text-[#D3D1CB]'
+                              : 'bg-[#F6F6F4] text-[#71767B]'
                           }`}
                         >
                           {node.invertPrint ? 'GS B' : node.scale}
@@ -312,7 +312,7 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
                     {/* Content text snippet */}
                     <div
                       className={`text-[10.5px] truncate font-sans ${
-                        isNodeActive ? 'text-slate-200' : 'text-slate-600'
+                        isNodeActive ? 'text-[#E2E2DF]' : 'text-[#71767B]'
                       }`}
                     >
                       {node.text}
@@ -321,7 +321,7 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
                     {node.meta?.subtext && (
                       <div
                         className={`text-[9.5px] truncate ${
-                          isNodeActive ? 'text-slate-400' : 'text-slate-400'
+                          isNodeActive ? 'text-[#A8A6A1]' : 'text-[#A8A6A1]'
                         }`}
                       >
                         {node.meta.subtext}
@@ -331,7 +331,7 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
                     {/* Hardware flags */}
                     <div
                       className={`flex items-center gap-2 text-[8.5px] pt-1 border-t ${
-                        isNodeActive ? 'border-slate-800 text-slate-400' : 'border-slate-100 text-slate-400'
+                        isNodeActive ? 'border-[#37352F] text-[#A8A6A1]' : 'border-[#F6F6F4] text-[#A8A6A1]'
                       }`}
                     >
                       <span>对齐: {node.align}</span>
@@ -353,9 +353,9 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
          ======================================================== */}
       {activeTab === 'tree' && (
         <div className="flex-1 overflow-y-auto pr-1 flex flex-col gap-2 max-h-[520px] scrollbar-thin">
-          <div className="text-[10px] font-mono text-slate-400 flex items-center justify-between px-1">
+          <div className="text-[10px] tabular-nums text-[#A8A6A1] flex items-center justify-between px-1">
             <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45]"></span>
               <span>节点大纲树 (与一级结构网格全同步)</span>
             </span>
             <span>{nodes.length} 个节点</span>
@@ -371,8 +371,8 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
                 key={c.id}
                 className={`flex flex-col border rounded-xl overflow-hidden transition ${
                   isContainerActive
-                    ? 'border-amber-400 shadow-2xs bg-amber-50/20'
-                    : 'border-slate-200/90 bg-slate-50/50'
+                    ? 'border-[#c99b3a] shadow-2xs bg-[#fdf6e3]/20'
+                    : 'border-[#E2E2DF]/90 bg-[#FCFCFB]/50'
                 }`}
               >
                 {/* Container folder header */}
@@ -383,19 +383,19 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
                     if (c.nodeIds.length > 0) onSelectNode(c.nodeIds[0]);
                   }}
                   className={`px-2.5 py-1.5 flex items-center justify-between cursor-pointer transition-colors ${
-                    isContainerActive ? 'bg-amber-100/80 text-slate-900 font-bold' : 'hover:bg-slate-100 text-slate-700'
+                    isContainerActive ? 'bg-[#f7e9c9]/80 text-[#111827] font-bold' : 'hover:bg-[#F6F6F4] text-[#5A5854]'
                   }`}
                 >
                   <div className="flex items-center gap-1.5 truncate">
-                    <span className="material-symbols-outlined text-[16px] text-amber-600">
+                    <span className="material-symbols-outlined text-[16px] text-[#a85b00]">
                       folder_open
                     </span>
-                    <span className="font-mono text-xs font-bold">{c.name}</span>
-                    <span className="text-[9px] px-1 rounded bg-slate-200 text-slate-700 font-mono">
+                    <span className="tabular-nums text-xs font-bold">{c.name}</span>
+                    <span className="text-[9px] px-1 rounded bg-[#E2E2DF] text-[#5A5854] tabular-nums">
                       {c.tag}
                     </span>
                   </div>
-                  <span className="font-mono text-[9px] text-slate-400">
+                  <span className="tabular-nums text-[9px] text-[#A8A6A1]">
                     Dot {c.startDotRow}~{c.startDotRow + c.heightDots} · {cNodes.length} 项
                   </span>
                 </div>
@@ -412,17 +412,17 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
                           if (onSelectContainer) onSelectContainer(c.id);
                           onSelectNode(node.id);
                         }}
-                        className={`pl-3 pr-2 py-1 rounded-lg text-xs font-mono transition cursor-pointer flex items-center justify-between ${
+                        className={`pl-3 pr-2 py-1 rounded-lg text-xs tabular-nums transition cursor-pointer flex items-center justify-between ${
                           isNodeActive
-                            ? 'bg-slate-900 text-white font-semibold shadow-2xs'
-                            : 'hover:bg-slate-50 text-slate-700'
+                            ? 'bg-[#111827] text-white font-semibold shadow-2xs'
+                            : 'hover:bg-[#FCFCFB] text-[#5A5854]'
                         }`}
                       >
                         <div className="flex items-center gap-1.5 truncate pr-1">
-                          <span className="text-slate-400">└</span>
+                          <span className="text-[#A8A6A1]">└</span>
                           <span
                             className={`material-symbols-outlined text-[14px] ${
-                              isNodeActive ? 'text-amber-400' : 'text-slate-500'
+                              isNodeActive ? 'text-[#c99b3a]' : 'text-[#8A9096]'
                             }`}
                           >
                             {getNodeIcon(node.type)}
@@ -431,7 +431,7 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
                         </div>
                         <span
                           className={`text-[9px] px-1 rounded uppercase shrink-0 font-bold ${
-                            isNodeActive ? 'bg-slate-800 text-amber-300' : 'bg-slate-100 text-slate-600'
+                            isNodeActive ? 'bg-[#37352F] text-[#dcbd7e]' : 'bg-[#F6F6F4] text-[#71767B]'
                           }`}
                         >
                           {node.type}
@@ -451,9 +451,9 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
          ======================================================== */}
       {activeTab === 'chars' && (
         <div className="flex-1 flex flex-col gap-2 overflow-y-auto">
-          <div className="text-[10px] font-mono text-slate-500 flex items-center justify-between">
+          <div className="text-[10px] tabular-nums text-[#8A9096] flex items-center justify-between">
             <span>点击追加字符至当前节点:</span>
-            <span className="text-[9px] text-slate-400">GB18030 点阵符号</span>
+            <span className="text-[9px] text-[#A8A6A1]">GB18030 点阵符号</span>
           </div>
 
           <div className="grid grid-cols-5 gap-1.5">
@@ -466,15 +466,15 @@ export const DomTreePanel: React.FC<DomTreePanelProps> = ({
                   onInsertChar(item.char);
                 }}
                 title={item.title}
-                className="h-10 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/90 text-slate-800 text-base flex items-center justify-center font-mono cursor-pointer transition active:scale-95 shadow-2xs hover:border-slate-300"
+                className="h-10 rounded-xl bg-[#FCFCFB] hover:bg-[#F6F6F4] border border-[#E2E2DF]/90 text-[#37352F] text-base flex items-center justify-center tabular-nums cursor-pointer transition active:scale-95 shadow-2xs hover:border-[#D3D1CB]"
               >
                 {item.char}
               </button>
             ))}
           </div>
 
-          <div className="mt-auto p-2 rounded-xl bg-slate-50 border border-slate-200 text-[10px] font-mono text-slate-600">
-            <div className="font-bold text-slate-800 mb-0.5">点阵字库指令映射</div>
+          <div className="mt-auto p-2 rounded-xl bg-[#FCFCFB] border border-[#E2E2DF] text-[10px] tabular-nums text-[#71767B]">
+            <div className="font-bold text-[#37352F] mb-0.5">点阵字库指令映射</div>
             <div>• 闪烁星 ✦: 门头装饰符 (ESC !)</div>
             <div>• 剪刀 ✂: 撕纸齿孔断线 (ESC 3)</div>
             <div>• 皇冠 ♛: VIP 反白钻卡 (GS B 01)</div>

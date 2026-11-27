@@ -70,20 +70,20 @@ export const TourModal: React.FC<TourModalProps> = ({ isOpen, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 font-sans">
-      <div className="bg-white border border-slate-200/90 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/40 backdrop-blur-xs p-4 font-sans">
+      <div className="bg-white border border-[#E2E2DF]/90 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl flex flex-col">
         {/* Header */}
-        <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+        <div className="px-5 py-3.5 bg-[#FCFCFB] border-b border-[#F6F6F4] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[20px] text-slate-700">checklist</span>
-            <span className="font-mono text-xs font-bold text-slate-800 uppercase tracking-wider">
+            <span className="material-symbols-outlined text-[20px] text-[#5A5854]">checklist</span>
+            <span className="tabular-nums text-xs font-bold text-[#37352F] uppercase tracking-wider">
               THERMAL STUDIO 巡检漫游指引 ({currentStepIdx + 1} / {TOUR_STEPS.length})
             </span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-lg text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#F6F6F4] flex items-center justify-center transition-colors cursor-pointer"
           >
             ✕
           </button>
@@ -92,7 +92,7 @@ export const TourModal: React.FC<TourModalProps> = ({ isOpen, onClose }) => {
         {/* Content */}
         <div className="p-6 flex flex-col gap-3">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+            <span className="tabular-nums text-xs font-bold text-[#37352F] bg-[#F6F6F4] px-2 py-0.5 rounded border border-[#E2E2DF]">
               {current.tag}
             </span>
             <div className="flex items-center gap-1">
@@ -100,23 +100,23 @@ export const TourModal: React.FC<TourModalProps> = ({ isOpen, onClose }) => {
                 <span
                   key={i}
                   className={`w-2 h-2 rounded-full transition ${
-                    i === currentStepIdx ? 'bg-slate-700 w-4' : 'bg-slate-200'
+                    i === currentStepIdx ? 'bg-[#5A5854] w-4' : 'bg-[#E2E2DF]'
                   }`}
                 ></span>
               ))}
             </div>
           </div>
 
-          <h3 className="text-base font-bold text-slate-800 mt-1 font-mono">
+          <h3 className="text-base font-bold text-[#37352F] mt-1 tabular-nums">
             {current.title}
           </h3>
 
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-xs text-[#71767B] leading-relaxed">
             {current.desc}
           </p>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-start gap-2 text-xs text-slate-600 mt-2 font-mono">
-            <span className="material-symbols-outlined text-[16px] text-slate-700 shrink-0 mt-0.5">
+          <div className="bg-[#FCFCFB] border border-[#E2E2DF] rounded-xl p-3 flex items-start gap-2 text-xs text-[#71767B] mt-2 tabular-nums">
+            <span className="material-symbols-outlined text-[16px] text-[#5A5854] shrink-0 mt-0.5">
               lightbulb
             </span>
             <span>{current.tip}</span>
@@ -124,15 +124,15 @@ export const TourModal: React.FC<TourModalProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+        <div className="px-5 py-3.5 bg-[#FCFCFB] border-t border-[#F6F6F4] flex items-center justify-between">
           <button
             type="button"
             disabled={isFirst}
             onClick={handlePrev}
-            className={`px-3.5 py-1.5 rounded-xl border border-slate-200 text-xs font-medium transition-colors ${
+            className={`px-3.5 py-1.5 rounded-xl border border-[#E2E2DF] text-xs font-medium transition-colors ${
               isFirst
-                ? 'opacity-40 cursor-not-allowed text-slate-400'
-                : 'text-slate-700 hover:bg-slate-100 cursor-pointer'
+                ? 'opacity-40 cursor-not-allowed text-[#A8A6A1]'
+                : 'text-[#5A5854] hover:bg-[#F6F6F4] cursor-pointer'
             }`}
           >
             上一步
@@ -141,7 +141,7 @@ export const TourModal: React.FC<TourModalProps> = ({ isOpen, onClose }) => {
           <button
             type="button"
             onClick={handleNext}
-            className="px-4 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-semibold hover:bg-slate-700 transition-colors cursor-pointer shadow-xs"
+            className="px-4 py-1.5 rounded-xl bg-[#37352F] text-white text-xs font-semibold hover:bg-[#5A5854] transition-colors cursor-pointer shadow-xs"
           >
             {isLast ? '完成漫游' : '下一步'}
           </button>

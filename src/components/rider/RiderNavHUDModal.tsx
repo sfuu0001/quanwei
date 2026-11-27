@@ -166,14 +166,14 @@ export const RiderNavHUDModal: React.FC<RiderNavHUDModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-fast">
-      <div className="bg-[#181816] text-white w-full max-w-lg rounded-[6px] border border-neutral-700 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-[#181816] text-white w-full max-w-lg rounded-[6px] border border-[#5A5854] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* HUD Top Bar */}
-        <div className="px-4 py-3 bg-[#201f1d] border-b border-neutral-700 flex items-center justify-between">
+        <div className="px-4 py-3 bg-[#1a1a17] border-b border-[#5A5854] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-            <span className="font-bold text-xs text-neutral-200 flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#7fae76] animate-ping" />
+            <span className="font-bold text-xs text-[#E2E2DF] flex items-center gap-1.5">
               <span>5G 车道级高精骑行导航 (HUD)</span>
-              <span className="text-[10px] bg-emerald-950 text-emerald-300 border border-emerald-800 px-1.5 py-0.2 rounded font-mono font-normal">
+              <span className="text-[10px] bg-[#16301f] text-[#a3c79a] border border-[#1f4230] px-1.5 py-0.2 rounded tabular-nums font-normal">
                 GPS 信号极佳
               </span>
             </span>
@@ -186,15 +186,15 @@ export const RiderNavHUDModal: React.FC<RiderNavHUDModalProps> = ({
                 setIsVoiceEnabled(!isVoiceEnabled);
                 showToast(isVoiceEnabled ? '已静音导航语音' : '已开启车道级语音播报');
               }}
-              className="p-1.5 rounded-[3px] bg-neutral-800 hover:bg-neutral-700 text-neutral-300 text-xs transition-colors cursor-pointer"
+              className="p-1.5 rounded-[3px] bg-[#37352F] hover:bg-[#5A5854] text-[#D3D1CB] text-xs transition-colors cursor-pointer"
               title={isVoiceEnabled ? '静音' : '开启语音'}
             >
-              {isVoiceEnabled ? <Volume2 className="w-4 h-4 text-emerald-400" /> : <VolumeX className="w-4 h-4 text-neutral-400" />}
+              {isVoiceEnabled ? <Volume2 className="w-4 h-4 text-[#7fae76]" /> : <VolumeX className="w-4 h-4 text-[#A8A6A1]" />}
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-[3px] bg-neutral-800 hover:bg-neutral-700 text-neutral-300 text-xs transition-colors cursor-pointer"
+              className="p-1.5 rounded-[3px] bg-[#37352F] hover:bg-[#5A5854] text-[#D3D1CB] text-xs transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -202,23 +202,23 @@ export const RiderNavHUDModal: React.FC<RiderNavHUDModalProps> = ({
         </div>
 
         {/* HUD Visual Route Header */}
-        <div className="p-4 bg-[#111110] border-b border-neutral-800 space-y-3">
+        <div className="p-4 bg-[#111827] border-b border-[#37352F] space-y-3">
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-1 min-w-0">
               <div className="flex items-center gap-1.5">
-                <Navigation className="w-5 h-5 text-emerald-400 -rotate-45 shrink-0" />
+                <Navigation className="w-5 h-5 text-[#7fae76] -rotate-45 shrink-0" />
                 <span className="font-extrabold text-sm sm:text-base text-white truncate">
                   {currentStep.instruction}
                 </span>
               </div>
-              <p className="text-xs text-neutral-400 pl-6.5">
+              <p className="text-xs text-[#A8A6A1] pl-6.5">
                 {currentStep.landmark}
               </p>
             </div>
 
             <div className="text-right shrink-0">
-              <span className="text-[10px] text-neutral-400 block font-mono">剩余距离</span>
-              <span className="font-mono text-xl sm:text-2xl font-black text-emerald-400">
+              <span className="text-[10px] text-[#A8A6A1] block tabular-nums">剩余距离</span>
+              <span className="tabular-nums text-xl sm:text-2xl font-black text-[#7fae76]">
                 {distanceRemaining > 1000 ? `${(distanceRemaining / 1000).toFixed(2)}km` : `${distanceRemaining}m`}
               </span>
             </div>
@@ -226,22 +226,22 @@ export const RiderNavHUDModal: React.FC<RiderNavHUDModalProps> = ({
 
           {/* Speed & Progress Bar */}
           <div className="space-y-1.5 pt-1">
-            <div className="flex items-center justify-between text-[11px] text-neutral-400">
-              <span className="font-mono flex items-center gap-1">
+            <div className="flex items-center justify-between text-[11px] text-[#A8A6A1]">
+              <span className="tabular-nums flex items-center gap-1">
                 <span>实时时速:</span>
                 <strong className="text-white">{isAutoCruising ? speed : 22} km/h</strong>
                 {isAutoCruising && (
-                  <span className="text-[10px] text-emerald-400 font-bold bg-emerald-950 px-1 rounded animate-pulse">
+                  <span className="text-[10px] text-[#7fae76] font-bold bg-[#16301f] px-1 rounded animate-pulse">
                     巡航中
                   </span>
                 )}
               </span>
-              <span>导航完成度: <strong className="text-emerald-400">{progressPercent}%</strong></span>
+              <span>导航完成度: <strong className="text-[#7fae76]">{progressPercent}%</strong></span>
             </div>
-            <div className="w-full bg-neutral-800 h-2 rounded-full overflow-hidden">
+            <div className="w-full bg-[#37352F] h-2 rounded-full overflow-hidden">
               <div
                 style={{ width: `${progressPercent}%` }}
-                className="h-full bg-emerald-500 transition duration-slow"
+                className="h-full bg-[#4d7a45] transition duration-slow"
               />
             </div>
           </div>
@@ -249,16 +249,16 @@ export const RiderNavHUDModal: React.FC<RiderNavHUDModalProps> = ({
 
         {/* Destination Card */}
         <div className="p-4 space-y-3 flex-1 overflow-y-auto">
-          <div className="p-3 bg-[#242320] rounded-[4px] border border-neutral-700 space-y-1.5">
+          <div className="p-3 bg-[#242320] rounded-[4px] border border-[#5A5854] space-y-1.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-neutral-400">当前目标:</span>
-              <span className="text-[10.5px] px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-semibold">
+              <span className="text-[#A8A6A1]">当前目标:</span>
+              <span className="text-[10.5px] px-1.5 py-0.2 rounded bg-[#16301f] text-[#a3c79a] border border-[#1f4230] font-semibold">
                 {targetType === 'truck' ? '餐车出餐站点' : '顾客送达地'}
               </span>
             </div>
             <p className="font-bold text-xs text-white">{targetName}</p>
-            <p className="text-[11px] text-neutral-300 flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <p className="text-[11px] text-[#D3D1CB] flex items-center gap-1">
+              <MapPin className="w-3.5 h-3.5 text-[#7fae76] shrink-0" />
               <span>{targetAddress}</span>
             </p>
           </div>
@@ -266,8 +266,8 @@ export const RiderNavHUDModal: React.FC<RiderNavHUDModalProps> = ({
           {/* Step Timeline */}
           <div className="space-y-2 pt-1">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-neutral-400">完整路线规划指引:</span>
-              <span className="text-[10.5px] text-neutral-500 font-mono">
+              <span className="text-[11px] font-bold text-[#A8A6A1]">完整路线规划指引:</span>
+              <span className="text-[10.5px] text-[#8A9096] tabular-nums">
                 第 {Math.min(navStepIndex + 1, navSteps.length)} / {navSteps.length} 段
               </span>
             </div>
@@ -280,25 +280,25 @@ export const RiderNavHUDModal: React.FC<RiderNavHUDModalProps> = ({
                     key={idx}
                     className={`p-2.5 rounded-[3px] text-xs flex items-center justify-between transition ${
                       isCurrent
-                        ? 'bg-neutral-800 border border-emerald-500/50 text-white font-semibold shadow-2xs'
+                        ? 'bg-[#37352F] border border-[#4d7a45]/50 text-white font-semibold shadow-2xs'
                         : isPassed
-                        ? 'bg-neutral-900/60 text-neutral-500'
-                        : 'bg-neutral-900 text-neutral-400'
+                        ? 'bg-[#111827]/60 text-[#8A9096]'
+                        : 'bg-[#111827] text-[#A8A6A1]'
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${
                         isCurrent
-                          ? 'bg-emerald-500 text-black'
+                          ? 'bg-[#4d7a45] text-black'
                           : isPassed
-                          ? 'bg-neutral-700 text-neutral-300'
-                          : 'bg-neutral-800 text-neutral-500'
+                          ? 'bg-[#5A5854] text-[#D3D1CB]'
+                          : 'bg-[#37352F] text-[#8A9096]'
                       }`}>
                         {isPassed ? '✓' : idx + 1}
                       </span>
                       <span className="truncate">{s.instruction}</span>
                     </div>
-                    <span className="font-mono text-[11px] shrink-0">
+                    <span className="tabular-nums text-[11px] shrink-0">
                       {isPassed ? '已通过' : `${s.distance}m`}
                     </span>
                   </div>
@@ -309,7 +309,7 @@ export const RiderNavHUDModal: React.FC<RiderNavHUDModalProps> = ({
         </div>
 
         {/* HUD Bottom Actions: Real Navigation Forward & Arrival Controls */}
-        <div className="p-3 bg-[#201f1d] border-t border-neutral-700 flex items-center justify-between gap-2.5">
+        <div className="p-3 bg-[#1a1a17] border-t border-[#5A5854] flex items-center justify-between gap-2.5">
           {/* Continuous Auto-Cruise Toggle */}
           {!isArrived && (
             <button
@@ -317,19 +317,19 @@ export const RiderNavHUDModal: React.FC<RiderNavHUDModalProps> = ({
               onClick={handleToggleAutoCruise}
               className={`px-3.5 py-2.5 rounded-[4px] font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer border ${
                 isAutoCruising
-                  ? 'bg-amber-600/90 hover:bg-amber-500 text-white border-amber-500'
-                  : 'bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border-neutral-700'
+                  ? 'bg-[#a85b00]/90 hover:bg-[#c26d00] text-white border-[#c26d00]'
+                  : 'bg-[#37352F] hover:bg-[#5A5854] text-[#E2E2DF] border-[#5A5854]'
               }`}
               title={isAutoCruising ? '暂停持续巡航' : '开启持续自动巡航'}
             >
               {isAutoCruising ? (
                 <>
-                  <Pause className="w-3.5 h-3.5 text-yellow-200" />
+                  <Pause className="w-3.5 h-3.5 text-[#ecd9a8]" />
                   <span>暂停巡航</span>
                 </>
               ) : (
                 <>
-                  <Play className="w-3.5 h-3.5 text-emerald-400" />
+                  <Play className="w-3.5 h-3.5 text-[#7fae76]" />
                   <span>自动巡航</span>
                 </>
               )}
@@ -341,7 +341,7 @@ export const RiderNavHUDModal: React.FC<RiderNavHUDModalProps> = ({
             <button
               type="button"
               onClick={handleArrivalConfirm}
-              className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-500 active:scale-98 text-white rounded-[4px] font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer shadow-md"
+              className="flex-1 py-2.5 bg-[#2b593f] hover:bg-[#4d7a45] active:scale-98 text-white rounded-[4px] font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer shadow-md"
             >
               <CheckCircle2 className="w-4 h-4 text-white" />
               <span>已到达目的地 · 确认完成导航</span>
@@ -350,7 +350,7 @@ export const RiderNavHUDModal: React.FC<RiderNavHUDModalProps> = ({
             <button
               type="button"
               onClick={handleStepForward}
-              className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-500 active:scale-98 text-white rounded-[4px] font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer shadow-md"
+              className="flex-1 py-2.5 bg-[#2b593f] hover:bg-[#4d7a45] active:scale-98 text-white rounded-[4px] font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer shadow-md"
             >
               <Navigation className="w-3.5 h-3.5 -rotate-45" />
               <span>继续前行 (进入下一路段)</span>
@@ -361,7 +361,7 @@ export const RiderNavHUDModal: React.FC<RiderNavHUDModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-3.5 py-2.5 bg-neutral-800 hover:bg-neutral-700 text-neutral-300 rounded-[4px] font-semibold text-xs transition cursor-pointer shrink-0"
+            className="px-3.5 py-2.5 bg-[#37352F] hover:bg-[#5A5854] text-[#D3D1CB] rounded-[4px] font-semibold text-xs transition cursor-pointer shrink-0"
           >
             退出
           </button>

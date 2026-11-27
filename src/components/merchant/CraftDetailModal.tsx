@@ -153,8 +153,8 @@ export const CraftDetailModal: React.FC<CraftDetailModalProps> = ({
         return;
       }
       printWin.document.write(`<!doctype html><html><head><meta charset="utf-8"/><title>${editedItem.name} · 烤制SOP</title>
-<style>body{font-family:'Microsoft YaHei',system-ui,sans-serif;padding:28px;color:#1a1c1b;line-height:1.7}
-h1{font-size:20px;border-bottom:3px solid #1a1c1b;padding-bottom:8px;margin:0 0 14px}
+<style>body{font-family:'Microsoft YaHei',system-ui,sans-serif;padding:28px;color:#111827;line-height:1.7}
+h1{font-size:20px;border-bottom:3px solid #111827;padding-bottom:8px;margin:0 0 14px}
 table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
 td,th{border:1px solid #c6c6c4;padding:6px 8px;text-align:left;font-size:13px}
 th{background:#f2f2ef}ol{padding-left:20px;font-size:13px}.muted{color:#767673}</style></head><body>

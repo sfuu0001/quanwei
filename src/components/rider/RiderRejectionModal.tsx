@@ -106,7 +106,7 @@ export const RiderRejectionModal: React.FC<RiderRejectionModalProps> = ({
               <span className="font-bold text-xs text-[#9c2b2e] block">
                 骑手拒接机制与边界风控
               </span>
-              <span className="text-[10px] text-[#9c2b2e]/80 font-mono">
+              <span className="text-[10px] text-[#9c2b2e]/80 tabular-nums">
                 订单: #{order.orderNo.replace(/^#/, '')}
               </span>
             </div>
@@ -127,19 +127,19 @@ export const RiderRejectionModal: React.FC<RiderRejectionModalProps> = ({
             <AlertTriangle className="w-4 h-4 text-[#d9730d] shrink-0" />
             <span>
               今日免惩拒接额度：
-              <strong className={remainingQuota > 0 ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold'}>
+              <strong className={remainingQuota > 0 ? 'text-[#244c35] font-bold' : 'text-[#881313] font-bold'}>
                 {remainingQuota} / 3 次
               </strong>
             </span>
           </div>
-          <span className="text-[10px] text-[#856404]/80 font-mono">
+          <span className="text-[10px] text-[#856404]/80 tabular-nums">
             {remainingQuota > 0 ? '在合规边界内' : '⚠️ 已达上限将降权'}
           </span>
         </div>
 
         {/* Secondary Dispatch Escalation Explanation */}
-        <div className="px-4 py-2 bg-[#f0f9ff] border-b border-[#bae6fd] text-[11px] text-[#0369a1] flex items-center gap-1.5">
-          <Zap className="w-3.5 h-3.5 text-[#0284c7] shrink-0" />
+        <div className="px-4 py-2 bg-[#f0f9ff] border-b border-[#c9d8ec] text-[11px] text-[#35404e] flex items-center gap-1.5">
+          <Zap className="w-3.5 h-3.5 text-[#3f4a5b] shrink-0" />
           <span>
             <strong>二次转派保障：</strong>拒接后工单将自动追加 <strong>+¥2.00 平台加急赏金</strong> 重入候选池；连续拒接将升级至<strong>【餐车主理人兜底中枢】</strong>。
           </span>
@@ -147,7 +147,7 @@ export const RiderRejectionModal: React.FC<RiderRejectionModalProps> = ({
 
         {/* Reason Selection List */}
         <div className="p-4 flex-1 overflow-y-auto space-y-2.5">
-          <span className="text-[11px] font-bold text-[#787774] block">选择规范拒接原因 (纳入风控审计):</span>
+          <span className="text-[11px] font-bold text-[#71767b] block">选择规范拒接原因 (纳入风控审计):</span>
 
           <div className="grid grid-cols-1 gap-2">
             {rejectionTaxonomies.map((item) => {
@@ -159,23 +159,23 @@ export const RiderRejectionModal: React.FC<RiderRejectionModalProps> = ({
                   onClick={() => setSelectedReasonCode(item.code)}
                   className={`p-2.5 rounded-[4px] border cursor-pointer transition flex items-start gap-2.5 ${
                     isSelected
-                      ? 'bg-[#fef2f2] border-[#eb5757] text-[#37352f] shadow-xs'
-                      : 'bg-[#fbfbfa] border-[#e6e6e4] hover:border-[#b8b6af]'
+                      ? 'bg-[#fdf0ef] border-[#eb5757] text-[#37352f] shadow-xs'
+                      : 'bg-[#fcfcfb] border-[#e2e2df] hover:border-[#b8b6af]'
                   }`}
                 >
-                  <div className={`p-1.5 rounded-[3px] mt-0.5 ${isSelected ? 'bg-[#eb5757] text-white' : 'bg-[#f1f1ef] text-[#787774]'}`}>
+                  <div className={`p-1.5 rounded-[3px] mt-0.5 ${isSelected ? 'bg-[#eb5757] text-white' : 'bg-[#f6f6f4] text-[#71767b]'}`}>
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1">
                       <span className="font-bold text-xs text-[#37352f]">{item.title}</span>
                       <span className={`text-[9.5px] px-1.5 py-0.2 rounded font-bold ${
-                        isSelected ? 'bg-[#eb5757]/15 text-[#9c2b2e]' : 'bg-[#f0f0ed] text-[#787774]'
+                        isSelected ? 'bg-[#eb5757]/15 text-[#9c2b2e]' : 'bg-[#f0f0ed] text-[#71767b]'
                       }`}>
                         {item.badge}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#787774] mt-0.5 leading-snug">{item.desc}</p>
+                    <p className="text-[11px] text-[#71767b] mt-0.5 leading-snug">{item.desc}</p>
                   </div>
                 </div>
               );
@@ -184,7 +184,7 @@ export const RiderRejectionModal: React.FC<RiderRejectionModalProps> = ({
 
           {/* Supplementary Reason Input */}
           <div className="pt-1.5 space-y-1">
-            <span className="text-[11px] font-bold text-[#787774] block">补充现场情况说明 (选填):</span>
+            <span className="text-[11px] font-bold text-[#71767b] block">补充现场情况说明 (选填):</span>
             <input
               type="text"
               value={customNote}
@@ -196,7 +196,7 @@ export const RiderRejectionModal: React.FC<RiderRejectionModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-3 bg-[#f7f7f5] border-t border-[#e6e6e4] flex items-center justify-between gap-3">
+        <div className="p-3 bg-[#f7f7f5] border-t border-[#e2e2df] flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={onClose}

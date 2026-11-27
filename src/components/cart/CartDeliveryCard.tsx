@@ -31,14 +31,14 @@ export const CartDeliveryCard: React.FC<CartDeliveryCardProps> = ({
       {/* Card Top Line */}
       <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-black/[0.06]">
         <div className="flex items-center gap-1.5 min-w-0">
-          <span key={diningMode} className="tab-switch-pop text-[11px] font-bold text-neutral-400 uppercase tracking-wider shrink-0">
+          <span key={diningMode} className="tab-switch-pop text-[11px] font-bold text-[#A8A6A1] uppercase tracking-wider shrink-0">
             {diningMode === 'delivery'
               ? '配送路径'
               : diningMode === 'pickup'
                 ? '餐车自提'
                 : '堂食餐位'}
           </span>
-          <span aria-hidden="true" className="text-neutral-300">
+          <span aria-hidden="true" className="text-[#D3D1CB]">
             ·
           </span>
           <span className="text-xs font-bold text-[#141413] truncate">
@@ -47,8 +47,8 @@ export const CartDeliveryCard: React.FC<CartDeliveryCardProps> = ({
         </div>
 
         {isVIPActive && (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg obsidian-mesh obsidian-sheen-container text-[10px] font-bold text-amber-300 whitespace-nowrap shrink-0 border border-white/10">
-            <Zap className="w-3 h-3 text-amber-300 fill-amber-300" />
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg obsidian-mesh obsidian-sheen-container text-[10px] font-bold text-[#dcbd7e] whitespace-nowrap shrink-0 border border-white/10">
+            <Zap className="w-3 h-3 text-[#dcbd7e] fill-[#dcbd7e]" />
             <span>VIP 优先制作</span>
           </span>
         )}
@@ -60,7 +60,7 @@ export const CartDeliveryCard: React.FC<CartDeliveryCardProps> = ({
           {/* Vertical Route Rail */}
           <span
             aria-hidden="true"
-            className="route-rail-flow absolute left-[9px] top-3 bottom-7 w-px border-l border-dashed border-neutral-300"
+            className="route-rail-flow absolute left-[9px] top-3 bottom-7 w-px border-l border-dashed border-[#D3D1CB]"
           />
 
           {/* Origin Truck Point */}
@@ -72,12 +72,12 @@ export const CartDeliveryCard: React.FC<CartDeliveryCardProps> = ({
               <Navigation className="w-2.5 h-2.5" />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="text-[11px] text-neutral-500">起送点 · 餐车实时停泊</div>
+              <div className="text-[11px] text-[#8A9096]">起送点 · 餐车实时停泊</div>
               <div className="text-xs font-bold text-[#141413] mt-0.5 tabular-nums">
                 {CURRENT_TRUCK_SUMMARY.location} · 直距 {CURRENT_TRUCK_SUMMARY.distanceMeters}m
               </div>
             </div>
-            <div className="text-[11px] text-emerald-700 font-bold shrink-0 tabular-nums">
+            <div className="text-[11px] text-[#244c35] font-bold shrink-0 tabular-nums">
               约 {CURRENT_TRUCK_SUMMARY.etaMinutes}m
             </div>
           </div>
@@ -86,7 +86,7 @@ export const CartDeliveryCard: React.FC<CartDeliveryCardProps> = ({
           <div className="relative flex items-start justify-between gap-2.5 pt-2.5 border-t border-black/[0.05]">
             <span
               aria-hidden="true"
-              className="absolute -left-6 top-3 w-5 h-5 rounded-md bg-emerald-600 text-white flex items-center justify-center shadow-2xs"
+              className="absolute -left-6 top-3 w-5 h-5 rounded-md bg-[#2b593f] text-white flex items-center justify-center shadow-2xs"
             >
               <MapPin className="w-3 h-3" />
             </span>
@@ -94,22 +94,22 @@ export const CartDeliveryCard: React.FC<CartDeliveryCardProps> = ({
             {selectedAddress ? (
               <div className="min-w-0 flex-1 space-y-0.5">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-[11px] font-bold text-emerald-700">
+                  <span className="text-[11px] font-bold text-[#244c35]">
                     [{selectedAddress.tag}]
                   </span>
                   <span className="text-xs font-extrabold text-[#141413] break-words">
                     {selectedAddress.address}
                   </span>
                 </div>
-                <div className="text-[11px] text-neutral-600">
+                <div className="text-[11px] text-[#71767B]">
                   {selectedAddress.detail}
                 </div>
-                <div className="text-[11px] text-neutral-400 tabular-nums">
+                <div className="text-[11px] text-[#A8A6A1] tabular-nums">
                   {selectedAddress.name} · {selectedAddress.phone} · 备注：放前台即可
                 </div>
               </div>
             ) : (
-              <div className="text-xs text-neutral-500">尚未选择收货地址，请点击右侧修改</div>
+              <div className="text-xs text-[#8A9096]">尚未选择收货地址，请点击右侧修改</div>
             )}
 
             <button
@@ -117,7 +117,7 @@ export const CartDeliveryCard: React.FC<CartDeliveryCardProps> = ({
               onClick={onChangeAddress}
               className="h-8 px-2.5 rounded-xl border border-black/[0.08] bg-white/90 hover:bg-[#f4f4f5] text-[11px] font-bold text-[#141413] inline-flex items-center gap-1 shrink-0 tap-feedback cursor-pointer"
             >
-              <Edit3 className="w-3 h-3 text-neutral-500" />
+              <Edit3 className="w-3 h-3 text-[#8A9096]" />
               <span>修改</span>
             </button>
           </div>
@@ -134,11 +134,11 @@ export const CartDeliveryCard: React.FC<CartDeliveryCardProps> = ({
               <div className="text-xs font-extrabold text-[#141413]">
                 {CURRENT_TRUCK_SUMMARY.location} · 1 号取餐口
               </div>
-              <div className="text-[11px] text-neutral-500 flex items-center gap-1.5">
-                <Clock className="w-3 h-3 text-emerald-600 shrink-0" />
+              <div className="text-[11px] text-[#8A9096] flex items-center gap-1.5">
+                <Clock className="w-3 h-3 text-[#2b593f] shrink-0" />
                 <span>{CURRENT_TRUCK_SUMMARY.pickupWindow} · 凭取餐核对码到车直接领取</span>
               </div>
-              <div className="text-[11px] text-neutral-400 tabular-nums">
+              <div className="text-[11px] text-[#A8A6A1] tabular-nums">
                 直距餐车 {CURRENT_TRUCK_SUMMARY.distanceMeters}m · 无需收货地址
               </div>
             </div>
@@ -152,8 +152,8 @@ export const CartDeliveryCard: React.FC<CartDeliveryCardProps> = ({
             <div
               className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${
                 boundTable
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                  : 'bg-amber-50 border-amber-200 text-amber-700'
+                  ? 'bg-[#edf3ec] border-[#c4dcbc] text-[#244c35]'
+                  : 'bg-[#fdf6e3] border-[#ecd9a8] text-[#8f4d00]'
               }`}
             >
               <QrCode className="w-4 h-4" />
@@ -164,20 +164,20 @@ export const CartDeliveryCard: React.FC<CartDeliveryCardProps> = ({
                   <span className="text-sm font-black text-[#141413] tabular-nums">
                     {boundTable.code} 号桌
                   </span>
-                  <span className="text-xs font-semibold text-neutral-600">
+                  <span className="text-xs font-semibold text-[#71767B]">
                     {boundTable.zoneLabel}
                   </span>
                 </div>
-                <div className="text-[11px] text-neutral-500 tabular-nums">
+                <div className="text-[11px] text-[#8A9096] tabular-nums">
                   {boundTable.name} · 当前 {dinerCount} 位就餐 · {boundTable.serverName || '主理人派餐'}
                 </div>
               </div>
             ) : (
               <div className="min-w-0 space-y-0.5">
-                <div className="text-xs font-extrabold text-amber-800">
+                <div className="text-xs font-extrabold text-[#7a4200]">
                   尚未绑定堂食桌台
                 </div>
-                <div className="text-[11px] text-neutral-500">
+                <div className="text-[11px] text-[#8A9096]">
                   请先扫码或选择桌台，以便餐车精准派餐
                 </div>
               </div>
@@ -190,7 +190,7 @@ export const CartDeliveryCard: React.FC<CartDeliveryCardProps> = ({
             className={`h-9 px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 tap-feedback cursor-pointer ${
               boundTable
                 ? 'border border-black/[0.08] bg-white/90 hover:bg-[#f4f4f5] text-[#141413]'
-                : 'bg-[#141413] hover:bg-neutral-800 text-white'
+                : 'bg-[#141413] hover:bg-[#37352F] text-white'
             }`}
           >
             {boundTable ? '换桌 / 改人数' : '立即选桌'}

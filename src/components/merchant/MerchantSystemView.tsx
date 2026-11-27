@@ -1969,9 +1969,9 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
                     safeSetStorage('obsidian_kds_version', 'v2');
                     showToast('已切换至 V2 专属后厨出餐看板');
                   }}
-                  className="h-7 px-2.5 rounded-full bg-white hover:bg-[#FCFCFB] text-[#006494] border border-[#006494]/40 text-[11px] font-bold flex items-center gap-1 shadow-2xs cursor-pointer"
+                  className="h-7 px-2.5 rounded-full bg-white hover:bg-[#FCFCFB] text-[#3f4a5b] border border-[#3f4a5b]/40 text-[11px] font-bold flex items-center gap-1 shadow-2xs cursor-pointer"
                 >
-                  <Sparkles className="w-3 h-3 text-[#006494]" />
+                  <Sparkles className="w-3 h-3 text-[#3f4a5b]" />
                   <span>体验 V2 专属后厨副本</span>
                 </button>
               </div>

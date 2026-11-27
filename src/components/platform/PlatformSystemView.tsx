@@ -533,7 +533,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
     <div
       className={`transition duration-slow text-[#37352f] ${
         isFullscreen
-          ? 'fixed inset-0 z-50 bg-[#f9f9f7] overflow-y-auto p-2 sm:p-4 lg:p-5 pb-20'
+          ? 'fixed inset-0 z-50 bg-[#fcfcfb] overflow-y-auto p-2 sm:p-4 lg:p-5 pb-20'
           : 'w-full pb-16'
       }`}
     >
@@ -543,23 +543,23 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
           <button
             type="button"
             onClick={() => setMobileSidebarOpen(true)}
-            className="p-2 rounded-lg bg-[#f7f6f3] border border-[#e3e2de] text-neutral-800 hover:bg-neutral-200 cursor-pointer transition-colors"
+            className="p-2 rounded-lg bg-[#f7f6f3] border border-[#e3e2de] text-[#37352F] hover:bg-[#E2E2DF] cursor-pointer transition-colors"
             title="展开侧边导航菜单"
           >
             <Menu className="w-4 h-4" />
           </button>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="font-black text-xs text-[#201f1d] truncate">
+              <span className="font-black text-xs text-[#1a1a17] truncate">
                 {currentNavMeta.label}
               </span>
               {currentNavMeta.badge && (
-                <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">
+                <span className="text-[9px] tabular-nums px-1.5 py-0.2 rounded bg-[#dfe9dc] text-[#1f4230] font-bold">
                   {currentNavMeta.badge.text}
                 </span>
               )}
             </div>
-            <div className="text-[10px] text-neutral-400 font-mono">黑曜石平台总控 · 侧边中枢</div>
+            <div className="text-[10px] text-[#A8A6A1] tabular-nums">黑曜石平台总控 · 侧边中枢</div>
           </div>
         </div>
 
@@ -568,7 +568,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
             <button
               type="button"
               onClick={() => onSelectRole('customer')}
-              className="px-2 py-1 bg-[#201f1d] hover:bg-black text-white rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1 shadow-2xs shrink-0"
+              className="px-2 py-1 bg-[#1a1a17] hover:bg-black text-white rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1 shadow-2xs shrink-0"
               title="返回前台顾客点餐"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-white" />
@@ -578,7 +578,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
           <button
             type="button"
             onClick={handleToggleFullscreen}
-            className="p-2 rounded-lg bg-[#f7f6f3] border border-[#e3e2de] text-neutral-700 hover:bg-neutral-200 cursor-pointer"
+            className="p-2 rounded-lg bg-[#f7f6f3] border border-[#e3e2de] text-[#5A5854] hover:bg-[#E2E2DF] cursor-pointer"
             title={isFullscreen ? '退出全屏' : '全屏显示'}
           >
             {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -595,7 +595,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
           }`}
         >
           {/* Sidebar Header */}
-          <div className="pb-2.5 border-b border-[#f1f1ef] flex items-center justify-between gap-1.5">
+          <div className="pb-2.5 border-b border-[#f6f6f4] flex items-center justify-between gap-1.5">
             {!isSidebarCollapsed && (
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-8 h-8 rounded-lg bg-[#2b593f] text-white flex items-center justify-center font-black shrink-0 shadow-2xs">
@@ -603,12 +603,12 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1">
-                    <h2 className="text-xs font-black text-[#201f1d] truncate">黑曜石总控</h2>
-                    <span className="text-[8.5px] font-mono font-bold px-1 py-0.2 rounded bg-[#eef4f0] text-[#2b593f] border border-[#d2e4d7]">
+                    <h2 className="text-xs font-black text-[#1a1a17] truncate">黑曜石总控</h2>
+                    <span className="text-[8.5px] tabular-nums font-bold px-1 py-0.2 rounded bg-[#eef4f0] text-[#2b593f] border border-[#d2e4d7]">
                       HUB
                     </span>
                   </div>
-                  <div className="text-[10px] text-neutral-400 font-mono truncate">
+                  <div className="text-[10px] text-[#A8A6A1] tabular-nums truncate">
                     ap-shanghai · 调度台
                   </div>
                 </div>
@@ -626,7 +626,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectRole('customer')}
-                  className="px-2 py-1 bg-[#201f1d] hover:bg-black text-white rounded-[4px] text-xs font-bold transition cursor-pointer flex items-center gap-1 shadow-2xs shrink-0"
+                  className="px-2 py-1 bg-[#1a1a17] hover:bg-black text-white rounded-[4px] text-xs font-bold transition cursor-pointer flex items-center gap-1 shadow-2xs shrink-0"
                   title="返回前台顾客点餐"
                 >
                   <ArrowLeft className="w-3 h-3 text-white" />
@@ -637,7 +637,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
               <button
                 type="button"
                 onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-                className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-[#f7f6f3] border border-transparent hover:border-[#e3e2de] cursor-pointer transition-colors"
+                className="p-1.5 rounded-lg text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#f7f6f3] border border-transparent hover:border-[#e3e2de] cursor-pointer transition-colors"
                 title={isSidebarCollapsed ? '展开侧边菜单' : '折叠为极简图标侧边栏'}
               >
                 {isSidebarCollapsed ? <PanelLeft className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
@@ -649,19 +649,19 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
           {!isSidebarCollapsed && (
             <div className="pt-2 pb-1">
               <div className="relative">
-                <Search className="w-3 h-3 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-3 h-3 text-[#A8A6A1] absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="搜索功能模块..."
                   value={sidebarFilterQuery}
                   onChange={(e) => setSidebarFilterQuery(e.target.value)}
-                  className="w-full pl-7 pr-7 py-1.5 text-[11px] bg-[#f7f6f3] border border-[#e3e2de] rounded-lg text-[#201f1d] focus:outline-none focus:border-black font-medium"
+                  className="w-full pl-7 pr-7 py-1.5 text-[11px] bg-[#f7f6f3] border border-[#e3e2de] rounded-lg text-[#1a1a17] focus:outline-none focus:border-black font-medium"
                 />
                 {sidebarFilterQuery && (
                   <button
                     type="button"
                     onClick={() => setSidebarFilterQuery('')}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-[#A8A6A1] hover:text-[#71767B]"
                   >
                     <X className="w-3 h-3" />
                   </button>
@@ -675,7 +675,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
             {groupedNavItems.map((group) => (
               <div key={group.groupKey} className="space-y-1">
                 {!isSidebarCollapsed && (
-                  <div className="px-2 pt-1 pb-0.5 text-[9.5px] font-bold font-mono tracking-wider text-neutral-400 uppercase">
+                  <div className="px-2 pt-1 pb-0.5 text-[9.5px] font-bold tabular-nums tracking-wider text-[#A8A6A1] uppercase">
                     {group.groupTitle}
                   </div>
                 )}
@@ -700,7 +700,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                         <div className="flex items-center gap-2.5 min-w-0">
                           <IconComp
                             className={`w-4 h-4 shrink-0 ${
-                              isActive ? 'text-emerald-400' : 'text-neutral-500'
+                              isActive ? 'text-[#7fae76]' : 'text-[#8A9096]'
                             }`}
                           />
                           {!isSidebarCollapsed && (
@@ -710,14 +710,14 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
 
                         {!isSidebarCollapsed && item.badge && (
                           <span
-                            className={`text-[9px] font-mono px-1.5 py-0.2 rounded font-bold shrink-0 ${
+                            className={`text-[9px] tabular-nums px-1.5 py-0.2 rounded font-bold shrink-0 ${
                               isActive
                                 ? 'bg-white/20 text-white'
                                 : item.badge.type === 'live'
-                                ? 'bg-emerald-100 text-emerald-800'
+                                ? 'bg-[#dfe9dc] text-[#1f4230]'
                                 : item.badge.type === 'alert'
-                                ? 'bg-rose-100 text-rose-800'
-                                : 'bg-[#e8e7e3] text-neutral-700'
+                                ? 'bg-[#f7dcda] text-[#751010]'
+                                : 'bg-[#e8e7e3] text-[#5A5854]'
                             }`}
                           >
                             {item.badge.text}
@@ -732,27 +732,27 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
           </div>
 
           {/* Sidebar Footer: Metrics & Status */}
-          <div className="pt-2.5 border-t border-[#f1f1ef] space-y-2 shrink-0">
+          <div className="pt-2.5 border-t border-[#f6f6f4] space-y-2 shrink-0">
             {!isSidebarCollapsed && (
               <div className="bg-[#f7f6f3] p-2 rounded-lg border border-[#e3e2de] text-[10px] space-y-1">
-                <div className="flex justify-between items-center text-neutral-500">
+                <div className="flex justify-between items-center text-[#8A9096]">
                   <span>在营餐车:</span>
-                  <span className="font-mono font-bold text-neutral-800">{merchants.length} 辆</span>
+                  <span className="tabular-nums font-bold text-[#37352F]">{merchants.length} 辆</span>
                 </div>
-                <div className="flex justify-between items-center text-neutral-500">
+                <div className="flex justify-between items-center text-[#8A9096]">
                   <span>平台抽佣:</span>
-                  <span className="font-mono font-bold text-[#2b593f]">¥{financeSummary.totalPlatformCommission.toFixed(1)}</span>
+                  <span className="tabular-nums font-bold text-[#2b593f]">¥{financeSummary.totalPlatformCommission.toFixed(1)}</span>
                 </div>
-                <div className="flex justify-between items-center text-neutral-500">
+                <div className="flex justify-between items-center text-[#8A9096]">
                   <span>平均 SLA:</span>
-                  <span className="font-mono font-bold text-neutral-800">{formatSlaDuration(slaSummary.avgResponseTimeSec)}</span>
+                  <span className="tabular-nums font-bold text-[#37352F]">{formatSlaDuration(slaSummary.avgResponseTimeSec)}</span>
                 </div>
               </div>
             )}
 
             <div className={`flex items-center ${isSidebarCollapsed ? 'justify-center' : 'justify-between'} gap-1.5`}>
-              <div className={`flex items-center gap-1.5 text-[10px] text-neutral-500 ${isSidebarCollapsed ? 'hidden' : 'flex'}`}>
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <div className={`flex items-center gap-1.5 text-[10px] text-[#8A9096] ${isSidebarCollapsed ? 'hidden' : 'flex'}`}>
+                <span className="w-2 h-2 rounded-full bg-[#4d7a45] animate-pulse" />
                 <span className="truncate">腾讯云上海节点 正常</span>
               </div>
 
@@ -761,8 +761,8 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                 onClick={handleToggleFullscreen}
                 className={`p-1.5 rounded-lg border text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
                   isFullscreen
-                    ? 'bg-emerald-600 text-white border-emerald-700'
-                    : 'bg-white hover:bg-[#f7f6f3] text-neutral-700 border-[#d3d1cb]'
+                    ? 'bg-[#2b593f] text-white border-[#244c35]'
+                    : 'bg-white hover:bg-[#f7f6f3] text-[#5A5854] border-[#d3d1cb]'
                 }`}
                 title={isFullscreen ? '退出全屏' : '全屏显示'}
               >
@@ -791,20 +791,20 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                 transition={{ type: 'spring', damping: 25, stiffness: 280 }}
                 className="absolute left-0 top-0 bottom-0 w-72 bg-white p-4 flex flex-col shadow-2xl z-10"
               >
-                <div className="flex items-center justify-between pb-3 border-b border-[#f1f1ef]">
+                <div className="flex items-center justify-between pb-3 border-b border-[#f6f6f4]">
                   <div className="flex items-center gap-2">
                     <div className="w-8 h-8 rounded-lg bg-[#2b593f] text-white flex items-center justify-center font-black">
                       <Building2 className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="text-xs font-black text-neutral-900">黑曜石平台总控</h3>
-                      <p className="text-[10px] text-neutral-400 font-mono">Platform Master Hub</p>
+                      <h3 className="text-xs font-black text-[#111827]">黑曜石平台总控</h3>
+                      <p className="text-[10px] text-[#A8A6A1] tabular-nums">Platform Master Hub</p>
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => setMobileSidebarOpen(false)}
-                    className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-[#f7f6f3]"
+                    className="p-1.5 rounded-lg text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#f7f6f3]"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -813,7 +813,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                 <div className="flex-1 overflow-y-auto py-3 space-y-3">
                   {groupedNavItems.map((group) => (
                     <div key={group.groupKey} className="space-y-1">
-                      <div className="text-[10px] font-bold font-mono text-neutral-400 uppercase px-2">
+                      <div className="text-[10px] font-bold tabular-nums text-[#A8A6A1] uppercase px-2">
                         {group.groupTitle}
                       </div>
                       <div className="space-y-0.5">
@@ -831,17 +831,17 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                               className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition ${
                                 isActive
                                   ? 'bg-[#1a1a17] text-white shadow-2xs font-bold'
-                                  : 'text-neutral-700 hover:bg-[#f7f6f3]'
+                                  : 'text-[#5A5854] hover:bg-[#f7f6f3]'
                               }`}
                             >
                               <div className="flex items-center gap-2.5">
-                                <IconComp className={`w-4 h-4 ${isActive ? 'text-emerald-400' : 'text-neutral-500'}`} />
+                                <IconComp className={`w-4 h-4 ${isActive ? 'text-[#7fae76]' : 'text-[#8A9096]'}`} />
                                 <span className="text-[12px]">{item.label}</span>
                               </div>
                               {item.badge && (
                                 <span
-                                  className={`text-[9.5px] font-mono px-1.5 py-0.2 rounded font-bold ${
-                                    isActive ? 'bg-white/20 text-white' : 'bg-neutral-100 text-neutral-700'
+                                  className={`text-[9.5px] tabular-nums px-1.5 py-0.2 rounded font-bold ${
+                                    isActive ? 'bg-white/20 text-white' : 'bg-[#F6F6F4] text-[#5A5854]'
                                   }`}
                                 >
                                   {item.badge.text}
@@ -855,10 +855,10 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                   ))}
                 </div>
 
-                <div className="pt-3 border-t border-[#f1f1ef]">
-                  <div className="text-[11px] text-neutral-500 flex justify-between items-center mb-2">
+                <div className="pt-3 border-t border-[#f6f6f4]">
+                  <div className="text-[11px] text-[#8A9096] flex justify-between items-center mb-2">
                     <span>全网在营餐车: {merchants.length} 辆</span>
-                    <span className="text-emerald-700 font-bold">¥{financeSummary.totalPlatformCommission.toFixed(1)}</span>
+                    <span className="text-[#244c35] font-bold">¥{financeSummary.totalPlatformCommission.toFixed(1)}</span>
                   </div>
                   <button
                     type="button"
@@ -866,7 +866,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                       handleToggleFullscreen();
                       setMobileSidebarOpen(false);
                     }}
-                    className="w-full py-2 rounded-lg bg-neutral-100 text-neutral-800 text-xs font-bold text-center"
+                    className="w-full py-2 rounded-lg bg-[#F6F6F4] text-[#37352F] text-xs font-bold text-center"
                   >
                     {isFullscreen ? '退出全屏模式' : '进入全屏大屏模式'}
                   </button>
@@ -881,22 +881,22 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
           {/* 顶部紧凑面包屑导航与状态指示条 */}
           <div className="bg-white border border-[#e9e9e7] rounded-xl px-3.5 py-2.5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-7 h-7 rounded-lg bg-[#f7f6f3] text-neutral-800 border border-[#e3e2de] flex items-center justify-center shrink-0">
-                {React.createElement(currentNavMeta.icon, { className: 'w-4 h-4 text-emerald-700' })}
+              <div className="w-7 h-7 rounded-lg bg-[#f7f6f3] text-[#37352F] border border-[#e3e2de] flex items-center justify-center shrink-0">
+                {React.createElement(currentNavMeta.icon, { className: 'w-4 h-4 text-[#244c35]' })}
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-xs font-black text-[#201f1d]">{currentNavMeta.label}</span>
-                  <span className="text-[9.5px] font-mono px-1.5 py-0.2 rounded bg-neutral-100 text-neutral-600 border border-neutral-200">
+                  <span className="text-xs font-black text-[#1a1a17]">{currentNavMeta.label}</span>
+                  <span className="text-[9.5px] tabular-nums px-1.5 py-0.2 rounded bg-[#F6F6F4] text-[#71767B] border border-[#E2E2DF]">
                     {currentNavMeta.enLabel}
                   </span>
                   {currentNavMeta.badge && (
-                    <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">
+                    <span className="text-[9px] tabular-nums px-1.5 py-0.2 rounded bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc] font-bold">
                       {currentNavMeta.badge.text}
                     </span>
                   )}
                 </div>
-                <div className="text-[10.5px] text-neutral-500 line-clamp-1">
+                <div className="text-[10.5px] text-[#8A9096] line-clamp-1">
                   {currentNavMeta.description}
                 </div>
               </div>
@@ -904,12 +904,12 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
 
             {/* Quick module stats */}
             <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
-              <div className="text-[11px] text-neutral-500 font-mono hidden md:flex items-center gap-2 bg-[#f7f6f3] px-2.5 py-1 rounded-md border border-[#e3e2de]">
-                <span>商户: <b className="text-neutral-900">{merchants.length}</b></span>
-                <span className="text-neutral-300">|</span>
+              <div className="text-[11px] text-[#8A9096] tabular-nums hidden md:flex items-center gap-2 bg-[#f7f6f3] px-2.5 py-1 rounded-md border border-[#e3e2de]">
+                <span>商户: <b className="text-[#111827]">{merchants.length}</b></span>
+                <span className="text-[#D3D1CB]">|</span>
                 <span>抽佣: <b className="text-[#2b593f]">¥{financeSummary.totalPlatformCommission.toFixed(0)}</b></span>
-                <span className="text-neutral-300">|</span>
-                <span>SLA: <b className="text-neutral-900">{formatSlaDuration(slaSummary.avgResponseTimeSec)}</b></span>
+                <span className="text-[#D3D1CB]">|</span>
+                <span>SLA: <b className="text-[#111827]">{formatSlaDuration(slaSummary.avgResponseTimeSec)}</b></span>
               </div>
             </div>
           </div>
@@ -975,21 +975,21 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
               
               // Load percentage
               const loadPercent = Math.min(100, Math.round((cookingOrders.length / 5) * 100));
-              const loadColor = loadPercent > 70 ? 'text-rose-600 bg-rose-50 border-rose-200' : loadPercent > 40 ? 'text-amber-600 bg-amber-50 border-amber-200' : 'text-emerald-600 bg-emerald-50 border-emerald-200';
+              const loadColor = loadPercent > 70 ? 'text-[#a01616] bg-[#fdf0ef] border-[#f0c9c6]' : loadPercent > 40 ? 'text-[#a85b00] bg-[#fdf6e3] border-[#ecd9a8]' : 'text-[#2b593f] bg-[#edf3ec] border-[#c4dcbc]';
 
               return (
                 <div
                   key={truckConfig.id}
-                  className="bg-white rounded-xl border border-[#e9e9e7] p-3.5 space-y-3 shadow-2xs hover:border-neutral-400 transition relative overflow-hidden"
+                  className="bg-white rounded-xl border border-[#e9e9e7] p-3.5 space-y-3 shadow-2xs hover:border-[#A8A6A1] transition relative overflow-hidden"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#006d36] flex items-center justify-center font-black">
+                      <div className="w-8 h-8 rounded-lg bg-[#edf3ec] text-[#2b593f] flex items-center justify-center font-black">
                         <Truck className="w-4 h-4" />
                       </div>
                       <div>
-                        <h3 className="font-bold text-xs sm:text-sm text-[#201f1d]">{truckConfig.name}</h3>
-                        <span className="text-[10px] text-neutral-500 font-mono">ID: {truckConfig.id} · {truckConfig.locationName}</span>
+                        <h3 className="font-bold text-xs sm:text-sm text-[#1a1a17]">{truckConfig.name}</h3>
+                        <span className="text-[10px] text-[#8A9096] tabular-nums">ID: {truckConfig.id} · {truckConfig.locationName}</span>
                       </div>
                     </div>
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${loadColor}`}>
@@ -997,27 +997,27 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-1.5 bg-[#fbfbfa] p-2 rounded-lg border border-neutral-100 text-center">
+                  <div className="grid grid-cols-3 gap-1.5 bg-[#fcfcfb] p-2 rounded-lg border border-[#F6F6F4] text-center">
                     <div>
-                      <span className="text-[10px] text-neutral-500 block">在烹/待做</span>
-                      <span className="font-mono font-black text-sm text-neutral-900">{cookingOrders.length} 单</span>
+                      <span className="text-[10px] text-[#8A9096] block">在烹/待做</span>
+                      <span className="tabular-nums font-black text-sm text-[#111827]">{cookingOrders.length} 单</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-neutral-500 block">配送中</span>
-                      <span className="font-mono font-black text-sm text-blue-600">{deliveringOrders.length} 单</span>
+                      <span className="text-[10px] text-[#8A9096] block">配送中</span>
+                      <span className="tabular-nums font-black text-sm text-[#1a4d88]">{deliveringOrders.length} 单</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-neutral-500 block">今日营业额</span>
-                      <span className="font-black text-sm text-[#006d36]">¥{totalRevenue.toFixed(0)}</span>
+                      <span className="text-[10px] text-[#8A9096] block">今日营业额</span>
+                      <span className="font-black text-sm text-[#2b593f]">¥{totalRevenue.toFixed(0)}</span>
                     </div>
                   </div>
 
-                  <div className="text-[11px] text-neutral-600 flex items-center justify-between border-t border-neutral-100 pt-2">
+                  <div className="text-[11px] text-[#71767B] flex items-center justify-between border-t border-[#F6F6F4] pt-2">
                     <span className="flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-neutral-400" />
+                      <MapPin className="w-3.5 h-3.5 text-[#A8A6A1]" />
                       <span>覆盖半径: {truckConfig.deliveryRadiusKm} km</span>
                     </span>
-                    <span className="text-emerald-700 font-bold">
+                    <span className="text-[#244c35] font-bold">
                       SLA达标率 99.2%
                     </span>
                   </div>
@@ -1030,15 +1030,15 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
           <div className="bg-white rounded-xl border border-[#e9e9e7] p-3 sm:p-4 space-y-3 shadow-2xs">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div>
-                <h3 className="font-black text-xs sm:text-sm text-[#201f1d] flex items-center gap-1.5">
-                  <ArrowRightLeft className="w-4 h-4 text-emerald-600" />
+                <h3 className="font-black text-xs sm:text-sm text-[#1a1a17] flex items-center gap-1.5">
+                  <ArrowRightLeft className="w-4 h-4 text-[#2b593f]" />
                   <span>跨餐车在单调度与应急调拨中心</span>
                 </h3>
-                <p className="text-[11px] text-neutral-500">
+                <p className="text-[11px] text-[#8A9096]">
                   当某辆餐车后厨爆单超负荷或临时检修时，平台总控可一键将未完成订单改派至临近餐车协同备餐
                 </p>
               </div>
-              <span className="text-[11px] font-mono bg-neutral-100 text-neutral-600 px-2 py-0.5 rounded">
+              <span className="text-[11px] tabular-nums bg-[#F6F6F4] text-[#71767B] px-2 py-0.5 rounded">
                 活跃待制/在单: {orders.filter((o) => o.status === 'pending' || o.status === 'ready' || o.status === 'delivering').length} 笔
               </span>
             </div>
@@ -1046,7 +1046,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#fbfbfa] border-b border-[#e9e9e7] text-[#787774] font-medium">
+                  <tr className="bg-[#fcfcfb] border-b border-[#e9e9e7] text-[#71767b] font-medium">
                     <th className="py-2.5 px-3">订单号 / 顾客</th>
                     <th className="py-2.5 px-3">当前所属餐车</th>
                     <th className="py-2.5 px-3">餐品内容</th>
@@ -1055,29 +1055,29 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                     <th className="py-2.5 px-3 text-right">跨车调度操作</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f1f1ef]">
+                <tbody className="divide-y divide-[#f6f6f4]">
                   {orders.filter((o) => o.status === 'pending' || o.status === 'ready' || o.status === 'delivering').map((order, idx) => {
                     const currentTruckName = order.truckName || (order.truckId === 'truck-02' ? '02号·科技园分舵' : order.truckId === 'truck-03' ? '03号·滨江潮玩站' : '01号·大悦城旗舰车');
                     return (
                       <tr key={`dispatch-${order.id || order.orderNo || idx}-${idx}`} className="hover:bg-[#f7f6f3] transition-colors">
                         <td className="py-2.5 px-3">
-                          <div className="font-mono font-bold text-neutral-900">{order.orderNo}</div>
-                          <div className="text-[10.5px] text-neutral-500">{order.customerName} ({order.userPhone || (order as any).customerPhone || '138****8899'})</div>
+                          <div className="tabular-nums font-bold text-[#111827]">{order.orderNo}</div>
+                          <div className="text-[10.5px] text-[#8A9096]">{order.customerName} ({order.userPhone || (order as any).customerPhone || '138****8899'})</div>
                         </td>
                         <td className="py-2.5 px-3">
-                          <span className="font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 inline-flex items-center gap-1">
-                            <Truck className="w-3 h-3 text-emerald-600" />
+                          <span className="font-bold text-[#1f4230] bg-[#edf3ec] px-2 py-0.5 rounded border border-[#c4dcbc] inline-flex items-center gap-1">
+                            <Truck className="w-3 h-3 text-[#2b593f]" />
                             {currentTruckName}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 max-w-[200px] truncate text-neutral-700">
+                        <td className="py-2.5 px-3 max-w-[200px] truncate text-[#5A5854]">
                           {order.items.map((i) => `${i.name}×${i.quantity}`).join(', ')}
                         </td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-neutral-900">
+                        <td className="py-2.5 px-3 tabular-nums font-bold text-[#111827]">
                           ¥{(order.totalAmount || 0).toFixed(2)}
                         </td>
                         <td className="py-2.5 px-3">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#fdf6e3] text-[#7a4200] border border-[#ecd9a8]">
                             {order.status === 'pending' ? '待出餐' : order.status === 'ready' ? '已出餐待取' : order.status === 'delivering' ? '骑手配送中' : '处理中'}
                           </span>
                         </td>
@@ -1089,7 +1089,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                               const other = getAllTruckConfigs().find((t) => t.id !== order.truckId);
                               if (other) setTargetTruckId(other.id);
                             }}
-                            className="px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 hover:border-emerald-500 rounded text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1 shadow-2xs"
+                            className="px-2.5 py-1 bg-white hover:bg-[#edf3ec] text-[#1f4230] border border-[#a3c79a] hover:border-[#4d7a45] rounded text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1 shadow-2xs"
                           >
                             <ArrowRightLeft className="w-3 h-3" />
                             <span>改派至其他餐车</span>
@@ -1109,38 +1109,38 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
       {transferOrder && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-fast">
           <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-4 border border-[#e9e9e7] shadow-xl text-[#37352f]">
-            <div className="flex items-center justify-between pb-2 border-b border-[#f1f1ef]">
-              <div className="flex items-center gap-1.5 font-bold text-sm text-[#201f1d]">
-                <ArrowRightLeft className="w-4 h-4 text-emerald-600" />
+            <div className="flex items-center justify-between pb-2 border-b border-[#f6f6f4]">
+              <div className="flex items-center gap-1.5 font-bold text-sm text-[#1a1a17]">
+                <ArrowRightLeft className="w-4 h-4 text-[#2b593f]" />
                 <span>跨餐车应急转单调度</span>
               </div>
               <button
                 type="button"
                 onClick={() => setTransferOrder(null)}
-                className="p-1 rounded-md text-[#787774] hover:bg-[#f1f1ef] cursor-pointer"
+                className="p-1 rounded-md text-[#71767b] hover:bg-[#f6f6f4] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200 space-y-1">
-                <div className="flex justify-between text-neutral-600">
+              <div className="p-2.5 bg-[#FCFCFB] rounded-lg border border-[#E2E2DF] space-y-1">
+                <div className="flex justify-between text-[#71767B]">
                   <span>订单编号:</span>
-                  <span className="font-mono font-bold text-neutral-900">{transferOrder.orderNo}</span>
+                  <span className="tabular-nums font-bold text-[#111827]">{transferOrder.orderNo}</span>
                 </div>
-                <div className="flex justify-between text-neutral-600">
+                <div className="flex justify-between text-[#71767B]">
                   <span>当前归属餐车:</span>
-                  <span className="font-bold text-rose-700">{transferOrder.truckName || '01号·大悦城旗舰车'}</span>
+                  <span className="font-bold text-[#881313]">{transferOrder.truckName || '01号·大悦城旗舰车'}</span>
                 </div>
-                <div className="flex justify-between text-neutral-600">
+                <div className="flex justify-between text-[#71767B]">
                   <span>顾客送达地址:</span>
-                  <span className="text-neutral-800 truncate max-w-[200px]">{transferOrder.deliveryAddress || (transferOrder as any).address || '上海市静安区西藏北路166号'}</span>
+                  <span className="text-[#37352F] truncate max-w-[200px]">{transferOrder.deliveryAddress || (transferOrder as any).address || '上海市静安区西藏北路166号'}</span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-neutral-700 font-bold mb-1">选择目标接单餐车:</label>
+                <label className="block text-[#5A5854] font-bold mb-1">选择目标接单餐车:</label>
                 <div className="grid grid-cols-1 gap-1.5">
                   {getAllTruckConfigs().map((t) => {
                     const isSelected = targetTruckId === t.id;
@@ -1151,20 +1151,20 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                         onClick={() => !isCurrent && setTargetTruckId(t.id)}
                         className={`p-2.5 rounded-lg border text-left cursor-pointer transition flex items-center justify-between ${
                           isCurrent
-                            ? 'bg-neutral-100 border-neutral-200 opacity-60 cursor-not-allowed'
+                            ? 'bg-[#F6F6F4] border-[#E2E2DF] opacity-60 cursor-not-allowed'
                             : isSelected
-                            ? 'bg-emerald-50 border-emerald-400 text-emerald-950 font-bold shadow-2xs'
-                            : 'bg-white border-neutral-200 hover:border-neutral-300'
+                            ? 'bg-[#edf3ec] border-[#7fae76] text-[#16301f] font-bold shadow-2xs'
+                            : 'bg-white border-[#E2E2DF] hover:border-[#D3D1CB]'
                         }`}
                       >
                         <div>
                           <div className="font-bold text-xs">{t.name}</div>
-                          <div className="text-[10px] text-neutral-500">{t.locationName}</div>
+                          <div className="text-[10px] text-[#8A9096]">{t.locationName}</div>
                         </div>
                         {isCurrent ? (
-                          <span className="text-[10px] text-neutral-400">原出餐车</span>
+                          <span className="text-[10px] text-[#A8A6A1]">原出餐车</span>
                         ) : isSelected ? (
-                          <span className="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded">选中</span>
+                          <span className="text-[10px] bg-[#2b593f] text-white px-1.5 py-0.5 rounded">选中</span>
                         ) : null}
                       </div>
                     );
@@ -1173,27 +1173,27 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
               </div>
 
               <div>
-                <label className="block text-neutral-700 font-medium mb-1">调度调拨原因备注:</label>
+                <label className="block text-[#5A5854] font-medium mb-1">调度调拨原因备注:</label>
                 <input
                   type="text"
                   value={transferReason}
                   onChange={(e) => setTransferReason(e.target.value)}
-                  className="w-full px-2.5 py-1.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs"
+                  className="w-full px-2.5 py-1.5 bg-[#FCFCFB] border border-[#E2E2DF] rounded-lg text-xs"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-neutral-100">
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#F6F6F4]">
                 <button
                   type="button"
                   onClick={() => setTransferOrder(null)}
-                  className="px-3 py-1.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-bold rounded-lg cursor-pointer"
+                  className="px-3 py-1.5 bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] font-bold rounded-lg cursor-pointer"
                 >
                   取消
                 </button>
                 <button
                   type="button"
                   onClick={handleExecuteTransfer}
-                  className="px-4 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-lg cursor-pointer shadow-xs"
+                  className="px-4 py-1.5 bg-[#244c35] hover:bg-[#1f4230] text-white font-bold rounded-lg cursor-pointer shadow-xs"
                 >
                   确认改派调拨
                 </button>
@@ -1249,12 +1249,12 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="font-black text-xs sm:text-sm text-[#201f1d]">{m.truckName}</span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[#f7f6f3] text-[#787774] border border-[#e3e2de]">
+                        <span className="font-black text-xs sm:text-sm text-[#1a1a17]">{m.truckName}</span>
+                        <span className="text-[10px] tabular-nums px-1.5 py-0.2 rounded bg-[#f7f6f3] text-[#71767b] border border-[#e3e2de]">
                           {m.truckId}
                         </span>
                       </div>
-                      <div className="text-[11px] text-[#787774] mt-0.5 flex items-center gap-1">
+                      <div className="text-[11px] text-[#71767b] mt-0.5 flex items-center gap-1">
                         <span>{m.category}</span>
                         <span>·</span>
                         <span>{m.contactPerson} ({m.contactPhone})</span>
@@ -1266,8 +1266,8 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                       onClick={() => handleToggleStatus(m.truckId)}
                       className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold border shrink-0 transition cursor-pointer ${
                         m.status === 'active'
-                          ? 'bg-emerald-50/80 text-emerald-700 border-emerald-400'
-                          : 'bg-rose-50/80 text-rose-700 border-rose-400'
+                          ? 'bg-[#edf3ec]/80 text-[#244c35] border-[#7fae76]'
+                          : 'bg-[#fdf0ef]/80 text-[#881313] border-[#d4736d]'
                       }`}
                     >
                       {m.status === 'active' ? '正常营业' : '已暂停'}
@@ -1277,8 +1277,8 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                   {/* 3-Col Rate Metrics Matrix */}
                   <div className="grid grid-cols-3 gap-1.5 bg-[#f7f6f3] p-2 rounded-lg border border-[#e3e2de] text-center">
                     <div className="flex flex-col items-center justify-center p-1">
-                      <div className="text-[9.5px] text-[#787774] font-medium">独立抽佣率</div>
-                      <div className="font-mono font-black text-sm text-[#2b593f] mt-0.5">
+                      <div className="text-[9.5px] text-[#71767b] font-medium">独立抽佣率</div>
+                      <div className="tabular-nums font-black text-sm text-[#2b593f] mt-0.5">
                         {m.platformRatePercent.toFixed(1)}%
                       </div>
                       <div className="flex items-center gap-1 mt-1">
@@ -1302,30 +1302,30 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                     </div>
 
                     <div className="flex flex-col items-center justify-center p-1 border-x border-[#e3e2de]">
-                      <div className="text-[9.5px] text-[#787774] font-medium">技术服务费</div>
-                      <div className="font-mono font-bold text-xs sm:text-sm text-[#37352f] mt-0.5">
+                      <div className="text-[9.5px] text-[#71767b] font-medium">技术服务费</div>
+                      <div className="tabular-nums font-bold text-xs sm:text-sm text-[#37352f] mt-0.5">
                         ¥{m.fixedServiceFee.toFixed(2)}
                       </div>
-                      <div className="text-[9px] text-[#787774] mt-1.5">每单固定</div>
+                      <div className="text-[9px] text-[#71767b] mt-1.5">每单固定</div>
                     </div>
 
                     <div className="flex flex-col items-center justify-center p-1">
-                      <div className="text-[9.5px] text-[#787774] font-medium">骑手配送分成</div>
-                      <div className="font-mono font-bold text-xs sm:text-sm text-[#8f6b00] mt-0.5">
+                      <div className="text-[9.5px] text-[#71767b] font-medium">骑手配送分成</div>
+                      <div className="tabular-nums font-bold text-xs sm:text-sm text-[#8f6b00] mt-0.5">
                         {m.riderDeliverySharePercent}%
                       </div>
-                      <div className="text-[9px] text-[#787774] mt-1.5">
+                      <div className="text-[9px] text-[#71767b] mt-1.5">
                         {m.settlementCycle === 'realtime' ? '即时结算' : '每日T+1'}
                       </div>
                     </div>
                   </div>
 
                   {/* Card Bottom Actions */}
-                  <div className="flex items-center justify-end gap-2 pt-1 border-t border-[#f1f1ef]">
+                  <div className="flex items-center justify-end gap-2 pt-1 border-t border-[#f6f6f4]">
                     <button
                       type="button"
                       onClick={() => setEditingMerchant(m)}
-                      className="px-3 py-1 rounded-md bg-[#f7f6f3] border border-[#e3e2de] text-[#37352f] hover:bg-[#f1f1ef] text-xs font-bold cursor-pointer flex items-center gap-1"
+                      className="px-3 py-1 rounded-md bg-[#f7f6f3] border border-[#e3e2de] text-[#37352f] hover:bg-[#f6f6f4] text-xs font-bold cursor-pointer flex items-center gap-1"
                     >
                       <Edit2 className="w-3 h-3 text-[#2b593f]" />
                       <span>编辑详细费率与结算周期</span>
@@ -1341,7 +1341,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#fbfbfa] border-b border-[#e9e9e7] text-[#787774] font-medium">
+                  <tr className="bg-[#fcfcfb] border-b border-[#e9e9e7] text-[#71767b] font-medium">
                     <th className="py-2.5 px-3">餐车商户</th>
                     <th className="py-2.5 px-3">品类</th>
                     <th className="py-2.5 px-3">抽佣费率 (%)</th>
@@ -1352,26 +1352,26 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                     <th className="py-2.5 px-3 text-right">操作</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f1f1ef]">
+                <tbody className="divide-y divide-[#f6f6f4]">
                   {filteredMerchants.map((m) => (
                     <tr key={m.truckId} className="hover:bg-[#f7f6f3] transition-colors">
                       <td className="py-2.5 px-3">
-                        <div className="font-bold text-[#201f1d]">{m.truckName}</div>
-                        <div className="text-[11px] text-[#787774] font-mono">
+                        <div className="font-bold text-[#1a1a17]">{m.truckName}</div>
+                        <div className="text-[11px] text-[#71767b] tabular-nums">
                           ID: {m.truckId} · 联系人: {m.contactPerson} ({m.contactPhone})
                         </div>
                       </td>
-                      <td className="py-2.5 px-3 text-[#787774]">{m.category}</td>
+                      <td className="py-2.5 px-3 text-[#71767b]">{m.category}</td>
                       <td className="py-2.5 px-3">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono font-black text-sm text-[#2b593f]">
+                          <span className="tabular-nums font-black text-sm text-[#2b593f]">
                             {m.platformRatePercent.toFixed(1)}%
                           </span>
                           <div className="flex items-center gap-0.5">
                             <button
                               type="button"
                               onClick={() => handleQuickRateAdjust(m.truckId, -0.5)}
-                              className="w-5 h-5 rounded-[2px] bg-[#f1f1ef] hover:bg-[#e3e2de] text-[#37352f] flex items-center justify-center font-bold text-[10px] cursor-pointer"
+                              className="w-5 h-5 rounded-[2px] bg-[#f6f6f4] hover:bg-[#e3e2de] text-[#37352f] flex items-center justify-center font-bold text-[10px] cursor-pointer"
                               title="下调 0.5%"
                             >
                               -
@@ -1379,7 +1379,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                             <button
                               type="button"
                               onClick={() => handleQuickRateAdjust(m.truckId, 0.5)}
-                              className="w-5 h-5 rounded-[2px] bg-[#f1f1ef] hover:bg-[#e3e2de] text-[#37352f] flex items-center justify-center font-bold text-[10px] cursor-pointer"
+                              className="w-5 h-5 rounded-[2px] bg-[#f6f6f4] hover:bg-[#e3e2de] text-[#37352f] flex items-center justify-center font-bold text-[10px] cursor-pointer"
                               title="上调 0.5%"
                             >
                               +
@@ -1388,9 +1388,9 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                         </div>
                       </td>
                       <td className="py-2.5 px-3 text-[#37352f]">¥{m.fixedServiceFee.toFixed(2)} / 单</td>
-                      <td className="py-2.5 px-3 font-mono text-[#8f6b00]">{m.riderDeliverySharePercent}%</td>
+                      <td className="py-2.5 px-3 tabular-nums text-[#8f6b00]">{m.riderDeliverySharePercent}%</td>
                       <td className="py-2.5 px-3">
-                        <span className="px-1.5 py-0.5 rounded-[2px] bg-[#f7f6f3] border border-[#e3e2de] text-[11px] text-[#787774]">
+                        <span className="px-1.5 py-0.5 rounded-[2px] bg-[#f7f6f3] border border-[#e3e2de] text-[11px] text-[#71767b]">
                           {m.settlementCycle === 'realtime' ? '即时结算' : m.settlementCycle === 'daily' ? '每日T+1' : '每周'}
                         </span>
                       </td>
@@ -1411,7 +1411,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setEditingMerchant(m)}
-                          className="px-2.5 py-1 rounded-[3px] bg-[#f7f6f3] border border-[#e3e2de] text-[#37352f] hover:bg-[#f1f1ef] text-xs font-semibold cursor-pointer"
+                          className="px-2.5 py-1 rounded-[3px] bg-[#f7f6f3] border border-[#e3e2de] text-[#37352f] hover:bg-[#f6f6f4] text-xs font-semibold cursor-pointer"
                         >
                           编辑费率
                         </button>
@@ -1430,14 +1430,14 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
           {/* Global Commission Settings */}
           <div className="lg:col-span-1 bg-white p-3.5 sm:p-4 rounded-xl border border-[#e9e9e7] shadow-2xs space-y-3.5">
-            <div className="flex items-center gap-2 pb-2 border-b border-[#f1f1ef]">
+            <div className="flex items-center gap-2 pb-2 border-b border-[#f6f6f4]">
               <Percent className="w-4 h-4 text-[#2b593f]" />
-              <h3 className="text-xs sm:text-sm font-bold text-[#201f1d]">平台全局默认抽佣规则</h3>
+              <h3 className="text-xs sm:text-sm font-bold text-[#1a1a17]">平台全局默认抽佣规则</h3>
             </div>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-[#787774] mb-1 font-medium">默认抽佣费率 (%)</label>
+                <label className="block text-[#71767b] mb-1 font-medium">默认抽佣费率 (%)</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="number"
@@ -1446,14 +1446,14 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                     max="30"
                     value={globalSettings.defaultPlatformRatePercent}
                     onChange={(e) => setGlobalSettings({ ...globalSettings, defaultPlatformRatePercent: Number(e.target.value) })}
-                    className="flex-1 px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg font-mono text-sm font-bold text-[#37352f]"
+                    className="flex-1 px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg tabular-nums text-sm font-bold text-[#37352f]"
                   />
-                  <span className="font-mono text-[#787774] font-bold">%</span>
+                  <span className="tabular-nums text-[#71767b] font-bold">%</span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-[#787774] mb-1 font-medium">固定单笔技术服务费 (元)</label>
+                <label className="block text-[#71767b] mb-1 font-medium">固定单笔技术服务费 (元)</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="number"
@@ -1461,14 +1461,14 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                     min="0"
                     value={globalSettings.defaultFixedServiceFee}
                     onChange={(e) => setGlobalSettings({ ...globalSettings, defaultFixedServiceFee: Number(e.target.value) })}
-                    className="flex-1 px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg font-mono text-sm font-bold text-[#37352f]"
+                    className="flex-1 px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg tabular-nums text-sm font-bold text-[#37352f]"
                   />
-                  <span className="font-mono text-[#787774]">元/单</span>
+                  <span className="tabular-nums text-[#71767b]">元/单</span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-[#787774] mb-1 font-medium">骑手配送赏金分成占比 (%)</label>
+                <label className="block text-[#71767b] mb-1 font-medium">骑手配送赏金分成占比 (%)</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="number"
@@ -1477,9 +1477,9 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                     max="100"
                     value={globalSettings.defaultRiderSharePercent}
                     onChange={(e) => setGlobalSettings({ ...globalSettings, defaultRiderSharePercent: Number(e.target.value) })}
-                    className="flex-1 px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg font-mono text-sm font-bold text-[#37352f]"
+                    className="flex-1 px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg tabular-nums text-sm font-bold text-[#37352f]"
                   />
-                  <span className="font-mono text-[#787774] font-bold">%</span>
+                  <span className="tabular-nums text-[#71767b] font-bold">%</span>
                 </div>
               </div>
 
@@ -1498,19 +1498,19 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
 
           {/* Revenue Split Simulator */}
           <div className="lg:col-span-2 bg-white p-3.5 sm:p-4 rounded-xl border border-[#e9e9e7] shadow-2xs space-y-3.5">
-            <div className="flex items-center justify-between pb-2 border-b border-[#f1f1ef]">
+            <div className="flex items-center justify-between pb-2 border-b border-[#f6f6f4]">
               <div className="flex items-center gap-2">
-                <Calculator className="w-4 h-4 text-[#d97706]" />
-                <h3 className="text-xs sm:text-sm font-bold text-[#201f1d]">每单抽佣与分账实时仿真测算器</h3>
+                <Calculator className="w-4 h-4 text-[#c26d00]" />
+                <h3 className="text-xs sm:text-sm font-bold text-[#1a1a17]">每单抽佣与分账实时仿真测算器</h3>
               </div>
-              <span className="text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-[#fbf3db] text-[#8f6b00] border border-[#f5e6b3]">
+              <span className="text-[9.5px] tabular-nums px-1.5 py-0.5 rounded bg-[#fbf3db] text-[#8f6b00] border border-[#f5e6b3]">
                 DYNAMIC SPLIT ENGINE
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
               <div>
-                <label className="block text-[#787774] mb-1 font-medium">选择测算餐车商户</label>
+                <label className="block text-[#71767b] mb-1 font-medium">选择测算餐车商户</label>
                 <select
                   value={simulatedSelectedTruckId}
                   onChange={(e) => setSimulatedSelectedTruckId(e.target.value)}
@@ -1525,7 +1525,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
               </div>
 
               <div>
-                <label className="block text-[#787774] mb-1 font-medium">输入模拟订单实付金额 (元)</label>
+                <label className="block text-[#71767b] mb-1 font-medium">输入模拟订单实付金额 (元)</label>
                 <input
                   type="number"
                   step="1"
@@ -1533,7 +1533,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                   max="1000"
                   value={simulatedAmount}
                   onChange={(e) => setSimulatedAmount(Number(e.target.value))}
-                  className="w-full px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg font-mono font-black text-sm text-[#201f1d]"
+                  className="w-full px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg tabular-nums font-black text-sm text-[#1a1a17]"
                 />
               </div>
             </div>
@@ -1542,7 +1542,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 pt-1">
               <div className="p-3 rounded-lg bg-[#eef4f0] border border-[#d2e4d7] text-center">
                 <div className="text-[11px] text-[#2b593f] font-bold">商户实际应得货款</div>
-                <div className="text-base sm:text-xl font-mono font-black text-[#2b593f] mt-1">
+                <div className="text-base sm:text-xl tabular-nums font-black text-[#2b593f] mt-1">
                   ¥{simulationResult.merchantNetPayout.toFixed(2)}
                 </div>
                 <div className="text-[10px] text-[#2b593f]/80 mt-0.5">占比 {((simulationResult.merchantNetPayout / (simulationResult.totalAmount || 1)) * 100).toFixed(1)}%</div>
@@ -1550,18 +1550,18 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
 
               <div className="p-3 rounded-lg bg-[#fbf3db] border border-[#f5e6b3] text-center">
                 <div className="text-[11px] text-[#8f6b00] font-bold">骑手专送赏金酬劳</div>
-                <div className="text-base sm:text-xl font-mono font-black text-[#8f6b00] mt-1">
+                <div className="text-base sm:text-xl tabular-nums font-black text-[#8f6b00] mt-1">
                   ¥{simulationResult.riderDeliveryFee.toFixed(2)}
                 </div>
                 <div className="text-[10px] text-[#8f6b00]/80 mt-0.5">专送补贴已发放</div>
               </div>
 
               <div className="p-3 rounded-lg bg-[#f7f6f3] border border-[#e3e2de] text-center">
-                <div className="text-[11px] text-[#787774] font-bold">平台净抽佣收入</div>
-                <div className="text-base sm:text-xl font-mono font-black text-[#201f1d] mt-1">
+                <div className="text-[11px] text-[#71767b] font-bold">平台净抽佣收入</div>
+                <div className="text-base sm:text-xl tabular-nums font-black text-[#1a1a17] mt-1">
                   ¥{simulationResult.platformCommission.toFixed(2)}
                 </div>
-                <div className="text-[10px] text-[#787774] mt-0.5">含服务费 ¥{simulationResult.fixedFeeUsed.toFixed(2)}</div>
+                <div className="text-[10px] text-[#71767b] mt-0.5">含服务费 ¥{simulationResult.fixedFeeUsed.toFixed(2)}</div>
               </div>
             </div>
           </div>
@@ -1583,15 +1583,15 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
       {activeTab === 'finance' && (
         <div className="space-y-3">
           <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#e9e9e7] shadow-2xs">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-[#f1f1ef]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-[#f6f6f4]">
               <div>
-                <h3 className="text-xs sm:text-sm font-bold text-[#201f1d]">每单分账对账与清算流转日志</h3>
-                <p className="text-[11px] sm:text-xs text-[#787774] mt-0.5">实时记录每一笔订单的商户净入、骑手赏金与平台佣金划扣明细</p>
+                <h3 className="text-xs sm:text-sm font-bold text-[#1a1a17]">每单分账对账与清算流转日志</h3>
+                <p className="text-[11px] sm:text-xs text-[#71767b] mt-0.5">实时记录每一笔订单的商户净入、骑手赏金与平台佣金划扣明细</p>
               </div>
               <button
                 type="button"
                 onClick={handleExportFinanceCsv}
-                className="w-full sm:w-auto px-3 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] text-[#37352f] text-xs font-bold rounded-lg hover:bg-[#f1f1ef] flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                className="w-full sm:w-auto px-3 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] text-[#37352f] text-xs font-bold rounded-lg hover:bg-[#f6f6f4] flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5 text-[#2b593f]" />
                 <span>导出结算账单</span>
@@ -1605,22 +1605,22 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                 const split = calculateOrderCommissionSplit(ord, matchedMerchant);
 
                 return (
-                  <div key={`fin-card-${ord.id || ord.orderNo || idx}-${idx}`} className="p-3 rounded-lg bg-[#fbfbfa] border border-[#e9e9e7] space-y-2">
+                  <div key={`fin-card-${ord.id || ord.orderNo || idx}-${idx}`} className="p-3 rounded-lg bg-[#fcfcfb] border border-[#e9e9e7] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono font-black text-xs text-[#201f1d]">{ord.orderNo}</span>
+                      <span className="tabular-nums font-black text-xs text-[#1a1a17]">{ord.orderNo}</span>
                       <span className="px-1.5 py-0.2 rounded bg-[#eef4f0] text-[#2b593f] border border-[#d2e4d7] text-[10px] font-bold">
                         已自动清算
                       </span>
                     </div>
 
-                    <div className="text-[11px] text-[#787774]">
+                    <div className="text-[11px] text-[#71767b]">
                       餐车: <strong className="text-[#37352f]">{ord.truckName}</strong>
                     </div>
 
-                    <div className="grid grid-cols-4 gap-1 pt-1.5 border-t border-[#f1f1ef] text-center text-[10px]">
+                    <div className="grid grid-cols-4 gap-1 pt-1.5 border-t border-[#f6f6f4] text-center text-[10px]">
                       <div>
-                        <div className="text-[#787774]">食客实付</div>
-                        <div className="font-bold text-[#201f1d] mt-0.5">¥{ord.totalAmount.toFixed(2)}</div>
+                        <div className="text-[#71767b]">食客实付</div>
+                        <div className="font-bold text-[#1a1a17] mt-0.5">¥{ord.totalAmount.toFixed(2)}</div>
                       </div>
                       <div>
                         <div className="text-[#2b593f] font-medium">商户应结</div>
@@ -1631,8 +1631,8 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                         <div className="font-bold text-[#8f6b00] mt-0.5">¥{split.riderDeliveryFee.toFixed(2)}</div>
                       </div>
                       <div>
-                        <div className="text-[#787774]">平台佣金</div>
-                        <div className="font-bold text-[#201f1d] mt-0.5">¥{split.platformCommission.toFixed(2)}</div>
+                        <div className="text-[#71767b]">平台佣金</div>
+                        <div className="font-bold text-[#1a1a17] mt-0.5">¥{split.platformCommission.toFixed(2)}</div>
                       </div>
                     </div>
                   </div>
@@ -1644,7 +1644,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
             <div className="hidden md:block overflow-x-auto mt-3">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#fbfbfa] border-b border-[#e9e9e7] text-[#787774] font-medium">
+                  <tr className="bg-[#fcfcfb] border-b border-[#e9e9e7] text-[#71767b] font-medium">
                     <th className="py-2.5 px-3">订单号</th>
                     <th className="py-2.5 px-3">商户餐车</th>
                     <th className="py-2.5 px-3">食客实付</th>
@@ -1654,19 +1654,19 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                     <th className="py-2.5 px-3">结算状态</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f1f1ef]">
+                <tbody className="divide-y divide-[#f6f6f4]">
                   {orders.map((ord, idx) => {
                     const matchedMerchant = merchants.find((m) => m.truckName === ord.truckName) || merchants[0];
                     const split = calculateOrderCommissionSplit(ord, matchedMerchant);
 
                     return (
                       <tr key={`fin-row-${ord.id || ord.orderNo || idx}-${idx}`} className="hover:bg-[#f7f6f3] transition-colors">
-                        <td className="py-2.5 px-3 font-mono font-bold text-[#201f1d]">{ord.orderNo}</td>
+                        <td className="py-2.5 px-3 tabular-nums font-bold text-[#1a1a17]">{ord.orderNo}</td>
                         <td className="py-2.5 px-3 text-[#37352f]">{ord.truckName}</td>
-                        <td className="py-2.5 px-3 font-bold text-[#201f1d]">¥{ord.totalAmount.toFixed(2)}</td>
+                        <td className="py-2.5 px-3 font-bold text-[#1a1a17]">¥{ord.totalAmount.toFixed(2)}</td>
                         <td className="py-2.5 px-3 font-semibold text-[#2b593f]">¥{split.merchantNetPayout.toFixed(2)}</td>
                         <td className="py-2.5 px-3 font-semibold text-[#8f6b00]">¥{split.riderDeliveryFee.toFixed(2)}</td>
-                        <td className="py-2.5 px-3 font-semibold text-[#201f1d]">¥{split.platformCommission.toFixed(2)}</td>
+                        <td className="py-2.5 px-3 font-semibold text-[#1a1a17]">¥{split.platformCommission.toFixed(2)}</td>
                         <td className="py-2.5 px-3">
                           <span className="px-1.5 py-0.5 rounded-[2px] bg-[#eef4f0] text-[#2b593f] border border-[#d2e4d7] text-[11px]">
                             已自动清算
@@ -1686,21 +1686,21 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
       {activeTab === 'arbitration' && (
         <div className="space-y-3">
           <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#e9e9e7] shadow-2xs space-y-3">
-            <div className="flex items-center gap-2 pb-2 border-b border-[#f1f1ef]">
+            <div className="flex items-center gap-2 pb-2 border-b border-[#f6f6f4]">
               <ShieldCheck className="w-4 h-4 text-[#2b593f]" />
-              <h3 className="text-xs sm:text-sm font-bold text-[#201f1d]">争议仲裁与极速先行赔付中心</h3>
+              <h3 className="text-xs sm:text-sm font-bold text-[#1a1a17]">争议仲裁与极速先行赔付中心</h3>
             </div>
 
-            <p className="text-[11px] sm:text-xs text-[#787774]">
+            <p className="text-[11px] sm:text-xs text-[#71767b]">
               对发生严重超时配送、出餐失误或退款分歧的订单，平台仲裁员可一键介入，核发极速关怀代金券或执行强制划扣仲裁。
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
               {orders.slice(0, 4).map((ord, idx) => (
-                <div key={`arbitration-${ord.id || ord.orderNo || idx}-${idx}`} className="p-3 rounded-lg bg-[#fbfbfa] border border-[#e9e9e7] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+                <div key={`arbitration-${ord.id || ord.orderNo || idx}-${idx}`} className="p-3 rounded-lg bg-[#fcfcfb] border border-[#e9e9e7] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
                   <div>
-                    <div className="font-mono font-bold text-[#201f1d]">{ord.orderNo} · {ord.truckName}</div>
-                    <div className="text-[11px] text-[#787774] mt-0.5">食客: {ord.customerName} · 金额: ¥{ord.totalAmount.toFixed(2)}</div>
+                    <div className="tabular-nums font-bold text-[#1a1a17]">{ord.orderNo} · {ord.truckName}</div>
+                    <div className="text-[11px] text-[#71767b] mt-0.5">食客: {ord.customerName} · 金额: ¥{ord.totalAmount.toFixed(2)}</div>
                   </div>
                   <button
                     type="button"
@@ -1730,12 +1730,12 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
       {editingMerchant && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-4 border border-[#e9e9e7] shadow-xl text-[#37352f] max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-2 border-b border-[#f1f1ef]">
-              <h3 className="text-xs sm:text-sm font-bold text-[#201f1d]">编辑商户抽佣费率: {editingMerchant.truckName}</h3>
+            <div className="flex items-center justify-between pb-2 border-b border-[#f6f6f4]">
+              <h3 className="text-xs sm:text-sm font-bold text-[#1a1a17]">编辑商户抽佣费率: {editingMerchant.truckName}</h3>
               <button
                 type="button"
                 onClick={() => setEditingMerchant(null)}
-                className="p-1 rounded-md text-[#787774] hover:bg-[#f1f1ef] cursor-pointer"
+                className="p-1 rounded-md text-[#71767b] hover:bg-[#f6f6f4] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1743,33 +1743,33 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-[#787774] mb-1 font-medium">独立抽佣费率 (%)</label>
+                <label className="block text-[#71767b] mb-1 font-medium">独立抽佣费率 (%)</label>
                 <input
                   type="number"
                   step="0.1"
                   value={editingMerchant.platformRatePercent}
                   onChange={(e) => setEditingMerchant({ ...editingMerchant, platformRatePercent: Number(e.target.value) })}
-                  className="w-full px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg font-mono text-sm font-bold text-[#201f1d]"
+                  className="w-full px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg tabular-nums text-sm font-bold text-[#1a1a17]"
                 />
               </div>
 
               <div>
-                <label className="block text-[#787774] mb-1 font-medium">固定单笔服务费 (元)</label>
+                <label className="block text-[#71767b] mb-1 font-medium">固定单笔服务费 (元)</label>
                 <input
                   type="number"
                   step="0.1"
                   value={editingMerchant.fixedServiceFee}
                   onChange={(e) => setEditingMerchant({ ...editingMerchant, fixedServiceFee: Number(e.target.value) })}
-                  className="w-full px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg font-mono text-sm font-bold text-[#201f1d]"
+                  className="w-full px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg tabular-nums text-sm font-bold text-[#1a1a17]"
                 />
               </div>
 
               <div>
-                <label className="block text-[#787774] mb-1 font-medium">结算周期</label>
+                <label className="block text-[#71767b] mb-1 font-medium">结算周期</label>
                 <select
                   value={editingMerchant.settlementCycle}
                   onChange={(e) => setEditingMerchant({ ...editingMerchant, settlementCycle: e.target.value as any })}
-                  className="w-full px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg text-xs font-bold text-[#201f1d]"
+                  className="w-full px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg text-xs font-bold text-[#1a1a17]"
                 >
                   <option value="realtime">实时分账即时到账</option>
                   <option value="daily">每日T+1自动结算</option>
@@ -1781,7 +1781,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setEditingMerchant(null)}
-                  className="px-3.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] text-[#787774] text-xs font-bold rounded-lg cursor-pointer"
+                  className="px-3.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] text-[#71767b] text-xs font-bold rounded-lg cursor-pointer"
                 >
                   取消
                 </button>
@@ -1802,12 +1802,12 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
       {isAddMerchantOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-4 border border-[#e9e9e7] shadow-xl text-[#37352f] max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-2 border-b border-[#f1f1ef]">
-              <h3 className="text-xs sm:text-sm font-bold text-[#201f1d]">录入新餐车商户档案</h3>
+            <div className="flex items-center justify-between pb-2 border-b border-[#f6f6f4]">
+              <h3 className="text-xs sm:text-sm font-bold text-[#1a1a17]">录入新餐车商户档案</h3>
               <button
                 type="button"
                 onClick={() => setIsAddMerchantOpen(false)}
-                className="p-1 rounded-md text-[#787774] hover:bg-[#f1f1ef] cursor-pointer"
+                className="p-1 rounded-md text-[#71767b] hover:bg-[#f6f6f4] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1815,46 +1815,46 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-[#787774] mb-1 font-medium">餐车商户全称</label>
+                <label className="block text-[#71767b] mb-1 font-medium">餐车商户全称</label>
                 <input
                   type="text"
                   placeholder="例如: 黑曜石 04 号流动炭烤餐车"
                   value={newMerchantData.truckName}
                   onChange={(e) => setNewMerchantData({ ...newMerchantData, truckName: e.target.value })}
-                  className="w-full px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg text-xs font-bold text-[#201f1d]"
+                  className="w-full px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg text-xs font-bold text-[#1a1a17]"
                 />
               </div>
 
               <div>
-                <label className="block text-[#787774] mb-1 font-medium">美食主营品类</label>
+                <label className="block text-[#71767b] mb-1 font-medium">美食主营品类</label>
                 <input
                   type="text"
                   placeholder="例如: 现烤和牛汉堡 & 鲜酿饮品"
                   value={newMerchantData.category}
                   onChange={(e) => setNewMerchantData({ ...newMerchantData, category: e.target.value })}
-                  className="w-full px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg text-xs text-[#201f1d]"
+                  className="w-full px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg text-xs text-[#1a1a17]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[#787774] mb-1 font-medium">抽佣费率 (%)</label>
+                  <label className="block text-[#71767b] mb-1 font-medium">抽佣费率 (%)</label>
                   <input
                     type="number"
                     step="0.1"
                     value={newMerchantData.platformRatePercent}
                     onChange={(e) => setNewMerchantData({ ...newMerchantData, platformRatePercent: Number(e.target.value) })}
-                    className="w-full px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg font-mono text-xs font-bold text-[#201f1d]"
+                    className="w-full px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg tabular-nums text-xs font-bold text-[#1a1a17]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[#787774] mb-1 font-medium">联系人</label>
+                  <label className="block text-[#71767b] mb-1 font-medium">联系人</label>
                   <input
                     type="text"
                     placeholder="主理人姓名"
                     value={newMerchantData.contactPerson}
                     onChange={(e) => setNewMerchantData({ ...newMerchantData, contactPerson: e.target.value })}
-                    className="w-full px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg text-xs text-[#201f1d]"
+                    className="w-full px-2.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] rounded-lg text-xs text-[#1a1a17]"
                   />
                 </div>
               </div>
@@ -1863,7 +1863,7 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAddMerchantOpen(false)}
-                  className="px-3.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] text-[#787774] text-xs font-bold rounded-lg cursor-pointer"
+                  className="px-3.5 py-1.5 bg-[#f7f6f3] border border-[#e3e2de] text-[#71767b] text-xs font-bold rounded-lg cursor-pointer"
                 >
                   取消
                 </button>
@@ -1882,8 +1882,8 @@ export const PlatformSystemView: React.FC<PlatformSystemViewProps> = ({
 
       {/* 全屏状态悬浮退出按钮 */}
       {isFullscreen && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-[#201f1d]/90 backdrop-blur text-white px-3.5 py-2 rounded-full shadow-2xl border border-white/20 text-xs select-none">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-[#1a1a17]/90 backdrop-blur text-white px-3.5 py-2 rounded-full shadow-2xl border border-white/20 text-xs select-none">
+          <span className="w-2 h-2 rounded-full bg-[#7fae76] animate-pulse" />
           <span className="font-medium">平台总控台 · 全屏显示模式</span>
           <button
             type="button"

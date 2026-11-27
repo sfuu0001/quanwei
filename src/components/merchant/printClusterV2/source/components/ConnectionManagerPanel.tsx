@@ -261,22 +261,22 @@ export const ConnectionManagerPanel: React.FC<Props> = ({ onNotify }) => {
 
   return (
     <div
-      className="rounded-[4px] border border-[#c4c7c8]/50 bg-white p-3 shadow-xs select-none"
+      className="rounded-[4px] border border-[#d3d1cb]/50 bg-white p-3 shadow-xs select-none"
       data-cmp="connection-manager"
     >
       {/* 头部：标题 + 摘要 + 重新检测 + 折叠 */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="w-6 h-6 rounded-[3px] bg-[#cbe6ff]/40 border border-[#006494]/20 flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-[14px] text-[#006494]">monitor_heart</span>
+          <span className="w-6 h-6 rounded-[3px] bg-[#cbe6ff]/40 border border-[#3f4a5b]/20 flex items-center justify-center shrink-0">
+            <span className="material-symbols-outlined text-[14px] text-[#3f4a5b]">monitor_heart</span>
           </span>
-          <span className="text-[11px] font-bold text-[#1a1c1c] tracking-wide">实体打印机连接管理</span>
+          <span className="text-[11px] font-bold text-[#111827] tracking-wide">实体打印机连接管理</span>
           <span className="text-[10px] text-[#5f6368] tabular-nums">
-            已接通 <b className={connectedCount > 0 ? 'text-[#2C682C]' : 'text-[#ba1a1a]'}>{connectedCount}</b>/{total} 接口
+            已接通 <b className={connectedCount > 0 ? 'text-[#2b593f]' : 'text-[#ba1a1a]'}>{connectedCount}</b>/{total} 接口
             {lastAt && !detecting ? ` · ${lastAt}` : ''}
           </span>
           {detecting && (
-            <span className="text-[10px] text-[#006494] anim-pulse-soft">检测中…</span>
+            <span className="text-[10px] text-[#3f4a5b] anim-pulse-soft">检测中…</span>
           )}
         </div>
         <div className="flex items-center gap-1 shrink-0">
@@ -285,7 +285,7 @@ export const ConnectionManagerPanel: React.FC<Props> = ({ onNotify }) => {
             onClick={detectAll}
             disabled={detecting}
             title="重新枚举各协议接口与打印桥状态"
-            className="h-6 px-2 rounded-[3px] border border-[#006494]/40 bg-white text-[#006494] text-[10px] font-bold hover:bg-[#cbe6ff]/40 disabled:opacity-50 flex items-center gap-0.5 cursor-pointer"
+            className="h-6 px-2 rounded-[3px] border border-[#3f4a5b]/40 bg-white text-[#3f4a5b] text-[10px] font-bold hover:bg-[#cbe6ff]/40 disabled:opacity-50 flex items-center gap-0.5 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[12px]">refresh</span>
             重新检测
@@ -294,7 +294,7 @@ export const ConnectionManagerPanel: React.FC<Props> = ({ onNotify }) => {
             type="button"
             onClick={() => setCollapsed((v) => !v)}
             title={collapsed ? '展开状态面板' : '折叠状态面板'}
-            className="h-6 px-1.5 rounded-[3px] border border-[#c4c7c8]/50 bg-white text-[#444748] hover:bg-[#f3f3f4] flex items-center cursor-pointer"
+            className="h-6 px-1.5 rounded-[3px] border border-[#d3d1cb]/50 bg-white text-[#5a5854] hover:bg-[#f3f3f4] flex items-center cursor-pointer"
           >
             <span className="material-symbols-outlined text-[14px]">
               {collapsed ? 'expand_more' : 'expand_less'}
@@ -317,24 +317,24 @@ export const ConnectionManagerPanel: React.FC<Props> = ({ onNotify }) => {
                   className={`rounded-[3px] border px-2 py-1.5 flex items-start gap-1.5 transition-colors ${
                     connected
                       ? 'border-[#C6E2C6] bg-[#EEF7EE]'
-                      : 'border-[#c4c7c8]/50 bg-[#f9f9f9]'
+                      : 'border-[#d3d1cb]/50 bg-[#f9f9f9]'
                   }`}
                 >
                   <span
                     className={`w-1.5 h-1.5 rounded-full mt-[5px] shrink-0 ${
-                      connected ? 'bg-[#2C682C]' : 'bg-[#9aa0a6]'
+                      connected ? 'bg-[#2b593f]' : 'bg-[#9aa0a6]'
                     }`}
                   />
                   <span className="min-w-0">
                     <span className="flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[13px] text-[#444748]">
+                      <span className="material-symbols-outlined text-[13px] text-[#5a5854]">
                         {ch.icon}
                       </span>
-                      <span className="text-[10.5px] font-bold text-[#1a1c1c]">{ch.label}</span>
+                      <span className="text-[10.5px] font-bold text-[#111827]">{ch.label}</span>
                     </span>
                     <span
                       className={`block text-[9px] leading-snug truncate ${
-                        connected ? 'text-[#2C682C]' : 'text-[#5f6368]'
+                        connected ? 'text-[#2b593f]' : 'text-[#5f6368]'
                       }`}
                     >
                       {detecting && !st
@@ -350,8 +350,8 @@ export const ConnectionManagerPanel: React.FC<Props> = ({ onNotify }) => {
           </div>
 
           {/* 打印方式：系统默认 / 自定义 */}
-          <div className="mt-2 pt-2 border-t border-[#c4c7c8]/30 flex flex-col sm:flex-row sm:items-start gap-2">
-            <span className="text-[10px] font-bold text-[#444748] tracking-wide shrink-0 sm:pt-1">
+          <div className="mt-2 pt-2 border-t border-[#d3d1cb]/30 flex flex-col sm:flex-row sm:items-start gap-2">
+            <span className="text-[10px] font-bold text-[#5a5854] tracking-wide shrink-0 sm:pt-1">
               打印方式
             </span>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -364,8 +364,8 @@ export const ConnectionManagerPanel: React.FC<Props> = ({ onNotify }) => {
                 }}
                 className={`h-6 px-2 rounded-[3px] border text-[10px] font-bold cursor-pointer transition-colors ${
                   scheme.mode === 'system'
-                    ? 'border-[#006494] bg-[#cbe6ff] text-[#001e30]'
-                    : 'border-[#c4c7c8]/60 bg-white text-[#444748] hover:bg-[#f3f3f4]'
+                    ? 'border-[#3f4a5b] bg-[#cbe6ff] text-[#001e30]'
+                    : 'border-[#d3d1cb]/60 bg-white text-[#5a5854] hover:bg-[#f3f3f4]'
                 }`}
               >
                 系统默认方案
@@ -374,8 +374,8 @@ export const ConnectionManagerPanel: React.FC<Props> = ({ onNotify }) => {
               <span
                 className={`h-6 px-2 rounded-[3px] border text-[10px] font-bold flex items-center ${
                   scheme.mode === 'custom'
-                    ? 'border-[#006494] bg-[#cbe6ff] text-[#001e30]'
-                    : 'border-[#c4c7c8]/60 bg-[#f9f9f9] text-[#5f6368]'
+                    ? 'border-[#3f4a5b] bg-[#cbe6ff] text-[#001e30]'
+                    : 'border-[#d3d1cb]/60 bg-[#f9f9f9] text-[#5f6368]'
                 }`}
                 title="在右侧选择一台本机打印桥设备作为自定义出单队列"
               >
@@ -404,13 +404,13 @@ export const ConnectionManagerPanel: React.FC<Props> = ({ onNotify }) => {
                       title={`把自定义出单队列设为「${d.windowsPrinterName || deviceLabel(d)}」`}
                       className={`h-6 px-2 rounded-[3px] border text-[10px] font-semibold flex items-center gap-1 cursor-pointer transition-colors ${
                         active
-                          ? 'border-[#2C682C] bg-[#EEF7EE] text-[#2C682C]'
-                          : 'border-[#c4c7c8]/60 bg-white text-[#444748] hover:bg-[#f3f3f4]'
+                          ? 'border-[#2b593f] bg-[#EEF7EE] text-[#2b593f]'
+                          : 'border-[#d3d1cb]/60 bg-white text-[#5a5854] hover:bg-[#f3f3f4]'
                       }`}
                     >
                       <span
                         className={`w-1.5 h-1.5 rounded-full ${
-                          live ? 'bg-[#2C682C]' : 'bg-[#D97706]'
+                          live ? 'bg-[#2b593f]' : 'bg-[#c26d00]'
                         }`}
                       />
                       {deviceLabel(d)}

@@ -81,7 +81,7 @@ const asAddressTag = (raw: string): AddressTagValue => (raw.trim() || '其他') 
 function getAddressBadgeClassName(tag: string): string {
   const normalized = tag.trim();
   if (!normalized) {
-    return 'bg-[#F4F4F2] text-text-body border-border-main hover:bg-[#E5E5E5]';
+    return 'bg-[#f7f7f5] text-text-body border-border-main hover:bg-[#E5E5E5]';
   }
   if (normalized === '家' || normalized === '住宅') {
     return 'bg-status-olive-bg text-status-olive border-status-olive-border/90 hover:bg-status-olive-bg/80';
@@ -90,7 +90,7 @@ function getAddressBadgeClassName(tag: string): string {
     return 'bg-status-terracotta-bg text-status-terracotta border-status-terracotta-border/90 hover:bg-status-terracotta-bg';
   }
   if (normalized === '公司' || normalized === '写字楼' || normalized === '学校' || normalized === '高校') {
-    return 'bg-[#F4F4F2] text-[#111111] border-border-main hover:bg-[#E5E5E5]';
+    return 'bg-[#f7f7f5] text-[#111111] border-border-main hover:bg-[#E5E5E5]';
   }
   return 'bg-status-terracotta-bg text-status-terracotta border-status-terracotta-border/90 hover:bg-status-terracotta-bg';
 }
@@ -1112,7 +1112,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
               aria-label="更换数字头像"
               className="relative shrink-0 cursor-pointer group"
             >
-              <div className="w-12 h-12 rounded-full bg-neutral-100 border border-border-main group-hover:border-status-olive-border flex items-center justify-center overflow-hidden transition">
+              <div className="w-12 h-12 rounded-full bg-[#F6F6F4] border border-border-main group-hover:border-status-olive-border flex items-center justify-center overflow-hidden transition">
                 {isAvatarUrl ? (
                   <img
                     src={avatar}
@@ -1143,7 +1143,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                 <span
                   className={`px-1.5 py-0.5 rounded-console text-[11px] font-bold shrink-0 ${
                     isGuestUid
-                      ? 'bg-[#F4F4F2] text-text-body'
+                      ? 'bg-[#f7f7f5] text-text-body'
                       : 'bg-status-olive-bg text-status-olive'
                   }`}
                 >
@@ -1163,7 +1163,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
             type="button"
             onClick={() => setActiveWindowTab('tab-finance')}
             title="查看资产与对账明细"
-            className="text-right shrink-0 pl-2.5 pr-1 py-1 -my-1 rounded-console-xl border-l border-border-main hover:bg-[#F4F4F2] transition cursor-pointer flex items-center gap-1 group"
+            className="text-right shrink-0 pl-2.5 pr-1 py-1 -my-1 rounded-console-xl border-l border-border-main hover:bg-[#f7f7f5] transition cursor-pointer flex items-center gap-1 group"
           >
             <div>
               <div className="text-[15px] font-black text-[#111111] tabular-nums leading-none">
@@ -1192,10 +1192,10 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                 id={`tab-nav-${t.id}`}
                 data-tab={t.id}
                 onClick={() => setActiveWindowTab(t.id)}
-                className="w-full py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between gap-2.5 text-left cursor-pointer"
+                className="w-full py-3.5 hover:bg-[#f7f7f5] transition flex items-center justify-between gap-2.5 text-left cursor-pointer"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-9 h-9 rounded-console-xl bg-[#F4F4F2] text-text-secondary flex items-center justify-center shrink-0">
+                  <span className="w-9 h-9 rounded-console-xl bg-[#f7f7f5] text-text-secondary flex items-center justify-center shrink-0">
                     <Icon className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
@@ -1240,7 +1240,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                     type="button"
                     onClick={() => setIsAvatarPickerOpen((prev) => !prev)}
                     aria-expanded={isAvatarPickerOpen}
-                    className="h-9 px-3 rounded-console-xl bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 text-[#111111] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition shrink-0"
+                    className="h-9 px-3 rounded-console-xl bg-[#f7f7f5] hover:bg-[#E5E5E5]/80 text-[#111111] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition shrink-0"
                   >
                     <span className="text-base leading-none">{displayAvatarFallback}</span>
                     <span>{isAvatarPickerOpen ? '收起' : '更换'}</span>
@@ -1270,7 +1270,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                           className={`h-11 rounded-console-xl flex items-center justify-center text-xl transition cursor-pointer ${
                             isSelected
                               ? 'bg-status-olive-bg ring-2 ring-status-olive shadow-xs'
-                              : 'bg-[#F4F4F2] hover:bg-[#e5e5e5] border border-border-main'
+                              : 'bg-[#f7f7f5] hover:bg-[#e5e5e5] border border-border-main'
                           }`}
                         >
                           {icon}
@@ -1364,7 +1364,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                       <button
                         type="button"
                         onClick={openBindPanel}
-                        className="h-9 px-3 rounded-console-xl bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 text-[#111111] text-xs font-bold transition cursor-pointer"
+                        className="h-9 px-3 rounded-console-xl bg-[#f7f7f5] hover:bg-[#E5E5E5]/80 text-[#111111] text-xs font-bold transition cursor-pointer"
                       >
                         {phone ? '管理' : '去绑定'}
                       </button>
@@ -1373,7 +1373,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                 </div>
 
                 {isBindOpen && (
-                  <div className="mt-3 rounded-console-xl border border-border-main bg-[#F4F4F2] p-3 space-y-2.5 animate-in fade-in">
+                  <div className="mt-3 rounded-console-xl border border-border-main bg-[#f7f7f5] p-3 space-y-2.5 animate-in fade-in">
                     {phone && (
                       <div className="space-y-2 pb-2.5 border-b border-border-main">
                         <div className="flex items-center justify-between">
@@ -1512,7 +1512,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                   <span className="text-xs font-bold text-[#111111] block">性别称谓</span>
                   <span className="text-[11px] text-text-muted">影响取餐叫号与称呼</span>
                 </div>
-                <div className="inline-flex rounded-console-xl bg-[#F4F4F2] p-1 shrink-0">
+                <div className="inline-flex rounded-console-xl bg-[#f7f7f5] p-1 shrink-0">
                   {[
                     { val: 'secret', label: '保密' },
                     { val: 'male', label: '先生' },
@@ -1565,19 +1565,19 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                     <button
                       type="button"
                       onClick={handleResetToInitial}
-                      className="h-9 px-3 rounded-console-xl bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 text-[11px] font-bold text-text-secondary inline-flex items-center gap-1 cursor-pointer transition"
+                      className="h-9 px-3 rounded-console-xl bg-[#f7f7f5] hover:bg-[#E5E5E5]/80 text-[11px] font-bold text-text-secondary inline-flex items-center gap-1 cursor-pointer transition"
                     >
                       <RotateCcw className="w-3 h-3" />
                       <span>恢复默认</span>
                     </button>
                   }
                 />
-                <div className="grid grid-cols-4 gap-1.5 p-1 rounded-console-xl bg-[#F4F4F2] mt-3">
+                <div className="grid grid-cols-4 gap-1.5 p-1 rounded-console-xl bg-[#f7f7f5] mt-3">
                   {[
-                    { id: 'none', label: '免辣', dot: 'bg-neutral-400', activeText: 'text-[#111111]' },
+                    { id: 'none', label: '免辣', dot: 'bg-[#A8A6A1]', activeText: 'text-[#111111]' },
                     { id: 'mild', label: '微辣', dot: 'bg-status-olive', activeText: 'text-status-olive' },
                     { id: 'medium', label: '中辣', dot: 'bg-status-terracotta', activeText: 'text-status-terracotta' },
-                    { id: 'hot', label: '重辣', dot: 'bg-[#FEF2F2]0', activeText: 'text-signal-critical' }
+                    { id: 'hot', label: '重辣', dot: 'bg-[#fdf0ef]0', activeText: 'text-signal-critical' }
                   ].map((item) => {
                     const isSel = spiciness === item.id;
                     return (
@@ -1618,7 +1618,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                   sub: '结算时自动计算最大优惠组合',
                   val: autoCoupons,
                   set: () => setAutoCoupons(!autoCoupons),
-                  tone: 'bg-[#EFF6FF] text-[#0284c7]'
+                  tone: 'bg-[#eef3fa] text-[#3f4a5b]'
                 },
                 {
                   icon: BellOff,
@@ -1649,7 +1649,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                       aria-label={row.title}
                       aria-pressed={!!row.val}
                       className={`relative w-11 h-6 rounded-full transition-colors cursor-pointer shrink-0 ${
-                        row.val ? 'bg-status-olive' : 'bg-neutral-300'
+                        row.val ? 'bg-status-olive' : 'bg-[#D3D1CB]'
                       }`}
                     >
                       <span
@@ -1680,7 +1680,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                       type="button"
                       onClick={() => setIsDietaryPresetsOpen((prev) => !prev)}
                       aria-expanded={isDietaryPresetsOpen}
-                      className="h-8 px-2.5 rounded-console-lg bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 text-[11px] font-bold text-[#111111] inline-flex items-center gap-1 cursor-pointer transition"
+                      className="h-8 px-2.5 rounded-console-lg bg-[#f7f7f5] hover:bg-[#E5E5E5]/80 text-[11px] font-bold text-[#111111] inline-flex items-center gap-1 cursor-pointer transition"
                     >
                       <span>常用忌口</span>
                       <ChevronDown
@@ -1706,7 +1706,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                         className={`h-8 px-2.5 rounded-console-lg text-xs font-semibold cursor-pointer transition inline-flex items-center gap-1 ${
                           isIncluded
                             ? 'bg-status-olive-bg text-status-olive border border-status-olive/50'
-                            : 'bg-[#F4F4F2] text-text-secondary border border-border-main hover:bg-[#e5e5e5]'
+                            : 'bg-[#f7f7f5] text-text-secondary border border-border-main hover:bg-[#e5e5e5]'
                         }`}
                       >
                         {isIncluded && (
@@ -1750,7 +1750,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                       className={`w-9 h-9 rounded-console-xl border flex items-center justify-center cursor-pointer transition ${
                         isAddressSearchOpen || addressSearchQuery.trim()
                           ? 'bg-status-olive-bg border-status-olive/40 text-status-olive'
-                          : 'bg-[#F4F4F2] border-border-main text-text-secondary hover:bg-[#e5e5e5]'
+                          : 'bg-[#f7f7f5] border-border-main text-text-secondary hover:bg-[#e5e5e5]'
                       }`}
                     >
                       <Search className="w-4 h-4" />
@@ -1807,7 +1807,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                     </div>
 
             {(isAddingAddress || editingAddress) && (
-              <div className="p-4 bg-[#F4F4F2] space-y-3 animate-in fade-in">
+              <div className="p-4 bg-[#f7f7f5] space-y-3 animate-in fade-in">
                 <div className="flex items-center justify-between pb-2.5 border-b border-border-main">
                   <span className="text-xs font-extrabold text-[#111111]">
                     {editingAddress ? '编辑送达地址' : '录入新地址'}
@@ -1819,7 +1819,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                         type="button"
                         onClick={() => setIsPresetMenuOpen((prev) => !prev)}
                         aria-expanded={isPresetMenuOpen}
-                        className="h-9 px-2.5 rounded-console-xl bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 text-[#111111] text-[11px] font-bold cursor-pointer inline-flex items-center gap-1"
+                        className="h-9 px-2.5 rounded-console-xl bg-[#f7f7f5] hover:bg-[#E5E5E5]/80 text-[#111111] text-[11px] font-bold cursor-pointer inline-flex items-center gap-1"
                       >
                         <Compass className="w-3 h-3 text-status-olive" />
                         <span>示例快填</span>
@@ -1857,7 +1857,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                                 handleApplyPreset(preset);
                                 setIsPresetMenuOpen(false);
                               }}
-                              className="w-full px-2.5 py-1.5 rounded-console-lg hover:bg-[#F4F4F2] text-left flex items-center justify-between gap-2 cursor-pointer transition"
+                              className="w-full px-2.5 py-1.5 rounded-console-lg hover:bg-[#f7f7f5] text-left flex items-center justify-between gap-2 cursor-pointer transition"
                             >
                               <div className="min-w-0">
                                 <div className="text-[11px] font-semibold text-[#111111] truncate">
@@ -1884,7 +1884,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                         setIsPresetMenuOpen(false);
                       }}
                       aria-label="关闭地址编辑"
-                      className="w-8 h-8 rounded-console-lg hover:bg-neutral-100 text-text-muted hover:text-text-secondary flex items-center justify-center cursor-pointer"
+                      className="w-8 h-8 rounded-console-lg hover:bg-[#F6F6F4] text-text-muted hover:text-text-secondary flex items-center justify-center cursor-pointer"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -1909,7 +1909,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                         value={f.val}
                         onChange={(e) => f.set(e.target.value)}
                         placeholder={f.ph}
-                        className="w-full h-9 px-3 rounded-console-lg border border-border-main bg-neutral-50 focus:bg-card-bg focus:border-status-olive text-xs outline-none"
+                        className="w-full h-9 px-3 rounded-console-lg border border-border-main bg-[#FCFCFB] focus:bg-card-bg focus:border-status-olive text-xs outline-none"
                       />
                     </div>
                   ))}
@@ -1941,7 +1941,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                         className={`h-8 px-2.5 rounded-console-lg text-[11px] cursor-pointer transition whitespace-nowrap shrink-0 border ${
                           addrTag === tag
                             ? 'bg-[#111111] text-white border-[#111111] font-bold shadow-xs'
-                            : 'bg-card-bg text-text-secondary border-border-main font-semibold hover:bg-[#F4F4F2]'
+                            : 'bg-card-bg text-text-secondary border-border-main font-semibold hover:bg-[#f7f7f5]'
                         }`}
                       >
                         {tag}
@@ -1977,7 +1977,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                       setEditingAddress(null);
                       setIsPresetMenuOpen(false);
                     }}
-                    className="h-9 px-4 rounded-console-xl bg-[#F4F4F2] text-text-secondary text-xs font-bold cursor-pointer"
+                    className="h-9 px-4 rounded-console-xl bg-[#f7f7f5] text-text-secondary text-xs font-bold cursor-pointer"
                   >
                     取消
                   </button>
@@ -2005,14 +2005,14 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                     className={`rounded-console-xl p-3.5 border transition ${
                       isDef
                         ? 'bg-status-olive-bg/30 border-status-olive/40'
-                        : 'bg-[#F4F4F2] border-border-main'
+                        : 'bg-[#f7f7f5] border-border-main'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2 min-w-0">
                       <div className="flex items-start gap-2.5 min-w-0 flex-1">
                         <div
                           className={`w-9 h-9 rounded-console-xl flex items-center justify-center shrink-0 ${
-                            isDef ? 'bg-status-olive-bg/80 text-status-olive' : 'bg-[#F4F4F2] text-text-secondary'
+                            isDef ? 'bg-status-olive-bg/80 text-status-olive' : 'bg-[#f7f7f5] text-text-secondary'
                           }`}
                         >
                           <MapPin className="w-4 h-4" />
@@ -2117,7 +2117,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                                 className={`h-8 px-2.5 rounded-console-lg border text-[11px] cursor-pointer transition whitespace-nowrap shrink-0 ${
                                   isSelected
                                     ? 'bg-[#111111] text-white border-[#111111] font-bold'
-                                    : 'bg-[#F4F4F2] text-text-secondary border-border-main font-semibold hover:bg-[#e5e5e5]'
+                                    : 'bg-[#f7f7f5] text-text-secondary border-border-main font-semibold hover:bg-[#e5e5e5]'
                                 }`}
                               >
                                 {presetTag}
@@ -2157,7 +2157,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                         <button
                           type="button"
                           onClick={() => handleSetDefaultAddress(addr.id)}
-                          className="h-9 px-3 rounded-console-xl bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 text-text-secondary text-[11px] font-bold cursor-pointer transition whitespace-nowrap shrink-0"
+                          className="h-9 px-3 rounded-console-xl bg-[#f7f7f5] hover:bg-[#E5E5E5]/80 text-text-secondary text-[11px] font-bold cursor-pointer transition whitespace-nowrap shrink-0"
                         >
                           设为默认
                         </button>
@@ -2220,8 +2220,8 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                           aria-label={isConfirmingDelete ? '确认删除地址' : '删除地址'}
                           className={`h-9 rounded-console-xl flex items-center justify-center cursor-pointer transition whitespace-nowrap shrink-0 ${
                             isConfirmingDelete
-                              ? 'px-2.5 bg-[#FEF2F2] text-signal-critical border border-[#FECACA] text-[11px] font-bold'
-                              : 'w-9 hover:bg-[#FEF2F2] text-text-muted hover:text-signal-critical'
+                              ? 'px-2.5 bg-[#fdf0ef] text-signal-critical border border-[#f0c9c6] text-[11px] font-bold'
+                              : 'w-9 hover:bg-[#fdf0ef] text-text-muted hover:text-signal-critical'
                           }`}
                         >
                           {isConfirmingDelete ? '确认删除' : <Trash2 className="w-3.5 h-3.5" />}
@@ -2270,7 +2270,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                       onClick={() => {
                         setAddressSearchQuery('');
                       }}
-                      className="mt-2.5 h-9 px-3.5 rounded-console-xl bg-[#F4F4F2] text-xs text-status-olive font-bold cursor-pointer"
+                      className="mt-2.5 h-9 px-3.5 rounded-console-xl bg-[#f7f7f5] text-xs text-status-olive font-bold cursor-pointer"
                     >
                       清空搜索条件
                     </button>
@@ -2331,7 +2331,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                   type="button"
                   id="reissue-key-btn"
                   onClick={handleReissueKey}
-                  className="h-9 px-3.5 shrink-0 rounded-console-xl bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 text-xs font-bold text-[#111111] cursor-pointer transition"
+                  className="h-9 px-3.5 shrink-0 rounded-console-xl bg-[#f7f7f5] hover:bg-[#E5E5E5]/80 text-xs font-bold text-[#111111] cursor-pointer transition"
                 >
                   重新签发
                 </button>
@@ -2378,7 +2378,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                             toast.info('复制成功', '硬件签名令牌已复制到剪贴板');
                           }}
                           aria-label="复制硬件令牌"
-                          className="w-8 h-8 rounded-console-lg text-text-muted hover:text-[#111111] hover:bg-[#F4F4F2] flex items-center justify-center cursor-pointer shrink-0"
+                          className="w-8 h-8 rounded-console-lg text-text-muted hover:text-[#111111] hover:bg-[#f7f7f5] flex items-center justify-center cursor-pointer shrink-0"
                         >
                           <Copy className="w-3.5 h-3.5" />
                         </button>
@@ -2431,7 +2431,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                             className={`rounded-console-xl py-2.5 px-1 text-center border transition cursor-pointer ${
                               isSelected
                                 ? 'bg-[#111111] border-[#111111] text-white shadow-xs'
-                                : 'bg-[#F4F4F2] border-border-main text-[#111111] hover:bg-[#e5e5e5]'
+                                : 'bg-[#f7f7f5] border-border-main text-[#111111] hover:bg-[#e5e5e5]'
                             }`}
                           >
                             <div className="text-xs font-extrabold tabular-nums">¥{tier.amount}</div>
@@ -2484,7 +2484,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                       }
                     />
 
-              <div className="grid grid-cols-4 gap-1 p-1 rounded-console-xl bg-[#F4F4F2] my-3">
+              <div className="grid grid-cols-4 gap-1 p-1 rounded-console-xl bg-[#f7f7f5] my-3">
                 {[
                   { key: 'all', label: '全部' },
                   { key: 'recharge', label: '充值' },
@@ -2532,7 +2532,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                                 ? 'bg-status-olive-bg text-status-olive'
                                 : item.type === 'reward'
                                   ? 'bg-status-terracotta-bg text-status-terracotta'
-                                  : 'bg-[#F4F4F2] text-text-secondary'
+                                  : 'bg-[#f7f7f5] text-text-secondary'
                             }`}
                           >
                             <Icon className="w-4 h-4" />
@@ -2578,7 +2578,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                 data-purpose="embedded-window"
                 className="w-full bg-card-bg rounded-console-xl border border-border-main shadow-console-2 overflow-hidden animate-in fade-in"
               >
-                <div className="bg-[#F4F4F2] px-4 py-3 border-b border-border-main flex items-center justify-between gap-2.5">
+                <div className="bg-[#f7f7f5] px-4 py-3 border-b border-border-main flex items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span className="w-8 h-8 rounded-console-xl bg-[#111111] text-signal-live flex items-center justify-center shrink-0">
                       <WindowIcon className="w-4 h-4" />
@@ -2603,7 +2603,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                     type="button"
                     onClick={() => setActiveWindowTab(null)}
                     aria-label="关闭内嵌窗口"
-                    className="h-9 px-3 rounded-console-xl bg-card-bg border border-border-main hover:bg-[#F4F4F2] text-text-secondary text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer shrink-0"
+                    className="h-9 px-3 rounded-console-xl bg-card-bg border border-border-main hover:bg-[#f7f7f5] text-text-secondary text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer shrink-0"
                   >
                     <X className="w-3.5 h-3.5" />
                     <span>返回</span>
@@ -2612,7 +2612,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
 
                 <div className="bg-card-bg">{renderWindowBody()}</div>
 
-                <div className="bg-[#F4F4F2] px-4 py-3 border-t border-border-main flex items-center justify-between gap-2">
+                <div className="bg-[#f7f7f5] px-4 py-3 border-t border-border-main flex items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold text-text-muted truncate">
                     {hasUnsavedChanges ? '存在未保存修改' : `参数已同步 · ${lastSyncTime}`}
                   </span>
@@ -2623,7 +2623,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                           type="button"
                           onClick={handleDiscardChanges}
                           disabled={isSyncing}
-                          className="h-9 px-3 rounded-console-xl bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 text-text-secondary text-xs font-bold cursor-pointer transition disabled:opacity-50"
+                          className="h-9 px-3 rounded-console-xl bg-[#f7f7f5] hover:bg-[#E5E5E5]/80 text-text-secondary text-xs font-bold cursor-pointer transition disabled:opacity-50"
                         >
                           还原
                         </button>
@@ -2669,7 +2669,7 @@ export const UserProfileEditView: React.FC<UserProfileEditViewProps> = ({
                 type="button"
                 onClick={handleDiscardChanges}
                 disabled={isSyncing}
-                className="h-9 px-3 rounded-console-xl bg-card-bg/10 hover:bg-card-bg/15 text-neutral-200 text-xs font-semibold cursor-pointer transition disabled:opacity-50"
+                className="h-9 px-3 rounded-console-xl bg-card-bg/10 hover:bg-card-bg/15 text-[#E2E2DF] text-xs font-semibold cursor-pointer transition disabled:opacity-50"
               >
                 还原
               </button>

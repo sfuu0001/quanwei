@@ -80,7 +80,7 @@ export interface TruckThemeConfig {
   num: string; // '01', '02', '03', '04', etc.
   name: string;
   themeTitle: string; // e.g. '01号车 · 翡翠青'
-  color: string; // Primary hex (e.g. '#10b981')
+  color: string; // Primary hex (e.g. '#2b593f')
   secondaryColor: string;
   glowColor: string; // e.g. 'rgba(16, 185, 129, 0.45)'
   radarFill: string; // e.g. 'rgba(16, 185, 129, 0.12)'
@@ -99,17 +99,17 @@ export const FLEET_THEME_PALETTE: TruckThemeConfig[] = [
     num: '01',
     name: '01 号流动餐车',
     themeTitle: '01号车 · 翡翠青',
-    color: '#10b981',
-    secondaryColor: '#059669',
+    color: '#2b593f',
+    secondaryColor: '#2b593f',
     glowColor: 'rgba(16, 185, 129, 0.45)',
     radarFill: 'rgba(16, 185, 129, 0.12)',
     radarBorder: 'rgba(16, 185, 129, 0.95)',
     radarSweepGradient: 'conic-gradient(from 0deg, rgba(16, 185, 129, 0.48) 0deg, rgba(16, 185, 129, 0.15) 30deg, rgba(16, 185, 129, 0) 65deg)',
-    ringColor: '#10b981',
-    badgeBg: 'bg-emerald-50',
-    badgeText: 'text-emerald-700',
-    badgeBorder: 'border-emerald-200',
-    dotColor: '#10b981'
+    ringColor: '#2b593f',
+    badgeBg: 'bg-[#edf3ec]',
+    badgeText: 'text-[#244c35]',
+    badgeBorder: 'border-[#c4dcbc]',
+    dotColor: '#2b593f'
   },
   {
     id: 'truck-02',
@@ -123,9 +123,9 @@ export const FLEET_THEME_PALETTE: TruckThemeConfig[] = [
     radarBorder: 'rgba(38, 38, 38, 0.95)',
     radarSweepGradient: 'conic-gradient(from 0deg, rgba(38, 38, 38, 0.48) 0deg, rgba(38, 38, 38, 0.15) 30deg, rgba(38, 38, 38, 0) 65deg)',
     ringColor: '#262626',
-    badgeBg: 'bg-neutral-100',
-    badgeText: 'text-neutral-800',
-    badgeBorder: 'border-neutral-300',
+    badgeBg: 'bg-[#F6F6F4]',
+    badgeText: 'text-[#37352F]',
+    badgeBorder: 'border-[#D3D1CB]',
     dotColor: '#262626'
   },
   {
@@ -133,68 +133,68 @@ export const FLEET_THEME_PALETTE: TruckThemeConfig[] = [
     num: '03',
     name: '03 号流动餐车',
     themeTitle: '03号车 · 极光蓝',
-    color: '#06b6d4',
-    secondaryColor: '#0891b2',
+    color: '#4a5568',
+    secondaryColor: '#3f4a5b',
     glowColor: 'rgba(6, 182, 212, 0.45)',
     radarFill: 'rgba(6, 182, 212, 0.12)',
     radarBorder: 'rgba(6, 182, 212, 0.95)',
     radarSweepGradient: 'conic-gradient(from 0deg, rgba(6, 182, 212, 0.48) 0deg, rgba(6, 182, 212, 0.15) 30deg, rgba(6, 182, 212, 0) 65deg)',
-    ringColor: '#06b6d4',
-    badgeBg: 'bg-cyan-50',
-    badgeText: 'text-cyan-700',
-    badgeBorder: 'border-cyan-200',
-    dotColor: '#06b6d4'
+    ringColor: '#4a5568',
+    badgeBg: 'bg-[#eef3fa]',
+    badgeText: 'text-[#174578]',
+    badgeBorder: 'border-[#c9d8ec]',
+    dotColor: '#4a5568'
   },
   {
     id: 'truck-04',
     num: '04',
     name: '04 号流动餐车',
     themeTitle: '04号车 · 星云紫',
-    color: '#8b5cf6',
-    secondaryColor: '#7c3aed',
+    color: '#4a5568',
+    secondaryColor: '#3f4a5b',
     glowColor: 'rgba(139, 92, 246, 0.45)',
     radarFill: 'rgba(139, 92, 246, 0.12)',
     radarBorder: 'rgba(139, 92, 246, 0.95)',
     radarSweepGradient: 'conic-gradient(from 0deg, rgba(139, 92, 246, 0.48) 0deg, rgba(139, 92, 246, 0.15) 30deg, rgba(139, 92, 246, 0) 65deg)',
-    ringColor: '#8b5cf6',
-    badgeBg: 'bg-purple-50',
-    badgeText: 'text-purple-700',
-    badgeBorder: 'border-purple-200',
-    dotColor: '#8b5cf6'
+    ringColor: '#4a5568',
+    badgeBg: 'bg-[#eef3fa]',
+    badgeText: 'text-[#35404e]',
+    badgeBorder: 'border-[#c9d8ec]',
+    dotColor: '#4a5568'
   },
   {
     id: 'truck-05',
     num: '05',
     name: '05 号流动餐车',
     themeTitle: '05号车 · 珊瑚粉',
-    color: '#f43f5e',
-    secondaryColor: '#e11d48',
+    color: '#ba1a1a',
+    secondaryColor: '#a01616',
     glowColor: 'rgba(244, 63, 94, 0.45)',
     radarFill: 'rgba(244, 63, 94, 0.12)',
     radarBorder: 'rgba(244, 63, 94, 0.95)',
     radarSweepGradient: 'conic-gradient(from 0deg, rgba(244, 63, 94, 0.48) 0deg, rgba(244, 63, 94, 0.15) 30deg, rgba(244, 63, 94, 0) 65deg)',
-    ringColor: '#f43f5e',
-    badgeBg: 'bg-rose-50',
-    badgeText: 'text-rose-700',
-    badgeBorder: 'border-rose-200',
-    dotColor: '#f43f5e'
+    ringColor: '#ba1a1a',
+    badgeBg: 'bg-[#fdf0ef]',
+    badgeText: 'text-[#881313]',
+    badgeBorder: 'border-[#f0c9c6]',
+    dotColor: '#ba1a1a'
   },
   {
     id: 'truck-06',
     num: '06',
     name: '06 号流动餐车',
     themeTitle: '06号车 · 钛空蓝',
-    color: '#3b82f6',
-    secondaryColor: '#2563eb',
+    color: '#4a5568',
+    secondaryColor: '#3f4a5b',
     glowColor: 'rgba(59, 130, 246, 0.45)',
     radarFill: 'rgba(59, 130, 246, 0.12)',
     radarBorder: 'rgba(59, 130, 246, 0.95)',
     radarSweepGradient: 'conic-gradient(from 0deg, rgba(59, 130, 246, 0.48) 0deg, rgba(59, 130, 246, 0.15) 30deg, rgba(59, 130, 246, 0) 65deg)',
-    ringColor: '#3b82f6',
-    badgeBg: 'bg-blue-50',
-    badgeText: 'text-blue-700',
-    badgeBorder: 'border-blue-200',
-    dotColor: '#3b82f6'
+    ringColor: '#4a5568',
+    badgeBg: 'bg-[#eef3fa]',
+    badgeText: 'text-[#174578]',
+    badgeBorder: 'border-[#c9d8ec]',
+    dotColor: '#4a5568'
   }
 ];
 
@@ -2060,7 +2060,7 @@ function buildMultiRouteOptions(
       id: 'route-3',
       name: '路线 3 · 园区穿行',
       tag: '路面平坦',
-      color: '#EA580C',
+      color: '#a85b00',
       glowColor: 'rgba(234, 88, 12, 0.35)',
       distanceMeters: dist3,
       durationMinutes: Math.max(1, Math.ceil(dur3 / 60)),

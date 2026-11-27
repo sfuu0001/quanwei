@@ -599,24 +599,24 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-6xl w-full h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-normal font-sans">
+      <div className="bg-white rounded-2xl shadow-2xl border border-[#E2E2DF] max-w-6xl w-full h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-normal font-sans">
         
         {/* Header Bar */}
-        <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50/90 flex-shrink-0">
+        <div className="px-5 py-3.5 border-b border-[#E2E2DF] flex items-center justify-between bg-[#FCFCFB]/90 flex-shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#18181B] text-white flex items-center justify-center font-mono font-bold text-sm shadow-xs">
+            <div className="w-9 h-9 rounded-xl bg-[#18181B] text-white flex items-center justify-center tabular-nums font-bold text-sm shadow-xs">
               TS
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-bold text-slate-900 text-sm sm:text-base">
+                <h3 className="font-bold text-[#111827] text-sm sm:text-base">
                   Thermal Studio 全景组件架构手册与工程设计说明
                 </h3>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-mono font-bold">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#dfe9dc] text-[#1f4230] border border-[#a3c79a] tabular-nums font-bold">
                   v3.4 Production Ready
                 </span>
               </div>
-              <p className="text-slate-500 text-xs font-mono mt-0.5">
+              <p className="text-[#8A9096] text-xs tabular-nums mt-0.5">
                 Minimalist 203 DPI ESC/POS Typographer IDE · 全套组件角色、Props 协议、指令映射与交互全解
               </p>
             </div>
@@ -629,7 +629,7 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
                 printerAudio.playBeep();
                 onClose();
               }}
-              className="w-8 h-8 rounded-full bg-slate-200/70 hover:bg-slate-300 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-full bg-[#E2E2DF]/70 hover:bg-[#D3D1CB] text-[#71767B] flex items-center justify-center transition-colors cursor-pointer"
               title="关闭说明手册"
             >
               <span className="material-symbols-outlined text-[18px]">close</span>
@@ -638,7 +638,7 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
         </div>
 
         {/* Top Navigation Tabs */}
-        <div className="px-5 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between flex-wrap gap-2 flex-shrink-0">
+        <div className="px-5 py-2.5 bg-white border-b border-[#E2E2DF] flex items-center justify-between flex-wrap gap-2 flex-shrink-0">
           <div className="flex items-center space-x-1.5 p-1 bg-[#F4F2EC] rounded-xl text-xs font-medium">
             <button
               type="button"
@@ -648,8 +648,8 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
               }}
               className={`px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'catalog'
-                  ? 'bg-white text-slate-900 font-semibold shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#111827] font-semibold shadow-xs'
+                  : 'text-[#71767B] hover:text-[#111827]'
               }`}
             >
               <span className="material-symbols-outlined text-[16px]">view_quilt</span>
@@ -664,8 +664,8 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
               }}
               className={`px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'architecture'
-                  ? 'bg-white text-slate-900 font-semibold shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#111827] font-semibold shadow-xs'
+                  : 'text-[#71767B] hover:text-[#111827]'
               }`}
             >
               <span className="material-symbols-outlined text-[16px]">account_tree</span>
@@ -680,8 +680,8 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
               }}
               className={`px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'opcodes'
-                  ? 'bg-white text-slate-900 font-semibold shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#111827] font-semibold shadow-xs'
+                  : 'text-[#71767B] hover:text-[#111827]'
               }`}
             >
               <span className="material-symbols-outlined text-[16px]">terminal</span>
@@ -696,8 +696,8 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
               }}
               className={`px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'sandbox'
-                  ? 'bg-white text-slate-900 font-semibold shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#111827] font-semibold shadow-xs'
+                  : 'text-[#71767B] hover:text-[#111827]'
               }`}
             >
               <span className="material-symbols-outlined text-[16px]">code</span>
@@ -712,7 +712,7 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
                 const fullText = JSON.stringify(COMPONENT_CATALOG, null, 2);
                 copyToClipboard(fullText, 'catalog_json');
               }}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-mono text-slate-700 transition flex items-center gap-1 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg border border-[#E2E2DF] hover:bg-[#FCFCFB] text-xs tabular-nums text-[#5A5854] transition flex items-center gap-1 cursor-pointer"
             >
               <span className="material-symbols-outlined text-[14px]">content_copy</span>
               <span>{copiedCode === 'catalog_json' ? '已复制 JSON 文档' : '导出组件 Schema'}</span>
@@ -726,32 +726,32 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
           {activeTab === 'catalog' && (
             <div className="flex-1 flex overflow-hidden">
               {/* Left Sub-sidebar: Component List & Search */}
-              <div className="w-80 border-r border-slate-200 bg-[#FAFAF8] flex flex-col overflow-hidden">
+              <div className="w-80 border-r border-[#E2E2DF] bg-[#fcfcfb] flex flex-col overflow-hidden">
                 {/* Search & Category Filter */}
-                <div className="p-3 border-b border-slate-200 space-y-2">
+                <div className="p-3 border-b border-[#E2E2DF] space-y-2">
                   <div className="relative">
                     <input
                       type="text"
                       placeholder="搜索组件名、Props 或路径..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-slate-800"
+                      className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-[#E2E2DF] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#37352F]"
                     />
-                    <span className="material-symbols-outlined text-[16px] text-slate-400 absolute left-2.5 top-2">
+                    <span className="material-symbols-outlined text-[16px] text-[#A8A6A1] absolute left-2.5 top-2">
                       search
                     </span>
                     {searchQuery && (
                       <button
                         type="button"
                         onClick={() => setSearchQuery('')}
-                        className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 text-xs"
+                        className="absolute right-2.5 top-2 text-[#A8A6A1] hover:text-[#71767B] text-xs"
                       >
                         ✕
                       </button>
                     )}
                   </div>
 
-                  <div className="flex gap-1 overflow-x-auto pb-1 text-[11px] font-mono">
+                  <div className="flex gap-1 overflow-x-auto pb-1 text-[11px] tabular-nums">
                     {[
                       { id: 'ALL', label: '全部' },
                       { id: 'layout', label: '布局' },
@@ -766,8 +766,8 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
                         onClick={() => setSelectedCategory(cat.id)}
                         className={`px-2 py-0.5 rounded-md whitespace-nowrap transition cursor-pointer ${
                           selectedCategory === cat.id
-                            ? 'bg-slate-900 text-white font-medium'
-                            : 'bg-slate-200/70 text-slate-600 hover:bg-slate-200'
+                            ? 'bg-[#111827] text-white font-medium'
+                            : 'bg-[#E2E2DF]/70 text-[#71767B] hover:bg-[#E2E2DF]'
                         }`}
                       >
                         {cat.label}
@@ -789,27 +789,27 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
                         }}
                         className={`p-2.5 rounded-xl border text-left cursor-pointer transition ${
                           isSelected
-                            ? 'bg-white border-slate-800 shadow-xs ring-1 ring-slate-800/10'
-                            : 'bg-white/60 border-slate-200/80 hover:bg-white hover:border-slate-300'
+                            ? 'bg-white border-[#37352F] shadow-xs ring-1 ring-[#37352F]/10'
+                            : 'bg-white/60 border-[#E2E2DF]/80 hover:bg-white hover:border-[#D3D1CB]'
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-xs text-slate-900">{comp.name}</span>
-                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 uppercase">
+                          <span className="font-bold text-xs text-[#111827]">{comp.name}</span>
+                          <span className="text-[9px] tabular-nums px-1.5 py-0.5 rounded bg-[#F6F6F4] text-[#71767B] uppercase">
                             {comp.category}
                           </span>
                         </div>
-                        <div className="text-[10px] font-mono text-slate-400 truncate mt-0.5">
+                        <div className="text-[10px] tabular-nums text-[#A8A6A1] truncate mt-0.5">
                           {comp.filePath}
                         </div>
-                        <div className="text-[11px] text-slate-600 line-clamp-1 mt-1">
+                        <div className="text-[11px] text-[#71767B] line-clamp-1 mt-1">
                           {comp.description}
                         </div>
                       </div>
                     );
                   })}
                   {filteredComponents.length === 0 && (
-                    <div className="p-8 text-center text-xs text-slate-400">
+                    <div className="p-8 text-center text-xs text-[#A8A6A1]">
                       未找到匹配组件
                     </div>
                   )}
@@ -819,53 +819,53 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
               {/* Right Detail Pane */}
               <div className="flex-1 overflow-y-auto p-6 bg-white space-y-6">
                 {/* Component Title & Badges */}
-                <div className="border-b border-slate-100 pb-4">
+                <div className="border-b border-[#F6F6F4] pb-4">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">
+                        <h2 className="text-xl font-extrabold text-[#111827] tracking-tight">
                           {selectedItem.name}
                         </h2>
-                        <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 font-mono text-xs font-semibold">
+                        <span className="px-2 py-0.5 rounded-md bg-[#F6F6F4] text-[#37352F] tabular-nums text-xs font-semibold">
                           {selectedItem.category.toUpperCase()}
                         </span>
                         {selectedItem.hardwareMapping && (
-                          <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-900 border border-amber-200 font-mono text-xs">
+                          <span className="px-2 py-0.5 rounded-md bg-[#fdf6e3] text-[#6b3900] border border-[#ecd9a8] tabular-nums text-xs">
                             硬件映射: {selectedItem.hardwareMapping}
                           </span>
                         )}
                       </div>
-                      <p className="text-xs font-mono text-slate-500 mt-1">
-                        源码路径: <code className="text-slate-800 font-bold">{selectedItem.filePath}</code>
+                      <p className="text-xs tabular-nums text-[#8A9096] mt-1">
+                        源码路径: <code className="text-[#37352F] font-bold">{selectedItem.filePath}</code>
                       </p>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => copyToClipboard(selectedItem.sampleUsage, 'usage')}
-                      className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-black text-white text-xs font-mono transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+                      className="px-3 py-1.5 rounded-lg bg-[#111827] hover:bg-black text-white text-xs tabular-nums transition flex items-center gap-1.5 cursor-pointer shadow-xs"
                     >
                       <span className="material-symbols-outlined text-[15px]">content_copy</span>
                       <span>{copiedCode === 'usage' ? '已复制示例代码' : '复制代码示例'}</span>
                     </button>
                   </div>
 
-                  <p className="text-sm text-slate-700 mt-3 leading-relaxed">
+                  <p className="text-sm text-[#5A5854] mt-3 leading-relaxed">
                     {selectedItem.purpose}
                   </p>
                 </div>
 
                 {/* Key Features */}
                 <div>
-                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[16px] text-emerald-600">verified</span>
+                  <h4 className="text-xs font-bold text-[#111827] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[16px] text-[#2b593f]">verified</span>
                     <span>核心工程特性与职责 (Core Responsibilities)</span>
                   </h4>
                   <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                     {selectedItem.keyFeatures.map((feat, idx) => (
-                      <li key={idx} className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 flex items-start gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-slate-700 mt-1.5 shrink-0"></span>
-                        <span className="text-slate-700 leading-snug">{feat}</span>
+                      <li key={idx} className="p-2.5 rounded-lg bg-[#FCFCFB] border border-[#F6F6F4] flex items-start gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#5A5854] mt-1.5 shrink-0"></span>
+                        <span className="text-[#5A5854] leading-snug">{feat}</span>
                       </li>
                     ))}
                   </ul>
@@ -873,13 +873,13 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
 
                 {/* Props Interface Table */}
                 <div>
-                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[16px] text-blue-600">tune</span>
+                  <h4 className="text-xs font-bold text-[#111827] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[16px] text-[#1a4d88]">tune</span>
                     <span>Props 协议接口说明 (Interface Specification)</span>
                   </h4>
-                  <div className="border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
+                  <div className="border border-[#E2E2DF] rounded-xl overflow-hidden shadow-2xs">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#F8F7F4] border-b border-slate-200 text-slate-700 font-mono text-[11px]">
+                      <thead className="bg-[#F8F7F4] border-b border-[#E2E2DF] text-[#5A5854] tabular-nums text-[11px]">
                         <tr>
                           <th className="py-2.5 px-3 font-semibold">属性名 (Prop)</th>
                           <th className="py-2.5 px-3 font-semibold">类型 (TypeScript Type)</th>
@@ -887,19 +887,19 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
                           <th className="py-2.5 px-3 font-semibold">功能与工程说明</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 font-mono text-[11px]">
+                      <tbody className="divide-y divide-[#F6F6F4] tabular-nums text-[11px]">
                         {selectedItem.props.map((p, idx) => (
-                          <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
-                            <td className="py-2 px-3 font-bold text-slate-900">{p.name}</td>
-                            <td className="py-2 px-3 text-emerald-700 break-all">{p.type}</td>
+                          <tr key={idx} className="hover:bg-[#FCFCFB]/80 transition-colors">
+                            <td className="py-2 px-3 font-bold text-[#111827]">{p.name}</td>
+                            <td className="py-2 px-3 text-[#244c35] break-all">{p.type}</td>
                             <td className="py-2 px-3">
                               {p.required ? (
-                                <span className="text-rose-600 font-bold">YES</span>
+                                <span className="text-[#a01616] font-bold">YES</span>
                               ) : (
-                                <span className="text-slate-400">opt</span>
+                                <span className="text-[#A8A6A1]">opt</span>
                               )}
                             </td>
-                            <td className="py-2 px-3 text-slate-600 font-sans text-xs">{p.description}</td>
+                            <td className="py-2 px-3 text-[#71767B] font-sans text-xs">{p.description}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -909,11 +909,11 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
 
                 {/* Sample Usage */}
                 <div>
-                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[16px] text-purple-600">code_blocks</span>
+                  <h4 className="text-xs font-bold text-[#111827] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[16px] text-[#3f4a5b]">code_blocks</span>
                     <span>组件调用示例 (Usage Snippet)</span>
                   </h4>
-                  <div className="p-3 bg-[#111827] rounded-xl font-mono text-xs text-gray-200 overflow-x-auto border border-gray-800">
+                  <div className="p-3 bg-[#111827] rounded-xl tabular-nums text-xs text-[#E2E2DF] overflow-x-auto border border-[#37352F]">
                     <pre>{selectedItem.sampleUsage}</pre>
                   </div>
                 </div>
@@ -923,88 +923,88 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
 
           {/* TAB 2: 系统架构与数据拓扑 */}
           {activeTab === 'architecture' && (
-            <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-slate-50/50">
+            <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-[#FCFCFB]/50">
               <div className="max-w-4xl mx-auto space-y-6">
                 
                 {/* 203 DPI Engine */}
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+                <div className="bg-white p-5 rounded-2xl border border-[#E2E2DF] shadow-xs space-y-3">
                   <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[24px] text-emerald-600">grid_on</span>
-                    <h3 className="font-bold text-base text-slate-900">
+                    <span className="material-symbols-outlined text-[24px] text-[#2b593f]">grid_on</span>
+                    <h3 className="font-bold text-base text-[#111827]">
                       1. 203 DPI (8 dots/mm) 物理点阵光栅仿真体系
                     </h3>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-[#71767B] leading-relaxed">
                     Thermal Studio 遵循工业级热敏打印机物理规格：每毫米拥有 8 个热敏打印发热点 (Dots)。
                     在 80mm 标准幅宽纸卷中，有效物理打印区域为 <strong>72mm</strong>，对应 <strong>576 Dots</strong>；
                     在 58mm 便携纸卷中，有效物理打印区域为 <strong>48mm</strong>，对应 <strong>384 Dots</strong>。
                     视口中的所有构件（字号、字符边距、缩进、表格列宽）均以此物理点径为底层基准，确保在真实机具上 100% 还原。
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 font-mono text-xs">
-                    <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                      <div className="font-bold text-slate-800">80mm 标准纸卷 (POS 旗舰)</div>
-                      <div className="text-slate-500 mt-1">总点数: 576 DOTS · 幅宽: 72mm 打印带</div>
-                      <div className="text-slate-500">Font A (12x24): 每行 48 字符</div>
-                      <div className="text-slate-500">Font B (9x17): 每行 64 字符</div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 tabular-nums text-xs">
+                    <div className="p-3 bg-[#FCFCFB] rounded-xl border border-[#E2E2DF]">
+                      <div className="font-bold text-[#37352F]">80mm 标准纸卷 (POS 旗舰)</div>
+                      <div className="text-[#8A9096] mt-1">总点数: 576 DOTS · 幅宽: 72mm 打印带</div>
+                      <div className="text-[#8A9096]">Font A (12x24): 每行 48 字符</div>
+                      <div className="text-[#8A9096]">Font B (9x17): 每行 64 字符</div>
                     </div>
-                    <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                      <div className="font-bold text-slate-800">58mm 便携外卖纸卷 (Pocket)</div>
-                      <div className="text-slate-500 mt-1">总点数: 384 DOTS · 幅宽: 48mm 打印带</div>
-                      <div className="text-slate-500">Font A (12x24): 每行 32 字符</div>
-                      <div className="text-slate-500">Font B (9x17): 每行 42 字符</div>
+                    <div className="p-3 bg-[#FCFCFB] rounded-xl border border-[#E2E2DF]">
+                      <div className="font-bold text-[#37352F]">58mm 便携外卖纸卷 (Pocket)</div>
+                      <div className="text-[#8A9096] mt-1">总点数: 384 DOTS · 幅宽: 48mm 打印带</div>
+                      <div className="text-[#8A9096]">Font A (12x24): 每行 32 字符</div>
+                      <div className="text-[#8A9096]">Font B (9x17): 每行 42 字符</div>
                     </div>
                   </div>
                 </div>
 
                 {/* 4-Tier Hierarchy */}
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+                <div className="bg-white p-5 rounded-2xl border border-[#E2E2DF] shadow-xs space-y-3">
                   <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[24px] text-amber-600">schema</span>
-                    <h3 className="font-bold text-base text-slate-900">
+                    <span className="material-symbols-outlined text-[24px] text-[#a85b00]">schema</span>
+                    <h3 className="font-bold text-base text-[#111827]">
                       2. 四层数控拓扑架构 (4-Tier Hierarchy)
                     </h3>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-[#71767B] leading-relaxed">
                     系统采用严谨的父子树拓扑结构，消除了硬编码样式的混乱，实现企业级多业务场景的解耦与重组：
                   </p>
                   
-                  <div className="space-y-2 font-mono text-xs">
-                    <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-xl">
-                      <div className="flex items-center gap-2 font-bold text-amber-950">
-                        <span className="w-5 h-5 rounded-full bg-amber-600 text-white flex items-center justify-center text-[11px]">1</span>
+                  <div className="space-y-2 tabular-nums text-xs">
+                    <div className="p-3 bg-[#fdf6e3]/70 border border-[#ecd9a8] rounded-xl">
+                      <div className="flex items-center gap-2 font-bold text-[#5e3200]">
+                        <span className="w-5 h-5 rounded-full bg-[#a85b00] text-white flex items-center justify-center text-[11px]">1</span>
                         <span>Level 1: 全案套系 (TemplateSuite · 7大套系)</span>
                       </div>
-                      <p className="font-sans text-xs text-amber-900/80 mt-1 pl-7">
+                      <p className="font-sans text-xs text-[#6b3900]/80 mt-1 pl-7">
                         定义整套品牌视觉语言 (Stitch Design Tokens)、默认点阵字库、行高基线与表格比例因子。
                       </p>
                     </div>
 
-                    <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-xl">
-                      <div className="flex items-center gap-2 font-bold text-blue-950">
-                        <span className="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[11px]">2</span>
+                    <div className="p-3 bg-[#eef3fa]/70 border border-[#c9d8ec] rounded-xl">
+                      <div className="flex items-center gap-2 font-bold text-[#0e2847]">
+                        <span className="w-5 h-5 rounded-full bg-[#1a4d88] text-white flex items-center justify-center text-[11px]">2</span>
                         <span>Level 2: 经营联别体系 (ReceiptCopy · 7大经营联别)</span>
                       </div>
-                      <p className="font-sans text-xs text-blue-900/80 mt-1 pl-7">
+                      <p className="font-sans text-xs text-[#113258]/80 mt-1 pl-7">
                         映射商业业务链路：堂食桌台联、顾客自提联、外卖专送联、档口拆单联、传菜复核总联、交接班对账联与硬件自检诊断联。
                       </p>
                     </div>
 
-                    <div className="p-3 bg-purple-50/70 border border-purple-200 rounded-xl">
-                      <div className="flex items-center gap-2 font-bold text-purple-950">
-                        <span className="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center text-[11px]">3</span>
+                    <div className="p-3 bg-[#eef3fa]/70 border border-[#c9d8ec] rounded-xl">
+                      <div className="flex items-center gap-2 font-bold text-[#1c232b]">
+                        <span className="w-5 h-5 rounded-full bg-[#3f4a5b] text-white flex items-center justify-center text-[11px]">3</span>
                         <span>Level 3: 一级结构网格容器 (ReceiptContainer · 5大功能区)</span>
                       </div>
-                      <p className="font-sans text-xs text-purple-900/80 mt-1 pl-7">
+                      <p className="font-sans text-xs text-[#232b35]/80 mt-1 pl-7">
                         HEAD(门店招与品牌), META(桌号与单据识别), BODY(商品明细矩阵), CALC(小计折扣与财务结算), FOOT(防伪验真与二维码)。
                       </p>
                     </div>
 
-                    <div className="p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl">
-                      <div className="flex items-center gap-2 font-bold text-emerald-950">
-                        <span className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[11px]">4</span>
+                    <div className="p-3 bg-[#edf3ec]/70 border border-[#c4dcbc] rounded-xl">
+                      <div className="flex items-center gap-2 font-bold text-[#16301f]">
+                        <span className="w-5 h-5 rounded-full bg-[#2b593f] text-white flex items-center justify-center text-[11px]">4</span>
                         <span>Level 4: 二级排版原子图元 (ReceiptNode · 原子节点)</span>
                       </div>
-                      <p className="font-sans text-xs text-emerald-900/80 mt-1 pl-7">
+                      <p className="font-sans text-xs text-[#1a3b29]/80 mt-1 pl-7">
                         文本块、反白横幅 (GS B)、双打加粗 (ESC E)、1D条形码、2D二维码、分割虚线、财务汇总行、虚线引线 (Leader Dots)。
                       </p>
                     </div>
@@ -1012,16 +1012,16 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
                 </div>
 
                 {/* Scandinavian Craft Aesthetic */}
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+                <div className="bg-white p-5 rounded-2xl border border-[#E2E2DF] shadow-xs space-y-3">
                   <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[24px] text-indigo-600">palette</span>
-                    <h3 className="font-bold text-base text-slate-900">
+                    <span className="material-symbols-outlined text-[24px] text-[#1a4d88]">palette</span>
+                    <h3 className="font-bold text-base text-[#111827]">
                       3. 北欧极简工业美学 (Scandinavian Craft & Dieter Rams)
                     </h3>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-[#71767B] leading-relaxed">
                     界面摒弃多余的霓虹炫光与廉价圆角胶囊 (Zero-pill discipline)，严格执行迪特·拉姆斯「少，但更好」(Less, but better) 的原则：
-                    采用精密温暖的灰白底色 (#FAFAF8, #F5F4EE)、1px 亚麻微边框 (#E5E2D9)、JetBrains Mono 等宽工坊字体、
+                    采用精密温暖的灰白底色 (#fcfcfb, #F5F4EE)、1px 亚麻微边框 (#E5E2D9)、JetBrains Mono 等宽工坊字体、
                     以及模拟真实步进电机发声与齿孔物理边缘。
                   </p>
                 </div>
@@ -1032,14 +1032,14 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
 
           {/* TAB 3: ESC/POS 硬件指令映射表 */}
           {activeTab === 'opcodes' && (
-            <div className="flex-1 overflow-y-auto p-6 bg-slate-50/50">
+            <div className="flex-1 overflow-y-auto p-6 bg-[#FCFCFB]/50">
               <div className="max-w-5xl mx-auto space-y-4">
-                <div className="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between">
+                <div className="bg-white p-4 rounded-xl border border-[#E2E2DF] flex items-center justify-between">
                   <div>
-                    <h3 className="font-bold text-sm text-slate-900">
+                    <h3 className="font-bold text-sm text-[#111827]">
                       工业级 ESC/POS 硬件协议与控制寄存器映射表
                     </h3>
-                    <p className="text-xs text-slate-500 font-mono mt-0.5">
+                    <p className="text-xs text-[#8A9096] tabular-nums mt-0.5">
                       标准 EPSON ESC/POS 汇编规范 · 支持串口 (RS232)、USB、网口 (TCP/9100) 与蓝牙 SPP 直驱
                     </p>
                   </div>
@@ -1049,16 +1049,16 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
                       const tableText = ESCOPOS_OPCODE_TABLE.map((o) => `${o.opcode}\t${o.hex}\t${o.name}\t${o.desc}`).join('\n');
                       copyToClipboard(tableText, 'opcodes');
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-mono hover:bg-black transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+                    className="px-3 py-1.5 rounded-lg bg-[#111827] text-white text-xs tabular-nums hover:bg-black transition flex items-center gap-1.5 cursor-pointer shadow-xs"
                   >
                     <span className="material-symbols-outlined text-[15px]">content_copy</span>
                     <span>{copiedCode === 'opcodes' ? '已复制指令表' : '复制全表文本'}</span>
                   </button>
                 </div>
 
-                <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+                <div className="bg-white border border-[#E2E2DF] rounded-2xl overflow-hidden shadow-xs">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#F8F7F4] border-b border-slate-200 text-slate-800 font-mono text-[11px]">
+                    <thead className="bg-[#F8F7F4] border-b border-[#E2E2DF] text-[#37352F] tabular-nums text-[11px]">
                       <tr>
                         <th className="py-3 px-4 font-bold">指令助记符 (Opcode)</th>
                         <th className="py-3 px-4 font-bold">十六进制 (Hex Byte)</th>
@@ -1066,13 +1066,13 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
                         <th className="py-3 px-4 font-bold">硬件执行行为与语义</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 font-mono text-[11px]">
+                    <tbody className="divide-y divide-[#F6F6F4] tabular-nums text-[11px]">
                       {ESCOPOS_OPCODE_TABLE.map((row, idx) => (
-                        <tr key={idx} className="hover:bg-amber-50/40 transition-colors">
-                          <td className="py-2.5 px-4 font-extrabold text-blue-700">{row.opcode}</td>
-                          <td className="py-2.5 px-4 font-bold text-amber-700 bg-amber-50/30">{row.hex}</td>
-                          <td className="py-2.5 px-4 font-semibold text-slate-800 font-sans text-xs">{row.name}</td>
-                          <td className="py-2.5 px-4 text-slate-600 font-sans text-xs">{row.desc}</td>
+                        <tr key={idx} className="hover:bg-[#fdf6e3]/40 transition-colors">
+                          <td className="py-2.5 px-4 font-extrabold text-[#174578]">{row.opcode}</td>
+                          <td className="py-2.5 px-4 font-bold text-[#8f4d00] bg-[#fdf6e3]/30">{row.hex}</td>
+                          <td className="py-2.5 px-4 font-semibold text-[#37352F] font-sans text-xs">{row.name}</td>
+                          <td className="py-2.5 px-4 text-[#71767B] font-sans text-xs">{row.desc}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -1084,44 +1084,44 @@ export const ComponentDocsModal: React.FC<ComponentDocsModalProps> = ({
 
           {/* TAB 4: 代码规范与沙盒指引 */}
           {activeTab === 'sandbox' && (
-            <div className="flex-1 overflow-y-auto p-6 bg-slate-50/50">
+            <div className="flex-1 overflow-y-auto p-6 bg-[#FCFCFB]/50">
               <div className="max-w-4xl mx-auto space-y-6">
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-                  <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
-                    <span className="material-symbols-outlined text-purple-600">terminal</span>
+                <div className="bg-white p-5 rounded-2xl border border-[#E2E2DF] shadow-xs space-y-3">
+                  <h3 className="font-bold text-base text-[#111827] flex items-center gap-2">
+                    <span className="material-symbols-outlined text-[#3f4a5b]">terminal</span>
                     <span>开发者开发与二次扩展规范 (Developer Guide)</span>
                   </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-[#71767B] leading-relaxed">
                     在 Thermal Studio 中新增自研组件或扩展物料库时，请严格遵守以下工程规范：
                   </p>
                   
                   <div className="space-y-3 text-xs">
-                    <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                      <div className="font-bold text-slate-800">1. 数据与视图严格分离</div>
-                      <p className="text-slate-600 mt-1">
-                        所有排版数据必须存储在 <code className="font-mono bg-white px-1 border border-slate-200 rounded">ReceiptNode</code> 与 <code className="font-mono bg-white px-1 border border-slate-200 rounded">ReceiptCopy</code> 状态中，不得使用 DOM innerText 存放业务数据。
+                    <div className="p-3 bg-[#FCFCFB] rounded-xl border border-[#E2E2DF]">
+                      <div className="font-bold text-[#37352F]">1. 数据与视图严格分离</div>
+                      <p className="text-[#71767B] mt-1">
+                        所有排版数据必须存储在 <code className="tabular-nums bg-white px-1 border border-[#E2E2DF] rounded">ReceiptNode</code> 与 <code className="tabular-nums bg-white px-1 border border-[#E2E2DF] rounded">ReceiptCopy</code> 状态中，不得使用 DOM innerText 存放业务数据。
                       </p>
                     </div>
 
-                    <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                      <div className="font-bold text-slate-800">2. ESC/POS 操作码对等映射</div>
-                      <p className="text-slate-600 mt-1">
-                        在视口中新增的任何视觉开关（如旋转、下划线、双打），必须在 <code className="font-mono bg-white px-1 border border-slate-200 rounded">utils/escposStudio.ts</code> 的 <code className="font-mono bg-white px-1 border border-slate-200 rounded">generateEscPosHex()</code> 中提供对应的硬件十六进制操作码，确保实物打样与屏幕预览 100% 同构。
+                    <div className="p-3 bg-[#FCFCFB] rounded-xl border border-[#E2E2DF]">
+                      <div className="font-bold text-[#37352F]">2. ESC/POS 操作码对等映射</div>
+                      <p className="text-[#71767B] mt-1">
+                        在视口中新增的任何视觉开关（如旋转、下划线、双打），必须在 <code className="tabular-nums bg-white px-1 border border-[#E2E2DF] rounded">utils/escposStudio.ts</code> 的 <code className="tabular-nums bg-white px-1 border border-[#E2E2DF] rounded">generateEscPosHex()</code> 中提供对应的硬件十六进制操作码，确保实物打样与屏幕预览 100% 同构。
                       </p>
                     </div>
 
-                    <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                      <div className="font-bold text-slate-800">3. 声音与微交互必须轻盈</div>
-                      <p className="text-slate-600 mt-1">
-                        操作反馈音统一调用 <code className="font-mono bg-white px-1 border border-slate-200 rounded">printerAudio.playBeep()</code>，严禁引入过大或冗余的外部静态音频文件。
+                    <div className="p-3 bg-[#FCFCFB] rounded-xl border border-[#E2E2DF]">
+                      <div className="font-bold text-[#37352F]">3. 声音与微交互必须轻盈</div>
+                      <p className="text-[#71767B] mt-1">
+                        操作反馈音统一调用 <code className="tabular-nums bg-white px-1 border border-[#E2E2DF] rounded">printerAudio.playBeep()</code>，严禁引入过大或冗余的外部静态音频文件。
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="bg-[#111827] p-5 rounded-2xl border border-gray-800 text-gray-200 font-mono text-xs space-y-2">
-                  <div className="text-emerald-400 font-bold">// 快速创建自定义小票节点的标准接口声明</div>
-                  <pre className="text-gray-300 leading-relaxed overflow-x-auto">
+                <div className="bg-[#111827] p-5 rounded-2xl border border-[#37352F] text-[#E2E2DF] tabular-nums text-xs space-y-2">
+                  <div className="text-[#7fae76] font-bold">// 快速创建自定义小票节点的标准接口声明</div>
+                  <pre className="text-[#D3D1CB] leading-relaxed overflow-x-auto">
 {`import { ReceiptNode } from '../types/receipt';
 
 export const MY_CUSTOM_VIP_NODE: ReceiptNode = {
@@ -1148,9 +1148,9 @@ export const MY_CUSTOM_VIP_NODE: ReceiptNode = {
         </div>
 
         {/* Footer Bar */}
-        <div className="px-5 py-3 border-t border-slate-200 bg-white flex items-center justify-between text-xs text-slate-500 font-mono flex-shrink-0">
+        <div className="px-5 py-3 border-t border-[#E2E2DF] bg-white flex items-center justify-between text-xs text-[#8A9096] tabular-nums flex-shrink-0">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span className="w-2 h-2 rounded-full bg-[#4d7a45]"></span>
             <span>Thermal Studio Architecture Guide · All Components Synchronized</span>
           </div>
           <button
@@ -1159,7 +1159,7 @@ export const MY_CUSTOM_VIP_NODE: ReceiptNode = {
               printerAudio.playBeep();
               onClose();
             }}
-            className="px-4 py-1.5 rounded-lg bg-slate-900 hover:bg-black text-white text-xs font-sans font-medium transition cursor-pointer"
+            className="px-4 py-1.5 rounded-lg bg-[#111827] hover:bg-black text-white text-xs font-sans font-medium transition cursor-pointer"
           >
             完成阅读并返回工作区
           </button>

@@ -4,20 +4,20 @@
  * 设计稿：deliverables/ops-deck-redesign/DESIGN.md
  *
  * 为什么单独一个命名空间（--gd-*）：
- * 全站是冷蓝 --sc-*（#006494），而运营总控要与「菜品沽清」页的暖中性 + 深绿对齐。
+ * 全站是冷蓝 --sc-*（#3f4a5b），而运营总控要与「菜品沽清」页的暖中性 + 深绿对齐。
  * 两套色板不能混，所以在根节点注入 --gd-*，只影响本页，不污染全局。
  * ========================================================================== */
 
 .ops-deck-scope {
   --gd-ink-strong: #37352f;
   --gd-ink-body: #5a5854;
-  /* 标签色：原 #787774 在 #fbfbfa 上仅 4.32，低于 AA 4.5，改深一档（实测 5.78–5.98） */
+  /* 标签色：原 #71767b 在 #fcfcfb 上仅 4.32，低于 AA 4.5，改深一档（实测 5.78–5.98） */
   --gd-ink-muted: #66635e;
-  /* 外框改用沽清母版 #d3d1cb；原 #e6e6e4 降级为分区线，行线仍用 line-soft */
+  /* 外框改用沽清母版 #d3d1cb；原 #e2e2df 降级为分区线，行线仍用 line-soft */
   --gd-line-main: #d3d1cb;
-  --gd-line-section: #e6e6e4;
+  --gd-line-section: #e2e2df;
   --gd-line-soft: #efefed;
-  --gd-surface: #fbfbfa;
+  --gd-surface: #fcfcfb;
   --gd-brand: #2b593f;
   --gd-brand-soft: #edf3ec;
   --gd-brand-line: #c4dcbc;
@@ -62,7 +62,7 @@
 }
 
 .ops-scroll::-webkit-scrollbar-thumb {
-  background: #dcdad5;
+  background: #d3d1cb;
   border-radius: 0;
 }
 
@@ -72,7 +72,7 @@
 
 .ops-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #dcdad5 transparent;
+  scrollbar-color: #d3d1cb transparent;
 }
 
 /* ---------- 卡片 ---------- */

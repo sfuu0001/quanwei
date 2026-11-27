@@ -123,7 +123,7 @@ export const CouponFaceDesigner: React.FC<Props> = ({ coupon, onClose, onSave, s
                 <input
                   value={themeColor}
                   onChange={(e) => setThemeColor(e.target.value)}
-                  placeholder="#047857"
+                  placeholder="#244c35"
                   className="h-7 w-24 px-2 bg-card-bg border border-border-main rounded-console font-code-sm text-text-prominent focus:outline-none focus:border-dark-container"
                 />
                 {themeColor && (

@@ -229,7 +229,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
   return (
     <div className="flex flex-col gap-1.5 p-1.5 animate-intro-up">
       {/* 1. 顶栏内嵌标签与切换器 (改为下拉菜单式与独立操作栏) */}
-      <div className="bg-white rounded-[4px] border border-[#d1d5db] shadow-2xs p-2.5 transition-all">
+      <div className="bg-white rounded-[4px] border border-[#d3d1cb] shadow-2xs p-2.5 transition-all">
         {/* Row 1: 视图切换下拉菜单 (按照批注: 改为下拉菜单式) 与 右侧关闭按钮 */}
         <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#F6F6F4] relative">
           {/* 左侧：下拉菜单式视图选择器 */}
@@ -242,20 +242,20 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
               }}
               className={`h-7 px-2.5 rounded-[4px] border text-[11px] font-bold shadow-2xs flex items-center gap-1.5 cursor-pointer transition-all active:scale-95 ${
                 isViewDropdownOpen
-                  ? 'border-[#006699] bg-[#eef3fa] text-[#006699]'
+                  ? 'border-[#35404e] bg-[#eef3fa] text-[#35404e]'
                   : 'border-[#E2E2DF]/90 bg-white hover:bg-[#FCFCFB] text-[#37352F]'
               }`}
               title="点击切换工作台视图"
             >
-              <span className="material-symbols-outlined text-[14px] text-[#006699] leading-none shrink-0">
+              <span className="material-symbols-outlined text-[14px] text-[#35404e] leading-none shrink-0">
                 format_list_bulleted
               </span>
               <span className="leading-none">排队</span>
-              <span className="tabular-nums text-[9px] bg-[#ea580c] text-white px-1.5 py-0.2 rounded font-bold leading-none">
+              <span className="tabular-nums text-[9px] bg-[#a85b00] text-white px-1.5 py-0.2 rounded font-bold leading-none">
                 <CashRegisterTicker value={`${queue.length}组`} />
               </span>
               <span
-                className={`material-symbols-outlined text-[13px] text-[#A8A6A1] transition-transform duration-200 ${
+                className={`material-symbols-outlined text-[13px] text-[#8a9096] transition-transform duration-200 ${
                   isViewDropdownOpen ? 'rotate-180' : ''
                 }`}
               >
@@ -266,22 +266,22 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
             {/* 下拉菜单浮层 */}
             {isViewDropdownOpen && (
               <div className="absolute top-full left-0 mt-1 z-50 w-52 bg-white rounded-lg shadow-lg border border-[#E2E2DF]/90 p-1 flex flex-col gap-0.5 animate-in fade-in zoom-in-95 text-left">
-                <div className="px-2 py-1 text-[10px] font-semibold text-[#A8A6A1] border-b border-[#F6F6F4] flex items-center justify-between">
+                <div className="px-2 py-1 text-[10px] font-semibold text-[#8a9096] border-b border-[#F6F6F4] flex items-center justify-between">
                   <span>切换工作台视图</span>
-                  <span className="tabular-nums text-[9.5px] text-[#006699]">VIEW</span>
+                  <span className="tabular-nums text-[9.5px] text-[#35404e]">VIEW</span>
                 </div>
 
                 {/* 选项 1: 当前等位队列 */}
                 <button
                   type="button"
                   onClick={() => setIsViewDropdownOpen(false)}
-                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-[4px] bg-[#eef3fa] text-[#006699] text-[11px] font-bold cursor-pointer"
+                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-[4px] bg-[#eef3fa] text-[#35404e] text-[11px] font-bold cursor-pointer"
                 >
                   <div className="flex items-center gap-1.5">
                     <span className="material-symbols-outlined text-[14px]">format_list_bulleted</span>
                     <span>排队列表</span>
                   </div>
-                  <span className="tabular-nums text-[9.5px] bg-[#ea580c] text-white px-1.5 py-0.2 rounded font-bold">
+                  <span className="tabular-nums text-[9.5px] bg-[#a85b00] text-white px-1.5 py-0.2 rounded font-bold">
                     {queue.length}组
                   </span>
                 </button>
@@ -297,7 +297,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                   className="w-full flex items-center justify-between px-2 py-1.5 rounded-[4px] hover:bg-[#FCFCFB] text-[#5A5854] hover:text-[#111827] text-[11px] font-medium cursor-pointer transition-colors"
                 >
                   <div className="flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[14px] text-[#006699]">liquor</span>
+                    <span className="material-symbols-outlined text-[14px] text-[#35404e]">liquor</span>
                     <span>堂食实时态势</span>
                   </div>
                   <span className="tabular-nums text-[9.5px] text-[#8A9096] font-bold">
@@ -319,7 +319,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                     <span className="material-symbols-outlined text-[14px] text-[#8A9096]">grid_view</span>
                     <span>台位矩阵总览</span>
                   </div>
-                  <span className="text-[9.5px] text-[#A8A6A1]">收起</span>
+                  <span className="text-[9.5px] text-[#8a9096]">收起</span>
                 </button>
               </div>
             )}
@@ -333,7 +333,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
               onClose();
             }}
             title="收起等位独立界面，返回台位视图"
-            className="w-7 h-7 rounded-[4px] border border-[#E2E2DF]/80 bg-white hover:bg-[#F6F6F4] text-[#A8A6A1] hover:text-[#5A5854] flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
+            className="w-7 h-7 rounded-[4px] border border-[#E2E2DF]/80 bg-white hover:bg-[#F6F6F4] text-[#8a9096] hover:text-[#5A5854] flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
           >
             <span className="material-symbols-outlined text-[15px] leading-none">close</span>
           </button>
@@ -342,9 +342,9 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
         {/* Row 2: 快捷业务调度条 (字体大小统一，去除冗长文字) */}
         <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#F6F6F4]">
           <div className="flex items-center gap-1.5 text-[11px] text-[#5A5854] font-medium min-w-0">
-            <span className="w-2 h-2 rounded-full bg-[#ea580c] animate-pulse shrink-0"></span>
+            <span className="w-2 h-2 rounded-full bg-[#a85b00] animate-pulse shrink-0"></span>
             <span className="text-[11px] font-medium text-[#5A5854]">
-              排队 <span className="tabular-nums text-[#ea580c] font-bold text-[11px]"><CashRegisterTicker value={queue.length} /></span> 组
+              排队 <span className="tabular-nums text-[#a85b00] font-bold text-[11px]"><CashRegisterTicker value={queue.length} /></span> 组
             </span>
           </div>
 
@@ -364,7 +364,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                   : 'bg-white text-[#8A9096] hover:bg-[#FCFCFB]'
               }`}
             >
-              <span className={`w-1.5 h-1.5 rounded-full ${autoRotate ? 'bg-[#4d7a45]' : 'bg-[#A8A6A1]'}`} />
+              <span className={`w-1.5 h-1.5 rounded-full ${autoRotate ? 'bg-[#4d7a45]' : 'bg-[#8a9096]'}`} />
               <span className="hidden sm:inline">自动流转</span>
               <span className="sm:hidden">流转</span>
             </button>
@@ -376,7 +376,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
               className="h-7 px-2.5 bg-white hover:bg-[#fdf6e3] text-[#5A5854] text-[11px] font-bold flex items-center gap-1 active:scale-95 cursor-pointer transition-colors"
               title="顺号呼叫当前队首"
             >
-              <span className="material-symbols-outlined text-[13px] text-[#ea580c] leading-none shrink-0">campaign</span>
+              <span className="material-symbols-outlined text-[13px] text-[#a85b00] leading-none shrink-0">campaign</span>
               <span className="leading-none">叫号</span>
             </button>
 
@@ -387,7 +387,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                 sound.playTick();
                 onOpenRegisterModal();
               }}
-              className="h-7 px-2.5 bg-[#006699] hover:bg-[#005580] text-white text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
+              className="h-7 px-2.5 bg-[#35404e] hover:bg-[#005580] text-white text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
               title="登记新等位客流"
             >
               <span className="material-symbols-outlined text-[13px]">person_add</span>
@@ -398,40 +398,40 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
 
         {/* 2. 等位运行态势 KPI 核心指标条 (从左往右砌筑，极简双字，纯粹数据聚焦) */}
         <div className="grid grid-cols-4 gap-1.5 mb-2 masonry-row-ltr">
-          <div className="p-2 rounded-[4px] bg-[#FAF9F7] border border-[#d1d5db] flex flex-col justify-between">
+          <div className="p-2 rounded-[4px] bg-[#FAF9F7] border border-[#d3d1cb] flex flex-col justify-between">
             <span className="text-[10px] text-[#8A9096] font-medium">排队</span>
             <div className="flex items-baseline gap-1 mt-0.5">
-              <span className="tabular-nums text-[16px] font-black text-[#ea580c] leading-tight">
+              <span className="tabular-nums text-[16px] font-black text-[#a85b00] leading-tight">
                 <CashRegisterTicker value={stats.total} />
               </span>
               <span className="text-[9.5px] text-[#8A9096] font-medium">组/<CashRegisterTicker value={`${stats.totalPeople}人`} /></span>
             </div>
           </div>
 
-          <div className="p-2 rounded-[4px] bg-[#FAF9F7] border border-[#d1d5db] flex flex-col justify-between">
+          <div className="p-2 rounded-[4px] bg-[#FAF9F7] border border-[#d3d1cb] flex flex-col justify-between">
             <span className="text-[10px] text-[#8A9096] font-medium">均候</span>
             <div className="flex items-baseline gap-1 mt-0.5">
-              <span className="tabular-nums text-[16px] font-bold text-[#0f172a] leading-tight">
+              <span className="tabular-nums text-[16px] font-bold text-[#111827] leading-tight">
                 <CashRegisterTicker value={stats.avgWaitMinutes} />
               </span>
               <span className="text-[9.5px] text-[#8A9096] font-medium">分</span>
             </div>
           </div>
 
-          <div className="p-2 rounded-[4px] bg-[#FAF9F7] border border-[#d1d5db] flex flex-col justify-between">
+          <div className="p-2 rounded-[4px] bg-[#FAF9F7] border border-[#d3d1cb] flex flex-col justify-between">
             <span className="text-[10px] text-[#8A9096] font-medium">预点</span>
             <div className="flex items-baseline gap-1 mt-0.5">
-              <span className="tabular-nums text-[16px] font-bold text-[#0f172a] leading-tight">
+              <span className="tabular-nums text-[16px] font-bold text-[#111827] leading-tight">
                 <CashRegisterTicker value={stats.preorder} />
               </span>
               <span className="text-[9.5px] text-[#8A9096] font-medium">组</span>
             </div>
           </div>
 
-          <div className="p-2 rounded-[4px] bg-[#FAF9F7] border border-[#d1d5db] flex flex-col justify-between">
+          <div className="p-2 rounded-[4px] bg-[#FAF9F7] border border-[#d3d1cb] flex flex-col justify-between">
             <span className="text-[10px] text-[#8A9096] font-medium">就绪</span>
             <div className="flex items-baseline gap-1 mt-0.5">
-              <span className="tabular-nums text-[16px] font-bold text-[#059669] leading-tight">
+              <span className="tabular-nums text-[16px] font-bold text-[#2b593f] leading-tight">
                 <CashRegisterTicker value={readyIdleTables.length} />
               </span>
               <span className="text-[9.5px] text-[#8A9096] font-medium">桌</span>
@@ -451,12 +451,12 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
               }}
               className={`h-7 px-2.5 rounded-[4px] border text-[11px] font-medium shadow-2xs flex items-center gap-1.5 cursor-pointer transition-all active:scale-95 ${
                 filterType !== 'all'
-                  ? 'border-[#006699] bg-[#eef3fa] text-[#006699] font-bold'
+                  ? 'border-[#35404e] bg-[#eef3fa] text-[#35404e] font-bold'
                   : 'border-[#E2E2DF] bg-white hover:bg-[#FCFCFB] text-[#37352F]'
               }`}
               title="点击切换桌型与点单状态筛选"
             >
-              <span className="material-symbols-outlined text-[14px] text-[#006699] leading-none shrink-0">
+              <span className="material-symbols-outlined text-[14px] text-[#35404e] leading-none shrink-0">
                 filter_list
               </span>
               <span className="leading-none">
@@ -473,7 +473,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
               <span
                 className={`tabular-nums text-[9px] px-1.5 py-0.2 rounded-full font-bold leading-none ${
                   filterType !== 'all'
-                    ? 'bg-[#006699] text-white'
+                    ? 'bg-[#35404e] text-white'
                     : 'bg-[#F6F6F4] text-[#71767B]'
                 }`}
               >
@@ -492,7 +492,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                 />
               </span>
               <span
-                className={`material-symbols-outlined text-[13px] text-[#A8A6A1] transition-transform duration-200 ${
+                className={`material-symbols-outlined text-[13px] text-[#8a9096] transition-transform duration-200 ${
                   isFilterDropdownOpen ? 'rotate-180' : ''
                 }`}
               >
@@ -503,9 +503,9 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
             {/* 下拉菜单浮层 */}
             {isFilterDropdownOpen && (
               <div className="absolute top-full left-0 mt-1 z-30 w-44 bg-white rounded-lg shadow-lg border border-[#E2E2DF] p-1 flex flex-col gap-0.5 animate-in fade-in zoom-in-95 text-left">
-                <div className="px-2 py-1 text-[9.5px] font-semibold text-[#A8A6A1] border-b border-[#F6F6F4] flex items-center justify-between">
+                <div className="px-2 py-1 text-[9.5px] font-semibold text-[#8a9096] border-b border-[#F6F6F4] flex items-center justify-between">
                   <span>选择等位分类</span>
-                  <span className="tabular-nums text-[9px] text-[#006699]">FILTER</span>
+                  <span className="tabular-nums text-[9px] text-[#35404e]">FILTER</span>
                 </div>
                 {[
                   { id: 'all' as QueueFilterType, label: '全部', count: stats.total },
@@ -526,14 +526,14 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                       }}
                       className={`w-full flex items-center justify-between px-2 py-1.5 rounded-[4px] text-[11px] cursor-pointer transition-colors ${
                         isSelected
-                          ? 'bg-[#eef3fa] text-[#006699] font-bold'
+                          ? 'bg-[#eef3fa] text-[#35404e] font-bold'
                           : 'hover:bg-[#FCFCFB] text-[#5A5854] font-medium'
                       }`}
                     >
                       <div className="flex items-center gap-1.5">
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${
-                            isSelected ? 'bg-[#006699]' : 'bg-transparent'
+                            isSelected ? 'bg-[#35404e]' : 'bg-transparent'
                           }`}
                         />
                         <span>{opt.label}</span>
@@ -541,7 +541,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                       <span
                         className={`tabular-nums text-[9.5px] px-1.5 py-0.2 rounded-full ${
                           isSelected
-                            ? 'bg-[#006699] text-white font-bold'
+                            ? 'bg-[#35404e] text-white font-bold'
                             : 'bg-[#F6F6F4] text-[#8A9096]'
                         }`}
                       >
@@ -555,8 +555,8 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
           </div>
 
           {/* 右侧：美化搜索框 (统一标高h-7、精致边框、聚焦光晕、匹配计数与清空按钮) */}
-          <div className="relative flex items-center flex-1 max-w-[180px] sm:max-w-[220px] bg-white rounded-[6px] border border-[#E2E2DF]/90 shadow-2xs hover:border-[#D3D1CB] focus-within:border-[#006699] focus-within:ring-2 focus-within:ring-[#006699]/15 focus-within:bg-white transition-all group">
-            <span className="material-symbols-outlined text-[14px] text-[#A8A6A1] group-focus-within:text-[#006699] pl-2 pointer-events-none transition-colors shrink-0">
+          <div className="relative flex items-center flex-1 max-w-[180px] sm:max-w-[220px] bg-white rounded-[6px] border border-[#E2E2DF]/90 shadow-2xs hover:border-[#D3D1CB] focus-within:border-[#35404e] focus-within:ring-2 focus-within:ring-[#35404e]/15 focus-within:bg-white transition-all group">
+            <span className="material-symbols-outlined text-[14px] text-[#8a9096] group-focus-within:text-[#35404e] pl-2 pointer-events-none transition-colors shrink-0">
               search
             </span>
             <input
@@ -564,11 +564,11 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="搜索排队号/手机号..."
-              className="w-full pl-1.5 pr-14 h-7 bg-transparent text-[11px] font-medium text-[#37352F] placeholder:text-[#A8A6A1] outline-none"
+              className="w-full pl-1.5 pr-14 h-7 bg-transparent text-[11px] font-medium text-[#37352F] placeholder:text-[#8a9096] outline-none"
             />
             {searchQuery && (
               <div className="absolute right-1 flex items-center gap-0.5">
-                <span className="tabular-nums text-[9px] text-[#006699] font-bold bg-[#eef3fa] px-1 py-0.2 rounded leading-none">
+                <span className="tabular-nums text-[9px] text-[#35404e] font-bold bg-[#eef3fa] px-1 py-0.2 rounded leading-none">
                   {filteredQueue.length}组
                 </span>
                 <button
@@ -589,7 +589,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between px-1 text-[11px] font-bold text-[#5A5854]">
           <div className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[14px] text-[#006699]">
+            <span className="material-symbols-outlined text-[14px] text-[#35404e]">
               format_list_bulleted
             </span>
             <span>排队列表 ({filteredQueue.length})</span>
@@ -598,12 +598,12 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
 
         {filteredQueue.length === 0 ? (
           <div className="bg-white rounded-[8px] border border-[#E2E2DF]/80 p-8 text-center flex flex-col items-center justify-center gap-2 shadow-2xs">
-            <div className="w-12 h-12 rounded-full bg-[#FCFCFB] border border-[#E2E2DF] flex items-center justify-center text-[#A8A6A1]">
+            <div className="w-12 h-12 rounded-full bg-[#FCFCFB] border border-[#E2E2DF] flex items-center justify-center text-[#8a9096]">
               <span className="material-symbols-outlined text-[24px]">event_seat</span>
             </div>
             <div className="flex flex-col">
               <strong className="text-[#37352F] text-[13px]">暂无排队</strong>
-              <span className="text-[#A8A6A1] text-[11px] mt-0.5">
+              <span className="text-[#8a9096] text-[11px] mt-0.5">
                 到店客流已全部安排入座
               </span>
             </div>
@@ -613,7 +613,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                 sound.playTick();
                 onOpenRegisterModal();
               }}
-              className="mt-2 h-7 px-3 rounded-[4px] bg-[#006699] hover:bg-[#005580] text-white text-[11px] font-bold shadow-2xs flex items-center gap-1 cursor-pointer transition-colors"
+              className="mt-2 h-7 px-3 rounded-[4px] bg-[#35404e] hover:bg-[#005580] text-white text-[11px] font-bold shadow-2xs flex items-center gap-1 cursor-pointer transition-colors"
             >
               <span className="material-symbols-outlined text-[13px]">person_add</span>
               <span>登记</span>
@@ -643,7 +643,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 min-w-0">
                       {/* 号码牌 (统一高对比度深海工业蓝实心牌，清晰易辨) */}
-                      <span className="tabular-nums font-bold px-2 py-0.5 rounded-[4px] text-[11.5px] bg-[#006494] text-white shadow-2xs shrink-0">
+                      <span className="tabular-nums font-bold px-2 py-0.5 rounded-[4px] text-[11.5px] bg-[#3f4a5b] text-white shadow-2xs shrink-0">
                         <CashRegisterTicker value={item.id} />
                       </span>
 
@@ -689,7 +689,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                     </div>
 
                     {item.matchedTableId && (
-                      <div className="flex items-center gap-1 text-[10px] text-[#006699] font-bold">
+                      <div className="flex items-center gap-1 text-[10px] text-[#35404e] font-bold">
                         <span className="material-symbols-outlined text-[11px]">recommend</span>
                         <span>匹配 <CashRegisterTicker value={item.matchedTableId} /> 桌</span>
                       </div>
@@ -704,7 +704,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                           setSelectedDishes({});
                           setAddDishTargetItem(item);
                         }}
-                        className="text-[10px] text-[#006699] hover:bg-[#eef3fa] px-1.5 py-0.5 rounded border border-[#c9d8ec] font-bold flex items-center gap-0.5 cursor-pointer shrink-0 transition-colors"
+                        className="text-[10px] text-[#35404e] hover:bg-[#eef3fa] px-1.5 py-0.5 rounded border border-[#c9d8ec] font-bold flex items-center gap-0.5 cursor-pointer shrink-0 transition-colors"
                         title="录入预点菜品"
                       >
                         <span className="material-symbols-outlined text-[11px]">add</span>
@@ -730,13 +730,13 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                           className="flex items-center justify-between px-2.5 py-1.5 cursor-pointer hover:bg-[#F6F6F4]/70 transition-colors select-none"
                         >
                           <div className="flex items-center gap-1.5 min-w-0">
-                            <span className="material-symbols-outlined text-[14px] text-[#006699] shrink-0">
+                            <span className="material-symbols-outlined text-[14px] text-[#35404e] shrink-0">
                               restaurant_menu
                             </span>
                             <span className="text-[11px] font-bold text-[#37352F] shrink-0">
                               预点备餐清单
                             </span>
-                            <span className="tabular-nums text-[9px] px-1.5 py-0.2 rounded bg-[#eef3fa] text-[#006699] border border-[#c9d8ec] font-bold shrink-0">
+                            <span className="tabular-nums text-[9px] px-1.5 py-0.2 rounded bg-[#eef3fa] text-[#35404e] border border-[#c9d8ec] font-bold shrink-0">
                               <CashRegisterTicker value={`${item.preOrder.dishCount}道`} />
                             </span>
                             <span className="px-1.5 py-0.2 rounded bg-[#fdf6e3] text-[#8f4d00] text-[9px] font-medium border border-[#ecd9a8] flex items-center gap-0.5 shrink-0">
@@ -753,7 +753,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                                 setSelectedDishes({});
                                 setAddDishTargetItem(item);
                               }}
-                              className="h-5 px-1.5 rounded-[4px] bg-[#006699] hover:bg-[#005580] text-white text-[9.5px] font-bold flex items-center gap-0.5 shadow-2xs active:scale-95 transition-all cursor-pointer shrink-0 ml-0.5"
+                              className="h-5 px-1.5 rounded-[4px] bg-[#35404e] hover:bg-[#005580] text-white text-[9.5px] font-bold flex items-center gap-0.5 shadow-2xs active:scale-95 transition-all cursor-pointer shrink-0 ml-0.5"
                               title="为预点单添加加菜"
                             >
                               <span className="material-symbols-outlined text-[11px] leading-none">add</span>
@@ -762,14 +762,14 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                           </div>
 
                           <div className="flex items-center gap-1.5 shrink-0">
-                            <strong className="tabular-nums text-[#006699] font-bold text-[12px]">
+                            <strong className="tabular-nums text-[#35404e] font-bold text-[12px]">
                               <CashRegisterTicker value={`¥${item.preOrder.amount.toFixed(2)}`} />
                             </strong>
-                            <span className="text-[10px] text-[#A8A6A1] font-medium">
+                            <span className="text-[10px] text-[#8a9096] font-medium">
                               {isDrawerOpen ? '收起' : '抽屉表单'}
                             </span>
                             <span
-                              className={`material-symbols-outlined text-[15px] text-[#A8A6A1] transition-transform duration-200 ${
+                              className={`material-symbols-outlined text-[15px] text-[#8a9096] transition-transform duration-200 ${
                                 isDrawerOpen ? 'rotate-180' : ''
                               }`}
                             >
@@ -782,7 +782,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                         {isDrawerOpen && (
                           <div className="p-2 border-t border-[#E2E2DF]/90 bg-white flex flex-col gap-1.5 animate-intro-down">
                             {/* 表单标头 */}
-                            <div className="grid grid-cols-12 gap-1 text-[9.5px] font-bold text-[#A8A6A1] border-b border-[#F6F6F4] pb-1 px-1">
+                            <div className="grid grid-cols-12 gap-1 text-[9.5px] font-bold text-[#8a9096] border-b border-[#F6F6F4] pb-1 px-1">
                               <span className="col-span-6">菜品品名</span>
                               <span className="col-span-2 text-center">规格</span>
                               <span className="col-span-2 text-center">档口</span>
@@ -806,7 +806,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                                     className="grid grid-cols-12 gap-1 items-center px-1.5 py-1 rounded-[4px] bg-[#FCFCFB]/60 hover:bg-[#FCFCFB] text-[10.5px] border border-[#F6F6F4]"
                                   >
                                     <div className="col-span-6 flex items-center gap-1 truncate font-medium text-[#37352F]">
-                                      <span className="w-1.5 h-1.5 rounded-full bg-[#006699] shrink-0"></span>
+                                      <span className="w-1.5 h-1.5 rounded-full bg-[#35404e] shrink-0"></span>
                                       <span className="truncate">{dishName}</span>
                                     </div>
                                     <div className="col-span-2 text-center tabular-nums text-[#71767B] font-bold text-[10px]">
@@ -817,7 +817,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                                         {station}
                                       </span>
                                     </div>
-                                    <div className="col-span-2 text-right tabular-nums text-[#0f172a] font-bold text-[10.5px]">
+                                    <div className="col-span-2 text-right tabular-nums text-[#111827] font-bold text-[10.5px]">
                                       {price}
                                     </div>
                                   </div>
@@ -840,7 +840,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                                     setSelectedDishes({});
                                     setAddDishTargetItem(item);
                                   }}
-                                  className="text-[#006699] hover:underline font-bold flex items-center gap-0.5 cursor-pointer text-[10px]"
+                                  className="text-[#35404e] hover:underline font-bold flex items-center gap-0.5 cursor-pointer text-[10px]"
                                 >
                                   <span className="material-symbols-outlined text-[11px]">add</span>
                                   <span>加菜</span>
@@ -852,7 +852,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                                   e.stopPropagation();
                                   setDrawerModalItem(item);
                                 }}
-                                className="text-[#006699] hover:underline font-bold flex items-center gap-0.5 cursor-pointer"
+                                className="text-[#35404e] hover:underline font-bold flex items-center gap-0.5 cursor-pointer"
                               >
                                 <span>查看完整抽屉</span>
                                 <span className="material-symbols-outlined text-[11px]">open_in_new</span>
@@ -874,7 +874,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                         className="h-7 px-2.5 text-[#71767B] hover:bg-[#FCFCFB] text-[11px] font-medium flex items-center gap-1 cursor-pointer transition-colors"
                         title="过号移至队尾"
                       >
-                        <span className="material-symbols-outlined text-[13px] text-[#A8A6A1]">update</span>
+                        <span className="material-symbols-outlined text-[13px] text-[#8a9096]">update</span>
                         <span>延后</span>
                       </button>
                       <button
@@ -889,14 +889,14 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                     </div>
 
                     {/* 右侧核心调度: 叫号 / 入座 连体条 */}
-                    <div className="inline-flex items-center rounded-[4px] border border-[#cbd5e1] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs">
+                    <div className="inline-flex items-center rounded-[4px] border border-[#d3d1cb] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs">
                       <button
                         type="button"
                         onClick={() => handleCallItem(item)}
                         className="h-7 px-2.5 bg-white hover:bg-[#fdf6e3] text-[#5A5854] text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
                         title="呼叫该组顾客"
                       >
-                        <span className="material-symbols-outlined text-[13px] text-[#ea580c] leading-none shrink-0">campaign</span>
+                        <span className="material-symbols-outlined text-[13px] text-[#a85b00] leading-none shrink-0">campaign</span>
                         <span className="leading-none">叫号</span>
                       </button>
 
@@ -906,7 +906,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                           sound.playTick();
                           onSeatQueueItem(item.id, item.matchedTableId);
                         }}
-                        className="h-7 px-3 bg-[#006699] hover:bg-[#005580] text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors active:scale-98"
+                        className="h-7 px-3 bg-[#35404e] hover:bg-[#005580] text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors active:scale-98"
                         title="安排入座就餐"
                       >
                         <span className="material-symbols-outlined text-[13px]">login</span>
@@ -942,7 +942,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
             >
               <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
                 <div className="flex items-center gap-2">
-                  <span className="tabular-nums font-bold px-2 py-0.5 rounded bg-[#006494] text-white text-[11px] shadow-2xs">
+                  <span className="tabular-nums font-bold px-2 py-0.5 rounded bg-[#3f4a5b] text-white text-[11px] shadow-2xs">
                     {drawerModalItem.id}
                   </span>
                   <strong className="text-[#111827] text-[14px]">
@@ -955,7 +955,7 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={() => setDrawerModalItem(null)}
-                  className="w-7 h-7 rounded-[6px] border border-[#E2E2DF] hover:bg-[#F6F6F4] flex items-center justify-center text-[#A8A6A1] hover:text-[#5A5854] cursor-pointer"
+                  className="w-7 h-7 rounded-[6px] border border-[#E2E2DF] hover:bg-[#F6F6F4] flex items-center justify-center text-[#8a9096] hover:text-[#5A5854] cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-[15px]">close</span>
                 </button>
@@ -990,15 +990,15 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                         <span className="col-span-6 font-bold text-[#37352F] truncate">{dishName}</span>
                         <span className="col-span-2 text-center tabular-nums text-[#71767B] font-bold">{dishSpec}</span>
                         <span className="col-span-2 text-center text-[10px] text-[#71767B] bg-[#FCFCFB] px-1 py-0.5 rounded border border-[#F6F6F4]">{station}</span>
-                        <span className="col-span-2 text-right tabular-nums font-bold text-[#0f172a]">{price}</span>
+                        <span className="col-span-2 text-right tabular-nums font-bold text-[#111827]">{price}</span>
                       </div>
                     );
                   })}
                 </div>
 
                 <div className="flex items-center justify-between bg-[#eef3fa]/80 border border-[#c9d8ec]/80 p-2.5 rounded-[6px] text-[11.5px]">
-                  <span className="text-[#006699] font-bold">预点单消费总计</span>
-                  <strong className="tabular-nums text-[#006699] font-bold text-[14px]">
+                  <span className="text-[#35404e] font-bold">预点单消费总计</span>
+                  <strong className="tabular-nums text-[#35404e] font-bold text-[14px]">
                     ¥{drawerModalItem.preOrder.amount.toFixed(2)}
                   </strong>
                 </div>
@@ -1024,9 +1024,9 @@ export const EmbeddedQueueWorkspace: React.FC<EmbeddedQueueWorkspaceProps> = ({
                     setDrawerModalItem(null);
                     onSeatQueueItem(drawerModalItem.id, drawerModalItem.matchedTableId);
                   }}
-                  className="h-7.5 px-3 rounded-[6px] bg-white hover:bg-[#eef3fa] border border-[#006699] text-[#006699] text-[11px] font-bold shadow-xs cursor-pointer flex items-center gap-1"
+                  className="h-7.5 px-3 rounded-[6px] bg-white hover:bg-[#eef3fa] border border-[#35404e] text-[#35404e] text-[11px] font-bold shadow-xs cursor-pointer flex items-center gap-1"
                 >
-                  <span className="material-symbols-outlined text-[13px] text-[#006699]">login</span>
+                  <span className="material-symbols-outlined text-[13px] text-[#35404e]">login</span>
                   <span>安排入座</span>
                 </button>
               </div>

@@ -221,7 +221,7 @@ export default function App() {
   };
 
   const addLog = useCallback(
-    (tag: string, message: string, tagColor = 'text-[#4ade80]') => {
+    (tag: string, message: string, tagColor = 'text-[#7fae76]') => {
       const newEntry: TelemetryLog = {
         id: 'log-' + Date.now() + Math.random().toString(36).slice(2, 6),
         timestamp: getFormatTime(),
@@ -274,14 +274,14 @@ export default function App() {
         addLog(
           'NEED-DECISION',
           `[${node.name}] ${target.label} —— 未发出任何打印请求；等待用户选择「被接管」或「自主绑定」`,
-          'text-[#fbbf24]'
+          'text-[#dcbd7e]'
         );
         setDecision({ printer: node, reason: target.reason, detail: target.detail, replay: kind });
         return { outcome: 'unsupported' as const, channel: 'unknown' as const, message: target.detail };
       }
 
       if (target.kind === 'blocked') {
-        addLog('BLOCKED', `[${node.name}] ${target.label} —— ${target.detail}`, 'text-[#f87171]');
+        addLog('BLOCKED', `[${node.name}] ${target.label} —— ${target.detail}`, 'text-[#d4736d]');
         addToast('error', `${node.name} 出单已停发`, target.detail);
         return { outcome: 'failed' as const, channel: 'unknown' as const, message: target.detail };
       }
@@ -303,10 +303,10 @@ export default function App() {
         res.outcome === 'success' ? 'ACK-OK' : res.outcome === 'unsupported' ? 'BLOCKED' : 'FAILED';
       const color =
         res.outcome === 'success'
-          ? 'text-[#4ade80]'
+          ? 'text-[#7fae76]'
           : res.outcome === 'unsupported'
-            ? 'text-[#fbbf24]'
-            : 'text-[#f87171]';
+            ? 'text-[#dcbd7e]'
+            : 'text-[#d4736d]';
       // 遥测行必须标明**真实去向**，否则"点了这台、打的是那台"无从核对
       addLog(
         tag,
@@ -374,7 +374,7 @@ export default function App() {
       addLog(
         'CONFIG-WRITE',
         `档口配置已落库：${updated.name} · IP ${ipPart || station.deviceIp} · 切刀 ${updated.cutterMode}`,
-        'text-[#4ade80]'
+        'text-[#7fae76]'
       );
       addToast(
         'success',
@@ -394,9 +394,9 @@ export default function App() {
     report.probes.forEach((p) => {
       const color =
         p.reachable === true
-          ? 'text-[#4ade80]'
+          ? 'text-[#7fae76]'
           : p.reachable === false
-            ? 'text-[#f87171]'
+            ? 'text-[#d4736d]'
             : 'text-[#8a8f98]';
       const verdict =
         p.reachable === true
@@ -409,7 +409,7 @@ export default function App() {
     addLog(
       'PING-DONE',
       `探测完成 · 可达 ${report.okCount} · 不可达 ${report.failCount} · 无法探测 ${report.unknownCount} · 打印桥${report.bridgeOnline ? '在线' : '离线'} · 实测耗时 ${report.elapsedMs}ms`,
-      report.failCount ? 'text-[#fbbf24]' : 'text-[#4ade80]'
+      report.failCount ? 'text-[#dcbd7e]' : 'text-[#7fae76]'
     );
     addToast(
       report.failCount ? 'warning' : 'success',
@@ -430,10 +430,10 @@ export default function App() {
     report.entries.forEach((e) => {
       const color =
         e.result.outcome === 'success'
-          ? 'text-[#4ade80]'
+          ? 'text-[#7fae76]'
           : e.result.outcome === 'unsupported'
-            ? 'text-[#fbbf24]'
-            : 'text-[#f87171]';
+            ? 'text-[#dcbd7e]'
+            : 'text-[#d4736d]';
       addLog('BLADE', `${e.name}：${e.result.message}${e.result.detail ? ' — ' + e.result.detail : ''}`, color);
     });
     // 原实现无条件报「全部机械切刀行程电平自检正常」；此处按真实结果分档
@@ -454,7 +454,7 @@ export default function App() {
       addLog(
         'TAKEOVER-ON',
         `单机接管已开启：全部订单改由「${st?.name || stationId}」出纸；其余 ${Math.max(0, real.stations.length - 1)} 台档口暂停接单（仅可手动解除）`,
-        'text-[#006494]'
+        'text-[#3f4a5b]'
       );
     } catch (e) {
       addToast('error', '接管开启失败', (e as Error)?.message || '本地存储写入失败');
@@ -467,7 +467,7 @@ export default function App() {
       addLog(
         'TAKEOVER-OFF',
         '单机接管已解除，各档口恢复按菜品品类分流接单',
-        'text-[#4ade80]'
+        'text-[#7fae76]'
       );
     } catch (e) {
       addToast('error', '解除接管失败', (e as Error)?.message || '本地存储写入失败');
@@ -512,7 +512,7 @@ export default function App() {
         `设备「${deviceLabel(device)}」握手${r.ok ? '成功' : '失败'}：${
           r.ok ? `实测 ${r.latencyMs}ms` : r.error
         }`,
-        r.ok ? 'text-[#4ade80]' : 'text-[#fbbf24]'
+        r.ok ? 'text-[#7fae76]' : 'text-[#dcbd7e]'
       );
       addToast(
         r.ok ? 'success' : 'error',
@@ -532,7 +532,7 @@ export default function App() {
     addLog(
       'HANDSHAKE-GRANT',
       `设备「${deviceLabel(device)}」需重新授权（${proto}）`,
-      'text-[#fbbf24]'
+      'text-[#dcbd7e]'
     );
     addToast(
       'warning',
@@ -549,7 +549,7 @@ export default function App() {
       return;
     }
     setLinkedDevices(r.list || getLinkedPrinters());
-    addLog('DEVICE-NAME', `设备命名已更新：${displayName || '（沿用硬件名）'}`, 'text-[#006494]');
+    addLog('DEVICE-NAME', `设备命名已更新：${displayName || '（沿用硬件名）'}`, 'text-[#3f4a5b]');
   };
 
   const handleRemarkDevice = (deviceId: string, remark: string) => {
@@ -602,7 +602,7 @@ export default function App() {
       addLog(
         'BIND-DEVICE',
         `已为设备「${deviceLabel(device)}」新建虚拟接口 ${newId}（默认承接全部品类，可后续细分）`,
-        'text-[#006494]'
+        'text-[#3f4a5b]'
       );
       return newId;
     } catch (e) {
@@ -634,7 +634,7 @@ export default function App() {
       addLog(
         'BIND-OK',
         `[${station.name}] 已绑定设备「${deviceLabel(device)}」· 信道 ${device.protocol} · 出单去向已固定`,
-        'text-[#4ade80]'
+        'text-[#7fae76]'
       );
       addToast(
         'success',
@@ -670,7 +670,7 @@ export default function App() {
         `[${names.join(' / ')}] 已解绑出单设备${
           releasingMaster ? '；因含接管总控，接管模式已一并解除' : ''
         }；分单规则保持不变`,
-        'text-[#fbbf24]'
+        'text-[#dcbd7e]'
       );
       addToast(
         'warning',
@@ -759,7 +759,7 @@ export default function App() {
       addLog(
         'DEVICE-LINKED',
         `设备「${deviceLabel(device)}」已链接，归属既有虚拟接口「${existing.name}」`,
-        'text-[#4ade80]'
+        'text-[#7fae76]'
       );
       addToast(
         'success',
@@ -774,7 +774,7 @@ export default function App() {
       addLog(
         'DEVICE-LINKED',
         `设备「${deviceLabel(device)}」已链接，并自动新建虚拟接口 ${newId}`,
-        'text-[#4ade80]'
+        'text-[#7fae76]'
       );
       addToast(
         'success',
@@ -801,7 +801,7 @@ export default function App() {
       bridge.online
         ? `本机打印桥在线：${bridge.status?.printer || '未知机型'} · 可打印宽度 ${bridge.status?.printableWidthMm ?? '?'}mm · 实测往返 ${bridge.lastProbeMs ?? '?'}ms`
         : '本机打印桥离线（127.0.0.1:17778）—— 出纸类操作将按信道回落或明确拒绝',
-      bridge.online ? 'text-[#4ade80]' : 'text-[#fbbf24]'
+      bridge.online ? 'text-[#7fae76]' : 'text-[#dcbd7e]'
     );
   }, [
     bridge.online,
@@ -955,8 +955,8 @@ export default function App() {
 
           {/* 空态提示（IA-2026-09-28）：搜索/筛选到空集时不再是一片空白 */}
           {filteredPrinters.length === 0 && (
-            <div className="rounded-[4px] border border-dashed border-[#c4c7c8]/60 bg-white p-8 text-center space-y-1">
-              <div className="text-[13px] font-bold text-[#444748]">没有匹配条件的打印节点</div>
+            <div className="rounded-[4px] border border-dashed border-[#d3d1cb]/60 bg-white p-8 text-center space-y-1">
+              <div className="text-[13px] font-bold text-[#5a5854]">没有匹配条件的打印节点</div>
               <div className="text-[11px] text-[#5f6368]">
                 {searchQuery ? `搜索「${searchQuery}」无结果，` : ''}当前可见 0 台 · 可调整搜索关键字，或把状态筛选切回「全部」
               </div>
@@ -1138,7 +1138,7 @@ export default function App() {
         <div className="fixed inset-0 z-[110] bg-black/55 backdrop-blur-sm flex items-center justify-center p-3">
           <div
             ref={studioShellRef}
-            className="thermal-studio-shell relative w-[95vw] h-[92vh] rounded-[8px] overflow-hidden shadow-2xl border border-[#e2e8f0]"
+            className="thermal-studio-shell relative w-[95vw] h-[92vh] rounded-[8px] overflow-hidden shadow-2xl border border-[#e2e2df]"
           >
             <button
               type="button"
@@ -1151,7 +1151,7 @@ export default function App() {
                 }
               }}
               title="关闭票面样式设计器"
-              className="absolute top-2.5 right-3 z-[130] h-8 px-3 rounded-[4px] bg-white/90 backdrop-blur-md border border-[#e2e8f0] shadow-md text-[12px] font-semibold text-[#334155] hover:bg-white hover:border-[#94a3b8] cursor-pointer inline-flex items-center gap-1.5"
+              className="absolute top-2.5 right-3 z-[130] h-8 px-3 rounded-[4px] bg-white/90 backdrop-blur-md border border-[#e2e2df] shadow-md text-[12px] font-semibold text-[#37352f] hover:bg-white hover:border-[#8a9096] cursor-pointer inline-flex items-center gap-1.5"
             >
               <span className="material-symbols-outlined text-[15px]">close</span>
               关闭设计器

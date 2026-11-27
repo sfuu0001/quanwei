@@ -45,7 +45,7 @@ export const RiderMultiTaskHeader: React.FC<RiderMultiTaskHeaderProps> = ({
   return (
     <div className="space-y-2.5">
       {/* 1. Multi-Order Switching Tabs & Embedded Journey Card (1号卡片与嵌入的2号详情折叠卡片) */}
-      <div className="bg-white p-2.5 sm:p-3 rounded-[3px] border border-[#e6e6e4] shadow-2xs space-y-3">
+      <div className="bg-white p-2.5 sm:p-3 rounded-[3px] border border-[#e2e2df] shadow-2xs space-y-3">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-1.5 flex-wrap">
             <span className="w-2 h-2 rounded-full bg-[#2b593f] animate-pulse shrink-0" />
@@ -53,7 +53,7 @@ export const RiderMultiTaskHeader: React.FC<RiderMultiTaskHeaderProps> = ({
               <Layers className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />
               <span>当前并行专送工单 ({activeOrders.length}/3单)</span>
             </span>
-            <span className="text-[10px] font-mono bg-[#edf3ec] text-[#2b593f] px-1.5 py-0.2 rounded border border-[#c4dcbc] whitespace-nowrap shrink-0">
+            <span className="text-[10px] tabular-nums bg-[#edf3ec] text-[#2b593f] px-1.5 py-0.2 rounded border border-[#c4dcbc] whitespace-nowrap shrink-0">
               顺路拼单模式生效中
             </span>
           </div>
@@ -82,7 +82,7 @@ export const RiderMultiTaskHeader: React.FC<RiderMultiTaskHeaderProps> = ({
                 className={`p-2.5 rounded-[3px] border transition cursor-pointer relative text-left ${
                   isSelected
                     ? 'bg-[#f7fbf8] border-[#2b593f] ring-1 ring-[#2b593f]/20 shadow-2xs'
-                    : 'bg-[#fafafa] border-[#e6e6e4] hover:border-[#b4b3ae]'
+                    : 'bg-[#fafafa] border-[#e2e2df] hover:border-[#b4b3ae]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1 mb-1">
@@ -92,12 +92,12 @@ export const RiderMultiTaskHeader: React.FC<RiderMultiTaskHeaderProps> = ({
                     }`}>
                       {idx + 1}
                     </span>
-                    <span className="font-mono font-bold text-xs text-[#37352f]">{order.orderNo}</span>
+                    <span className="tabular-nums font-bold text-xs text-[#37352f]">{order.orderNo}</span>
                   </div>
                   <div className="flex items-center gap-1">
                     {order.phase === 'pickup' && (
-                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-0.5">
-                        <KeyRound className="w-2.5 h-2.5 text-amber-600" />
+                      <span className="text-[10px] tabular-nums font-bold px-1.5 py-0.2 rounded bg-[#f7e9c9] text-[#6b3900] border border-[#dcbd7e] flex items-center gap-0.5">
+                        <KeyRound className="w-2.5 h-2.5 text-[#a85b00]" />
                         <span>{getOrGeneratePickupCode(order.orderNo, order.pickupCode)}</span>
                       </span>
                     )}
@@ -117,7 +117,7 @@ export const RiderMultiTaskHeader: React.FC<RiderMultiTaskHeaderProps> = ({
 
                 {/* Micro KDS Bar / Earnings */}
                 <div className="mt-1.5 flex items-center justify-between text-[10px] pt-1 border-t border-[#efefed]">
-                  <span className="font-mono text-[#2b593f] font-bold">
+                  <span className="tabular-nums text-[#2b593f] font-bold">
                     +¥{order.courierEarnings.toFixed(2)}
                   </span>
                   {kds ? (
@@ -126,7 +126,7 @@ export const RiderMultiTaskHeader: React.FC<RiderMultiTaskHeaderProps> = ({
                       <span>{kds.statusText} ({kds.remainingSeconds > 0 ? `${Math.ceil(kds.remainingSeconds / 60)}m` : '就绪'})</span>
                     </span>
                   ) : (
-                    <span className="text-[#787774]">{order.etaMinutes}m 内达</span>
+                    <span className="text-[#71767b]">{order.etaMinutes}m 内达</span>
                   )}
                 </div>
               </div>
@@ -136,21 +136,21 @@ export const RiderMultiTaskHeader: React.FC<RiderMultiTaskHeaderProps> = ({
 
         {/* 2号卡片嵌入折叠区域 (Embedded Folded Details Card for Active Order) */}
         {children && (
-          <div className="pt-2 border-t border-[#f1f1ef]">
+          <div className="pt-2 border-t border-[#f6f6f4]">
             {children}
           </div>
         )}
       </div>
 
       {/* 2. Intelligent Sequential Waypoint Path Ribbon */}
-      <div className="bg-white p-3 rounded-[3px] border border-[#e6e6e4] shadow-2xs">
+      <div className="bg-white p-3 rounded-[3px] border border-[#e2e2df] shadow-2xs">
         <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
           <div className="flex items-center gap-1.5">
             <Navigation className="w-3.5 h-3.5 text-[#2b593f]" />
             <span className="text-xs font-bold text-[#37352f]">
               最优顺路路线规划
             </span>
-            <span className="text-[10.5px] text-[#787774] font-mono">
+            <span className="text-[10.5px] text-[#71767b] tabular-nums">
               (预计全程 {waypoints.filter(w => !w.isCompleted).reduce((acc, cur) => acc + cur.estimatedMinutes, 0)} 分钟)
             </span>
           </div>
@@ -183,13 +183,13 @@ export const RiderMultiTaskHeader: React.FC<RiderMultiTaskHeaderProps> = ({
                     ? 'bg-[#f7f7f5] border-[#efefed] text-[#9b9a97] opacity-70'
                     : isNext
                     ? 'bg-[#edf3ec] border-[#c4dcbc] text-[#2b593f] font-semibold ring-1 ring-[#2b593f]/20 shadow-2xs'
-                    : 'bg-[#fafafa] border-[#e6e6e4] text-[#37352f] hover:bg-[#f1f1ef]'
+                    : 'bg-[#fafafa] border-[#e2e2df] text-[#37352f] hover:bg-[#f6f6f4]'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className={`w-5 h-5 rounded-full text-[10.5px] font-bold flex items-center justify-center shrink-0 ${
                     wp.isCompleted
-                      ? 'bg-[#e6e6e4] text-[#787774]'
+                      ? 'bg-[#e2e2df] text-[#71767b]'
                       : isNext
                       ? 'bg-[#2b593f] text-white'
                       : wp.type === 'pickup'
@@ -212,7 +212,7 @@ export const RiderMultiTaskHeader: React.FC<RiderMultiTaskHeaderProps> = ({
                         {wp.title}
                       </span>
                     </div>
-                    <p className="text-[10.5px] text-[#787774] truncate font-mono mt-0.5">
+                    <p className="text-[10.5px] text-[#71767b] truncate tabular-nums mt-0.5">
                       {wp.distanceDesc} · 约 {wp.estimatedMinutes} 分钟
                     </p>
                   </div>
@@ -224,7 +224,7 @@ export const RiderMultiTaskHeader: React.FC<RiderMultiTaskHeaderProps> = ({
                       下一站
                     </span>
                   )}
-                  <ArrowRight className="w-3.5 h-3.5 text-[#787774]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#71767b]" />
                 </div>
               </div>
             );
@@ -244,12 +244,12 @@ export const RiderMultiTaskHeader: React.FC<RiderMultiTaskHeaderProps> = ({
                       ? 'bg-[#f7f7f5] border-[#efefed] text-[#9b9a97] opacity-70'
                       : isNext
                       ? 'bg-[#edf3ec] border-[#c4dcbc] text-[#2b593f] font-semibold ring-1 ring-[#2b593f]/20'
-                      : 'bg-[#fafafa] border-[#e6e6e4] text-[#37352f] hover:bg-[#f1f1ef]'
+                      : 'bg-[#fafafa] border-[#e2e2df] text-[#37352f] hover:bg-[#f6f6f4]'
                   }`}
                 >
                   <span className={`w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center ${
                     wp.isCompleted
-                      ? 'bg-[#e6e6e4] text-[#787774]'
+                      ? 'bg-[#e2e2df] text-[#71767b]'
                       : isNext
                       ? 'bg-[#2b593f] text-white'
                       : wp.type === 'pickup'
@@ -265,7 +265,7 @@ export const RiderMultiTaskHeader: React.FC<RiderMultiTaskHeaderProps> = ({
                         {wp.type === 'pickup' ? '取' : '送'} · {wp.title}
                       </span>
                     </div>
-                    <p className="text-[10px] text-[#787774] truncate max-w-[150px] font-mono">
+                    <p className="text-[10px] text-[#71767b] truncate max-w-[150px] tabular-nums">
                       {wp.distanceDesc} · 约{wp.estimatedMinutes}m
                     </p>
                   </div>

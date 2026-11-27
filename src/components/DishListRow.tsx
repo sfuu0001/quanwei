@@ -47,7 +47,7 @@ const highlightDishText = (text: string, query?: string): React.ReactNode => {
   return (
     <>
       {before}
-      <span className="bg-amber-200/90 text-amber-950 font-black px-0.5 rounded-[2px]">{matched}</span>
+      <span className="bg-[#ecd9a8]/90 text-[#5e3200] font-black px-0.5 rounded-[2px]">{matched}</span>
       {highlightDishText(after, query)}
     </>
   );
@@ -91,9 +91,9 @@ export const DishListRow: React.FC<DishListRowProps> = ({
       return <span className="text-xs font-semibold text-[#FF9900]">超送达范围</span>;
     }
     if (dish.deliveryDiscount && dish.deliveryDiscount > 0) {
-      return <span className="text-xs font-medium text-gray-700">外卖特惠</span>;
+      return <span className="text-xs font-medium text-[#5A5854]">外卖特惠</span>;
     }
-    return <span className="text-xs font-medium text-gray-700">堂食人气</span>;
+    return <span className="text-xs font-medium text-[#5A5854]">堂食人气</span>;
   };
 
   // 2. Spec / Ratio Label (e.g. 16克, 150克, 3串入)
@@ -147,15 +147,15 @@ export const DishListRow: React.FC<DishListRowProps> = ({
       <article
         ref={elementRef as any}
         data-reveal="hidden-down"
-        className={`organic-card-reveal bg-white p-2.5 sm:p-3 border-b border-gray-100 select-none relative min-w-0 ${className || ''}`}
+        className={`organic-card-reveal bg-white p-2.5 sm:p-3 border-b border-[#F6F6F4] select-none relative min-w-0 ${className || ''}`}
         style={style}
       >
         <div className="flex space-x-3 items-center">
-          <div className="w-20 sm:w-24 aspect-square bg-neutral-100/70 rounded-xs shrink-0" />
+          <div className="w-20 sm:w-24 aspect-square bg-[#F6F6F4]/70 rounded-xs shrink-0" />
           <div className="flex-1 space-y-2">
-            <div className="h-3.5 bg-neutral-100 rounded w-1/2" />
-            <div className="h-2.5 bg-neutral-100 rounded w-1/3" />
-            <div className="h-4 bg-neutral-100 rounded w-1/4 mt-2" />
+            <div className="h-3.5 bg-[#F6F6F4] rounded w-1/2" />
+            <div className="h-2.5 bg-[#F6F6F4] rounded w-1/3" />
+            <div className="h-4 bg-[#F6F6F4] rounded w-1/4 mt-2" />
           </div>
         </div>
       </article>
@@ -169,8 +169,8 @@ export const DishListRow: React.FC<DishListRowProps> = ({
       onClick={handleClick}
       id={`dish-item-${dish.id}`}
       data-dish-id={dish.id}
-      className={`organic-card-reveal bg-white p-2.5 sm:p-3 border-b border-black cursor-pointer select-none transition-colors duration-fast hover:bg-neutral-50/70 relative min-w-0 ${
-        isSelected ? 'bg-neutral-100/70 ring-1 ring-black' : ''
+      className={`organic-card-reveal bg-white p-2.5 sm:p-3 border-b border-black cursor-pointer select-none transition-colors duration-fast hover:bg-[#FCFCFB]/70 relative min-w-0 ${
+        isSelected ? 'bg-[#F6F6F4]/70 ring-1 ring-black' : ''
       } ${!isAvailable ? 'opacity-70' : ''} ${className || ''}`}
       style={style}
     >
@@ -188,13 +188,13 @@ export const DishListRow: React.FC<DishListRowProps> = ({
               <Check className="w-3.5 h-3.5 stroke-[3]" />
             </div>
           ) : (
-            <div className="w-5 h-5 rounded-[2px] bg-white border border-gray-300" />
+            <div className="w-5 h-5 rounded-[2px] bg-white border border-[#D3D1CB]" />
           )}
         </div>
       )}
 
       {/* Top Metadata Strip with Capsule Switch（2026-11-20：badgeText 徽章上移至顶条，图片不再遮挡） */}
-      <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-gray-100 min-w-0 gap-1">
+      <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[#F6F6F4] min-w-0 gap-1">
         <div className="flex items-center gap-2 min-w-0">
           <DishArtisanCapsuleToggle
             dish={dish}
@@ -234,7 +234,7 @@ export const DishListRow: React.FC<DishListRowProps> = ({
         }`}
       >
         {/* Left Image */}
-        <div className="w-[72px] h-[72px] sm:w-[84px] sm:h-[84px] relative bg-black shrink-0 border border-gray-200 overflow-hidden">
+        <div className="w-[72px] h-[72px] sm:w-[84px] sm:h-[84px] relative bg-black shrink-0 border border-[#E2E2DF] overflow-hidden">
           <img /* 性能手术：非首屏图片懒加载（lazy 已在下方属性，此处仅补 decoding） */ decoding="async"
             alt={dish.name}
             className={`w-full h-full object-cover transition-opacity duration-normal ${
@@ -267,7 +267,7 @@ export const DishListRow: React.FC<DishListRowProps> = ({
               />
             </div>
           )}
-          <span className="absolute bottom-0 right-0 bg-black/80 text-gray-200 font-sans text-[8.5px] sm:text-[9px] px-1 font-semibold leading-tight">
+          <span className="absolute bottom-0 right-0 bg-black/80 text-[#E2E2DF] font-sans text-[8.5px] sm:text-[9px] px-1 font-semibold leading-tight">
             {getSpecRatioLabel()}
           </span>
 
@@ -285,7 +285,7 @@ export const DishListRow: React.FC<DishListRowProps> = ({
             <h2 className="text-xs sm:text-sm font-bold text-black tracking-tight truncate leading-snug">
               {highlightDishText(dish.name, searchQuery)}
             </h2>
-            <p className="text-[10.5px] sm:text-[11px] text-gray-500 line-clamp-1 mt-0.5 font-light">
+            <p className="text-[10.5px] sm:text-[11px] text-[#8A9096] line-clamp-1 mt-0.5 font-light">
               {highlightDishText(dish.description, searchQuery)}
             </p>
             {storeSoldOut && soldOutReason && (
@@ -299,7 +299,7 @@ export const DishListRow: React.FC<DishListRowProps> = ({
                 ¥{dish.price.toFixed(2)}
               </span>
               {hasOriginalPrice && (
-                <span className="text-[12px] text-gray-400 line-through font-amount leading-none">
+                <span className="text-[12px] text-[#A8A6A1] line-through font-amount leading-none">
                   ¥{dish.originalPrice!.toFixed(2)}
                 </span>
               )}
@@ -313,13 +313,13 @@ export const DishListRow: React.FC<DishListRowProps> = ({
             {/* 加购者头像角标（仅多人协同带 participantAvatar 时显示） */}
             {participantAvatar && cartQuantity > 0 && (
               <div
-                className="shrink-0 flex items-center gap-1 bg-neutral-100 border border-neutral-200 rounded-full pl-0.5 pr-1.5 py-0.5"
+                className="shrink-0 flex items-center gap-1 bg-[#F6F6F4] border border-[#E2E2DF] rounded-full pl-0.5 pr-1.5 py-0.5"
                 title={participantName ? `由 ${participantName} 加购` : undefined}
               >
-                <span className="w-6 h-6 rounded-full bg-neutral-200 flex items-center justify-center text-[12px] leading-none">
+                <span className="w-6 h-6 rounded-full bg-[#E2E2DF] flex items-center justify-center text-[12px] leading-none">
                   {participantAvatar}
                 </span>
-                <span className="text-[10px] font-semibold text-neutral-700 leading-none">×{cartQuantity}</span>
+                <span className="text-[10px] font-semibold text-[#5A5854] leading-none">×{cartQuantity}</span>
               </div>
             )}
 
@@ -329,7 +329,7 @@ export const DishListRow: React.FC<DishListRowProps> = ({
                 <button
                   type="button"
                   disabled
-                  className="px-3 py-1.5 bg-neutral-200 text-neutral-500 text-[12.5px] font-semibold rounded-[3px] cursor-not-allowed whitespace-nowrap"
+                  className="px-3 py-1.5 bg-[#E2E2DF] text-[#8A9096] text-[12.5px] font-semibold rounded-[3px] cursor-not-allowed whitespace-nowrap"
                 >
                   售罄
                 </button>
@@ -355,7 +355,7 @@ export const DishListRow: React.FC<DishListRowProps> = ({
                   className="px-3 py-1.5 bg-[#121212] hover:bg-black text-white text-[13px] font-semibold rounded-[3px] shadow-xs transition-colors flex items-center space-x-1.5 cursor-pointer select-none whitespace-nowrap"
                 >
                   <span>选规格</span>
-                  <ChevronDown className="w-3.5 h-3.5 text-gray-300" />
+                  <ChevronDown className="w-3.5 h-3.5 text-[#D3D1CB]" />
                   {cartQuantity > 0 && (
                     <span className="ml-0.5 bg-[#FF3B30] text-white text-[10px] font-sans font-bold px-1.5 rounded-full leading-tight">
                       {cartQuantity}

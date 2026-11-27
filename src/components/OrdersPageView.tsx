@@ -122,23 +122,23 @@ export const OrdersPageView: React.FC<OrdersPageViewProps> = ({
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.94, opacity: 0, y: 10 }}
               transition={{ type: 'spring', stiffness: 450, damping: 30 }}
-              className="bg-white rounded-2xl max-w-md w-full p-4 shadow-xl border border-neutral-200 space-y-3.5 max-h-[90vh] overflow-y-auto"
+              className="bg-white rounded-2xl max-w-md w-full p-4 shadow-xl border border-[#E2E2DF] space-y-3.5 max-h-[90vh] overflow-y-auto"
             >
               {/* Header */}
-              <div className="flex items-start justify-between border-b border-neutral-100 pb-3">
+              <div className="flex items-start justify-between border-b border-[#F6F6F4] pb-3">
                 <div>
-                  <h3 className="text-base font-black text-neutral-900 flex items-center gap-1.5">
-                    <AlertCircle className="w-5 h-5 text-rose-600" />
+                  <h3 className="text-base font-black text-[#111827] flex items-center gap-1.5">
+                    <AlertCircle className="w-5 h-5 text-[#a01616]" />
                     <span>退单申请与服务反馈</span>
                   </h3>
-                  <p className="text-xs text-neutral-500 mt-0.5">
+                  <p className="text-xs text-[#8A9096] mt-0.5">
                     订单号 #{refundModalOrder.orderNo} · {refundModalOrder.title || '黑曜石流动餐车'}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setRefundModalOrder(null)}
-                  className="p-1 text-neutral-400 hover:text-neutral-700 rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer"
+                  className="p-1 text-[#A8A6A1] hover:text-[#5A5854] rounded-lg hover:bg-[#F6F6F4] transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -146,18 +146,18 @@ export const OrdersPageView: React.FC<OrdersPageViewProps> = ({
 
               {/* Non-Refundable Warning if Merchant Locked the Order */}
               {refundModalOrder.nonRefundable ? (
-                <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl space-y-2">
-                  <div className="flex items-center gap-2 text-rose-900 font-black text-sm">
-                    <ShieldCheck className="w-4 h-4 text-rose-600 shrink-0" />
+                <div className="p-3 bg-[#fdf0ef] border border-[#f0c9c6] rounded-xl space-y-2">
+                  <div className="flex items-center gap-2 text-[#66100d] font-black text-sm">
+                    <ShieldCheck className="w-4 h-4 text-[#a01616] shrink-0" />
                     <span>商家已设置该订单为【不可退单】</span>
                   </div>
-                  <p className="text-xs text-rose-800 leading-relaxed">
+                  <p className="text-xs text-[#751010] leading-relaxed">
                     餐车主理人已针对本订单启用不可退单保护（可能由于定制餐品或不可逆备料）。客户端不可直接退款，如确需退单协商，请联系商家由商家端后台审核操作。
                   </p>
                   <div className="pt-1 flex gap-2">
                     <a
                       href="tel:13818299201"
-                      className="flex-1 py-2 px-3 bg-rose-600 text-white rounded-lg text-xs font-black flex items-center justify-center gap-1.5 hover:bg-rose-700 transition-colors shadow-2xs"
+                      className="flex-1 py-2 px-3 bg-[#a01616] text-white rounded-lg text-xs font-black flex items-center justify-center gap-1.5 hover:bg-[#881313] transition-colors shadow-2xs"
                     >
                       <Phone className="w-3.5 h-3.5" />
                       <span>致电餐车主理人 (138-1829-9201)</span>
@@ -167,10 +167,10 @@ export const OrdersPageView: React.FC<OrdersPageViewProps> = ({
               ) : null}
 
               {/* Passed Step Node Diagram (退单时必须在已经经过的状态节点退单) */}
-              <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-xl space-y-2">
+              <div className="p-3 bg-[#FCFCFB] border border-[#E2E2DF] rounded-xl space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-neutral-700">当前经过的状态节点：</span>
-                  <span className="tabular-nums text-emerald-800 font-bold bg-emerald-100/80 px-2 py-0.5 rounded text-[11px]">
+                  <span className="font-bold text-[#5A5854]">当前经过的状态节点：</span>
+                  <span className="tabular-nums text-[#1f4230] font-bold bg-[#dfe9dc]/80 px-2 py-0.5 rounded text-[11px]">
                     {refundModalOrder.stepIndex === 0
                       ? '节点 0: 下单支付'
                       : refundModalOrder.stepIndex === 1
@@ -200,10 +200,10 @@ export const OrdersPageView: React.FC<OrdersPageViewProps> = ({
                         key={sIdx}
                         className={`p-1.5 rounded-lg border transition flex flex-col items-center justify-center ${
                           isCurrent
-                            ? 'bg-rose-600 text-white border-rose-600 shadow-2xs'
+                            ? 'bg-[#a01616] text-white border-[#a01616] shadow-2xs'
                             : isPassed
-                            ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                            : 'bg-neutral-100 text-neutral-400 border-neutral-200'
+                            ? 'bg-[#edf3ec] text-[#1f4230] border-[#a3c79a]'
+                            : 'bg-[#F6F6F4] text-[#A8A6A1] border-[#E2E2DF]'
                         }`}
                       >
                         {stepItem.icon}
@@ -213,14 +213,14 @@ export const OrdersPageView: React.FC<OrdersPageViewProps> = ({
                     );
                   })}
                 </div>
-                <p className="text-[11px] text-neutral-500">
+                <p className="text-[11px] text-[#8A9096]">
                   系统将记录您在【节点 {refundModalOrder.stepIndex ?? 1}】提交退单申请，供商家审核核算。
                 </p>
               </div>
 
               {/* Refund Application Form (客户端只能做申请反馈) */}
               <div className="space-y-2.5">
-                <label className="block text-xs font-bold text-neutral-700">
+                <label className="block text-xs font-bold text-[#5A5854]">
                   退单主要原因 (单选)
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -234,12 +234,12 @@ export const OrdersPageView: React.FC<OrdersPageViewProps> = ({
                   ].map((item) => {
                     const isSelected = refundReason === item.id;
                     const colorMap: Record<string, string> = {
-                      sky: 'bg-sky-50/70 border-2 border-sky-500 text-sky-600 font-bold shadow-2xs',
-                      amber: 'bg-amber-50/70 border-2 border-amber-500 text-amber-600 font-bold shadow-2xs',
-                      rose: 'bg-rose-50/70 border-2 border-rose-500 text-rose-600 font-bold shadow-2xs',
-                      emerald: 'bg-emerald-50/70 border-2 border-emerald-500 text-emerald-600 font-bold shadow-2xs',
-                      indigo: 'bg-indigo-50/70 border-2 border-indigo-500 text-indigo-600 font-bold shadow-2xs',
-                      neutral: 'bg-neutral-100 border-2 border-neutral-600 text-black font-bold shadow-2xs'
+                      sky: 'bg-[#eef3fa]/70 border-2 border-[#1c5598] text-[#1a4d88] font-bold shadow-2xs',
+                      amber: 'bg-[#fdf6e3]/70 border-2 border-[#c26d00] text-[#a85b00] font-bold shadow-2xs',
+                      rose: 'bg-[#fdf0ef]/70 border-2 border-[#ba1a1a] text-[#a01616] font-bold shadow-2xs',
+                      emerald: 'bg-[#edf3ec]/70 border-2 border-[#4d7a45] text-[#2b593f] font-bold shadow-2xs',
+                      indigo: 'bg-[#eef3fa]/70 border-2 border-[#1c5598] text-[#1a4d88] font-bold shadow-2xs',
+                      neutral: 'bg-[#F6F6F4] border-2 border-[#71767B] text-black font-bold shadow-2xs'
                     };
 
                     return (
@@ -250,7 +250,7 @@ export const OrdersPageView: React.FC<OrdersPageViewProps> = ({
                         className={`p-2 rounded-xl text-xs text-left transition border cursor-pointer ${
                           isSelected
                             ? colorMap[item.color]
-                            : 'bg-[#fafaf8] text-neutral-700 border-neutral-200 hover:bg-neutral-100 font-medium'
+                            : 'bg-[#fcfcfb] text-[#5A5854] border-[#E2E2DF] hover:bg-[#F6F6F4] font-medium'
                         }`}
                       >
                         {item.id}
@@ -260,7 +260,7 @@ export const OrdersPageView: React.FC<OrdersPageViewProps> = ({
                 </div>
 
                 <div className="space-y-1 pt-1">
-                  <label className="block text-xs font-bold text-neutral-700">
+                  <label className="block text-xs font-bold text-[#5A5854]">
                     详细说明与反馈建议 (将同步至商家后台)
                   </label>
                   <textarea
@@ -268,17 +268,17 @@ export const OrdersPageView: React.FC<OrdersPageViewProps> = ({
                     value={refundFeedback}
                     onChange={(e) => setRefundFeedback(e.target.value)}
                     placeholder="请详细描述您遇到的问题或退款理由，以便餐车主理人快速审核处理..."
-                    className="w-full p-2.5 bg-neutral-50 border border-neutral-300 rounded-xl text-xs text-neutral-900 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-black transition resize-none"
+                    className="w-full p-2.5 bg-[#FCFCFB] border border-[#D3D1CB] rounded-xl text-xs text-[#111827] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-black transition resize-none"
                   />
                 </div>
               </div>
 
               {/* Modal Actions */}
-              <div className="pt-2 flex items-center gap-2 border-t border-neutral-100">
+              <div className="pt-2 flex items-center gap-2 border-t border-[#F6F6F4]">
                 <button
                   type="button"
                   onClick={() => setRefundModalOrder(null)}
-                  className="flex-1 py-2.5 px-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                  className="flex-1 py-2.5 px-3 bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] rounded-xl text-xs font-bold transition-colors cursor-pointer"
                 >
                   返回
                 </button>
@@ -310,8 +310,8 @@ export const OrdersPageView: React.FC<OrdersPageViewProps> = ({
                   }}
                   className={`flex-1 py-2.5 px-3 text-white rounded-xl text-xs font-black transition shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer ${
                     refundModalOrder.nonRefundable
-                      ? 'bg-neutral-400 cursor-not-allowed opacity-60'
-                      : 'bg-rose-600 hover:bg-rose-700 active:scale-[0.99]'
+                      ? 'bg-[#A8A6A1] cursor-not-allowed opacity-60'
+                      : 'bg-[#a01616] hover:bg-[#881313] active:scale-[0.99]'
                   }`}
                 >
                   {isSubmittingRefund ? (

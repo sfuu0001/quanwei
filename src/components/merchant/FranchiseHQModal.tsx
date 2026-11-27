@@ -215,7 +215,7 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
               {context.isHqUser ? <Crown className="w-3.5 h-3.5 text-[#a85b00]" /> : <Building2 className="w-3.5 h-3.5 text-[#2b593f]" />}
               {context.operatorName}
             </span>
-            <span className="text-[#A8A6A1]">|</span>
+            <span className="text-[#8a9096]">|</span>
             <span className="text-[#71767B]">
               可控餐车 ({context.accessibleTruckIds.length}台):{' '}
               <span className="tabular-nums font-semibold text-[#111827]">
@@ -399,19 +399,19 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#E2E2DF]/80 text-xs">
                   <div>
-                    <span className="text-[#A8A6A1] block text-[11px]">特许管辖范围</span>
+                    <span className="text-[#8a9096] block text-[11px]">特许管辖范围</span>
                     <span className="font-semibold text-[#37352F]">全国所有流动餐车</span>
                   </div>
                   <div>
-                    <span className="text-[#A8A6A1] block text-[11px]">菜单价格主权</span>
+                    <span className="text-[#8a9096] block text-[11px]">菜单价格主权</span>
                     <span className="font-semibold text-[#244c35]">最高锁定/发布权</span>
                   </div>
                   <div>
-                    <span className="text-[#A8A6A1] block text-[11px]">财务报表权限</span>
+                    <span className="text-[#8a9096] block text-[11px]">财务报表权限</span>
                     <span className="font-semibold text-[#37352F]">穿透全网全量流水</span>
                   </div>
                   <div>
-                    <span className="text-[#A8A6A1] block text-[11px]">当前管辖车辆</span>
+                    <span className="text-[#8a9096] block text-[11px]">当前管辖车辆</span>
                     <span className="tabular-nums font-semibold text-[#174578]">truck-01, 02, 03</span>
                   </div>
                 </div>
@@ -489,13 +489,13 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
                       {/* Detail Metrics */}
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2.5 border-t border-[#E2E2DF]/80 text-xs">
                         <div>
-                          <span className="text-[#A8A6A1] block text-[11px]">特许经营餐车</span>
+                          <span className="text-[#8a9096] block text-[11px]">特许经营餐车</span>
                           <span className="tabular-nums font-bold text-[#174578]">
                             {franchisee.assignedTruckIds.join('、')}
                           </span>
                         </div>
                         <div>
-                          <span className="text-[#A8A6A1] block text-[11px]">履约保证金余额</span>
+                          <span className="text-[#8a9096] block text-[11px]">履约保证金余额</span>
                           <span
                             className={`font-semibold ${
                               franchisee.depositBalance >= franchisee.depositRequired
@@ -508,13 +508,13 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
                           </span>
                         </div>
                         <div>
-                          <span className="text-[#A8A6A1] block text-[11px]">品牌使用费提成</span>
+                          <span className="text-[#8a9096] block text-[11px]">品牌使用费提成</span>
                           <span className="font-semibold text-[#37352F]">
                             {franchisee.royaltyRatePercent.toFixed(1)}% (按实付流水)
                           </span>
                         </div>
                         <div>
-                          <span className="text-[#A8A6A1] block text-[11px]">合规信用评分</span>
+                          <span className="text-[#8a9096] block text-[11px]">合规信用评分</span>
                           <span className="font-semibold text-[#8f4d00]">
                             {franchisee.complianceScore} 分 (五星标杆)
                           </span>
@@ -573,7 +573,7 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
                               className="w-12 h-12 object-cover border border-[#E2E2DF] shrink-0"
                             />
                           ) : (
-                            <div className="w-12 h-12 bg-[#F6F6F4] flex items-center justify-center text-[#A8A6A1] shrink-0">
+                            <div className="w-12 h-12 bg-[#F6F6F4] flex items-center justify-center text-[#8a9096] shrink-0">
                               无图
                             </div>
                           )}
@@ -589,7 +589,7 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
                                 </span>
                               ) : (
                                 <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#F6F6F4] text-[#71767B] text-[11px] border border-[#D3D1CB]">
-                                  <Unlock className="w-3 h-3 text-[#A8A6A1]" />
+                                  <Unlock className="w-3 h-3 text-[#8a9096]" />
                                   加盟商自主管理
                                 </span>
                               )}
@@ -663,7 +663,7 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
                             </button>
                           </div>
                         ) : (
-                          <div className="text-xs text-[#A8A6A1] italic">
+                          <div className="text-xs text-[#8a9096] italic">
                             {isLocked ? '只读受保护 (总部强控)' : '允许车端改价'}
                           </div>
                         )}
@@ -674,7 +674,7 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
                         <p className="mt-2 text-[11px] text-[#6b3900] bg-[#fdf6e3]/80 p-1.5 border border-[#ecd9a8]">
                           <strong>锁定原因/品控备忘:</strong> {policy.lockedReason}
                           {policy.lastLockedAt && (
-                            <span className="text-[#A8A6A1] ml-2 tabular-nums">
+                            <span className="text-[#8a9096] ml-2 tabular-nums">
                               (最后生效: {policy.lastLockedAt} · {policy.lockedBy || 'HQ'})
                             </span>
                           )}
@@ -776,7 +776,7 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
               </div>
 
               {auditLogs.length === 0 ? (
-                <div className="text-center py-12 text-[#A8A6A1] text-xs bg-[#FCFCFB] border border-[#E2E2DF]">
+                <div className="text-center py-12 text-[#8a9096] text-xs bg-[#FCFCFB] border border-[#E2E2DF]">
                   暂无改价违规与审计事件记录
                 </div>
               ) : (
@@ -800,12 +800,12 @@ export const FranchiseHQModal: React.FC<FranchiseHQModalProps> = ({
                             {log.status === 'rejected' ? '越权拦截 (BLOCKED)' : '合规记录 (RECORDED)'}
                           </span>
                           <span className="font-bold text-[#111827]">{log.dishName}</span>
-                          <span className="text-[#A8A6A1] tabular-nums text-[11px]">
+                          <span className="text-[#8a9096] tabular-nums text-[11px]">
                             ¥{log.beforePrice.toFixed(2)} → ¥{log.afterPrice.toFixed(2)}
                           </span>
                         </div>
                         <p className="text-[#71767B] text-[11px]">{log.reason}</p>
-                        <p className="text-[#A8A6A1] text-[10px] tabular-nums">
+                        <p className="text-[#8a9096] text-[10px] tabular-nums">
                           操作人: {log.operator} | 租户: {log.franchiseeId} | 餐车: {log.truckId} | {log.timestamp}
                         </p>
                       </div>

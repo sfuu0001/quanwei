@@ -16,7 +16,7 @@ export const DECK_THEME_KEY = 'obsidian_deck_theme';
 export const DECK_THEMES: { id: DeckTheme; label: string; desc: string }[] = [
   { id: 'steel', label: '冷钢', desc: '冷钢工业（默认）：冷灰中性系 + 品牌蓝 #0a5c86，仪表盘级扁平高对比' },
   { id: 'mono', label: '单色', desc: '单色工业：全无彩石墨灰，颜色只用于报警状态，丝印级克制' },
-  { id: 'warm', label: '暖调', desc: '暖调工业：延续 v1 暖灰基调与 #006494，仅统一状态语义' },
+  { id: 'warm', label: '暖调', desc: '暖调工业：延续 v1 暖灰基调与 #3f4a5b，仅统一状态语义' },
 ];
 
 function readInitialTheme(): DeckTheme {

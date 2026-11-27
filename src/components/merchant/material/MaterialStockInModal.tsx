@@ -86,14 +86,14 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-fast">
-      <div className="bg-white rounded-lg border border-[#cbd5e1] shadow-2xl w-full max-w-lg overflow-hidden flex flex-col">
+      <div className="bg-white rounded-lg border border-[#d3d1cb] shadow-2xl w-full max-w-lg overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="p-4 border-b border-[#e2e8f0] bg-[#111827] text-white flex items-center justify-between">
+        <div className="p-4 border-b border-[#e2e2df] bg-[#111827] text-white flex items-center justify-between">
           <div className="flex items-center gap-2">
             <PackageCheck className="w-5 h-5 text-[#7fae76]" />
             <div>
               <h2 className="text-sm sm:text-base font-bold">手动入库上架 · 实物验收录入</h2>
-              <p className="text-[11px] text-[#A8A6A1]">
+              <p className="text-[11px] text-[#8a9096]">
                 将实际到货原材料录入在库库存，自动校准安全库存并生成履约单据
               </p>
             </div>
@@ -101,22 +101,22 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-full text-[#A8A6A1] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-1 rounded-full text-[#8a9096] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Target Info Summary */}
-        <div className="p-3.5 bg-[#FCFCFB] border-b border-[#e2e8f0] flex items-center justify-between text-xs">
+        <div className="p-3.5 bg-[#FCFCFB] border-b border-[#e2e2df] flex items-center justify-between text-xs">
           <div>
-            <div className="font-bold text-[#0f172a] text-sm">{material.name}</div>
+            <div className="font-bold text-[#111827] text-sm">{material.name}</div>
             <div className="text-[11px] text-[#8A9096] tabular-nums mt-0.5">
               编码: {material.sku} | 规格: {material.spec || '标准装'}
             </div>
           </div>
           <div className="text-right">
-            <div className="text-[10px] text-[#A8A6A1]">当前在库库存</div>
+            <div className="text-[10px] text-[#8a9096]">当前在库库存</div>
             <div className={`tabular-nums font-bold text-sm ${material.currentStock === 0 ? 'text-[#a85b00]' : 'text-[#37352F]'}`}>
               {material.currentStock} {material.unit}
             </div>
@@ -133,7 +133,7 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
           <div className="grid grid-cols-2 gap-3">
             {/* Arrival Quantity */}
             <div>
-              <label className="block text-[#475569] font-medium mb-1">
+              <label className="block text-[#5a5854] font-medium mb-1">
                 实际到货入库量 ({material.unit}) <span className="text-[#ba1a1a]">*</span>
               </label>
               <div className="relative">
@@ -144,17 +144,17 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
                   required
                   value={arrivalQty}
                   onChange={(e) => setArrivalQty(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-3 py-1.5 tabular-nums text-sm font-bold text-[#0f172a] focus:outline-none focus:border-[#37352F]"
+                  className="w-full bg-white border border-[#d3d1cb] rounded-[3px] px-3 py-1.5 tabular-nums text-sm font-bold text-[#111827] focus:outline-none focus:border-[#37352F]"
                 />
               </div>
-              <span className="text-[10px] text-[#A8A6A1] mt-0.5 block">
+              <span className="text-[10px] text-[#8a9096] mt-0.5 block">
                 安全警戒线: {material.safetyStock} {material.unit}
               </span>
             </div>
 
             {/* Unit Price */}
             <div>
-              <label className="block text-[#475569] font-medium mb-1">
+              <label className="block text-[#5a5854] font-medium mb-1">
                 到货采购单价 (¥/{material.unit})
               </label>
               <div className="relative">
@@ -164,10 +164,10 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
                   min="0"
                   value={unitPrice}
                   onChange={(e) => setUnitPrice(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-3 py-1.5 tabular-nums text-sm text-[#0f172a] focus:outline-none focus:border-[#37352F]"
+                  className="w-full bg-white border border-[#d3d1cb] rounded-[3px] px-3 py-1.5 tabular-nums text-sm text-[#111827] focus:outline-none focus:border-[#37352F]"
                 />
               </div>
-              <span className="text-[10px] text-[#A8A6A1] mt-0.5 block">
+              <span className="text-[10px] text-[#8a9096] mt-0.5 block">
                 采购小计: ¥{calculatedTotal}
               </span>
             </div>
@@ -176,8 +176,8 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
           <div className="grid grid-cols-2 gap-3">
             {/* Batch Number */}
             <div>
-              <label className="block text-[#475569] font-medium mb-1 flex items-center gap-1">
-                <Hash className="w-3 h-3 text-[#A8A6A1]" />
+              <label className="block text-[#5a5854] font-medium mb-1 flex items-center gap-1">
+                <Hash className="w-3 h-3 text-[#8a9096]" />
                 <span>实物批次号 (Batch)</span>
               </label>
               <input
@@ -185,21 +185,21 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
                 value={batchNo}
                 onChange={(e) => setBatchNo(e.target.value)}
                 placeholder="LOT-2026xxxx-xx"
-                className="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 tabular-nums text-xs text-[#0f172a] focus:outline-none focus:border-[#37352F]"
+                className="w-full bg-white border border-[#d3d1cb] rounded-[3px] px-2.5 py-1.5 tabular-nums text-xs text-[#111827] focus:outline-none focus:border-[#37352F]"
               />
             </div>
 
             {/* Expiry Date */}
             <div>
-              <label className="block text-[#475569] font-medium mb-1 flex items-center gap-1">
-                <Calendar className="w-3 h-3 text-[#A8A6A1]" />
+              <label className="block text-[#5a5854] font-medium mb-1 flex items-center gap-1">
+                <Calendar className="w-3 h-3 text-[#8a9096]" />
                 <span>保质到期日</span>
               </label>
               <input
                 type="date"
                 value={expiryDate}
                 onChange={(e) => setExpiryDate(e.target.value)}
-                className="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#37352F]"
+                className="w-full bg-white border border-[#d3d1cb] rounded-[3px] px-2.5 py-1.5 text-xs text-[#111827] focus:outline-none focus:border-[#37352F]"
               />
             </div>
           </div>
@@ -207,8 +207,8 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
           <div className="grid grid-cols-2 gap-3">
             {/* Storage Location */}
             <div>
-              <label className="block text-[#475569] font-medium mb-1 flex items-center gap-1">
-                <MapPin className="w-3 h-3 text-[#A8A6A1]" />
+              <label className="block text-[#5a5854] font-medium mb-1 flex items-center gap-1">
+                <MapPin className="w-3 h-3 text-[#8a9096]" />
                 <span>入库储藏仓位</span>
               </label>
               <input
@@ -216,14 +216,14 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
                 value={storageLocation}
                 onChange={(e) => setStorageLocation(e.target.value)}
                 placeholder="例如: 冷库 A-01 (0-4℃)"
-                className="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#37352F]"
+                className="w-full bg-white border border-[#d3d1cb] rounded-[3px] px-2.5 py-1.5 text-xs text-[#111827] focus:outline-none focus:border-[#37352F]"
               />
             </div>
 
             {/* Supplier */}
             <div>
-              <label className="block text-[#475569] font-medium mb-1 flex items-center gap-1">
-                <Building2 className="w-3 h-3 text-[#A8A6A1]" />
+              <label className="block text-[#5a5854] font-medium mb-1 flex items-center gap-1">
+                <Building2 className="w-3 h-3 text-[#8a9096]" />
                 <span>供应渠道商</span>
               </label>
               <input
@@ -231,15 +231,15 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
                 value={supplier}
                 onChange={(e) => setSupplier(e.target.value)}
                 placeholder="供应商名称"
-                className="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#37352F]"
+                className="w-full bg-white border border-[#d3d1cb] rounded-[3px] px-2.5 py-1.5 text-xs text-[#111827] focus:outline-none focus:border-[#37352F]"
               />
             </div>
           </div>
 
           {/* Notes */}
           <div>
-            <label className="block text-[#475569] font-medium mb-1 flex items-center gap-1">
-              <FileText className="w-3 h-3 text-[#A8A6A1]" />
+            <label className="block text-[#5a5854] font-medium mb-1 flex items-center gap-1">
+              <FileText className="w-3 h-3 text-[#8a9096]" />
               <span>入库验收与上架备注</span>
             </label>
             <input
@@ -247,7 +247,7 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="外观新鲜、温控符合标准、无异味..."
-              className="w-full bg-white border border-[#cbd5e1] rounded-[3px] px-2.5 py-1.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#37352F]"
+              className="w-full bg-white border border-[#d3d1cb] rounded-[3px] px-2.5 py-1.5 text-xs text-[#111827] focus:outline-none focus:border-[#37352F]"
             />
           </div>
 
@@ -261,11 +261,11 @@ export const MaterialStockInModal: React.FC<MaterialStockInModalProps> = ({
           </div>
 
           {/* Footer Buttons */}
-          <div className="pt-3 border-t border-[#e2e8f0] flex items-center justify-end gap-2">
+          <div className="pt-3 border-t border-[#e2e2df] flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2 bg-white border border-[#cbd5e1] hover:bg-[#FCFCFB] text-[#5A5854] rounded-[3px] font-medium text-xs cursor-pointer"
+              className="px-3.5 py-2 bg-white border border-[#d3d1cb] hover:bg-[#FCFCFB] text-[#5A5854] rounded-[3px] font-medium text-xs cursor-pointer"
             >
               取消
             </button>

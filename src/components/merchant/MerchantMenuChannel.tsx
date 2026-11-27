@@ -1958,7 +1958,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3">
           <div className="bg-white w-full max-w-xl rounded-[4px] border border-[#d3d1cb] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-fast max-h-[94vh] flex flex-col">
             {/* Header */}
-            <div className="p-3.5 bg-[#f7f7f5] border-b border-[#e6e6e4] flex items-center justify-between shrink-0">
+            <div className="p-3.5 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
                 <Copy className="w-4 h-4 text-[#3f4a5b]" />
                 <span className="font-bold text-sm text-[#37352f]">
@@ -1968,7 +1968,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
               <button
                 type="button"
                 onClick={() => setCloningSourceDish(null)}
-                className="text-[#787774] hover:text-black cursor-pointer p-1 rounded hover:bg-[#E2E2DF]"
+                className="text-[#71767b] hover:text-black cursor-pointer p-1 rounded hover:bg-[#E2E2DF]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2014,7 +2014,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
                 {/* Quick Suffix Fill Buttons */}
                 <div className="flex items-center gap-1 flex-wrap text-[10.5px]">
-                  <span className="text-[#787774]">快捷后缀:</span>
+                  <span className="text-[#71767b]">快捷后缀:</span>
                   {[
                     '(藤椒风味)',
                     '(秘制微辣)',
@@ -2027,7 +2027,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                       key={suf}
                       type="button"
                       onClick={() => setCloneDishName(`${cloningSourceDish.name} ${suf}`)}
-                      className="px-1.5 py-0.5 bg-[#f1f1ef] hover:bg-[#dbe6f5] hover:text-[#232b35] rounded text-[10px] border border-[#d3d1cb] cursor-pointer transition-colors"
+                      className="px-1.5 py-0.5 bg-[#f6f6f4] hover:bg-[#dbe6f5] hover:text-[#232b35] rounded text-[10px] border border-[#d3d1cb] cursor-pointer transition-colors"
                     >
                       {suf}
                     </button>
@@ -2090,7 +2090,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
               </div>
 
               {/* Specified Parameters Tuning for the Cloned Dish */}
-              <div className="p-3 bg-[#f7f7f5] rounded-[3px] border border-[#e6e6e4] space-y-2.5">
+              <div className="p-3 bg-[#f7f7f5] rounded-[3px] border border-[#e2e2df] space-y-2.5">
                 <div className="font-bold text-[#37352f] flex items-center gap-1.5">
                   <Flame className="w-3.5 h-3.5 text-[#ba1a1a]" />
                   <span>指定参数快速定制 (Spiciness, Flavor & Cooking Style)</span>
@@ -2201,7 +2201,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="p-3 bg-[#f7f7f5] border-t border-[#e6e6e4] flex items-center justify-end gap-2 shrink-0">
+            <div className="p-3 bg-[#f7f7f5] border-t border-[#e2e2df] flex items-center justify-end gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setCloningSourceDish(null)}
@@ -2226,7 +2226,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3">
           <div className="bg-white w-full max-w-lg rounded-[4px] border border-[#d3d1cb] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-fast max-h-[92vh] flex flex-col">
-            <div className="p-3.5 bg-[#f7f7f5] border-b border-[#e6e6e4] flex items-center justify-between">
+            <div className="p-3.5 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Plus className="w-4 h-4 text-[#2b593f]" />
                 <span className="font-bold text-sm text-[#37352f]">新建菜品与参数配置</span>
@@ -2234,7 +2234,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="text-[#787774] hover:text-black cursor-pointer p-1 rounded hover:bg-[#E2E2DF]"
+                className="text-[#71767b] hover:text-black cursor-pointer p-1 rounded hover:bg-[#E2E2DF]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2305,7 +2305,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
               </div>
 
               {/* Specified Parameters Settings */}
-              <div className="p-3 bg-[#f7f7f5] rounded-[3px] border border-[#e6e6e4] space-y-2.5">
+              <div className="p-3 bg-[#f7f7f5] rounded-[3px] border border-[#e2e2df] space-y-2.5">
                 <div className="font-bold text-[#37352f] flex items-center gap-1.5">
                   <Flame className="w-3.5 h-3.5 text-[#ba1a1a]" />
                   <span>指定参数预设 (辣度、口味与制作风格)</span>
@@ -2376,7 +2376,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
               </div>
 
               {/* Takeout & Dine In Discount Inputs */}
-              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#e6e6e4]">
+              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#e2e2df]">
                 <div className="p-2 bg-[#eef3fa]/70 border border-[#c9d8ec] rounded space-y-1.5">
                   <span className="font-bold text-[#113258] block">外卖立减配置</span>
                   <input
@@ -2415,7 +2415,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
               </div>
             </div>
 
-            <div className="p-3 bg-[#f7f7f5] border-t border-[#e6e6e4] flex items-center justify-end gap-2 shrink-0">
+            <div className="p-3 bg-[#f7f7f5] border-t border-[#e2e2df] flex items-center justify-end gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
@@ -2439,7 +2439,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
       {isBatchModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3">
           <div className="bg-white w-full max-w-lg rounded-[4px] border border-[#d3d1cb] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-fast">
-            <div className="p-3.5 bg-[#f7f7f5] border-b border-[#e6e6e4] flex items-center justify-between">
+            <div className="p-3.5 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <SlidersHorizontal className="w-4 h-4 text-[#2b593f]" />
                 <span className="font-bold text-sm text-[#37352f]">
@@ -2449,7 +2449,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
               <button
                 type="button"
                 onClick={() => setIsBatchModalOpen(false)}
-                className="text-[#787774] hover:text-black cursor-pointer p-1 rounded hover:bg-[#E2E2DF]"
+                className="text-[#71767b] hover:text-black cursor-pointer p-1 rounded hover:bg-[#E2E2DF]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2699,7 +2699,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
               )}
             </div>
 
-            <div className="p-3 bg-[#f7f7f5] border-t border-[#e6e6e4] flex items-center justify-end gap-2 shrink-0">
+            <div className="p-3 bg-[#f7f7f5] border-t border-[#e2e2df] flex items-center justify-end gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setIsBatchModalOpen(false)}
@@ -2838,7 +2838,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
       )}
       <aside
         id="param-drawer"
-        className={`fixed inset-y-0 right-0 max-w-lg w-full bg-[#F9F9F7] z-50 border-l border-[#D3D1CB] shadow-2xl flex flex-col transform transition-transform duration-normal ease-in-out font-sans rounded-none ${
+        className={`fixed inset-y-0 right-0 max-w-lg w-full bg-[#fcfcfb] z-50 border-l border-[#D3D1CB] shadow-2xl flex flex-col transform transition-transform duration-normal ease-in-out font-sans rounded-none ${
           isDrawerOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >

@@ -43,8 +43,8 @@ export const ORDER_STATUS_CONFIG_MAP: Record<GranularOrderStatus, OrderStatusCon
     stepIndex: 0,
     totalSteps: 7,
     stageGroup: 'placed',
-    badgeClass: 'bg-neutral-100 text-neutral-800 border-neutral-300',
-    dotColor: '#787774'
+    badgeClass: 'bg-[#F6F6F4] text-[#37352F] border-[#D3D1CB]',
+    dotColor: '#71767b'
   },
   cooking: {
     key: 'cooking',
@@ -56,7 +56,7 @@ export const ORDER_STATUS_CONFIG_MAP: Record<GranularOrderStatus, OrderStatusCon
     stepIndex: 1,
     totalSteps: 7,
     stageGroup: 'prep',
-    badgeClass: 'bg-amber-50 text-amber-800 border-amber-300',
+    badgeClass: 'bg-[#fdf6e3] text-[#7a4200] border-[#dcbd7e]',
     dotColor: '#d9730d'
   },
   ready: {
@@ -69,8 +69,8 @@ export const ORDER_STATUS_CONFIG_MAP: Record<GranularOrderStatus, OrderStatusCon
     stepIndex: 2,
     totalSteps: 7,
     stageGroup: 'prep',
-    badgeClass: 'bg-blue-50 text-blue-800 border-blue-300',
-    dotColor: '#2563eb'
+    badgeClass: 'bg-[#eef3fa] text-[#143c68] border-[#adc4dd]',
+    dotColor: '#3f4a5b'
   },
   rider_heading: {
     key: 'rider_heading',
@@ -82,8 +82,8 @@ export const ORDER_STATUS_CONFIG_MAP: Record<GranularOrderStatus, OrderStatusCon
     stepIndex: 3,
     totalSteps: 7,
     stageGroup: 'pickup',
-    badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-300',
-    dotColor: '#4f46e5'
+    badgeClass: 'bg-[#eef3fa] text-[#143c68] border-[#adc4dd]',
+    dotColor: '#3f4a5b'
   },
   waiting_pickup: {
     key: 'waiting_pickup',
@@ -95,8 +95,8 @@ export const ORDER_STATUS_CONFIG_MAP: Record<GranularOrderStatus, OrderStatusCon
     stepIndex: 4,
     totalSteps: 7,
     stageGroup: 'pickup',
-    badgeClass: 'bg-purple-50 text-purple-800 border-purple-300',
-    dotColor: '#7c3aed'
+    badgeClass: 'bg-[#eef3fa] text-[#2b3440] border-[#adc4dd]',
+    dotColor: '#3f4a5b'
   },
   picked_up: {
     key: 'picked_up',
@@ -108,8 +108,8 @@ export const ORDER_STATUS_CONFIG_MAP: Record<GranularOrderStatus, OrderStatusCon
     stepIndex: 5,
     totalSteps: 7,
     stageGroup: 'dispatch',
-    badgeClass: 'bg-cyan-50 text-cyan-800 border-cyan-300',
-    dotColor: '#0891b2'
+    badgeClass: 'bg-[#eef3fa] text-[#143c68] border-[#adc4dd]',
+    dotColor: '#3f4a5b'
   },
   delivering: {
     key: 'delivering',
@@ -121,8 +121,8 @@ export const ORDER_STATUS_CONFIG_MAP: Record<GranularOrderStatus, OrderStatusCon
     stepIndex: 6,
     totalSteps: 7,
     stageGroup: 'dispatch',
-    badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-300',
-    dotColor: '#059669'
+    badgeClass: 'bg-[#edf3ec] text-[#1f4230] border-[#a3c79a]',
+    dotColor: '#2b593f'
   },
   completed: {
     key: 'completed',
@@ -134,7 +134,7 @@ export const ORDER_STATUS_CONFIG_MAP: Record<GranularOrderStatus, OrderStatusCon
     stepIndex: 7,
     totalSteps: 7,
     stageGroup: 'completed',
-    badgeClass: 'bg-stone-100 text-stone-800 border-stone-300',
+    badgeClass: 'bg-[#F6F6F4] text-[#37352F] border-[#D3D1CB]',
     dotColor: '#2b593f'
   },
 
@@ -149,7 +149,7 @@ export const ORDER_STATUS_CONFIG_MAP: Record<GranularOrderStatus, OrderStatusCon
     stepIndex: -1,
     totalSteps: 7,
     stageGroup: 'exception',
-    badgeClass: 'bg-amber-100 text-amber-900 border-amber-400',
+    badgeClass: 'bg-[#f7e9c9] text-[#6b3900] border-[#c99b3a]',
     dotColor: '#d9730d',
     isException: true
   },
@@ -163,8 +163,8 @@ export const ORDER_STATUS_CONFIG_MAP: Record<GranularOrderStatus, OrderStatusCon
     stepIndex: -1,
     totalSteps: 7,
     stageGroup: 'exception',
-    badgeClass: 'bg-rose-100 text-rose-900 border-rose-400',
-    dotColor: '#e11d48',
+    badgeClass: 'bg-[#f7dcda] text-[#66100d] border-[#d4736d]',
+    dotColor: '#a01616',
     isException: true
   },
   rider_rejected: {
@@ -177,8 +177,8 @@ export const ORDER_STATUS_CONFIG_MAP: Record<GranularOrderStatus, OrderStatusCon
     stepIndex: -1,
     totalSteps: 7,
     stageGroup: 'exception',
-    badgeClass: 'bg-orange-100 text-orange-900 border-orange-400',
-    dotColor: '#ea580c',
+    badgeClass: 'bg-[#f7e9c9] text-[#6b3900] border-[#c99b3a]',
+    dotColor: '#a85b00',
     isException: true
   },
   reassigning_rider: {
@@ -191,8 +191,8 @@ export const ORDER_STATUS_CONFIG_MAP: Record<GranularOrderStatus, OrderStatusCon
     stepIndex: -1,
     totalSteps: 7,
     stageGroup: 'exception',
-    badgeClass: 'bg-amber-50 text-amber-900 border-amber-300',
-    dotColor: '#f59e0b',
+    badgeClass: 'bg-[#fdf6e3] text-[#6b3900] border-[#dcbd7e]',
+    dotColor: '#c26d00',
     isException: true
   },
   refund_pending: {
@@ -205,7 +205,7 @@ export const ORDER_STATUS_CONFIG_MAP: Record<GranularOrderStatus, OrderStatusCon
     stepIndex: -1,
     totalSteps: 7,
     stageGroup: 'exception',
-    badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
+    badgeClass: 'bg-[#f7e9c9] text-[#6b3900] border-[#dcbd7e]',
     dotColor: '#d9730d',
     isException: true
   },
@@ -219,8 +219,8 @@ export const ORDER_STATUS_CONFIG_MAP: Record<GranularOrderStatus, OrderStatusCon
     stepIndex: -1,
     totalSteps: 7,
     stageGroup: 'exception',
-    badgeClass: 'bg-stone-200 text-stone-700 border-stone-400',
-    dotColor: '#787774',
+    badgeClass: 'bg-[#E2E2DF] text-[#5A5854] border-[#A8A6A1]',
+    dotColor: '#71767b',
     isException: true
   },
   cancelled: {
@@ -233,8 +233,8 @@ export const ORDER_STATUS_CONFIG_MAP: Record<GranularOrderStatus, OrderStatusCon
     stepIndex: -1,
     totalSteps: 7,
     stageGroup: 'exception',
-    badgeClass: 'bg-stone-200 text-stone-700 border-stone-400',
-    dotColor: '#787774',
+    badgeClass: 'bg-[#E2E2DF] text-[#5A5854] border-[#A8A6A1]',
+    dotColor: '#71767b',
     isException: true
   }
 };

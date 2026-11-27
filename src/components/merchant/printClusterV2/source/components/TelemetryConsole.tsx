@@ -24,22 +24,22 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
   }, [logs, autoScroll, isExpanded]);
 
   return (
-    <div className="bg-white border border-[#c4c7c8]/40 rounded-[3px] shadow-sm overflow-hidden text-[11px]">
+    <div className="bg-white border border-[#d3d1cb]/40 rounded-[3px] shadow-sm overflow-hidden text-[11px]">
       {/* Drawer Top Bar */}
-      <div className="px-3 py-2 bg-[#f3f3f4] border-b border-[#c4c7c8]/30 flex flex-wrap items-center justify-between gap-2">
+      <div className="px-3 py-2 bg-[#f3f3f4] border-b border-[#d3d1cb]/30 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
-            <span className="anim-radar-wave absolute inline-flex h-full w-full rounded-full bg-[#006494] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#006494]"></span>
+            <span className="anim-radar-wave absolute inline-flex h-full w-full rounded-full bg-[#3f4a5b] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#3f4a5b]"></span>
           </span>
-          <span className="text-[12px] font-bold text-[#1a1c1c] tracking-wider">
+          <span className="text-[12px] font-bold text-[#111827] tracking-wider">
             <SplitText
               text="INDUSTRIAL ESC/POS · TSPL BUS STREAM // 工业协议实时探针流水"
               delay={12}
               initialDelay={350}
             />
           </span>
-          <span className="px-1.5 py-0.5 rounded-[2px] bg-[#e8e8e8] text-[#444748] text-[10px]">
+          <span className="px-1.5 py-0.5 rounded-[2px] bg-[#e8e8e8] text-[#5a5854] text-[10px]">
             9600-115200 BAUD AUTO
           </span>
           <span className="text-[10px] text-[#8A9096] hidden md:inline">
@@ -52,8 +52,8 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
             onClick={() => setAutoScroll(!autoScroll)}
             className={`h-6 px-2 text-[11px] rounded-[2px] border transition-colors cursor-pointer ${
               autoScroll
-                ? 'bg-[#cbe6ff] border-[#006494]/30 text-[#001e30] font-semibold'
-                : 'bg-white border-[#c4c7c8]/50 text-[#444748] hover:bg-[#f3f3f4]'
+                ? 'bg-[#cbe6ff] border-[#3f4a5b]/30 text-[#001e30] font-semibold'
+                : 'bg-white border-[#d3d1cb]/50 text-[#5a5854] hover:bg-[#f3f3f4]'
             }`}
             title="新报文自动滚动到底部"
             type="button"
@@ -62,7 +62,7 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
           </button>
 
           <button
-            className="h-6 px-2 text-[11px] text-[#444748] hover:text-[#1a1c1c] border border-[#c4c7c8]/50 rounded-[2px] hover:bg-white transition-colors cursor-pointer"
+            className="h-6 px-2 text-[11px] text-[#5a5854] hover:text-[#111827] border border-[#d3d1cb]/50 rounded-[2px] hover:bg-white transition-colors cursor-pointer"
             onClick={onCopyLogs}
             type="button"
           >
@@ -70,7 +70,7 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
           </button>
 
           <button
-            className="h-6 px-2 text-[11px] text-[#444748] hover:text-[#1a1c1c] border border-[#c4c7c8]/50 rounded-[2px] hover:bg-white transition-colors cursor-pointer"
+            className="h-6 px-2 text-[11px] text-[#5a5854] hover:text-[#111827] border border-[#d3d1cb]/50 rounded-[2px] hover:bg-white transition-colors cursor-pointer"
             onClick={onClearLogs}
             type="button"
           >
@@ -78,7 +78,7 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
           </button>
 
           <button
-            className="h-6 px-2 text-[11px] text-[#444748] hover:text-[#1a1c1c] border border-[#c4c7c8]/50 rounded-[2px] hover:bg-white flex items-center gap-1 transition-colors cursor-pointer"
+            className="h-6 px-2 text-[11px] text-[#5a5854] hover:text-[#111827] border border-[#d3d1cb]/50 rounded-[2px] hover:bg-white flex items-center gap-1 transition-colors cursor-pointer"
             onClick={() => setIsExpanded(!isExpanded)}
             type="button"
           >
@@ -94,7 +94,7 @@ export const TelemetryConsole: React.FC<TelemetryConsoleProps> = ({
       {isExpanded && (
         <div
           ref={scrollRef}
-          className="p-3 bg-[#1e2022] text-[#d4d4d4] h-36 overflow-y-auto space-y-1 leading-relaxed selection:bg-[#006494] selection:text-white"
+          className="p-3 bg-[#1e2022] text-[#d4d4d4] h-36 overflow-y-auto space-y-1 leading-relaxed selection:bg-[#3f4a5b] selection:text-white"
         >
           {logs.map((log) => (
             <div key={log.id} className="flex gap-2 items-baseline text-[11px] hover:bg-white/5 py-0.5 px-1 rounded-[1px]">

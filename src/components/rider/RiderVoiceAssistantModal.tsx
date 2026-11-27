@@ -50,9 +50,9 @@ export const RiderVoiceAssistantModal: React.FC<RiderVoiceAssistantModalProps> =
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden flex items-center justify-center p-3 sm:p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-fast">
-      <div className="bg-white text-[#37352f] w-full max-w-md rounded-[4px] border border-[#e6e6e4] shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-white text-[#37352f] w-full max-w-md rounded-[4px] border border-[#e2e2df] shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="px-4 py-3 bg-[#f7f7f5] border-b border-[#e6e6e4] flex items-center justify-between">
+        <div className="px-4 py-3 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded-full bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc] flex items-center justify-center">
               <Radio className="w-3.5 h-3.5" />
@@ -61,7 +61,7 @@ export const RiderVoiceAssistantModal: React.FC<RiderVoiceAssistantModalProps> =
               <span className="font-bold text-xs text-[#37352f] block">
                 免提语音助手
               </span>
-              <span className="text-[10px] text-[#787774] font-mono">
+              <span className="text-[10px] text-[#71767b] tabular-nums">
                 安全骑行免手操作
               </span>
             </div>
@@ -70,7 +70,7 @@ export const RiderVoiceAssistantModal: React.FC<RiderVoiceAssistantModalProps> =
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-[3px] hover:bg-[#efefed] text-[#787774] hover:text-[#37352f] transition-colors cursor-pointer"
+            className="p-1 rounded-[3px] hover:bg-[#efefed] text-[#71767b] hover:text-[#37352f] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -92,7 +92,7 @@ export const RiderVoiceAssistantModal: React.FC<RiderVoiceAssistantModalProps> =
               className={`relative z-10 w-16 h-16 rounded-full flex items-center justify-center transition cursor-pointer shadow-xs ${
                 isListening
                   ? 'bg-[#2b593f] text-white hover:bg-[#204430]'
-                  : 'bg-[#f1f1ef] text-[#787774] hover:bg-[#e6e6e4]'
+                  : 'bg-[#f6f6f4] text-[#71767b] hover:bg-[#e2e2df]'
               }`}
             >
               {isListening ? <Mic className="w-7 h-7" /> : <MicOff className="w-7 h-7" />}
@@ -103,21 +103,21 @@ export const RiderVoiceAssistantModal: React.FC<RiderVoiceAssistantModalProps> =
             <p className="text-xs font-semibold text-[#2b593f] min-h-[20px]">
               {isProcessing ? '正在执行指令...' : detectedText}
             </p>
-            <p className="text-[11px] text-[#787774]">
+            <p className="text-[11px] text-[#71767b]">
               支持头盔蓝牙与外放收音，可点击或口述快捷指令
             </p>
           </div>
 
           {/* Quick Voice Phrases Buttons */}
           <div className="space-y-2 pt-2 text-left">
-            <span className="text-[11px] font-medium text-[#787774] block text-center">
+            <span className="text-[11px] font-medium text-[#71767b] block text-center">
               快捷语音口令指令:
             </span>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => triggerVoiceCommand('call_customer', '呼叫顾客电话')}
-                className="p-2.5 bg-[#fafafa] hover:bg-[#f1f1ef] border border-[#e6e6e4] rounded-[3px] text-xs font-medium text-[#37352f] flex items-center gap-2 cursor-pointer transition"
+                className="p-2.5 bg-[#fafafa] hover:bg-[#f6f6f4] border border-[#e2e2df] rounded-[3px] text-xs font-medium text-[#37352f] flex items-center gap-2 cursor-pointer transition"
               >
                 <Phone className="w-4 h-4 text-[#2b593f] shrink-0" />
                 <span>“呼叫顾客”</span>
@@ -126,7 +126,7 @@ export const RiderVoiceAssistantModal: React.FC<RiderVoiceAssistantModalProps> =
               <button
                 type="button"
                 onClick={() => triggerVoiceCommand('arrive_pickup', '我已到达餐车')}
-                className="p-2.5 bg-[#fafafa] hover:bg-[#f1f1ef] border border-[#e6e6e4] rounded-[3px] text-xs font-medium text-[#37352f] flex items-center gap-2 cursor-pointer transition"
+                className="p-2.5 bg-[#fafafa] hover:bg-[#f6f6f4] border border-[#e2e2df] rounded-[3px] text-xs font-medium text-[#37352f] flex items-center gap-2 cursor-pointer transition"
               >
                 <CheckCircle2 className="w-4 h-4 text-[#d9730d] shrink-0" />
                 <span>“到达餐车”</span>
@@ -135,7 +135,7 @@ export const RiderVoiceAssistantModal: React.FC<RiderVoiceAssistantModalProps> =
               <button
                 type="button"
                 onClick={() => triggerVoiceCommand('nav_next', '导航到下一个送达点')}
-                className="p-2.5 bg-[#fafafa] hover:bg-[#f1f1ef] border border-[#e6e6e4] rounded-[3px] text-xs font-medium text-[#37352f] flex items-center gap-2 cursor-pointer transition"
+                className="p-2.5 bg-[#fafafa] hover:bg-[#f6f6f4] border border-[#e2e2df] rounded-[3px] text-xs font-medium text-[#37352f] flex items-center gap-2 cursor-pointer transition"
               >
                 <Navigation className="w-4 h-4 text-[#2383e2] shrink-0" />
                 <span>“导航下一站”</span>
@@ -144,7 +144,7 @@ export const RiderVoiceAssistantModal: React.FC<RiderVoiceAssistantModalProps> =
               <button
                 type="button"
                 onClick={() => triggerVoiceCommand('arrive_dropoff', '确认送达并拍照')}
-                className="p-2.5 bg-[#fafafa] hover:bg-[#f1f1ef] border border-[#e6e6e4] rounded-[3px] text-xs font-medium text-[#37352f] flex items-center gap-2 cursor-pointer transition"
+                className="p-2.5 bg-[#fafafa] hover:bg-[#f6f6f4] border border-[#e2e2df] rounded-[3px] text-xs font-medium text-[#37352f] flex items-center gap-2 cursor-pointer transition"
               >
                 <Sparkles className="w-4 h-4 text-[#8f6412] shrink-0" />
                 <span>“确认已妥投”</span>
@@ -154,7 +154,7 @@ export const RiderVoiceAssistantModal: React.FC<RiderVoiceAssistantModalProps> =
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-[#f7f7f5] border-t border-[#e6e6e4] flex items-center justify-between text-[11px] text-[#787774]">
+        <div className="p-3 bg-[#f7f7f5] border-t border-[#e2e2df] flex items-center justify-between text-[11px] text-[#71767b]">
           <span className="flex items-center gap-1">
             <Volume2 className="w-3.5 h-3.5 text-[#2b593f]" />
             <span>智能降噪拾音已开启</span>

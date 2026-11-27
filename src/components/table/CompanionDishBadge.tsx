@@ -102,8 +102,8 @@ export const CompanionDishBadge: React.FC<CompanionDishBadgeProps> = ({
             : 'px-2 py-0.5 rounded-full gap-1 text-[11px] font-semibold leading-none'
         } ${
           isCartState
-            ? 'bg-amber-600/90 hover:bg-amber-600 text-white backdrop-blur-xs border border-amber-400/40 shadow-amber-900/10'
-            : 'bg-neutral-900/85 hover:bg-neutral-900 text-white backdrop-blur-xs border border-white/20 shadow-black/20'
+            ? 'bg-[#a85b00]/90 hover:bg-[#a85b00] text-white backdrop-blur-xs border border-[#c99b3a]/40 shadow-[#6b3900]/10'
+            : 'bg-[#111827]/85 hover:bg-[#111827] text-white backdrop-blur-xs border border-white/20 shadow-black/20'
         } ${className}`}
       >
         {/* 头像堆叠 Avatar Stack */}
@@ -116,7 +116,7 @@ export const CompanionDishBadge: React.FC<CompanionDishBadgeProps> = ({
                 className="w-4 h-4 rounded-full object-cover border border-white shrink-0 shadow-2xs"
               />
               {!isCartState && idx === 0 && (
-                <span className="absolute -bottom-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-400 ring-1 ring-black animate-pulse" />
+                <span className="absolute -bottom-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[#7fae76] ring-1 ring-black animate-pulse" />
               )}
             </div>
           ))}
@@ -124,9 +124,9 @@ export const CompanionDishBadge: React.FC<CompanionDishBadgeProps> = ({
 
         {/* 状态图标 */}
         {isCartState ? (
-          <ShoppingBag className="w-2.5 h-2.5 text-amber-200 shrink-0" />
+          <ShoppingBag className="w-2.5 h-2.5 text-[#ecd9a8] shrink-0" />
         ) : (
-          <Eye className="w-2.5 h-2.5 text-emerald-300 shrink-0" />
+          <Eye className="w-2.5 h-2.5 text-[#a3c79a] shrink-0" />
         )}
 
         {/* 状态文案 */}

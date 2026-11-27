@@ -20,13 +20,13 @@ export interface CouponPosterInput {
 const COLORS = {
   dark: '#111111',
   card: '#FFFFFF',
-  page: '#F4F4F2',
+  page: '#f7f7f5',
   border: '#E5E5E5',
   text: '#000000',
   body: '#545454',
   muted: '#888888',
   amber: '#B45309',
-  accent: '#D97706'
+  accent: '#c26d00'
 };
 
 /** SVG 字符串 → Image（data URL） */

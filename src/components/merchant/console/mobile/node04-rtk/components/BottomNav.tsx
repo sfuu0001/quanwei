@@ -80,7 +80,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
         <svg
           className={`w-[18px] h-[18px] transition-transform duration-200 ${
             active
-              ? 'scale-105 text-[#006699]'
+              ? 'scale-105 text-[#35404e]'
               : 'text-[#8A9096] group-hover:scale-105 group-hover:text-[#5A5854]'
           }`}
           viewBox="0 0 24 24"
@@ -105,7 +105,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
       icon: (active) => (
         <svg
           className={`w-[18px] h-[18px] transition-transform duration-200 ${
-            active ? 'scale-105 text-[#006699]' : 'text-[#8A9096] group-hover:scale-105 group-hover:text-[#5A5854]'
+            active ? 'scale-105 text-[#35404e]' : 'text-[#8A9096] group-hover:scale-105 group-hover:text-[#5A5854]'
           }`}
           viewBox="0 0 24 24"
           fill="none"
@@ -141,7 +141,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
       icon: (active) => (
         <svg
           className={`w-[18px] h-[18px] transition-transform duration-200 ${
-            active ? 'scale-105 text-[#006699]' : 'text-[#8A9096] group-hover:scale-105 group-hover:text-[#5A5854]'
+            active ? 'scale-105 text-[#35404e]' : 'text-[#8A9096] group-hover:scale-105 group-hover:text-[#5A5854]'
           }`}
           viewBox="0 0 24 24"
           fill="none"
@@ -155,17 +155,17 @@ export const BottomNav: React.FC<BottomNavProps> = ({
           <path d="M9.5 17h10.5" />
           <path
             d="M3.5 7l2 2 3-3"
-            stroke={active ? '#006699' : 'currentColor'}
+            stroke={active ? '#35404e' : 'currentColor'}
             strokeWidth={active ? '1.8' : '1.4'}
           />
           <path
             d="M3.5 12l2 2 3-3"
-            stroke={active ? '#006699' : 'currentColor'}
+            stroke={active ? '#35404e' : 'currentColor'}
             strokeWidth={active ? '1.8' : '1.4'}
           />
           <path
             d="M3.5 17l2 2 3-3"
-            stroke={active ? '#006699' : 'currentColor'}
+            stroke={active ? '#35404e' : 'currentColor'}
             strokeWidth={active ? '1.8' : '1.4'}
           />
         </svg>
@@ -178,7 +178,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
       icon: (active) => (
         <svg
           className={`w-[18px] h-[18px] transition-transform duration-200 ${
-            active ? 'scale-105 text-[#006699]' : 'text-[#8A9096] group-hover:scale-105 group-hover:text-[#5A5854]'
+            active ? 'scale-105 text-[#35404e]' : 'text-[#8A9096] group-hover:scale-105 group-hover:text-[#5A5854]'
           }`}
           viewBox="0 0 24 24"
           fill={active ? 'currentColor' : 'none'}
@@ -199,7 +199,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
       icon: (active) => (
         <svg
           className={`w-[18px] h-[18px] transition-transform duration-200 ${
-            active ? 'scale-105 text-[#006699]' : 'text-[#8A9096] group-hover:scale-105 group-hover:text-[#5A5854]'
+            active ? 'scale-105 text-[#35404e]' : 'text-[#8A9096] group-hover:scale-105 group-hover:text-[#5A5854]'
           }`}
           viewBox="0 0 24 24"
           fill="none"
@@ -260,12 +260,12 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                   {/* Header */}
                   <div className="flex items-center justify-between pb-1.5 px-1 border-b-[0.5px] border-[#F6F6F4]">
                     <span className="text-[11px] font-bold text-[#5A5854] flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[13px] text-[#006699]">
+                      <span className="material-symbols-outlined text-[13px] text-[#35404e]">
                         layers
                       </span>
                       <span>工单顶栏内嵌</span>
                     </span>
-                    <span className="text-[9px] tabular-nums text-[#006699] bg-[#eef3fa] px-1.5 py-0.2 rounded font-bold border-[0.5px] border-[#c9d8ec]">
+                    <span className="text-[9px] tabular-nums text-[#35404e] bg-[#eef3fa] px-1.5 py-0.2 rounded font-bold border-[0.5px] border-[#c9d8ec]">
                       Urban Radar · 8大视图
                     </span>
                   </div>
@@ -281,7 +281,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                     }}
                     className={`w-full flex items-center justify-between p-1.5 rounded-[8px] transition-all cursor-pointer text-left border-[0.5px] ${
                       currentOrderEmbeddedView === 'dispatch-list'
-                        ? 'bg-[#eef3fa]/90 border-[#c9d8ec] text-[#006699] shadow-2xs'
+                        ? 'bg-[#eef3fa]/90 border-[#c9d8ec] text-[#35404e] shadow-2xs'
                         : 'hover:bg-[#FCFCFB] text-[#5A5854] border-transparent'
                     }`}
                   >
@@ -289,8 +289,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                       <div
                         className={`w-6.5 h-6.5 rounded-full flex items-center justify-center shrink-0 ${
                           currentOrderEmbeddedView === 'dispatch-list'
-                            ? 'bg-[#006699] text-white shadow-2xs'
-                            : 'bg-[#F6F6F4] text-[#006699]'
+                            ? 'bg-[#35404e] text-white shadow-2xs'
+                            : 'bg-[#F6F6F4] text-[#35404e]'
                         }`}
                       >
                         <span className="material-symbols-outlined text-[14px]">receipt_long</span>
@@ -302,7 +302,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#006699] text-white font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#35404e] text-white font-bold shrink-0">
                       <CashRegisterTicker value={`${totalOrdersCount}单`} />
                     </span>
                   </button>
@@ -318,7 +318,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                     }}
                     className={`w-full flex items-center justify-between p-1.5 rounded-[8px] transition-all cursor-pointer text-left border-[0.5px] ${
                       currentOrderEmbeddedView === 'radar-sla'
-                        ? 'bg-[#edf3ec]/90 border-[#c4dcbc] text-[#059669] shadow-2xs'
+                        ? 'bg-[#edf3ec]/90 border-[#c4dcbc] text-[#2b593f] shadow-2xs'
                         : 'hover:bg-[#FCFCFB] text-[#5A5854] border-transparent'
                     }`}
                   >
@@ -326,8 +326,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                       <div
                         className={`w-6.5 h-6.5 rounded-full flex items-center justify-center shrink-0 ${
                           currentOrderEmbeddedView === 'radar-sla'
-                            ? 'bg-[#059669] text-white shadow-2xs'
-                            : 'bg-[#F6F6F4] text-[#059669]'
+                            ? 'bg-[#2b593f] text-white shadow-2xs'
+                            : 'bg-[#F6F6F4] text-[#2b593f]'
                         }`}
                       >
                         <span className="material-symbols-outlined text-[14px]">radar</span>
@@ -339,7 +339,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#059669] text-white font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#2b593f] text-white font-bold shrink-0">
                       <CashRegisterTicker value="98.4%" />
                     </span>
                   </button>
@@ -355,7 +355,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                     }}
                     className={`w-full flex items-center justify-between p-1.5 rounded-[8px] transition-all cursor-pointer text-left border-[0.5px] ${
                       currentOrderEmbeddedView === 'settlement-risk'
-                        ? 'bg-[#fdf0ef]/90 border-[#f0c9c6] text-[#be123c] shadow-2xs'
+                        ? 'bg-[#fdf0ef]/90 border-[#f0c9c6] text-[#881313] shadow-2xs'
                         : 'hover:bg-[#FCFCFB] text-[#5A5854] border-transparent'
                     }`}
                   >
@@ -363,8 +363,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                       <div
                         className={`w-6.5 h-6.5 rounded-full flex items-center justify-center shrink-0 ${
                           currentOrderEmbeddedView === 'settlement-risk'
-                            ? 'bg-[#be123c] text-white shadow-2xs'
-                            : 'bg-[#F6F6F4] text-[#be123c]'
+                            ? 'bg-[#881313] text-white shadow-2xs'
+                            : 'bg-[#F6F6F4] text-[#881313]'
                         }`}
                       >
                         <span className="material-symbols-outlined text-[14px]">
@@ -378,7 +378,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#be123c] text-white font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#881313] text-white font-bold shrink-0">
                       <CashRegisterTicker value={`${unpaidCreditCount}待结`} />
                     </span>
                   </button>
@@ -433,7 +433,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                     }}
                     className={`w-full flex items-center justify-between p-1.5 rounded-[8px] transition-all cursor-pointer text-left border-[0.5px] ${
                       currentOrderEmbeddedView === 'stream-orders'
-                        ? 'bg-[#eef3fa]/90 border-[#c9d8ec] text-[#006699] shadow-2xs'
+                        ? 'bg-[#eef3fa]/90 border-[#c9d8ec] text-[#35404e] shadow-2xs'
                         : 'hover:bg-[#FCFCFB] text-[#5A5854] border-transparent'
                     }`}
                   >
@@ -441,8 +441,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                       <div
                         className={`w-6.5 h-6.5 rounded-full flex items-center justify-center shrink-0 ${
                           currentOrderEmbeddedView === 'stream-orders'
-                            ? 'bg-[#006699] text-white shadow-2xs'
-                            : 'bg-[#F6F6F4] text-[#006699]'
+                            ? 'bg-[#35404e] text-white shadow-2xs'
+                            : 'bg-[#F6F6F4] text-[#35404e]'
                         }`}
                       >
                         <span className="material-symbols-outlined text-[14px]">receipt_long</span>
@@ -454,7 +454,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#006699] text-white font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#35404e] text-white font-bold shrink-0">
                       流水
                     </span>
                   </button>
@@ -470,7 +470,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                     }}
                     className={`w-full flex items-center justify-between p-1.5 rounded-[8px] transition-all cursor-pointer text-left border-[0.5px] ${
                       currentOrderEmbeddedView === 'urgent-dispatch'
-                        ? 'bg-[#fdf6e3]/90 border-[#ecd9a8] text-[#d97706] shadow-2xs'
+                        ? 'bg-[#fdf6e3]/90 border-[#ecd9a8] text-[#c26d00] shadow-2xs'
                         : 'hover:bg-[#FCFCFB] text-[#5A5854] border-transparent'
                     }`}
                   >
@@ -478,8 +478,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                       <div
                         className={`w-6.5 h-6.5 rounded-full flex items-center justify-center shrink-0 ${
                           currentOrderEmbeddedView === 'urgent-dispatch'
-                            ? 'bg-[#d97706] text-white shadow-2xs'
-                            : 'bg-[#F6F6F4] text-[#d97706]'
+                            ? 'bg-[#c26d00] text-white shadow-2xs'
+                            : 'bg-[#F6F6F4] text-[#c26d00]'
                         }`}
                       >
                         <span className="material-symbols-outlined text-[14px]">bolt</span>
@@ -491,7 +491,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#d97706] text-white font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#c26d00] text-white font-bold shrink-0">
                       加急
                     </span>
                   </button>
@@ -507,7 +507,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                     }}
                     className={`w-full flex items-center justify-between p-1.5 rounded-[8px] transition-all cursor-pointer text-left border-[0.5px] ${
                       currentOrderEmbeddedView === 'timeline-pass'
-                        ? 'bg-[#edf3ec]/90 border-[#c4dcbc] text-[#059669] shadow-2xs'
+                        ? 'bg-[#edf3ec]/90 border-[#c4dcbc] text-[#2b593f] shadow-2xs'
                         : 'hover:bg-[#FCFCFB] text-[#5A5854] border-transparent'
                     }`}
                   >
@@ -515,8 +515,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                       <div
                         className={`w-6.5 h-6.5 rounded-full flex items-center justify-center shrink-0 ${
                           currentOrderEmbeddedView === 'timeline-pass'
-                            ? 'bg-[#059669] text-white shadow-2xs'
-                            : 'bg-[#F6F6F4] text-[#059669]'
+                            ? 'bg-[#2b593f] text-white shadow-2xs'
+                            : 'bg-[#F6F6F4] text-[#2b593f]'
                         }`}
                       >
                         <span className="material-symbols-outlined text-[14px]">timer</span>
@@ -528,7 +528,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#059669] text-white font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#2b593f] text-white font-bold shrink-0">
                       时序
                     </span>
                   </button>
@@ -544,7 +544,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                     }}
                     className={`w-full flex items-center justify-between p-1.5 rounded-[8px] transition-all cursor-pointer text-left border-[0.5px] ${
                       currentOrderEmbeddedView === 'call-workbench'
-                        ? 'bg-[#006d36]/10 border-[#006d36]/30 text-[#006d36] shadow-2xs'
+                        ? 'bg-[#2b593f]/10 border-[#2b593f]/30 text-[#2b593f] shadow-2xs'
                         : 'hover:bg-[#FCFCFB] text-[#5A5854] border-transparent'
                     }`}
                   >
@@ -552,8 +552,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                       <div
                         className={`w-6.5 h-6.5 rounded-full flex items-center justify-center shrink-0 ${
                           currentOrderEmbeddedView === 'call-workbench'
-                            ? 'bg-[#006d36] text-white shadow-2xs'
-                            : 'bg-[#F6F6F4] text-[#006d36]'
+                            ? 'bg-[#2b593f] text-white shadow-2xs'
+                            : 'bg-[#F6F6F4] text-[#2b593f]'
                         }`}
                       >
                         <span className="material-symbols-outlined text-[14px]">format_list_numbered</span>
@@ -565,7 +565,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#006d36] text-white font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#2b593f] text-white font-bold shrink-0">
                       叫号
                     </span>
                   </button>
@@ -580,7 +580,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                           onSelectOrderEmbeddedView?.('none');
                           setIsOrdersPullUpOpen(false);
                         }}
-                        className="w-full text-center text-[10px] text-[#8A9096] hover:text-[#006699] py-0.5 cursor-pointer flex items-center justify-center gap-1"
+                        className="w-full text-center text-[10px] text-[#8A9096] hover:text-[#35404e] py-0.5 cursor-pointer flex items-center justify-center gap-1"
                       >
                         <span className="material-symbols-outlined text-[12px]">
                           visibility_off
@@ -626,10 +626,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                 {/* Header - Minimalist, concise */}
                 <div className="flex items-center justify-between pb-1.5 px-1 border-b-[0.5px] border-[#F6F6F4]">
                   <span className="text-[11px] font-bold text-[#5A5854] flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[13px] text-[#006699]">layers</span>
+                    <span className="material-symbols-outlined text-[13px] text-[#35404e]">layers</span>
                     <span>顶栏内嵌</span>
                   </span>
-                  <span className="text-[9px] tabular-nums text-[#006699] bg-[#eef3fa] px-1.5 py-0.2 rounded font-bold border-[0.5px] border-[#c9d8ec]">
+                  <span className="text-[9px] tabular-nums text-[#35404e] bg-[#eef3fa] px-1.5 py-0.2 rounded font-bold border-[0.5px] border-[#c9d8ec]">
                     态势 · 等位
                   </span>
                 </div>
@@ -645,7 +645,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                   }}
                   className={`w-full flex items-center justify-between p-1.5 rounded-[8px] transition-all cursor-pointer text-left border-[0.5px] ${
                     currentEmbeddedView === 'metrics-donut'
-                      ? 'bg-[#eef3fa]/90 border-[#c9d8ec] text-[#006699] shadow-2xs'
+                      ? 'bg-[#eef3fa]/90 border-[#c9d8ec] text-[#35404e] shadow-2xs'
                       : 'hover:bg-[#FCFCFB] text-[#5A5854] border-transparent'
                   }`}
                 >
@@ -653,8 +653,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                     <div
                       className={`w-6.5 h-6.5 rounded-full flex items-center justify-center shrink-0 ${
                         currentEmbeddedView === 'metrics-donut'
-                          ? 'bg-[#006699] text-white shadow-2xs'
-                          : 'bg-[#F6F6F4] text-[#006699]'
+                          ? 'bg-[#35404e] text-white shadow-2xs'
+                          : 'bg-[#F6F6F4] text-[#35404e]'
                       }`}
                     >
                       <span className="material-symbols-outlined text-[14px]">liquor</span>
@@ -663,7 +663,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                       <div className="flex items-center gap-1">
                         <span className="text-[11.5px] font-bold leading-tight">态势</span>
                         {currentEmbeddedView === 'metrics-donut' && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#006699]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#35404e]" />
                         )}
                       </div>
                       <span className="text-[9.5px] text-[#8A9096] leading-tight">
@@ -687,7 +687,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                   }}
                   className={`w-full flex items-center justify-between p-1.5 rounded-[8px] transition-all cursor-pointer text-left border-[0.5px] ${
                     currentEmbeddedView === 'queue'
-                      ? 'bg-[#fdf6e3]/90 border-[#ecd9a8] text-[#ea580c] shadow-2xs'
+                      ? 'bg-[#fdf6e3]/90 border-[#ecd9a8] text-[#a85b00] shadow-2xs'
                       : 'hover:bg-[#FCFCFB] text-[#5A5854] border-transparent'
                   }`}
                 >
@@ -728,7 +728,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                         onSelectEmbeddedView?.('none');
                         setIsPullUpOpen(false);
                       }}
-                      className="w-full text-center text-[10px] text-[#8A9096] hover:text-[#006699] py-0.5 cursor-pointer flex items-center justify-center gap-1"
+                      className="w-full text-center text-[10px] text-[#8A9096] hover:text-[#35404e] py-0.5 cursor-pointer flex items-center justify-center gap-1"
                     >
                       <span className="material-symbols-outlined text-[12px]">visibility_off</span>
                       <span>收起顶栏内嵌</span>
@@ -805,7 +805,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                   }
                 }}
                 className={`group relative flex-1 h-[40px] flex flex-col items-center justify-center rounded-[8px] cursor-pointer transition-colors ${
-                  isActive ? 'text-[#006699]' : 'text-[#8A9096] hover:text-[#37352F]'
+                  isActive ? 'text-[#35404e]' : 'text-[#8A9096] hover:text-[#37352F]'
                 }`}
                 title={item.title}
               >
@@ -823,7 +823,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                   <motion.div
                     layoutId="bottomNavActiveBar"
                     transition={{ type: 'spring', stiffness: 440, damping: 34 }}
-                    className="absolute -top-[3px] left-1/2 -translate-x-1/2 w-5 h-[1.5px] rounded-full bg-[#006699]"
+                    className="absolute -top-[3px] left-1/2 -translate-x-1/2 w-5 h-[1.5px] rounded-full bg-[#35404e]"
                   />
                 )}
 
@@ -838,8 +838,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                     }}
                     className={`absolute top-0.5 right-1 w-4 h-4 rounded-[4px] flex items-center justify-center transition-all cursor-pointer z-30 border-[0.5px] ${
                       isOrdersPullUpOpen
-                        ? 'bg-[#006699] text-white border-[#006699] shadow-2xs'
-                        : 'bg-white/90 backdrop-blur-xs text-[#8A9096] border-[#E2E2DF]/80 hover:text-[#006699] hover:border-[#006699]/40'
+                        ? 'bg-[#35404e] text-white border-[#35404e] shadow-2xs'
+                        : 'bg-white/90 backdrop-blur-xs text-[#8A9096] border-[#E2E2DF]/80 hover:text-[#35404e] hover:border-[#35404e]/40'
                     }`}
                     title="点击呼出工单顶栏内嵌上拉菜单 (4大视图)"
                   >
@@ -863,8 +863,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                     }}
                     className={`absolute top-0.5 right-1 w-4 h-4 rounded-[4px] flex items-center justify-center transition-all cursor-pointer z-30 border-[0.5px] ${
                       isPullUpOpen
-                        ? 'bg-[#006699] text-white border-[#006699] shadow-2xs'
-                        : 'bg-white/90 backdrop-blur-xs text-[#8A9096] border-[#E2E2DF]/80 hover:text-[#006699] hover:border-[#006699]/40'
+                        ? 'bg-[#35404e] text-white border-[#35404e] shadow-2xs'
+                        : 'bg-white/90 backdrop-blur-xs text-[#8A9096] border-[#E2E2DF]/80 hover:text-[#35404e] hover:border-[#35404e]/40'
                     }`}
                     title="点击呼出台位上拉菜单 (队列/环形饼图)"
                   >
@@ -892,7 +892,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                     {item.id === 'orders' && unpaidCreditCount > 0 && (
                       <span
                         title={`未结账挂账风控提醒: ${unpaidCreditCount}笔`}
-                        className="absolute -top-1 -right-2.5 min-w-[14px] h-[14px] px-1 rounded-full bg-[#be123c] text-white text-[8px] font-bold tabular-nums flex items-center justify-center shadow-xs ring-1 ring-white"
+                        className="absolute -top-1 -right-2.5 min-w-[14px] h-[14px] px-1 rounded-full bg-[#881313] text-white text-[8px] font-bold tabular-nums flex items-center justify-center shadow-xs ring-1 ring-white"
                       >
                         <CashRegisterTicker value={unpaidCreditCount} />
                       </span>
@@ -902,7 +902,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                   <span
                     className={`text-[10.5px] leading-tight tracking-tight transition-all ${
                       isActive
-                        ? 'font-bold text-[#006699]'
+                        ? 'font-bold text-[#35404e]'
                         : 'font-medium text-[#8A9096] group-hover:text-[#37352F]'
                     }`}
                   >

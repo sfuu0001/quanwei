@@ -42,12 +42,12 @@ export const CATEGORY_TAXONOMY: Record<string, PrimaryCategoryConfig> = {
     desc: '全品类美食精选',
     tagline: '黑曜石餐车现制全品类料理 · 现烤现出',
     themeColor: {
-      bg: 'bg-neutral-100',
-      text: 'text-neutral-900',
-      border: 'border-neutral-200',
+      bg: 'bg-[#F6F6F4]',
+      text: 'text-[#111827]',
+      border: 'border-[#E2E2DF]',
       activeBg: 'bg-black text-white',
       pillActive: 'bg-black text-white border-black',
-      accent: 'text-neutral-900'
+      accent: 'text-[#111827]'
     },
     subCategories: []
   },
@@ -63,12 +63,12 @@ export const CATEGORY_TAXONOMY: Record<string, PrimaryCategoryConfig> = {
     desc: '食客回购率最高口碑菜品',
     tagline: '神抢手 官方补贴一口价 · 好评破万爆款榜单 · 闭眼点不踩雷',
     themeColor: {
-      bg: 'bg-amber-50',
-      text: 'text-amber-900',
-      border: 'border-amber-200',
-      activeBg: 'bg-amber-500 text-black',
-      pillActive: 'bg-amber-500 text-black border-amber-600',
-      accent: 'text-amber-600'
+      bg: 'bg-[#fdf6e3]',
+      text: 'text-[#6b3900]',
+      border: 'border-[#ecd9a8]',
+      activeBg: 'bg-[#c26d00] text-black',
+      pillActive: 'bg-[#c26d00] text-black border-[#a85b00]',
+      accent: 'text-[#a85b00]'
     },
     subCategories: []
   },
@@ -84,12 +84,12 @@ export const CATEGORY_TAXONOMY: Record<string, PrimaryCategoryConfig> = {
     desc: '果木炭火现串现烤 · 独家秘制干碟',
     tagline: '果木菊花炭慢烤 · 现点现烤锁鲜 · 独家秘制干碟配料',
     themeColor: {
-      bg: 'bg-orange-50',
-      text: 'text-orange-950',
-      border: 'border-orange-300',
-      activeBg: 'bg-gradient-to-r from-orange-600 to-amber-600 text-white',
-      pillActive: 'bg-orange-600 text-white border-orange-700 shadow-xs',
-      accent: 'text-orange-600'
+      bg: 'bg-[#fdf6e3]',
+      text: 'text-[#5e3200]',
+      border: 'border-[#dcbd7e]',
+      activeBg: 'bg-gradient-to-r from-[#a85b00] to-[#a85b00] text-white',
+      pillActive: 'bg-[#a85b00] text-white border-[#8f4d00] shadow-xs',
+      accent: 'text-[#a85b00]'
     },
     subCategories: [
       { id: 'all', name: '全部串串', enName: 'All Skewers', icon: '🍢', desc: '全部炭火烤串' },
@@ -114,12 +114,12 @@ export const CATEGORY_TAXONOMY: Record<string, PrimaryCategoryConfig> = {
     desc: '备长炭手作炙烤 · 秘制酱烤与经典盐烤',
     tagline: '炭火精细慢烤 · 严选冷鲜鸡肉与珍稀部位 · 日式居酒屋风味',
     themeColor: {
-      bg: 'bg-stone-900',
-      text: 'text-amber-100',
-      border: 'border-stone-700',
-      activeBg: 'bg-stone-900 text-amber-300',
-      pillActive: 'bg-stone-900 text-amber-300 border-stone-800 shadow-xs',
-      accent: 'text-amber-400'
+      bg: 'bg-[#111827]',
+      text: 'text-[#f7e9c9]',
+      border: 'border-[#5A5854]',
+      activeBg: 'bg-[#111827] text-[#dcbd7e]',
+      pillActive: 'bg-[#111827] text-[#dcbd7e] border-[#37352F] shadow-xs',
+      accent: 'text-[#c99b3a]'
     },
     subCategories: [
       { id: 'all', name: '全部烧鸟', enName: 'All Yakitori', icon: '🍢', desc: '全部日式烧鸟烤串' },
@@ -141,12 +141,12 @@ export const CATEGORY_TAXONOMY: Record<string, PrimaryCategoryConfig> = {
     desc: '双层马苏里拉芝士 · 烤箱高温金黄焦化',
     tagline: '原切厚乳芝士 · 浓郁拉丝奶香 · 鲜甜海鲜与软糯焗物',
     themeColor: {
-      bg: 'bg-yellow-50',
-      text: 'text-yellow-950',
-      border: 'border-yellow-300',
-      activeBg: 'bg-yellow-600 text-white',
-      pillActive: 'bg-yellow-600 text-white border-yellow-700 shadow-xs',
-      accent: 'text-yellow-600'
+      bg: 'bg-[#fdf6e3]',
+      text: 'text-[#5e3200]',
+      border: 'border-[#dcbd7e]',
+      activeBg: 'bg-[#a85b00] text-white',
+      pillActive: 'bg-[#a85b00] text-white border-[#8f4d00] shadow-xs',
+      accent: 'text-[#a85b00]'
     },
     subCategories: [
       { id: 'all', name: '全部焗类', enName: 'All Baked', icon: '🧀', desc: '全部芝士焗烤料理' },
@@ -167,12 +167,12 @@ export const CATEGORY_TAXONOMY: Record<string, PrimaryCategoryConfig> = {
     desc: '澳洲原切和牛牛排 · 手工汉堡意面',
     tagline: '澳洲谷饲M5+和牛 · 纯手打和牛汉堡 · 主厨特调法式风味',
     themeColor: {
-      bg: 'bg-neutral-900',
-      text: 'text-neutral-100',
-      border: 'border-neutral-700',
-      activeBg: 'bg-neutral-900 text-amber-300',
-      pillActive: 'bg-black text-amber-300 border-black shadow-xs',
-      accent: 'text-amber-400'
+      bg: 'bg-[#111827]',
+      text: 'text-[#F6F6F4]',
+      border: 'border-[#5A5854]',
+      activeBg: 'bg-[#111827] text-[#dcbd7e]',
+      pillActive: 'bg-black text-[#dcbd7e] border-black shadow-xs',
+      accent: 'text-[#c99b3a]'
     },
     subCategories: [
       { id: 'all', name: '全部西餐', enName: 'All Western', icon: '🍽️', desc: '全部精致西式料理' },
@@ -194,12 +194,12 @@ export const CATEGORY_TAXONOMY: Record<string, PrimaryCategoryConfig> = {
     desc: '招牌和牛炒饭 · 墨汁意面简餐',
     tagline: '慢熬浓汁高汤 · 原粒越光大米 · 饱腹管饱招牌主食',
     themeColor: {
-      bg: 'bg-neutral-100',
-      text: 'text-neutral-900',
-      border: 'border-neutral-300',
+      bg: 'bg-[#F6F6F4]',
+      text: 'text-[#111827]',
+      border: 'border-[#D3D1CB]',
       activeBg: 'bg-black text-white',
       pillActive: 'bg-black text-white border-black',
-      accent: 'text-neutral-800'
+      accent: 'text-[#37352F]'
     },
     subCategories: []
   },
@@ -215,12 +215,12 @@ export const CATEGORY_TAXONOMY: Record<string, PrimaryCategoryConfig> = {
     desc: '24h冷萃浓缩 · 精酿乌梅山楂汁',
     tagline: '精选埃塞俄比亚原豆 · 24h低温慢萃 · 烧烤解腻搭档',
     themeColor: {
-      bg: 'bg-sky-50',
-      text: 'text-sky-950',
-      border: 'border-sky-300',
-      activeBg: 'bg-sky-700 text-white',
-      pillActive: 'bg-sky-700 text-white border-sky-800',
-      accent: 'text-sky-600'
+      bg: 'bg-[#eef3fa]',
+      text: 'text-[#0e2847]',
+      border: 'border-[#adc4dd]',
+      activeBg: 'bg-[#174578] text-white',
+      pillActive: 'bg-[#174578] text-white border-[#143c68]',
+      accent: 'text-[#1a4d88]'
     },
     subCategories: [
       { id: 'all', name: '全部饮品', enName: 'All Drinks', icon: '🥤', desc: '全系列特调' },
@@ -239,12 +239,12 @@ export const CATEGORY_TAXONOMY: Record<string, PrimaryCategoryConfig> = {
     desc: '法芙娜黑巧流心 · 芝麻舒芙蕾',
     tagline: '法芙娜70%黑巧现烤 · 纯手作浓郁流心',
     themeColor: {
-      bg: 'bg-pink-50',
-      text: 'text-pink-950',
-      border: 'border-pink-300',
-      activeBg: 'bg-pink-600 text-white',
-      pillActive: 'bg-pink-600 text-white border-pink-700',
-      accent: 'text-pink-600'
+      bg: 'bg-[#fdf0ef]',
+      text: 'text-[#570c0a]',
+      border: 'border-[#e5aba6]',
+      activeBg: 'bg-[#a01616] text-white',
+      pillActive: 'bg-[#a01616] text-white border-[#881313]',
+      accent: 'text-[#a01616]'
     },
     subCategories: [
       { id: 'all', name: '全部甜品', enName: 'All Desserts', icon: '🍰', desc: '手作烘焙' },
@@ -264,12 +264,12 @@ export const CATEGORY_TAXONOMY: Record<string, PrimaryCategoryConfig> = {
     desc: '肉丝拌川 · 手工碱水面',
     tagline: '现煮碱水川面 · 拌开更入味',
     themeColor: {
-      bg: 'bg-amber-50',
-      text: 'text-amber-950',
-      border: 'border-amber-300',
-      activeBg: 'bg-amber-600 text-white',
-      pillActive: 'bg-amber-600 text-white border-amber-700',
-      accent: 'text-amber-600'
+      bg: 'bg-[#fdf6e3]',
+      text: 'text-[#5e3200]',
+      border: 'border-[#dcbd7e]',
+      activeBg: 'bg-[#a85b00] text-white',
+      pillActive: 'bg-[#a85b00] text-white border-[#8f4d00]',
+      accent: 'text-[#a85b00]'
     },
     subCategories: [
       { id: 'all', name: '全部面食', enName: 'All Noodles', icon: '🍜', desc: '全系列面食' }
@@ -287,12 +287,12 @@ export const CATEGORY_TAXONOMY: Record<string, PrimaryCategoryConfig> = {
     desc: '红萝卜炖牛腩 · 排骨玉米',
     tagline: '小火慢炖九十分钟 · 汤浓肉酥',
     themeColor: {
-      bg: 'bg-teal-50',
-      text: 'text-teal-950',
-      border: 'border-teal-300',
-      activeBg: 'bg-teal-600 text-white',
-      pillActive: 'bg-teal-600 text-white border-teal-700',
-      accent: 'text-teal-600'
+      bg: 'bg-[#eef3fa]',
+      text: 'text-[#0e2847]',
+      border: 'border-[#adc4dd]',
+      activeBg: 'bg-[#1a4d88] text-white',
+      pillActive: 'bg-[#1a4d88] text-white border-[#174578]',
+      accent: 'text-[#1a4d88]'
     },
     subCategories: [
       { id: 'all', name: '全部蒸炖', enName: 'All Stews', icon: '🍲', desc: '全系列蒸炖煨汤' }
@@ -310,12 +310,12 @@ export const CATEGORY_TAXONOMY: Record<string, PrimaryCategoryConfig> = {
     desc: '黑鸭煲 · 啫啫煲',
     tagline: '砂锅锁温现焗 · 上桌还冒泡',
     themeColor: {
-      bg: 'bg-orange-50',
-      text: 'text-orange-950',
-      border: 'border-orange-300',
-      activeBg: 'bg-orange-600 text-white',
-      pillActive: 'bg-orange-600 text-white border-orange-700',
-      accent: 'text-orange-600'
+      bg: 'bg-[#fdf6e3]',
+      text: 'text-[#5e3200]',
+      border: 'border-[#dcbd7e]',
+      activeBg: 'bg-[#a85b00] text-white',
+      pillActive: 'bg-[#a85b00] text-white border-[#8f4d00]',
+      accent: 'text-[#a85b00]'
     },
     subCategories: [
       { id: 'all', name: '全部焗煲', enName: 'All Claypots', icon: '🥘', desc: '全系列砂锅焗煲' }
@@ -333,12 +333,12 @@ export const CATEGORY_TAXONOMY: Record<string, PrimaryCategoryConfig> = {
     desc: '黑松露金黄脆薯 · 椒盐掌中宝',
     tagline: '现点现炸热气腾腾 · 佐餐必配酥脆小食',
     themeColor: {
-      bg: 'bg-amber-50',
-      text: 'text-amber-950',
-      border: 'border-amber-300',
-      activeBg: 'bg-amber-600 text-white',
-      pillActive: 'bg-amber-600 text-white border-amber-700',
-      accent: 'text-amber-600'
+      bg: 'bg-[#fdf6e3]',
+      text: 'text-[#5e3200]',
+      border: 'border-[#dcbd7e]',
+      activeBg: 'bg-[#a85b00] text-white',
+      pillActive: 'bg-[#a85b00] text-white border-[#8f4d00]',
+      accent: 'text-[#a85b00]'
     },
     subCategories: [
       { id: 'all', name: '全部小食', enName: 'All Snacks', icon: '🍟', desc: '全系列炸物小食' }
@@ -352,16 +352,16 @@ export const getCategoryDef = (category: CategoryType) => {
 
 /** 自定义品类 → 一套可用的默认主题配置（商家无需设计即可上线） */
 const TONE_THEME: Record<string, PrimaryCategoryConfig['themeColor']> = {
-  navy: { bg: 'bg-indigo-50', text: 'text-indigo-950', border: 'border-indigo-300', activeBg: 'bg-indigo-600 text-white', pillActive: 'bg-indigo-600 text-white border-indigo-700', accent: 'text-indigo-600' },
-  terracotta: { bg: 'bg-orange-50', text: 'text-orange-950', border: 'border-orange-300', activeBg: 'bg-orange-600 text-white', pillActive: 'bg-orange-600 text-white border-orange-700', accent: 'text-orange-600' },
-  orange: { bg: 'bg-amber-50', text: 'text-amber-950', border: 'border-amber-300', activeBg: 'bg-amber-600 text-white', pillActive: 'bg-amber-600 text-white border-amber-700', accent: 'text-amber-600' },
-  olive: { bg: 'bg-lime-50', text: 'text-lime-950', border: 'border-lime-300', activeBg: 'bg-lime-700 text-white', pillActive: 'bg-lime-700 text-white border-lime-800', accent: 'text-lime-700' },
-  indigo: { bg: 'bg-indigo-50', text: 'text-indigo-950', border: 'border-indigo-300', activeBg: 'bg-indigo-600 text-white', pillActive: 'bg-indigo-600 text-white border-indigo-700', accent: 'text-indigo-600' },
-  amber: { bg: 'bg-amber-50', text: 'text-amber-950', border: 'border-amber-300', activeBg: 'bg-amber-600 text-white', pillActive: 'bg-amber-600 text-white border-amber-700', accent: 'text-amber-600' },
-  rose: { bg: 'bg-rose-50', text: 'text-rose-950', border: 'border-rose-300', activeBg: 'bg-rose-600 text-white', pillActive: 'bg-rose-600 text-white border-rose-700', accent: 'text-rose-600' },
-  teal: { bg: 'bg-teal-50', text: 'text-teal-950', border: 'border-teal-300', activeBg: 'bg-teal-600 text-white', pillActive: 'bg-teal-600 text-white border-teal-700', accent: 'text-teal-600' },
-  violet: { bg: 'bg-violet-50', text: 'text-violet-950', border: 'border-violet-300', activeBg: 'bg-violet-600 text-white', pillActive: 'bg-violet-600 text-white border-violet-700', accent: 'text-violet-600' },
-  slate: { bg: 'bg-slate-50', text: 'text-slate-900', border: 'border-slate-300', activeBg: 'bg-slate-700 text-white', pillActive: 'bg-slate-700 text-white border-slate-800', accent: 'text-slate-700' },
+  navy: { bg: 'bg-[#eef3fa]', text: 'text-[#0e2847]', border: 'border-[#adc4dd]', activeBg: 'bg-[#1a4d88] text-white', pillActive: 'bg-[#1a4d88] text-white border-[#174578]', accent: 'text-[#1a4d88]' },
+  terracotta: { bg: 'bg-[#fdf6e3]', text: 'text-[#5e3200]', border: 'border-[#dcbd7e]', activeBg: 'bg-[#a85b00] text-white', pillActive: 'bg-[#a85b00] text-white border-[#8f4d00]', accent: 'text-[#a85b00]' },
+  orange: { bg: 'bg-[#fdf6e3]', text: 'text-[#5e3200]', border: 'border-[#dcbd7e]', activeBg: 'bg-[#a85b00] text-white', pillActive: 'bg-[#a85b00] text-white border-[#8f4d00]', accent: 'text-[#a85b00]' },
+  olive: { bg: 'bg-[#edf3ec]', text: 'text-[#16301f]', border: 'border-[#a3c79a]', activeBg: 'bg-[#244c35] text-white', pillActive: 'bg-[#244c35] text-white border-[#1f4230]', accent: 'text-[#244c35]' },
+  indigo: { bg: 'bg-[#eef3fa]', text: 'text-[#0e2847]', border: 'border-[#adc4dd]', activeBg: 'bg-[#1a4d88] text-white', pillActive: 'bg-[#1a4d88] text-white border-[#174578]', accent: 'text-[#1a4d88]' },
+  amber: { bg: 'bg-[#fdf6e3]', text: 'text-[#5e3200]', border: 'border-[#dcbd7e]', activeBg: 'bg-[#a85b00] text-white', pillActive: 'bg-[#a85b00] text-white border-[#8f4d00]', accent: 'text-[#a85b00]' },
+  rose: { bg: 'bg-[#fdf0ef]', text: 'text-[#570c0a]', border: 'border-[#e5aba6]', activeBg: 'bg-[#a01616] text-white', pillActive: 'bg-[#a01616] text-white border-[#881313]', accent: 'text-[#a01616]' },
+  teal: { bg: 'bg-[#eef3fa]', text: 'text-[#0e2847]', border: 'border-[#adc4dd]', activeBg: 'bg-[#1a4d88] text-white', pillActive: 'bg-[#1a4d88] text-white border-[#174578]', accent: 'text-[#1a4d88]' },
+  violet: { bg: 'bg-[#eef3fa]', text: 'text-[#1c232b]', border: 'border-[#adc4dd]', activeBg: 'bg-[#3f4a5b] text-white', pillActive: 'bg-[#3f4a5b] text-white border-[#35404e]', accent: 'text-[#3f4a5b]' },
+  slate: { bg: 'bg-[#FCFCFB]', text: 'text-[#111827]', border: 'border-[#D3D1CB]', activeBg: 'bg-[#5A5854] text-white', pillActive: 'bg-[#5A5854] text-white border-[#37352F]', accent: 'text-[#5A5854]' },
 };
 
 /**

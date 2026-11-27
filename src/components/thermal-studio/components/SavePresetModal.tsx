@@ -42,20 +42,20 @@ export const SavePresetModal: React.FC<SavePresetModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 font-sans">
-      <div className="bg-white border border-slate-200/90 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/40 backdrop-blur-xs p-4 font-sans">
+      <div className="bg-white border border-[#E2E2DF]/90 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl flex flex-col">
         {/* Header */}
-        <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+        <div className="px-5 py-3.5 bg-[#FCFCFB] border-b border-[#F6F6F4] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[18px] text-slate-700">bookmark_add</span>
-            <span className="font-mono text-xs font-bold text-slate-800 uppercase tracking-wider">
+            <span className="material-symbols-outlined text-[18px] text-[#5A5854]">bookmark_add</span>
+            <span className="tabular-nums text-xs font-bold text-[#37352F] uppercase tracking-wider">
               另存为美学预设
             </span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-lg text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#F6F6F4] flex items-center justify-center transition-colors cursor-pointer"
           >
             ✕
           </button>
@@ -64,43 +64,43 @@ export const SavePresetModal: React.FC<SavePresetModalProps> = ({
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-5 flex flex-col gap-3.5">
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-slate-700">预设名称 (Preset Name)</label>
+            <label className="text-xs font-semibold text-[#5A5854]">预设名称 (Preset Name)</label>
             <input
               type="text"
               required
               placeholder="例如: 赛博朋克·反白巨幕"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-slate-300 focus:border-slate-400 font-medium"
+              className="border border-[#E2E2DF] rounded-xl px-3 py-1.5 text-xs text-[#37352F] bg-[#FCFCFB] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#D3D1CB] focus:border-[#A8A6A1] font-medium"
             />
           </div>
 
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-slate-700">描述标签 (Description)</label>
+            <label className="text-xs font-semibold text-[#5A5854]">描述标签 (Description)</label>
             <input
               type="text"
               placeholder="例如: 居中黑底 · 齿孔副券 · 12CPI"
               value={desc}
               onChange={(e) => setDesc(e.target.value)}
-              className="border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-slate-300 focus:border-slate-400 font-medium"
+              className="border border-[#E2E2DF] rounded-xl px-3 py-1.5 text-xs text-[#37352F] bg-[#FCFCFB] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#D3D1CB] focus:border-[#A8A6A1] font-medium"
             />
           </div>
 
-          <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-[11px] text-slate-600 font-mono">
+          <div className="bg-[#FCFCFB] p-2.5 rounded-xl border border-[#E2E2DF] text-[11px] text-[#71767B] tabular-nums">
             提示: 当前画布上的字号、放大倍率、行间距与左右留白参数将一并固化存储。
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#F6F6F4]">
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-1.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl border border-[#E2E2DF] text-xs font-medium text-[#5A5854] hover:bg-[#FCFCFB] transition-colors cursor-pointer"
             >
               取消
             </button>
             <button
               type="submit"
-              className="px-4 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-semibold hover:bg-slate-700 transition-colors cursor-pointer shadow-xs"
+              className="px-4 py-1.5 rounded-xl bg-[#37352F] text-white text-xs font-semibold hover:bg-[#5A5854] transition-colors cursor-pointer shadow-xs"
             >
               确认保存
             </button>

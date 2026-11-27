@@ -477,26 +477,26 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
   };
 
   return (
-    <div className="flex-1 flex flex-col w-full bg-[#FAF8F5] pb-16 text-[#1e293b] select-none">
+    <div className="flex-1 flex flex-col w-full bg-[#FAF8F5] pb-16 text-[#1a1a17] select-none">
       {/* 1. 顶部双层实时总线与遥测状态栏 (animate-intro-down 令牌) */}
       <div className="bg-white border-b border-[#e5e7eb] px-3 py-2 flex items-center justify-between text-[11px] gap-2 animate-intro-down">
         <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
           <div className="flex items-center gap-1">
-            <span className="text-[#64748b]">堂食接单</span>
-            <strong className="tabular-nums font-bold text-[#059669]">NORMAL</strong>
+            <span className="text-[#71767b]">堂食接单</span>
+            <strong className="tabular-nums font-bold text-[#2b593f]">NORMAL</strong>
           </div>
-          <span className="text-[#cbd5e1]">|</span>
+          <span className="text-[#d3d1cb]">|</span>
           <div className="flex items-center gap-1">
-            <span className="text-[#64748b]">告警</span>
-            <strong className="tabular-nums font-bold text-[#dc2626]">
+            <span className="text-[#71767b]">告警</span>
+            <strong className="tabular-nums font-bold text-[#a01616]">
               <CashRegisterTicker value={visibleAlerts.length} />
             </strong>
           </div>
-          <span className="text-[#cbd5e1]">|</span>
+          <span className="text-[#d3d1cb]">|</span>
           <div className="flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#d97706] animate-ready-ring" />
-            <span className="text-[#64748b]">沽清</span>
-            <strong className="tabular-nums font-bold text-[#d97706]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#c26d00] animate-ready-ring" />
+            <span className="text-[#71767b]">沽清</span>
+            <strong className="tabular-nums font-bold text-[#c26d00]">
               <CashRegisterTicker value={soldOutCount} />
             </strong>
           </div>
@@ -514,39 +514,39 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
           className="flex items-center gap-1.5 shrink-0 cursor-pointer btn-press"
           title="点击触发 CAN-BUS 链路扫描"
         >
-          <span className="tabular-nums text-[10px] text-[#64748b]">BUS</span>
-          <div className="w-14 sm:w-18 h-1.5 rounded-full bg-[#e2e8f0] overflow-hidden animate-progress-grow">
-            <div className="h-full bg-[#006494] rounded-full w-[99.8%] transition-all duration-700 progress-shimmer-bar" />
+          <span className="tabular-nums text-[10px] text-[#71767b]">BUS</span>
+          <div className="w-14 sm:w-18 h-1.5 rounded-full bg-[#e2e2df] overflow-hidden animate-progress-grow">
+            <div className="h-full bg-[#3f4a5b] rounded-full w-[99.8%] transition-all duration-700 progress-shimmer-bar" />
           </div>
-          <strong className="tabular-nums text-[11px] font-bold text-[#006494]">99.8%</strong>
+          <strong className="tabular-nums text-[11px] font-bold text-[#3f4a5b]">99.8%</strong>
         </div>
       </div>
 
       {/* 第二层：RTK-5G 与 CAN-BUS 心跳存证条 */}
-      <div className="bg-[#FAF8F5] border-b border-[#e5e7eb] px-3 py-1.5 flex items-center justify-between text-[10.5px] tabular-nums text-[#64748b] gap-2 animate-intro-down">
+      <div className="bg-[#FAF8F5] border-b border-[#e5e7eb] px-3 py-1.5 flex items-center justify-between text-[10.5px] tabular-nums text-[#71767b] gap-2 animate-intro-down">
         <div className="flex items-center gap-2 truncate">
           <div className="flex items-center gap-1 shrink-0">
-            <span className="w-2 h-2 bg-[#059669] inline-block rounded-[1px] animate-rtk-pulse" />
+            <span className="w-2 h-2 bg-[#2b593f] inline-block rounded-[1px] animate-rtk-pulse" />
             <span>RTK-5G:</span>
-            <strong className="text-[#0f172a] font-bold">99.8%</strong>
+            <strong className="text-[#111827] font-bold">99.8%</strong>
           </div>
-          <span className="text-[#cbd5e1]">|</span>
+          <span className="text-[#d3d1cb]">|</span>
           <div className="flex items-center gap-1 truncate">
-            <span className="material-symbols-outlined text-[12px] text-[#006494]">
+            <span className="material-symbols-outlined text-[12px] text-[#3f4a5b]">
               developer_board
             </span>
             <span>CAN-BUS:</span>
-            <strong className="text-[#0f172a] font-bold">500K 1s心跳</strong>
+            <strong className="text-[#111827] font-bold">500K 1s心跳</strong>
           </div>
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
           <span className="relative flex h-1.5 w-1.5">
-            <span className="animate-radar-sweep absolute inline-flex h-full w-full rounded-full bg-[#10b981] opacity-75" />
-            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#10b981]" />
+            <span className="animate-radar-sweep absolute inline-flex h-full w-full rounded-full bg-[#2b593f] opacity-75" />
+            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#2b593f]" />
           </span>
           <span>存证周期:</span>
-          <strong className="text-[#0f172a] font-bold">1s轮询</strong>
+          <strong className="text-[#111827] font-bold">1s轮询</strong>
         </div>
       </div>
 
@@ -558,19 +558,19 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
         {/* Section Header */}
         <div className="flex items-center justify-between px-0.5">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 bg-[#b91c1c] inline-block rounded-[1px] animate-alert-glow" />
-            <h2 className="text-[13px] font-extrabold text-[#0f172a] tracking-tight">
+            <span className="w-2.5 h-2.5 bg-[#881313] inline-block rounded-[1px] animate-alert-glow" />
+            <h2 className="text-[13px] font-extrabold text-[#111827] tracking-tight">
               活动告警巡检与深度遥测
             </h2>
-            <span className="tabular-nums text-[12px] font-bold text-[#b91c1c] inline-flex items-center">
+            <span className="tabular-nums text-[12px] font-bold text-[#881313] inline-flex items-center">
               <span>[</span>
               <CashRegisterTicker value={visibleAlerts.length} />
               <span>&nbsp;ACTIVE]</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 text-[10.5px] text-[#64748b]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48] animate-status-glow" />
+          <div className="flex items-center gap-1.5 text-[10.5px] text-[#71767b]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#a01616] animate-status-glow" />
             <span>闭环归因存证中</span>
           </div>
         </div>
@@ -578,13 +578,13 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
         {/* 活动告警卡片列表 */}
         {visibleAlerts.length === 0 ? (
           <div className="bg-white rounded-[6px] border border-[#e5e7eb] p-6 text-center flex flex-col items-center justify-center gap-2 shadow-2xs animate-intro-up">
-            <span className="material-symbols-outlined text-[28px] text-[#059669] animate-done-burst">
+            <span className="material-symbols-outlined text-[28px] text-[#2b593f] animate-done-burst">
               verified
             </span>
-            <strong className="text-[13px] text-[#0f172a]">
+            <strong className="text-[13px] text-[#111827]">
               全部活动告警已完成闭环归档
             </strong>
-            <span className="text-[11px] text-[#64748b]">
+            <span className="text-[11px] text-[#71767b]">
               PID 温控环路与现炙烤台 SLA 均处于平稳运行区间
             </span>
             <button
@@ -593,7 +593,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                 sound.playTick();
                 setTelemetryAlerts(INITIAL_TELEMETRY_ALERTS);
               }}
-              className="mt-1 h-7 px-3 rounded-[4px] bg-[#f8fafc] border border-[#cbd5e1] text-[#006494] text-[11px] font-bold cursor-pointer hover:bg-[#F6F6F4] btn-press"
+              className="mt-1 h-7 px-3 rounded-[4px] bg-[#fcfcfb] border border-[#d3d1cb] text-[#3f4a5b] text-[11px] font-bold cursor-pointer hover:bg-[#F6F6F4] btn-press"
             >
               重新载入遥测快照
             </button>
@@ -608,7 +608,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                 key={alertCard.id}
                 style={{ animationDelay: `${idx * 110}ms` }}
                 className={`bg-white rounded-[6px] border p-2.5 shadow-2xs flex flex-col gap-2.5 transition-all duration-500 animate-stagger-card card-interactive ${
-                  isCritical ? 'border-[#fecaca]' : 'border-[#e5e7eb]'
+                  isCritical ? 'border-[#f0c9c6]' : 'border-[#e5e7eb]'
                 } ${resolvingId === alertCard.id ? 'animate-alert-resolve' : ''} ${
                   isDiagnosingBus || isCalibrating ? 'animate-laser-sweep' : ''
                 }`}
@@ -617,29 +617,29 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                 <div
                   className={`rounded-[4px] px-2.5 py-1.5 flex items-center justify-between gap-2 border ${
                     isCritical
-                      ? 'bg-[#fef2f2] border-[#fecaca]'
-                      : 'bg-[#fffbeb]/80 border-[#fde68a]'
+                      ? 'bg-[#fdf0ef] border-[#f0c9c6]'
+                      : 'bg-[#fdf6e3]/80 border-[#ecd9a8]'
                   }`}
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     {isCritical ? (
-                      <span className="px-2 py-0.5 rounded-[3px] bg-white border border-[#fca5a5] text-[#b91c1c] tabular-nums text-[10px] font-bold shrink-0 animate-alert-glow">
+                      <span className="px-2 py-0.5 rounded-[3px] bg-white border border-[#e5aba6] text-[#881313] tabular-nums text-[10px] font-bold shrink-0 animate-alert-glow">
                         {alertCard.codeBadge}
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded-[3px] bg-[#fff7ed] border border-[#fed7aa] text-[#b45309] tabular-nums text-[10px] font-bold flex items-center gap-1 shrink-0">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#d97706] animate-ready-ring" />
+                      <span className="px-2 py-0.5 rounded-[3px] bg-[#fdf6e3] border border-[#f7e9c9] text-[#b45309] tabular-nums text-[10px] font-bold flex items-center gap-1 shrink-0">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#c26d00] animate-ready-ring" />
                         <span>{alertCard.codeBadge}</span>
                       </span>
                     )}
-                    <strong className="text-[12.5px] font-extrabold text-[#0f172a] truncate">
+                    <strong className="text-[12.5px] font-extrabold text-[#111827] truncate">
                       {alertCard.title}
                     </strong>
                   </div>
 
                   <span
                     className={`tabular-nums text-[11px] font-bold shrink-0 inline-flex items-center ${
-                      isCritical ? 'text-[#b91c1c]' : 'text-[#b45309]'
+                      isCritical ? 'text-[#881313]' : 'text-[#b45309]'
                     }`}
                   >
                     <CashRegisterTicker value={alertCard.rightMetricText} />
@@ -651,19 +651,19 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                   {alertCard.metrics.map((m, mIdx) => {
                     const valueColor =
                       m.valueTone === 'amber'
-                        ? 'text-[#d97706] animate-heat-shimmer'
+                        ? 'text-[#c26d00] animate-heat-shimmer'
                         : m.valueTone === 'emerald'
-                        ? 'text-[#059669]'
+                        ? 'text-[#2b593f]'
                         : m.valueTone === 'crimson'
-                        ? 'text-[#b91c1c]'
-                        : 'text-[#0f172a]';
+                        ? 'text-[#881313]'
+                        : 'text-[#111827]';
 
                     const subColor =
                       m.subTone === 'emerald'
-                        ? 'text-[#059669] font-bold'
+                        ? 'text-[#2b593f] font-bold'
                         : m.subTone === 'crimson'
-                        ? 'text-[#b91c1c] font-bold'
-                        : 'text-[#64748b]';
+                        ? 'text-[#881313] font-bold'
+                        : 'text-[#71767b]';
 
                     const metricKey = `${alertCard.id}-${mIdx}`;
                     const isMetricSelected = selectedMetricKey === metricKey;
@@ -681,12 +681,12 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                         }}
                         className={`bg-[#FAF9F7] border rounded-[4px] p-2 flex flex-col gap-1 transition-all duration-300 cursor-pointer btn-press ${
                           isCalibrating || isMetricSelected
-                            ? 'border-[#006494] ring-2 ring-[#006494]/20 bg-[#f0f9ff]/60'
-                            : 'border-[#e5e7eb] hover:border-[#cbd5e1] hover:bg-white'
+                            ? 'border-[#3f4a5b] ring-2 ring-[#3f4a5b]/20 bg-[#f0f9ff]/60'
+                            : 'border-[#e5e7eb] hover:border-[#d3d1cb] hover:bg-white'
                         }`}
                         title="点击采样当前遥测通道"
                       >
-                        <span className="text-[10px] text-[#64748b] truncate">
+                        <span className="text-[10px] text-[#71767b] truncate">
                           {m.label}
                         </span>
                         <div className="flex items-baseline gap-1">
@@ -710,7 +710,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                 <div
                   className={`rounded-[4px] border px-2.5 py-2 flex flex-col gap-1.5 ${
                     isCritical
-                      ? 'bg-[#fff5f5] border-[#fecaca]'
+                      ? 'bg-[#fff5f5] border-[#f0c9c6]'
                       : 'bg-[#FAF9F7] border-[#e5e7eb]'
                   }`}
                 >
@@ -718,12 +718,12 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                     <div
                       className={`flex items-center gap-1 tabular-nums truncate ${
                         isCritical
-                          ? 'text-[#b91c1c] font-bold font-sans'
-                          : 'text-[#64748b]'
+                          ? 'text-[#881313] font-bold font-sans'
+                          : 'text-[#71767b]'
                       }`}
                     >
                       {isCritical && (
-                        <span className="material-symbols-outlined text-[13px] text-[#b91c1c] shrink-0 animate-shake">
+                        <span className="material-symbols-outlined text-[13px] text-[#881313] shrink-0 animate-shake">
                           warning
                         </span>
                       )}
@@ -732,7 +732,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
 
                     <span
                       className={`tabular-nums font-bold shrink-0 inline-flex items-center ${
-                        isCritical ? 'text-[#b91c1c]' : 'text-[#b45309]'
+                        isCritical ? 'text-[#881313]' : 'text-[#b45309]'
                       }`}
                     >
                       <CashRegisterTicker value={alertCard.attributionRight} />
@@ -741,12 +741,12 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
 
                   <div
                     className={`w-full h-1.5 rounded-full overflow-hidden animate-progress-grow ${
-                      isCritical ? 'bg-[#fee2e2]' : 'bg-[#e5e7eb]'
+                      isCritical ? 'bg-[#f7dcda]' : 'bg-[#e5e7eb]'
                     }`}
                   >
                     <div
                       className={`h-full rounded-full transition-all duration-700 ease-out progress-shimmer-bar ${
-                        isCritical ? 'bg-[#b91c1c]' : 'bg-[#d97706]'
+                        isCritical ? 'bg-[#881313]' : 'bg-[#c26d00]'
                       }`}
                       style={{ width: `${alertCard.progressPercent}%` }}
                     />
@@ -755,7 +755,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
 
                 {/* 卡片底部操作区 (btn-press 令牌) */}
                 <div className="flex items-center justify-between gap-2 pt-0.5">
-                  <span className="tabular-nums text-[10.5px] text-[#64748b] truncate">
+                  <span className="tabular-nums text-[10.5px] text-[#71767b] truncate">
                     {alertCard.footerLeft}
                   </span>
 
@@ -776,8 +776,8 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                         }}
                         className={`h-7.5 px-2.5 rounded-[4px] text-white text-[11px] font-bold flex items-center gap-1.5 cursor-pointer transition-all duration-300 shadow-2xs btn-press ${
                           isVoiceIntercomActive
-                            ? 'bg-[#059669] ring-2 ring-[#10b981]/30'
-                            : 'bg-[#006494] hover:bg-[#004e75]'
+                            ? 'bg-[#2b593f] ring-2 ring-[#2b593f]/30'
+                            : 'bg-[#3f4a5b] hover:bg-[#004e75]'
                         }`}
                       >
                         {isVoiceIntercomActive ? (
@@ -799,7 +799,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleArchiveAlert(alertCard, '调序分流')}
-                        className="h-7.5 px-2.5 rounded-[4px] bg-[#b91c1c] hover:bg-[#991b1b] text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs btn-press"
+                        className="h-7.5 px-2.5 rounded-[4px] bg-[#881313] hover:bg-[#991b1b] text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs btn-press"
                       >
                         <span className="material-symbols-outlined text-[13px]">
                           low_priority
@@ -812,7 +812,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleTunePidLoop(alertCard.id, 'pid')}
-                        className="h-7 px-2 rounded-[4px] bg-white border border-[#cbd5e1] hover:border-[#006494] text-[#006494] text-[10.5px] font-bold flex items-center gap-1 cursor-pointer transition-colors btn-press"
+                        className="h-7 px-2 rounded-[4px] bg-white border border-[#d3d1cb] hover:border-[#3f4a5b] text-[#3f4a5b] text-[10.5px] font-bold flex items-center gap-1 cursor-pointer transition-colors btn-press"
                       >
                         <span className="material-symbols-outlined text-[12px]">
                           tune
@@ -823,7 +823,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleTunePidLoop(alertCard.id, 'calibrate')}
-                        className="h-7 px-2 rounded-[4px] bg-white border border-[#cbd5e1] hover:bg-[#FCFCFB] text-[#334155] text-[10.5px] font-bold flex items-center gap-1 cursor-pointer transition-colors btn-press"
+                        className="h-7 px-2 rounded-[4px] bg-white border border-[#d3d1cb] hover:bg-[#FCFCFB] text-[#37352f] text-[10.5px] font-bold flex items-center gap-1 cursor-pointer transition-colors btn-press"
                       >
                         <span className="material-symbols-outlined text-[12px]">
                           speed
@@ -834,7 +834,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleArchiveAlert(alertCard, '消警归档')}
-                        className="h-7 px-2 rounded-[4px] bg-[#ecfdf5] border border-[#a7f3d0] hover:bg-[#d1fae5] text-[#059669] text-[10.5px] font-bold flex items-center gap-1 cursor-pointer transition-colors btn-press"
+                        className="h-7 px-2 rounded-[4px] bg-[#edf3ec] border border-[#c4dcbc] hover:bg-[#dfe9dc] text-[#2b593f] text-[10.5px] font-bold flex items-center gap-1 cursor-pointer transition-colors btn-press"
                       >
                         <span className="material-symbols-outlined text-[12px]">
                           check_circle
@@ -858,11 +858,11 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
         {/* Section Header */}
         <div className="flex items-center justify-between px-0.5">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 bg-[#006494] inline-block rounded-[1px]" />
-            <h2 className="text-[13px] font-extrabold text-[#0f172a] tracking-tight">
+            <span className="w-2.5 h-2.5 bg-[#3f4a5b] inline-block rounded-[1px]" />
+            <h2 className="text-[13px] font-extrabold text-[#111827] tracking-tight">
               档口沽清即时管控矩阵
             </h2>
-            <span className="tabular-nums text-[12px] font-bold text-[#0f172a]">
+            <span className="tabular-nums text-[12px] font-bold text-[#111827]">
               [<CashRegisterTicker value={matrixItems.length} /> 标的]
             </span>
           </div>
@@ -877,7 +877,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                 showToast('⇄ 已与后厨 KDS 档口库存计数器实时同步');
               }
             }}
-            className="flex items-center gap-1 text-[10.5px] text-[#006494] font-semibold cursor-pointer hover:underline btn-press"
+            className="flex items-center gap-1 text-[10.5px] text-[#3f4a5b] font-semibold cursor-pointer hover:underline btn-press"
           >
             <span
               className={`material-symbols-outlined text-[13px] transition-transform duration-500 ${
@@ -891,7 +891,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
         </div>
 
         {/* 四栏分段档口筛选器 (从左往右砌筑 + layoutId 滑动白底动效) */}
-        <div className="grid grid-cols-4 bg-[#e9ecef] rounded-[5px] border border-[#d1d5db] p-0.5 gap-0.5 masonry-row-ltr">
+        <div className="grid grid-cols-4 bg-[#e9ecef] rounded-[5px] border border-[#d3d1cb] p-0.5 gap-0.5 masonry-row-ltr">
           {[
             { id: 'all' as StationCategory, label: '全部', count: stationCounts.all },
             { id: 'grill' as StationCategory, label: '现炙烤台', count: stationCounts.grill },
@@ -909,8 +909,8 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                 }}
                 className={`relative h-7 rounded-[4px] text-[11px] flex items-center justify-center gap-1 cursor-pointer transition-colors form-tab-btn ${
                   isActive
-                    ? 'text-[#0f172a] font-bold'
-                    : 'text-[#64748b] hover:text-[#0f172a] font-medium'
+                    ? 'text-[#111827] font-bold'
+                    : 'text-[#71767b] hover:text-[#111827] font-medium'
                 }`}
               >
                 {isActive && (
@@ -930,7 +930,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
         </div>
 
         {/* 8 标的沽清管控卡片列表 */}
-        <div className="bg-white rounded-[6px] border border-[#e5e7eb] divide-y divide-[#f1f5f9] shadow-2xs overflow-hidden">
+        <div className="bg-white rounded-[6px] border border-[#e5e7eb] divide-y divide-[#f6f6f4] shadow-2xs overflow-hidden">
           {filteredMatrixItems.map((item, rowIdx) => {
             const isZero = item.stockRemaining === 0 || item.isSoldOut;
             const isCriticalLow = !isZero && item.stockRemaining <= 4;
@@ -938,38 +938,38 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
             // 档口小标签样式
             const categoryBadgeStyle =
               item.category === 'grill'
-                ? 'bg-[#fff1f2] text-[#be123c]'
+                ? 'bg-[#fdf0ef] text-[#881313]'
                 : item.category === 'bakery'
-                ? 'bg-[#fff7ed] text-[#c2410c]'
-                : 'bg-[#f0f9ff] text-[#0284c7]';
+                ? 'bg-[#fdf6e3] text-[#8f4d00]'
+                : 'bg-[#f0f9ff] text-[#3f4a5b]';
 
             // 余量状态胶囊样式
             const stockStatusBadge = isZero
               ? {
                   text: '已耗尽·零库',
-                  className: 'bg-[#fff1f2] border border-[#fecdd3] text-[#be123c]',
+                  className: 'bg-[#fdf0ef] border border-[#f0c9c6] text-[#881313]',
                 }
               : isCriticalLow
               ? {
                   text: `余量${item.stockRemaining}·临界`,
-                  className: 'bg-[#fffbeb] border border-[#fde68a] text-[#b45309]',
+                  className: 'bg-[#fdf6e3] border border-[#ecd9a8] text-[#b45309]',
                 }
               : {
                   text: `余量${item.stockRemaining}·充裕`,
-                  className: 'bg-[#ecfdf5] border border-[#a7f3d0] text-[#059669]',
+                  className: 'bg-[#edf3ec] border border-[#c4dcbc] text-[#2b593f]',
                 };
 
             const stockValueColor = isZero
-              ? 'text-[#be123c]'
+              ? 'text-[#881313]'
               : isCriticalLow
-              ? 'text-[#d97706]'
-              : 'text-[#059669]';
+              ? 'text-[#c26d00]'
+              : 'text-[#2b593f]';
 
             const stepperNumColor = isZero
-              ? 'text-[#be123c]'
+              ? 'text-[#881313]'
               : isCriticalLow
-              ? 'text-[#d97706]'
-              : 'text-[#0f172a]';
+              ? 'text-[#c26d00]'
+              : 'text-[#111827]';
 
             return (
               <div
@@ -982,7 +982,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <strong
                       className={`text-[13px] font-extrabold tracking-tight truncate transition-colors duration-300 ${
-                        isZero ? 'text-[#64748b] kds-strike-line' : 'text-[#0f172a]'
+                        isZero ? 'text-[#71767b] kds-strike-line' : 'text-[#111827]'
                       }`}
                     >
                       {item.name}
@@ -999,27 +999,27 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-1.5 text-[11px] text-[#64748b] flex-wrap">
-                    <span className="tabular-nums font-bold text-[#006494] inline-flex items-center">
+                  <div className="flex items-center gap-1.5 text-[11px] text-[#71767b] flex-wrap">
+                    <span className="tabular-nums font-bold text-[#3f4a5b] inline-flex items-center">
                       <span>¥</span>
                       <CashRegisterTicker value={item.price} />
                     </span>
-                    <span className="text-[#cbd5e1]">·</span>
+                    <span className="text-[#d3d1cb]">·</span>
                     <span
                       className={`tabular-nums font-bold inline-flex items-center ${stockValueColor}`}
                     >
                       <span>余量&nbsp;</span>
                       <CashRegisterTicker value={item.stockRemaining} />
                     </span>
-                    <span className="text-[#cbd5e1]">·</span>
+                    <span className="text-[#d3d1cb]">·</span>
                     <span className="tabular-nums">均速 <CashRegisterTicker value={item.avgSpeed} /></span>
                     <span
                       className={`text-[10.5px] font-medium inline-flex items-center ${
                         isZero
-                          ? 'text-[#be123c]'
+                          ? 'text-[#881313]'
                           : isCriticalLow
-                          ? 'text-[#d97706]'
-                          : 'text-[#94a3b8]'
+                          ? 'text-[#c26d00]'
+                          : 'text-[#8a9096]'
                       }`}
                     >
                       <StateMachineText text={item.stationNote} />
@@ -1034,7 +1034,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleAdjustStock(item.id, -1)}
-                      className="w-5 h-5 flex items-center justify-center text-[#64748b] hover:text-[#0f172a] tabular-nums text-[13px] font-bold cursor-pointer btn-press"
+                      className="w-5 h-5 flex items-center justify-center text-[#71767b] hover:text-[#111827] tabular-nums text-[13px] font-bold cursor-pointer btn-press"
                       title="减少余量"
                     >
                       -
@@ -1047,7 +1047,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleAdjustStock(item.id, 1)}
-                      className="w-5 h-5 flex items-center justify-center text-[#64748b] hover:text-[#0f172a] tabular-nums text-[13px] font-bold cursor-pointer btn-press"
+                      className="w-5 h-5 flex items-center justify-center text-[#71767b] hover:text-[#111827] tabular-nums text-[13px] font-bold cursor-pointer btn-press"
                       title="增加余量"
                     >
                       +
@@ -1060,8 +1060,8 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                     onClick={() => handleToggleSoldOut(item.id)}
                     className={`h-7 px-2.5 rounded-[4px] border text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-all shrink-0 btn-press ${
                       isZero
-                        ? 'bg-[#fff1f2] border-[#fecdd3] text-[#be123c] hover:bg-[#ffe4e6]'
-                        : 'bg-[#f0f9ff] border-[#bae6fd] text-[#006494] hover:bg-[#e0f2fe]'
+                        ? 'bg-[#fdf0ef] border-[#f0c9c6] text-[#881313] hover:bg-[#f7dcda]'
+                        : 'bg-[#f0f9ff] border-[#c9d8ec] text-[#3f4a5b] hover:bg-[#eef3fa]'
                     }`}
                   >
                     <span
@@ -1096,8 +1096,8 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
           }}
           className={`h-9 rounded-[4px] border text-[11.5px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all duration-300 btn-press ${
             isDiagnosingBus
-              ? 'bg-[#f0f9ff] border-[#006494] text-[#006494] ring-2 ring-[#006494]/20'
-              : 'bg-[#FAF9F7] border-[#d1d5db] hover:bg-[#F6F6F4] text-[#006494]'
+              ? 'bg-[#f0f9ff] border-[#3f4a5b] text-[#3f4a5b] ring-2 ring-[#3f4a5b]/20'
+              : 'bg-[#FAF9F7] border-[#d3d1cb] hover:bg-[#F6F6F4] text-[#3f4a5b]'
           }`}
         >
           <span
@@ -1121,7 +1121,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
           }}
           className="h-9 rounded-[4px] bg-[#18181b] hover:bg-[#27272a] text-white text-[11.5px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors shadow-2xs btn-press"
         >
-          <span className="material-symbols-outlined text-[15px] text-[#10b981]">
+          <span className="material-symbols-outlined text-[15px] text-[#2b593f]">
             architecture
           </span>
           <span>批量设备校准</span>
@@ -1139,10 +1139,10 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
               showToast('🔄 全屏遥测数据与档口沽清矩阵已刷新同步');
             }
           }}
-          className="h-9 rounded-[4px] bg-[#FAF9F7] border border-[#d1d5db] hover:bg-[#F6F6F4] text-[#334155] text-[11.5px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors btn-press"
+          className="h-9 rounded-[4px] bg-[#FAF9F7] border border-[#d3d1cb] hover:bg-[#F6F6F4] text-[#37352f] text-[11.5px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors btn-press"
         >
           <span
-            className={`material-symbols-outlined text-[15px] text-[#059669] transition-transform duration-500 ${
+            className={`material-symbols-outlined text-[15px] text-[#2b593f] transition-transform duration-500 ${
               isRefreshing ? 'rotate-360' : ''
             }`}
           >

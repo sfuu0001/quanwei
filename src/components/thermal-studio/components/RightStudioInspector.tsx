@@ -443,7 +443,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             </svg>
             <span className="font-bold text-[#18181B] text-[11px] tracking-tight">热敏版式属性监视器</span>
           </div>
-          <div className="flex items-center space-x-1.5 font-mono text-[9px]">
+          <div className="flex items-center space-x-1.5 tabular-nums text-[9px]">
             <span className="bg-[#EFECE3] px-1.5 py-0.5 rounded text-[#524F47] font-semibold">
               {node.type || 'TXT'}
             </span>
@@ -463,7 +463,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             )}
           </div>
         </div>
-        <div className="text-[10px] text-[#7B776C] mt-1 font-mono truncate">
+        <div className="text-[10px] text-[#7B776C] mt-1 tabular-nums truncate">
           构件: <span className="text-[#18181B] font-semibold">{node.name}</span>{' '}
           <span className="text-[#A9A496]">({isInverted ? '反白通栏' : wrapStyle !== 'none' ? wrapStyle : '标准'})</span>
         </div>
@@ -498,7 +498,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                 type="button"
                 onClick={() => onDuplicateNode(node.id)}
                 title="一键克隆当前构件 (Ctrl+D)"
-                className="px-1.5 py-0.5 rounded bg-white border border-[#E5E2D9] hover:bg-[#F4F2EC] text-blue-700 transition flex items-center gap-0.5 cursor-pointer shadow-2xs"
+                className="px-1.5 py-0.5 rounded bg-white border border-[#E5E2D9] hover:bg-[#F4F2EC] text-[#174578] transition flex items-center gap-0.5 cursor-pointer shadow-2xs"
               >
                 <span>⧉</span>
                 <span>克隆副本</span>
@@ -510,7 +510,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               type="button"
               onClick={() => onDeleteNode(node.id)}
               title="移出当前构件 (Delete)"
-              className="px-1.5 py-0.5 rounded text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+              className="px-1.5 py-0.5 rounded text-[#a01616] hover:bg-[#fdf0ef] transition cursor-pointer"
             >
               移出构件
             </button>
@@ -552,7 +552,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             <div className="space-y-2 pb-2.5 border-b border-[#E5E2D9]">
               <div className="flex items-center justify-between text-[11px] font-semibold text-[#34322C]">
                 <span>内容文案 (Content Engine)</span>
-                <span className="text-[9px] font-mono text-[#A9A496]">UTF-8 / GB18030</span>
+                <span className="text-[9px] tabular-nums text-[#A9A496]">UTF-8 / GB18030</span>
               </div>
               <div className="space-y-1">
                 <label className="text-[10px] text-[#7B776C] block">主标题 / 主品名</label>
@@ -573,7 +573,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                     type="text"
                     value={prefixText}
                     onChange={(e) => onUpdateNode({ prefixText: e.target.value })}
-                    className="w-full bg-[#FAF9F6] border border-[#E5E2D9] rounded px-1.5 py-0.5 text-[10px] font-mono text-[#18181B]"
+                    className="w-full bg-[#FAF9F6] border border-[#E5E2D9] rounded px-1.5 py-0.5 text-[10px] tabular-nums text-[#18181B]"
                     placeholder="如 ✦ 或 ¥"
                   />
                 </div>
@@ -583,7 +583,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                     type="text"
                     value={suffixText}
                     onChange={(e) => onUpdateNode({ suffixText: e.target.value })}
-                    className="w-full bg-[#FAF9F6] border border-[#E5E2D9] rounded px-1.5 py-0.5 text-[10px] font-mono text-[#18181B]"
+                    className="w-full bg-[#FAF9F6] border border-[#E5E2D9] rounded px-1.5 py-0.5 text-[10px] tabular-nums text-[#18181B]"
                     placeholder="如 元 或 (含税)"
                   />
                 </div>
@@ -616,7 +616,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                           meta: { ...node.meta, price: e.target.value },
                         })
                       }
-                      className="w-full bg-[#FAF9F6] border border-[#E5E2D9] rounded px-2 py-1 text-[11px] font-mono text-[#18181B]"
+                      className="w-full bg-[#FAF9F6] border border-[#E5E2D9] rounded px-2 py-1 text-[11px] tabular-nums text-[#18181B]"
                     />
                   </div>
                   <div className="space-y-1">
@@ -631,7 +631,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                           meta: { ...node.meta, quantity: Number(e.target.value) },
                         })
                       }
-                      className="w-full bg-[#FAF9F6] border border-[#E5E2D9] rounded px-2 py-1 text-[11px] font-mono text-[#18181B]"
+                      className="w-full bg-[#FAF9F6] border border-[#E5E2D9] rounded px-2 py-1 text-[11px] tabular-nums text-[#18181B]"
                     />
                   </div>
                 </div>
@@ -642,14 +642,14 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             <div className="space-y-2.5 pb-2.5 border-b border-[#E5E2D9]">
               <div className="flex justify-between items-baseline text-[11px]">
                 <span className="font-semibold text-[#18181B]">字符边距与缩进 (Spacing & Margins)</span>
-                <span className="text-[9px] font-mono text-[#A9A496]">0 ~ 32 dots</span>
+                <span className="text-[9px] tabular-nums text-[#A9A496]">0 ~ 32 dots</span>
               </div>
 
               {/* 垂直内边距 (Padding Y) */}
               <div className="space-y-1">
                 <div className="flex justify-between text-[10px]">
                   <span className="text-[#524F47]">垂直留白内距 (Padding Y)</span>
-                  <span className="font-mono text-[#18181B] font-bold">{paddingTop}d / {(paddingTop * 0.125).toFixed(1)}mm</span>
+                  <span className="tabular-nums text-[#18181B] font-bold">{paddingTop}d / {(paddingTop * 0.125).toFixed(1)}mm</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <button
@@ -688,7 +688,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                     +
                   </button>
                 </div>
-                <div className="grid grid-cols-4 gap-1 font-mono text-[9px] pt-0.5">
+                <div className="grid grid-cols-4 gap-1 tabular-nums text-[9px] pt-0.5">
                   {[0, 4, 8, 16].map((p) => (
                     <button
                       key={`py-${p}`}
@@ -713,7 +713,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               <div className="space-y-1 pt-1">
                 <div className="flex justify-between text-[10px]">
                   <span className="text-[#524F47]">水平内边距 (Padding X)</span>
-                  <span className="font-mono text-[#18181B] font-bold">{paddingX}d / {(paddingX * 0.125).toFixed(1)}mm</span>
+                  <span className="tabular-nums text-[#18181B] font-bold">{paddingX}d / {(paddingX * 0.125).toFixed(1)}mm</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <button
@@ -747,11 +747,11 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                 <div className="flex justify-between text-[10px]">
                   <div className="flex items-center space-x-1">
                     <span className="text-[#524F47]">首行缩进 (Left Indent)</span>
-                    <span className="font-mono text-[8px] bg-[#FAF9F6] text-[#7B776C] px-1 rounded border border-[#E5E2D9]">
+                    <span className="tabular-nums text-[8px] bg-[#FAF9F6] text-[#7B776C] px-1 rounded border border-[#E5E2D9]">
                       ESC $
                     </span>
                   </div>
-                  <span className="font-mono text-[#18181B] font-bold">{indentDots}d / {(indentDots * 0.125).toFixed(1)}mm</span>
+                  <span className="tabular-nums text-[#18181B] font-bold">{indentDots}d / {(indentDots * 0.125).toFixed(1)}mm</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <button
@@ -778,7 +778,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                     +
                   </button>
                 </div>
-                <div className="grid grid-cols-4 gap-1 font-mono text-[9px] pt-0.5">
+                <div className="grid grid-cols-4 gap-1 tabular-nums text-[9px] pt-0.5">
                   {[
                     { val: 0, label: '顶格 0d' },
                     { val: 8, label: '浅 1mm' },
@@ -812,9 +812,9 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               <div className="space-y-1">
                 <div className="flex justify-between text-[10px]">
                   <span className="text-[#524F47]">相对行高 (Line Height)</span>
-                  <span className="font-mono text-[#18181B] font-bold">{lineHeight}×</span>
+                  <span className="tabular-nums text-[#18181B] font-bold">{lineHeight}×</span>
                 </div>
-                <div className="grid grid-cols-5 gap-1 font-mono text-[9px]">
+                <div className="grid grid-cols-5 gap-1 tabular-nums text-[9px]">
                   {[1.0, 1.2, 1.4, 1.6, 2.0].map((lh) => (
                     <button
                       key={`lh-${lh}`}
@@ -837,7 +837,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               {/* 字母大小写变换 */}
               <div className="space-y-1 pt-1">
                 <span className="text-[10px] text-[#524F47] block">大小写变换 (Text Transform)</span>
-                <div className="grid grid-cols-4 gap-1 text-[9px] font-mono">
+                <div className="grid grid-cols-4 gap-1 text-[9px] tabular-nums">
                   {[
                     { key: 'none', label: '默认' },
                     { key: 'uppercase', label: '全大写' },
@@ -862,7 +862,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               </div>
 
               {/* 划线与几何变换 */}
-              <div className="grid grid-cols-3 gap-1 pt-1 text-[9px] font-mono">
+              <div className="grid grid-cols-3 gap-1 pt-1 text-[9px] tabular-nums">
                 <button
                   type="button"
                   onClick={() => handleSetUnderline(underline === 'none' ? 'single' : underline === 'single' ? 'double' : 'none')}
@@ -904,11 +904,11 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               <div className="flex justify-between items-baseline text-[11px]">
                 <div className="flex items-center space-x-1.5">
                   <span className="font-semibold text-[#18181B]">字号大小与倍率 (Scale & Size)</span>
-                  <span className="font-mono text-[8.5px] bg-[#FAF9F6] text-[#7B776C] px-1 rounded border border-[#E5E2D9]">
+                  <span className="tabular-nums text-[8.5px] bg-[#FAF9F6] text-[#7B776C] px-1 rounded border border-[#E5E2D9]">
                     GS !
                   </span>
                 </div>
-                <span className="font-mono text-[#18181B] font-bold text-xs">{fontSizePt} pt</span>
+                <span className="tabular-nums text-[#18181B] font-bold text-xs">{fontSizePt} pt</span>
               </div>
 
               {/* 磅值微调 */}
@@ -944,7 +944,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                     +
                   </button>
                 </div>
-                <div className="grid grid-cols-6 gap-1 font-mono text-[9px] pt-0.5">
+                <div className="grid grid-cols-6 gap-1 tabular-nums text-[9px] pt-0.5">
                   {[8, 10, 12, 16, 22, 28].map((pt) => (
                     <button
                       key={`pt-${pt}`}
@@ -975,7 +975,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                     onUpdateNode({ aspectRatioLocked: nVal });
                     if (onShowToast) onShowToast(nVal ? '已开启宽高比例联动' : '已解耦宽高独立调节');
                   }}
-                  className={`px-2 py-0.5 rounded text-[9px] font-mono border transition ${
+                  className={`px-2 py-0.5 rounded text-[9px] tabular-nums border transition ${
                     isAspectRatioLocked ? 'bg-[#18181B] text-white font-semibold' : 'bg-[#FAF9F6] text-[#7B776C] border-[#E5E2D9]'
                   }`}
                 >
@@ -987,9 +987,9 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               <div className="space-y-1">
                 <div className="flex justify-between items-baseline text-[10px]">
                   <span className="text-[#524F47]">宽度倍率 (Width)</span>
-                  <span className="font-mono text-[#A9A496]">GS ! 0x{widthScale === '1x' ? '0' : widthScale === '2x' ? '1' : widthScale === '3x' ? '2' : widthScale === '4x' ? '3' : widthScale === '6x' ? '5' : '7'}0</span>
+                  <span className="tabular-nums text-[#A9A496]">GS ! 0x{widthScale === '1x' ? '0' : widthScale === '2x' ? '1' : widthScale === '3x' ? '2' : widthScale === '4x' ? '3' : widthScale === '6x' ? '5' : '7'}0</span>
                 </div>
-                <div className="grid grid-cols-6 gap-1 font-mono text-[9px]">
+                <div className="grid grid-cols-6 gap-1 tabular-nums text-[9px]">
                   {(['1x', '2x', '3x', '4x', '6x', '8x'] as const).map((sc) => (
                     <button
                       key={`w-${sc}`}
@@ -1009,9 +1009,9 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               <div className="space-y-1">
                 <div className="flex justify-between items-baseline text-[10px]">
                   <span className="text-[#524F47]">高度倍率 (Height)</span>
-                  <span className="font-mono text-[#A9A496]">GS ! 0x0{heightScale === '1x' ? '0' : heightScale === '2x' ? '1' : heightScale === '3x' ? '2' : heightScale === '4x' ? '3' : heightScale === '6x' ? '5' : '7'}</span>
+                  <span className="tabular-nums text-[#A9A496]">GS ! 0x0{heightScale === '1x' ? '0' : heightScale === '2x' ? '1' : heightScale === '3x' ? '2' : heightScale === '4x' ? '3' : heightScale === '6x' ? '5' : '7'}</span>
                 </div>
-                <div className="grid grid-cols-6 gap-1 font-mono text-[9px]">
+                <div className="grid grid-cols-6 gap-1 tabular-nums text-[9px]">
                   {(['1x', '2x', '3x', '4x', '6x', '8x'] as const).map((sc) => (
                     <button
                       key={`h-${sc}`}
@@ -1028,7 +1028,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               </div>
 
               {/* Classic Hardware Presets */}
-              <div className="grid grid-cols-3 gap-1 pt-1 font-mono text-[9px]">
+              <div className="grid grid-cols-3 gap-1 pt-1 tabular-nums text-[9px]">
                 {[
                   { w: '1x', h: '1x', label: '1×1 正文' },
                   { w: '2x', h: '1x', label: '2×1 倍宽' },
@@ -1053,14 +1053,14 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             <div className="space-y-2.5 pb-2.5 border-b border-[#E5E2D9]">
               <div className="flex justify-between items-baseline text-[11px]">
                 <span className="font-semibold text-[#18181B]">粗细与着墨冲击 (Weight & Strike)</span>
-                <span className="font-mono text-[8.5px] bg-[#FAF9F6] text-[#7B776C] px-1 rounded border border-[#E5E2D9]">
+                <span className="tabular-nums text-[8.5px] bg-[#FAF9F6] text-[#7B776C] px-1 rounded border border-[#E5E2D9]">
                   ESC E / ESC G
                 </span>
               </div>
 
               <div className="space-y-1">
                 <span className="text-[10px] text-[#524F47] block">精细字重阶梯 (Font Weight)</span>
-                <div className="grid grid-cols-5 gap-1 font-mono text-[9px]">
+                <div className="grid grid-cols-5 gap-1 tabular-nums text-[9px]">
                   {[
                     { key: 'normal', label: '细 400' },
                     { key: 'medium', label: '中 500' },
@@ -1094,9 +1094,9 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                 >
                   <div className="flex flex-col">
                     <span className="text-[10px] font-medium text-[#18181B]">加粗强调</span>
-                    <span className="text-[8px] font-mono text-[#A9A496]">ESC E 1</span>
+                    <span className="text-[8px] tabular-nums text-[#A9A496]">ESC E 1</span>
                   </div>
-                  <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] font-mono ${isBold ? 'bg-[#18181B] text-white' : 'border border-[#D5D0C3]'}`}>
+                  <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] tabular-nums ${isBold ? 'bg-[#18181B] text-white' : 'border border-[#D5D0C3]'}`}>
                     {isBold && '✓'}
                   </span>
                 </div>
@@ -1109,9 +1109,9 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                 >
                   <div className="flex flex-col">
                     <span className="text-[10px] font-medium text-[#18181B]">重叠击打加黑</span>
-                    <span className="text-[8px] font-mono text-[#A9A496]">ESC G 1</span>
+                    <span className="text-[8px] tabular-nums text-[#A9A496]">ESC G 1</span>
                   </div>
-                  <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] font-mono ${doubleStrikeG ? 'bg-[#18181B] text-white' : 'border border-[#D5D0C3]'}`}>
+                  <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] tabular-nums ${doubleStrikeG ? 'bg-[#18181B] text-white' : 'border border-[#D5D0C3]'}`}>
                     {doubleStrikeG && '✓'}
                   </span>
                 </div>
@@ -1121,7 +1121,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               <div className="space-y-1 pt-1">
                 <div className="flex justify-between text-[10px]">
                   <span className="text-[#524F47]">点阵着墨浓度增益 (Inking Gain)</span>
-                  <span className="font-mono text-[#18181B] font-bold">{inkingDensity}%</span>
+                  <span className="tabular-nums text-[#18181B] font-bold">{inkingDensity}%</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <input
@@ -1134,7 +1134,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                     className="flex-1 h-1.5 bg-[#E5E2D9] rounded-lg appearance-none cursor-pointer accent-[#18181B]"
                   />
                 </div>
-                <div className="grid grid-cols-4 gap-1 font-mono text-[9px]">
+                <div className="grid grid-cols-4 gap-1 tabular-nums text-[9px]">
                   {[80, 100, 120, 150].map((d) => (
                     <button
                       key={`ink-${d}`}
@@ -1159,9 +1159,9 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               >
                 <div className="flex flex-col">
                   <span className="text-[10px] font-medium text-[#18181B]">反白通栏 (黑底白字)</span>
-                  <span className="text-[8px] font-mono text-[#A9A496]">GS B 1</span>
+                  <span className="text-[8px] tabular-nums text-[#A9A496]">GS B 1</span>
                 </div>
-                <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] font-mono ${isInverted ? 'bg-[#18181B] text-white' : 'border border-[#D5D0C3]'}`}>
+                <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] tabular-nums ${isInverted ? 'bg-[#18181B] text-white' : 'border border-[#D5D0C3]'}`}>
                   {isInverted && '✓'}
                 </span>
               </div>
@@ -1239,7 +1239,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             <div className="p-2.5 bg-[#FAF9F6] rounded-lg border border-[#E5E2D9] space-y-1">
               <div className="flex items-center justify-between text-[10px] font-semibold text-[#18181B]">
                 <span>结构容器 (Structure Container)</span>
-                <span className="font-mono text-[8.5px] bg-[#EFECE3] text-[#524F47] px-1 rounded">
+                <span className="tabular-nums text-[8.5px] bg-[#EFECE3] text-[#524F47] px-1 rounded">
                   {container?.type || 'CONT-BODY'}
                 </span>
               </div>
@@ -1268,7 +1268,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                     <span className="text-[10px]">垂直堆叠 (Column)</span>
                     <span className="text-[8.5px] text-[#A9A496]">经典自上而下列表</span>
                   </div>
-                  <span className="font-mono text-xs">⬇</span>
+                  <span className="tabular-nums text-xs">⬇</span>
                 </button>
 
                 <button
@@ -1284,7 +1284,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                     <span className="text-[10px]">水平横排 (Row)</span>
                     <span className="text-[8.5px] text-[#A9A496]">左右分栏/并排微标</span>
                   </div>
-                  <span className="font-mono text-xs">➡</span>
+                  <span className="tabular-nums text-xs">➡</span>
                 </button>
               </div>
             </div>
@@ -1360,7 +1360,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                   <span className="text-[10px] font-semibold text-[#18181B]">品名-价格点阵引出线</span>
                   <span className="text-[8.5px] text-[#A9A496]">自动填充 ················ 引导视觉连贯</span>
                 </div>
-                <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] font-mono ${leaderDots ? 'bg-[#18181B] text-white' : 'border border-[#D5D0C3]'}`}>
+                <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] tabular-nums ${leaderDots ? 'bg-[#18181B] text-white' : 'border border-[#D5D0C3]'}`}>
                   {leaderDots && '✓'}
                 </span>
               </div>
@@ -1370,7 +1370,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             <div className="space-y-2 pb-2.5 border-b border-[#E5E2D9]">
               <div className="flex justify-between items-baseline text-[11px]">
                 <span className="font-semibold text-[#18181B]">容器垂直留白 (Container Padding)</span>
-                <span className="font-mono text-[#18181B] font-bold">{containerPaddingY}d / {(containerPaddingY * 0.125).toFixed(1)}mm</span>
+                <span className="tabular-nums text-[#18181B] font-bold">{containerPaddingY}d / {(containerPaddingY * 0.125).toFixed(1)}mm</span>
               </div>
               <div className="flex items-center space-x-2">
                 <input
@@ -1386,7 +1386,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
 
               <div className="flex justify-between items-baseline text-[11px] pt-1">
                 <span className="font-semibold text-[#18181B]">子元素间距 (Row Gap)</span>
-                <span className="font-mono text-[#18181B] font-bold">{containerGap} px</span>
+                <span className="tabular-nums text-[#18181B] font-bold">{containerGap} px</span>
               </div>
               <div className="flex items-center space-x-2">
                 <input
@@ -1404,7 +1404,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             {/* 2.7 容器分隔线风格 (Divider Style) */}
             <div className="space-y-1.5 pb-1">
               <span className="font-semibold text-[#18181B] text-[11px] block">容器分隔线 (Divider Style)</span>
-              <div className="grid grid-cols-3 gap-1 text-[9px] font-mono">
+              <div className="grid grid-cols-3 gap-1 text-[9px] tabular-nums">
                 {[
                   { key: 'none', label: '无分隔' },
                   { key: 'solid_1px', label: '单实细线' },
@@ -1439,9 +1439,9 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             <div className="space-y-2 pb-2.5 border-b border-[#E5E2D9]">
               <div className="flex items-center justify-between text-[11px] font-semibold text-[#18181B]">
                 <span>条码码制 (Barcode Symbology)</span>
-                <span className="text-[9px] font-mono text-[#A9A496]">GS k</span>
+                <span className="text-[9px] tabular-nums text-[#A9A496]">GS k</span>
               </div>
-              <div className="grid grid-cols-3 gap-1 text-[9px] font-mono">
+              <div className="grid grid-cols-3 gap-1 text-[9px] tabular-nums">
                 {[
                   { key: 'CODE128', label: 'CODE128' },
                   { key: 'EAN13', label: 'EAN-13' },
@@ -1474,11 +1474,11 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               <div className="flex justify-between items-baseline text-[11px]">
                 <div className="flex items-center space-x-1.5">
                   <span className="font-semibold text-[#18181B]">条码高度 (GS h)</span>
-                  <span className="font-mono text-[8.5px] bg-[#FAF9F6] text-[#7B776C] px-1 rounded border border-[#E5E2D9]">
+                  <span className="tabular-nums text-[8.5px] bg-[#FAF9F6] text-[#7B776C] px-1 rounded border border-[#E5E2D9]">
                     GS h
                   </span>
                 </div>
-                <span className="font-mono text-[#18181B] font-bold text-xs">
+                <span className="tabular-nums text-[#18181B] font-bold text-xs">
                   {barcodeHeight}d / {(barcodeHeight * 0.125).toFixed(1)}mm
                 </span>
               </div>
@@ -1493,7 +1493,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                   className="flex-1 h-1.5 bg-[#E5E2D9] rounded-lg appearance-none cursor-pointer accent-[#18181B]"
                 />
               </div>
-              <div className="grid grid-cols-4 gap-1 font-mono text-[9px]">
+              <div className="grid grid-cols-4 gap-1 tabular-nums text-[9px]">
                 {[48, 72, 96, 128].map((h) => (
                   <button
                     key={`bh-${h}`}
@@ -1517,9 +1517,9 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             <div className="space-y-2 pb-2.5 border-b border-[#E5E2D9]">
               <div className="flex justify-between items-baseline text-[11px]">
                 <span className="font-semibold text-[#18181B]">模块单条宽度 (GS w)</span>
-                <span className="font-mono text-[#18181B] font-bold text-xs">{barcodeWidth} dots</span>
+                <span className="tabular-nums text-[#18181B] font-bold text-xs">{barcodeWidth} dots</span>
               </div>
-              <div className="grid grid-cols-4 gap-1 font-mono text-[9px]">
+              <div className="grid grid-cols-4 gap-1 tabular-nums text-[9px]">
                 {[1, 2, 3, 4].map((w) => (
                   <button
                     key={`bw-${w}`}
@@ -1543,9 +1543,9 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             <div className="space-y-2 pb-2.5 border-b border-[#E5E2D9]">
               <div className="flex items-center justify-between text-[11px] font-semibold text-[#18181B]">
                 <span>可读字符位置 (HRI Interpretation)</span>
-                <span className="text-[9px] font-mono text-[#A9A496]">GS H</span>
+                <span className="text-[9px] tabular-nums text-[#A9A496]">GS H</span>
               </div>
-              <div className="grid grid-cols-4 gap-1 font-mono text-[9px]">
+              <div className="grid grid-cols-4 gap-1 tabular-nums text-[9px]">
                 {[
                   { key: 'none', label: '不打印' },
                   { key: 'below', label: '下方(标)' },
@@ -1570,7 +1570,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
 
               <div className="space-y-1 pt-1">
                 <span className="text-[10px] text-[#524F47] block">HRI 字体 (GS f)</span>
-                <div className="grid grid-cols-2 gap-1 font-mono text-[9px]">
+                <div className="grid grid-cols-2 gap-1 tabular-nums text-[9px]">
                   <button
                     type="button"
                     onClick={() => onUpdateNode({ barcodeHriFont: 'fontA' })}
@@ -1593,11 +1593,11 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             <div className="space-y-2 pb-2.5 border-b border-[#E5E2D9]">
               <div className="flex justify-between items-center text-[11px] font-semibold text-[#18181B]">
                 <span>二维码参数 (QR Matrix Engine)</span>
-                <span className="font-mono text-[9px] text-[#A9A496]">GS ( k</span>
+                <span className="tabular-nums text-[9px] text-[#A9A496]">GS ( k</span>
               </div>
               <div className="space-y-1">
                 <span className="text-[10px] text-[#524F47] block">纠错等级 (ECC Level)</span>
-                <div className="grid grid-cols-4 gap-1.5 font-mono text-[9px]">
+                <div className="grid grid-cols-4 gap-1.5 tabular-nums text-[9px]">
                   {(['L', 'M', 'Q', 'H'] as const).map((ecc) => (
                     <button
                       key={ecc}
@@ -1620,9 +1620,9 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               <div className="space-y-1 pt-1">
                 <div className="flex justify-between text-[10px]">
                   <span className="text-[#524F47]">二维码单元大小 (Module Size)</span>
-                  <span className="font-mono text-[#18181B] font-bold">{qrSize} dots/mod</span>
+                  <span className="tabular-nums text-[#18181B] font-bold">{qrSize} dots/mod</span>
                 </div>
-                <div className="grid grid-cols-4 gap-1 font-mono text-[9px]">
+                <div className="grid grid-cols-4 gap-1 tabular-nums text-[9px]">
                   {[3, 4, 5, 6].map((s) => (
                     <button
                       key={`qrs-${s}`}
@@ -1655,7 +1655,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                       onUpdateNode({ ditherMode: dith.key as any });
                       if (onShowToast) onShowToast(`点阵抖动: ${dith.label}`);
                     }}
-                    className={`p-1.5 rounded border text-left font-mono transition ${
+                    className={`p-1.5 rounded border text-left tabular-nums transition ${
                       ditherMode === dith.key ? 'bg-[#18181B] text-white font-bold' : 'bg-white border-[#E5E2D9] text-[#7B776C]'
                     }`}
                   >
@@ -1677,11 +1677,11 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               <div className="flex justify-between items-baseline text-[11px]">
                 <div className="flex items-center space-x-1.5">
                   <span className="font-semibold text-[#18181B]">1. 字符间距 (Letter Spacing)</span>
-                  <span className="text-[9px] font-mono text-[#7B776C] bg-[#FAF9F6] px-1 rounded border border-[#E5E2D9]">
+                  <span className="text-[9px] tabular-nums text-[#7B776C] bg-[#FAF9F6] px-1 rounded border border-[#E5E2D9]">
                     ESC SP n
                   </span>
                 </div>
-                <span className="font-mono text-[#18181B] font-bold text-xs">
+                <span className="tabular-nums text-[#18181B] font-bold text-xs">
                   {charSpacing > 0 ? `+${charSpacing}` : charSpacing} dots
                   <span className="text-[9px] text-[#A9A496] font-normal ml-1">
                     (~{(charSpacing * 0.125).toFixed(2)}mm)
@@ -1719,7 +1719,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                   +
                 </button>
               </div>
-              <div className="grid grid-cols-5 gap-1 font-mono text-[9px]">
+              <div className="grid grid-cols-5 gap-1 tabular-nums text-[9px]">
                 {[
                   { val: -2, label: '紧缩 -2d' },
                   { val: 0, label: '标准 0d' },
@@ -1752,11 +1752,11 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               <div className="flex justify-between items-baseline text-[11px]">
                 <div className="flex items-center space-x-1.5">
                   <span className="font-semibold text-[#18181B]">2. 打印浓度 (Print Density)</span>
-                  <span className="text-[9px] font-mono text-[#7B776C] bg-[#FAF9F6] px-1 rounded border border-[#E5E2D9]">
+                  <span className="text-[9px] tabular-nums text-[#7B776C] bg-[#FAF9F6] px-1 rounded border border-[#E5E2D9]">
                     ESC 7 n
                   </span>
                 </div>
-                <span className="font-mono text-[#18181B] font-bold text-xs">
+                <span className="tabular-nums text-[#18181B] font-bold text-xs">
                   {printDensity}%
                   <span className="text-[#A9A496] font-normal text-[9px] ml-1">
                     {printDensity < 90 ? '(节能浅灰)' : printDensity > 110 ? '(高热浓黑)' : '(标准出厂)'}
@@ -1794,7 +1794,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                   +
                 </button>
               </div>
-              <div className="grid grid-cols-5 gap-1 font-mono text-[9px]">
+              <div className="grid grid-cols-5 gap-1 tabular-nums text-[9px]">
                 {[
                   { val: 70, label: '70% 浅' },
                   { val: 85, label: '85% 柔' },
@@ -1827,11 +1827,11 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               <div className="flex justify-between items-baseline text-[11px]">
                 <div className="flex items-center space-x-1.5">
                   <span className="font-semibold text-[#18181B]">3. 切纸位移偏移 (Cut Offset)</span>
-                  <span className="text-[9px] font-mono text-[#7B776C] bg-[#FAF9F6] px-1 rounded border border-[#E5E2D9]">
+                  <span className="text-[9px] tabular-nums text-[#7B776C] bg-[#FAF9F6] px-1 rounded border border-[#E5E2D9]">
                     GS V 66 n
                   </span>
                 </div>
-                <span className="font-mono text-[#18181B] font-bold text-xs">
+                <span className="tabular-nums text-[#18181B] font-bold text-xs">
                   {cutOffset > 0 ? `+${cutOffset}` : cutOffset} dots
                   <span className="text-[#A9A496] font-normal text-[9px] ml-1">
                     (~{(cutOffset * 0.125).toFixed(2)}mm)
@@ -1869,7 +1869,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                   +
                 </button>
               </div>
-              <div className="grid grid-cols-4 gap-1 font-mono text-[9px]">
+              <div className="grid grid-cols-4 gap-1 tabular-nums text-[9px]">
                 {[
                   { val: -16, label: '-16d 向上' },
                   { val: 0, label: '0d 基准' },
@@ -1900,9 +1900,9 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             <div className="space-y-2 pb-2.5 border-b border-[#E5E2D9]">
               <div className="flex justify-between items-center text-[11px] font-semibold text-[#18181B]">
                 <span>字符集代码页 (Code Page)</span>
-                <span className="font-mono text-[9px] text-[#7B776C]">ESC t</span>
+                <span className="tabular-nums text-[9px] text-[#7B776C]">ESC t</span>
               </div>
-              <div className="grid grid-cols-2 gap-1 text-[9px] font-mono">
+              <div className="grid grid-cols-2 gap-1 text-[9px] tabular-nums">
                 {[
                   { key: 'GB18030', label: 'GB18030 中文' },
                   { key: 'PC437', label: 'PC437 标准美标' },
@@ -1942,9 +1942,9 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                 >
                   <div className="flex flex-col">
                     <span className="text-[10px] font-medium text-[#18181B]">弹出钱箱</span>
-                    <span className="text-[8px] font-mono text-[#A9A496]">ESC p 0 25 250</span>
+                    <span className="text-[8px] tabular-nums text-[#A9A496]">ESC p 0 25 250</span>
                   </div>
-                  <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] font-mono ${cashDrawerKick ? 'bg-[#18181B] text-white' : 'border border-[#D5D0C3]'}`}>
+                  <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] tabular-nums ${cashDrawerKick ? 'bg-[#18181B] text-white' : 'border border-[#D5D0C3]'}`}>
                     {cashDrawerKick && '✓'}
                   </span>
                 </div>
@@ -1963,9 +1963,9 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
                 >
                   <div className="flex flex-col">
                     <span className="text-[10px] font-medium text-[#18181B]">蜂鸣器提点</span>
-                    <span className="text-[8px] font-mono text-[#A9A496]">{buzzerBeepCount > 0 ? `响鸣 ${buzzerBeepCount} 声` : '静音'}</span>
+                    <span className="text-[8px] tabular-nums text-[#A9A496]">{buzzerBeepCount > 0 ? `响鸣 ${buzzerBeepCount} 声` : '静音'}</span>
                   </div>
-                  <span className="font-mono text-xs">{buzzerBeepCount > 0 ? '🔔' : '🔕'}</span>
+                  <span className="tabular-nums text-xs">{buzzerBeepCount > 0 ? '🔔' : '🔕'}</span>
                 </div>
               </div>
             </div>
@@ -1974,7 +1974,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             <div className="space-y-2 pb-2.5 border-b border-[#E5E2D9]">
               <div className="flex justify-between items-baseline text-[11px]">
                 <span className="font-semibold text-[#34322C]">步进行间距 (Line Pitch)</span>
-                <span className="font-mono text-[#18181B] font-bold">
+                <span className="tabular-nums text-[#18181B] font-bold">
                   {settings.lineSpacingPx} px <span className="text-[#A9A496] font-normal">/ {(settings.lineSpacingPx * 0.125).toFixed(1)}mm</span>
                 </span>
               </div>
@@ -2006,7 +2006,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
               {/* Hardware Font A / B */}
               <div className="space-y-1 pt-1">
                 <span className="text-[10px] text-[#524F47] block">点阵字库字形 (ESC M n)</span>
-                <div className="grid grid-cols-2 gap-1 text-[10px] font-mono">
+                <div className="grid grid-cols-2 gap-1 text-[10px] tabular-nums">
                   <button
                     type="button"
                     onClick={() => {
@@ -2035,14 +2035,14 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             <div className="space-y-2">
               <div className="flex justify-between items-baseline text-[10px]">
                 <span className="font-semibold text-[#34322C]">实时 ESC/POS 底层指令流</span>
-                <span className="font-mono text-[#A9A496]">{byteCount} Bytes</span>
+                <span className="tabular-nums text-[#A9A496]">{byteCount} Bytes</span>
               </div>
-              <div className="p-2.5 rounded bg-[#18181B] text-emerald-400 font-mono text-[10px] break-all leading-relaxed shadow-inner">
+              <div className="p-2.5 rounded bg-[#18181B] text-[#7fae76] tabular-nums text-[10px] break-all leading-relaxed shadow-inner">
                 {getEscStream()}
               </div>
 
               {/* 多语言驱动导出按钮组 */}
-              <div className="grid grid-cols-2 gap-1 font-mono text-[9px] pt-1">
+              <div className="grid grid-cols-2 gap-1 tabular-nums text-[9px] pt-1">
                 <button
                   type="button"
                   onClick={() => handleCopyCode('c')}
@@ -2077,7 +2077,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             {/* 4.7 行业排版工坊一键预设 (Quick Studio Presets) */}
             <div className="space-y-1.5 pt-2 border-t border-[#E5E2D9]">
               <span className="font-semibold text-[#18181B] text-[10px] block">行业经典排版一键预设</span>
-              <div className="grid grid-cols-3 gap-1 font-mono text-[9px]">
+              <div className="grid grid-cols-3 gap-1 tabular-nums text-[9px]">
                 {[
                   { name: '极简北欧', font: 'mono', wrap: 'none', sc: '1x' },
                   { name: '黑金餐饮', font: 'serif', wrap: 'vip_black_gold', sc: '2x' },
@@ -2130,7 +2130,7 @@ export const RightStudioInspector: React.FC<RightStudioInspectorProps> = ({
             onClick={() => {
               if (node) onDeleteNode(node.id);
             }}
-            className="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded text-[10px] font-medium transition cursor-pointer"
+            className="px-2 py-1 bg-[#fdf0ef] hover:bg-[#f7dcda] text-[#881313] border border-[#f0c9c6] rounded text-[10px] font-medium transition cursor-pointer"
             title="从当前联别移出/取消注入此构件"
           >
             移出构件

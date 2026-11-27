@@ -99,20 +99,20 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
       {/* ==================== Row 1：二级条（绿点全渠道工单 · 搜索 · 今日计数 · 挂账未结） ==================== */}
       <div className="flex items-center justify-between gap-2">
         {/* 主标题徽标（绿点呼吸） */}
-        <div className="h-8 px-2.5 rounded-[6px] border border-[#006494] bg-white text-[#1a1c1c] text-[12px] font-bold shadow-sm flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+        <div className="h-8 px-2.5 rounded-[6px] border border-[#3f4a5b] bg-white text-[#111827] text-[12px] font-bold shadow-sm flex items-center gap-1.5 shrink-0 whitespace-nowrap">
           <span className="w-2 h-2 rounded-full bg-[#4d7a45] animate-pulse shrink-0" />
           <span>全渠道工单</span>
         </div>
 
         {/* 搜索输入（图标内嵌） */}
-        <div className="relative flex-1 flex items-center bg-white rounded-[6px] border border-[#e8e8e4] shadow-sm h-8 px-2 hover:border-[#dcdcd6] focus-within:border-[#006494] focus-within:ring-2 focus-within:ring-[#006494]/15 transition-all">
+        <div className="relative flex-1 flex items-center bg-white rounded-[6px] border border-[#e8e8e4] shadow-sm h-8 px-2 hover:border-[#dcdcd6] focus-within:border-[#3f4a5b] focus-within:ring-2 focus-within:ring-[#3f4a5b]/15 transition-all">
           <Search className="w-3.5 h-3.5 text-[#6b6b63] shrink-0" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => onChangeSearchQuery(e.target.value)}
             placeholder="搜索单号 / 渠道 / 尾号..."
-            className="w-full pl-1.5 pr-6 h-full bg-transparent text-[12px] font-medium text-[#1a1c1c] placeholder:text-[#6b6b63] outline-none"
+            className="w-full pl-1.5 pr-6 h-full bg-transparent text-[12px] font-medium text-[#111827] placeholder:text-[#6b6b63] outline-none"
           />
           {searchQuery && (
             <button
@@ -127,7 +127,7 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
         </div>
 
         {/* 今日过滤结果计数胶囊 */}
-        <div className="h-8 px-2.5 rounded-[6px] bg-[#f0f9ff] border border-[#bae6fd] text-[#006494] text-[12px] font-bold flex items-center gap-1 shrink-0 whitespace-nowrap shadow-sm">
+        <div className="h-8 px-2.5 rounded-[6px] bg-[#f0f9ff] border border-[#c9d8ec] text-[#3f4a5b] text-[12px] font-bold flex items-center gap-1 shrink-0 whitespace-nowrap shadow-sm">
           <span className="text-[#6b6b63]">今日 {todayLabel}</span>
           <span>·</span>
           <span className="tabular-nums font-bold tabular-nums text-[12.5px]">{filteredCount}</span>
@@ -138,7 +138,7 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
         <button
           type="button"
           onClick={() => onChangeStatusFilter('refund')}
-          className="h-8 px-2.5 rounded-[6px] bg-[#fff1f2] border border-[#fecdd3] text-[#be123c] text-[12px] font-bold flex items-center gap-1.5 shrink-0 whitespace-nowrap hover:bg-[#ffe4e6] transition-colors cursor-pointer shadow-sm active:scale-[0.98]"
+          className="h-8 px-2.5 rounded-[6px] bg-[#fdf0ef] border border-[#f0c9c6] text-[#881313] text-[12px] font-bold flex items-center gap-1.5 shrink-0 whitespace-nowrap hover:bg-[#f7dcda] transition-colors cursor-pointer shadow-sm active:scale-[0.98]"
           title="挂账未结风控工单定位"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-current animate-ping shrink-0" />
@@ -153,9 +153,9 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
         <button
           type="button"
           onClick={onBatchPrint}
-          className="h-8 px-3 rounded-[6px] bg-white border border-[#e8e8e4] hover:border-[#006494] text-[#1a1c1c] text-[12px] font-bold flex items-center gap-1.5 shrink-0 cursor-pointer shadow-sm hover:shadow-md transition-all active:scale-[0.98]"
+          className="h-8 px-3 rounded-[6px] bg-white border border-[#e8e8e4] hover:border-[#3f4a5b] text-[#111827] text-[12px] font-bold flex items-center gap-1.5 shrink-0 cursor-pointer shadow-sm hover:shadow-md transition-all active:scale-[0.98]"
         >
-          <Printer className="w-3.5 h-3.5 text-[#006494]" />
+          <Printer className="w-3.5 h-3.5 text-[#3f4a5b]" />
           <span>
             批量打印 (<span className="tabular-nums">{filteredCount}</span>)
           </span>
@@ -167,7 +167,7 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
             type="button"
             onClick={() => onChangeViewMode('matrix')}
             className={`h-6.5 px-2.5 rounded-[4px] text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-all duration-200 ${
-              viewMode === 'matrix' ? 'bg-white text-[#006494] shadow-sm' : 'text-[#5f5f58] hover:text-[#1a1c1c]'
+              viewMode === 'matrix' ? 'bg-white text-[#3f4a5b] shadow-sm' : 'text-[#5f5f58] hover:text-[#111827]'
             }`}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
@@ -177,7 +177,7 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
             type="button"
             onClick={() => onChangeViewMode('table')}
             className={`h-6.5 px-2.5 rounded-[4px] text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-all duration-200 ${
-              viewMode === 'table' ? 'bg-white text-[#006494] shadow-sm' : 'text-[#5f5f58] hover:text-[#1a1c1c]'
+              viewMode === 'table' ? 'bg-white text-[#3f4a5b] shadow-sm' : 'text-[#5f5f58] hover:text-[#111827]'
             }`}
           >
             <List className="w-3.5 h-3.5" />
@@ -192,8 +192,8 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
             onClick={() => setIsToolsOpen(!isToolsOpen)}
             className={`h-8 px-2.5 rounded-[6px] border text-[12px] font-bold flex items-center gap-1.5 cursor-pointer transition-all shadow-sm ${
               isToolsOpen
-                ? 'bg-[#006494] border-[#006494] text-white'
-                : 'bg-white border-[#e8e8e4] text-[#1a1c1c] hover:bg-[#fafaf8]'
+                ? 'bg-[#3f4a5b] border-[#3f4a5b] text-white'
+                : 'bg-white border-[#e8e8e4] text-[#111827] hover:bg-[#fcfcfb]'
             }`}
             title="快捷配置与审计工具箱"
           >
@@ -208,7 +208,7 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
               <div className="absolute right-0 top-full mt-1.5 w-52 bg-white rounded-[6px] border border-[#e8e8e4] shadow-lg p-1 z-40 animate-intro-down text-left">
                 <div className="text-[10px] font-bold text-[#6b6b63] px-2 py-1 border-b border-[#f0efea] flex items-center justify-between">
                   <span>快捷功能配置</span>
-                  <span className="tabular-nums text-[9px] text-[#006494] bg-[#f0f9ff] px-1 rounded font-bold">4项工具</span>
+                  <span className="tabular-nums text-[9px] text-[#3f4a5b] bg-[#f0f9ff] px-1 rounded font-bold">4项工具</span>
                 </div>
 
                 {/* 批量出票 */}
@@ -218,10 +218,10 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
                     setIsToolsOpen(false);
                     onBatchPrint?.();
                   }}
-                  className="w-full px-2.5 py-1.5 rounded-[4px] hover:bg-[#fafaf8] flex items-center justify-between text-[11px] text-[#1a1c1c] transition-colors cursor-pointer"
+                  className="w-full px-2.5 py-1.5 rounded-[4px] hover:bg-[#fcfcfb] flex items-center justify-between text-[11px] text-[#111827] transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-1.5">
-                    <Printer className="w-3.5 h-3.5 text-[#006494]" />
+                    <Printer className="w-3.5 h-3.5 text-[#3f4a5b]" />
                     <span>批量出票</span>
                   </span>
                   <span className="text-[10px] text-[#6b6b63]">热敏机</span>
@@ -234,10 +234,10 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
                     setIsToolsOpen(false);
                     onOpenScanner?.();
                   }}
-                  className="w-full px-2.5 py-1.5 rounded-[4px] hover:bg-[#fafaf8] flex items-center justify-between text-[11px] text-[#1a1c1c] transition-colors cursor-pointer"
+                  className="w-full px-2.5 py-1.5 rounded-[4px] hover:bg-[#fcfcfb] flex items-center justify-between text-[11px] text-[#111827] transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-1.5">
-                    <LayoutGrid className="w-3.5 h-3.5 text-[#006494]" />
+                    <LayoutGrid className="w-3.5 h-3.5 text-[#3f4a5b]" />
                     <span>扫码核销</span>
                   </span>
                   <span className="text-[10px] text-[#6b6b63]">探头</span>
@@ -250,10 +250,10 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
                     setIsToolsOpen(false);
                     onNotify?.(`已导出当前筛选的 ${filteredCount} 笔工单报表`);
                   }}
-                  className="w-full px-2.5 py-1.5 rounded-[4px] hover:bg-[#fafaf8] flex items-center justify-between text-[11px] text-[#1a1c1c] transition-colors cursor-pointer"
+                  className="w-full px-2.5 py-1.5 rounded-[4px] hover:bg-[#fcfcfb] flex items-center justify-between text-[11px] text-[#111827] transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-1.5">
-                    <List className="w-3.5 h-3.5 text-[#006494]" />
+                    <List className="w-3.5 h-3.5 text-[#3f4a5b]" />
                     <span>导出报表</span>
                   </span>
                   <span className="text-[10px] text-[#6b6b63]">CSV</span>
@@ -266,13 +266,13 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
                     setIsToolsOpen(false);
                     onNotify?.('已刷新全渠道订单推流');
                   }}
-                  className="w-full px-2.5 py-1.5 rounded-[4px] hover:bg-[#fafaf8] flex items-center justify-between text-[11px] text-[#1a1c1c] transition-colors cursor-pointer"
+                  className="w-full px-2.5 py-1.5 rounded-[4px] hover:bg-[#fcfcfb] flex items-center justify-between text-[11px] text-[#111827] transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-1.5">
-                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#006494]" />
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#3f4a5b]" />
                     <span>刷新推流</span>
                   </span>
-                  <span className="text-[10px] text-[#047857] tabular-nums">实时</span>
+                  <span className="text-[10px] text-[#244c35] tabular-nums">实时</span>
                 </button>
               </div>
             </>
@@ -291,12 +291,12 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
               onClick={() => onChangeStatusFilter(tab.key)}
               className={`h-7 px-2.5 rounded-[4px] border text-[11px] font-bold flex items-center gap-1.5 shrink-0 whitespace-nowrap cursor-pointer transition-all duration-200 ${
                 isActive
-                  ? 'bg-[#006494] border-[#006494] text-white shadow-sm scale-[1.02]'
+                  ? 'bg-[#3f4a5b] border-[#3f4a5b] text-white shadow-sm scale-[1.02]'
                   : tab.danger
-                  ? 'bg-white border-[#fecdd3] text-[#be123c] hover:bg-[#fff1f2]'
+                  ? 'bg-white border-[#f0c9c6] text-[#881313] hover:bg-[#fdf0ef]'
                   : tab.alert
-                  ? 'bg-white border-[#fed7aa] text-[#c2410c] hover:bg-[#fff7ed]'
-                  : 'bg-white border-[#e8e8e4] text-[#5f5f58] hover:bg-[#fafaf8] hover:text-[#1a1c1c]'
+                  ? 'bg-white border-[#f7e9c9] text-[#8f4d00] hover:bg-[#fdf6e3]'
+                  : 'bg-white border-[#e8e8e4] text-[#5f5f58] hover:bg-[#fcfcfb] hover:text-[#111827]'
               }`}
             >
               <span>{tab.label}</span>
@@ -305,9 +305,9 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
                   isActive
                     ? 'bg-white/20 text-white'
                     : tab.danger
-                    ? 'bg-[#be123c] text-white'
+                    ? 'bg-[#881313] text-white'
                     : tab.alert
-                    ? 'bg-[#ea580c] text-white'
+                    ? 'bg-[#a85b00] text-white'
                     : 'bg-[#f0efea] text-[#5f5f58] border border-[#e8e8e4]'
                 }`}
               >
@@ -324,8 +324,8 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
             onClick={() => setIsChannelMenuOpen((v) => !v)}
             className={`h-7 px-2.5 rounded-[4px] border text-[11px] font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
               channel !== 'all'
-                ? 'bg-[#f0f9ff] border-[#bae6fd] text-[#006494]'
-                : 'bg-white border-[#e8e8e4] text-[#5f5f58] hover:bg-[#fafaf8]'
+                ? 'bg-[#f0f9ff] border-[#c9d8ec] text-[#3f4a5b]'
+                : 'bg-white border-[#e8e8e4] text-[#5f5f58] hover:bg-[#fcfcfb]'
             }`}
             title="按履约渠道筛选"
           >
@@ -344,7 +344,7 @@ export const DesktopChannelFilterStrip: React.FC<DesktopChannelFilterStripProps>
                       type="button"
                       onClick={() => { onChangeChannel(ch.key); setIsChannelMenuOpen(false); }}
                       className={`w-full px-2.5 py-1.5 text-left text-[11px] flex items-center gap-1.5 cursor-pointer transition-colors ${
-                        channel === ch.key ? 'bg-[#f0f9ff] text-[#006494] font-bold' : 'text-[#5f5f58] hover:bg-[#fafaf8]'
+                        channel === ch.key ? 'bg-[#f0f9ff] text-[#3f4a5b] font-bold' : 'text-[#5f5f58] hover:bg-[#fcfcfb]'
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5" />

@@ -38,8 +38,8 @@ export const FSM_GROUPS: FsmGroupDefinition[] = [
   {
     category: '制作链路',
     title: '制作链路 (Kitchen)',
-    badgeClass: 'bg-amber-50 text-amber-800 border-amber-300',
-    dotColor: '#f59e0b',
+    badgeClass: 'bg-[#fdf6e3] text-[#7a4200] border-[#dcbd7e]',
+    dotColor: '#c26d00',
     icon: 'skillet',
     statuses: [
       '后厨现制中',
@@ -54,8 +54,8 @@ export const FSM_GROUPS: FsmGroupDefinition[] = [
   {
     category: '配送链路',
     title: '配送链路 (Delivery)',
-    badgeClass: 'bg-sky-50 text-sky-800 border-sky-300',
-    dotColor: '#0284c7',
+    badgeClass: 'bg-[#eef3fa] text-[#143c68] border-[#adc4dd]',
+    dotColor: '#3f4a5b',
     icon: 'two_wheeler',
     statuses: [
       '骑手正在赶往商家',
@@ -67,8 +67,8 @@ export const FSM_GROUPS: FsmGroupDefinition[] = [
   {
     category: '终态',
     title: '终态 (Completed)',
-    badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-300',
-    dotColor: '#10b981',
+    badgeClass: 'bg-[#edf3ec] text-[#1f4230] border-[#a3c79a]',
+    dotColor: '#2b593f',
     icon: 'task_alt',
     statuses: [
       '已安全妥投',
@@ -80,8 +80,8 @@ export const FSM_GROUPS: FsmGroupDefinition[] = [
   {
     category: '异常',
     title: '异常 (Exceptions)',
-    badgeClass: 'bg-rose-50 text-rose-800 border-rose-300',
-    dotColor: '#f43f5e',
+    badgeClass: 'bg-[#fdf0ef] text-[#751010] border-[#e5aba6]',
+    dotColor: '#ba1a1a',
     icon: 'error',
     statuses: [
       '客户申请终止订单',
@@ -102,23 +102,23 @@ export function getFsmCategory(status: StateMachineStatus): StateMachineCategory
 }
 
 export function getFsmBadgeClass(status?: StateMachineStatus): string {
-  if (!status) return 'bg-slate-50 text-slate-700 border-slate-300';
+  if (!status) return 'bg-[#FCFCFB] text-[#5A5854] border-[#D3D1CB]';
   for (const group of FSM_GROUPS) {
     if (group.statuses.includes(status)) {
       return group.badgeClass;
     }
   }
-  return 'bg-amber-50 text-amber-800 border-amber-300';
+  return 'bg-[#fdf6e3] text-[#7a4200] border-[#dcbd7e]';
 }
 
 export function getFsmDotColor(status?: StateMachineStatus): string {
-  if (!status) return '#94a3b8';
+  if (!status) return '#8a9096';
   for (const group of FSM_GROUPS) {
     if (group.statuses.includes(status)) {
       return group.dotColor;
     }
   }
-  return '#f59e0b';
+  return '#c26d00';
 }
 
 export const FSM_SHORT_LABELS: Record<StateMachineStatus, string> = {

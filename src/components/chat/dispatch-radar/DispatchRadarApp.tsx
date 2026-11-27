@@ -144,12 +144,12 @@ const INITIAL_TRUCKS: FoodTruck[] = [
       title: '主厨出炉通告:',
       detail: '招牌炙烤和牛堡 3份出炉中',
       timeAgo: '1min前',
-      badgeColor: 'bg-amber-500'
+      badgeColor: 'bg-[#c26d00]'
     },
     cellularNeighbor: {
       description: '邻站 #03 · 0.9km · 负荷 32%',
       tag: '双站联通',
-      tagColor: 'text-[#006494]',
+      tagColor: 'text-[#3f4a5b]',
       canTransfer: true
     },
     specs: {
@@ -190,12 +190,12 @@ const INITIAL_TRUCKS: FoodTruck[] = [
       title: '主厨出炉通告:',
       detail: '黑椒牛肋条贝果 刚装箱',
       timeAgo: '4min前',
-      badgeColor: 'bg-emerald-500'
+      badgeColor: 'bg-[#4d7a45]'
     },
     cellularNeighbor: {
       description: '邻站 #01 · 备选 #04',
       tag: '可承载',
-      tagColor: 'text-emerald-700',
+      tagColor: 'text-[#244c35]',
       canTransfer: true
     },
     specs: {
@@ -236,12 +236,12 @@ const INITIAL_TRUCKS: FoodTruck[] = [
       title: '主厨出炉通告:',
       detail: '热萃美式与手冲预备中',
       timeAgo: '7min前',
-      badgeColor: 'bg-amber-500'
+      badgeColor: 'bg-[#c26d00]'
     },
     cellularNeighbor: {
       description: '枢纽站台 · 通道正常',
       tag: '独立负载',
-      tagColor: 'text-[#006494]',
+      tagColor: 'text-[#3f4a5b]',
       canTransfer: true
     },
     specs: {
@@ -282,12 +282,12 @@ const INITIAL_TRUCKS: FoodTruck[] = [
       title: '站台维保通告:',
       detail: '消杀与水箱补给中',
       timeAgo: '28min前',
-      badgeColor: 'bg-slate-400'
+      badgeColor: 'bg-[#A8A6A1]'
     },
     cellularNeighbor: {
       description: '跨区断开 · 待机休眠',
       tag: '离线备用',
-      tagColor: 'text-slate-500',
+      tagColor: 'text-[#8A9096]',
       canTransfer: false
     },
     specs: {
@@ -443,25 +443,25 @@ function hasBackdrop(bg?: FoodTruck['cardBackground']): boolean {
 function statusVisual(truck: FoodTruck) {
   if (truck.status === 'service') {
     return {
-      dot: 'bg-emerald-500',
-      text: 'text-emerald-700',
-      bg: 'bg-emerald-50',
-      border: 'border-emerald-200'
+      dot: 'bg-[#4d7a45]',
+      text: 'text-[#244c35]',
+      bg: 'bg-[#edf3ec]',
+      border: 'border-[#c4dcbc]'
     };
   }
   if (truck.status === 'collaborative') {
     return {
-      dot: 'bg-sky-500',
-      text: 'text-sky-700',
-      bg: 'bg-sky-50',
-      border: 'border-sky-200'
+      dot: 'bg-[#1c5598]',
+      text: 'text-[#174578]',
+      bg: 'bg-[#eef3fa]',
+      border: 'border-[#c9d8ec]'
     };
   }
   return {
-    dot: 'bg-slate-400',
-    text: 'text-slate-600',
-    bg: 'bg-slate-100',
-    border: 'border-slate-200'
+    dot: 'bg-[#A8A6A1]',
+    text: 'text-[#71767B]',
+    bg: 'bg-[#F6F6F4]',
+    border: 'border-[#E2E2DF]'
   };
 }
 
@@ -491,7 +491,7 @@ function FleetTile({
   const sv = statusVisual(truck);
   const loadWidth = truck.queueCount === 0 ? 0 : Math.max(10, Math.min(100, truck.queueCount * 20));
   const loadColor =
-    truck.queueCount >= 5 ? 'bg-rose-400' : truck.queueCount >= 3 ? 'bg-amber-400' : 'bg-emerald-400';
+    truck.queueCount >= 5 ? 'bg-[#d4736d]' : truck.queueCount >= 3 ? 'bg-[#c99b3a]' : 'bg-[#7fae76]';
 
   return (
     <motion.button
@@ -502,14 +502,14 @@ function FleetTile({
       transition={{ type: 'spring', stiffness: 420, damping: 28 }}
       className={`relative flex flex-col h-full text-left bg-white border rounded-xl shadow-2xs hover:shadow-sm transition-shadow overflow-hidden px-2 pt-1.5 pb-1.5 ${
         hasBackdrop(truck.cardBackground) ? 'isolate' : ''
-      } ${truck.isBaseline ? 'border-[#006494]/45 ring-1 ring-[#006494]/15' : 'border-[#D3D1CB]'}`}
+      } ${truck.isBaseline ? 'border-[#3f4a5b]/45 ring-1 ring-[#3f4a5b]/15' : 'border-[#D3D1CB]'}`}
     >
       <CardBackdrop bg={truck.cardBackground} />
       {/* 左侧状态色条：一眼分辨这台车在不在出餐 */}
       <span className={`absolute left-0 top-0 bottom-0 w-[2px] ${sv.dot}`} />
 
       <div className="flex items-center justify-between gap-1 pl-1">
-        <span className="tabular-nums text-[10px] font-bold text-[#006494] leading-none">#{truck.id}</span>
+        <span className="tabular-nums text-[10px] font-bold text-[#3f4a5b] leading-none">#{truck.id}</span>
         <span
           className={`flex items-center gap-0.5 text-[8.5px] font-bold leading-none px-1 py-[2px] rounded-full border ${sv.text} ${sv.bg} ${sv.border}`}
         >
@@ -521,14 +521,14 @@ function FleetTile({
       {/* 两行定高槽位：一行名称 + 一行位置。名称单行截断（全名在详情卡内），
           位置永远有值 —— 两行都填满，不再出现「为长名预留空行」的松散感。 */}
       <div className="pl-1 mt-1 h-[28px] min-w-0">
-        <div className="text-[12px] font-bold leading-[15px] text-[#0f172a] truncate">{truck.name}</div>
-        <div className="text-[9px] leading-[12px] text-[#64748b] truncate">
+        <div className="text-[12px] font-bold leading-[15px] text-[#111827] truncate">{truck.name}</div>
+        <div className="text-[9px] leading-[12px] text-[#71767b] truncate">
           {truck.location || '位置未标注'}
         </div>
       </div>
 
       {/* 通告摘要：让每张瓦片都带一条「此刻正在发生什么」，而不是只有静态读数 */}
-      <div className="pl-1 mt-1 flex items-center gap-1 min-w-0 text-[9px] text-[#475569]">
+      <div className="pl-1 mt-1 flex items-center gap-1 min-w-0 text-[9px] text-[#5a5854]">
         <span className={`w-1 h-1 rounded-full shrink-0 ${truck.chefAnnouncement.badgeColor}`} />
         <span className="truncate">{truck.chefAnnouncement.detail || '暂无主厨通告'}</span>
       </div>
@@ -537,25 +537,25 @@ function FleetTile({
         {/* 三读数：距离 / 排队 / 余时 */}
         <div className="mt-1.5 pl-1 grid grid-cols-3 gap-0.5 pt-1 border-t border-dashed border-[#D3D1CB]">
         <div className="min-w-0">
-          <div className="tabular-nums text-[11.5px] font-bold text-[#0f172a] leading-none">
+          <div className="tabular-nums text-[11.5px] font-bold text-[#111827] leading-none">
             {truck.distanceKm < 0.1 ? '<0.1' : truck.distanceKm.toFixed(1)}
-            <span className="text-[8px] font-medium text-[#64748b] ml-0.5">km</span>
+            <span className="text-[8px] font-medium text-[#71767b] ml-0.5">km</span>
           </div>
-          <div className="text-[8px] text-[#94a3b8] mt-[2px]">距离</div>
+          <div className="text-[8px] text-[#8a9096] mt-[2px]">距离</div>
         </div>
         <div className="min-w-0">
-          <div className="tabular-nums text-[11.5px] font-bold leading-none text-[#0f172a]">
+          <div className="tabular-nums text-[11.5px] font-bold leading-none text-[#111827]">
             {truck.queueCount}
-            <span className="text-[8px] font-medium text-[#64748b] ml-0.5">单</span>
+            <span className="text-[8px] font-medium text-[#71767b] ml-0.5">单</span>
           </div>
-          <div className="text-[8px] text-[#94a3b8] mt-[2px]">排队</div>
+          <div className="text-[8px] text-[#8a9096] mt-[2px]">排队</div>
         </div>
         <div className="min-w-0">
-          <div className="tabular-nums text-[11.5px] font-bold leading-none text-[#0f172a]">
+          <div className="tabular-nums text-[11.5px] font-bold leading-none text-[#111827]">
             {truck.remainingHours.toFixed(1)}
-            <span className="text-[8px] font-medium text-[#64748b] ml-0.5">h</span>
+            <span className="text-[8px] font-medium text-[#71767b] ml-0.5">h</span>
           </div>
-          <div className="text-[8px] text-[#94a3b8] mt-[2px]">余时</div>
+          <div className="text-[8px] text-[#8a9096] mt-[2px]">余时</div>
         </div>
       </div>
 
@@ -564,7 +564,7 @@ function FleetTile({
         <div className="flex-1 h-1 bg-[#eef2f6] rounded-full overflow-hidden">
           <div className={`h-full rounded-full ${loadColor}`} style={{ width: `${loadWidth}%` }} />
         </div>
-        <span className="text-[8px] tabular-nums text-[#94a3b8] shrink-0">
+        <span className="text-[8px] tabular-nums text-[#8a9096] shrink-0">
           {truck.isBaseline ? '基准' : '展开'}
         </span>
       </div>
@@ -613,7 +613,7 @@ function FleetDetail({
       transition={{ type: 'spring', stiffness: 320, damping: 26 }}
       className={`col-span-2 relative bg-white border rounded-xl shadow-sm overflow-hidden ${
         hasBackdrop(truck.cardBackground) ? 'isolate' : ''
-      } ${truck.isBaseline ? 'border-[#006494]/45' : 'border-[#D3D1CB]'}`}
+      } ${truck.isBaseline ? 'border-[#3f4a5b]/45' : 'border-[#D3D1CB]'}`}
     >
       <CardBackdrop bg={truck.cardBackground} />
       <span className={`absolute left-0 top-0 bottom-0 w-[3px] ${sv.dot}`} />
@@ -623,12 +623,12 @@ function FleetDetail({
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="tabular-nums text-[10px] font-bold text-[#006494] bg-[#f1f5f9] px-1 py-[1px] rounded-lg">
+              <span className="tabular-nums text-[10px] font-bold text-[#3f4a5b] bg-[#f6f6f4] px-1 py-[1px] rounded-lg">
                 #{truck.id}
               </span>
-              <span className="text-[13.5px] font-bold text-[#0f172a] truncate">{truck.name}</span>
+              <span className="text-[13.5px] font-bold text-[#111827] truncate">{truck.name}</span>
             </div>
-            <div className="mt-0.5 flex items-center gap-1 text-[9.5px] text-[#64748b] min-w-0">
+            <div className="mt-0.5 flex items-center gap-1 text-[9.5px] text-[#71767b] min-w-0">
               <span className="truncate">{truck.location || '位置未标注'}</span>
               {truck.businessHours && (
                 <>
@@ -637,7 +637,7 @@ function FleetDetail({
                 </>
               )}
               {truck.businessIsOverride && (
-                <span className="shrink-0 text-[8.5px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1 rounded-full">
+                <span className="shrink-0 text-[8.5px] font-bold text-[#8f4d00] bg-[#fdf6e3] border border-[#ecd9a8] px-1 rounded-full">
                   临时调整
                 </span>
               )}
@@ -653,7 +653,7 @@ function FleetDetail({
               type="button"
               onClick={onToggle}
               aria-label="收起详情"
-              className="w-6 h-6 border border-[#D3D1CB] rounded-lg flex items-center justify-center text-[#64748b] hover:bg-gray-50 cursor-pointer"
+              className="w-6 h-6 border border-[#D3D1CB] rounded-lg flex items-center justify-center text-[#71767b] hover:bg-[#FCFCFB] cursor-pointer"
             >
               <ChevronDown className="w-3 h-3 rotate-180" />
             </button>
@@ -661,13 +661,13 @@ function FleetDetail({
         </div>
 
         {/* 主厨通告：展开态给全文，不再截成残句 */}
-        <div className="mt-2 border-l-2 border-amber-300 bg-amber-50/50 px-2 py-1 rounded-r-lg">
-          <div className="flex items-center gap-1 text-[9px] font-bold text-amber-700">
-            <span className="w-1 h-1 rounded-full bg-amber-500" />
+        <div className="mt-2 border-l-2 border-[#dcbd7e] bg-[#fdf6e3]/50 px-2 py-1 rounded-r-lg">
+          <div className="flex items-center gap-1 text-[9px] font-bold text-[#8f4d00]">
+            <span className="w-1 h-1 rounded-full bg-[#c26d00]" />
             主厨通告
-            <span className="tabular-nums font-medium text-amber-600/70">{truck.chefAnnouncement.timeAgo}</span>
+            <span className="tabular-nums font-medium text-[#a85b00]/70">{truck.chefAnnouncement.timeAgo}</span>
           </div>
-          <div className="mt-0.5 text-[10.5px] leading-snug text-[#475569] line-clamp-2">
+          <div className="mt-0.5 text-[10.5px] leading-snug text-[#5a5854] line-clamp-2">
             {truck.chefAnnouncement.detail || '暂无主厨通告'}
           </div>
         </div>
@@ -675,13 +675,13 @@ function FleetDetail({
         {/* 六读数 3×2 网格 */}
         <div className="mt-2 grid grid-cols-3 gap-1">
           {readouts.map(item => (
-            <div key={item.label} className="border border-[#D3D1CB]/70 rounded-lg bg-[#f8fafc] px-1.5 py-1">
-              <div className="text-[8.5px] text-[#94a3b8] leading-none">{item.label}</div>
-              <div className="mt-1 tabular-nums text-[11.5px] font-bold text-[#0f172a] leading-none truncate">
+            <div key={item.label} className="border border-[#D3D1CB]/70 rounded-lg bg-[#fcfcfb] px-1.5 py-1">
+              <div className="text-[8.5px] text-[#8a9096] leading-none">{item.label}</div>
+              <div className="mt-1 tabular-nums text-[11.5px] font-bold text-[#111827] leading-none truncate">
                 {item.value}
-                {item.unit && <span className="text-[8px] font-medium text-[#64748b] ml-0.5">{item.unit}</span>}
+                {item.unit && <span className="text-[8px] font-medium text-[#71767b] ml-0.5">{item.unit}</span>}
               </div>
-              <div className="mt-1 text-[8px] text-[#94a3b8] leading-none truncate">{item.note}</div>
+              <div className="mt-1 text-[8px] text-[#8a9096] leading-none truncate">{item.note}</div>
             </div>
           ))}
         </div>
@@ -691,7 +691,7 @@ function FleetDetail({
           <button
             type="button"
             onClick={onOpenSpecs}
-            className="flex items-center gap-1 text-[10px] text-[#64748b] px-1.5 py-1 border border-[#D3D1CB] rounded-lg hover:bg-gray-50 cursor-pointer"
+            className="flex items-center gap-1 text-[10px] text-[#71767b] px-1.5 py-1 border border-[#D3D1CB] rounded-lg hover:bg-[#FCFCFB] cursor-pointer"
           >
             <FileText className="w-3 h-3" />
             时空细则
@@ -699,7 +699,7 @@ function FleetDetail({
           <button
             type="button"
             onClick={onTransfer}
-            className="flex items-center gap-1 text-[10px] text-[#006494] px-1.5 py-1 border border-[#D3D1CB] rounded-lg hover:bg-sky-50 cursor-pointer"
+            className="flex items-center gap-1 text-[10px] text-[#3f4a5b] px-1.5 py-1 border border-[#D3D1CB] rounded-lg hover:bg-[#eef3fa] cursor-pointer"
           >
             <ArrowRightLeft className="w-3 h-3" />
             协同转单
@@ -708,7 +708,7 @@ function FleetDetail({
             <button
               type="button"
               onClick={onSetBaseline}
-              className="flex items-center gap-1 text-[10px] text-[#0f172a] px-1.5 py-1 border border-[#D3D1CB] rounded-lg hover:bg-gray-50 cursor-pointer"
+              className="flex items-center gap-1 text-[10px] text-[#111827] px-1.5 py-1 border border-[#D3D1CB] rounded-lg hover:bg-[#FCFCFB] cursor-pointer"
             >
               <MapPin className="w-3 h-3" />
               设为基准
@@ -745,16 +745,16 @@ function FleetSummary({
   zeroQueue: number;
 }) {
   const rows = [
-    { key: 'service' as const, label: '服务中', dot: 'bg-emerald-500' },
-    { key: 'collaborative' as const, label: '协同中', dot: 'bg-sky-500' },
-    { key: 'standby' as const, label: '暂停打烊', dot: 'bg-slate-400' }
+    { key: 'service' as const, label: '服务中', dot: 'bg-[#4d7a45]' },
+    { key: 'collaborative' as const, label: '协同中', dot: 'bg-[#1c5598]' },
+    { key: 'standby' as const, label: '暂停打烊', dot: 'bg-[#A8A6A1]' }
   ];
 
   return (
-    <div className="relative bg-[#f8fafc] border border-dashed border-[#D3D1CB] rounded-xl px-2 pt-1.5 pb-1.5 flex flex-col justify-between">
+    <div className="relative bg-[#fcfcfb] border border-dashed border-[#D3D1CB] rounded-xl px-2 pt-1.5 pb-1.5 flex flex-col justify-between">
       <div className="flex items-center justify-between">
-        <span className="tabular-nums text-[8px] uppercase tracking-[0.16em] text-[#94a3b8]">FLEET OPS</span>
-        <span className="tabular-nums text-[9px] font-bold text-[#64748b]">
+        <span className="tabular-nums text-[8px] uppercase tracking-[0.16em] text-[#8a9096]">FLEET OPS</span>
+        <span className="tabular-nums text-[9px] font-bold text-[#71767b]">
           {String(trucks.length).padStart(2, '0')} 台
         </span>
       </div>
@@ -763,24 +763,24 @@ function FleetSummary({
         {rows.map(r => {
           const n = trucks.filter(t => t.status === r.key).length;
           return (
-            <div key={r.key} className="flex items-center gap-1 text-[9px] text-[#475569]">
+            <div key={r.key} className="flex items-center gap-1 text-[9px] text-[#5a5854]">
               <span className={`w-1 h-1 rounded-full ${r.dot}`} />
               <span className="flex-1 truncate">{r.label}</span>
-              <span className="tabular-nums font-bold text-[#0f172a] tabular-nums">{n}</span>
+              <span className="tabular-nums font-bold text-[#111827] tabular-nums">{n}</span>
             </div>
           );
         })}
       </div>
 
-      <div className="pt-1 border-t border-[#D3D1CB]/70 grid grid-cols-3 gap-x-1 text-[8px] text-[#94a3b8]">
+      <div className="pt-1 border-t border-[#D3D1CB]/70 grid grid-cols-3 gap-x-1 text-[8px] text-[#8a9096]">
         <span className="truncate">
-          均距<b className="tabular-nums text-[9px] text-[#334155] ml-0.5">{avgDistance.toFixed(1)}k</b>
+          均距<b className="tabular-nums text-[9px] text-[#37352f] ml-0.5">{avgDistance.toFixed(1)}k</b>
         </span>
         <span className="truncate text-center">
-          零排队<b className="tabular-nums text-[9px] text-emerald-600 ml-0.5">{zeroQueue}</b>
+          零排队<b className="tabular-nums text-[9px] text-[#2b593f] ml-0.5">{zeroQueue}</b>
         </span>
         <span className="truncate text-right">
-          均起送<b className="tabular-nums text-[9px] text-[#334155] ml-0.5">¥{Math.round(avgPrice)}</b>
+          均起送<b className="tabular-nums text-[9px] text-[#37352f] ml-0.5">¥{Math.round(avgPrice)}</b>
         </span>
       </div>
     </div>
@@ -823,25 +823,25 @@ function TruckPosterCard({
     >
       <CardBackdrop bg={truck.cardBackground} />
       {/* 顶部强调条（基准蓝 / 服务橙 / 打烊灰） */}
-      <div className={`h-1 w-full rounded-t-xl ${truck.isBaseline ? 'bg-[#006494]' : isService ? 'bg-[#e07b22]' : 'bg-[#94a3b8]'}`} />
+      <div className={`h-1 w-full rounded-t-xl ${truck.isBaseline ? 'bg-[#3f4a5b]' : isService ? 'bg-[#e07b22]' : 'bg-[#8a9096]'}`} />
 
       {/* 头部：车号 + 名称 + 地址 + 状态 */}
       <div className="px-3 pt-2.5 pb-2">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-9 h-9 rounded-lg bg-[#0f172a] text-white flex items-center justify-center tabular-nums font-bold text-[13px] shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-[#111827] text-white flex items-center justify-center tabular-nums font-bold text-[13px] shrink-0">
               #{truck.id}
             </div>
             <div className="min-w-0">
-              <div className="font-bold text-[15px] text-[#0f172a] truncate leading-tight">{truck.name}</div>
-              <div className="text-[11px] text-[#64748b] truncate mt-0.5 flex items-center gap-1">
+              <div className="font-bold text-[15px] text-[#111827] truncate leading-tight">{truck.name}</div>
+              <div className="text-[11px] text-[#71767b] truncate mt-0.5 flex items-center gap-1">
                 <MapPin className="w-3 h-3 shrink-0" />
                 <span className="truncate">{truck.location}</span>
               </div>
             </div>
           </div>
           <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
-            isService ? 'text-amber-700 bg-amber-50 border border-amber-200' : 'text-slate-600 bg-slate-100 border border-slate-200'
+            isService ? 'text-[#8f4d00] bg-[#fdf6e3] border border-[#ecd9a8]' : 'text-[#71767B] bg-[#F6F6F4] border border-[#E2E2DF]'
           }`}>
             {truck.statusLabel}
           </span>
@@ -857,30 +857,30 @@ function TruckPosterCard({
           className="w-full text-left group cursor-pointer"
         >
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-semibold text-[#64748b] flex items-center gap-1">
-            <Clock className="w-3.5 h-3.5 text-[#006494]" />
+          <span className="text-[11px] font-semibold text-[#71767b] flex items-center gap-1">
+            <Clock className="w-3.5 h-3.5 text-[#3f4a5b]" />
             营业时间
-            <span className="text-[9.5px] font-normal text-[#006494] group-hover:underline flex items-center gap-0.5 ml-0.5">
+            <span className="text-[9.5px] font-normal text-[#3f4a5b] group-hover:underline flex items-center gap-0.5 ml-0.5">
               流转
               <ChevronRight className="w-2.5 h-2.5" />
             </span>
           </span>
-          <span className={`text-[10px] tabular-nums ${truck.status === 'standby' ? 'text-[#94a3b8]' : 'text-[#047857]'}`}>
+          <span className={`text-[10px] tabular-nums ${truck.status === 'standby' ? 'text-[#8a9096]' : 'text-[#244c35]'}`}>
             {truck.status === 'standby' ? '今日已打烊' : `剩余约 ${truck.remainingHours.toFixed(1)} 小时`}
           </span>
         </div>
         <div className="mt-1 flex items-baseline gap-1.5 min-w-0 flex-wrap">
-          <span className="tabular-nums font-bold text-[22px] leading-none text-[#0f172a] tracking-tight whitespace-nowrap">
+          <span className="tabular-nums font-bold text-[22px] leading-none text-[#111827] tracking-tight whitespace-nowrap">
             {truck.businessHours ? truck.businessHours.split(' (')[0] : '营业中'}
           </span>
           {truck.businessHours && truck.businessHours.includes('(') && (
-            <span className="text-[10px] text-[#64748b] truncate">
+            <span className="text-[10px] text-[#71767b] truncate">
               {truck.businessHours.slice(truck.businessHours.indexOf('('))}
             </span>
           )}
           {/* 2026-11-11：今日临时调整标记（橙色），次日自动消失 */}
           {truck.businessIsOverride && (
-            <span className="text-[9.5px] font-bold text-amber-700 bg-amber-50 border border-amber-300 px-1.5 py-0.5 rounded-full shrink-0">
+            <span className="text-[9.5px] font-bold text-[#8f4d00] bg-[#fdf6e3] border border-[#dcbd7e] px-1.5 py-0.5 rounded-full shrink-0">
               今日调整{truck.businessOverrideReason ? ` · ${truck.businessOverrideReason}` : ''}
             </span>
           )}
@@ -890,58 +890,58 @@ function TruckPosterCard({
 
       {/* 距离 + 排队（双列大数字） */}
       <div className="mx-3 mt-3 grid grid-cols-2 gap-2">
-        <div className="bg-[#f8fafc] border border-[#D3D1CB]/60 rounded-xl p-2.5">
-          <div className="text-[10.5px] text-[#64748b] flex items-center gap-1">
+        <div className="bg-[#fcfcfb] border border-[#D3D1CB]/60 rounded-xl p-2.5">
+          <div className="text-[10.5px] text-[#71767b] flex items-center gap-1">
             <Compass className="w-3 h-3 shrink-0" />当前位置距离
           </div>
           <div className="mt-1 flex items-baseline gap-1">
-            <span className="tabular-nums font-bold text-[20px] leading-none text-[#0f172a]">
+            <span className="tabular-nums font-bold text-[20px] leading-none text-[#111827]">
               {truck.distanceKm < 0.1 ? '<0.1' : truck.distanceKm.toFixed(1)}
             </span>
-            <span className="text-[11px] text-[#64748b] font-medium">km</span>
+            <span className="text-[11px] text-[#71767b] font-medium">km</span>
           </div>
-          <div className="text-[10px] text-[#94a3b8] mt-1 tabular-nums">专送半径 {truck.deliveryRadiusKm.toFixed(1)}km</div>
+          <div className="text-[10px] text-[#8a9096] mt-1 tabular-nums">专送半径 {truck.deliveryRadiusKm.toFixed(1)}km</div>
         </div>
-        <div className="bg-[#f8fafc] border border-[#D3D1CB]/60 rounded-xl p-2.5">
-          <div className="text-[10.5px] text-[#64748b] flex items-center gap-1">
+        <div className="bg-[#fcfcfb] border border-[#D3D1CB]/60 rounded-xl p-2.5">
+          <div className="text-[10.5px] text-[#71767b] flex items-center gap-1">
             <FileText className="w-3 h-3 shrink-0" />排队情况
           </div>
           <div className="mt-1 flex items-baseline gap-1">
-            <span className={`tabular-nums font-bold text-[20px] leading-none ${truck.queueCount > 3 ? 'text-[#b45309]' : 'text-[#0f172a]'}`}>
+            <span className={`tabular-nums font-bold text-[20px] leading-none ${truck.queueCount > 3 ? 'text-[#b45309]' : 'text-[#111827]'}`}>
               {truck.queueCount}
             </span>
-            <span className="text-[11px] text-[#64748b] font-medium">单</span>
+            <span className="text-[11px] text-[#71767b] font-medium">单</span>
           </div>
-          <div className="text-[10px] text-[#94a3b8] mt-1 tabular-nums">
+          <div className="text-[10px] text-[#8a9096] mt-1 tabular-nums">
             {truck.queueCount === 0 ? '即刻出餐' : `约等待 ${queueEta} 分钟`}
           </div>
         </div>
       </div>
 
       {/* 是否支持外送（重点徽标） */}
-      <div className="mx-3 mt-2 flex items-center justify-between bg-[#f8fafc] border border-[#D3D1CB]/60 rounded-xl px-2.5 py-2">
-        <span className="text-[11px] font-semibold text-[#64748b] flex items-center gap-1">
+      <div className="mx-3 mt-2 flex items-center justify-between bg-[#fcfcfb] border border-[#D3D1CB]/60 rounded-xl px-2.5 py-2">
+        <span className="text-[11px] font-semibold text-[#71767b] flex items-center gap-1">
           <Truck className="w-3.5 h-3.5" />外送服务
         </span>
         {supportsDelivery ? (
-          <span className="text-[11px] font-bold text-[#047857] bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full flex items-center gap-1">
+          <span className="text-[11px] font-bold text-[#244c35] bg-[#edf3ec] border border-[#c4dcbc] px-2 py-0.5 rounded-full flex items-center gap-1">
             <Check className="w-3 h-3" />支持 · {truck.deliveryRadiusKm.toFixed(1)}km 内
           </span>
         ) : (
-          <span className="text-[11px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">暂不支持</span>
+          <span className="text-[11px] font-bold text-[#8A9096] bg-[#F6F6F4] border border-[#E2E2DF] px-2 py-0.5 rounded-full">暂不支持</span>
         )}
       </div>
 
       {/* 主厨通告（重点字段 · 两行全文） */}
-      <div className="mx-3 mt-2 bg-[#f4f6fa] border border-sky-900/10 rounded-xl px-2.5 py-2">
+      <div className="mx-3 mt-2 bg-[#f4f6fa] border border-[#113258]/10 rounded-xl px-2.5 py-2">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold text-[#006494] flex items-center gap-1">
+          <span className="text-[11px] font-bold text-[#3f4a5b] flex items-center gap-1">
             <span className={`w-1.5 h-1.5 rounded-full ${truck.chefAnnouncement.badgeColor} ${isService ? 'animate-pulse' : ''}`} />
             主厨通告
           </span>
-          <span className="text-[10px] tabular-nums text-[#94a3b8]">{truck.chefAnnouncement.timeAgo}</span>
+          <span className="text-[10px] tabular-nums text-[#8a9096]">{truck.chefAnnouncement.timeAgo}</span>
         </div>
-        <p className="text-[11.5px] leading-relaxed text-[#334155] mt-1 line-clamp-2">
+        <p className="text-[11.5px] leading-relaxed text-[#37352f] mt-1 line-clamp-2">
           {truck.chefAnnouncement.detail}
         </p>
       </div>
@@ -951,11 +951,11 @@ function TruckPosterCard({
         <button
           type="button"
           onClick={onOpenSpecs}
-          className="flex items-center space-x-1 text-[#64748b] text-[11px] px-1 py-1 rounded-lg cursor-pointer whitespace-nowrap"
+          className="flex items-center space-x-1 text-[#71767b] text-[11px] px-1 py-1 rounded-lg cursor-pointer whitespace-nowrap"
         >
           <FileText className="w-3.5 h-3.5" />
           <span>时空细则</span>
-          <ChevronDown className="w-3 h-3 text-[#94a3b8]" />
+          <ChevronDown className="w-3 h-3 text-[#8a9096]" />
         </button>
         <div className="flex items-center space-x-1.5">
           <button
@@ -971,7 +971,7 @@ function TruckPosterCard({
               onClick={(e) => { e.stopPropagation(); setMoreOpen(v => !v); }}
               aria-label="更多操作"
               aria-expanded={moreOpen}
-              className="w-8 h-8 border border-[#D3D1CB] rounded-lg flex items-center justify-center text-[#64748b] cursor-pointer"
+              className="w-8 h-8 border border-[#D3D1CB] rounded-lg flex items-center justify-center text-[#71767b] cursor-pointer"
             >
               <span className="text-xs tracking-tighter leading-none">•••</span>
             </button>
@@ -986,7 +986,7 @@ function TruckPosterCard({
                   onClick={(e) => e.stopPropagation()}
                 >
                   {truck.isBaseline ? (
-                    <div className="px-2.5 py-1.5 text-[11px] text-[#006494] font-bold flex items-center gap-1">
+                    <div className="px-2.5 py-1.5 text-[11px] text-[#3f4a5b] font-bold flex items-center gap-1">
                       <Check className="w-3 h-3" />
                       当前基准
                     </div>
@@ -994,7 +994,7 @@ function TruckPosterCard({
                     <button
                       type="button"
                       onClick={() => { onSetBaseline(); setMoreOpen(false); }}
-                      className="w-full px-2.5 py-1.5 text-left text-[11px] text-[#0f172a] hover:bg-gray-50 cursor-pointer"
+                      className="w-full px-2.5 py-1.5 text-left text-[11px] text-[#111827] hover:bg-[#FCFCFB] cursor-pointer"
                     >
                       设为基准
                     </button>
@@ -1002,7 +1002,7 @@ function TruckPosterCard({
                   <button
                     type="button"
                     onClick={() => { onTransfer(); setMoreOpen(false); }}
-                    className="w-full px-2.5 py-1.5 text-left text-[11px] text-[#006494] font-bold hover:bg-gray-50 flex items-center gap-1 cursor-pointer"
+                    className="w-full px-2.5 py-1.5 text-left text-[11px] text-[#3f4a5b] font-bold hover:bg-[#FCFCFB] flex items-center gap-1 cursor-pointer"
                   >
                     <ArrowRightLeft className="w-3 h-3" />
                     协同转单
@@ -1010,7 +1010,7 @@ function TruckPosterCard({
                   <button
                     type="button"
                     onClick={() => { onMore(); setMoreOpen(false); }}
-                    className="w-full px-2.5 py-1.5 text-left text-[11px] text-[#0f172a] hover:bg-gray-50 cursor-pointer"
+                    className="w-full px-2.5 py-1.5 text-left text-[11px] text-[#111827] hover:bg-[#FCFCFB] cursor-pointer"
                   >
                     刷新数据
                   </button>
@@ -1045,8 +1045,8 @@ function TruckPosterCard({
             >
               <div className="px-4 pt-3 pb-2 border-b border-[#D3D1CB]/60 flex items-center justify-between shrink-0">
                 <div className="min-w-0">
-                  <div className="text-[13px] font-bold text-[#0f172a]">营业时间流转</div>
-                  <div className="text-[10.5px] text-[#64748b] mt-0.5 truncate">
+                  <div className="text-[13px] font-bold text-[#111827]">营业时间流转</div>
+                  <div className="text-[10.5px] text-[#71767b] mt-0.5 truncate">
                     #{truck.id} {truck.name}
                   </div>
                 </div>
@@ -1054,20 +1054,20 @@ function TruckPosterCard({
                   type="button"
                   onClick={() => setHoursHistoryOpen(false)}
                   aria-label="关闭"
-                  className="w-7 h-7 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center cursor-pointer shrink-0"
+                  className="w-7 h-7 rounded-full bg-[#F6F6F4] hover:bg-[#E2E2DF] flex items-center justify-center cursor-pointer shrink-0"
                 >
-                  <X className="w-3.5 h-3.5 text-[#64748b]" />
+                  <X className="w-3.5 h-3.5 text-[#71767b]" />
                 </button>
               </div>
 
-              <div className="px-4 py-2.5 bg-[#f8fafc] border-b border-[#D3D1CB]/60 shrink-0">
-                <div className="text-[10px] text-[#64748b]">当前生效</div>
+              <div className="px-4 py-2.5 bg-[#fcfcfb] border-b border-[#D3D1CB]/60 shrink-0">
+                <div className="text-[10px] text-[#71767b]">当前生效</div>
                 <div className="flex items-baseline gap-2 mt-0.5 flex-wrap">
-                  <span className="tabular-nums font-bold text-[20px] text-[#0f172a]">
+                  <span className="tabular-nums font-bold text-[20px] text-[#111827]">
                     {truck.businessHours ? truck.businessHours.split(' (')[0] : '营业中'}
                   </span>
                   {truck.businessIsOverride && (
-                    <span className="text-[9.5px] font-bold text-amber-700 bg-amber-50 border border-amber-300 px-1.5 py-0.5 rounded-full">
+                    <span className="text-[9.5px] font-bold text-[#8f4d00] bg-[#fdf6e3] border border-[#dcbd7e] px-1.5 py-0.5 rounded-full">
                       今日调整{truck.businessOverrideReason ? ` · ${truck.businessOverrideReason}` : ''}
                     </span>
                   )}
@@ -1080,8 +1080,8 @@ function TruckPosterCard({
                   if (!list.length) {
                     return (
                       <div className="py-6 text-center">
-                        <div className="text-[11px] text-[#94a3b8]">暂无调整记录</div>
-                        <div className="text-[10px] text-[#cbd5e1] mt-1 leading-relaxed">
+                        <div className="text-[11px] text-[#8a9096]">暂无调整记录</div>
+                        <div className="text-[10px] text-[#d3d1cb] mt-1 leading-relaxed">
                           商家每次修改常规时段 / 今日调整 / 周计划都会在此留痕
                         </div>
                       </div>
@@ -1094,19 +1094,19 @@ function TruckPosterCard({
                         <div key={h.id} className={`relative ${i === list.length - 1 ? '' : 'pb-3.5'}`}>
                           <span
                             className={`absolute -left-4 top-1 w-2 h-2 rounded-full ${
-                              i === 0 ? 'bg-[#006494] ring-2 ring-[#006494]/20' : 'bg-[#94a3b8]'
+                              i === 0 ? 'bg-[#3f4a5b] ring-2 ring-[#3f4a5b]/20' : 'bg-[#8a9096]'
                             }`}
                           />
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[10px] tabular-nums text-[#94a3b8]">{h.ts}</span>
-                            <span className="text-[9.5px] font-semibold text-[#006494] bg-sky-50 border border-sky-200 px-1.5 py-0.5 rounded-full shrink-0">
+                            <span className="text-[10px] tabular-nums text-[#8a9096]">{h.ts}</span>
+                            <span className="text-[9.5px] font-semibold text-[#3f4a5b] bg-[#eef3fa] border border-[#c9d8ec] px-1.5 py-0.5 rounded-full shrink-0">
                               {HISTORY_FIELD_LABEL[h.field] || h.field}
                             </span>
                           </div>
                           <div className="mt-1 text-[11px] leading-relaxed break-words">
-                            <span className="text-[#94a3b8] line-through">{formatHistoryValue(h.field, h.from)}</span>
-                            <span className="mx-1 text-[#94a3b8]">→</span>
-                            <span className="font-semibold text-[#0f172a]">{formatHistoryValue(h.field, h.to)}</span>
+                            <span className="text-[#8a9096] line-through">{formatHistoryValue(h.field, h.from)}</span>
+                            <span className="mx-1 text-[#8a9096]">→</span>
+                            <span className="font-semibold text-[#111827]">{formatHistoryValue(h.field, h.to)}</span>
                           </div>
                         </div>
                       ))}
@@ -1444,7 +1444,7 @@ export default function App({
    */
   return (
     <div
-      className={`dr-scope text-[#0f172a] bg-white ${
+      className={`dr-scope text-[#111827] bg-white ${
         embedded ? 'h-full overflow-y-auto overscroll-contain' : 'min-h-screen'
       } flex justify-center ${embedded ? 'pb-0' : 'pb-20'} select-none relative`}
     >
@@ -1465,9 +1465,9 @@ export default function App({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -15, scale: 0.9 }}
               transition={{ type: 'spring', stiffness: 450, damping: 25 }}
-              className="fixed top-3 left-1/2 -translate-x-1/2 z-50 max-w-[90%] bg-[#0f172a] text-sky-200 border border-sky-500/40 px-3 py-1.5 rounded-xl shadow-xl text-[11px] tabular-nums flex items-center space-x-2 pointer-events-none"
+              className="fixed top-3 left-1/2 -translate-x-1/2 z-50 max-w-[90%] bg-[#111827] text-[#c9d8ec] border border-[#1c5598]/40 px-3 py-1.5 rounded-xl shadow-xl text-[11px] tabular-nums flex items-center space-x-2 pointer-events-none"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-ping"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7f9fc4] animate-ping"></span>
               <span>{notification}</span>
             </motion.div>
           )}
@@ -1493,14 +1493,14 @@ export default function App({
                 aria-label="返回点餐"
                 title="返回点餐"
                 type="button"
-                className="w-8 h-8 flex items-center justify-center text-[#006494] hover:bg-slate-100 transition-colors rounded-[3px] bg-white border border-[#D3D1CB] active:scale-95 cursor-pointer shadow-xs flex-shrink-0"
+                className="w-8 h-8 flex items-center justify-center text-[#3f4a5b] hover:bg-[#F6F6F4] transition-colors rounded-[3px] bg-white border border-[#D3D1CB] active:scale-95 cursor-pointer shadow-xs flex-shrink-0"
               >
                 <span className="material-symbols-outlined text-[18px]">arrow_back</span>
               </motion.button>
 
               <div className="flex flex-col min-w-0">
                 <div className="flex items-center space-x-1.5">
-                  <h1 className="text-[16px] font-bold tracking-tight text-[#0f172a] truncate">
+                  <h1 className="text-[16px] font-bold tracking-tight text-[#111827] truncate">
                     餐车
                   </h1>
                 </div>
@@ -1517,8 +1517,8 @@ export default function App({
                 onClick={() => { triggerVibrate(); setSearchExpanded(v => !v); }}
                 className={`flex items-center justify-center w-8 h-8 rounded-[3px] border shadow-xs transition-colors cursor-pointer ${
                   searchExpanded
-                    ? 'bg-[#006494] text-white border-[#006494]'
-                    : 'bg-white border-[#D3D1CB] text-[#64748b] hover:bg-gray-50'
+                    ? 'bg-[#3f4a5b] text-white border-[#3f4a5b]'
+                    : 'bg-white border-[#D3D1CB] text-[#71767b] hover:bg-[#FCFCFB]'
                 }`}
                 type="button"
                 title="搜索餐车"
@@ -1536,8 +1536,8 @@ export default function App({
                 aria-label="切换视图模式"
                 className={`w-8 h-8 flex items-center justify-center border rounded-[3px] shadow-xs transition-all cursor-pointer ${
                   viewMode === 'radar' 
-                    ? 'bg-[#006494] text-white border-[#006494]' 
-                    : 'bg-white border-[#D3D1CB] text-[#64748b] hover:bg-gray-50'
+                    ? 'bg-[#3f4a5b] text-white border-[#3f4a5b]' 
+                    : 'bg-white border-[#D3D1CB] text-[#71767b] hover:bg-[#FCFCFB]'
                 }`}
                 type="button"
               >
@@ -1574,23 +1574,23 @@ export default function App({
               {/* 身份行 */}
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1 tabular-nums text-[8.5px] uppercase tracking-[0.16em] text-slate-400">
-                    <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
+                  <div className="flex items-center gap-1 tabular-nums text-[8.5px] uppercase tracking-[0.16em] text-[#A8A6A1]">
+                    <span className="w-1 h-1 rounded-full bg-[#4d7a45] animate-pulse" />
                     BASELINE DECK · 基准指挥台
                   </div>
                   <div className="mt-1 flex items-baseline gap-1.5 min-w-0">
-                    <span className="shrink-0 tabular-nums text-[10px] font-bold text-sky-700 bg-sky-50 px-1 py-[1px] rounded-lg">
+                    <span className="shrink-0 tabular-nums text-[10px] font-bold text-[#174578] bg-[#eef3fa] px-1 py-[1px] rounded-lg">
                       #{baselineTruck.id}
                     </span>
-                    <h2 className="text-[15px] font-bold text-slate-900 leading-tight truncate">
+                    <h2 className="text-[15px] font-bold text-[#111827] leading-tight truncate">
                       {baselineTruck.name}
                     </h2>
                   </div>
-                  <div className="mt-0.5 flex items-center gap-1 text-[10px] text-slate-500 min-w-0">
-                    <MapPin className="w-2.5 h-2.5 shrink-0 text-sky-500" />
+                  <div className="mt-0.5 flex items-center gap-1 text-[10px] text-[#8A9096] min-w-0">
+                    <MapPin className="w-2.5 h-2.5 shrink-0 text-[#1c5598]" />
                     <span className="truncate">{baselineTruck.location || '位置未标注'}</span>
-                    <span className="text-slate-300 shrink-0">/</span>
-                    <span className="tabular-nums shrink-0 text-slate-600">
+                    <span className="text-[#D3D1CB] shrink-0">/</span>
+                    <span className="tabular-nums shrink-0 text-[#71767B]">
                       {baselineTruck.businessHours || '营业中'}
                     </span>
                   </div>
@@ -1599,8 +1599,8 @@ export default function App({
                   <span
                     className={`text-[9px] font-bold px-1 py-[2px] rounded-full border ${
                       baselineTruck.status === 'standby'
-                        ? 'text-slate-500 bg-slate-50 border-slate-200'
-                        : 'text-emerald-700 bg-emerald-50 border-emerald-200'
+                        ? 'text-[#8A9096] bg-[#FCFCFB] border-[#E2E2DF]'
+                        : 'text-[#244c35] bg-[#edf3ec] border-[#c4dcbc]'
                     }`}
                   >
                     {baselineTruck.statusLabel}
@@ -1612,7 +1612,7 @@ export default function App({
                       triggerVibrate();
                       setSelectedTruckForSpecs(baselineTruck);
                     }}
-                    className="w-6 h-6 border border-slate-200 rounded-lg text-slate-500 hover:bg-slate-50 hover:text-slate-800 flex items-center justify-center cursor-pointer"
+                    className="w-6 h-6 border border-[#E2E2DF] rounded-lg text-[#8A9096] hover:bg-[#FCFCFB] hover:text-[#37352F] flex items-center justify-center cursor-pointer"
                   >
                     <FileText className="w-3 h-3" />
                   </button>
@@ -1620,48 +1620,48 @@ export default function App({
               </div>
 
               {/* 四项读数（真实派生，无编造） */}
-              <div className="mt-2 grid grid-cols-4 border-t border-slate-200/80 divide-x divide-slate-200/80">
+              <div className="mt-2 grid grid-cols-4 border-t border-[#E2E2DF]/80 divide-x divide-[#E2E2DF]/80">
                 <div className="pt-1.5 pr-2">
-                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-slate-400">QUEUE</div>
+                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-[#A8A6A1]">QUEUE</div>
                   <div className="flex items-baseline gap-0.5 leading-none mt-1">
-                    <span className="tabular-nums text-[17px] font-bold text-slate-900">{baselineTruck.queueCount}</span>
-                    <span className="text-[8px] text-slate-400">单</span>
+                    <span className="tabular-nums text-[17px] font-bold text-[#111827]">{baselineTruck.queueCount}</span>
+                    <span className="text-[8px] text-[#A8A6A1]">单</span>
                   </div>
-                  <div className="mt-1 text-[8px] text-slate-500 truncate">{queueTone(baselineTruck.queueCount)}</div>
+                  <div className="mt-1 text-[8px] text-[#8A9096] truncate">{queueTone(baselineTruck.queueCount)}</div>
                 </div>
                 <div className="pt-1.5 px-2">
-                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-slate-400">OPEN</div>
+                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-[#A8A6A1]">OPEN</div>
                   <div className="flex items-baseline gap-0.5 leading-none mt-1">
-                    <span className="tabular-nums text-[17px] font-bold text-slate-900">{baselineTruck.remainingHours.toFixed(1)}</span>
-                    <span className="text-[8px] text-slate-400">h</span>
+                    <span className="tabular-nums text-[17px] font-bold text-[#111827]">{baselineTruck.remainingHours.toFixed(1)}</span>
+                    <span className="text-[8px] text-[#A8A6A1]">h</span>
                   </div>
-                  <div className="mt-1 text-[8px] text-slate-500 truncate">{hoursTone(baselineTruck.remainingHours)}</div>
+                  <div className="mt-1 text-[8px] text-[#8A9096] truncate">{hoursTone(baselineTruck.remainingHours)}</div>
                 </div>
                 <div className="pt-1.5 px-2">
-                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-slate-400">MIN</div>
+                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-[#A8A6A1]">MIN</div>
                   <div className="flex items-baseline gap-0.5 leading-none mt-1">
-                    <span className="tabular-nums text-[17px] font-bold text-slate-900">¥{baselineTruck.minOrderPrice}</span>
+                    <span className="tabular-nums text-[17px] font-bold text-[#111827]">¥{baselineTruck.minOrderPrice}</span>
                   </div>
-                  <div className="mt-1 text-[8px] text-slate-500 truncate">配送门槛</div>
+                  <div className="mt-1 text-[8px] text-[#8A9096] truncate">配送门槛</div>
                 </div>
                 <div className="pt-1.5 pl-2">
-                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-slate-400">RADIUS</div>
+                  <div className="tabular-nums text-[7.5px] uppercase tracking-[0.12em] text-[#A8A6A1]">RADIUS</div>
                   <div className="flex items-baseline gap-0.5 leading-none mt-1">
-                    <span className="tabular-nums text-[17px] font-bold text-slate-900">{baselineTruck.deliveryRadiusKm.toFixed(1)}</span>
-                    <span className="text-[8px] text-slate-400">km</span>
+                    <span className="tabular-nums text-[17px] font-bold text-[#111827]">{baselineTruck.deliveryRadiusKm.toFixed(1)}</span>
+                    <span className="text-[8px] text-[#A8A6A1]">km</span>
                   </div>
-                  <div className="mt-1 text-[8px] text-slate-500 truncate">
+                  <div className="mt-1 text-[8px] text-[#8A9096] truncate">
                     覆盖 {Math.round(Math.PI * baselineTruck.deliveryRadiusKm ** 2)} km²
                   </div>
                 </div>
               </div>
 
               {/* 通告 + 主操作 */}
-              <div className="mt-2 pt-2 border-t border-slate-200/80 flex items-center gap-2">
+              <div className="mt-2 pt-2 border-t border-[#E2E2DF]/80 flex items-center gap-2">
                 <div className="flex items-center gap-1 min-w-0 flex-1">
                   <span className={`w-1 h-1 rounded-full shrink-0 ${baselineTruck.chefAnnouncement.badgeColor}`} />
-                  <span className="tabular-nums text-[8px] uppercase tracking-wider text-amber-600 shrink-0">通告</span>
-                  <span className="text-[10px] text-slate-600 truncate">
+                  <span className="tabular-nums text-[8px] uppercase tracking-wider text-[#a85b00] shrink-0">通告</span>
+                  <span className="text-[10px] text-[#71767B] truncate">
                     {baselineTruck.chefAnnouncement.detail || '暂无主厨通告'}
                   </span>
                 </div>
@@ -1673,27 +1673,27 @@ export default function App({
                     setOrderModalTruck(baselineTruck);
                     setOrderCart({});
                   }}
-                  className="shrink-0 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 rounded-lg px-2.5 py-1 text-[10.5px] font-bold cursor-pointer whitespace-nowrap"
+                  className="shrink-0 bg-[#eef3fa] hover:bg-[#dbe6f5] text-[#174578] border border-[#c9d8ec] rounded-lg px-2.5 py-1 text-[10.5px] font-bold cursor-pointer whitespace-nowrap"
                 >
                   呼叫备餐
                 </motion.button>
               </div>
 
               {/* 全队遥测条 */}
-              <div className="mt-1.5 flex items-center gap-1 tabular-nums text-[8.5px] text-slate-400 overflow-hidden whitespace-nowrap">
-                <span>在网<b className="text-sky-600 font-bold ml-0.5">{String(telemetry.total).padStart(2, '0')}</b></span>
-                <span className="text-slate-300">/</span>
-                <span>均距<b className="text-slate-600 font-bold ml-0.5">{telemetry.avgDistance.toFixed(1)}km</b></span>
-                <span className="text-slate-300">/</span>
-                <span>出餐<b className="text-emerald-600 font-bold ml-0.5">{telemetry.minQueue === 0 ? '即刻' : `${telemetry.minQueue}单`}</b></span>
-                <span className="text-slate-300">/</span>
-                <span className={telemetry.latencyBad ? 'text-rose-500' : ''}>
-                  时延<b className={`ml-0.5 font-bold ${telemetry.latencyBad ? 'text-rose-500' : 'text-slate-600'}`}>
+              <div className="mt-1.5 flex items-center gap-1 tabular-nums text-[8.5px] text-[#A8A6A1] overflow-hidden whitespace-nowrap">
+                <span>在网<b className="text-[#1a4d88] font-bold ml-0.5">{String(telemetry.total).padStart(2, '0')}</b></span>
+                <span className="text-[#D3D1CB]">/</span>
+                <span>均距<b className="text-[#71767B] font-bold ml-0.5">{telemetry.avgDistance.toFixed(1)}km</b></span>
+                <span className="text-[#D3D1CB]">/</span>
+                <span>出餐<b className="text-[#2b593f] font-bold ml-0.5">{telemetry.minQueue === 0 ? '即刻' : `${telemetry.minQueue}单`}</b></span>
+                <span className="text-[#D3D1CB]">/</span>
+                <span className={telemetry.latencyBad ? 'text-[#ba1a1a]' : ''}>
+                  时延<b className={`ml-0.5 font-bold ${telemetry.latencyBad ? 'text-[#ba1a1a]' : 'text-[#71767B]'}`}>
                     {telemetry.latency === null ? '—' : telemetry.latency}ms
                   </b>
                 </span>
-                <span className="text-slate-300">/</span>
-                <span>零排队<b className="text-emerald-600 font-bold ml-0.5">{telemetry.queueFree}/{telemetry.total}</b></span>
+                <span className="text-[#D3D1CB]">/</span>
+                <span>零排队<b className="text-[#2b593f] font-bold ml-0.5">{telemetry.queueFree}/{telemetry.total}</b></span>
               </div>
             </div>
           </div>
@@ -1710,22 +1710,22 @@ export default function App({
           {/* Baseline Truck Selector Button */}
           <div className="relative flex-1 min-w-0">
             <motion.button
-              whileHover={{ borderColor: '#006494' }}
+              whileHover={{ borderColor: '#3f4a5b' }}
               whileTap={{ scale: 0.97 }}
               onClick={() => {
                 triggerVibrate();
                 setShowBaselinePicker(prev => !prev);
                 setShowSortPicker(false);
               }}
-              className="w-full h-8 bg-white border border-[#E2E2DF] rounded-[3px] px-3 flex items-center justify-between text-left shadow-xs active:bg-gray-50 cursor-pointer"
+              className="w-full h-8 bg-white border border-[#E2E2DF] rounded-[3px] px-3 flex items-center justify-between text-left shadow-xs active:bg-[#FCFCFB] cursor-pointer"
               type="button"
             >
               <div className="flex items-center space-x-1.5 min-w-0">
-                <MapPin className="w-3.5 h-3.5 text-[#006494] flex-shrink-0" />
-                <span className="text-[10px] text-[#64748b] flex-shrink-0">基准</span>
-                <span className="text-[11.5px] font-bold text-[#0f172a] truncate">{baselineTruck.name}</span>
+                <MapPin className="w-3.5 h-3.5 text-[#3f4a5b] flex-shrink-0" />
+                <span className="text-[10px] text-[#71767b] flex-shrink-0">基准</span>
+                <span className="text-[11.5px] font-bold text-[#111827] truncate">{baselineTruck.name}</span>
               </div>
-              <ChevronDown className={`w-3.5 h-3.5 text-[#94a3b8] flex-shrink-0 ml-1 transition-transform ${showBaselinePicker ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`w-3.5 h-3.5 text-[#8a9096] flex-shrink-0 ml-1 transition-transform ${showBaselinePicker ? 'rotate-180' : ''}`} />
             </motion.button>
 
             {/* Baseline Picker Dropdown */}
@@ -1738,7 +1738,7 @@ export default function App({
                   transition={{ type: 'spring', stiffness: 450, damping: 25 }}
                   className="absolute top-full left-0 right-0 mt-1 bg-white border border-[#D3D1CB] rounded-xl shadow-xl py-1 z-40"
                 >
-                  <div className="px-2.5 py-1 text-[10px] tabular-nums text-[#64748b] border-b border-[#D3D1CB]">
+                  <div className="px-2.5 py-1 text-[10px] tabular-nums text-[#71767b] border-b border-[#D3D1CB]">
                     选择重定位标定基准站：
                   </div>
                   {trucks.map(truck => (
@@ -1750,11 +1750,11 @@ export default function App({
                       className="w-full px-2.5 py-1.5 flex items-center justify-between text-left transition-colors cursor-pointer"
                     >
                       <div className="flex items-center space-x-2">
-                        <span className="tabular-nums text-[11px] font-bold text-[#006494]">#{truck.id}</span>
-                        <span className="text-[12px] text-[#0f172a]">{truck.name}</span>
+                        <span className="tabular-nums text-[11px] font-bold text-[#3f4a5b]">#{truck.id}</span>
+                        <span className="text-[12px] text-[#111827]">{truck.name}</span>
                       </div>
                       {truck.isBaseline && (
-                        <span className="text-[10px] text-sky-700 font-bold bg-sky-50 px-1 rounded-full border border-sky-200">
+                        <span className="text-[10px] text-[#174578] font-bold bg-[#eef3fa] px-1 rounded-full border border-[#c9d8ec]">
                           当前基准
                         </span>
                       )}
@@ -1768,7 +1768,7 @@ export default function App({
           {/* Sort Selector Button（带当前排序文案，避免只显示一个无意义图标） */}
           <div className="relative flex-shrink-0">
             <motion.button
-              whileHover={{ borderColor: '#006494' }}
+              whileHover={{ borderColor: '#3f4a5b' }}
               whileTap={{ scale: 0.97 }}
               onClick={() => {
                 triggerVibrate();
@@ -1777,11 +1777,11 @@ export default function App({
               }}
               title={`排序方式：${sortMode === 'distance' ? '时空近序' : sortMode === 'queue' ? '排队升序' : sortMode === 'hours' ? '余量最长' : '起送最低'}`}
               aria-label="排序方式"
-              className="h-8 px-2 bg-white border border-[#E2E2DF] rounded-lg flex items-center gap-1 shadow-xs active:bg-gray-50 cursor-pointer"
+              className="h-8 px-2 bg-white border border-[#E2E2DF] rounded-lg flex items-center gap-1 shadow-xs active:bg-[#FCFCFB] cursor-pointer"
               type="button"
             >
-              <ArrowUpDown className="w-3.5 h-3.5 text-[#006494]" />
-              <span className="text-[9.5px] font-bold text-[#334155] whitespace-nowrap">
+              <ArrowUpDown className="w-3.5 h-3.5 text-[#3f4a5b]" />
+              <span className="text-[9.5px] font-bold text-[#37352f] whitespace-nowrap">
                 {sortMode === 'distance' ? '近序' : sortMode === 'queue' ? '排队' : sortMode === 'hours' ? '余量' : '起送'}
               </span>
             </motion.button>
@@ -1812,11 +1812,11 @@ export default function App({
                         setShowSortPicker(false);
                       }}
                       className={`w-full px-2.5 py-1.5 text-left text-[11px] flex items-center justify-between cursor-pointer ${
-                        sortMode === item.key ? 'text-[#006494] font-bold bg-sky-50/40' : 'text-[#0f172a]'
+                        sortMode === item.key ? 'text-[#3f4a5b] font-bold bg-[#eef3fa]/40' : 'text-[#111827]'
                       }`}
                     >
                       <span>{item.label}</span>
-                      {sortMode === item.key && <Check className="w-3 h-3 text-[#006494]" />}
+                      {sortMode === item.key && <Check className="w-3 h-3 text-[#3f4a5b]" />}
                     </motion.button>
                   ))}
                 </motion.div>
@@ -1831,14 +1831,14 @@ export default function App({
             onClick={handleScan}
             aria-label="重新巡检"
             title="重新巡检"
-            className="w-8 h-8 bg-white border border-[#E2E2DF] rounded-full flex items-center justify-center text-[#0f172a] hover:bg-gray-50 shadow-xs active:bg-gray-100 flex-shrink-0 cursor-pointer"
+            className="w-8 h-8 bg-white border border-[#E2E2DF] rounded-full flex items-center justify-center text-[#111827] hover:bg-[#FCFCFB] shadow-xs active:bg-[#F6F6F4] flex-shrink-0 cursor-pointer"
             type="button"
           >
             <motion.div
               animate={{ rotate: isScanning ? 720 : 0 }}
               transition={{ duration: 1.2, ease: 'easeInOut' }}
             >
-              <RefreshCw className="w-3.5 h-3.5 text-[#006494]" />
+              <RefreshCw className="w-3.5 h-3.5 text-[#3f4a5b]" />
             </motion.div>
           </motion.button>
         </motion.section>
@@ -1854,12 +1854,12 @@ export default function App({
           className="mx-3 mt-2 overflow-hidden"
         >
           <div className="relative flex items-center">
-            <Search className="w-3.5 h-3.5 absolute left-3 text-[#94a3b8] pointer-events-none" />
+            <Search className="w-3.5 h-3.5 absolute left-3 text-[#8a9096] pointer-events-none" />
             <motion.input
-              whileFocus={{ scale: 1.01, borderColor: '#006494' }}
+              whileFocus={{ scale: 1.01, borderColor: '#3f4a5b' }}
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-[#D3D1CB] rounded-lg pl-8 pr-8 py-1.5 text-[12px] text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none focus:ring-1 focus:ring-sky-600 focus:border-sky-600 shadow-xs transition-shadow"
+              className="w-full bg-white border border-[#D3D1CB] rounded-lg pl-8 pr-8 py-1.5 text-[12px] text-[#111827] placeholder:text-[#8a9096] focus:outline-none focus:ring-1 focus:ring-[#1a4d88] focus:border-[#1a4d88] shadow-xs transition-shadow"
               placeholder="搜索编号 / 商圈 / 菜品"
               type="text"
             />
@@ -1869,7 +1869,7 @@ export default function App({
                 animate={{ scale: 1, opacity: 1 }}
                 whileTap={{ scale: 0.8 }}
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2 text-[#94a3b8] hover:text-[#0f172a] cursor-pointer"
+                className="absolute right-2 text-[#8a9096] hover:text-[#111827] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </motion.button>
@@ -1896,40 +1896,40 @@ export default function App({
               label: '全车队',
               icon: Layers,
               count: trucks.length,
-              on: 'text-[#0284c7] bg-[#f0f9ff] border-2 border-[#0284c7] shadow-xs',
-              off: 'text-[#334155] bg-[#f1f5f9] border border-transparent hover:bg-[#e2e8f0]',
-              badgeOn: 'bg-[#0284c7] text-white shadow-2xs',
-              badgeOff: 'bg-[#e2e8f0] text-[#334155]'
+              on: 'text-[#3f4a5b] bg-[#f0f9ff] border-2 border-[#3f4a5b] shadow-xs',
+              off: 'text-[#37352f] bg-[#f6f6f4] border border-transparent hover:bg-[#e2e2df]',
+              badgeOn: 'bg-[#3f4a5b] text-white shadow-2xs',
+              badgeOff: 'bg-[#e2e2df] text-[#37352f]'
             },
             {
               key: 'service' as const,
               label: '制作中',
               icon: UtensilsCrossed,
               count: trucks.filter(t => t.status === 'service' || t.status === 'collaborative').length,
-              on: 'text-[#b45309] bg-[#fffbeb] border-2 border-[#f59e0b] shadow-xs',
-              off: 'text-[#334155] bg-[#fbfbfc] border border-transparent hover:bg-[#e2e8f0]',
-              badgeOn: 'bg-[#f59e0b] text-white shadow-2xs',
-              badgeOff: 'bg-[#e2e8f0] text-[#334155]'
+              on: 'text-[#b45309] bg-[#fdf6e3] border-2 border-[#c26d00] shadow-xs',
+              off: 'text-[#37352f] bg-[#fbfbfc] border border-transparent hover:bg-[#e2e2df]',
+              badgeOn: 'bg-[#c26d00] text-white shadow-2xs',
+              badgeOff: 'bg-[#e2e2df] text-[#37352f]'
             },
             {
               key: 'collaborative' as const,
               label: '蜂窝协同',
               icon: Radio,
               count: trucks.filter(t => t.status === 'collaborative').length,
-              on: 'text-[#0e7490] bg-sky-50 border-2 border-sky-500 shadow-xs',
-              off: 'text-[#334155] bg-[#fbfbfc] border border-transparent hover:bg-[#e2e8f0]',
-              badgeOn: 'bg-sky-600 text-white shadow-2xs',
-              badgeOff: 'bg-[#e2e8f0] text-[#334155]'
+              on: 'text-[#35404e] bg-[#eef3fa] border-2 border-[#1c5598] shadow-xs',
+              off: 'text-[#37352f] bg-[#fbfbfc] border border-transparent hover:bg-[#e2e2df]',
+              badgeOn: 'bg-[#1a4d88] text-white shadow-2xs',
+              badgeOff: 'bg-[#e2e2df] text-[#37352f]'
             },
             {
               key: 'standby' as const,
               label: '打烊',
               icon: Thermometer,
               count: trucks.filter(t => t.status === 'standby').length,
-              on: 'text-[#be123c] bg-rose-50 border-2 border-rose-400 shadow-xs',
-              off: 'text-[#334155] bg-[#fbfbfc] border border-transparent hover:bg-[#e2e8f0]',
-              badgeOn: 'bg-rose-500 text-white shadow-2xs',
-              badgeOff: 'bg-[#e2e8f0] text-[#334155]'
+              on: 'text-[#881313] bg-[#fdf0ef] border-2 border-[#d4736d] shadow-xs',
+              off: 'text-[#37352f] bg-[#fbfbfc] border border-transparent hover:bg-[#e2e2df]',
+              badgeOn: 'bg-[#ba1a1a] text-white shadow-2xs',
+              badgeOff: 'bg-[#e2e2df] text-[#37352f]'
             }
           ].map((tab, tabIdx) => {
             const TabIcon = tab.icon;
@@ -1989,15 +1989,15 @@ export default function App({
               transition={{ type: 'spring', stiffness: 260, damping: 26, delay: 0.05 }}
               className="mt-2.5"
             >
-              <div className="mx-3 flex items-center justify-between text-[10px] tabular-nums text-[#64748b]">
-                <span className="font-bold text-[#0f172a] text-[11px]">旋转木马 · 单站大卡</span>
+              <div className="mx-3 flex items-center justify-between text-[10px] tabular-nums text-[#71767b]">
+                <span className="font-bold text-[#111827] text-[11px]">旋转木马 · 单站大卡</span>
                 <span className="tabular-nums">
                   {filteredTrucks.length === 0 ? '0 / 0' : `${Math.min(carouselIndex + 1, filteredTrucks.length)} / ${filteredTrucks.length}`}
                 </span>
               </div>
 
               {filteredTrucks.length === 0 ? (
-                <div className="mx-3 mt-2 bg-white border border-[#D3D1CB] rounded-xl p-6 text-center text-[12px] text-[#64748b]">
+                <div className="mx-3 mt-2 bg-white border border-[#D3D1CB] rounded-xl p-6 text-center text-[12px] text-[#71767b]">
                   无符合筛选条件的餐车站台
                 </div>
               ) : (
@@ -2008,7 +2008,7 @@ export default function App({
                   onClick={() => scrollCarouselBy(-1)}
                   aria-label="上一辆餐车"
                   disabled={carouselIndex <= 0}
-                  className="absolute left-0.5 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white/95 border border-[#D3D1CB] shadow-md flex items-center justify-center text-[#0f172a] disabled:opacity-25 disabled:pointer-events-none cursor-pointer"
+                  className="absolute left-0.5 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white/95 border border-[#D3D1CB] shadow-md flex items-center justify-center text-[#111827] disabled:opacity-25 disabled:pointer-events-none cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -2018,7 +2018,7 @@ export default function App({
                   onClick={() => scrollCarouselBy(1)}
                   aria-label="下一辆餐车"
                   disabled={carouselIndex >= filteredTrucks.length - 1}
-                  className="absolute right-0.5 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white/95 border border-[#D3D1CB] shadow-md flex items-center justify-center text-[#0f172a] disabled:opacity-25 disabled:pointer-events-none cursor-pointer"
+                  className="absolute right-0.5 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white/95 border border-[#D3D1CB] shadow-md flex items-center justify-center text-[#111827] disabled:opacity-25 disabled:pointer-events-none cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -2055,7 +2055,7 @@ export default function App({
                       type="button"
                       onClick={() => scrollCarouselTo(i)}
                       aria-label={`切换到 #${truck.id} 餐车`}
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${i === carouselIndex ? 'w-4 bg-[#006494]' : 'w-1.5 bg-[#D3D1CB]'}`}
+                      className={`h-1.5 rounded-full transition-all cursor-pointer ${i === carouselIndex ? 'w-4 bg-[#3f4a5b]' : 'w-1.5 bg-[#D3D1CB]'}`}
                     />
                   ))}
                 </div>
@@ -2070,29 +2070,29 @@ export default function App({
               {/* 矩阵标题 + 排序口径 */}
               <div className="flex items-end justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="tabular-nums text-[8px] uppercase tracking-[0.18em] text-[#94a3b8]">FLEET MATRIX</div>
+                  <div className="tabular-nums text-[8px] uppercase tracking-[0.18em] text-[#8a9096]">FLEET MATRIX</div>
                   <div className="flex items-baseline gap-1 min-w-0">
-                    <span className="text-[12.5px] font-bold text-[#0f172a]">车队矩阵</span>
-                    <span className="tabular-nums text-[10px] font-bold text-[#006494]">
+                    <span className="text-[12.5px] font-bold text-[#111827]">车队矩阵</span>
+                    <span className="tabular-nums text-[10px] font-bold text-[#3f4a5b]">
                       {String(filteredTrucks.length).padStart(2, '0')}
                     </span>
-                    <span className="text-[9px] text-[#94a3b8] truncate">
+                    <span className="text-[9px] text-[#8a9096] truncate">
                       站 / 按{sortMode === 'distance' ? '距离' : sortMode === 'queue' ? '排队' : sortMode === 'hours' ? '余时' : '起送'}
                     </span>
                   </div>
                 </div>
-                <div className="text-[8px] tabular-nums text-[#94a3b8] text-right leading-tight shrink-0">
+                <div className="text-[8px] tabular-nums text-[#8a9096] text-right leading-tight shrink-0">
                   <div>点击瓦片展开细则</div>
-                  <div className="text-[#cbd5e1]">TAP TO EXPAND</div>
+                  <div className="text-[#d3d1cb]">TAP TO EXPAND</div>
                 </div>
               </div>
 
               {/* 全队状态分布条（真实计数，宽度按占比） */}
-              <div className="mt-1.5 flex h-2 w-full overflow-hidden rounded-full border border-[#D3D1CB] bg-[#f1f5f9]">
+              <div className="mt-1.5 flex h-2 w-full overflow-hidden rounded-full border border-[#D3D1CB] bg-[#f6f6f4]">
                 {[
-                  { key: 'service' as const, color: 'bg-emerald-500' },
-                  { key: 'collaborative' as const, color: 'bg-sky-500' },
-                  { key: 'standby' as const, color: 'bg-slate-300' }
+                  { key: 'service' as const, color: 'bg-[#4d7a45]' },
+                  { key: 'collaborative' as const, color: 'bg-[#1c5598]' },
+                  { key: 'standby' as const, color: 'bg-[#D3D1CB]' }
                 ].map(seg => {
                   const n = trucks.filter(t => t.status === seg.key).length;
                   if (!n) return null;
@@ -2113,13 +2113,13 @@ export default function App({
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    className="mt-2 bg-white border border-[#D3D1CB] rounded-xl p-8 text-center text-[#64748b]"
+                    className="mt-2 bg-white border border-[#D3D1CB] rounded-xl p-8 text-center text-[#71767b]"
                   >
                     <p className="text-sm font-medium">无符合筛选条件的餐车站台</p>
                     <motion.button
                       whileTap={{ scale: 0.92 }}
                       onClick={() => { setSearchQuery(''); setActiveTab('all'); }}
-                      className="mt-2 text-xs text-[#006494] font-bold underline cursor-pointer"
+                      className="mt-2 text-xs text-[#3f4a5b] font-bold underline cursor-pointer"
                     >
                       重置筛选条件
                     </motion.button>
@@ -2190,12 +2190,12 @@ export default function App({
           }}
           title="CAN-BUS 2.0B 工控总线监视器"
           style={{ touchAction: 'manipulation' }}
-          className={`fixed left-3 z-40 w-8 h-8 rounded-full bg-[#0f172a]/90 backdrop-blur-md border border-[#1e3a5f] shadow-md flex items-center justify-center cursor-pointer ${
+          className={`fixed left-3 z-40 w-8 h-8 rounded-full bg-[#111827]/90 backdrop-blur-md border border-[#1e3a5f] shadow-md flex items-center justify-center cursor-pointer ${
             embedded ? 'bottom-[calc(var(--ur-bottom-nav-h,0px)+10px)]' : 'bottom-3'
           }`}
         >
-          <Activity className="w-4 h-4 text-sky-300" />
-          <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <Activity className="w-4 h-4 text-[#adc4dd]" />
+          <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[#7fae76] animate-pulse" />
         </motion.button>
         {/* END: HardwareBusBar */}
 
@@ -2220,20 +2220,20 @@ export default function App({
                   <div className="flex items-center space-x-2">
                     <motion.div 
                       whileHover={{ rotate: 10 }}
-                      className="w-8 h-8 rounded-lg bg-[#0f172a] text-sky-300 flex items-center justify-center tabular-nums font-bold text-xs"
+                      className="w-8 h-8 rounded-lg bg-[#111827] text-[#adc4dd] flex items-center justify-center tabular-nums font-bold text-xs"
                     >
                       #{selectedTruckForSpecs.id}
                     </motion.div>
                     <div>
-                      <h3 className="font-bold text-[14px] text-[#0f172a]">{selectedTruckForSpecs.name}</h3>
-                      <p className="text-[10px] tabular-nums text-[#64748b]">{selectedTruckForSpecs.specs.rtkCoord}</p>
+                      <h3 className="font-bold text-[14px] text-[#111827]">{selectedTruckForSpecs.name}</h3>
+                      <p className="text-[10px] tabular-nums text-[#71767b]">{selectedTruckForSpecs.specs.rtkCoord}</p>
                     </div>
                   </div>
                   <motion.button
                     whileHover={{ scale: 1.15, rotate: 90 }}
                     whileTap={{ scale: 0.85 }}
                     onClick={() => setSelectedTruckForSpecs(null)}
-                    className="p-1 rounded-lg hover:bg-gray-100 text-[#64748b] cursor-pointer"
+                    className="p-1 rounded-lg hover:bg-[#F6F6F4] text-[#71767b] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </motion.button>
@@ -2244,23 +2244,23 @@ export default function App({
                   {/* Power & Energy */}
                   <motion.div 
                     whileHover={{ scale: 1.01 }}
-                    className="bg-gray-50 border border-[#D3D1CB] p-2.5 rounded-xl"
+                    className="bg-[#FCFCFB] border border-[#D3D1CB] p-2.5 rounded-xl"
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="font-bold text-[#0f172a] flex items-center">
-                        <Zap className="w-3.5 h-3.5 text-amber-500 mr-1" /> 车载储能电网 (磷酸铁锂)
+                      <span className="font-bold text-[#111827] flex items-center">
+                        <Zap className="w-3.5 h-3.5 text-[#c26d00] mr-1" /> 车载储能电网 (磷酸铁锂)
                       </span>
-                      <TabularRollingCounter value={selectedTruckForSpecs.specs.batteryPercent} suffix="%" className="font-bold text-[#006494]" />
+                      <TabularRollingCounter value={selectedTruckForSpecs.specs.batteryPercent} suffix="%" className="font-bold text-[#3f4a5b]" />
                     </div>
-                    <div className="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden">
+                    <div className="w-full bg-[#E2E2DF] h-1.5 rounded-full overflow-hidden">
                       <motion.div 
                         initial={{ width: 0 }}
                         animate={{ width: `${selectedTruckForSpecs.specs.batteryPercent}%` }}
                         transition={{ duration: 0.8, ease: 'easeOut' }}
-                        className="bg-emerald-500 h-full rounded-full" 
+                        className="bg-[#4d7a45] h-full rounded-full" 
                       />
                     </div>
-                    <div className="mt-1 flex justify-between text-[10px] tabular-nums text-[#64748b]">
+                    <div className="mt-1 flex justify-between text-[10px] tabular-nums text-[#71767b]">
                       <span>总线电压: {selectedTruckForSpecs.specs.voltage}</span>
                       <span>预计可用: <TabularRollingCounter value={selectedTruckForSpecs.remainingHours} decimals={1} suffix=" 小时" /></span>
                     </div>
@@ -2269,42 +2269,42 @@ export default function App({
                   {/* Water Systems */}
                   <motion.div 
                     whileHover={{ scale: 1.01 }}
-                    className="bg-gray-50 border border-[#D3D1CB] p-2.5 rounded-xl"
+                    className="bg-[#FCFCFB] border border-[#D3D1CB] p-2.5 rounded-xl"
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="font-bold text-[#0f172a] flex items-center">
-                        <Droplet className="w-3.5 h-3.5 text-sky-600 mr-1" /> 食品级水箱与循环
-                        <span className="ml-2 text-[9px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-1 py-0.5">
+                      <span className="font-bold text-[#111827] flex items-center">
+                        <Droplet className="w-3.5 h-3.5 text-[#1a4d88] mr-1" /> 食品级水箱与循环
+                        <span className="ml-2 text-[9px] font-bold text-[#8f4d00] bg-[#fdf6e3] border border-[#ecd9a8] rounded-lg px-1 py-0.5">
                           演示数据
                         </span>
                       </span>
                     </div>
                     <div className="grid grid-cols-2 gap-2 text-[10px]">
                       <div>
-                        <div className="flex justify-between text-[#64748b]">
+                        <div className="flex justify-between text-[#71767b]">
                           <span>净水储存</span>
-                          <TabularRollingCounter value={selectedTruckForSpecs.specs.cleanWater} suffix="%" className="font-bold text-[#0f172a]" />
+                          <TabularRollingCounter value={selectedTruckForSpecs.specs.cleanWater} suffix="%" className="font-bold text-[#111827]" />
                         </div>
-                        <div className="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden mt-0.5">
+                        <div className="w-full bg-[#E2E2DF] h-1.5 rounded-full overflow-hidden mt-0.5">
                           <motion.div 
                             initial={{ width: 0 }}
                             animate={{ width: `${selectedTruckForSpecs.specs.cleanWater}%` }}
                             transition={{ duration: 0.8 }}
-                            className="bg-sky-500 h-full" 
+                            className="bg-[#1c5598] h-full" 
                           />
                         </div>
                       </div>
                       <div>
-                        <div className="flex justify-between text-[#64748b]">
+                        <div className="flex justify-between text-[#71767b]">
                           <span>灰水负荷</span>
-                          <TabularRollingCounter value={selectedTruckForSpecs.specs.grayWater} suffix="%" className="font-bold text-[#0f172a]" />
+                          <TabularRollingCounter value={selectedTruckForSpecs.specs.grayWater} suffix="%" className="font-bold text-[#111827]" />
                         </div>
-                        <div className="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden mt-0.5">
+                        <div className="w-full bg-[#E2E2DF] h-1.5 rounded-full overflow-hidden mt-0.5">
                           <motion.div 
                             initial={{ width: 0 }}
                             animate={{ width: `${selectedTruckForSpecs.specs.grayWater}%` }}
                             transition={{ duration: 0.8 }}
-                            className="bg-amber-500 h-full" 
+                            className="bg-[#c26d00] h-full" 
                           />
                         </div>
                       </div>
@@ -2312,30 +2312,30 @@ export default function App({
                   </motion.div>
 
                   {/* Temperature HUD */}
-                  <div className="bg-gray-50 border border-[#D3D1CB] p-2.5 rounded-xl">
-                    <span className="font-bold text-[#0f172a] flex items-center mb-1.5">
-                      <Thermometer className="w-3.5 h-3.5 text-rose-500 mr-1" /> 厨房设备温控遥测
-                      <span className="ml-2 text-[9px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-1 py-0.5">
+                  <div className="bg-[#FCFCFB] border border-[#D3D1CB] p-2.5 rounded-xl">
+                    <span className="font-bold text-[#111827] flex items-center mb-1.5">
+                      <Thermometer className="w-3.5 h-3.5 text-[#ba1a1a] mr-1" /> 厨房设备温控遥测
+                      <span className="ml-2 text-[9px] font-bold text-[#8f4d00] bg-[#fdf6e3] border border-[#ecd9a8] rounded-lg px-1 py-0.5">
                         演示数据 · 未接入真实传感器
                       </span>
                     </span>
                     <div className="grid grid-cols-3 gap-1.5 text-center tabular-nums">
                       {[
-                        { label: '冷冻温控', val: selectedTruckForSpecs.specs.freezerTemp, col: 'text-sky-700' },
-                        { label: '恒温保鲜', val: selectedTruckForSpecs.specs.fridgeTemp, col: 'text-emerald-700' },
-                        { label: '炙烤中心', val: selectedTruckForSpecs.specs.grillTemp, col: 'text-amber-600' }
+                        { label: '冷冻温控', val: selectedTruckForSpecs.specs.freezerTemp, col: 'text-[#174578]' },
+                        { label: '恒温保鲜', val: selectedTruckForSpecs.specs.fridgeTemp, col: 'text-[#244c35]' },
+                        { label: '炙烤中心', val: selectedTruckForSpecs.specs.grillTemp, col: 'text-[#a85b00]' }
                       ].map((item, i) => (
                         <motion.div 
                           key={i}
                           whileHover={{ y: -2 }}
                           className="bg-white border border-[#D3D1CB] p-1.5 rounded-xl"
                         >
-                          <span className="text-[9px] text-[#64748b] block">{item.label}</span>
+                          <span className="text-[9px] text-[#71767b] block">{item.label}</span>
                           <span className={`font-bold ${item.col}`}>{item.val}</span>
                         </motion.div>
                       ))}
                     </div>
-                    <div className="mt-1 text-[10px] text-[#64748b] flex justify-between">
+                    <div className="mt-1 text-[10px] text-[#71767b] flex justify-between">
                       <span>抽风风量: {selectedTruckForSpecs.specs.exhaustAir}</span>
                       <span>
                         差分北斗卫星: <TabularRollingCounter value={selectedTruckForSpecs.specs.satellites} suffix=" 颗锁定" />
@@ -2353,7 +2353,7 @@ export default function App({
                           handleSetBaseline(selectedTruckForSpecs.id);
                           setSelectedTruckForSpecs(null);
                         }}
-                        className="flex-1 bg-white border border-[#006494] text-[#006494] py-2 rounded-lg font-bold hover:bg-sky-50 text-[11px] cursor-pointer"
+                        className="flex-1 bg-white border border-[#3f4a5b] text-[#3f4a5b] py-2 rounded-lg font-bold hover:bg-[#eef3fa] text-[11px] cursor-pointer"
                       >
                         设为当前调度基准
                       </motion.button>
@@ -2394,22 +2394,22 @@ export default function App({
               >
                 <div className="flex items-center justify-between border-b border-[#D3D1CB] pb-2 mb-3">
                   <div className="flex items-center space-x-1.5">
-                    <ArrowRightLeft className="w-4 h-4 text-[#006494]" />
-                    <h3 className="font-bold text-[13px] text-[#0f172a]">跨站蜂窝协同转单</h3>
+                    <ArrowRightLeft className="w-4 h-4 text-[#3f4a5b]" />
+                    <h3 className="font-bold text-[13px] text-[#111827]">跨站蜂窝协同转单</h3>
                   </div>
                   <motion.button 
                     whileHover={{ scale: 1.15 }}
                     whileTap={{ scale: 0.85 }}
                     onClick={() => setTransferOrderTruck(null)} 
-                    className="text-[#64748b] hover:text-[#0f172a] cursor-pointer"
+                    className="text-[#71767b] hover:text-[#111827] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </motion.button>
                 </div>
 
-                <p className="text-[11px] text-[#64748b] mb-3">
-                  <span className="font-bold text-[#0f172a]">#{transferOrderTruck.id} {transferOrderTruck.name}</span> 排队
-                  <span className="tabular-nums font-bold text-amber-700"> {transferOrderTruck.queueCount} </span>单 · 选择目标车分流：
+                <p className="text-[11px] text-[#71767b] mb-3">
+                  <span className="font-bold text-[#111827]">#{transferOrderTruck.id} {transferOrderTruck.name}</span> 排队
+                  <span className="tabular-nums font-bold text-[#8f4d00]"> {transferOrderTruck.queueCount} </span>单 · 选择目标车分流：
                 </p>
 
                 <div className="space-y-2 mb-4">
@@ -2418,21 +2418,21 @@ export default function App({
                     .map(target => (
                       <motion.button
                         key={target.id}
-                        whileHover={{ scale: 1.02, x: 2, borderColor: '#006494' }}
+                        whileHover={{ scale: 1.02, x: 2, borderColor: '#3f4a5b' }}
                         whileTap={{ scale: 0.95 }}
                         onClick={() => handleExecuteTransfer(transferOrderTruck.id, target.id)}
-                        className="w-full p-2 border border-[#D3D1CB] rounded-lg hover:bg-sky-50/40 text-left transition-colors flex items-center justify-between group cursor-pointer"
+                        className="w-full p-2 border border-[#D3D1CB] rounded-lg hover:bg-[#eef3fa]/40 text-left transition-colors flex items-center justify-between group cursor-pointer"
                       >
                         <div>
                           <div className="flex items-center space-x-1.5">
-                            <span className="tabular-nums text-xs font-bold text-[#006494]">#{target.id}</span>
-                            <span className="text-[12px] font-semibold text-[#0f172a]">{target.name}</span>
+                            <span className="tabular-nums text-xs font-bold text-[#3f4a5b]">#{target.id}</span>
+                            <span className="text-[12px] font-semibold text-[#111827]">{target.name}</span>
                           </div>
-                          <div className="text-[10px] text-[#64748b] mt-0.5">
+                          <div className="text-[10px] text-[#71767b] mt-0.5">
                             相对间距: {target.distanceKm}km · 现存排队: {target.queueCount}单
                           </div>
                         </div>
-                        <span className="text-[11px] font-bold text-[#006494] group-hover:underline">
+                        <span className="text-[11px] font-bold text-[#3f4a5b] group-hover:underline">
                           导流转入 →
                         </span>
                       </motion.button>
@@ -2442,7 +2442,7 @@ export default function App({
                 <motion.button
                   whileTap={{ scale: 0.96 }}
                   onClick={() => setTransferOrderTruck(null)}
-                  className="w-full bg-gray-100 text-[#64748b] py-2 rounded-lg text-xs font-medium hover:bg-gray-200 cursor-pointer"
+                  className="w-full bg-[#F6F6F4] text-[#71767b] py-2 rounded-lg text-xs font-medium hover:bg-[#E2E2DF] cursor-pointer"
                 >
                   取消转单
                 </motion.button>
@@ -2469,17 +2469,17 @@ export default function App({
               >
                 <div className="flex items-center justify-between border-b border-[#D3D1CB] pb-2.5 mb-3">
                   <div className="flex items-center space-x-2">
-                    <UtensilsCrossed className="w-4 h-4 text-[#006494]" />
+                    <UtensilsCrossed className="w-4 h-4 text-[#3f4a5b]" />
                     <div>
-                      <h3 className="font-bold text-[14px] text-[#0f172a]">呼叫主厨备餐通道</h3>
-                      <span className="text-[10px] tabular-nums text-[#64748b]">目标站台: #{orderModalTruck.id} {orderModalTruck.name}</span>
+                      <h3 className="font-bold text-[14px] text-[#111827]">呼叫主厨备餐通道</h3>
+                      <span className="text-[10px] tabular-nums text-[#71767b]">目标站台: #{orderModalTruck.id} {orderModalTruck.name}</span>
                     </div>
                   </div>
                   <motion.button 
                     whileHover={{ scale: 1.15, rotate: 90 }}
                     whileTap={{ scale: 0.85 }}
                     onClick={() => setOrderModalTruck(null)} 
-                    className="text-[#64748b] hover:text-[#0f172a] cursor-pointer"
+                    className="text-[#71767b] hover:text-[#111827] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </motion.button>
@@ -2492,11 +2492,11 @@ export default function App({
                       <motion.div
                         key={item.id}
                         whileHover={{ scale: 1.01 }}
-                        className="flex items-center justify-between p-2 border border-[#D3D1CB] rounded-xl bg-gray-50/60"
+                        className="flex items-center justify-between p-2 border border-[#D3D1CB] rounded-xl bg-[#FCFCFB]/60"
                       >
                         <div>
-                          <div className="text-[12px] font-bold text-[#0f172a]">{item.name}</div>
-                          <div className="text-[10px] text-[#64748b] tabular-nums">
+                          <div className="text-[12px] font-bold text-[#111827]">{item.name}</div>
+                          <div className="text-[10px] text-[#71767b] tabular-nums">
                             <span className="font-amount">¥{item.price}</span> · 库存: {item.stock > 0 ? `${item.stock}份` : '售罄'}
                           </div>
                         </div>
@@ -2511,7 +2511,7 @@ export default function App({
                                 [item.id]: Math.max(0, (prev[item.id] || 0) - 1)
                               }));
                             }}
-                            className="w-6 h-6 border border-[#D3D1CB] rounded-lg flex items-center justify-center text-[#0f172a] disabled:opacity-30 bg-white cursor-pointer"
+                            className="w-6 h-6 border border-[#D3D1CB] rounded-lg flex items-center justify-center text-[#111827] disabled:opacity-30 bg-white cursor-pointer"
                           >
                             <Minus className="w-3 h-3" />
                           </motion.button>
@@ -2526,7 +2526,7 @@ export default function App({
                                 [item.id]: (prev[item.id] || 0) + 1
                               }));
                             }}
-                            className="w-6 h-6 border border-[#D3D1CB] rounded-lg flex items-center justify-center text-white bg-[#006494] disabled:opacity-30 shadow-xs cursor-pointer"
+                            className="w-6 h-6 border border-[#D3D1CB] rounded-lg flex items-center justify-center text-white bg-[#3f4a5b] disabled:opacity-30 shadow-xs cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
                           </motion.button>
@@ -2543,15 +2543,15 @@ export default function App({
                     placeholder="备注（如：少冰、外带）"
                     value={orderNotes}
                     onChange={e => setOrderNotes(e.target.value)}
-                    className="w-full bg-white border border-[#D3D1CB] rounded-lg px-2.5 py-1.5 text-[11px] placeholder:text-[#94a3b8] focus:outline-none focus:ring-1 focus:ring-sky-600"
+                    className="w-full bg-white border border-[#D3D1CB] rounded-lg px-2.5 py-1.5 text-[11px] placeholder:text-[#8a9096] focus:outline-none focus:ring-1 focus:ring-[#1a4d88]"
                   />
                 </div>
 
                 {/* Submit Button */}
                 <div className="flex items-center justify-between pt-2 border-t border-[#D3D1CB]">
                   <div className="text-[12px] tabular-nums">
-                    <span className="text-[#64748b]">合计: </span>
-                    <span className="font-bold text-[#006494] text-base font-amount">
+                    <span className="text-[#71767b]">合计: </span>
+                    <span className="font-bold text-[#3f4a5b] text-base font-amount">
                       ¥{Object.entries(orderCart).reduce((sum, [id, count]) => {
                         const item = orderModalTruck.menu.find(m => m.id === id);
                         return sum + (item ? item.price * count : 0);
@@ -2586,59 +2586,59 @@ export default function App({
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.88, opacity: 0 }}
                 transition={{ type: 'spring', stiffness: 360, damping: 25 }}
-                className="w-full max-w-sm bg-[#0e171b] border border-[#1e3a5f] text-sky-300 rounded-xl shadow-2xl p-4 tabular-nums text-[11px]"
+                className="w-full max-w-sm bg-[#0e171b] border border-[#1e3a5f] text-[#adc4dd] rounded-xl shadow-2xl p-4 tabular-nums text-[11px]"
               >
                 <div className="flex items-center justify-between border-b border-[#1e3a5f] pb-2 mb-3">
                   <div className="flex items-center space-x-2 text-white">
-                    <Radio className="w-4 h-4 text-sky-400 animate-pulse" />
+                    <Radio className="w-4 h-4 text-[#7f9fc4] animate-pulse" />
                     <span className="font-bold text-[13px]">CAN-BUS 2.0B 工控总线监视器</span>
                   </div>
                   <motion.button 
                     whileHover={{ scale: 1.15 }}
                     whileTap={{ scale: 0.85 }}
                     onClick={() => setShowBusDiagnostics(false)} 
-                    className="text-sky-400 hover:text-white cursor-pointer"
+                    className="text-[#7f9fc4] hover:text-white cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </motion.button>
                 </div>
 
                 <div className="space-y-2 text-[10px]">
-                  <div className="flex justify-between border-b border-sky-900/40 pb-1">
-                    <span className="text-slate-400">通信波特率:</span>
+                  <div className="flex justify-between border-b border-[#113258]/40 pb-1">
+                    <span className="text-[#A8A6A1]">通信波特率:</span>
                     <span className="text-white font-bold">500 kbps (ISO 11898)</span>
                   </div>
-                  <div className="flex justify-between border-b border-sky-900/40 pb-1">
-                    <span className="text-slate-400">总线负载率:</span>
-                    <span className="text-emerald-400 font-bold">28.4% (极低碰撞)</span>
+                  <div className="flex justify-between border-b border-[#113258]/40 pb-1">
+                    <span className="text-[#A8A6A1]">总线负载率:</span>
+                    <span className="text-[#7fae76] font-bold">28.4% (极低碰撞)</span>
                   </div>
-                  <div className="flex justify-between border-b border-sky-900/40 pb-1">
-                    <span className="text-slate-400">错误帧计数 (TEC/REC):</span>
+                  <div className="flex justify-between border-b border-[#113258]/40 pb-1">
+                    <span className="text-[#A8A6A1]">错误帧计数 (TEC/REC):</span>
                     <span className="text-white">0 / 0 (健康)</span>
                   </div>
-                  <div className="flex justify-between border-b border-sky-900/40 pb-1">
-                    <span className="text-slate-400">5G双工遥测时延:</span>
-                    <span className="text-sky-300 font-bold"><TelemetryNumber value={latencyMs} suffix=" ms" /></span>
+                  <div className="flex justify-between border-b border-[#113258]/40 pb-1">
+                    <span className="text-[#A8A6A1]">5G双工遥测时延:</span>
+                    <span className="text-[#adc4dd] font-bold"><TelemetryNumber value={latencyMs} suffix=" ms" /></span>
                   </div>
                   <div className="flex justify-between pb-1">
-                    <span className="text-slate-400">RTK 载波差分解:</span>
-                    <span className="text-emerald-400 font-bold">FIXED (32 Sats)</span>
+                    <span className="text-[#A8A6A1]">RTK 载波差分解:</span>
+                    <span className="text-[#7fae76] font-bold">FIXED (32 Sats)</span>
                   </div>
                 </div>
 
                 {/* Simulated hex stream */}
-                <div className="mt-3 bg-[#080d10] p-2 border border-sky-900/60 rounded-lg text-[9px] text-sky-400/90 leading-tight">
+                <div className="mt-3 bg-[#080d10] p-2 border border-[#113258]/60 rounded-lg text-[9px] text-[#7f9fc4]/90 leading-tight">
                   <div>[0x07E8] 08 04 41 0C 1A F8 00 00 | RPM:OK</div>
                   <div>[0x07E9] 08 03 41 05 5B 00 00 00 | TEMP:240C</div>
                   <div>[0x018F] 08 82 12 F0 11 00 00 00 | RTK:LOCK</div>
-                  <div className="text-emerald-400">[0x00F4] 08 00 00 00 00 00 00 00 | 5G:SYNCED</div>
+                  <div className="text-[#7fae76]">[0x00F4] 08 00 00 00 00 00 00 00 | 5G:SYNCED</div>
                 </div>
 
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.94 }}
                   onClick={() => setShowBusDiagnostics(false)}
-                  className="mt-3 w-full bg-[#163640] hover:bg-[#1f4c5a] text-sky-200 py-1.5 rounded-lg text-xs font-bold cursor-pointer"
+                  className="mt-3 w-full bg-[#163640] hover:bg-[#1f4c5a] text-[#c9d8ec] py-1.5 rounded-lg text-xs font-bold cursor-pointer"
                 >
                   关闭监视台
                 </motion.button>

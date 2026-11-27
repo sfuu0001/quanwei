@@ -41,14 +41,14 @@ export const CartCouponModal: React.FC<CartCouponModalProps> = ({
       <div className="sheet-panel-enter w-full max-w-[430px] bg-white/92 backdrop-blur-xl rounded-t-3xl sm:rounded-2xl border border-black/[0.08] shadow-[0_24px_56px_-16px_rgba(20,20,19,0.28)] overflow-hidden flex flex-col max-h-[85vh]">
         <div className="px-4 py-3 border-b border-black/[0.06] flex items-center justify-between gap-2 bg-white/60">
           <div className="flex items-center gap-2">
-            <Ticket className="w-4 h-4 text-emerald-700" />
+            <Ticket className="w-4 h-4 text-[#244c35]" />
             <h3 className="text-sm font-black text-[#141413]">选择或兑换优惠券</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="关闭优惠券选择"
-            className="w-8 h-8 rounded-xl hover:bg-[#f4f4f5] flex items-center justify-center text-neutral-500 cursor-pointer transition"
+            className="w-8 h-8 rounded-xl hover:bg-[#f4f4f5] flex items-center justify-center text-[#8A9096] cursor-pointer transition"
           >
             <X className="w-4 h-4" />
           </button>
@@ -57,18 +57,18 @@ export const CartCouponModal: React.FC<CartCouponModalProps> = ({
         {/* 兑换码输入 */}
         <form onSubmit={handleSubmit} className="p-3 border-b border-black/[0.06] bg-[#fafafa]/70 flex items-center gap-2">
           <div className="flex-1 h-10 bg-white/90 border border-black/[0.08] focus-within:border-[#141413] rounded-xl px-3 flex items-center gap-2">
-            <Tag className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+            <Tag className="w-3.5 h-3.5 text-[#A8A6A1] shrink-0" />
             <input
               type="text"
               value={codeInput}
               onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
               placeholder="输入券码如 UR-FREESHIP / UR-VIP5"
-              className="w-full bg-transparent text-xs font-bold text-[#141413] placeholder:font-sans placeholder:font-normal placeholder:text-neutral-400 outline-none uppercase"
+              className="w-full bg-transparent text-xs font-bold text-[#141413] placeholder:font-sans placeholder:font-normal placeholder:text-[#A8A6A1] outline-none uppercase"
             />
           </div>
           <button
             type="submit"
-            className="h-10 px-4 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-xs font-bold shrink-0 cursor-pointer transition active:scale-95"
+            className="h-10 px-4 rounded-xl bg-[#141413] hover:bg-[#37352F] text-white text-xs font-bold shrink-0 cursor-pointer transition active:scale-95"
           >
             兑换
           </button>
@@ -85,11 +85,11 @@ export const CartCouponModal: React.FC<CartCouponModalProps> = ({
             className={`w-full px-3.5 py-2.5 rounded-xl border text-left flex items-center justify-between text-xs font-bold cursor-pointer tap-feedback ${
               selectedCouponId === null
                 ? 'border-[#141413] bg-[#f4f4f5]/80 text-[#141413]'
-                : 'border-black/[0.07] bg-white/80 hover:bg-white text-neutral-600'
+                : 'border-black/[0.07] bg-white/80 hover:bg-white text-[#71767B]'
             }`}
           >
             <span>不使用优惠券</span>
-            {selectedCouponId === null && <Check className="check-pop w-4 h-4 text-emerald-600" />}
+            {selectedCouponId === null && <Check className="check-pop w-4 h-4 text-[#2b593f]" />}
           </button>
 
           {availableCoupons.map((rec, idx) => {
@@ -111,20 +111,20 @@ export const CartCouponModal: React.FC<CartCouponModalProps> = ({
                   !eligible
                     ? 'border-black/[0.05] bg-[#f4f4f5]/60 opacity-55 cursor-not-allowed'
                     : isSelected
-                      ? 'border-[#141413] bg-emerald-50/45 cursor-pointer'
+                      ? 'border-[#141413] bg-[#edf3ec]/45 cursor-pointer'
                       : 'border-black/[0.07] bg-white/85 hover:bg-white cursor-pointer'
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-14 h-12 rounded-xl obsidian-mesh obsidian-sheen-container text-white flex flex-col items-center justify-center shrink-0">
-                    <span className="text-sm font-black text-amber-300 tabular-nums">
+                    <span className="text-sm font-black text-[#dcbd7e] tabular-nums">
                       {c.couponType === 'discount_percent'
                         ? `${(c.discountValue * 10).toFixed(1)}折`
                         : c.couponType === 'delivery_free'
                           ? '免运'
                           : `¥${c.discountValue}`}
                     </span>
-                    <span className="text-[9px] text-neutral-300 tabular-nums">
+                    <span className="text-[9px] text-[#D3D1CB] tabular-nums">
                       {c.minSpend === 0 ? '无门槛' : `满¥${c.minSpend}`}
                     </span>
                   </div>
@@ -133,11 +133,11 @@ export const CartCouponModal: React.FC<CartCouponModalProps> = ({
                     <div className="text-xs font-extrabold text-[#141413] truncate">
                       {c.title}
                     </div>
-                    <div className="text-[11px] text-neutral-500 truncate">
+                    <div className="text-[11px] text-[#8A9096] truncate">
                       {c.code} · {c.timeSlotLabel || '全天可用'}
                     </div>
                     {!eligible && (
-                      <div className="text-[10px] font-bold text-amber-700 tabular-nums">
+                      <div className="text-[10px] font-bold text-[#8f4d00] tabular-nums">
                         还差 ¥{(c.minSpend - itemsSubtotal).toFixed(2)} 可用
                       </div>
                     )}
@@ -145,7 +145,7 @@ export const CartCouponModal: React.FC<CartCouponModalProps> = ({
                 </div>
 
                 {isSelected && (
-                  <span className="check-pop w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                  <span className="check-pop w-6 h-6 rounded-lg bg-[#2b593f] text-white flex items-center justify-center shrink-0">
                     <Check className="w-3.5 h-3.5" strokeWidth={2.6} />
                   </span>
                 )}
@@ -201,14 +201,14 @@ export const CartRemarkModal: React.FC<CartRemarkModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="关闭备注弹层"
-            className="w-8 h-8 rounded-xl hover:bg-[#f4f4f5] flex items-center justify-center text-neutral-500 cursor-pointer transition"
+            className="w-8 h-8 rounded-xl hover:bg-[#f4f4f5] flex items-center justify-center text-[#8A9096] cursor-pointer transition"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="p-4 space-y-3">
-          <div className="text-[11px] text-neutral-500">
+          <div className="text-[11px] text-[#8A9096]">
             此备注作用于整笔订单（后厨联 + 骑手联同步展示），单品规格请在菜品明细中核对。
           </div>
 
@@ -218,11 +218,11 @@ export const CartRemarkModal: React.FC<CartRemarkModalProps> = ({
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="例如：全部免葱，黑椒酱单独分装..."
-            className="w-full p-3 rounded-xl border border-black/[0.08] bg-[#f5f5f5]/90 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 text-xs text-[#141413] outline-none resize-none transition"
+            className="w-full p-3 rounded-xl border border-black/[0.08] bg-[#f5f5f5]/90 focus:bg-white focus:border-[#2b593f] focus:ring-2 focus:ring-[#2b593f]/15 text-xs text-[#141413] outline-none resize-none transition"
           />
 
           <div className="space-y-1.5">
-            <div className="text-[11px] font-bold text-neutral-600">常用快速标签</div>
+            <div className="text-[11px] font-bold text-[#71767B]">常用快速标签</div>
             <div className="flex flex-wrap gap-1.5">
               {CART_REMARK_PRESETS.map((tag, idx) => (
                 <button
@@ -243,7 +243,7 @@ export const CartRemarkModal: React.FC<CartRemarkModalProps> = ({
           <button
             type="button"
             onClick={() => setDraft('')}
-            className="h-9 px-3 rounded-xl border border-black/[0.08] bg-white/90 hover:bg-[#f4f4f5] text-xs font-bold text-neutral-600 cursor-pointer tap-feedback"
+            className="h-9 px-3 rounded-xl border border-black/[0.08] bg-white/90 hover:bg-[#f4f4f5] text-xs font-bold text-[#71767B] cursor-pointer tap-feedback"
           >
             清空文本
           </button>
@@ -253,7 +253,7 @@ export const CartRemarkModal: React.FC<CartRemarkModalProps> = ({
               onSave(draft.trim());
               onClose();
             }}
-            className="h-9 px-4 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-xs font-bold cursor-pointer tap-feedback"
+            className="h-9 px-4 rounded-xl bg-[#141413] hover:bg-[#37352F] text-white text-xs font-bold cursor-pointer tap-feedback"
           >
             确认保存
           </button>
@@ -281,12 +281,12 @@ export const ClearCartConfirmModal: React.FC<ClearCartConfirmModalProps> = ({
     <div className="modal-backdrop-enter fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="dialog-card-enter w-full max-w-[360px] bg-white/92 backdrop-blur-xl rounded-2xl border border-black/[0.08] shadow-[0_24px_56px_-16px_rgba(20,20,19,0.28)] p-4 space-y-3.5">
         <div className="flex items-start gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-red-50 border border-red-200 text-red-600 flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-[#fdf0ef] border border-[#f0c9c6] text-[#a01616] flex items-center justify-center shrink-0">
             <Trash2 className="w-4 h-4" />
           </div>
           <div className="space-y-1">
             <h3 className="text-sm font-black text-[#141413]">确认清空清单？</h3>
-            <p className="text-xs text-neutral-500 leading-relaxed">
+            <p className="text-xs text-[#8A9096] leading-relaxed">
               清空后所有已选菜品和定制选项将被移除，需要重新挑选餐品。
             </p>
           </div>
@@ -306,7 +306,7 @@ export const ClearCartConfirmModal: React.FC<ClearCartConfirmModalProps> = ({
               onConfirm();
               onClose();
             }}
-            className="h-10 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer tap-feedback"
+            className="h-10 rounded-xl bg-[#a01616] hover:bg-[#881313] text-white text-xs font-bold cursor-pointer tap-feedback"
           >
             确认清空
           </button>
@@ -341,14 +341,14 @@ export const CartAddressModal: React.FC<CartAddressModalProps> = ({
       <div className="sheet-panel-enter w-full max-w-[430px] bg-white/92 backdrop-blur-xl rounded-t-3xl sm:rounded-2xl border border-black/[0.08] shadow-[0_24px_56px_-16px_rgba(20,20,19,0.28)] overflow-hidden flex flex-col max-h-[80vh]">
         <div className="px-4 py-3 border-b border-black/[0.06] flex items-center justify-between gap-2 bg-white/60">
           <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-emerald-700" />
+            <MapPin className="w-4 h-4 text-[#244c35]" />
             <h3 className="text-sm font-black text-[#141413]">选择收货地址</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="关闭地址选择"
-            className="w-8 h-8 rounded-xl hover:bg-[#f4f4f5] flex items-center justify-center text-neutral-500 cursor-pointer transition"
+            className="w-8 h-8 rounded-xl hover:bg-[#f4f4f5] flex items-center justify-center text-[#8A9096] cursor-pointer transition"
           >
             <X className="w-4 h-4" />
           </button>
@@ -368,17 +368,17 @@ export const CartAddressModal: React.FC<CartAddressModalProps> = ({
                 }}
                 className={`stagger-card-enter card-hover-lift tap-feedback w-full p-3 rounded-2xl border text-left flex items-start justify-between gap-2.5 cursor-pointer ${
                   active
-                    ? 'border-[#141413] bg-emerald-50/40'
+                    ? 'border-[#141413] bg-[#edf3ec]/40'
                     : 'border-black/[0.07] bg-white/85 hover:bg-white'
                 }`}
               >
                 <div className="min-w-0 space-y-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] font-bold text-emerald-700">[{addr.tag}]</span>
+                    <span className="text-[11px] font-bold text-[#244c35]">[{addr.tag}]</span>
                     <span className="text-xs font-extrabold text-[#141413]">{addr.address}</span>
                   </div>
-                  <div className="text-[11px] text-neutral-600">{addr.detail}</div>
-                  <div className="text-[11px] text-neutral-500 tabular-nums">
+                  <div className="text-[11px] text-[#71767B]">{addr.detail}</div>
+                  <div className="text-[11px] text-[#8A9096] tabular-nums">
                     {addr.name} · {addr.phone}
                   </div>
                 </div>
@@ -393,7 +393,7 @@ export const CartAddressModal: React.FC<CartAddressModalProps> = ({
         </div>
 
         <div className="px-4 py-3 border-t border-black/[0.06] bg-[#fafafa]/75 flex items-center justify-between gap-2">
-          <span className="text-[11px] text-neutral-500">同步来自「资料设置 · 常用地址」</span>
+          <span className="text-[11px] text-[#8A9096]">同步来自「资料设置 · 常用地址」</span>
           <button
             type="button"
             onClick={() => {

@@ -57,13 +57,13 @@ export const FeishuMessageActions: React.FC<FeishuMessageActionsProps> = ({
 
   return (
     <div
-      className={`flex items-center gap-0.5 bg-white/90 backdrop-blur-xl px-2 py-1 rounded-full shadow-lg shadow-black/10 border border-neutral-200/80 ring-1 ring-black/5 text-neutral-600 animate-in fade-in zoom-in-95 duration-fast z-30 ${
+      className={`flex items-center gap-0.5 bg-white/90 backdrop-blur-xl px-2 py-1 rounded-full shadow-lg shadow-black/10 border border-[#E2E2DF]/80 ring-1 ring-black/5 text-[#71767B] animate-in fade-in zoom-in-95 duration-fast z-30 ${
         isSelf ? 'origin-bottom-right' : 'origin-bottom-left'
       }`}
       onClick={(e) => e.stopPropagation()}
     >
       {/* 快捷表情表态按钮群 */}
-      <div className="flex items-center gap-0.5 pr-1 border-r border-neutral-200/80">
+      <div className="flex items-center gap-0.5 pr-1 border-r border-[#E2E2DF]/80">
         {QUICK_EMOJIS.map((emoji) => {
           const hasReacted = message.reactions?.[emoji]?.includes(activeRole);
           return (
@@ -72,7 +72,7 @@ export const FeishuMessageActions: React.FC<FeishuMessageActionsProps> = ({
               type="button"
               onClick={() => onToggleReaction(message.id, emoji)}
               className={`w-6 h-6 rounded-full flex items-center justify-center text-xs transition cursor-pointer hover:scale-125 active:scale-95 ${
-                hasReacted ? 'bg-amber-100/90 ring-1 ring-amber-400/80' : 'hover:bg-neutral-100/80'
+                hasReacted ? 'bg-[#f7e9c9]/90 ring-1 ring-[#c99b3a]/80' : 'hover:bg-[#F6F6F4]/80'
               }`}
               title={`表态 ${emoji}`}
             >
@@ -86,7 +86,7 @@ export const FeishuMessageActions: React.FC<FeishuMessageActionsProps> = ({
       <button
         type="button"
         onClick={() => onQuoteReply(message)}
-        className="w-6 h-6 rounded-md hover:bg-neutral-100/80 flex items-center justify-center text-neutral-600 hover:text-neutral-900 transition cursor-pointer"
+        className="w-6 h-6 rounded-md hover:bg-[#F6F6F4]/80 flex items-center justify-center text-[#71767B] hover:text-[#111827] transition cursor-pointer"
         title="引用回复"
       >
         <CornerUpLeft className="w-3.5 h-3.5 stroke-[1.5]" />
@@ -97,7 +97,7 @@ export const FeishuMessageActions: React.FC<FeishuMessageActionsProps> = ({
         <button
           type="button"
           onClick={() => onRecallMessage(message)}
-          className="w-6 h-6 rounded-md hover:bg-rose-50/90 flex items-center justify-center text-neutral-500 hover:text-rose-600 transition cursor-pointer"
+          className="w-6 h-6 rounded-md hover:bg-[#fdf0ef]/90 flex items-center justify-center text-[#8A9096] hover:text-[#a01616] transition cursor-pointer"
           title="撤回消息 (2分钟内)"
         >
           <RotateCcw className="w-3.5 h-3.5 stroke-[1.5]" />
@@ -108,7 +108,7 @@ export const FeishuMessageActions: React.FC<FeishuMessageActionsProps> = ({
       <button
         type="button"
         onClick={() => onOpenReadReceipt(message)}
-        className="w-6 h-6 rounded-md hover:bg-neutral-100/80 flex items-center justify-center text-neutral-600 hover:text-neutral-900 transition cursor-pointer"
+        className="w-6 h-6 rounded-md hover:bg-[#F6F6F4]/80 flex items-center justify-center text-[#71767B] hover:text-[#111827] transition cursor-pointer"
         title="已读/未读明细"
       >
         <Eye className="w-3.5 h-3.5 stroke-[1.5]" />
@@ -118,11 +118,11 @@ export const FeishuMessageActions: React.FC<FeishuMessageActionsProps> = ({
       <button
         type="button"
         onClick={handleCopy}
-        className="w-6 h-6 rounded-md hover:bg-neutral-100/80 flex items-center justify-center text-neutral-600 hover:text-neutral-900 transition cursor-pointer"
+        className="w-6 h-6 rounded-md hover:bg-[#F6F6F4]/80 flex items-center justify-center text-[#71767B] hover:text-[#111827] transition cursor-pointer"
         title="复制消息"
       >
         {copied ? (
-          <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[2]" />
+          <Check className="w-3.5 h-3.5 text-[#2b593f] stroke-[2]" />
         ) : (
           <Copy className="w-3.5 h-3.5 stroke-[1.5]" />
         )}
@@ -156,8 +156,8 @@ export const FeishuReactionsRow: React.FC<FeishuReactionsRowProps> = ({
             onClick={() => onToggleReaction(emoji)}
             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs tabular-nums transition cursor-pointer border shadow-2xs backdrop-blur-xs ${
               hasReacted
-                ? 'bg-amber-50/90 text-amber-900 border-amber-300/90 font-semibold ring-1 ring-amber-400/30'
-                : 'bg-white/90 text-neutral-700 border-neutral-200/90 hover:bg-neutral-50/90 font-medium'
+                ? 'bg-[#fdf6e3]/90 text-[#6b3900] border-[#dcbd7e]/90 font-semibold ring-1 ring-[#c99b3a]/30'
+                : 'bg-white/90 text-[#5A5854] border-[#E2E2DF]/90 hover:bg-[#FCFCFB]/90 font-medium'
             }`}
           >
             <span>{emoji}</span>

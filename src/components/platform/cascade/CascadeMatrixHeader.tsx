@@ -152,14 +152,14 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
             <h1 className="text-xs sm:text-sm font-bold tracking-tight text-[#1a1a17]">
               CASCADE MESH
             </h1>
-            <span className="text-[9px] font-mono px-1 rounded-sm bg-[#f0f0ed] text-[#787774] border border-[#e4e4df]">
+            <span className="text-[9px] tabular-nums px-1 rounded-sm bg-[#f0f0ed] text-[#71767b] border border-[#e4e4df]">
               v4.9.2
             </span>
           </div>
-          <p className="text-[10px] text-[#787774] hidden md:block">全域级联穿透与状态分流总成</p>
+          <p className="text-[10px] text-[#71767b] hidden md:block">全域级联穿透与状态分流总成</p>
         </div>
-        <span className="text-[9.5px] font-mono font-bold px-1.5 py-0.5 rounded-sm bg-emerald-50 text-emerald-700 border border-emerald-200 hidden lg:inline-flex items-center gap-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span className="text-[9.5px] tabular-nums font-bold px-1.5 py-0.5 rounded-sm bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc] hidden lg:inline-flex items-center gap-1">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] animate-pulse"></span>
           10Hz MESH
         </span>
       </div>
@@ -174,23 +174,23 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
             <span className="font-bold text-[#1a1a17] truncate max-w-[90px] sm:max-w-[130px]">
               {currentDistrict.name.replace('金融商圈', '')}
             </span>
-            <ChevronRight className="w-3 h-3 text-[#787774] shrink-0" />
-            <span className="font-bold text-blue-700 truncate max-w-[80px] sm:max-w-[110px]">
+            <ChevronRight className="w-3 h-3 text-[#71767b] shrink-0" />
+            <span className="font-bold text-[#174578] truncate max-w-[80px] sm:max-w-[110px]">
               {currentDirector.title} {currentDirector.avatarChar}
             </span>
-            <ChevronRight className="w-3 h-3 text-[#787774] shrink-0" />
-            <span className="font-bold text-orange-700 truncate max-w-[80px] sm:max-w-[120px]">
+            <ChevronRight className="w-3 h-3 text-[#71767b] shrink-0" />
+            <span className="font-bold text-[#8f4d00] truncate max-w-[80px] sm:max-w-[120px]">
               {currentTruck.name.split('(')[0]}
             </span>
-            <ChevronRight className="w-3 h-3 text-[#787774] shrink-0" />
-            <span className="font-bold text-emerald-700 truncate max-w-[80px] sm:max-w-[100px] flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <ChevronRight className="w-3 h-3 text-[#71767b] shrink-0" />
+            <span className="font-bold text-[#244c35] truncate max-w-[80px] sm:max-w-[100px] flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45]"></span>
               {currentRider.shortName}
             </span>
           </div>
 
-          <div className="flex items-center gap-1 text-[#787774] group-hover:text-[#1a1a17] shrink-0 pl-1.5">
-            <span className="text-[10px] hidden md:inline font-mono">级联拓扑</span>
+          <div className="flex items-center gap-1 text-[#71767b] group-hover:text-[#1a1a17] shrink-0 pl-1.5">
+            <span className="text-[10px] hidden md:inline tabular-nums">级联拓扑</span>
             <ChevronDown
               className={`w-3.5 h-3.5 transition-transform duration-normal ${
                 isMatrixOpen ? 'rotate-180 text-[#1a1a17]' : ''
@@ -217,7 +217,7 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                     className={`px-2 py-0.5 rounded font-bold transition cursor-pointer ${
                       matrixTab === 'grid'
                         ? 'bg-white text-[#1a1a17] shadow-2xs'
-                        : 'text-[#787774] hover:text-[#1a1a17]'
+                        : 'text-[#71767b] hover:text-[#1a1a17]'
                     }`}
                   >
                     4-Level 穿透选择
@@ -226,8 +226,8 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                     onClick={() => setMatrixTab('hierarchy')}
                     className={`px-2 py-0.5 rounded font-bold transition cursor-pointer flex items-center gap-1 ${
                       matrixTab === 'hierarchy'
-                        ? 'bg-white text-blue-700 shadow-2xs'
-                        : 'text-[#787774] hover:text-blue-700'
+                        ? 'bg-white text-[#174578] shadow-2xs'
+                        : 'text-[#71767b] hover:text-[#174578]'
                     }`}
                   >
                     <Layers className="w-3 h-3" />
@@ -250,15 +250,15 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                   }}
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 border shadow-2xs ${
                     isPenLinkEnabled
-                      ? 'bg-blue-50 text-blue-800 border-blue-200 ring-1 ring-blue-300'
-                      : 'bg-[#fafaf9] text-[#787774] border-[#e4e4df] hover:text-[#1a1a17]'
+                      ? 'bg-[#eef3fa] text-[#143c68] border-[#c9d8ec] ring-1 ring-[#adc4dd]'
+                      : 'bg-[#fcfcfb] text-[#71767b] border-[#e4e4df] hover:text-[#1a1a17]'
                   }`}
                   title="点击切换是否渲染跨层级透视钢笔贝塞尔链路"
                 >
-                  <PenTool className={`w-3.5 h-3.5 ${isPenLinkEnabled ? 'text-blue-600' : 'text-[#787774]'}`} />
+                  <PenTool className={`w-3.5 h-3.5 ${isPenLinkEnabled ? 'text-[#1a4d88]' : 'text-[#71767b]'}`} />
                   <span>钢笔透视链路</span>
                   {isPenLinkEnabled && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#1c5598] animate-pulse"></span>
                   )}
                 </button>
 
@@ -276,15 +276,15 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                   }}
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-2xs whitespace-nowrap shrink-0 ${
                     isEditUnlocked
-                      ? 'bg-amber-100 text-amber-900 border border-amber-300 ring-2 ring-amber-400/50 animate-pulse'
-                      : 'bg-[#fafaf9] text-[#787774] border border-[#e4e4df] hover:text-[#1a1a17] hover:bg-white'
+                      ? 'bg-[#f7e9c9] text-[#6b3900] border border-[#dcbd7e] ring-2 ring-[#c99b3a]/50 animate-pulse'
+                      : 'bg-[#fcfcfb] text-[#71767b] border border-[#e4e4df] hover:text-[#1a1a17] hover:bg-white'
                   }`}
                   title={isEditUnlocked ? '点击锁定以防止误操作' : '点击解锁以修改实体名称'}
                 >
                   {isEditUnlocked ? (
-                    <Unlock className="w-3.5 h-3.5 text-amber-700" />
+                    <Unlock className="w-3.5 h-3.5 text-[#8f4d00]" />
                   ) : (
-                    <Lock className="w-3.5 h-3.5 text-[#787774]" />
+                    <Lock className="w-3.5 h-3.5 text-[#71767b]" />
                   )}
                   <span className="whitespace-nowrap">{isEditUnlocked ? '🔓 编辑已解锁' : '🔒 实体保护已锁定'}</span>
                 </button>
@@ -298,7 +298,7 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                         showToast('已重置所有实体名称至系统默认基准');
                       }
                     }}
-                    className="p-1 rounded-md border border-[#e4e4df] text-[#787774] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer shrink-0"
+                    className="p-1 rounded-md border border-[#e4e4df] text-[#71767b] hover:text-[#a01616] hover:bg-[#fdf0ef] transition-colors cursor-pointer shrink-0"
                     title="重置所有实体名称"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
@@ -307,7 +307,7 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
 
                 {/* Matrix Search */}
                 <div className="relative w-40 sm:w-52 shrink-0">
-                  <Search className="w-3.5 h-3.5 text-[#787774] absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-3.5 h-3.5 text-[#71767b] absolute left-2.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="检索总监/餐车/单兵/商圈..."
@@ -318,7 +318,7 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                   {matrixSearch && (
                     <button
                       onClick={() => setMatrixSearch('')}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#787774] hover:text-[#1a1a17] cursor-pointer"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#71767b] hover:text-[#1a1a17] cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -369,9 +369,9 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 relative z-10">
                     {/* Col 1: L1 区域商圈 */}
                     <div className="space-y-2 border-r-0 lg:border-r border-[#e4e4df]/60 pr-0 lg:pr-2">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-[#787774]">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#71767b]">
                         <span>01 区域商圈 (L1)</span>
-                        <span className="font-mono text-[10px]">{filteredDistricts.length}</span>
+                        <span className="tabular-nums text-[10px]">{filteredDistricts.length}</span>
                       </div>
                       <div className="space-y-1.5 max-h-52 overflow-y-auto pr-1">
                         {filteredDistricts.map((d) => (
@@ -385,25 +385,25 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                               onMouseEnter={() => setHoveredEntity({ type: 'district', item: d })}
                               className={`w-full p-2 rounded-lg text-left transition cursor-pointer flex items-center justify-between ${
                                 selectedDistrictId === d.id
-                                  ? 'bg-[#1a1a17] text-white shadow-md ring-2 ring-neutral-700/60 ring-offset-1'
-                                  : 'bg-[#fafaf9] hover:bg-[#f0f0ed] text-[#37352f]'
+                                  ? 'bg-[#1a1a17] text-white shadow-md ring-2 ring-[#5A5854]/60 ring-offset-1'
+                                  : 'bg-[#fcfcfb] hover:bg-[#f0f0ed] text-[#37352f]'
                               }`}
                             >
                               <div className="truncate pr-1">
                                 <div className="font-bold text-xs truncate">{d.name}</div>
                                 <div
-                                  className={`text-[9.5px] font-mono ${
-                                    selectedDistrictId === d.id ? 'text-[#a0a09a]' : 'text-[#787774]'
+                                  className={`text-[9.5px] tabular-nums ${
+                                    selectedDistrictId === d.id ? 'text-[#a0a09a]' : 'text-[#71767b]'
                                   }`}
                                 >
                                   {d.id}
                                 </div>
                               </div>
                               <span
-                                className={`text-[9px] px-1 py-0.2 rounded font-mono shrink-0 ${
+                                className={`text-[9px] px-1 py-0.2 rounded tabular-nums shrink-0 ${
                                   d.status === 'active'
-                                    ? 'bg-emerald-100 text-emerald-800'
-                                    : 'bg-neutral-100 text-[#787774]'
+                                    ? 'bg-[#dfe9dc] text-[#1f4230]'
+                                    : 'bg-[#F6F6F4] text-[#71767b]'
                                 }`}
                               >
                                 {d.statusLabel}
@@ -415,7 +415,7 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                                   e.stopPropagation();
                                   onOpenEditModal('district', d.id, d.name);
                                 }}
-                                className="absolute right-1 top-1/2 -translate-y-1/2 p-1 rounded bg-amber-500 text-white shadow-xs hover:bg-amber-600 transition cursor-pointer"
+                                className="absolute right-1 top-1/2 -translate-y-1/2 p-1 rounded bg-[#c26d00] text-white shadow-xs hover:bg-[#a85b00] transition cursor-pointer"
                                 title="修改商圈名称"
                               >
                                 <Edit3 className="w-2.5 h-2.5" />
@@ -428,9 +428,9 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
 
                     {/* Col 2: L2 指挥总监 */}
                     <div className="space-y-2 border-r-0 lg:border-r border-[#e4e4df]/60 pr-0 lg:pr-2">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-[#787774]">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#71767b]">
                         <span>02 指挥总监 (L2)</span>
-                        <span className="font-mono text-[10px]">{filteredDirectors.length}</span>
+                        <span className="tabular-nums text-[10px]">{filteredDirectors.length}</span>
                       </div>
                       <div className="space-y-1.5 max-h-52 overflow-y-auto pr-1">
                         {filteredDirectors.map((dir) => {
@@ -446,15 +446,15 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                                 onMouseEnter={() => setHoveredEntity({ type: 'director', item: dir })}
                                 className={`w-full p-2 rounded-lg text-left transition cursor-pointer flex items-center gap-2 ${
                                   isSelected
-                                    ? 'bg-blue-600 text-white shadow-md ring-2 ring-blue-400/70 ring-offset-1'
-                                    : 'bg-[#fafaf9] hover:bg-[#f0f0ed] text-[#37352f]'
+                                    ? 'bg-[#1a4d88] text-white shadow-md ring-2 ring-[#7f9fc4]/70 ring-offset-1'
+                                    : 'bg-[#fcfcfb] hover:bg-[#f0f0ed] text-[#37352f]'
                                 }`}
                               >
                                 <div
                                   className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${
                                     isSelected
-                                      ? 'bg-white text-blue-700'
-                                      : 'bg-blue-100 text-blue-800'
+                                      ? 'bg-white text-[#174578]'
+                                      : 'bg-[#dbe6f5] text-[#143c68]'
                                   }`}
                                 >
                                   {dir.avatarChar}
@@ -463,11 +463,11 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                                   <div className="font-bold text-xs truncate">{dir.name}</div>
                                   <div
                                     className={`text-[9.5px] truncate flex items-center justify-between ${
-                                      isSelected ? 'text-blue-100' : 'text-[#787774]'
+                                      isSelected ? 'text-[#dbe6f5]' : 'text-[#71767b]'
                                     }`}
                                   >
                                     <span>{dir.title}</span>
-                                    <span className="font-mono text-[9px] opacity-90">
+                                    <span className="tabular-nums text-[9px] opacity-90">
                                       管辖: {dir.managedTruckIds.length}车
                                     </span>
                                   </div>
@@ -479,7 +479,7 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                                     e.stopPropagation();
                                     onOpenEditModal('director', dir.id, dir.name, '总监职位', dir.jobTitle);
                                   }}
-                                  className="absolute right-1 top-1/2 -translate-y-1/2 p-1 rounded bg-amber-500 text-white shadow-xs hover:bg-amber-600 transition cursor-pointer"
+                                  className="absolute right-1 top-1/2 -translate-y-1/2 p-1 rounded bg-[#c26d00] text-white shadow-xs hover:bg-[#a85b00] transition cursor-pointer"
                                   title="修改总监名称"
                                 >
                                   <Edit3 className="w-2.5 h-2.5" />
@@ -493,9 +493,9 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
 
                     {/* Col 3: L3 移动餐车 */}
                     <div className="space-y-2 border-r-0 lg:border-r border-[#e4e4df]/60 pr-0 lg:pr-2">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-[#787774]">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#71767b]">
                         <span>03 移动餐车 (L3)</span>
-                        <span className="font-mono text-[10px]">{filteredTrucks.length}</span>
+                        <span className="tabular-nums text-[10px]">{filteredTrucks.length}</span>
                       </div>
                       <div className="space-y-1.5 max-h-52 overflow-y-auto pr-1">
                         {filteredTrucks.map((truck) => {
@@ -513,42 +513,42 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                                 onMouseEnter={() => setHoveredEntity({ type: 'truck', item: truck })}
                                 className={`w-full p-2 rounded-lg text-left transition cursor-pointer flex items-center justify-between ${
                                   isSelected
-                                    ? 'bg-orange-600 text-white shadow-md ring-2 ring-orange-400/70 ring-offset-1'
+                                    ? 'bg-[#a85b00] text-white shadow-md ring-2 ring-[#c99b3a]/70 ring-offset-1'
                                     : isUnderCurrentDirector
-                                    ? 'bg-orange-50/50 border border-orange-200/80 hover:bg-orange-100/50 text-[#37352f]'
-                                    : 'bg-[#fafaf9] hover:bg-[#f0f0ed] text-[#37352f]'
+                                    ? 'bg-[#fdf6e3]/50 border border-[#ecd9a8]/80 hover:bg-[#f7e9c9]/50 text-[#37352f]'
+                                    : 'bg-[#fcfcfb] hover:bg-[#f0f0ed] text-[#37352f]'
                                 }`}
                               >
                                 <div className="truncate pr-1">
                                   <div className="flex items-center gap-1">
                                     <div className="font-bold text-xs truncate">{truck.name}</div>
                                     {isUnderCurrentDirector && (
-                                      <span className={`text-[8px] px-1 rounded font-bold ${isSelected ? 'bg-white/20 text-white' : 'bg-orange-100 text-orange-800'}`}>
+                                      <span className={`text-[8px] px-1 rounded font-bold ${isSelected ? 'bg-white/20 text-white' : 'bg-[#f7e9c9] text-[#7a4200]'}`}>
                                         直属
                                       </span>
                                     )}
                                   </div>
                                   <div
                                     className={`text-[9.5px] truncate ${
-                                      isSelected ? 'text-orange-100' : 'text-[#787774]'
+                                      isSelected ? 'text-[#f7e9c9]' : 'text-[#71767b]'
                                     }`}
                                   >
                                     {truck.chefName || truck.id} · {truck.tempCelsius}°C
                                   </div>
                                 </div>
                                 <span
-                                  className={`text-[9px] px-1 py-0.2 rounded font-mono shrink-0 ${
+                                  className={`text-[9px] px-1 py-0.2 rounded tabular-nums shrink-0 ${
                                     truck.statusType === 'overloaded'
                                       ? isSelected
-                                        ? 'bg-rose-800 text-rose-100'
-                                        : 'bg-rose-100 text-rose-800'
+                                        ? 'bg-[#751010] text-[#f7dcda]'
+                                        : 'bg-[#f7dcda] text-[#751010]'
                                       : truck.statusType === 'idle'
                                       ? isSelected
-                                        ? 'bg-emerald-800 text-emerald-100'
-                                        : 'bg-emerald-100 text-emerald-800'
+                                        ? 'bg-[#1f4230] text-[#dfe9dc]'
+                                        : 'bg-[#dfe9dc] text-[#1f4230]'
                                       : isSelected
-                                      ? 'bg-blue-800 text-blue-100'
-                                      : 'bg-blue-50 text-blue-800'
+                                      ? 'bg-[#143c68] text-[#dbe6f5]'
+                                      : 'bg-[#eef3fa] text-[#143c68]'
                                   }`}
                                 >
                                   {truck.queueCount}单
@@ -560,7 +560,7 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                                     e.stopPropagation();
                                     onOpenEditModal('truck', truck.id, truck.name, '车长主厨', truck.chefName);
                                   }}
-                                  className="absolute right-1 top-1/2 -translate-y-1/2 p-1 rounded bg-amber-500 text-white shadow-xs hover:bg-amber-600 transition cursor-pointer"
+                                  className="absolute right-1 top-1/2 -translate-y-1/2 p-1 rounded bg-[#c26d00] text-white shadow-xs hover:bg-[#a85b00] transition cursor-pointer"
                                   title="修改餐车名称"
                                 >
                                   <Edit3 className="w-2.5 h-2.5" />
@@ -574,9 +574,9 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
 
                     {/* Col 4: L4 基层单兵 */}
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-[#787774]">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#71767b]">
                         <span>04 基层单兵 (L4)</span>
-                        <span className="font-mono text-[10px]">{filteredRiders.length}</span>
+                        <span className="tabular-nums text-[10px]">{filteredRiders.length}</span>
                       </div>
                       <div className="space-y-1.5 max-h-52 overflow-y-auto pr-1">
                         {filteredRiders.map((rider) => {
@@ -592,8 +592,8 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                                 onMouseEnter={() => setHoveredEntity({ type: 'rider', item: rider })}
                                 className={`w-full p-2 rounded-lg text-left transition cursor-pointer flex items-center justify-between ${
                                   isSelected
-                                    ? 'bg-emerald-600 text-white shadow-md ring-2 ring-emerald-400/70 ring-offset-1'
-                                    : 'bg-[#fafaf9] hover:bg-[#f0f0ed] text-[#37352f]'
+                                    ? 'bg-[#2b593f] text-white shadow-md ring-2 ring-[#7fae76]/70 ring-offset-1'
+                                    : 'bg-[#fcfcfb] hover:bg-[#f0f0ed] text-[#37352f]'
                                 }`}
                               >
                                 <div className="truncate pr-1">
@@ -602,21 +602,21 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                                   </div>
                                   <div
                                     className={`text-[9.5px] truncate ${
-                                      isSelected ? 'text-emerald-100' : 'text-[#787774]'
+                                      isSelected ? 'text-[#dfe9dc]' : 'text-[#71767b]'
                                     }`}
                                   >
                                     {rider.role} · 完单: {rider.completedOrders}
                                   </div>
                                 </div>
                                 <span
-                                  className={`text-[9px] px-1 py-0.2 rounded font-mono shrink-0 ${
+                                  className={`text-[9px] px-1 py-0.2 rounded tabular-nums shrink-0 ${
                                     rider.status === 'locked'
                                       ? isSelected
-                                        ? 'bg-emerald-800 text-white'
-                                        : 'bg-amber-100 text-amber-900'
+                                        ? 'bg-[#1f4230] text-white'
+                                        : 'bg-[#f7e9c9] text-[#6b3900]'
                                       : isSelected
-                                      ? 'bg-emerald-800 text-white'
-                                      : 'bg-emerald-100 text-emerald-800'
+                                      ? 'bg-[#1f4230] text-white'
+                                      : 'bg-[#dfe9dc] text-[#1f4230]'
                                   }`}
                                 >
                                   {rider.statusLabel}
@@ -628,7 +628,7 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                                     e.stopPropagation();
                                     onOpenEditModal('rider', rider.id, rider.name, '单兵职称', rider.jobPosition);
                                   }}
-                                  className="absolute right-1 top-1/2 -translate-y-1/2 p-1 rounded bg-amber-500 text-white shadow-xs hover:bg-amber-600 transition cursor-pointer"
+                                  className="absolute right-1 top-1/2 -translate-y-1/2 p-1 rounded bg-[#c26d00] text-white shadow-xs hover:bg-[#a85b00] transition cursor-pointer"
                                   title="修改单兵名称"
                                 >
                                   <Edit3 className="w-2.5 h-2.5" />
@@ -643,18 +643,18 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                 </div>
 
                 {/* ★ 战区总监管辖餐车直属透视栏 (满足用户核心诉求：“我查询某个战区总监，我可以直观地看到战区总监下能管理的餐车有哪些”) */}
-                <div className="mt-2.5 p-3 rounded-lg bg-orange-50/40 border border-orange-200/80 space-y-2">
+                <div className="mt-2.5 p-3 rounded-lg bg-[#fdf6e3]/40 border border-[#ecd9a8]/80 space-y-2">
                   <div className="flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
-                      <span className="font-bold text-orange-950">
+                      <span className="w-2 h-2 rounded-full bg-[#c26d00] animate-ping"></span>
+                      <span className="font-bold text-[#5e3200]">
                         战区总监直辖餐车全景透视：【{currentDirector.name}】
                       </span>
-                      <span className="text-[10px] px-1.5 py-0.2 rounded bg-orange-100 text-orange-800 font-bold">
+                      <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#f7e9c9] text-[#7a4200] font-bold">
                         共管辖 {managedTrucksByCurrentDirector.length} 辆移动餐车
                       </span>
                     </div>
-                    <span className="text-[11px] text-[#787774] hidden sm:inline">
+                    <span className="text-[11px] text-[#71767b] hidden sm:inline">
                       点击卡片快速穿透至该餐车
                     </span>
                   </div>
@@ -669,8 +669,8 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                         }}
                         className={`p-2 rounded-md border text-xs cursor-pointer transition flex items-center justify-between ${
                           selectedTruckId === truck.id
-                            ? 'bg-orange-600 text-white border-orange-700 shadow-xs'
-                            : 'bg-white border-orange-200 hover:bg-orange-50/80 text-[#37352f]'
+                            ? 'bg-[#a85b00] text-white border-[#8f4d00] shadow-xs'
+                            : 'bg-white border-[#ecd9a8] hover:bg-[#fdf6e3]/80 text-[#37352f]'
                         }`}
                       >
                         <div className="min-w-0 pr-2">
@@ -680,12 +680,12 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                           </div>
                         </div>
                         <span
-                          className={`text-[9px] px-1 py-0.5 rounded font-mono shrink-0 ${
+                          className={`text-[9px] px-1 py-0.5 rounded tabular-nums shrink-0 ${
                             selectedTruckId === truck.id
                               ? 'bg-white/20 text-white'
                               : truck.statusType === 'overloaded'
-                              ? 'bg-rose-100 text-rose-800'
-                              : 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-[#f7dcda] text-[#751010]'
+                              : 'bg-[#dfe9dc] text-[#1f4230]'
                           }`}
                         >
                           {truck.tempCelsius}°C
@@ -696,7 +696,7 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
                 </div>
 
                 {/* Embedded Active Inspection Panel */}
-                <div className="mt-2.5 p-2.5 rounded-lg bg-[#fafaf9] border border-[#e4e4df] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px]">
+                <div className="mt-2.5 p-2.5 rounded-lg bg-[#fcfcfb] border border-[#e4e4df] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px]">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-[#1a1a17]">
                       {hoveredEntity ? (
@@ -747,11 +747,11 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
 
       {/* Right: L5 Auditor Chip + Reset Button */}
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-        <div className="hidden lg:flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#fafaf9] border border-[#e4e4df] text-xs">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-          <span className="text-[#787774]">审计席:</span>
+        <div className="hidden lg:flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#fcfcfb] border border-[#e4e4df] text-xs">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#2b593f]" />
+          <span className="text-[#71767b]">审计席:</span>
           <span className="font-bold text-[#1a1a17]">{CURRENT_AUDITOR.name}</span>
-          <span className="text-[9px] font-mono px-1 rounded bg-purple-100 text-purple-800 font-bold">
+          <span className="text-[9px] tabular-nums px-1 rounded bg-[#dbe6f5] text-[#2b3440] font-bold">
             SM4 双签
           </span>
         </div>
@@ -764,7 +764,7 @@ export const CascadeMatrixHeader: React.FC<CascadeMatrixHeaderProps> = ({
             setSelectedRiderId('RIDER-ZHOU');
             showToast('已重设穿透视角至初始苏河湾');
           }}
-          className="p-1.5 rounded-lg border border-[#e4e4df] text-[#787774] hover:text-[#1a1a17] hover:bg-[#f7f6f3] transition-colors cursor-pointer"
+          className="p-1.5 rounded-lg border border-[#e4e4df] text-[#71767b] hover:text-[#1a1a17] hover:bg-[#f7f6f3] transition-colors cursor-pointer"
           title="重设视角"
         >
           <RefreshCw className="w-3.5 h-3.5" />

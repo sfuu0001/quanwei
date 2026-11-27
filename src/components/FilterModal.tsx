@@ -44,16 +44,16 @@ export const FilterModal: React.FC<FilterModalProps> = ({
       />
 
       {/* Container */}
-      <div className="relative w-full max-w-md bg-white rounded-2xl shadow-xl border border-[#e2e3e1] overflow-hidden flex flex-col z-10 animate-in fade-in zoom-in-95 duration-normal">
+      <div className="relative w-full max-w-md bg-white rounded-2xl shadow-xl border border-[#e2e2df] overflow-hidden flex flex-col z-10 animate-in fade-in zoom-in-95 duration-normal">
         {/* Header */}
-        <div className="px-5 py-4 border-b border-[#e2e3e1] bg-[#f9f9f7] flex items-center justify-between">
+        <div className="px-5 py-4 border-b border-[#e2e2df] bg-[#fcfcfb] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="w-4 h-4 text-black" />
-            <h2 className="text-base font-bold text-[#1a1c1b]">菜品筛选器</h2>
+            <h2 className="text-base font-bold text-[#111827]">菜品筛选器</h2>
           </div>
           <button
             onClick={onClose}
-            className="w-7 h-7 rounded-full hover:bg-neutral-200 flex items-center justify-center text-[#787770] hover:text-black transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-full hover:bg-[#E2E2DF] flex items-center justify-center text-[#71767b] hover:text-black transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -63,7 +63,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
         <div className="p-5 space-y-5 max-h-[75vh] overflow-y-auto">
           {/* Price Range */}
           <div>
-            <label className="text-xs font-bold text-[#787770] uppercase tracking-wider block mb-2.5">
+            <label className="text-xs font-bold text-[#71767b] uppercase tracking-wider block mb-2.5">
               价格区间
             </label>
             <div className="grid grid-cols-4 gap-2">
@@ -84,7 +84,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                     className={`py-2 px-1.5 text-xs font-semibold rounded-lg border transition flex items-center justify-center gap-1 cursor-pointer ${
                       isSelected
                         ? 'bg-black text-white border-black shadow-xs'
-                        : 'bg-white text-[#1a1c1b] border-[#e2e3e1] hover:bg-[#f4f4f2]'
+                        : 'bg-white text-[#111827] border-[#e2e2df] hover:bg-[#f7f7f5]'
                     }`}
                   >
                     {item.icon}
@@ -97,7 +97,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
 
           {/* Dining Type */}
           <div>
-            <label className="text-xs font-bold text-[#787770] uppercase tracking-wider block mb-2.5">
+            <label className="text-xs font-bold text-[#71767b] uppercase tracking-wider block mb-2.5">
               用餐与取餐模式
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -117,7 +117,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                     className={`py-2 px-2 text-xs font-semibold rounded-lg border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                       isSelected
                         ? 'bg-black text-white border-black shadow-xs'
-                        : 'bg-white text-[#1a1c1b] border-[#e2e3e1] hover:bg-[#f4f4f2]'
+                        : 'bg-white text-[#111827] border-[#e2e2df] hover:bg-[#f7f7f5]'
                     }`}
                   >
                     {item.icon}
@@ -130,17 +130,17 @@ export const FilterModal: React.FC<FilterModalProps> = ({
 
           {/* Feature Switches */}
           <div>
-            <label className="text-xs font-bold text-[#787770] uppercase tracking-wider block mb-2.5">
+            <label className="text-xs font-bold text-[#71767b] uppercase tracking-wider block mb-2.5">
               特色偏好
             </label>
             <div className="space-y-2">
               <label
                 onClick={() => onChange({ ...options, onlyAvailable: !options.onlyAvailable })}
-                className="flex items-center justify-between p-3 rounded-xl border border-[#e2e3e1] bg-white hover:bg-neutral-50 cursor-pointer transition-colors"
+                className="flex items-center justify-between p-3 rounded-xl border border-[#e2e2df] bg-white hover:bg-[#FCFCFB] cursor-pointer transition-colors"
               >
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span className="text-xs font-bold text-[#1a1c1b]">仅看当前可点选 (在售中)</span>
+                  <CheckCircle2 className="w-4 h-4 text-[#2b593f] shrink-0" />
+                  <span className="text-xs font-bold text-[#111827]">仅看当前可点选 (在售中)</span>
                 </div>
                 <div
                   className={`w-5 h-5 rounded-md flex items-center justify-center border transition-colors ${
@@ -155,11 +155,11 @@ export const FilterModal: React.FC<FilterModalProps> = ({
 
               <label
                 onClick={() => onChange({ ...options, hasDiscount: !options.hasDiscount })}
-                className="flex items-center justify-between p-3 rounded-xl border border-[#e2e3e1] bg-white hover:bg-neutral-50 cursor-pointer transition-colors"
+                className="flex items-center justify-between p-3 rounded-xl border border-[#e2e2df] bg-white hover:bg-[#FCFCFB] cursor-pointer transition-colors"
               >
                 <div className="flex items-center gap-2">
-                  <Tag className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span className="text-xs font-bold text-[#1a1c1b]">立减优惠 / 特惠菜品</span>
+                  <Tag className="w-4 h-4 text-[#c26d00] shrink-0" />
+                  <span className="text-xs font-bold text-[#111827]">立减优惠 / 特惠菜品</span>
                 </div>
                 <div
                   className={`w-5 h-5 rounded-md flex items-center justify-center border transition-colors ${
@@ -174,11 +174,11 @@ export const FilterModal: React.FC<FilterModalProps> = ({
 
               <label
                 onClick={() => onChange({ ...options, isChefSpecial: !options.isChefSpecial })}
-                className="flex items-center justify-between p-3 rounded-xl border border-[#e2e3e1] bg-white hover:bg-neutral-50 cursor-pointer transition-colors"
+                className="flex items-center justify-between p-3 rounded-xl border border-[#e2e2df] bg-white hover:bg-[#FCFCFB] cursor-pointer transition-colors"
               >
                 <div className="flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-rose-500 shrink-0" />
-                  <span className="text-xs font-bold text-[#1a1c1b]">主厨特选 / 招牌推荐</span>
+                  <Flame className="w-4 h-4 text-[#ba1a1a] shrink-0" />
+                  <span className="text-xs font-bold text-[#111827]">主厨特选 / 招牌推荐</span>
                 </div>
                 <div
                   className={`w-5 h-5 rounded-md flex items-center justify-center border transition-colors ${
@@ -195,11 +195,11 @@ export const FilterModal: React.FC<FilterModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-[#f9f9f7] border-t border-[#e2e3e1] flex items-center gap-3">
+        <div className="p-4 bg-[#fcfcfb] border-t border-[#e2e2df] flex items-center gap-3">
           <button
             type="button"
             onClick={handleReset}
-            className="px-4 py-2.5 rounded-lg border border-[#e2e3e1] bg-white text-xs font-bold text-[#474741] hover:text-black hover:bg-neutral-100 flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-4 py-2.5 rounded-lg border border-[#e2e2df] bg-white text-xs font-bold text-[#5a5854] hover:text-black hover:bg-[#F6F6F4] flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>重置</span>
@@ -208,7 +208,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-2.5 rounded-lg bg-black text-white text-xs font-bold hover:bg-neutral-800 transition-colors cursor-pointer text-center shadow-xs"
+            className="flex-1 py-2.5 rounded-lg bg-black text-white text-xs font-bold hover:bg-[#37352F] transition-colors cursor-pointer text-center shadow-xs"
           >
             查看筛选结果 ({resultCount} 款)
           </button>

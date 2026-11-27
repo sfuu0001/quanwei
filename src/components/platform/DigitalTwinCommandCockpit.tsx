@@ -1281,7 +1281,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
   return (
     <div
       ref={viewportRef}
-      className="relative w-full h-[calc(100vh-140px)] min-h-[700px] bg-white rounded-2xl border border-[#e4e2dc] overflow-hidden select-none font-sans text-[#1a1c1b]"
+      className="relative w-full h-[calc(100vh-140px)] min-h-[700px] bg-white rounded-2xl border border-[#e4e2dc] overflow-hidden select-none font-sans text-[#111827]"
       onMouseDown={handleMouseDown}
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
@@ -1375,20 +1375,20 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
 
             {/* 用户热力图梯度 - 优雅灰阶透明度 */}
             <radialGradient id="heatGreen" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#1a1c1b" stopOpacity="0.18" />
-              <stop offset="60%" stopColor="#1a1c1b" stopOpacity="0.06" />
-              <stop offset="100%" stopColor="#1a1c1b" stopOpacity="0" />
+              <stop offset="0%" stopColor="#111827" stopOpacity="0.18" />
+              <stop offset="60%" stopColor="#111827" stopOpacity="0.06" />
+              <stop offset="100%" stopColor="#111827" stopOpacity="0" />
             </radialGradient>
 
             <radialGradient id="heatAmber" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#1a1c1b" stopOpacity="0.22" />
-              <stop offset="60%" stopColor="#1a1c1b" stopOpacity="0.08" />
-              <stop offset="100%" stopColor="#1a1c1b" stopOpacity="0" />
+              <stop offset="0%" stopColor="#111827" stopOpacity="0.22" />
+              <stop offset="60%" stopColor="#111827" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="#111827" stopOpacity="0" />
             </radialGradient>
 
             {/* 流光轨迹滤镜 */}
             <filter id="craftGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="1" stdDeviation="2" floodColor="#1a1c1b" floodOpacity="0.12" />
+              <feDropShadow dx="0" dy="1" stdDeviation="2" floodColor="#111827" floodOpacity="0.12" />
             </filter>
           </defs>
 
@@ -1457,7 +1457,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                   <text
                     x={z.centerCoords.x}
                     y={z.centerCoords.y - 85}
-                    fill={z.id === 'zone-01' ? '#1a1c1b' : z.id === 'zone-02' ? '#006d36' : '#d97706'}
+                    fill={z.id === 'zone-01' ? '#111827' : z.id === 'zone-02' ? '#2b593f' : '#c26d00'}
                     fontSize="12"
                     fontWeight="bold"
                     fontFamily="'Space Grotesk', sans-serif"
@@ -1487,10 +1487,10 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                       strokeWidth="1"
                       filter="url(#craftGlow)"
                     />
-                    <text x="12" y="18" fill="#1a1c1b" fontSize="11" fontWeight="bold">
+                    <text x="12" y="18" fill="#111827" fontSize="11" fontWeight="bold">
                       {z.name}
                     </text>
-                    <text x="12" y="32" fill="#787770" fontSize="9.5" fontFamily="'Space Grotesk', sans-serif">
+                    <text x="12" y="32" fill="#71767b" fontSize="9.5" fontFamily="'Space Grotesk', sans-serif">
                       主管: {z.managerName} · 覆盖率 {z.coverageRatePercent}%
                     </text>
                   </g>
@@ -1505,9 +1505,9 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
               {drawingPoints.length >= 3 && (
                 <polygon
                   points={drawingPoints.map((p) => `${p.x},${p.y}`).join(' ')}
-                  fill="#006d36"
+                  fill="#2b593f"
                   fillOpacity="0.18"
-                  stroke="#006d36"
+                  stroke="#2b593f"
                   strokeWidth="2.5"
                   strokeDasharray="8 4"
                 />
@@ -1516,15 +1516,15 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
               <polyline
                 points={drawingPoints.map((p) => `${p.x},${p.y}`).join(' ')}
                 fill="none"
-                stroke="#006d36"
+                stroke="#2b593f"
                 strokeWidth="2.5"
               />
               {/* 锚点手柄 */}
               {drawingPoints.map((pt, idx) => (
                 <g key={idx} transform={`translate(${pt.x}, ${pt.y})`}>
-                  <circle r="7" fill="white" stroke="#006d36" strokeWidth="2.5" filter="url(#craftGlow)" />
-                  <circle r="3" fill="#006d36" />
-                  <text x="10" y="4" fill="#006d36" fontSize="9" fontWeight="bold" fontFamily="'Space Grotesk', sans-serif">
+                  <circle r="7" fill="white" stroke="#2b593f" strokeWidth="2.5" filter="url(#craftGlow)" />
+                  <circle r="3" fill="#2b593f" />
+                  <text x="10" y="4" fill="#2b593f" fontSize="9" fontWeight="bold" fontFamily="'Space Grotesk', sans-serif">
                     P{idx + 1}
                   </text>
                 </g>
@@ -1554,7 +1554,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                 <circle
                   r="18"
                   fill="none"
-                  stroke="#1a1c1b"
+                  stroke="#111827"
                   strokeWidth="1.2"
                   className="animate-ping"
                   style={{ transformOrigin: '0 0', animationDuration: '2.5s' }}
@@ -1567,7 +1567,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                 width="22"
                 height="22"
                 rx="3"
-                fill="#1a1c1b"
+                fill="#111827"
                 stroke="white"
                 strokeWidth="1.5"
                 transform="rotate(45)"
@@ -1582,11 +1582,11 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
               />
               {/* 对手名称标签 */}
               <g transform="translate(0, 22)">
-                <rect x="-35" y="-2" width="70" height="18" rx="4" fill="white" stroke="#1a1c1b" strokeWidth="0.8" />
+                <rect x="-35" y="-2" width="70" height="18" rx="4" fill="white" stroke="#111827" strokeWidth="0.8" />
                 <text
                   x="0"
                   y="11"
-                  fill="#1a1c1b"
+                  fill="#111827"
                   fontSize="9.5"
                   fontWeight="bold"
                   textAnchor="middle"
@@ -1620,7 +1620,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                     <circle
                       r={s.serviceRadiusMeters / M_PER_PX}
                       fill="rgba(217, 119, 6, 0.05)"
-                      stroke="#d97706"
+                      stroke="#c26d00"
                       strokeWidth="1.5"
                       strokeDasharray="6 4"
                     />
@@ -1628,7 +1628,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                     <circle
                       r={(s.serviceRadiusMeters / M_PER_PX) * 0.55}
                       fill="none"
-                      stroke="#d97706"
+                      stroke="#c26d00"
                       strokeWidth="1"
                       strokeDasharray="3 3"
                       opacity="0.6"
@@ -1637,13 +1637,13 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                     <circle
                       r={(s.serviceRadiusMeters / M_PER_PX) * 0.25}
                       fill="rgba(217, 119, 6, 0.08)"
-                      stroke="#d97706"
+                      stroke="#c26d00"
                       strokeWidth="1.2"
                       opacity="0.75"
                     />
                     {/* 辐射距离标签 */}
                     <g transform={`translate(${(s.serviceRadiusMeters / M_PER_PX) * 0.707}, ${-(s.serviceRadiusMeters / M_PER_PX) * 0.707})`}>
-                      <rect x="-32" y="-10" width="64" height="16" rx="4" fill="#1a1c1b" opacity="0.85" />
+                      <rect x="-32" y="-10" width="64" height="16" rx="4" fill="#111827" opacity="0.85" />
                       <text x="0" y="2" fill="white" fontSize="8.5" fontWeight="bold" textAnchor="middle" fontFamily="'Space Grotesk', sans-serif">
                         {(s.serviceRadiusMeters / 1000).toFixed(1)}km 雷达
                       </text>
@@ -1651,8 +1651,8 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                   </g>
                 )}
                 {/* 门店橙色靶环结构 (Target concentric rings) */}
-                <circle r="15" fill="none" stroke="#d97706" strokeWidth="2.5" filter="url(#craftGlow)" />
-                <circle r="6" fill="#d97706" />
+                <circle r="15" fill="none" stroke="#c26d00" strokeWidth="2.5" filter="url(#craftGlow)" />
+                <circle r="6" fill="#c26d00" />
 
                 {/* 门店营业情况小组件 (紧凑胶囊微标牌，指示当前营业状态与业绩) */}
                 <g transform="translate(18, -18)" className="pointer-events-none select-none">
@@ -1663,19 +1663,19 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                     height="38"
                     rx="8"
                     fill="white"
-                    stroke="#d97706"
+                    stroke="#c26d00"
                     strokeWidth="1.2"
                     filter="url(#craftGlow)"
                   />
-                  <text x="8" y="15" fill="#1a1c1b" fontSize="10.5" fontWeight="bold">
+                  <text x="8" y="15" fill="#111827" fontSize="10.5" fontWeight="bold">
                     {s.name}
                   </text>
                   <rect x="94" y="5" width="36" height="14" rx="4" fill="#eaf7ee" />
-                  <circle cx="100" cy="12" r="2" fill="#006d36" />
-                  <text x="114" y="15" fill="#006d36" fontSize="8" fontWeight="bold" textAnchor="middle">
+                  <circle cx="100" cy="12" r="2" fill="#2b593f" />
+                  <text x="114" y="15" fill="#2b593f" fontSize="8" fontWeight="bold" textAnchor="middle">
                     {s.status === 'open' ? '营业中' : '暂停'}
                   </text>
-                  <text x="8" y="30" fill="#474741" fontSize="8.5" fontFamily="'Space Grotesk', sans-serif">
+                  <text x="8" y="30" fill="#5a5854" fontSize="8.5" fontFamily="'Space Grotesk', sans-serif">
                     ¥{s.revenue.toLocaleString()} · {s.todayOrders}单 · {s.stationedRiders}骑
                   </text>
                 </g>
@@ -1701,9 +1701,9 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                   {layerVisibility.truckRadius && (
                     <circle
                       r={t.coverageRadiusMeters / M_PER_PX}
-                      fill="#006d36"
+                      fill="#2b593f"
                       fillOpacity="0.05"
-                      stroke="#006d36"
+                      stroke="#2b593f"
                       strokeWidth="1"
                       strokeDasharray="2 2"
                     />
@@ -1714,7 +1714,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                     <circle
                       r="22"
                       fill="none"
-                      stroke={isFault ? '#ba1a1a' : '#006d36'}
+                      stroke={isFault ? '#ba1a1a' : '#2b593f'}
                       strokeWidth="1.5"
                       className="animate-ping"
                       style={{ transformOrigin: '0 0', animationDuration: '2.5s' }}
@@ -1728,7 +1728,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                     width="36"
                     height="36"
                     rx="10"
-                    fill={isFault ? '#ba1a1a' : isOpen ? '#006d36' : '#1a1c1b'}
+                    fill={isFault ? '#ba1a1a' : isOpen ? '#2b593f' : '#111827'}
                     filter="url(#craftGlow)"
                   />
 
@@ -1750,10 +1750,10 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                   {/* 标牌 */}
                   <g transform="translate(22, -8)">
                     <rect x="0" y="-8" width="138" height="24" rx="5" fill="white" stroke="#e4e2dc" />
-                    <text x="6" y="8" fill="#1a1c1b" fontSize="10.5" fontWeight="bold">
+                    <text x="6" y="8" fill="#111827" fontSize="10.5" fontWeight="bold">
                       {t.name}
                     </text>
-                    <text x="6" y="20" fill="#787770" fontSize="8.5" fontFamily="'Space Grotesk', sans-serif">
+                    <text x="6" y="20" fill="#71767b" fontSize="8.5" fontFamily="'Space Grotesk', sans-serif">
                       炉温 {t.stoveTemp} · 队列: {t.pendingQueue}单
                     </text>
                   </g>
@@ -1776,7 +1776,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                         <polyline
                           points={ord.path.map((p) => `${p.x},${p.y}`).join(' ')}
                           fill="none"
-                          stroke={isSelected ? '#d97706' : ord.status === 'timeout_risk' ? '#ba1a1a' : '#006d36'}
+                          stroke={isSelected ? '#c26d00' : ord.status === 'timeout_risk' ? '#ba1a1a' : '#2b593f'}
                           strokeWidth={isSelected ? '3.5' : '2.5'}
                           strokeDasharray={isSelected ? '8 4' : '6 4'}
                         />
@@ -1785,7 +1785,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                           cx={ord.dropoffCoords.x}
                           cy={ord.dropoffCoords.y}
                           r={isSelected ? '6' : '4'}
-                          fill={isSelected ? '#d97706' : ord.status === 'timeout_risk' ? '#ba1a1a' : '#1a1c1b'}
+                          fill={isSelected ? '#c26d00' : ord.status === 'timeout_risk' ? '#ba1a1a' : '#111827'}
                           stroke="white"
                           strokeWidth="1.5"
                         />
@@ -1807,7 +1807,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                       <circle
                         r="22"
                         fill="none"
-                        stroke="#d97706"
+                        stroke="#c26d00"
                         strokeWidth="2"
                         className="animate-ping"
                         style={{ transformOrigin: '0 0', animationDuration: '2s' }}
@@ -1815,11 +1815,11 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                     )}
                     <circle
                       r={isSelected ? '15' : '12'}
-                      fill={isSelected ? '#d97706' : r.status === 'online' ? '#006d36' : r.status === 'resting' ? '#d97706' : '#787770'}
+                      fill={isSelected ? '#c26d00' : r.status === 'online' ? '#2b593f' : r.status === 'resting' ? '#c26d00' : '#71767b'}
                       filter="url(#craftGlow)"
                     />
                     <circle r="4" fill="white" />
-                    <text x="16" y="4" fill="#1a1c1b" fontSize="9.5" fontWeight="bold">
+                    <text x="16" y="4" fill="#111827" fontSize="9.5" fontWeight="bold">
                       {r.name} ({r.speedKmh}km/h)
                     </text>
                   </g>
@@ -1844,14 +1844,14 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                 width="24"
                 height="24"
                 rx="6"
-                fill={m.status === 'online' ? '#1a1c1b' : '#ba1a1a'}
+                fill={m.status === 'online' ? '#111827' : '#ba1a1a'}
                 filter="url(#craftGlow)"
               />
               <path
                 d="M -5 -4 L 5 -4 L 0 5 Z"
                 fill="white"
               />
-              <text x="14" y="4" fill="#1a1c1b" fontSize="9.5" fontWeight="bold">
+              <text x="14" y="4" fill="#111827" fontSize="9.5" fontWeight="bold">
                 {m.name} ({m.status === 'online' ? '在岗' : `离线${m.offlineMins}m`})
               </text>
             </g>
@@ -1871,14 +1871,14 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
               >
                 {u.isCluster ? (
                   <g pointerEvents="none">
-                    <circle r="16" fill="#2563eb" fillOpacity="0.16" />
+                    <circle r="16" fill="#3f4a5b" fillOpacity="0.16" />
                     <rect
                       x="-46"
                       y="-11"
                       width="92"
                       height="22"
                       rx="11"
-                      fill="#2563eb"
+                      fill="#3f4a5b"
                       stroke="white"
                       strokeWidth="1.5"
                       filter="url(#craftGlow)"
@@ -1898,7 +1898,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                     </text>
                   </g>
                 ) : (
-                  <circle r="3.5" fill="#2563eb" stroke="white" strokeWidth="1" />
+                  <circle r="3.5" fill="#3f4a5b" stroke="white" strokeWidth="1" />
                 )}
               </g>
             ))}
@@ -1929,7 +1929,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                     height="22"
                     rx="4"
                     transform="rotate(45)"
-                    fill="#1a1c1b"
+                    fill="#111827"
                     stroke="white"
                     strokeWidth="2"
                     filter="url(#craftGlow)"
@@ -1952,10 +1952,10 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                       height="22"
                       rx="5"
                       fill="white"
-                      stroke="#1a1c1b"
+                      stroke="#111827"
                       strokeWidth="1"
                     />
-                    <text x="6" y="8.5" fill="#1a1c1b" fontSize="9.5" fontWeight="bold">
+                    <text x="6" y="8.5" fill="#111827" fontSize="9.5" fontWeight="bold">
                       {c.name}
                     </text>
                     <rect
@@ -1964,12 +1964,12 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                       width="28"
                       height="14"
                       rx="2"
-                      fill={isHigh ? '#ba1a1a' : '#f4f4f2'}
+                      fill={isHigh ? '#ba1a1a' : '#f7f7f5'}
                     />
                     <text
                       x="86"
                       y="7.5"
-                      fill={isHigh ? 'white' : '#474741'}
+                      fill={isHigh ? 'white' : '#5a5854'}
                       fontSize="7.5"
                       fontWeight="bold"
                       textAnchor="middle"
@@ -2012,7 +2012,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                       width="104"
                       height="24"
                       rx="6"
-                      fill="#1a1c1b"
+                      fill="#111827"
                       stroke="white"
                       strokeWidth="1.5"
                       opacity="0.95"
@@ -2044,7 +2044,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                 width={Math.max(1, selectionBox.x2 - selectionBox.x1)}
                 height={Math.max(1, selectionBox.y2 - selectionBox.y1)}
                 fill="rgba(0, 109, 54, 0.08)"
-                stroke="#006d36"
+                stroke="#2b593f"
                 strokeWidth="2"
                 strokeDasharray="6 4"
                 rx="4"
@@ -2057,7 +2057,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
 
       {/* 空间工具浮动交互状态条 */}
       {activeTool === 'measure' && measurePoints.length > 0 && (
-        <div className="absolute top-18 left-1/2 -translate-x-1/2 z-30 pointer-events-auto bg-white/95 backdrop-blur-md border border-[#e4e2dc] shadow-md rounded-full px-3.5 py-1.5 flex items-center gap-2.5 text-xs text-[#1a1c1b]">
+        <div className="absolute top-18 left-1/2 -translate-x-1/2 z-30 pointer-events-auto bg-white/95 backdrop-blur-md border border-[#e4e2dc] shadow-md rounded-full px-3.5 py-1.5 flex items-center gap-2.5 text-xs text-[#111827]">
           <span className="w-2 h-2 rounded-full bg-[#ba1a1a]" />
           <span className="text-[11px] font-medium">
             {measurePoints.length === 1 ? '请在地图上点击第二个点位以完成连线' : '已完成空间直线测距'}
@@ -2065,7 +2065,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
           <button
             type="button"
             onClick={() => setMeasurePoints([])}
-            className="text-[10px] text-[#787770] hover:text-[#ba1a1a] cursor-pointer underline ml-1"
+            className="text-[10px] text-[#71767b] hover:text-[#ba1a1a] cursor-pointer underline ml-1"
           >
             重置测距
           </button>
@@ -2073,8 +2073,8 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
       )}
 
       {activeTool === 'select' && selectedAreaStats && (
-        <div className="absolute top-18 left-1/2 -translate-x-1/2 z-30 pointer-events-auto bg-white/95 backdrop-blur-md border border-[#e4e2dc] shadow-md rounded-xl px-4 py-2 flex items-center gap-3 text-xs text-[#1a1c1b]">
-          <span className="w-2 h-2 rounded-full bg-[#006d36]" />
+        <div className="absolute top-18 left-1/2 -translate-x-1/2 z-30 pointer-events-auto bg-white/95 backdrop-blur-md border border-[#e4e2dc] shadow-md rounded-xl px-4 py-2 flex items-center gap-3 text-xs text-[#111827]">
+          <span className="w-2 h-2 rounded-full bg-[#2b593f]" />
           <span className="font-bold text-[11px]">圈选分析态势:</span>
           <span className="text-[11px]">门店 <b>{selectedAreaStats.stores}</b> 家</span>
           <span className="text-[#e4e2dc]">|</span>
@@ -2089,7 +2089,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
               setSelectionBox(null);
               setSelectedAreaStats(null);
             }}
-            className="ml-1 text-[10px] text-[#787770] hover:text-[#ba1a1a] cursor-pointer underline"
+            className="ml-1 text-[10px] text-[#71767b] hover:text-[#ba1a1a] cursor-pointer underline"
           >
             清除圈选
           </button>
@@ -2100,12 +2100,12 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
       {/* 模块二：顶部浮动数据概览胶囊 (上) */}
       {/* ========================================================= */}
       <div className="absolute top-3.5 left-1/2 -translate-x-1/2 z-30 pointer-events-auto transition duration-slow">
-        <div className="bg-white/95 backdrop-blur-md border border-[#e4e2dc] shadow-sm rounded-full px-3.5 py-1.5 flex items-center gap-3 text-[#1a1c1b] text-xs">
+        <div className="bg-white/95 backdrop-blur-md border border-[#e4e2dc] shadow-sm rounded-full px-3.5 py-1.5 flex items-center gap-3 text-[#111827] text-xs">
           {/* 折叠/展开按钮 */}
           <button
             type="button"
             onClick={() => setTopBarCollapsed(!topBarCollapsed)}
-            className="p-0.5 rounded-full hover:bg-[#f4f4f2] text-[#787770] hover:text-[#1a1c1b] cursor-pointer transition-colors"
+            className="p-0.5 rounded-full hover:bg-[#f7f7f5] text-[#71767b] hover:text-[#111827] cursor-pointer transition-colors"
             title={topBarCollapsed ? '展开完整概览' : '收起概览'}
           >
             {topBarCollapsed ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
@@ -2113,8 +2113,8 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
 
           {/* 品牌标识 */}
           <div className="flex items-center gap-1.5 font-bold tracking-wider text-xs">
-            <span className="w-2 h-2 rounded-full bg-[#1a1c1b]" />
-            <span className="font-mono text-[11px] font-bold">URBAN RADAR</span>
+            <span className="w-2 h-2 rounded-full bg-[#111827]" />
+            <span className="tabular-nums text-[11px] font-bold">URBAN RADAR</span>
           </div>
 
           {/* 引擎切换胶囊 */}
@@ -2125,7 +2125,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
               setMapEngine(nextEngine);
               showToast(`已切换底图为：${nextEngine === 'amap' ? '高德地图 2.0 真实路网' : '数字孪生高帧率矢量沙盘'}`);
             }}
-            className="px-2 py-0.5 rounded-full bg-white border border-[#e4e2dc] text-[#1a1c1b] font-mono text-[10px] font-bold flex items-center gap-1 cursor-pointer hover:bg-[#f4f4f2] transition-colors"
+            className="px-2 py-0.5 rounded-full bg-white border border-[#e4e2dc] text-[#111827] tabular-nums text-[10px] font-bold flex items-center gap-1 cursor-pointer hover:bg-[#f7f7f5] transition-colors"
             title="点击无缝切换地图引擎"
           >
             <Navigation className="w-3 h-3" />
@@ -2136,7 +2136,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
           <button
             type="button"
             onClick={() => setShowLoopOpsModal(true)}
-            className="px-2.5 py-0.5 rounded-full bg-[#1a1c1b] text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer hover:bg-black transition-colors shadow-2xs"
+            className="px-2.5 py-0.5 rounded-full bg-[#111827] text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer hover:bg-black transition-colors shadow-2xs"
             title="打开【感知·判断·执行·持续迭代】运力闭环调度中枢"
           >
             <Activity className="w-3 h-3 text-white" />
@@ -2148,39 +2148,39 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
               <div className="w-px h-3.5 bg-[#e4e2dc]" />
 
               {/* 网格数 */}
-              <div className="flex items-center gap-1 text-[#1a1c1b]" title="管辖网格数">
-                <LayoutGrid className="w-3.5 h-3.5 text-[#787770]" />
-                <span className="font-mono font-bold text-[11px]">
+              <div className="flex items-center gap-1 text-[#111827]" title="管辖网格数">
+                <LayoutGrid className="w-3.5 h-3.5 text-[#71767b]" />
+                <span className="tabular-nums font-bold text-[11px]">
                   {String(summaryStats.totalGrids).padStart(2, '0')}
                 </span>
               </div>
 
               {/* 餐车营业/全量 */}
-              <div className="flex items-center gap-1 text-[#1a1c1b]" title="营业餐车/全量餐车">
-                <Truck className="w-3.5 h-3.5 text-[#787770]" />
-                <span className="font-mono font-bold text-[11px]">
+              <div className="flex items-center gap-1 text-[#111827]" title="营业餐车/全量餐车">
+                <Truck className="w-3.5 h-3.5 text-[#71767b]" />
+                <span className="tabular-nums font-bold text-[11px]">
                   {String(summaryStats.openTrucks).padStart(2, '0')}/{String(summaryStats.totalTrucks).padStart(2, '0')}
                 </span>
               </div>
 
               {/* 骑手数 */}
-              <div className="flex items-center gap-1 text-[#1a1c1b]" title="在岗配送骑手">
-                <Bike className="w-3.5 h-3.5 text-[#787770]" />
-                <span className="font-mono font-bold text-[11px]">{summaryStats.totalRiders}</span>
+              <div className="flex items-center gap-1 text-[#111827]" title="在岗配送骑手">
+                <Bike className="w-3.5 h-3.5 text-[#71767b]" />
+                <span className="tabular-nums font-bold text-[11px]">{summaryStats.totalRiders}</span>
               </div>
 
               {/* 在线食客 */}
-              <div className="flex items-center gap-1 text-[#1a1c1b]" title="在线食客活跃数">
-                <Users className="w-3.5 h-3.5 text-[#787770]" />
-                <span className="font-mono font-bold text-[11px]">
+              <div className="flex items-center gap-1 text-[#111827]" title="在线食客活跃数">
+                <Users className="w-3.5 h-3.5 text-[#71767b]" />
+                <span className="tabular-nums font-bold text-[11px]">
                   {summaryStats.totalOnlineUsers.toLocaleString()}
                 </span>
               </div>
 
               {/* 待处理预警 */}
-              <div className="flex items-center gap-1 text-[#1a1c1b]" title="待处理业务告警">
-                <AlertTriangle className="w-3.5 h-3.5 text-[#1a1c1b]" />
-                <span className="font-mono font-bold text-[11px]">
+              <div className="flex items-center gap-1 text-[#111827]" title="待处理业务告警">
+                <AlertTriangle className="w-3.5 h-3.5 text-[#111827]" />
+                <span className="tabular-nums font-bold text-[11px]">
                   {String(anomalies.filter((a) => a.status === 'pending').length).padStart(2, '0')}
                 </span>
               </div>
@@ -2188,12 +2188,12 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
               <div className="w-px h-3.5 bg-[#e4e2dc]" />
 
               {/* 刷新频率与时钟 */}
-              <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#787770]">
-                <span className="px-1.5 py-0.5 rounded-full bg-[#f4f4f2] text-[#1a1c1b] font-bold text-[10px] flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#1a1c1b] animate-pulse" />
+              <div className="flex items-center gap-1.5 tabular-nums text-[11px] text-[#71767b]">
+                <span className="px-1.5 py-0.5 rounded-full bg-[#f7f7f5] text-[#111827] font-bold text-[10px] flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#111827] animate-pulse" />
                   10Hz
                 </span>
-                <span className="font-medium text-[#1a1c1b]">{liveTime || '03:13:11'}</span>
+                <span className="font-medium text-[#111827]">{liveTime || '03:13:11'}</span>
               </div>
 
               <div className="w-px h-3.5 bg-[#e4e2dc]" />
@@ -2202,12 +2202,12 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
               <button
                 type="button"
                 onClick={() => syncCloudData(true)}
-                className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#f4f4f2] hover:bg-[#e4e2dc] text-[#1a1c1b] font-mono text-[10px] font-bold cursor-pointer transition-colors"
+                className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#f7f7f5] hover:bg-[#e4e2dc] text-[#111827] tabular-nums text-[10px] font-bold cursor-pointer transition-colors"
                 title={`点击即刻从腾讯云同步全量数据源\n数据来源: ${cloudSyncInfo.source}\n最近同步: ${cloudSyncInfo.lastSyncedAt}`}
               >
-                <span className={`w-1.5 h-1.5 rounded-full ${isSyncingCloud ? 'bg-[#d97706] animate-ping' : 'bg-[#006d36]'}`} />
+                <span className={`w-1.5 h-1.5 rounded-full ${isSyncingCloud ? 'bg-[#c26d00] animate-ping' : 'bg-[#2b593f]'}`} />
                 <span>云端:{cloudOrders.length}单</span>
-                {isSyncingCloud && <RefreshCw className="w-2.5 h-2.5 animate-spin text-[#d97706]" />}
+                {isSyncingCloud && <RefreshCw className="w-2.5 h-2.5 animate-spin text-[#c26d00]" />}
               </button>
             </>
           )}
@@ -2227,7 +2227,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
             showToast(`已切换至【${nextEngine === 'amap' ? '高德地图 2.0 真实路网' : '数字孪生高帧率矢量沙盘'}】`);
           }}
           className={`w-9 h-9 rounded-xl bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-sm flex items-center justify-center cursor-pointer transition ${
-            mapEngine === 'amap' ? 'bg-[#1a1c1b] text-white shadow-md' : 'text-[#474741] hover:bg-[#f4f4f2]'
+            mapEngine === 'amap' ? 'bg-[#111827] text-white shadow-md' : 'text-[#5a5854] hover:bg-[#f7f7f5]'
           }`}
           title={mapEngine === 'amap' ? '当前：高德 2.0 真实路网 (点击切为沙盘)' : '当前：矢量沙盘 (点击切为高德)'}
         >
@@ -2238,7 +2238,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
         <button
           type="button"
           onClick={() => setShowLoopOpsModal(true)}
-          className="w-9 h-9 rounded-xl bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-sm flex items-center justify-center cursor-pointer transition text-[#1a1c1b] hover:bg-[#1a1c1b] hover:text-white"
+          className="w-9 h-9 rounded-xl bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-sm flex items-center justify-center cursor-pointer transition text-[#111827] hover:bg-[#111827] hover:text-white"
           title="打开【感知·判断·执行·持续迭代】运力闭环调度中枢"
         >
           <Activity className="w-4 h-4" />
@@ -2249,7 +2249,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
           type="button"
           onClick={() => setShowLayerPanel(!showLayerPanel)}
           className={`w-9 h-9 rounded-xl bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-sm flex items-center justify-center cursor-pointer transition ${
-            showLayerPanel ? 'bg-[#1a1c1b] text-white shadow-md' : 'text-[#474741] hover:bg-[#f4f4f2]'
+            showLayerPanel ? 'bg-[#111827] text-white shadow-md' : 'text-[#5a5854] hover:bg-[#f7f7f5]'
           }`}
           title="业务图层面板"
         >
@@ -2257,13 +2257,13 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
         </button>
 
         {/* 经典白色胶囊坞 (黑白高对比极简设计) */}
-        <div className="bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-sm rounded-2xl p-1.5 flex flex-col items-center gap-1.5 text-[#1a1c1b]">
+        <div className="bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-sm rounded-2xl p-1.5 flex flex-col items-center gap-1.5 text-[#111827]">
           {/* 网格层 */}
           <button
             type="button"
             onClick={() => toggleLayer('mesh')}
             className={`w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer transition ${
-              layerVisibility.mesh ? 'bg-[#1a1c1b] text-white shadow-xs font-bold' : 'text-[#787770] hover:text-[#1a1c1b] hover:bg-[#f4f4f2]'
+              layerVisibility.mesh ? 'bg-[#111827] text-white shadow-xs font-bold' : 'text-[#71767b] hover:text-[#111827] hover:bg-[#f7f7f5]'
             }`}
             title="区经理网格层"
           >
@@ -2275,7 +2275,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
             type="button"
             onClick={() => toggleLayer('store')}
             className={`w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer transition ${
-              layerVisibility.store ? 'bg-[#1a1c1b] text-white shadow-xs font-bold' : 'text-[#787770] hover:text-[#1a1c1b] hover:bg-[#f4f4f2]'
+              layerVisibility.store ? 'bg-[#111827] text-white shadow-xs font-bold' : 'text-[#71767b] hover:text-[#111827] hover:bg-[#f7f7f5]'
             }`}
             title="固定门店点位"
           >
@@ -2287,7 +2287,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
             type="button"
             onClick={() => toggleLayer('truck')}
             className={`w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer transition ${
-              layerVisibility.truck ? 'bg-[#1a1c1b] text-white shadow-xs font-bold' : 'text-[#787770] hover:text-[#1a1c1b] hover:bg-[#f4f4f2]'
+              layerVisibility.truck ? 'bg-[#111827] text-white shadow-xs font-bold' : 'text-[#71767b] hover:text-[#111827] hover:bg-[#f7f7f5]'
             }`}
             title="流动餐车站桩"
           >
@@ -2299,7 +2299,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
             type="button"
             onClick={() => toggleLayer('rider')}
             className={`w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer transition ${
-              layerVisibility.rider ? 'bg-[#1a1c1b] text-white shadow-xs font-bold' : 'text-[#787770] hover:text-[#1a1c1b] hover:bg-[#f4f4f2]'
+              layerVisibility.rider ? 'bg-[#111827] text-white shadow-xs font-bold' : 'text-[#71767b] hover:text-[#111827] hover:bg-[#f7f7f5]'
             }`}
             title="配送骑手在途轨迹"
           >
@@ -2311,7 +2311,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
             type="button"
             onClick={() => setShowLayerPanel(!showLayerPanel)}
             className={`w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer transition ${
-              showLayerPanel ? 'bg-[#1a1c1b] text-white shadow-xs font-bold' : 'text-[#787770] hover:text-[#1a1c1b] hover:bg-[#f4f4f2]'
+              showLayerPanel ? 'bg-[#111827] text-white shadow-xs font-bold' : 'text-[#71767b] hover:text-[#111827] hover:bg-[#f7f7f5]'
             }`}
             title="图层设置与沙盘层级"
           >
@@ -2325,7 +2325,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
               resetView();
               showToast('已重置视角至城市核心俯瞰');
             }}
-            className="w-8 h-8 rounded-xl flex items-center justify-center text-[#787770] hover:text-[#1a1c1b] hover:bg-[#f4f4f2] cursor-pointer transition"
+            className="w-8 h-8 rounded-xl flex items-center justify-center text-[#71767b] hover:text-[#111827] hover:bg-[#f7f7f5] cursor-pointer transition"
             title="重置居中"
           >
             <Zap className="w-4 h-4" />
@@ -2336,12 +2336,12 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
             type="button"
             onClick={() => setShowCompetitorRadar(!showCompetitorRadar)}
             className={`w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer transition relative ${
-              showCompetitorRadar ? 'bg-[#1a1c1b] text-white shadow-xs font-bold' : 'text-[#787770] hover:text-[#1a1c1b] hover:bg-[#f4f4f2]'
+              showCompetitorRadar ? 'bg-[#111827] text-white shadow-xs font-bold' : 'text-[#71767b] hover:text-[#111827] hover:bg-[#f7f7f5]'
             }`}
             title="竞争对手情报雷达与档案"
           >
             <Radio className="w-4 h-4" />
-            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#1a1c1b] ring-2 ring-white animate-pulse" />
+            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#111827] ring-2 ring-white animate-pulse" />
           </button>
 
           {/* 区经理网格钢笔自由绘制与边界修改 */}
@@ -2357,7 +2357,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
               }
             }}
             className={`w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer transition ${
-              activeTool === 'draw_polygon' ? 'bg-[#1a1c1b] text-white shadow-xs font-bold' : 'text-[#787770] hover:text-[#1a1c1b] hover:bg-[#f4f4f2]'
+              activeTool === 'draw_polygon' ? 'bg-[#111827] text-white shadow-xs font-bold' : 'text-[#71767b] hover:text-[#111827] hover:bg-[#f7f7f5]'
             }`}
             title="区经理网格自由绘制与街区边界修改 (钢笔工具)"
           >
@@ -2373,8 +2373,8 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
               setViewActionTrigger({ type: 'perspective', timestamp: Date.now() });
               showToast(nextP === '3d' ? '已切换至 3D 鸟瞰倾角透视视角' : '已切换至 2D 平面正交俯视视角');
             }}
-            className={`w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer transition font-mono text-[10.5px] font-bold ${
-              viewPerspective === '3d' ? 'bg-[#1a1c1b] text-white shadow-xs' : 'text-[#787770] hover:text-[#1a1c1b] hover:bg-[#f4f4f2]'
+            className={`w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer transition tabular-nums text-[10.5px] font-bold ${
+              viewPerspective === '3d' ? 'bg-[#111827] text-white shadow-xs' : 'text-[#71767b] hover:text-[#111827] hover:bg-[#f7f7f5]'
             }`}
             title={`切换视角 (当前: ${viewPerspective.toUpperCase()})`}
           >
@@ -2384,13 +2384,13 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
 
         {/* 展开的图层精细设置面板 */}
         {showLayerPanel && (
-          <div className="absolute left-12 top-0 w-48 bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-xl rounded-2xl p-3 flex flex-col gap-2 text-xs text-[#1a1c1b] animate-in fade-in slide-in-from-left-2">
+          <div className="absolute left-12 top-0 w-48 bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-xl rounded-2xl p-3 flex flex-col gap-2 text-xs text-[#111827] animate-in fade-in slide-in-from-left-2">
             <div className="flex items-center justify-between pb-1 border-b border-[#e4e2dc]">
-              <span className="text-[10px] text-[#787770] font-bold uppercase">业务图层设置</span>
+              <span className="text-[10px] text-[#71767b] font-bold uppercase">业务图层设置</span>
               <button
                 type="button"
                 onClick={() => setShowLayerPanel(false)}
-                className="text-[#787770] hover:text-[#1a1c1b] cursor-pointer"
+                className="text-[#71767b] hover:text-[#111827] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -2398,7 +2398,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
 
             {/* 层级切换 */}
             <div className="flex flex-col gap-1 pb-1 border-b border-[#e4e2dc]">
-              <span className="text-[9.5px] text-[#787770] font-bold">沙盘层级</span>
+              <span className="text-[9.5px] text-[#71767b] font-bold">沙盘层级</span>
               <div className="grid grid-cols-3 gap-1">
                 {(['city', 'district', 'grid'] as const).map((h) => (
                   <button
@@ -2408,7 +2408,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                       handleSwitchHierarchy(h);
                     }}
                     className={`py-1 rounded text-[10px] font-medium cursor-pointer transition ${
-                      mapHierarchy === h ? 'bg-[#1a1c1b] text-white' : 'bg-[#f4f4f2] text-[#474741]'
+                      mapHierarchy === h ? 'bg-[#111827] text-white' : 'bg-[#f7f7f5] text-[#5a5854]'
                     }`}
                   >
                     {h === 'city' ? '城市' : h === 'district' ? '城区' : '网格'}
@@ -2424,7 +2424,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                 type="checkbox"
                 checked={layerVisibility.mesh}
                 onChange={() => toggleLayer('mesh')}
-                className="accent-[#1a1c1b] cursor-pointer"
+                className="accent-[#111827] cursor-pointer"
               />
             </label>
             <label className="flex items-center justify-between cursor-pointer text-[11px]">
@@ -2433,7 +2433,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                 type="checkbox"
                 checked={layerVisibility.store}
                 onChange={() => toggleLayer('store')}
-                className="accent-[#1a1c1b] cursor-pointer"
+                className="accent-[#111827] cursor-pointer"
               />
             </label>
             <label className="flex items-center justify-between cursor-pointer text-[11px]">
@@ -2442,7 +2442,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                 type="checkbox"
                 checked={layerVisibility.truck}
                 onChange={() => toggleLayer('truck')}
-                className="accent-[#006d36] cursor-pointer"
+                className="accent-[#2b593f] cursor-pointer"
               />
             </label>
             <label className="flex items-center justify-between cursor-pointer text-[11px]">
@@ -2451,7 +2451,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                 type="checkbox"
                 checked={layerVisibility.rider}
                 onChange={() => toggleLayer('rider')}
-                className="accent-[#006d36] cursor-pointer"
+                className="accent-[#2b593f] cursor-pointer"
               />
             </label>
             <label className="flex items-center justify-between cursor-pointer text-[11px]">
@@ -2460,7 +2460,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                 type="checkbox"
                 checked={layerVisibility.userHeatmap}
                 onChange={() => toggleLayer('userHeatmap')}
-                className="accent-[#d97706] cursor-pointer"
+                className="accent-[#c26d00] cursor-pointer"
               />
             </label>
             <label className="flex items-center justify-between cursor-pointer text-[11px]">
@@ -2469,7 +2469,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                 type="checkbox"
                 checked={layerVisibility.userPoints}
                 onChange={() => toggleLayer('userPoints')}
-                className="accent-[#2563eb] cursor-pointer"
+                className="accent-[#3f4a5b] cursor-pointer"
               />
             </label>
           </div>
@@ -2480,12 +2480,12 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
       {/* 模块四：右侧浮动操作坞 (右) */}
       {/* ========================================================= */}
       <div className="absolute right-4 top-4 z-20 flex flex-col items-center gap-2 pointer-events-auto">
-        <div className="bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-sm rounded-2xl p-1.5 flex flex-col items-center gap-1.5 text-[#474741]">
+        <div className="bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-sm rounded-2xl p-1.5 flex flex-col items-center gap-1.5 text-[#5a5854]">
           {/* 刷新数据 */}
           <button
             type="button"
             onClick={() => handleManualRefresh(true)}
-            className="w-8 h-8 rounded-xl flex items-center justify-center hover:bg-[#f4f4f2] text-[#474741] hover:text-[#1a1c1b] cursor-pointer transition"
+            className="w-8 h-8 rounded-xl flex items-center justify-center hover:bg-[#f7f7f5] text-[#5a5854] hover:text-[#111827] cursor-pointer transition"
             title="即刻同步全域数据"
           >
             <RefreshCw className={`w-4 h-4 ${countdown <= 2 ? 'animate-spin' : ''}`} />
@@ -2496,7 +2496,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
             type="button"
             onClick={() => setActiveDrawer(activeDrawer === 'search' ? 'none' : 'search')}
             className={`w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer transition ${
-              activeDrawer === 'search' ? 'bg-[#1a1c1b] text-white' : 'hover:bg-[#f4f4f2] text-[#474741]'
+              activeDrawer === 'search' ? 'bg-[#111827] text-white' : 'hover:bg-[#f7f7f5] text-[#5a5854]'
             }`}
             title="全域精准检索"
           >
@@ -2508,13 +2508,13 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
             type="button"
             onClick={() => setActiveDrawer(activeDrawer === 'anomalies' ? 'none' : 'anomalies')}
             className={`w-8 h-8 rounded-xl flex items-center justify-center relative cursor-pointer transition ${
-              activeDrawer === 'anomalies' ? 'bg-[#1a1c1b] text-white shadow-xs font-bold' : 'hover:bg-[#f4f4f2] text-[#1a1c1b]'
+              activeDrawer === 'anomalies' ? 'bg-[#111827] text-white shadow-xs font-bold' : 'hover:bg-[#f7f7f5] text-[#111827]'
             }`}
             title="异常预警处置中枢"
           >
             <Bell className="w-4 h-4" />
             {anomalies.filter((a) => a.status === 'pending').length > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-[#1a1c1b] text-white text-[8.5px] font-mono font-bold rounded-full flex items-center justify-center border border-white">
+              <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-[#111827] text-white text-[8.5px] tabular-nums font-bold rounded-full flex items-center justify-center border border-white">
                 {anomalies.filter((a) => a.status === 'pending').length}
               </span>
             )}
@@ -2525,7 +2525,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
             type="button"
             onClick={() => setActiveDrawer(activeDrawer === 'playback' ? 'none' : 'playback')}
             className={`w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer transition ${
-              activeDrawer === 'playback' ? 'bg-[#1a1c1b] text-white shadow-xs font-bold' : 'hover:bg-[#f4f4f2] text-[#1a1c1b]'
+              activeDrawer === 'playback' ? 'bg-[#111827] text-white shadow-xs font-bold' : 'hover:bg-[#f7f7f5] text-[#111827]'
             }`}
             title="轨迹回放"
           >
@@ -2537,7 +2537,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
             type="button"
             onClick={() => setActiveDrawer(activeDrawer === 'intelligence' ? 'none' : 'intelligence')}
             className={`w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer transition ${
-              activeDrawer === 'intelligence' ? 'bg-[#1a1c1b] text-white shadow-xs font-bold' : 'hover:bg-[#f4f4f2] text-[#1a1c1b]'
+              activeDrawer === 'intelligence' ? 'bg-[#111827] text-white shadow-xs font-bold' : 'hover:bg-[#f7f7f5] text-[#111827]'
             }`}
             title="供需分析"
           >
@@ -2549,7 +2549,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
             type="button"
             onClick={() => setActiveDrawer(activeDrawer === 'audit_export' ? 'none' : 'audit_export')}
             className={`w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer transition ${
-              activeDrawer === 'audit_export' ? 'bg-[#1a1c1b] text-white shadow-xs font-bold' : 'hover:bg-[#f4f4f2] text-[#1a1c1b]'
+              activeDrawer === 'audit_export' ? 'bg-[#111827] text-white shadow-xs font-bold' : 'hover:bg-[#f7f7f5] text-[#111827]'
             }`}
             title="数据导出与审计"
           >
@@ -2562,11 +2562,11 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
       {/* 模块五：右下角视口与量测工具栏 (下) */}
       {/* ========================================================= */}
       <div className="absolute right-4 bottom-4 z-20 flex items-center gap-1 pointer-events-auto">
-        <div className="bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-sm rounded-xl px-2 py-1 flex items-center gap-1 text-[#474741]">
+        <div className="bg-white/95 backdrop-blur border border-[#e4e2dc] shadow-sm rounded-xl px-2 py-1 flex items-center gap-1 text-[#5a5854]">
           <button
             type="button"
             onClick={() => setZoomLevel((prev) => Math.min(2.8, prev + 0.2))}
-            className="w-7 h-7 rounded-lg hover:bg-[#f4f4f2] flex items-center justify-center cursor-pointer"
+            className="w-7 h-7 rounded-lg hover:bg-[#f7f7f5] flex items-center justify-center cursor-pointer"
             title="放大视角 (+)"
           >
             <Plus className="w-4 h-4" />
@@ -2574,7 +2574,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
           <button
             type="button"
             onClick={() => setZoomLevel((prev) => Math.max(0.6, prev - 0.2))}
-            className="w-7 h-7 rounded-lg hover:bg-[#f4f4f2] flex items-center justify-center cursor-pointer"
+            className="w-7 h-7 rounded-lg hover:bg-[#f7f7f5] flex items-center justify-center cursor-pointer"
             title="缩小视角 (-)"
           >
             <Minus className="w-4 h-4" />
@@ -2582,7 +2582,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
           <button
             type="button"
             onClick={resetView}
-            className="w-7 h-7 rounded-lg hover:bg-[#f4f4f2] flex items-center justify-center cursor-pointer"
+            className="w-7 h-7 rounded-lg hover:bg-[#f7f7f5] flex items-center justify-center cursor-pointer"
             title="视角复位 (⊙)"
           >
             <LocateFixed className="w-4 h-4" />
@@ -2593,7 +2593,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
               const nextH = mapHierarchy === 'city' ? 'district' : mapHierarchy === 'district' ? 'grid' : 'city';
               handleSwitchHierarchy(nextH);
             }}
-            className="w-7 h-7 rounded-lg hover:bg-[#f4f4f2] flex items-center justify-center cursor-pointer"
+            className="w-7 h-7 rounded-lg hover:bg-[#f7f7f5] flex items-center justify-center cursor-pointer"
             title="切换沙盘层级"
           >
             <Crosshair className="w-4 h-4" />
@@ -2607,8 +2607,8 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
               setViewActionTrigger({ type: 'perspective', timestamp: Date.now() });
               showToast(nextP === '3d' ? '已切换至 3D 鸟瞰倾角透视视角' : '已切换至 2D 平面正交俯视视角');
             }}
-            className={`px-1.5 h-7 rounded-lg flex items-center justify-center cursor-pointer transition font-mono text-[10px] font-bold gap-1 ${
-              viewPerspective === '3d' ? 'bg-[#1a1c1b] text-white shadow-xs' : 'hover:bg-[#f4f4f2] text-[#474741]'
+            className={`px-1.5 h-7 rounded-lg flex items-center justify-center cursor-pointer transition tabular-nums text-[10px] font-bold gap-1 ${
+              viewPerspective === '3d' ? 'bg-[#111827] text-white shadow-xs' : 'hover:bg-[#f7f7f5] text-[#5a5854]'
             }`}
             title={`切换视角 (当前: ${viewPerspective.toUpperCase()})`}
           >
@@ -2624,7 +2624,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
               showToast(next === 'measure' ? '已开启空间直线测距：在地图点击两点即可量算' : '已关闭测距工具');
             }}
             className={`w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition ${
-              activeTool === 'measure' ? 'bg-[#1a1c1b] text-white' : 'hover:bg-[#f4f4f2]'
+              activeTool === 'measure' ? 'bg-[#111827] text-white' : 'hover:bg-[#f7f7f5]'
             }`}
             title="空间直线测距"
           >
@@ -2640,7 +2640,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
               showToast(next === 'select' ? '已开启矩形圈选分析：在沙盘上拖拽即可统计覆盖主体' : '已关闭圈选工具');
             }}
             className={`w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition ${
-              activeTool === 'select' ? 'bg-[#1a1c1b] text-white' : 'hover:bg-[#f4f4f2]'
+              activeTool === 'select' ? 'bg-[#111827] text-white' : 'hover:bg-[#f7f7f5]'
             }`}
             title="矩形区域圈选分析"
           >
@@ -2650,7 +2650,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
             <button
               type="button"
               onClick={onToggleFullscreen}
-              className="w-7 h-7 rounded-lg hover:bg-[#f4f4f2] flex items-center justify-center cursor-pointer"
+              className="w-7 h-7 rounded-lg hover:bg-[#f7f7f5] flex items-center justify-center cursor-pointer"
               title={isFullscreen ? '退出全屏' : '全屏指挥模式'}
             >
               {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -2665,28 +2665,28 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
       <div className="absolute left-4 bottom-4 z-20 flex flex-col gap-2 pointer-events-auto max-w-md">
         {/* 选定骑手实时任务 HUD 浮窗 */}
         {selectedRider && (
-          <div className="bg-white/98 backdrop-blur-md border border-[#e4e2dc] shadow-xl rounded-2xl p-3 text-xs text-[#1a1c1b] flex flex-col gap-2 animate-in fade-in slide-in-from-bottom-2">
+          <div className="bg-white/98 backdrop-blur-md border border-[#e4e2dc] shadow-xl rounded-2xl p-3 text-xs text-[#111827] flex flex-col gap-2 animate-in fade-in slide-in-from-bottom-2">
             <div className="flex items-center justify-between pb-1.5 border-b border-[#e4e2dc]">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-lg bg-[#1a1c1b] flex items-center justify-center text-white">
+                <div className="w-6 h-6 rounded-lg bg-[#111827] flex items-center justify-center text-white">
                   <Navigation className="w-3.5 h-3.5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="font-bold text-xs">{selectedRider.name}</span>
-                    <span className="px-1.5 py-0.2 rounded text-[9.5px] font-medium bg-[#f4f4f2] text-[#474741]">
+                    <span className="px-1.5 py-0.2 rounded text-[9.5px] font-medium bg-[#f7f7f5] text-[#5a5854]">
                       {selectedRider.status === 'online' ? '在线配送中' : '待命中'}
                     </span>
                   </div>
-                  <p className="text-[10px] text-[#787770]">
-                    当前配速: <span className="font-bold text-[#1a1c1b] font-mono">{selectedRider.speedKmh} km/h</span> | 在途订单: <span className="font-bold text-[#006d36] font-mono">{selectedRider.activeOrders.length}</span> 单
+                  <p className="text-[10px] text-[#71767b]">
+                    当前配速: <span className="font-bold text-[#111827] tabular-nums">{selectedRider.speedKmh} km/h</span> | 在途订单: <span className="font-bold text-[#2b593f] tabular-nums">{selectedRider.activeOrders.length}</span> 单
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedRiderId(null)}
-                className="text-[#787770] hover:text-[#1a1c1b] cursor-pointer p-1"
+                className="text-[#71767b] hover:text-[#111827] cursor-pointer p-1"
                 title="取消骑手路线聚焦"
               >
                 <X className="w-3.5 h-3.5" />
@@ -2696,28 +2696,28 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
             {/* 在途订单列表 */}
             <div className="flex flex-col gap-1.5 max-h-32 overflow-y-auto">
               {selectedRider.activeOrders.length === 0 ? (
-                <div className="py-2 text-center text-[10.5px] text-[#787770]">该骑手当前无正在配送的在途订单</div>
+                <div className="py-2 text-center text-[10.5px] text-[#71767b]">该骑手当前无正在配送的在途订单</div>
               ) : (
                 selectedRider.activeOrders.map((ord) => (
                   <div
                     key={ord.orderNo}
-                    className="p-2 rounded-xl bg-[#f9f9f7] border border-[#e4e2dc] flex items-center justify-between gap-2"
+                    className="p-2 rounded-xl bg-[#fcfcfb] border border-[#e4e2dc] flex items-center justify-between gap-2"
                   >
                     <div>
-                      <div className="flex items-center gap-1 font-mono text-[10.5px] font-bold">
+                      <div className="flex items-center gap-1 tabular-nums text-[10.5px] font-bold">
                         <span>{ord.orderNo}</span>
                         {ord.status === 'timeout_risk' && (
                           <span className="text-[#ba1a1a] text-[9px] bg-[#ba1a1a]/10 px-1 rounded">延误预警</span>
                         )}
                       </div>
-                      <div className="text-[10px] text-[#787770]">
+                      <div className="text-[10px] text-[#71767b]">
                         送达落点: ({ord.dropoffCoords.x.toFixed(0)}, {ord.dropoffCoords.y.toFixed(0)})
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => focusOnCoordinates(ord.dropoffCoords.x, ord.dropoffCoords.y)}
-                      className="px-2 py-0.5 rounded-lg bg-white border border-[#e4e2dc] hover:bg-[#f4f4f2] text-[10px] font-medium cursor-pointer"
+                      className="px-2 py-0.5 rounded-lg bg-white border border-[#e4e2dc] hover:bg-[#f7f7f5] text-[10px] font-medium cursor-pointer"
                     >
                       落点定位
                     </button>
@@ -2727,11 +2727,11 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
             </div>
 
             <div className="flex items-center justify-between pt-1 border-t border-[#e4e2dc] text-[10px]">
-              <span className="text-[#787770]">沙盘已高亮锁定该骑手专属派送航迹</span>
+              <span className="text-[#71767b]">沙盘已高亮锁定该骑手专属派送航迹</span>
               <button
                 type="button"
                 onClick={() => setActiveEntity({ type: 'rider', id: selectedRider.id })}
-                className="font-bold text-[#1a1c1b] hover:underline cursor-pointer"
+                className="font-bold text-[#111827] hover:underline cursor-pointer"
               >
                 查看完整档案 &gt;
               </button>
@@ -2740,9 +2740,9 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
         )}
 
         {/* 骑手轨迹隔离控制条 */}
-        <div className="bg-white/95 backdrop-blur-md border border-[#e4e2dc] shadow-sm rounded-xl px-3 py-1.5 flex items-center gap-2 text-xs text-[#474741]">
-          <div className="flex items-center gap-1 text-[11px] font-bold text-[#1a1c1b]">
-            <Navigation className="w-3.5 h-3.5 text-[#006d36]" />
+        <div className="bg-white/95 backdrop-blur-md border border-[#e4e2dc] shadow-sm rounded-xl px-3 py-1.5 flex items-center gap-2 text-xs text-[#5a5854]">
+          <div className="flex items-center gap-1 text-[11px] font-bold text-[#111827]">
+            <Navigation className="w-3.5 h-3.5 text-[#2b593f]" />
             <span>骑手轨迹:</span>
           </div>
 
@@ -2755,7 +2755,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                 showToast('已显示全域所有骑手轨迹');
               }}
               className={`px-2 py-0.5 rounded-lg text-[10.5px] font-medium cursor-pointer transition ${
-                showAllRiderRoutes && !selectedRiderId ? 'bg-[#1a1c1b] text-white' : 'bg-[#f4f4f2] text-[#474741] hover:bg-[#e4e2dc]'
+                showAllRiderRoutes && !selectedRiderId ? 'bg-[#111827] text-white' : 'bg-[#f7f7f5] text-[#5a5854] hover:bg-[#e4e2dc]'
               }`}
             >
               全域路线
@@ -2775,7 +2775,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                   if (r) focusOnCoordinates(r.coords.x, r.coords.y);
                 }
               }}
-              className="px-2 py-0.5 rounded-lg bg-[#f4f4f2] border border-[#e4e2dc] text-[10.5px] font-medium text-[#1a1c1b] focus:outline-none cursor-pointer"
+              className="px-2 py-0.5 rounded-lg bg-[#f7f7f5] border border-[#e4e2dc] text-[10.5px] font-medium text-[#111827] focus:outline-none cursor-pointer"
             >
               <option value="">按骑手独立查找...</option>
               {filteredRiders.map((r) => (
@@ -2792,7 +2792,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                   setSelectedRiderId(null);
                   setShowAllRiderRoutes(false);
                 }}
-                className="w-5 h-5 rounded flex items-center justify-center hover:bg-[#f4f4f2] text-[#787770] cursor-pointer"
+                className="w-5 h-5 rounded flex items-center justify-center hover:bg-[#f7f7f5] text-[#71767b] cursor-pointer"
                 title="清空选择"
               >
                 <X className="w-3 h-3" />
@@ -2804,30 +2804,30 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
 
       {/* 竞争对手情报雷达与档案 Card (浮动卡片) */}
       {showCompetitorRadar && (
-        <div className="absolute left-16 top-16 w-84 bg-white/95 backdrop-blur-md border border-[#e4e2dc] shadow-xl rounded-2xl p-3 z-30 pointer-events-auto flex flex-col gap-2.5 text-[#1a1c1b] animate-in fade-in slide-in-from-left-3">
+        <div className="absolute left-16 top-16 w-84 bg-white/95 backdrop-blur-md border border-[#e4e2dc] shadow-xl rounded-2xl p-3 z-30 pointer-events-auto flex flex-col gap-2.5 text-[#111827] animate-in fade-in slide-in-from-left-3">
           <div className="flex items-center justify-between pb-1.5 border-b border-[#e4e2dc]">
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#ba1a1a]" />
-              <h3 className="text-xs font-bold text-[#1a1c1b]">竞争对手情报雷达与档案</h3>
+              <h3 className="text-xs font-bold text-[#111827]">竞争对手情报雷达与档案</h3>
             </div>
             <button
               type="button"
               onClick={() => setShowCompetitorRadar(false)}
-              className="text-[#787770] hover:text-[#1a1c1b] cursor-pointer"
+              className="text-[#71767b] hover:text-[#111827] cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
 
           {/* 筛选 Tabs */}
-          <div className="flex items-center gap-1 bg-[#f4f4f2] p-1 rounded-xl text-[10.5px]">
+          <div className="flex items-center gap-1 bg-[#f7f7f5] p-1 rounded-xl text-[10.5px]">
             {(['全部', '高威胁', '中威胁', '旁观关注'] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setCompetitorFilter(tab)}
                 className={`flex-1 py-1 rounded-lg font-medium cursor-pointer transition ${
-                  competitorFilter === tab ? 'bg-[#1a1c1b] text-white shadow-xs' : 'text-[#474741] hover:bg-white'
+                  competitorFilter === tab ? 'bg-[#111827] text-white shadow-xs' : 'text-[#5a5854] hover:bg-white'
                 }`}
               >
                 {tab}
@@ -2838,19 +2838,19 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
           {/* 检索与新增按钮 */}
           <div className="flex items-center gap-2">
             <div className="relative flex-1">
-              <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#787770]" />
+              <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#71767b]" />
               <input
                 type="text"
                 value={competitorSearch}
                 onChange={(e) => setCompetitorSearch(e.target.value)}
                 placeholder="搜索竞品或网格..."
-                className="w-full pl-8 pr-2 py-1 text-xs rounded-xl bg-[#f4f4f2] border border-[#e4e2dc] text-[#1a1c1b] focus:outline-none focus:border-[#1a1c1b]"
+                className="w-full pl-8 pr-2 py-1 text-xs rounded-xl bg-[#f7f7f5] border border-[#e4e2dc] text-[#111827] focus:outline-none focus:border-[#111827]"
               />
             </div>
             <button
               type="button"
               onClick={() => setShowAddCompetitorModal(true)}
-              className="px-2.5 py-1 rounded-xl bg-[#1a1c1b] hover:bg-black text-white text-[11px] font-bold cursor-pointer whitespace-nowrap shadow-xs"
+              className="px-2.5 py-1 rounded-xl bg-[#111827] hover:bg-black text-white text-[11px] font-bold cursor-pointer whitespace-nowrap shadow-xs"
             >
               + 标记对手
             </button>
@@ -2859,23 +2859,23 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
           {/* 竞品档案条目列表 */}
           <div className="max-h-60 overflow-y-auto flex flex-col gap-1.5 pr-0.5">
             {filteredCompetitors.length === 0 ? (
-              <div className="py-6 text-center text-xs text-[#787770]">暂未发现符合条件的对手情报</div>
+              <div className="py-6 text-center text-xs text-[#71767b]">暂未发现符合条件的对手情报</div>
             ) : (
               filteredCompetitors.map((c) => (
                 <div
                   key={c.id}
-                  className="p-2 rounded-xl bg-white border border-[#e4e2dc] hover:border-[#1a1c1b] transition flex flex-col gap-1 shadow-2xs"
+                  className="p-2 rounded-xl bg-white border border-[#e4e2dc] hover:border-[#111827] transition flex flex-col gap-1 shadow-2xs"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-bold text-xs text-[#1a1c1b]">{c.name}</span>
+                      <span className="font-bold text-xs text-[#111827]">{c.name}</span>
                       <span
                         className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
                           c.threatLevel === 'high'
                             ? 'bg-black text-white'
                             : c.threatLevel === 'medium'
-                            ? 'bg-neutral-200 text-neutral-800'
-                            : 'bg-neutral-100 text-neutral-600'
+                            ? 'bg-[#E2E2DF] text-[#37352F]'
+                            : 'bg-[#F6F6F4] text-[#71767B]'
                         }`}
                       >
                         {c.threatLevel === 'high' ? '高威胁' : c.threatLevel === 'medium' ? '中威胁' : '关注'}
@@ -2887,17 +2887,17 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                         focusOnCoordinates(c.coords.x, c.coords.y);
                         showToast(`已将视角居中至对手【${c.name}】坐标点`);
                       }}
-                      className="text-[10px] text-[#1a1c1b] font-bold hover:underline cursor-pointer"
+                      className="text-[10px] text-[#111827] font-bold hover:underline cursor-pointer"
                     >
                       定位
                     </button>
                   </div>
-                  <div className="text-[10px] text-[#787770] flex items-center justify-between">
+                  <div className="text-[10px] text-[#71767b] flex items-center justify-between">
                     <span>品类: {c.category}</span>
                     <span>{c.zoneName}</span>
                   </div>
-                  <div className="text-[9.5px] text-[#474741] bg-[#f9f9f7] p-1.5 rounded-lg border border-[#e4e2dc]">
-                    <span className="text-[#1a1c1b] font-bold">应对策略: </span>
+                  <div className="text-[9.5px] text-[#5a5854] bg-[#fcfcfb] p-1.5 rounded-lg border border-[#e4e2dc]">
+                    <span className="text-[#111827] font-bold">应对策略: </span>
                     {c.strategy}
                   </div>
                   {/* 入库与删除标记操作条 */}
@@ -2907,13 +2907,13 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                       onClick={() => handleToggleArchiveCompetitor(c.id)}
                       className={`flex-1 py-1 px-2 rounded-lg text-[10px] font-bold transition flex items-center justify-center gap-1 cursor-pointer ${
                         c.isArchived
-                          ? 'bg-[#eaf7ee] text-[#006d36] border border-[#006d36]/20'
-                          : 'bg-[#f4f4f2] hover:bg-[#e4e2dc] text-[#474741]'
+                          ? 'bg-[#eaf7ee] text-[#2b593f] border border-[#2b593f]/20'
+                          : 'bg-[#f7f7f5] hover:bg-[#e4e2dc] text-[#5a5854]'
                       }`}
                     >
                       {c.isArchived ? (
                         <>
-                          <BookmarkCheck className="w-3 h-3 text-[#006d36]" />
+                          <BookmarkCheck className="w-3 h-3 text-[#2b593f]" />
                           <span>已入库</span>
                         </>
                       ) : (
@@ -2932,7 +2932,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                           screenPos: { x: 380, y: 180 }
                         });
                       }}
-                      className="py-1 px-2 rounded-lg bg-white border border-[#e4e2dc] hover:border-[#1a1c1b] text-[10px] font-bold text-[#1a1c1b] cursor-pointer"
+                      className="py-1 px-2 rounded-lg bg-white border border-[#e4e2dc] hover:border-[#111827] text-[10px] font-bold text-[#111827] cursor-pointer"
                     >
                       详情卡片
                     </button>
@@ -2957,16 +2957,16 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
       {/* 标记对手情报 Modal */}
       {showAddCompetitorModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 pointer-events-auto">
-          <div className="bg-white rounded-2xl border border-[#e4e2dc] shadow-2xl w-full max-w-md p-5 text-[#1a1c1b] animate-in fade-in zoom-in-95">
+          <div className="bg-white rounded-2xl border border-[#e4e2dc] shadow-2xl w-full max-w-md p-5 text-[#111827] animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-[#e4e2dc]">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#1a1c1b]" />
-                <h3 className="font-bold text-sm text-[#1a1c1b]">标记对手情报</h3>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#111827]" />
+                <h3 className="font-bold text-sm text-[#111827]">标记对手情报</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAddCompetitorModal(false)}
-                className="text-[#787770] hover:text-[#1a1c1b] cursor-pointer"
+                className="text-[#71767b] hover:text-[#111827] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2974,7 +2974,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
 
             <form onSubmit={handleSaveCompetitor} className="mt-4 flex flex-col gap-3">
               <div>
-                <label className="text-[11px] font-bold text-[#474741] block mb-1">
+                <label className="text-[11px] font-bold text-[#5a5854] block mb-1">
                   对手品牌 / 代号 <span className="text-[#ba1a1a]">*</span>
                 </label>
                 <input
@@ -2983,28 +2983,28 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                   value={newCompName}
                   onChange={(e) => setNewCompName(e.target.value)}
                   placeholder="如: 火焰乌炭烤 / 街角汉堡车"
-                  className="w-full px-3 py-1.5 text-xs rounded-xl bg-[#f9f9f7] border border-[#e4e2dc] text-[#1a1c1b] focus:outline-none focus:border-[#1a1c1b]"
+                  className="w-full px-3 py-1.5 text-xs rounded-xl bg-[#fcfcfb] border border-[#e4e2dc] text-[#111827] focus:outline-none focus:border-[#111827]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[11px] font-bold text-[#474741] block mb-1">主营品类 / 业态</label>
+                  <label className="text-[11px] font-bold text-[#5a5854] block mb-1">主营品类 / 业态</label>
                   <input
                     type="text"
                     value={newCompCategory}
                     onChange={(e) => setNewCompCategory(e.target.value)}
                     placeholder="如: 街头炭烤 / 汉堡车"
-                    className="w-full px-3 py-1.5 text-xs rounded-xl bg-[#f9f9f7] border border-[#e4e2dc] text-[#1a1c1b] focus:outline-none focus:border-[#1a1c1b]"
+                    className="w-full px-3 py-1.5 text-xs rounded-xl bg-[#fcfcfb] border border-[#e4e2dc] text-[#111827] focus:outline-none focus:border-[#111827]"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-bold text-[#474741] block mb-1">所属网格</label>
+                  <label className="text-[11px] font-bold text-[#5a5854] block mb-1">所属网格</label>
                   <select
                     value={newCompZone}
                     onChange={(e) => setNewCompZone(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs rounded-xl bg-[#f9f9f7] border border-[#e4e2dc] text-[#1a1c1b] focus:outline-none focus:border-[#1a1c1b]"
+                    className="w-full px-3 py-1.5 text-xs rounded-xl bg-[#fcfcfb] border border-[#e4e2dc] text-[#111827] focus:outline-none focus:border-[#111827]"
                   >
                     {zones.map((z) => (
                       <option key={z.id} value={z.id}>
@@ -3017,11 +3017,11 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[11px] font-bold text-[#474741] block mb-1">威胁程度评估</label>
+                  <label className="text-[11px] font-bold text-[#5a5854] block mb-1">威胁程度评估</label>
                   <select
                     value={newCompThreat}
                     onChange={(e) => setNewCompThreat(e.target.value as any)}
-                    className="w-full px-3 py-1.5 text-xs rounded-xl bg-[#f9f9f7] border border-[#e4e2dc] text-[#1a1c1b] focus:outline-none focus:border-[#1a1c1b]"
+                    className="w-full px-3 py-1.5 text-xs rounded-xl bg-[#fcfcfb] border border-[#e4e2dc] text-[#111827] focus:outline-none focus:border-[#111827]"
                   >
                     <option value="high">高威胁 (严重分流客群)</option>
                     <option value="medium">中威胁 (部分时段竞争)</option>
@@ -3030,36 +3030,36 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-bold text-[#474741] block mb-1">地图相对坐标 (X, Y)</label>
+                  <label className="text-[11px] font-bold text-[#5a5854] block mb-1">地图相对坐标 (X, Y)</label>
                   <input
                     type="text"
                     value={newCompCoords}
                     onChange={(e) => setNewCompCoords(e.target.value)}
                     placeholder="850, 420"
-                    className="w-full px-3 py-1.5 text-xs rounded-xl bg-[#f9f9f7] border border-[#e4e2dc] font-mono text-[#1a1c1b] focus:outline-none focus:border-[#1a1c1b]"
+                    className="w-full px-3 py-1.5 text-xs rounded-xl bg-[#fcfcfb] border border-[#e4e2dc] tabular-nums text-[#111827] focus:outline-none focus:border-[#111827]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[#474741] block mb-1">发现 / 排查时间</label>
+                <label className="text-[11px] font-bold text-[#5a5854] block mb-1">发现 / 排查时间</label>
                 <input
                   type="text"
                   value={newCompTime}
                   onChange={(e) => setNewCompTime(e.target.value)}
                   placeholder="2026-09-09 17:30"
-                  className="w-full px-3 py-1.5 text-xs rounded-xl bg-[#f9f9f7] border border-[#e4e2dc] text-[#1a1c1b] focus:outline-none focus:border-[#1a1c1b]"
+                  className="w-full px-3 py-1.5 text-xs rounded-xl bg-[#fcfcfb] border border-[#e4e2dc] text-[#111827] focus:outline-none focus:border-[#111827]"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[#474741] block mb-1">应对防守 / 进攻策略</label>
+                <label className="text-[11px] font-bold text-[#5a5854] block mb-1">应对防守 / 进攻策略</label>
                 <textarea
                   rows={2}
                   value={newCompStrategy}
                   onChange={(e) => setNewCompStrategy(e.target.value)}
                   placeholder="如: 建议在 17:00 晚高峰派出 03餐车并在周边发放定向满减补贴券..."
-                  className="w-full px-3 py-1.5 text-xs rounded-xl bg-[#f9f9f7] border border-[#e4e2dc] text-[#1a1c1b] focus:outline-none focus:border-[#1a1c1b] resize-none"
+                  className="w-full px-3 py-1.5 text-xs rounded-xl bg-[#fcfcfb] border border-[#e4e2dc] text-[#111827] focus:outline-none focus:border-[#111827] resize-none"
                 />
               </div>
 
@@ -3067,13 +3067,13 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                 <button
                   type="button"
                   onClick={() => setShowAddCompetitorModal(false)}
-                  className="px-3 py-1.5 text-xs rounded-xl bg-[#f4f4f2] text-[#474741] font-medium hover:bg-[#e4e2dc] cursor-pointer"
+                  className="px-3 py-1.5 text-xs rounded-xl bg-[#f7f7f5] text-[#5a5854] font-medium hover:bg-[#e4e2dc] cursor-pointer"
                 >
                   取消
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 text-xs rounded-xl bg-[#1a1c1b] hover:bg-black text-white font-bold cursor-pointer shadow-xs"
+                  className="px-4 py-1.5 text-xs rounded-xl bg-[#111827] hover:bg-black text-white font-bold cursor-pointer shadow-xs"
                 >
                   确认标定至沙盘
                 </button>
@@ -3144,21 +3144,21 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
       {/* ========================================================= */}
       {/* 区经理网格街区绘制与分配中枢 HUD (当 activeTool === 'draw_polygon' 时固定悬浮在顶部中央) */}
       {activeTool === 'draw_polygon' && (
-        <div className="absolute top-16 left-1/2 -translate-x-1/2 z-40 pointer-events-auto bg-white/98 backdrop-blur-md border border-[#1a1c1b]/30 shadow-2xl rounded-2xl p-3.5 flex flex-col gap-2.5 text-xs text-[#1a1c1b] min-w-[540px] max-w-[92vw] animate-in fade-in slide-in-from-top-3">
+        <div className="absolute top-16 left-1/2 -translate-x-1/2 z-40 pointer-events-auto bg-white/98 backdrop-blur-md border border-[#111827]/30 shadow-2xl rounded-2xl p-3.5 flex flex-col gap-2.5 text-xs text-[#111827] min-w-[540px] max-w-[92vw] animate-in fade-in slide-in-from-top-3">
           {/* 标题栏与网格切换器 */}
           <div className="flex items-center justify-between pb-2 border-b border-[#e4e2dc]">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-[#1a1c1b] text-white flex items-center justify-center">
-                <PenTool className="w-3.5 h-3.5 text-amber-400" />
+              <div className="w-7 h-7 rounded-lg bg-[#111827] text-white flex items-center justify-center">
+                <PenTool className="w-3.5 h-3.5 text-[#c99b3a]" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-xs text-[#1a1c1b]">区经理网格多边形街区绘制与分配中枢</span>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">
+                  <span className="font-bold text-xs text-[#111827]">区经理网格多边形街区绘制与分配中枢</span>
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#f7e9c9] text-[#6b3900]">
                     钢笔编辑中
                   </span>
                 </div>
-                <p className="text-[10px] text-[#787770]">
+                <p className="text-[10px] text-[#71767b]">
                   支持沿弯曲街道/自然街区点击落点，修改重塑区经理管辖责任范围
                 </p>
               </div>
@@ -3171,7 +3171,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                 setDrawingPoints([]);
                 showToast('已退出网格绘制模式');
               }}
-              className="w-6 h-6 rounded-lg bg-[#f4f4f2] hover:bg-[#e4e2dc] text-[#787770] flex items-center justify-center cursor-pointer"
+              className="w-6 h-6 rounded-lg bg-[#f7f7f5] hover:bg-[#e4e2dc] text-[#71767b] flex items-center justify-center cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -3180,13 +3180,13 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
           {/* 网格目标切换与街区吸附预设 */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div>
-              <label className="text-[10px] font-bold text-[#787770] block mb-1">
+              <label className="text-[10px] font-bold text-[#71767b] block mb-1">
                 选择编辑目标网格与区经理:
               </label>
               <select
                 value={drawingZoneId}
                 onChange={(e) => handleStartEditZoneBoundary(e.target.value)}
-                className="w-full px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-[#f4f4f2] border border-[#e4e2dc] text-[#1a1c1b] focus:outline-none cursor-pointer"
+                className="w-full px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-[#f7f7f5] border border-[#e4e2dc] text-[#111827] focus:outline-none cursor-pointer"
               >
                 {zones.map((z) => (
                   <option key={z.id} value={z.id}>
@@ -3197,22 +3197,22 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
             </div>
 
             <div>
-              <label className="text-[10px] font-bold text-[#787770] block mb-1">
+              <label className="text-[10px] font-bold text-[#71767b] block mb-1">
                 街区/弯曲道路轮廓一键吸附:
               </label>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => handleApplyStreetBlockPreset(drawingZoneId)}
-                  className="flex-1 py-1.5 px-2 rounded-xl bg-white border border-[#e4e2dc] hover:border-[#1a1c1b] text-[10.5px] font-semibold text-[#1a1c1b] transition cursor-pointer shadow-2xs hover:bg-[#f9f9f7] flex items-center justify-center gap-1"
+                  className="flex-1 py-1.5 px-2 rounded-xl bg-white border border-[#e4e2dc] hover:border-[#111827] text-[10.5px] font-semibold text-[#111827] transition cursor-pointer shadow-2xs hover:bg-[#fcfcfb] flex items-center justify-center gap-1"
                 >
-                  <Route className="w-3 h-3 text-[#006d36]" />
+                  <Route className="w-3 h-3 text-[#2b593f]" />
                   <span>吸附自然街区</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleClearDrawingPoints}
-                  className="py-1.5 px-2.5 rounded-xl bg-white border border-[#e4e2dc] hover:border-[#ba1a1a] text-[10.5px] text-[#787770] hover:text-[#ba1a1a] transition cursor-pointer"
+                  className="py-1.5 px-2.5 rounded-xl bg-white border border-[#e4e2dc] hover:border-[#ba1a1a] text-[10.5px] text-[#71767b] hover:text-[#ba1a1a] transition cursor-pointer"
                 >
                   清空点位
                 </button>
@@ -3223,8 +3223,8 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
           {/* 实时点位状态与工具按钮栏 */}
           <div className="pt-2 border-t border-[#e4e2dc] flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] text-[#474741]">
-                已标记 <b className="text-[#1a1c1b] font-mono text-sm">{drawingPoints.length}</b> 处街区锚点
+              <span className="text-[11px] text-[#5a5854]">
+                已标记 <b className="text-[#111827] tabular-nums text-sm">{drawingPoints.length}</b> 处街区锚点
                 {drawingPoints.length < 3 && (
                   <span className="text-[#ba1a1a] text-[10px] ml-1.5 font-medium">(封闭多边形需 ≥3 点)</span>
                 )}
@@ -3234,7 +3234,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                 <button
                   type="button"
                   onClick={handleUndoDrawingPoint}
-                  className="px-2 py-1 rounded-lg bg-[#f4f4f2] hover:bg-[#e4e2dc] text-[10.5px] font-medium text-[#474741] cursor-pointer"
+                  className="px-2 py-1 rounded-lg bg-[#f7f7f5] hover:bg-[#e4e2dc] text-[10.5px] font-medium text-[#5a5854] cursor-pointer"
                 >
                   撤销上个控制点
                 </button>
@@ -3248,7 +3248,7 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                   setActiveTool('none');
                   setDrawingPoints([]);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-white border border-[#e4e2dc] text-xs font-medium text-[#474741] hover:bg-[#f4f4f2] cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-white border border-[#e4e2dc] text-xs font-medium text-[#5a5854] hover:bg-[#f7f7f5] cursor-pointer"
               >
                 取消
               </button>
@@ -3258,11 +3258,11 @@ export const DigitalTwinCommandCockpit: React.FC<DigitalTwinCommandCockpitProps>
                 disabled={drawingPoints.length < 3}
                 className={`px-4 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer ${
                   drawingPoints.length >= 3
-                    ? 'bg-[#1a1c1b] hover:bg-black text-white active:scale-98'
-                    : 'bg-[#e4e2dc] text-[#787770] cursor-not-allowed'
+                    ? 'bg-[#111827] hover:bg-black text-white active:scale-98'
+                    : 'bg-[#e4e2dc] text-[#71767b] cursor-not-allowed'
                 }`}
               >
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#7fae76]" />
                 <span>保存并更新网格责任范围</span>
               </button>
             </div>

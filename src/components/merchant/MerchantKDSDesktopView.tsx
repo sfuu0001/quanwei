@@ -701,7 +701,7 @@ export const MerchantKDSDesktopView: React.FC<MerchantKDSDesktopViewProps> = ({
     <div
       style={{
         backgroundColor: '#F9F9F9',
-        color: '#1A1C1C',
+        color: '#111827',
         fontFamily: '"Space Grotesk", "Hanken Grotesk", sans-serif'
       }}
       className="hidden md:block w-full min-h-screen bg-deck-surface-1 select-none text-deck-ink-1"

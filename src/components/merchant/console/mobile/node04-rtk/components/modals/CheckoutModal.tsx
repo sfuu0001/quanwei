@@ -47,12 +47,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.94, y: 16 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-white max-w-[390px] w-[92vw] max-h-[88vh] rounded-[6px] shadow-2xl border border-[#d1d5db] overflow-hidden flex flex-col"
+        className="bg-white max-w-[390px] w-[92vw] max-h-[88vh] rounded-[6px] shadow-2xl border border-[#d3d1cb] overflow-hidden flex flex-col"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-2.5 bg-[#006494] text-white">
+        <div className="flex items-center justify-between px-4 py-2.5 bg-[#3f4a5b] text-white">
           <div className="flex items-center gap-1.5 font-bold text-[13px]">
-            <span className="material-symbols-outlined text-[18px] text-[#38bdf8]">receipt_long</span>
+            <span className="material-symbols-outlined text-[18px] text-[#8a99ad]">receipt_long</span>
             <span>收银结算中枢 · 动态付款码与核销清单</span>
           </div>
           <button
@@ -67,14 +67,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
         {/* Content Body */}
         <div className="p-4 space-y-4 text-[12px] text-[#5A5854] max-h-[75vh] overflow-y-auto">
           {/* Order Meta */}
-          <div className="p-3 bg-[#FAF9F7] rounded-[4px] border border-[#d1d5db] flex items-center justify-between">
+          <div className="p-3 bg-[#FAF9F7] rounded-[4px] border border-[#d3d1cb] flex items-center justify-between">
             <div>
-              <div className="tabular-nums font-bold text-[13px] text-[#0f172a]">#{order.id}</div>
+              <div className="tabular-nums font-bold text-[13px] text-[#111827]">#{order.id}</div>
               <div className="text-[10.5px] text-[#8A9096]">渠道: {order.channelLabel} · 创建: {order.createdAt}</div>
             </div>
             <div className="text-right">
-              <div className="text-[10px] text-[#A8A6A1]">核销唯一验证码</div>
-              <div className="tabular-nums text-[11px] font-bold text-[#006494]">{verifyCode}</div>
+              <div className="text-[10px] text-[#8a9096]">核销唯一验证码</div>
+              <div className="tabular-nums text-[11px] font-bold text-[#3f4a5b]">{verifyCode}</div>
             </div>
           </div>
 
@@ -89,7 +89,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
                 <div key={item.id || idx} className="flex justify-between items-center py-1 text-[11.5px]">
                   <div>
                     <span className="font-bold text-[#37352F]">{item.name}</span>
-                    <span className="text-[#A8A6A1] text-[10px] ml-1">x{item.quantity}</span>
+                    <span className="text-[#8a9096] text-[10px] ml-1">x{item.quantity}</span>
                   </div>
                   <span className="tabular-nums font-bold text-[#111827]">
                     ¥{((item.price || 58) * item.quantity).toFixed(2)}
@@ -113,9 +113,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
               <span>服务费与餐具 (5%):</span>
               <span className="tabular-nums font-bold text-[#37352F]">¥{serviceFee.toFixed(2)}</span>
             </div>
-            <div className="pt-2 border-t border-[#E2E2DF] flex justify-between items-center text-[13px] font-extrabold text-[#0f172a]">
+            <div className="pt-2 border-t border-[#E2E2DF] flex justify-between items-center text-[13px] font-extrabold text-[#111827]">
               <span>应付总计:</span>
-              <span className="tabular-nums text-[#006494] text-[15px]">
+              <span className="tabular-nums text-[#3f4a5b] text-[15px]">
                 ¥<CashRegisterTicker value={total.toFixed(2)} />
               </span>
             </div>
@@ -137,8 +137,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
                   onClick={() => { sound.playTick(); setPaymentMethod(m.id as any); }}
                   className={`py-2 px-1 rounded-[4px] border text-center flex flex-col items-center justify-center gap-1 cursor-pointer transition-all ${
                     paymentMethod === m.id
-                      ? 'bg-[#006494] text-white border-[#006494] font-bold shadow-2xs'
-                      : 'bg-white text-[#5A5854] border-[#cbd5e1] hover:border-[#006494]'
+                      ? 'bg-[#3f4a5b] text-white border-[#3f4a5b] font-bold shadow-2xs'
+                      : 'bg-white text-[#5A5854] border-[#d3d1cb] hover:border-[#3f4a5b]'
                   }`}
                 >
                   <span className="material-symbols-outlined text-[16px]">{m.icon}</span>
@@ -152,8 +152,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
               <div className="w-20 h-20 bg-white p-1 rounded-[4px] flex items-center justify-center shrink-0">
                 {/* Simulated SVG QR Code */}
                 <svg viewBox="0 0 100 100" className="w-full h-full">
-                  <path d="M0 0h35v35H0zM10 10h15v15H10zM65 0h35v35H65zM75 10h15v15H75zM0 65h35v35H0zM10 75h15v15H10z" fill="#0f172a" />
-                  <path d="M40 10h20v20H40zM40 40h20v20H40zM70 40h20v20H70zM10 40h20v20H10zM40 70h20v20H40zM70 70h20v20H70z" fill="#006494" />
+                  <path d="M0 0h35v35H0zM10 10h15v15H10zM65 0h35v35H65zM75 10h15v15H75zM0 65h35v35H0zM10 75h15v15H10z" fill="#111827" />
+                  <path d="M40 10h20v20H40zM40 40h20v20H40zM70 40h20v20H70zM10 40h20v20H10zM40 70h20v20H40zM70 70h20v20H70z" fill="#3f4a5b" />
                 </svg>
               </div>
               <div className="space-y-1 text-[11px]">
@@ -186,13 +186,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between p-3 bg-[#FAF9F7] border-t border-[#d1d5db]">
-          <span className="text-[11px] text-[#A8A6A1] tabular-nums">交易鉴权码: #{order.id}</span>
+        <div className="flex items-center justify-between p-3 bg-[#FAF9F7] border-t border-[#d3d1cb]">
+          <span className="text-[11px] text-[#8a9096] tabular-nums">交易鉴权码: #{order.id}</span>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-1.5 rounded-[4px] bg-white border border-[#d1d5db] text-[#5A5854] text-[12px] font-medium hover:bg-[#FCFCFB] transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 rounded-[4px] bg-white border border-[#d3d1cb] text-[#5A5854] text-[12px] font-medium hover:bg-[#FCFCFB] transition-colors cursor-pointer"
             >
               取消
             </button>
@@ -200,7 +200,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ order, onClose, on
               type="button"
               onClick={handleExecuteCheckout}
               disabled={isProcessing || isSuccess}
-              className="px-4 py-1.5 rounded-[4px] bg-[#006494] hover:bg-[#004e75] text-white text-[12px] font-bold disabled:opacity-50 shadow-2xs transition-all cursor-pointer flex items-center gap-1.5"
+              className="px-4 py-1.5 rounded-[4px] bg-[#3f4a5b] hover:bg-[#004e75] text-white text-[12px] font-bold disabled:opacity-50 shadow-2xs transition-all cursor-pointer flex items-center gap-1.5"
             >
               <span className="material-symbols-outlined text-[15px]">check_circle</span>
               <span>{isProcessing ? '正在处理收款...' : isSuccess ? '结账完成' : `确认收款并结账 (¥${total.toFixed(2)})`}</span>

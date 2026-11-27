@@ -152,31 +152,31 @@ export const CarouselStepsScroller: React.FC<CarouselStepsScrollerProps> = ({
     }
     switch (idx) {
       case 0:
-        return <ShoppingBag className={`${iconClass} text-amber-500`} />;
+        return <ShoppingBag className={`${iconClass} text-[#c26d00]`} />;
       case 1:
         return isDineIn || isPickup ? (
-          <ChefHat className={`${iconClass} text-amber-500`} />
+          <ChefHat className={`${iconClass} text-[#c26d00]`} />
         ) : (
-          <CookingPot className={`${iconClass} text-amber-500`} />
+          <CookingPot className={`${iconClass} text-[#c26d00]`} />
         );
       case 2:
         return isDineIn || isPickup ? (
-          <Flame className={`${iconClass} text-amber-500`} />
+          <Flame className={`${iconClass} text-[#c26d00]`} />
         ) : (
-          <Package className={`${iconClass} text-sky-500`} />
+          <Package className={`${iconClass} text-[#1c5598]`} />
         );
       case 3:
         return isDineIn ? (
-          <UtensilsCrossed className={`${iconClass} text-emerald-500`} />
+          <UtensilsCrossed className={`${iconClass} text-[#4d7a45]`} />
         ) : isPickup ? (
-          <PackageCheck className={`${iconClass} text-emerald-500`} />
+          <PackageCheck className={`${iconClass} text-[#4d7a45]`} />
         ) : (
-          <Bike className={`${iconClass} text-emerald-500`} />
+          <Bike className={`${iconClass} text-[#4d7a45]`} />
         );
       case 4:
-        return <CheckCircle2 className={`${iconClass} text-emerald-500`} />;
+        return <CheckCircle2 className={`${iconClass} text-[#4d7a45]`} />;
       default:
-        return <Check className={`${iconClass} text-emerald-500`} />;
+        return <Check className={`${iconClass} text-[#4d7a45]`} />;
     }
   };
 
@@ -189,11 +189,11 @@ export const CarouselStepsScroller: React.FC<CarouselStepsScrollerProps> = ({
       {/* 头部信息与控制栏 */}
       <div className="flex items-center justify-between px-1 mb-2 text-[10px]">
         <div className="flex items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 text-[#059669] font-black tracking-tight">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse" />
+          <span className="inline-flex items-center gap-1 text-[#2b593f] font-black tracking-tight">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f] animate-pulse" />
             <span>履约时序流转</span>
           </span>
-          <span className="text-[9.5px] px-1.5 py-0.2 rounded-full bg-emerald-50 text-[#059669] border border-emerald-200 font-bold">
+          <span className="text-[9.5px] px-1.5 py-0.2 rounded-full bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc] font-bold">
             旋转木马
           </span>
         </div>
@@ -203,7 +203,7 @@ export const CarouselStepsScroller: React.FC<CarouselStepsScrollerProps> = ({
             <button
               type="button"
               onClick={handleReturnToSafeStep}
-              className="inline-flex items-center gap-1 bg-[#fff7ed] border border-[#fed7aa] text-[#c2410c] px-2 py-0.5 rounded-full tabular-nums text-[9.5px] font-bold active:scale-95 transition-transform cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-1 bg-[#fdf6e3] border border-[#f7e9c9] text-[#8f4d00] px-2 py-0.5 rounded-full tabular-nums text-[9.5px] font-bold active:scale-95 transition-transform cursor-pointer shadow-2xs"
               title="点击立即回正到实际执行节点"
             >
               <RotateCcw className="w-2.5 h-2.5 animate-spin" style={{ animationDuration: '4s' }} />
@@ -213,7 +213,7 @@ export const CarouselStepsScroller: React.FC<CarouselStepsScrollerProps> = ({
             <button
               type="button"
               onClick={handleReturnToSafeStep}
-              className="text-[9.5px] text-[#059669] hover:underline font-bold flex items-center gap-0.5 cursor-pointer"
+              className="text-[9.5px] text-[#2b593f] hover:underline font-bold flex items-center gap-0.5 cursor-pointer"
             >
               <span>回正当前</span>
               <ChevronRight className="w-3 h-3" />
@@ -228,7 +228,7 @@ export const CarouselStepsScroller: React.FC<CarouselStepsScrollerProps> = ({
             <button
               type="button"
               onClick={onToggleViewMode}
-              className="text-[9.5px] text-[#787770] hover:text-black font-semibold flex items-center gap-0.5 px-1.5 py-0.5 rounded border border-[#e5e5e0] bg-white transition-colors cursor-pointer"
+              className="text-[9.5px] text-[#71767b] hover:text-black font-semibold flex items-center gap-0.5 px-1.5 py-0.5 rounded border border-[#e5e5e0] bg-white transition-colors cursor-pointer"
               title="点击切回经典横滑视图"
             >
               <span>切为横滑</span>
@@ -244,7 +244,7 @@ export const CarouselStepsScroller: React.FC<CarouselStepsScrollerProps> = ({
 
         {/* 已完成路段的翡翠色高亮动态连接线 (带流动光影动效) */}
         <div
-          className="absolute top-[68px] left-10 h-[2.5px] bg-gradient-to-r from-[#10b981] to-[#34d399] z-0 pointer-events-none transition-all duration-500 ease-out overflow-hidden"
+          className="absolute top-[68px] left-10 h-[2.5px] bg-gradient-to-r from-[#2b593f] to-[#7fae76] z-0 pointer-events-none transition-all duration-500 ease-out overflow-hidden"
           style={{
             width: activeIdx === 0 ? '0%' : activeIdx === 1 ? '40%' : activeIdx === 2 ? '60%' : '100%'
           }}
@@ -296,7 +296,7 @@ export const CarouselStepsScroller: React.FC<CarouselStepsScrollerProps> = ({
                 className="group flex flex-col items-center cursor-pointer select-none"
               >
                 {/* 时间戳 */}
-                <span className="text-[10px] tabular-nums font-semibold text-[#059669] mb-1.5 opacity-90 group-hover:opacity-100 transition-opacity">
+                <span className="text-[10px] tabular-nums font-semibold text-[#2b593f] mb-1.5 opacity-90 group-hover:opacity-100 transition-opacity">
                   {stepTimestamps[activeIdx - 1]}
                 </span>
 
@@ -304,8 +304,8 @@ export const CarouselStepsScroller: React.FC<CarouselStepsScrollerProps> = ({
                 <div
                   className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shadow-xs transition-transform group-hover:scale-105 ${
                     activeIdx - 1 <= safeStep
-                      ? 'bg-[#10b981] text-white border border-[#059669]'
-                      : 'bg-white border border-[#d1d5db] text-[#888880]'
+                      ? 'bg-[#2b593f] text-white border border-[#2b593f]'
+                      : 'bg-white border border-[#d3d1cb] text-[#888880]'
                   }`}
                 >
                   {activeIdx - 1 <= safeStep ? (
@@ -337,16 +337,16 @@ export const CarouselStepsScroller: React.FC<CarouselStepsScrollerProps> = ({
                 className="flex flex-col items-center relative"
               >
                 {/* 核心光晕层 (截图呈现的扩散式翡翠光环与多重脉冲波) */}
-                <div className="absolute top-2 w-24 h-24 rounded-full bg-[#10b981]/20 blur-xl pointer-events-none -z-10" />
+                <div className="absolute top-2 w-24 h-24 rounded-full bg-[#2b593f]/20 blur-xl pointer-events-none -z-10" />
                 <motion.div
                   animate={{ scale: [1, 1.25, 1], opacity: [0.35, 0.1, 0.35] }}
                   transition={{ repeat: Infinity, duration: 2.4, ease: 'easeInOut' }}
-                  className="absolute top-2 w-20 h-20 rounded-full bg-[#34d399]/25 blur-md pointer-events-none -z-10"
+                  className="absolute top-2 w-20 h-20 rounded-full bg-[#7fae76]/25 blur-md pointer-events-none -z-10"
                 />
 
                 {/* 顶部时间胶囊徽章 */}
                 <div className="mb-1.5">
-                  <span className="inline-flex items-center text-[10px] tabular-nums font-black text-[#059669] bg-[#ecfdf5] border border-[#a7f3d0] px-2 py-0.5 rounded-full shadow-2xs">
+                  <span className="inline-flex items-center text-[10px] tabular-nums font-black text-[#2b593f] bg-[#edf3ec] border border-[#c4dcbc] px-2 py-0.5 rounded-full shadow-2xs">
                     {stepTimestamps[activeIdx]}
                   </span>
                 </div>
@@ -355,7 +355,7 @@ export const CarouselStepsScroller: React.FC<CarouselStepsScrollerProps> = ({
                 <div className="relative">
                   <motion.div
                     whileHover={{ scale: 1.05 }}
-                    className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-white border-[2.8px] border-[#10b981] shadow-[0_4px_18px_rgba(16,185,129,0.32)] flex items-center justify-center transition-transform"
+                    className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-white border-[2.8px] border-[#2b593f] shadow-[0_4px_18px_rgba(16,185,129,0.32)] flex items-center justify-center transition-transform"
                   >
                     {renderIconForStep(activeIdx, true)}
                   </motion.div>
@@ -363,8 +363,8 @@ export const CarouselStepsScroller: React.FC<CarouselStepsScrollerProps> = ({
                   {/* 正在进行微脉冲点 (与截图右上角绿色卫星脉冲点精确一致) */}
                   {activeIdx === safeStep && !isDelivered && (
                     <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10b981] opacity-75" />
-                      <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#059669] ring-2 ring-white shadow-xs" />
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2b593f] opacity-75" />
+                      <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#2b593f] ring-2 ring-white shadow-xs" />
                     </span>
                   )}
                 </div>
@@ -377,15 +377,15 @@ export const CarouselStepsScroller: React.FC<CarouselStepsScrollerProps> = ({
                 {/* 底部状态微标签 (当前阶段 / 已完成 / 待履约) */}
                 <div className="mt-1">
                   {activeIdx === safeStep ? (
-                    <span className="inline-flex items-center text-[9px] font-black px-1.5 py-0.2 rounded-full bg-[#fff7ed] border border-[#fed7aa] text-[#c2410c] shadow-2xs">
+                    <span className="inline-flex items-center text-[9px] font-black px-1.5 py-0.2 rounded-full bg-[#fdf6e3] border border-[#f7e9c9] text-[#8f4d00] shadow-2xs">
                       当前阶段
                     </span>
                   ) : activeIdx < safeStep ? (
-                    <span className="inline-flex items-center text-[9px] font-black px-1.5 py-0.2 rounded-full bg-[#ecfdf5] border border-[#a7f3d0] text-[#059669] shadow-2xs">
+                    <span className="inline-flex items-center text-[9px] font-black px-1.5 py-0.2 rounded-full bg-[#edf3ec] border border-[#c4dcbc] text-[#2b593f] shadow-2xs">
                       已完成
                     </span>
                   ) : (
-                    <span className="inline-flex items-center text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-[#f4f4f2] border border-[#e5e5e0] text-[#787770]">
+                    <span className="inline-flex items-center text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-[#f7f7f5] border border-[#e5e5e0] text-[#71767b]">
                       待履约
                     </span>
                   )}
@@ -415,8 +415,8 @@ export const CarouselStepsScroller: React.FC<CarouselStepsScrollerProps> = ({
                 <div
                   className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shadow-xs transition-transform group-hover:scale-105 ${
                     activeIdx + 1 <= safeStep
-                      ? 'bg-[#10b981] text-white border border-[#059669]'
-                      : 'bg-white border border-[#d1d5db] text-[#888880]'
+                      ? 'bg-[#2b593f] text-white border border-[#2b593f]'
+                      : 'bg-white border border-[#d3d1cb] text-[#888880]'
                   }`}
                 >
                   {activeIdx + 1 <= safeStep ? (
@@ -427,7 +427,7 @@ export const CarouselStepsScroller: React.FC<CarouselStepsScrollerProps> = ({
                 </div>
 
                 {/* 节点名称 */}
-                <span className="text-[11px] font-medium text-[#787770] group-hover:text-black mt-1.5 transition-colors">
+                <span className="text-[11px] font-medium text-[#71767b] group-hover:text-black mt-1.5 transition-colors">
                   {nextStep.label}
                 </span>
               </motion.div>
@@ -449,10 +449,10 @@ export const CarouselStepsScroller: React.FC<CarouselStepsScrollerProps> = ({
                 onClick={() => handleSelectStep(i)}
                 className={`transition-all duration-200 cursor-pointer rounded-full ${
                   isCur
-                    ? 'w-5 h-1.5 bg-[#10b981]'
+                    ? 'w-5 h-1.5 bg-[#2b593f]'
                     : isDone
-                    ? 'w-1.5 h-1.5 bg-[#6ee7b7]'
-                    : 'w-1.5 h-1.5 bg-[#d1d5db]'
+                    ? 'w-1.5 h-1.5 bg-[#a3c79a]'
+                    : 'w-1.5 h-1.5 bg-[#d3d1cb]'
                 }`}
                 title={`跳转查看：${st.label}`}
                 aria-label={st.label}

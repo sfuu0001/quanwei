@@ -249,30 +249,30 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
   return (
     <div
       style={{ fontFamily: '"Space Grotesk", "Hanken Grotesk", sans-serif' }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/85 backdrop-blur-md p-3 sm:p-4 select-none animate-in fade-in duration-normal"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#001020]/85 backdrop-blur-md p-3 sm:p-4 select-none animate-in fade-in duration-normal"
     >
-      <div className="relative w-full max-w-md bg-[#111315] text-white rounded-xl border border-neutral-700/80 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="relative w-full max-w-md bg-[#111315] text-white rounded-xl border border-[#5A5854]/80 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* 顶部标题栏 */}
-        <div className="px-4 py-3 bg-[#1A1D20] border-b border-neutral-800 flex items-center justify-between">
+        <div className="px-4 py-3 bg-[#1A1D20] border-b border-[#37352F] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-[#4d7a45]/20 text-[#7fae76] border border-[#4d7a45]/30 flex items-center justify-center shrink-0">
               <Scan className="w-4 h-4" />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
                 <h3 className="text-sm font-bold tracking-tight text-white">{title}</h3>
-                <span className="text-[10px] px-1.5 py-0.2 rounded bg-neutral-800 text-neutral-400 font-semibold">
+                <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#37352F] text-[#A8A6A1] font-semibold">
                   AI CAM
                 </span>
               </div>
-              <p className="text-[11px] text-neutral-400 leading-tight truncate">{hint}</p>
+              <p className="text-[11px] text-[#A8A6A1] leading-tight truncate">{hint}</p>
             </div>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg bg-[#37352F] hover:bg-[#5A5854] text-[#A8A6A1] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
             title="关闭扫码"
           >
             <X className="w-4 h-4" />
@@ -280,14 +280,14 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
         </div>
 
         {/* 模式切换 Tabs */}
-        <div className="flex border-b border-neutral-800 bg-[#141618] text-xs">
+        <div className="flex border-b border-[#37352F] bg-[#141618] text-xs">
           <button
             type="button"
             onClick={() => setActiveTab('camera')}
             className={`flex-1 py-2 font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
               activeTab === 'camera'
-                ? 'text-emerald-400 border-b-2 border-emerald-500 bg-emerald-500/5'
-                : 'text-neutral-400 hover:text-white'
+                ? 'text-[#7fae76] border-b-2 border-[#4d7a45] bg-[#4d7a45]/5'
+                : 'text-[#A8A6A1] hover:text-white'
             }`}
           >
             <Scan className="w-3.5 h-3.5" />
@@ -298,8 +298,8 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
             onClick={() => setActiveTab('manual')}
             className={`flex-1 py-2 font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
               activeTab === 'manual'
-                ? 'text-emerald-400 border-b-2 border-emerald-500 bg-emerald-500/5'
-                : 'text-neutral-400 hover:text-white'
+                ? 'text-[#7fae76] border-b-2 border-[#4d7a45] bg-[#4d7a45]/5'
+                : 'text-[#A8A6A1] hover:text-white'
             }`}
           >
             <Barcode className="w-3.5 h-3.5" />
@@ -312,7 +312,7 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
           {activeTab === 'camera' ? (
             <div className="flex flex-col gap-3">
               {/* 摄像头画面与准星容器 */}
-              <div className="relative w-full aspect-[4/3] sm:aspect-square bg-neutral-900 rounded-lg overflow-hidden border border-neutral-800 flex items-center justify-center shadow-inner">
+              <div className="relative w-full aspect-[4/3] sm:aspect-square bg-[#111827] rounded-lg overflow-hidden border border-[#37352F] flex items-center justify-center shadow-inner">
                 {hasCamera ? (
                   <>
                     <video
@@ -328,25 +328,25 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
                       <div
                         className={`relative w-48 h-48 sm:w-56 sm:h-56 transition duration-normal ${
                           isRecognized
-                            ? 'scale-95 border-2 border-emerald-400 shadow-[0_0_20px_rgba(52,211,153,0.5)]'
+                            ? 'scale-95 border-2 border-[#7fae76] shadow-[0_0_20px_rgba(52,211,153,0.5)]'
                             : ''
                         }`}
                       >
                         {/* 4 个工业直角标记 */}
-                        <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-emerald-400" />
-                        <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-emerald-400" />
-                        <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-emerald-400" />
-                        <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-emerald-400" />
+                        <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-[#7fae76]" />
+                        <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-[#7fae76]" />
+                        <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-[#7fae76]" />
+                        <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-[#7fae76]" />
 
                         {/* 移动式绿色激光扫描线 */}
                         {!isRecognized && (
-                          <div className="absolute inset-x-2 h-0.5 bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)] animate-bounce duration-1000 top-1/2 -translate-y-1/2" />
+                          <div className="absolute inset-x-2 h-0.5 bg-[#7fae76] shadow-[0_0_10px_rgba(52,211,153,0.9)] animate-bounce duration-1000 top-1/2 -translate-y-1/2" />
                         )}
 
                         {/* 成功状态打勾提示 */}
                         {isRecognized && (
-                          <div className="absolute inset-0 flex flex-col items-center justify-center bg-emerald-500/20 backdrop-blur-xs rounded">
-                            <CheckCircle2 className="w-12 h-12 text-emerald-400 animate-in zoom-in-75 duration-normal" />
+                          <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#4d7a45]/20 backdrop-blur-xs rounded">
+                            <CheckCircle2 className="w-12 h-12 text-[#7fae76] animate-in zoom-in-75 duration-normal" />
                             <span className="text-xs font-bold text-white mt-1">识别成功</span>
                           </div>
                         )}
@@ -361,8 +361,8 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
                           onClick={toggleTorch}
                           className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                             isTorchOn
-                              ? 'bg-amber-400 text-neutral-950 shadow-md'
-                              : 'bg-neutral-900/80 text-white hover:bg-neutral-800'
+                              ? 'bg-[#c99b3a] text-[#001020] shadow-md'
+                              : 'bg-[#111827]/80 text-white hover:bg-[#37352F]'
                           }`}
                           title="补光灯"
                         >
@@ -372,7 +372,7 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
                       <button
                         type="button"
                         onClick={toggleFacingMode}
-                        className="w-8 h-8 rounded-full bg-neutral-900/80 text-white hover:bg-neutral-800 flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-8 h-8 rounded-full bg-[#111827]/80 text-white hover:bg-[#37352F] flex items-center justify-center transition-colors cursor-pointer"
                         title="切换前后摄像头"
                       >
                         <SwitchCamera className="w-4 h-4" />
@@ -380,24 +380,24 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
                     </div>
 
                     {/* 画面底部状态提示 */}
-                    <div className="absolute bottom-2 inset-x-2 flex items-center justify-between px-2 py-1 bg-neutral-950/70 backdrop-blur-xs rounded text-[10.5px] text-neutral-300">
+                    <div className="absolute bottom-2 inset-x-2 flex items-center justify-between px-2 py-1 bg-[#001020]/70 backdrop-blur-xs rounded text-[10.5px] text-[#D3D1CB]">
                       <div className="flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#7fae76] animate-pulse" />
                         <span>自动对焦捕获中</span>
                       </div>
-                      <span className="text-[10px] text-neutral-400">
+                      <span className="text-[10px] text-[#A8A6A1]">
                         {barcodeDetectorSupported ? '硬件GPU加速' : '高帧率视觉分析'}
                       </span>
                     </div>
                   </>
                 ) : (
                   <div className="p-4 text-center flex flex-col items-center justify-center gap-2">
-                    <AlertCircle className="w-8 h-8 text-amber-400" />
-                    <p className="text-xs text-neutral-300 font-semibold">{cameraError || '无法调起摄像头'}</p>
+                    <AlertCircle className="w-8 h-8 text-[#c99b3a]" />
+                    <p className="text-xs text-[#D3D1CB] font-semibold">{cameraError || '无法调起摄像头'}</p>
                     <button
                       type="button"
                       onClick={() => setActiveTab('manual')}
-                      className="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors cursor-pointer shadow-sm mt-1"
+                      className="px-3 py-1.5 rounded bg-[#2b593f] hover:bg-[#4d7a45] text-white text-xs font-bold transition-colors cursor-pointer shadow-sm mt-1"
                     >
                       切换至极速测试/手动输入
                     </button>
@@ -407,11 +407,11 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
 
               {/* 识别成功回显 */}
               {lastScannedCode && (
-                <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between text-xs">
+                <div className="p-2.5 rounded-lg bg-[#4d7a45]/10 border border-[#4d7a45]/30 flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#7fae76] shrink-0" />
                     <div className="flex flex-col">
-                      <span className="text-[10px] text-emerald-300 font-semibold">最新识读条码</span>
+                      <span className="text-[10px] text-[#a3c79a] font-semibold">最新识读条码</span>
                       <span className="font-bold text-white">{lastScannedCode}</span>
                     </div>
                   </div>
@@ -430,7 +430,7 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
                 }}
                 className="flex flex-col gap-2"
               >
-                <label className="text-xs font-bold text-neutral-300">手动键入或粘贴条码 / 提货码</label>
+                <label className="text-xs font-bold text-[#D3D1CB]">手动键入或粘贴条码 / 提货码</label>
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -438,12 +438,12 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
                     onChange={(e) => setManualCode(e.target.value)}
                     placeholder="输入条码/单号如 #082 或 EAN13..."
                     style={{ fontSize: '16px' }}
-                    className="flex-1 bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2 text-white placeholder:text-neutral-500 focus:outline-none focus:border-emerald-500"
+                    className="flex-1 bg-[#111827] border border-[#5A5854] rounded-lg px-3 py-2 text-white placeholder:text-[#8A9096] focus:outline-none focus:border-[#4d7a45]"
                     autoFocus
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-lg transition-colors cursor-pointer shrink-0 shadow-sm"
+                    className="px-4 py-2 bg-[#2b593f] hover:bg-[#4d7a45] text-white font-bold text-xs rounded-lg transition-colors cursor-pointer shrink-0 shadow-sm"
                   >
                     提交识别
                   </button>
@@ -452,8 +452,8 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
 
               {/* 极速打样预设码 */}
               <div className="flex flex-col gap-1.5 mt-2">
-                <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider flex items-center gap-1">
-                  <Zap className="w-3.5 h-3.5 text-amber-400" /> 预设业务场景极速打样码:
+                <span className="text-[11px] font-bold text-[#A8A6A1] uppercase tracking-wider flex items-center gap-1">
+                  <Zap className="w-3.5 h-3.5 text-[#c99b3a]" /> 预设业务场景极速打样码:
                 </span>
                 <div className="grid grid-cols-2 gap-1.5">
                   {PRESET_TEST_CODES.map((item, idx) => (
@@ -461,16 +461,16 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
                       key={idx}
                       type="button"
                       onClick={() => handleBarcodeDetected(item.code)}
-                      className="p-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-emerald-500/50 text-left transition cursor-pointer flex flex-col group"
+                      className="p-2 rounded-lg bg-[#111827] hover:bg-[#37352F] border border-[#37352F] hover:border-[#4d7a45]/50 text-left transition cursor-pointer flex flex-col group"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-white group-hover:text-emerald-400 truncate">
+                        <span className="text-xs font-bold text-white group-hover:text-[#7fae76] truncate">
                           {item.label}
                         </span>
-                        <ChevronRight className="w-3.5 h-3.5 text-neutral-500 group-hover:translate-x-0.5 transition-transform" />
+                        <ChevronRight className="w-3.5 h-3.5 text-[#8A9096] group-hover:translate-x-0.5 transition-transform" />
                       </div>
-                      <span className="text-[10px] text-neutral-400 truncate mt-0.5">{item.desc}</span>
-                      <span className="text-[9.5px] text-neutral-500 font-semibold truncate">{item.code}</span>
+                      <span className="text-[10px] text-[#A8A6A1] truncate mt-0.5">{item.desc}</span>
+                      <span className="text-[9.5px] text-[#8A9096] font-semibold truncate">{item.code}</span>
                     </button>
                   ))}
                 </div>
@@ -480,12 +480,12 @@ export const MobileCameraScannerModal: React.FC<MobileCameraScannerModalProps> =
         </div>
 
         {/* 底部工控说明带 */}
-        <div className="px-4 py-2.5 bg-[#141618] border-t border-neutral-800 flex items-center justify-between text-[11px] text-neutral-400">
+        <div className="px-4 py-2.5 bg-[#141618] border-t border-[#37352F] flex items-center justify-between text-[11px] text-[#A8A6A1]">
           <div className="flex items-center gap-1">
-            <QrCode className="w-3.5 h-3.5 text-emerald-400" />
+            <QrCode className="w-3.5 h-3.5 text-[#7fae76]" />
             <span>支持二维码 · EAN-13 · Code-128</span>
           </div>
-          <div className="flex items-center gap-1 text-emerald-400 font-semibold">
+          <div className="flex items-center gap-1 text-[#7fae76] font-semibold">
             <Volume2 className="w-3.5 h-3.5" />
             <span>蜂鸣确认声已就绪</span>
           </div>

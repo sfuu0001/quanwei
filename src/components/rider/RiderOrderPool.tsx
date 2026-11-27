@@ -62,7 +62,7 @@ export const RiderOrderPool: React.FC<RiderOrderPoolProps> = ({
   return (
     <div className="space-y-3.5 text-xs">
       {/* Top Banner & Strategy Filters */}
-      <div className="bg-white p-2.5 sm:p-3 rounded-[3px] border border-[#e6e6e4] space-y-2 shadow-2xs">
+      <div className="bg-white p-2.5 sm:p-3 rounded-[3px] border border-[#e2e2df] space-y-2 shadow-2xs">
         <div className="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
           <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto hide-scrollbar flex-nowrap shrink-0 py-0.5 max-w-full">
             {[
@@ -77,12 +77,12 @@ export const RiderOrderPool: React.FC<RiderOrderPoolProps> = ({
                 className={`shrink-0 whitespace-nowrap px-2.5 sm:px-3 py-1 rounded-[3px] font-semibold text-xs transition cursor-pointer flex items-center gap-1.5 ${
                   filterMode === f.id
                     ? 'bg-[#37352f] text-white shadow-xs'
-                    : 'bg-[#f1f1ef] text-[#5a5854] hover:bg-[#e8e8e6]'
+                    : 'bg-[#f6f6f4] text-[#5a5854] hover:bg-[#e8e8e6]'
                 }`}
               >
                 <span>{f.label}</span>
-                <span className={`text-[10px] font-mono px-1 rounded-[2px] ${
-                  filterMode === f.id ? 'bg-white/20 text-white' : 'bg-[#e6e6e4] text-[#787774]'
+                <span className={`text-[10px] tabular-nums px-1 rounded-[2px] ${
+                  filterMode === f.id ? 'bg-white/20 text-white' : 'bg-[#e2e2df] text-[#71767b]'
                 }`}>
                   {f.count}
                 </span>
@@ -90,7 +90,7 @@ export const RiderOrderPool: React.FC<RiderOrderPoolProps> = ({
             ))}
           </div>
 
-          <div className="flex items-center gap-2 text-[11px] text-[#787774] shrink-0 whitespace-nowrap">
+          <div className="flex items-center gap-2 text-[11px] text-[#71767b] shrink-0 whitespace-nowrap">
             <span className="flex items-center gap-1 text-[#2b593f]">
               <span className="w-2 h-2 rounded-full bg-[#4dab63] animate-ping" />
               <span>5G 车机抢单专线已联通</span>
@@ -99,9 +99,9 @@ export const RiderOrderPool: React.FC<RiderOrderPoolProps> = ({
         </div>
 
         {/* Origin Truck Scoping Tabs */}
-        <div className="flex items-center gap-1.5 pt-1.5 border-t border-neutral-100 flex-wrap">
-          <span className="text-[11px] font-bold text-neutral-500 mr-1 flex items-center gap-1">
-            <Filter className="w-3 h-3 text-neutral-400" />
+        <div className="flex items-center gap-1.5 pt-1.5 border-t border-[#F6F6F4] flex-wrap">
+          <span className="text-[11px] font-bold text-[#8A9096] mr-1 flex items-center gap-1">
+            <Filter className="w-3 h-3 text-[#A8A6A1]" />
             <span>来源餐车:</span>
           </span>
           {[
@@ -115,8 +115,8 @@ export const RiderOrderPool: React.FC<RiderOrderPoolProps> = ({
               onClick={() => setTruckFilter(t.id)}
               className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors cursor-pointer ${
                 truckFilter === t.id
-                  ? 'bg-emerald-600 text-white font-bold'
-                  : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
+                  ? 'bg-[#2b593f] text-white font-bold'
+                  : 'bg-[#F6F6F4] text-[#71767B] hover:bg-[#E2E2DF]'
               }`}
             >
               {t.label}
@@ -127,26 +127,26 @@ export const RiderOrderPool: React.FC<RiderOrderPoolProps> = ({
 
       {/* Orders Pool Cards Grid */}
       {filteredOrders.length === 0 ? (
-        <div className="bg-white rounded-[3px] p-12 text-center border border-[#e6e6e4] space-y-2">
+        <div className="bg-white rounded-[3px] p-12 text-center border border-[#e2e2df] space-y-2">
           <Bike className="w-10 h-10 text-[#9b9a97] mx-auto" />
           <h4 className="font-bold text-sm text-[#37352f]">暂无更多可抢派送单</h4>
-          <p className="text-xs text-[#787774]">餐车附近新增订单时将第一时间为您自动推送</p>
+          <p className="text-xs text-[#71767b]">餐车附近新增订单时将第一时间为您自动推送</p>
         </div>
       ) : (
         <div className="space-y-3">
           {filteredOrders.map((order, idx) => (
             <div
               key={`pool-ord-${order.id || order.orderNo || idx}-${idx}`}
-              className="bg-white rounded-[3px] border border-[#e6e6e4] p-3.5 space-y-3 shadow-2xs hover:border-[#37352f] transition"
+              className="bg-white rounded-[3px] border border-[#e2e2df] p-3.5 space-y-3 shadow-2xs hover:border-[#37352f] transition"
             >
               {/* Row 1: Header with Earnings and Tags */}
               <div className="flex items-center justify-between border-b border-[#efefed] pb-2 flex-wrap gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono font-bold text-xs bg-[#37352f] text-white px-2 py-0.5 rounded-[2px]">
+                  <span className="tabular-nums font-bold text-xs bg-[#37352f] text-white px-2 py-0.5 rounded-[2px]">
                     {order.orderNo}
                   </span>
                   {order.userId && (
-                    <span className="font-mono text-[10.5px] bg-[#f0f4f8] text-[#1c5598] border border-[#c4d6ec] px-1.5 py-0.2 rounded-[2px]">
+                    <span className="tabular-nums text-[10.5px] bg-[#f0f4f8] text-[#1c5598] border border-[#c4d6ec] px-1.5 py-0.2 rounded-[2px]">
                       UID: {order.userId.length > 12 ? `${order.userId.slice(0, 10)}...` : order.userId}
                     </span>
                   )}
@@ -172,21 +172,21 @@ export const RiderOrderPool: React.FC<RiderOrderPoolProps> = ({
                     const count = truckOrderCountMap[tKey] || 0;
                     if (count > 1) {
                       return (
-                        <span className="text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200 px-1.5 py-0.2 rounded-[2px] flex items-center gap-0.5">
+                        <span className="text-[10px] font-bold bg-[#eef3fa] text-[#35404e] border border-[#c9d8ec] px-1.5 py-0.2 rounded-[2px] flex items-center gap-0.5">
                           <span>同车顺路 · 推荐连抢 ({count}单)</span>
                         </span>
                       );
                     }
                     return null;
                   })()}
-                  <span className="text-[11px] text-[#787774]">{order.publishedTimeAgo}</span>
+                  <span className="text-[11px] text-[#71767b]">{order.publishedTimeAgo}</span>
                 </div>
 
                 {/* Earnings Breakdown */}
                 <div className="flex items-center gap-2">
                   <div className="text-right">
-                    <span className="text-[10px] text-[#787774] block">配送预计收益:</span>
-                    <span className="font-mono font-bold text-lg text-[#2b593f]">
+                    <span className="text-[10px] text-[#71767b] block">配送预计收益:</span>
+                    <span className="tabular-nums font-bold text-lg text-[#2b593f]">
                       ¥{order.estimatedEarnings.toFixed(2)}
                     </span>
                   </div>
@@ -196,13 +196,13 @@ export const RiderOrderPool: React.FC<RiderOrderPoolProps> = ({
               {/* Row 2: Route Visual Distance */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                 {/* Pick-up origin */}
-                <div className="bg-[#fbfbfa] p-2.5 rounded-[3px] border border-[#e6e6e4] space-y-1">
+                <div className="bg-[#fcfcfb] p-2.5 rounded-[3px] border border-[#e2e2df] space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-[#37352f] flex items-center gap-1">
                       <span className="w-2 h-2 rounded-full bg-[#d9730d]" />
                       <span>取餐: {order.originName}</span>
                     </span>
-                    <span className="font-mono text-[10px] text-[#787774]">
+                    <span className="tabular-nums text-[10px] text-[#71767b]">
                       距您 {order.distanceToOriginMeters}m
                     </span>
                   </div>
@@ -210,13 +210,13 @@ export const RiderOrderPool: React.FC<RiderOrderPoolProps> = ({
                 </div>
 
                 {/* Drop-off destination */}
-                <div className="bg-[#fbfbfa] p-2.5 rounded-[3px] border border-[#e6e6e4] space-y-1">
+                <div className="bg-[#fcfcfb] p-2.5 rounded-[3px] border border-[#e2e2df] space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-[#37352f] flex items-center gap-1">
                       <span className="w-2 h-2 rounded-full bg-[#2b593f]" />
                       <span>送达: {order.destinationName}</span>
                     </span>
-                    <span className="font-mono text-[10px] text-[#787774]">
+                    <span className="tabular-nums text-[10px] text-[#71767b]">
                       直线 {order.distanceKm}km
                     </span>
                   </div>
@@ -225,10 +225,10 @@ export const RiderOrderPool: React.FC<RiderOrderPoolProps> = ({
               </div>
 
               {/* Row 3: Items and Delivery SLA */}
-              <div className="flex items-center justify-between gap-3 text-[11px] text-[#787774] border-t border-[#efefed] pt-2 flex-wrap">
+              <div className="flex items-center justify-between gap-3 text-[11px] text-[#71767b] border-t border-[#efefed] pt-2 flex-wrap">
                 <div className="space-y-0.5">
                   <span className="text-[#37352f] font-semibold">餐品概况: {order.itemsSummary}</span>
-                  <span className="block text-[10px] text-[#787774]">
+                  <span className="block text-[10px] text-[#71767b]">
                     基础运费 ¥{order.baseFee.toFixed(1)} + 距离 ¥{order.distanceFee.toFixed(1)} + 餐车专属补贴 ¥{order.truckSubsidy.toFixed(1)}
                   </span>
                 </div>
@@ -239,7 +239,7 @@ export const RiderOrderPool: React.FC<RiderOrderPoolProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveChatOrder(order)}
-                    className="p-1.5 bg-[#f7f7f5] hover:bg-[#eaeae7] text-[#37352f] border border-[#d3d1cb] rounded-[3px] font-semibold text-xs flex items-center gap-1 cursor-pointer transition-colors"
+                    className="p-1.5 bg-[#f7f7f5] hover:bg-[#e2e2df] text-[#37352f] border border-[#d3d1cb] rounded-[3px] font-semibold text-xs flex items-center gap-1 cursor-pointer transition-colors"
                     title="提前气泡联络商家/客户"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />

@@ -208,7 +208,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
   const getSelectionRing = (isSel: boolean) =>
     isSel
       ? "ring-1 ring-[#18181B] ring-offset-1 shadow-[0_12px_28px_-4px_rgba(28,25,23,0.18)] backdrop-blur-md rounded-xs"
-      : "hover:ring-1 hover:ring-zinc-400/30 rounded-xs transition";
+      : "hover:ring-1 hover:ring-[#A8A6A1]/30 rounded-xs transition";
 
   // Dynamic comprehensive node styling: 字符边距、大小、粗细、缩进与字间距
   const getNodeStyle = (node?: ReceiptNode): React.CSSProperties => {
@@ -323,7 +323,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
       return 'border border-[#111111] p-2 bg-white text-[#111111]';
     }
     if (wrapStyle === 'stamp_voucher') {
-      return 'border-2 border-dashed border-[#111111] p-2 bg-[#fbfbfa] text-[#111111]';
+      return 'border-2 border-dashed border-[#111111] p-2 bg-[#fcfcfb] text-[#111111]';
     }
     return '';
   };
@@ -336,10 +336,10 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
       {/* Stage Toolbar / Metric Status Ribbon */}
       <div className="min-h-9 px-3 sm:px-4 py-1 bg-white/85 backdrop-blur-sm border-b border-[#E5E2D9] flex items-center justify-between text-[11px] text-[#524F47] z-10 flex-shrink-0 overflow-x-auto scrollbar-none gap-2">
         <div className="flex items-center space-x-2 shrink-0">
-          <span className="hidden sm:inline font-mono text-[#A9A496] text-[10px]">CANVAS</span>
+          <span className="hidden sm:inline tabular-nums text-[#A9A496] text-[10px]">CANVAS</span>
           <span className="hidden sm:inline text-[#D5D0C3]">|</span>
           <span className="font-medium text-[#18181B]">{is80mm ? '80mm 纸' : '58mm 纸'}</span>
-          <span className="text-[#7B776C] font-mono text-[10px] hidden md:inline">
+          <span className="text-[#7B776C] tabular-nums text-[10px] hidden md:inline">
             ({is80mm ? '72mm · 576 dots' : '48mm · 384 dots'})
           </span>
 
@@ -362,35 +362,35 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
               onClick={() => setPreviewMode('beautified')}
               title="美化版即时重排（编辑选中交互）"
               className={`px-2 py-1 text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors ${
-                previewMode === 'beautified' ? 'bg-[#006494] text-white' : 'bg-white text-[#5F5E5A] hover:bg-[#F4F2EC]'
+                previewMode === 'beautified' ? 'bg-[#3f4a5b] text-white' : 'bg-white text-[#5F5E5A] hover:bg-[#F4F2EC]'
               }`}
             >
               <span className="material-symbols-outlined text-[13px]">auto_awesome</span>
               美化版
             </button>
           </div>
-          <div className="hidden lg:flex items-center space-x-1.5 font-mono text-[10px]">
+          <div className="hidden lg:flex items-center space-x-1.5 tabular-nums text-[10px]">
             <span className="text-[#D5D0C3]">|</span>
             <span
               title="当前小票物理耗材累计长度 (基于 203 DPI = 8 dots/mm 精确测算)"
               className="px-1.5 py-0.5 rounded bg-white border border-[#E5E2D9] text-[#201F1C] flex items-center gap-1 shadow-2xs"
             >
               <span>长度:</span>
-              <strong className="font-bold text-slate-900">{paperLengthMm}mm</strong>
+              <strong className="font-bold text-[#111827]">{paperLengthMm}mm</strong>
             </span>
             <span
               title="出纸耗时预估 (@ 工业机具标称 200 mm/s 走纸速度)"
               className="px-1.5 py-0.5 rounded bg-white border border-[#E5E2D9] text-[#201F1C] flex items-center gap-1 shadow-2xs"
             >
               <span>耗时:</span>
-              <strong className="font-bold text-slate-900">~{(paperLengthMm / 200).toFixed(2)}s</strong>
+              <strong className="font-bold text-[#111827]">~{(paperLengthMm / 200).toFixed(2)}s</strong>
             </span>
             <span
               title="全票黑白点阵着墨覆盖率 (高墨量需防范热敏头降频保护)"
               className={`px-1.5 py-0.5 rounded border flex items-center gap-1 shadow-2xs ${
                 metrics.isDutyHigh
-                  ? 'bg-amber-50 border-amber-300 text-amber-900 font-bold animate-pulse'
-                  : 'bg-emerald-50/80 border-emerald-200 text-emerald-800'
+                  ? 'bg-[#fdf6e3] border-[#dcbd7e] text-[#6b3900] font-bold animate-pulse'
+                  : 'bg-[#edf3ec]/80 border-[#c4dcbc] text-[#1f4230]'
               }`}
             >
               <span>着墨:</span>
@@ -407,7 +407,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
             title="在小票画布上添加一条水平对齐参考线"
             className="flex items-center space-x-1 px-2 py-0.5 rounded bg-white border border-[#E5E2D9] hover:bg-[#F4F2EC] text-[10px] text-[#524F47] transition cursor-pointer shrink-0"
           >
-            <span className="material-symbols-outlined text-[13px] text-cyan-600">straighten</span>
+            <span className="material-symbols-outlined text-[13px] text-[#1a4d88]">straighten</span>
             <span>+ 参考线</span>
           </button>
 
@@ -418,7 +418,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
             title="试听步进电机走纸与裁切机械声效"
             className="hidden sm:flex items-center space-x-1 px-2 py-0.5 rounded bg-white border border-[#E5E2D9] hover:bg-[#F4F2EC] text-[10px] text-[#524F47] transition cursor-pointer shrink-0"
           >
-            <span className="material-symbols-outlined text-[13px] text-amber-600">volume_up</span>
+            <span className="material-symbols-outlined text-[13px] text-[#a85b00]">volume_up</span>
             <span>走纸声效</span>
           </button>
 
@@ -429,7 +429,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
             title="复制小票纯文本排版内容到剪贴板"
             className="flex items-center space-x-1 px-2 py-0.5 rounded bg-white border border-[#E5E2D9] hover:bg-[#F4F2EC] text-[10px] text-[#524F47] transition cursor-pointer shrink-0"
           >
-            <span className="material-symbols-outlined text-[13px] text-blue-600">content_copy</span>
+            <span className="material-symbols-outlined text-[13px] text-[#1a4d88]">content_copy</span>
             <span className="hidden sm:inline">{copyFeedback ? '已复制!' : '复制文本'}</span>
           </button>
 
@@ -448,7 +448,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
             <span>对齐辅助线</span>
           </label>
           <div className="h-3 w-px bg-[#E5E2D9] hidden sm:block"></div>
-          <div className="flex items-center space-x-1 bg-white border border-[#E5E2D9] rounded px-1.5 py-0.5 text-[10px] font-mono shrink-0">
+          <div className="flex items-center space-x-1 bg-white border border-[#E5E2D9] rounded px-1.5 py-0.5 text-[10px] tabular-nums shrink-0">
             <button
               onClick={handleZoomOut}
               className="hover:text-[#18181B] px-1 font-bold cursor-pointer"
@@ -482,7 +482,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
             style={{ width: `${paperWidthPx}px` }}
             className="h-6 flex flex-col justify-end select-none mb-1"
           >
-            <div className="flex justify-between text-[9px] font-mono text-[#A9A496] px-1">
+            <div className="flex justify-between text-[9px] tabular-nums text-[#A9A496] px-1">
               <span>0mm</span>
               <span>10</span>
               <span>20</span>
@@ -511,15 +511,15 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
           {/* Margin Boundary Marker Labels */}
           <div
             style={{ width: `${paperWidthPx}px` }}
-            className="flex justify-between text-[8px] font-mono text-[#A9A496] mb-1 px-2.5"
+            className="flex justify-between text-[8px] tabular-nums text-[#A9A496] mb-1 px-2.5"
           >
-            <span className="text-amber-800 bg-amber-50 px-1 rounded border border-amber-200/80">
+            <span className="text-[#7a4200] bg-[#fdf6e3] px-1 rounded border border-[#ecd9a8]/80">
               4mm 边缘留白区
             </span>
             <span className="text-[#7B776C] font-sans tracking-wide">
               可打印区域 ({is80mm ? '576 点阵' : '384 点阵'})
             </span>
-            <span className="text-amber-800 bg-amber-50 px-1 rounded border border-amber-200/80">
+            <span className="text-[#7a4200] bg-[#fdf6e3] px-1 rounded border border-[#ecd9a8]/80">
               4mm 边缘留白区
             </span>
           </div>
@@ -542,7 +542,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
                 : undefined,
               opacity: (settings.printDensity ?? 100) < 90 ? Math.max(0.72, (settings.printDensity ?? 100) / 100) : 1,
             }}
-            className={`receipt-sheet rounded-t-sm px-6 py-6 font-mono text-[#2b2b33] relative shrink-0 transition-[filter,opacity] duration-normal ${
+            className={`receipt-sheet rounded-t-sm px-6 py-6 tabular-nums text-[#2b2b33] relative shrink-0 transition-[filter,opacity] duration-normal ${
               settings.rasterOverlay ? 'thermal-dotmatrix-effect' : ''
             }`}
           >
@@ -557,7 +557,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
                   borderBottom: '1px solid rgba(185,28,28,0.45)',
                 }}
               >
-                <span className="absolute right-2 bottom-0.5 text-[8px] font-mono text-red-800 bg-white/85 px-1 rounded border border-red-300">
+                <span className="absolute right-2 bottom-0.5 text-[8px] tabular-nums text-[#751010] bg-white/85 px-1 rounded border border-[#e5aba6]">
                   ⚠ 首行裁切风险区
                 </span>
               </div>
@@ -574,7 +574,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
                 }}
               >
                 <span
-                  className="absolute top-1/2 -translate-y-1/2 right-1 text-[8px] font-mono text-[#78716c] bg-white/85 px-1 py-0.5 rounded border border-stone-300 whitespace-nowrap"
+                  className="absolute top-1/2 -translate-y-1/2 right-1 text-[8px] tabular-nums text-[#78716c] bg-white/85 px-1 py-0.5 rounded border border-[#D3D1CB] whitespace-nowrap"
                   style={{ writingMode: 'vertical-rl' }}
                 >
                   非打印区 {deadZoneMm}mm
@@ -583,7 +583,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
             )}
             {/* Subtle Paper Top Edge Cut Marker */}
             <div
-              className="absolute left-1/2 -translate-x-1/2 flex items-center space-x-1.5 text-[9px] text-[#7B776C] font-mono bg-white px-2.5 py-0.5 rounded-full border border-[#E5E2D9] shadow-2xs z-10 select-none transition duration-fast"
+              className="absolute left-1/2 -translate-x-1/2 flex items-center space-x-1.5 text-[9px] text-[#7B776C] tabular-nums bg-white px-2.5 py-0.5 rounded-full border border-[#E5E2D9] shadow-2xs z-10 select-none transition duration-fast"
               style={{
                 top: `${-10 + (settings.cutOffsetDots ?? 0) * 0.5}px`,
               }}
@@ -621,8 +621,8 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
                 }}
                 onDoubleClick={() => handleRemoveGuideline(idx)}
               >
-                <div className="w-full border-t border-cyan-500/80 border-dashed"></div>
-                <span className="text-[8px] font-mono bg-cyan-600 text-white px-1 py-0.2 rounded shadow-xs ml-1 shrink-0">
+                <div className="w-full border-t border-[#1c5598]/80 border-dashed"></div>
+                <span className="text-[8px] tabular-nums bg-[#1a4d88] text-white px-1 py-0.2 rounded shadow-xs ml-1 shrink-0">
                   Y:{y}px
                 </span>
               </div>
@@ -630,10 +630,10 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
 
             {/* Selected Node Quick Floating Action Bar */}
             {selectedNodeId && (
-              <div className="sticky top-2 z-40 bg-white/95 backdrop-blur-md px-2 py-1 rounded-lg border border-[#E5E2D9] shadow-md flex items-center justify-between text-[10px] mb-2 font-mono">
+              <div className="sticky top-2 z-40 bg-white/95 backdrop-blur-md px-2 py-1 rounded-lg border border-[#E5E2D9] shadow-md flex items-center justify-between text-[10px] mb-2 tabular-nums">
                 <div className="flex items-center space-x-1 truncate max-w-[130px]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
-                  <span className="font-semibold text-slate-800 truncate">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] shrink-0"></span>
+                  <span className="font-semibold text-[#37352F] truncate">
                     {activeCopy.nodes.find((n) => n.id === selectedNodeId)?.name || '当前图元'}
                   </span>
                 </div>
@@ -643,7 +643,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
                       type="button"
                       onClick={() => (onMoveNodeUp ? onMoveNodeUp(selectedNodeId) : onMoveNode?.(selectedNodeId, 'up'))}
                       title="上移一层"
-                      className="px-1.5 py-0.5 rounded hover:bg-[#F4F2EC] text-slate-700 cursor-pointer"
+                      className="px-1.5 py-0.5 rounded hover:bg-[#F4F2EC] text-[#5A5854] cursor-pointer"
                     >
                       ↑ 上移
                     </button>
@@ -653,7 +653,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
                       type="button"
                       onClick={() => (onMoveNodeDown ? onMoveNodeDown(selectedNodeId) : onMoveNode?.(selectedNodeId, 'down'))}
                       title="下移一层"
-                      className="px-1.5 py-0.5 rounded hover:bg-[#F4F2EC] text-slate-700 cursor-pointer"
+                      className="px-1.5 py-0.5 rounded hover:bg-[#F4F2EC] text-[#5A5854] cursor-pointer"
                     >
                       ↓ 下移
                     </button>
@@ -663,7 +663,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
                       type="button"
                       onClick={() => onDuplicateNode(selectedNodeId)}
                       title="克隆复制当前图元 (Ctrl+D)"
-                      className="px-1.5 py-0.5 rounded hover:bg-[#F4F2EC] text-blue-700 cursor-pointer font-bold"
+                      className="px-1.5 py-0.5 rounded hover:bg-[#F4F2EC] text-[#174578] cursor-pointer font-bold"
                     >
                       ⧉ 克隆
                     </button>
@@ -673,7 +673,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
                       type="button"
                       onClick={() => onToggleNodeStrike(selectedNodeId)}
                       title="ESC E 粗体强化"
-                      className="px-1.5 py-0.5 rounded hover:bg-[#F4F2EC] text-slate-700 cursor-pointer font-bold"
+                      className="px-1.5 py-0.5 rounded hover:bg-[#F4F2EC] text-[#5A5854] cursor-pointer font-bold"
                     >
                       B 粗体
                     </button>
@@ -683,7 +683,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
                       type="button"
                       onClick={() => onToggleNodeInvert(selectedNodeId)}
                       title="GS B 黑白反白"
-                      className="px-1.5 py-0.5 rounded hover:bg-[#F4F2EC] text-slate-700 cursor-pointer"
+                      className="px-1.5 py-0.5 rounded hover:bg-[#F4F2EC] text-[#5A5854] cursor-pointer"
                     >
                       ◐ 反白
                     </button>
@@ -693,7 +693,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
                       type="button"
                       onClick={() => onDeleteNode(selectedNodeId)}
                       title="移除此图元 (Delete)"
-                      className="px-1.5 py-0.5 rounded hover:bg-rose-50 text-rose-600 cursor-pointer"
+                      className="px-1.5 py-0.5 rounded hover:bg-[#fdf0ef] text-[#a01616] cursor-pointer"
                     >
                       ✕
                     </button>
@@ -707,7 +707,7 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
             {previewMode === 'gdi' ? (
               <div className="flex flex-col items-center">
                 {gdiLoading && (
-                  <div className="mb-2 px-3 py-1 rounded-full bg-white border border-[#E5E2D9] shadow-2xs text-[10px] font-mono text-[#7B776C] flex items-center gap-1.5">
+                  <div className="mb-2 px-3 py-1 rounded-full bg-white border border-[#E5E2D9] shadow-2xs text-[10px] tabular-nums text-[#7B776C] flex items-center gap-1.5">
                     <span className="material-symbols-outlined text-[14px] animate-spin">sync</span>
                     GDI 样张渲染中…
                   </div>
@@ -716,12 +716,12 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
                   <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                     src={gdiPng}
                     alt="GDI 样张（与纸面 100% 一致）"
-                    className="block shadow-xl shadow-neutral-950/10 border border-neutral-300/80 rounded-b-sm"
+                    className="block shadow-xl shadow-[#001020]/10 border border-[#D3D1CB]/80 rounded-b-sm"
                     style={{ width: `${paperWidthPx}px` }}
                   />
                 ) : (
                   !gdiLoading && (
-                    <div className="px-4 py-6 rounded-lg bg-white border border-dashed border-[#E5E2D9] text-center text-[11px] text-[#7B776C] font-mono max-w-[320px]">
+                    <div className="px-4 py-6 rounded-lg bg-white border border-dashed border-[#E5E2D9] text-center text-[11px] text-[#7B776C] tabular-nums max-w-[320px]">
                       {gdiError || 'GDI 样张待渲染…'}
                       <div className="mt-1 text-[10px] text-[#A9A496]">确认打印桥已启动（start-bridge.cmd）</div>
                     </div>
@@ -759,13 +759,13 @@ export const ReceiptViewport: React.FC<ReceiptViewportProps> = ({
     {/* Bottom Status Strip */}
     <div className="h-7 bg-white/95 border-t border-[#E5E2D9] px-3 sm:px-4 flex items-center justify-between text-[10px] text-[#7B776C] flex-shrink-0 z-10 select-none overflow-x-auto scrollbar-none whitespace-nowrap gap-3">
       <div className="flex items-center space-x-2 shrink-0">
-        <span className="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span className="inline-block w-2 h-2 rounded-full bg-[#4d7a45]"></span>
         <span className="hidden sm:inline">硬件驱动:</span>
-        <span className="font-mono text-slate-800 font-medium">ESC/POS Stream</span>
+        <span className="tabular-nums text-[#37352F] font-medium">ESC/POS Stream</span>
         <span className="text-[#D5D0C3] hidden sm:inline">|</span>
-        <span className="font-mono hidden sm:inline">GB18030</span>
+        <span className="tabular-nums hidden sm:inline">GB18030</span>
       </div>
-      <div className="flex items-center space-x-2 sm:space-x-3 font-mono text-[9px] text-[#7B776C] shrink-0">
+      <div className="flex items-center space-x-2 sm:space-x-3 tabular-nums text-[9px] text-[#7B776C] shrink-0">
         <span>纸长: <strong className="text-[#18181B] font-semibold">{paperLengthMm}mm</strong></span>
         <span className="text-[#D5D0C3]">·</span>
         <span>走纸耗时: <strong className="text-[#18181B] font-semibold">{(paperLengthMm / 200).toFixed(2)}s</strong> <span className="text-[#7B776C]">@200mm/s</span></span>

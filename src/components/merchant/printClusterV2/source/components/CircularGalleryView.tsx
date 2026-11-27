@@ -166,7 +166,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       style={{ fontFamily: getFontFamily() }}
-      className="relative w-full overflow-hidden select-none py-6 px-2 sm:px-4 bg-[#f3f3f4]/50 border border-[#c4c7c8]/30 rounded-lg shadow-inner min-h-[580px] flex flex-col justify-center items-center"
+      className="relative w-full overflow-hidden select-none py-6 px-2 sm:px-4 bg-[#f3f3f4]/50 border border-[#d3d1cb]/30 rounded-lg shadow-inner min-h-[580px] flex flex-col justify-center items-center"
     >
       {/* Top Status Bar: Auto-Play Indicator & Toggle Switch */}
       <div className="absolute top-3 left-4 z-40 flex items-center gap-2 text-[11px]">
@@ -185,7 +185,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
           <span
             className={`w-1.5 h-1.5 rounded-full ${
               !autoPlayEnabled
-                ? 'bg-[#A8A6A1]'
+                ? 'bg-[#8a9096]'
                 : isHovered
                 ? 'bg-[#c26d00]'
                 : isInteracting
@@ -209,7 +209,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
           type="button"
           onClick={() => setAutoPlayEnabled(!autoPlayEnabled)}
           title={autoPlayEnabled ? '暂停自动无限向右滚动' : '开启自动无限向右滚动'}
-          className="flex items-center gap-1 px-2 py-1 bg-white hover:bg-[#FCFCFB] border border-[#c4c7c8]/60 text-[#1a1c1c] rounded-[3px] shadow-xs cursor-pointer transition-colors"
+          className="flex items-center gap-1 px-2 py-1 bg-white hover:bg-[#FCFCFB] border border-[#d3d1cb]/60 text-[#111827] rounded-[3px] shadow-xs cursor-pointer transition-colors"
         >
           {autoPlayEnabled ? <Pause size={12} /> : <Play size={12} />}
           <span>{autoPlayEnabled ? '暂停' : '继续'}</span>
@@ -293,7 +293,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
               }}
               className={`absolute top-2 w-[92%] sm:w-[420px] md:w-[440px] ${
                 isCenter
-                  ? 'cursor-default ring-2 ring-[#006494]/30 shadow-2xl pointer-events-auto'
+                  ? 'cursor-default ring-2 ring-[#3f4a5b]/30 shadow-2xl pointer-events-auto'
                   : 'cursor-pointer hover:opacity-90 shadow-md transform-gpu will-change-transform'
               }`}
             >
@@ -367,7 +367,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
 
               {/* Focus Badge for Active Center Card */}
               {isCenter && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#006494] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-md flex items-center gap-1.5 z-40 border border-white/20 select-none">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#3f4a5b] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-md flex items-center gap-1.5 z-40 border border-white/20 select-none">
                   <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
                   <span>焦点调度中枢 · NODE FOCUS</span>
                 </div>
@@ -376,7 +376,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
               {/* Side click hint (Only for left/right non-center cards, never on center) */}
               {!isCenter && (
                 <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/5 hover:bg-transparent rounded-lg transition-colors">
-                  <span className="px-2 py-1 bg-white/90 text-[#1a1c1c] text-[11px] rounded shadow-xs opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="px-2 py-1 bg-white/90 text-[#111827] text-[11px] rounded shadow-xs opacity-0 group-hover:opacity-100 transition-opacity">
                     点击聚焦此档口
                   </span>
                 </div>
@@ -390,19 +390,19 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
       <button
         onClick={goToPrev}
         type="button"
-        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-[#1a1c1c] border border-[#c4c7c8]/50 shadow-md flex items-center justify-center z-40 transition hover:scale-105 active:scale-95 cursor-pointer"
+        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-[#111827] border border-[#d3d1cb]/50 shadow-md flex items-center justify-center z-40 transition hover:scale-105 active:scale-95 cursor-pointer"
         title="切换到上一档口 (或按键盘 ← 键)"
       >
-        <ChevronLeft size={22} className="text-[#1a1c1c]" />
+        <ChevronLeft size={22} className="text-[#111827]" />
       </button>
 
       <button
         onClick={goToNext}
         type="button"
-        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-[#1a1c1c] border border-[#c4c7c8]/50 shadow-md flex items-center justify-center z-40 transition hover:scale-105 active:scale-95 cursor-pointer"
+        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-[#111827] border border-[#d3d1cb]/50 shadow-md flex items-center justify-center z-40 transition hover:scale-105 active:scale-95 cursor-pointer"
         title="切换到下一档口 (或按键盘 → 键)"
       >
-        <ChevronRight size={22} className="text-[#1a1c1c]" />
+        <ChevronRight size={22} className="text-[#111827]" />
       </button>
 
       {/* Bottom Node Pagination Indicator */}
@@ -416,13 +416,13 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
             }}
             className={`transition duration-slow rounded-full cursor-pointer ${
               idx === activeIndex
-                ? 'w-7 h-2.5 bg-[#006494] shadow-xs'
-                : 'w-2.5 h-2.5 bg-[#c4c7c8] hover:bg-[#747878]'
+                ? 'w-7 h-2.5 bg-[#3f4a5b] shadow-xs'
+                : 'w-2.5 h-2.5 bg-[#d3d1cb] hover:bg-[#747878]'
             }`}
             title={`聚焦到 ${p.name}`}
           />
         ))}
-        <span className="text-[#444748] ml-2 text-[11px]">
+        <span className="text-[#5a5854] ml-2 text-[11px]">
           {activeIndex + 1} / {total} · 可通过滚轮水平滚动
         </span>
       </div>

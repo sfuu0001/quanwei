@@ -280,25 +280,25 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
         exit={{ opacity: 0, scale: 0.95, y: 14 }}
         transition={{ type: 'spring', damping: 26, stiffness: 340 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[408px] max-h-[90vh] bg-white rounded-[6px] shadow-2xl border border-[#d1d5db] overflow-hidden flex flex-col"
+        className="w-full max-w-[408px] max-h-[90vh] bg-white rounded-[6px] shadow-2xl border border-[#d3d1cb] overflow-hidden flex flex-col"
       >
         {/* 1. 弹窗顶栏 Header */}
         <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-[#e5e7eb] bg-[#FAF9F7] shrink-0">
           <div className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[17px] text-[#006699]">
+            <span className="material-symbols-outlined text-[17px] text-[#35404e]">
               grid_on
             </span>
-            <span className="text-[13px] font-extrabold text-[#0f172a] tracking-tight">
+            <span className="text-[13px] font-extrabold text-[#111827] tracking-tight">
               按字母序列开台 · 可视化台位矩阵
             </span>
           </div>
 
           <div className="flex items-center gap-1.5">
-            <span className="px-2 py-0.5 rounded-full bg-[#e0f2fe] border border-[#bae6fd] text-[#006699] tabular-nums text-[10.5px] font-bold flex items-center gap-1">
+            <span className="px-2 py-0.5 rounded-full bg-[#eef3fa] border border-[#c9d8ec] text-[#35404e] tabular-nums text-[10.5px] font-bold flex items-center gap-1">
               <span>目标:</span>
               <CashRegisterTicker value={selectedTableId} />
               {isCreatingNewTable && (
-                <span className="text-[9px] bg-[#006699] text-white px-1 rounded-[2px] leading-tight">
+                <span className="text-[9px] bg-[#35404e] text-white px-1 rounded-[2px] leading-tight">
                   新递增
                 </span>
               )}
@@ -309,7 +309,7 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
                 sound.playTick();
                 onClose();
               }}
-              className="p-1 rounded-[4px] text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#E2E2DF]/50 transition-colors cursor-pointer"
+              className="p-1 rounded-[4px] text-[#8a9096] hover:text-[#5A5854] hover:bg-[#E2E2DF]/50 transition-colors cursor-pointer"
             >
               <span className="material-symbols-outlined text-[16px]">close</span>
             </button>
@@ -326,11 +326,11 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
             {/* 第一行：字母切换标题 + 首尾字母快速跳转 (A <-> Z) + A-Z 全字母展开按钮 */}
             <div className="flex items-center justify-between gap-1">
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-3.5 rounded-full bg-[#006699]" />
-                <span className="text-[11.5px] font-extrabold text-[#0f172a]">
+                <span className="w-1.5 h-3.5 rounded-full bg-[#35404e]" />
+                <span className="text-[11.5px] font-extrabold text-[#111827]">
                   首字母分区切换
                 </span>
-                <span className="text-[10px] text-[#64748b] font-medium">
+                <span className="text-[10px] text-[#71767b] font-medium">
                   ({currentAreaMeta.areaLabel})
                 </span>
               </div>
@@ -342,7 +342,7 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
                   onClick={() =>
                     handleSelectLetter(activeLetter === 'A' ? 'Z' : 'A')
                   }
-                  className="h-6 px-2 rounded-[3px] bg-white border border-[#cbd5e1] hover:border-[#006699] text-[#006699] text-[10px] font-bold flex items-center gap-0.5 cursor-pointer transition-colors shadow-2xs btn-press"
+                  className="h-6 px-2 rounded-[3px] bg-white border border-[#d3d1cb] hover:border-[#35404e] text-[#35404e] text-[10px] font-bold flex items-center gap-0.5 cursor-pointer transition-colors shadow-2xs btn-press"
                   title="在首字母 A 与最末尾字母 Z 之间一键切换"
                 >
                   <span className="material-symbols-outlined text-[12px]">
@@ -360,8 +360,8 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
                   }}
                   className={`h-6 px-2 rounded-[3px] border text-[10px] font-bold flex items-center gap-0.5 cursor-pointer transition-colors btn-press ${
                     showFullAlphabet
-                      ? 'bg-[#006699] border-[#006699] text-white'
-                      : 'bg-white border-[#cbd5e1] text-[#475569] hover:text-[#0f172a]'
+                      ? 'bg-[#35404e] border-[#35404e] text-white'
+                      : 'bg-white border-[#d3d1cb] text-[#5a5854] hover:text-[#111827]'
                   }`}
                 >
                   <span>A-Z全量</span>
@@ -381,7 +381,7 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
               <button
                 type="button"
                 onClick={() => handleStepLetter(-1)}
-                className="w-7 h-8 rounded-[4px] bg-white border border-[#cbd5e1] hover:border-[#006699] text-[#334155] flex items-center justify-center cursor-pointer shrink-0 btn-press"
+                className="w-7 h-8 rounded-[4px] bg-white border border-[#d3d1cb] hover:border-[#35404e] text-[#37352f] flex items-center justify-center cursor-pointer shrink-0 btn-press"
                 title="上一个字母"
               >
                 <span className="material-symbols-outlined text-[15px]">
@@ -402,8 +402,8 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
                       onClick={() => handleSelectLetter(letter)}
                       className={`relative h-8 rounded-[4px] border flex flex-col items-center justify-center transition-all cursor-pointer btn-press ${
                         isCurrent
-                          ? 'bg-[#006699] border-[#006699] text-white shadow-xs'
-                          : 'bg-white border-[#d1d5db] text-[#1e293b] hover:border-[#006699]/60'
+                          ? 'bg-[#35404e] border-[#35404e] text-white shadow-xs'
+                          : 'bg-white border-[#d3d1cb] text-[#1a1a17] hover:border-[#35404e]/60'
                       }`}
                     >
                       <span className="tabular-nums text-[12px] font-extrabold leading-none">
@@ -411,7 +411,7 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
                       </span>
                       <span
                         className={`tabular-nums text-[8.5px] leading-none mt-0.5 ${
-                          isCurrent ? 'text-[#dbe6f5]' : 'text-[#64748b]'
+                          isCurrent ? 'text-[#dbe6f5]' : 'text-[#71767b]'
                         }`}
                       >
                         {totalInLetter > 0 ? `${totalInLetter}桌` : `新${letter}1`}
@@ -424,7 +424,7 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
               <button
                 type="button"
                 onClick={() => handleStepLetter(1)}
-                className="w-7 h-8 rounded-[4px] bg-white border border-[#cbd5e1] hover:border-[#006699] text-[#334155] flex items-center justify-center cursor-pointer shrink-0 btn-press"
+                className="w-7 h-8 rounded-[4px] bg-white border border-[#d3d1cb] hover:border-[#35404e] text-[#37352f] flex items-center justify-center cursor-pointer shrink-0 btn-press"
                 title="下一个字母"
               >
                 <span className="material-symbols-outlined text-[15px]">
@@ -446,15 +446,15 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
                       onClick={() => handleSelectLetter(letter)}
                       className={`h-6 rounded-[3px] tabular-nums text-[11px] font-bold flex items-center justify-center cursor-pointer transition-all relative ${
                         isCurrent
-                          ? 'bg-[#006699] text-white shadow-2xs'
+                          ? 'bg-[#35404e] text-white shadow-2xs'
                           : hasTables
-                          ? 'bg-[#e0f2fe] text-[#0369a1] border border-[#bae6fd] hover:bg-[#bae6fd]'
-                          : 'bg-white text-[#64748b] border border-[#e2e8f0] hover:border-[#006699]'
+                          ? 'bg-[#eef3fa] text-[#35404e] border border-[#c9d8ec] hover:bg-[#c9d8ec]'
+                          : 'bg-white text-[#71767b] border border-[#e2e2df] hover:border-[#35404e]'
                       }`}
                     >
                       <span>{letter}</span>
                       {hasTables && !isCurrent && (
-                        <span className="absolute top-0.5 right-0.5 w-1 h-1 rounded-full bg-[#0284c7]" />
+                        <span className="absolute top-0.5 right-0.5 w-1 h-1 rounded-full bg-[#3f4a5b]" />
                       )}
                     </button>
                   );
@@ -465,22 +465,22 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
             {/* 第三行：智能顺延递增开台横幅 (如 A 区已有 1~3 则自动推荐 A4；已有 1~10 则自动推荐 A11) */}
             <div className="mt-0.5 pt-2 border-t border-[#e5e7eb] flex items-center justify-between gap-2">
               <div className="flex flex-col min-w-0">
-                <div className="flex items-center gap-1 text-[11px] font-bold text-[#0f172a]">
-                  <span className="material-symbols-outlined text-[14px] text-[#006699]">
+                <div className="flex items-center gap-1 text-[11px] font-bold text-[#111827]">
+                  <span className="material-symbols-outlined text-[14px] text-[#35404e]">
                     auto_awesome
                   </span>
                   <span>
                     {activeLetter}序列最大桌号:{' '}
-                    <strong className="tabular-nums text-[#006699]">
+                    <strong className="tabular-nums text-[#35404e]">
                       {currentGroup.maxNum > 0
                         ? `${activeLetter}1 ~ ${activeLetter}${currentGroup.maxNum}`
                         : '暂无已开台位'}
                     </strong>
                   </span>
                 </div>
-                <span className="text-[10px] text-[#64748b] truncate">
+                <span className="text-[10px] text-[#71767b] truncate">
                   按字母递增规则，下一顺延新桌号自动锁定为{' '}
-                  <strong className="tabular-nums text-[#059669]">
+                  <strong className="tabular-nums text-[#2b593f]">
                     {currentGroup.nextTableId}
                   </strong>
                 </span>
@@ -494,8 +494,8 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
                 }}
                 className={`h-7.5 px-2.5 rounded-[4px] tabular-nums text-[11px] font-bold flex items-center gap-1 shrink-0 cursor-pointer transition-all btn-press shadow-2xs ${
                   selectedTableId === currentGroup.nextTableId
-                    ? 'bg-[#059669] text-white ring-2 ring-[#10b981]/30'
-                    : 'bg-[#ecfdf5] border border-[#a7f3d0] text-[#047857] hover:bg-[#d1fae5]'
+                    ? 'bg-[#2b593f] text-white ring-2 ring-[#2b593f]/30'
+                    : 'bg-[#edf3ec] border border-[#c4dcbc] text-[#244c35] hover:bg-[#dfe9dc]'
                 }`}
               >
                 <span className="material-symbols-outlined text-[13px]">
@@ -511,26 +511,26 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between px-0.5">
               <div className="flex items-center gap-1.5">
-                <span className="text-[11.5px] font-extrabold text-[#0f172a]">
+                <span className="text-[11.5px] font-extrabold text-[#111827]">
                   [{activeLetter}区] 可视化桌号网格视图
                 </span>
-                <span className="text-[10px] tabular-nums text-[#64748b]">
+                <span className="text-[10px] tabular-nums text-[#71767b]">
                   (<CashRegisterTicker value={`${ activeLetter }1~${ activeLetter }${ gridSlots.length }`} />)
                 </span>
               </div>
 
               {/* 实时状态图例 */}
-              <div className="flex items-center gap-2 text-[9.5px] font-medium text-[#64748b]">
+              <div className="flex items-center gap-2 text-[9.5px] font-medium text-[#71767b]">
                 <span className="flex items-center gap-0.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#10b981]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f]" />
                   <span>空闲({currentGroup.idleCount})</span>
                 </span>
                 <span className="flex items-center gap-0.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0284c7]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#3f4a5b]" />
                   <span>就餐({currentGroup.diningCount})</span>
                 </span>
                 <span className="flex items-center gap-0.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#f59e0b]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#c26d00]" />
                   <span>保洁/锁({currentGroup.cleaningCount + currentGroup.reservedCount})</span>
                 </span>
               </div>
@@ -545,42 +545,42 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
 
                 // 视觉状态样式计算
                 let cardStyle =
-                  'border-dashed border-[#cbd5e1] bg-[#f8fafc] text-[#64748b] hover:border-[#006699] hover:text-[#006699]';
+                  'border-dashed border-[#d3d1cb] bg-[#fcfcfb] text-[#71767b] hover:border-[#35404e] hover:text-[#35404e]';
                 let badgeText = '空置可建';
-                let dotColor = 'bg-[#94a3b8]';
+                let dotColor = 'bg-[#8a9096]';
 
                 if (existingTable) {
                   if (status === 'idle') {
                     cardStyle =
-                      'border-[#6ee7b7] bg-[#ecfdf5]/80 text-[#065f46] hover:bg-[#d1fae5]';
+                      'border-[#a3c79a] bg-[#edf3ec]/80 text-[#065f46] hover:bg-[#dfe9dc]';
                     badgeText = `空闲·${existingTable.capacity}人`;
-                    dotColor = 'bg-[#10b981]';
+                    dotColor = 'bg-[#2b593f]';
                   } else if (status === 'dining') {
                     cardStyle =
-                      'border-[#bae6fd] bg-[#f0f9ff]/80 text-[#0369a1] hover:bg-[#e0f2fe]';
+                      'border-[#c9d8ec] bg-[#f0f9ff]/80 text-[#35404e] hover:bg-[#eef3fa]';
                     badgeText = `就餐·${existingTable.currentDiners || existingTable.capacity}人`;
-                    dotColor = 'bg-[#0284c7]';
+                    dotColor = 'bg-[#3f4a5b]';
                   } else if (status === 'cleaning') {
                     cardStyle =
-                      'border-[#fde68a] bg-[#fffbeb] text-[#92400e]';
+                      'border-[#ecd9a8] bg-[#fdf6e3] text-[#92400e]';
                     badgeText = '保洁翻台';
-                    dotColor = 'bg-[#f59e0b]';
+                    dotColor = 'bg-[#c26d00]';
                   } else if (status === 'reserved') {
                     cardStyle =
-                      'border-[#ddd6fe] bg-[#f5f3ff] text-[#5b21b6]';
+                      'border-[#c9d8ec] bg-[#eef3fa] text-[#5b21b6]';
                     badgeText = '预约锁定';
-                    dotColor = 'bg-[#8b5cf6]';
+                    dotColor = 'bg-[#4a5568]';
                   }
                 } else if (isNextAutoIncrement) {
                   cardStyle =
-                    'border-dashed border-[#10b981] bg-[#ecfdf5]/50 text-[#047857] hover:bg-[#ecfdf5]';
+                    'border-dashed border-[#2b593f] bg-[#edf3ec]/50 text-[#244c35] hover:bg-[#edf3ec]';
                   badgeText = '⚡顺延递增';
-                  dotColor = 'bg-[#10b981] animate-ping';
+                  dotColor = 'bg-[#2b593f] animate-ping';
                 }
 
                 if (isSelected) {
                   cardStyle =
-                    'border-[#006699] bg-[#006699] text-white font-bold shadow-xs ring-2 ring-[#006699]/25';
+                    'border-[#35404e] bg-[#35404e] text-white font-bold shadow-xs ring-2 ring-[#35404e]/25';
                 }
 
                 return (
@@ -599,7 +599,7 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
                         className={`absolute -top-1 -right-1 px-1 rounded-[2px] text-[8px] tabular-nums font-bold leading-tight ${
                           isSelected
                             ? 'bg-[#7fae76] text-[#001020]'
-                            : 'bg-[#059669] text-white'
+                            : 'bg-[#2b593f] text-white'
                         }`}
                       >
                         +1递增
@@ -636,7 +636,7 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
               <span className="text-[11px] font-bold text-[#5A5854]">
                 就餐宾客人数
               </span>
-              <span className="text-[9.5px] text-[#A8A6A1]">
+              <span className="text-[9.5px] text-[#8a9096]">
                 自动匹配餐具份数与茶位
               </span>
             </div>
@@ -651,8 +651,8 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
                   }}
                   className={`w-7 h-7 rounded-[4px] tabular-nums text-[12px] font-bold transition-all cursor-pointer btn-press flex items-center justify-center ${
                     diners === num
-                      ? 'bg-[#006699] text-white shadow-2xs'
-                      : 'bg-white border border-[#d1d5db] text-[#5A5854] hover:border-[#006699]'
+                      ? 'bg-[#35404e] text-white shadow-2xs'
+                      : 'bg-white border border-[#d3d1cb] text-[#5A5854] hover:border-[#35404e]'
                   }`}
                 >
                   <CashRegisterTicker value={num} />
@@ -666,7 +666,7 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
             <div className="flex flex-col gap-1">
               <label className="text-[11px] font-bold text-[#5A5854] flex items-center justify-between">
                 <span>关联等位排队号 (可选)</span>
-                <span className="tabular-nums text-[10px] text-[#ea580c]">
+                <span className="tabular-nums text-[10px] text-[#a85b00]">
                   当前 <CashRegisterTicker value={`${queue.length}组`} /> 候补
                 </span>
               </label>
@@ -684,12 +684,12 @@ export const QuickSeatModal: React.FC<QuickSeatModalProps> = ({
                       }}
                       className={`flex items-center justify-between p-2 rounded-[4px] border text-[11px] transition-all cursor-pointer btn-press ${
                         isQueueSelected
-                          ? 'border-[#006699] bg-[#f0f9ff] text-[#006699] font-bold ring-1 ring-[#006699]'
-                          : 'border-[#d1d5db] bg-white text-[#5A5854] hover:bg-[#FAF9F7]'
+                          ? 'border-[#35404e] bg-[#f0f9ff] text-[#35404e] font-bold ring-1 ring-[#35404e]'
+                          : 'border-[#d3d1cb] bg-white text-[#5A5854] hover:bg-[#FAF9F7]'
                       }`}
                     >
                       <div className="flex items-center gap-1.5 truncate">
-                        <span className="tabular-nums px-1.5 py-0.2 rounded-[2px] bg-[#006494] text-white text-[10px] font-bold shrink-0">
+                        <span className="tabular-nums px-1.5 py-0.2 rounded-[2px] bg-[#3f4a5b] text-white text-[10px] font-bold shrink-0">
                           <CashRegisterTicker value={q.id} />
                         </span>
                         <span className="truncate">

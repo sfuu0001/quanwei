@@ -74,63 +74,63 @@ export const CategoryBrandModal: React.FC<CategoryBrandModalProps> = ({
     switch (accent) {
       case 'orange':
         return {
-          badge: 'bg-orange-500 text-white shadow-orange-500/20',
-          gradient: 'from-orange-500/15 via-orange-500/5 to-transparent',
-          border: 'border-orange-500/30',
-          iconColor: 'text-orange-500',
-          pillBg: 'bg-orange-50 text-orange-950 border-orange-200',
-          btnBg: 'bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white shadow-orange-600/30',
-          couponBg: 'bg-orange-50/80 border-orange-200/80 text-orange-950'
+          badge: 'bg-[#c26d00] text-white shadow-[#c26d00]/20',
+          gradient: 'from-[#c26d00]/15 via-[#c26d00]/5 to-transparent',
+          border: 'border-[#c26d00]/30',
+          iconColor: 'text-[#c26d00]',
+          pillBg: 'bg-[#fdf6e3] text-[#5e3200] border-[#ecd9a8]',
+          btnBg: 'bg-gradient-to-r from-[#a85b00] to-[#a85b00] hover:from-[#8f4d00] hover:to-[#8f4d00] text-white shadow-[#a85b00]/30',
+          couponBg: 'bg-[#fdf6e3]/80 border-[#ecd9a8]/80 text-[#5e3200]'
         };
       case 'amber':
         return {
-          badge: 'bg-amber-500 text-black shadow-amber-500/20',
-          gradient: 'from-amber-500/15 via-amber-500/5 to-transparent',
-          border: 'border-amber-500/30',
-          iconColor: 'text-amber-500',
-          pillBg: 'bg-amber-50 text-amber-950 border-amber-200',
-          btnBg: 'bg-gradient-to-r from-stone-900 to-amber-950 hover:from-black hover:to-stone-900 text-amber-300 border border-amber-500/40 shadow-stone-900/40',
-          couponBg: 'bg-amber-50/80 border-amber-200/80 text-amber-950'
+          badge: 'bg-[#c26d00] text-black shadow-[#c26d00]/20',
+          gradient: 'from-[#c26d00]/15 via-[#c26d00]/5 to-transparent',
+          border: 'border-[#c26d00]/30',
+          iconColor: 'text-[#c26d00]',
+          pillBg: 'bg-[#fdf6e3] text-[#5e3200] border-[#ecd9a8]',
+          btnBg: 'bg-gradient-to-r from-[#111827] to-[#5e3200] hover:from-black hover:to-[#111827] text-[#dcbd7e] border border-[#c26d00]/40 shadow-[#111827]/40',
+          couponBg: 'bg-[#fdf6e3]/80 border-[#ecd9a8]/80 text-[#5e3200]'
         };
       case 'yellow':
         return {
-          badge: 'bg-yellow-500 text-yellow-950 shadow-yellow-500/20',
-          gradient: 'from-yellow-500/15 via-yellow-500/5 to-transparent',
-          border: 'border-yellow-500/30',
-          iconColor: 'text-yellow-600',
-          pillBg: 'bg-yellow-50 text-yellow-950 border-yellow-200',
-          btnBg: 'bg-gradient-to-r from-yellow-600 to-amber-600 hover:from-yellow-700 hover:to-amber-700 text-white shadow-yellow-600/30',
-          couponBg: 'bg-yellow-50/80 border-yellow-200/80 text-yellow-950'
+          badge: 'bg-[#c26d00] text-[#5e3200] shadow-[#c26d00]/20',
+          gradient: 'from-[#c26d00]/15 via-[#c26d00]/5 to-transparent',
+          border: 'border-[#c26d00]/30',
+          iconColor: 'text-[#a85b00]',
+          pillBg: 'bg-[#fdf6e3] text-[#5e3200] border-[#ecd9a8]',
+          btnBg: 'bg-gradient-to-r from-[#a85b00] to-[#a85b00] hover:from-[#8f4d00] hover:to-[#8f4d00] text-white shadow-[#a85b00]/30',
+          couponBg: 'bg-[#fdf6e3]/80 border-[#ecd9a8]/80 text-[#5e3200]'
         };
       case 'rose':
         return {
-          badge: 'bg-rose-500 text-white shadow-rose-500/20',
-          gradient: 'from-rose-500/15 via-rose-500/5 to-transparent',
-          border: 'border-rose-500/30',
-          iconColor: 'text-rose-500',
-          pillBg: 'bg-rose-50 text-rose-950 border-rose-200',
-          btnBg: 'bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white shadow-rose-600/30',
-          couponBg: 'bg-rose-50/80 border-rose-200/80 text-rose-950'
+          badge: 'bg-[#ba1a1a] text-white shadow-[#ba1a1a]/20',
+          gradient: 'from-[#ba1a1a]/15 via-[#ba1a1a]/5 to-transparent',
+          border: 'border-[#ba1a1a]/30',
+          iconColor: 'text-[#ba1a1a]',
+          pillBg: 'bg-[#fdf0ef] text-[#570c0a] border-[#f0c9c6]',
+          btnBg: 'bg-gradient-to-r from-[#a01616] to-[#a01616] hover:from-[#881313] hover:to-[#881313] text-white shadow-[#a01616]/30',
+          couponBg: 'bg-[#fdf0ef]/80 border-[#f0c9c6]/80 text-[#570c0a]'
         };
       case 'emerald':
         return {
-          badge: 'bg-emerald-600 text-white shadow-emerald-600/20',
-          gradient: 'from-emerald-500/15 via-emerald-500/5 to-transparent',
-          border: 'border-emerald-500/30',
-          iconColor: 'text-emerald-600',
-          pillBg: 'bg-emerald-50 text-emerald-950 border-emerald-200',
-          btnBg: 'bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white shadow-emerald-700/30',
-          couponBg: 'bg-emerald-50/80 border-emerald-200/80 text-emerald-950'
+          badge: 'bg-[#2b593f] text-white shadow-[#2b593f]/20',
+          gradient: 'from-[#4d7a45]/15 via-[#4d7a45]/5 to-transparent',
+          border: 'border-[#4d7a45]/30',
+          iconColor: 'text-[#2b593f]',
+          pillBg: 'bg-[#edf3ec] text-[#16301f] border-[#c4dcbc]',
+          btnBg: 'bg-gradient-to-r from-[#244c35] to-[#174578] hover:from-[#1f4230] hover:to-[#143c68] text-white shadow-[#244c35]/30',
+          couponBg: 'bg-[#edf3ec]/80 border-[#c4dcbc]/80 text-[#16301f]'
         };
       default:
         return {
-          badge: 'bg-neutral-900 text-white shadow-black/20',
-          gradient: 'from-neutral-500/10 via-neutral-500/5 to-transparent',
-          border: 'border-neutral-200',
-          iconColor: 'text-neutral-900',
-          pillBg: 'bg-neutral-100 text-neutral-900 border-neutral-200',
-          btnBg: 'bg-neutral-900 hover:bg-black text-white shadow-neutral-900/30',
-          couponBg: 'bg-neutral-50 border-neutral-200 text-neutral-900'
+          badge: 'bg-[#111827] text-white shadow-black/20',
+          gradient: 'from-[#8A9096]/10 via-[#8A9096]/5 to-transparent',
+          border: 'border-[#E2E2DF]',
+          iconColor: 'text-[#111827]',
+          pillBg: 'bg-[#F6F6F4] text-[#111827] border-[#E2E2DF]',
+          btnBg: 'bg-[#111827] hover:bg-black text-white shadow-[#111827]/30',
+          couponBg: 'bg-[#FCFCFB] border-[#E2E2DF] text-[#111827]'
         };
     }
   };
@@ -154,15 +154,15 @@ export const CategoryBrandModal: React.FC<CategoryBrandModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.94, y: 16 }}
         transition={{ type: 'spring', damping: 25, stiffness: 320 }}
-        className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-neutral-200/80 overflow-hidden z-10 flex flex-col my-auto"
+        className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-[#E2E2DF]/80 overflow-hidden z-10 flex flex-col my-auto"
       >
         {/* Top Cover Image Hero with Gradient Overlay */}
-        <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-neutral-900 shrink-0">
+        <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-[#111827] shrink-0">
           {/* Skeleton Shimmer while loading */}
           {!imageLoaded && (
-            <div className="absolute inset-0 bg-neutral-800 animate-pulse flex items-center justify-center">
-              <div className="flex flex-col items-center gap-2 text-neutral-400">
-                <ChefHat className="w-8 h-8 animate-bounce text-amber-400/70" />
+            <div className="absolute inset-0 bg-[#37352F] animate-pulse flex items-center justify-center">
+              <div className="flex flex-col items-center gap-2 text-[#A8A6A1]">
+                <ChefHat className="w-8 h-8 animate-bounce text-[#c99b3a]/70" />
                 <span className="text-[11px] font-medium tracking-wide">精选风味载入中...</span>
               </div>
             </div>
@@ -192,7 +192,7 @@ export const CategoryBrandModal: React.FC<CategoryBrandModalProps> = ({
               </span>
               {countdown > 0 && (
                 <span className="px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[10.5px] tabular-nums text-white/90 border border-white/20 flex items-center gap-1">
-                  <Clock className="w-3 h-3 text-amber-400" />
+                  <Clock className="w-3 h-3 text-[#c99b3a]" />
                   <span>{countdown}s后自动关闭</span>
                 </span>
               )}
@@ -226,8 +226,8 @@ export const CategoryBrandModal: React.FC<CategoryBrandModalProps> = ({
           {/* Craft Highlights Badges Matrix */}
           {config.craftHighlights && config.craftHighlights.length > 0 && (
             <div className="space-y-1.5">
-              <div className="text-[11px] font-bold text-neutral-500 uppercase tracking-wider flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-amber-500" />
+              <div className="text-[11px] font-bold text-[#8A9096] uppercase tracking-wider flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-[#c26d00]" />
                 <span>工匠标准与甄选特色</span>
               </div>
               <div className="grid grid-cols-2 gap-1.5">
@@ -245,12 +245,12 @@ export const CategoryBrandModal: React.FC<CategoryBrandModalProps> = ({
           )}
 
           {/* Category Story / Craftsmanship Description */}
-          <div className="p-3 rounded-2xl bg-neutral-50 border border-neutral-200/80 space-y-1.5">
-            <div className="flex items-center gap-1 text-xs font-bold text-neutral-900">
-              <UtensilsCrossed className="w-3.5 h-3.5 text-neutral-700" />
+          <div className="p-3 rounded-2xl bg-[#FCFCFB] border border-[#E2E2DF]/80 space-y-1.5">
+            <div className="flex items-center gap-1 text-xs font-bold text-[#111827]">
+              <UtensilsCrossed className="w-3.5 h-3.5 text-[#5A5854]" />
               <span>品类风味故事</span>
             </div>
-            <p className="text-xs text-neutral-600 leading-relaxed text-justify font-normal">
+            <p className="text-xs text-[#71767B] leading-relaxed text-justify font-normal">
               {config.storyDescription}
             </p>
           </div>
@@ -258,15 +258,15 @@ export const CategoryBrandModal: React.FC<CategoryBrandModalProps> = ({
           {/* Featured Dishes List (if available) */}
           {config.featuredDishNames && config.featuredDishNames.length > 0 && (
             <div className="space-y-1.5">
-              <div className="text-[11px] font-bold text-neutral-500 uppercase tracking-wider flex items-center gap-1">
-                <Flame className="w-3 h-3 text-red-500" />
+              <div className="text-[11px] font-bold text-[#8A9096] uppercase tracking-wider flex items-center gap-1">
+                <Flame className="w-3 h-3 text-[#ba1a1a]" />
                 <span>必点招牌佳肴</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {config.featuredDishNames.map((dishName, i) => (
                   <span
                     key={i}
-                    className="px-2 py-0.8 rounded-lg bg-neutral-100 text-neutral-800 text-[11px] font-bold border border-neutral-200/80"
+                    className="px-2 py-0.8 rounded-lg bg-[#F6F6F4] text-[#37352F] text-[11px] font-bold border border-[#E2E2DF]/80"
                   >
                     {dishName}
                   </span>
@@ -278,14 +278,14 @@ export const CategoryBrandModal: React.FC<CategoryBrandModalProps> = ({
           {/* Special Coupon / Privilege Banner */}
           {config.couponText && (
             <div className={`p-2.5 rounded-2xl border flex items-center gap-2.5 ${theme.couponBg}`}>
-              <div className="w-8 h-8 rounded-xl bg-white text-neutral-900 flex items-center justify-center font-black shadow-xs shrink-0 border border-neutral-200">
-                <Percent className="w-4 h-4 text-red-500" />
+              <div className="w-8 h-8 rounded-xl bg-white text-[#111827] flex items-center justify-center font-black shadow-xs shrink-0 border border-[#E2E2DF]">
+                <Percent className="w-4 h-4 text-[#ba1a1a]" />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="text-[10px] font-black uppercase text-red-600 tracking-wider">
+                <div className="text-[10px] font-black uppercase text-[#a01616] tracking-wider">
                   限时品类礼遇
                 </div>
-                <div className="text-xs font-bold truncate text-neutral-900">
+                <div className="text-xs font-bold truncate text-[#111827]">
                   {config.couponText}
                 </div>
               </div>
@@ -299,11 +299,11 @@ export const CategoryBrandModal: React.FC<CategoryBrandModalProps> = ({
               type="checkbox"
               checked={dontShowAgainChecked}
               onChange={(e) => setDontShowAgainChecked(e.target.checked)}
-              className="w-3.5 h-3.5 accent-neutral-900 rounded cursor-pointer"
+              className="w-3.5 h-3.5 accent-[#111827] rounded cursor-pointer"
             />
             <label
               htmlFor="dontShowCategoryBrandAgain"
-              className="text-[11px] text-neutral-500 cursor-pointer select-none"
+              className="text-[11px] text-[#8A9096] cursor-pointer select-none"
             >
               下次切换到此分类不再自动提示
             </label>
@@ -311,11 +311,11 @@ export const CategoryBrandModal: React.FC<CategoryBrandModalProps> = ({
         </div>
 
         {/* Footer Action CTA */}
-        <div className="p-3.5 sm:p-4 bg-neutral-50 border-t border-neutral-200/80 flex items-center gap-2 shrink-0">
+        <div className="p-3.5 sm:p-4 bg-[#FCFCFB] border-t border-[#E2E2DF]/80 flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="px-3.5 py-2.5 rounded-xl border border-neutral-300 hover:bg-neutral-200 text-neutral-700 text-xs font-bold transition cursor-pointer"
+            className="px-3.5 py-2.5 rounded-xl border border-[#D3D1CB] hover:bg-[#E2E2DF] text-[#5A5854] text-xs font-bold transition cursor-pointer"
           >
             暂不选购
           </button>

@@ -38,7 +38,7 @@ const AnimatedPrice: React.FC<{ value: number; refreshSignal?: number }> = ({
   return (
     <span
       key={`price-${value}-${refreshSignal}`}
-      className="font-mono font-bold text-[14px] text-slate-900 leading-tight cash-roll-num animate-price-roll inline-block font-amount"
+      className="tabular-nums font-bold text-[14px] text-[#111827] leading-tight cash-roll-num animate-price-roll inline-block font-amount"
     >
       ¥{displayValue}
     </span>
@@ -202,24 +202,24 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
   const filteredOrders = filterOrders(orders, selectedChannel, searchQuery, activeFilter);
 
   return (
-    <div className="flex flex-col w-full text-[#0f172a] max-w-2xl mx-auto pb-4">
+    <div className="flex flex-col w-full text-[#111827] max-w-2xl mx-auto pb-4">
       {/* 顶部工控机房状态与控制坞 */}
       <section className="pt-[6px] px-[5px] pb-1 flex flex-col gap-2">
         {/* 标头状态行 */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5 min-w-0">
-            <span className="w-2 h-2 rounded-full bg-[#006494] animate-ping shadow-[0_0_8px_rgba(0,100,148,0.8)] shrink-0"></span>
-            <span className="text-[11px] font-bold text-slate-700">实时遥测流水分发中枢</span>
-            <span className="text-[10px] text-slate-400 font-mono hidden sm:inline">RTK 差分链路 10Hz</span>
+            <span className="w-2 h-2 rounded-full bg-[#3f4a5b] animate-ping shadow-[0_0_8px_rgba(0,100,148,0.8)] shrink-0"></span>
+            <span className="text-[11px] font-bold text-[#5A5854]">实时遥测流水分发中枢</span>
+            <span className="text-[10px] text-[#A8A6A1] tabular-nums hidden sm:inline">RTK 差分链路 10Hz</span>
           </div>
           {onTriggerStatusRefresh && (
             <button
               type="button"
               onClick={onTriggerStatusRefresh}
-              className="flex items-center gap-1 px-2 py-0.5 rounded-[3px] bg-sky-50 text-[#006494] border border-[#38bdf8]/60 text-[10px] font-bold hover:bg-sky-100/70 transition-all cursor-pointer shadow-2xs active:scale-95"
+              className="flex items-center gap-1 px-2 py-0.5 rounded-[3px] bg-[#eef3fa] text-[#3f4a5b] border border-[#8a99ad]/60 text-[10px] font-bold hover:bg-[#dbe6f5]/70 transition-all cursor-pointer shadow-2xs active:scale-95"
               title="点击手动触发工控状态刷新脉冲动画"
             >
-              <span className="material-symbols-outlined text-[13px] animate-pulse text-[#006494]">radar</span>
+              <span className="material-symbols-outlined text-[13px] animate-pulse text-[#3f4a5b]">radar</span>
               <span>遥测脉冲刷新</span>
             </button>
           )}
@@ -233,18 +233,18 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
             style={{ animationDelay: '0ms' }}
           >
             <div className="flex items-center justify-between w-full px-0.5">
-              <span className="text-[10px] text-slate-500 font-medium">待制备</span>
+              <span className="text-[10px] text-[#8A9096] font-medium">待制备</span>
               <span
                 key={`kpi-pending-${aggregates.pending}-${refreshSignal}`}
-                className="font-mono font-bold text-[13px] text-[#006494] leading-none cash-roll-num animate-price-roll inline-block"
+                className="tabular-nums font-bold text-[13px] text-[#3f4a5b] leading-none cash-roll-num animate-price-roll inline-block"
               >
                 {String(aggregates.pending).padStart(2, '0')}
               </span>
             </div>
-            <div className="w-full bg-slate-100 h-1 rounded-[3px] mt-1 overflow-hidden relative">
+            <div className="w-full bg-[#F6F6F4] h-1 rounded-[3px] mt-1 overflow-hidden relative">
               <div
                 key={`pending-bar-${refreshSignal}`}
-                className="bg-[#006494] h-full rounded-[3px] transition-all duration-700 ease-out animate-bar-inject animate-shimmer-bar"
+                className="bg-[#3f4a5b] h-full rounded-[3px] transition-all duration-700 ease-out animate-bar-inject animate-shimmer-bar"
                 style={{ width: `${Math.min(100, aggregates.pending * 12)}%` }}
               ></div>
             </div>
@@ -256,18 +256,18 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
             style={{ animationDelay: '80ms' }}
           >
             <div className="flex items-center justify-between w-full px-0.5">
-              <span className="text-[10px] text-slate-500 font-medium">烹饪中</span>
+              <span className="text-[10px] text-[#8A9096] font-medium">烹饪中</span>
               <span
                 key={`kpi-cooking-${aggregates.cooking}-${refreshSignal}`}
-                className="font-mono font-bold text-[13px] text-slate-800 leading-none cash-roll-num animate-price-roll inline-block"
+                className="tabular-nums font-bold text-[13px] text-[#37352F] leading-none cash-roll-num animate-price-roll inline-block"
               >
                 {String(aggregates.cooking).padStart(2, '0')}
               </span>
             </div>
-            <div className="w-full bg-slate-100 h-1 rounded-[3px] mt-1 overflow-hidden relative">
+            <div className="w-full bg-[#F6F6F4] h-1 rounded-[3px] mt-1 overflow-hidden relative">
               <div
                 key={`cooking-bar-${refreshSignal}`}
-                className="bg-amber-500 h-full rounded-[3px] transition-all duration-700 ease-out animate-bar-inject animate-shimmer-bar"
+                className="bg-[#c26d00] h-full rounded-[3px] transition-all duration-700 ease-out animate-bar-inject animate-shimmer-bar"
                 style={{ width: `${Math.min(100, aggregates.cooking * 8)}%` }}
               ></div>
             </div>
@@ -279,18 +279,18 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
             style={{ animationDelay: '160ms' }}
           >
             <div className="flex items-center justify-between w-full px-0.5">
-              <span className="text-[10px] text-slate-500 font-medium">配送中</span>
+              <span className="text-[10px] text-[#8A9096] font-medium">配送中</span>
               <span
                 key={`kpi-delivery-${aggregates.delivery}-${refreshSignal}`}
-                className="font-mono font-bold text-[13px] text-sky-600 leading-none cash-roll-num animate-price-roll inline-block"
+                className="tabular-nums font-bold text-[13px] text-[#1a4d88] leading-none cash-roll-num animate-price-roll inline-block"
               >
                 {String(aggregates.delivery).padStart(2, '0')}
               </span>
             </div>
-            <div className="w-full bg-slate-100 h-1 rounded-[3px] mt-1 overflow-hidden relative">
+            <div className="w-full bg-[#F6F6F4] h-1 rounded-[3px] mt-1 overflow-hidden relative">
               <div
                 key={`delivery-bar-${refreshSignal}`}
-                className="bg-sky-500 h-full rounded-[3px] transition-all duration-700 ease-out animate-bar-inject animate-shimmer-bar"
+                className="bg-[#1c5598] h-full rounded-[3px] transition-all duration-700 ease-out animate-bar-inject animate-shimmer-bar"
                 style={{ width: `${Math.min(100, aggregates.delivery * 15)}%` }}
               ></div>
             </div>
@@ -298,25 +298,25 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
 
           {/* 超时 */}
           <div 
-            className="bg-red-50/50 p-1.5 rounded-[3px] flex flex-col items-center border border-red-300 animate-fade-in-left shadow-2xs hover:shadow-xs transition-all duration-300"
+            className="bg-[#fdf0ef]/50 p-1.5 rounded-[3px] flex flex-col items-center border border-[#e5aba6] animate-fade-in-left shadow-2xs hover:shadow-xs transition-all duration-300"
             style={{ animationDelay: '240ms' }}
           >
             <div className="flex items-center justify-between w-full px-0.5">
-              <span className="text-[10px] text-red-600 font-bold flex items-center gap-0.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+              <span className="text-[10px] text-[#a01616] font-bold flex items-center gap-0.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#ba1a1a] animate-pulse"></span>
                 超时
               </span>
               <span
                 key={`kpi-overtime-${aggregates.overtime}-${refreshSignal}`}
-                className="font-mono font-bold text-[13px] text-red-600 leading-none cash-roll-num animate-price-roll inline-block"
+                className="tabular-nums font-bold text-[13px] text-[#a01616] leading-none cash-roll-num animate-price-roll inline-block"
               >
                 {String(aggregates.overtime).padStart(2, '0')}
               </span>
             </div>
-            <div className="w-full bg-red-100 h-1 rounded-[3px] mt-1 overflow-hidden relative">
+            <div className="w-full bg-[#f7dcda] h-1 rounded-[3px] mt-1 overflow-hidden relative">
               <div
                 key={`overtime-bar-${refreshSignal}`}
-                className="bg-gradient-to-r from-red-500 via-rose-500 to-red-600 h-full rounded-[3px] transition-all duration-700 ease-out animate-bar-inject relative overflow-hidden"
+                className="bg-gradient-to-r from-[#ba1a1a] via-[#ba1a1a] to-[#a01616] h-full rounded-[3px] transition-all duration-700 ease-out animate-bar-inject relative overflow-hidden"
                 style={{ width: aggregates.overtime > 0 ? '100%' : '0%' }}
               >
                 {aggregates.overtime > 0 && (
@@ -329,10 +329,10 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
 
         {/* 搜索微构件 + 右侧筛选器 (交互动效升级) */}
         <div className="flex items-center gap-1.5 relative">
-          <div className="group flex-1 flex items-center bg-white px-2.5 h-8 rounded-[3px] border border-[#D3D1CB] gap-1.5 shadow-2xs transition-all duration-300 focus-within:ring-2 focus-within:ring-[#006494]/30 focus-within:border-[#006494]">
-            <span className="material-symbols-outlined text-slate-400 text-[16px] transition-transform duration-300 group-hover:scale-110 group-focus-within:rotate-12 group-focus-within:text-[#006494]">search</span>
+          <div className="group flex-1 flex items-center bg-white px-2.5 h-8 rounded-[3px] border border-[#D3D1CB] gap-1.5 shadow-2xs transition-all duration-300 focus-within:ring-2 focus-within:ring-[#3f4a5b]/30 focus-within:border-[#3f4a5b]">
+            <span className="material-symbols-outlined text-[#A8A6A1] text-[16px] transition-transform duration-300 group-hover:scale-110 group-focus-within:rotate-12 group-focus-within:text-[#3f4a5b]">search</span>
             <input
-              className="bg-transparent w-full text-slate-900 placeholder:text-slate-400 text-[12px] focus:outline-none"
+              className="bg-transparent w-full text-[#111827] placeholder:text-[#A8A6A1] text-[12px] focus:outline-none"
               placeholder="单号 #UR / 餐车编号 / 座席"
               type="text"
               value={searchQuery}
@@ -341,12 +341,12 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
             {searchQuery ? (
               <button
                 onClick={() => setSearchQuery('')}
-                className="text-slate-400 hover:text-slate-600 p-0.5 transition-transform active:scale-95"
+                className="text-[#A8A6A1] hover:text-[#71767B] p-0.5 transition-transform active:scale-95"
               >
                 <span className="material-symbols-outlined text-[13px]">cancel</span>
               </button>
             ) : (
-              <span className="font-mono text-[9px] font-bold px-1 py-0.2 bg-slate-100 border border-slate-200 text-slate-500 rounded-[3px]">
+              <span className="tabular-nums text-[9px] font-bold px-1 py-0.2 bg-[#F6F6F4] border border-[#E2E2DF] text-[#8A9096] rounded-[3px]">
                 ⌘K
               </span>
             )}
@@ -358,17 +358,17 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
               onClick={() => setIsFilterOpen((prev) => !prev)}
               className={`h-8 px-2 bg-white border rounded-[3px] flex items-center gap-1 text-[11px] font-bold shadow-2xs transition-colors cursor-pointer shrink-0 ${
                 activeFilter.type !== 'all'
-                  ? 'border-emerald-600 text-emerald-800 bg-emerald-50/70'
+                  ? 'border-[#2b593f] text-[#1f4230] bg-[#edf3ec]/70'
                   : isFilterOpen
-                  ? 'border-[#006494] text-[#006494]'
-                  : 'border-[#D3D1CB] text-slate-700 hover:border-[#006494]'
+                  ? 'border-[#3f4a5b] text-[#3f4a5b]'
+                  : 'border-[#D3D1CB] text-[#5A5854] hover:border-[#3f4a5b]'
               }`}
               title="切换餐车与履约工况筛选"
             >
-              <span className="material-symbols-outlined text-[15px] text-[#006494]">tune</span>
+              <span className="material-symbols-outlined text-[15px] text-[#3f4a5b]">tune</span>
               <span className="max-w-[76px] truncate">{activeFilter.label}</span>
               <span
-                className="material-symbols-outlined text-[14px] text-slate-400 transition-transform duration-150"
+                className="material-symbols-outlined text-[14px] text-[#A8A6A1] transition-transform duration-150"
                 style={{ transform: isFilterOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
               >
                 expand_more
@@ -392,8 +392,8 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
                       }}
                       className={`w-full px-2.5 py-1.5 rounded-[2px] flex items-center justify-between text-left transition-colors cursor-pointer ${
                         activeFilter.type === 'all'
-                          ? 'bg-[#006494] text-white font-bold shadow-xs'
-                          : 'bg-white border border-[#D3D1CB] text-slate-800 hover:bg-slate-50 font-medium'
+                          ? 'bg-[#3f4a5b] text-white font-bold shadow-xs'
+                          : 'bg-white border border-[#D3D1CB] text-[#37352F] hover:bg-[#FCFCFB] font-medium'
                       }`}
                     >
                       <div className="flex items-center gap-1.5 truncate">
@@ -401,7 +401,7 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
                         <span className="truncate font-bold">全部餐车与订单会话 (All)</span>
                       </div>
                       {activeFilter.type === 'all' && (
-                        <span className="font-mono text-[9px] bg-white/20 text-white px-1.5 py-0.5 rounded-[2px]">
+                        <span className="tabular-nums text-[9px] bg-white/20 text-white px-1.5 py-0.5 rounded-[2px]">
                           当前选中
                         </span>
                       )}
@@ -410,12 +410,12 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
 
                   {/* Category 1: 驻点流动餐车 (按餐车) 4辆 */}
                   <div className="p-1.5 flex flex-col gap-1">
-                    <div className="flex items-center justify-between px-1 py-0.5 text-slate-700 font-bold text-[10px] bg-slate-100/80 rounded-[2px]">
+                    <div className="flex items-center justify-between px-1 py-0.5 text-[#5A5854] font-bold text-[10px] bg-[#F6F6F4]/80 rounded-[2px]">
                       <div className="flex items-center gap-1">
-                        <span className="material-symbols-outlined text-[13px] leading-none text-slate-600">local_shipping</span>
+                        <span className="material-symbols-outlined text-[13px] leading-none text-[#71767B]">local_shipping</span>
                         <span>驻点流动餐车 (按餐车)</span>
                       </div>
-                      <span className="font-mono text-slate-500 font-bold">{truckList.length}辆</span>
+                      <span className="tabular-nums text-[#8A9096] font-bold">{truckList.length}辆</span>
                     </div>
 
                     {truckList.map((truck) => {
@@ -434,8 +434,8 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
                           }}
                           className={`w-full px-2 py-1.5 rounded-[2px] flex items-center justify-between text-left transition-colors cursor-pointer ${
                             isSelected
-                              ? 'bg-[#006494] text-white font-bold shadow-xs'
-                              : 'hover:bg-slate-100 text-slate-700'
+                              ? 'bg-[#3f4a5b] text-white font-bold shadow-xs'
+                              : 'hover:bg-[#F6F6F4] text-[#5A5854]'
                           }`}
                         >
                           <div className="flex items-center gap-1.5 truncate min-w-0 pr-1">
@@ -452,12 +452,12 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
 
                   {/* Category 2: 履约工况状态 (按状态) 4类 */}
                   <div className="p-1.5 flex flex-col gap-1">
-                    <div className="flex items-center justify-between px-1 py-0.5 text-slate-700 font-bold text-[10px] bg-slate-100/80 rounded-[2px]">
+                    <div className="flex items-center justify-between px-1 py-0.5 text-[#5A5854] font-bold text-[10px] bg-[#F6F6F4]/80 rounded-[2px]">
                       <div className="flex items-center gap-1">
-                        <span className="material-symbols-outlined text-[13px] leading-none text-slate-600">donut_large</span>
+                        <span className="material-symbols-outlined text-[13px] leading-none text-[#71767B]">donut_large</span>
                         <span>履约工况状态 (按状态)</span>
                       </div>
-                      <span className="font-mono text-slate-500 font-bold">4类</span>
+                      <span className="tabular-nums text-[#8A9096] font-bold">4类</span>
                     </div>
 
                     {STATUSES.map((st) => {
@@ -476,8 +476,8 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
                           }}
                           className={`w-full px-2 py-1.5 rounded-[2px] flex items-center justify-between text-left transition-colors cursor-pointer ${
                             isSelected
-                              ? 'bg-[#006494] text-white font-bold shadow-xs'
-                              : 'hover:bg-slate-100 text-slate-700'
+                              ? 'bg-[#3f4a5b] text-white font-bold shadow-xs'
+                              : 'hover:bg-[#F6F6F4] text-[#5A5854]'
                           }`}
                         >
                           <div className="flex items-center gap-1.5 truncate min-w-0 pr-1">
@@ -494,12 +494,12 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
 
                   {/* Category 3: 动态状态机链路 (4大阶段) */}
                   <div className="p-1.5 flex flex-col gap-1">
-                    <div className="flex items-center justify-between px-1 py-0.5 text-slate-700 font-bold text-[10px] bg-slate-100/80 rounded-[2px]">
+                    <div className="flex items-center justify-between px-1 py-0.5 text-[#5A5854] font-bold text-[10px] bg-[#F6F6F4]/80 rounded-[2px]">
                       <div className="flex items-center gap-1">
-                        <span className="material-symbols-outlined text-[13px] leading-none text-slate-600">account_tree</span>
+                        <span className="material-symbols-outlined text-[13px] leading-none text-[#71767B]">account_tree</span>
                         <span>动态状态机链路 (4大阶段)</span>
                       </div>
-                      <span className="font-mono text-slate-500 font-bold">19态</span>
+                      <span className="tabular-nums text-[#8A9096] font-bold">19态</span>
                     </div>
 
                     {[
@@ -523,8 +523,8 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
                           }}
                           className={`w-full px-2 py-1.5 rounded-[2px] flex items-center justify-between text-left transition-colors cursor-pointer ${
                             isSelected
-                              ? 'bg-[#006494] text-white font-bold shadow-xs'
-                              : 'hover:bg-slate-100 text-slate-700'
+                              ? 'bg-[#3f4a5b] text-white font-bold shadow-xs'
+                              : 'hover:bg-[#F6F6F4] text-[#5A5854]'
                           }`}
                         >
                           <div className="flex items-center gap-1.5 truncate min-w-0 pr-1">
@@ -545,7 +545,7 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
         </div>
 
         {/* 全渠道过滤胶囊 */}
-        <div className="flex items-center gap-3 justify-start overflow-x-auto pb-1 no-scrollbar border-b border-slate-200/80 px-0.5 pt-1">
+        <div className="flex items-center gap-3 justify-start overflow-x-auto pb-1 no-scrollbar border-b border-[#E2E2DF]/80 px-0.5 pt-1">
           {(
             [
               { key: '全部', count: 29 },
@@ -561,16 +561,16 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
                 onClick={() => setSelectedChannel(tab.key as typeof selectedChannel)}
                 className={`pb-1.5 px-1 shrink-0 text-[11px] flex items-center gap-1.5 transition-all cursor-pointer relative font-medium ${
                   isActive
-                    ? 'text-[#006494] font-bold'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'text-[#3f4a5b] font-bold'
+                    : 'text-[#71767B] hover:text-[#111827]'
                 }`}
               >
                 <span>{tab.key}</span>
-                <span className={`font-mono text-[9px] px-1 py-0.2 rounded-full ${isActive ? 'bg-[#006494]/10 text-[#006494]' : 'bg-slate-100 text-slate-500'}`}>
+                <span className={`tabular-nums text-[9px] px-1 py-0.2 rounded-full ${isActive ? 'bg-[#3f4a5b]/10 text-[#3f4a5b]' : 'bg-[#F6F6F4] text-[#8A9096]'}`}>
                   {tab.count}
                 </span>
                 {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#006494] rounded-full"></span>
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#3f4a5b] rounded-full"></span>
                 )}
               </button>
             );
@@ -581,20 +581,20 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
       {/* 会话流水核心矩阵：订单卡片流 */}
       <section className="flex flex-col gap-0 my-0 px-[5px]">
         {filteredOrders.length === 0 ? (
-          <div className="bg-white border border-[#D3D1CB] rounded-[3px] p-6 text-center text-slate-500 text-xs flex flex-col items-center gap-2">
-            <span className="material-symbols-outlined text-slate-400 text-[28px]">search_off</span>
+          <div className="bg-white border border-[#D3D1CB] rounded-[3px] p-6 text-center text-[#8A9096] text-xs flex flex-col items-center gap-2">
+            <span className="material-symbols-outlined text-[#A8A6A1] text-[28px]">search_off</span>
             <span>无匹配流水单据，请调整过滤条件</span>
           </div>
         ) : (
-          <div className="bg-white rounded-[3px] border border-[#D3D1CB] overflow-hidden divide-y divide-slate-100 shadow-xs">
+          <div className="bg-white rounded-[3px] border border-[#D3D1CB] overflow-hidden divide-y divide-[#F6F6F4] shadow-xs">
             {filteredOrders.map((order, index) => {
               const isPulsing = Boolean(pulsingOrderIds[order.id]);
               return (
                 <div
                   key={order.id}
-                  className={`flex overflow-hidden relative transition-all hover:bg-slate-50/50 cursor-pointer ${
+                  className={`flex overflow-hidden relative transition-all hover:bg-[#FCFCFB]/50 cursor-pointer ${
                     isPulsing
-                      ? 'animate-card-pulse border-y border-[#006494]/30 z-10'
+                      ? 'animate-card-pulse border-y border-[#3f4a5b]/30 z-10'
                       : 'animate-fade-in-up'
                   }`}
                   onClick={() => onOpenOrderChat?.(order.id)}
@@ -605,8 +605,8 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
                   {isPulsing && (
                     <div className="absolute inset-0 pointer-events-none z-20 overflow-hidden">
                       <div className="animate-scanline" />
-                      <div className="absolute top-1.5 right-2 flex items-center gap-1 font-mono text-[9px] font-bold text-[#006494] bg-sky-50/95 border border-[#38bdf8] px-1.5 py-0.5 rounded-[2px] shadow-xs animate-fade-in-up">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#006494] animate-ping" />
+                      <div className="absolute top-1.5 right-2 flex items-center gap-1 tabular-nums text-[9px] font-bold text-[#3f4a5b] bg-[#eef3fa]/95 border border-[#8a99ad] px-1.5 py-0.5 rounded-[2px] shadow-xs animate-fade-in-up">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#3f4a5b] animate-ping" />
                         <span>状态已刷新</span>
                       </div>
                     </div>
@@ -614,9 +614,9 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
 
                   {/* 左侧 3px 竖向状态指示锚线（烹饪超时·高亮红，脉冲刷新·工控蓝，或默认透明） */}
                   {order.hasRedAnchor ? (
-                    <div className="w-[3px] bg-red-500 shrink-0 self-stretch"></div>
+                    <div className="w-[3px] bg-[#ba1a1a] shrink-0 self-stretch"></div>
                   ) : isPulsing ? (
-                    <div className="w-[3px] bg-[#006494] shrink-0 self-stretch animate-pulse"></div>
+                    <div className="w-[3px] bg-[#3f4a5b] shrink-0 self-stretch animate-pulse"></div>
                   ) : null}
 
                 <div className="flex-1 flex flex-col min-w-0">
@@ -624,48 +624,48 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
                   <div className="p-2.5 pb-2.5 flex flex-col gap-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 min-w-0">
-                        <div className="relative w-8 h-8 shrink-0 rounded-[3px] overflow-hidden bg-slate-100 border border-[#D3D1CB]">
+                        <div className="relative w-8 h-8 shrink-0 rounded-[3px] overflow-hidden bg-[#F6F6F4] border border-[#D3D1CB]">
                           <img
                             className="w-full h-full object-cover"
                             alt={order.truckName}
                             src={order.image}
                           />
                           {order.isOvertime ? (
-                            <span className="absolute bottom-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
+                            <span className="absolute bottom-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-[#ba1a1a] animate-ping"></span>
                           ) : order.status === 'delivery' ? (
-                            <span className="absolute bottom-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                            <span className="absolute bottom-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-[#1c5598]"></span>
                           ) : order.status === 'cooking' ? (
-                            <span className="absolute bottom-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                            <span className="absolute bottom-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-[#c26d00] animate-pulse"></span>
                           ) : order.status === 'completed' ? (
-                            <span className="absolute bottom-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                            <span className="absolute bottom-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-[#A8A6A1]"></span>
                           ) : (
-                            <span className="absolute bottom-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            <span className="absolute bottom-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-[#4d7a45]"></span>
                           )}
                         </div>
 
                         <div className="flex flex-col min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-bold text-[13px] text-slate-900 truncate">
+                            <span className="font-bold text-[13px] text-[#111827] truncate">
                               {order.truckName}
                             </span>
-                            <span className="font-mono text-[10px] text-slate-500 font-bold shrink-0">
+                            <span className="tabular-nums text-[10px] text-[#8A9096] font-bold shrink-0">
                               {order.id}
                             </span>
                           </div>
-                          <div className="flex items-center gap-1 text-[11px] text-slate-600">
+                          <div className="flex items-center gap-1 text-[11px] text-[#71767B]">
                             <span
                               className={`font-bold ${
                                 order.channel === '专送'
-                                  ? 'text-sky-700'
+                                  ? 'text-[#174578]'
                                   : order.channel === '保温格'
-                                  ? 'text-[#006494]'
-                                  : 'text-[#006494]'
+                                  ? 'text-[#3f4a5b]'
+                                  : 'text-[#3f4a5b]'
                               }`}
                             >
                               {order.channelLabel}
                             </span>
-                            <span className="text-slate-300">|</span>
-                            <span className="font-mono text-[10px] text-slate-600 font-bold">
+                            <span className="text-[#D3D1CB]">|</span>
+                            <span className="tabular-nums text-[10px] text-[#71767B] font-bold">
                               {order.time}
                             </span>
                           </div>
@@ -685,7 +685,7 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
                               onOpenFsmModal(order);
                             }}
                             className={`w-full inline-flex items-center justify-center gap-1 px-1 py-0.5 rounded-[16px] text-[10px] font-bold border transition-all cursor-pointer hover:shadow-2xs active:scale-95 shrink-0 ${
-                              isPulsing ? 'animate-badge-pulse ring-2 ring-[#38bdf8]/60 shadow-xs' : ''
+                              isPulsing ? 'animate-badge-pulse ring-2 ring-[#8a99ad]/60 shadow-xs' : ''
                             } ${getFsmBadgeClass(order.fsmStatus)}`}
                             title={`状态机工况: ${order.fsmStatus} (点击流转)`}
                           >
@@ -717,7 +717,7 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
                                 cy="16"
                                 fill="transparent"
                                 r="13"
-                                stroke="#e2e8f0"
+                                stroke="#e2e2df"
                                 strokeWidth="3"
                               ></circle>
                               {order.progressRatio.isCheckmark ? (
@@ -726,7 +726,7 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
                                   cy="16"
                                   r="13"
                                   fill="transparent"
-                                  stroke="#10b981"
+                                  stroke="#2b593f"
                                   strokeDasharray="81.68"
                                   strokeDashoffset="0"
                                   strokeLinecap="round"
@@ -740,7 +740,7 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
                                   cy="16"
                                   r="13"
                                   fill="transparent"
-                                  stroke="#0284c7"
+                                  stroke="#3f4a5b"
                                   strokeDasharray="81.68"
                                   strokeDashoffset={String(81.68 * (1 - order.progressRatio.percent / 100))}
                                   strokeLinecap="round"
@@ -760,7 +760,7 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
                                   cy="16"
                                   r="13"
                                   fill="transparent"
-                                  stroke={order.isOvertime ? '#006494' : '#f59e0b'}
+                                  stroke={order.isOvertime ? '#3f4a5b' : '#c26d00'}
                                   strokeDasharray="81.68"
                                   strokeDashoffset={String(
                                     81.68 * (1 - order.progressRatio.current / order.progressRatio.total)
@@ -780,17 +780,17 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
                             </svg>
 
                             {order.progressRatio.isCheckmark ? (
-                              <span className="material-symbols-outlined text-[13px] text-emerald-600">
+                              <span className="material-symbols-outlined text-[13px] text-[#2b593f]">
                                 check
                               </span>
                             ) : (
                               <span
-                                className={`absolute font-mono text-[9px] font-bold ${
+                                className={`absolute tabular-nums text-[9px] font-bold ${
                                   order.status === 'delivery'
-                                    ? 'text-sky-700'
+                                    ? 'text-[#174578]'
                                     : order.isOvertime
-                                    ? 'text-[#006494]'
-                                    : 'text-amber-700'
+                                    ? 'text-[#3f4a5b]'
+                                    : 'text-[#8f4d00]'
                                 }`}
                               >
                                 {order.progressRatio.label ||
@@ -803,7 +803,7 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
                         {/* 第 3 列：金额与状态标注 (极致紧凑固定宽 36px，彻底消除空隙并保持上下对齐) */}
                         <div className="w-[36px] shrink-0 flex flex-col items-end text-right">
                           <AnimatedPrice value={order.price} refreshSignal={refreshSignal} />
-                          <span className="font-mono text-[9px] text-emerald-600 font-bold mt-0.5 truncate max-w-full">
+                          <span className="tabular-nums text-[9px] text-[#2b593f] font-bold mt-0.5 truncate max-w-full">
                             {order.progressRatio.label ||
                               (order.progressRatio.isCheckmark
                                 ? '已备齐'
@@ -829,23 +829,23 @@ export const OrderPipelineView: React.FC<OrderPipelineViewProps> = ({
       <aside className="sticky bottom-4 px-3 mt-2 z-40 pointer-events-none">
         <div className="pointer-events-auto bg-white rounded-[3px] p-1.5 flex items-center justify-between border border-[#D3D1CB] shadow-md">
           <div className="flex items-center gap-1.5 pl-1 min-w-0">
-            <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-ping shrink-0 shadow-[0_0_6px_rgba(56,189,248,0.8)]"></span>
-            <span className="font-mono text-[11px] font-bold text-slate-900 truncate">
+            <span className="w-2 h-2 rounded-full bg-[#8a99ad] animate-ping shrink-0 shadow-[0_0_6px_rgba(56,189,248,0.8)]"></span>
+            <span className="tabular-nums text-[11px] font-bold text-[#111827] truncate">
               通道: 01~03号车联通
             </span>
           </div>
           <div className="flex items-center gap-1 shrink-0">
             <button
               onClick={() => onOpenPTT('全车联通广播')}
-              className="h-7 px-2 bg-white border border-[#D3D1CB] text-slate-700 rounded-[3px] text-[10px] font-bold flex items-center gap-1 transition-all active:scale-95 hover:bg-slate-50 cursor-pointer"
+              className="h-7 px-2 bg-white border border-[#D3D1CB] text-[#5A5854] rounded-[3px] text-[10px] font-bold flex items-center gap-1 transition-all active:scale-95 hover:bg-[#FCFCFB] cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[14px] text-slate-600">mic</span>
+              <span className="material-symbols-outlined text-[14px] text-[#71767B]">mic</span>
               <span>单手对讲</span>
             </button>
             {showOpsActions && (
               <button
                 onClick={onBatchComplete}
-                className="h-7 px-2.5 bg-[#006494] hover:bg-[#005077] text-white rounded-[3px] text-[10px] font-bold flex items-center gap-1 shadow-xs active:scale-95 transition-all cursor-pointer"
+                className="h-7 px-2.5 bg-[#3f4a5b] hover:bg-[#005077] text-white rounded-[3px] text-[10px] font-bold flex items-center gap-1 shadow-xs active:scale-95 transition-all cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[14px]">done_all</span>
                 <span>一键划全单</span>

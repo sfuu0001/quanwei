@@ -61,8 +61,8 @@ export function PrintChannelSwitcher() {
   return (
     <div className="inline-flex items-center gap-2 flex-wrap">
       <span className="inline-flex items-center gap-1 shrink-0">
-        <span className="material-symbols-outlined text-[14px] text-[#006494]">alt_route</span>
-        <span className="font-semibold text-[#444748]">出单通道</span>
+        <span className="material-symbols-outlined text-[14px] text-[#3f4a5b]">alt_route</span>
+        <span className="font-semibold text-[#5a5854]">出单通道</span>
       </span>
 
       {/* 分档切换 */}
@@ -78,7 +78,7 @@ export function PrintChannelSwitcher() {
               onClick={() => setPrintChannelPref(m.id)}
               className={`h-[22px] px-2.5 rounded-[3px] text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors ${
                 isActive
-                  ? 'bg-[#006494] text-white'
+                  ? 'bg-[#3f4a5b] text-white'
                   : 'text-[#5c5f5f] hover:bg-[#f2f0e9]'
               }`}
             >
@@ -90,7 +90,7 @@ export function PrintChannelSwitcher() {
 
       {/* 桥端能力状态 */}
       <span
-        className={`inline-flex items-center gap-1 px-1.5 h-[22px] rounded-[4px] text-[10px] font-mono whitespace-nowrap border shrink-0 ${
+        className={`inline-flex items-center gap-1 px-1.5 h-[22px] rounded-[4px] text-[10px] tabular-nums whitespace-nowrap border shrink-0 ${
           cap.probing
             ? 'bg-white border-[#d5d0c3] text-[#747878]'
             : cap.online

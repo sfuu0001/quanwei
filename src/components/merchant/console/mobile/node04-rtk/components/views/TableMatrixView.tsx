@@ -193,7 +193,7 @@ const TableDishRow: React.FC<{
           type="button"
           onClick={handleServe}
           className={`flex-1 flex items-center justify-center gap-1 font-bold text-white transition-all cursor-pointer active:brightness-90 px-1 text-[10.5px] ${
-            isDone ? 'bg-[#059669]' : 'bg-[#006494]'
+            isDone ? 'bg-[#2b593f]' : 'bg-[#3f4a5b]'
           }`}
           title={isDone ? '撤销上桌' : '划菜上桌'}
         >
@@ -208,7 +208,7 @@ const TableDishRow: React.FC<{
         <button
           type="button"
           onClick={handleExpedite}
-          className="flex-1 bg-[#ea580c] hover:bg-[#c2410c] text-white flex items-center justify-center gap-1 font-bold transition-all cursor-pointer active:brightness-90 px-1 text-[10.5px]"
+          className="flex-1 bg-[#a85b00] hover:bg-[#8f4d00] text-white flex items-center justify-center gap-1 font-bold transition-all cursor-pointer active:brightness-90 px-1 text-[10.5px]"
           title="紧急催单"
         >
           <span className="material-symbols-outlined text-[13px] shrink-0 animate-flame-flicker">
@@ -237,7 +237,7 @@ const TableDishRow: React.FC<{
         <div className="flex items-center gap-1.5 truncate pr-2 min-w-0">
           <span
             className={`truncate font-bold text-[11.5px] transition-colors ${
-              isDone ? 'text-[#059669] kds-strike-line' : 'text-[#111827]'
+              isDone ? 'text-[#2b593f] kds-strike-line' : 'text-[#111827]'
             }`}
           >
             {dish.name}
@@ -246,7 +246,7 @@ const TableDishRow: React.FC<{
             <CashRegisterTicker value={dish.spec} />
           </span>
           {rushCount > 0 && !isDone && (
-            <span className="px-1.5 py-0.2 rounded-full bg-[#ea580c] text-white text-[9px] font-bold leading-none shrink-0 inline-flex items-center gap-0.5 transform-none rotate-0">
+            <span className="px-1.5 py-0.2 rounded-full bg-[#a85b00] text-white text-[9px] font-bold leading-none shrink-0 inline-flex items-center gap-0.5 transform-none rotate-0">
               <span className="material-symbols-outlined text-[11px] animate-flame-flicker">
                 local_fire_department
               </span>
@@ -263,11 +263,11 @@ const TableDishRow: React.FC<{
             className={`text-[9.5px] px-1.5 py-0.2 rounded-[2px] font-bold flex items-center gap-1 ${
               isDone
                 ? 'bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc]'
-                : 'bg-[#eef3fa] text-[#006699] border border-[#c9d8ec]'
+                : 'bg-[#eef3fa] text-[#35404e] border border-[#c9d8ec]'
             }`}
           >
             {!isDone && (
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0284c7] animate-making-halo shrink-0" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#3f4a5b] animate-making-halo shrink-0" />
             )}
             <span>{isDone ? '已上齐' : '制作中'}</span>
           </span>
@@ -475,7 +475,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
   };
 
   return (
-    <div className="flex-1 flex flex-col w-full bg-[#FAFAF9] pb-3 text-[#1e293b] select-none relative z-10 isolate">
+    <div className="flex-1 flex flex-col w-full bg-[#fcfcfb] pb-3 text-[#1a1a17] select-none relative z-10 isolate">
       {/* 1. Header Bar with Exact Desktop Colorway */}
       <div className="sticky top-12 z-30 bg-white border-b border-[#e5e7eb] shadow-2xs px-2 py-1.5 flex flex-col gap-1.5 animate-intro-down">
         {/* Row 1: Title & Main Actions */}
@@ -483,21 +483,21 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
           {/* Main Title Badge */}
           <div className="flex items-center gap-1 shrink-0">
             {effectiveEmbeddedView === 'queue' ? (
-              <div className="h-7 px-2.5 rounded-[4px] border border-[#c99b3a] bg-[#fdf6e3] text-[#ea580c] text-[11px] font-bold shadow-2xs flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+              <div className="h-7 px-2.5 rounded-[4px] border border-[#c99b3a] bg-[#fdf6e3] text-[#a85b00] text-[11px] font-bold shadow-2xs flex items-center gap-1.5 shrink-0 whitespace-nowrap">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ea580c] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ea580c]"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#a85b00] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#a85b00]"></span>
                 </span>
                 <span>排队</span>
-                <span className="tabular-nums text-[9px] bg-[#ea580c] text-white px-1.5 py-0.2 rounded font-bold ml-0.5 animate-badge-bump">
+                <span className="tabular-nums text-[9px] bg-[#a85b00] text-white px-1.5 py-0.2 rounded font-bold ml-0.5 animate-badge-bump">
                   <CashRegisterTicker value={`${queue.length}组`} />
                 </span>
               </div>
             ) : (
-              <div className="h-7 px-2.5 rounded-[4px] border border-[#006699] bg-white text-[#1e293b] text-[11px] font-bold shadow-2xs flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+              <div className="h-7 px-2.5 rounded-[4px] border border-[#35404e] bg-white text-[#1a1a17] text-[11px] font-bold shadow-2xs flex items-center gap-1.5 shrink-0 whitespace-nowrap">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10b981] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10b981]"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2b593f] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2b593f]"></span>
                 </span>
                 <span>堂食台位</span>
               </div>
@@ -515,8 +515,8 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
               }}
               className={`h-7 px-2.5 rounded-[4px] border text-[11px] font-bold shadow-2xs flex items-center gap-1.5 shrink-0 whitespace-nowrap cursor-pointer transition-all active:scale-95 ${
                 isActionsDropdownOpen
-                  ? 'border-[#006699] bg-[#006699] text-white shadow-xs'
-                  : 'border-[#b9e6fe] bg-[#f0f9ff] text-[#006699] hover:bg-[#e0f2fe]'
+                  ? 'border-[#35404e] bg-[#35404e] text-white shadow-xs'
+                  : 'border-[#b9e6fe] bg-[#f0f9ff] text-[#35404e] hover:bg-[#eef3fa]'
               }`}
               title="快捷业务调度菜单"
             >
@@ -544,11 +544,11 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
 
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className="absolute right-0 top-full mt-1.5 w-48 bg-white rounded-[6px] border border-[#cbd5e1] shadow-xl p-1.5 z-50 flex flex-col gap-1 text-[#1e293b] animate-intro-down text-left"
+                  className="absolute right-0 top-full mt-1.5 w-48 bg-white rounded-[6px] border border-[#d3d1cb] shadow-xl p-1.5 z-50 flex flex-col gap-1 text-[#1a1a17] animate-intro-down text-left"
                 >
-                  <div className="text-[9.5px] font-bold text-[#64748b] px-1 pb-1 border-b border-[#f1f5f9] flex items-center justify-between">
+                  <div className="text-[9.5px] font-bold text-[#71767b] px-1 pb-1 border-b border-[#f6f6f4] flex items-center justify-between">
                     <span>快捷业务调度</span>
-                    <span className="tabular-nums text-[9px] text-[#006699] bg-[#f0f9ff] px-1 rounded font-bold">4项操作</span>
+                    <span className="tabular-nums text-[9px] text-[#35404e] bg-[#f0f9ff] px-1 rounded font-bold">4项操作</span>
                   </div>
 
                   {/* 1. 一键开台 */}
@@ -562,13 +562,13 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                       setSeatTargetQueueId(undefined);
                       setSeatModalOpen(true);
                     }}
-                    className="w-full h-8 px-2 rounded-[4px] bg-[#f0f9ff] hover:bg-[#e0f2fe] active:bg-[#bae6fd] text-[#006699] flex items-center justify-between text-[11px] font-bold transition-colors cursor-pointer group"
+                    className="w-full h-8 px-2 rounded-[4px] bg-[#f0f9ff] hover:bg-[#eef3fa] active:bg-[#c9d8ec] text-[#35404e] flex items-center justify-between text-[11px] font-bold transition-colors cursor-pointer group"
                   >
                     <div className="flex items-center gap-1.5 min-w-0">
                       <span className="material-symbols-outlined text-[15px] shrink-0">add</span>
                       <span>一键开台</span>
                     </div>
-                    <span className="tabular-nums text-[9px] bg-[#006699] text-white px-1.5 py-0.2 rounded font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] bg-[#35404e] text-white px-1.5 py-0.2 rounded font-bold shrink-0">
                       即时
                     </span>
                   </button>
@@ -582,7 +582,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                       setIsActionsDropdownOpen(false);
                       handleSmartMatch();
                     }}
-                    className="w-full h-8 px-2 rounded-[4px] bg-white hover:bg-[#FCFCFB] border border-[#e2e8f0] text-[#37352F] flex items-center justify-between text-[11px] font-bold transition-colors cursor-pointer group"
+                    className="w-full h-8 px-2 rounded-[4px] bg-white hover:bg-[#FCFCFB] border border-[#e2e2df] text-[#37352F] flex items-center justify-between text-[11px] font-bold transition-colors cursor-pointer group"
                   >
                     <div className="flex items-center gap-1.5 min-w-0">
                       <span className="material-symbols-outlined text-[15px] text-[#c26d00] shrink-0">flash_on</span>
@@ -604,13 +604,13 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                       setIsActionsDropdownOpen(false);
                       setRegisterQueueOpen(true);
                     }}
-                    className="w-full h-8 px-2 rounded-[4px] bg-white hover:bg-[#FCFCFB] border border-[#e2e8f0] text-[#37352F] flex items-center justify-between text-[11px] font-bold transition-colors cursor-pointer group"
+                    className="w-full h-8 px-2 rounded-[4px] bg-white hover:bg-[#FCFCFB] border border-[#e2e2df] text-[#37352F] flex items-center justify-between text-[11px] font-bold transition-colors cursor-pointer group"
                   >
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <span className="material-symbols-outlined text-[15px] text-[#006699] shrink-0">confirmation_number</span>
+                      <span className="material-symbols-outlined text-[15px] text-[#35404e] shrink-0">confirmation_number</span>
                       <span>现场取号</span>
                     </div>
-                    <span className="tabular-nums text-[9px] bg-[#eef3fa] text-[#006699] px-1.5 py-0.2 rounded font-bold shrink-0">
+                    <span className="tabular-nums text-[9px] bg-[#eef3fa] text-[#35404e] px-1.5 py-0.2 rounded font-bold shrink-0">
                       取号
                     </span>
                   </button>
@@ -624,7 +624,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                       setIsActionsDropdownOpen(false);
                       setCctvTableId('ALL');
                     }}
-                    className="w-full h-8 px-2 rounded-[4px] bg-white hover:bg-[#FCFCFB] border border-[#e2e8f0] text-[#37352F] flex items-center justify-between text-[11px] font-bold transition-colors cursor-pointer group"
+                    className="w-full h-8 px-2 rounded-[4px] bg-white hover:bg-[#FCFCFB] border border-[#e2e2df] text-[#37352F] flex items-center justify-between text-[11px] font-bold transition-colors cursor-pointer group"
                   >
                     <div className="flex items-center gap-1.5 min-w-0">
                       <DynamicCctvIcon size="xs" />
@@ -642,7 +642,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
 
         {/* Row 2: Area Selector Tabs (Only when NOT in independent queue view) */}
         {effectiveEmbeddedView !== 'queue' && (
-          <div className="flex items-center justify-between border-t border-[#f1f5f9] pt-1 px-0.5 gap-1">
+          <div className="flex items-center justify-between border-t border-[#f6f6f4] pt-1 px-0.5 gap-1">
             {/* Area Selector Tabs (无边框样式 Tab) */}
             <div className="inline-flex items-center gap-0.5 shrink-0 overflow-x-auto no-scrollbar">
               {[
@@ -662,7 +662,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                     }}
                     className={`relative flex items-center gap-1 px-2 py-1 text-[11.5px] whitespace-nowrap cursor-pointer transition-all ${
                       isActive
-                        ? 'text-[#006699] font-bold border-b-2 border-[#006699]'
+                        ? 'text-[#35404e] font-bold border-b-2 border-[#35404e]'
                         : 'text-[#8A9096] hover:text-[#37352F] font-medium border-b-2 border-transparent hover:bg-[#FCFCFB]'
                     }`}
                   >
@@ -670,7 +670,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                     <span
                       className={`tabular-nums text-[9px] px-1 py-0.2 rounded-full font-bold leading-none transition-colors ${
                         isActive
-                          ? 'bg-[#006699] text-white'
+                          ? 'bg-[#35404e] text-white'
                           : 'bg-[#F6F6F4] text-[#8A9096]'
                       }`}
                     >
@@ -738,7 +738,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                   className="bg-white/90 backdrop-blur-md rounded-[7px] border-[0.5px] border-[#E2E2DF]/80 px-2.5 py-1.5 shadow-2xs flex items-center justify-between select-none"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f] animate-pulse shrink-0" />
                     <span className="text-[11px] text-[#5A5854] font-medium font-['Hanken_Grotesk']">
                       <CashRegisterTicker value={`${metrics.total}桌`} />在线 · 上座率 <CashRegisterTicker value={`${metrics.rate}%`} />
                     </span>
@@ -747,14 +747,14 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                     </span>
                   </div>
 
-                  <div className="inline-flex items-center rounded-[4px] border border-[#cbd5e1] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs shrink-0">
+                  <div className="inline-flex items-center rounded-[4px] border border-[#d3d1cb] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs shrink-0">
                     <button
                       type="button"
                       onClick={() => {
                         sound.playTick();
                         handleSelectEmbedded('metrics-donut');
                       }}
-                      className="h-7 px-2.5 bg-white hover:bg-[#eef3fa] text-[#006699] text-[11px] font-bold cursor-pointer flex items-center gap-1 transition-colors"
+                      className="h-7 px-2.5 bg-white hover:bg-[#eef3fa] text-[#35404e] text-[11px] font-bold cursor-pointer flex items-center gap-1 transition-colors"
                       title="展开台位运行态势"
                     >
                       <span className="material-symbols-outlined text-[13px]">liquor</span>
@@ -780,13 +780,13 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
 
       {/* 3. 等位总线与智能撮合调度中枢 (收拢归一 一体化调度控制栏) */}
       <div className="p-1.5 animate-intro-up" style={{ animationDelay: '90ms' }}>
-        <div className="bg-white rounded-[4px] border border-[#d1d5db] p-2.5 shadow-2xs flex flex-col gap-2">
+        <div className="bg-white rounded-[4px] border border-[#d3d1cb] p-2.5 shadow-2xs flex flex-col gap-2">
           {/* Header Row: Title + 撮合速报 + 收拢归一连体操作栏 */}
           <div className="flex items-center justify-between gap-1.5 flex-wrap sm:flex-nowrap">
             <div className="flex items-center gap-1.5 min-w-0">
-              <div className="flex items-center gap-1 text-[#006699] shrink-0">
+              <div className="flex items-center gap-1 text-[#35404e] shrink-0">
                 <span className="material-symbols-outlined text-[16px]">format_list_bulleted</span>
-                <strong className="text-[13px] text-[#0f172a] font-bold">等位总线</strong>
+                <strong className="text-[13px] text-[#111827] font-bold">等位总线</strong>
               </div>
               <span className="tabular-nums text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#c25400] text-white font-bold leading-none shrink-0">
                 <CashRegisterTicker value={`${queue.length}组`} />
@@ -794,8 +794,8 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
 
               {/* 智能撮合内嵌微标签 (直接收拢至总线标题旁，消除整块重复卡片) */}
               {queue.length > 0 && queue[0]?.matchedTableId && (
-                <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-[3px] bg-[#eef3fa] text-[#006699] border border-[#c9d8ec] text-[10.5px] font-bold truncate">
-                  <span className="material-symbols-outlined text-[12px] text-[#f59e0b]">bolt</span>
+                <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-[3px] bg-[#eef3fa] text-[#35404e] border border-[#c9d8ec] text-[10.5px] font-bold truncate">
+                  <span className="material-symbols-outlined text-[12px] text-[#c26d00]">bolt</span>
                   <span className="truncate">
                     撮合 <CashRegisterTicker value={queue[0]?.id} />➔<CashRegisterTicker value={queue[0]?.matchedTableId} />桌
                   </span>
@@ -804,7 +804,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
             </div>
 
             {/* 收拢归一：连体一体化分段操作条 (撮合入座 + 自动流转 + 登记 + 展开/收起) */}
-            <div className="inline-flex items-center rounded-[4px] border border-[#cbd5e1] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs shrink-0">
+            <div className="inline-flex items-center rounded-[4px] border border-[#d3d1cb] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs shrink-0">
               {queue.length > 0 && (
                 <button
                   type="button"
@@ -832,7 +832,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                 }`}
                 title="保洁后自动推荐入座"
               >
-                <span className={`w-1.5 h-1.5 rounded-full ${autoRotate ? 'bg-[#059669]' : 'bg-[#9ca3af]'}`} />
+                <span className={`w-1.5 h-1.5 rounded-full ${autoRotate ? 'bg-[#2b593f]' : 'bg-[#9ca3af]'}`} />
                 <span className="hidden sm:inline">自动流转</span>
                 <span className="sm:hidden">流转</span>
               </button>
@@ -841,7 +841,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
               <button
                 type="button"
                 onClick={() => setRegisterQueueOpen(true)}
-                className="h-7 px-2.5 bg-[#006699] hover:bg-[#005580] text-white text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                className="h-7 px-2.5 bg-[#35404e] hover:bg-[#005580] text-white text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
                 title="登记新等位客流"
               >
                 <span className="material-symbols-outlined text-[13px]">person_add</span>
@@ -870,14 +870,14 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
           {isQueueExpanded && (
             <div className="flex flex-col gap-2.5">
               {queue.length === 0 ? (
-                <div className="py-4 text-center text-[11px] text-[#94a3b8]">
+                <div className="py-4 text-center text-[11px] text-[#8a9096]">
                   当前暂无等位宾客，所有到店客流已全部安排入座
                 </div>
               ) : (
                 queue.map((item, idx) => (
                   <div
                     key={item.id}
-                    className={`rounded-[4px] border border-[#d1d5db] shadow-2xs flex flex-col gap-2 hover:border-[#006699] transition-colors ${
+                    className={`rounded-[4px] border border-[#d3d1cb] shadow-2xs flex flex-col gap-2 hover:border-[#35404e] transition-colors ${
                       idx === 0
                         ? 'bg-white pt-[12px] px-[5px] pb-3'
                         : idx === 1
@@ -891,7 +891,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                         <span className="tabular-nums font-bold px-1.5 py-0.5 rounded-[3px] bg-[#000000] text-white text-[11px] leading-tight">
                           <CashRegisterTicker value={item.id} />
                         </span>
-                        <strong className="text-[13.5px] font-bold text-[#0f172a]">
+                        <strong className="text-[13.5px] font-bold text-[#111827]">
                           {item.customerName} (<CashRegisterTicker value={`${item.people}人`} />)
                         </strong>
                       </div>
@@ -913,11 +913,11 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                     {/* Row 3: Pre-order box */}
                     {item.preOrder && (
                       <div className="rounded-[4px] border border-[#b9e6fe] bg-[#f0f9ff]/60 px-2 py-1.5 flex items-center justify-between text-[11.5px]">
-                        <div className="flex items-center gap-1.5 text-[#006699] font-bold">
+                        <div className="flex items-center gap-1.5 text-[#35404e] font-bold">
                           <span className="material-symbols-outlined text-[15px]">restaurant_menu</span>
                           <span>预点备餐 (<CashRegisterTicker value={`${item.preOrder.dishCount}道`} />)</span>
                         </div>
-                        <strong className="tabular-nums text-[#0f172a] font-bold text-[12.5px]">
+                        <strong className="tabular-nums text-[#111827] font-bold text-[12.5px]">
                           <CashRegisterTicker value={`¥${item.preOrder.amount.toFixed(2)}`} />
                         </strong>
                       </div>
@@ -925,7 +925,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
 
                     {/* Row 4: Actions (收拢归一 连体操作条) */}
                     <div className="flex items-center justify-end pt-0.5">
-                      <div className="inline-flex items-center rounded-[4px] border border-[#cbd5e1] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs">
+                      <div className="inline-flex items-center rounded-[4px] border border-[#d3d1cb] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs">
                         <button
                           type="button"
                           onClick={() => {
@@ -933,10 +933,10 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                             onUpdateQueue((prev) => prev.filter((q) => q.id !== item.id));
                             showToast(`已取消等位 [${item.id} ${item.customerName}]`);
                           }}
-                          className="h-7 px-2.5 text-[#475569] hover:bg-[#fdf0ef] hover:text-[#a01616] text-[11px] font-bold cursor-pointer transition-colors flex items-center gap-1"
+                          className="h-7 px-2.5 text-[#5a5854] hover:bg-[#fdf0ef] hover:text-[#a01616] text-[11px] font-bold cursor-pointer transition-colors flex items-center gap-1"
                           title="取消排队"
                         >
-                          <span className="material-symbols-outlined text-[13px] text-[#A8A6A1]">close</span>
+                          <span className="material-symbols-outlined text-[13px] text-[#8a9096]">close</span>
                           <span>取消</span>
                         </button>
                         <button
@@ -947,7 +947,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                             setSeatTargetTableId(item.matchedTableId || undefined);
                             setSeatModalOpen(true);
                           }}
-                          className="h-7 px-3 bg-[#006699] hover:bg-[#005580] text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer active:scale-98 transition-colors"
+                          className="h-7 px-3 bg-[#35404e] hover:bg-[#005580] text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer active:scale-98 transition-colors"
                           title="安排入座"
                         >
                           <span className="material-symbols-outlined text-[13px]">login</span>
@@ -965,21 +965,21 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
 
       {/* 5. Table Cards Matrix Stream with ReactBits AnimatedList Design */}
       <div className="px-1.5 pt-2 flex flex-col gap-1.5">
-        <div className="flex items-center justify-between px-0.5 text-[11px] font-bold text-[#475569]">
+        <div className="flex items-center justify-between px-0.5 text-[11px] font-bold text-[#5a5854]">
           <div className="flex items-center gap-1.5">
             <span>台位实时监控卡片 (<CashRegisterTicker value={`${filteredTables.length}桌`} />)</span>
-            <span className="text-[9.5px] px-1.5 py-0.2 rounded-full bg-[#f0f9ff] text-[#006699] font-bold border border-[#b9e6fe]">
+            <span className="text-[9.5px] px-1.5 py-0.2 rounded-full bg-[#f0f9ff] text-[#35404e] font-bold border border-[#b9e6fe]">
               ReactBits 动态流
             </span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="tabular-nums text-[10px] text-[#94a3b8]">↑↓ 键盘/视口感知</span>
-            <div className="inline-flex items-center rounded-[4px] border border-[#cbd5e1] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs">
+            <span className="tabular-nums text-[10px] text-[#8a9096]">↑↓ 键盘/视口感知</span>
+            <div className="inline-flex items-center rounded-[4px] border border-[#d3d1cb] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs">
               <button
                 type="button"
                 title="聚焦上一桌 (ArrowUp)"
                 onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }))}
-                className="w-5.5 h-5 flex items-center justify-center bg-white text-[#475569] hover:bg-[#F6F6F4] text-[10px] font-bold cursor-pointer active:scale-90 transition-all"
+                className="w-5.5 h-5 flex items-center justify-center bg-white text-[#5a5854] hover:bg-[#F6F6F4] text-[10px] font-bold cursor-pointer active:scale-90 transition-all"
               >
                 ▲
               </button>
@@ -987,7 +987,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                 type="button"
                 title="聚焦下一桌 (ArrowDown)"
                 onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))}
-                className="w-5.5 h-5 flex items-center justify-center bg-white text-[#475569] hover:bg-[#F6F6F4] text-[10px] font-bold cursor-pointer active:scale-90 transition-all"
+                className="w-5.5 h-5 flex items-center justify-center bg-white text-[#5a5854] hover:bg-[#F6F6F4] text-[10px] font-bold cursor-pointer active:scale-90 transition-all"
               >
                 ▼
               </button>
@@ -1031,17 +1031,17 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                 <div
                   className={`bg-white rounded-[4px] border p-3 shadow-2xs flex flex-col gap-2 relative transition-all card-interactive ${
                     isSelected
-                      ? 'border-[#006699] ring-1 ring-[#006699]/30 shadow-xs bg-white'
-                      : 'border-[#d1d5db] hover:border-[#006699]'
+                      ? 'border-[#35404e] ring-1 ring-[#35404e]/30 shadow-xs bg-white'
+                      : 'border-[#d3d1cb] hover:border-[#35404e]'
                   }`}
                 >
                 {/* Header */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-['Space_Grotesk'] text-[18px] font-bold text-[#0f172a]">
+                    <span className="font-['Space_Grotesk'] text-[18px] font-bold text-[#111827]">
                       <CashRegisterTicker value={table.name} />
                     </span>
-                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#f3f4f6] text-[#64748b]">
+                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#f3f4f6] text-[#71767b]">
                       {table.areaLabel}
                     </span>
                   </div>
@@ -1053,7 +1053,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                         sound.playTick();
                         showToast(`已生成 [${table.name}] 桌即时立牌动态点单码`);
                       }}
-                      className="p-0.5 rounded text-[#94a3b8] hover:text-[#006699] cursor-pointer"
+                      className="p-0.5 rounded text-[#8a9096] hover:text-[#35404e] cursor-pointer"
                       title="查看桌码立牌"
                     >
                       <span className="material-symbols-outlined text-[15px]">qr_code_2</span>
@@ -1065,17 +1065,17 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                         if (linkedOrder) onSwitchTable(linkedOrder);
                         else showToast(`请先为 [${table.name}] 桌关联有效工单`);
                       }}
-                      className="p-0.5 rounded text-[#94a3b8] hover:text-[#006699] cursor-pointer"
+                      className="p-0.5 rounded text-[#8a9096] hover:text-[#35404e] cursor-pointer"
                       title="换桌与台位锁定"
                     >
                       <span className="material-symbols-outlined text-[15px]">block</span>
                     </button>
 
                     {/* Status Pill: Light Blue Capsule with Dynamic Radar Dot */}
-                    <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#e0f2fe] text-[#0369a1] text-[11px] font-bold border border-[#bae6fd] animate-status-breath">
+                    <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#eef3fa] text-[#35404e] text-[11px] font-bold border border-[#c9d8ec] animate-status-breath">
                       <span className="relative flex h-2 w-2">
-                        <span className="animate-radar-sweep absolute inline-flex h-full w-full rounded-full bg-[#0284c7] opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0284c7]"></span>
+                        <span className="animate-radar-sweep absolute inline-flex h-full w-full rounded-full bg-[#3f4a5b] opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#3f4a5b]"></span>
                       </span>
                       <span>在座就餐</span>
                     </span>
@@ -1083,7 +1083,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                 </div>
 
                 {/* Subhead: Diners count & Timer */}
-                <div className="flex items-center justify-between text-[11px] text-[#64748b]">
+                <div className="flex items-center justify-between text-[11px] text-[#71767b]">
                   <div className="flex items-center gap-1">
                     <span className="material-symbols-outlined text-[13px]">group</span>
                     <span>
@@ -1091,26 +1091,26 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-1 tabular-nums text-[#0f172a]">
-                    <span className="material-symbols-outlined text-[13px] text-[#64748b]">schedule</span>
+                  <div className="flex items-center gap-1 tabular-nums text-[#111827]">
+                    <span className="material-symbols-outlined text-[13px] text-[#71767b]">schedule</span>
                     <CashRegisterTicker value={isA1 ? '28m' : '12m'} />
                   </div>
                 </div>
 
                 {/* Dish Progress Bar Row (Blue title & exact matching fill) */}
-                <div className="flex flex-col gap-1 pt-1 border-t border-[#f1f5f9]">
+                <div className="flex flex-col gap-1 pt-1 border-t border-[#f6f6f4]">
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-[#006699] font-bold flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[15px] text-[#006699] animate-pulse">water_drop</span>
+                    <span className="text-[#35404e] font-bold flex items-center gap-1">
+                      <span className="material-symbols-outlined text-[15px] text-[#35404e] animate-pulse">water_drop</span>
                       <span>出餐</span>
                     </span>
-                    <span className="tabular-nums text-[#0f172a] font-bold text-[11.5px]">
+                    <span className="tabular-nums text-[#111827] font-bold text-[11.5px]">
                       <CashRegisterTicker value={prepText} />
                     </span>
                   </div>
-                  <div className="w-full h-1.5 rounded-full bg-[#e2e8f0] overflow-hidden">
+                  <div className="w-full h-1.5 rounded-full bg-[#e2e2df] overflow-hidden">
                     <div
-                      className="h-full bg-[#006699] rounded-full transition-all duration-300"
+                      className="h-full bg-[#35404e] rounded-full transition-all duration-300"
                       style={{ width: `${prepPercent}%` }}
                     />
                   </div>
@@ -1131,20 +1131,20 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
 
                 {/* Collaboration compact strip */}
                 {isA1 && (
-                  <div className="px-2 py-1.5 rounded-[5px] bg-[#f8fafc] border border-[#e5e7eb] flex items-center justify-between text-[10.5px]">
+                  <div className="px-2 py-1.5 rounded-[5px] bg-[#fcfcfb] border border-[#e5e7eb] flex items-center justify-between text-[10.5px]">
                     <div className="flex items-center gap-1.5">
                       <span className="relative flex h-1.5 w-1.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#006699] opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#006699]"></span>
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#35404e] opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#35404e]"></span>
                       </span>
-                      <strong className="text-[#1e293b] font-bold">点餐协同</strong>
-                      <span className="text-[#64748b] text-[10px]">(0/1在线)</span>
+                      <strong className="text-[#1a1a17] font-bold">点餐协同</strong>
+                      <span className="text-[#71767b] text-[10px]">(0/1在线)</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-[#1e293b] tabular-nums text-[10.5px]">加购¥0</span>
+                      <span className="font-bold text-[#1a1a17] tabular-nums text-[10.5px]">加购¥0</span>
                       <span
                         onClick={() => showToast('已调取协同大屏全景视角')}
-                        className="text-[#006699] text-[10.5px] font-medium hover:underline cursor-pointer flex items-center gap-0.5"
+                        className="text-[#35404e] text-[10.5px] font-medium hover:underline cursor-pointer flex items-center gap-0.5"
                       >
                         <span>全景</span>
                         <span className="material-symbols-outlined text-[11px]">open_in_new</span>
@@ -1154,7 +1154,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                 )}
 
                 {/* Footer with Order ID & Amount */}
-                <div className="flex items-center justify-between pt-1 border-t border-[#f1f5f9] text-[11px]">
+                <div className="flex items-center justify-between pt-1 border-t border-[#f6f6f4] text-[11px]">
                   <div className="flex items-center gap-1 text-[#6b7280] tabular-nums text-[10.5px]">
                     <span>#<CashRegisterTicker value={orderCode} /></span>
                     <button
@@ -1163,7 +1163,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                         sound.playTick();
                         showToast(`已复制单号 #${orderCode}`);
                       }}
-                      className="hover:text-[#006699] cursor-pointer"
+                      className="hover:text-[#35404e] cursor-pointer"
                     >
                       <span className="material-symbols-outlined text-[12px]">content_copy</span>
                     </button>
@@ -1177,7 +1177,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
 
                 {/* Bottom Action Bar: 收拢归一 一体化分段操作条 (Integrated Segmented Action Bar) */}
                 <div className="pt-1">
-                  <div className="flex items-center w-full rounded-[4px] border border-[#cbd5e1] bg-white overflow-hidden divide-x divide-[#E2E2DF] shadow-2xs">
+                  <div className="flex items-center w-full rounded-[4px] border border-[#d3d1cb] bg-white overflow-hidden divide-x divide-[#E2E2DF] shadow-2xs">
                     {/* Segment 1: 时序 */}
                     <button
                       type="button"
@@ -1188,7 +1188,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                       className="flex-1 h-7 text-[11px] font-bold text-[#5A5854] hover:bg-[#FCFCFB] active:bg-[#F6F6F4] flex items-center justify-center gap-1 transition-colors cursor-pointer"
                       title="出餐时序明细"
                     >
-                      <span className="material-symbols-outlined text-[13px] text-[#006699]">timeline</span>
+                      <span className="material-symbols-outlined text-[13px] text-[#35404e]">timeline</span>
                       <span>时序</span>
                     </button>
 
@@ -1240,7 +1240,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                         }
                         showToast(`已展开 [${table.name}] 结账收银与动态付款码中枢！`);
                       }}
-                      className="flex-[1.25] h-7 text-[11px] font-bold text-white bg-[#006699] hover:bg-[#005580] active:bg-[#004466] flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                      className="flex-[1.25] h-7 text-[11px] font-bold text-white bg-[#35404e] hover:bg-[#005580] active:bg-[#004466] flex items-center justify-center gap-1 transition-colors cursor-pointer"
                       title="结账打单"
                     >
                       <span className="material-symbols-outlined text-[13px]">receipt_long</span>
@@ -1272,35 +1272,35 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
               <div
                 className={`bg-white rounded-[4px] border p-3 shadow-2xs flex flex-col gap-2 relative transition-all card-interactive ${
                   isSelected
-                    ? 'border-[#006699] ring-1 ring-[#006699]/30 shadow-xs bg-white'
-                    : 'border-[#d1d5db] hover:border-[#006699]'
+                    ? 'border-[#35404e] ring-1 ring-[#35404e]/30 shadow-xs bg-white'
+                    : 'border-[#d3d1cb] hover:border-[#35404e]'
                 }`}
               >
                 {/* Header */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-['Space_Grotesk'] text-[18px] font-bold text-[#0f172a]">
+                    <span className="font-['Space_Grotesk'] text-[18px] font-bold text-[#111827]">
                       <CashRegisterTicker value={table.name} />
                     </span>
-                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#f3f4f6] text-[#64748b]">
+                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#f3f4f6] text-[#71767b]">
                       {table.areaLabel}
                     </span>
                   </div>
 
                   <div className="flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[15px] text-[#94a3b8]">qr_code_2</span>
-                    <span className="material-symbols-outlined text-[15px] text-[#94a3b8]">block</span>
-                    <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#ecfdf5] text-[#047857] text-[11px] font-bold border border-[#a7f3d0] animate-status-breath">
+                    <span className="material-symbols-outlined text-[15px] text-[#8a9096]">qr_code_2</span>
+                    <span className="material-symbols-outlined text-[15px] text-[#8a9096]">block</span>
+                    <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#edf3ec] text-[#244c35] text-[11px] font-bold border border-[#c4dcbc] animate-status-breath">
                       <span className="relative flex h-2 w-2">
-                        <span className="animate-radar-sweep absolute inline-flex h-full w-full rounded-full bg-[#10b981] opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10b981]"></span>
+                        <span className="animate-radar-sweep absolute inline-flex h-full w-full rounded-full bg-[#2b593f] opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2b593f]"></span>
                       </span>
                       <span>空闲待客</span>
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1 text-[11px] text-[#64748b]">
+                <div className="flex items-center gap-1 text-[11px] text-[#71767b]">
                   <span className="material-symbols-outlined text-[13px]">group</span>
                   <span><CashRegisterTicker value={`${table.capacity}人位`} /></span>
                   <span>·</span>
@@ -1308,21 +1308,21 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                 </div>
 
                 {/* Center Graphic */}
-                <div className="py-3.5 my-1 rounded-[4px] bg-[#fafbfc] border border-[#f1f5f9] flex flex-col items-center justify-center text-center gap-1">
-                  <div className="w-7 h-7 rounded-full bg-[#ecfdf5] text-[#10b981] flex items-center justify-center">
+                <div className="py-3.5 my-1 rounded-[4px] bg-[#fafbfc] border border-[#f6f6f4] flex flex-col items-center justify-center text-center gap-1">
+                  <div className="w-7 h-7 rounded-full bg-[#edf3ec] text-[#2b593f] flex items-center justify-center">
                     <span className="material-symbols-outlined text-[16px]">check_circle</span>
                   </div>
-                  <strong className="text-[12px] text-[#0f172a]">空闲待客</strong>
+                  <strong className="text-[12px] text-[#111827]">空闲待客</strong>
                 </div>
 
                 {/* Footer matching Z9 desktop bottom bar */}
-                <div className="flex items-center justify-between pt-1 border-t border-[#f1f5f9] text-[11px]">
-                  <span className="text-[#64748b] text-[10.5px] flex items-center gap-1">
+                <div className="flex items-center justify-between pt-1 border-t border-[#f6f6f4] text-[11px]">
+                  <span className="text-[#71767b] text-[10.5px] flex items-center gap-1">
                     <span className="material-symbols-outlined text-[13px] text-[#2b593f]">group</span>
                     <span><CashRegisterTicker value={`${table.capacity}人`} /></span>
                   </span>
 
-                  <div className="inline-flex items-center rounded-[4px] border border-[#cbd5e1] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs">
+                  <div className="inline-flex items-center rounded-[4px] border border-[#d3d1cb] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs">
                     {queue.length > 0 && (
                       <button
                         type="button"
@@ -1330,7 +1330,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                         className="h-7 px-2.5 text-[11px] font-bold text-[#8f4d00] bg-[#fdf6e3]/80 hover:bg-[#f7e9c9] flex items-center gap-1 transition-colors cursor-pointer"
                         title="撮合排队队首宾客"
                       >
-                        <span className="material-symbols-outlined text-[13px] text-[#f59e0b]">bolt</span>
+                        <span className="material-symbols-outlined text-[13px] text-[#c26d00]">bolt</span>
                         <span>撮合</span>
                       </button>
                     )}
@@ -1342,7 +1342,7 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                         setSeatTargetTableId(table.id);
                         setSeatModalOpen(true);
                       }}
-                      className="h-7 px-3 text-[11px] font-bold text-white bg-[#006699] hover:bg-[#005580] active:bg-[#004466] flex items-center gap-1 transition-colors cursor-pointer"
+                      className="h-7 px-3 text-[11px] font-bold text-white bg-[#35404e] hover:bg-[#005580] active:bg-[#004466] flex items-center gap-1 transition-colors cursor-pointer"
                       title="直接开台接待"
                     >
                       <span className="material-symbols-outlined text-[13px]">add</span>
@@ -1360,32 +1360,32 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
               <div
                 className={`bg-white rounded-[4px] border p-3 shadow-2xs flex flex-col gap-2 relative transition-all card-interactive ${
                   isSelected
-                    ? 'border-[#006699] ring-1 ring-[#006699]/30 shadow-xs bg-white'
-                    : 'border-[#d1d5db] hover:border-[#006699]'
+                    ? 'border-[#35404e] ring-1 ring-[#35404e]/30 shadow-xs bg-white'
+                    : 'border-[#d3d1cb] hover:border-[#35404e]'
                 }`}
               >
                 {/* Header */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-['Space_Grotesk'] text-[18px] font-bold text-[#0f172a]">
+                    <span className="font-['Space_Grotesk'] text-[18px] font-bold text-[#111827]">
                       <CashRegisterTicker value={table.name} />
                     </span>
-                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#f3f4f6] text-[#64748b]">
+                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#f3f4f6] text-[#71767b]">
                       {table.areaLabel}
                     </span>
                   </div>
 
                   <div className="flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[15px] text-[#94a3b8]">qr_code_2</span>
-                    <span className="material-symbols-outlined text-[15px] text-[#94a3b8]">block</span>
-                    <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#fff7ed] text-[#b45309] text-[11px] font-bold border border-[#ecd9a8]">
-                      <span className="material-symbols-outlined text-[13px] text-[#f59e0b] animate-cleaning-wobble">brush</span>
+                    <span className="material-symbols-outlined text-[15px] text-[#8a9096]">qr_code_2</span>
+                    <span className="material-symbols-outlined text-[15px] text-[#8a9096]">block</span>
+                    <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#fdf6e3] text-[#b45309] text-[11px] font-bold border border-[#ecd9a8]">
+                      <span className="material-symbols-outlined text-[13px] text-[#c26d00] animate-cleaning-wobble">brush</span>
                       <span>保洁中</span>
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1 text-[11px] text-[#64748b]">
+                <div className="flex items-center gap-1 text-[11px] text-[#71767b]">
                   <span className="material-symbols-outlined text-[13px]">group</span>
                   <span><CashRegisterTicker value={`${table.capacity}人位`} /></span>
                   <span>·</span>
@@ -1393,25 +1393,25 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
                 </div>
 
                 {/* Center Cleaning Graphic matching A3 */}
-                <div className="py-4 my-1 rounded-[6px] bg-white border border-[#f1f5f9] flex flex-col items-center justify-center text-center gap-1.5">
-                  <div className="w-8 h-8 rounded-full bg-[#fff7ed] text-[#f59e0b] flex items-center justify-center">
+                <div className="py-4 my-1 rounded-[6px] bg-white border border-[#f6f6f4] flex flex-col items-center justify-center text-center gap-1.5">
+                  <div className="w-8 h-8 rounded-full bg-[#fdf6e3] text-[#c26d00] flex items-center justify-center">
                     <span className="material-symbols-outlined text-[18px] animate-cleaning-wobble">brush</span>
                   </div>
                   <strong className="text-[12.5px] text-[#b45309]">保洁消杀中</strong>
                 </div>
 
                 {/* Footer matching A3 desktop bottom bar */}
-                <div className="flex items-center justify-between pt-1 border-t border-[#f1f5f9] text-[11px]">
+                <div className="flex items-center justify-between pt-1 border-t border-[#f6f6f4] text-[11px]">
                   <span className="text-[#b45309] text-[10px] flex items-center gap-1">
                     <span className="material-symbols-outlined text-[12px]">schedule</span>
                     <CashRegisterTicker value="4m" />
                   </span>
 
-                  <div className="inline-flex items-center rounded-[4px] border border-[#cbd5e1] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs">
+                  <div className="inline-flex items-center rounded-[4px] border border-[#d3d1cb] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs">
                     <button
                       type="button"
                       onClick={() => handleCleanComplete(table.id)}
-                      className="h-7 px-3 text-[11px] font-bold text-white bg-[#006699] hover:bg-[#005580] active:bg-[#004466] flex items-center gap-1 transition-colors cursor-pointer"
+                      className="h-7 px-3 text-[11px] font-bold text-white bg-[#35404e] hover:bg-[#005580] active:bg-[#004466] flex items-center gap-1 transition-colors cursor-pointer"
                       title="完成消杀保洁"
                     >
                       <span className="material-symbols-outlined text-[13px]">check_circle</span>
@@ -1428,44 +1428,44 @@ export const TableMatrixView: React.FC<TableMatrixViewProps> = ({
             <div
               className={`bg-white rounded-[4px] border p-3 shadow-2xs flex flex-col gap-2 relative transition-all card-interactive ${
                 isSelected
-                  ? 'border-[#006699] ring-1 ring-[#006699]/30 shadow-xs bg-white'
-                  : 'border-[#d1d5db] hover:border-[#006699]'
+                  ? 'border-[#35404e] ring-1 ring-[#35404e]/30 shadow-xs bg-white'
+                  : 'border-[#d3d1cb] hover:border-[#35404e]'
               }`}
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-['Space_Grotesk'] text-[18px] font-bold text-[#0f172a]">
+                  <span className="font-['Space_Grotesk'] text-[18px] font-bold text-[#111827]">
                     <CashRegisterTicker value={table.name} />
                   </span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#f3f4f6] text-[#64748b]">
+                  <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#f3f4f6] text-[#71767b]">
                     {table.areaLabel}
                   </span>
                 </div>
 
                 <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#eef3fa] text-[#143c68] text-[11px] font-bold border border-[#c9d8ec]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#6366f1] animate-lock-latch"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#4a5568] animate-lock-latch"></span>
                   <span>预约锁定</span>
                 </span>
               </div>
 
-              <div className="py-2 px-2.5 rounded-[5px] bg-[#f8fafc] border border-[#e2e8f0] flex items-center justify-between text-[11px]">
+              <div className="py-2 px-2.5 rounded-[5px] bg-[#fcfcfb] border border-[#e2e2df] flex items-center justify-between text-[11px]">
                 <span className="text-[#111827] font-bold">{table.customerName || '张先生 (4人)'}</span>
-                <span className="tabular-nums text-[#006699] font-bold">预定 <CashRegisterTicker value={table.reservationTime || '19:30'} /></span>
+                <span className="tabular-nums text-[#35404e] font-bold">预定 <CashRegisterTicker value={table.reservationTime || '19:30'} /></span>
               </div>
 
-              <div className="flex items-center justify-between pt-1 border-t border-[#f1f5f9] text-[11px]">
-                <span className="text-[#64748b] text-[10px] flex items-center gap-1">
+              <div className="flex items-center justify-between pt-1 border-t border-[#f6f6f4] text-[11px]">
+                <span className="text-[#71767b] text-[10px] flex items-center gap-1">
                   <span className="material-symbols-outlined text-[12px] text-[#1a4d88]">event</span>
                   <span>席位已锁</span>
                 </span>
 
-                <div className="inline-flex items-center rounded-[4px] border border-[#cbd5e1] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs">
+                <div className="inline-flex items-center rounded-[4px] border border-[#d3d1cb] overflow-hidden divide-x divide-[#E2E2DF] bg-white shadow-2xs">
                   <button
                     type="button"
                     onClick={() => {
                       handleSeatSuccess(table.id, table.capacity);
                     }}
-                    className="h-7 px-3 text-[11px] font-bold text-white bg-[#006699] hover:bg-[#005580] active:bg-[#004466] flex items-center gap-1 transition-colors cursor-pointer"
+                    className="h-7 px-3 text-[11px] font-bold text-white bg-[#35404e] hover:bg-[#005580] active:bg-[#004466] flex items-center gap-1 transition-colors cursor-pointer"
                     title="开台接待锁定宾客"
                   >
                     <span className="material-symbols-outlined text-[13px]">login</span>

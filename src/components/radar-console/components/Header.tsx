@@ -21,7 +21,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenMobileView,
 }) => {
   return (
-    <header className="sticky top-0 z-40 h-14 bg-[#ffffff] border-b border-[#e2e8f0]/85 shadow-[0_4px_20px_-4px_rgba(15,23,42,0.04),inset_0_1px_0_rgba(255,255,255,0.95)] px-6 flex items-center justify-end">
+    <header className="sticky top-0 z-40 h-14 bg-[#ffffff] border-b border-[#e2e2df]/85 shadow-[0_4px_20px_-4px_rgba(15,23,42,0.04),inset_0_1px_0_rgba(255,255,255,0.95)] px-6 flex items-center justify-end">
       {/* Zone 3: Primary actions */}
       <div className="flex items-center gap-2.5">
         {onOpenMobileView && (
@@ -42,7 +42,7 @@ export const Header: React.FC<HeaderProps> = ({
           className="h-8 px-3 text-[12px] leading-none font-medium glass-btn rounded-[4px] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           title="快捷键 ⌘K 打开全局运单检索面板"
         >
-          <span className="material-symbols-outlined text-[#006494]">search</span>
+          <span className="material-symbols-outlined text-[#3f4a5b]">search</span>
           <span className="leading-none">全局检索 · ⌘K</span>
         </button>
 
@@ -53,7 +53,7 @@ export const Header: React.FC<HeaderProps> = ({
           className="h-8 px-3 text-[12px] leading-none font-medium glass-btn rounded-[4px] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-50"
         >
           <span
-            className={`material-symbols-outlined text-[#006494] ${
+            className={`material-symbols-outlined text-[#3f4a5b] ${
               isRefreshing ? 'animate-spin' : ''
             }`}
           >

@@ -43,7 +43,7 @@ export const FuseButton: React.FC<FuseButtonProps> = ({
   fuseDuration = 1500,
   commitOn = 'press',
   pauseOnHover = true,
-  fuseColor = '#006494',
+  fuseColor = '#3f4a5b',
   variant = 'default',
   size = 'sm',
   disabled = false,
@@ -140,15 +140,15 @@ export const FuseButton: React.FC<FuseButtonProps> = ({
   const heightClass = size === 'sm' ? 'h-7 text-[11px]' : 'h-8 text-[12px]';
 
   // Base background & border colors
-  let surfaceClass = 'bg-white hover:bg-[#f5f6f8] text-[#1a1c1c] border-[#c4c7c8]/60';
+  let surfaceClass = 'bg-white hover:bg-[#f5f6f8] text-[#111827] border-[#d3d1cb]/60';
   if (variant === 'accent') {
-    surfaceClass = 'bg-[#006494] hover:bg-[#004e75] text-white border-[#006494] shadow-xs';
+    surfaceClass = 'bg-[#3f4a5b] hover:bg-[#004e75] text-white border-[#3f4a5b] shadow-xs';
   } else if (variant === 'warning') {
-    surfaceClass = 'bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] border-[#FCD34D]';
+    surfaceClass = 'bg-[#f7e9c9] hover:bg-[#ecd9a8] text-[#92400E] border-[#dcbd7e]';
   } else if (variant === 'success') {
-    surfaceClass = 'bg-[#EEF7EE] hover:bg-[#DCEDDC] text-[#2C682C] border-[#C6E2C6]';
+    surfaceClass = 'bg-[#EEF7EE] hover:bg-[#DCEDDC] text-[#2b593f] border-[#C6E2C6]';
   } else if (variant === 'icon-only') {
-    surfaceClass = 'bg-white hover:bg-[#f3f3f4] text-[#444748] border-[#c4c7c8]/60 w-7 shrink-0';
+    surfaceClass = 'bg-white hover:bg-[#f3f3f4] text-[#5a5854] border-[#d3d1cb]/60 w-7 shrink-0';
   }
 
   return (
@@ -202,16 +202,16 @@ export const FuseButton: React.FC<FuseButtonProps> = ({
 
         {/* PHASE 2: BURNING (ARMED & UNDO OFFER) */}
         {phase === 'burning' && (
-          <div className="flex items-center justify-center gap-1 text-[10px] text-[#006494] font-bold animate-in fade-in zoom-in-95 duration-fast">
-            <RotateCcw size={10} className="animate-spin text-[#006494] shrink-0" />
+          <div className="flex items-center justify-center gap-1 text-[10px] text-[#3f4a5b] font-bold animate-in fade-in zoom-in-95 duration-fast">
+            <RotateCcw size={10} className="animate-spin text-[#3f4a5b] shrink-0" />
             <span className="truncate">{fusingLabel}</span>
           </div>
         )}
 
         {/* PHASE 3: DONE FACE (SUCCESS CELEBRATION) */}
         {phase === 'done' && (
-          <div className="flex items-center justify-center gap-1 text-[10px] text-[#2C682C] font-bold animate-in fade-in zoom-in-95 duration-fast">
-            <Check size={11} className="stroke-[3] text-[#2C682C] shrink-0" />
+          <div className="flex items-center justify-center gap-1 text-[10px] text-[#2b593f] font-bold animate-in fade-in zoom-in-95 duration-fast">
+            <Check size={11} className="stroke-[3] text-[#2b593f] shrink-0" />
             <span className="truncate">{doneLabel}</span>
           </div>
         )}

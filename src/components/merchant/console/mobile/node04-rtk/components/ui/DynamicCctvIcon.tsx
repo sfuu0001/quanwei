@@ -44,20 +44,20 @@ export const DynamicCctvIcon: React.FC<DynamicCctvIconProps> = ({
         {/* Mount Bracket Fixed Base */}
         <path
           d="M2 7V17M2 12H5.5"
-          stroke="#64748b"
+          stroke="#71767b"
           strokeWidth="1.8"
           strokeLinecap="round"
         />
 
         {/* Pivot Joint */}
-        <circle cx="5.5" cy="12" r="1.5" fill="#475569" />
+        <circle cx="5.5" cy="12" r="1.5" fill="#5a5854" />
 
         {/* Oscillating CCTV Camera Body (Animated Pan Scanning) */}
         <g className="animate-cctv-pan origin-[5.5px_12px]">
           {/* Support arm to camera body */}
           <path
             d="M5.5 12L8.5 11"
-            stroke="#475569"
+            stroke="#5a5854"
             strokeWidth="1.6"
             strokeLinecap="round"
           />
@@ -65,7 +65,7 @@ export const DynamicCctvIcon: React.FC<DynamicCctvIconProps> = ({
           {/* Camera Sunshield / Hood */}
           <path
             d="M7 8L16.5 6.5C17.2 6.4 17.8 6.9 17.9 7.6L18 8.2"
-            stroke="#006699"
+            stroke="#35404e"
             strokeWidth="1.6"
             strokeLinecap="round"
           />
@@ -73,9 +73,9 @@ export const DynamicCctvIcon: React.FC<DynamicCctvIconProps> = ({
           {/* Main Camera Barrel Housing */}
           <path
             d="M8 8.5H16C16.8 8.5 17.5 9.2 17.5 10V12.5C17.5 13.3 16.8 14 16 14H8C7.4 14 7 13.6 7 13V9.5C7 8.9 7.4 8.5 8 8.5Z"
-            fill="#0284c7"
+            fill="#3f4a5b"
             fillOpacity="0.12"
-            stroke="#006699"
+            stroke="#35404e"
             strokeWidth="1.6"
             strokeLinejoin="round"
           />
@@ -87,11 +87,11 @@ export const DynamicCctvIcon: React.FC<DynamicCctvIconProps> = ({
             width="1.8"
             height="4"
             rx="0.8"
-            fill="#0284c7"
+            fill="#3f4a5b"
           />
 
           {/* Inner Lens Core Reflection */}
-          <circle cx="18" cy="11.2" r="0.6" fill="#38bdf8" />
+          <circle cx="18" cy="11.2" r="0.6" fill="#8a99ad" />
 
           {/* Forward Scanning Light Cone / Beam */}
           <path
@@ -101,13 +101,13 @@ export const DynamicCctvIcon: React.FC<DynamicCctvIconProps> = ({
           />
 
           {/* Live Recording Red LED on camera head */}
-          <circle cx="15.2" cy="10" r="1" fill="#ef4444" className="animate-pulse" />
+          <circle cx="15.2" cy="10" r="1" fill="#ba1a1a" className="animate-pulse" />
         </g>
 
         {/* Telemetry Radar Wave Arcs (Radiating Forward) */}
         <path
           d="M20.5 7.5C21.8 8.6 22.5 10.2 22.5 12C22.5 13.8 21.8 15.4 20.5 16.5"
-          stroke="#006699"
+          stroke="#35404e"
           strokeWidth="1.4"
           strokeLinecap="round"
           strokeOpacity="0.8"
@@ -115,7 +115,7 @@ export const DynamicCctvIcon: React.FC<DynamicCctvIconProps> = ({
         />
         <path
           d="M23 6C24.7 7.6 25.5 9.7 25.5 12C25.5 14.3 24.7 16.4 23 18"
-          stroke="#38bdf8"
+          stroke="#8a99ad"
           strokeWidth="1.2"
           strokeLinecap="round"
           strokeOpacity="0.5"
@@ -132,8 +132,8 @@ export const DynamicCctvIcon: React.FC<DynamicCctvIconProps> = ({
             y2="11.2"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stopColor="#38bdf8" stopOpacity="0.45" />
-            <stop offset="1" stopColor="#0284c7" stopOpacity="0" />
+            <stop stopColor="#8a99ad" stopOpacity="0.45" />
+            <stop offset="1" stopColor="#3f4a5b" stopOpacity="0" />
           </linearGradient>
         </defs>
       </svg>

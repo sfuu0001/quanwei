@@ -198,13 +198,13 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
     };
     const who = isSelf ? '您' : roleNameMap[recalledBy || senderRole] || '对方';
     return (
-      <div className="py-1 px-3 text-center text-xs text-neutral-400 font-sans italic flex items-center justify-center gap-2 select-none">
+      <div className="py-1 px-3 text-center text-xs text-[#A8A6A1] font-sans italic flex items-center justify-center gap-2 select-none">
         <span>{who}撤回了一条消息</span>
         {isSelf && originalTextBeforeRecall && onReEditRecall && (
           <button
             type="button"
             onClick={() => onReEditRecall(originalTextBeforeRecall)}
-            className="not-italic text-blue-600 hover:text-blue-700 font-medium underline underline-offset-2 cursor-pointer text-xs"
+            className="not-italic text-[#1a4d88] hover:text-[#174578] font-medium underline underline-offset-2 cursor-pointer text-xs"
           >
             重新编辑
           </button>
@@ -307,8 +307,8 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
     return (
       <div className={`w-[260px] sm:w-[310px] p-3.5 rounded-2xl font-sans space-y-3 border shadow-sm backdrop-blur-sm transition duration-normal ${
         isSelf 
-          ? 'bg-neutral-900 text-white border-neutral-800 rounded-tr-xs' 
-          : 'bg-white/98 text-neutral-900 border-neutral-200/90 rounded-tl-xs shadow-md/5'
+          ? 'bg-[#111827] text-white border-[#37352F] rounded-tr-xs' 
+          : 'bg-white/98 text-[#111827] border-[#E2E2DF]/90 rounded-tl-xs shadow-md/5'
       }`}>
         {/* 声学控制与声波脉冲主控条 */}
         <div className="flex items-center justify-between gap-2.5">
@@ -318,15 +318,15 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
             onClick={toggleVoice}
             className={`relative group flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer transition active:scale-95 shrink-0 select-none ${
               isSelf
-                ? 'bg-white text-neutral-950 hover:bg-neutral-100 shadow-sm'
-                : 'bg-neutral-900 text-white hover:bg-black shadow-sm'
+                ? 'bg-white text-[#001020] hover:bg-[#F6F6F4] shadow-sm'
+                : 'bg-[#111827] text-white hover:bg-black shadow-sm'
             }`}
           >
             {isAudioPlaying && (
-              <span className="absolute -inset-1 rounded-full bg-emerald-500/25 animate-ping pointer-events-none" />
+              <span className="absolute -inset-1 rounded-full bg-[#4d7a45]/25 animate-ping pointer-events-none" />
             )}
             {isAudioPlaying ? (
-              <Pause className="w-3.5 h-3.5 text-emerald-600 fill-emerald-600 shrink-0" />
+              <Pause className="w-3.5 h-3.5 text-[#2b593f] fill-[#2b593f] shrink-0" />
             ) : (
               <Volume2 className="w-3.5 h-3.5 shrink-0" />
             )}
@@ -352,14 +352,14 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
                   key={i}
                   className={`w-1 rounded-full transition duration-100 origin-bottom ${
                     isPlayed
-                      ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.85)]'
+                      ? 'bg-[#4d7a45] shadow-[0_0_8px_rgba(16,185,129,0.85)]'
                       : isAudioPlaying
                       ? isSelf
-                        ? 'bg-emerald-300/40'
-                        : 'bg-emerald-600/35'
+                        ? 'bg-[#a3c79a]/40'
+                        : 'bg-[#2b593f]/35'
                       : isSelf
-                      ? 'bg-neutral-600'
-                      : 'bg-neutral-300'
+                      ? 'bg-[#71767B]'
+                      : 'bg-[#D3D1CB]'
                   }`}
                   style={{
                     height: `${Math.max(20, (baseH || 30) * 0.65)}%`,
@@ -384,8 +384,8 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
               }}
               className={`px-1.5 py-0.5 rounded text-[10px] tabular-nums border cursor-pointer transition shadow-3xs ${
                 isSelf
-                  ? 'bg-neutral-800 text-neutral-200 border-neutral-700 hover:bg-neutral-700'
-                  : 'bg-neutral-100 text-neutral-700 border-neutral-200 hover:bg-neutral-200'
+                  ? 'bg-[#37352F] text-[#E2E2DF] border-[#5A5854] hover:bg-[#5A5854]'
+                  : 'bg-[#F6F6F4] text-[#5A5854] border-[#E2E2DF] hover:bg-[#E2E2DF]'
               }`}
               title="切换播放倍速"
             >
@@ -396,8 +396,8 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
               <span
                 className={`text-[9px] tabular-nums px-1.5 py-0.2 rounded border font-medium ${
                   isSelf
-                    ? 'text-emerald-300 border-emerald-500/40 bg-emerald-950/60'
-                    : 'text-emerald-700 border-emerald-300 bg-emerald-50'
+                    ? 'text-[#a3c79a] border-[#4d7a45]/40 bg-[#16301f]/60'
+                    : 'text-[#244c35] border-[#a3c79a] bg-[#edf3ec]'
                 }`}
               >
                 已听
@@ -409,28 +409,28 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
         {/* 底部转文字卡片：逐字声学同步高亮 + 声效头光标跟随 */}
         {cleanTranscription && (
           <div className={`pt-2.5 border-t space-y-2 transition duration-fast ${
-            isSelf ? 'border-neutral-800' : 'border-neutral-100'
+            isSelf ? 'border-[#37352F]' : 'border-[#F6F6F4]'
           }`}>
             <div className="flex items-center justify-between text-[11px] select-none">
               <div className="flex items-center gap-1.5">
                 <span className={`relative flex h-2 w-2`}>
                   {isAudioPlaying ? (
                     <>
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500 animate-pulse-dot" />
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7fae76] opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#4d7a45] animate-pulse-dot" />
                     </>
                   ) : (
-                    <span className={`h-2 w-2 rounded-full ${isSelf ? 'bg-neutral-600' : 'bg-neutral-300'}`} />
+                    <span className={`h-2 w-2 rounded-full ${isSelf ? 'bg-[#71767B]' : 'bg-[#D3D1CB]'}`} />
                   )}
                 </span>
-                <span className={`font-medium ${isSelf ? 'text-neutral-400' : 'text-neutral-500'}`}>
+                <span className={`font-medium ${isSelf ? 'text-[#A8A6A1]' : 'text-[#8A9096]'}`}>
                   {isAudioPlaying ? '实时声学同传 · 逐字同步中' : '语音已转文字'}
                 </span>
               </div>
 
-              <div className="tabular-nums text-[10px] text-neutral-400">
+              <div className="tabular-nums text-[10px] text-[#A8A6A1]">
                 {isAudioPlaying ? (
-                  <span className="text-emerald-600 font-bold">
+                  <span className="text-[#2b593f] font-bold">
                     {formatSec(playbackCurrentTime)} / {formatSec(playbackTotalDuration)}
                   </span>
                 ) : (
@@ -444,8 +444,8 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
               onClick={toggleVoice}
               className={`p-2.5 rounded-xl text-[12.5px] leading-relaxed break-words font-normal tracking-wide transition select-text cursor-pointer ${
                 isSelf
-                  ? 'bg-neutral-950/70 text-neutral-100 border border-neutral-800/80 hover:border-neutral-700'
-                  : 'bg-neutral-50 text-neutral-800 border border-neutral-200/70 hover:border-neutral-300'
+                  ? 'bg-[#001020]/70 text-[#F6F6F4] border border-[#37352F]/80 hover:border-[#5A5854]'
+                  : 'bg-[#FCFCFB] text-[#37352F] border border-[#E2E2DF]/70 hover:border-[#D3D1CB]'
               }`}
             >
               {charsList.map((char, cIdx) => {
@@ -456,10 +456,10 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
                   return (
                     <span
                       key={cIdx}
-                      className="relative inline-block px-1 -mx-0.5 rounded font-bold text-white bg-emerald-600 shadow-sm ring-2 ring-emerald-400/60 scale-110 z-10 transition-transform duration-75"
+                      className="relative inline-block px-1 -mx-0.5 rounded font-bold text-white bg-[#2b593f] shadow-sm ring-2 ring-[#7fae76]/60 scale-110 z-10 transition-transform duration-75"
                     >
                       {char}
-                      <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-emerald-400 rounded-full animate-ping" />
+                      <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#7fae76] rounded-full animate-ping" />
                     </span>
                   );
                 }
@@ -470,8 +470,8 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
                       key={cIdx}
                       className={`font-semibold transition-colors duration-100 ${
                         isSelf
-                          ? 'text-emerald-300 bg-emerald-950/40 rounded-xs'
-                          : 'text-emerald-700 bg-emerald-100/70 rounded-xs'
+                          ? 'text-[#a3c79a] bg-[#16301f]/40 rounded-xs'
+                          : 'text-[#244c35] bg-[#dfe9dc]/70 rounded-xs'
                       }`}
                     >
                       {char}
@@ -483,7 +483,7 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
                   <span
                     key={cIdx}
                     className={`transition-colors duration-fast ${
-                      isAudioPlaying ? (isSelf ? 'text-neutral-500' : 'text-neutral-400') : ''
+                      isAudioPlaying ? (isSelf ? 'text-[#8A9096]' : 'text-[#A8A6A1]') : ''
                     }`}
                   >
                     {char}
@@ -494,9 +494,9 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
 
             {/* 逐字同步微型进度条 */}
             {isAudioPlaying && (
-              <div className="h-1 w-full bg-neutral-200/80 dark:bg-neutral-800 rounded-full overflow-hidden">
+              <div className="h-1 w-full bg-[#E2E2DF]/80 dark:bg-[#37352F] rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-400 rounded-full transition duration-75"
+                  className="h-full bg-gradient-to-r from-[#4d7a45] via-[#7f9fc4] to-[#7fae76] rounded-full transition duration-75"
                   style={{ width: `${Math.min(100, Math.max(0, Math.round(playbackProgress * 100)))}%` }}
                 />
               </div>
@@ -539,17 +539,17 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
     };
 
     const levelBadge = {
-      P0: { label: 'P0 特急督办 · 15m 红线', bg: 'bg-rose-500 text-white shadow-rose-200' },
-      P1: { label: 'P1 紧急协同 · 3m 履约时限', bg: 'bg-amber-500 text-white shadow-amber-200' },
-      P2: { label: 'P2 日常巡检督办', bg: 'bg-sky-500 text-white shadow-sky-200' }
-    }[s.level || 'P1'] || { label: 'P1 紧急协同 · 3m 履约时限', bg: 'bg-amber-500 text-white shadow-amber-200' };
+      P0: { label: 'P0 特急督办 · 15m 红线', bg: 'bg-[#ba1a1a] text-white shadow-[#f0c9c6]' },
+      P1: { label: 'P1 紧急协同 · 3m 履约时限', bg: 'bg-[#c26d00] text-white shadow-[#ecd9a8]' },
+      P2: { label: 'P2 日常巡检督办', bg: 'bg-[#1c5598] text-white shadow-[#c9d8ec]' }
+    }[s.level || 'P1'] || { label: 'P1 紧急协同 · 3m 履约时限', bg: 'bg-[#c26d00] text-white shadow-[#ecd9a8]' };
 
     return (
-      <div className="w-[300px] sm:w-[340px] bg-white border border-neutral-200/90 rounded-2xl shadow-md font-sans overflow-hidden text-neutral-800 transition">
+      <div className="w-[300px] sm:w-[340px] bg-white border border-[#E2E2DF]/90 rounded-2xl shadow-md font-sans overflow-hidden text-[#37352F] transition">
         {/* 顶部标题栏与级别 */}
-        <div className="bg-gradient-to-r from-neutral-900 to-neutral-800 text-white px-3.5 py-2.5 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-[#111827] to-[#37352F] text-white px-3.5 py-2.5 flex items-center justify-between">
           <div className="flex items-center gap-1.5 min-w-0">
-            <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
+            <ShieldAlert className="w-4 h-4 text-[#c99b3a] shrink-0" />
             <span className="font-bold text-xs tracking-tight truncate">SLA 履约督办工单</span>
           </div>
           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs ${levelBadge.bg}`}>
@@ -561,28 +561,28 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
         <div className="p-3.5 space-y-3">
           {/* 状态与单号 */}
           <div className="flex items-center justify-between text-xs">
-            <div className="flex items-center gap-1.5 tabular-nums text-[11px] text-neutral-500">
+            <div className="flex items-center gap-1.5 tabular-nums text-[11px] text-[#8A9096]">
               <span>单号:</span>
-              <span className="font-semibold text-neutral-800">{s.ticketId}</span>
+              <span className="font-semibold text-[#37352F]">{s.ticketId}</span>
             </div>
             <div>
               {isResolved ? (
                 <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold ${
                   s.isMetSLA
-                    ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                    : 'bg-amber-100 text-amber-800 border border-amber-200'
+                    ? 'bg-[#dfe9dc] text-[#1f4230] border border-[#c4dcbc]'
+                    : 'bg-[#f7e9c9] text-[#7a4200] border border-[#ecd9a8]'
                 }`}>
-                  <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                  <CheckCircle2 className="w-3 h-3 text-[#2b593f]" />
                   {s.isMetSLA ? '履约达标办结' : '超时解决办结'}
                 </span>
               ) : isPending ? (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-amber-100 text-amber-800 border border-amber-200 animate-pulse">
-                  <Clock className="w-3 h-3 text-amber-600" />
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-[#f7e9c9] text-[#7a4200] border border-[#ecd9a8] animate-pulse">
+                  <Clock className="w-3 h-3 text-[#a85b00]" />
                   待接单响应
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-sky-100 text-sky-800 border border-sky-200">
-                  <Activity className="w-3 h-3 text-sky-600 animate-spin" />
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-[#dbe6f5] text-[#143c68] border border-[#c9d8ec]">
+                  <Activity className="w-3 h-3 text-[#1a4d88] animate-spin" />
                   督办处置中
                 </span>
               )}
@@ -590,12 +590,12 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
           </div>
 
           {/* 督办事项标题与说明 */}
-          <div className="bg-neutral-50 rounded-xl p-2.5 border border-neutral-200/70 space-y-1">
-            <div className="text-xs font-bold text-neutral-900 flex items-center gap-1">
-              <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+          <div className="bg-[#FCFCFB] rounded-xl p-2.5 border border-[#E2E2DF]/70 space-y-1">
+            <div className="text-xs font-bold text-[#111827] flex items-center gap-1">
+              <Zap className="w-3.5 h-3.5 text-[#c26d00] fill-[#c26d00]" />
               <span>{s.title}</span>
             </div>
-            <p className="text-[11.5px] text-neutral-600 leading-relaxed font-normal">
+            <p className="text-[11.5px] text-[#71767B] leading-relaxed font-normal">
               {s.description}
             </p>
           </div>
@@ -603,14 +603,14 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
           {/* 关键 SLA 时间与指标跟进看板 (跟进与记录解决时间) */}
           <div className="grid grid-cols-2 gap-2 text-xs">
             {/* 首次响应指标 */}
-            <div className="p-2 rounded-lg bg-neutral-50/80 border border-neutral-200/60">
-              <div className="text-[10px] text-neutral-400 font-medium">首次响应</div>
-              <div className="tabular-nums font-bold text-neutral-800 mt-0.5">
+            <div className="p-2 rounded-lg bg-[#FCFCFB]/80 border border-[#E2E2DF]/60">
+              <div className="text-[10px] text-[#A8A6A1] font-medium">首次响应</div>
+              <div className="tabular-nums font-bold text-[#37352F] mt-0.5">
                 {s.firstResponseSeconds
                   ? `${s.firstResponseSeconds}秒 · 已响应`
                   : `等待中 (${elapsedSinceTrigger}s)`}
               </div>
-              <div className="text-[9.5px] text-neutral-400 mt-0.5 truncate">
+              <div className="text-[9.5px] text-[#A8A6A1] mt-0.5 truncate">
                 {s.firstResponseByName ? `${s.firstResponseByName}` : '等待协同方确认'}
               </div>
             </div>
@@ -619,24 +619,24 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
             <div className={`p-2 rounded-lg border ${
               isResolved
                 ? s.isMetSLA
-                  ? 'bg-emerald-50/70 border-emerald-200/80'
-                  : 'bg-amber-50/70 border-amber-200/80'
+                  ? 'bg-[#edf3ec]/70 border-[#c4dcbc]/80'
+                  : 'bg-[#fdf6e3]/70 border-[#ecd9a8]/80'
                 : isOverdue
-                ? 'bg-rose-50/80 border-rose-200/80'
-                : 'bg-neutral-50/80 border-neutral-200/60'
+                ? 'bg-[#fdf0ef]/80 border-[#f0c9c6]/80'
+                : 'bg-[#FCFCFB]/80 border-[#E2E2DF]/60'
             }`}>
-              <div className="text-[10px] font-medium text-neutral-500 flex items-center justify-between">
+              <div className="text-[10px] font-medium text-[#8A9096] flex items-center justify-between">
                 <span>{isResolved ? '解决总耗时' : '承诺履约倒计时'}</span>
-                {isOverdue && <span className="text-rose-600 font-bold">已超时</span>}
+                {isOverdue && <span className="text-[#a01616] font-bold">已超时</span>}
               </div>
               <div className={`tabular-nums font-bold mt-0.5 ${
                 isResolved
                   ? s.isMetSLA
-                    ? 'text-emerald-700'
-                    : 'text-amber-700'
+                    ? 'text-[#244c35]'
+                    : 'text-[#8f4d00]'
                   : isOverdue
-                  ? 'text-rose-600'
-                  : 'text-neutral-900'
+                  ? 'text-[#a01616]'
+                  : 'text-[#111827]'
               }`}>
                 {isResolved
                   ? formatDuration(s.resolutionSeconds || elapsedSinceTrigger)
@@ -644,7 +644,7 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
                   ? `超时 +${formatDuration(elapsedSinceTrigger - s.slaTargetSeconds)}`
                   : `剩 ${formatDuration(remainingSeconds)}`}
               </div>
-              <div className="text-[9.5px] text-neutral-400 mt-0.5 truncate">
+              <div className="text-[9.5px] text-[#A8A6A1] mt-0.5 truncate">
                 目标时限: {s.slaTargetSeconds}s ({Math.round(s.slaTargetSeconds / 60)}分钟)
               </div>
             </div>
@@ -654,8 +654,8 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
           {s.resolutionNote && (
             <div className={`p-2 rounded-lg text-xs leading-relaxed border ${
               s.isMetSLA
-                ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
-                : 'bg-amber-50 text-amber-900 border-amber-200'
+                ? 'bg-[#edf3ec] text-[#1a3b29] border-[#c4dcbc]'
+                : 'bg-[#fdf6e3] text-[#6b3900] border-[#ecd9a8]'
             }`}>
               <div className="font-bold flex items-center gap-1 text-[11px] mb-0.5">
                 <CheckCheck className="w-3.5 h-3.5" />
@@ -667,30 +667,30 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
 
           {/* 督办全流程日志流 (可展开/折叠) */}
           {s.logs && s.logs.length > 0 && (
-            <div className="pt-2 border-t border-neutral-100 space-y-1.5">
+            <div className="pt-2 border-t border-[#F6F6F4] space-y-1.5">
               <div className="flex items-center justify-between text-[10.5px]">
-                <span className="font-semibold text-neutral-600 flex items-center gap-1">
-                  <History className="w-3 h-3 text-neutral-400" />
+                <span className="font-semibold text-[#71767B] flex items-center gap-1">
+                  <History className="w-3 h-3 text-[#A8A6A1]" />
                   <span>协同跟进轨迹 ({s.logs.length}条)</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => setShowAllSLALogs(!showAllSLALogs)}
-                  className="text-blue-600 hover:text-blue-700 font-medium cursor-pointer"
+                  className="text-[#1a4d88] hover:text-[#174578] font-medium cursor-pointer"
                 >
                   {showAllSLALogs ? '收起' : '查看明细'}
                 </button>
               </div>
 
               {(showAllSLALogs ? s.logs : s.logs.slice(-2)).map((log, idx) => (
-                <div key={idx} className="text-[10.5px] bg-neutral-50/70 p-1.5 rounded border border-neutral-100 flex items-start gap-1.5">
-                  <span className="tabular-nums text-neutral-400 shrink-0 mt-0.5">{log.timeStr}</span>
+                <div key={idx} className="text-[10.5px] bg-[#FCFCFB]/70 p-1.5 rounded border border-[#F6F6F4] flex items-start gap-1.5">
+                  <span className="tabular-nums text-[#A8A6A1] shrink-0 mt-0.5">{log.timeStr}</span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1">
-                      <span className="font-bold text-neutral-700">[{log.action}]</span>
-                      <span className="text-neutral-500 font-medium">{log.operatorName}:</span>
+                      <span className="font-bold text-[#5A5854]">[{log.action}]</span>
+                      <span className="text-[#8A9096] font-medium">{log.operatorName}:</span>
                     </div>
-                    {log.note && <div className="text-neutral-600 mt-0.5 break-words">{log.note}</div>}
+                    {log.note && <div className="text-[#71767B] mt-0.5 break-words">{log.note}</div>}
                   </div>
                 </div>
               ))}
@@ -699,7 +699,7 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
 
           {/* 交互操作区 (嵌入在消息上下文中，支持接单响应、跟进记录、标记解决) */}
           {!isResolved && (
-            <div className="pt-2.5 border-t border-neutral-100 space-y-2">
+            <div className="pt-2.5 border-t border-[#F6F6F4] space-y-2">
               {isPending && (
                 <button
                   type="button"
@@ -708,9 +708,9 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
                       onSLAAction('respond', { note: '已确认接单，已排入即时加急处置通道' });
                     }
                   }}
-                  className="w-full py-1.5 bg-neutral-900 hover:bg-black text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs cursor-pointer active:scale-98"
+                  className="w-full py-1.5 bg-[#111827] hover:bg-black text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs cursor-pointer active:scale-98"
                 >
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check className="w-3.5 h-3.5 text-[#7fae76]" />
                   <span>立刻确认接单响应</span>
                 </button>
               )}
@@ -718,13 +718,13 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
               {isInProgress && (
                 <>
                   {isAddingSLALog ? (
-                    <div className="space-y-1.5 bg-neutral-50 p-2 rounded-xl border border-neutral-200">
+                    <div className="space-y-1.5 bg-[#FCFCFB] p-2 rounded-xl border border-[#E2E2DF]">
                       <input
                         type="text"
                         placeholder="输入现场进展说明 (如: 和牛堡已完成煎烤装盒)"
                         value={slaLogInput}
                         onChange={(e) => setSlaLogInput(e.target.value)}
-                        className="w-full px-2 py-1 text-xs rounded border border-neutral-300 bg-white focus:outline-hidden focus:ring-1 focus:ring-neutral-800"
+                        className="w-full px-2 py-1 text-xs rounded border border-[#D3D1CB] bg-white focus:outline-hidden focus:ring-1 focus:ring-[#37352F]"
                       />
                       <div className="flex items-center justify-end gap-1.5">
                         <button
@@ -733,7 +733,7 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
                             setIsAddingSLALog(false);
                             setSlaLogInput('');
                           }}
-                          className="px-2 py-0.5 text-xs text-neutral-500 hover:text-neutral-700 cursor-pointer"
+                          className="px-2 py-0.5 text-xs text-[#8A9096] hover:text-[#5A5854] cursor-pointer"
                         >
                           取消
                         </button>
@@ -747,20 +747,20 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
                             setIsAddingSLALog(false);
                             setSlaLogInput('');
                           }}
-                          className="px-2.5 py-0.5 bg-neutral-900 text-white rounded text-xs font-bold cursor-pointer hover:bg-black"
+                          className="px-2.5 py-0.5 bg-[#111827] text-white rounded text-xs font-bold cursor-pointer hover:bg-black"
                         >
                           提交跟进
                         </button>
                       </div>
                     </div>
                   ) : isResolvingSLA ? (
-                    <div className="space-y-1.5 bg-neutral-50 p-2 rounded-xl border border-emerald-200">
+                    <div className="space-y-1.5 bg-[#FCFCFB] p-2 rounded-xl border border-[#c4dcbc]">
                       <input
                         type="text"
                         placeholder="填写解决结论 (如: 骑手已现场装箱取餐，开始专线疾送)"
                         value={slaResolveInput}
                         onChange={(e) => setSlaResolveInput(e.target.value)}
-                        className="w-full px-2 py-1 text-xs rounded border border-neutral-300 bg-white focus:outline-hidden focus:ring-1 focus:ring-emerald-500"
+                        className="w-full px-2 py-1 text-xs rounded border border-[#D3D1CB] bg-white focus:outline-hidden focus:ring-1 focus:ring-[#4d7a45]"
                       />
                       <div className="flex items-center justify-end gap-1.5">
                         <button
@@ -769,7 +769,7 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
                             setIsResolvingSLA(false);
                             setSlaResolveInput('');
                           }}
-                          className="px-2 py-0.5 text-xs text-neutral-500 hover:text-neutral-700 cursor-pointer"
+                          className="px-2 py-0.5 text-xs text-[#8A9096] hover:text-[#5A5854] cursor-pointer"
                         >
                           取消
                         </button>
@@ -784,7 +784,7 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
                             setIsResolvingSLA(false);
                             setSlaResolveInput('');
                           }}
-                          className="px-2.5 py-0.5 bg-emerald-600 text-white rounded text-xs font-bold cursor-pointer hover:bg-emerald-700 shadow-xs"
+                          className="px-2.5 py-0.5 bg-[#2b593f] text-white rounded text-xs font-bold cursor-pointer hover:bg-[#244c35] shadow-xs"
                         >
                           确认办结销号
                         </button>
@@ -795,15 +795,15 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
                       <button
                         type="button"
                         onClick={() => setIsAddingSLALog(true)}
-                        className="py-1.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-xl text-xs font-medium transition flex items-center justify-center gap-1 cursor-pointer border border-neutral-200/80 active:scale-98"
+                        className="py-1.5 bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#37352F] rounded-xl text-xs font-medium transition flex items-center justify-center gap-1 cursor-pointer border border-[#E2E2DF]/80 active:scale-98"
                       >
-                        <MessageSquare className="w-3.5 h-3.5 text-neutral-600" />
+                        <MessageSquare className="w-3.5 h-3.5 text-[#71767B]" />
                         <span>追加跟进记录</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setIsResolvingSLA(true)}
-                        className="py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 shadow-xs cursor-pointer active:scale-98"
+                        className="py-1.5 bg-[#2b593f] hover:bg-[#244c35] text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 shadow-xs cursor-pointer active:scale-98"
                       >
                         <CheckCheck className="w-3.5 h-3.5" />
                         <span>标记办结解决</span>
@@ -817,12 +817,12 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
 
           {/* 已办结状态底栏 */}
           {isResolved && (
-            <div className="pt-2 border-t border-neutral-100 flex items-center justify-between text-[11px] text-neutral-400">
+            <div className="pt-2 border-t border-[#F6F6F4] flex items-center justify-between text-[11px] text-[#A8A6A1]">
               <span className="tabular-nums text-[10px]">闭环时间: {s.resolvedAt ? new Date(s.resolvedAt).toLocaleTimeString() : time}</span>
               <button
                 type="button"
                 onClick={() => copyToClipboard(`【SLA督办凭证】单号: ${s.ticketId}，总解决耗时: ${formatDuration(s.resolutionSeconds || 0)}，履约结果: ${s.isMetSLA ? '达标' : '超时'}`, 'SLA 督办工单')}
-                className="text-neutral-500 hover:text-neutral-800 flex items-center gap-1 cursor-pointer"
+                className="text-[#8A9096] hover:text-[#37352F] flex items-center gap-1 cursor-pointer"
               >
                 <Copy className="w-3 h-3" />
                 <span>复制工单凭证</span>
@@ -837,19 +837,19 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
   // 0.1 状态变更卡片 (type === 'status_change')
   if (type === 'status_change' && statusChangeInfo) {
     return (
-      <div className="w-[260px] sm:w-[290px] bg-white/95 backdrop-blur-md border border-neutral-200/90 rounded-2xl p-3 shadow-sm font-sans space-y-2 text-neutral-800">
+      <div className="w-[260px] sm:w-[290px] bg-white/95 backdrop-blur-md border border-[#E2E2DF]/90 rounded-2xl p-3 shadow-sm font-sans space-y-2 text-[#37352F]">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5 font-bold text-neutral-900 text-xs tracking-tight">
-            <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
+          <div className="flex items-center gap-1.5 font-bold text-[#111827] text-xs tracking-tight">
+            <span className="w-2 h-2 rounded-full bg-[#c26d00] shrink-0" />
             <span>{statusChangeInfo.title || '状态流转变更'}</span>
           </div>
-          <span className="text-[10px] tabular-nums text-neutral-400 font-medium">系统流转</span>
+          <span className="text-[10px] tabular-nums text-[#A8A6A1] font-medium">系统流转</span>
         </div>
-        <p className="text-neutral-600 text-xs leading-relaxed font-normal">
+        <p className="text-[#71767B] text-xs leading-relaxed font-normal">
           {statusChangeInfo.description || text}
         </p>
-        <div className="pt-1.5 border-t border-neutral-100 flex items-center justify-between text-[11px] text-neutral-400">
-          <span className="font-medium text-neutral-500">{statusChangeInfo.actionOperator || '主厨王师傅'}</span>
+        <div className="pt-1.5 border-t border-[#F6F6F4] flex items-center justify-between text-[11px] text-[#A8A6A1]">
+          <span className="font-medium text-[#8A9096]">{statusChangeInfo.actionOperator || '主厨王师傅'}</span>
           <span className="tabular-nums text-[10px]">{time}</span>
         </div>
       </div>
@@ -874,24 +874,24 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
     const isUrgent = actionTag.includes('催单') || actionTag.includes('急');
 
     return (
-      <div className="w-[260px] sm:w-[290px] font-sans rounded-2xl overflow-hidden shadow-sm border border-neutral-200/90 bg-white/95 backdrop-blur-md text-neutral-900">
-        <div className="px-3 py-1.5 flex items-center justify-between border-b border-neutral-100 bg-neutral-50/80">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-800 tracking-tight">
-            <Users className={`w-3.5 h-3.5 stroke-[1.5] ${isUrgent ? 'text-amber-600' : 'text-emerald-600'}`} />
+      <div className="w-[260px] sm:w-[290px] font-sans rounded-2xl overflow-hidden shadow-sm border border-[#E2E2DF]/90 bg-white/95 backdrop-blur-md text-[#111827]">
+        <div className="px-3 py-1.5 flex items-center justify-between border-b border-[#F6F6F4] bg-[#FCFCFB]/80">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#37352F] tracking-tight">
+            <Users className={`w-3.5 h-3.5 stroke-[1.5] ${isUrgent ? 'text-[#a85b00]' : 'text-[#2b593f]'}`} />
             <span>食客桌台协同</span>
           </div>
           <span className={`text-[10px] font-semibold px-1.5 py-0.2 rounded ${
-            isUrgent ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'
+            isUrgent ? 'bg-[#f7e9c9] text-[#6b3900]' : 'bg-[#dfe9dc] text-[#1a3b29]'
           }`}>
             {actionTag}
           </span>
         </div>
 
         <div className="p-3 space-y-2">
-          <p className="text-xs font-normal leading-relaxed text-neutral-800">
+          <p className="text-xs font-normal leading-relaxed text-[#37352F]">
             {cleanText}
           </p>
-          <div className="pt-1.5 border-t border-neutral-100 flex items-center justify-between text-[10px] text-neutral-400 tabular-nums">
+          <div className="pt-1.5 border-t border-[#F6F6F4] flex items-center justify-between text-[10px] text-[#A8A6A1] tabular-nums">
             <span className="truncate max-w-[170px] font-sans">{truckName}</span>
             <span>{time}</span>
           </div>
@@ -920,23 +920,23 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
     const otherLines = lines.slice(1);
 
     return (
-      <div className="space-y-2 max-w-[270px] sm:max-w-[300px] font-sans bg-white/95 backdrop-blur-md p-2.5 rounded-2xl border border-neutral-200/90 shadow-sm">
+      <div className="space-y-2 max-w-[270px] sm:max-w-[300px] font-sans bg-white/95 backdrop-blur-md p-2.5 rounded-2xl border border-[#E2E2DF]/90 shadow-sm">
         {/* 存证信息头 */}
-        <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-neutral-100">
+        <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#F6F6F4]">
           <div className="flex items-center gap-1.5 min-w-0">
-            <Camera className="w-3.5 h-3.5 text-sky-600 shrink-0 stroke-[1.5]" />
-            <span className="text-xs font-bold text-neutral-900 tracking-tight truncate">
+            <Camera className="w-3.5 h-3.5 text-[#1a4d88] shrink-0 stroke-[1.5]" />
+            <span className="text-xs font-bold text-[#111827] tracking-tight truncate">
               {titleLine}
             </span>
           </div>
-          <span className="text-[10px] tabular-nums text-neutral-400 font-medium shrink-0">
+          <span className="text-[10px] tabular-nums text-[#A8A6A1] font-medium shrink-0">
             {time}
           </span>
         </div>
 
         {/* 详细文字说明 */}
         {otherLines.length > 0 && (
-          <div className="text-[11px] leading-relaxed text-neutral-600 space-y-0.5 bg-neutral-50/80 p-1.5 rounded-xl border border-neutral-100">
+          <div className="text-[11px] leading-relaxed text-[#71767B] space-y-0.5 bg-[#FCFCFB]/80 p-1.5 rounded-xl border border-[#F6F6F4]">
             {otherLines.map((line, idx) => (
               <div key={idx} className="truncate font-normal">
                 {line}
@@ -947,7 +947,7 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
 
         {/* 存证主图卡片 */}
         {cleanImgUrl && (
-          <div className="relative rounded-xl overflow-hidden border border-neutral-200/90 bg-neutral-900 group shadow-xs">
+          <div className="relative rounded-xl overflow-hidden border border-[#E2E2DF]/90 bg-[#111827] group shadow-xs">
             <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
               src={cleanImgUrl}
               alt="存证留存"
@@ -999,33 +999,33 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
     const isPaid = !isUnpaid && !isCustomerRequest;
 
     return (
-      <div className={`w-[260px] sm:w-[290px] font-sans rounded-2xl overflow-hidden border bg-white/95 backdrop-blur-md shadow-sm text-neutral-900 transition ${
-        isUnpaid ? 'border-amber-300/90 ring-1 ring-amber-400/25' : 'border-neutral-200/90'
+      <div className={`w-[260px] sm:w-[290px] font-sans rounded-2xl overflow-hidden border bg-white/95 backdrop-blur-md shadow-sm text-[#111827] transition ${
+        isUnpaid ? 'border-[#dcbd7e]/90 ring-1 ring-[#c99b3a]/25' : 'border-[#E2E2DF]/90'
       }`}>
         {/* 凭证顶部 */}
         <div className={`px-3 py-2 flex items-center justify-between border-b ${
-          isUnpaid ? 'bg-amber-50/90 border-amber-200/80' : 'bg-neutral-50/80 border-neutral-100'
+          isUnpaid ? 'bg-[#fdf6e3]/90 border-[#ecd9a8]/80' : 'bg-[#FCFCFB]/80 border-[#F6F6F4]'
         }`}>
-          <div className="flex items-center gap-1.5 font-bold text-xs text-neutral-900 tracking-tight">
-            <FileText className={`w-3.5 h-3.5 stroke-[1.5] ${isUnpaid ? 'text-amber-600' : 'text-emerald-600'}`} />
+          <div className="flex items-center gap-1.5 font-bold text-xs text-[#111827] tracking-tight">
+            <FileText className={`w-3.5 h-3.5 stroke-[1.5] ${isUnpaid ? 'text-[#a85b00]' : 'text-[#2b593f]'}`} />
             <span>{isCustomerRequest ? '对账与开票申请' : '协同核销账单'}</span>
           </div>
           
           {/* 真实支付状态胶囊 */}
           {!isCustomerRequest ? (
             isUnpaid ? (
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1 animate-pulse shadow-3xs">
-                <AlertCircle className="w-2.5 h-2.5 text-amber-700" />
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#f7e9c9] text-[#6b3900] border border-[#dcbd7e] flex items-center gap-1 animate-pulse shadow-3xs">
+                <AlertCircle className="w-2.5 h-2.5 text-[#8f4d00]" />
                 <span>待付款 · 未结清</span>
               </span>
             ) : (
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 flex items-center gap-1 shadow-3xs">
-                <Check className="w-2.5 h-2.5 text-emerald-700" />
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#dfe9dc] text-[#1a3b29] border border-[#a3c79a] flex items-center gap-1 shadow-3xs">
+                <Check className="w-2.5 h-2.5 text-[#244c35]" />
                 <span>已付款 · 已结清</span>
               </span>
             )
           ) : (
-            <span className="text-[10px] tabular-nums font-medium text-neutral-500">
+            <span className="text-[10px] tabular-nums font-medium text-[#8A9096]">
               #{billOrderNo}
             </span>
           )}
@@ -1033,49 +1033,49 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
 
         {/* 核心金额与核销码 */}
         <div className="p-3 space-y-2.5">
-          <div className="flex items-baseline justify-between bg-neutral-50/80 p-2.5 rounded-xl border border-neutral-150">
+          <div className="flex items-baseline justify-between bg-[#FCFCFB]/80 p-2.5 rounded-xl border border-neutral-150">
             <div>
-              <span className="text-[10px] text-neutral-500 font-medium block">
+              <span className="text-[10px] text-[#8A9096] font-medium block">
                 {isCustomerRequest ? '结算金额' : isUnpaid ? '应付待结总额' : '实付入账总额'}
               </span>
-              <div className="flex items-baseline gap-0.5 text-neutral-900 tabular-nums font-bold text-lg">
+              <div className="flex items-baseline gap-0.5 text-[#111827] tabular-nums font-bold text-lg">
                 <span className="text-xs">¥</span>
                 <span>{amount}</span>
               </div>
             </div>
 
             <div className="text-right">
-              <span className="text-[10px] text-neutral-500 font-medium block">核销码</span>
+              <span className="text-[10px] text-[#8A9096] font-medium block">核销码</span>
               <div className="flex items-center justify-end gap-1">
-                <span className="tabular-nums text-base font-bold text-neutral-900">
+                <span className="tabular-nums text-base font-bold text-[#111827]">
                   #{verifyCode}
                 </span>
                 <button
                   type="button"
                   onClick={() => copyToClipboard(verifyCode, '核销码')}
-                  className="p-1 text-neutral-400 hover:text-neutral-900 rounded cursor-pointer transition"
+                  className="p-1 text-[#A8A6A1] hover:text-[#111827] rounded cursor-pointer transition"
                   title="复制核销码"
                 >
-                  {copiedKey === '核销码' ? <Check className="w-3 h-3 text-emerald-600 stroke-[2]" /> : <Copy className="w-3 h-3 stroke-[1.5]" />}
+                  {copiedKey === '核销码' ? <Check className="w-3 h-3 text-[#2b593f] stroke-[2]" /> : <Copy className="w-3 h-3 stroke-[1.5]" />}
                 </button>
               </div>
             </div>
           </div>
 
-          <div className="text-[11px] space-y-1 text-neutral-600">
+          <div className="text-[11px] space-y-1 text-[#71767B]">
             <div className="flex items-start justify-between gap-1">
-              <span className="text-neutral-400 font-medium shrink-0">商品:</span>
-              <span className="font-medium text-neutral-800 text-right truncate max-w-[190px]">{summary}</span>
+              <span className="text-[#A8A6A1] font-medium shrink-0">商品:</span>
+              <span className="font-medium text-[#37352F] text-right truncate max-w-[190px]">{summary}</span>
             </div>
             <div className="flex items-start justify-between gap-1">
-              <span className="text-neutral-400 font-medium shrink-0">地址:</span>
-              <span className="text-neutral-600 text-right truncate max-w-[190px] font-normal">{address}</span>
+              <span className="text-[#A8A6A1] font-medium shrink-0">地址:</span>
+              <span className="text-[#71767B] text-right truncate max-w-[190px] font-normal">{address}</span>
             </div>
           </div>
 
           {/* 角色隔离与真实未付操作通道 */}
           {!isCustomerRequest && (
-            <div className="pt-1.5 border-t border-neutral-100">
+            <div className="pt-1.5 border-t border-[#F6F6F4]">
               {isUnpaid ? (
                 viewerRole === 'user' ? (
                   <button
@@ -1087,14 +1087,14 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
                         showToast('正在调起支付', `已进入订单 #${billOrderNo} 收银台`);
                       }
                     }}
-                    className="w-full py-2 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white rounded-xl text-xs font-bold transition active:scale-98 shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full py-2 bg-gradient-to-r from-[#2b593f] to-[#174578] hover:from-[#244c35] hover:to-[#143c68] text-white rounded-xl text-xs font-bold transition active:scale-98 shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <CreditCard className="w-3.5 h-3.5 stroke-[2]" />
                     <span>立即结清付款 ¥{amount}</span>
                   </button>
                 ) : viewerRole === 'merchant' ? (
                   <div className="space-y-1.5">
-                    <div className="text-[10.5px] text-amber-800 bg-amber-50 px-2 py-1 rounded-md border border-amber-200 flex items-center justify-between">
+                    <div className="text-[10.5px] text-[#7a4200] bg-[#fdf6e3] px-2 py-1 rounded-md border border-[#ecd9a8] flex items-center justify-between">
                       <span>⚠️ 状态：顾客待结清</span>
                       <span className="tabular-nums font-bold">¥{amount}</span>
                     </div>
@@ -1102,32 +1102,32 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
                       <button
                         type="button"
                         onClick={() => onRemindPayment && onRemindPayment(billOrderNo)}
-                        className="flex-1 py-1 bg-white hover:bg-neutral-100 text-neutral-700 rounded-lg text-xs font-medium border border-neutral-200 cursor-pointer active:scale-98 transition shadow-3xs"
+                        className="flex-1 py-1 bg-white hover:bg-[#F6F6F4] text-[#5A5854] rounded-lg text-xs font-medium border border-[#E2E2DF] cursor-pointer active:scale-98 transition shadow-3xs"
                       >
                         🔔 催请付款
                       </button>
                       <button
                         type="button"
                         onClick={() => onConfirmPaymentReceived && onConfirmPaymentReceived(billOrderNo)}
-                        className="flex-1 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold cursor-pointer active:scale-98 transition shadow-3xs"
+                        className="flex-1 py-1 bg-[#2b593f] hover:bg-[#244c35] text-white rounded-lg text-xs font-bold cursor-pointer active:scale-98 transition shadow-3xs"
                       >
                         ✅ 确认核销
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <div className="p-1.5 rounded-lg bg-amber-50 border border-amber-200 text-[10.5px] text-amber-900 flex items-center gap-1">
-                    <AlertCircle className="w-3 h-3 text-amber-600 shrink-0" />
+                  <div className="p-1.5 rounded-lg bg-[#fdf6e3] border border-[#ecd9a8] text-[10.5px] text-[#6b3900] flex items-center gap-1">
+                    <AlertCircle className="w-3 h-3 text-[#a85b00] shrink-0" />
                     <span>【骑手提示】顾客尚未付款，请妥投交接前核对收据</span>
                   </div>
                 )
               ) : (
-                <div className="p-1.5 rounded-xl bg-emerald-50/90 border border-emerald-200/90 flex items-center justify-between text-[11px]">
-                  <div className="flex items-center gap-1 text-emerald-800 font-medium">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <div className="p-1.5 rounded-xl bg-[#edf3ec]/90 border border-[#c4dcbc]/90 flex items-center justify-between text-[11px]">
+                  <div className="flex items-center gap-1 text-[#1f4230] font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#2b593f]" />
                     <span>云端资金已对账结清 · 凭证生效</span>
                   </div>
-                  <span className="text-[10px] tabular-nums font-bold text-emerald-700">已入账</span>
+                  <span className="text-[10px] tabular-nums font-bold text-[#244c35]">已入账</span>
                 </div>
               )}
             </div>
@@ -1156,8 +1156,8 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
     const dishImgUrl = matchDishImageUrl({ name: dishName });
 
     return (
-      <div className="w-[260px] sm:w-[290px] font-sans rounded-2xl overflow-hidden border border-neutral-200/90 bg-white/95 backdrop-blur-md shadow-sm text-neutral-900">
-        <div className="relative h-24 w-full bg-neutral-900 overflow-hidden">
+      <div className="w-[260px] sm:w-[290px] font-sans rounded-2xl overflow-hidden border border-[#E2E2DF]/90 bg-white/95 backdrop-blur-md shadow-sm text-[#111827]">
+        <div className="relative h-24 w-full bg-[#111827] overflow-hidden">
           <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
             src={dishImgUrl}
             alt={dishName}
@@ -1171,19 +1171,19 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
           </div>
           <div className="absolute bottom-2 left-2 right-2 flex items-baseline justify-between text-white">
             <span className="font-bold text-xs truncate max-w-[180px] drop-shadow-xs">{dishName}</span>
-            <div className="tabular-nums font-bold text-sm text-amber-300 drop-shadow-xs">
+            <div className="tabular-nums font-bold text-sm text-[#dcbd7e] drop-shadow-xs">
               ¥{price}
             </div>
           </div>
         </div>
 
         <div className="p-2.5 space-y-2">
-          <p className="text-[11px] leading-relaxed text-neutral-600 bg-neutral-50/80 p-2 rounded-xl border border-neutral-100">
+          <p className="text-[11px] leading-relaxed text-[#71767B] bg-[#FCFCFB]/80 p-2 rounded-xl border border-[#F6F6F4]">
             {note}
           </p>
 
-          <div className="flex items-center justify-between pt-1 border-t border-neutral-100">
-            <span className="text-[10px] text-neutral-400 font-medium">合单烘烤 · 同批送达</span>
+          <div className="flex items-center justify-between pt-1 border-t border-[#F6F6F4]">
+            <span className="text-[10px] text-[#A8A6A1] font-medium">合单烘烤 · 同批送达</span>
             <button
               type="button"
               onClick={() => {
@@ -1193,7 +1193,7 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
                   showToast('加单意向已记录', `已通知档口主厨跟进【${dishName}】的制作`);
                 }
               }}
-              className="px-2.5 py-1 rounded-lg bg-neutral-900 hover:bg-black text-white font-bold text-xs cursor-pointer active:scale-95 transition shadow-xs"
+              className="px-2.5 py-1 rounded-lg bg-[#111827] hover:bg-black text-white font-bold text-xs cursor-pointer active:scale-95 transition shadow-xs"
             >
               {isCustomerInquiry ? '确认制作' : '确认加点'}
             </button>
@@ -1211,22 +1211,22 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
     const descLine = lines.find((l) => l.includes('问题描述：'))?.replace('问题描述：', '') || '餐品需核对补发';
 
     return (
-      <div className="w-[260px] sm:w-[290px] font-sans rounded-2xl overflow-hidden border border-rose-200/90 bg-white/95 backdrop-blur-md shadow-sm text-neutral-900">
-        <div className="bg-rose-50/80 border-b border-rose-100 px-3 py-1.5 flex items-center justify-between text-rose-900">
+      <div className="w-[260px] sm:w-[290px] font-sans rounded-2xl overflow-hidden border border-[#f0c9c6]/90 bg-white/95 backdrop-blur-md shadow-sm text-[#111827]">
+        <div className="bg-[#fdf0ef]/80 border-b border-[#f7dcda] px-3 py-1.5 flex items-center justify-between text-[#66100d]">
           <div className="flex items-center gap-1.5 text-xs font-bold tracking-tight">
-            <AlertCircle className="w-3.5 h-3.5 text-rose-600 stroke-[1.5]" />
+            <AlertCircle className="w-3.5 h-3.5 text-[#a01616] stroke-[1.5]" />
             <span>售后工单</span>
           </div>
-          <span className="text-[10px] tabular-nums font-medium text-rose-600">
+          <span className="text-[10px] tabular-nums font-medium text-[#a01616]">
             {portLine}
           </span>
         </div>
 
         <div className="p-2.5 space-y-2">
-          <div className="text-xs font-bold text-neutral-900">
+          <div className="text-xs font-bold text-[#111827]">
             事项：{typeLine}
           </div>
-          <div className="text-[11px] text-neutral-600 bg-neutral-50/80 p-2 rounded-xl leading-relaxed border border-neutral-100">
+          <div className="text-[11px] text-[#71767B] bg-[#FCFCFB]/80 p-2 rounded-xl leading-relaxed border border-[#F6F6F4]">
             {descLine}
           </div>
         </div>
@@ -1249,10 +1249,10 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
     const cleanLines = lines.slice(1);
 
     return (
-      <div className="w-[260px] sm:w-[290px] font-sans rounded-2xl overflow-hidden border border-neutral-200/90 bg-white/95 backdrop-blur-md shadow-sm text-neutral-900">
-        <div className="px-3 py-1.5 flex items-center justify-between border-b border-neutral-100 bg-neutral-50/80">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-900 tracking-tight">
-            <MapPin className="w-3.5 h-3.5 text-emerald-600 stroke-[1.5]" />
+      <div className="w-[260px] sm:w-[290px] font-sans rounded-2xl overflow-hidden border border-[#E2E2DF]/90 bg-white/95 backdrop-blur-md shadow-sm text-[#111827]">
+        <div className="px-3 py-1.5 flex items-center justify-between border-b border-[#F6F6F4] bg-[#FCFCFB]/80">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#111827] tracking-tight">
+            <MapPin className="w-3.5 h-3.5 text-[#2b593f] stroke-[1.5]" />
             <span>
               {isUserDestination
                 ? '送达坐标存证'
@@ -1263,11 +1263,11 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
                 : '地理基准信标'}
             </span>
           </div>
-          <span className="text-[10px] tabular-nums text-neutral-400 font-medium">{time}</span>
+          <span className="text-[10px] tabular-nums text-[#A8A6A1] font-medium">{time}</span>
         </div>
 
         <div className="p-2.5 space-y-2">
-          <div className="p-2 bg-neutral-50/80 rounded-xl text-[11px] space-y-1 tabular-nums text-neutral-800 border border-neutral-100">
+          <div className="p-2 bg-[#FCFCFB]/80 rounded-xl text-[11px] space-y-1 tabular-nums text-[#37352F] border border-[#F6F6F4]">
             {cleanLines.map((line, idx) => (
               <div key={idx} className="truncate leading-snug">
                 {line}
@@ -1281,7 +1281,7 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
               onClick={() => {
                 showToast('坐标已定位', '雷达地图已自动聚焦并高亮该位置');
               }}
-              className="px-2.5 py-1 rounded-lg bg-neutral-900 hover:bg-black text-white text-xs font-bold cursor-pointer transition active:scale-95 shadow-xs"
+              className="px-2.5 py-1 rounded-lg bg-[#111827] hover:bg-black text-white text-xs font-bold cursor-pointer transition active:scale-95 shadow-xs"
             >
               地图居中
             </button>
@@ -1304,21 +1304,21 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
     };
 
     return (
-      <div className="w-[260px] sm:w-[290px] font-sans rounded-2xl overflow-hidden border border-neutral-200/90 bg-white/95 backdrop-blur-md shadow-sm text-neutral-900">
-        <div className="px-3 py-1.5 flex items-center justify-between border-b border-neutral-100 bg-neutral-50/80">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-900 tracking-tight">
-            <Radio className="w-3.5 h-3.5 text-amber-500 stroke-[1.5]" />
+      <div className="w-[260px] sm:w-[290px] font-sans rounded-2xl overflow-hidden border border-[#E2E2DF]/90 bg-white/95 backdrop-blur-md shadow-sm text-[#111827]">
+        <div className="px-3 py-1.5 flex items-center justify-between border-b border-[#F6F6F4] bg-[#FCFCFB]/80">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#111827] tracking-tight">
+            <Radio className="w-3.5 h-3.5 text-[#c26d00] stroke-[1.5]" />
             <span>{isRider ? '车载对讲广播' : isKitchen ? '后厨出单对讲' : '调度中枢广播'}</span>
           </div>
-          <span className="text-[10px] tabular-nums text-neutral-400 font-medium">{time}</span>
+          <span className="text-[10px] tabular-nums text-[#A8A6A1] font-medium">{time}</span>
         </div>
 
         <div className="p-2.5 space-y-2">
-          <div className="flex items-center justify-between gap-2 bg-neutral-50/80 p-2 rounded-xl border border-neutral-100">
+          <div className="flex items-center justify-between gap-2 bg-[#FCFCFB]/80 p-2 rounded-xl border border-[#F6F6F4]">
             <button
               type="button"
               onClick={togglePlay}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neutral-900 hover:bg-black text-white text-xs font-bold cursor-pointer transition active:scale-95 shrink-0 shadow-xs"
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#111827] hover:bg-black text-white text-xs font-bold cursor-pointer transition active:scale-95 shrink-0 shadow-xs"
             >
               <Volume2 className={`w-3.5 h-3.5 ${isAudioPlaying ? 'animate-bounce' : ''}`} />
               <span>{isAudioPlaying ? '播放中' : '播放对讲'}</span>
@@ -1329,7 +1329,7 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
                 <span
                   key={i}
                   className={`w-0.5 rounded-full transition duration-normal ${
-                    isAudioPlaying ? 'bg-amber-600 animate-pulse' : 'bg-neutral-300'
+                    isAudioPlaying ? 'bg-[#a85b00] animate-pulse' : 'bg-[#D3D1CB]'
                   }`}
                   style={{ height: isAudioPlaying ? `${Math.min(100, h * 1.6)}%` : `${h * 0.4}%` }}
                 />
@@ -1337,7 +1337,7 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
             </div>
           </div>
 
-          <div className="text-xs leading-relaxed text-neutral-800 italic px-1 font-normal">
+          <div className="text-xs leading-relaxed text-[#37352F] italic px-1 font-normal">
             "{speechContent}"
           </div>
         </div>
@@ -1350,22 +1350,22 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
     const isCustomerUrge = text.startsWith('🚨');
 
     return (
-      <div className="w-[260px] sm:w-[290px] font-sans rounded-2xl overflow-hidden border border-rose-200/90 bg-rose-50/80 backdrop-blur-md text-neutral-900 shadow-sm">
-        <div className="px-3 py-1.5 flex items-center justify-between border-b border-rose-100 bg-rose-100/70 text-rose-900">
+      <div className="w-[260px] sm:w-[290px] font-sans rounded-2xl overflow-hidden border border-[#f0c9c6]/90 bg-[#fdf0ef]/80 backdrop-blur-md text-[#111827] shadow-sm">
+        <div className="px-3 py-1.5 flex items-center justify-between border-b border-[#f7dcda] bg-[#f7dcda]/70 text-[#66100d]">
           <div className="flex items-center gap-1.5 text-xs font-bold tracking-tight">
-            <span className="w-2 h-2 rounded-full bg-rose-600 animate-ping" />
+            <span className="w-2 h-2 rounded-full bg-[#a01616] animate-ping" />
             <span>{isCustomerUrge ? '加急催单提醒' : '平台监管督办'}</span>
           </div>
-          <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded bg-rose-600 text-white tabular-nums shadow-3xs">
+          <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded bg-[#a01616] text-white tabular-nums shadow-3xs">
             加急
           </span>
         </div>
 
         <div className="p-2.5 space-y-1.5">
-          <div className="text-xs leading-relaxed font-semibold text-rose-950">
+          <div className="text-xs leading-relaxed font-semibold text-[#570c0a]">
             {text.replace(/^🚨【[^】]+】\s*/, '').replace(/^📢【[^】]+】\s*/, '') || text}
           </div>
-          <div className="text-[10px] text-rose-700/80 tabular-nums text-right font-medium">
+          <div className="text-[10px] text-[#881313]/80 tabular-nums text-right font-medium">
             {time}
           </div>
         </div>
@@ -1378,17 +1378,17 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
     const isTraffic = text.startsWith('🚦');
 
     return (
-      <div className="w-[260px] sm:w-[290px] font-sans rounded-2xl overflow-hidden border border-neutral-200/90 bg-white/95 backdrop-blur-md shadow-sm text-neutral-900">
-        <div className="px-3 py-1.5 flex items-center justify-between border-b border-neutral-100 bg-neutral-50/80">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-800 tracking-tight">
-            {isTraffic ? <Bike className="w-3.5 h-3.5 text-amber-600 stroke-[1.5]" /> : <Flame className="w-3.5 h-3.5 text-rose-600 stroke-[1.5]" />}
+      <div className="w-[260px] sm:w-[290px] font-sans rounded-2xl overflow-hidden border border-[#E2E2DF]/90 bg-white/95 backdrop-blur-md shadow-sm text-[#111827]">
+        <div className="px-3 py-1.5 flex items-center justify-between border-b border-[#F6F6F4] bg-[#FCFCFB]/80">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#37352F] tracking-tight">
+            {isTraffic ? <Bike className="w-3.5 h-3.5 text-[#a85b00] stroke-[1.5]" /> : <Flame className="w-3.5 h-3.5 text-[#a01616] stroke-[1.5]" />}
             <span>{isTraffic ? '骑手路况报备' : '现烤出炉通报'}</span>
           </div>
-          <span className="text-[10px] tabular-nums text-neutral-400 font-medium">{time}</span>
+          <span className="text-[10px] tabular-nums text-[#A8A6A1] font-medium">{time}</span>
         </div>
 
         <div className="p-2.5">
-          <div className="text-xs leading-relaxed text-neutral-800 font-normal">
+          <div className="text-xs leading-relaxed text-[#37352F] font-normal">
             {text.replace(/^🚦【[^】]+】\s*/, '').replace(/^🔥【[^】]+】\s*/, '') || text}
           </div>
         </div>
@@ -1405,7 +1405,7 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
     return (
       <div className="font-sans space-y-1">
         <div className="flex items-center gap-1.5">
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-neutral-100 text-neutral-800 border border-neutral-200">
+          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#F6F6F4] text-[#37352F] border border-[#E2E2DF]">
             {tag}
           </span>
         </div>
@@ -1426,15 +1426,15 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
     const content = text.slice(2).trim();
 
     return (
-      <div className="font-sans max-w-[260px] sm:max-w-[290px] rounded-2xl border border-amber-200/90 bg-amber-50/80 backdrop-blur-md p-2.5 shadow-sm space-y-1 text-neutral-800">
-        <div className="flex items-center justify-between border-b border-amber-200/60 pb-1">
+      <div className="font-sans max-w-[260px] sm:max-w-[290px] rounded-2xl border border-[#ecd9a8]/90 bg-[#fdf6e3]/80 backdrop-blur-md p-2.5 shadow-sm space-y-1 text-[#37352F]">
+        <div className="flex items-center justify-between border-b border-[#ecd9a8]/60 pb-1">
           <div className="flex items-center gap-1.5">
             <span className="text-base">{symbol}</span>
-            <span className="text-xs font-bold text-amber-950 tracking-tight">口味与打包备注</span>
+            <span className="text-xs font-bold text-[#5e3200] tracking-tight">口味与打包备注</span>
           </div>
-          <span className="text-[9.5px] tabular-nums font-medium text-amber-800 bg-amber-100/90 px-1.5 py-0.2 rounded shadow-3xs">后厨注意</span>
+          <span className="text-[9.5px] tabular-nums font-medium text-[#7a4200] bg-[#f7e9c9]/90 px-1.5 py-0.2 rounded shadow-3xs">后厨注意</span>
         </div>
-        <div className="text-xs font-normal text-neutral-900 leading-relaxed pt-0.5">
+        <div className="text-xs font-normal text-[#111827] leading-relaxed pt-0.5">
           {content}
         </div>
       </div>
@@ -1449,8 +1449,8 @@ export const MaterialMessageBubble: React.FC<MaterialMessageBubbleProps> = ({
     return (
       <div className={`inline-flex items-center justify-center select-none py-2 px-3.5 rounded-2xl border transition ${
         isSelf
-          ? 'bg-neutral-100 hover:bg-neutral-200/80 border-neutral-200/90 shadow-3xs rounded-br-xs'
-          : 'bg-white hover:bg-neutral-50 border-neutral-200/90 shadow-3xs rounded-bl-xs'
+          ? 'bg-[#F6F6F4] hover:bg-[#E2E2DF]/80 border-[#E2E2DF]/90 shadow-3xs rounded-br-xs'
+          : 'bg-white hover:bg-[#FCFCFB] border-[#E2E2DF]/90 shadow-3xs rounded-bl-xs'
       }`}>
         <span className="text-2xl sm:text-3xl leading-none tracking-wide filter drop-shadow-xs py-0.5">
           {text.trim()}

@@ -454,7 +454,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
       <footer
         id="bottom-navbar-outer-wrapper"
         ref={footerRef}
-        className="w-full shrink-0 z-40 flex flex-col bg-white/80 backdrop-blur-2xl select-none relative border-t border-neutral-200/60 pb-[env(safe-area-inset-bottom,0px)]"
+        className="w-full shrink-0 z-40 flex flex-col bg-white/80 backdrop-blur-2xl select-none relative border-t border-[#E2E2DF]/60 pb-[env(safe-area-inset-bottom,0px)]"
       >
         {/* 祖容器上侧柔和环境光渐变投影 */}
         <div className="absolute -top-3 left-0 right-0 h-3 pointer-events-none bg-gradient-to-t from-black/[0.04] to-transparent z-10" />
@@ -551,7 +551,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
                 className={`relative flex items-center justify-center h-[44px] sm:h-[46px] my-auto cursor-pointer select-none rounded-xl transition-colors duration-normal ${
                   isActive
                     ? 'flex-[2] sm:flex-[2.2] min-w-0 mx-0.5 text-[#1E40AF] flex-row gap-1.5 px-2 sm:px-2.5'
-                    : 'flex-1 min-w-0 mx-0.5 text-[#374151] flex-col py-0.5 px-0.5 group hover:bg-neutral-100/90 active:bg-neutral-200/60'
+                    : 'flex-1 min-w-0 mx-0.5 text-[#374151] flex-col py-0.5 px-0.5 group hover:bg-[#F6F6F4]/90 active:bg-[#E2E2DF]/60'
                 }`}
               >
                 {/* 高亮指示器：全栏共用同一个 layoutId —— 切换时从旧按钮「滑」到新按钮，
@@ -682,13 +682,13 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               <div
                 className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full backdrop-blur-xl shadow-2xl border text-xs font-semibold whitespace-nowrap transition-colors duration-fast ${
                   isCancelZone
-                    ? 'bg-red-950/92 border-red-500/60 text-red-200 shadow-[0_4px_16px_rgba(239,68,68,0.3)]'
-                    : 'bg-neutral-950/92 border-blue-500/60 text-white shadow-[0_4px_20px_rgba(30,64,175,0.35)]'
+                    ? 'bg-[#570c0a]/92 border-[#ba1a1a]/60 text-[#f0c9c6] shadow-[0_4px_16px_rgba(239,68,68,0.3)]'
+                    : 'bg-[#001020]/92 border-[#1c5598]/60 text-white shadow-[0_4px_20px_rgba(30,64,175,0.35)]'
                 }`}
               >
                 {isCancelZone ? (
                   <>
-                    <XCircle className="w-3.5 h-3.5 text-red-400 shrink-0 animate-pulse" />
+                    <XCircle className="w-3.5 h-3.5 text-[#d4736d] shrink-0 animate-pulse" />
                     <span>松开取消切换</span>
                   </>
                 ) : (
@@ -696,12 +696,12 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
                     {(() => {
                       const currentPreview = navTabs.find((t) => t.id === previewTab);
                       const IconComponent = currentPreview?.icon || UtensilsCrossed;
-                      return <IconComponent className="w-3.5 h-3.5 text-blue-400 shrink-0 animate-pulse" />;
+                      return <IconComponent className="w-3.5 h-3.5 text-[#7f9fc4] shrink-0 animate-pulse" />;
                     })()}
                     <span className="font-bold tracking-tight">
                       切至「{navTabs.find((t) => t.id === previewTab)?.label || '目标'}」
                     </span>
-                    <span className="text-[10px] text-blue-300 font-normal bg-blue-500/25 px-1.5 py-0.5 rounded-full">
+                    <span className="text-[10px] text-[#adc4dd] font-normal bg-[#1c5598]/25 px-1.5 py-0.5 rounded-full">
                       松开即达
                     </span>
                   </>
@@ -711,7 +711,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               {/* 向下微光三角指示针，垂直瞄准手指触摸落点 */}
               <div
                 className={`w-0 h-0 mx-auto border-x-[5px] border-x-transparent border-t-[6px] transition-colors duration-fast ${
-                  isCancelZone ? 'border-t-red-500/60' : 'border-t-blue-500/60'
+                  isCancelZone ? 'border-t-[#ba1a1a]/60' : 'border-t-[#1c5598]/60'
                 }`}
               />
             </motion.div>

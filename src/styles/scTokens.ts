@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 export const sc = {
   color: {
-    brandPrimary: '#006494',
+    brandPrimary: '#3f4a5b',
     brandPrimarySoft: '#E8F3FA',
     brandAccent: '#3BB4FE',
     brandDeep: '#001020',
@@ -14,8 +14,8 @@ export const sc = {
     surfaceBase: '#FCFCFB',
     surfaceRaised: '#F8F8F6',
     surfaceSunken: '#F6F6F4',
-    surfaceAlt: '#F4F4F2',
-    surfaceDim: '#F0F0EE',
+    surfaceAlt: '#f7f7f5',
+    surfaceDim: '#f6f6f4',
     surfaceHigh: '#F9F9F8',
     surfaceChip: '#EAEAE8',
     surfaceChipStrong: '#E4E4E0',

@@ -62,52 +62,52 @@ const THEME_STYLES: Record<HeatmapColorTheme, {
       'bg-[#1f6f4a] hover:bg-[#185d3e] border-[#165538]'  // Level 4: 爆棚/销冠
     ],
     selectedRing: 'ring-2 ring-[#1f6f4a] ring-offset-1',
-    badgeBg: 'bg-[#edf6f1]',
+    badgeBg: 'bg-[#edf3ec]',
     badgeText: 'text-[#2b593f]',
-    badgeBorder: 'border-[#cbe4d7]',
+    badgeBorder: 'border-[#c4dcbc]',
     activeAccent: '#2b593f'
   },
   risk_red: {
     levelColors: [
       'bg-[#f3f4f6] hover:bg-[#e5e7eb] border-[#e5e7eb]', // Level 0: 零审计异常
-      'bg-[#fee2e2] hover:bg-[#fecaca] border-[#fca5a5]', // Level 1: 偶发轻微调整
-      'bg-[#fca5a5] hover:bg-[#f87171] border-[#ef4444]', // Level 2: 中频关注 (4-8次)
-      'bg-[#ef4444] hover:bg-[#dc2626] border-[#b91c1c]', // Level 3: 密集风控 (>8次)
+      'bg-[#f7dcda] hover:bg-[#f0c9c6] border-[#e5aba6]', // Level 1: 偶发轻微调整
+      'bg-[#e5aba6] hover:bg-[#d4736d] border-[#ba1a1a]', // Level 2: 中频关注 (4-8次)
+      'bg-[#ba1a1a] hover:bg-[#a01616] border-[#881313]', // Level 3: 密集风控 (>8次)
       'bg-[#991b1b] hover:bg-[#7f1d1d] border-[#450a0a]'  // Level 4: 重特大风险/强行锁单
     ],
-    selectedRing: 'ring-2 ring-red-600 ring-offset-1',
-    badgeBg: 'bg-red-50',
-    badgeText: 'text-red-700',
-    badgeBorder: 'border-red-200',
-    activeAccent: '#dc2626'
+    selectedRing: 'ring-2 ring-[#a01616] ring-offset-1',
+    badgeBg: 'bg-[#fdf0ef]',
+    badgeText: 'text-[#881313]',
+    badgeBorder: 'border-[#f0c9c6]',
+    activeAccent: '#a01616'
   },
   amber: {
     levelColors: [
       'bg-[#f5f5f4] hover:bg-[#e7e5e4] border-[#e7e5e4]', // Level 0: 平账/正常
-      'bg-[#fef3c7] hover:bg-[#fde68a] border-[#fcd34d]', // Level 1: 轻度微调
-      'bg-[#fcd34d] hover:bg-[#fbbf24] border-[#f59e0b]', // Level 2: 明显变动
-      'bg-[#f59e0b] hover:bg-[#d97706] border-[#b45309]', // Level 3: 较大长短款/频繁交接
+      'bg-[#f7e9c9] hover:bg-[#ecd9a8] border-[#dcbd7e]', // Level 1: 轻度微调
+      'bg-[#dcbd7e] hover:bg-[#dcbd7e] border-[#c26d00]', // Level 2: 明显变动
+      'bg-[#c26d00] hover:bg-[#c26d00] border-[#b45309]', // Level 3: 较大长短款/频繁交接
       'bg-[#b45309] hover:bg-[#92400e] border-[#78350f]'  // Level 4: 严重差异/超时漏打卡
     ],
-    selectedRing: 'ring-2 ring-amber-600 ring-offset-1',
-    badgeBg: 'bg-amber-50',
-    badgeText: 'text-amber-800',
-    badgeBorder: 'border-amber-200',
-    activeAccent: '#d97706'
+    selectedRing: 'ring-2 ring-[#a85b00] ring-offset-1',
+    badgeBg: 'bg-[#fdf6e3]',
+    badgeText: 'text-[#7a4200]',
+    badgeBorder: 'border-[#ecd9a8]',
+    activeAccent: '#c26d00'
   },
   blue: {
     levelColors: [
-      'bg-[#f0f4f8] hover:bg-[#e2e8f0] border-[#cbd5e1]', // Level 0: 队列为空
-      'bg-[#dbeafe] hover:bg-[#bfdbfe] border-[#93c5fd]', // Level 1: 偶发离线缓存
-      'bg-[#93c5fd] hover:bg-[#60a5fa] border-[#3b82f6]', // Level 2: 持续同步中
-      'bg-[#3b82f6] hover:bg-[#2563eb] border-[#1d4ed8]', // Level 3: 峰值缓存外发
+      'bg-[#f0f4f8] hover:bg-[#e2e2df] border-[#d3d1cb]', // Level 0: 队列为空
+      'bg-[#eef3fa] hover:bg-[#c9d8ec] border-[#c9d8ec]', // Level 1: 偶发离线缓存
+      'bg-[#c9d8ec] hover:bg-[#8a99ad] border-[#4a5568]', // Level 2: 持续同步中
+      'bg-[#4a5568] hover:bg-[#3f4a5b] border-[#35404e]', // Level 3: 峰值缓存外发
       'bg-[#1e40af] hover:bg-[#1e3a8a] border-[#172554]'  // Level 4: 重试或大批量重放
     ],
-    selectedRing: 'ring-2 ring-blue-600 ring-offset-1',
-    badgeBg: 'bg-blue-50',
-    badgeText: 'text-blue-700',
-    badgeBorder: 'border-blue-200',
-    activeAccent: '#2563eb'
+    selectedRing: 'ring-2 ring-[#1a4d88] ring-offset-1',
+    badgeBg: 'bg-[#eef3fa]',
+    badgeText: 'text-[#174578]',
+    badgeBorder: 'border-[#c9d8ec]',
+    activeAccent: '#3f4a5b'
   }
 };
 
@@ -245,22 +245,22 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
   return (
     <div 
       id={id} 
-      className={`bg-white rounded-[4px] border border-[#e6e6e4] shadow-2xs transition overflow-hidden ${className}`}
+      className={`bg-white rounded-[4px] border border-[#e2e2df] shadow-2xs transition overflow-hidden ${className}`}
     >
       {/* 头部标题与折叠切换栏 */}
-      <div className="p-3 sm:px-4 bg-[#fafaf9] border-b border-[#efefed] flex items-center justify-between gap-3 flex-wrap">
+      <div className="p-3 sm:px-4 bg-[#fcfcfb] border-b border-[#efefed] flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2 flex-wrap">
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full" style={{ backgroundColor: themeStyle.activeAccent }} />
             <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1">
               <span>{title}</span>
-              <span className={`px-1.5 py-0.2 rounded-[2px] text-[10px] font-mono font-medium ${themeStyle.badgeBg} ${themeStyle.badgeText} border ${themeStyle.badgeBorder}`}>
+              <span className={`px-1.5 py-0.2 rounded-[2px] text-[10px] tabular-nums font-medium ${themeStyle.badgeBg} ${themeStyle.badgeText} border ${themeStyle.badgeBorder}`}>
                 近 {daysCount} 天热力打卡
               </span>
             </h4>
           </div>
           {subtitle && (
-            <span className="text-[11px] text-[#787774] hidden md:inline border-l border-[#e6e6e4] pl-2">
+            <span className="text-[11px] text-[#71767b] hidden md:inline border-l border-[#e2e2df] pl-2">
               {subtitle}
             </span>
           )}
@@ -268,7 +268,7 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
 
         <div className="flex items-center gap-2 sm:gap-3">
           {/* 活跃打卡天数统计 */}
-          <div className="hidden sm:flex items-center gap-2 text-[10.5px] text-[#787774] font-mono">
+          <div className="hidden sm:flex items-center gap-2 text-[10.5px] text-[#71767b] tabular-nums">
             <span>有效活跃: <strong className="text-[#37352f] font-semibold">{activeDaysCount}</strong> 天</span>
             <span>·</span>
             <span>峰值: <strong className="text-[#37352f] font-semibold">{maxMetricValue}{metricUnit}</strong></span>
@@ -281,7 +281,7 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
             title={soundEnabled ? '声触反馈已开启（点击静音）' : '声触反馈已静音（点击开启）'}
             className={`p-1 rounded-[3px] text-xs transition-colors cursor-pointer ${
               soundEnabled
-                ? 'text-[#2b593f] bg-[#edf6f1] hover:bg-[#dff0e7]'
+                ? 'text-[#2b593f] bg-[#edf3ec] hover:bg-[#dff0e7]'
                 : 'text-[#9b9a97] hover:bg-[#efefed]'
             }`}
           >
@@ -291,7 +291,7 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="text-[11px] text-[#5a5854] hover:text-[#201f1d] flex items-center gap-1 font-medium transition-colors cursor-pointer py-0.5 px-1.5 rounded hover:bg-[#efefed]"
+            className="text-[11px] text-[#5a5854] hover:text-[#1a1a17] flex items-center gap-1 font-medium transition-colors cursor-pointer py-0.5 px-1.5 rounded hover:bg-[#efefed]"
           >
             <span>{isExpanded ? '收起矩阵' : '展开打卡热力'}</span>
             {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -307,11 +307,11 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
             <div className="min-w-max flex flex-col gap-1 select-none">
               
               {/* 月份标记行 */}
-              <div className="flex gap-1 pl-6 text-[10px] text-[#9b9a97] font-mono">
+              <div className="flex gap-1 pl-6 text-[10px] text-[#9b9a97] tabular-nums">
                 {gridWeeks.map((week, idx) => (
                   <div key={idx} className="w-[14px] text-center shrink-0">
                     {week.monthLabel && (
-                      <span className="whitespace-nowrap font-medium text-[#787774]">{week.monthLabel}</span>
+                      <span className="whitespace-nowrap font-medium text-[#71767b]">{week.monthLabel}</span>
                     )}
                   </div>
                 ))}
@@ -320,7 +320,7 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
               {/* 7 行 (周一至周日) 对应多个周 */}
               <div className="flex gap-2">
                 {/* 星期标签列 */}
-                <div className="flex flex-col gap-1 pr-1 text-[9px] text-[#9b9a97] font-mono justify-between py-0.5 shrink-0">
+                <div className="flex flex-col gap-1 pr-1 text-[9px] text-[#9b9a97] tabular-nums justify-between py-0.5 shrink-0">
                   {DAY_LABELS.map((day, idx) => (
                     <span key={idx} className="h-[12px] leading-[12px] w-3 text-center">
                       {idx % 2 === 0 ? day : ''}
@@ -358,7 +358,7 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
                             aria-label={`日期 ${day.date}`}
                           >
                             {isSelected && (
-                              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-amber-400 ring-1 ring-white animate-pulse" />
+                              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[#c99b3a] ring-1 ring-white animate-pulse" />
                             )}
                           </button>
                         );
@@ -371,27 +371,27 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
           </div>
 
           {/* 底部信息条：图例指示器 + 悬浮/选中卡片信息 */}
-          <div className="pt-2 border-t border-[#f0f0ee] flex items-center justify-between gap-3 flex-wrap text-[11px]">
+          <div className="pt-2 border-t border-[#f6f6f4] flex items-center justify-between gap-3 flex-wrap text-[11px]">
             {/* 动态悬浮/选中日期即时提示 */}
             <div className="flex items-center gap-2 min-w-0">
               {hoveredPoint || selectedDate ? (
                 <div className="flex items-center gap-2 flex-wrap animate-fade-in text-[#37352f]">
-                  <span className="font-mono font-semibold px-1.5 py-0.5 bg-[#f1f1ef] rounded-[2px] text-[10px] text-[#201f1d]">
+                  <span className="tabular-nums font-semibold px-1.5 py-0.5 bg-[#f6f6f4] rounded-[2px] text-[10px] text-[#1a1a17]">
                     {(hoveredPoint || data.find(d => d.date === selectedDate))?.date || selectedDate}
                   </span>
                   <span className="font-medium text-[11px] truncate">
                     {(hoveredPoint || data.find(d => d.date === selectedDate))?.title || '已选定日期'}
                   </span>
-                  <span className="font-mono font-bold" style={{ color: themeStyle.activeAccent }}>
+                  <span className="tabular-nums font-bold" style={{ color: themeStyle.activeAccent }}>
                     {(hoveredPoint || data.find(d => d.date === selectedDate))?.value || 0} {metricUnit}
                   </span>
                   {(hoveredPoint || data.find(d => d.date === selectedDate))?.extraNote && (
-                    <span className="text-[#787774] text-[10.5px]">
+                    <span className="text-[#71767b] text-[10.5px]">
                       ({(hoveredPoint || data.find(d => d.date === selectedDate))?.extraNote})
                     </span>
                   )}
                   {onSelectDate && (
-                    <span className="text-[10px] text-zinc-500 bg-zinc-100 px-1 py-0.2 rounded">
+                    <span className="text-[10px] text-[#8A9096] bg-[#F6F6F4] px-1 py-0.2 rounded">
                       点击即可联动下方报表
                     </span>
                   )}
@@ -405,7 +405,7 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
             </div>
 
             {/* 5 级色阶图例 (Legend) */}
-            <div className="flex items-center gap-1.5 text-[10px] text-[#787774] shrink-0 font-mono">
+            <div className="flex items-center gap-1.5 text-[10px] text-[#71767b] shrink-0 tabular-nums">
               <span>{legendLabels[0]}</span>
               <div className="flex items-center gap-0.5">
                 {themeStyle.levelColors.map((colorClass, idx) => (

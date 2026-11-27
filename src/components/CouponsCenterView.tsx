@@ -44,41 +44,41 @@ const QUICK_REDEEM_CODES = ['UR-VIP5', 'UR-FREESHIP', 'UR-DRINK88'];
 function getStubTheme(designStyle: CouponItem['designStyle'], muted: boolean) {
   if (muted) {
     return {
-      container: 'bg-neutral-100 text-neutral-500',
-      value: 'text-neutral-500',
-      unit: 'text-neutral-400',
-      sub: 'text-neutral-400'
+      container: 'bg-[#F6F6F4] text-[#8A9096]',
+      value: 'text-[#8A9096]',
+      unit: 'text-[#A8A6A1]',
+      sub: 'text-[#A8A6A1]'
     };
   }
   switch (designStyle) {
     case 'black_gold':
       return {
         container: 'bg-[#141413] text-white',
-        value: 'text-amber-300',
-        unit: 'text-amber-300/90',
-        sub: 'text-neutral-300'
+        value: 'text-[#dcbd7e]',
+        unit: 'text-[#dcbd7e]/90',
+        sub: 'text-[#D3D1CB]'
       };
     case 'emerald_fresh':
       return {
-        container: 'bg-emerald-50 text-emerald-800',
-        value: 'text-emerald-700',
-        unit: 'text-emerald-600',
-        sub: 'text-emerald-700/80'
+        container: 'bg-[#edf3ec] text-[#1f4230]',
+        value: 'text-[#244c35]',
+        unit: 'text-[#2b593f]',
+        sub: 'text-[#244c35]/80'
       };
     case 'ember_orange':
       return {
-        container: 'bg-amber-50 text-amber-800',
-        value: 'text-amber-700',
-        unit: 'text-amber-600',
-        sub: 'text-amber-700/80'
+        container: 'bg-[#fdf6e3] text-[#7a4200]',
+        value: 'text-[#8f4d00]',
+        unit: 'text-[#a85b00]',
+        sub: 'text-[#8f4d00]/80'
       };
     case 'minimal_silver':
     default:
       return {
         container: 'bg-[#f4f4f5] text-[#141413]',
         value: 'text-[#141413]',
-        unit: 'text-neutral-600',
-        sub: 'text-neutral-500'
+        unit: 'text-[#71767B]',
+        sub: 'text-[#8A9096]'
       };
   }
 }
@@ -443,13 +443,13 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
           {/* Right Ticket Details */}
           <div className="flex-1 min-w-0 px-3.5 py-3 flex flex-col justify-between gap-2.5">
             <div>
-              <div className="text-[11px] font-medium text-neutral-400 truncate">
+              <div className="text-[11px] font-medium text-[#A8A6A1] truncate">
                 {scopeSummary}
               </div>
               <h4 className="text-[13px] font-extrabold text-[#141413] leading-snug mt-0.5 line-clamp-1">
                 {coupon.title}
               </h4>
-              <p className="text-[11px] text-neutral-500 mt-0.5 line-clamp-1">
+              <p className="text-[11px] text-[#8A9096] mt-0.5 line-clamp-1">
                 {coupon.subtitle}
               </p>
             </div>
@@ -460,7 +460,7 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
                 onClick={() =>
                   setExpandedRuleId(isExpanded ? null : record.userCouponId)
                 }
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-neutral-400 hover:text-[#141413] transition cursor-pointer min-w-0"
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#A8A6A1] hover:text-[#141413] transition cursor-pointer min-w-0"
               >
                 <span className="tabular-nums truncate">
                   {status === 'used'
@@ -483,10 +483,10 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
                     onClick={() => handleCopyCode(coupon.code)}
                     aria-label={`复制券码 ${coupon.code}`}
                     title={`复制券码 ${coupon.code}`}
-                    className="w-9 h-9 rounded-xl bg-[#f4f4f5] hover:bg-neutral-200/80 text-neutral-700 flex items-center justify-center tap-feedback cursor-pointer"
+                    className="w-9 h-9 rounded-xl bg-[#f4f4f5] hover:bg-[#E2E2DF]/80 text-[#5A5854] flex items-center justify-center tap-feedback cursor-pointer"
                   >
                     {copiedCode === coupon.code ? (
-                      <Check className="check-pop w-3.5 h-3.5 text-emerald-600" />
+                      <Check className="check-pop w-3.5 h-3.5 text-[#2b593f]" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
@@ -494,13 +494,13 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
                   <button
                     type="button"
                     onClick={() => handleUseCoupon(coupon)}
-                    className="h-9 px-3.5 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-[11px] font-bold whitespace-nowrap shrink-0 tap-feedback cursor-pointer"
+                    className="h-9 px-3.5 rounded-xl bg-[#141413] hover:bg-[#37352F] text-white text-[11px] font-bold whitespace-nowrap shrink-0 tap-feedback cursor-pointer"
                   >
                     去使用
                   </button>
                 </div>
               ) : (
-                <span className="text-[11px] font-semibold text-neutral-400 whitespace-nowrap shrink-0">
+                <span className="text-[11px] font-semibold text-[#A8A6A1] whitespace-nowrap shrink-0">
                   {status === 'used' ? '已使用' : '已失效'}
                 </span>
               )}
@@ -510,45 +510,45 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
 
         {/* Expandable Rule Details Drawer */}
         {isExpanded && (
-          <div className="accordion-panel-enter px-3.5 py-2.5 bg-[#fafafa] border-t border-black/[0.05] text-[11px] text-neutral-600 space-y-1.5">
+          <div className="accordion-panel-enter px-3.5 py-2.5 bg-[#fafafa] border-t border-black/[0.05] text-[11px] text-[#71767B] space-y-1.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-neutral-400">礼券编号</span>
+              <span className="text-[#A8A6A1]">礼券编号</span>
               <button
                 type="button"
                 onClick={() => handleCopyCode(coupon.code)}
-                className="font-bold text-[#141413] inline-flex items-center gap-1 hover:text-emerald-700 cursor-pointer"
+                className="font-bold text-[#141413] inline-flex items-center gap-1 hover:text-[#244c35] cursor-pointer"
               >
                 <span>{coupon.code}</span>
-                <Copy className="w-3 h-3 text-neutral-400" />
+                <Copy className="w-3 h-3 text-[#A8A6A1]" />
               </button>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-neutral-400 inline-flex items-center gap-1">
+              <span className="text-[#A8A6A1] inline-flex items-center gap-1">
                 <Truck className="w-3 h-3" /> 适用餐车
               </span>
-              <span className="font-medium text-neutral-700 text-right">
+              <span className="font-medium text-[#5A5854] text-right">
                 {coupon.applicableTruckNames?.join('、') || '全车队通用'}
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-neutral-400 inline-flex items-center gap-1">
+              <span className="text-[#A8A6A1] inline-flex items-center gap-1">
                 <Clock className="w-3 h-3" /> 核销时段
               </span>
-              <span className="font-medium text-neutral-700">
+              <span className="font-medium text-[#5A5854]">
                 {coupon.timeSlotLabel || '全天通用'}
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-neutral-400 inline-flex items-center gap-1">
+              <span className="text-[#A8A6A1] inline-flex items-center gap-1">
                 <Calendar className="w-3 h-3" /> 日期限制
               </span>
-              <span className="font-medium text-neutral-700">
+              <span className="font-medium text-[#5A5854]">
                 {coupon.dayRestrictionLabel || '全周通用'}
               </span>
             </div>
             {coupon.maxDiscountCap && (
               <div className="flex items-center justify-between gap-2">
-                <span className="text-neutral-400">最高优惠封顶</span>
+                <span className="text-[#A8A6A1]">最高优惠封顶</span>
                 <span className="font-bold text-[#141413] tabular-nums">
                   ¥{coupon.maxDiscountCap.toFixed(0)}
                 </span>
@@ -556,8 +556,8 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
             )}
             {usedAt && (
               <div className="flex items-center justify-between gap-2">
-                <span className="text-neutral-400">使用时间</span>
-                <span className="tabular-nums text-neutral-600">{usedAt}</span>
+                <span className="text-[#A8A6A1]">使用时间</span>
+                <span className="tabular-nums text-[#71767B]">{usedAt}</span>
               </div>
             )}
           </div>
@@ -618,26 +618,26 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
 
           <div className="flex-1 min-w-0 px-3.5 py-3 flex flex-col justify-between gap-2.5">
             <div>
-              <div className="text-[11px] font-medium text-neutral-400 truncate">
+              <div className="text-[11px] font-medium text-[#A8A6A1] truncate">
                 {scopeSummary}
               </div>
               <h4 className="text-[13px] font-extrabold text-[#141413] leading-snug mt-0.5 line-clamp-1">
                 {coupon.title}
               </h4>
-              <p className="text-[11px] text-neutral-500 mt-0.5 line-clamp-1">
+              <p className="text-[11px] text-[#8A9096] mt-0.5 line-clamp-1">
                 {coupon.subtitle}
               </p>
             </div>
 
             <div className="flex items-center justify-between gap-2 pt-2 border-t border-black/[0.05]">
               <div className="flex-1 min-w-0 pr-1">
-                <div className="flex items-center justify-between text-[11px] text-neutral-400 tabular-nums mb-1">
+                <div className="flex items-center justify-between text-[11px] text-[#A8A6A1] tabular-nums mb-1">
                   <span className="truncate">{coupon.timeSlotLabel || '全天可用'}</span>
                   <span className="shrink-0 ml-1">余 {remainRatio}%</span>
                 </div>
                 <div className="w-full h-1 rounded-full bg-[#f4f4f5] overflow-hidden">
                   <div
-                    className="progress-fill-animate h-full rounded-full bg-emerald-500 transition-all"
+                    className="progress-fill-animate h-full rounded-full bg-[#4d7a45] transition-all"
                     style={{ width: `${remainRatio}%` }}
                   />
                 </div>
@@ -649,8 +649,8 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
                 onClick={() => handleClaimMarketCoupon(coupon)}
                 className={`h-9 px-3.5 rounded-xl text-[11px] font-bold whitespace-nowrap shrink-0 tap-feedback ${
                   isClaimed
-                    ? 'bg-[#f4f4f5] text-neutral-400 cursor-not-allowed'
-                    : 'bg-[#141413] hover:bg-neutral-800 text-white cursor-pointer'
+                    ? 'bg-[#f4f4f5] text-[#A8A6A1] cursor-not-allowed'
+                    : 'bg-[#141413] hover:bg-[#37352F] text-white cursor-pointer'
                 }`}
               >
                 {isClaimed ? '已在券包' : '免费领取'}
@@ -692,39 +692,39 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
         {/* Hero Privilege Voucher Summary Card */}
         <section
           aria-label="礼券资产总览"
-          className="hero-deck-enter obsidian-mesh obsidian-sheen-container rounded-2xl p-5 text-white border border-neutral-800 shadow-[0_14px_34px_-16px_rgba(20,20,19,0.55)]"
+          className="hero-deck-enter obsidian-mesh obsidian-sheen-container rounded-2xl p-5 text-white border border-[#37352F] shadow-[0_14px_34px_-16px_rgba(20,20,19,0.55)]"
         >
           <div className="flex items-start justify-between gap-3">
             <div>
-              <div className="text-[11px] font-semibold tracking-wider text-emerald-300/90">
+              <div className="text-[11px] font-semibold tracking-wider text-[#a3c79a]/90">
                 黑曜石会员礼券中心 · {isVIPActive ? 'VIP 尊享折扣叠加' : '标准账户'}
               </div>
               <div className="mt-2.5 flex items-baseline gap-2">
                 <span key={totalPotentialSavings} className="qty-pop text-[34px] font-black tracking-tight text-white tabular-nums leading-none">
                   ¥{totalPotentialSavings.toFixed(0)}
                 </span>
-                <span className="text-xs font-medium text-neutral-300">
+                <span className="text-xs font-medium text-[#D3D1CB]">
                   预计最高可省
                 </span>
               </div>
             </div>
 
             <div className="text-right shrink-0">
-              <div key={availableCoupons.length} className="qty-pop text-[22px] font-black text-amber-300 tabular-nums leading-none">
+              <div key={availableCoupons.length} className="qty-pop text-[22px] font-black text-[#dcbd7e] tabular-nums leading-none">
                 {availableCoupons.length}
               </div>
-              <div className="text-[11px] text-neutral-400 mt-1">张可用礼券</div>
+              <div className="text-[11px] text-[#A8A6A1] mt-1">张可用礼券</div>
             </div>
           </div>
 
-          <div className="mt-4 pt-3.5 border-t border-white/10 flex items-center justify-between gap-2 text-[11px] text-neutral-300">
+          <div className="mt-4 pt-3.5 border-t border-white/10 flex items-center justify-between gap-2 text-[11px] text-[#D3D1CB]">
             <span className="truncate">
               无门槛立减 · 时段专享折扣 · 专送免运费
             </span>
             <button
               type="button"
               onClick={() => setActiveTab('market')}
-              className="inline-flex items-center gap-1 text-emerald-300 hover:text-emerald-200 font-bold whitespace-nowrap shrink-0 tap-feedback cursor-pointer"
+              className="inline-flex items-center gap-1 text-[#a3c79a] hover:text-[#c4dcbc] font-bold whitespace-nowrap shrink-0 tap-feedback cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>去领更多</span>
@@ -736,25 +736,25 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
         {/* Promo Code Redemption Card */}
         <section className="control-strip-enter bg-white rounded-2xl border border-black/[0.06] shadow-[0_2px_10px_-6px_rgba(20,20,19,0.06)] p-3.5 space-y-2.5">
           <form onSubmit={(e) => handleRedeemCode(e)} className="flex items-center gap-2">
-            <div className="flex-1 h-11 bg-[#f5f5f5] border border-black/[0.07] focus-within:bg-white focus-within:border-emerald-600 focus-within:ring-2 focus-within:ring-emerald-600/15 rounded-xl px-3 flex items-center gap-2 transition">
-              <Tag className="w-4 h-4 text-neutral-400 shrink-0" />
+            <div className="flex-1 h-11 bg-[#f5f5f5] border border-black/[0.07] focus-within:bg-white focus-within:border-[#2b593f] focus-within:ring-2 focus-within:ring-[#2b593f]/15 rounded-xl px-3 flex items-center gap-2 transition">
+              <Tag className="w-4 h-4 text-[#A8A6A1] shrink-0" />
               <input
                 type="text"
                 placeholder="输入礼券口令或兑换码"
                 value={couponInput}
                 onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                className="w-full bg-transparent text-xs font-bold text-[#141413] placeholder:font-medium placeholder:text-neutral-400 outline-none uppercase tracking-wider tabular-nums"
+                className="w-full bg-transparent text-xs font-bold text-[#141413] placeholder:font-medium placeholder:text-[#A8A6A1] outline-none uppercase tracking-wider tabular-nums"
               />
             </div>
             <button
               type="submit"
-              className="h-11 px-4 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-xs font-bold whitespace-nowrap shrink-0 active:scale-95 transition cursor-pointer"
+              className="h-11 px-4 rounded-xl bg-[#141413] hover:bg-[#37352F] text-white text-xs font-bold whitespace-nowrap shrink-0 active:scale-95 transition cursor-pointer"
             >
               立即兑换
             </button>
           </form>
 
-          <div className="flex items-center justify-between gap-2 text-[11px] text-neutral-400">
+          <div className="flex items-center justify-between gap-2 text-[11px] text-[#A8A6A1]">
             <span>常用口令快速填入</span>
             <div className="flex items-center gap-2.5 overflow-x-auto">
               {QUICK_REDEEM_CODES.map((code) => (
@@ -762,7 +762,7 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
                   key={code}
                   type="button"
                   onClick={() => setCouponInput(code)}
-                  className="font-bold text-neutral-600 hover:text-[#141413] whitespace-nowrap cursor-pointer transition"
+                  className="font-bold text-[#71767B] hover:text-[#141413] whitespace-nowrap cursor-pointer transition"
                 >
                   {code}
                 </button>
@@ -790,7 +790,7 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
               className={`h-10 rounded-xl text-xs whitespace-nowrap tap-feedback cursor-pointer ${
                 activeTab === tabItem.id
                   ? 'bg-white text-[#141413] font-extrabold shadow-xs tab-switch-pop'
-                  : 'text-neutral-500 font-semibold hover:text-[#141413]'
+                  : 'text-[#8A9096] font-semibold hover:text-[#141413]'
               }`}
             >
               {tabItem.label}
@@ -803,10 +803,10 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
           <section key="market" className="space-y-3">
             <div className="flex items-center justify-between px-1">
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#141413]">
-                <Store className="w-3.5 h-3.5 text-emerald-600" />
+                <Store className="w-3.5 h-3.5 text-[#2b593f]" />
                 <span>流动餐车官方派券专区</span>
               </div>
-              <span className="text-[11px] text-neutral-400">点击免费领取</span>
+              <span className="text-[11px] text-[#A8A6A1]">点击免费领取</span>
             </div>
             <div className="space-y-2.5">
               {marketCoupons.map(renderMarketCard)}
@@ -814,7 +814,7 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
           </section>
         ) : currentRecords.length === 0 ? (
           <section key={`${activeTab}-empty`} className="stagger-card-enter bg-white rounded-2xl border border-black/[0.06] py-12 px-6 text-center flex flex-col items-center gap-2.5">
-            <div className="w-12 h-12 rounded-2xl bg-[#f4f4f5] text-neutral-400 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-2xl bg-[#f4f4f5] text-[#A8A6A1] flex items-center justify-center">
               <Ticket className="w-5 h-5" />
             </div>
             <div className="text-sm font-bold text-[#141413]">
@@ -824,13 +824,13 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
                   ? '暂无已核销记录'
                   : '暂无已过期礼券'}
             </div>
-            <p className="text-xs text-neutral-400 max-w-[240px]">
+            <p className="text-xs text-[#A8A6A1] max-w-[240px]">
               前往领券中心可免费领取全车通用券与饮品折扣券
             </p>
             <button
               type="button"
               onClick={() => setActiveTab('market')}
-              className="mt-1 h-10 px-4 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer tap-feedback"
+              className="mt-1 h-10 px-4 rounded-xl bg-[#141413] hover:bg-[#37352F] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer tap-feedback"
             >
               <span>前往领券中心</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -843,8 +843,8 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
         )}
 
         {/* Quiet Bottom Assurance */}
-        <footer className="pt-2 pb-4 flex items-center justify-center gap-1.5 text-[11px] text-neutral-400">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+        <footer className="pt-2 pb-4 flex items-center justify-center gap-1.5 text-[11px] text-[#A8A6A1]">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />
           <span>黑曜石餐车网络 · 结算时自动匹配最优组合抵扣方案</span>
         </footer>
       </main>

@@ -16,7 +16,7 @@
  *     （仅注入 aria-describedby，不接管子元素既有行为与 focus ring）。
  *
  * 三、令牌遵循（见 AGENTS.md §4 §5 §6）
- *   - 零等宽：全站禁用 font-mono / 等线，浮标强制 font-sans 比例无衬线；
+ *   - 零等宽：全站禁用 tabular-nums / 等线，浮标强制 font-sans 比例无衬线；
  *   - 工业黄金标尺：浮标恒为 h-8(32px)，倒角统一 rounded-lg(8px)；
  *   - 三位一体同色高亮：边框 / 文本 / 外圈柔光统一使用 tone 主题色；
  *   - 微标适读底线：快捷键帽 text-[11px] font-bold（禁用 text-[9px] 微缩字）；
@@ -130,38 +130,38 @@ const POP_BLUR = 4;
 /** 三位一体同色高亮：边框 / 文本 / 外圈柔光 + 微标底色（类名全量字面量，便于 Tailwind 扫描） */
 const TONES: Record<TooltipTone, { box: string; border: string; chip: string }> = {
   neutral: {
-    box: 'border-neutral-300 text-neutral-800 ring-neutral-900/10',
-    border: 'border-neutral-300',
-    chip: 'bg-neutral-100 text-neutral-600 border-neutral-200/80'
+    box: 'border-[#D3D1CB] text-[#37352F] ring-[#111827]/10',
+    border: 'border-[#D3D1CB]',
+    chip: 'bg-[#F6F6F4] text-[#71767B] border-[#E2E2DF]/80'
   },
   emerald: {
-    box: 'border-emerald-600 text-emerald-700 ring-emerald-600/15',
-    border: 'border-emerald-600',
-    chip: 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
+    box: 'border-[#2b593f] text-[#244c35] ring-[#2b593f]/15',
+    border: 'border-[#2b593f]',
+    chip: 'bg-[#edf3ec] text-[#244c35] border-[#c4dcbc]/80'
   },
   rose: {
-    box: 'border-rose-500 text-rose-600 ring-rose-500/15',
-    border: 'border-rose-500',
-    chip: 'bg-rose-50 text-rose-600 border-rose-200/80'
+    box: 'border-[#ba1a1a] text-[#a01616] ring-[#ba1a1a]/15',
+    border: 'border-[#ba1a1a]',
+    chip: 'bg-[#fdf0ef] text-[#a01616] border-[#f0c9c6]/80'
   },
   amber: {
-    box: 'border-amber-500 text-amber-600 ring-amber-500/15',
-    border: 'border-amber-500',
-    chip: 'bg-amber-50 text-amber-600 border-amber-200/80'
+    box: 'border-[#c26d00] text-[#a85b00] ring-[#c26d00]/15',
+    border: 'border-[#c26d00]',
+    chip: 'bg-[#fdf6e3] text-[#a85b00] border-[#ecd9a8]/80'
   },
   purple: {
-    box: 'border-purple-500 text-purple-600 ring-purple-500/15',
-    border: 'border-purple-500',
-    chip: 'bg-purple-50 text-purple-600 border-purple-200/80'
+    box: 'border-[#4a5568] text-[#3f4a5b] ring-[#4a5568]/15',
+    border: 'border-[#4a5568]',
+    chip: 'bg-[#eef3fa] text-[#3f4a5b] border-[#c9d8ec]/80'
   }
 };
 
 /** 等待「保险丝」取色（与三位一体主题色对齐，内联驱动避免类名顺序歧义） */
 const FUSE_COLOR: Record<TooltipTone, string> = {
   neutral: '#a3a3a3', // neutral-400
-  emerald: '#059669', // emerald-600
-  rose: '#f43f5e', // rose-500
-  amber: '#f59e0b', // amber-500
+  emerald: '#2b593f', // emerald-600
+  rose: '#ba1a1a', // rose-500
+  amber: '#c26d00', // amber-500
   purple: '#a855f7' // purple-500
 };
 
@@ -534,7 +534,7 @@ export const IndustrialTooltipGroup = forwardRef<IndustrialTooltipGroupHandle, I
                 }
               >
                 <motion.span
-                  className={`absolute inset-0 rounded-lg border bg-white shadow-xl shadow-neutral-950/10 ring-[1.5px] ${tone.box}`}
+                  className={`absolute inset-0 rounded-lg border bg-white shadow-xl shadow-[#001020]/10 ring-[1.5px] ${tone.box}`}
                   style={{ transform: pop, opacity: openness, filter: popBlur, transformOrigin: 'var(--it-origin)' }}
                 >
                   <AnimatePresence initial={false} custom={st.current.swap}>

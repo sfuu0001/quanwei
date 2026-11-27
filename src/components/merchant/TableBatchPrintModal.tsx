@@ -302,7 +302,7 @@ export const TableBatchPrintModal: React.FC<TableBatchPrintModalProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-stretch md:items-center justify-center p-0 md:p-6 bg-[#fbfbfa] md:bg-black/60 md:backdrop-blur-xs overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-stretch md:items-center justify-center p-0 md:p-6 bg-[#fcfcfb] md:bg-black/60 md:backdrop-blur-xs overflow-y-auto">
       {content}
     </div>
   );

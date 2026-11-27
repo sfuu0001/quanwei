@@ -75,7 +75,7 @@ export const DishCardSkeleton: React.FC<{ index?: number; animate?: boolean }> =
       initial={animate ? 'initial' : false}
       animate={animate ? 'animate' : undefined}
       variants={organicPenetrationVariants}
-      className="bg-white rounded-xl overflow-hidden shadow-xs border border-[#e2e3e1] flex flex-col relative select-none will-change-transform origin-left"
+      className="bg-white rounded-xl overflow-hidden shadow-xs border border-[#e2e2df] flex flex-col relative select-none will-change-transform origin-left"
     >
       {/* 穿透光刃（向右冲刺时前端产生的高亮拖尾光晕） */}
       {animate && (
@@ -83,7 +83,7 @@ export const DishCardSkeleton: React.FC<{ index?: number; animate?: boolean }> =
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: [0, 0.85, 0], x: [0, 15, 0] }}
           transition={{ delay: index * 0.045 + 0.08, duration: 0.42 }}
-          className="absolute right-0 top-0 bottom-0 w-3 bg-gradient-to-r from-transparent via-amber-400/25 to-amber-500/50 pointer-events-none z-30"
+          className="absolute right-0 top-0 bottom-0 w-3 bg-gradient-to-r from-transparent via-[#c99b3a]/25 to-[#c26d00]/50 pointer-events-none z-30"
         />
       )}
 
@@ -94,7 +94,7 @@ export const DishCardSkeleton: React.FC<{ index?: number; animate?: boolean }> =
 
         {/* 居中主厨图腾水印 */}
         <div className="absolute inset-0 flex items-center justify-center opacity-25">
-          <ChefHat className="w-8 h-8 text-neutral-400" />
+          <ChefHat className="w-8 h-8 text-[#A8A6A1]" />
         </div>
 
         {/* 左上角用餐模式胶囊骨架 */}
@@ -107,16 +107,16 @@ export const DishCardSkeleton: React.FC<{ index?: number; animate?: boolean }> =
 
         {/* 右上角特色标胶囊骨架 */}
         <div className="absolute top-1.5 right-1.5 z-10 flex items-center gap-1">
-          <div className="h-4 w-12 bg-amber-500/20 backdrop-blur-xs border border-amber-500/30 rounded flex items-center gap-1 px-1">
-            <Flame className="w-2.5 h-2.5 text-amber-400/60" />
-            <div className="h-1.5 w-6 bg-amber-400/40 rounded" />
+          <div className="h-4 w-12 bg-[#c26d00]/20 backdrop-blur-xs border border-[#c26d00]/30 rounded flex items-center gap-1 px-1">
+            <Flame className="w-2.5 h-2.5 text-[#c99b3a]/60" />
+            <div className="h-1.5 w-6 bg-[#c99b3a]/40 rounded" />
           </div>
         </div>
 
         {/* 底部出餐与制作时间骨架 */}
         <div className="absolute bottom-1.5 left-1.5 right-1.5 z-10 flex justify-between items-center">
           <div className="h-4 w-14 bg-black/60 backdrop-blur-xs rounded flex items-center gap-1 px-1.5">
-            <div className="w-1.5 h-1.5 rounded-full bg-emerald-400/60" />
+            <div className="w-1.5 h-1.5 rounded-full bg-[#7fae76]/60" />
             <div className="h-1.5 w-7 bg-white/30 rounded" />
           </div>
           <div className="h-4 w-11 bg-black/60 backdrop-blur-xs rounded flex items-center gap-1 px-1.5">
@@ -137,25 +137,25 @@ export const DishCardSkeleton: React.FC<{ index?: number; animate?: boolean }> =
         <div>
           {/* 中文菜品标题骨架 */}
           <div className="flex items-center justify-between gap-2">
-            <div className="h-3.5 sm:h-4 bg-neutral-200 rounded w-3/4" />
-            <div className="h-3 bg-neutral-100 rounded w-6" />
+            <div className="h-3.5 sm:h-4 bg-[#E2E2DF] rounded w-3/4" />
+            <div className="h-3 bg-[#F6F6F4] rounded w-6" />
           </div>
 
           {/* 英文品名骨架 */}
-          <div className="h-2.5 bg-neutral-100 rounded w-1/2 mt-1.5" />
+          <div className="h-2.5 bg-[#F6F6F4] rounded w-1/2 mt-1.5" />
 
           {/* 优惠标签/阶梯立减计算条骨架 */}
-          <div className="mt-2 mb-1 p-1 bg-amber-50/60 border border-amber-100/70 rounded flex items-center justify-between">
-            <div className="h-2 w-16 bg-amber-200/70 rounded" />
-            <div className="h-2 w-8 bg-amber-200/50 rounded" />
+          <div className="mt-2 mb-1 p-1 bg-[#fdf6e3]/60 border border-[#f7e9c9]/70 rounded flex items-center justify-between">
+            <div className="h-2 w-16 bg-[#ecd9a8]/70 rounded" />
+            <div className="h-2 w-8 bg-[#ecd9a8]/50 rounded" />
           </div>
         </div>
 
         {/* 价格与操作加购区骨架 */}
-        <div className="flex items-center justify-between pt-1.5 border-t border-[#f0f0ee] gap-1.5 min-w-0 mt-1">
+        <div className="flex items-center justify-between pt-1.5 border-t border-[#f6f6f4] gap-1.5 min-w-0 mt-1">
           <div className="flex items-baseline gap-1">
-            <div className="h-4 sm:h-5 bg-neutral-800 rounded w-14" />
-            <div className="h-2.5 bg-neutral-200 rounded w-8 hidden sm:block" />
+            <div className="h-4 sm:h-5 bg-[#37352F] rounded w-14" />
+            <div className="h-2.5 bg-[#E2E2DF] rounded w-8 hidden sm:block" />
           </div>
 
           {/* 加购按钮骨架 */}
@@ -182,7 +182,7 @@ export const DishListRowSkeleton: React.FC<{ index?: number; animate?: boolean }
       initial={animate ? 'initial' : false}
       animate={animate ? 'animate' : undefined}
       variants={organicPenetrationVariants}
-      className="bg-white rounded-xl overflow-hidden shadow-xs border border-[#e2e3e1] flex flex-row items-stretch relative select-none will-change-transform origin-left"
+      className="bg-white rounded-xl overflow-hidden shadow-xs border border-[#e2e2df] flex flex-row items-stretch relative select-none will-change-transform origin-left"
     >
       {/* 穿透光刃（向右冲刺时前端产生的高亮拖尾光晕） */}
       {animate && (
@@ -190,7 +190,7 @@ export const DishListRowSkeleton: React.FC<{ index?: number; animate?: boolean }
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: [0, 0.85, 0], x: [0, 15, 0] }}
           transition={{ delay: index * 0.045 + 0.08, duration: 0.42 }}
-          className="absolute right-0 top-0 bottom-0 w-3 bg-gradient-to-r from-transparent via-amber-400/25 to-amber-500/50 pointer-events-none z-30"
+          className="absolute right-0 top-0 bottom-0 w-3 bg-gradient-to-r from-transparent via-[#c99b3a]/25 to-[#c26d00]/50 pointer-events-none z-30"
         />
       )}
 
@@ -198,7 +198,7 @@ export const DishListRowSkeleton: React.FC<{ index?: number; animate?: boolean }
       <div className="relative w-24 sm:w-32 min-h-[90px] sm:min-h-[100px] bg-[#161616] overflow-hidden shrink-0">
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.09] to-transparent -translate-x-full animate-shimmer" />
         <div className="absolute inset-0 flex items-center justify-center opacity-25">
-          <ChefHat className="w-6 h-6 text-neutral-400" />
+          <ChefHat className="w-6 h-6 text-[#A8A6A1]" />
         </div>
         <div className="absolute top-1 left-1">
           <div className="h-3.5 w-9 bg-white/20 backdrop-blur-xs rounded" />
@@ -218,17 +218,17 @@ export const DishListRowSkeleton: React.FC<{ index?: number; animate?: boolean }
       >
         <div>
           <div className="flex items-center justify-between gap-2">
-            <div className="h-3.5 sm:h-4 bg-neutral-200 rounded w-2/3" />
-            <div className="h-3 bg-amber-500/20 rounded w-12" />
+            <div className="h-3.5 sm:h-4 bg-[#E2E2DF] rounded w-2/3" />
+            <div className="h-3 bg-[#c26d00]/20 rounded w-12" />
           </div>
-          <div className="h-2.5 bg-neutral-100 rounded w-1/3 mt-1.5" />
-          <div className="h-2 bg-neutral-100 rounded w-4/5 mt-1 hidden sm:block" />
+          <div className="h-2.5 bg-[#F6F6F4] rounded w-1/3 mt-1.5" />
+          <div className="h-2 bg-[#F6F6F4] rounded w-4/5 mt-1 hidden sm:block" />
         </div>
 
-        <div className="flex items-center justify-between pt-1 border-t border-[#f0f0ee]">
+        <div className="flex items-center justify-between pt-1 border-t border-[#f6f6f4]">
           <div className="flex items-baseline gap-1">
-            <div className="h-4 sm:h-5 bg-neutral-800 rounded w-14" />
-            <div className="h-2.5 bg-neutral-200 rounded w-8 hidden sm:block" />
+            <div className="h-4 sm:h-5 bg-[#37352F] rounded w-14" />
+            <div className="h-2.5 bg-[#E2E2DF] rounded w-8 hidden sm:block" />
           </div>
           <div className="h-6 w-14 bg-black rounded-lg flex items-center justify-center gap-1 shadow-2xs">
             <div className="w-2 h-2 rounded-full bg-white/50" />

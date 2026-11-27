@@ -275,7 +275,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                 Store Audit & Escrow
               </span>
             </div>
-            <p className="text-[11px] text-[#A8A6A1]">
+            <p className="text-[11px] text-[#8a9096]">
               五大质检维度 · 动态评级 (A/B/C/D) · 限期整改闭环 · 履约保证金奖惩扣罚
             </p>
           </div>
@@ -333,7 +333,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
           <div className="text-xl font-black text-[#111827] tabular-nums mt-0.5">
             {summary.avgScore} <span className="text-xs font-normal">分</span>
           </div>
-          <span className="text-[10px] text-[#A8A6A1] mt-1 block">共 {summary.totalInspections} 次巡检</span>
+          <span className="text-[10px] text-[#8a9096] mt-1 block">共 {summary.totalInspections} 次巡检</span>
         </div>
 
         <div className="p-3 bg-white border border-[#E2E2DF]">
@@ -357,7 +357,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
           <div className="text-base font-black text-[#a01616] tabular-nums mt-0.5">
             ¥{summary.totalPenalties.toFixed(2)}
           </div>
-          <span className="text-[10px] text-[#A8A6A1] mt-1 block">从保证金账户扣除</span>
+          <span className="text-[10px] text-[#8a9096] mt-1 block">从保证金账户扣除</span>
         </div>
 
         <div className="p-3 bg-white border border-[#E2E2DF]">
@@ -365,7 +365,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
           <div className="text-base font-black text-[#174578] tabular-nums mt-0.5">
             ¥{summary.depositBalance.toLocaleString()}
           </div>
-          <span className="text-[10px] text-[#A8A6A1] mt-1 block">应缴门槛: ¥{summary.depositRequired.toLocaleString()}</span>
+          <span className="text-[10px] text-[#8a9096] mt-1 block">应缴门槛: ¥{summary.depositRequired.toLocaleString()}</span>
         </div>
 
         <div className="p-3 bg-white border border-[#E2E2DF]">
@@ -381,7 +381,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
               </span>
             )}
           </div>
-          <span className="text-[10px] text-[#A8A6A1] mt-1 block">履约金安全保障</span>
+          <span className="text-[10px] text-[#8a9096] mt-1 block">履约金安全保障</span>
         </div>
       </div>
 
@@ -523,7 +523,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                       <button
                         type="button"
                         onClick={() => setExpandedCardId(isExpanded ? null : card.id)}
-                        className="p-1 text-[#A8A6A1] hover:text-[#5A5854] cursor-pointer"
+                        className="p-1 text-[#8a9096] hover:text-[#5A5854] cursor-pointer"
                       >
                         {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                       </button>
@@ -535,7 +535,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                     <strong className="text-[#111827] block">现场督导诊断结论:</strong>
                     {card.criticalFindings.map((f, i) => (
                       <p key={i} className="text-[#71767B] flex items-start gap-1">
-                        <span className="text-[#A8A6A1]">•</span>
+                        <span className="text-[#8a9096]">•</span>
                         <span>{f}</span>
                       </p>
                     ))}
@@ -751,7 +751,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                 onChange={(e) => setPenaltyInput(e.target.value)}
                 className="w-full mt-1 p-2 bg-[#FCFCFB] border border-[#D3D1CB] tabular-nums font-bold text-[#881313] text-xs focus:outline-hidden"
               />
-              <p className="text-[10px] text-[#A8A6A1] mt-1">
+              <p className="text-[10px] text-[#8a9096] mt-1">
                 若输入扣罚金额，系统将在提交后自动在加盟商履约保证金账本中扣减对应款项并记录留痕。
               </p>
             </div>
@@ -826,7 +826,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
                     </td>
                     <td className="py-2.5 px-3 text-[#71767B] max-w-xs truncate">{rec.reason}</td>
                     <td className="py-2.5 px-3 text-[#8A9096]">{rec.operator}</td>
-                    <td className="py-2.5 px-3 tabular-nums text-[#A8A6A1]">{rec.createdAt}</td>
+                    <td className="py-2.5 px-3 tabular-nums text-[#8a9096]">{rec.createdAt}</td>
                   </tr>
                 ))}
               </tbody>
@@ -847,7 +847,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
               <button
                 type="button"
                 onClick={() => setRectifyModalCard(null)}
-                className="p-1 text-[#A8A6A1] hover:text-[#5A5854]"
+                className="p-1 text-[#8a9096] hover:text-[#5A5854]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -902,7 +902,7 @@ export const FranchiseAuditTab: React.FC<FranchiseAuditTabProps> = ({ context, s
               <button
                 type="button"
                 onClick={() => setIsReplenishModalOpen(false)}
-                className="p-1 text-[#A8A6A1] hover:text-[#5A5854]"
+                className="p-1 text-[#8a9096] hover:text-[#5A5854]"
               >
                 <X className="w-4 h-4" />
               </button>

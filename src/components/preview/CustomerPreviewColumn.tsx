@@ -88,15 +88,15 @@ export const CustomerPreviewColumn: React.FC<CustomerPreviewColumnProps> = ({ ro
   const embedSrc = `${window.location.origin}/?embed=customer`;
 
   return (
-    <div className="w-[470px] shrink-0 h-full bg-[#ffffff] border-l border-[#e2e3e1] flex flex-col">
+    <div className="w-[470px] shrink-0 h-full bg-[#ffffff] border-l border-[#e2e2df] flex flex-col">
       {/* 列头 */}
-      <div className="shrink-0 h-10 px-2.5 flex items-center gap-2 border-b border-[#e2e3e1] bg-[#f7f7f5]">
+      <div className="shrink-0 h-10 px-2.5 flex items-center gap-2 border-b border-[#e2e2df] bg-[#f7f7f5]">
         <Smartphone className="w-3.5 h-3.5 text-[#185FA5] shrink-0" />
-        <span className="text-[11px] font-bold text-[#1a1c1b] shrink-0">客食端实时预览</span>
+        <span className="text-[11px] font-bold text-[#111827] shrink-0">客食端实时预览</span>
         <select
           value={prefs.previewDevice}
           onChange={(e) => mergeLocalPrefs({ previewDevice: e.target.value })}
-          className="ml-auto text-[11px] font-bold text-[#1a1c1b] bg-[#ffffff] border border-[#d3d1cb] px-1.5 py-1 outline-none focus:border-[#000000] cursor-pointer max-w-[150px]"
+          className="ml-auto text-[11px] font-bold text-[#111827] bg-[#ffffff] border border-[#d3d1cb] px-1.5 py-1 outline-none focus:border-[#000000] cursor-pointer max-w-[150px]"
           title="切换预览机型"
         >
           {DEVICE_PRESETS.map((d) => (
@@ -110,7 +110,7 @@ export const CustomerPreviewColumn: React.FC<CustomerPreviewColumnProps> = ({ ro
           className={`w-7 h-7 flex items-center justify-center border transition-colors cursor-pointer shrink-0 ${
             prefs.previewRotated
               ? 'bg-[#000000] text-white border-[#000000]'
-              : 'text-[#787770] hover:text-[#1a1c1b] hover:bg-[#efefed] border-[#d3d1cb]'
+              : 'text-[#71767b] hover:text-[#111827] hover:bg-[#efefed] border-[#d3d1cb]'
           }`}
           title={prefs.previewRotated ? '切换为竖屏' : '切换为横屏'}
         >
@@ -119,7 +119,7 @@ export const CustomerPreviewColumn: React.FC<CustomerPreviewColumnProps> = ({ ro
         <button
           type="button"
           onClick={() => setIframeKey((k) => k + 1)}
-          className="w-7 h-7 flex items-center justify-center text-[#787770] hover:text-[#1a1c1b] hover:bg-[#efefed] border border-[#d3d1cb] transition-colors cursor-pointer shrink-0"
+          className="w-7 h-7 flex items-center justify-center text-[#71767b] hover:text-[#111827] hover:bg-[#efefed] border border-[#d3d1cb] transition-colors cursor-pointer shrink-0"
           title="刷新预览（重新加载独立会话）"
         >
           <RefreshCw className="w-3.5 h-3.5" />
@@ -127,7 +127,7 @@ export const CustomerPreviewColumn: React.FC<CustomerPreviewColumnProps> = ({ ro
         <button
           type="button"
           onClick={onClose}
-          className="w-7 h-7 flex items-center justify-center text-[#787770] hover:text-[#1a1c1b] hover:bg-[#efefed] border border-[#d3d1cb] transition-colors cursor-pointer shrink-0"
+          className="w-7 h-7 flex items-center justify-center text-[#71767b] hover:text-[#111827] hover:bg-[#efefed] border border-[#d3d1cb] transition-colors cursor-pointer shrink-0"
           title="收起预览列"
         >
           <X className="w-3.5 h-3.5" />
@@ -136,24 +136,24 @@ export const CustomerPreviewColumn: React.FC<CustomerPreviewColumnProps> = ({ ro
 
       {/* 自定义分辨率输入（仅 custom 档） */}
       {prefs.previewDevice === CUSTOM_DEVICE_ID && (
-        <div className="shrink-0 px-2.5 py-1.5 bg-[#f7f7f5] border-b border-[#e2e3e1] flex items-center gap-2">
-          <span className="text-[10px] text-[#787770] font-bold shrink-0">自定义分辨率（280–1024）:</span>
+        <div className="shrink-0 px-2.5 py-1.5 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center gap-2">
+          <span className="text-[10px] text-[#71767b] font-bold shrink-0">自定义分辨率（280–1024）:</span>
           <input
             type="number"
             min={280}
             max={1024}
             value={prefs.previewCustom.width}
             onChange={(e) => mergeLocalPrefs({ previewCustom: { ...prefs.previewCustom, width: parseInt(e.target.value) || 430 } })}
-            className="w-16 px-1.5 py-0.5 text-[11px] font-mono text-center bg-white border border-[#d3d1cb] outline-none focus:border-[#000000]"
+            className="w-16 px-1.5 py-0.5 text-[11px] tabular-nums text-center bg-white border border-[#d3d1cb] outline-none focus:border-[#000000]"
           />
-          <span className="text-[10px] text-[#787770]">×</span>
+          <span className="text-[10px] text-[#71767b]">×</span>
           <input
             type="number"
             min={280}
             max={1024}
             value={prefs.previewCustom.height}
             onChange={(e) => mergeLocalPrefs({ previewCustom: { ...prefs.previewCustom, height: parseInt(e.target.value) || 932 } })}
-            className="w-16 px-1.5 py-0.5 text-[11px] font-mono text-center bg-white border border-[#d3d1cb] outline-none focus:border-[#000000]"
+            className="w-16 px-1.5 py-0.5 text-[11px] tabular-nums text-center bg-white border border-[#d3d1cb] outline-none focus:border-[#000000]"
           />
         </div>
       )}
@@ -169,15 +169,15 @@ export const CustomerPreviewColumn: React.FC<CustomerPreviewColumnProps> = ({ ro
             height: dims.height,
             transform: scale < 1 ? `scale(${scale})` : undefined,
             transformOrigin: 'center center',
-            border: '1px solid #e2e3e1',
+            border: '1px solid #e2e2df',
             background: '#ffffff'
           }}
         />
       </div>
 
       {/* 底部标注 */}
-      <div className="shrink-0 px-2.5 py-1.5 border-t border-[#e2e3e1] bg-[#f7f7f5] flex items-center justify-between">
-        <span className="font-mono text-[9.5px] text-[#9a9a96] truncate">
+      <div className="shrink-0 px-2.5 py-1.5 border-t border-[#e2e2df] bg-[#f7f7f5] flex items-center justify-between">
+        <span className="tabular-nums text-[9.5px] text-[#9a9a96] truncate">
           {dims.label} · {dims.width}×{dims.height}
           {scale < 1 ? ` · 缩放 ${Math.round(scale * 100)}%` : ''}
         </span>

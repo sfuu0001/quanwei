@@ -228,13 +228,13 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
   const cardBorder = isAlert
     ? 'border-[#ba1a1a]/50'
     : takeover.enabled
-      ? 'border-[#006494]/60'
-      : 'border-[#c4c7c8]/40 hover:border-[#006494]/60';
+      ? 'border-[#3f4a5b]/60'
+      : 'border-[#d3d1cb]/40 hover:border-[#3f4a5b]/60';
   const iconTone = isAlert
-    ? 'bg-[#FEE2E2] border-[#ba1a1a]/40 text-[#ba1a1a]'
+    ? 'bg-[#f7dcda] border-[#ba1a1a]/40 text-[#ba1a1a]'
     : takeover.enabled
-      ? 'bg-[#cbe6ff]/40 border-[#006494]/20 text-[#006494]'
-      : 'bg-[#eeeeee] border-[#c4c7c8]/50 text-[#006494]';
+      ? 'bg-[#cbe6ff]/40 border-[#3f4a5b]/20 text-[#3f4a5b]'
+      : 'bg-[#eeeeee] border-[#d3d1cb]/50 text-[#3f4a5b]';
 
   /** 选择器内的设备行（含协议徽章 / 可用态灯 / 命名备注入口） */
   const renderDeviceRow = (d: LinkedPrinterDevice) => {
@@ -248,8 +248,8 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
     return (
       <div key={d.id} className="rounded-[2px]">
         {editingId === d.id ? (
-          <div className="p-2 rounded-[2px] bg-[#f3f3f4] border border-[#006494]/30 space-y-1.5">
-            <div className="text-[10px] font-bold text-[#006494] truncate">
+          <div className="p-2 rounded-[2px] bg-[#f3f3f4] border border-[#3f4a5b]/30 space-y-1.5">
+            <div className="text-[10px] font-bold text-[#3f4a5b] truncate">
               命名与备注 · {d.hardwareName}
             </div>
             <input
@@ -257,27 +257,27 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
               onChange={(e) => setNameDraft(e.target.value.slice(0, DISPLAY_NAME_MAX))}
               placeholder={`显示名（留空沿用硬件名，≤${DISPLAY_NAME_MAX} 字）`}
               style={{ fontSize: '16px' }}
-              className="w-full h-7 px-2 rounded-[2px] border border-[#c4c7c8]/60 bg-white text-[#1a1c1c] focus:outline-none focus:border-[#006494]"
+              className="w-full h-7 px-2 rounded-[2px] border border-[#d3d1cb]/60 bg-white text-[#111827] focus:outline-none focus:border-[#3f4a5b]"
             />
             <input
               value={remarkDraft}
               onChange={(e) => setRemarkDraft(e.target.value.slice(0, REMARK_MAX))}
               placeholder={`备注，如「前台那台，卡纸拍盖子」（≤${REMARK_MAX} 字）`}
               style={{ fontSize: '16px' }}
-              className="w-full h-7 px-2 rounded-[2px] border border-[#c4c7c8]/60 bg-white text-[#1a1c1c] focus:outline-none focus:border-[#006494]"
+              className="w-full h-7 px-2 rounded-[2px] border border-[#d3d1cb]/60 bg-white text-[#111827] focus:outline-none focus:border-[#3f4a5b]"
             />
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setEditingId(null)}
-                className="flex-1 h-6 text-[10px] font-semibold rounded-[2px] border border-[#c4c7c8]/60 bg-white text-[#444748] hover:bg-[#f3f3f4] cursor-pointer"
+                className="flex-1 h-6 text-[10px] font-semibold rounded-[2px] border border-[#d3d1cb]/60 bg-white text-[#5a5854] hover:bg-[#f3f3f4] cursor-pointer"
               >
                 取消
               </button>
               <button
                 type="button"
                 onClick={commitEdit}
-                className="flex-1 h-6 text-[10px] font-semibold rounded-[2px] border border-[#006494] bg-[#cbe6ff] text-[#001e30] hover:bg-[#b3daff] cursor-pointer"
+                className="flex-1 h-6 text-[10px] font-semibold rounded-[2px] border border-[#3f4a5b] bg-[#cbe6ff] text-[#001e30] hover:bg-[#b3daff] cursor-pointer"
               >
                 保存
               </button>
@@ -297,7 +297,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
                 setPickerOpen(false);
               }}
               className={`flex-1 min-w-0 text-left text-[11px] ${
-                usable ? 'cursor-pointer text-[#1a1c1c]' : 'cursor-not-allowed text-[#9aa0a6]'
+                usable ? 'cursor-pointer text-[#111827]' : 'cursor-not-allowed text-[#9aa0a6]'
               }`}
             >
               <span className="flex items-center gap-1.5 min-w-0">
@@ -310,7 +310,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
                 </span>
                 <span
                   className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                    available ? 'bg-[#2C682C]' : 'bg-[#D97706]'
+                    available ? 'bg-[#2b593f]' : 'bg-[#c26d00]'
                   }`}
                   title={
                     available
@@ -332,7 +332,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
               {d.lastHandshake && (
                 <span
                   className={`block text-[9px] truncate ${
-                    d.lastHandshake.ok ? 'text-[#2C682C]' : 'text-[#B45309]'
+                    d.lastHandshake.ok ? 'text-[#2b593f]' : 'text-[#B45309]'
                   }`}
                 >
                   最近握手 {d.lastHandshake.ok ? '成功' : '失败'}
@@ -352,7 +352,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
                   if (newId) setSel({ kind: 'station', stationId: newId });
                 }}
                 title="为它新建虚拟接口并纳入分单规则；之后即可被接管"
-                className="h-6 px-1.5 shrink-0 rounded-[2px] border border-[#006494]/40 bg-white text-[#006494] hover:bg-[#cbe6ff]/40 text-[10px] font-bold flex items-center gap-0.5 cursor-pointer whitespace-nowrap"
+                className="h-6 px-1.5 shrink-0 rounded-[2px] border border-[#3f4a5b]/40 bg-white text-[#3f4a5b] hover:bg-[#cbe6ff]/40 text-[10px] font-bold flex items-center gap-0.5 cursor-pointer whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-[12px]">link</span>
                 绑定
@@ -363,7 +363,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
                 type="button"
                 onClick={() => onUnbindStations(refs.map((r) => r.id))}
                 title={`解绑：${refs.map((r) => r.name).join(' / ')} —— 解绑后它们变为「未指定去向」，分单规则保留`}
-                className="h-6 px-1.5 shrink-0 rounded-[2px] border border-[#ba1a1a]/40 bg-white text-[#ba1a1a] hover:bg-[#FEF2F2] text-[10px] font-bold flex items-center gap-0.5 cursor-pointer whitespace-nowrap"
+                className="h-6 px-1.5 shrink-0 rounded-[2px] border border-[#ba1a1a]/40 bg-white text-[#ba1a1a] hover:bg-[#fdf0ef] text-[10px] font-bold flex items-center gap-0.5 cursor-pointer whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-[12px]">link_off</span>
                 解绑{refs.length > 1 ? `(${refs.length})` : ''}
@@ -374,7 +374,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
                 type="button"
                 onClick={() => onRehandshake(d)}
                 title="重新握手（真实探测；蓝牙/USB/串口需在配对弹窗中重新授权）"
-                className="w-6 h-6 shrink-0 rounded-[2px] border border-[#c4c7c8]/50 bg-white text-[#5f6368] hover:text-[#006494] hover:border-[#006494] flex items-center justify-center cursor-pointer"
+                className="w-6 h-6 shrink-0 rounded-[2px] border border-[#d3d1cb]/50 bg-white text-[#5f6368] hover:text-[#3f4a5b] hover:border-[#3f4a5b] flex items-center justify-center cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[13px]">
                   published_with_changes
@@ -385,7 +385,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
               type="button"
               onClick={() => startEdit(d)}
               title="命名与备注"
-              className="w-6 h-6 shrink-0 rounded-[2px] border border-[#c4c7c8]/50 bg-white text-[#5f6368] hover:text-[#006494] hover:border-[#006494] flex items-center justify-center cursor-pointer"
+              className="w-6 h-6 shrink-0 rounded-[2px] border border-[#d3d1cb]/50 bg-white text-[#5f6368] hover:text-[#3f4a5b] hover:border-[#3f4a5b] flex items-center justify-center cursor-pointer"
             >
               <span className="material-symbols-outlined text-[13px]">edit</span>
             </button>
@@ -407,7 +407,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
           >
             <span className="material-symbols-outlined text-[20px]">alt_route</span>
             {takeover.enabled && !isAlert && (
-              <span className="absolute inset-0 rounded-full border border-[#006494] anim-radar-ping pointer-events-none" />
+              <span className="absolute inset-0 rounded-full border border-[#3f4a5b] anim-radar-ping pointer-events-none" />
             )}
             {isAlert && (
               <span className="absolute -top-1 -right-1 flex h-3 w-3">
@@ -418,30 +418,30 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="font-['Space_Grotesk'] text-[15px] font-bold text-[#1a1c1c] truncate">
+              <span className="font-['Space_Grotesk'] text-[15px] font-bold text-[#111827] truncate">
                 单机接管总控
               </span>
-              <span className="px-1.5 py-0.5 rounded-[2px] bg-[#e8e8e8] text-[#1a1c1c] text-[10px] font-bold shrink-0">
+              <span className="px-1.5 py-0.5 rounded-[2px] bg-[#e8e8e8] text-[#111827] text-[10px] font-bold shrink-0">
                 TAKEOVER
               </span>
             </div>
-            <span className="text-[11px] text-[#444748]">
+            <span className="text-[11px] text-[#5a5854]">
               打烊 / 机器故障时，把全部虚拟打印接口的出单统一收纳到这一个
             </span>
           </div>
         </div>
         {isAlert ? (
-          <span className="inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#FEE2E2] text-[#ba1a1a] border border-[#ba1a1a]/40 anim-pulse-badge shrink-0">
+          <span className="inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#f7dcda] text-[#ba1a1a] border border-[#ba1a1a]/40 anim-pulse-badge shrink-0">
             <span className="w-1.5 h-1.5 rounded-full bg-[#ba1a1a]" />
             告警
           </span>
         ) : takeover.enabled ? (
-          <span className="inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#cbe6ff] text-[#001e30] border border-[#006494]/30 shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#006494] anim-pulse-badge" />
+          <span className="inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#cbe6ff] text-[#001e30] border border-[#3f4a5b]/30 shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#3f4a5b] anim-pulse-badge" />
             接管中
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#eeeeee] text-[#5f6368] border border-[#c4c7c8]/50 shrink-0">
+          <span className="inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded-[2px] text-[10px] font-semibold bg-[#eeeeee] text-[#5f6368] border border-[#d3d1cb]/50 shrink-0">
             未启用
           </span>
         )}
@@ -457,18 +457,18 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
       {/* ══════════════ 双栏主体 ══════════════ */}
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] gap-3 lg:h-[256px]">
         {/* 左：舞台 */}
-        <div className="relative w-full h-[200px] lg:h-full bg-gradient-to-b from-[#fafbfc] to-[#f2f4f6] border border-[#c4c7c8]/40 rounded-[3px] p-3 flex flex-col justify-between items-center overflow-hidden shadow-2xs select-none">
-          <div className="absolute inset-0 bg-[radial-gradient(#c4c7c8_1px,transparent_1px)] [background-size:12px_12px] opacity-40 pointer-events-none" />
+        <div className="relative w-full h-[200px] lg:h-full bg-gradient-to-b from-[#fafbfc] to-[#f2f4f6] border border-[#d3d1cb]/40 rounded-[3px] p-3 flex flex-col justify-between items-center overflow-hidden shadow-2xs select-none">
+          <div className="absolute inset-0 bg-[radial-gradient(#d3d1cb_1px,transparent_1px)] [background-size:12px_12px] opacity-40 pointer-events-none" />
           <div className="w-full flex items-center justify-between text-[10px] z-10">
-            <span className="flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] bg-white border border-[#c4c7c8]/40 text-[#444748] font-semibold">
+            <span className="flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] bg-white border border-[#d3d1cb]/40 text-[#5a5854] font-semibold">
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  isAlert ? 'bg-[#ba1a1a]' : takeover.enabled ? 'bg-[#006494]' : 'bg-[#c4c7c8]'
+                  isAlert ? 'bg-[#ba1a1a]' : takeover.enabled ? 'bg-[#3f4a5b]' : 'bg-[#d3d1cb]'
                 }`}
               />
               分单规则层
             </span>
-            <span className="text-[#006494] font-semibold bg-[#cbe6ff]/40 px-1.5 py-0.5 rounded-[2px] border border-[#006494]/20 flex items-center gap-1">
+            <span className="text-[#3f4a5b] font-semibold bg-[#cbe6ff]/40 px-1.5 py-0.5 rounded-[2px] border border-[#3f4a5b]/20 flex items-center gap-1">
               <span className="material-symbols-outlined text-[11px] anim-pulse-badge">
                 account_tree
               </span>
@@ -477,20 +477,20 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
           </div>
 
           <div className="flex flex-col items-center justify-center my-auto relative z-10">
-            <div className="relative w-28 h-24 rounded-xl bg-white border-2 border-[#c4c7c8]/60 shadow-md flex items-center justify-center overflow-hidden">
+            <div className="relative w-28 h-24 rounded-xl bg-white border-2 border-[#d3d1cb]/60 shadow-md flex items-center justify-center overflow-hidden">
               <div className="absolute top-1.5 inset-x-3 h-2 bg-[#2d3135] rounded-xs" />
               <div className="flex flex-col items-center">
                 <span
                   className={`material-symbols-outlined text-[34px] ${
-                    isAlert ? 'text-[#ba1a1a]' : 'text-[#006494]'
+                    isAlert ? 'text-[#ba1a1a]' : 'text-[#3f4a5b]'
                   }`}
                 >
                   {takeover.enabled ? 'sync_alt' : 'alt_route'}
                 </span>
                 {takeover.enabled && !isAlert && (
                   <>
-                    <span className="absolute bottom-1 inset-x-4 h-0.5 bg-[#006494] anim-pulse-badge" />
-                    <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#006494] anim-radar-wave" />
+                    <span className="absolute bottom-1 inset-x-4 h-0.5 bg-[#3f4a5b] anim-pulse-badge" />
+                    <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#3f4a5b] anim-radar-wave" />
                   </>
                 )}
               </div>
@@ -500,7 +500,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
                 <div
                   key={master.id}
                   className={`text-[13px] font-bold leading-tight ${
-                    isAlert ? 'text-[#ba1a1a]' : 'text-[#006494]'
+                    isAlert ? 'text-[#ba1a1a]' : 'text-[#3f4a5b]'
                   }`}
                   aria-label={`被 ${masterDevice ? deviceLabel(masterDevice) : master.name} 接管中`}
                 >
@@ -512,7 +512,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
                   />
                 </div>
               ) : (
-                <div className="text-[12px] font-bold text-[#1a1c1c] leading-tight">
+                <div className="text-[12px] font-bold text-[#111827] leading-tight">
                   全部品类订单统一收纳
                 </div>
               )}
@@ -526,20 +526,20 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
             </div>
           </div>
 
-          <div className="w-full flex items-center justify-between pt-2 border-t border-[#c4c7c8]/30 text-[10px] z-10">
-            <span className="text-[#444748]">
+          <div className="w-full flex items-center justify-between pt-2 border-t border-[#d3d1cb]/30 text-[10px] z-10">
+            <span className="text-[#5a5854]">
               {takeover.enabled ? (
                 <>
-                  已收纳: <b className="text-[#1a1c1c]">{takenOverCount}</b> 个虚拟接口
+                  已收纳: <b className="text-[#111827]">{takenOverCount}</b> 个虚拟接口
                 </>
               ) : (
                 <>
-                  在线接口: <b className="text-[#1a1c1c]">{onlineStations.length}</b> /{' '}
+                  在线接口: <b className="text-[#111827]">{onlineStations.length}</b> /{' '}
                   {stations.length}
                 </>
               )}
             </span>
-            <span className="flex items-center gap-1 px-2.5 py-0.5 bg-white border border-[#006494]/30 rounded-full text-[#006494] font-semibold shadow-2xs">
+            <span className="flex items-center gap-1 px-2.5 py-0.5 bg-white border border-[#3f4a5b]/30 rounded-full text-[#3f4a5b] font-semibold shadow-2xs">
               <span className="material-symbols-outlined text-[11px]">rule</span>
               <span>{takeover.enabled ? '规则已合并' : '按品类分流'}</span>
             </span>
@@ -550,8 +550,8 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
         <div className="flex flex-col justify-between gap-2">
           {takeover.enabled ? (
             <>
-              <div className="rounded-[3px] border border-[#c4c7c8]/40 bg-[#f3f3f4]/60 p-2 space-y-1.5">
-                <div className="flex items-center justify-between text-[10px] text-[#444748]">
+              <div className="rounded-[3px] border border-[#d3d1cb]/40 bg-[#f3f3f4]/60 p-2 space-y-1.5">
+                <div className="flex items-center justify-between text-[10px] text-[#5a5854]">
                   <span>收纳目标</span>
                   <span className="flex items-center gap-1">
                     {masterDevice && (
@@ -565,17 +565,17 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
                     )}
                     <span
                       className={`px-1.5 py-0.5 rounded-[2px] font-semibold ${
-                        masterUnbound ? 'bg-[#FEF3C7] text-[#92400E]' : 'bg-[#EEF7EE] text-[#2C682C]'
+                        masterUnbound ? 'bg-[#f7e9c9] text-[#92400E]' : 'bg-[#EEF7EE] text-[#2b593f]'
                       }`}
                     >
                       {masterUnbound ? '未绑定真实机' : '已绑定真实机'}
                     </span>
                   </span>
                 </div>
-                <div className="text-[12px] font-bold text-[#1a1c1c] truncate">
+                <div className="text-[12px] font-bold text-[#111827] truncate">
                   {masterDevice ? deviceLabel(masterDevice) : master?.name || '—'}
                 </div>
-                <div className="text-[10px] text-[#444748] truncate">
+                <div className="text-[10px] text-[#5a5854] truncate">
                   {masterDevice ? deviceAddress(masterDevice) : '—'}
                   {' · '}
                   {master?.categoriesHandled?.includes('all')
@@ -600,7 +600,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
                     setConfirming(false);
                     setPickerOpen(true);
                   }}
-                  className="flex-1 h-7 text-[11px] font-semibold rounded-[3px] border border-[#c4c7c8]/60 bg-white text-[#444748] hover:bg-[#f3f3f4] transition-colors cursor-pointer disabled:opacity-50"
+                  className="flex-1 h-7 text-[11px] font-semibold rounded-[3px] border border-[#d3d1cb]/60 bg-white text-[#5a5854] hover:bg-[#f3f3f4] transition-colors cursor-pointer disabled:opacity-50"
                   title="更换收纳目标（立即切换）"
                 >
                   更换收纳接口
@@ -608,7 +608,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
                 <button
                   type="button"
                   onClick={handleDisable}
-                  className="flex-1 h-7 text-[11px] font-semibold rounded-[3px] border border-[#ba1a1a]/40 bg-white text-[#ba1a1a] hover:bg-[#FEF2F2] transition-colors cursor-pointer"
+                  className="flex-1 h-7 text-[11px] font-semibold rounded-[3px] border border-[#ba1a1a]/40 bg-white text-[#ba1a1a] hover:bg-[#fdf0ef] transition-colors cursor-pointer"
                   title="解除接管，各虚拟接口恢复按品类分流"
                 >
                   解除接管
@@ -617,32 +617,32 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
             </>
           ) : confirming ? (
             <>
-              <div className="rounded-[3px] bg-[#FFFBEB] border border-[#D97706]/40 p-2">
+              <div className="rounded-[3px] bg-[#fdf6e3] border border-[#c26d00]/40 p-2">
                 <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#B45309]">
                   <span className="material-symbols-outlined text-[14px]">warning</span>
                   请确认这次接管
                 </div>
-                <p className="mt-1 text-[11px] leading-relaxed text-[#444748]">
+                <p className="mt-1 text-[11px] leading-relaxed text-[#5a5854]">
                   开启后，全部虚拟打印接口的出单将统一收纳到
-                  <b className="text-[#1a1c1c]">
+                  <b className="text-[#111827]">
                     {draftDevice ? deviceLabel(draftDevice) : draftStation?.name}
                   </b>
-                  ，其余 <b className="text-[#1a1c1c]">{Math.max(0, stations.length - 1)} 个</b>
-                  接口暂停接单。本操作作用于<b className="text-[#1a1c1c]">分单规则层</b>。
+                  ，其余 <b className="text-[#111827]">{Math.max(0, stations.length - 1)} 个</b>
+                  接口暂停接单。本操作作用于<b className="text-[#111827]">分单规则层</b>。
                 </p>
               </div>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setConfirming(false)}
-                  className="flex-1 h-7 text-[11px] font-semibold rounded-[3px] border border-[#c4c7c8]/60 bg-white text-[#444748] hover:bg-[#f3f3f4] transition-colors cursor-pointer"
+                  className="flex-1 h-7 text-[11px] font-semibold rounded-[3px] border border-[#d3d1cb]/60 bg-white text-[#5a5854] hover:bg-[#f3f3f4] transition-colors cursor-pointer"
                 >
                   取消
                 </button>
                 <button
                   type="button"
                   onClick={handleEnable}
-                  className="flex-1 h-7 text-[11px] font-semibold rounded-[3px] border border-[#006494] bg-[#cbe6ff] text-[#001e30] hover:bg-[#b3daff] transition-colors cursor-pointer"
+                  className="flex-1 h-7 text-[11px] font-semibold rounded-[3px] border border-[#3f4a5b] bg-[#cbe6ff] text-[#001e30] hover:bg-[#b3daff] transition-colors cursor-pointer"
                 >
                   确认开启接管
                 </button>
@@ -651,7 +651,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
           ) : (
             <>
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-[10px] text-[#444748]">
+                <div className="flex items-center justify-between text-[10px] text-[#5a5854]">
                   <span>收纳接口</span>
                   <span className="tabular-nums">已链接设备 {devices.length} 台</span>
                 </div>
@@ -660,7 +660,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
                     type="button"
                     disabled={devices.length === 0 && orphanStations.length === 0}
                     onClick={() => setPickerOpen((v) => !v)}
-                    className="w-full h-7 px-2 flex items-center justify-between gap-2 rounded-[3px] border border-[#c4c7c8]/60 bg-white text-[11px] text-[#1a1c1c] hover:border-[#006494] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full h-7 px-2 flex items-center justify-between gap-2 rounded-[3px] border border-[#d3d1cb]/60 bg-white text-[11px] text-[#111827] hover:border-[#3f4a5b] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <span className="truncate">
                       {draftDevice
@@ -691,7 +691,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
                                 setPickerOpen(false);
                                 onOpenScan();
                               }}
-                              className="w-full h-7 rounded-[2px] border border-[#006494] bg-[#cbe6ff] text-[#001e30] text-[11px] font-semibold hover:bg-[#b3daff] cursor-pointer"
+                              className="w-full h-7 rounded-[2px] border border-[#3f4a5b] bg-[#cbe6ff] text-[#001e30] text-[11px] font-semibold hover:bg-[#b3daff] cursor-pointer"
                             >
                               ＋ 扫描并链接新设备
                             </button>
@@ -703,7 +703,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
 
                       {orphanStations.length > 0 && (
                         <>
-                          <div className="px-2 py-1 mt-1 text-[10px] text-[#5f6368] font-semibold border-t border-[#c4c7c8]/40">
+                          <div className="px-2 py-1 mt-1 text-[10px] text-[#5f6368] font-semibold border-t border-[#d3d1cb]/40">
                             未绑定设备的虚拟接口
                           </div>
                           {orphanStations.map((s) => (
@@ -734,23 +734,23 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
               </div>
 
               {needBind ? (
-                <div className="rounded-[3px] border border-[#D97706]/40 bg-[#FFFBEB] px-2 py-1.5 text-[10px] text-[#444748] leading-relaxed">
-                  该设备<b className="text-[#1a1c1c]">尚未加入分单规则</b>
+                <div className="rounded-[3px] border border-[#c26d00]/40 bg-[#fdf6e3] px-2 py-1.5 text-[10px] text-[#5a5854] leading-relaxed">
+                  该设备<b className="text-[#111827]">尚未加入分单规则</b>
                   （没有虚拟接口引用它）。需先为它新建一个虚拟接口，才能作为收纳目标。
                   {onBindDevice && (
                     <button
                       type="button"
                       onClick={doBindAndEnable}
-                      className="mt-1 w-full h-6 rounded-[2px] border border-[#D97706] bg-white text-[#92400E] text-[10px] font-semibold hover:bg-[#FEF3C7] cursor-pointer"
+                      className="mt-1 w-full h-6 rounded-[2px] border border-[#c26d00] bg-white text-[#92400E] text-[10px] font-semibold hover:bg-[#f7e9c9] cursor-pointer"
                     >
                       为它新建虚拟接口
                     </button>
                   )}
                 </div>
               ) : (
-                <div className="rounded-[3px] border border-[#c4c7c8]/40 bg-[#f3f3f4]/60 px-2 py-1.5 text-[10px] text-[#444748] leading-relaxed">
-                  收纳范围 <b className="text-[#1a1c1c]">全部订单</b> · 解除方式{' '}
-                  <b className="text-[#1a1c1c]">仅手动</b>
+                <div className="rounded-[3px] border border-[#d3d1cb]/40 bg-[#f3f3f4]/60 px-2 py-1.5 text-[10px] text-[#5a5854] leading-relaxed">
+                  收纳范围 <b className="text-[#111827]">全部订单</b> · 解除方式{' '}
+                  <b className="text-[#111827]">仅手动</b>
                   {sel && !canEnable && (
                     <span className="block text-[#B45309] font-semibold mt-0.5">
                       所选设备离线或需重新授权，无法作为收纳目标
@@ -776,8 +776,8 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
                 }
                 className={`w-full h-8 text-[11px] font-semibold rounded-[3px] border transition-colors flex items-center justify-center gap-1.5 ${
                   canEnable
-                    ? 'border-[#006494] bg-[#cbe6ff] text-[#001e30] hover:bg-[#b3daff] cursor-pointer'
-                    : 'border-[#c4c7c8]/60 bg-[#f3f3f4] text-[#9aa0a6] cursor-not-allowed'
+                    ? 'border-[#3f4a5b] bg-[#cbe6ff] text-[#001e30] hover:bg-[#b3daff] cursor-pointer'
+                    : 'border-[#d3d1cb]/60 bg-[#f3f3f4] text-[#9aa0a6] cursor-not-allowed'
                 }`}
               >
                 <span className="material-symbols-outlined text-[15px]">power_settings_new</span>
@@ -790,7 +790,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
 
       {/* 接管中更换目标的浮层 */}
       {takeover.enabled && pickerOpen && (
-        <div className="absolute z-50 left-3 right-3 bottom-3 rounded-[3px] border border-[#c4c7c8]/70 bg-white shadow-xl p-1 max-h-56 overflow-y-auto pcv2-scroll">
+        <div className="absolute z-50 left-3 right-3 bottom-3 rounded-[3px] border border-[#d3d1cb]/70 bg-white shadow-xl p-1 max-h-56 overflow-y-auto pcv2-scroll">
           <div className="px-2 py-1 text-[10px] text-[#5f6368] font-semibold">
             选择新的收纳目标（立即切换）
           </div>
@@ -812,7 +812,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
                 }}
                 className={`w-full px-2 py-1.5 rounded-[2px] text-left text-[11px] flex items-center justify-between gap-2 transition-colors ${
                   usable
-                    ? 'text-[#1a1c1c] hover:bg-[#cbe6ff] cursor-pointer'
+                    ? 'text-[#111827] hover:bg-[#cbe6ff] cursor-pointer'
                     : 'text-[#9aa0a6] cursor-not-allowed'
                 } ${current ? 'bg-[#cbe6ff] font-bold' : ''}`}
               >
@@ -825,7 +825,7 @@ export const TakeoverMasterCard: React.FC<TakeoverMasterCardProps> = ({
                   >
                     {PROTOCOL_META[d.protocol].short}
                   </span>
-                  {current && <span className="text-[9px] text-[#006494]">当前</span>}
+                  {current && <span className="text-[9px] text-[#3f4a5b]">当前</span>}
                   {!st && <span className="text-[9px] text-[#B45309]">未加入分单规则</span>}
                 </span>
               </button>

@@ -170,7 +170,7 @@ export const DishMediaCarousel: React.FC<Props> = ({ dish, alt = '', variant = '
               </>
             ) : (
               failed[i] ? (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-neutral-300">
+                <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-[#D3D1CB]">
                   <ImageOff className="h-6 w-6" />
                   <span className="text-[10px]">图片加载失败</span>
                 </div>

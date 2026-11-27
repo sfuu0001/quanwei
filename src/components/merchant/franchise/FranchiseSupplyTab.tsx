@@ -177,7 +177,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
       {/* Order List */}
       <div className="space-y-3">
         {filteredOrders.length === 0 ? (
-          <div className="p-8 text-center text-[#A8A6A1] bg-white border border-[#E2E2DF]">
+          <div className="p-8 text-center text-[#8a9096] bg-white border border-[#E2E2DF]">
             暂无匹配的中央仓订货单记录
           </div>
         ) : (
@@ -241,16 +241,16 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
 
                   <div className="space-y-1.5 border-t md:border-t-0 md:border-l border-[#E2E2DF] pt-2 md:pt-0 md:pl-4">
                     <div className="text-[#71767B]">
-                      <span className="text-[#A8A6A1]">停泊收货地址: </span>
+                      <span className="text-[#8a9096]">停泊收货地址: </span>
                       <span className="font-medium text-[#111827]">{order.deliveryAddress}</span>
                     </div>
                     {order.trackingNo && (
                       <div className="text-[#71767B] tabular-nums">
-                        <span className="text-[#A8A6A1]">冷链物流单号: </span>
+                        <span className="text-[#8a9096]">冷链物流单号: </span>
                         <span className="font-bold text-[#174578]">{order.trackingNo}</span>
                       </div>
                     )}
-                    <div className="text-[#A8A6A1] tabular-nums text-[11px]">
+                    <div className="text-[#8a9096] tabular-nums text-[11px]">
                       提交时间: {order.createdAt}
                       {order.deliveredAt && ` | 签收时间: ${order.deliveredAt}`}
                     </div>
@@ -297,7 +297,7 @@ export const FranchiseSupplyTab: React.FC<FranchiseSupplyTabProps> = ({ context,
               <button
                 type="button"
                 onClick={() => setIsNewOrderModalOpen(false)}
-                className="text-[#A8A6A1] hover:text-[#5A5854] cursor-pointer"
+                className="text-[#8a9096] hover:text-[#5A5854] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

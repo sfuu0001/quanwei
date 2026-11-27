@@ -39,19 +39,19 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-2.5 animate-intro-up pb-6 text-[#1a1c1b]">
+    <div className="flex flex-col gap-2.5 animate-intro-up pb-6 text-[#111827]">
       {/* 1. 顶部紧凑调度工具区 (单手触达微胶囊) */}
-      <section className="flex flex-col gap-2 bg-white rounded-[6px] border border-[#d1d5db] p-2.5 shadow-2xs">
+      <section className="flex flex-col gap-2 bg-white rounded-[6px] border border-[#d3d1cb] p-2.5 shadow-2xs">
         {/* 搜索 & 快速输入 */}
         <div className="flex items-center gap-1.5">
-          <div className="flex-1 flex items-center bg-[#FAF9F7] h-8.5 px-2.5 rounded-[4px] border border-[#cbd5e1] focus-within:border-[#006494] focus-within:bg-white transition-all">
-            <span className="material-symbols-outlined text-[#64748b] text-[16px] shrink-0">search</span>
+          <div className="flex-1 flex items-center bg-[#FAF9F7] h-8.5 px-2.5 rounded-[4px] border border-[#d3d1cb] focus-within:border-[#3f4a5b] focus-within:bg-white transition-all">
+            <span className="material-symbols-outlined text-[#71767b] text-[16px] shrink-0">search</span>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="单号 / 渠道 / 手机号尾号..."
-              className="w-full bg-transparent border-0 outline-none text-[11.5px] text-[#0f172a] px-1.5 placeholder:text-[#94a3b8]"
+              className="w-full bg-transparent border-0 outline-none text-[11.5px] text-[#111827] px-1.5 placeholder:text-[#8a9096]"
             />
             <button
               type="button"
@@ -59,7 +59,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
                 sound.playTick();
                 onOpenCameraScanner?.();
               }}
-              className="text-[#64748b] hover:text-[#006494] p-0.5 cursor-pointer"
+              className="text-[#71767b] hover:text-[#3f4a5b] p-0.5 cursor-pointer"
               title="扫码"
             >
               <span className="material-symbols-outlined text-[16px]">qr_code_scanner</span>
@@ -71,7 +71,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
               sound.playTick();
               showToast('已展开高级多维筛选过滤器');
             }}
-            className="h-8.5 px-2.5 bg-[#FAF9F7] hover:bg-white text-[#334155] border border-[#cbd5e1] rounded-[4px] flex items-center justify-center cursor-pointer shadow-2xs"
+            className="h-8.5 px-2.5 bg-[#FAF9F7] hover:bg-white text-[#37352f] border border-[#d3d1cb] rounded-[4px] flex items-center justify-center cursor-pointer shadow-2xs"
             title="高级检索"
           >
             <span className="material-symbols-outlined text-[16px]">filter_list</span>
@@ -81,16 +81,16 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
         {/* 聚合统计指标与硬件播报控制胶囊 */}
         <div className="flex items-center justify-between gap-1.5">
           {/* 营收指标微芯片 */}
-          <div className="flex items-center gap-1.5 bg-[#FAF9F7] px-2 py-1 rounded-[4px] border border-[#e2e8f0] min-w-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#059669] shrink-0" />
-            <span className="tabular-nums text-[9px] text-[#64748b] uppercase shrink-0">今日流水</span>
-            <span className="tabular-nums text-[11px] text-[#0f172a] font-bold truncate">
+          <div className="flex items-center gap-1.5 bg-[#FAF9F7] px-2 py-1 rounded-[4px] border border-[#e2e2df] min-w-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f] shrink-0" />
+            <span className="tabular-nums text-[9px] text-[#71767b] uppercase shrink-0">今日流水</span>
+            <span className="tabular-nums text-[11px] text-[#111827] font-bold truncate">
               <CashRegisterTicker value="7笔 · ¥1,081.00" />
             </span>
           </div>
 
           {/* 硬件微控开关胶囊 */}
-          <div className="flex items-center gap-1 bg-[#FAF9F7] p-0.5 rounded-[4px] border border-[#e2e8f0] shrink-0">
+          <div className="flex items-center gap-1 bg-[#FAF9F7] p-0.5 rounded-[4px] border border-[#e2e2df] shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -100,11 +100,11 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
               }}
               className={`flex items-center gap-1 px-1.5 py-0.5 rounded-[3px] text-[10px] font-bold cursor-pointer transition-colors ${
                 isVoiceActive
-                  ? 'bg-white text-[#059669] shadow-2xs border border-[#c4dcbc]'
-                  : 'text-[#A8A6A1] hover:text-[#71767B]'
+                  ? 'bg-white text-[#2b593f] shadow-2xs border border-[#c4dcbc]'
+                  : 'text-[#8a9096] hover:text-[#71767B]'
               }`}
             >
-              <span className="material-symbols-outlined text-[12px] text-[#059669]">
+              <span className="material-symbols-outlined text-[12px] text-[#2b593f]">
                 {isVoiceActive ? 'volume_up' : 'volume_off'}
               </span>
               <span>{isVoiceActive ? '播报中' : '已静音'}</span>
@@ -119,11 +119,11 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
               }}
               className={`flex items-center gap-1 px-1.5 py-0.5 rounded-[3px] text-[10px] font-bold cursor-pointer transition-colors ${
                 isAutoAccept
-                  ? 'bg-[#edf3ec] text-[#047857] border border-[#a3c79a]'
+                  ? 'bg-[#edf3ec] text-[#244c35] border border-[#a3c79a]'
                   : 'bg-[#F6F6F4] text-[#8A9096]'
               }`}
             >
-              <span className={`w-1.5 h-1.5 rounded-full ${isAutoAccept ? 'bg-[#059669] animate-ping' : 'bg-[#A8A6A1]'}`} />
+              <span className={`w-1.5 h-1.5 rounded-full ${isAutoAccept ? 'bg-[#2b593f] animate-ping' : 'bg-[#8a9096]'}`} />
               <span>{isAutoAccept ? '自动接单' : '手动确认'}</span>
             </button>
           </div>
@@ -131,18 +131,18 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
       </section>
 
       {/* 2. 硬件扫码核销快捷横幅 (Clean Modern POS HUD Bar) */}
-      <section className="bg-white text-[#37352F] p-2.5 rounded-[6px] shadow-2xs flex items-center justify-between gap-2 border border-[#d1d5db]">
+      <section className="bg-white text-[#37352F] p-2.5 rounded-[6px] shadow-2xs flex items-center justify-between gap-2 border border-[#d3d1cb]">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-8 h-8 rounded-[4px] bg-[#f0f9ff] text-[#006494] border border-[#bae6fd] flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-[#006494] text-[18px]">barcode_reader</span>
+          <div className="w-8 h-8 rounded-[4px] bg-[#f0f9ff] text-[#3f4a5b] border border-[#c9d8ec] flex items-center justify-center shrink-0">
+            <span className="material-symbols-outlined text-[#3f4a5b] text-[18px]">barcode_reader</span>
           </div>
           <div className="flex flex-col min-w-0 leading-tight">
             <div className="flex items-center gap-1">
-              <span className="tabular-nums text-[8.5px] text-[#006494] uppercase tracking-wider font-bold">SCANNER_BUS</span>
-              <span className="w-1 h-1 rounded-full bg-[#059669]" />
+              <span className="tabular-nums text-[8.5px] text-[#3f4a5b] uppercase tracking-wider font-bold">SCANNER_BUS</span>
+              <span className="w-1 h-1 rounded-full bg-[#2b593f]" />
               <span className="tabular-nums text-[8.5px] text-[#8A9096] truncate">HID扫码枪就绪</span>
             </div>
-            <span className="font-bold text-[12.5px] text-[#0f172a] truncate">快速提货 · 扫码核销</span>
+            <span className="font-bold text-[12.5px] text-[#111827] truncate">快速提货 · 扫码核销</span>
           </div>
         </div>
 
@@ -153,7 +153,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
               sound.playLockerBeep();
               onOpenPickupVerify?.();
             }}
-            className="h-7 px-2.5 bg-[#f0f9ff] hover:bg-[#e0f2fe] text-[#006494] border border-[#bae6fd] text-[10.5px] font-bold flex items-center gap-1 rounded-[3px] transition-colors cursor-pointer shadow-2xs"
+            className="h-7 px-2.5 bg-[#f0f9ff] hover:bg-[#eef3fa] text-[#3f4a5b] border border-[#c9d8ec] text-[10.5px] font-bold flex items-center gap-1 rounded-[3px] transition-colors cursor-pointer shadow-2xs"
           >
             <span className="material-symbols-outlined text-[13px]">dialpad</span>
             <span>4位直录</span>
@@ -178,7 +178,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
           { key: 'all' as const, label: '全部订单', count: 7, badgeColor: 'bg-white/20 text-white' },
           { key: 'pending' as const, label: '待接单确认', count: 0, badgeColor: 'bg-[#E2E2DF] text-[#71767B]' },
           { key: 'kds' as const, label: '制作中 KDS', count: 4, badgeColor: 'bg-[#f7e9c9] text-[#7a4200]' },
-          { key: 'pickup' as const, label: '待取/专送', count: 2, badgeColor: 'bg-[#dbe6f5] text-[#006494]' },
+          { key: 'pickup' as const, label: '待取/专送', count: 2, badgeColor: 'bg-[#dbe6f5] text-[#3f4a5b]' },
           { key: 'refund' as const, label: '退单审核', count: 1, badgeColor: 'bg-[#f7dcda] text-[#881313]' },
           { key: 'done' as const, label: '已完成', count: 1, badgeColor: 'bg-[#F6F6F4] text-[#71767B]' },
         ].map((tab) => {
@@ -193,8 +193,8 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
               }}
               className={`shrink-0 px-2.5 py-1 rounded-[4px] font-bold text-[10.5px] flex items-center gap-1 cursor-pointer transition-all ${
                 isActive
-                  ? 'bg-[#006494] text-white border border-[#006494] shadow-2xs'
-                  : 'bg-white text-[#71767B] border border-[#e2e8f0] hover:bg-[#FCFCFB]'
+                  ? 'bg-[#3f4a5b] text-white border border-[#3f4a5b] shadow-2xs'
+                  : 'bg-white text-[#71767B] border border-[#e2e2df] hover:bg-[#FCFCFB]'
               }`}
             >
               <span>{tab.label}</span>
@@ -226,7 +226,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
               }}
               className={`px-2 py-0.5 rounded-[3px] text-[10px] font-bold shrink-0 cursor-pointer transition-all border ${
                 isActive
-                  ? 'bg-[#006494] text-white border-[#006494] shadow-2xs'
+                  ? 'bg-[#3f4a5b] text-white border-[#3f4a5b] shadow-2xs'
                   : 'bg-white text-[#8A9096] border-[#E2E2DF] hover:text-[#37352F]'
               }`}
             >
@@ -242,44 +242,44 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
         <article
           className={`bg-white rounded-[6px] border p-2.5 shadow-2xs flex flex-col gap-2 transition-all ${
             drilledOrderId && 'UR-DIN-7078'.includes(drilledOrderId)
-              ? 'border-[#006494] ring-2 ring-[#006494]/30'
-              : 'border-[#d1d5db]'
+              ? 'border-[#3f4a5b] ring-2 ring-[#3f4a5b]/30'
+              : 'border-[#d3d1cb]'
           }`}
         >
           {/* 头部：元数据与桌号 */}
           <div className="flex items-start justify-between gap-1">
             <div className="flex flex-col min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="bg-[#eef3fa] text-[#006494] border border-[#c9d8ec] px-1.5 py-0.2 rounded tabular-nums text-[9px] font-bold">
+                <span className="bg-[#eef3fa] text-[#3f4a5b] border border-[#c9d8ec] px-1.5 py-0.2 rounded tabular-nums text-[9px] font-bold">
                   堂食外摆
                 </span>
                 <button
                   type="button"
                   onClick={() => handleToggleDrill('UR-DIN-7078')}
-                  className="tabular-nums text-[11.5px] text-[#006494] font-extrabold hover:underline flex items-center gap-0.5 cursor-pointer"
+                  className="tabular-nums text-[11.5px] text-[#3f4a5b] font-extrabold hover:underline flex items-center gap-0.5 cursor-pointer"
                   title="点击展开全域功能穿透"
                 >
                   <span>#UR-DIN-7078</span>
                   <span
-                    className={`material-symbols-outlined text-[13px] text-[#006494] transition-transform ${
+                    className={`material-symbols-outlined text-[13px] text-[#3f4a5b] transition-transform ${
                       expandedDrillId === 'UR-DIN-7078' ? 'rotate-180' : ''
                     }`}
                   >
                     expand_more
                   </span>
                 </button>
-                <span className="tabular-nums text-[9.5px] text-[#A8A6A1]">11:32</span>
+                <span className="tabular-nums text-[9.5px] text-[#8a9096]">11:32</span>
               </div>
               <div className="flex items-center gap-1.5 mt-0.5">
-                <span className="font-bold text-[13px] text-[#0f172a]">露台 A2 桌 · 4人位</span>
-                <span className="bg-[#edf3ec] text-[#047857] border border-[#c4dcbc] text-[9px] px-1 rounded flex items-center gap-0.5 font-bold">
+                <span className="font-bold text-[13px] text-[#111827]">露台 A2 桌 · 4人位</span>
+                <span className="bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc] text-[9px] px-1 rounded flex items-center gap-0.5 font-bold">
                   <span className="w-1 h-1 rounded-full bg-[#4d7a45]" />
                   传菜就餐中
                 </span>
               </div>
             </div>
             <div className="text-right shrink-0">
-              <span className="tabular-nums text-[14px] font-extrabold text-[#0f172a]">¥286.00</span>
+              <span className="tabular-nums text-[14px] font-extrabold text-[#111827]">¥286.00</span>
               <div className="text-[9px] text-[#244c35] font-bold">已微信付清</div>
             </div>
           </div>
@@ -296,7 +296,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
           )}
 
           {/* 菜品展示区 (带微插图) */}
-          <div className="bg-[#FAF9F7] p-2 rounded-[4px] border border-[#e2e8f0] flex flex-col gap-1.5">
+          <div className="bg-[#FAF9F7] p-2 rounded-[4px] border border-[#e2e2df] flex flex-col gap-1.5">
             <div className="flex items-center justify-between text-[11px] text-[#5A5854]">
               <div className="flex items-center gap-2 min-w-0">
                 <img
@@ -361,7 +361,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
                 sound.playCompleteChime();
                 showToast('✓ 露台 A2 桌已完成传菜上桌结清！');
               }}
-              className="h-6.5 px-2.5 bg-[#006494] hover:bg-[#005580] text-white text-[10.5px] font-bold rounded-[3px] flex items-center gap-1 cursor-pointer shadow-2xs"
+              className="h-6.5 px-2.5 bg-[#3f4a5b] hover:bg-[#005580] text-white text-[10.5px] font-bold rounded-[3px] flex items-center gap-1 cursor-pointer shadow-2xs"
             >
               <span className="material-symbols-outlined text-[13px]">done_all</span>
               <span>传菜上桌</span>
@@ -373,8 +373,8 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
         <article
           className={`bg-white rounded-[6px] border p-2.5 shadow-2xs flex flex-col gap-2 transition-all ${
             drilledOrderId && 'UR-98215'.includes(drilledOrderId)
-              ? 'border-[#006494] ring-2 ring-[#006494]/30'
-              : 'border-[#d1d5db]'
+              ? 'border-[#3f4a5b] ring-2 ring-[#3f4a5b]/30'
+              : 'border-[#d3d1cb]'
           }`}
         >
           <div className="flex items-start justify-between gap-1">
@@ -386,12 +386,12 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={() => handleToggleDrill('UR-98215')}
-                  className="tabular-nums text-[11.5px] text-[#006494] font-extrabold hover:underline flex items-center gap-0.5 cursor-pointer"
+                  className="tabular-nums text-[11.5px] text-[#3f4a5b] font-extrabold hover:underline flex items-center gap-0.5 cursor-pointer"
                   title="点击展开全域功能穿透"
                 >
                   <span>#UR-98215</span>
                   <span
-                    className={`material-symbols-outlined text-[13px] text-[#006494] transition-transform ${
+                    className={`material-symbols-outlined text-[13px] text-[#3f4a5b] transition-transform ${
                       expandedDrillId === 'UR-98215' ? 'rotate-180' : ''
                     }`}
                   >
@@ -401,14 +401,14 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
                 <span className="bg-[#F6F6F4] text-[#71767B] text-[9px] px-1 rounded font-bold">打包袋×2</span>
               </div>
               <div className="flex items-center gap-1.5 mt-0.5">
-                <span className="font-bold text-[13px] text-[#0f172a]">CBD智能温控外运箱</span>
-                <span className="tabular-nums text-[9.5px] text-[#059669] font-bold bg-[#edf3ec] border border-[#c4dcbc] px-1 rounded">
+                <span className="font-bold text-[13px] text-[#111827]">CBD智能温控外运箱</span>
+                <span className="tabular-nums text-[9.5px] text-[#2b593f] font-bold bg-[#edf3ec] border border-[#c4dcbc] px-1 rounded">
                   63.8℃ 恒温中
                 </span>
               </div>
             </div>
             <div className="text-right shrink-0">
-              <span className="tabular-nums text-[14px] font-extrabold text-[#0f172a]">¥198.50</span>
+              <span className="tabular-nums text-[14px] font-extrabold text-[#111827]">¥198.50</span>
               <div className="text-[9px] text-[#8A9096]">含配送费 ¥8</div>
             </div>
           </div>
@@ -425,14 +425,14 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
           )}
 
           {/* 骑手实时遥测 */}
-          <div className="bg-[#FAF9F7] p-2 rounded-[4px] border border-[#e2e8f0] flex items-center justify-between gap-2">
+          <div className="bg-[#FAF9F7] p-2 rounded-[4px] border border-[#e2e2df] flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <div className="w-7 h-7 rounded-full bg-[#eef2ff] text-[#4338ca] flex items-center justify-center shrink-0">
                 <span className="material-symbols-outlined text-[16px]">two_wheeler</span>
               </div>
               <div className="flex flex-col min-w-0 leading-tight">
                 <div className="flex items-center gap-1">
-                  <span className="text-[11.5px] text-[#0f172a] font-bold truncate">骑手 陈志远</span>
+                  <span className="text-[11.5px] text-[#111827] font-bold truncate">骑手 陈志远</span>
                   <span className="material-symbols-outlined text-[13px] text-[#2b593f]">verified</span>
                 </div>
                 <span className="tabular-nums text-[9.5px] text-[#8A9096] truncate">距此 420m · 预计 3min 到达</span>
@@ -444,7 +444,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
                 sound.playTick();
                 showToast('正在呼叫骑手 陈志远 (138-****-9104)...');
               }}
-              className="h-6 px-2 bg-white border border-[#E2E2DF] hover:border-[#006494] text-[#006494] text-[10px] font-bold rounded-[3px] flex items-center gap-0.5 cursor-pointer shadow-2xs"
+              className="h-6 px-2 bg-white border border-[#E2E2DF] hover:border-[#3f4a5b] text-[#3f4a5b] text-[10px] font-bold rounded-[3px] flex items-center gap-0.5 cursor-pointer shadow-2xs"
             >
               <span className="material-symbols-outlined text-[12px]">call</span>
               <span>呼叫</span>
@@ -484,8 +484,8 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
         <article
           className={`bg-white rounded-[6px] border p-2.5 shadow-2xs flex flex-col gap-2 transition-all ${
             drilledOrderId && 'UR-PK-6688'.includes(drilledOrderId)
-              ? 'border-[#006494] ring-2 ring-[#006494]/30'
-              : 'border-[#d1d5db]'
+              ? 'border-[#3f4a5b] ring-2 ring-[#3f4a5b]/30'
+              : 'border-[#d3d1cb]'
           }`}
         >
           <div className="flex items-start justify-between gap-1">
@@ -497,12 +497,12 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={() => handleToggleDrill('UR-PK-6688')}
-                  className="tabular-nums text-[11.5px] text-[#006494] font-extrabold hover:underline flex items-center gap-0.5 cursor-pointer"
+                  className="tabular-nums text-[11.5px] text-[#3f4a5b] font-extrabold hover:underline flex items-center gap-0.5 cursor-pointer"
                   title="点击展开全域功能穿透"
                 >
                   <span>#UR-PK-6688</span>
                   <span
-                    className={`material-symbols-outlined text-[13px] text-[#006494] transition-transform ${
+                    className={`material-symbols-outlined text-[13px] text-[#3f4a5b] transition-transform ${
                       expandedDrillId === 'UR-PK-6688' ? 'rotate-180' : ''
                     }`}
                   >
@@ -512,12 +512,12 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
                 <span className="text-[9.5px] text-[#8f4d00] font-bold">等待取餐</span>
               </div>
               <div className="flex items-center gap-1 mt-0.5">
-                <span className="font-bold text-[13px] text-[#0f172a]">特斯拉 Model Y (京A·D9828)</span>
-                <span className="material-symbols-outlined text-[14px] text-[#A8A6A1]">ev_station</span>
+                <span className="font-bold text-[13px] text-[#111827]">特斯拉 Model Y (京A·D9828)</span>
+                <span className="material-symbols-outlined text-[14px] text-[#8a9096]">ev_station</span>
               </div>
             </div>
             <div className="text-right shrink-0">
-              <span className="tabular-nums text-[14px] font-extrabold text-[#0f172a]">¥138.00</span>
+              <span className="tabular-nums text-[14px] font-extrabold text-[#111827]">¥138.00</span>
               <div className="text-[9px] text-[#244c35] font-bold">免下车专道</div>
             </div>
           </div>
@@ -546,7 +546,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <div className="text-right leading-tight">
-                <div className="tabular-nums text-[8.5px] text-[#A8A6A1]">仓温遥测</div>
+                <div className="tabular-nums text-[8.5px] text-[#8a9096]">仓温遥测</div>
                 <div className="tabular-nums text-[11.5px] text-[#7fae76] font-bold">65.4℃</div>
               </div>
               <button
@@ -583,25 +583,25 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
         <article
           className={`bg-white rounded-[6px] border p-2.5 shadow-2xs flex flex-col gap-2 transition-all ${
             drilledOrderId && 'UR-RF-5510'.includes(drilledOrderId)
-              ? 'border-[#006494] ring-2 ring-[#006494]/30'
+              ? 'border-[#3f4a5b] ring-2 ring-[#3f4a5b]/30'
               : 'border-[#f0c9c6] ring-1 ring-[#ba1a1a]/10'
           }`}
         >
           <div className="flex items-start justify-between gap-1">
             <div className="flex flex-col min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="bg-[#fdf0ef] text-[#be123c] border border-[#f0c9c6] px-1.5 py-0.2 rounded tabular-nums text-[9px] font-bold">
+                <span className="bg-[#fdf0ef] text-[#881313] border border-[#f0c9c6] px-1.5 py-0.2 rounded tabular-nums text-[9px] font-bold">
                   退单申诉
                 </span>
                 <button
                   type="button"
                   onClick={() => handleToggleDrill('UR-RF-5510')}
-                  className="tabular-nums text-[11.5px] text-[#be123c] font-extrabold hover:underline flex items-center gap-0.5 cursor-pointer"
+                  className="tabular-nums text-[11.5px] text-[#881313] font-extrabold hover:underline flex items-center gap-0.5 cursor-pointer"
                   title="点击展开全域功能穿透"
                 >
                   <span>#UR-RF-5510</span>
                   <span
-                    className={`material-symbols-outlined text-[13px] text-[#be123c] transition-transform ${
+                    className={`material-symbols-outlined text-[13px] text-[#881313] transition-transform ${
                       expandedDrillId === 'UR-RF-5510' ? 'rotate-180' : ''
                     }`}
                   >
@@ -610,7 +610,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
                 </button>
                 <span className="text-[9.5px] text-[#a01616] font-bold">紧急待审</span>
               </div>
-              <span className="font-bold text-[12.5px] text-[#0f172a] mt-0.5">
+              <span className="font-bold text-[12.5px] text-[#111827] mt-0.5">
                 申请退款: 封口漏汤/餐损
               </span>
             </div>
@@ -632,7 +632,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
           )}
 
           {/* 智能判定辅助条 */}
-          <div className="bg-[#FAF9F7] p-2 rounded-[4px] border border-[#e2e8f0] flex items-center justify-between text-[11px]">
+          <div className="bg-[#FAF9F7] p-2 rounded-[4px] border border-[#e2e2df] flex items-center justify-between text-[11px]">
             <div className="flex items-center gap-1 text-[#71767B] min-w-0">
               <span className="material-symbols-outlined text-[#a85b00] text-[14px]">psychology</span>
               <span className="truncate">出餐封口流水影像已比对: 责任偏向外送颠簸</span>
@@ -643,7 +643,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
                 sound.playTick();
                 showToast('已调取封口抓拍监控记录哈希对比图');
               }}
-              className="text-[#006494] text-[10px] font-bold shrink-0 underline cursor-pointer"
+              className="text-[#3f4a5b] text-[10px] font-bold shrink-0 underline cursor-pointer"
             >
               查看影像
             </button>
@@ -667,7 +667,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
                 sound.playCompleteChime();
                 showToast('✓ 已原路极速退款 ¥38.00 并向顾客发放补偿代金券');
               }}
-              className="h-6.5 px-2.5 bg-[#be123c] hover:bg-[#9f1239] text-white text-[10.5px] font-bold rounded-[3px] flex items-center gap-1 cursor-pointer shadow-2xs"
+              className="h-6.5 px-2.5 bg-[#881313] hover:bg-[#9f1239] text-white text-[10.5px] font-bold rounded-[3px] flex items-center gap-1 cursor-pointer shadow-2xs"
             >
               <span className="material-symbols-outlined text-[13px]">check_circle</span>
               <span>同意原路退款 ¥38</span>
@@ -677,14 +677,14 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
       </div>
 
       {/* 6. 底部微控快捷挂载区: 广播叫号与一键呼叫控制台 */}
-      <aside className="bg-white rounded-[6px] border border-[#cbd5e1] p-2 shadow-sm flex items-center justify-between gap-2 mt-1">
+      <aside className="bg-white rounded-[6px] border border-[#d3d1cb] p-2 shadow-sm flex items-center justify-between gap-2 mt-1">
         <div className="flex items-center gap-1.5 min-w-0">
-          <div className="w-7 h-7 rounded-[4px] bg-[#006494] text-white flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-[4px] bg-[#3f4a5b] text-white flex items-center justify-center shrink-0">
             <span className="material-symbols-outlined text-[16px]">campaign</span>
           </div>
           <div className="flex flex-col min-w-0 leading-tight">
             <span className="tabular-nums text-[8.5px] text-[#8A9096] uppercase font-bold">BROADCAST_HUB</span>
-            <span className="text-[11.5px] text-[#0f172a] font-extrabold truncate">下一位: A-18 (露台外摆)</span>
+            <span className="text-[11.5px] text-[#111827] font-extrabold truncate">下一位: A-18 (露台外摆)</span>
           </div>
         </div>
         <div className="flex items-center gap-1 shrink-0">
@@ -704,7 +704,7 @@ export const StreamOrdersWorkspace: React.FC<StreamOrdersWorkspaceProps> = ({
               sound.playCompleteChime();
               showToast('📢 现场扬声器广播: 请 A-18 号顾客至前台出餐口取餐！');
             }}
-            className="h-7 px-2.5 bg-[#006494] hover:bg-[#005580] text-white text-[10.5px] font-bold rounded-[3px] flex items-center gap-1 cursor-pointer shadow-2xs"
+            className="h-7 px-2.5 bg-[#3f4a5b] hover:bg-[#005580] text-white text-[10.5px] font-bold rounded-[3px] flex items-center gap-1 cursor-pointer shadow-2xs"
           >
             <span className="material-symbols-outlined text-[14px]">volume_up</span>
             <span>广播叫号</span>

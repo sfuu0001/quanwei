@@ -433,13 +433,13 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-xs sm:text-sm font-bold text-[#111827]">
+                <h3 className="font-headline-lg-mobile lg:font-headline-lg text-text-prominent uppercase tracking-tight font-bold">
                   商家端数据变更指针追踪与版本修复中枢 (Revision Tracking & Repair)
                 </h3>
-                <span className="text-[10px] bg-[#EDF3EC] text-[#16a34a] border border-[#bbf7d0] px-1.5 py-0.2 rounded-[2px] tabular-nums font-semibold">
+                <span className="text-[10px] bg-[#EDF3EC] text-[#2b593f] border border-[#c4dcbc] px-1.5 py-0.2 rounded-[3px] tabular-nums font-semibold">
                   Git-Like 增量存证
                 </span>
-                <span className="text-[10px] bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF] px-1.5 py-0.2 rounded-[2px] tabular-nums">
+                <span className="text-[10px] bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF] px-1.5 py-0.2 rounded-[3px] tabular-nums">
                   不可篡改哈希
                 </span>
               </div>
@@ -814,13 +814,13 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
                         {pointer.fieldDiffs.map((diff, idx) => (
                           <div
                             key={idx}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] bg-[#FCFCFB] border border-[#E2E2DF] text-[10.5px]"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[3px] bg-[#FCFCFB] border border-[#E2E2DF] text-[10.5px]"
                           >
                             <span className="font-semibold text-[#5A5854]">{diff.fieldLabel}:</span>
                             <span className="line-through text-[#a01616] tabular-nums text-[10px]">
                               {diff.oldValueDisplay}
                             </span>
-                            <ArrowRight className="w-2.5 h-2.5 text-[#A8A6A1]" />
+                            <ArrowRight className="w-2.5 h-2.5 text-[#8a9096]" />
                             <span className="font-bold text-[#244c35] tabular-nums">
                               {diff.newValueDisplay}
                             </span>
@@ -1283,7 +1283,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
           <div className="bg-white w-full max-w-md rounded-[4px] border border-[#E2E2DF] shadow-2xl overflow-hidden text-[#111827] animate-in zoom-in-95">
             <div className="bg-[#fdf0ef] px-4 py-3 border-b border-[#f0c9c6] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-[2px] bg-[#a01616] text-white flex items-center justify-center font-bold">
+                <div className="w-6 h-6 rounded-[3px] bg-[#a01616] text-white flex items-center justify-center font-bold">
                   <AlertTriangle className="w-3.5 h-3.5" />
                 </div>
                 <h3 className="text-sm font-bold text-[#66100d]">
@@ -1293,7 +1293,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
               <button
                 type="button"
                 onClick={() => setRollbackTargetPointer(null)}
-                className="text-[#A8A6A1] hover:text-[#71767B]"
+                className="text-[#8a9096] hover:text-[#71767B]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1359,7 +1359,7 @@ export const MerchantVersionTrackingView: React.FC<MerchantVersionTrackingViewPr
           <div className="bg-white w-full max-w-lg rounded-[4px] border border-[#E2E2DF] shadow-2xl overflow-hidden text-[#111827] animate-in zoom-in-95">
             <div className="bg-[#FCFCFB] px-4 py-3 border-b border-[#E2E2DF] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-[2px] bg-[#111827] text-white flex items-center justify-center font-bold">
+                <div className="w-6 h-6 rounded-[3px] bg-[#111827] text-white flex items-center justify-center font-bold">
                   <HardDrive className="w-3.5 h-3.5 text-[#7fae76]" />
                 </div>
                 <h3 className="text-sm font-bold text-[#111827]">

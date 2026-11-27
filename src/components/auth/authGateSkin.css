@@ -9,13 +9,13 @@
 .authgate-skin {
   /* —— 消息页同源令牌（域内覆盖，域外零影响）—— */
   --ag-primary: #2d3748;
-  --ag-accent: #006494;
+  --ag-accent: #3f4a5b;
   --ag-accent-dark: #005077;
-  --ag-accent-bright: #38bdf8;
+  --ag-accent-bright: #8a99ad;
   --ag-outline: #D3D1CB;
   --ag-surface: #f4f6fa;
   --ag-bg: #f4f5f7;
-  --ag-on-surface: #0f172a;
+  --ag-on-surface: #111827;
 
   font-family: 'Hanken Grotesk', 'Noto Sans SC', -apple-system, BlinkMacSystemFont,
     'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
@@ -61,7 +61,7 @@
   box-shadow: 0 0 0 3px rgba(0, 101, 148, 0.12);
 }
 
-/* 主操作按钮 hover 深一档（消息页 #006494 → #005077） */
+/* 主操作按钮 hover 深一档（消息页 #3f4a5b → #005077） */
 .authgate-skin .ag-btn-primary:hover {
   background-color: var(--ag-accent-dark);
 }

@@ -258,13 +258,13 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
           群聊专属信息横幅 (Group Banner)：
           展示当前群属性、在线节点与实时状态胶囊
           ========================================================================= */}
-      <div className="shrink-0 bg-white/95 backdrop-blur-md border-b border-neutral-200/80 px-3 py-2 flex items-center justify-between z-10 shadow-2xs">
+      <div className="shrink-0 bg-white/95 backdrop-blur-md border-b border-[#E2E2DF]/80 px-3 py-2 flex items-center justify-between z-10 shadow-2xs">
         <div className="flex items-center gap-2 min-w-0">
           <div
             className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border ${
               isFleetMode
-                ? 'bg-amber-500/10 border-amber-300 text-amber-700'
-                : 'bg-emerald-500/10 border-emerald-300 text-emerald-700'
+                ? 'bg-[#c26d00]/10 border-[#dcbd7e] text-[#8f4d00]'
+                : 'bg-[#4d7a45]/10 border-[#a3c79a] text-[#244c35]'
             }`}
           >
             {isFleetMode ? <Radio className="w-4 h-4" /> : <Users className="w-4 h-4" />}
@@ -272,22 +272,22 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
 
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-xs sm:text-sm text-neutral-900 truncate">
+              <span className="font-bold text-xs sm:text-sm text-[#111827] truncate">
                 {isFleetMode ? '全车队跨餐车调度指挥群' : `${activeTruck.name} · 老饕粉丝群`}
               </span>
               <span
                 className={`text-[10px] px-1.5 py-0.2 rounded-md font-semibold tracking-tight border shrink-0 ${
                   isFleetMode
-                    ? 'bg-amber-50 text-amber-900 border-amber-200'
-                    : 'bg-emerald-50 text-emerald-900 border-emerald-200'
+                    ? 'bg-[#fdf6e3] text-[#6b3900] border-[#ecd9a8]'
+                    : 'bg-[#edf3ec] text-[#1a3b29] border-[#c4dcbc]'
                 }`}
               >
                 {isFleetMode ? '4车全网协同' : '384位老饕'}
               </span>
             </div>
 
-            <div className="text-[10.5px] text-neutral-500 truncate flex items-center gap-1 mt-0.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="text-[10.5px] text-[#8A9096] truncate flex items-center gap-1 mt-0.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] animate-pulse" />
               <span>
                 {isFleetMode
                   ? '南广场 / 静安 / 张江 / 陆家嘴 实时互联 · 物料智能跨车调拨中'
@@ -303,14 +303,14 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
             <button
               type="button"
               onClick={() => setIsTransferModalOpen(true)}
-              className="px-2.5 py-1 rounded-lg bg-neutral-900 hover:bg-black text-white text-[11px] font-bold flex items-center gap-1 shadow-2xs cursor-pointer active:scale-95 transition"
+              className="px-2.5 py-1 rounded-lg bg-[#111827] hover:bg-black text-white text-[11px] font-bold flex items-center gap-1 shadow-2xs cursor-pointer active:scale-95 transition"
             >
-              <ArrowUpDown className="w-3 h-3 text-amber-400" />
+              <ArrowUpDown className="w-3 h-3 text-[#c99b3a]" />
               <span>申请调拨</span>
             </button>
           ) : (
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-1.5 py-0.5 rounded-md hidden xs:inline">
+              <span className="text-[10px] font-semibold text-[#244c35] bg-[#edf3ec] border border-[#c4dcbc]/80 px-1.5 py-0.5 rounded-md hidden xs:inline">
                 主厨在线
               </span>
               {onSwitchTruck && (
@@ -318,16 +318,16 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowTruckSwitchDropdown(!showTruckSwitchDropdown)}
-                    className="px-2 py-1 rounded-lg bg-white hover:bg-neutral-100 active:bg-neutral-200 border border-neutral-200 text-neutral-800 text-[11px] font-bold flex items-center gap-1 shadow-3xs cursor-pointer transition"
+                    className="px-2 py-1 rounded-lg bg-white hover:bg-[#F6F6F4] active:bg-[#E2E2DF] border border-[#E2E2DF] text-[#37352F] text-[11px] font-bold flex items-center gap-1 shadow-3xs cursor-pointer transition"
                     title="切换不同餐车站台老饕群"
                   >
-                    <Truck className="w-3 h-3 text-emerald-600" />
+                    <Truck className="w-3 h-3 text-[#2b593f]" />
                     <span>换站台</span>
-                    <ChevronRight className={`w-3 h-3 text-neutral-400 transition-transform ${showTruckSwitchDropdown ? 'rotate-90' : ''}`} />
+                    <ChevronRight className={`w-3 h-3 text-[#A8A6A1] transition-transform ${showTruckSwitchDropdown ? 'rotate-90' : ''}`} />
                   </button>
                   {showTruckSwitchDropdown && (
-                    <div className="absolute right-0 mt-1 w-52 bg-white rounded-xl border border-neutral-200 shadow-xl py-1.5 z-40 animate-in fade-in zoom-in-95 duration-100 text-xs">
-                      <div className="px-3 py-1 text-[10px] font-bold text-neutral-400">切换餐车站台老饕群：</div>
+                    <div className="absolute right-0 mt-1 w-52 bg-white rounded-xl border border-[#E2E2DF] shadow-xl py-1.5 z-40 animate-in fade-in zoom-in-95 duration-100 text-xs">
+                      <div className="px-3 py-1 text-[10px] font-bold text-[#A8A6A1]">切换餐车站台老饕群：</div>
                       {trucks.map((trk) => {
                         const isCurrent = trk.id === activeTruck.id;
                         return (
@@ -340,14 +340,14 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
                               safeVibrate(15);
                             }}
                             className={`w-full text-left px-3 py-1.5 flex items-center justify-between cursor-pointer transition ${
-                              isCurrent ? 'bg-emerald-50 text-emerald-900 font-bold' : 'hover:bg-neutral-50 text-neutral-700'
+                              isCurrent ? 'bg-[#edf3ec] text-[#1a3b29] font-bold' : 'hover:bg-[#FCFCFB] text-[#5A5854]'
                             }`}
                           >
                             <div className="truncate pr-1">
                               <div className="text-xs">{trk.name}</div>
-                              <div className="text-[10px] text-neutral-400 truncate">{trk.locationName}</div>
+                              <div className="text-[10px] text-[#A8A6A1] truncate">{trk.locationName}</div>
                             </div>
-                            {isCurrent && <span className="text-[10px] text-emerald-600 font-bold shrink-0">当前</span>}
+                            {isCurrent && <span className="text-[10px] text-[#2b593f] font-bold shrink-0">当前</span>}
                           </button>
                         );
                       })}
@@ -369,8 +369,8 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
       >
         {/* 顶部安全加密与数据隔离提示 */}
         <div className="flex justify-center my-1">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neutral-200/60 border border-neutral-300/40 text-[10px] text-neutral-600 font-medium">
-            <ShieldCheck className="w-3 h-3 text-emerald-600" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E2E2DF]/60 border border-[#D3D1CB]/40 text-[10px] text-[#71767B] font-medium">
+            <ShieldCheck className="w-3 h-3 text-[#2b593f]" />
             <span>
               {isFleetMode
                 ? '车队内部加密信道 · 数据与食客专线严格物理隔离'
@@ -388,9 +388,9 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
               {/* 系统公告通知 */}
               {msg.type === 'system_notice' && (
                 <div className="flex justify-center my-2">
-                  <div className="max-w-[92%] sm:max-w-[80%] px-3 py-1.5 rounded-xl bg-neutral-100/90 border border-neutral-200/70 text-center shadow-3xs">
-                    <p className="text-[11.5px] text-neutral-700 leading-relaxed font-medium">{msg.text}</p>
-                    <span className="text-[9.5px] text-neutral-400 mt-0.5 block">{msg.time}</span>
+                  <div className="max-w-[92%] sm:max-w-[80%] px-3 py-1.5 rounded-xl bg-[#F6F6F4]/90 border border-[#E2E2DF]/70 text-center shadow-3xs">
+                    <p className="text-[11.5px] text-[#5A5854] leading-relaxed font-medium">{msg.text}</p>
+                    <span className="text-[9.5px] text-[#A8A6A1] mt-0.5 block">{msg.time}</span>
                   </div>
                 </div>
               )}
@@ -401,49 +401,49 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
                   <motion.div
                     initial={{ scale: 0.96, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    className="w-full max-w-sm rounded-2xl bg-gradient-to-br from-amber-500/10 via-white to-orange-500/5 border border-amber-300/80 p-3.5 shadow-xs relative overflow-hidden"
+                    className="w-full max-w-sm rounded-2xl bg-gradient-to-br from-[#c26d00]/10 via-white to-[#c26d00]/5 border border-[#dcbd7e]/80 p-3.5 shadow-xs relative overflow-hidden"
                   >
-                    <div className="absolute top-0 right-0 bg-gradient-to-l from-amber-500 to-orange-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-bl-lg shadow-2xs flex items-center gap-1">
+                    <div className="absolute top-0 right-0 bg-gradient-to-l from-[#c26d00] to-[#c26d00] text-white text-[10px] font-bold px-2 py-0.5 rounded-bl-lg shadow-2xs flex items-center gap-1">
                       <Flame className="w-3 h-3 animate-pulse" />
                       <span>现烤秒杀</span>
                     </div>
 
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-amber-800 text-xs font-bold">
+                      <div className="w-6 h-6 rounded-full bg-[#f7e9c9] flex items-center justify-center text-[#7a4200] text-xs font-bold">
                         厨
                       </div>
-                      <div className="text-[11px] font-bold text-neutral-900">{msg.senderName}</div>
-                      <span className="text-[10px] text-neutral-400">{msg.time}</span>
+                      <div className="text-[11px] font-bold text-[#111827]">{msg.senderName}</div>
+                      <span className="text-[10px] text-[#A8A6A1]">{msg.time}</span>
                     </div>
 
-                    <p className="text-xs text-neutral-800 font-medium mb-2.5 leading-snug">{msg.text}</p>
+                    <p className="text-xs text-[#37352F] font-medium mb-2.5 leading-snug">{msg.text}</p>
 
-                    <div className="flex gap-2.5 bg-white/90 rounded-xl p-2.5 border border-amber-200/70 shadow-2xs">
+                    <div className="flex gap-2.5 bg-white/90 rounded-xl p-2.5 border border-[#ecd9a8]/70 shadow-2xs">
                       {msg.flashSaleInfo.imageUrl && (
                         <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                           src={msg.flashSaleInfo.imageUrl}
                           alt={msg.flashSaleInfo.dishName}
-                          className="w-18 h-18 rounded-lg object-cover border border-neutral-100 shrink-0"
+                          className="w-18 h-18 rounded-lg object-cover border border-[#F6F6F4] shrink-0"
                         />
                       )}
                       <div className="flex-1 min-w-0 flex flex-col justify-between">
                         <div>
-                          <div className="font-bold text-xs text-neutral-900 truncate">
+                          <div className="font-bold text-xs text-[#111827] truncate">
                             {msg.flashSaleInfo.dishName}
                           </div>
                           <div className="flex items-baseline gap-1.5 mt-0.5">
-                            <span className="text-sm font-bold text-orange-600">
+                            <span className="text-sm font-bold text-[#a85b00]">
                               ¥{msg.flashSaleInfo.price.toFixed(1)}
                             </span>
-                            <span className="text-[10px] text-neutral-400 line-through">
+                            <span className="text-[10px] text-[#A8A6A1] line-through">
                               ¥{msg.flashSaleInfo.originalPrice.toFixed(1)}
                             </span>
                           </div>
                         </div>
 
                         <div className="flex items-center justify-between mt-1">
-                          <span className="text-[10px] font-semibold text-neutral-500">
-                            仅剩 <span className="text-orange-600 font-bold">{msg.flashSaleInfo.stockRemaining}</span>/
+                          <span className="text-[10px] font-semibold text-[#8A9096]">
+                            仅剩 <span className="text-[#a85b00] font-bold">{msg.flashSaleInfo.stockRemaining}</span>/
                             {msg.flashSaleInfo.totalStock} 份
                           </span>
 
@@ -453,8 +453,8 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
                             disabled={msg.flashSaleInfo.stockRemaining <= 0}
                             className={`px-2.5 py-1 rounded-lg text-xs font-bold transition shadow-2xs flex items-center gap-1 cursor-pointer ${
                               msg.flashSaleInfo.stockRemaining > 0
-                                ? 'bg-orange-500 hover:bg-orange-600 active:scale-95 text-white'
-                                : 'bg-neutral-200 text-neutral-400 cursor-not-allowed'
+                                ? 'bg-[#c26d00] hover:bg-[#a85b00] active:scale-95 text-white'
+                                : 'bg-[#E2E2DF] text-[#A8A6A1] cursor-not-allowed'
                             }`}
                           >
                             <Sparkles className="w-3 h-3" />
@@ -466,8 +466,8 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
 
                     {/* 已抢名单头像掠影 */}
                     {msg.flashSaleInfo.claimedUsers && msg.flashSaleInfo.claimedUsers.length > 0 && (
-                      <div className="mt-2 text-[10px] text-neutral-500 flex items-center gap-1">
-                        <CheckCheck className="w-3 h-3 text-emerald-600" />
+                      <div className="mt-2 text-[10px] text-[#8A9096] flex items-center gap-1">
+                        <CheckCheck className="w-3 h-3 text-[#2b593f]" />
                         <span className="truncate">
                           老饕手速达人：{msg.flashSaleInfo.claimedUsers.slice(-3).join('、')} 等已锁定
                         </span>
@@ -483,24 +483,24 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
                   <motion.div
                     initial={{ scale: 0.96, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    className="w-full max-w-sm rounded-2xl bg-white border border-amber-300 p-3.5 shadow-sm relative overflow-hidden"
+                    className="w-full max-w-sm rounded-2xl bg-white border border-[#dcbd7e] p-3.5 shadow-sm relative overflow-hidden"
                   >
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-1.5">
-                        <span className="px-1.5 py-0.5 rounded-md bg-amber-500/10 border border-amber-300 text-amber-900 text-[10px] font-bold">
+                        <span className="px-1.5 py-0.5 rounded-md bg-[#c26d00]/10 border border-[#dcbd7e] text-[#6b3900] text-[10px] font-bold">
                           {msg.stockTransferInfo.transferId}
                         </span>
-                        <span className="text-[11px] font-bold text-neutral-900">
+                        <span className="text-[11px] font-bold text-[#111827]">
                           跨餐车物料支援调拨
                         </span>
                       </div>
                       <span
                         className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
                           msg.stockTransferInfo.status === 'completed'
-                            ? 'bg-emerald-100 text-emerald-800'
+                            ? 'bg-[#dfe9dc] text-[#1f4230]'
                             : msg.stockTransferInfo.status === 'dispatched'
-                            ? 'bg-blue-100 text-blue-800 animate-pulse'
-                            : 'bg-amber-100 text-amber-800'
+                            ? 'bg-[#dbe6f5] text-[#143c68] animate-pulse'
+                            : 'bg-[#f7e9c9] text-[#7a4200]'
                         }`}
                       >
                         {msg.stockTransferInfo.status === 'completed'
@@ -514,28 +514,28 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
                     </div>
 
                     {/* 调拨路径示意 */}
-                    <div className="bg-neutral-50 rounded-xl p-2.5 border border-neutral-200/80 mb-2.5">
-                      <div className="flex items-center justify-between text-xs font-semibold text-neutral-800">
-                        <div className="truncate max-w-[120px] text-amber-900">
+                    <div className="bg-[#FCFCFB] rounded-xl p-2.5 border border-[#E2E2DF]/80 mb-2.5">
+                      <div className="flex items-center justify-between text-xs font-semibold text-[#37352F]">
+                        <div className="truncate max-w-[120px] text-[#6b3900]">
                           {msg.stockTransferInfo.fromTruckName}
                         </div>
-                        <ArrowRight className="w-3.5 h-3.5 text-neutral-400 shrink-0 mx-1.5" />
-                        <div className="truncate max-w-[120px] text-emerald-900">
+                        <ArrowRight className="w-3.5 h-3.5 text-[#A8A6A1] shrink-0 mx-1.5" />
+                        <div className="truncate max-w-[120px] text-[#1a3b29]">
                           {msg.stockTransferInfo.toTruckName}
                         </div>
                       </div>
 
-                      <div className="mt-2 pt-2 border-t border-neutral-200/60 flex items-center justify-between">
-                        <div className="text-[11px] text-neutral-600 font-medium truncate">
-                          物料：<span className="font-bold text-neutral-900">{msg.stockTransferInfo.materialName}</span>
+                      <div className="mt-2 pt-2 border-t border-[#E2E2DF]/60 flex items-center justify-between">
+                        <div className="text-[11px] text-[#71767B] font-medium truncate">
+                          物料：<span className="font-bold text-[#111827]">{msg.stockTransferInfo.materialName}</span>
                         </div>
-                        <div className="text-xs font-bold text-orange-600">
+                        <div className="text-xs font-bold text-[#a85b00]">
                           {msg.stockTransferInfo.requestedQty} {msg.stockTransferInfo.unit}
                         </div>
                       </div>
 
                       {msg.stockTransferInfo.courierName && (
-                        <div className="mt-1.5 text-[10.5px] text-blue-700 flex items-center gap-1 font-medium">
+                        <div className="mt-1.5 text-[10.5px] text-[#174578] flex items-center gap-1 font-medium">
                           <Truck className="w-3 h-3" />
                           <span>调度专员：{msg.stockTransferInfo.courierName}</span>
                         </div>
@@ -547,9 +547,9 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleAdvanceTransfer(msg.id, msg.stockTransferInfo!.status)}
-                        className="w-full py-1.5 rounded-lg bg-neutral-900 hover:bg-black active:scale-[0.98] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
+                        className="w-full py-1.5 rounded-lg bg-[#111827] hover:bg-black active:scale-[0.98] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
                       >
-                        <Zap className="w-3.5 h-3.5 text-amber-400" />
+                        <Zap className="w-3.5 h-3.5 text-[#c99b3a]" />
                         <span>
                           {msg.stockTransferInfo.status === 'pending'
                             ? '02号车接单 · 立即出库备料'
@@ -566,17 +566,17 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
               {/* 泊位联动广播卡片 (车队指挥群专属) */}
               {msg.type === 'berth_broadcast' && msg.berthInfo && (
                 <div className="flex justify-center my-2">
-                  <div className="w-full max-w-sm rounded-2xl bg-white border border-blue-200/90 p-3 shadow-xs">
-                    <div className="flex items-center gap-1.5 text-blue-700 text-xs font-bold mb-1.5">
+                  <div className="w-full max-w-sm rounded-2xl bg-white border border-[#c9d8ec]/90 p-3 shadow-xs">
+                    <div className="flex items-center gap-1.5 text-[#174578] text-xs font-bold mb-1.5">
                       <MapPin className="w-3.5 h-3.5" />
                       <span>{msg.berthInfo.truckName} · 泊位联动公告</span>
                     </div>
-                    <p className="text-[11.5px] text-neutral-800 leading-snug mb-2 font-medium">
+                    <p className="text-[11.5px] text-[#37352F] leading-snug mb-2 font-medium">
                       {msg.text}
                     </p>
-                    <div className="bg-blue-50/70 rounded-lg p-2 border border-blue-100 flex items-center justify-between text-[10.5px]">
-                      <span className="text-neutral-600 truncate">微移位移：约 {msg.berthInfo.distanceDeltaMeters} 米</span>
-                      <span className="text-blue-700 font-bold">自提坐标已同步刷新</span>
+                    <div className="bg-[#eef3fa]/70 rounded-lg p-2 border border-[#dbe6f5] flex items-center justify-between text-[10.5px]">
+                      <span className="text-[#71767B] truncate">微移位移：约 {msg.berthInfo.distanceDeltaMeters} 米</span>
+                      <span className="text-[#174578] font-bold">自提坐标已同步刷新</span>
                     </div>
                   </div>
                 </div>
@@ -594,34 +594,34 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
                         : '/img/d9d958cbd080.webp')
                     }
                     alt={msg.senderName}
-                    className="w-7 h-7 rounded-full object-cover border border-neutral-200 shadow-3xs shrink-0 mt-0.5"
+                    className="w-7 h-7 rounded-full object-cover border border-[#E2E2DF] shadow-3xs shrink-0 mt-0.5"
                   />
 
                   {/* 气泡与发信人信息 */}
                   <div className={`max-w-[78%] sm:max-w-[65%] flex flex-col ${isSelf ? 'items-end' : 'items-start'}`}>
                     <div className="flex items-center gap-1 mb-0.5 px-0.5">
-                      <span className="text-[10px] font-bold text-neutral-700 truncate max-w-[120px]">
+                      <span className="text-[10px] font-bold text-[#5A5854] truncate max-w-[120px]">
                         {msg.senderName}
                       </span>
                       {msg.senderBadge && (
-                        <span className="text-[9px] px-1 py-0.2 rounded bg-neutral-200/70 text-neutral-600 font-semibold tracking-tight">
+                        <span className="text-[9px] px-1 py-0.2 rounded bg-[#E2E2DF]/70 text-[#71767B] font-semibold tracking-tight">
                           {msg.senderBadge}
                         </span>
                       )}
-                      <span className="text-[9.5px] text-neutral-400">{msg.time}</span>
+                      <span className="text-[9.5px] text-[#A8A6A1]">{msg.time}</span>
                     </div>
 
                     <div
                       className={`rounded-2xl px-3 py-2 text-xs leading-relaxed shadow-3xs transition ${
                         isSelf
-                          ? 'bg-neutral-900 text-white rounded-tr-xs'
-                          : 'bg-white text-neutral-800 border border-neutral-200/80 rounded-tl-xs'
+                          ? 'bg-[#111827] text-white rounded-tr-xs'
+                          : 'bg-white text-[#37352F] border border-[#E2E2DF]/80 rounded-tl-xs'
                       }`}
                     >
                       {msg.type === 'voice' ? (
                         <div className="space-y-1">
                           <div className="flex items-center gap-2 cursor-pointer py-0.5">
-                            <Volume2 className={`w-4 h-4 ${isSelf ? 'text-amber-400' : 'text-neutral-700'}`} />
+                            <Volume2 className={`w-4 h-4 ${isSelf ? 'text-[#c99b3a]' : 'text-[#5A5854]'}`} />
                             <span className="font-bold">{msg.voiceDuration || 3}" 语音对讲</span>
                           </div>
                           {msg.voiceTranscribed && (
@@ -643,10 +643,10 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
                             key={emoji}
                             type="button"
                             onClick={() => handleReaction(msg.id, emoji)}
-                            className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-full bg-white border border-neutral-200 text-[10px] text-neutral-700 shadow-3xs cursor-pointer hover:bg-neutral-50"
+                            className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-full bg-white border border-[#E2E2DF] text-[10px] text-[#5A5854] shadow-3xs cursor-pointer hover:bg-[#FCFCFB]"
                           >
                             <span>{emoji}</span>
-                            <span className="font-bold text-[9px] text-neutral-500">{users.length}</span>
+                            <span className="font-bold text-[9px] text-[#8A9096]">{users.length}</span>
                           </button>
                         ))}
                       </div>
@@ -669,14 +669,14 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="border-t border-neutral-200 bg-white/95 px-3 py-2 shrink-0 overflow-hidden shadow-sm"
+            className="border-t border-[#E2E2DF] bg-white/95 px-3 py-2 shrink-0 overflow-hidden shadow-sm"
           >
-            <div className="flex items-center justify-between text-[11px] font-bold text-neutral-600 mb-1.5">
+            <div className="flex items-center justify-between text-[11px] font-bold text-[#71767B] mb-1.5">
               <span>{isFleetMode ? '车队调度快捷指令' : '老饕专属快捷话术'}</span>
               <button
                 type="button"
                 onClick={() => setIsActionTrayOpen(false)}
-                className="text-neutral-400 hover:text-neutral-700"
+                className="text-[#A8A6A1] hover:text-[#5A5854]"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -688,21 +688,21 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
                   <button
                     type="button"
                     onClick={() => handleSendQuickPhrase('【车队互通】：01号车炭火已升温完毕，出餐峰值 45单/小时正常。')}
-                    className="px-2 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-[11px] font-medium border border-neutral-200/80 cursor-pointer"
+                    className="px-2 py-1 rounded-lg bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#37352F] text-[11px] font-medium border border-[#E2E2DF]/80 cursor-pointer"
                   >
                     🔥 报备后厨产能正常
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSendQuickPhrase('【泊位协同】：南广场城管巡检完毕，周边人流通畅，可继续稳定接单。')}
-                    className="px-2 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-[11px] font-medium border border-neutral-200/80 cursor-pointer"
+                    className="px-2 py-1 rounded-lg bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#37352F] text-[11px] font-medium border border-[#E2E2DF]/80 cursor-pointer"
                   >
                     📍 巡检正常通报
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSendQuickPhrase('【紧急求援】：静安商圈订单暴增，请张江分队准备跨区调配备料！')}
-                    className="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 text-[11px] font-medium border border-amber-200 cursor-pointer"
+                    className="px-2 py-1 rounded-lg bg-[#fdf6e3] hover:bg-[#f7e9c9] text-[#6b3900] text-[11px] font-medium border border-[#ecd9a8] cursor-pointer"
                   >
                     🚨 爆单求援预警
                   </button>
@@ -712,21 +712,21 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
                   <button
                     type="button"
                     onClick={() => handleSendQuickPhrase('主厨您好！请问下一炉炭烤和牛牛肉饼还要多久出锅？')}
-                    className="px-2 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-[11px] font-medium border border-neutral-200/80 cursor-pointer"
+                    className="px-2 py-1 rounded-lg bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#37352F] text-[11px] font-medium border border-[#E2E2DF]/80 cursor-pointer"
                   >
                     🕒 问出炉时间
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSendQuickPhrase('刚下的订单请主厨帮我多放秘制黑椒汁，感谢！')}
-                    className="px-2 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-[11px] font-medium border border-neutral-200/80 cursor-pointer"
+                    className="px-2 py-1 rounded-lg bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#37352F] text-[11px] font-medium border border-[#E2E2DF]/80 cursor-pointer"
                   >
                     🌶️ 申请免葱加辣
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSendQuickPhrase('老饕前来打卡！今日份和牛堡配冰萃太绝了～')}
-                    className="px-2 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-[11px] font-medium border border-neutral-200/80 cursor-pointer"
+                    className="px-2 py-1 rounded-lg bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#37352F] text-[11px] font-medium border border-[#E2E2DF]/80 cursor-pointer"
                   >
                     👍 美食打卡点赞
                   </button>
@@ -740,7 +740,7 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
       {/* =========================================================================
           底部操作与发信控制栏 (Bottom Control Bar)
           ========================================================================= */}
-      <footer className="shrink-0 bg-white border-t border-neutral-200/90 px-2.5 sm:px-4 py-2 z-20 shadow-sm">
+      <footer className="shrink-0 bg-white border-t border-[#E2E2DF]/90 px-2.5 sm:px-4 py-2 z-20 shadow-sm">
         <form onSubmit={handleSendMessage} className="flex items-center gap-1.5">
           {/* 对讲/录音按键 */}
           <button
@@ -748,8 +748,8 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
             onClick={toggleRecording}
             className={`w-8 h-8 rounded-lg border flex items-center justify-center transition cursor-pointer shrink-0 shadow-2xs ${
               isRecording
-                ? 'bg-rose-500 border-rose-600 text-white animate-pulse'
-                : 'bg-neutral-100 hover:bg-neutral-200 border-neutral-200 text-neutral-700'
+                ? 'bg-[#ba1a1a] border-[#a01616] text-white animate-pulse'
+                : 'bg-[#F6F6F4] hover:bg-[#E2E2DF] border-[#E2E2DF] text-[#5A5854]'
             }`}
             title={isRecording ? '点击结束对讲并发送' : '点击开始对讲录音'}
           >
@@ -762,8 +762,8 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
             onClick={() => setIsActionTrayOpen(!isActionTrayOpen)}
             className={`w-8 h-8 rounded-lg border flex items-center justify-center transition cursor-pointer shrink-0 shadow-2xs ${
               isActionTrayOpen
-                ? 'bg-neutral-900 border-neutral-900 text-white'
-                : 'bg-neutral-100 hover:bg-neutral-200 border-neutral-200 text-neutral-700'
+                ? 'bg-[#111827] border-[#111827] text-white'
+                : 'bg-[#F6F6F4] hover:bg-[#E2E2DF] border-[#E2E2DF] text-[#5A5854]'
             }`}
             title="快捷话术"
           >
@@ -783,7 +783,7 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
                 ? '发送车队调度广播或物料协同消息...'
                 : '与餐车主厨及老饕食客互动聊美食...'
             }
-            className="flex-1 min-w-0 h-8 px-2.5 rounded-lg bg-neutral-100 border border-neutral-200 focus:bg-white focus:border-neutral-400 focus:outline-none text-xs text-neutral-900 placeholder:text-neutral-400 tracking-tight transition font-sans"
+            className="flex-1 min-w-0 h-8 px-2.5 rounded-lg bg-[#F6F6F4] border border-[#E2E2DF] focus:bg-white focus:border-[#A8A6A1] focus:outline-none text-xs text-[#111827] placeholder:text-[#A8A6A1] tracking-tight transition font-sans"
           />
 
           {/* 发送键 */}
@@ -792,8 +792,8 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
             disabled={!inputText.trim()}
             className={`h-8 px-3 rounded-lg text-xs font-bold transition flex items-center gap-1 shrink-0 shadow-2xs cursor-pointer ${
               inputText.trim()
-                ? 'bg-neutral-900 hover:bg-black text-white active:scale-95'
-                : 'bg-neutral-200 text-neutral-400 cursor-not-allowed'
+                ? 'bg-[#111827] hover:bg-black text-white active:scale-95'
+                : 'bg-[#E2E2DF] text-[#A8A6A1] cursor-not-allowed'
             }`}
           >
             <Send className="w-3.5 h-3.5" />
@@ -812,33 +812,33 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-sm rounded-2xl bg-white border border-neutral-200 p-4 shadow-xl relative"
+              className="w-full max-w-sm rounded-2xl bg-white border border-[#E2E2DF] p-4 shadow-xl relative"
             >
               <button
                 type="button"
                 onClick={() => setIsTransferModalOpen(false)}
-                className="absolute top-3 right-3 w-7 h-7 rounded-lg bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-500 cursor-pointer"
+                className="absolute top-3 right-3 w-7 h-7 rounded-lg bg-[#F6F6F4] hover:bg-[#E2E2DF] flex items-center justify-center text-[#8A9096] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
 
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-300 text-amber-800 flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-lg bg-[#c26d00]/10 border border-[#dcbd7e] text-[#7a4200] flex items-center justify-center font-bold">
                   <ArrowUpDown className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-neutral-900">发起跨餐车原料调拨</h3>
-                  <p className="text-[10.5px] text-neutral-500">向邻近流动餐车申请急缺物料支援</p>
+                  <h3 className="font-bold text-sm text-[#111827]">发起跨餐车原料调拨</h3>
+                  <p className="text-[10.5px] text-[#8A9096]">向邻近流动餐车申请急缺物料支援</p>
                 </div>
               </div>
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="block text-neutral-600 font-semibold mb-1">急缺物料品名</label>
+                  <label className="block text-[#71767B] font-semibold mb-1">急缺物料品名</label>
                   <select
                     value={transferMaterial}
                     onChange={(e) => setTransferMaterial(e.target.value)}
-                    className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-900 font-medium"
+                    className="w-full h-8 px-2.5 rounded-lg border border-[#E2E2DF] bg-[#FCFCFB] text-[#111827] font-medium"
                   >
                     <option value="特选冷鲜和牛牛肉饼">特选冷鲜和牛牛肉饼</option>
                     <option value="黑曜石黑松露酱 (原装冷链罐)">黑曜石黑松露酱 (原装冷链罐)</option>
@@ -850,11 +850,11 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
 
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-neutral-600 font-semibold mb-1">支援餐车</label>
+                    <label className="block text-[#71767B] font-semibold mb-1">支援餐车</label>
                     <select
                       value={transferTargetTruck}
                       onChange={(e) => setTransferTargetTruck(e.target.value)}
-                      className="w-full h-8 px-2 rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-900 font-medium"
+                      className="w-full h-8 px-2 rounded-lg border border-[#E2E2DF] bg-[#FCFCFB] text-[#111827] font-medium"
                     >
                       {trucks
                         .filter((t) => t.id !== activeTruck.id)
@@ -867,26 +867,26 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-neutral-600 font-semibold mb-1">调拨数量 (份)</label>
+                    <label className="block text-[#71767B] font-semibold mb-1">调拨数量 (份)</label>
                     <input
                       type="number"
                       value={transferQty}
                       onChange={(e) => setTransferQty(e.target.value)}
-                      className="w-full h-8 px-2 rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-900 font-bold"
+                      className="w-full h-8 px-2 rounded-lg border border-[#E2E2DF] bg-[#FCFCFB] text-[#111827] font-bold"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-neutral-600 font-semibold mb-1">时效等级</label>
+                  <label className="block text-[#71767B] font-semibold mb-1">时效等级</label>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => setTransferUrgency('high')}
                       className={`py-1.5 rounded-lg border text-center font-bold text-xs cursor-pointer ${
                         transferUrgency === 'high'
-                          ? 'bg-rose-50 border-rose-300 text-rose-800'
-                          : 'bg-neutral-50 border-neutral-200 text-neutral-600'
+                          ? 'bg-[#fdf0ef] border-[#e5aba6] text-[#751010]'
+                          : 'bg-[#FCFCFB] border-[#E2E2DF] text-[#71767B]'
                       }`}
                     >
                       🚨 紧急加急 (6分钟达)
@@ -896,8 +896,8 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
                       onClick={() => setTransferUrgency('normal')}
                       className={`py-1.5 rounded-lg border text-center font-bold text-xs cursor-pointer ${
                         transferUrgency === 'normal'
-                          ? 'bg-neutral-900 border-neutral-900 text-white'
-                          : 'bg-neutral-50 border-neutral-200 text-neutral-600'
+                          ? 'bg-[#111827] border-[#111827] text-white'
+                          : 'bg-[#FCFCFB] border-[#E2E2DF] text-[#71767B]'
                       }`}
                     >
                       常规补货
@@ -909,14 +909,14 @@ export const FleetGroupChatRoomView: React.FC<FleetGroupChatRoomViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsTransferModalOpen(false)}
-                    className="flex-1 py-2 rounded-lg border border-neutral-200 bg-neutral-100 text-neutral-700 font-bold hover:bg-neutral-200 cursor-pointer"
+                    className="flex-1 py-2 rounded-lg border border-[#E2E2DF] bg-[#F6F6F4] text-[#5A5854] font-bold hover:bg-[#E2E2DF] cursor-pointer"
                   >
                     取消
                   </button>
                   <button
                     type="button"
                     onClick={handleSubmitTransfer}
-                    className="flex-1 py-2 rounded-lg bg-neutral-900 hover:bg-black text-white font-bold transition shadow-xs cursor-pointer"
+                    className="flex-1 py-2 rounded-lg bg-[#111827] hover:bg-black text-white font-bold transition shadow-xs cursor-pointer"
                   >
                     确认广播申请
                   </button>

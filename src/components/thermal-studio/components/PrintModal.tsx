@@ -205,17 +205,17 @@ export const PrintModal: React.FC<PrintModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-2 sm:p-4 font-sans">
-      <div className="bg-white border border-slate-200/90 rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/50 backdrop-blur-xs p-2 sm:p-4 font-sans">
+      <div className="bg-white border border-[#E2E2DF]/90 rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
         {/* Modal Header */}
-        <div className="px-4 sm:px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div className="px-4 sm:px-5 py-3.5 bg-[#FCFCFB] border-b border-[#E2E2DF] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[20px] text-slate-800">print</span>
+            <span className="material-symbols-outlined text-[20px] text-[#37352F]">print</span>
             <div className="flex flex-col">
-              <span className="font-mono text-sm font-bold text-slate-900 uppercase tracking-wider">
+              <span className="tabular-nums text-sm font-bold text-[#111827] uppercase tracking-wider">
                 203 DPI 实物硬件打样输出 (Physical Proof Engine)
               </span>
-              <span className="font-mono text-[10px] text-slate-500">
+              <span className="tabular-nums text-[10px] text-[#8A9096]">
                 机型: {settings.rollWidth}mm POS · 有效打样幅宽: {settings.rollWidth === '80' ? '576 dots' : '384 dots'}
               </span>
             </div>
@@ -223,16 +223,16 @@ export const PrintModal: React.FC<PrintModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 flex items-center justify-center transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-lg text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#E2E2DF]/60 flex items-center justify-center transition-colors cursor-pointer"
           >
             ✕
           </button>
         </div>
 
         {/* Paper Substrate Color Selector Toolbar */}
-        <div className="px-4 sm:px-5 py-2 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-1.5 text-xs">
-          <span className="text-slate-600 font-medium">仿真纸张底色:</span>
-          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+        <div className="px-4 sm:px-5 py-2 bg-white border-b border-[#E2E2DF] flex flex-wrap items-center justify-between gap-1.5 text-xs">
+          <span className="text-[#71767B] font-medium">仿真纸张底色:</span>
+          <div className="flex flex-wrap items-center gap-1.5 tabular-nums text-[11px]">
             {[
               { id: 'white', label: '象牙白热敏纸', color: '#FFFDF9' },
               { id: 'yellow', label: '餐饮暖黄纸', color: '#FEF9E7' },
@@ -248,8 +248,8 @@ export const PrintModal: React.FC<PrintModalProps> = ({
                 }}
                 className={`px-2 py-0.5 rounded-md border flex items-center gap-1.5 transition cursor-pointer ${
                   paperColor === p.id
-                    ? 'border-slate-800 bg-slate-900 text-white shadow-2xs font-bold'
-                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                    ? 'border-[#37352F] bg-[#111827] text-white shadow-2xs font-bold'
+                    : 'border-[#E2E2DF] bg-[#FCFCFB] text-[#5A5854] hover:bg-[#F6F6F4]'
                 }`}
               >
                 <span className="w-2.5 h-2.5 rounded-full border border-black/10 shrink-0" style={{ backgroundColor: p.color }}></span>
@@ -262,34 +262,34 @@ export const PrintModal: React.FC<PrintModalProps> = ({
         {/* Printer Mouth Simulation Viewport */}
         <div className="p-6 bg-[#22252a] flex flex-col items-center justify-center relative overflow-hidden">
           {/* Printer metallic housing top */}
-          <div className="w-80 h-10 bg-[#16181b] border-x border-t border-gray-700 rounded-t-xl flex items-center justify-between px-4 shadow-inner">
+          <div className="w-80 h-10 bg-[#16181b] border-x border-t border-[#5A5854] rounded-t-xl flex items-center justify-between px-4 shadow-inner">
             <div className="flex items-center gap-2">
               <span
                 className={`w-2.5 h-2.5 rounded-full ${
                   printStage === 'feeding'
-                    ? 'bg-amber-400 animate-ping'
+                    ? 'bg-[#c99b3a] animate-ping'
                     : printStage === 'cutting'
-                    ? 'bg-red-500'
-                    : 'bg-emerald-400'
+                    ? 'bg-[#ba1a1a]'
+                    : 'bg-[#7fae76]'
                 }`}
               ></span>
-              <span className="font-mono text-[10px] text-gray-300 font-semibold">
+              <span className="tabular-nums text-[10px] text-[#D3D1CB] font-semibold">
                 PRINTER: {settings.rollWidth}MM THERMAL
               </span>
             </div>
-            <span className="font-mono text-[9px] text-gray-400">203 DPI · 8 DOTS/MM</span>
+            <span className="tabular-nums text-[9px] text-[#A8A6A1]">203 DPI · 8 DOTS/MM</span>
           </div>
 
           {/* Printer slot exit slit */}
-          <div className="w-80 h-2 bg-[#090a0c] border-x border-gray-800 relative z-20 flex items-center justify-center">
+          <div className="w-80 h-2 bg-[#090a0c] border-x border-[#37352F] relative z-20 flex items-center justify-center">
             <div className="w-64 h-0.5 bg-[#000000]"></div>
           </div>
 
           {/* Paper emerging animation */}
-          <div className="w-80 relative flex justify-center bg-[#1a1c20] p-4 border-x border-b border-gray-700 rounded-b-xl min-h-[220px]">
+          <div className="w-80 relative flex justify-center bg-[#1a1c20] p-4 border-x border-b border-[#5A5854] rounded-b-xl min-h-[220px]">
             <div
               style={getPaperBgStyle()}
-              className={`text-black p-3.5 font-mono shadow-2xl transition duration-700 w-64 border rounded-xs relative ${
+              className={`text-black p-3.5 tabular-nums shadow-2xl transition duration-700 w-64 border rounded-xs relative ${
                 printStage === 'feeding'
                   ? 'translate-y-2 opacity-90'
                   : 'translate-y-0 opacity-100'
@@ -298,33 +298,33 @@ export const PrintModal: React.FC<PrintModalProps> = ({
               <div className="text-center font-bold text-[10px] my-1 truncate bg-black text-white py-0.5 tracking-wider">
                 ✦ {activeCopy.title} ✦
               </div>
-              <div className="text-[9px] text-center text-gray-600 mb-2 font-mono">
+              <div className="text-[9px] text-center text-[#71767B] mb-2 tabular-nums">
                 机具: POS-02 · 203 DPI · {settings.rollWidth}mm 幅宽
               </div>
 
               {/* Physical Metrics Breakdown */}
-              <div className="border-t border-b border-dashed border-gray-400 py-1.5 my-1 text-[9px] space-y-1">
+              <div className="border-t border-b border-dashed border-[#A8A6A1] py-1.5 my-1 text-[9px] space-y-1">
                 <div className="flex justify-between font-bold">
                   <span>有效打样区:</span>
                   <span>{settings.rollWidth === '80' ? '576 DOTS (72mm)' : '384 DOTS (48mm)'}</span>
                 </div>
-                <div className="flex justify-between text-gray-700">
+                <div className="flex justify-between text-[#5A5854]">
                   <span>耗材物理长度:</span>
                   <span className="font-bold text-black">{metrics.lengthMm} mm</span>
                 </div>
-                <div className="flex justify-between text-gray-700">
+                <div className="flex justify-between text-[#5A5854]">
                   <span>预估出纸耗时:</span>
                   <span className="font-bold text-black">~{metrics.printTimeSec} 秒 (@200mm/s)</span>
                 </div>
-                <div className="flex justify-between text-gray-700">
+                <div className="flex justify-between text-[#5A5854]">
                   <span>黑白点阵着墨率:</span>
-                  <span className={`font-bold ${metrics.isDutyHigh ? 'text-amber-700' : 'text-emerald-700'}`}>
+                  <span className={`font-bold ${metrics.isDutyHigh ? 'text-[#8f4d00]' : 'text-[#244c35]'}`}>
                     {metrics.inkDutyCycle}% {metrics.isDutyHigh ? '(重度着墨)' : '(安全常态)'}
                   </span>
                 </div>
               </div>
 
-              <div className="text-center font-bold text-xs py-1 text-slate-900">
+              <div className="text-center font-bold text-xs py-1 text-[#111827]">
                 ✓ 物理打印样张测试完成
               </div>
 
@@ -334,12 +334,12 @@ export const PrintModal: React.FC<PrintModalProps> = ({
 
             {/* Cut blade overlay effect */}
             {printStage === 'cutting' && (
-              <div className="absolute top-0 inset-x-8 h-1 bg-red-400 animate-pulse z-30 shadow-lg shadow-red-500/50"></div>
+              <div className="absolute top-0 inset-x-8 h-1 bg-[#d4736d] animate-pulse z-30 shadow-lg shadow-[#ba1a1a]/50"></div>
             )}
           </div>
 
           {/* Progress & Stage Status */}
-          <div className="w-80 mt-3 flex items-center justify-between text-[11px] font-mono text-gray-300">
+          <div className="w-80 mt-3 flex items-center justify-between text-[11px] tabular-nums text-[#D3D1CB]">
             <span>
               {printStage === 'feeding' && '⚙ 步进电机走纸打样中...'}
               {printStage === 'cutting' && '✂ 自动切刀局部裁切 (Partial Cut)...'}
@@ -350,22 +350,22 @@ export const PrintModal: React.FC<PrintModalProps> = ({
         </div>
 
         {/* Web Hardware Real Printer Communication Section */}
-        <div className="p-4 bg-slate-50 border-t border-slate-200 space-y-2.5">
+        <div className="p-4 bg-[#FCFCFB] border-t border-[#E2E2DF] space-y-2.5">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span className="font-bold text-slate-800 text-xs">
+              <span className="w-2 h-2 rounded-full bg-[#4d7a45] animate-pulse"></span>
+              <span className="font-bold text-[#37352F] text-xs">
                 物理机直连打样 (Web Hardware API)
               </span>
             </div>
 
             {/* Hardware Communication Channel Switcher */}
-            <div className="inline-flex p-0.5 bg-slate-200 rounded-lg text-[10px] font-mono">
+            <div className="inline-flex p-0.5 bg-[#E2E2DF] rounded-lg text-[10px] tabular-nums">
               <button
                 type="button"
                 onClick={() => setHardwareMode('serial')}
                 className={`px-2 py-0.5 rounded transition cursor-pointer ${
-                  hardwareMode === 'serial' ? 'bg-white text-slate-900 font-bold shadow-2xs' : 'text-slate-600'
+                  hardwareMode === 'serial' ? 'bg-white text-[#111827] font-bold shadow-2xs' : 'text-[#71767B]'
                 }`}
               >
                 串口 (Serial)
@@ -374,7 +374,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({
                 type="button"
                 onClick={() => setHardwareMode('usb')}
                 className={`px-2 py-0.5 rounded transition cursor-pointer ${
-                  hardwareMode === 'usb' ? 'bg-white text-slate-900 font-bold shadow-2xs' : 'text-slate-600'
+                  hardwareMode === 'usb' ? 'bg-white text-[#111827] font-bold shadow-2xs' : 'text-[#71767B]'
                 }`}
               >
                 WebUSB
@@ -383,7 +383,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({
                 type="button"
                 onClick={() => setHardwareMode('bluetooth')}
                 className={`px-2 py-0.5 rounded transition cursor-pointer ${
-                  hardwareMode === 'bluetooth' ? 'bg-white text-slate-900 font-bold shadow-2xs' : 'text-slate-600'
+                  hardwareMode === 'bluetooth' ? 'bg-white text-[#111827] font-bold shadow-2xs' : 'text-[#71767B]'
                 }`}
               >
                 蓝牙 (BLE)
@@ -391,15 +391,15 @@ export const PrintModal: React.FC<PrintModalProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-between flex-wrap gap-2 pt-1 border-t border-slate-200/70">
+          <div className="flex items-center justify-between flex-wrap gap-2 pt-1 border-t border-[#E2E2DF]/70">
             <div className="flex items-center gap-2">
               {hardwareMode === 'serial' && (
                 <>
-                  <span className="text-[11px] text-slate-500 font-mono">波特率:</span>
+                  <span className="text-[11px] text-[#8A9096] tabular-nums">波特率:</span>
                   <select
                     value={baudRate}
                     onChange={(e) => setBaudRate(Number(e.target.value))}
-                    className="bg-white border border-slate-300 rounded px-2 py-0.5 text-xs font-mono"
+                    className="bg-white border border-[#D3D1CB] rounded px-2 py-0.5 text-xs tabular-nums"
                   >
                     <option value={9600}>9600 bps (标准)</option>
                     <option value={19200}>19200 bps</option>
@@ -409,12 +409,12 @@ export const PrintModal: React.FC<PrintModalProps> = ({
                 </>
               )}
               {hardwareMode === 'usb' && (
-                <span className="text-[11px] text-slate-600 font-mono">
+                <span className="text-[11px] text-[#71767B] tabular-nums">
                   USB Bulk 传输 · 端点自动协商 (EPSON/佳博/芯烨/新大陆)
                 </span>
               )}
               {hardwareMode === 'bluetooth' && (
-                <span className="text-[11px] text-slate-600 font-mono">
+                <span className="text-[11px] text-[#71767B] tabular-nums">
                   GATT 便携式小票机蓝牙服务直连
                 </span>
               )}
@@ -424,7 +424,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({
               type="button"
               onClick={handleExecuteHardwarePrint}
               disabled={isHardwareBusy}
-              className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs disabled:opacity-50"
+              className="px-3.5 py-1.5 rounded-lg bg-[#2b593f] hover:bg-[#244c35] text-white font-medium text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs disabled:opacity-50"
             >
               <span className="material-symbols-outlined text-[15px]">
                 {hardwareMode === 'usb' ? 'usb' : hardwareMode === 'bluetooth' ? 'bluetooth' : 'settings_ethernet'}
@@ -442,14 +442,14 @@ export const PrintModal: React.FC<PrintModalProps> = ({
           </div>
 
           {hardwareStatus && (
-            <div className="p-2 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-700 leading-snug">
+            <div className="p-2 rounded bg-white border border-[#E2E2DF] tabular-nums text-[11px] text-[#5A5854] leading-snug">
               {hardwareStatus}
             </div>
           )}
         </div>
 
         {/* Modal Actions */}
-        <div className="p-4 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="p-4 bg-white border-t border-[#E2E2DF] flex flex-wrap items-center justify-between gap-2.5">
           <button
             type="button"
             onClick={() => {
@@ -462,7 +462,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({
               } catch { /* 导出失败静默，不影响其他通道 */ }
             }}
             title="转图片打印：点阵化 PNG 无损导出（576px 宽、无抗锯齿、粗体黑体 ≥24px、纯黑 #000000 / 纯白 #FFFFFF）"
-            className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-mono font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2 rounded-xl bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#37352F] text-xs tabular-nums font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[16px]">image</span>
             <span>下载点阵 PNG (.png 无损)</span>
@@ -473,7 +473,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({
             onClick={() => {
               downloadEscPosBinary(activeCopy.nodes, settings, `thermal_receipt_${activeCopy.id}.bin`);
             }}
-            className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-mono font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2 rounded-xl bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#37352F] text-xs tabular-nums font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[16px]">download</span>
             <span>下载 ESC/POS 二进制包 (.bin)</span>
@@ -485,7 +485,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({
               onClick={() => {
                 window.print();
               }}
-              className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-black transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+              className="px-4 py-2 rounded-xl bg-[#111827] text-white text-xs font-semibold hover:bg-black transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
               <span className="material-symbols-outlined text-[16px]">print</span>
               <span>调用系统打印</span>
@@ -493,7 +493,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-medium transition-colors cursor-pointer"
+              className="px-3.5 py-2 rounded-xl border border-[#E2E2DF] text-[#5A5854] hover:bg-[#FCFCFB] text-xs font-medium transition-colors cursor-pointer"
             >
               关闭
             </button>

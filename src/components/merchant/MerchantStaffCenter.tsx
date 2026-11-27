@@ -383,48 +383,48 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
   return (
     <div className="space-y-3 text-xs text-[#37352f]">
       {/* 顶部统计条 */}
-      <div className="bg-white rounded-[3px] border border-[#e6e6e4] px-3 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 shadow-2xs">
+      <div className="bg-white rounded-[3px] border border-[#e2e2df] px-3 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 shadow-2xs">
         <div className="flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#787774] shrink-0" />
-          <span className="text-[#787774]">在册员工</span>
+          <ShieldCheck className="w-3.5 h-3.5 text-[#71767b] shrink-0" />
+          <span className="text-[#71767b]">在册员工</span>
           <span className="tabular-nums font-semibold">{stats.total}</span>
         </div>
         <span className="text-[#d9d9d6]">·</span>
         <div className="flex items-center gap-1.5">
-          <span className="text-[#787774]">店长</span>
+          <span className="text-[#71767b]">店长</span>
           <span className="tabular-nums font-semibold">{stats.manager}</span>
         </div>
         <span className="text-[#d9d9d6]">·</span>
         <div className="flex items-center gap-1.5">
-          <span className="text-[#787774]">收银</span>
+          <span className="text-[#71767b]">收银</span>
           <span className="tabular-nums font-semibold">{stats.cashier}</span>
         </div>
         <span className="text-[#d9d9d6]">·</span>
         <div className="flex items-center gap-1.5">
-          <span className="text-[#787774]">停用</span>
+          <span className="text-[#71767b]">停用</span>
           <span className="tabular-nums font-semibold text-[#8f4d00]">{stats.disabled}</span>
         </div>
         <span className="text-[#d9d9d6]">·</span>
         <div className="flex items-center gap-1.5">
-          <span className="text-[#787774]">本店</span>
+          <span className="text-[#71767b]">本店</span>
           <span className="tabular-nums font-semibold">{stats.store}</span>
         </div>
         <span className="text-[#d9d9d6]">·</span>
         <div className="flex items-center gap-1.5">
-          <span className="text-[#787774]">总部</span>
+          <span className="text-[#71767b]">总部</span>
           <span className="tabular-nums font-semibold">{stats.hq}</span>
         </div>
       </div>
 
       {/* 登录安全策略：总部统一配置手机号短信验证的有效期 */}
-      <div className="bg-white rounded-[3px] border border-[#e6e6e4] p-3 shadow-2xs">
+      <div className="bg-white rounded-[3px] border border-[#e2e2df] p-3 shadow-2xs">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#787774] shrink-0" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#71767b] shrink-0" />
               <h3 className="font-semibold text-[#37352f]">登录安全策略</h3>
             </div>
-            <p className="mt-0.5 text-[11px] text-[#787774]">手机号短信验证的有效期，超过后设备快速登录需重新验证</p>
+            <p className="mt-0.5 text-[11px] text-[#71767b]">手机号短信验证的有效期，超过后设备快速登录需重新验证</p>
           </div>
           {!isHq && (
             <span className="shrink-0 text-[11px] text-[#8f4d00] bg-[#fdf6e3] border border-[#ecd9a8] rounded-[3px] px-1.5 py-0.5">
@@ -434,7 +434,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
         </div>
 
         <div className="mt-2.5 flex flex-wrap items-center gap-2">
-          <label className="flex items-center gap-1.5 text-[#787774]">
+          <label className="flex items-center gap-1.5 text-[#71767b]">
             二次验证有效期（天）
             <input
               type="number"
@@ -443,7 +443,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
               value={phoneReverifyDays}
               disabled={!isHq || savingAuth}
               onChange={(e) => setPhoneReverifyDays(Number(e.target.value))}
-              className="w-20 px-2 py-1 border border-[#e6e6e4] rounded-[3px] outline-none focus:border-[#37352f] disabled:bg-[#f7f7f5] disabled:text-[#9b9a97] tabular-nums text-[#37352f]"
+              className="w-20 px-2 py-1 border border-[#e2e2df] rounded-[3px] outline-none focus:border-[#37352f] disabled:bg-[#f7f7f5] disabled:text-[#9b9a97] tabular-nums text-[#37352f]"
             />
           </label>
           <div className="flex items-center gap-1.5">
@@ -454,7 +454,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
                 type="button"
                 disabled={!isHq || savingAuth}
                 onClick={() => setPhoneReverifyDays(d)}
-                className="px-2 py-1 border border-[#e6e6e4] rounded-[3px] text-[#37352f] hover:bg-[#f7f7f5] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="px-2 py-1 border border-[#e2e2df] rounded-[3px] text-[#37352f] hover:bg-[#f7f7f5] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 {d} 天
               </button>
@@ -481,14 +481,14 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
       <RolePermissionMatrix session={getMerchantSession()} showToast={showToast} />
 
 {/* 门店与名称：总部统一维护门店显示名/地址，改名后顾客端与商家端全端生效 */}
-      <div className="bg-white rounded-[3px] border border-[#e6e6e4] p-3 shadow-2xs">
+      <div className="bg-white rounded-[3px] border border-[#e2e2df] p-3 shadow-2xs">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <Store className="w-3.5 h-3.5 text-[#787774] shrink-0" />
+              <Store className="w-3.5 h-3.5 text-[#71767b] shrink-0" />
               <h3 className="font-semibold text-[#37352f]">门店与名称</h3>
             </div>
-            <p className="mt-0.5 text-[11px] text-[#787774]">改名后顾客端与商家端全端生效（云端保存）</p>
+            <p className="mt-0.5 text-[11px] text-[#71767b]">改名后顾客端与商家端全端生效（云端保存）</p>
           </div>
           {!isHq && (
             <span className="shrink-0 text-[11px] text-[#8f4d00] bg-[#fdf6e3] border border-[#ecd9a8] rounded-[3px] px-1.5 py-0.5">
@@ -497,7 +497,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
           )}
         </div>
 
-        <div className="mt-2.5 divide-y divide-[#f0f0ee]">
+        <div className="mt-2.5 divide-y divide-[#f6f6f4]">
           {storeRows.map((row) => {
             const saving = savingStoreId === row.id;
             return (
@@ -513,7 +513,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
                   }
                   placeholder="门店名称"
                   aria-label={`${row.id} 门店名称`}
-                  className="flex-1 min-w-[140px] px-2 py-1 bg-white border border-[#e6e6e4] rounded-[3px] outline-none focus:border-[#37352f] disabled:bg-[#f7f7f5] disabled:text-[#9b9a97]"
+                  className="flex-1 min-w-[140px] px-2 py-1 bg-white border border-[#e2e2df] rounded-[3px] outline-none focus:border-[#37352f] disabled:bg-[#f7f7f5] disabled:text-[#9b9a97]"
                 />
                 <input
                   value={row.address}
@@ -525,7 +525,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
                   }
                   placeholder="门店地址（可留空）"
                   aria-label={`${row.id} 门店地址`}
-                  className="flex-1 min-w-[160px] px-2 py-1 bg-white border border-[#e6e6e4] rounded-[3px] outline-none focus:border-[#37352f] disabled:bg-[#f7f7f5] disabled:text-[#9b9a97]"
+                  className="flex-1 min-w-[160px] px-2 py-1 bg-white border border-[#e2e2df] rounded-[3px] outline-none focus:border-[#37352f] disabled:bg-[#f7f7f5] disabled:text-[#9b9a97]"
                 />
                 <button
                   type="button"
@@ -542,21 +542,21 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
       </div>
 
       {/* 工具条：搜索 + 新增 + 刷新 */}
-      <div className="bg-white rounded-[3px] border border-[#e6e6e4] p-2.5 flex flex-wrap items-center gap-2 shadow-2xs">
+      <div className="bg-white rounded-[3px] border border-[#e2e2df] p-2.5 flex flex-wrap items-center gap-2 shadow-2xs">
         <div className="relative flex-1 min-w-[180px] max-w-[320px]">
           <Search className="w-3.5 h-3.5 text-[#9b9a97] absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
             placeholder="搜索姓名 / 手机号"
-            className="w-full pl-7 pr-2 py-1.5 text-xs bg-white border border-[#e6e6e4] rounded-[3px] outline-none focus:border-[#37352f] placeholder:text-[#9b9a97]"
+            className="w-full pl-7 pr-2 py-1.5 text-xs bg-white border border-[#e2e2df] rounded-[3px] outline-none focus:border-[#37352f] placeholder:text-[#9b9a97]"
           />
         </div>
         <select
           value={storeFilter}
           onChange={(e) => setStoreFilter(e.target.value)}
           title="按所属门店筛选员工"
-          className="px-2 py-1.5 bg-white border border-[#e6e6e4] rounded-[3px] outline-none focus:border-[#37352f] text-[#37352f]"
+          className="px-2 py-1.5 bg-white border border-[#e2e2df] rounded-[3px] outline-none focus:border-[#37352f] text-[#37352f]"
         >
           <option value="all">全部门店</option>
           {truckConfigs.map((t) => (
@@ -577,7 +577,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
           type="button"
           onClick={() => void loadList()}
           disabled={loading}
-          className="px-2.5 py-1.5 border border-[#e6e6e4] rounded-[3px] text-[#787774] hover:bg-[#f7f7f5] flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
+          className="px-2.5 py-1.5 border border-[#e2e2df] rounded-[3px] text-[#71767b] hover:bg-[#f7f7f5] flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           刷新
@@ -585,7 +585,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
       </div>
 
       {/* 员工列表 */}
-      <div className="bg-white rounded-[3px] border border-[#e6e6e4] overflow-hidden shadow-2xs">
+      <div className="bg-white rounded-[3px] border border-[#e2e2df] overflow-hidden shadow-2xs">
         {visibleMembers.length === 0 ? (
           <div className="py-14 flex flex-col items-center gap-2 text-[#9b9a97]">
             <Users className="w-7 h-7" />
@@ -594,15 +594,15 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs border-collapse">
-              <thead className="bg-[#fafafa] text-[#787774]">
+              <thead className="bg-[#fafafa] text-[#71767b]">
                 <tr>
-                  <th className="text-left font-medium px-3 py-2 border-b border-[#e6e6e4] whitespace-nowrap">姓名</th>
-                  <th className="text-left font-medium px-3 py-2 border-b border-[#e6e6e4] whitespace-nowrap">手机号</th>
-                  <th className="text-left font-medium px-3 py-2 border-b border-[#e6e6e4] whitespace-nowrap">角色</th>
-                  <th className="text-left font-medium px-3 py-2 border-b border-[#e6e6e4] whitespace-nowrap">工号</th>
-                  <th className="text-left font-medium px-3 py-2 border-b border-[#e6e6e4] whitespace-nowrap">门店</th>
-                  <th className="text-left font-medium px-3 py-2 border-b border-[#e6e6e4] whitespace-nowrap">状态</th>
-                  <th className="text-right font-medium px-3 py-2 border-b border-[#e6e6e4] whitespace-nowrap">操作</th>
+                  <th className="text-left font-medium px-3 py-2 border-b border-[#e2e2df] whitespace-nowrap">姓名</th>
+                  <th className="text-left font-medium px-3 py-2 border-b border-[#e2e2df] whitespace-nowrap">手机号</th>
+                  <th className="text-left font-medium px-3 py-2 border-b border-[#e2e2df] whitespace-nowrap">角色</th>
+                  <th className="text-left font-medium px-3 py-2 border-b border-[#e2e2df] whitespace-nowrap">工号</th>
+                  <th className="text-left font-medium px-3 py-2 border-b border-[#e2e2df] whitespace-nowrap">门店</th>
+                  <th className="text-left font-medium px-3 py-2 border-b border-[#e2e2df] whitespace-nowrap">状态</th>
+                  <th className="text-right font-medium px-3 py-2 border-b border-[#e2e2df] whitespace-nowrap">操作</th>
                 </tr>
               </thead>
               <tbody>
@@ -611,24 +611,24 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
                   const confirmDelete = pendingDeletePhone === m.phone;
                   return (
                     <tr key={m.phone} className="hover:bg-[#fafafa]">
-                      <td className="px-3 py-2 border-b border-[#f0f0ee] font-medium whitespace-nowrap">{m.name || '-'}</td>
-                      <td className="px-3 py-2 border-b border-[#f0f0ee] tabular-nums text-[#787774] whitespace-nowrap">{maskPhone(m.phone)}</td>
-                      <td className="px-3 py-2 border-b border-[#f0f0ee] whitespace-nowrap">{ROLE_LABEL[m.role] || m.role || '-'}</td>
-                      <td className="px-3 py-2 border-b border-[#f0f0ee] tabular-nums whitespace-nowrap">{m.staff_no || '-'}</td>
-                      <td className="px-3 py-2 border-b border-[#f0f0ee] whitespace-nowrap">
+                      <td className="px-3 py-2 border-b border-[#f6f6f4] font-medium whitespace-nowrap">{m.name || '-'}</td>
+                      <td className="px-3 py-2 border-b border-[#f6f6f4] tabular-nums text-[#71767b] whitespace-nowrap">{maskPhone(m.phone)}</td>
+                      <td className="px-3 py-2 border-b border-[#f6f6f4] whitespace-nowrap">{ROLE_LABEL[m.role] || m.role || '-'}</td>
+                      <td className="px-3 py-2 border-b border-[#f6f6f4] tabular-nums whitespace-nowrap">{m.staff_no || '-'}</td>
+                      <td className="px-3 py-2 border-b border-[#f6f6f4] whitespace-nowrap">
                         {m.truck_id === '*'
                           ? '总部'
                           : truckConfigs.find((t) => t.id === m.truck_id)?.name || m.truck_id || '-'}
                       </td>
-                      <td className="px-3 py-2 border-b border-[#f0f0ee] whitespace-nowrap">
+                      <td className="px-3 py-2 border-b border-[#f6f6f4] whitespace-nowrap">
                         <span className={active ? 'text-[#244c35]' : 'text-[#9b9a97]'}>{active ? '在册' : '停用'}</span>
                       </td>
-                      <td className="px-3 py-2 border-b border-[#f0f0ee]">
+                      <td className="px-3 py-2 border-b border-[#f6f6f4]">
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             type="button"
                             onClick={() => openEdit(m)}
-                            className="px-2 py-1 rounded-[3px] border border-[#e6e6e4] text-[#37352f] hover:bg-[#f7f7f5] flex items-center gap-1 cursor-pointer transition-colors"
+                            className="px-2 py-1 rounded-[3px] border border-[#e2e2df] text-[#37352f] hover:bg-[#f7f7f5] flex items-center gap-1 cursor-pointer transition-colors"
                           >
                             <Pencil className="w-3 h-3" />
                             编辑
@@ -636,7 +636,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
                           <button
                             type="button"
                             onClick={() => void handleToggleActive(m)}
-                            className="px-2 py-1 rounded-[3px] border border-[#e6e6e4] text-[#37352f] hover:bg-[#f7f7f5] cursor-pointer transition-colors"
+                            className="px-2 py-1 rounded-[3px] border border-[#e2e2df] text-[#37352f] hover:bg-[#f7f7f5] cursor-pointer transition-colors"
                           >
                             {active ? '停用' : '启用'}
                           </button>
@@ -646,7 +646,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
                             className={`px-2 py-1 rounded-[3px] border flex items-center gap-1 cursor-pointer transition-colors ${
                               confirmDelete
                                 ? 'border-[#e5aba6] bg-[#fdf0ef] text-[#881313]'
-                                : 'border-[#e6e6e4] text-[#787774] hover:bg-[#fdf0ef] hover:text-[#881313] hover:border-[#f0c9c6]'
+                                : 'border-[#e2e2df] text-[#71767b] hover:bg-[#fdf0ef] hover:text-[#881313] hover:border-[#f0c9c6]'
                             }`}
                           >
                             <Trash2 className="w-3 h-3" />
@@ -672,13 +672,13 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
               if (e.target === e.currentTarget) setModalOpen(false);
             }}
           >
-            <div className="w-full max-w-md bg-white rounded-[3px] border border-[#e6e6e4] shadow-xl text-xs text-[#37352f]">
-              <div className="flex items-center justify-between px-4 py-3 border-b border-[#e6e6e4]">
+            <div className="w-full max-w-md bg-white rounded-[3px] border border-[#e2e2df] shadow-xl text-xs text-[#37352f]">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-[#e2e2df]">
                 <h3 className="text-sm font-semibold">{isEdit ? '编辑员工' : '新增员工'}</h3>
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="p-1 rounded-[3px] text-[#787774] hover:bg-[#f7f7f5] cursor-pointer"
+                  className="p-1 rounded-[3px] text-[#71767b] hover:bg-[#f7f7f5] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -686,7 +686,7 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
 
               <div className="p-4 space-y-3">
                 <label className="block">
-                  <span className="block mb-1 text-[#787774]">
+                  <span className="block mb-1 text-[#71767b]">
                     手机号 <span className="text-[#a01616]">*</span>
                   </span>
                   <input
@@ -696,8 +696,8 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
                     }
                     readOnly={isEdit}
                     placeholder="11 位手机号"
-                    className={`w-full px-2.5 py-1.5 border border-[#e6e6e4] rounded-[3px] outline-none focus:border-[#37352f] ${
-                      isEdit ? 'bg-[#f7f7f5] text-[#787774]' : 'bg-white'
+                    className={`w-full px-2.5 py-1.5 border border-[#e2e2df] rounded-[3px] outline-none focus:border-[#37352f] ${
+                      isEdit ? 'bg-[#f7f7f5] text-[#71767b]' : 'bg-white'
                     }`}
                   />
                   {isEdit && (
@@ -706,23 +706,23 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
                 </label>
 
                 <label className="block">
-                  <span className="block mb-1 text-[#787774]">
+                  <span className="block mb-1 text-[#71767b]">
                     姓名 <span className="text-[#a01616]">*</span>
                   </span>
                   <input
                     value={form.name}
                     onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                     placeholder="员工姓名"
-                    className="w-full px-2.5 py-1.5 bg-white border border-[#e6e6e4] rounded-[3px] outline-none focus:border-[#37352f]"
+                    className="w-full px-2.5 py-1.5 bg-white border border-[#e2e2df] rounded-[3px] outline-none focus:border-[#37352f]"
                   />
                 </label>
 
                 <label className="block">
-                  <span className="block mb-1 text-[#787774]">角色</span>
+                  <span className="block mb-1 text-[#71767b]">角色</span>
                   <select
                     value={form.role}
                     onChange={(e) => handleRoleChange(e.target.value)}
-                    className="w-full px-2.5 py-1.5 bg-white border border-[#e6e6e4] rounded-[3px] outline-none focus:border-[#37352f]"
+                    className="w-full px-2.5 py-1.5 bg-white border border-[#e2e2df] rounded-[3px] outline-none focus:border-[#37352f]"
                   >
                     {ROLE_OPTIONS.map((o) => (
                       <option key={o.value} value={o.value}>
@@ -733,21 +733,21 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
                 </label>
 
                 <label className="block">
-                  <span className="block mb-1 text-[#787774]">工号</span>
+                  <span className="block mb-1 text-[#71767b]">工号</span>
                   <input
                     value={form.staffNo}
                     onChange={(e) => setForm((f) => ({ ...f, staffNo: e.target.value }))}
                     placeholder="如 A001"
-                    className="w-full px-2.5 py-1.5 bg-white border border-[#e6e6e4] rounded-[3px] outline-none focus:border-[#37352f]"
+                    className="w-full px-2.5 py-1.5 bg-white border border-[#e2e2df] rounded-[3px] outline-none focus:border-[#37352f]"
                   />
                 </label>
 
                 <label className="block">
-                  <span className="block mb-1 text-[#787774]">所属门店</span>
+                  <span className="block mb-1 text-[#71767b]">所属门店</span>
                   <select
                     value={form.truckId}
                     onChange={(e) => setForm((f) => ({ ...f, truckId: e.target.value }))}
-                    className="w-full px-2.5 py-1.5 bg-white border border-[#e6e6e4] rounded-[3px] outline-none focus:border-[#37352f]"
+                    className="w-full px-2.5 py-1.5 bg-white border border-[#e2e2df] rounded-[3px] outline-none focus:border-[#37352f]"
                   >
                     <option value="*">总部（可跨店）</option>
                     {truckConfigs.map((t) => (
@@ -769,11 +769,11 @@ export const MerchantStaffCenter: React.FC<Props> = ({ showToast }) => {
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-2 px-4 py-3 border-t border-[#e6e6e4]">
+              <div className="flex items-center justify-end gap-2 px-4 py-3 border-t border-[#e2e2df]">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-3 py-1.5 border border-[#e6e6e4] rounded-[3px] text-[#787774] hover:bg-[#f7f7f5] cursor-pointer"
+                  className="px-3 py-1.5 border border-[#e2e2df] rounded-[3px] text-[#71767b] hover:bg-[#f7f7f5] cursor-pointer"
                 >
                   取消
                 </button>

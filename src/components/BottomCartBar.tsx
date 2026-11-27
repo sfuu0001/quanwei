@@ -59,7 +59,7 @@ export const BottomCartBar: React.FC<BottomCartBarProps> = ({
             )}
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="text-[8.5px] sm:text-[9px] tabular-nums text-gray-400 leading-tight truncate">
+            <span className="text-[8.5px] sm:text-[9px] tabular-nums text-[#A8A6A1] leading-tight truncate">
               小计<span className="hidden sm:inline"> SUB-TOTAL</span>
             </span>
             <span className="text-xs sm:text-sm font-bold font-amount text-black leading-tight truncate">

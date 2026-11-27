@@ -225,7 +225,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
                 D+1 Split Engine
               </span>
             </div>
-            <p className="text-[11px] text-[#A8A6A1]">
+            <p className="text-[11px] text-[#8a9096]">
               全自动多级收益切片 · 总部特许提成 (5%) · 营销基金 (2%) · 风控拦截冲账
             </p>
           </div>
@@ -274,7 +274,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
           <div className="text-base font-black text-[#111827] tabular-nums mt-0.5">
             ¥{summary.totalGMV.toFixed(2)}
           </div>
-          <span className="text-[10px] text-[#A8A6A1] mt-1 block">实付含自营/加盟</span>
+          <span className="text-[10px] text-[#8a9096] mt-1 block">实付含自营/加盟</span>
         </div>
 
         <div className="p-3 bg-white border border-[#E2E2DF]">
@@ -290,7 +290,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
           <div className="text-base font-black text-[#1a4d88] tabular-nums mt-0.5">
             ¥{summary.totalHqRoyalty.toFixed(2)}
           </div>
-          <span className="text-[10px] text-[#A8A6A1] mt-1 block">按协议比例自动留存</span>
+          <span className="text-[10px] text-[#8a9096] mt-1 block">按协议比例自动留存</span>
         </div>
 
         <div className="p-3 bg-white border border-[#E2E2DF]">
@@ -298,7 +298,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
           <div className="text-base font-black text-[#a85b00] tabular-nums mt-0.5">
             ¥{summary.totalMarketingFund.toFixed(2)}
           </div>
-          <span className="text-[10px] text-[#A8A6A1] mt-1 block">品牌联合营销专项</span>
+          <span className="text-[10px] text-[#8a9096] mt-1 block">品牌联合营销专项</span>
         </div>
 
         <div className="p-3 bg-white border border-[#E2E2DF]">
@@ -389,7 +389,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
             </div>
 
             <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-[#A8A6A1]" />
+              <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-[#8a9096]" />
               <input
                 type="text"
                 placeholder="搜索单号/餐车/加盟商..."
@@ -418,7 +418,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
               <tbody className="divide-y divide-[#F6F6F4]">
                 {filteredSplits.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="py-8 text-center text-[#A8A6A1]">
+                    <td colSpan={8} className="py-8 text-center text-[#8a9096]">
                       未查询到符合条件的分账流水
                     </td>
                   </tr>
@@ -427,8 +427,8 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
                     <tr key={s.id} className="hover:bg-[#FCFCFB]/70 transition-colors">
                       <td className="py-2.5 px-3">
                         <div className="tabular-nums font-bold text-[#111827]">{s.orderNo}</div>
-                        <div className="text-[10px] text-[#A8A6A1] tabular-nums">{s.id}</div>
-                        <div className="text-[10px] text-[#A8A6A1]">{s.createdAt}</div>
+                        <div className="text-[10px] text-[#8a9096] tabular-nums">{s.id}</div>
+                        <div className="text-[10px] text-[#8a9096]">{s.createdAt}</div>
                       </td>
                       <td className="py-2.5 px-3">
                         <div className="font-semibold text-[#37352F]">{s.franchiseeName}</div>
@@ -673,7 +673,7 @@ export const FranchiseSplitTab: React.FC<FranchiseSplitTabProps> = ({ context, s
               <button
                 type="button"
                 onClick={() => setFreezeModalSplit(null)}
-                className="p-1 text-[#A8A6A1] hover:text-[#5A5854]"
+                className="p-1 text-[#8a9096] hover:text-[#5A5854]"
               >
                 <X className="w-4 h-4" />
               </button>

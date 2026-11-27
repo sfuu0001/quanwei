@@ -67,7 +67,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={tilt ? { rotateX: rotateXSpring, rotateY: rotateYSpring, transformStyle: 'preserve-3d' } : undefined}
-      className={`relative rounded-2xl border border-gray-200/90 bg-white shadow-xs transition-shadow duration-slow hover:shadow-md overflow-hidden ${className}`}
+      className={`relative rounded-2xl border border-[#E2E2DF]/90 bg-white shadow-xs transition-shadow duration-slow hover:shadow-md overflow-hidden ${className}`}
     >
       {/* React Bits dynamic spotlight radial gradient reflection */}
       <div

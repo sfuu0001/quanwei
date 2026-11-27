@@ -90,25 +90,25 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
   return (
     <aside className="glass-card rounded-[6px] flex flex-col sticky top-20 overflow-hidden">
       {/* Workshop Header (Frosted Glass) */}
-      <div className="px-4 py-3 bg-white/70 backdrop-blur-xl border-b border-[#e2e8f0]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] flex items-center justify-between">
+      <div className="px-4 py-3 bg-white/70 backdrop-blur-xl border-b border-[#e2e2df]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] flex items-center justify-between">
         <div className="flex items-center gap-2 min-w-0">
-          <h2 className="font-bold text-[14px] text-[#0f172a] whitespace-nowrap">
+          <h2 className="font-bold text-[14px] text-[#111827] whitespace-nowrap">
             即时仲裁决策工坊
           </h2>
-          <span className="text-[#cbd5e1]" aria-hidden="true">·</span>
-          <span className="text-[12px] text-[#64748b] font-mono tabular-nums truncate">
+          <span className="text-[#d3d1cb]" aria-hidden="true">·</span>
+          <span className="text-[12px] text-[#71767b] tabular-nums truncate">
             证据链实时核验
           </span>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <span className="text-[11px] font-mono tabular-nums text-[#dc2626] font-semibold flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#dc2626]"></span>
+          <span className="text-[11px] tabular-nums text-[#a01616] font-semibold flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#a01616]"></span>
             仲裁在线
           </span>
           <button
             type="button"
             onClick={() => setIsBodyFolded(!isBodyFolded)}
-            className="h-6 px-2 rounded-[3.5px] bg-white/75 backdrop-blur-md border border-[#cbd5e1]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-[11px] leading-none font-mono tabular-nums text-[#475569] hover:text-[#006494] hover:bg-white inline-flex items-center gap-1 cursor-pointer transition"
+            className="h-6 px-2 rounded-[3.5px] bg-white/75 backdrop-blur-md border border-[#d3d1cb]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-[11px] leading-none tabular-nums text-[#5a5854] hover:text-[#3f4a5b] hover:bg-white inline-flex items-center gap-1 cursor-pointer transition"
             title={isBodyFolded ? '展开存证详情' : '折叠存证详情'}
           >
             <span className="material-symbols-outlined">
@@ -120,10 +120,10 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
             <button
               type="button"
               onClick={onHideWorkshop}
-              className="h-6 px-2 rounded-[3.5px] bg-white/75 backdrop-blur-md border border-[#cbd5e1]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-[11px] leading-none font-mono tabular-nums text-[#475569] hover:text-[#006494] hover:bg-white inline-flex items-center gap-1 cursor-pointer transition"
+              className="h-6 px-2 rounded-[3.5px] bg-white/75 backdrop-blur-md border border-[#d3d1cb]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-[11px] leading-none tabular-nums text-[#5a5854] hover:text-[#3f4a5b] hover:bg-white inline-flex items-center gap-1 cursor-pointer transition"
               title="收纳隐藏即时仲裁决策工坊"
             >
-              <span className="material-symbols-outlined text-[#006494]">
+              <span className="material-symbols-outlined text-[#3f4a5b]">
                 right_panel_close
               </span>
               <span className="leading-none">收纳隐藏</span>
@@ -133,21 +133,21 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
       </div>
 
       {/* Target Context & Interactive Evidence Filter Bar (Frosted Glass) */}
-      <div className="px-4 py-2.5 bg-[#ffffff] border-b border-[#e2e8f0]/85 flex flex-col gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
-        <div className="flex items-center justify-between text-[12px] font-mono tabular-nums">
+      <div className="px-4 py-2.5 bg-[#ffffff] border-b border-[#e2e2df]/85 flex flex-col gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+        <div className="flex items-center justify-between text-[12px] tabular-nums">
           <div className="flex items-center gap-2">
-            <span className="text-[#64748b]">当前锁定运单:</span>
-            <strong className="text-[#0f172a] text-[14px] font-bold">
+            <span className="text-[#71767b]">当前锁定运单:</span>
+            <strong className="text-[#111827] text-[14px] font-bold">
               {selectedOrder.id}
             </strong>
-            <span className="text-[#cbd5e1]" aria-hidden="true">·</span>
-            <span className="text-[#475569]">{selectedOrder.typeLabel}</span>
+            <span className="text-[#d3d1cb]" aria-hidden="true">·</span>
+            <span className="text-[#5a5854]">{selectedOrder.typeLabel}</span>
           </div>
           <span
             className={`font-semibold text-[12px] leading-none inline-flex items-center gap-1 ${
               selectedOrder.slaRiskLevel === 'HIGH' || selectedOrder.slaRiskLevel === 'CRIT'
-                ? 'text-[#dc2626]'
-                : 'text-[#006494]'
+                ? 'text-[#a01616]'
+                : 'text-[#3f4a5b]'
             }`}
           >
             <span className="material-symbols-outlined">
@@ -163,7 +163,7 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
         {!isBodyFolded && (
           <div
             role="tablist"
-            className="flex items-center justify-start gap-1 bg-[#ffffff] px-1 pt-1 border border-[#e2e8f0]/80 rounded-[5px] overflow-x-auto shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]"
+            className="flex items-center justify-start gap-1 bg-[#ffffff] px-1 pt-1 border border-[#e2e2df]/80 rounded-[5px] overflow-x-auto shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]"
           >
             {evidenceTabs.map((tab) => {
               const isSelected = selectedEvidenceTab === tab.id;
@@ -176,8 +176,8 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                   onClick={() => setSelectedEvidenceTab(tab.id)}
                   className={`w-fit shrink-0 px-2.5 py-1.5 text-[11.5px] leading-none cursor-pointer transition whitespace-nowrap inline-flex items-center justify-start text-left gap-1 border-b-2 rounded-t-[3.5px] ${
                     isSelected
-                      ? 'bg-white/90 backdrop-blur-md text-[#006494] font-semibold border-[#006494] shadow-2xs'
-                      : 'border-transparent text-[#475569] hover:text-[#0f172a] hover:bg-white/60'
+                      ? 'bg-white/90 backdrop-blur-md text-[#3f4a5b] font-semibold border-[#3f4a5b] shadow-2xs'
+                      : 'border-transparent text-[#5a5854] hover:text-[#111827] hover:bg-white/60'
                   }`}
                 >
                   <span className="material-symbols-outlined">
@@ -197,23 +197,23 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
           <>
             {/* Evidence 1: 全流程时间戳存证链 */}
             {(selectedEvidenceTab === 'all' || selectedEvidenceTab === 'ledger') && (
-              <div className="flex flex-col gap-2 p-3 rounded-[6px] bg-white/65 backdrop-blur-xl border border-[#e2e8f0]/85 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.03),inset_0_1px_0_rgba(255,255,255,0.95)]">
+              <div className="flex flex-col gap-2 p-3 rounded-[6px] bg-white/65 backdrop-blur-xl border border-[#e2e2df]/85 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.03),inset_0_1px_0_rgba(255,255,255,0.95)]">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-[13px] leading-none font-semibold text-[#0f172a] inline-flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[#006494]">
+                  <h3 className="text-[13px] leading-none font-semibold text-[#111827] inline-flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[#3f4a5b]">
                       conversion_path
                     </span>
                     <span className="leading-none">01. 全流程时间戳存证链</span>
                   </h3>
-                  <span className="text-[11px] leading-none font-mono tabular-nums text-[#64748b] inline-flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[#16a34a]">
+                  <span className="text-[11px] leading-none tabular-nums text-[#71767b] inline-flex items-center gap-1">
+                    <span className="material-symbols-outlined text-[#2b593f]">
                       verified_user
                     </span>
                     <span className="leading-none">CRC32 校验通过</span>
                   </span>
                 </div>
 
-                <div className="flex flex-col divide-y divide-[#e2e8f0]/60 bg-white/55 backdrop-blur-md rounded-[4px] px-2.5 py-0.5 border border-white/80 font-mono tabular-nums text-[11.5px] relative">
+                <div className="flex flex-col divide-y divide-[#e2e2df]/60 bg-white/55 backdrop-blur-md rounded-[4px] px-2.5 py-0.5 border border-white/80 tabular-nums text-[11.5px] relative">
                   {selectedOrder.timestamps.map((t, idx) => {
                     const iconName = getStepFlowIcon(t.event, t.isBreach, t.delta, idx);
                     const isWarnOrBreach =
@@ -223,16 +223,16 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                         key={idx}
                         className={`flex items-center justify-between py-1.5 ${
                           t.isBreach
-                            ? 'text-[#dc2626] font-semibold'
-                            : 'text-[#334155]'
+                            ? 'text-[#a01616] font-semibold'
+                            : 'text-[#37352f]'
                         }`}
                       >
                         <div className="inline-flex items-center gap-1.5 min-w-0 pr-2 text-[11.5px] leading-none">
                           <span
                             className={`w-4 h-4 rounded-full border text-[10px] inline-flex items-center justify-center shrink-0 shadow-2xs ${
                               isWarnOrBreach
-                                ? 'bg-[#fef2f2] border-[#fecaca] text-[#dc2626]'
-                                : 'bg-white border-[#d1d5db] text-[#006494]'
+                                ? 'bg-[#fdf0ef] border-[#f0c9c6] text-[#a01616]'
+                                : 'bg-white border-[#d3d1cb] text-[#3f4a5b]'
                             }`}
                           >
                             <span className="material-symbols-outlined">
@@ -246,8 +246,8 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                         <span
                           className={`shrink-0 inline-flex items-center gap-1 text-[11.5px] leading-none ${
                             t.isBreach
-                              ? 'text-[#dc2626] font-bold'
-                              : 'text-[#006494] font-semibold'
+                              ? 'text-[#a01616] font-bold'
+                              : 'text-[#3f4a5b] font-semibold'
                           }`}
                         >
                           <span className="material-symbols-outlined">
@@ -264,27 +264,27 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
 
             {/* Evidence 2: 骑手高频轨迹与时速遥测 (Wave Aesthetic + Animated Mask + Stowable) */}
             {(selectedEvidenceTab === 'all' || selectedEvidenceTab === 'gps') && (
-              <div className="flex flex-col gap-2 p-3 rounded-[6px] bg-white/65 backdrop-blur-xl border border-[#e2e8f0]/85 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.03),inset_0_1px_0_rgba(255,255,255,0.95)]">
+              <div className="flex flex-col gap-2 p-3 rounded-[6px] bg-white/65 backdrop-blur-xl border border-[#e2e2df]/85 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.03),inset_0_1px_0_rgba(255,255,255,0.95)]">
                 <div className="flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => setIsGpsStowed(!isGpsStowed)}
                     className="inline-flex items-center gap-1.5 text-left cursor-pointer group"
                   >
-                    <h3 className="text-[13px] leading-none font-semibold text-[#0f172a] group-hover:text-[#006494] transition-colors inline-flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-[#006494]">
+                    <h3 className="text-[13px] leading-none font-semibold text-[#111827] group-hover:text-[#3f4a5b] transition-colors inline-flex items-center gap-1.5">
+                      <span className="material-symbols-outlined text-[#3f4a5b]">
                         share_location
                       </span>
                       <span className="leading-none">02. 骑手高频轨迹与时速遥测</span>
                     </h3>
-                    <span className="h-5 px-1.5 rounded-full bg-white/80 backdrop-blur-md border border-[#cbd5e1]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-[10px] leading-none font-mono tabular-nums text-[#475569] inline-flex items-center gap-0.5">
-                      <span className="material-symbols-outlined text-[#006494]">
+                    <span className="h-5 px-1.5 rounded-full bg-white/80 backdrop-blur-md border border-[#d3d1cb]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-[10px] leading-none tabular-nums text-[#5a5854] inline-flex items-center gap-0.5">
+                      <span className="material-symbols-outlined text-[#3f4a5b]">
                         {isGpsStowed ? 'unfold_more' : 'unfold_less'}
                       </span>
                       <span className="leading-none">{isGpsStowed ? '展开' : '收纳'}</span>
                     </span>
                   </button>
-                  <span className="text-[11px] font-mono tabular-nums text-[#006494] font-semibold">
+                  <span className="text-[11px] tabular-nums text-[#3f4a5b] font-semibold">
                     {selectedOrder.trajectory.statusText}
                   </span>
                 </div>
@@ -293,7 +293,7 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                   /* Stowed Compact Wave-Masked Bar */
                   <div
                     onClick={() => setIsGpsStowed(false)}
-                    className="wave-mask-shimmer relative h-10 bg-white/75 backdrop-blur-md border border-[#e2e8f0] rounded-[6px] px-3 flex items-center justify-between cursor-pointer hover:border-[#006494]/50 transition overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
+                    className="wave-mask-shimmer relative h-10 bg-white/75 backdrop-blur-md border border-[#e2e2df] rounded-[6px] px-3 flex items-center justify-between cursor-pointer hover:border-[#3f4a5b]/50 transition overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
                   >
                     <svg
                       className="absolute inset-0 w-full h-full pointer-events-none opacity-35"
@@ -306,26 +306,26 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                       />
                       <defs>
                         <linearGradient id="stowedGpsGrad" x1="0" y1="0" x2="1" y2="0">
-                          <stop offset="0%" stopColor="#006494" stopOpacity="0.22" />
-                          <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.35" />
-                          <stop offset="100%" stopColor="#dc2626" stopOpacity="0.18" />
+                          <stop offset="0%" stopColor="#3f4a5b" stopOpacity="0.22" />
+                          <stop offset="50%" stopColor="#8a99ad" stopOpacity="0.35" />
+                          <stop offset="100%" stopColor="#a01616" stopOpacity="0.18" />
                         </linearGradient>
                       </defs>
                     </svg>
-                    <div className="relative z-10 inline-flex items-center gap-1.5 text-[11.5px] leading-none font-mono tabular-nums min-w-0">
-                      <span className="material-symbols-outlined text-[#006494] shrink-0">
+                    <div className="relative z-10 inline-flex items-center gap-1.5 text-[11.5px] leading-none tabular-nums min-w-0">
+                      <span className="material-symbols-outlined text-[#3f4a5b] shrink-0">
                         storefront
                       </span>
-                      <span className="text-[#475569] truncate inline-flex items-center gap-1 leading-none">
+                      <span className="text-[#5a5854] truncate inline-flex items-center gap-1 leading-none">
                         <span className="leading-none">{selectedOrder.trajectory.startPoint}</span>
-                        <span className="material-symbols-outlined text-[#94a3b8]">
+                        <span className="material-symbols-outlined text-[#8a9096]">
                           arrow_forward
                         </span>
                         <strong
                           className={`inline-flex items-center gap-0.5 leading-none ${
                             selectedOrder.trajectory.stallDuration.includes('违规')
-                              ? 'text-[#dc2626]'
-                              : 'text-[#006494]'
+                              ? 'text-[#a01616]'
+                              : 'text-[#3f4a5b]'
                           }`}
                         >
                           <span className="material-symbols-outlined">
@@ -335,33 +335,33 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                           </span>
                           <span className="leading-none">{selectedOrder.trajectory.currentPoint}</span>
                         </strong>
-                        <span className="material-symbols-outlined text-[#94a3b8]">
+                        <span className="material-symbols-outlined text-[#8a9096]">
                           arrow_forward
                         </span>
                         <span className="inline-flex items-center gap-0.5 leading-none">
-                          <span className="material-symbols-outlined text-[#006494]">
+                          <span className="material-symbols-outlined text-[#3f4a5b]">
                             flag
                           </span>
                           <span className="leading-none">{selectedOrder.trajectory.destination}</span>
                         </span>
                       </span>
                     </div>
-                    <div className="relative z-10 flex items-center gap-2 shrink-0 ml-2 font-mono tabular-nums text-[11px]">
+                    <div className="relative z-10 flex items-center gap-2 shrink-0 ml-2 tabular-nums text-[11px]">
                       <span
                         className={`font-semibold ${
                           selectedOrder.trajectory.stallDuration.includes('违规')
-                            ? 'text-[#dc2626]'
-                            : 'text-[#006494]'
+                            ? 'text-[#a01616]'
+                            : 'text-[#3f4a5b]'
                         }`}
                       >
                         {selectedOrder.trajectory.stallDuration}
                       </span>
-                      <span className="text-[#006494] text-[10.5px] underline">展开波形</span>
+                      <span className="text-[#3f4a5b] text-[10.5px] underline">展开波形</span>
                     </div>
                   </div>
                 ) : (
                   /* Expanded Wave Aesthetic Trajectory Visualization with Animated Mask */
-                  <div className="bg-white/60 backdrop-blur-md border border-[#e2e8f0]/85 rounded-[6px] p-3 flex flex-col gap-2.5 relative overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+                  <div className="bg-white/60 backdrop-blur-md border border-[#e2e2df]/85 rounded-[6px] p-3 flex flex-col gap-2.5 relative overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
                     <div className="wave-mask-shimmer h-20 bg-white/80 backdrop-blur-md rounded-[5px] relative overflow-hidden flex items-center justify-between px-6 border border-[#e5e7eb]/90">
                       {/* Multi-layer SVG Wave + Animated Sweeping Mask */}
                       <svg
@@ -371,18 +371,18 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                       >
                         <defs>
                           <linearGradient id="trajWaveFill" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#006494" stopOpacity="0.18" />
-                            <stop offset="100%" stopColor="#006494" stopOpacity="0.01" />
+                            <stop offset="0%" stopColor="#3f4a5b" stopOpacity="0.18" />
+                            <stop offset="100%" stopColor="#3f4a5b" stopOpacity="0.01" />
                           </linearGradient>
                           <linearGradient id="trajActiveStroke" x1="0" y1="0" x2="1" y2="0">
-                            <stop offset="0%" stopColor="#006494" />
-                            <stop offset="65%" stopColor="#0284c7" />
+                            <stop offset="0%" stopColor="#3f4a5b" />
+                            <stop offset="65%" stopColor="#3f4a5b" />
                             <stop
                               offset="100%"
                               stopColor={
                                 selectedOrder.trajectory.stallDuration.includes('违规')
-                                  ? '#dc2626'
-                                  : '#006494'
+                                  ? '#a01616'
+                                  : '#3f4a5b'
                               }
                             />
                           </linearGradient>
@@ -416,7 +416,7 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                         <path
                           d="M 42 42 C 95 18, 145 58, 200 36 C 255 14, 305 56, 358 38"
                           fill="none"
-                          stroke="#cbd5e1"
+                          stroke="#d3d1cb"
                           strokeWidth="2.2"
                           strokeDasharray="4 3"
                         />
@@ -434,7 +434,7 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                         <path
                           d="M 42 42 C 95 18, 145 58, 200 36 C 255 14, 305 56, 358 38"
                           fill="none"
-                          stroke="#38bdf8"
+                          stroke="#8a99ad"
                           strokeWidth="3.5"
                           strokeLinecap="round"
                           mask="url(#trajAnimatedMask)"
@@ -446,12 +446,12 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
 
                       {/* Start node */}
                       <div className="relative z-10 flex flex-col items-center">
-                        <span className="w-4 h-4 rounded-full bg-[#006494] border border-white shadow-xs text-[10px] inline-flex items-center justify-center text-white">
+                        <span className="w-4 h-4 rounded-full bg-[#3f4a5b] border border-white shadow-xs text-[10px] inline-flex items-center justify-center text-white">
                           <span className="material-symbols-outlined">
                             storefront
                           </span>
                         </span>
-                        <span className="text-[10px] font-mono tabular-nums text-[#64748b] mt-1 whitespace-nowrap bg-white/85 px-1 rounded">
+                        <span className="text-[10px] tabular-nums text-[#71767b] mt-1 whitespace-nowrap bg-white/85 px-1 rounded">
                           {selectedOrder.trajectory.startPoint}
                         </span>
                       </div>
@@ -462,15 +462,15 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                           <span
                             className={`absolute w-5 h-5 rounded-full animate-ping opacity-35 ${
                               selectedOrder.trajectory.stallDuration.includes('违规')
-                                ? 'bg-[#dc2626]'
-                                : 'bg-[#006494]'
+                                ? 'bg-[#a01616]'
+                                : 'bg-[#3f4a5b]'
                             }`}
                           ></span>
                           <span
                             className={`relative w-4 h-4 rounded-full border border-white text-[10px] inline-flex items-center justify-center text-white shadow-xs ${
                               selectedOrder.trajectory.stallDuration.includes('违规')
-                                ? 'bg-[#dc2626]'
-                                : 'bg-[#006494]'
+                                ? 'bg-[#a01616]'
+                                : 'bg-[#3f4a5b]'
                             }`}
                           >
                             <span className="material-symbols-outlined">
@@ -481,10 +481,10 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                           </span>
                         </div>
                         <span
-                          className={`text-[10px] font-mono tabular-nums font-semibold mt-1 whitespace-nowrap bg-white/90 px-1.5 rounded ${
+                          className={`text-[10px] tabular-nums font-semibold mt-1 whitespace-nowrap bg-white/90 px-1.5 rounded ${
                             selectedOrder.trajectory.stallDuration.includes('违规')
-                              ? 'text-[#dc2626]'
-                              : 'text-[#006494]'
+                              ? 'text-[#a01616]'
+                              : 'text-[#3f4a5b]'
                           }`}
                         >
                           {selectedOrder.trajectory.currentPoint}
@@ -493,18 +493,18 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
 
                       {/* Dest node */}
                       <div className="relative z-10 flex flex-col items-center">
-                        <span className="w-4 h-4 rounded-full bg-white border border-[#006494] shadow-xs text-[10px] inline-flex items-center justify-center text-[#006494]">
+                        <span className="w-4 h-4 rounded-full bg-white border border-[#3f4a5b] shadow-xs text-[10px] inline-flex items-center justify-center text-[#3f4a5b]">
                           <span className="material-symbols-outlined">
                             location_on
                           </span>
                         </span>
-                        <span className="text-[10px] font-mono tabular-nums text-[#64748b] mt-1 whitespace-nowrap bg-white/85 px-1 rounded">
+                        <span className="text-[10px] tabular-nums text-[#71767b] mt-1 whitespace-nowrap bg-white/85 px-1 rounded">
                           {selectedOrder.trajectory.destination}
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11.5px] font-mono tabular-nums text-[#475569]">
+                    <div className="flex items-center justify-between text-[11.5px] tabular-nums text-[#5a5854]">
                       <span>
                         坐标: {selectedOrder.trajectory.lat}°N, {selectedOrder.trajectory.lng}°E
                       </span>
@@ -513,8 +513,8 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                         <strong
                           className={
                             selectedOrder.trajectory.stallDuration.includes('违规')
-                              ? 'text-[#dc2626]'
-                              : 'text-[#006494]'
+                              ? 'text-[#a01616]'
+                              : 'text-[#3f4a5b]'
                           }
                         >
                           {selectedOrder.trajectory.stallDuration}
@@ -528,29 +528,29 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
 
             {/* Evidence 3: 保温箱与温柜实时温控存证 (Wave Aesthetic + Animated Mask + Stowable) */}
             {(selectedEvidenceTab === 'all' || selectedEvidenceTab === 'temp') && (
-              <div className="flex flex-col gap-2 p-3 rounded-[6px] bg-white/65 backdrop-blur-xl border border-[#e2e8f0]/85 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.03),inset_0_1px_0_rgba(255,255,255,0.95)]">
+              <div className="flex flex-col gap-2 p-3 rounded-[6px] bg-white/65 backdrop-blur-xl border border-[#e2e2df]/85 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.03),inset_0_1px_0_rgba(255,255,255,0.95)]">
                 <div className="flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => setIsTempStowed(!isTempStowed)}
                     className="inline-flex items-center gap-1.5 text-left cursor-pointer group"
                   >
-                    <h3 className="text-[13px] leading-none font-semibold text-[#0f172a] group-hover:text-[#006494] transition-colors inline-flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-[#006494]">
+                    <h3 className="text-[13px] leading-none font-semibold text-[#111827] group-hover:text-[#3f4a5b] transition-colors inline-flex items-center gap-1.5">
+                      <span className="material-symbols-outlined text-[#3f4a5b]">
                         device_thermostat
                       </span>
                       <span className="leading-none">03. 保温箱与温柜实时温控存证</span>
                     </h3>
-                    <span className="h-5 px-1.5 rounded-full bg-white/80 backdrop-blur-md border border-[#cbd5e1]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-[10px] leading-none font-mono tabular-nums text-[#475569] inline-flex items-center gap-0.5">
-                      <span className="material-symbols-outlined text-[#006494]">
+                    <span className="h-5 px-1.5 rounded-full bg-white/80 backdrop-blur-md border border-[#d3d1cb]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-[10px] leading-none tabular-nums text-[#5a5854] inline-flex items-center gap-0.5">
+                      <span className="material-symbols-outlined text-[#3f4a5b]">
                         {isTempStowed ? 'unfold_more' : 'unfold_less'}
                       </span>
                       <span className="leading-none">{isTempStowed ? '展开' : '收纳'}</span>
                     </span>
                   </button>
                   <span
-                    className={`text-[11px] font-mono tabular-nums font-semibold ${
-                      selectedOrder.temperature.qualified ? 'text-[#16a34a]' : 'text-[#dc2626]'
+                    className={`text-[11px] tabular-nums font-semibold ${
+                      selectedOrder.temperature.qualified ? 'text-[#2b593f]' : 'text-[#a01616]'
                     }`}
                   >
                     {selectedOrder.temperature.currentTemp.toFixed(1)}°C ·{' '}
@@ -562,7 +562,7 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                   /* Stowed Compact Wave-Masked Bar */
                   <div
                     onClick={() => setIsTempStowed(false)}
-                    className="wave-mask-shimmer relative h-10 bg-white/75 backdrop-blur-md border border-[#e2e8f0] rounded-[6px] px-3 flex items-center justify-between cursor-pointer hover:border-[#006494]/50 transition overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
+                    className="wave-mask-shimmer relative h-10 bg-white/75 backdrop-blur-md border border-[#e2e2df] rounded-[6px] px-3 flex items-center justify-between cursor-pointer hover:border-[#3f4a5b]/50 transition overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
                   >
                     <svg
                       className="absolute inset-0 w-full h-full pointer-events-none opacity-35"
@@ -571,35 +571,35 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                     >
                       <path
                         d="M0,22 C65,34 135,8 200,22 C265,36 335,10 400,20 L400,40 L0,40 Z"
-                        fill={selectedOrder.temperature.qualified ? '#006494' : '#dc2626'}
+                        fill={selectedOrder.temperature.qualified ? '#3f4a5b' : '#a01616'}
                         fillOpacity="0.22"
                       />
                     </svg>
-                    <div className="relative z-10 flex items-center gap-2 text-[11.5px] font-mono tabular-nums min-w-0">
+                    <div className="relative z-10 flex items-center gap-2 text-[11.5px] tabular-nums min-w-0">
                       <span
                         className={`w-2 h-2 rounded-full shrink-0 ${
-                          selectedOrder.temperature.qualified ? 'bg-[#16a34a]' : 'bg-[#dc2626]'
+                          selectedOrder.temperature.qualified ? 'bg-[#2b593f]' : 'bg-[#a01616]'
                         }`}
                       ></span>
-                      <span className="text-[#475569] truncate">
+                      <span className="text-[#5a5854] truncate">
                         {selectedOrder.temperature.containerName} · 出餐 {selectedOrder.temperature.initialTemp.toFixed(1)}°C → 实测{' '}
-                        <strong className="text-[#0f172a]">
+                        <strong className="text-[#111827]">
                           {selectedOrder.temperature.currentTemp.toFixed(1)}°C
                         </strong>
                       </span>
                     </div>
-                    <span className="relative z-10 text-[#006494] font-mono tabular-nums text-[10.5px] underline shrink-0 ml-2">
+                    <span className="relative z-10 text-[#3f4a5b] tabular-nums text-[10.5px] underline shrink-0 ml-2">
                       展开波形
                     </span>
                   </div>
                 ) : (
                   /* Expanded Thermal Wave Curve Visualization with Animated Mask */
-                  <div className="bg-white/60 backdrop-blur-md border border-[#e2e8f0]/85 rounded-[6px] p-3 flex flex-col gap-2 relative overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
-                    <div className="flex items-center justify-between text-[11.5px] font-mono tabular-nums">
-                      <span className="text-[#475569]">
+                  <div className="bg-white/60 backdrop-blur-md border border-[#e2e2df]/85 rounded-[6px] p-3 flex flex-col gap-2 relative overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+                    <div className="flex items-center justify-between text-[11.5px] tabular-nums">
+                      <span className="text-[#5a5854]">
                         {selectedOrder.temperature.containerName}
                       </span>
-                      <span className="text-[#006494] font-semibold">
+                      <span className="text-[#3f4a5b] font-semibold">
                         {selectedOrder.temperature.targetTemp}
                       </span>
                     </div>
@@ -615,12 +615,12 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                           <linearGradient id="tempWaveFillGrad" x1="0" y1="0" x2="0" y2="1">
                             <stop
                               offset="0%"
-                              stopColor={selectedOrder.temperature.qualified ? '#006494' : '#dc2626'}
+                              stopColor={selectedOrder.temperature.qualified ? '#3f4a5b' : '#a01616'}
                               stopOpacity="0.32"
                             />
                             <stop
                               offset="100%"
-                              stopColor={selectedOrder.temperature.qualified ? '#38bdf8' : '#f87171'}
+                              stopColor={selectedOrder.temperature.qualified ? '#8a99ad' : '#d4736d'}
                               stopOpacity="0.02"
                             />
                           </linearGradient>
@@ -647,7 +647,7 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                         <path
                           className="wave-drift-slow"
                           d="M -20 44 C 60 24, 140 54, 220 32 C 300 14, 360 48, 420 28 L 420 64 L -20 64 Z"
-                          fill={selectedOrder.temperature.qualified ? '#006494' : '#dc2626'}
+                          fill={selectedOrder.temperature.qualified ? '#3f4a5b' : '#a01616'}
                           fillOpacity="0.07"
                         />
 
@@ -658,7 +658,7 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                         <path
                           d={tempWavePath}
                           fill="none"
-                          stroke={selectedOrder.temperature.qualified ? '#006494' : '#dc2626'}
+                          stroke={selectedOrder.temperature.qualified ? '#3f4a5b' : '#a01616'}
                           strokeWidth="2.5"
                           strokeLinecap="round"
                         />
@@ -667,7 +667,7 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                         <path
                           d={tempWavePath}
                           fill="none"
-                          stroke={selectedOrder.temperature.qualified ? '#38bdf8' : '#fca5a5'}
+                          stroke={selectedOrder.temperature.qualified ? '#8a99ad' : '#e5aba6'}
                           strokeWidth="3.5"
                           strokeLinecap="round"
                           mask="url(#tempAnimatedWaveMask)"
@@ -681,7 +681,7 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                             cy={pt.y}
                             r="2.8"
                             fill="#ffffff"
-                            stroke={selectedOrder.temperature.qualified ? '#006494' : '#dc2626'}
+                            stroke={selectedOrder.temperature.qualified ? '#3f4a5b' : '#a01616'}
                             strokeWidth="2"
                           />
                         ))}
@@ -691,7 +691,7 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                       <div className="absolute inset-x-0 bottom-0 h-3 bg-gradient-to-t from-white/85 to-transparent pointer-events-none"></div>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] font-mono tabular-nums text-[#64748b]">
+                    <div className="flex items-center justify-between text-[11px] tabular-nums text-[#71767b]">
                       <span>出餐温度 {selectedOrder.temperature.initialTemp.toFixed(1)}°C</span>
                       <span>波动容差 {selectedOrder.temperature.tolerance}</span>
                       <span>当前实测 {selectedOrder.temperature.currentTemp.toFixed(1)}°C</span>
@@ -705,20 +705,20 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
 
         {/* Ruling Toast Banner */}
         {lastExecutedRuling && (
-          <div className="p-2.5 bg-[#f0f7ff]/80 backdrop-blur-xl border border-[#006494]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] rounded-[5px] flex items-center justify-between text-[12px] font-mono tabular-nums text-[#0f172a]">
-            <span className="font-semibold text-[#006494]">
+          <div className="p-2.5 bg-[#f0f7ff]/80 backdrop-blur-xl border border-[#3f4a5b]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] rounded-[5px] flex items-center justify-between text-[12px] tabular-nums text-[#111827]">
+            <span className="font-semibold text-[#3f4a5b]">
               已执行裁决: {lastExecutedRuling}
             </span>
-            <span className="text-[#475569] text-[11px]">CAN 2.0B 已广播</span>
+            <span className="text-[#5a5854] text-[11px]">CAN 2.0B 已广播</span>
           </div>
         )}
 
         {/* 快速仲裁裁决操作面板 - Tab样式依次左对齐 */}
-        <div className="p-3 rounded-[6px] bg-white/65 backdrop-blur-xl border border-[#e2e8f0]/85 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.03),inset_0_1px_0_rgba(255,255,255,0.95)] flex flex-col gap-2.5">
+        <div className="p-3 rounded-[6px] bg-white/65 backdrop-blur-xl border border-[#e2e2df]/85 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.03),inset_0_1px_0_rgba(255,255,255,0.95)] flex flex-col gap-2.5">
           {/* 裁决参数配置：替派赏金档位 / 驳回仲裁固化事由（均可编辑，随裁决一并回写宿主） */}
-          <div className="flex flex-col gap-2 p-2.5 rounded-[4px] bg-white/55 border border-[#e2e8f0]/80">
+          <div className="flex flex-col gap-2 p-2.5 rounded-[4px] bg-white/55 border border-[#e2e2df]/80">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-[11px] font-mono tabular-nums text-[#475569]">替派调度赏金:</span>
+              <span className="text-[11px] tabular-nums text-[#5a5854]">替派调度赏金:</span>
               {[2.0, 3.0, 5.0, 8.0].map((amt) => (
                 <button
                   key={amt}
@@ -726,8 +726,8 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
                   onClick={() => setBountyAmount(amt)}
                   className={`px-2.5 py-1 text-[11px] font-semibold rounded-[3px] cursor-pointer border transition ${
                     bountyAmount === amt
-                      ? 'bg-[#006494] text-white border-[#006494]'
-                      : 'bg-white/60 text-[#475569] border-[#cbd5e1] hover:bg-white'
+                      ? 'bg-[#3f4a5b] text-white border-[#3f4a5b]'
+                      : 'bg-white/60 text-[#5a5854] border-[#d3d1cb] hover:bg-white'
                   }`}
                 >
                   +¥{amt.toFixed(1)}
@@ -735,28 +735,28 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
               ))}
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-[11px] font-mono tabular-nums text-[#475569]">驳回仲裁固化事由:</span>
+              <span className="text-[11px] tabular-nums text-[#5a5854]">驳回仲裁固化事由:</span>
               <input
                 type="text"
                 value={rejectReason}
                 onChange={(e) => setRejectReason(e.target.value)}
-                className="w-full px-2.5 py-1.5 text-[11.5px] rounded-[3px] border border-[#e2e8f0] bg-white/70 text-[#0f172a] focus:outline-none"
+                className="w-full px-2.5 py-1.5 text-[11.5px] rounded-[3px] border border-[#e2e2df] bg-white/70 text-[#111827] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-[12.5px] font-bold text-[#0f172a]">
+            <span className="text-[12.5px] font-bold text-[#111827]">
               中枢即时裁决指令
             </span>
-            <span className="text-[11px] text-[#64748b] font-mono tabular-nums">
+            <span className="text-[11px] text-[#71767b] tabular-nums">
               点击立即下发执行
             </span>
           </div>
 
           <div
             role="tablist"
-            className="flex flex-wrap items-center justify-start gap-x-4 gap-y-3 px-2.5 py-2 rounded-[4px] bg-white/55 backdrop-blur-md border border-[#e2e8f0]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
+            className="flex flex-wrap items-center justify-start gap-x-4 gap-y-3 px-2.5 py-2 rounded-[4px] bg-white/55 backdrop-blur-md border border-[#e2e2df]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
           >
             <button
               onClick={() => handleRulingClick('redispatch', '触发就近骑手替派')}
@@ -843,18 +843,18 @@ export const ArbitrationWorkshop: React.FC<ArbitrationWorkshopProps> = ({
 
       {/* Bottom Stow Footer Bar (Frosted Glass) */}
       {onHideWorkshop && (
-        <div className="px-4 py-2 bg-white/70 backdrop-blur-xl border-t border-[#e2e8f0]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] flex items-center justify-between">
+        <div className="px-4 py-2 bg-white/70 backdrop-blur-xl border-t border-[#e2e2df]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] flex items-center justify-between">
           <button
             type="button"
             onClick={onHideWorkshop}
-            className="text-[11px] leading-none font-mono tabular-nums text-[#475569] hover:text-[#006494] inline-flex items-center gap-1 cursor-pointer"
+            className="text-[11px] leading-none tabular-nums text-[#5a5854] hover:text-[#3f4a5b] inline-flex items-center gap-1 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[#006494]">
+            <span className="material-symbols-outlined text-[#3f4a5b]">
               right_panel_close
             </span>
             <span className="leading-none">收纳隐藏决策工坊面板</span>
           </button>
-          <span className="text-[10.5px] font-mono tabular-nums text-[#94a3b8]">
+          <span className="text-[10.5px] tabular-nums text-[#8a9096]">
             WORKSHOP DOCK
           </span>
         </div>

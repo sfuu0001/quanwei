@@ -120,12 +120,12 @@ export const WakeSlider: React.FC<WakeSliderProps> = ({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className="relative w-full h-3 rounded-full bg-gray-200/90 cursor-pointer overflow-visible flex items-center group transition-colors hover:bg-gray-300/80"
+        className="relative w-full h-3 rounded-full bg-[#E2E2DF]/90 cursor-pointer overflow-visible flex items-center group transition-colors hover:bg-[#D3D1CB]/80"
       >
         {/* React Bits Wake Trail / Fluid Fill Track */}
         <motion.div
           style={{ width: useTransform(smoothProgress, (p) => `${p * 100}%`) }}
-          className="absolute left-0 top-0 bottom-0 bg-slate-600 rounded-full overflow-hidden"
+          className="absolute left-0 top-0 bottom-0 bg-[#71767B] rounded-full overflow-hidden"
         >
           {/* Subtle glossy wake reflection shimmer */}
           <div className="absolute inset-0 bg-gradient-to-b from-white/20 to-transparent" />
@@ -141,7 +141,7 @@ export const WakeSlider: React.FC<WakeSliderProps> = ({
                 <div
                   key={m.value}
                   className={`w-1 h-1 rounded-full transition-colors ${
-                    isFilled ? 'bg-white/40' : 'bg-gray-400/40'
+                    isFilled ? 'bg-white/40' : 'bg-[#A8A6A1]/40'
                   }`}
                 />
               );
@@ -164,12 +164,12 @@ export const WakeSlider: React.FC<WakeSliderProps> = ({
               scale: isDragging ? 1.6 : 1,
             }}
             transition={{ duration: 0.2 }}
-            className="absolute w-8 h-8 rounded-full bg-slate-700 blur-[3px]"
+            className="absolute w-8 h-8 rounded-full bg-[#5A5854] blur-[3px]"
           />
 
           {/* Solid Thumb Core */}
-          <div className="w-5 h-5 rounded-full bg-white border-2 border-slate-600 shadow-[0_2px_8px_rgba(0,0,0,0.12)] flex items-center justify-center active:scale-95 transition-transform">
-            <div className="w-1.5 h-1.5 rounded-full bg-slate-600" />
+          <div className="w-5 h-5 rounded-full bg-white border-2 border-[#71767B] shadow-[0_2px_8px_rgba(0,0,0,0.12)] flex items-center justify-center active:scale-95 transition-transform">
+            <div className="w-1.5 h-1.5 rounded-full bg-[#71767B]" />
           </div>
 
           {/* Floating Levitating Tooltip / Value Pill (React Bits Wake Spec) */}
@@ -181,10 +181,10 @@ export const WakeSlider: React.FC<WakeSliderProps> = ({
               scale: isDragging ? 1.05 : 1,
             }}
             transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-            className="absolute -top-3 left-1/2 -translate-x-1/2 pointer-events-none whitespace-nowrap px-2 py-0.5 rounded-md bg-slate-800 text-white font-mono text-[10px] font-bold shadow-md flex items-center gap-0.5 z-30"
+            className="absolute -top-3 left-1/2 -translate-x-1/2 pointer-events-none whitespace-nowrap px-2 py-0.5 rounded-md bg-[#37352F] text-white tabular-nums text-[10px] font-bold shadow-md flex items-center gap-0.5 z-30"
           >
             <span>{value}</span>
-            {unit && <span className="text-[9px] text-gray-300 font-normal">{unit}</span>}
+            {unit && <span className="text-[9px] text-[#D3D1CB] font-normal">{unit}</span>}
             <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#111827] rotate-45" />
           </motion.div>
         </motion.div>
@@ -192,7 +192,7 @@ export const WakeSlider: React.FC<WakeSliderProps> = ({
 
       {/* Marks labels */}
       {marks && marks.length > 0 && (
-        <div className="flex justify-between font-mono text-[10px] text-gray-400 px-0.5 mt-1 pointer-events-none select-none">
+        <div className="flex justify-between tabular-nums text-[10px] text-[#A8A6A1] px-0.5 mt-1 pointer-events-none select-none">
           {marks.map((m) => (
             <span key={m.value}>{m.label}</span>
           ))}

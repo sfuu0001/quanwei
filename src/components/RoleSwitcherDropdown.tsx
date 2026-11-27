@@ -129,8 +129,8 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
       icon: House,
       iconBox: 'bg-[#faf4ec] text-[#b86200] border border-[#f0dfc8]',
       badgeStyle: merchantSession
-        ? 'bg-amber-50 text-amber-900 border border-amber-300 font-semibold'
-        : 'bg-rose-50 text-rose-700 border border-rose-200 font-semibold'
+        ? 'bg-[#fdf6e3] text-[#6b3900] border border-[#dcbd7e] font-semibold'
+        : 'bg-[#fdf0ef] text-[#881313] border border-[#f0c9c6] font-semibold'
     },
     {
       key: 'rider' as UserRole,
@@ -144,8 +144,8 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
       icon: Bike,
       iconBox: 'bg-[#edf7f1] text-[#1b7a47] border border-[#cbe9d7]',
       badgeStyle: riderSession
-        ? 'bg-emerald-50 text-emerald-900 border border-emerald-300 font-semibold'
-        : 'bg-rose-50 text-rose-700 border border-rose-200 font-semibold'
+        ? 'bg-[#edf3ec] text-[#1a3b29] border border-[#a3c79a] font-semibold'
+        : 'bg-[#fdf0ef] text-[#881313] border border-[#f0c9c6] font-semibold'
     },
     {
       key: 'platform' as UserRole,
@@ -159,8 +159,8 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
       icon: ShieldCheck,
       iconBox: 'bg-[#f1f1fe] text-[#4d47eb] border border-[#dadafd]',
       badgeStyle: platformSession
-        ? 'bg-indigo-50 text-indigo-800 border border-indigo-200/60 font-semibold'
-        : 'bg-amber-50 text-amber-800 border border-amber-200/60 font-medium'
+        ? 'bg-[#eef3fa] text-[#143c68] border border-[#c9d8ec]/60 font-semibold'
+        : 'bg-[#fdf6e3] text-[#7a4200] border border-[#ecd9a8]/60 font-medium'
     }
   ];
 
@@ -191,7 +191,7 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
               ? 'bg-[#14181C] text-white border-[#14181C]'
               : 'bg-black/[0.06] hover:bg-black/[0.1] text-[#14181C] border-black/[0.08]'
             : isOpen
-              ? 'bg-black text-white border-black ring-2 ring-neutral-400/30'
+              ? 'bg-black text-white border-black ring-2 ring-[#A8A6A1]/30'
               : 'bg-[#1a1a17] hover:bg-black text-white border-white/10'
         }`}
         title={`全域工作台与角色切换 (当前: ${currentRoleConfig.title} · ${activeIdentity.tier} ${activeIdentity.name})`}
@@ -211,11 +211,11 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
 
         {/* 待处理提醒微标 / 状态角标 */}
         {currentRole === 'merchant' && pendingOrdersCount > 0 ? (
-          <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-500 ring-1.5 ring-white animate-pulse" />
+          <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#c26d00] ring-1.5 ring-white animate-pulse" />
         ) : currentRole === 'rider' && riderTasksCount > 0 ? (
-          <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-1.5 ring-white animate-pulse" />
+          <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#4d7a45] ring-1.5 ring-white animate-pulse" />
         ) : (
-          <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-400 ring-1 ring-[#1a1a17]" />
+          <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-[#7fae76] ring-1 ring-[#1a1a17]" />
         )}
       </motion.button>
 
@@ -227,25 +227,25 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: placement === 'up' ? 8 : -6, scale: 0.96 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
-            className={`absolute right-0 w-[calc(100vw-24px)] xs:w-[350px] max-w-[350px] bg-white rounded-xl border border-neutral-300 shadow-[0_20px_40px_-12px_rgba(26,26,23,0.14),0_4px_12px_rgba(0,0,0,0.05)] overflow-hidden z-50 ${
+            className={`absolute right-0 w-[calc(100vw-24px)] xs:w-[350px] max-w-[350px] bg-white rounded-xl border border-[#D3D1CB] shadow-[0_20px_40px_-12px_rgba(26,26,23,0.14),0_4px_12px_rgba(0,0,0,0.05)] overflow-hidden z-50 ${
               placement === 'up' ? 'bottom-full mb-2 origin-bottom-right' : 'mt-2 origin-top-right'
             }`}
           >
             {/* 顶栏：工作台与授权中枢 */}
-            <header className="px-3 py-2 sm:px-3.5 sm:py-2.5 border-b border-neutral-100 flex items-center justify-between bg-white">
+            <header className="px-3 py-2 sm:px-3.5 sm:py-2.5 border-b border-[#F6F6F4] flex items-center justify-between bg-white">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-md bg-neutral-900 text-white flex items-center justify-center">
+                <div className="w-6 h-6 rounded-md bg-[#111827] text-white flex items-center justify-center">
                   <Layers className="w-3.5 h-3.5" strokeWidth={2} />
                 </div>
                 <div>
-                  <h1 className="text-xs font-bold tracking-tight text-neutral-900">
+                  <h1 className="text-xs font-bold tracking-tight text-[#111827]">
                     全域工作台与授权中枢
                   </h1>
-                  <p className="text-[9.5px] text-neutral-400">4-Level Mesh 拓扑多端联动</p>
+                  <p className="text-[9.5px] text-[#A8A6A1]">4-Level Mesh 拓扑多端联动</p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/60 text-[9.5px] tabular-nums font-medium text-emerald-700 tracking-tight">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#edf3ec] border border-[#c4dcbc]/60 text-[9.5px] tabular-nums font-medium text-[#244c35] tracking-tight">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] animate-pulse" />
                 级联生效中
               </span>
             </header>
@@ -269,7 +269,7 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
                     className={`touch-interactive relative flex items-start gap-2.5 p-2 sm:p-2.5 rounded-lg transition cursor-pointer ${
                       isSelected
                         ? 'border-2 border-[#1a1a17] bg-white shadow-[0_1px_3px_rgba(26,26,23,0.06)]'
-                        : 'border border-neutral-200/90 bg-white hover:border-neutral-400 hover:bg-neutral-50/60'
+                        : 'border border-[#E2E2DF]/90 bg-white hover:border-[#A8A6A1] hover:bg-[#FCFCFB]/60'
                     }`}
                   >
                     {/* 图标 */}
@@ -292,7 +292,7 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
                         >
                           {roleItem.title}
                         </h2>
-                        <span className="text-[8.5px] tabular-nums px-1 py-0.2 rounded bg-neutral-100 text-neutral-600 border border-neutral-200">
+                        <span className="text-[8.5px] tabular-nums px-1 py-0.2 rounded bg-[#F6F6F4] text-[#71767B] border border-[#E2E2DF]">
                           {roleItem.levelTag}
                         </span>
                         <span
@@ -314,7 +314,7 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
                               setIsOpen(false);
                               onOpenAuthGate(roleItem.key as 'merchant' | 'rider');
                             }}
-                            className="text-[8.5px] tabular-nums font-semibold px-1 py-0.2 rounded border border-neutral-300 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition-colors cursor-pointer"
+                            className="text-[8.5px] tabular-nums font-semibold px-1 py-0.2 rounded border border-[#D3D1CB] bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#37352F] transition-colors cursor-pointer"
                             title="更换在岗账号或重新核验"
                           >
                             换登
@@ -323,7 +323,7 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
                       </div>
                       <p
                         className={`text-[10px] leading-snug ${
-                          isSelected ? 'text-neutral-600 font-normal line-clamp-1' : 'text-neutral-500 line-clamp-1'
+                          isSelected ? 'text-[#71767B] font-normal line-clamp-1' : 'text-[#8A9096] line-clamp-1'
                         }`}
                       >
                         {roleItem.desc}
@@ -348,7 +348,7 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
                           </svg>
                         </motion.div>
                       ) : (
-                        <div className="w-3.5 h-3.5 rounded-full border border-neutral-300 group-hover:border-neutral-400 bg-white transition-colors" />
+                        <div className="w-3.5 h-3.5 rounded-full border border-[#D3D1CB] group-hover:border-[#A8A6A1] bg-white transition-colors" />
                       )}
                     </div>
                   </motion.article>
@@ -357,32 +357,32 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
             </section>
 
             {/* 当前视界分层权限透视与一键穿透入口 */}
-            <section className="p-2.5 bg-[#f8f8f6] border-t border-b border-neutral-200/70">
+            <section className="p-2.5 bg-[#f8f8f6] border-t border-b border-[#E2E2DF]/70">
               <div className="flex items-center justify-between mb-1.5">
                 <div className="flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-purple-600" />
-                  <span className="text-[11px] font-bold text-neutral-800">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#3f4a5b]" />
+                  <span className="text-[11px] font-bold text-[#37352F]">
                     当前席位权限视界
                   </span>
                 </div>
-                <span className="text-[9px] tabular-nums px-1.5 py-0.2 rounded bg-purple-100 text-purple-800 border border-purple-200 font-semibold">
+                <span className="text-[9px] tabular-nums px-1.5 py-0.2 rounded bg-[#dbe6f5] text-[#2b3440] border border-[#c9d8ec] font-semibold">
                   放行中 {activePermissionsCount}/15 项
                 </span>
               </div>
 
               {/* 席位卡片与快捷标签 */}
-              <div className="bg-white rounded-lg p-2 border border-neutral-200/90 shadow-2xs space-y-1.5">
+              <div className="bg-white rounded-lg p-2 border border-[#E2E2DF]/90 shadow-2xs space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
                   <div className="min-w-0 pr-1">
-                    <span className="font-bold text-neutral-900 truncate block text-xs">
+                    <span className="font-bold text-[#111827] truncate block text-xs">
                       [{activeIdentity.tier}] {activeIdentity.name}
                     </span>
-                    <span className="text-[10px] text-neutral-500 truncate block mt-0.5">
+                    <span className="text-[10px] text-[#8A9096] truncate block mt-0.5">
                       {activeIdentity.roleTitle}
                     </span>
                   </div>
                   <div className="flex items-center gap-1 shrink-0 flex-wrap justify-end">
-                    <span className="tabular-nums text-[9px] text-neutral-500 bg-neutral-100 px-1.5 py-0.2 rounded border border-neutral-200/60">
+                    <span className="tabular-nums text-[9px] text-[#8A9096] bg-[#F6F6F4] px-1.5 py-0.2 rounded border border-[#E2E2DF]/60">
                       {activeIdentity.scopeLabel}
                     </span>
                     {onOpenAuthGate && (activeIdentity.tier === 'L3' || activeIdentity.tier === 'L4') && (
@@ -393,7 +393,7 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
                           setIsOpen(false);
                           onOpenAuthGate(activeIdentity.tier === 'L3' ? 'merchant' : 'rider');
                         }}
-                        className="text-[9px] text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-1.5 py-0.2 rounded border border-blue-200 font-semibold cursor-pointer transition-colors"
+                        className="text-[9px] text-[#174578] hover:text-[#113258] bg-[#eef3fa] hover:bg-[#dbe6f5] px-1.5 py-0.2 rounded border border-[#c9d8ec] font-semibold cursor-pointer transition-colors"
                         title="进入统一登录门重新核验或换登"
                       >
                         核验/换登
@@ -408,7 +408,7 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
                           switchTier('CUSTOMER');
                           setIsOpen(false);
                         }}
-                        className="text-[9px] text-emerald-800 hover:text-emerald-950 bg-emerald-50 hover:bg-emerald-100 px-1.5 py-0.2 rounded border border-emerald-300 font-bold cursor-pointer transition-colors"
+                        className="text-[9px] text-[#1f4230] hover:text-[#16301f] bg-[#edf3ec] hover:bg-[#dfe9dc] px-1.5 py-0.2 rounded border border-[#a3c79a] font-bold cursor-pointer transition-colors"
                         title="切回普通顾客点餐视角"
                       >
                         切回食客
@@ -422,7 +422,7 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
                   {(roleTagsMap[currentRole] || []).map((tag) => (
                     <span
                       key={tag}
-                      className="text-[9px] px-1.5 py-0.2 rounded bg-neutral-100 text-neutral-700 border border-neutral-200/60 font-medium"
+                      className="text-[9px] px-1.5 py-0.2 rounded bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF]/60 font-medium"
                     >
                       {tag}
                     </span>
@@ -436,19 +436,19 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
                     setIsOpen(false);
                     setIsHudOpen(true);
                   }}
-                  className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-md bg-neutral-900 hover:bg-black text-white text-[11px] font-semibold transition active:scale-[0.98] cursor-pointer shadow-2xs group"
+                  className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-md bg-[#111827] hover:bg-black text-white text-[11px] font-semibold transition active:scale-[0.98] cursor-pointer shadow-2xs group"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5 text-purple-400 group-hover:rotate-12 transition-transform" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#8a99ad] group-hover:rotate-12 transition-transform" />
                   <span>打开全域级联穿透中枢 (HUD)</span>
-                  <ExternalLink className="w-3 h-3 text-neutral-400 group-hover:text-white" />
+                  <ExternalLink className="w-3 h-3 text-[#A8A6A1] group-hover:text-white" />
                 </button>
               </div>
             </section>
 
             {/* 底部信息与调试入口 */}
-            <footer className="px-3 py-2 bg-white flex items-center justify-between text-xs text-neutral-500 select-none">
-              <div className="flex items-center gap-1.5 text-neutral-600 font-medium">
-                <Zap className="w-3 h-3 text-amber-500 shrink-0" fill="currentColor" strokeWidth={0} />
+            <footer className="px-3 py-2 bg-white flex items-center justify-between text-xs text-[#8A9096] select-none">
+              <div className="flex items-center gap-1.5 text-[#71767B] font-medium">
+                <Zap className="w-3 h-3 text-[#c26d00] shrink-0" fill="currentColor" strokeWidth={0} />
                 <span className="text-[10px] tracking-tight">多端数据双向实时联通</span>
               </div>
               {isAdminDeveloper ? (
@@ -458,10 +458,10 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
                     setIsOpen(false);
                     openDevControlCenter();
                   }}
-                  className="flex items-center gap-1 text-[10px] text-amber-700 hover:text-amber-800 font-medium bg-amber-50 hover:bg-amber-100 px-1.5 py-0.5 rounded border border-amber-300/60 cursor-pointer transition-colors"
+                  className="flex items-center gap-1 text-[10px] text-[#8f4d00] hover:text-[#7a4200] font-medium bg-[#fdf6e3] hover:bg-[#f7e9c9] px-1.5 py-0.5 rounded border border-[#dcbd7e]/60 cursor-pointer transition-colors"
                   title="已授权：打开开发者模拟调试中枢"
                 >
-                  <SlidersHorizontal className="w-3 h-3 text-amber-500" />
+                  <SlidersHorizontal className="w-3 h-3 text-[#c26d00]" />
                   <span>调试中枢</span>
                 </button>
               ) : (
@@ -471,10 +471,10 @@ export const RoleSwitcherDropdown: React.FC<RoleSwitcherDropdownProps> = ({
                     setIsOpen(false);
                     openDevAuthModal();
                   }}
-                  className="flex items-center gap-1 text-[10px] text-neutral-500 hover:text-[#1a1a17] transition-colors cursor-pointer px-1 py-0.5 group"
+                  className="flex items-center gap-1 text-[10px] text-[#8A9096] hover:text-[#1a1a17] transition-colors cursor-pointer px-1 py-0.5 group"
                   title="登录开发者账号以解锁悬浮调试入口"
                 >
-                  <Lock className="w-3 h-3 text-neutral-400 group-hover:text-[#1a1a17] transition-colors" strokeWidth={2} />
+                  <Lock className="w-3 h-3 text-[#A8A6A1] group-hover:text-[#1a1a17] transition-colors" strokeWidth={2} />
                   <span className="font-normal">开发者登录</span>
                 </button>
               )}

@@ -103,13 +103,13 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
       activeText: 'text-[#0092D6] font-bold',
       activeBorder: 'border-[#0092D6]',
       activeBg: 'bg-white',
-      activeDropCard: 'bg-sky-50/60 border-sky-500 shadow-2xs',
-      activeBadgeBg: 'bg-sky-500 text-white',
+      activeDropCard: 'bg-[#eef3fa]/60 border-[#1c5598] shadow-2xs',
+      activeBadgeBg: 'bg-[#1c5598] text-white',
       icon: (isActive: boolean) => (
         <span className="relative inline-flex items-center justify-center">
           <Bike
             className={`w-4 h-4 transition-transform duration-slow ${
-              isActive ? 'text-[#0092D6] animate-bounce' : 'text-[#787770] group-hover:scale-110'
+              isActive ? 'text-[#0092D6] animate-bounce' : 'text-[#71767b] group-hover:scale-110'
             }`}
           />
           {isActive && (
@@ -128,21 +128,21 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
       detailTitle: '餐车吧台就餐',
       detailSub: '黑曜石01号现场 · 03号吧台桌',
       badge: isDineHalted ? '暂停接单中' : '免包装费·热气现食',
-      colorClass: 'text-amber-600',
-      activeText: 'text-amber-600 font-black',
-      activeBorder: 'border-amber-500',
-      activeBg: 'bg-amber-50/60',
-      activeDropCard: 'bg-amber-50/60 border-amber-500 shadow-2xs',
-      activeBadgeBg: 'bg-amber-500 text-white',
+      colorClass: 'text-[#a85b00]',
+      activeText: 'text-[#a85b00] font-black',
+      activeBorder: 'border-[#c26d00]',
+      activeBg: 'bg-[#fdf6e3]/60',
+      activeDropCard: 'bg-[#fdf6e3]/60 border-[#c26d00] shadow-2xs',
+      activeBadgeBg: 'bg-[#c26d00] text-white',
       icon: (isActive: boolean) => (
         <span className="relative inline-flex items-center justify-center">
           <Utensils
             className={`w-4 h-4 transition-transform duration-slow ${
-              isActive ? 'text-amber-600 rotate-12 scale-110' : 'text-[#787770] group-hover:rotate-45'
+              isActive ? 'text-[#a85b00] rotate-12 scale-110' : 'text-[#71767b] group-hover:rotate-45'
             }`}
           />
           {isActive && (
-            <span className="absolute -top-1 -right-1 w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+            <span className="absolute -top-1 -right-1 w-1.5 h-1.5 rounded-full bg-[#c26d00] animate-pulse" />
           )}
         </span>
       )
@@ -157,21 +157,21 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
       detailTitle: '到车极速自提',
       detailSub: '大悦城北座中庭黑曜石01号车',
       badge: isPickupHalted ? '暂停接单中' : '免运费·即拿即走',
-      colorClass: 'text-emerald-600',
-      activeText: 'text-emerald-600 font-black',
-      activeBorder: 'border-emerald-500',
-      activeBg: 'bg-emerald-50/60',
-      activeDropCard: 'bg-emerald-50/60 border-emerald-500 shadow-2xs',
-      activeBadgeBg: 'bg-emerald-500 text-white',
+      colorClass: 'text-[#2b593f]',
+      activeText: 'text-[#2b593f] font-black',
+      activeBorder: 'border-[#4d7a45]',
+      activeBg: 'bg-[#edf3ec]/60',
+      activeDropCard: 'bg-[#edf3ec]/60 border-[#4d7a45] shadow-2xs',
+      activeBadgeBg: 'bg-[#4d7a45] text-white',
       icon: (isActive: boolean) => (
         <span className="relative inline-flex items-center justify-center">
           <ShoppingBag
             className={`w-4 h-4 transition-transform duration-slow ${
-              isActive ? 'text-emerald-600 animate-pulse' : 'text-[#787770] group-hover:-translate-y-0.5'
+              isActive ? 'text-[#2b593f] animate-pulse' : 'text-[#71767b] group-hover:-translate-y-0.5'
             }`}
           />
           {isActive && (
-            <span className="absolute -top-1 -right-1 w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+            <span className="absolute -top-1 -right-1 w-1.5 h-1.5 rounded-full bg-[#4d7a45] animate-ping" />
           )}
         </span>
       )
@@ -197,7 +197,7 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
   return (
     <div className="relative inline-block text-left" ref={containerRef}>
       {/* Segmented Desktop / Mobile Trigger Bar with Clean White Background */}
-      <div className="flex items-center bg-gray-100/90 p-0.5 rounded-full border border-gray-200 shadow-sm">
+      <div className="flex items-center bg-[#F6F6F4]/90 p-0.5 rounded-full border border-[#E2E2DF] shadow-sm">
         {visibleModes.map((item) => {
           const isSelected = item.key === currentMode;
           return (
@@ -212,7 +212,7 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
               className={`relative group flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 rounded-full text-xs transition cursor-pointer select-none whitespace-nowrap ${
                 isSelected
                   ? `${item.activeText}`
-                  : 'text-[#686760] hover:text-black hover:bg-neutral-50 font-medium'
+                  : 'text-[#686760] hover:text-black hover:bg-[#FCFCFB] font-medium'
               }`}
               title={`${item.label} (${item.etaText})`}
             >
@@ -227,7 +227,7 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
                 {item.icon(isSelected)}
                 <span>{item.label}</span>
                 {item.isHalted && (
-                  <span className="text-[9px] px-1 py-0.2 bg-stone-200/90 text-stone-600 rounded font-normal leading-none">
+                  <span className="text-[9px] px-1 py-0.2 bg-[#E2E2DF]/90 text-[#71767B] rounded font-normal leading-none">
                     暂停
                   </span>
                 )}
@@ -244,10 +244,10 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
           onClick={() => setIsOpen(!isOpen)}
           className={`ml-0.5 p-1 rounded-md transition-colors cursor-pointer ${
             currentMode === 'delivery'
-              ? 'text-[#0092D6] hover:bg-sky-50'
+              ? 'text-[#0092D6] hover:bg-[#eef3fa]'
               : currentMode === 'dine_in'
-              ? 'text-amber-600 hover:bg-amber-50'
-              : 'text-emerald-600 hover:bg-emerald-50'
+              ? 'text-[#a85b00] hover:bg-[#fdf6e3]'
+              : 'text-[#2b593f] hover:bg-[#edf3ec]'
           }`}
           title="展开就餐模式配置"
         >
@@ -267,14 +267,14 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.96 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="absolute left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 mt-2 w-[310px] sm:w-[340px] bg-white rounded-2xl shadow-2xl border border-[#e2e3e1] p-3.5 z-50 origin-top"
+            className="absolute left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 mt-2 w-[310px] sm:w-[340px] bg-white rounded-2xl shadow-2xl border border-[#e2e2df] p-3.5 z-50 origin-top"
           >
-            <div className="flex items-center justify-between pb-2.5 border-b border-[#e2e3e1]">
+            <div className="flex items-center justify-between pb-2.5 border-b border-[#e2e2df]">
               <div className="flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-black" />
-                <span className="text-xs font-black text-[#1a1c1b]">就餐服务方式选择</span>
+                <span className="text-xs font-black text-[#111827]">就餐服务方式选择</span>
               </div>
-              <span className="text-[10px] text-[#787770] font-medium">流动餐车就餐服务</span>
+              <span className="text-[10px] text-[#71767b] font-medium">流动餐车就餐服务</span>
             </div>
 
             {/* Mode Selection Cards */}
@@ -293,13 +293,13 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
                     className={`p-2.5 rounded-xl border-2 transition cursor-pointer flex items-start justify-between gap-2.5 ${
                       isSelected
                         ? item.activeDropCard
-                        : 'bg-white border-[#e2e3e1] hover:bg-[#fafaf8] hover:border-neutral-300'
+                        : 'bg-white border-[#e2e2df] hover:bg-[#fcfcfb] hover:border-[#D3D1CB]'
                     }`}
                   >
                     <div className="flex items-start gap-2.5 min-w-0">
                       <div
                         className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                          isSelected ? `${item.activeBadgeBg} shadow-xs` : 'bg-[#eaeae7] text-[#1a1c1b]'
+                          isSelected ? `${item.activeBadgeBg} shadow-xs` : 'bg-[#e2e2df] text-[#111827]'
                         }`}
                       >
                         {isSelected ? (
@@ -314,20 +314,20 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className={`text-xs font-bold ${isSelected ? item.colorClass : 'text-[#1a1c1b]'}`}>
+                          <span className={`text-xs font-bold ${isSelected ? item.colorClass : 'text-[#111827]'}`}>
                             {item.label}
                           </span>
-                          <span className="text-[10px] text-[#787770] tabular-nums">({item.enLabel})</span>
+                          <span className="text-[10px] text-[#71767b] tabular-nums">({item.enLabel})</span>
                           <span className={`text-[9px] px-1.5 py-0.2 rounded-full font-medium shrink-0 ${
-                            isSelected ? 'bg-white/80 border border-current font-bold' : 'bg-neutral-100 text-[#474741]'
+                            isSelected ? 'bg-white/80 border border-current font-bold' : 'bg-[#F6F6F4] text-[#5a5854]'
                           }`}>
                             {item.badge}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#474741] truncate mt-0.5">
+                        <p className="text-[11px] text-[#5a5854] truncate mt-0.5">
                           {item.detailSub}
                         </p>
-                        <div className="flex items-center gap-1 text-[10px] text-neutral-600 font-semibold mt-1">
+                        <div className="flex items-center gap-1 text-[10px] text-[#71767B] font-semibold mt-1">
                           <Clock className="w-3 h-3 shrink-0" />
                           <span>{item.etaText}</span>
                         </div>
@@ -352,10 +352,10 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
 
             {/* Dynamic Action Footer */}
             {currentMode === 'delivery' && (
-              <div className="mt-3 pt-2.5 border-t border-[#e2e3e1] space-y-2 text-xs">
+              <div className="mt-3 pt-2.5 border-t border-[#e2e2df] space-y-2 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] text-[#787770] flex items-center gap-1 truncate max-w-[200px]">
-                    <MapPin className="w-3 h-3 shrink-0 text-emerald-600" />
+                  <span className="text-[11px] text-[#71767b] flex items-center gap-1 truncate max-w-[200px]">
+                    <MapPin className="w-3 h-3 shrink-0 text-[#2b593f]" />
                     {deliveryAddress}
                   </span>
                   <motion.button
@@ -381,15 +381,15 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
                     }}
                     className={`p-2 rounded-xl border flex items-center justify-between gap-2 cursor-pointer transition-colors ${
                       evaluation.isOutOfRange
-                        ? 'bg-amber-50/90 border-amber-300 text-amber-950 hover:bg-amber-100/90'
-                        : 'bg-emerald-50/70 border-emerald-200 text-emerald-950 hover:bg-emerald-100/80'
+                        ? 'bg-[#fdf6e3]/90 border-[#dcbd7e] text-[#5e3200] hover:bg-[#f7e9c9]/90'
+                        : 'bg-[#edf3ec]/70 border-[#c4dcbc] text-[#16301f] hover:bg-[#dfe9dc]/80'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 min-w-0">
                       {evaluation.isOutOfRange ? (
-                        <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                        <AlertTriangle className="w-3.5 h-3.5 text-[#a85b00] shrink-0" />
                       ) : (
-                        <Compass className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <Compass className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />
                       )}
                       <div className="min-w-0">
                         <p className="text-[11px] font-bold truncate">
@@ -397,7 +397,7 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
                             ? `超出范围 · 相距 ${evaluation.distanceKm.toFixed(2)}km (限${evaluation.radiusKm.toFixed(1)}km)`
                             : `支持配送 · 相距 ${evaluation.distanceKm.toFixed(2)}km (限${evaluation.radiusKm.toFixed(1)}km)`}
                         </p>
-                        <p className="text-[10px] text-[#787770] truncate">
+                        <p className="text-[10px] text-[#71767b] truncate">
                           {evaluation.isOutOfRange
                             ? '不支持配送范围以外的距离，点击诊断'
                             : '处于专送服务圈内，点击查看雷达测距'}
@@ -413,24 +413,24 @@ export const DiningModeSelector: React.FC<DiningModeSelectorProps> = ({
             )}
 
             {currentMode === 'dine_in' && (
-              <div className="mt-3 pt-2.5 border-t border-[#e2e3e1] flex items-center justify-between text-xs text-[#474741]">
+              <div className="mt-3 pt-2.5 border-t border-[#e2e2df] flex items-center justify-between text-xs text-[#5a5854]">
                 <span className="text-[11px] flex items-center gap-1">
-                  <Info className="w-3 h-3 text-amber-600 shrink-0" />
+                  <Info className="w-3 h-3 text-[#a85b00] shrink-0" />
                   入座餐车吧台后即可扫码出餐
                 </span>
-                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
+                <span className="text-[10px] font-bold text-[#244c35] bg-[#edf3ec] px-1.5 py-0.5 rounded">
                   免外卖打包费
                 </span>
               </div>
             )}
 
             {currentMode === 'pickup' && (
-              <div className="mt-3 pt-2.5 border-t border-[#e2e3e1] flex items-center justify-between text-xs text-[#474741]">
+              <div className="mt-3 pt-2.5 border-t border-[#e2e2df] flex items-center justify-between text-xs text-[#5a5854]">
                 <span className="text-[11px] flex items-center gap-1">
-                  <Clock className="w-3 h-3 text-sky-600 shrink-0" />
+                  <Clock className="w-3 h-3 text-[#1a4d88] shrink-0" />
                   出餐将发送取餐码至手机
                 </span>
-                <span className="text-[10px] font-bold text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded">
+                <span className="text-[10px] font-bold text-[#174578] bg-[#eef3fa] px-1.5 py-0.5 rounded">
                   即到即拿
                 </span>
               </div>

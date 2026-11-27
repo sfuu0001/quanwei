@@ -76,7 +76,7 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
     <div className="space-y-4">
       {/* 顶部电能核心矩阵 */}
       <div className="bg-white border border-[#e3e2e0] rounded-xl p-4 shadow-2xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#f1f1ef]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#f6f6f4]">
           <div className="flex items-center gap-2.5">
             <div className="w-10 h-10 rounded-xl bg-[#f7e9c9] text-[#8f4d00] flex items-center justify-center shrink-0">
               <Zap className="w-5 h-5" />
@@ -85,7 +85,7 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
               <h3 className="text-sm font-bold text-[#1a1a17]">
                 {truck.name} · 车载移动能源与微电网中枢
               </h3>
-              <p className="text-xs text-[#787774]">
+              <p className="text-xs text-[#71767b]">
                 磷酸铁锂 48V 200Ah 储能系统 · 柔性车顶光伏阵列实时在线
               </p>
             </div>
@@ -110,8 +110,8 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
         {/* 关键电气指标卡片 */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
           {/* 电池 SOC */}
-          <div className="bg-[#fafaf8] p-3.5 rounded-xl border border-[#ecebe8] space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-[#787774]">
+          <div className="bg-[#fcfcfb] p-3.5 rounded-xl border border-[#ecebe8] space-y-1.5">
+            <div className="flex items-center justify-between text-xs text-[#71767b]">
               <span className="flex items-center gap-1">
                 <BatteryCharging className="w-3.5 h-3.5 text-[#2b593f]" />
                 储能电池组 SOC
@@ -127,14 +127,14 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
                 className="bg-[#2b593f] h-full rounded-full"
               />
             </div>
-            <div className="text-[10px] text-[#787774]">
+            <div className="text-[10px] text-[#71767b]">
               离网状态预计可持续烹饪出餐约 <span className="font-bold text-[#37352F] tabular-nums">5.2 小时</span>
             </div>
           </div>
 
           {/* 实时光伏发电 */}
-          <div className="bg-[#fafaf8] p-3.5 rounded-xl border border-[#ecebe8] space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-[#787774]">
+          <div className="bg-[#fcfcfb] p-3.5 rounded-xl border border-[#ecebe8] space-y-1.5">
+            <div className="flex items-center justify-between text-xs text-[#71767b]">
               <span className="flex items-center gap-1 text-[#8f4d00]">
                 <Sun className="w-3.5 h-3.5 text-[#c26d00] animate-spin" style={{ animationDuration: '10s' }} />
                 车顶光伏阵列
@@ -146,7 +146,7 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
             <div className="text-2xl font-bold tabular-nums text-[#8f4d00]">
               +{solarWatt} <span className="text-xs font-normal text-[#8A9096]">W</span>
             </div>
-            <div className="text-[11px] text-[#787774]">
+            <div className="text-[11px] text-[#71767b]">
               当日光伏绿电累计产生: <span className="tabular-nums font-bold text-[#111827]">4.18 kWh</span>
             </div>
             <div className="text-[10px] text-[#244c35] font-medium">
@@ -155,8 +155,8 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
           </div>
 
           {/* 实时后厨总负载 */}
-          <div className="bg-[#fafaf8] p-3.5 rounded-xl border border-[#ecebe8] space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-[#787774]">
+          <div className="bg-[#fcfcfb] p-3.5 rounded-xl border border-[#ecebe8] space-y-1.5">
+            <div className="flex items-center justify-between text-xs text-[#71767b]">
               <span className="flex items-center gap-1">
                 <Activity className="w-3.5 h-3.5 text-[#1a4d88]" />
                 后厨实时功率总和
@@ -174,7 +174,7 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
                 }`}
               />
             </div>
-            <div className="text-[10px] text-[#787774]">
+            <div className="text-[10px] text-[#71767b]">
               负荷率: <span className="tabular-nums font-bold">{Math.round((totalLoadWatt / 8000) * 100)}%</span> (运行平稳)
             </div>
           </div>
@@ -190,7 +190,7 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
               车载后厨电气设备回路与负荷分控
             </h4>
           </div>
-          <span className="text-[11px] text-[#787774]">
+          <span className="text-[11px] text-[#71767b]">
             点击可对闲置厨电进行一键节能待机
           </span>
         </div>
@@ -208,7 +208,7 @@ export const TruckEnergyCockpit: React.FC<TruckEnergyCockpitProps> = ({
             >
               <div className="space-y-0.5">
                 <div className="text-xs font-bold text-[#1a1a17]">{app.name}</div>
-                <div className="text-[11px] text-[#787774] tabular-nums">
+                <div className="text-[11px] text-[#71767b] tabular-nums">
                   额定负荷: {app.powerWatt}W
                 </div>
               </div>

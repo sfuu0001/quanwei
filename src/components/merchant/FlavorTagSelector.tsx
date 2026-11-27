@@ -109,7 +109,7 @@ export const FlavorTagSelector: React.FC<FlavorTagSelectorProps> = ({
       : FLAVOR_TAG_PRESET_CATEGORIES.filter((c) => c.id === activeCategory);
 
   return (
-    <div className={ind ? "p-3.5 bg-[#f9f9f7] border border-[#e2e3e1] space-y-3" : "p-space-md bg-surface-canvas border border-border-hairline space-y-space-md"}>
+    <div className={ind ? "p-3.5 bg-[#fcfcfb] border border-[#e2e2df] space-y-3" : "p-space-md bg-surface-canvas border border-border-hairline space-y-space-md"}>
       {/* 1. Header with Info & Active Count */}
       <div className="flex items-center justify-between flex-wrap gap-space-xs pb-space-xs border-b border-border-hairline">
         <div className="flex items-center gap-space-xs font-bold text-on-surface font-headline-sm text-headline-sm">
@@ -137,7 +137,7 @@ export const FlavorTagSelector: React.FC<FlavorTagSelectorProps> = ({
         </p>
       )}
       {ind && (
-        <p className="text-[10px] text-[#787770] -mt-1 leading-snug">
+        <p className="text-[10px] text-[#71767b] -mt-1 leading-snug">
           多选预设或自定义标签 · 顾客端实时展示
         </p>
       )}
@@ -281,7 +281,7 @@ export const FlavorTagSelector: React.FC<FlavorTagSelectorProps> = ({
         </div>
 
         {/* Tag Matrix */}
-        <div className={ind ? "space-y-2 max-h-44 overflow-y-auto hide-scrollbar p-2.5 bg-[#ffffff] border border-[#e2e3e1]" : "space-y-space-sm max-h-48 overflow-y-auto hide-scrollbar p-space-sm bg-surface-container border border-border-control"}>
+        <div className={ind ? "space-y-2 max-h-44 overflow-y-auto hide-scrollbar p-2.5 bg-[#ffffff] border border-[#e2e2df]" : "space-y-space-sm max-h-48 overflow-y-auto hide-scrollbar p-space-sm bg-surface-container border border-border-control"}>
           {displayCategories.map((group) => (
             <div key={group.id} className="space-y-1">
               <div className="font-label-micro text-label-micro font-bold text-text-muted tabular-nums">

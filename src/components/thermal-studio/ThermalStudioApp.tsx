@@ -828,7 +828,7 @@ export function ThermalStudioApp() {
   const activeContainer = activeCopy.containers?.find((c) => c.id === activeContainerId);
 
   return (
-    <div className="bg-white text-slate-800 font-sans text-xs antialiased selection:bg-slate-200 selection:text-slate-900 h-full min-h-0 flex flex-col justify-between overflow-hidden">
+    <div className="bg-white text-[#37352F] font-sans text-xs antialiased selection:bg-[#E2E2DF] selection:text-[#111827] h-full min-h-0 flex flex-col justify-between overflow-hidden">
       {/* 顶部 Minimalist Studio Header 导航条 */}
       <Header
         rollWidth={settings.rollWidth}
@@ -862,12 +862,12 @@ export function ThermalStudioApp() {
 
       {/* 二期接线工具条：把当前设计参数应用到宿主真实出票（savePrintStyle 双轨持久化） */}
       <div className="px-4 py-1.5 bg-[#f5f4ee] border-b border-[#e5e2d9] flex items-center gap-2 text-[11px] flex-wrap">
-        <span className="material-symbols-outlined text-[14px] text-[#006494]">sync_alt</span>
-        <span className="font-semibold text-[#444748]">应用到真实出票:</span>
+        <span className="material-symbols-outlined text-[14px] text-[#3f4a5b]">sync_alt</span>
+        <span className="font-semibold text-[#5a5854]">应用到真实出票:</span>
         <select
           value={applyTicket}
           onChange={(e) => setApplyTicket(e.target.value as BridgeTicketType)}
-          className="h-6 px-1.5 bg-white border border-[#d5d0c3] rounded-[3px] text-[11px] text-[#1a1c1c] outline-none cursor-pointer"
+          className="h-6 px-1.5 bg-white border border-[#d5d0c3] rounded-[3px] text-[11px] text-[#111827] outline-none cursor-pointer"
           title="选择要覆盖样式的票别"
         >
           {Object.entries(BRICKET_TYPE_LABELS).map(([k, v]) => (
@@ -878,7 +878,7 @@ export function ThermalStudioApp() {
           type="button"
           onClick={handleApplyToBridge}
           disabled={applyBusy}
-          className="h-6 px-2.5 rounded-[3px] bg-[#006494] text-white text-[11px] font-semibold cursor-pointer hover:bg-[#004e75] disabled:opacity-60 inline-flex items-center gap-1 shadow-2xs"
+          className="h-6 px-2.5 rounded-[3px] bg-[#3f4a5b] text-white text-[11px] font-semibold cursor-pointer hover:bg-[#004e75] disabled:opacity-60 inline-flex items-center gap-1 shadow-2xs"
         >
           <span className={`material-symbols-outlined text-[13px] ${applyBusy ? 'animate-spin' : ''}`}>
             {applyBusy ? 'sync' : 'bolt'}
@@ -913,7 +913,7 @@ export function ThermalStudioApp() {
           type="button"
           onClick={handleDownloadPng}
           title="把当前联别点阵化为 PNG 文件下载（无损、纯黑白、无抗锯齿，不经打印桥）"
-          className="h-6 px-2.5 rounded-[3px] bg-white border border-[#d5d0c3] text-[#444748] text-[11px] font-semibold cursor-pointer hover:bg-[#efece2] inline-flex items-center gap-1"
+          className="h-6 px-2.5 rounded-[3px] bg-white border border-[#d5d0c3] text-[#5a5854] text-[11px] font-semibold cursor-pointer hover:bg-[#efece2] inline-flex items-center gap-1"
         >
           <span className="material-symbols-outlined text-[13px]">download</span>
           下载 PNG
@@ -1083,7 +1083,7 @@ export function ThermalStudioApp() {
                   setIsRightInspectorOpen(false);
                 }}
                 className={`px-3 py-1 rounded-full transition flex items-center gap-1 cursor-pointer ${
-                  isLeftNavOpen ? 'bg-white text-[#18181B] font-bold shadow-xs' : 'text-zinc-300 hover:text-white'
+                  isLeftNavOpen ? 'bg-white text-[#18181B] font-bold shadow-xs' : 'text-[#D3D1CB] hover:text-white'
                 }`}
               >
                 <span className="material-symbols-outlined text-[15px]">format_list_bulleted</span>
@@ -1099,7 +1099,7 @@ export function ThermalStudioApp() {
                 className={`px-3 py-1 rounded-full transition flex items-center gap-1 cursor-pointer ${
                   !isLeftNavOpen && !isRightInspectorOpen
                     ? 'bg-white text-[#18181B] font-bold shadow-xs'
-                    : 'text-zinc-300 hover:text-white'
+                    : 'text-[#D3D1CB] hover:text-white'
                 }`}
               >
                 <span className="material-symbols-outlined text-[15px]">receipt_long</span>
@@ -1113,7 +1113,7 @@ export function ThermalStudioApp() {
                   setIsLeftNavOpen(false);
                 }}
                 className={`px-3 py-1 rounded-full transition flex items-center gap-1 cursor-pointer ${
-                  isRightInspectorOpen ? 'bg-white text-[#18181B] font-bold shadow-xs' : 'text-zinc-300 hover:text-white'
+                  isRightInspectorOpen ? 'bg-white text-[#18181B] font-bold shadow-xs' : 'text-[#D3D1CB] hover:text-white'
                 }`}
               >
                 <span className="material-symbols-outlined text-[15px]">tune</span>
@@ -1153,8 +1153,8 @@ export function ThermalStudioApp() {
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-10 right-6 z-50 bg-white/95 text-[#18181B] px-4 py-2.5 rounded-xl shadow-xl border border-[#E5E2D9] font-mono text-xs flex items-center gap-2.5 backdrop-blur-md animate-bounce">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.4)]"></span>
+        <div className="fixed bottom-10 right-6 z-50 bg-white/95 text-[#18181B] px-4 py-2.5 rounded-xl shadow-xl border border-[#E5E2D9] tabular-nums text-xs flex items-center gap-2.5 backdrop-blur-md animate-bounce">
+          <span className="w-2 h-2 rounded-full bg-[#4d7a45] shadow-[0_0_6px_rgba(16,185,129,0.4)]"></span>
           <span className="font-medium">{toastMessage}</span>
         </div>
       )}

@@ -437,13 +437,13 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <p className="text-xs text-[#787774] font-normal">
+        <p className="text-xs text-[#71767b] font-normal">
           精细化权限矩阵：不同角色仅可访问授权范围内的功能模块，敏感财务数据（如毛利成本、折扣审批、退款审核）仅店长可支配。
         </p>
-        <span className="px-1.5 py-0.5 bg-[#f7f7f5] border border-[#e6e6e4] rounded-[2px] text-[11px] text-[#5a5854] font-normal">
+        <span className="px-1.5 py-0.5 bg-[#f7f7f5] border border-[#e2e2df] rounded-[2px] text-[11px] text-[#5a5854] font-normal">
           改动即时生效并写入变更留痕
         </span>
-        <span className="inline-flex items-center gap-1 text-[11px] text-[#787774] font-normal">
+        <span className="inline-flex items-center gap-1 text-[11px] text-[#71767b] font-normal">
           <span className="inline-block w-0.5 h-0.5 bg-[#c26d00]" />
           左上角标 = 与岗位基线不同
         </span>
@@ -468,9 +468,9 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
           return (
             <React.Fragment key={row.code}>
               {showCategory && (
-                <div className="pt-1 text-[11px] font-medium text-[#787774]">{row.category}</div>
+                <div className="pt-1 text-[11px] font-medium text-[#71767b]">{row.category}</div>
               )}
-              <div className="p-3 bg-white border border-[#e6e6e4] rounded-[3px] space-y-2">
+              <div className="p-3 bg-white border border-[#e2e2df] rounded-[3px] space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="font-medium text-xs text-[#37352f]">{row.label}</div>
                   <div className="flex items-center gap-1.5 shrink-0">
@@ -488,7 +488,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                       <button
                         type="button"
                         onClick={() => handleResetRow(row.code)}
-                        className="inline-flex items-center gap-0.5 text-[10px] text-[#787774] hover:text-[#37352f] cursor-pointer"
+                        className="inline-flex items-center gap-0.5 text-[10px] text-[#71767b] hover:text-[#37352f] cursor-pointer"
                       >
                         <RotateCcw className="w-2.5 h-2.5" />
                         恢复默认
@@ -498,7 +498,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                 </div>
                 <div
                   className={`text-[10px] font-normal leading-relaxed ${
-                    isRbacCrossLevelCode(row.code) ? 'text-[#8f4d00]' : 'text-[#a8a6a1]'
+                    isRbacCrossLevelCode(row.code) ? 'text-[#8f4d00]' : 'text-[#8a9096]'
                   }`}
                 >
                   {rbacTabGuardSummary(row.code)}
@@ -538,9 +538,9 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
       </div>
 
       {/* Desktop Table (>= md) */}
-      <div className="hidden md:block overflow-x-auto border border-[#e6e6e4] rounded-[3px]">
+      <div className="hidden md:block overflow-x-auto border border-[#e2e2df] rounded-[3px]">
         <table className="w-full text-xs text-left min-w-[760px]">
-          <thead className="bg-[#f7f7f5] text-[#787774] font-medium border-b border-[#e6e6e4]">
+          <thead className="bg-[#f7f7f5] text-[#71767b] font-medium border-b border-[#e2e2df]">
             <tr>
               <th className="py-2.5 px-3 sticky left-0 bg-[#f7f7f5] z-10">功能模块 / 权限项目</th>
               {RBAC_MATRIX_ROLES.map((role) => (
@@ -551,7 +551,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                       <button
                         type="button"
                         onClick={() => handleResetRoleToBaseline(role)}
-                        className="inline-flex items-center gap-0.5 text-[10px] font-normal text-[#787774] hover:text-[#37352f] underline underline-offset-2 cursor-pointer"
+                        className="inline-flex items-center gap-0.5 text-[10px] font-normal text-[#71767b] hover:text-[#37352f] underline underline-offset-2 cursor-pointer"
                       >
                         <RotateCcw className="w-2.5 h-2.5" />
                         恢复基线
@@ -562,23 +562,23 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#f1f1ef]">
+          <tbody className="divide-y divide-[#f6f6f4]">
             {RBAC_MATRIX_ROWS.map((row, idx) => {
               const showCategory = idx === 0 || RBAC_MATRIX_ROWS[idx - 1].category !== row.category;
               return (
                 <React.Fragment key={row.code}>
                   {showCategory && (
-                    <tr className="bg-[#fbfbfa]">
+                    <tr className="bg-[#fcfcfb]">
                       <td
                         colSpan={RBAC_MATRIX_ROLES.length + 1}
-                        className="py-1.5 px-3 text-[11px] font-medium text-[#787774]"
+                        className="py-1.5 px-3 text-[11px] font-medium text-[#71767b]"
                       >
                         {row.category}
                       </td>
                     </tr>
                   )}
-                  <tr className="hover:bg-[#fbfbfa]">
-                    <td className="py-2 px-3 font-normal text-[#5A5854] sticky left-0 bg-white z-10 border-r border-[#f1f1ef]">
+                  <tr className="hover:bg-[#fcfcfb]">
+                    <td className="py-2 px-3 font-normal text-[#5A5854] sticky left-0 bg-white z-10 border-r border-[#f6f6f4]">
                       <div className="flex items-center gap-1.5">
                         <span>{row.label}</span>
                         {!hasRbacTabGuards(row.code) && !isRbacHandlerWired(row.code) && (
@@ -596,7 +596,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                             type="button"
                             onClick={() => handleResetRow(row.code)}
                             title="把这一行所有岗位恢复为岗位基线"
-                            className="inline-flex items-center gap-0.5 text-[10px] font-normal text-[#787774] hover:text-[#37352f] cursor-pointer"
+                            className="inline-flex items-center gap-0.5 text-[10px] font-normal text-[#71767b] hover:text-[#37352f] cursor-pointer"
                           >
                             <RotateCcw className="w-2.5 h-2.5" />
                             恢复默认
@@ -605,7 +605,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                       </div>
                       <div
                         className={`text-[10px] font-normal leading-relaxed mt-0.5 max-w-[380px] ${
-                          isRbacCrossLevelCode(row.code) ? 'text-[#8f4d00]' : 'text-[#a8a6a1]'
+                          isRbacCrossLevelCode(row.code) ? 'text-[#8f4d00]' : 'text-[#8a9096]'
                         }`}
                       >
                         {rbacTabGuardSummary(row.code)}
@@ -629,7 +629,7 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                             className={`relative inline-flex items-center justify-center w-6 h-6 rounded-[2px] border transition-colors ${
                               granted
                                 ? 'bg-[#edf3ec] text-[#2b593f] border-[#c4dcbc]'
-                                : 'bg-white text-[#E2E2DF] border-[#e6e6e4]'
+                                : 'bg-white text-[#E2E2DF] border-[#e2e2df]'
                             } ${locked ? 'cursor-default' : 'cursor-pointer hover:border-[#8A9096]'}`}
                           >
                             {overridden && (
@@ -654,19 +654,19 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
 
       {/* 最近权限变更：仅店长可见，一行一条，点开看 from → to */}
       {canManage && (
-        <div className="border border-[#e6e6e4] rounded-[3px] bg-white">
-          <div className="flex items-center justify-between px-3 py-2 border-b border-[#e6e6e4]">
+        <div className="border border-[#e2e2df] rounded-[3px] bg-white">
+          <div className="flex items-center justify-between px-3 py-2 border-b border-[#e2e2df]">
             <div className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-[#787774]" />
+              <Clock className="w-3.5 h-3.5 text-[#71767b]" />
               <span className="text-[11px] font-medium text-[#37352f]">最近权限变更</span>
             </div>
-            <span className="text-[11px] text-[#787774] font-normal tabular-nums">共 {changeLog.length} 条</span>
+            <span className="text-[11px] text-[#71767b] font-normal tabular-nums">共 {changeLog.length} 条</span>
           </div>
 
           {changeLog.length === 0 ? (
-            <div className="px-3 py-4 text-[11px] text-[#787774] font-normal">暂无权限变更记录</div>
+            <div className="px-3 py-4 text-[11px] text-[#71767b] font-normal">暂无权限变更记录</div>
           ) : (
-            <ul className="divide-y divide-[#f1f1ef]">
+            <ul className="divide-y divide-[#f6f6f4]">
               {changeLog.slice(0, RBAC_CHANGE_LOG_VISIBLE).map((record) => {
                 const expanded = expandedChangeId === record.id;
                 return (
@@ -674,40 +674,40 @@ export const RolePermissionMatrix: React.FC<RolePermissionMatrixProps> = ({ sess
                     <button
                       type="button"
                       onClick={() => setExpandedChangeId(expanded ? '' : record.id)}
-                      className="w-full flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-3 py-1.5 text-left cursor-pointer hover:bg-[#fbfbfa] transition-colors"
+                      className="w-full flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-3 py-1.5 text-left cursor-pointer hover:bg-[#fcfcfb] transition-colors"
                     >
                       <ChevronRight
-                        className={`w-3 h-3 shrink-0 text-[#a8a6a1] transition-transform ${
+                        className={`w-3 h-3 shrink-0 text-[#8a9096] transition-transform ${
                           expanded ? 'rotate-90' : ''
                         }`}
                       />
-                      <span className="text-[11px] text-[#787774] font-normal tabular-nums shrink-0">
+                      <span className="text-[11px] text-[#71767b] font-normal tabular-nums shrink-0">
                         {formatRbacChangeTime(record.at)}
                       </span>
-                      <span className="text-[11px] text-[#a8a6a1]">·</span>
+                      <span className="text-[11px] text-[#8a9096]">·</span>
                       <span className="text-[11px] text-[#37352f] font-medium truncate max-w-[220px]">
                         {record.actor}
                       </span>
-                      <span className="text-[11px] text-[#a8a6a1]">·</span>
+                      <span className="text-[11px] text-[#8a9096]">·</span>
                       <span className="text-[11px] text-[#37352f] font-normal shrink-0">
                         {rbacRoleLabelOf(record.targetRole)}
                       </span>
-                      <span className="text-[11px] text-[#a8a6a1]">·</span>
+                      <span className="text-[11px] text-[#8a9096]">·</span>
                       <span className="text-[11px] text-[#8f4d00] font-medium tabular-nums shrink-0">
                         {record.changes.length} 项变更
                       </span>
                     </button>
                     {expanded && (
-                      <div className="px-3 pb-2 pl-7 space-y-0.5 border-t border-dashed border-[#f1f1ef] pt-1.5">
+                      <div className="px-3 pb-2 pl-7 space-y-0.5 border-t border-dashed border-[#f6f6f4] pt-1.5">
                         {record.changes.map((change, idx) => (
                           <div
                             key={`${record.id}-${change.code}-${idx}`}
                             className="flex flex-wrap items-center gap-x-1.5 text-[11px] text-[#5a5854] font-normal"
                           >
                             <span className="shrink-0">{rbacPermissionLabelOf(change.code)}</span>
-                            <span className="text-[#a8a6a1]">·</span>
+                            <span className="text-[#8a9096]">·</span>
                             <span className="tabular-nums">{change.from ? '已授予' : '未授予'}</span>
-                            <span className="text-[#a8a6a1]">→</span>
+                            <span className="text-[#8a9096]">→</span>
                             <span
                               className={`tabular-nums font-medium ${
                                 change.to ? 'text-[#244c35]' : 'text-[#a01616]'

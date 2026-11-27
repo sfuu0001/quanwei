@@ -15,34 +15,34 @@ export const FooterTelemetry: React.FC = () => {
 
   return (
     <footer className="mt-auto px-4 py-2 bg-white">
-      <div className="max-w-[1920px] mx-auto bg-white border border-[#E5E2D9] rounded-xl px-4 py-2 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-[#7B776C] shadow-2xs">
+      <div className="max-w-[1920px] mx-auto bg-white border border-[#E5E2D9] rounded-xl px-4 py-2 flex flex-wrap items-center justify-between gap-3 tabular-nums text-[11px] text-[#7B776C] shadow-2xs">
         <div className="flex items-center gap-4 flex-wrap">
           <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-[#4d7a45] animate-pulse"></span>
             <span>
-              STATUS: <strong className="text-slate-800 font-semibold">BUFFER IDLE</strong>
+              STATUS: <strong className="text-[#37352F] font-semibold">BUFFER IDLE</strong>
             </span>
           </span>
           <span>
-            DENSITY: <strong className="text-slate-800 font-semibold">8 DOTS/MM (203 DPI)</strong>
+            DENSITY: <strong className="text-[#37352F] font-semibold">8 DOTS/MM (203 DPI)</strong>
           </span>
           <span>
-            PRINTHEAD: <strong className="text-slate-800 font-semibold">{temp}°C NORMAL</strong>
+            PRINTHEAD: <strong className="text-[#37352F] font-semibold">{temp}°C NORMAL</strong>
           </span>
           <span>
-            RAM BUFFER: <strong className="text-slate-800 font-semibold">{ram} MB / 8.0 MB</strong>
+            RAM BUFFER: <strong className="text-[#37352F] font-semibold">{ram} MB / 8.0 MB</strong>
           </span>
         </div>
 
         <div className="flex items-center gap-4 flex-wrap">
           <span>
-            ENCODING: <strong className="text-slate-800 font-semibold">GB18030 / ESC-POS</strong>
+            ENCODING: <strong className="text-[#37352F] font-semibold">GB18030 / ESC-POS</strong>
           </span>
           <span>
-            POS: <strong className="text-slate-800 font-semibold">X:0 Y:384</strong>
+            POS: <strong className="text-[#37352F] font-semibold">X:0 Y:384</strong>
           </span>
           <span>
-            CUTTER: <strong className="text-slate-800 font-semibold">PARTIAL CUT READY</strong>
+            CUTTER: <strong className="text-[#37352F] font-semibold">PARTIAL CUT READY</strong>
           </span>
         </div>
       </div>

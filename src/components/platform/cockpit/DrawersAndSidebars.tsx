@@ -122,7 +122,7 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
             title: `订单 ${ord.orderNo || ord.id}`,
             subtitle: `${ord.items?.map((i) => `${i.name}x${i.quantity}`).join(', ') || '餐品'} · ¥${ord.totalAmount || 0} · ${ord.tableCode ? `桌号:${ord.tableCode}` : ord.deliveryAddress || '专送'}`,
             statusLabel: isDelivering ? '极速专送中' : isCooking ? '后厨现制' : isPending ? '待接单' : isCompleted ? '已完成' : '流转中',
-            statusColor: isDelivering ? '#006d36' : isCooking ? '#d97706' : isPending ? '#2563eb' : '#787770',
+            statusColor: isDelivering ? '#2b593f' : isCooking ? '#c26d00' : isPending ? '#3f4a5b' : '#71767b',
             zoneName: ord.channelType === 'delivery' || ord.channel === 'delivery' ? '专送网格' : '出摊现场',
             extraData: ord
           });
@@ -149,7 +149,7 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
             title: `骑手 ${r.name} (${r.code})`,
             subtitle: `${r.stationName} · 时速 ${r.speedKmh}km/h · 评分 ${r.rating} · 在途 ${r.activeOrders.length}单`,
             statusLabel: r.status === 'online' ? (r.activeOrders.length > 0 ? '专送在途' : '在岗待命') : r.status === 'resting' ? '休息中' : '离线',
-            statusColor: r.status === 'online' ? '#006d36' : '#d97706',
+            statusColor: r.status === 'online' ? '#2b593f' : '#c26d00',
             zoneName: r.zoneName,
             extraData: r
           });
@@ -175,7 +175,7 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
             title: `${t.name} (${t.code})`,
             subtitle: `炉温: ${t.stoveTemp} · 今日订单: ${t.todayOrders} · 排队: ${t.pendingQueue}单`,
             statusLabel: t.pendingQueue > 10 ? '排队超限' : t.status === 'open' ? '正常营业' : '筹备中',
-            statusColor: t.pendingQueue > 10 ? '#ba1a1a' : t.status === 'open' ? '#006d36' : '#2563eb',
+            statusColor: t.pendingQueue > 10 ? '#ba1a1a' : t.status === 'open' ? '#2b593f' : '#3f4a5b',
             zoneName: t.zoneName,
             extraData: t
           });
@@ -201,7 +201,7 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
             title: s.name,
             subtitle: `${s.address} · 今日 ${s.todayOrders} 单 · 营收 ¥${s.revenue}`,
             statusLabel: s.status === 'open' ? '正常营业' : s.status === 'fault' ? '异常故障' : '暂停中',
-            statusColor: s.status === 'open' ? '#006d36' : s.status === 'fault' ? '#ba1a1a' : '#d97706',
+            statusColor: s.status === 'open' ? '#2b593f' : s.status === 'fault' ? '#ba1a1a' : '#c26d00',
             zoneName: s.zoneName,
             extraData: s
           });
@@ -228,7 +228,7 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
             title: `区经理 ${m.name} (${m.code})`,
             subtitle: `负责: ${m.zoneName} · 巡查 ${m.todayPatrolCount} 次`,
             statusLabel: m.status === 'online' ? '在岗巡查' : '离线超限',
-            statusColor: m.status === 'online' ? '#006d36' : '#ba1a1a',
+            statusColor: m.status === 'online' ? '#2b593f' : '#ba1a1a',
             zoneName: m.zoneName,
             extraData: m
           });
@@ -247,7 +247,7 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
             title: `食客 ${u.phoneMask}`,
             subtitle: `${u.zoneName} · 活跃时间: ${u.lastActive}`,
             statusLabel: u.isCluster ? '高频聚落' : '在线',
-            statusColor: '#2563eb',
+            statusColor: '#3f4a5b',
             zoneName: u.zoneName
           });
         }
@@ -260,22 +260,22 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="bg-white/98 backdrop-blur-md border border-[#e4e2dc] shadow-2xl w-96 rounded-2xl p-4 max-h-[85vh] flex flex-col transition duration-normal text-[#1a1c1b] animate-in fade-in-50 slide-in-from-right-3">
+    <div className="bg-white/98 backdrop-blur-md border border-[#e4e2dc] shadow-2xl w-96 rounded-2xl p-4 max-h-[85vh] flex flex-col transition duration-normal text-[#111827] animate-in fade-in-50 slide-in-from-right-3">
       {/* Header */}
       <div className="flex items-center justify-between pb-3 border-b border-[#e4e2dc]">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-[#1a1c1b] flex items-center justify-center text-white">
+          <div className="w-7 h-7 rounded-lg bg-[#111827] flex items-center justify-center text-white">
             <Search className="w-4 h-4" />
           </div>
           <div>
-            <span className="text-xs font-bold text-[#1a1c1b] tracking-wider">全域主体与云端订单精准检索</span>
-            <p className="text-[10px] text-[#787770] font-mono">GLOBAL ENTITY & CLOUD ORDERS</p>
+            <span className="text-xs font-bold text-[#111827] tracking-wider">全域主体与云端订单精准检索</span>
+            <p className="text-[10px] text-[#71767b] tabular-nums">GLOBAL ENTITY & CLOUD ORDERS</p>
           </div>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="w-7 h-7 rounded-lg hover:bg-[#f4f4f2] text-[#787770] hover:text-[#1a1c1b] flex items-center justify-center cursor-pointer transition-colors"
+          className="w-7 h-7 rounded-lg hover:bg-[#f7f7f5] text-[#71767b] hover:text-[#111827] flex items-center justify-center cursor-pointer transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
@@ -283,20 +283,20 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
 
       {/* 搜索框 */}
       <div className="mt-3 relative">
-        <Search className="w-4 h-4 absolute left-2.5 top-2.5 text-[#787770]" />
+        <Search className="w-4 h-4 absolute left-2.5 top-2.5 text-[#71767b]" />
         <input
           type="text"
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
           placeholder="输入订单号、菜品、骑手、餐车、手机或商圈..."
-          className="w-full pl-8.5 pr-8 py-2 bg-[#f4f4f2] border border-[#e4e2dc] rounded-xl text-xs text-[#1a1c1b] placeholder-[#787770] focus:outline-none focus:border-[#1a1c1b]"
+          className="w-full pl-8.5 pr-8 py-2 bg-[#f7f7f5] border border-[#e4e2dc] rounded-xl text-xs text-[#111827] placeholder-[#71767b] focus:outline-none focus:border-[#111827]"
           autoFocus
         />
         {keyword && (
           <button
             type="button"
             onClick={() => setKeyword('')}
-            className="absolute right-2.5 top-2 text-[#787770] hover:text-[#1a1c1b] text-xs cursor-pointer"
+            className="absolute right-2.5 top-2 text-[#71767b] hover:text-[#111827] text-xs cursor-pointer"
           >
             ✕
           </button>
@@ -319,8 +319,8 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
             onClick={() => setSelectedType(tab.key as any)}
             className={`px-2.5 py-1 rounded-lg border font-medium cursor-pointer shrink-0 transition ${
               selectedType === tab.key
-                ? 'bg-[#1a1c1b] text-white border-[#1a1c1b] shadow-xs'
-                : 'bg-white text-[#474741] border-[#e4e2dc] hover:bg-[#f4f4f2]'
+                ? 'bg-[#111827] text-white border-[#111827] shadow-xs'
+                : 'bg-white text-[#5a5854] border-[#e4e2dc] hover:bg-[#f7f7f5]'
             }`}
           >
             {tab.label}
@@ -333,7 +333,7 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
         <select
           value={selectedZone}
           onChange={(e) => setSelectedZone(e.target.value)}
-          className="px-2 py-1.5 bg-[#f4f4f2] border border-[#e4e2dc] rounded-lg text-[10.5px] text-[#1a1c1b] focus:outline-none"
+          className="px-2 py-1.5 bg-[#f7f7f5] border border-[#e4e2dc] rounded-lg text-[10.5px] text-[#111827] focus:outline-none"
         >
           <option value="all">全域商圈网格</option>
           {zones.map((z) => (
@@ -343,7 +343,7 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
         <select
           value={selectedStatus}
           onChange={(e) => setSelectedStatus(e.target.value)}
-          className="px-2 py-1.5 bg-[#f4f4f2] border border-[#e4e2dc] rounded-lg text-[10.5px] text-[#1a1c1b] focus:outline-none"
+          className="px-2 py-1.5 bg-[#f7f7f5] border border-[#e4e2dc] rounded-lg text-[10.5px] text-[#111827] focus:outline-none"
         >
           <option value="all">所有状态</option>
           <option value="active">在岗/正常营业/专送中</option>
@@ -353,9 +353,9 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
 
       {/* 结果列表 */}
       <div className="mt-3 space-y-2 overflow-y-auto flex-1 pr-1 custom-scrollbar">
-        <div className="text-[10px] text-[#787770] flex items-center justify-between">
+        <div className="text-[10px] text-[#71767b] flex items-center justify-between">
           <span>共找到 {searchResults.length} 条业务记录</span>
-          <span className="font-mono text-[#006d36]">点击直接穿透定位与追踪</span>
+          <span className="tabular-nums text-[#2b593f]">点击直接穿透定位与追踪</span>
         </div>
 
         {searchResults.map((item) => (
@@ -365,16 +365,16 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
               onSelectEntity(item.type, item.id, item.extraData);
               showToast(`已定位聚焦 ${item.title}`);
             }}
-            className="p-2.5 rounded-xl bg-[#f9f9f7] border border-[#e4e2dc] hover:border-[#1a1c1b] hover:bg-white cursor-pointer transition hover:shadow-xs group"
+            className="p-2.5 rounded-xl bg-[#fcfcfb] border border-[#e4e2dc] hover:border-[#111827] hover:bg-white cursor-pointer transition hover:shadow-xs group"
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#1a1c1b] flex items-center gap-1.5 truncate">
-                {item.type === 'order' && <Package className="w-3.5 h-3.5 text-[#d97706] shrink-0" />}
-                {item.type === 'manager' && <Shield className="w-3.5 h-3.5 text-[#1a1c1b] shrink-0" />}
-                {item.type === 'store' && <Store className="w-3.5 h-3.5 text-[#1a1c1b] shrink-0" />}
-                {item.type === 'truck' && <Truck className="w-3.5 h-3.5 text-[#006d36] shrink-0" />}
-                {item.type === 'rider' && <Bike className="w-3.5 h-3.5 text-[#006d36] shrink-0" />}
-                {item.type === 'user' && <Users className="w-3.5 h-3.5 text-[#2563eb] shrink-0" />}
+              <span className="text-xs font-bold text-[#111827] flex items-center gap-1.5 truncate">
+                {item.type === 'order' && <Package className="w-3.5 h-3.5 text-[#c26d00] shrink-0" />}
+                {item.type === 'manager' && <Shield className="w-3.5 h-3.5 text-[#111827] shrink-0" />}
+                {item.type === 'store' && <Store className="w-3.5 h-3.5 text-[#111827] shrink-0" />}
+                {item.type === 'truck' && <Truck className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />}
+                {item.type === 'rider' && <Bike className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />}
+                {item.type === 'user' && <Users className="w-3.5 h-3.5 text-[#3f4a5b] shrink-0" />}
                 <span className="truncate">{item.title}</span>
               </span>
               <span
@@ -384,14 +384,14 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
                 {item.statusLabel}
               </span>
             </div>
-            <p className="text-[11px] text-[#787770] mt-1 line-clamp-1 group-hover:text-[#474741] transition-colors">
+            <p className="text-[11px] text-[#71767b] mt-1 line-clamp-1 group-hover:text-[#5a5854] transition-colors">
               {item.subtitle}
             </p>
           </div>
         ))}
 
         {searchResults.length === 0 && (
-          <div className="p-6 text-center text-xs text-[#787770] bg-[#f4f4f2] rounded-xl border border-[#e4e2dc]">
+          <div className="p-6 text-center text-xs text-[#71767b] bg-[#f7f7f5] rounded-xl border border-[#e4e2dc]">
             未检索到匹配的主体或订单，请调整搜索词或切换筛选类型
           </div>
         )}
@@ -432,22 +432,22 @@ export const AnomalyDrawer: React.FC<AnomalyDrawerProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="bg-white/98 backdrop-blur-md border border-[#e4e2dc] shadow-2xl w-96 rounded-2xl p-4 max-h-[85vh] flex flex-col transition duration-normal text-[#1a1c1b] animate-in fade-in-50 slide-in-from-right-3">
+    <div className="bg-white/98 backdrop-blur-md border border-[#e4e2dc] shadow-2xl w-96 rounded-2xl p-4 max-h-[85vh] flex flex-col transition duration-normal text-[#111827] animate-in fade-in-50 slide-in-from-right-3">
       {/* Header */}
       <div className="flex items-center justify-between pb-3 border-b border-[#e4e2dc]">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-[#fff5f5] border border-[#fecaca] flex items-center justify-center text-[#ba1a1a]">
+          <div className="w-7 h-7 rounded-lg bg-[#fff5f5] border border-[#f0c9c6] flex items-center justify-center text-[#ba1a1a]">
             <AlertTriangle className="w-4 h-4 text-[#ba1a1a]" />
           </div>
           <div>
-            <span className="text-xs font-bold text-[#1a1c1b] tracking-wider">业务异常预警与处置总成</span>
-            <p className="text-[10px] text-[#787770] font-mono">ANOMALY CONTROL CENTER</p>
+            <span className="text-xs font-bold text-[#111827] tracking-wider">业务异常预警与处置总成</span>
+            <p className="text-[10px] text-[#71767b] tabular-nums">ANOMALY CONTROL CENTER</p>
           </div>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="w-7 h-7 rounded-lg hover:bg-[#f4f4f2] text-[#787770] hover:text-[#1a1c1b] flex items-center justify-center cursor-pointer transition-colors"
+          className="w-7 h-7 rounded-lg hover:bg-[#f7f7f5] text-[#71767b] hover:text-[#111827] flex items-center justify-center cursor-pointer transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
@@ -471,8 +471,8 @@ export const AnomalyDrawer: React.FC<AnomalyDrawerProps> = ({
           onClick={() => setFilterStatus('resolved')}
           className={`flex-1 py-1 rounded-lg border font-medium cursor-pointer ${
             filterStatus === 'resolved'
-              ? 'bg-[#006d36] text-white border-[#006d36]'
-              : 'bg-white text-[#006d36] border-[#e4e2dc] hover:bg-[#eaf7ee]'
+              ? 'bg-[#2b593f] text-white border-[#2b593f]'
+              : 'bg-white text-[#2b593f] border-[#e4e2dc] hover:bg-[#eaf7ee]'
           }`}
         >
           已闭环日志 ({anomalies.filter((a) => a.status === 'resolved').length})
@@ -486,25 +486,25 @@ export const AnomalyDrawer: React.FC<AnomalyDrawerProps> = ({
             key={item.id}
             className={`p-3 rounded-xl border text-xs transition ${
               item.status === 'resolved'
-                ? 'bg-[#f4f4f2] border-[#e4e2dc] opacity-75'
+                ? 'bg-[#f7f7f5] border-[#e4e2dc] opacity-75'
                 : item.level === 'critical'
-                ? 'bg-[#fff5f5] border-[#fecaca]'
-                : 'bg-[#fffbeb] border-[#fef3c7]'
+                ? 'bg-[#fff5f5] border-[#f0c9c6]'
+                : 'bg-[#fdf6e3] border-[#f7e9c9]'
             }`}
           >
             <div className="flex items-center justify-between">
               <span
                 className={`font-bold flex items-center gap-1.5 ${
-                  item.level === 'critical' ? 'text-[#ba1a1a]' : 'text-[#d97706]'
+                  item.level === 'critical' ? 'text-[#ba1a1a]' : 'text-[#c26d00]'
                 }`}
               >
                 <AlertTriangle className="w-3.5 h-3.5" />
                 {item.title}
               </span>
-              <span className="font-mono text-[10px] text-[#787770]">{item.occurredAt}</span>
+              <span className="tabular-nums text-[10px] text-[#71767b]">{item.occurredAt}</span>
             </div>
 
-            <p className="text-[11px] text-[#474741] mt-1.5 leading-relaxed">{item.detail}</p>
+            <p className="text-[11px] text-[#5a5854] mt-1.5 leading-relaxed">{item.detail}</p>
 
             <div className="mt-2.5 pt-2 border-t border-[#e4e2dc] flex items-center justify-between">
               <button
@@ -513,7 +513,7 @@ export const AnomalyDrawer: React.FC<AnomalyDrawerProps> = ({
                   onLocateTarget(item.targetKey);
                   showToast(`已在沙盘定位至异常主体【${item.zoneName}】`);
                 }}
-                className="text-[11px] text-[#1a1c1b] font-bold hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-[11px] text-[#111827] font-bold hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <MapPin className="w-3 h-3 text-[#ba1a1a]" />
                 <span>地图穿透定位</span>
@@ -526,12 +526,12 @@ export const AnomalyDrawer: React.FC<AnomalyDrawerProps> = ({
                     onResolveAnomaly(item.id);
                     showToast(`已标记异常【${item.title}】为已闭环处置`);
                   }}
-                  className="px-2 py-1 rounded-md bg-[#1a1c1b] hover:bg-black text-white text-[10.5px] font-semibold cursor-pointer active:scale-95 transition"
+                  className="px-2 py-1 rounded-md bg-[#111827] hover:bg-black text-white text-[10.5px] font-semibold cursor-pointer active:scale-95 transition"
                 >
                   标记已处理
                 </button>
               ) : (
-                <span className="text-[10.5px] text-[#006d36] font-bold flex items-center gap-1">
+                <span className="text-[10.5px] text-[#2b593f] font-bold flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" />
                   已闭环存档
                 </span>
@@ -541,7 +541,7 @@ export const AnomalyDrawer: React.FC<AnomalyDrawerProps> = ({
         ))}
 
         {filtered.length === 0 && (
-          <div className="p-4 text-center text-xs text-[#787770] bg-[#f4f4f2] rounded-xl border border-[#e4e2dc]">
+          <div className="p-4 text-center text-xs text-[#71767b] bg-[#f7f7f5] rounded-xl border border-[#e4e2dc]">
             暂无相关异常预警记录
           </div>
         )}
@@ -582,22 +582,22 @@ export const TrajectoryPlaybackDrawer: React.FC<TrajectoryPlaybackDrawerProps> =
   if (!isOpen) return null;
 
   return (
-    <div className="bg-white/98 backdrop-blur-md border border-[#e4e2dc] shadow-2xl w-96 rounded-2xl p-4 max-h-[85vh] flex flex-col transition duration-normal text-[#1a1c1b] animate-in fade-in-50 slide-in-from-right-3">
+    <div className="bg-white/98 backdrop-blur-md border border-[#e4e2dc] shadow-2xl w-96 rounded-2xl p-4 max-h-[85vh] flex flex-col transition duration-normal text-[#111827] animate-in fade-in-50 slide-in-from-right-3">
       {/* Header */}
       <div className="flex items-center justify-between pb-3 border-b border-[#e4e2dc]">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-[#1a1c1b] flex items-center justify-center text-white">
+          <div className="w-7 h-7 rounded-lg bg-[#111827] flex items-center justify-center text-white">
             <History className="w-4 h-4" />
           </div>
           <div>
-            <span className="text-xs font-bold text-[#1a1c1b] tracking-wider">业务轨迹全时域回溯工作台</span>
-            <p className="text-[10px] text-[#787770] font-mono">TRAJECTORY AUDIT // REPLAY</p>
+            <span className="text-xs font-bold text-[#111827] tracking-wider">业务轨迹全时域回溯工作台</span>
+            <p className="text-[10px] text-[#71767b] tabular-nums">TRAJECTORY AUDIT // REPLAY</p>
           </div>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="w-7 h-7 rounded-lg hover:bg-[#f4f4f2] text-[#787770] hover:text-[#1a1c1b] flex items-center justify-center cursor-pointer transition-colors"
+          className="w-7 h-7 rounded-lg hover:bg-[#f7f7f5] text-[#71767b] hover:text-[#111827] flex items-center justify-center cursor-pointer transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
@@ -615,8 +615,8 @@ export const TrajectoryPlaybackDrawer: React.FC<TrajectoryPlaybackDrawerProps> =
           }}
           className={`flex-1 py-1 rounded-lg border font-medium cursor-pointer transition ${
             targetType === 'rider'
-              ? 'bg-[#1a1c1b] text-white border-[#1a1c1b]'
-              : 'bg-white text-[#1a1c1b] border-[#e4e2dc] hover:bg-[#f4f4f2]'
+              ? 'bg-[#111827] text-white border-[#111827]'
+              : 'bg-white text-[#111827] border-[#e4e2dc] hover:bg-[#f7f7f5]'
           }`}
         >
           骑手订单专送
@@ -629,8 +629,8 @@ export const TrajectoryPlaybackDrawer: React.FC<TrajectoryPlaybackDrawerProps> =
           }}
           className={`flex-1 py-1 rounded-lg border font-medium cursor-pointer transition ${
             targetType === 'truck'
-              ? 'bg-[#1a1c1b] text-white border-[#1a1c1b]'
-              : 'bg-white text-[#1a1c1b] border-[#e4e2dc] hover:bg-[#f4f4f2]'
+              ? 'bg-[#111827] text-white border-[#111827]'
+              : 'bg-white text-[#111827] border-[#e4e2dc] hover:bg-[#f7f7f5]'
           }`}
         >
           餐车移动出摊
@@ -643,8 +643,8 @@ export const TrajectoryPlaybackDrawer: React.FC<TrajectoryPlaybackDrawerProps> =
           }}
           className={`flex-1 py-1 rounded-lg border font-medium cursor-pointer transition ${
             targetType === 'manager'
-              ? 'bg-[#1a1c1b] text-white border-[#1a1c1b]'
-              : 'bg-white text-[#1a1c1b] border-[#e4e2dc] hover:bg-[#f4f4f2]'
+              ? 'bg-[#111827] text-white border-[#111827]'
+              : 'bg-white text-[#111827] border-[#e4e2dc] hover:bg-[#f7f7f5]'
           }`}
         >
           区经理巡查
@@ -653,7 +653,7 @@ export const TrajectoryPlaybackDrawer: React.FC<TrajectoryPlaybackDrawerProps> =
 
       {/* 选择具体主体下拉 */}
       <div className="mt-2.5">
-        <label className="text-[10px] text-[#787770] font-medium">选择溯源主体对象</label>
+        <label className="text-[10px] text-[#71767b] font-medium">选择溯源主体对象</label>
         <select
           value={selectedId}
           onChange={(e) => {
@@ -664,7 +664,7 @@ export const TrajectoryPlaybackDrawer: React.FC<TrajectoryPlaybackDrawerProps> =
               showToast(`已在地图沙盘高亮骑手轨迹`);
             }
           }}
-          className="w-full mt-0.5 px-2.5 py-1.5 bg-[#f4f4f2] border border-[#e4e2dc] rounded-lg text-xs text-[#1a1c1b] focus:outline-none"
+          className="w-full mt-0.5 px-2.5 py-1.5 bg-[#f7f7f5] border border-[#e4e2dc] rounded-lg text-xs text-[#111827] focus:outline-none"
         >
           {targetType === 'rider' &&
             riders.map((r) => (
@@ -694,8 +694,8 @@ export const TrajectoryPlaybackDrawer: React.FC<TrajectoryPlaybackDrawerProps> =
             onClick={() => setTimeRange(t.key as any)}
             className={`flex-1 py-1 rounded-md border text-center font-medium cursor-pointer ${
               timeRange === t.key
-                ? 'bg-[#1a1c1b] text-white border-[#1a1c1b]'
-                : 'bg-white text-[#1a1c1b] border-[#e4e2dc] hover:bg-[#f4f4f2]'
+                ? 'bg-[#111827] text-white border-[#111827]'
+                : 'bg-white text-[#111827] border-[#e4e2dc] hover:bg-[#f7f7f5]'
             }`}
           >
             {t.label}
@@ -704,10 +704,10 @@ export const TrajectoryPlaybackDrawer: React.FC<TrajectoryPlaybackDrawerProps> =
       </div>
 
       {/* 回放播放控制盘 */}
-      <div className="mt-3 p-3 rounded-xl bg-[#f4f4f2] border border-[#e4e2dc] space-y-2.5">
+      <div className="mt-3 p-3 rounded-xl bg-[#f7f7f5] border border-[#e4e2dc] space-y-2.5">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-bold text-[#1a1c1b]">回放进度</span>
-          <span className="font-mono text-[#006d36] font-bold">{progress}%</span>
+          <span className="font-bold text-[#111827]">回放进度</span>
+          <span className="tabular-nums text-[#2b593f] font-bold">{progress}%</span>
         </div>
 
         <input
@@ -716,7 +716,7 @@ export const TrajectoryPlaybackDrawer: React.FC<TrajectoryPlaybackDrawerProps> =
           max="100"
           value={progress}
           onChange={(e) => setProgress(Number(e.target.value))}
-          className="w-full h-1.5 bg-[#d5d5d0] rounded-lg appearance-none cursor-pointer accent-[#1a1c1b]"
+          className="w-full h-1.5 bg-[#d5d5d0] rounded-lg appearance-none cursor-pointer accent-[#111827]"
         />
 
         <div className="flex items-center justify-between pt-1">
@@ -728,7 +728,7 @@ export const TrajectoryPlaybackDrawer: React.FC<TrajectoryPlaybackDrawerProps> =
                 setIsPlaying(next);
                 showToast(next ? '开始动态轨迹回放推演' : '已暂停轨迹回放');
               }}
-              className="px-2.5 py-1 rounded-lg bg-[#1a1c1b] hover:bg-black text-white text-xs font-semibold flex items-center gap-1 cursor-pointer active:scale-95 transition"
+              className="px-2.5 py-1 rounded-lg bg-[#111827] hover:bg-black text-white text-xs font-semibold flex items-center gap-1 cursor-pointer active:scale-95 transition"
             >
               {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               <span>{isPlaying ? '暂停' : '播放'}</span>
@@ -739,7 +739,7 @@ export const TrajectoryPlaybackDrawer: React.FC<TrajectoryPlaybackDrawerProps> =
                 setProgress(0);
                 showToast('轨迹回放已复位至起点');
               }}
-              className="p-1 rounded-lg bg-white border border-[#e4e2dc] text-[#474741] hover:bg-[#ecebe8] cursor-pointer"
+              className="p-1 rounded-lg bg-white border border-[#e4e2dc] text-[#5a5854] hover:bg-[#ecebe8] cursor-pointer"
               title="复位至起点"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -753,10 +753,10 @@ export const TrajectoryPlaybackDrawer: React.FC<TrajectoryPlaybackDrawerProps> =
                 key={s}
                 type="button"
                 onClick={() => setSpeed(s as any)}
-                className={`px-1.5 py-0.5 rounded border font-mono font-bold cursor-pointer ${
+                className={`px-1.5 py-0.5 rounded border tabular-nums font-bold cursor-pointer ${
                   speed === s
-                    ? 'bg-[#1a1c1b] text-white border-[#1a1c1b]'
-                    : 'bg-white text-[#474741] border-[#e4e2dc]'
+                    ? 'bg-[#111827] text-white border-[#111827]'
+                    : 'bg-white text-[#5a5854] border-[#e4e2dc]'
                 }`}
               >
                 {s}X
@@ -768,19 +768,19 @@ export const TrajectoryPlaybackDrawer: React.FC<TrajectoryPlaybackDrawerProps> =
 
       {/* 节点历史快照 */}
       <div className="mt-3 flex-1 overflow-y-auto pr-1 space-y-1.5 custom-scrollbar">
-        <div className="text-[10px] text-[#787770] font-bold">作业路线节点留存</div>
-        <div className="p-2 rounded-lg bg-[#f9f9f7] border border-[#e4e2dc] text-[11px] space-y-1">
+        <div className="text-[10px] text-[#71767b] font-bold">作业路线节点留存</div>
+        <div className="p-2 rounded-lg bg-[#fcfcfb] border border-[#e4e2dc] text-[11px] space-y-1">
           <div className="flex justify-between">
-            <span className="text-[#787770]">当前模拟时间:</span>
-            <span className="font-mono text-[#1a1c1b]">14:35:00</span>
+            <span className="text-[#71767b]">当前模拟时间:</span>
+            <span className="tabular-nums text-[#111827]">14:35:00</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-[#787770]">累积位移里程:</span>
-            <span className="font-mono text-[#006d36] font-bold">14.8 公里</span>
+            <span className="text-[#71767b]">累积位移里程:</span>
+            <span className="tabular-nums text-[#2b593f] font-bold">14.8 公里</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-[#787770]">平均巡航时速:</span>
-            <span className="font-mono text-[#1a1c1b]">21.4 km/h</span>
+            <span className="text-[#71767b]">平均巡航时速:</span>
+            <span className="tabular-nums text-[#111827]">21.4 km/h</span>
           </div>
         </div>
       </div>
@@ -807,22 +807,22 @@ export const RegionalIntelligenceDrawer: React.FC<RegionalIntelligenceDrawerProp
   if (!isOpen) return null;
 
   return (
-    <div className="bg-white/98 backdrop-blur-md border border-[#e4e2dc] shadow-2xl w-96 rounded-2xl p-4 max-h-[85vh] flex flex-col transition duration-normal text-[#1a1c1b] animate-in fade-in-50 slide-in-from-right-3">
+    <div className="bg-white/98 backdrop-blur-md border border-[#e4e2dc] shadow-2xl w-96 rounded-2xl p-4 max-h-[85vh] flex flex-col transition duration-normal text-[#111827] animate-in fade-in-50 slide-in-from-right-3">
       {/* Header */}
       <div className="flex items-center justify-between pb-3 border-b border-[#e4e2dc]">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-[#eaf7ee] border border-[#bbf7d0] flex items-center justify-center text-[#006d36]">
-            <Activity className="w-4 h-4 text-[#006d36]" />
+          <div className="w-7 h-7 rounded-lg bg-[#eaf7ee] border border-[#c4dcbc] flex items-center justify-center text-[#2b593f]">
+            <Activity className="w-4 h-4 text-[#2b593f]" />
           </div>
           <div>
-            <span className="text-xs font-bold text-[#1a1c1b] tracking-wider">全域供需剪刀差与智能运力分析</span>
-            <p className="text-[10px] text-[#787770] font-mono">SUPPLY & DEMAND ANALYTICS</p>
+            <span className="text-xs font-bold text-[#111827] tracking-wider">全域供需剪刀差与智能运力分析</span>
+            <p className="text-[10px] text-[#71767b] tabular-nums">SUPPLY & DEMAND ANALYTICS</p>
           </div>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="w-7 h-7 rounded-lg hover:bg-[#f4f4f2] text-[#787770] hover:text-[#1a1c1b] flex items-center justify-center cursor-pointer transition-colors"
+          className="w-7 h-7 rounded-lg hover:bg-[#f7f7f5] text-[#71767b] hover:text-[#111827] flex items-center justify-center cursor-pointer transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
@@ -830,29 +830,29 @@ export const RegionalIntelligenceDrawer: React.FC<RegionalIntelligenceDrawerProp
 
       {/* 核心宏观指标 */}
       <div className="grid grid-cols-2 gap-2 my-3">
-        <div className="bg-[#f4f4f2] rounded-xl p-2.5 border border-[#e4e2dc]">
-          <div className="text-[10px] text-[#787770]">网格服务完整度</div>
-          <div className="text-sm font-bold font-mono text-[#006d36] mt-0.5">98.2%</div>
-          <div className="text-[9.5px] text-[#787770] mt-0.5">全城核心商圈全覆盖</div>
+        <div className="bg-[#f7f7f5] rounded-xl p-2.5 border border-[#e4e2dc]">
+          <div className="text-[10px] text-[#71767b]">网格服务完整度</div>
+          <div className="text-sm font-bold tabular-nums text-[#2b593f] mt-0.5">98.2%</div>
+          <div className="text-[9.5px] text-[#71767b] mt-0.5">全城核心商圈全覆盖</div>
         </div>
-        <div className="bg-[#f4f4f2] rounded-xl p-2.5 border border-[#e4e2dc]">
-          <div className="text-[10px] text-[#787770]">运力供需饱和度</div>
-          <div className="text-sm font-bold font-mono text-[#d97706] mt-0.5">85.4%</div>
-          <div className="text-[9.5px] text-[#787770] mt-0.5">峰值存在轻微缺口</div>
+        <div className="bg-[#f7f7f5] rounded-xl p-2.5 border border-[#e4e2dc]">
+          <div className="text-[10px] text-[#71767b]">运力供需饱和度</div>
+          <div className="text-sm font-bold tabular-nums text-[#c26d00] mt-0.5">85.4%</div>
+          <div className="text-[9.5px] text-[#71767b] mt-0.5">峰值存在轻微缺口</div>
         </div>
       </div>
 
       {/* 智能诊断预警 */}
       <div className="space-y-2 flex-1 overflow-y-auto pr-1 custom-scrollbar">
-        <div className="text-[11px] font-bold text-[#1a1c1b]">智能识别供需不平衡区域</div>
+        <div className="text-[11px] font-bold text-[#111827]">智能识别供需不平衡区域</div>
 
         {/* 1. 用户集中但运力不足 */}
-        <div className="p-2.5 rounded-xl bg-[#fff5f5] border border-[#fecaca] space-y-1 text-xs">
+        <div className="p-2.5 rounded-xl bg-[#fff5f5] border border-[#f0c9c6] space-y-1 text-xs">
           <div className="flex items-center justify-between font-bold text-[#ba1a1a]">
             <span>【苏河湾东区】用户聚集但运力偏紧</span>
-            <span className="text-[10px] font-mono">缺口约 3 骑手</span>
+            <span className="text-[10px] tabular-nums">缺口约 3 骑手</span>
           </div>
-          <p className="text-[11px] text-[#474741] leading-relaxed">
+          <p className="text-[11px] text-[#5a5854] leading-relaxed">
             该片区在线食客达 320 人次，但目前仅有 2 名骑手在途配送，建议启动周边 04号餐车站桩补强。
           </p>
           <button
@@ -865,34 +865,34 @@ export const RegionalIntelligenceDrawer: React.FC<RegionalIntelligenceDrawerProp
         </div>
 
         {/* 2. 覆盖盲区提示 */}
-        <div className="p-2.5 rounded-xl bg-[#fffbeb] border border-[#fef3c7] space-y-1 text-xs">
-          <div className="flex items-center justify-between font-bold text-[#d97706]">
+        <div className="p-2.5 rounded-xl bg-[#fdf6e3] border border-[#f7e9c9] space-y-1 text-xs">
+          <div className="flex items-center justify-between font-bold text-[#c26d00]">
             <span>【滨江绿地外滩段】流动服务盲区</span>
             <span className="text-[10px]">盲区半径 2.5km</span>
           </div>
-          <p className="text-[11px] text-[#474741] leading-relaxed">
+          <p className="text-[11px] text-[#5a5854] leading-relaxed">
             晚间散步客流聚集，固定门店辐射死角，推荐在 19:00 安排 06号深夜串烧车前往该区域出摊。
           </p>
         </div>
 
         {/* 3. 各网格饱和度一览 */}
         <div className="pt-2">
-          <div className="text-[11px] font-bold text-[#1a1c1b] mb-1.5">三大网格饱和度雷达对比</div>
+          <div className="text-[11px] font-bold text-[#111827] mb-1.5">三大网格饱和度雷达对比</div>
           <div className="space-y-1.5">
             {zones.map((z) => (
               <div
                 key={z.id}
-                className="p-2 rounded-xl bg-[#f9f9f7] border border-[#e4e2dc] text-xs flex items-center justify-between"
+                className="p-2 rounded-xl bg-[#fcfcfb] border border-[#e4e2dc] text-xs flex items-center justify-between"
               >
                 <div>
-                  <div className="font-bold text-[#1a1c1b]">{z.name}</div>
-                  <div className="text-[10px] text-[#787770]">
+                  <div className="font-bold text-[#111827]">{z.name}</div>
+                  <div className="text-[10px] text-[#71767b]">
                     餐车 {z.trucksCount} 辆 · 骑手 {z.ridersCount} 人 · 用户 {z.onlineUsersCount}
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="font-mono font-bold text-[#006d36]">{z.supplySaturationPercent}%</div>
-                  <div className="text-[9px] text-[#787770]">饱和度</div>
+                  <div className="tabular-nums font-bold text-[#2b593f]">{z.supplySaturationPercent}%</div>
+                  <div className="text-[9px] text-[#71767b]">饱和度</div>
                 </div>
               </div>
             ))}
@@ -926,22 +926,22 @@ export const AuditExportDrawer: React.FC<AuditExportDrawerProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="bg-white/98 backdrop-blur-md border border-[#e4e2dc] shadow-2xl w-96 rounded-2xl p-4 max-h-[85vh] flex flex-col transition duration-normal text-[#1a1c1b] animate-in fade-in-50 slide-in-from-right-3">
+    <div className="bg-white/98 backdrop-blur-md border border-[#e4e2dc] shadow-2xl w-96 rounded-2xl p-4 max-h-[85vh] flex flex-col transition duration-normal text-[#111827] animate-in fade-in-50 slide-in-from-right-3">
       {/* Header */}
       <div className="flex items-center justify-between pb-3 border-b border-[#e4e2dc]">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-[#f4f4f2] border border-[#e4e2dc] flex items-center justify-center text-[#1a1c1b]">
-            <FileSpreadsheet className="w-4 h-4 text-[#1a1c1b]" />
+          <div className="w-7 h-7 rounded-lg bg-[#f7f7f5] border border-[#e4e2dc] flex items-center justify-center text-[#111827]">
+            <FileSpreadsheet className="w-4 h-4 text-[#111827]" />
           </div>
           <div>
-            <span className="text-xs font-bold text-[#1a1c1b] tracking-wider">数据报表导出与操作审计</span>
-            <p className="text-[10px] text-[#787770] font-mono">AUDIT LOGS & REPORT EXPORT</p>
+            <span className="text-xs font-bold text-[#111827] tracking-wider">数据报表导出与操作审计</span>
+            <p className="text-[10px] text-[#71767b] tabular-nums">AUDIT LOGS & REPORT EXPORT</p>
           </div>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="w-7 h-7 rounded-lg hover:bg-[#f4f4f2] text-[#787770] hover:text-[#1a1c1b] flex items-center justify-center cursor-pointer transition-colors"
+          className="w-7 h-7 rounded-lg hover:bg-[#f7f7f5] text-[#71767b] hover:text-[#111827] flex items-center justify-center cursor-pointer transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
@@ -949,65 +949,65 @@ export const AuditExportDrawer: React.FC<AuditExportDrawerProps> = ({
 
       {/* 一键导出按键 */}
       <div className="mt-3 space-y-2">
-        <div className="text-[11px] font-bold text-[#1a1c1b] flex items-center justify-between">
+        <div className="text-[11px] font-bold text-[#111827] flex items-center justify-between">
           <span>数据快照一键导出 (CSV 格式)</span>
-          <span className="text-[10px] text-[#006d36] font-medium">已对齐腾讯云端数据</span>
+          <span className="text-[10px] text-[#2b593f] font-medium">已对齐腾讯云端数据</span>
         </div>
         <div className="grid grid-cols-3 gap-1.5">
           <button
             type="button"
             onClick={() => onExportReport('orders')}
-            className="p-2 rounded-xl bg-[#f4f4f2] border border-[#e4e2dc] hover:border-[#1a1c1b] hover:bg-white text-left cursor-pointer transition"
+            className="p-2 rounded-xl bg-[#f7f7f5] border border-[#e4e2dc] hover:border-[#111827] hover:bg-white text-left cursor-pointer transition"
           >
-            <div className="text-[11px] font-bold text-[#1a1c1b] flex items-center gap-1">
-              <Download className="w-3 h-3 text-[#d97706]" />
+            <div className="text-[11px] font-bold text-[#111827] flex items-center gap-1">
+              <Download className="w-3 h-3 text-[#c26d00]" />
               <span>云端订单</span>
             </div>
-            <div className="text-[9px] text-[#787770] mt-0.5">{orders.length} 笔流水</div>
+            <div className="text-[9px] text-[#71767b] mt-0.5">{orders.length} 笔流水</div>
           </button>
           <button
             type="button"
             onClick={() => onExportReport('general')}
-            className="p-2 rounded-xl bg-[#f4f4f2] border border-[#e4e2dc] hover:border-[#1a1c1b] hover:bg-white text-left cursor-pointer transition"
+            className="p-2 rounded-xl bg-[#f7f7f5] border border-[#e4e2dc] hover:border-[#111827] hover:bg-white text-left cursor-pointer transition"
           >
-            <div className="text-[11px] font-bold text-[#1a1c1b] flex items-center gap-1">
-              <Download className="w-3 h-3 text-[#006d36]" />
+            <div className="text-[11px] font-bold text-[#111827] flex items-center gap-1">
+              <Download className="w-3 h-3 text-[#2b593f]" />
               <span>运维台账</span>
             </div>
-            <div className="text-[9px] text-[#787770] mt-0.5">五大主体全量</div>
+            <div className="text-[9px] text-[#71767b] mt-0.5">五大主体全量</div>
           </button>
           <button
             type="button"
             onClick={() => onExportReport('anomalies')}
-            className="p-2 rounded-xl bg-[#f4f4f2] border border-[#e4e2dc] hover:border-[#1a1c1b] hover:bg-white text-left cursor-pointer transition"
+            className="p-2 rounded-xl bg-[#f7f7f5] border border-[#e4e2dc] hover:border-[#111827] hover:bg-white text-left cursor-pointer transition"
           >
-            <div className="text-[11px] font-bold text-[#1a1c1b] flex items-center gap-1">
+            <div className="text-[11px] font-bold text-[#111827] flex items-center gap-1">
               <Download className="w-3 h-3 text-[#ba1a1a]" />
               <span>异常处置</span>
             </div>
-            <div className="text-[9px] text-[#787770] mt-0.5">闭环处置追踪</div>
+            <div className="text-[9px] text-[#71767b] mt-0.5">闭环处置追踪</div>
           </button>
         </div>
       </div>
 
       {/* 操作审计日志流 */}
       <div className="mt-3 pt-3 border-t border-[#e4e2dc] flex-1 overflow-y-auto pr-1 custom-scrollbar space-y-2">
-        <div className="text-[11px] font-bold text-[#1a1c1b] flex items-center justify-between">
+        <div className="text-[11px] font-bold text-[#111827] flex items-center justify-between">
           <span>大屏操作审计流水 ({auditLogs.length} 条)</span>
-          <span className="text-[10px] text-[#787770]">不可篡改</span>
+          <span className="text-[10px] text-[#71767b]">不可篡改</span>
         </div>
 
         {auditLogs.map((log) => (
           <div
             key={log.id}
-            className="p-2 rounded-lg bg-[#f9f9f7] border border-[#e4e2dc] text-[10.5px] space-y-1"
+            className="p-2 rounded-lg bg-[#fcfcfb] border border-[#e4e2dc] text-[10.5px] space-y-1"
           >
             <div className="flex items-center justify-between font-medium">
-              <span className="text-[#1a1c1b] font-bold">{log.action}</span>
-              <span className="font-mono text-[#787770]">{log.time}</span>
+              <span className="text-[#111827] font-bold">{log.action}</span>
+              <span className="tabular-nums text-[#71767b]">{log.time}</span>
             </div>
-            <p className="text-[#474741]">{log.details}</p>
-            <div className="text-[9.5px] text-[#787770] font-mono">操作人: {log.operator} ({log.role})</div>
+            <p className="text-[#5a5854]">{log.details}</p>
+            <div className="text-[9.5px] text-[#71767b] tabular-nums">操作人: {log.operator} ({log.role})</div>
           </div>
         ))}
       </div>

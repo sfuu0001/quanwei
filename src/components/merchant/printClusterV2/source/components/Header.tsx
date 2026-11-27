@@ -53,15 +53,15 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <div className="flex flex-col md:flex-row md:items-center justify-between pb-3 border-b border-[#c4c7c8]/40 gap-3">
+    <div className="flex flex-col md:flex-row md:items-center justify-between pb-3 border-b border-[#d3d1cb]/40 gap-3">
       {/* Brand & Subtitle */}
       <div className="flex items-center gap-3">
-        <div className="w-9 h-9 rounded-[3px] bg-[#006494] flex items-center justify-center text-white shadow-sm shrink-0">
+        <div className="w-9 h-9 rounded-[3px] bg-[#3f4a5b] flex items-center justify-center text-white shadow-sm shrink-0">
           <span className="material-symbols-outlined text-[20px]">router</span>
         </div>
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="font-['Space_Grotesk'] text-[18px] sm:text-[20px] font-bold text-[#1a1c1c] tracking-tight">
+            <h1 className="font-['Space_Grotesk'] text-[18px] sm:text-[20px] font-bold text-[#111827] tracking-tight">
               <SplitText
                 text="URBAN RADAR 档口打印集群配对连接与硬件管理中枢"
                 delay={22}
@@ -72,7 +72,7 @@ export const Header: React.FC<HeaderProps> = ({
               V3.4-PROD
             </span>
           </div>
-          <p className="text-[12px] text-[#444748] mt-0.5">
+          <p className="text-[12px] text-[#5a5854] mt-0.5">
             <SplitText
               text="CAN-BUS / TCP-IP 9100 / BLE 5.2 低延迟硬件调度中枢 · 实时心跳监控"
               delay={14}
@@ -84,15 +84,15 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Hardware Health & Telemetry Indicators */}
-      <div className="flex items-center gap-3 text-[11px] text-[#444748] shrink-0">
+      <div className="flex items-center gap-3 text-[11px] text-[#5a5854] shrink-0">
         <button
           onClick={toggleSound}
           type="button"
           title={audioMuted ? '点击开启硬件音频提示' : '点击静音硬件提示音'}
           className={`flex items-center gap-1 px-2 py-1 rounded-[2px] border transition-colors ${
             audioMuted
-              ? 'border-[#D3D1CB] text-[#A8A6A1] bg-[#FCFCFB]'
-              : 'border-[#006494]/30 text-[#006494] bg-[#006494]/5'
+              ? 'border-[#D3D1CB] text-[#8a9096] bg-[#FCFCFB]'
+              : 'border-[#3f4a5b]/30 text-[#3f4a5b] bg-[#3f4a5b]/5'
           }`}
         >
           {audioMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
@@ -106,8 +106,8 @@ export const Header: React.FC<HeaderProps> = ({
           title="对全网档口与本机打印桥执行一次真实可达性探测"
           className={`flex items-center gap-1 px-2 py-1 rounded-[2px] border transition-colors cursor-pointer ${
             refreshing
-              ? 'border-[#D3D1CB] text-[#A8A6A1] bg-[#FCFCFB]'
-              : 'border-[#006494]/30 text-[#006494] bg-[#006494]/5 hover:bg-[#006494]/10'
+              ? 'border-[#D3D1CB] text-[#8a9096] bg-[#FCFCFB]'
+              : 'border-[#3f4a5b]/30 text-[#3f4a5b] bg-[#3f4a5b]/5 hover:bg-[#3f4a5b]/10'
           }`}
         >
           <span
@@ -122,33 +122,33 @@ export const Header: React.FC<HeaderProps> = ({
             与 onlineCount 完全脱钩（0 台在线时也显示健康）。 */}
         {totalCount === 0 ? (
           <span className="flex items-center gap-1.5 font-semibold text-[#5f6368]">
-            <span className="w-2 h-2 rounded-full bg-[#c4c7c8]" />
+            <span className="w-2 h-2 rounded-full bg-[#d3d1cb]" />
             未配置档口
           </span>
         ) : onlineCount === totalCount ? (
-          <span className="flex items-center gap-1.5 font-semibold text-[#2C682C]">
+          <span className="flex items-center gap-1.5 font-semibold text-[#2b593f]">
             <span className="relative flex h-2 w-2">
-              <span className="anim-radar-wave absolute inline-flex h-full w-full rounded-full bg-[#2C682C] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2C682C]"></span>
+              <span className="anim-radar-wave absolute inline-flex h-full w-full rounded-full bg-[#2b593f] opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2b593f]"></span>
             </span>
             ALL NODES ONLINE
           </span>
         ) : (
           <span className="flex items-center gap-1.5 font-semibold text-[#B45309]">
-            <span className="w-2 h-2 rounded-full bg-[#D97706] anim-pulse-badge" />
+            <span className="w-2 h-2 rounded-full bg-[#c26d00] anim-pulse-badge" />
             {totalCount - onlineCount} NODE{totalCount - onlineCount > 1 ? 'S' : ''} DOWN
           </span>
         )}
 
-        <span className="text-[#c4c7c8]">|</span>
+        <span className="text-[#d3d1cb]">|</span>
 
         <span className="tabular-nums" title="本控制台会话运行时长（从页面挂载起计）">
           SESSION_UPTIME: {formatUptime(uptimeSeconds)}
         </span>
 
-        <span className="text-[#c4c7c8]">|</span>
+        <span className="text-[#d3d1cb]">|</span>
 
-        <span className="hidden lg:inline text-[#006494] font-semibold">
+        <span className="hidden lg:inline text-[#3f4a5b] font-semibold">
           {onlineCount}/{totalCount} ONLINE
         </span>
       </div>

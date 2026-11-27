@@ -46,7 +46,7 @@ interface DynamicIconProps {
 }
 
 const DynamicCategoryIcon: React.FC<DynamicIconProps> = ({ categoryId, isActive = false, className = 'w-3.5 h-3.5' }) => {
-  const iconColor = isActive ? 'text-neutral-900' : 'text-neutral-500';
+  const iconColor = isActive ? 'text-[#111827]' : 'text-[#8A9096]';
 
   const getIconElement = () => {
     switch (categoryId) {
@@ -176,7 +176,7 @@ const DynamicSubCategoryIcon: React.FC<{ subCatId: string; isSubActive?: boolean
   isSubActive = false,
   className = 'w-3 h-3'
 }) => {
-  const iconColor = isSubActive ? 'text-neutral-900' : 'text-neutral-500';
+  const iconColor = isSubActive ? 'text-[#111827]' : 'text-[#8A9096]';
 
   const getSubIcon = () => {
     switch (subCatId) {
@@ -529,7 +529,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                     className={`py-1 sm:py-1.5 rounded-xl text-[11.5px] sm:text-xs font-bold whitespace-nowrap shrink-0 transition flex items-center gap-1.5 cursor-pointer select-none px-2.5 sm:px-3 shadow-2xs ${
                       isActive
                         ? 'bg-[#18181b] text-white border border-black shadow-xs font-black'
-                        : 'bg-[#fafaf9] text-[#4d4c46] border border-[#e8e8e6] hover:bg-neutral-100 hover:text-black'
+                        : 'bg-[#fcfcfb] text-[#4d4c46] border border-[#e8e8e6] hover:bg-[#F6F6F4] hover:text-black'
                     }`}
                   >
                     <DynamicCategoryIcon
@@ -574,22 +574,22 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                   onClick={() => setIsPromoBarExpanded((prev) => !prev)}
                   className={`flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[11.5px] sm:text-xs font-bold whitespace-nowrap shrink-0 transition cursor-pointer select-none shadow-2xs ${
                     isPromoBarExpanded
-                      ? 'bg-amber-600 text-white border border-amber-700 font-black shadow-xs'
-                      : 'bg-amber-50/90 text-amber-900 border border-amber-300/90 hover:bg-amber-100'
+                      ? 'bg-[#a85b00] text-white border border-[#8f4d00] font-black shadow-xs'
+                      : 'bg-[#fdf6e3]/90 text-[#6b3900] border border-[#dcbd7e]/90 hover:bg-[#f7e9c9]'
                   }`}
                   title="查看智能优惠速览与折扣收纳"
                 >
-                  <Sparkles className={`w-3.5 h-3.5 shrink-0 ${isPromoBarExpanded ? 'text-white' : 'text-amber-600'}`} />
+                  <Sparkles className={`w-3.5 h-3.5 shrink-0 ${isPromoBarExpanded ? 'text-white' : 'text-[#a85b00]'}`} />
                   <span>特惠</span>
                   <span className={`text-[9.5px] px-1.5 py-0.2 rounded-full tabular-nums font-bold border ${
-                    isPromoBarExpanded ? 'border-white/30 text-white bg-white/15' : 'border-amber-300 text-amber-900 bg-white/80'
+                    isPromoBarExpanded ? 'border-white/30 text-white bg-white/15' : 'border-[#dcbd7e] text-[#6b3900] bg-white/80'
                   }`}>
                     {promoSummary.discountItemCount}
                   </span>
                   {isPromoBarExpanded ? (
                     <ChevronUp className="w-3 h-3 text-white shrink-0" />
                   ) : (
-                    <ChevronDown className="w-3 h-3 text-amber-800 shrink-0" />
+                    <ChevronDown className="w-3 h-3 text-[#7a4200] shrink-0" />
                   )}
                 </motion.button>
               )}
@@ -611,7 +611,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                   {/* Horizontal Quick-filter Subcategory Stream */}
                   <div className="flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth py-0.5 flex-1 min-w-0">
                     {/* Category Indicator Badge */}
-                    <span className="text-[10px] font-bold text-neutral-600 border border-neutral-200 px-2 py-0.5 rounded-lg shrink-0 flex items-center gap-1 whitespace-nowrap bg-transparent">
+                    <span className="text-[10px] font-bold text-[#71767B] border border-[#E2E2DF] px-2 py-0.5 rounded-lg shrink-0 flex items-center gap-1 whitespace-nowrap bg-transparent">
                       <DynamicCategoryIcon categoryId={activeCategory} isActive={false} className="w-2.5 h-2.5" />
                       <span>{currentCategoryConfig.name}专区</span>
                     </span>
@@ -632,8 +632,8 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                           }}
                           className={`px-2 py-0.5 rounded-lg text-[10.5px] font-bold whitespace-nowrap shrink-0 transition flex items-center gap-1 cursor-pointer select-none bg-transparent ${
                             isSubActive
-                              ? 'border-2 border-neutral-900 text-neutral-900 font-black'
-                              : 'border border-[#e2e3e1] text-[#55544d] hover:border-neutral-400 hover:text-neutral-900'
+                              ? 'border-2 border-[#111827] text-[#111827] font-black'
+                              : 'border border-[#e2e2df] text-[#55544d] hover:border-[#A8A6A1] hover:text-[#111827]'
                           }`}
                           title={subCat.desc}
                         >
@@ -643,8 +643,8 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                             <span
                               className={`text-[8.5px] px-1 rounded-full tabular-nums leading-tight bg-transparent border ${
                                 isSubActive
-                                  ? 'border-neutral-900 text-neutral-900 font-bold'
-                                  : 'border-neutral-200 text-[#787770]'
+                                  ? 'border-[#111827] text-[#111827] font-bold'
+                                  : 'border-[#E2E2DF] text-[#71767b]'
                               }`}
                             >
                               {count}
@@ -663,15 +663,15 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                     onClick={() => setIsSubCatDropdownOpen((prev) => !prev)}
                     className={`shrink-0 flex items-center gap-0.5 px-1.5 py-0.5 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer select-none bg-transparent ${
                       isSubCatDropdownOpen
-                        ? 'border-2 border-neutral-900 text-neutral-900 font-black'
-                        : 'border border-[#e2e3e1] text-[#55544d] hover:border-neutral-400 hover:text-neutral-900'
+                        ? 'border-2 border-[#111827] text-[#111827] font-black'
+                        : 'border border-[#e2e2df] text-[#55544d] hover:border-[#A8A6A1] hover:text-[#111827]'
                     }`}
                     title="展开细分品类全景菜单"
                   >
                     <span>{isSubCatDropdownOpen ? '收起' : '全览'}</span>
                     <ChevronDown
                       className={`w-3 h-3 transition-transform duration-normal ${
-                        isSubCatDropdownOpen ? 'rotate-180 text-neutral-900' : 'text-neutral-500'
+                        isSubCatDropdownOpen ? 'rotate-180 text-[#111827]' : 'text-[#8A9096]'
                       }`}
                     />
                   </motion.button>
@@ -690,16 +690,16 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                       {/* Header */}
                       <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[#f4f4f0] px-0.5">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-extrabold text-xs text-neutral-900">
+                          <span className="font-extrabold text-xs text-[#111827]">
                             {currentCategoryConfig.name} 细分品类全览
                           </span>
                           {currentCategoryConfig.badge && (
-                            <span className="text-[8.5px] text-amber-900 font-bold px-1 py-0.2 rounded border border-amber-300 bg-transparent">
+                            <span className="text-[8.5px] text-[#6b3900] font-bold px-1 py-0.2 rounded border border-[#dcbd7e] bg-transparent">
                               {currentCategoryConfig.badge}
                             </span>
                           )}
                         </div>
-                        <span className="text-[10px] tabular-nums text-neutral-500">
+                        <span className="text-[10px] tabular-nums text-[#8A9096]">
                           {currentCategoryConfig.tagline}
                         </span>
                       </div>
@@ -722,8 +722,8 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                               }}
                               className={`flex items-start justify-between p-2 rounded-xl border text-left transition cursor-pointer select-none bg-transparent ${
                                 isSubActive
-                                  ? 'border-2 border-neutral-900'
-                                  : 'border-neutral-200 hover:border-neutral-400'
+                                  ? 'border-2 border-[#111827]'
+                                  : 'border-[#E2E2DF] hover:border-[#A8A6A1]'
                               }`}
                             >
                               <div className="flex items-start gap-1.5 min-w-0">
@@ -732,12 +732,12 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                                 </div>
                                 <div className="min-w-0">
                                   <div className="flex items-center gap-1">
-                                    <span className={`text-[11px] sm:text-xs font-bold truncate ${isSubActive ? 'text-neutral-900 font-black' : 'text-neutral-700'}`}>
+                                    <span className={`text-[11px] sm:text-xs font-bold truncate ${isSubActive ? 'text-[#111827] font-black' : 'text-[#5A5854]'}`}>
                                       {subCat.name}
                                     </span>
                                   </div>
                                   {subCat.desc && (
-                                    <p className="text-[9px] sm:text-[9.5px] truncate mt-0.5 leading-tight text-neutral-500">
+                                    <p className="text-[9px] sm:text-[9.5px] truncate mt-0.5 leading-tight text-[#8A9096]">
                                       {subCat.desc}
                                     </p>
                                   )}
@@ -748,14 +748,14 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                                 <span
                                   className={`text-[9px] px-1.5 py-0.2 rounded-full tabular-nums font-bold leading-tight bg-transparent border ${
                                     isSubActive
-                                      ? 'border-neutral-900 text-neutral-900'
-                                      : 'border-neutral-200 text-[#787770]'
+                                      ? 'border-[#111827] text-[#111827]'
+                                      : 'border-[#E2E2DF] text-[#71767b]'
                                   }`}
                                 >
                                   {count}
                                 </span>
                                 {isSubActive && (
-                                  <Check className="w-3 h-3 text-neutral-900 stroke-[3] mt-1" />
+                                  <Check className="w-3 h-3 text-[#111827] stroke-[3] mt-1" />
                                 )}
                               </div>
                             </motion.button>
@@ -783,7 +783,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           >
             <div className="bg-gradient-to-r from-[#fffbf0] via-[#fff9eb] to-[#fff5e0] border border-[#f0dfb8] rounded-lg p-1.5 sm:p-2 text-xs text-[#6e4808] flex flex-wrap items-center justify-between gap-1 shadow-2xs">
               <div className="flex items-center gap-1 flex-wrap">
-                <div className="inline-flex items-center gap-1 bg-amber-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded shrink-0 shadow-2xs">
+                <div className="inline-flex items-center gap-1 bg-[#c26d00] text-white text-[9px] font-bold px-1.5 py-0.5 rounded shrink-0 shadow-2xs">
                   <Tag className="w-2.5 h-2.5" />
                   <span>智能折扣</span>
                 </div>
@@ -791,7 +791,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                   {promoSummary.keyHighlights.map((hl, i) => (
                     <span
                       key={i}
-                      className="bg-white/80 border border-amber-200/80 px-1.5 py-0.5 rounded font-medium text-amber-950"
+                      className="bg-white/80 border border-[#ecd9a8]/80 px-1.5 py-0.5 rounded font-medium text-[#5e3200]"
                     >
                       {hl}
                     </span>
@@ -807,8 +807,8 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                   onClick={onToggleDiscountFilter}
                   className={`text-[10px] font-bold px-2 py-0.5 rounded transition-colors cursor-pointer shrink-0 border ${
                     onlyDiscountFilter
-                      ? 'bg-amber-900 text-white border-amber-950'
-                      : 'bg-white text-amber-900 border-amber-300 hover:bg-amber-100'
+                      ? 'bg-[#6b3900] text-white border-[#5e3200]'
+                      : 'bg-white text-[#6b3900] border-[#dcbd7e] hover:bg-[#f7e9c9]'
                   }`}
                 >
                   {onlyDiscountFilter ? '✓ 正在显示特惠' : '仅看特惠菜品'}
@@ -823,7 +823,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       <section className="flex items-center gap-2 relative w-full">
         {/* View Mode Segmented Box: [ ⊞ | ☰ ] */}
         {onViewModeChange && (
-          <div className="flex items-center bg-neutral-100/90 p-0.5 rounded-lg border border-neutral-200/80 h-9 shrink-0 select-none shadow-inner">
+          <div className="flex items-center bg-[#F6F6F4]/90 p-0.5 rounded-lg border border-[#E2E2DF]/80 h-9 shrink-0 select-none shadow-inner">
             {/* Grid View (⊞) */}
             <button
               type="button"
@@ -838,8 +838,8 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               }}
               className={`w-8 h-8 rounded-md flex items-center justify-center transition cursor-pointer select-none ${
                 viewMode !== 'list'
-                  ? 'bg-white text-[#1a1c1b] shadow-xs font-bold'
-                  : 'text-neutral-500 hover:text-neutral-900'
+                  ? 'bg-white text-[#111827] shadow-xs font-bold'
+                  : 'text-[#8A9096] hover:text-[#111827]'
               }`}
               title={viewMode === 'grid' ? '当前：大图卡片 (点击切换双列网格)' : '网格视图'}
             >
@@ -852,8 +852,8 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               onClick={() => onViewModeChange('list')}
               className={`w-8 h-8 rounded-md flex items-center justify-center transition cursor-pointer select-none ${
                 viewMode === 'list'
-                  ? 'bg-white text-[#1a1c1b] shadow-xs font-bold'
-                  : 'text-neutral-500 hover:text-neutral-900'
+                  ? 'bg-white text-[#111827] shadow-xs font-bold'
+                  : 'text-[#8A9096] hover:text-[#111827]'
               }`}
               title="单列列表视图"
             >
@@ -863,8 +863,8 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         )}
 
         {/* Search Bar matching modern obsidian styling */}
-        <div className="relative flex-1 flex items-center h-9 rounded-lg bg-neutral-100/80 border border-neutral-200/80 px-2.5 min-w-0 transition focus-within:bg-white focus-within:border-neutral-400 focus-within:shadow-xs">
-          <Search className="w-4 h-4 text-neutral-400 shrink-0 pointer-events-none" />
+        <div className="relative flex-1 flex items-center h-9 rounded-lg bg-[#F6F6F4]/80 border border-[#E2E2DF]/80 px-2.5 min-w-0 transition focus-within:bg-white focus-within:border-[#A8A6A1] focus-within:shadow-xs">
+          <Search className="w-4 h-4 text-[#A8A6A1] shrink-0 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
@@ -874,7 +874,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               setIsSearchDropdownOpen(true);
             }}
             placeholder="搜索菜品、食材、炭烤、和牛..."
-            className="w-full pl-2 pr-2 bg-transparent text-[13px] outline-none transition placeholder:text-neutral-400 text-neutral-800 font-normal"
+            className="w-full pl-2 pr-2 bg-transparent text-[13px] outline-none transition placeholder:text-[#A8A6A1] text-[#37352F] font-normal"
           />
 
           {/* Right Action Cluster inside Search Bar: Star | Sliders */}
@@ -883,7 +883,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               <button
                 type="button"
                 onClick={() => onSearchChange('')}
-                className="text-neutral-400 hover:text-black p-0.5 rounded-full transition-colors cursor-pointer"
+                className="text-[#A8A6A1] hover:text-black p-0.5 rounded-full transition-colors cursor-pointer"
                 title="清空搜索"
               >
                 <X className="w-3.5 h-3.5" />
@@ -897,22 +897,22 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               className="transition-transform cursor-pointer flex items-center justify-center p-0.5 hover:scale-110"
               title="查看热门榜单与精选"
             >
-              <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
+              <Star className="w-4 h-4 text-[#c26d00] fill-[#c26d00]" />
             </button>
 
             {/* Vertical Divider */}
-            <div className="w-[1px] h-3.5 bg-neutral-300" />
+            <div className="w-[1px] h-3.5 bg-[#D3D1CB]" />
 
             {/* Filter Sliders Button (垂直调节推杆图标) */}
             <button
               type="button"
               onClick={onOpenFilterModal}
-              className="text-neutral-600 hover:text-black transition-colors cursor-pointer flex items-center justify-center relative p-0.5"
+              className="text-[#71767B] hover:text-black transition-colors cursor-pointer flex items-center justify-center relative p-0.5"
               title="高级筛选器"
             >
-              <Sliders className="w-4 h-4 text-neutral-600" />
+              <Sliders className="w-4 h-4 text-[#71767B]" />
               {activeFilterCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-500 border border-white" />
+                <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#c26d00] border border-white" />
               )}
             </button>
           </div>

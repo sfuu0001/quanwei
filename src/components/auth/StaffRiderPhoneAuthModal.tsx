@@ -271,25 +271,25 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.96, opacity: 0, y: 12 }}
         transition={{ type: 'spring', stiffness: 400, damping: 28 }}
-        className="w-full max-w-lg bg-[#141517] text-white rounded-2xl border border-neutral-800 shadow-2xl overflow-hidden font-sans relative flex flex-col max-h-[92vh]"
+        className="w-full max-w-lg bg-[#141517] text-white rounded-2xl border border-[#37352F] shadow-2xl overflow-hidden font-sans relative flex flex-col max-h-[92vh]"
       >
         {/* Top Decorative Border Accent */}
         <div
           className={`h-1.5 w-full ${
             isMerchant
-              ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600'
-              : 'bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600'
+              ? 'bg-gradient-to-r from-[#c26d00] via-[#c26d00] to-[#a85b00]'
+              : 'bg-gradient-to-r from-[#4d7a45] via-[#1c5598] to-[#2b593f]'
           }`}
         />
 
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-neutral-800/80 flex items-start justify-between bg-neutral-900/60">
+        <div className="p-4 sm:p-5 border-b border-[#37352F]/80 flex items-start justify-between bg-[#111827]/60">
           <div className="flex items-center gap-3">
             <div
               className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border ${
                 isMerchant
-                  ? 'bg-amber-500/15 border-amber-500/30 text-amber-400'
-                  : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400'
+                  ? 'bg-[#c26d00]/15 border-[#c26d00]/30 text-[#c99b3a]'
+                  : 'bg-[#4d7a45]/15 border-[#4d7a45]/30 text-[#7fae76]'
               }`}
             >
               {isMerchant ? <Store className="w-5 h-5" /> : <Bike className="w-5 h-5" />}
@@ -302,14 +302,14 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
                 <span
                   className={`text-[10px] tabular-nums font-bold px-1.5 py-0.5 rounded border ${
                     isMerchant
-                      ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
-                      : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                      ? 'bg-[#c26d00]/20 text-[#dcbd7e] border-[#c26d00]/30'
+                      : 'bg-[#4d7a45]/20 text-[#a3c79a] border-[#4d7a45]/30'
                   }`}
                 >
                   {roleName}登录
                 </span>
               </div>
-              <p className="text-xs text-neutral-400 mt-0.5">
+              <p className="text-xs text-[#A8A6A1] mt-0.5">
                 {isMerchant
                   ? '进入商家后台须先完成手机号验证 · 掌管餐车POS与出餐'
                   : '接单配送须先完成手机号验证 · 掌管车辆轨迹与抢单'}
@@ -320,7 +320,7 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-neutral-800/80 hover:bg-neutral-800 text-neutral-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#37352F]/80 hover:bg-[#37352F] text-[#A8A6A1] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
             title="关闭认证窗口"
           >
             <X className="w-4 h-4" />
@@ -328,15 +328,15 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
         </div>
 
         {/* Hardware Fingerprint Preservation Banner */}
-        <div className="px-4 py-2.5 bg-neutral-900/90 border-b border-neutral-800/80 flex items-center justify-between gap-2">
+        <div className="px-4 py-2.5 bg-[#111827]/90 border-b border-[#37352F]/80 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <Fingerprint className="w-4 h-4 text-emerald-400 shrink-0" />
-            <div className="text-[11.5px] leading-tight text-neutral-300 truncate">
+            <Fingerprint className="w-4 h-4 text-[#7fae76] shrink-0" />
+            <div className="text-[11.5px] leading-tight text-[#D3D1CB] truncate">
               <span className="text-white font-medium">设备指纹状态：</span>
-              <span className="text-emerald-400 tabular-nums font-bold">
+              <span className="text-[#7fae76] tabular-nums font-bold">
                 {deviceDetails?.hardwareHash || 'HW-COLLECTING...'}
               </span>
-              <span className="text-neutral-400 ml-1.5 hidden sm:inline">
+              <span className="text-[#A8A6A1] ml-1.5 hidden sm:inline">
                 (已保持绑定不变 · 物理特征无损继承)
               </span>
             </div>
@@ -345,7 +345,7 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
           <button
             type="button"
             onClick={() => setShowFingerprintDetails(!showFingerprintDetails)}
-            className="text-[11px] text-neutral-400 hover:text-neutral-200 underline cursor-pointer shrink-0 font-medium"
+            className="text-[11px] text-[#A8A6A1] hover:text-[#E2E2DF] underline cursor-pointer shrink-0 font-medium"
           >
             {showFingerprintDetails ? '收起指纹矩阵' : '查看指纹'}
           </button>
@@ -358,33 +358,33 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden bg-[#0d0e10] border-b border-neutral-800 px-4 py-3 text-[11px] tabular-nums text-neutral-300 space-y-1.5"
+              className="overflow-hidden bg-[#0d0e10] border-b border-[#37352F] px-4 py-3 text-[11px] tabular-nums text-[#D3D1CB] space-y-1.5"
             >
-              <div className="flex justify-between border-b border-neutral-800/60 pb-1 text-neutral-400 text-[10px]">
+              <div className="flex justify-between border-b border-[#37352F]/60 pb-1 text-[#A8A6A1] text-[10px]">
                 <span>硬件特征项 (Hardware Invariant Core)</span>
-                <span className="text-emerald-400">状态: 100% 保持绑定不变</span>
+                <span className="text-[#7fae76]">状态: 100% 保持绑定不变</span>
               </div>
               <div className="grid grid-cols-2 gap-2 text-[10.5px]">
                 <div>
-                  <span className="text-neutral-500">屏幕物理矩阵:</span>{' '}
-                  <span className="text-neutral-200">{deviceDetails?.physicalResolution || '1920x1080 (2.0x)'}</span>
+                  <span className="text-[#8A9096]">屏幕物理矩阵:</span>{' '}
+                  <span className="text-[#E2E2DF]">{deviceDetails?.physicalResolution || '1920x1080 (2.0x)'}</span>
                 </div>
                 <div>
-                  <span className="text-neutral-500">GPU 芯片与渲染器:</span>{' '}
-                  <span className="text-neutral-200 truncate block">
+                  <span className="text-[#8A9096]">GPU 芯片与渲染器:</span>{' '}
+                  <span className="text-[#E2E2DF] truncate block">
                     {deviceDetails?.gpuRenderer || 'Apple / WebGL Metal GPU'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-neutral-500">声卡 DSP 散列:</span>{' '}
-                  <span className="text-neutral-200">{deviceDetails?.audioDspHash || 'ad_88b1'}</span>
+                  <span className="text-[#8A9096]">声卡 DSP 散列:</span>{' '}
+                  <span className="text-[#E2E2DF]">{deviceDetails?.audioDspHash || 'ad_88b1'}</span>
                 </div>
                 <div>
-                  <span className="text-neutral-500">Canvas 渲染哈希:</span>{' '}
-                  <span className="text-neutral-200">{deviceDetails?.canvasHash || 'cv_c41e'}</span>
+                  <span className="text-[#8A9096]">Canvas 渲染哈希:</span>{' '}
+                  <span className="text-[#E2E2DF]">{deviceDetails?.canvasHash || 'cv_c41e'}</span>
                 </div>
               </div>
-              <p className="text-[10px] text-neutral-500 italic pt-0.5">
+              <p className="text-[10px] text-[#8A9096] italic pt-0.5">
                 * 注：登录手机号将直接与此底层硬件特征码安全关联，无论切换多少次员工，设备指纹均持久保持不变。
               </p>
             </motion.div>
@@ -394,7 +394,7 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
           {/* Mode Switcher Tabs */}
-          <div className="flex p-1 bg-neutral-900 rounded-xl border border-neutral-800 gap-1">
+          <div className="flex p-1 bg-[#111827] rounded-xl border border-[#37352F] gap-1">
             <button
               type="button"
               onClick={() => {
@@ -403,8 +403,8 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
               }}
               className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer flex items-center justify-center gap-1.5 ${
                 authMode === 'sms'
-                  ? 'bg-neutral-800 text-white shadow-xs'
-                  : 'text-neutral-400 hover:text-white'
+                  ? 'bg-[#37352F] text-white shadow-xs'
+                  : 'text-[#A8A6A1] hover:text-white'
               }`}
             >
               <Smartphone className="w-3.5 h-3.5" />
@@ -418,8 +418,8 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
               }}
               className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer flex items-center justify-center gap-1.5 ${
                 authMode === 'pwd'
-                  ? 'bg-neutral-800 text-white shadow-xs'
-                  : 'text-neutral-400 hover:text-white'
+                  ? 'bg-[#37352F] text-white shadow-xs'
+                  : 'text-[#A8A6A1] hover:text-white'
               }`}
             >
               <KeyRound className="w-3.5 h-3.5" />
@@ -433,11 +433,11 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
               }}
               className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer flex items-center justify-center gap-1.5 ${
                 authMode === 'presets'
-                  ? 'bg-neutral-800 text-white shadow-xs'
-                  : 'text-neutral-400 hover:text-white'
+                  ? 'bg-[#37352F] text-white shadow-xs'
+                  : 'text-[#A8A6A1] hover:text-white'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <Sparkles className="w-3.5 h-3.5 text-[#c99b3a]" />
               <span>在册账号选单</span>
             </button>
           </div>
@@ -445,9 +445,9 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
           {/* Preset Accounts Quick Picker */}
           {authMode === 'presets' ? (
             <div className="space-y-2.5">
-              <div className="text-xs text-neutral-400 flex items-center justify-between">
+              <div className="text-xs text-[#A8A6A1] flex items-center justify-between">
                 <span>选择已登记的{isMerchant ? '餐车在职员工' : '注册配送骑士'}手机号：</span>
-                <span className="text-[11px] text-neutral-500">点击一键登录</span>
+                <span className="text-[11px] text-[#8A9096]">点击一键登录</span>
               </div>
               <div className="space-y-2">
                 {presetList.map((preset) => {
@@ -459,13 +459,13 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
                       className={`p-3 rounded-xl border transition cursor-pointer flex items-center justify-between ${
                         isCur
                           ? isMerchant
-                            ? 'bg-amber-500/10 border-amber-500/40 text-white'
-                            : 'bg-emerald-500/10 border-emerald-500/40 text-white'
-                          : 'bg-neutral-900/70 border-neutral-800 hover:border-neutral-700 text-neutral-200'
+                            ? 'bg-[#c26d00]/10 border-[#c26d00]/40 text-white'
+                            : 'bg-[#4d7a45]/10 border-[#4d7a45]/40 text-white'
+                          : 'bg-[#111827]/70 border-[#37352F] hover:border-[#5A5854] text-[#E2E2DF]'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-9 h-9 rounded-lg bg-neutral-800 flex items-center justify-center text-base shrink-0">
+                        <div className="w-9 h-9 rounded-lg bg-[#37352F] flex items-center justify-center text-base shrink-0">
                           {preset.avatar}
                         </div>
                         <div className="min-w-0">
@@ -473,11 +473,11 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
                             <span className="font-bold text-sm text-white truncate">
                               {preset.name}
                             </span>
-                            <span className="text-[10px] tabular-nums px-1.5 py-0.2 rounded bg-neutral-800 text-neutral-300">
+                            <span className="text-[10px] tabular-nums px-1.5 py-0.2 rounded bg-[#37352F] text-[#D3D1CB]">
                               {'staffNo' in preset ? preset.staffNo : preset.riderNo}
                             </span>
                           </div>
-                          <div className="text-xs tabular-nums text-neutral-400 mt-0.5">
+                          <div className="text-xs tabular-nums text-[#A8A6A1] mt-0.5">
                             手机号: {maskPhoneNumber(preset.phone)} · {preset.tag}
                           </div>
                         </div>
@@ -492,9 +492,9 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer shrink-0 ${
                           isCur
                             ? isMerchant
-                              ? 'bg-amber-500 text-neutral-950 font-black'
-                              : 'bg-emerald-500 text-neutral-950 font-black'
-                            : 'bg-neutral-800 hover:bg-neutral-700 text-neutral-300'
+                              ? 'bg-[#c26d00] text-[#001020] font-black'
+                              : 'bg-[#4d7a45] text-[#001020] font-black'
+                            : 'bg-[#37352F] hover:bg-[#5A5854] text-[#D3D1CB]'
                         }`}
                       >
                         {isCur ? '已选定' : '选择此号'}
@@ -508,12 +508,12 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Phone Input */}
               <div>
-                <label className="block text-xs font-semibold text-neutral-300 mb-1.5 flex items-center justify-between">
+                <label className="block text-xs font-semibold text-[#D3D1CB] mb-1.5 flex items-center justify-between">
                   <span>登录手机号 (必填)</span>
-                  <span className="text-[11px] text-neutral-500 tabular-nums">11位大陆号码</span>
+                  <span className="text-[11px] text-[#8A9096] tabular-nums">11位大陆号码</span>
                 </label>
                 <div className="relative flex items-center">
-                  <div className="absolute left-3 text-neutral-400 text-xs tabular-nums font-bold select-none">
+                  <div className="absolute left-3 text-[#A8A6A1] text-xs tabular-nums font-bold select-none">
                     +86
                   </div>
                   <input
@@ -522,13 +522,13 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
                     value={phone}
                     onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
                     placeholder="请输入手机号码"
-                    className="w-full bg-neutral-900 border border-neutral-700 rounded-xl pl-12 pr-4 py-2.5 text-sm text-white tabular-nums placeholder:text-neutral-600 focus:outline-none focus:border-amber-500 transition-colors"
+                    className="w-full bg-[#111827] border border-[#5A5854] rounded-xl pl-12 pr-4 py-2.5 text-sm text-white tabular-nums placeholder:text-[#71767B] focus:outline-none focus:border-[#c26d00] transition-colors"
                   />
                   {phone && (
                     <button
                       type="button"
                       onClick={() => setPhone('')}
-                      className="absolute right-3 text-neutral-500 hover:text-neutral-300 text-xs cursor-pointer"
+                      className="absolute right-3 text-[#8A9096] hover:text-[#D3D1CB] text-xs cursor-pointer"
                     >
                       清空
                     </button>
@@ -539,9 +539,9 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
               {/* Mode 1: SMS Code Input */}
               {authMode === 'sms' && (
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-300 mb-1.5 flex items-center justify-between">
+                  <label className="block text-xs font-semibold text-[#D3D1CB] mb-1.5 flex items-center justify-between">
                     <span>短信验证码</span>
-                    <span className="text-[11px] text-neutral-500">
+                    <span className="text-[11px] text-[#8A9096]">
                       6 位数字 · 5 分钟有效
                     </span>
                   </label>
@@ -552,7 +552,7 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
                       value={smsCode}
                       onChange={(e) => setSmsCode(e.target.value.trim())}
                       placeholder="6位短信验证码"
-                      className="flex-1 bg-neutral-900 border border-neutral-700 rounded-xl px-3.5 py-2.5 text-sm text-white tabular-nums tracking-wider placeholder:text-neutral-600 focus:outline-none focus:border-amber-500 transition-colors"
+                      className="flex-1 bg-[#111827] border border-[#5A5854] rounded-xl px-3.5 py-2.5 text-sm text-white tabular-nums tracking-wider placeholder:text-[#71767B] focus:outline-none focus:border-[#c26d00] transition-colors"
                     />
                     <button
                       type="button"
@@ -560,10 +560,10 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
                       onClick={handleSendCode}
                       className={`px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0 border ${
                         countdown > 0
-                          ? 'bg-neutral-800 text-neutral-500 border-neutral-700 cursor-not-allowed'
+                          ? 'bg-[#37352F] text-[#8A9096] border-[#5A5854] cursor-not-allowed'
                           : isMerchant
-                          ? 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border-amber-500/40'
-                          : 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border-emerald-500/40'
+                          ? 'bg-[#c26d00]/20 hover:bg-[#c26d00]/30 text-[#dcbd7e] border-[#c26d00]/40'
+                          : 'bg-[#4d7a45]/20 hover:bg-[#4d7a45]/30 text-[#a3c79a] border-[#4d7a45]/40'
                       }`}
                     >
                       {isSending ? '发送中...' : countdown > 0 ? `${countdown}s 后重新发送` : '获取验证码'}
@@ -572,9 +572,9 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
 
                   {/* 图形验证码：发码触发限频（HTTP 428）时展开 */}
                   {captcha && (
-                    <div className="mt-2 p-2.5 bg-amber-500/10 border border-amber-500/30 rounded-xl space-y-2">
+                    <div className="mt-2 p-2.5 bg-[#c26d00]/10 border border-[#c26d00]/30 rounded-xl space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-amber-300 flex items-center gap-1.5">
+                        <span className="text-xs font-semibold text-[#dcbd7e] flex items-center gap-1.5">
                           <AlertCircle className="w-3.5 h-3.5" /> 操作过于频繁，请完成验证
                         </span>
                         <button
@@ -584,13 +584,13 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
                             setCaptchaAnswer('');
                             setCaptchaError('');
                           }}
-                          className="text-[11px] text-neutral-400 hover:text-white cursor-pointer"
+                          className="text-[11px] text-[#A8A6A1] hover:text-white cursor-pointer"
                         >
                           取消
                         </button>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="select-none tabular-nums text-sm font-bold tracking-wider text-white bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-2">
+                        <span className="select-none tabular-nums text-sm font-bold tracking-wider text-white bg-[#111827] border border-[#5A5854] rounded-lg px-3 py-2">
                           {captcha.question}
                         </span>
                         <input
@@ -600,7 +600,7 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
                           value={captchaAnswer}
                           onChange={(e) => setCaptchaAnswer(e.target.value.replace(/\D/g, '').slice(0, 6))}
                           placeholder="答案"
-                          className="w-20 bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2.5 text-sm text-white tabular-nums focus:outline-none focus:border-amber-500"
+                          className="w-20 bg-[#111827] border border-[#5A5854] rounded-xl px-3 py-2.5 text-sm text-white tabular-nums focus:outline-none focus:border-[#c26d00]"
                         />
                         <button
                           type="button"
@@ -608,20 +608,20 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
                           onClick={handleCaptchaSend}
                           className={`px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0 border ${
                             isMerchant
-                              ? 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border-amber-500/40'
-                              : 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border-emerald-500/40'
+                              ? 'bg-[#c26d00]/20 hover:bg-[#c26d00]/30 text-[#dcbd7e] border-[#c26d00]/40'
+                              : 'bg-[#4d7a45]/20 hover:bg-[#4d7a45]/30 text-[#a3c79a] border-[#4d7a45]/40'
                           }`}
                         >
                           {isSending ? '提交中...' : '验证并发送'}
                         </button>
                       </div>
                       {captchaError && (
-                        <div className="text-[11px] text-red-400 tabular-nums">{captchaError}</div>
+                        <div className="text-[11px] text-[#d4736d] tabular-nums">{captchaError}</div>
                       )}
                     </div>
                   )}
                   {/* 通道说明：区分「演示通道」与「真实短信」 */}
-                  <p className="text-[10.5px] text-neutral-500 mt-1.5 leading-snug">
+                  <p className="text-[10.5px] text-[#8A9096] mt-1.5 leading-snug">
                     验证码由服务端下发并校验（5 分钟有效 · 最多试 5 次）。
                     若服务器未配置阿里云短信，会走演示通道并自动填码。
                   </p>
@@ -631,9 +631,9 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
               {/* Mode 2: Password Input */}
               {authMode === 'pwd' && (
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-300 mb-1.5 flex items-center justify-between">
+                  <label className="block text-xs font-semibold text-[#D3D1CB] mb-1.5 flex items-center justify-between">
                     <span>账号密码</span>
-                    <span className="text-[11px] text-neutral-500">预设密码: 888888</span>
+                    <span className="text-[11px] text-[#8A9096]">预设密码: 888888</span>
                   </label>
                   <div className="relative flex items-center">
                     <input
@@ -641,12 +641,12 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="请输入登录密码"
-                      className="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3.5 pr-10 py-2.5 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-amber-500 transition-colors"
+                      className="w-full bg-[#111827] border border-[#5A5854] rounded-xl px-3.5 pr-10 py-2.5 text-sm text-white placeholder:text-[#71767B] focus:outline-none focus:border-[#c26d00] transition-colors"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 text-neutral-400 hover:text-white cursor-pointer"
+                      className="absolute right-3 text-[#A8A6A1] hover:text-white cursor-pointer"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -656,7 +656,7 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
 
               {/* Error Message Alert */}
               {errorMessage && (
-                <div className="p-2.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs flex items-center gap-2">
+                <div className="p-2.5 rounded-xl bg-[#ba1a1a]/10 border border-[#ba1a1a]/30 text-[#d4736d] text-xs flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{errorMessage}</span>
                 </div>
@@ -666,10 +666,10 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
               <button
                 type="submit"
                 disabled={isLoading}
-                className={`w-full py-3 rounded-xl font-bold text-sm text-neutral-950 flex items-center justify-center gap-2 cursor-pointer shadow-lg transition ${
+                className={`w-full py-3 rounded-xl font-bold text-sm text-[#001020] flex items-center justify-center gap-2 cursor-pointer shadow-lg transition ${
                   isMerchant
-                    ? 'bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400'
-                    : 'bg-gradient-to-r from-emerald-400 to-emerald-500 hover:from-emerald-300 hover:to-emerald-400'
+                    ? 'bg-gradient-to-r from-[#c99b3a] to-[#c26d00] hover:from-[#dcbd7e] hover:to-[#c99b3a]'
+                    : 'bg-gradient-to-r from-[#7fae76] to-[#4d7a45] hover:from-[#a3c79a] hover:to-[#7fae76]'
                 } ${isLoading ? 'opacity-70 cursor-wait' : ''}`}
               >
                 {isLoading ? (
@@ -692,12 +692,12 @@ export const StaffRiderPhoneAuthModal: React.FC<StaffRiderPhoneAuthModalProps> =
         </div>
 
         {/* Security and Fingerprint Invariance Note Footer */}
-        <div className="p-3 bg-neutral-950 border-t border-neutral-800/80 text-[11px] text-neutral-400 flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-neutral-400">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+        <div className="p-3 bg-[#001020] border-t border-[#37352F]/80 text-[11px] text-[#A8A6A1] flex items-center justify-between">
+          <div className="flex items-center gap-1.5 text-[#A8A6A1]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#7fae76] shrink-0" />
             <span>手机号实名鉴权 · 设备硬件指纹信息持续不变</span>
           </div>
-          <span className="text-[10px] text-neutral-500 tabular-nums">Urban Radar Auth v3.2</span>
+          <span className="text-[10px] text-[#8A9096] tabular-nums">Urban Radar Auth v3.2</span>
         </div>
       </motion.div>
     </div>

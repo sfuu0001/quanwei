@@ -36,28 +36,28 @@ const ToastItem: React.FC<{ toast: ToastMessage; onDismiss: (id: string) => void
   const getColors = () => {
     switch (toast.type) {
       case 'success':
-        return 'border-emerald-500 bg-white text-emerald-950 shadow-md';
+        return 'border-[#4d7a45] bg-white text-[#16301f] shadow-md';
       case 'warning':
-        return 'border-amber-500 bg-white text-amber-950 shadow-md';
+        return 'border-[#c26d00] bg-white text-[#5e3200] shadow-md';
       case 'error':
-        return 'border-red-500 bg-white text-red-950 shadow-md';
+        return 'border-[#ba1a1a] bg-white text-[#570c0a] shadow-md';
       case 'info':
       default:
-        return 'border-[#006494] bg-white text-slate-900 shadow-md';
+        return 'border-[#3f4a5b] bg-white text-[#111827] shadow-md';
     }
   };
 
   const getIcon = () => {
     switch (toast.type) {
       case 'success':
-        return <span className="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span>;
+        return <span className="material-symbols-outlined text-[#2b593f] text-[18px]">check_circle</span>;
       case 'warning':
-        return <span className="material-symbols-outlined text-amber-600 text-[18px]">warning</span>;
+        return <span className="material-symbols-outlined text-[#a85b00] text-[18px]">warning</span>;
       case 'error':
-        return <span className="material-symbols-outlined text-red-600 text-[18px]">error</span>;
+        return <span className="material-symbols-outlined text-[#a01616] text-[18px]">error</span>;
       case 'info':
       default:
-        return <span className="material-symbols-outlined text-[#006494] text-[18px]">info</span>;
+        return <span className="material-symbols-outlined text-[#3f4a5b] text-[18px]">info</span>;
     }
   };
 
@@ -69,12 +69,12 @@ const ToastItem: React.FC<{ toast: ToastMessage; onDismiss: (id: string) => void
         {getIcon()}
         <div className="flex flex-col min-w-0">
           <span className="font-bold text-[11px] leading-tight truncate">{toast.title}</span>
-          {toast.detail && <span className="text-[10px] text-slate-500 font-mono truncate">{toast.detail}</span>}
+          {toast.detail && <span className="text-[10px] text-[#8A9096] tabular-nums truncate">{toast.detail}</span>}
         </div>
       </div>
       <button
         onClick={() => onDismiss(toast.id)}
-        className="text-slate-400 hover:text-slate-600 p-1 rounded-sm"
+        className="text-[#A8A6A1] hover:text-[#71767B] p-1 rounded-sm"
         aria-label="关闭提示"
       >
         <span className="material-symbols-outlined text-[14px]">close</span>

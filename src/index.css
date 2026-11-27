@@ -66,52 +66,52 @@
    来源：node04-rtk/gen-rtk-css.cjs 自动差分产物（勿手改；重新生成后同步本块）。
    ============================================================================ */
 @theme {
-  --color-brand-primary: #006494;
+  --color-brand-primary: #3f4a5b;
   --color-brand-primary-hover: #016b9d;
   --color-brand-primary-light: #cbe6ff;
   --color-brand-primary-fg: #ffffff;
-  --color-app-bg: #f8fafc;
+  --color-app-bg: #fcfcfb;
   --color-app-card: #ffffff;
-  --color-app-card-muted: #f8fafc;
-  --color-app-subtle: #f1f5f9;
-  --color-app-border: #cbd5e1;
-  --color-app-border-subtle: #e2e8f0;
-  --color-app-text: #1a1c1c;
-  --color-app-text-muted: #475569;
-  --color-app-text-subtle: #64748b;
+  --color-app-card-muted: #fcfcfb;
+  --color-app-subtle: #f6f6f4;
+  --color-app-border: #d3d1cb;
+  --color-app-border-subtle: #e2e2df;
+  --color-app-text: #111827;
+  --color-app-text-muted: #5a5854;
+  --color-app-text-subtle: #71767b;
   --color-channel-dinein-bg: #cbe6ff;
   --color-channel-dinein-fg: #001e30;
-  --color-channel-pickup-bg: #e2e8f0;
-  --color-channel-pickup-fg: #1a1c1c;
-  --color-channel-delivery-bg: #dbeafe;
+  --color-channel-pickup-bg: #e2e2df;
+  --color-channel-pickup-fg: #111827;
+  --color-channel-delivery-bg: #eef3fa;
   --color-channel-delivery-fg: #1e40af;
   --color-status-making-bg: #f0f9ff;
-  --color-status-making-fg: #0369a1;
-  --color-status-making-dot: #0284c7;
-  --color-status-making-border: #bae6fd;
-  --color-status-ready-bg: #fffbeb;
+  --color-status-making-fg: #35404e;
+  --color-status-making-dot: #3f4a5b;
+  --color-status-making-border: #c9d8ec;
+  --color-status-ready-bg: #fdf6e3;
   --color-status-ready-fg: #b45309;
-  --color-status-ready-dot: #d97706;
-  --color-status-ready-border: #fde68a;
+  --color-status-ready-dot: #c26d00;
+  --color-status-ready-border: #ecd9a8;
   --color-status-delivering-bg: #eef2ff;
   --color-status-delivering-fg: #4338ca;
-  --color-status-delivering-dot: #6366f1;
-  --color-status-delivering-border: #c7d2fe;
-  --color-status-done-bg: #ecfdf5;
-  --color-status-done-fg: #047857;
-  --color-status-done-dot: #10b981;
-  --color-status-done-border: #a7f3d0;
-  --color-status-pending-bg: #fff7ed;
-  --color-status-pending-fg: #c2410c;
-  --color-status-pending-dot: #ea580c;
-  --color-status-pending-border: #fed7aa;
+  --color-status-delivering-dot: #4a5568;
+  --color-status-delivering-border: #c9d8ec;
+  --color-status-done-bg: #edf3ec;
+  --color-status-done-fg: #244c35;
+  --color-status-done-dot: #2b593f;
+  --color-status-done-border: #c4dcbc;
+  --color-status-pending-bg: #fdf6e3;
+  --color-status-pending-fg: #8f4d00;
+  --color-status-pending-dot: #a85b00;
+  --color-status-pending-border: #f7e9c9;
   --color-status-rush-bg: #ffdad6;
   --color-status-rush-fg: #93000a;
-  --color-status-rush-dot: #dc2626;
-  --color-dock-bg: #f1f5f9;
+  --color-status-rush-dot: #a01616;
+  --color-dock-bg: #f6f6f4;
   --color-dock-card: #ffffff;
-  --color-dock-border: #e2e8f0;
-  --color-dock-text: #334155;
+  --color-dock-border: #e2e2df;
+  --color-dock-text: #37352f;
   --font-headline: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -126,7 +126,7 @@
    不再调整取值。旧界面逐屏迁移完成后，整块可直接删除。
 
    迁移映射（旧 → 新）：
-     surface / brand-canvas / paper  → page-bg            #F4F4F2
+     surface / brand-canvas / paper  → page-bg            #f7f7f5
      surface-card / paper-card       → card-bg            #FFFFFF
      obsidian / primary / pitch      → dark-container     #001020
      border / border-control         → border-main        #CCCCCC
@@ -139,7 +139,7 @@
   --breakpoint-xs: 480px;
   --color-surface: #F1F1F1;
   --color-surface-dim: #dadada;
-  --color-surface-low: #f4f4f2;
+  --color-surface-low: #f7f7f5;
   --color-surface-card: #ffffff;
   --color-obsidian: #111111;
   --color-primary: #111111;
@@ -148,34 +148,34 @@
   --color-muted-light: #888888;
   --color-border: #E5E5E5;
   --color-border-subtle: #F1F1F1;
-  --color-border-light: #f0f0ee;
+  --color-border-light: #f6f6f4;
   --color-charcoal: #111111;
   --color-muted-text: #888888;
   --color-subtle-gray: #888888;
   --color-accent: #1C834F;
-  --color-accent-soft: #ecfdf5;
+  --color-accent-soft: #edf3ec;
   --color-ember: #F97316;
-  --color-ember-soft: #fff7ed;
-  --color-amber: #d97706;
-  --color-amber-soft: #fef3c7;
+  --color-ember-soft: #fdf6e3;
+  --color-amber: #c26d00;
+  --color-amber-soft: #f7e9c9;
   --radius-custom: 6px;
   --radius-micro: 3px;
   --shadow-subtle: 0 1px 3px 0 rgba(0, 0, 0, 0.03), 0 1px 2px -1px rgba(0, 0, 0, 0.02);
   --shadow-hover: 0 10px 25px -3px rgba(26, 26, 23, 0.08), 0 4px 10px -2px rgba(26, 26, 23, 0.04);
 
   /* Radar Theme Tokens (协同联络室规范) */
-  --color-radar-bg: #f9f9f7;
+  --color-radar-bg: #fcfcfb;
   --color-radar-surface: #ffffff;
   --color-radar-dark: #1a1a17;
   --color-radar-darkHover: #2a2a26;
   --color-radar-border: #e6e6e2;
   --color-radar-muted: #71716b;
-  --color-radar-emerald: #059669;
-  --color-radar-emeraldBg: #ecfdf5;
-  --color-radar-alert: #dc2626;
-  --color-radar-alertBg: #fef2f2;
-  --color-radar-amber: #d97706;
-  --color-radar-amberBg: #fffbeb;
+  --color-radar-emerald: #2b593f;
+  --color-radar-emeraldBg: #edf3ec;
+  --color-radar-alert: #a01616;
+  --color-radar-alertBg: #fdf0ef;
+  --color-radar-amber: #c26d00;
+  --color-radar-amberBg: #fdf6e3;
   --shadow-craft: 0 1px 2px rgba(26, 26, 23, 0.05), 0 0 0 1px rgba(26, 26, 23, 0.06);
   --shadow-craft-alert: 0 2px 4px rgba(220, 38, 38, 0.08), 0 0 0 1px rgba(220, 38, 38, 0.15);
 
@@ -184,12 +184,12 @@
   --color-brand-dark: #1c1b18;
   --color-brand-surface: #24231f;
   --color-brand-card: #1a1916;
-  --color-brand-emerald: #059669;
-  --color-brand-emeraldLight: #10b981;
-  --color-brand-emeraldMuted: #ecfdf5;
-  --color-brand-amber: #d97706;
-  --color-brand-gold: #f59e0b;
-  --color-brand-canvas: #f4f4f2;
+  --color-brand-emerald: #2b593f;
+  --color-brand-emeraldLight: #2b593f;
+  --color-brand-emeraldMuted: #edf3ec;
+  --color-brand-amber: #c26d00;
+  --color-brand-gold: #c26d00;
+  --color-brand-canvas: #f7f7f5;
   --color-brand-border: #e6e6e2;
 
   --color-paper: #FFFFFF;
@@ -197,8 +197,8 @@
   --color-pitch: #111111;
   --color-line: #D3D1CB;
   --color-line-dark: #343836;
-  --color-amberAccent: #F59E0B;
-  --color-emeraldAccent: #059669;
+  --color-amberAccent: #c26d00;
+  --color-emeraldAccent: #2b593f;
   --color-techTag: #E8E7E1;
 
   /* Workstation / Dish Parameter Rules tokens */
@@ -207,9 +207,9 @@
   --color-surface-container-high: #ebe8df;
   --color-surface-container-highest: #e5e2da;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-canvas: #f9f9f7;
+  --color-surface-canvas: #fcfcfb;
   --color-surface-variant: #e5e2da;
-  --color-surface-muted: #f4f4f2;
+  --color-surface-muted: #f7f7f5;
   --color-surface-subtle: #eeeeec;
   --color-surface-bright: #fcf9f0;
   --color-cad-viewport-bg: #041224;
@@ -220,10 +220,10 @@
   --color-status-live-border: #a8dab5;
   --color-status-locked: #d9730d;
   --color-status-locked-surface: #fff8e1;
-  --color-status-locked-border: #fde68a;
+  --color-status-locked-border: #ecd9a8;
   --color-status-alert: #ba1a1a;
   --color-status-alert-surface: #ffdad6;
-  --color-border-hairline: #e2e3e1;
+  --color-border-hairline: #e2e2df;
   --color-border-control: #d3d1cb;
   --color-border-medium: #c8c7be;
   --color-text-primary: #111111;
@@ -261,7 +261,7 @@
   --breakpoint-desktop: 1280px;
 
   /* ---- Canvas & Surfaces ---- */
-  --color-page-bg: #F4F4F2;
+  --color-page-bg: #f7f7f5;
   --color-card-bg: #FFFFFF;
 
   /* ---- Structural Identity（导航脊 / 主头部 / 高优先卡片）---- */
@@ -310,29 +310,29 @@
   /* ---- Signal Palette（实时信号色：LIVE / ACTIVE / CRITICAL / FOCUS）----
      取自参考稿 code.html 的运行态信号色，是 DESIGN.md 语义色的高饱和补充。
      仅用于「实时状态灯 / 严重级别告警 / 焦点动作」三处，不作为基础配色。 */
-  --color-signal-live: #10B981;
-  --color-signal-live-strong: #047857;
-  --color-signal-live-text: #059669;
-  --color-signal-live-surface: #ECFDF5;
-  --color-signal-live-border: #A7F3D0;
-  --color-signal-live-border-strong: #6EE7B7;
+  --color-signal-live: #2B593F;
+  --color-signal-live-strong: #244C35;
+  --color-signal-live-text: #2B593F;
+  --color-signal-live-surface: #EDF3EC;
+  --color-signal-live-border: #C4DCBC;
+  --color-signal-live-border-strong: #A3C79A;
 
-  --color-signal-critical: #EF4444;
-  --color-signal-critical-strong: #B91C1C;
-  --color-signal-critical-text: #DC2626;
-  --color-signal-critical-surface: #FEF2F2;
-  --color-signal-critical-border: #FCA5A5;
-  --color-signal-critical-border-soft: #FECACA;
+  --color-signal-critical: #ba1a1a;
+  --color-signal-critical-strong: #881313;
+  --color-signal-critical-text: #a01616;
+  --color-signal-critical-surface: #fdf0ef;
+  --color-signal-critical-border: #e5aba6;
+  --color-signal-critical-border-soft: #f0c9c6;
 
-  --color-signal-amber: #F59E0B;
+  --color-signal-amber: #c26d00;
   --color-signal-amber-strong: #92400E;
   --color-signal-amber-surface: #FEF08A;
-  --color-signal-amber-bg: #FEF3C7;
+  --color-signal-amber-bg: #f7e9c9;
 
-  --color-signal-sky: #0EA5E9;
-  --color-signal-sky-strong: #0284C7;
+  --color-signal-sky: #4a5568;
+  --color-signal-sky-strong: #3f4a5b;
   --color-signal-sky-surface: #F0F9FF;
-  --color-signal-sky-border: #38BDF8;
+  --color-signal-sky-border: #8a99ad;
 }
 
 /* ============================================================================
@@ -351,9 +351,9 @@
 @theme {
   /* ---- Canvas & Surfaces（覆盖旧值 → DESIGN.md 权威取值）---- */
   --color-background: #faf9f9;
-  --color-on-background: #1a1c1c;
+  --color-on-background: #111827;
   --color-surface: #F1F1F1;
-  --color-on-surface: #1a1c1c;
+  --color-on-surface: #111827;
   --color-surface-dim: #dadada;
   --color-surface-bright: #faf9f9;
   --color-surface-variant: #e3e2e2;
@@ -391,8 +391,8 @@
   --color-on-tertiary: #ffffff;
   --color-tertiary-container: #D98F0B;
   --color-on-tertiary-container: #ffffff;
-  --color-tertiary-fixed: #FEF3C7;
-  --color-tertiary-fixed-dim: #FDE68A;
+  --color-tertiary-fixed: #f7e9c9;
+  --color-tertiary-fixed-dim: #ecd9a8;
   --color-on-tertiary-fixed: #7C2D12;
   --color-on-tertiary-fixed-variant: #92400E;
 
@@ -451,14 +451,14 @@
   /* ---- Signal Semantics（五色分工，禁止跨用途借用）---- */
   --color-rad-blue: #555555;
   --color-rad-blue-subtle: #F1F1F1;
-  --color-rad-green: #10B981;
-  --color-rad-green-subtle: #ECFDF5;
-  --color-rad-amber: #F59E0B;
-  --color-rad-amber-subtle: #FEF3C7;
+  --color-rad-green: #2b593f;
+  --color-rad-green-subtle: #edf3ec;
+  --color-rad-amber: #c26d00;
+  --color-rad-amber-subtle: #f7e9c9;
   --color-rad-orange: #F97316;
-  --color-rad-orange-subtle: #FFEDD5;
-  --color-rad-red: #EF4444;
-  --color-rad-red-subtle: #FEE2E2;
+  --color-rad-orange-subtle: #fdf6e3;
+  --color-rad-red: #ba1a1a;
+  --color-rad-red-subtle: #f7dcda;
 
   /* ---- Precision Radius（3px 基准，工业刻度）---- */
   --radius-rad: 8px;
@@ -496,14 +496,14 @@
   --color-success: #1C834F;
   --color-success-soft: #E8F5EE;
   --color-warning: #D98F0B;
-  --color-warning-soft: #FEF3C7;
+  --color-warning-soft: #f7e9c9;
   --color-danger: #B42318;
-  --color-danger-soft: #FEF2F2;
+  --color-danger-soft: #fdf0ef;
 
   /* ---- 选中强调 ---- */
   --color-select: #F97316;
-  --color-select-soft: #FFF7ED;
-  --color-select-border: #FDBA74;
+  --color-select-soft: #fdf6e3;
+  --color-select-border: #dcbd7e;
 
   /* ---- 画布 / 表面 / 描边 ---- */
   --color-canvas: #FFFFFF;
@@ -708,7 +708,7 @@
      · `bg-surface-container`      → 由 #ffffff 纠正为 DESIGN.md 的 #eeeeee
      · `bg-surface-variant`        → 由 #e5e2da 纠正为 #e3e2e2
      · `bg-surface-bright`         → 由 #fcf9f0 纠正为 #faf9f9
-     · `text-on-surface`           → 由 #1c1c17 纠正为 #1a1c1c
+     · `text-on-surface`           → 由 #1c1c17 纠正为 #111827
      · `text-secondary-fixed`      → 由遗留的绿色 #80da96 纠正为 M3 的 #c7e7fe
    影响面：仅 3 个组件（FlavorTagSelector / IngredientPackageCameraModal /
    IngredientTraceSopSection）出现轻微色阶变化，均属向 DESIGN.md 收敛。
@@ -736,7 +736,7 @@
   background: linear-gradient(135deg, #fce08b 0%, #dfad44 50%, #b8860b 100%);
 }
 .gold-badge {
-  background: linear-gradient(90deg, #f59e0b, #d97706);
+  background: linear-gradient(90deg, #c26d00, #c26d00);
 }
 .card-perspective-container {
   perspective: 1000px;
@@ -825,7 +825,7 @@
 @keyframes dishAnchorSpotlight {
   0% {
     box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.85);
-    outline: 2px solid #f59e0b;
+    outline: 2px solid #c26d00;
     background-color: rgba(254, 243, 199, 0.5);
     transform: scale(1.02);
   }
@@ -837,7 +837,7 @@
   }
   70% {
     box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
-    outline: 2px solid #f59e0b;
+    outline: 2px solid #c26d00;
   }
   100% {
     box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
@@ -940,7 +940,7 @@
 }
 
 .shadow-draft-active {
-  box-shadow: 3px 3px 0px 0px #1A1C1B;
+  box-shadow: 3px 3px 0px 0px #111827;
 }
 
 .shadow-spec-inset {
@@ -958,10 +958,10 @@
 :root {
   --notion-bg: #f7f7f5;
   --notion-surface: #ffffff;
-  --notion-border: #e6e6e4;
+  --notion-border: #e2e2df;
   --notion-border-strong: #d3d1cb;
   --notion-text: #37352f;
-  --notion-text-muted: #787774;
+  --notion-text-muted: #71767b;
   --notion-text-sub: #5a5854;
   --notion-hover: #efefed;
   --notion-active: #e8e8e6;
@@ -990,7 +990,7 @@
   --notion-purple-border: #d8b4fe;
   
   --notion-ink: #37352f;
-  --notion-ink-2: #201f1d;
+  --notion-ink-2: #1a1a17;
 }
 
 @layer base {
@@ -1005,8 +1005,8 @@
     font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   }
   body {
-    background-color: #f9f9f7;
-    color: #1a1c1b;
+    background-color: #fcfcfb;
+    color: #111827;
     min-height: 100vh;
     overflow-x: hidden;
     letter-spacing: -0.01em;
@@ -1030,7 +1030,7 @@
 
 .notion-card {
   background-color: #ffffff;
-  border: 1px solid #e6e6e4;
+  border: 1px solid #e2e2df;
   border-radius: 3px;
 }
 
@@ -1042,7 +1042,7 @@
   transition: all 0.15s;
 }
 .notion-btn-primary:hover {
-  background-color: #201f1d;
+  background-color: #1a1a17;
 }
 
 .notion-btn-secondary {
@@ -1548,12 +1548,12 @@ nav[id^="bottom-main"] {
 }
 
 .leaflet-container {
-  background-color: #f9f9f7 !important;
+  background-color: #fcfcfb !important;
   font-family: inherit;
 }
 
 .amap-clean-white-container {
-  background-color: #f9f9f7 !important;
+  background-color: #fcfcfb !important;
 }
 
 /* 微弧街道与路线专属流向虚线流动动画 (契合黑曜石主题) */
@@ -1703,14 +1703,14 @@ html[data-embed-lite='1'] *::after {
    ✅ INDUSTRIAL PRECISION CONSOLE — 商家端总控 全渠道供售与营业打样主控矩阵
    ============================================================================ */
 @theme {
-  --color-console-bg: #F4F4F2;
+  --color-console-bg: #f7f7f5;
   --color-console-card: #FFFFFF;
   --color-console-dark: #001020;
   --color-console-border: #E2E2DF;
   --color-console-borderDark: #CCCCCC;
   --color-console-muted: #71767B;
   --color-console-text: #111827;
-  --color-console-primary: #006494;
+  --color-console-primary: #3f4a5b;
   --color-console-primaryLight: #E8F3FA;
   --color-console-accent: #3BB4FE;
   --color-console-warning: #C26D00;
@@ -1763,7 +1763,7 @@ html[data-embed-lite='1'] *::after {
 }
 .switch-knob.is-active {
   transform: translateX(10px);
-  background-color: #006494;
+  background-color: #3f4a5b;
 }
 .switch-knob.is-inactive {
   transform: translateX(0);
@@ -2011,7 +2011,7 @@ input, textarea, select {
  * ============================================================ */
 .mobile-isolated-shell {
   background-color: #f9f9f9;
-  color: #1a1c1c;
+  color: #111827;
   overscroll-behavior: none;
 }
 
@@ -2038,7 +2038,7 @@ input, textarea, select {
  * 除外），不触碰宿主任何既有选择器。依据：植入规范 + 源工程 index.css
  * ============================================================ */
 .radar-console-shell {
-  background-color: #f1f5f9;
+  background-color: #f6f6f4;
   background-image:
     radial-gradient(at 12% 8%, rgba(186, 230, 253, 0.45) 0px, transparent 48%),
     radial-gradient(at 88% 14%, rgba(224, 242, 254, 0.5) 0px, transparent 52%),
@@ -2150,14 +2150,14 @@ input, textarea, select {
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid #d1d5db;
+  border: 1px solid #d3d1cb;
   color: #1f2937;
   transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .radar-console-shell .glass-btn:hover {
   background: rgba(255, 255, 255, 0.96);
-  border-color: #64748b;
-  color: #0f172a;
+  border-color: #71767b;
+  color: #111827;
 }
 
 .radar-console-shell .glass-btn-active {
@@ -2172,12 +2172,12 @@ input, textarea, select {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(0, 100, 148, 0.4);
-  color: #006494;
+  color: #3f4a5b;
   transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .radar-console-shell .glass-btn-primary:hover {
-  background: #006494;
-  border-color: #006494;
+  background: #3f4a5b;
+  border-color: #3f4a5b;
   color: #ffffff;
 }
 
@@ -2186,12 +2186,12 @@ input, textarea, select {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(220, 38, 38, 0.35);
-  color: #dc2626;
+  color: #a01616;
   transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .radar-console-shell .glass-btn-danger:hover {
-  background: #dc2626;
-  border-color: #dc2626;
+  background: #a01616;
+  border-color: #a01616;
   color: #ffffff;
 }
 
@@ -2199,8 +2199,8 @@ input, textarea, select {
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid #e2e8f0;
-  color: #334155;
+  border: 1px solid #e2e2df;
+  color: #37352f;
 }
 
 @keyframes waveShimmerSweep {
@@ -2322,8 +2322,8 @@ input, textarea, select {
   background-color: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: #1a1c1c;
-  border: 1px solid #e2e8f0;
+  color: #111827;
+  border: 1px solid #e2e2df;
   transition:
     color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
@@ -2339,7 +2339,7 @@ input, textarea, select {
   width: 105%;
   aspect-ratio: 1 / 1;
   border-radius: 9999px;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: linear-gradient(135deg, #2b593f 0%, #2b593f 100%);
   transform: translateY(-50%) scale(1);
   transition:
     left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
@@ -2350,7 +2350,7 @@ input, textarea, select {
 
 .radar-console-shell .capsule-action-btn:hover {
   color: #ffffff;
-  border-color: #10b981;
+  border-color: #2b593f;
   box-shadow: 0 4px 12px rgba(16, 185, 129, 0.22);
 }
 
@@ -2385,7 +2385,7 @@ input, textarea, select {
 }
 
 .radar-console-shell .capsule-action-btn:hover .capsule-arrow-icon path {
-  fill: #059669;
+  fill: #2b593f;
 }
 
 /* ============================================================
@@ -2925,7 +2925,7 @@ input, textarea, select {
    与 --color-deck-* / --color-brand-* 并存，命名空间不冲突。
    ========================================================================== */
 :root {
-  --sc-brand-primary: #006494; /* 41 处 · text 21 · bg 12 · border 8 */
+  --sc-brand-primary: #3f4a5b; /* 41 处 · text 21 · bg 12 · border 8 */
   --sc-brand-primary-soft: #E8F3FA; /*  4 处 · bg 4（选中态浅底） */
   --sc-brand-accent: #3BB4FE; /*  5 处 · bg 3 · text 2 */
   --sc-brand-deep: #001020; /*  3 处 · bg 3（深色条） */
@@ -2937,8 +2937,8 @@ input, textarea, select {
   --sc-surface-base: #FCFCFB; /*  2 处 · bg 2（面板底） */
   --sc-surface-raised: #F8F8F6; /*  3 处 · bg 3（卡片） */
   --sc-surface-sunken: #F6F6F4; /*  2 处 · bg 2（凹陷区） */
-  --sc-surface-alt: #F4F4F2; /*  2 处 · bg 2（交替行） */
-  --sc-surface-dim: #F0F0EE; /*  1 处 · bg 1 */
+  --sc-surface-alt: #f7f7f5; /*  2 处 · bg 2（交替行） */
+  --sc-surface-dim: #f6f6f4; /*  1 处 · bg 1 */
   --sc-surface-high: #F9F9F8; /*  1 处 · bg 1 */
   --sc-surface-chip: #EAEAE8; /*  6 处 · bg 6（标签 / 胶囊） */
   --sc-surface-chip-strong: #E4E4E0; /*  3 处 · bg 3（胶囊按下） */

@@ -104,10 +104,10 @@ export const RiderBatterySwapMap: React.FC<RiderBatterySwapMapProps> = ({
             <div
               className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${
                 isLowBattery
-                  ? 'bg-red-100 text-red-600'
+                  ? 'bg-[#f7dcda] text-[#a01616]'
                   : batterySoc <= 40
-                  ? 'bg-amber-100 text-amber-700'
-                  : 'bg-emerald-100 text-emerald-700'
+                  ? 'bg-[#f7e9c9] text-[#8f4d00]'
+                  : 'bg-[#dfe9dc] text-[#244c35]'
               }`}
             >
               <BatteryCharging className="w-6 h-6 animate-pulse" />
@@ -120,16 +120,16 @@ export const RiderBatterySwapMap: React.FC<RiderBatterySwapMapProps> = ({
                 <span
                   className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                     isLowBattery
-                      ? 'bg-red-500 text-white'
+                      ? 'bg-[#ba1a1a] text-white'
                       : batterySoc <= 40
-                      ? 'bg-amber-500 text-white'
-                      : 'bg-emerald-600 text-white'
+                      ? 'bg-[#c26d00] text-white'
+                      : 'bg-[#2b593f] text-white'
                   }`}
                 >
                   {isLowBattery ? '低电告警' : batterySoc <= 40 ? '建议补能' : '电量充沛'}
                 </span>
               </div>
-              <p className="text-xs text-[#787774] mt-0.5">
+              <p className="text-xs text-[#71767b] mt-0.5">
                 当前电压 {batteryVoltage}V · 磷酸铁锂智能 BMS 实时在线
               </p>
             </div>
@@ -137,17 +137,17 @@ export const RiderBatterySwapMap: React.FC<RiderBatterySwapMapProps> = ({
 
           <div className="flex items-center gap-3">
             <div className="text-right">
-              <div className="text-2xl font-bold font-mono text-[#1a1a17]">
+              <div className="text-2xl font-bold tabular-nums text-[#1a1a17]">
                 {batterySoc}%
               </div>
-              <div className="text-xs text-[#787774]">
-                预计可骑行 ≈ <span className="font-bold text-emerald-700 font-mono">{estimatedKm} km</span>
+              <div className="text-xs text-[#71767b]">
+                预计可骑行 ≈ <span className="font-bold text-[#244c35] tabular-nums">{estimatedKm} km</span>
               </div>
             </div>
             <button
               type="button"
               onClick={handleSimulateSwap}
-              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-2xs"
+              className="px-3 py-1.5 rounded-lg bg-[#2b593f] hover:bg-[#244c35] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-2xs"
             >
               <Zap className="w-3.5 h-3.5" />
               <span>快速模拟换电</span>
@@ -162,10 +162,10 @@ export const RiderBatterySwapMap: React.FC<RiderBatterySwapMapProps> = ({
               style={{ width: `${batterySoc}%` }}
               className={`h-full rounded-full transition duration-500 ${
                 isLowBattery
-                  ? 'bg-red-500'
+                  ? 'bg-[#ba1a1a]'
                   : batterySoc <= 40
-                  ? 'bg-amber-500'
-                  : 'bg-emerald-500'
+                  ? 'bg-[#c26d00]'
+                  : 'bg-[#4d7a45]'
               }`}
             />
           </div>
@@ -176,12 +176,12 @@ export const RiderBatterySwapMap: React.FC<RiderBatterySwapMapProps> = ({
       <div className="bg-white border border-[#e3e2e0] rounded-xl p-4 shadow-2xs space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-emerald-600" />
+            <MapPin className="w-4 h-4 text-[#2b593f]" />
             <h3 className="text-sm font-bold text-[#1a1a17]">
               周边 1km 合作换电柜 (铁塔 / 哈啰)
             </h3>
           </div>
-          <span className="text-xs text-[#787774] font-mono">
+          <span className="text-xs text-[#71767b] tabular-nums">
             免押金直连网点
           </span>
         </div>
@@ -195,13 +195,13 @@ export const RiderBatterySwapMap: React.FC<RiderBatterySwapMapProps> = ({
                 onClick={() => setSelectedCabinetId(cab.id)}
                 className={`border rounded-xl p-3.5 space-y-3 transition cursor-pointer ${
                   isSelected
-                    ? 'border-emerald-500 bg-emerald-50/40 shadow-xs'
+                    ? 'border-[#4d7a45] bg-[#edf3ec]/40 shadow-xs'
                     : 'border-[#e8e7e4] bg-[#fafafa] hover:bg-[#f5f4f0]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-1">
                   <div>
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-stone-200 text-stone-800">
+                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#E2E2DF] text-[#37352F]">
                       {cab.brand}
                     </span>
                     <h4 className="text-xs font-bold text-[#1a1a17] mt-1">
@@ -209,33 +209,33 @@ export const RiderBatterySwapMap: React.FC<RiderBatterySwapMapProps> = ({
                     </h4>
                   </div>
                   {cab.isRecommendedWay && (
-                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 shrink-0 flex items-center gap-0.5">
+                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#dfe9dc] text-[#1f4230] shrink-0 flex items-center gap-0.5">
                       <Sparkles className="w-2.5 h-2.5" /> 顺路推荐
                     </span>
                   )}
                 </div>
 
-                <div className="text-[11px] text-[#787774] truncate">
+                <div className="text-[11px] text-[#71767b] truncate">
                   📍 {cab.address}
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-xs bg-white p-2 rounded-lg border border-[#ecebe8]">
                   <div>
-                    <span className="text-[10px] text-[#787774] block">满电电池可用</span>
-                    <span className="font-mono font-bold text-emerald-600 text-sm">
-                      {cab.availableBatteries} <span className="text-[10px] font-normal text-stone-400">/ {cab.totalSlots}</span>
+                    <span className="text-[10px] text-[#71767b] block">满电电池可用</span>
+                    <span className="tabular-nums font-bold text-[#2b593f] text-sm">
+                      {cab.availableBatteries} <span className="text-[10px] font-normal text-[#A8A6A1]">/ {cab.totalSlots}</span>
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-[#787774] block">空仓位可还</span>
-                    <span className="font-mono font-bold text-blue-600 text-sm">
+                    <span className="text-[10px] text-[#71767b] block">空仓位可还</span>
+                    <span className="tabular-nums font-bold text-[#1a4d88] text-sm">
                       {cab.emptySlots} 仓
                     </span>
                   </div>
                 </div>
 
                 <div className="pt-2 border-t border-[#ebeae7] flex items-center justify-between text-xs">
-                  <span className="font-mono text-[#787774] text-[11px]">
+                  <span className="tabular-nums text-[#71767b] text-[11px]">
                     距离 {cab.distanceMeters} 米
                   </span>
                   <button
@@ -244,9 +244,9 @@ export const RiderBatterySwapMap: React.FC<RiderBatterySwapMapProps> = ({
                       e.stopPropagation();
                       handleInsertWaySwap(cab);
                     }}
-                    className="px-2.5 py-1 rounded bg-stone-900 hover:bg-black text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-1 rounded bg-[#111827] hover:bg-black text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer"
                   >
-                    <Navigation className="w-3 h-3 text-emerald-400" />
+                    <Navigation className="w-3 h-3 text-[#7fae76]" />
                     <span>顺路一键导航</span>
                   </button>
                 </div>

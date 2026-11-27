@@ -67,14 +67,14 @@ export const UnifiedPageHeader: React.FC<UnifiedPageHeaderProps> = ({
     >
       <div className="w-full max-w-5xl mx-auto h-full flex items-center justify-between gap-2">
         {/* 左侧：返回按钮 + 标题 + 状态指示 + 可选等级徽章
-            返回键统一采用「消息」页模板：32×32 / 3px 圆角 / 白底 + #D3D1CB 边框 / #006494 图标 */}
+            返回键统一采用「消息」页模板：32×32 / 3px 圆角 / 白底 + #D3D1CB 边框 / #3f4a5b 图标 */}
         <div className="flex items-center gap-2 min-w-0 flex-1">
           <button
             type="button"
             onClick={handleBack}
             aria-label={backLabel}
             title={backLabel}
-            className="w-8 h-8 rounded-[3px] bg-white border border-[#D3D1CB] text-[#006494] hover:bg-slate-100 active:scale-95 transition-colors shadow-xs flex items-center justify-center shrink-0 cursor-pointer group"
+            className="w-8 h-8 rounded-[3px] bg-white border border-[#D3D1CB] text-[#3f4a5b] hover:bg-[#F6F6F4] active:scale-95 transition-colors shadow-xs flex items-center justify-center shrink-0 cursor-pointer group"
           >
             <ArrowLeft
               className="w-[18px] h-[18px] transition-transform group-hover:-translate-x-0.5"
@@ -92,7 +92,7 @@ export const UnifiedPageHeader: React.FC<UnifiedPageHeaderProps> = ({
               title={statusTitle || (statusTone === 'online' ? '服务在线' : '离线 / 访客态')}
               aria-label={statusTitle || (statusTone === 'online' ? '服务在线' : '离线 / 访客态')}
               className={`w-2 h-2 rounded-full shrink-0 ${
-                statusTone === 'online' ? 'bg-emerald-500' : 'bg-neutral-400'
+                statusTone === 'online' ? 'bg-[#4d7a45]' : 'bg-[#A8A6A1]'
               }`}
             />
             {titleBadge && <div className="min-w-0 shrink-0">{titleBadge}</div>}
@@ -159,16 +159,16 @@ export const UnifiedPageHeader: React.FC<UnifiedPageHeaderProps> = ({
             disabled={isRefreshing}
             aria-label={refreshTitle}
             title={refreshTitle}
-            className="relative w-8 h-8 rounded-[3px] bg-white border border-[#D3D1CB] text-[#1e293b] hover:bg-gray-50 shadow-xs flex items-center justify-center active:scale-95 transition-colors cursor-pointer disabled:opacity-60"
+            className="relative w-8 h-8 rounded-[3px] bg-white border border-[#D3D1CB] text-[#1a1a17] hover:bg-[#FCFCFB] shadow-xs flex items-center justify-center active:scale-95 transition-colors cursor-pointer disabled:opacity-60"
           >
             <RefreshCw
-              className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-emerald-600' : ''}`}
+              className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-[#2b593f]' : ''}`}
               strokeWidth={2}
             />
             {refreshBadge && !isRefreshing && (
               <span
                 aria-hidden="true"
-                className="absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-500 ring-2 ring-white"
+                className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#c26d00] ring-2 ring-white"
               />
             )}
           </button>
@@ -182,12 +182,12 @@ export const UnifiedPageHeader: React.FC<UnifiedPageHeaderProps> = ({
               notificationTitle ||
               (notificationOn ? '通知已开启（点击关闭）' : '通知已关闭（点击开启）')
             }
-            className="relative w-8 h-8 rounded-[3px] bg-white border border-[#D3D1CB] text-[#1e293b] hover:bg-gray-50 shadow-xs flex items-center justify-center active:scale-95 transition-colors cursor-pointer"
+            className="relative w-8 h-8 rounded-[3px] bg-white border border-[#D3D1CB] text-[#1a1a17] hover:bg-[#FCFCFB] shadow-xs flex items-center justify-center active:scale-95 transition-colors cursor-pointer"
           >
             {notificationOn ? (
               <Bell className="w-4 h-4" strokeWidth={2} />
             ) : (
-              <BellOff className="w-4 h-4 text-neutral-400" strokeWidth={2} />
+              <BellOff className="w-4 h-4 text-[#A8A6A1]" strokeWidth={2} />
             )}
           </button>
         </div>

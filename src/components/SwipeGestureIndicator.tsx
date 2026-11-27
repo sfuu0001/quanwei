@@ -30,18 +30,18 @@ export const SwipeGestureIndicator: React.FC<SwipeGestureIndicatorProps> = ({ fe
           <div
             className={`flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-xl shadow-2xl border transition-colors ${
               feedback.isBoundary
-                ? 'bg-neutral-900/90 border-amber-500/40 text-neutral-200'
-                : 'bg-neutral-950/92 border-blue-500/40 text-white'
+                ? 'bg-[#111827]/90 border-[#c26d00]/40 text-[#E2E2DF]'
+                : 'bg-[#001020]/92 border-[#1c5598]/40 text-white'
             }`}
           >
             {feedback.direction === 'right' ? (
-              <ChevronLeft className="w-4 h-4 text-blue-400 shrink-0 animate-pulse" />
+              <ChevronLeft className="w-4 h-4 text-[#7f9fc4] shrink-0 animate-pulse" />
             ) : null}
 
             {feedback.isBoundary ? (
-              <AlertCircle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <AlertCircle className="w-3.5 h-3.5 text-[#c99b3a] shrink-0" />
             ) : (
-              <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0 shadow-[0_0_8px_rgba(59,130,246,0.8)]" />
+              <span className="w-2 h-2 rounded-full bg-[#1c5598] shrink-0 shadow-[0_0_8px_rgba(59,130,246,0.8)]" />
             )}
 
             <span className="text-xs font-semibold tracking-wide whitespace-nowrap">
@@ -49,7 +49,7 @@ export const SwipeGestureIndicator: React.FC<SwipeGestureIndicatorProps> = ({ fe
             </span>
 
             {feedback.direction === 'left' ? (
-              <ChevronRight className="w-4 h-4 text-blue-400 shrink-0 animate-pulse" />
+              <ChevronRight className="w-4 h-4 text-[#7f9fc4] shrink-0 animate-pulse" />
             ) : null}
           </div>
         </motion.div>

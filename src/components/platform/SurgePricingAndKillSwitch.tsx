@@ -140,7 +140,7 @@ export const SurgePricingAndKillSwitch: React.FC<SurgePricingAndKillSwitchProps>
       <div
         className={`border rounded-xl p-4 transition shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
           isGlobalKillSwitchActive
-            ? 'bg-red-50 border-red-300 text-red-900'
+            ? 'bg-[#fdf0ef] border-[#e5aba6] text-[#66100d]'
             : 'bg-white border-[#e3e2e0]'
         }`}
       >
@@ -148,8 +148,8 @@ export const SurgePricingAndKillSwitch: React.FC<SurgePricingAndKillSwitchProps>
           <div
             className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
               isGlobalKillSwitchActive
-                ? 'bg-red-600 text-white animate-pulse'
-                : 'bg-stone-100 text-stone-700'
+                ? 'bg-[#a01616] text-white animate-pulse'
+                : 'bg-[#F6F6F4] text-[#5A5854]'
             }`}
           >
             <AlertOctagon className="w-6 h-6" />
@@ -160,12 +160,12 @@ export const SurgePricingAndKillSwitch: React.FC<SurgePricingAndKillSwitchProps>
                 全域突发公共事件应急熔断中枢 (Kill-Switch)
               </h3>
               {isGlobalKillSwitchActive && (
-                <span className="px-2 py-0.5 rounded bg-red-600 text-white text-[11px] font-bold animate-ping">
+                <span className="px-2 py-0.5 rounded bg-[#a01616] text-white text-[11px] font-bold animate-ping">
                   熔断已生效
                 </span>
               )}
             </div>
-            <p className="text-xs text-[#787774] mt-0.5">
+            <p className="text-xs text-[#71767b] mt-0.5">
               适用于突发台风暴雨防汛、区域城管清场管制或重大公卫突发事件的一键关停与降级保活
             </p>
           </div>
@@ -175,7 +175,7 @@ export const SurgePricingAndKillSwitch: React.FC<SurgePricingAndKillSwitchProps>
           <button
             type="button"
             onClick={() => setIsFoodRecallModalOpen(true)}
-            className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-black text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-2xs"
+            className="px-3 py-1.5 rounded-lg bg-[#c26d00] hover:bg-[#a85b00] text-black text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-2xs"
           >
             <Flame className="w-4 h-4" />
             <span>批次食材全网秒级召回</span>
@@ -186,8 +186,8 @@ export const SurgePricingAndKillSwitch: React.FC<SurgePricingAndKillSwitchProps>
             onClick={handleToggleGlobalKillSwitch}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs ${
               isGlobalKillSwitchActive
-                ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                : 'bg-red-600 hover:bg-red-700 text-white'
+                ? 'bg-[#2b593f] hover:bg-[#244c35] text-white'
+                : 'bg-[#a01616] hover:bg-[#881313] text-white'
             }`}
           >
             <Power className="w-4 h-4" />
@@ -200,10 +200,10 @@ export const SurgePricingAndKillSwitch: React.FC<SurgePricingAndKillSwitchProps>
       <div className="bg-white border border-[#e3e2e0] rounded-xl p-4 shadow-2xs space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Zap className="w-5 h-5 text-orange-500" />
+            <Zap className="w-5 h-5 text-[#c26d00]" />
             <h3 className="text-sm font-bold text-[#1a1a17]">核心商圈网格动态运价与暴雨天气调节</h3>
           </div>
-          <span className="text-xs text-[#787774] font-mono">
+          <span className="text-xs text-[#71767b] tabular-nums">
             动态浮动范围: ¥0.0 ~ ¥15.0
           </span>
         </div>
@@ -213,14 +213,14 @@ export const SurgePricingAndKillSwitch: React.FC<SurgePricingAndKillSwitchProps>
             <div
               key={zone.id}
               className={`border rounded-xl p-3.5 space-y-3 ${
-                zone.isRainActive ? 'border-blue-300 bg-blue-50/40' : 'border-[#e8e7e4] bg-[#fafafa]'
+                zone.isRainActive ? 'border-[#adc4dd] bg-[#eef3fa]/40' : 'border-[#e8e7e4] bg-[#fafafa]'
               }`}
             >
               <div className="flex items-center justify-between">
                 <h4 className="text-xs font-bold text-[#1a1a17]">{zone.zoneName}</h4>
                 <span
                   className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                    zone.isRainActive ? 'bg-blue-200 text-blue-900' : 'bg-stone-200 text-stone-700'
+                    zone.isRainActive ? 'bg-[#c9d8ec] text-[#113258]' : 'bg-[#E2E2DF] text-[#5A5854]'
                   }`}
                 >
                   {zone.statusText}
@@ -229,23 +229,23 @@ export const SurgePricingAndKillSwitch: React.FC<SurgePricingAndKillSwitchProps>
 
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="bg-white p-2 rounded-lg border border-[#ebeae7]">
-                  <span className="text-[11px] text-[#787774] block">附加溢价运费</span>
+                  <span className="text-[11px] text-[#71767b] block">附加溢价运费</span>
                   <div className="flex items-center justify-between mt-1">
-                    <span className="font-mono font-bold text-orange-600">
+                    <span className="tabular-nums font-bold text-[#a85b00]">
                       +¥{zone.currentSurgeFee.toFixed(1)}
                     </span>
                     <div className="flex items-center gap-1">
                       <button
                         type="button"
                         onClick={() => handleUpdateZoneFee(zone.id, -1)}
-                        className="w-5 h-5 rounded bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold flex items-center justify-center cursor-pointer"
+                        className="w-5 h-5 rounded bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] font-bold flex items-center justify-center cursor-pointer"
                       >
                         -
                       </button>
                       <button
                         type="button"
                         onClick={() => handleUpdateZoneFee(zone.id, +1)}
-                        className="w-5 h-5 rounded bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold flex items-center justify-center cursor-pointer"
+                        className="w-5 h-5 rounded bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] font-bold flex items-center justify-center cursor-pointer"
                       >
                         +
                       </button>
@@ -254,8 +254,8 @@ export const SurgePricingAndKillSwitch: React.FC<SurgePricingAndKillSwitchProps>
                 </div>
 
                 <div className="bg-white p-2 rounded-lg border border-[#ebeae7]">
-                  <span className="text-[11px] text-[#787774] block">骑手每单加补</span>
-                  <div className="mt-1 font-mono font-bold text-emerald-600">
+                  <span className="text-[11px] text-[#71767b] block">骑手每单加补</span>
+                  <div className="mt-1 tabular-nums font-bold text-[#2b593f]">
                     +¥{zone.riderIncentiveBonus.toFixed(1)}
                   </div>
                 </div>
@@ -267,8 +267,8 @@ export const SurgePricingAndKillSwitch: React.FC<SurgePricingAndKillSwitchProps>
                   onClick={() => handleToggleRainMode(zone.id)}
                   className={`w-full py-1.5 rounded text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer ${
                     zone.isRainActive
-                      ? 'bg-blue-600 text-white hover:bg-blue-700'
-                      : 'bg-white border border-[#d3d1cb] text-blue-700 hover:bg-blue-50'
+                      ? 'bg-[#1a4d88] text-white hover:bg-[#174578]'
+                      : 'bg-white border border-[#d3d1cb] text-[#174578] hover:bg-[#eef3fa]'
                   }`}
                 >
                   <CloudRain className="w-3.5 h-3.5" />
@@ -283,14 +283,14 @@ export const SurgePricingAndKillSwitch: React.FC<SurgePricingAndKillSwitchProps>
       {/* 食材批次全网秒级下架召回弹窗 */}
       {isFoodRecallModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-red-200 space-y-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-[#f0c9c6] space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#f7dcda] text-[#a01616] flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
                 <h3 className="text-base font-bold text-[#1a1a17]">食品安全全网秒级下架召回</h3>
-                <p className="text-xs text-[#787774]">一键同步全网所有餐车收银端与食客点单小程序</p>
+                <p className="text-xs text-[#71767b]">一键同步全网所有餐车收银端与食客点单小程序</p>
               </div>
             </div>
 
@@ -301,7 +301,7 @@ export const SurgePricingAndKillSwitch: React.FC<SurgePricingAndKillSwitchProps>
                   type="text"
                   value={recallDishName}
                   onChange={(e) => setRecallDishName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#d3d1cb] bg-[#fbfbfa] text-xs font-medium"
+                  className="w-full px-3 py-2 rounded-lg border border-[#d3d1cb] bg-[#fcfcfb] text-xs font-medium"
                 />
               </div>
               <div>
@@ -310,10 +310,10 @@ export const SurgePricingAndKillSwitch: React.FC<SurgePricingAndKillSwitchProps>
                   type="text"
                   value={recallBatchCode}
                   onChange={(e) => setRecallBatchCode(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#d3d1cb] bg-[#fbfbfa] text-xs font-mono"
+                  className="w-full px-3 py-2 rounded-lg border border-[#d3d1cb] bg-[#fcfcfb] text-xs tabular-nums"
                 />
               </div>
-              <div className="p-3 bg-red-50 rounded-lg border border-red-100 text-red-800 text-[11px]">
+              <div className="p-3 bg-[#fdf0ef] rounded-lg border border-[#f7dcda] text-[#751010] text-[11px]">
                 ⚠️ 确认后，全城流动餐车将立即禁用包含该批次原料的菜品下单，并在后厨 KDS 拦截出单！
               </div>
             </div>
@@ -329,7 +329,7 @@ export const SurgePricingAndKillSwitch: React.FC<SurgePricingAndKillSwitchProps>
               <button
                 type="button"
                 onClick={handleExecuteRecall}
-                className="px-4 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#a01616] hover:bg-[#881313] text-white text-xs font-bold cursor-pointer"
               >
                 立即全网执行下架召回
               </button>

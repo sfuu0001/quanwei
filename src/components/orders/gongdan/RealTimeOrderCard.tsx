@@ -295,7 +295,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
             times: [0, 0.2, 0.75, 1]
           }}
           onAnimationComplete={() => setIsFlashVisible(false)}
-          className="absolute inset-y-0 w-36 bg-gradient-to-r from-transparent via-emerald-400/25 to-transparent -skew-x-25 pointer-events-none z-30"
+          className="absolute inset-y-0 w-36 bg-gradient-to-r from-transparent via-[#7fae76]/25 to-transparent -skew-x-25 pointer-events-none z-30"
         />
       )}
 
@@ -303,7 +303,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
         /* 折叠状态 (Collapsed State): 紧凑高密度表单行，含缩略图、双行信息、状态胶囊、环形进度与右侧金额 */
         <div
           onClick={() => onToggleExpand(orderKey)}
-          className={`px-3.5 ${idx === 0 ? 'py-[11px] pl-[14px] rounded-[6px]' : 'py-2.5'} flex items-center justify-between gap-2.5 bg-white hover:bg-[#fafaf8] transition-colors cursor-pointer select-none group`}
+          className={`px-3.5 ${idx === 0 ? 'py-[11px] pl-[14px] rounded-[6px]' : 'py-2.5'} flex items-center justify-between gap-2.5 bg-white hover:bg-[#fcfcfb] transition-colors cursor-pointer select-none group`}
           title="点击整行任意区域展开订单详情"
         >
           {/* 左侧：缩略图 + 双行信息 */}
@@ -318,7 +318,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
             }}
             className="flex items-center gap-2.5 min-w-0 flex-1"
           >
-            <div className="relative w-9 h-9 rounded-lg overflow-hidden bg-[#f4f4f2] border border-[#e8e8e3] shrink-0">
+            <div className="relative w-9 h-9 rounded-lg overflow-hidden bg-[#f7f7f5] border border-[#e8e8e3] shrink-0">
               <img
                 src={getDishImage(order.items?.[0])}
                 alt={order.storeName || '餐品'}
@@ -327,12 +327,12 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
               <span
                 className={`absolute bottom-0.5 right-0.5 w-2 h-2 rounded-full ring-1 ring-white ${
                   isDelivered
-                    ? 'bg-emerald-500'
+                    ? 'bg-[#4d7a45]'
                     : isRefunded
-                    ? 'bg-rose-500'
+                    ? 'bg-[#ba1a1a]'
                     : isEnRoute
-                    ? 'bg-sky-500'
-                    : 'bg-amber-500'
+                    ? 'bg-[#1c5598]'
+                    : 'bg-[#c26d00]'
                 }`}
               />
             </div>
@@ -346,7 +346,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                 </span>
               </div>
               <div className="flex items-center gap-1.5 text-[11px] leading-tight mt-0.5 truncate">
-                <span className="relative inline-flex items-center overflow-hidden font-semibold text-[#0284c7] truncate">
+                <span className="relative inline-flex items-center overflow-hidden font-semibold text-[#3f4a5b] truncate">
                   {isDineIn ? (
                     order.tableCode ? `堂食·${order.tableCode}` : '堂食'
                   ) : isPickup ? (
@@ -373,8 +373,8 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                     </>
                   )}
                 </span>
-                <span className="text-[#cbd5e1]">|</span>
-                <span className="text-[#64748b] tabular-nums shrink-0">
+                <span className="text-[#d3d1cb]">|</span>
+                <span className="text-[#71767b] tabular-nums shrink-0">
                   {order.createdAtText || order.time || (order.createdTime ? String(order.createdTime).slice(0, 5) : '—')}
                 </span>
               </div>
@@ -394,12 +394,12 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
               }}
               className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border shrink-0 ${
                 isDelivered
-                  ? 'bg-[#ecfdf5] text-[#059669] border-[#a7f3d0]'
+                  ? 'bg-[#edf3ec] text-[#2b593f] border-[#c4dcbc]'
                   : isRefunded
-                  ? 'bg-[#fef2f2] text-[#dc2626] border-[#fecaca]'
+                  ? 'bg-[#fdf0ef] text-[#a01616] border-[#f0c9c6]'
                   : isEnRoute
-                  ? 'bg-[#f0f9ff] text-[#0284c7] border-[#bae6fd]'
-                  : 'bg-[#fffdf5] text-[#b45309] border-[#fde68a]'
+                  ? 'bg-[#f0f9ff] text-[#3f4a5b] border-[#c9d8ec]'
+                  : 'bg-[#fffdf5] text-[#b45309] border-[#ecd9a8]'
               }`}
             >
               <StatusIcon className="w-3.5 h-3.5 shrink-0 stroke-[1.8]" />
@@ -420,10 +420,10 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                 }}
                 className="flex items-center gap-1 shrink-0"
               >
-                <span className="w-3.5 h-3.5 rounded-full border border-emerald-300 flex items-center justify-center">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span className="w-3.5 h-3.5 rounded-full border border-[#a3c79a] flex items-center justify-center">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45]" />
                 </span>
-                <Check className="w-4 h-4 text-emerald-600 stroke-[2.5]" />
+                <Check className="w-4 h-4 text-[#2b593f] stroke-[2.5]" />
               </motion.div>
             ) : (
               <div className="flex items-center gap-1 shrink-0">
@@ -436,7 +436,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                       cy="10"
                       r="7.5"
                       fill="none"
-                      stroke="#e2e8f0"
+                      stroke="#e2e2df"
                       strokeWidth="2.2"
                     />
                     {/* 注入轨迹动态高亮弧段 */}
@@ -446,7 +446,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                       cy="10"
                       r="7.5"
                       fill="none"
-                      stroke={isEnRoute ? '#0284c7' : '#ea580c'}
+                      stroke={isEnRoute ? '#3f4a5b' : '#a85b00'}
                       strokeWidth="2.4"
                       strokeLinecap="round"
                       strokeDasharray={2 * Math.PI * 7.5}
@@ -472,7 +472,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                     damping: 20,
                     delay: Math.min(idx * 0.03 + 0.08, 0.22),
                   }}
-                  className="text-[12px] font-black tabular-nums tracking-tight text-[#1e293b]"
+                  className="text-[12px] font-black tabular-nums tracking-tight text-[#1a1a17]"
                 >
                   {isEnRoute ? `${progressPct}%` : `${Math.min(stepIndex, 3)}/3`}
                 </motion.span>
@@ -496,7 +496,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                   ease: [0.16, 1, 0.3, 1],
                   delay: Math.min(idx * 0.10, 0.5) + 0.10,
                 }}
-                className="text-[10px] font-semibold text-[#059669] leading-tight"
+                className="text-[10px] font-semibold text-[#2b593f] leading-tight"
               >
                 {isDelivered ? '已闭环' : isDineIn ? '堂食' : isPickup ? '自提' : `${progressPct}%`}
               </motion.div>
@@ -531,7 +531,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
               <button
                 type="button"
                 onClick={handleToggleMenu}
-                className={`inline-flex items-center whitespace-nowrap bg-[#f4f4f2] hover:bg-[#eaeae6] active:scale-98 text-[#4b4b44] text-[11px] tabular-nums px-2 py-0.5 rounded-custom border transition cursor-pointer select-none group ${
+                className={`inline-flex items-center whitespace-nowrap bg-[#f7f7f5] hover:bg-[#eaeae6] active:scale-98 text-[#4b4b44] text-[11px] tabular-nums px-2 py-0.5 rounded-custom border transition cursor-pointer select-none group ${
                   isOrderNoMenuOpen ? 'border-black ring-1 ring-black/10 bg-white text-black shadow-2xs' : 'border-[#e5e7eb]'
                 }`}
                 title="悬停或点击展开完整订单号与链路凭证"
@@ -565,16 +565,16 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                         <Hash className="w-3.5 h-3.5 text-obsidian" />
                         <span className="text-xs font-black text-obsidian tracking-tight">完整订单档案凭证</span>
                       </div>
-                      <span className="inline-flex items-center whitespace-nowrap bg-[#f4f4f2] text-[#60605a] text-[10px] px-2 py-0.5 rounded-custom font-medium border border-[#e5e7eb]">
+                      <span className="inline-flex items-center whitespace-nowrap bg-[#f7f7f5] text-[#60605a] text-[10px] px-2 py-0.5 rounded-custom font-medium border border-[#e5e7eb]">
                         {order.channel === 'dine_in' ? '堂食现制' : order.channel === 'pickup' ? '自提取餐' : '极速专送'}
                       </span>
                     </div>
 
                     {/* 完整业务订单号展示与复制 */}
                     <div className="py-2.5 space-y-1.5">
-                      <div className="flex items-center justify-between text-[10px] text-[#787770] font-semibold">
+                      <div className="flex items-center justify-between text-[10px] text-[#71767b] font-semibold">
                         <span>完整业务订单号</span>
-                        <span className="tabular-nums text-[9.5px] text-[#059669] bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">
+                        <span className="tabular-nums text-[9.5px] text-[#2b593f] bg-[#edf3ec] px-1.5 py-0.2 rounded border border-[#c4dcbc]">
                           可追溯
                         </span>
                       </div>
@@ -585,13 +585,13 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                         <button
                           type="button"
                           onClick={() => copyToClipboard(fullOrderNo, 'fullOrderNo', '完整订单号')}
-                          className="px-2 py-1 rounded-md bg-white border border-[#dcdcd8] text-[#55554f] hover:text-black hover:bg-neutral-50 active:scale-95 transition cursor-pointer shrink-0 flex items-center gap-1 text-[10.5px] font-bold shadow-2xs"
+                          className="px-2 py-1 rounded-md bg-white border border-[#dcdcd8] text-[#55554f] hover:text-black hover:bg-[#FCFCFB] active:scale-95 transition cursor-pointer shrink-0 flex items-center gap-1 text-[10.5px] font-bold shadow-2xs"
                           title="一键复制完整订单号"
                         >
                           {copiedKey === 'fullOrderNo' ? (
                             <>
-                              <Check className="w-3 h-3 text-emerald-600" />
-                              <span className="text-emerald-700 text-[10px]">已复制</span>
+                              <Check className="w-3 h-3 text-[#2b593f]" />
+                              <span className="text-[#244c35] text-[10px]">已复制</span>
                             </>
                           ) : (
                             <>
@@ -606,35 +606,35 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                     {/* 关联流水号与食客 UID */}
                     <div className="py-2.5 space-y-1.5 text-[10.5px]">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[#787770] shrink-0 font-medium">系统流水号:</span>
+                        <span className="text-[#71767b] shrink-0 font-medium">系统流水号:</span>
                         <div className="flex items-center gap-1 min-w-0">
-                          <span className="tabular-nums text-[10px] text-[#40403c] truncate max-w-[150px] select-all bg-[#fafaf8] px-1.5 py-0.5 rounded border border-[#ecece8]">
+                          <span className="tabular-nums text-[10px] text-[#40403c] truncate max-w-[150px] select-all bg-[#fcfcfb] px-1.5 py-0.5 rounded border border-[#ecece8]">
                             {cloudTraceId}
                           </span>
                           <button
                             type="button"
                             onClick={() => copyToClipboard(cloudTraceId, 'cloudTraceId', '系统流水号')}
-                            className="text-[#787770] hover:text-black p-0.5 rounded cursor-pointer"
+                            className="text-[#71767b] hover:text-black p-0.5 rounded cursor-pointer"
                             title="复制系统流水号"
                           >
-                            {copiedKey === 'cloudTraceId' ? <Check className="w-2.5 h-2.5 text-emerald-600" /> : <Copy className="w-2.5 h-2.5" />}
+                            {copiedKey === 'cloudTraceId' ? <Check className="w-2.5 h-2.5 text-[#2b593f]" /> : <Copy className="w-2.5 h-2.5" />}
                           </button>
                         </div>
                       </div>
 
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[#787770] shrink-0 font-medium">食客 UID:</span>
+                        <span className="text-[#71767b] shrink-0 font-medium">食客 UID:</span>
                         <div className="flex items-center gap-1 min-w-0">
-                          <span className="tabular-nums text-[10px] text-emerald-800 truncate max-w-[150px] select-all bg-[#edfcf6] px-1.5 py-0.5 rounded border border-[#bbf7d0]">
+                          <span className="tabular-nums text-[10px] text-[#1f4230] truncate max-w-[150px] select-all bg-[#edfcf6] px-1.5 py-0.5 rounded border border-[#c4dcbc]">
                             {fullUid}
                           </span>
                           <button
                             type="button"
                             onClick={() => copyToClipboard(fullUid, 'uid', '食客 UID')}
-                            className="text-[#787770] hover:text-black p-0.5 rounded cursor-pointer"
+                            className="text-[#71767b] hover:text-black p-0.5 rounded cursor-pointer"
                             title="复制完整食客 UID"
                           >
-                            {copiedKey === 'uid' ? <Check className="w-2.5 h-2.5 text-emerald-600" /> : <Copy className="w-2.5 h-2.5" />}
+                            {copiedKey === 'uid' ? <Check className="w-2.5 h-2.5 text-[#2b593f]" /> : <Copy className="w-2.5 h-2.5" />}
                           </button>
                         </div>
                       </div>
@@ -642,15 +642,15 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                       <div className="flex items-center justify-between text-[10px] text-[#8a8a82] pt-0.5">
                         <span>下单时间: {order.createdTime || '12:20:15'}</span>
                         {order.tableCode ? (
-                          <span className="tabular-nums font-bold text-amber-700 bg-amber-50 px-1.5 py-0.2 rounded border border-amber-200">
+                          <span className="tabular-nums font-bold text-[#8f4d00] bg-[#fdf6e3] px-1.5 py-0.2 rounded border border-[#ecd9a8]">
                             台位: {order.tableCode}桌
                           </span>
                         ) : order.pickupCode ? (
-                          <span className="tabular-nums font-bold text-teal-700 bg-teal-50 px-1.5 py-0.2 rounded border border-teal-200">
+                          <span className="tabular-nums font-bold text-[#174578] bg-[#eef3fa] px-1.5 py-0.2 rounded border border-[#c9d8ec]">
                             取餐码: #{order.pickupCode}
                           </span>
                         ) : (
-                          <span className="relative overflow-hidden inline-flex items-center font-bold text-sky-700 bg-sky-50 px-1.5 py-0.2 rounded border border-sky-200">
+                          <span className="relative overflow-hidden inline-flex items-center font-bold text-[#174578] bg-[#eef3fa] px-1.5 py-0.2 rounded border border-[#c9d8ec]">
                             <span>雷达专送</span>
                             <motion.span
                               aria-hidden="true"
@@ -681,8 +681,8 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                       >
                         {copiedKey === 'allInfo' ? (
                           <>
-                            <Check className="w-3 h-3 text-emerald-600" />
-                            <span className="text-emerald-700">已复制全量凭证</span>
+                            <Check className="w-3 h-3 text-[#2b593f]" />
+                            <span className="text-[#244c35]">已复制全量凭证</span>
                           </>
                         ) : (
                           <>
@@ -698,7 +698,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                           setIsOrderNoMenuOpen(false);
                           onTrackRadar(order);
                         }}
-                        className="py-1.5 px-3 rounded-lg bg-black hover:bg-neutral-800 text-white text-[10.5px] font-bold transition-colors cursor-pointer flex items-center gap-1 shadow-xs"
+                        className="py-1.5 px-3 rounded-lg bg-black hover:bg-[#37352F] text-white text-[10.5px] font-bold transition-colors cursor-pointer flex items-center gap-1 shadow-xs"
                       >
                         <span>雷达追踪</span>
                         <ExternalLink className="w-2.5 h-2.5" />
@@ -713,7 +713,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
           {/* 与非展开状态完全一致的右侧坐标轴垂直对齐按钮与信息布局 */}
           <div className="flex items-center gap-2 shrink-0">
             <span className={`relative overflow-hidden inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold tabular-nums border shrink-0 ${
-              isDineIn ? 'bg-amber-50/80 text-amber-800 border-amber-200' : isPickup ? 'bg-sky-50/80 text-sky-800 border-sky-200' : 'bg-emerald-50/80 text-emerald-800 border-emerald-200'
+              isDineIn ? 'bg-[#fdf6e3]/80 text-[#7a4200] border-[#ecd9a8]' : isPickup ? 'bg-[#eef3fa]/80 text-[#143c68] border-[#c9d8ec]' : 'bg-[#edf3ec]/80 text-[#1f4230] border-[#c4dcbc]'
             }`}>
               <span>{isDineIn ? (order.tableCode ? `${order.tableCode}桌` : '堂食座席') : isPickup ? `取餐 #${order.pickupCode || cleanOrderNo.slice(-4) || '8806'}` : '雷达专送'}</span>
               {!isDineIn && !isPickup && (
@@ -739,7 +739,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
             <button
               type="button"
               onClick={() => onToggleExpand(orderKey)}
-              className="w-5 h-5 rounded-full bg-[#f4f4f2] hover:bg-black hover:text-white transition flex items-center justify-center text-[#787770] cursor-pointer shadow-2xs"
+              className="w-5 h-5 rounded-full bg-[#f7f7f5] hover:bg-black hover:text-white transition flex items-center justify-center text-[#71767b] cursor-pointer shadow-2xs"
               title="点击收起卡片为折叠状态"
             >
               <ChevronUp className="w-3 h-3 transition-transform hover:scale-110" />
@@ -753,7 +753,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
         <div className="flex items-center justify-between pb-3 border-b border-[#f2f2ee] gap-2">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             <div className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 shadow-2xs border ${
-              isDineIn ? 'bg-[#fffbeb] border-[#fde68a] text-[#b45309]' : isPickup ? 'bg-[#f0f9ff] border-[#bae6fd] text-[#0369a1]' : 'bg-[#ecfdf5] border-[#a7f3d0] text-[#047857]'
+              isDineIn ? 'bg-[#fdf6e3] border-[#ecd9a8] text-[#b45309]' : isPickup ? 'bg-[#f0f9ff] border-[#c9d8ec] text-[#35404e]' : 'bg-[#edf3ec] border-[#c4dcbc] text-[#244c35]'
             }`}>
               {isDineIn ? <UtensilsCrossed className="w-3.5 h-3.5" /> : isPickup ? <QrCode className="w-3.5 h-3.5" /> : <Truck className="w-3.5 h-3.5" />}
             </div>
@@ -763,7 +763,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
               </span>
               <p className="text-[10.5px] text-[#888880] flex items-center gap-1 mt-0.5 truncate">
                 <span>{order.distance || (isDineIn ? '前厅堂食台位' : isPickup ? '恒温自提档' : '极速雷达专送')}</span>
-                <span className="inline-block w-1 h-1 rounded-full bg-[#d1d5db]" />
+                <span className="inline-block w-1 h-1 rounded-full bg-[#d3d1cb]" />
                 <span>{isDineIn ? `${order.tableCode || '--'}号位专递` : isPickup ? '凭码核销' : '专线直达'}</span>
               </p>
             </div>
@@ -774,14 +774,14 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
             <span
               className={`inline-flex items-center gap-1.5 font-bold px-2.5 py-0.5 rounded-full text-[10.5px] shrink-0 whitespace-nowrap shadow-2xs transition duration-slow ${
                 isStatusRecentlyUpdated
-                  ? 'bg-emerald-50 text-emerald-900 border border-emerald-300 ring-2 ring-emerald-400/50 shadow-xs'
+                  ? 'bg-[#edf3ec] text-[#1a3b29] border border-[#a3c79a] ring-2 ring-[#7fae76]/50 shadow-xs'
                   : isDelivered
-                  ? 'bg-[#ecfdf5] text-[#059669] border-[#a7f3d0]'
+                  ? 'bg-[#edf3ec] text-[#2b593f] border-[#c4dcbc]'
                   : isRefunded
-                  ? 'bg-[#fef2f2] text-[#dc2626] border-[#fecaca]'
+                  ? 'bg-[#fdf0ef] text-[#a01616] border-[#f0c9c6]'
                   : isEnRoute
-                  ? 'bg-[#f0f9ff] text-[#0284c7] border-[#bae6fd]'
-                  : 'bg-[#fffdf5] text-[#b45309] border-[#fde68a]'
+                  ? 'bg-[#f0f9ff] text-[#3f4a5b] border-[#c9d8ec]'
+                  : 'bg-[#fffdf5] text-[#b45309] border-[#ecd9a8]'
               }`}
               title={isStatusRecentlyUpdated ? '订单状态刚刚更新 · 实时同步中' : undefined}
             >
@@ -791,24 +791,24 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                 <span
                   className={`text-[9.5px] tabular-nums font-bold pl-1 border-l ${
                     isDelivered
-                      ? 'border-emerald-200/90 text-emerald-700'
+                      ? 'border-[#c4dcbc]/90 text-[#244c35]'
                       : isEnRoute
-                      ? 'border-sky-200/90 text-sky-700'
-                      : 'border-amber-200/90 text-[#b45309]'
+                      ? 'border-[#c9d8ec]/90 text-[#174578]'
+                      : 'border-[#ecd9a8]/90 text-[#b45309]'
                   }`}
                 >
                   {progressPct}%
                 </span>
               )}
               {isStatusRecentlyUpdated && (
-                <span className="text-[9px] font-black text-emerald-700 bg-emerald-100/90 px-1 py-0.2 rounded-full leading-none animate-pulse">
+                <span className="text-[9px] font-black text-[#244c35] bg-[#dfe9dc]/90 px-1 py-0.2 rounded-full leading-none animate-pulse">
                   刚刚更新
                 </span>
               )}
             </span>
 
             {/* 高质感金额微胶囊 */}
-            <div className="inline-flex items-baseline gap-0.5 bg-[#fbfbfa] px-2 py-0.5 rounded-lg border border-[#e8e8e4] shadow-2xs font-amount">
+            <div className="inline-flex items-baseline gap-0.5 bg-[#fcfcfb] px-2 py-0.5 rounded-lg border border-[#e8e8e4] shadow-2xs font-amount">
               <span className="text-[10px] text-[#888880] font-medium">¥</span>
               <span className="text-sm font-bold text-obsidian tracking-tight">
                 {Number(order.totalAmount ?? 0).toFixed(2)}
@@ -820,37 +820,37 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
         {/* 取餐核对码块：自提/堂食在进行中或已完成时展示，实时订阅核销 */}
         {(isPickup || isDineIn) && !isRefunded && (isCooking || isReady || isDelivered) && (
           <div className="px-3.5 py-2.5 border-t border-[#f2f2ee]">
-            <div className="flex items-center gap-3 bg-[#fafaf8] border border-[#e8e8e4] rounded-xl px-3 py-2.5">
+            <div className="flex items-center gap-3 bg-[#fcfcfb] border border-[#e8e8e4] rounded-xl px-3 py-2.5">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5 mb-1 flex-wrap">
                   <span className="text-[11px] font-bold text-[#707068]">取餐核对码</span>
                   {effectiveVerifiedAt ? (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#059669] bg-[#ecfdf5] border border-[#a7f3d0] px-1.5 py-0.2 rounded-full">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#2b593f] bg-[#edf3ec] border border-[#c4dcbc] px-1.5 py-0.2 rounded-full">
                       已核对 ✓
                     </span>
                   ) : (
                     <span className="text-[10px] text-[#a3a39c]">取餐时向店员出示此码</span>
                   )}
                   {order.paymentSettlement === 'offline_pending' && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.2 rounded-full whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#8f4d00] bg-[#fdf6e3] border border-[#ecd9a8] px-1.5 py-0.2 rounded-full whitespace-nowrap">
                       到店支付 · 待商家核对收款
                     </span>
                   )}
                   {order.paymentSettlement === 'offline_confirmed' && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#059669] bg-[#ecfdf5] border border-[#a7f3d0] px-1.5 py-0.2 rounded-full whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#2b593f] bg-[#edf3ec] border border-[#c4dcbc] px-1.5 py-0.2 rounded-full whitespace-nowrap">
                       已收款 ✓
                     </span>
                   )}
                 </div>
                 <div
-                  className={`font-mono text-2xl font-bold tracking-[0.25em] text-[#111827] ${
+                  className={`tabular-nums text-2xl font-bold tracking-[0.25em] text-[#111827] ${
                     effectiveVerifiedAt ? 'line-through opacity-60' : ''
                   }`}
                 >
                   {displayCode}
                 </div>
                 {effectiveVerifiedAt && (
-                  <div className="text-[10px] text-[#059669] mt-0.5 tabular-nums">
+                  <div className="text-[10px] text-[#2b593f] mt-0.5 tabular-nums">
                     已于 {effectiveVerifiedAt} 核对
                   </div>
                 )}
@@ -858,7 +858,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
               <button
                 type="button"
                 onClick={() => copyToClipboard(displayCode, `pickup-verify-${order.id || cleanOrderNo}`, '取餐核对码')}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-[#dcdcd8] text-[#55554f] hover:text-black hover:bg-neutral-50 active:scale-95 transition cursor-pointer text-[10.5px] font-bold shadow-2xs shrink-0"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-[#dcdcd8] text-[#55554f] hover:text-black hover:bg-[#FCFCFB] active:scale-95 transition cursor-pointer text-[10.5px] font-bold shadow-2xs shrink-0"
                 title="复制取餐核对码"
               >
                 <Copy className="w-3 h-3" />
@@ -872,36 +872,36 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
         {renderHorizontalSteps(order, stepIndex)}
 
         {/* Zone 2: 后厨心跳 / 履约状态微组件 */}
-        <div className="mt-2.5 flex items-center justify-between gap-2 bg-[#fafaf8] border border-[#e8e8e4] rounded-xl px-2.5 py-1.5 transition-colors">
+        <div className="mt-2.5 flex items-center justify-between gap-2 bg-[#fcfcfb] border border-[#e8e8e4] rounded-xl px-2.5 py-1.5 transition-colors">
           <div className="flex items-center gap-2 min-w-0 flex-1">
             {/* 状态呼吸微章 */}
             {isDelivered ? (
               <button
                 type="button"
                 onClick={() => setIsKitchenLogOpen((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ecfdf5] border border-[#a7f3d0] text-[#059669] text-[10.5px] font-bold cursor-pointer hover:border-[#6ee7b7] hover:shadow-2xs active:scale-95 transition shrink-0"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#edf3ec] border border-[#c4dcbc] text-[#2b593f] text-[10.5px] font-bold cursor-pointer hover:border-[#a3c79a] hover:shadow-2xs active:scale-95 transition shrink-0"
                 title="点击打开/收起履约时序与交付日志"
               >
                 <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.8]" />
                 <span>妥投已送达</span>
-                <ChevronRight className={`w-3 h-3 text-[#059669]/70 transition-transform duration-normal ${isKitchenLogOpen ? 'rotate-90' : ''}`} />
+                <ChevronRight className={`w-3 h-3 text-[#2b593f]/70 transition-transform duration-normal ${isKitchenLogOpen ? 'rotate-90' : ''}`} />
               </button>
             ) : isRefunded ? (
               <button
                 type="button"
                 onClick={() => setIsKitchenLogOpen((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fef2f2] border border-[#fecaca] text-[#dc2626] text-[10.5px] font-bold cursor-pointer hover:border-rose-300 hover:shadow-2xs active:scale-95 transition shrink-0"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fdf0ef] border border-[#f0c9c6] text-[#a01616] text-[10.5px] font-bold cursor-pointer hover:border-[#e5aba6] hover:shadow-2xs active:scale-95 transition shrink-0"
                 title="点击查看退单详情"
               >
                 <RotateCcw className="w-3.5 h-3.5 stroke-[1.8]" />
                 <span>已退款关闭</span>
-                <ChevronRight className={`w-3 h-3 text-[#dc2626]/70 transition-transform duration-normal ${isKitchenLogOpen ? 'rotate-90' : ''}`} />
+                <ChevronRight className={`w-3 h-3 text-[#a01616]/70 transition-transform duration-normal ${isKitchenLogOpen ? 'rotate-90' : ''}`} />
               </button>
             ) : isReady ? (
               <button
                 type="button"
                 onClick={() => setIsKitchenLogOpen((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fffdf5] border border-[#fde68a] text-[#b45309] text-[10.5px] font-bold cursor-pointer hover:border-[#fcd34d] hover:shadow-2xs active:scale-95 transition shrink-0"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fffdf5] border border-[#ecd9a8] text-[#b45309] text-[10.5px] font-bold cursor-pointer hover:border-[#dcbd7e] hover:shadow-2xs active:scale-95 transition shrink-0"
                 title="点击打开/收起智能保温柜出餐时序抽屉"
               >
                 <Package className="w-3.5 h-3.5 stroke-[1.8]" />
@@ -912,18 +912,18 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
               <button
                 type="button"
                 onClick={() => setIsKitchenLogOpen((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f0f9ff] border border-[#bae6fd] text-[#0284c7] text-[10.5px] font-bold cursor-pointer hover:border-[#7dd3fc] hover:shadow-2xs active:scale-95 transition shrink-0"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f0f9ff] border border-[#c9d8ec] text-[#3f4a5b] text-[10.5px] font-bold cursor-pointer hover:border-[#7dd3fc] hover:shadow-2xs active:scale-95 transition shrink-0"
                 title="点击打开/收起专送骑手配送日志"
               >
                 <Truck className="w-3.5 h-3.5 stroke-[1.8]" />
                 <span>骑手极速配送中</span>
-                <ChevronRight className={`w-3 h-3 text-[#0284c7]/70 transition-transform duration-normal ${isKitchenLogOpen ? 'rotate-90' : ''}`} />
+                <ChevronRight className={`w-3 h-3 text-[#3f4a5b]/70 transition-transform duration-normal ${isKitchenLogOpen ? 'rotate-90' : ''}`} />
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => setIsKitchenLogOpen((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fffdf5] border border-[#fde68a] text-[#b45309] text-[10.5px] font-bold cursor-pointer hover:border-[#fcd34d] hover:shadow-2xs active:scale-95 transition shrink-0"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fffdf5] border border-[#ecd9a8] text-[#b45309] text-[10.5px] font-bold cursor-pointer hover:border-[#dcbd7e] hover:shadow-2xs active:scale-95 transition shrink-0"
                 title="点击打开/收起后厨调度与出餐时序抽屉"
               >
                 <Flame className="w-3.5 h-3.5 stroke-[1.8]" />
@@ -950,10 +950,10 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
           <button
             type="button"
             onClick={() => setIsKitchenLogOpen(true)}
-            className="inline-flex items-center gap-1 text-[10px] tabular-nums font-bold text-[#059669] bg-[#ecfdf5] border border-[#a7f3d0] px-2 py-0.5 rounded-custom hover:bg-[#d1fae5] transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 text-[10px] tabular-nums font-bold text-[#2b593f] bg-[#edf3ec] border border-[#c4dcbc] px-2 py-0.5 rounded-custom hover:bg-[#dfe9dc] transition-colors cursor-pointer shrink-0"
             title="查看完整流转时序与出餐日志"
           >
-            <Clock className="w-2.5 h-2.5 text-[#059669]" />
+            <Clock className="w-2.5 h-2.5 text-[#2b593f]" />
             <span>
               {isDelivered
                 ? `${order.estArrival || order.createdTime || '已送达'}`
@@ -974,7 +974,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
             >
               <div className="flex items-center justify-between pb-1.5 border-b border-[#f2f2ee]">
                 <div className="flex items-center gap-1.5">
-                  <Flame className="w-3.5 h-3.5 text-[#ea580c]" />
+                  <Flame className="w-3.5 h-3.5 text-[#a85b00]" />
                   <span className="text-xs font-black text-obsidian tracking-tight">后厨现制调度流水日志</span>
                 </div>
                 <button
@@ -988,29 +988,29 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
 
               <div className="space-y-2 text-[11px]">
                 <div className="flex items-start gap-2 text-[#40403c]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] mt-1 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f] mt-1 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-obsidian">工单主厨确认接单</span>
                       <span className="text-[10px] text-[#888880] tabular-nums">12:20:15</span>
                     </div>
-                    <p className="text-[#787770] text-[10.5px]">餐车智能中枢分配至炭火炙烤与冷饮档口</p>
+                    <p className="text-[#71767b] text-[10.5px]">餐车智能中枢分配至炭火炙烤与冷饮档口</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-2 text-[#40403c]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#ea580c] animate-pulse mt-1 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#a85b00] animate-pulse mt-1 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-[#c2410c]">炭火现制进行中 (当前节点)</span>
-                      <span className="text-[10px] text-[#ea580c] tabular-nums font-bold">12:23:40</span>
+                      <span className="font-bold text-[#8f4d00]">炭火现制进行中 (当前节点)</span>
+                      <span className="text-[10px] text-[#a85b00] tabular-nums font-bold">12:23:40</span>
                     </div>
-                    <p className="text-[#787770] text-[10.5px]">和牛小汉堡果木炙烤定型 (进度 75%)，冷萃黑金茉莉提拉米苏装盘中</p>
+                    <p className="text-[#71767b] text-[10.5px]">和牛小汉堡果木炙烤定型 (进度 75%)，冷萃黑金茉莉提拉米苏装盘中</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-2 text-[#888880]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#d1d5db] mt-1 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#d3d1cb] mt-1 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between">
                       <span>{order.channel === 'dine_in' ? '核验上桌' : order.channel === 'pickup' ? '入柜保温待取' : '极速骑手揽送'}</span>
@@ -1025,37 +1025,37 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
 
         {/* Exception / Refund Alerts if present */}
         {order.statusType === 'refund_pending' && (
-          <div className="mt-2 p-2 bg-amber-50/90 border border-amber-200/90 rounded-custom text-xs space-y-1">
-            <div className="flex items-center justify-between text-amber-900 font-bold">
+          <div className="mt-2 p-2 bg-[#fdf6e3]/90 border border-[#ecd9a8]/90 rounded-custom text-xs space-y-1">
+            <div className="flex items-center justify-between text-[#6b3900] font-bold">
               <span className="flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+                <Clock className="w-3.5 h-3.5 text-[#8f4d00] shrink-0" />
                 <span>退单申请审核中 (已在节点 {order.refundPassedStep ?? order.stepIndex ?? 1} 提交反馈)</span>
               </span>
-              <span className="text-[10px] tabular-nums text-amber-800">{order.refundAppliedAt || '处理中'}</span>
+              <span className="text-[10px] tabular-nums text-[#7a4200]">{order.refundAppliedAt || '处理中'}</span>
             </div>
-            <p className="text-[11px] text-amber-800">
+            <p className="text-[11px] text-[#7a4200]">
               <strong>退单原因：</strong>{order.refundReason || '临时有事 / 行程变更'} {order.refundFeedback ? `· ${order.refundFeedback}` : ''}
             </p>
           </div>
         )}
         {order.refundStatus === 'rejected' && (
-          <div className="mt-2 p-2 bg-rose-50 border border-rose-200/90 rounded-custom text-xs space-y-0.5">
-            <div className="flex items-center gap-1 text-rose-900 font-bold">
-              <AlertCircle className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+          <div className="mt-2 p-2 bg-[#fdf0ef] border border-[#f0c9c6]/90 rounded-custom text-xs space-y-0.5">
+            <div className="flex items-center gap-1 text-[#66100d] font-bold">
+              <AlertCircle className="w-3.5 h-3.5 text-[#a01616] shrink-0" />
               <span>退单申请已驳回</span>
             </div>
-            <p className="text-[11px] text-rose-800">
+            <p className="text-[11px] text-[#751010]">
               <strong>商家驳回说明：</strong>{order.refundRejectReason || '餐品已进入后厨不可逆制作流程，暂不支持退单'}
             </p>
           </div>
         )}
         {order.statusType === 'refunded' && (
-          <div className="mt-2 p-2 bg-neutral-100 border border-neutral-200 rounded-custom text-xs space-y-0.5">
-            <div className="flex items-center gap-1 text-neutral-800 font-bold">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+          <div className="mt-2 p-2 bg-[#F6F6F4] border border-[#E2E2DF] rounded-custom text-xs space-y-0.5">
+            <div className="flex items-center gap-1 text-[#37352F] font-bold">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />
               <span>退款已成功入账</span>
             </div>
-            <p className="text-[11px] text-neutral-600">
+            <p className="text-[11px] text-[#71767B]">
               已按原支付路径退回 ¥{Number(order.totalAmount || 0).toFixed(2)} 元。
             </p>
           </div>
@@ -1070,8 +1070,8 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
           title={isExpanded ? '点击收起菜品制作抽屉' : '点击展开全部菜品制作明细'}
         >
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-5 h-5 rounded-md bg-[#fff7ed] border border-[#fed7aa] flex items-center justify-center shrink-0 shadow-2xs">
-              <UtensilsCrossed className="w-3 h-3 text-[#ea580c]" />
+            <div className="w-5 h-5 rounded-md bg-[#fdf6e3] border border-[#f7e9c9] flex items-center justify-center shrink-0 shadow-2xs">
+              <UtensilsCrossed className="w-3 h-3 text-[#a85b00]" />
             </div>
 
             <span className="text-xs font-bold text-obsidian tracking-tight whitespace-nowrap">
@@ -1101,8 +1101,8 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
             </div>
 
             {/* 微型菜品进度胶囊 */}
-            <span className="inline-flex items-center gap-1 bg-[#ecfdf5] border border-[#a7f3d0] text-[#059669] text-[10.5px] font-bold px-1.5 py-0.2 rounded-full whitespace-nowrap shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse" />
+            <span className="inline-flex items-center gap-1 bg-[#edf3ec] border border-[#c4dcbc] text-[#2b593f] text-[10.5px] font-bold px-1.5 py-0.2 rounded-full whitespace-nowrap shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f] animate-pulse" />
               <span>{servedCount > 0 ? `${servedCount}已上桌` : ''}{cookingCount > 0 ? ` ${cookingCount}现制` : dishItems.length === 0 ? ' 暂无明细' : ' 齐备'}</span>
             </span>
 
@@ -1146,7 +1146,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                   <article
                     key={itemIdx}
                     className={`py-2.5 flex items-center justify-between gap-3 group/item ${
-                      isStruck ? 'bg-red-50/40 px-2 rounded-lg my-1 border border-red-100' : ''
+                      isStruck ? 'bg-[#fdf0ef]/40 px-2 rounded-lg my-1 border border-[#f7dcda]' : ''
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -1164,12 +1164,12 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                         <div
                           className={`absolute bottom-0.5 right-0.5 w-2 h-2 rounded-full border border-white shrink-0 ${
                             isStruck
-                              ? 'bg-red-500'
+                              ? 'bg-[#ba1a1a]'
                               : isServed
-                              ? 'bg-[#059669]'
+                              ? 'bg-[#2b593f]'
                               : isReady
-                              ? 'bg-[#0284c7]'
-                              : 'bg-[#ea580c] animate-pulse'
+                              ? 'bg-[#3f4a5b]'
+                              : 'bg-[#a85b00] animate-pulse'
                           }`}
                         />
                       </div>
@@ -1178,7 +1178,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                           <h4
                             className={`text-xs font-bold truncate ${
                               isStruck
-                                ? 'line-through text-neutral-400'
+                                ? 'line-through text-[#A8A6A1]'
                                 : 'text-obsidian group-hover/item:text-black'
                             }`}
                           >
@@ -1188,17 +1188,17 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                             x{dishItem.quantity || 1}
                           </span>
                           {isStruck && (
-                            <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-red-600 text-white shadow-2xs">
+                            <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-[#a01616] text-white shadow-2xs">
                               商家已划菜
                             </span>
                           )}
                           {isGift && (
-                            <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-500 text-white shadow-2xs">
+                            <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-[#c26d00] text-white shadow-2xs">
                               商家致歉赠送
                             </span>
                           )}
                           {dishItem.addedBy && (
-                            <span className="text-[9px] text-neutral-500 bg-neutral-100 px-1 py-0.2 rounded">
+                            <span className="text-[9px] text-[#8A9096] bg-[#F6F6F4] px-1 py-0.2 rounded">
                               {dishItem.addedBy}
                             </span>
                           )}
@@ -1207,11 +1207,11 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                         {/* 划菜原因与补偿明细 */}
                         {isStruck ? (
                           <div className="mt-1 space-y-0.5">
-                            <div className="text-[10px] text-red-700 font-medium">
+                            <div className="text-[10px] text-[#881313] font-medium">
                               划菜原因：{dishItem.struckOffReason || '后厨沽清'}
                             </div>
                             {dishItem.compensationDetail && (
-                              <div className="text-[10px] text-emerald-700 font-bold">
+                              <div className="text-[10px] text-[#244c35] font-bold">
                                 补偿方案：{dishItem.compensationDetail}
                               </div>
                             )}
@@ -1219,14 +1219,14 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                         ) : (
                           <div className="text-[10.5px] text-[#888880] mt-0.5 flex items-center gap-1.5">
                             <span className="font-medium text-[#707068]">{dishItem.station || '后厨档口'}</span>
-                            <span className="inline-block w-1 h-1 rounded-full bg-[#d1d5db]"></span>
+                            <span className="inline-block w-1 h-1 rounded-full bg-[#d3d1cb]"></span>
                             <span
                               className={
                                 isServed
-                                  ? 'text-[#059669] font-medium'
+                                  ? 'text-[#2b593f] font-medium'
                                   : isReady
-                                  ? 'text-[#0284c7] font-medium'
-                                  : 'text-[#ea580c] font-medium'
+                                  ? 'text-[#3f4a5b] font-medium'
+                                  : 'text-[#a85b00] font-medium'
                               }
                             >
                               {isServed
@@ -1241,31 +1241,31 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                     </div>
 
                     {isStruck ? (
-                      <span className="inline-flex items-center gap-1 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-red-300 shrink-0 whitespace-nowrap shadow-2xs">
+                      <span className="inline-flex items-center gap-1 bg-[#f7dcda] text-[#751010] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#e5aba6] shrink-0 whitespace-nowrap shadow-2xs">
                         已扣减补偿
                       </span>
                     ) : isServed ? (
-                      <span className="inline-flex items-center gap-1 bg-[#ecfdf5] text-[#059669] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#a7f3d0] shrink-0 whitespace-nowrap shadow-2xs">
-                        <Check className="w-2.5 h-2.5 text-[#059669]" />
+                      <span className="inline-flex items-center gap-1 bg-[#edf3ec] text-[#2b593f] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#c4dcbc] shrink-0 whitespace-nowrap shadow-2xs">
+                        <Check className="w-2.5 h-2.5 text-[#2b593f]" />
                         已上桌{dishItem.serveTime ? ` ${dishItem.serveTime}` : ''}
                       </span>
                     ) : isReady ? (
-                      <span className="inline-flex items-center gap-1 bg-[#fffdf5] text-[#b45309] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#fde68a] shrink-0 whitespace-nowrap shadow-2xs">
+                      <span className="inline-flex items-center gap-1 bg-[#fffdf5] text-[#b45309] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#ecd9a8] shrink-0 whitespace-nowrap shadow-2xs">
                         <Package className="w-2.5 h-2.5 text-[#b45309]" />
                         保温待取
                       </span>
                     ) : (
                       <div className="flex flex-col items-end gap-1 shrink-0">
-                        <span className="inline-flex items-center gap-1 bg-[#fff7ed] text-[#c2410c] text-[10px] font-bold px-2 py-0.2 rounded-full border border-[#fed7aa] whitespace-nowrap shadow-2xs">
-                          <Flame className="w-2.5 h-2.5 text-[#ea580c] animate-pulse" />
+                        <span className="inline-flex items-center gap-1 bg-[#fdf6e3] text-[#8f4d00] text-[10px] font-bold px-2 py-0.2 rounded-full border border-[#f7e9c9] whitespace-nowrap shadow-2xs">
+                          <Flame className="w-2.5 h-2.5 text-[#a85b00] animate-pulse" />
                           <span>现制 {dishItem.prepProgress || 75}%</span>
                         </span>
-                        <div className="relative w-16 h-1.5 bg-[#f4f4f2] rounded-full overflow-hidden border border-[#e5e7eb]">
+                        <div className="relative w-16 h-1.5 bg-[#f7f7f5] rounded-full overflow-hidden border border-[#e5e7eb]">
                           <motion.div
                             initial={{ width: 0 }}
                             animate={{ width: `${dishItem.prepProgress || 75}%` }}
                             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                            className="relative h-full bg-gradient-to-r from-[#ea580c] via-[#f97316] to-[#fb923c] rounded-full overflow-hidden"
+                            className="relative h-full bg-gradient-to-r from-[#a85b00] via-[#f97316] to-[#c99b3a] rounded-full overflow-hidden"
                           >
                             {/* 流动高光轨迹动效 */}
                             <motion.span
@@ -1302,11 +1302,11 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
           className="flex-1 h-9.5 bg-[#f1f1f1] hover:bg-[#e8e8e8] text-[#111111] rounded-xl flex items-center justify-center gap-1.5 px-3 active:scale-[0.98] transition cursor-pointer shadow-xs border border-[#e5e5e0] group"
         >
           {order.channel === 'dine_in' ? (
-            <UtensilsCrossed className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+            <UtensilsCrossed className="w-3.5 h-3.5 text-[#a85b00] shrink-0" />
           ) : order.channel === 'pickup' ? (
-            <QrCode className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+            <QrCode className="w-3.5 h-3.5 text-[#1a4d88] shrink-0" />
           ) : (
-            <Truck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <Truck className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />
           )}
           <span className="text-xs font-bold tracking-tight text-[#111111]">
             {order.channel === 'dine_in'
@@ -1326,13 +1326,13 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
           aria-label="在线协同客服"
           title="在线协同客服 · 订单联络室"
           onClick={() => onOpenChat(order)}
-          className="h-9.5 px-3 rounded-xl border border-[#e5e5e0] bg-[#fafaf8] hover:bg-[#f2f2ee] active:scale-95 text-[#40403c] transition flex items-center gap-1.5 shrink-0 cursor-pointer shadow-2xs relative"
+          className="h-9.5 px-3 rounded-xl border border-[#e5e5e0] bg-[#fcfcfb] hover:bg-[#f2f2ee] active:scale-95 text-[#40403c] transition flex items-center gap-1.5 shrink-0 cursor-pointer shadow-2xs relative"
         >
           <MessageSquareText className="w-4 h-4 text-[#444440]" />
           <span className="text-xs font-bold hidden sm:inline">联络室</span>
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10b981] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10b981]"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2b593f] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2b593f]"></span>
           </span>
         </button>
 
@@ -1344,7 +1344,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
             aria-haspopup="true"
             aria-expanded={isMoreMenuOpen}
             className={`w-9.5 h-9.5 border rounded-xl flex items-center justify-center transition cursor-pointer shadow-2xs ${
-              isMoreMenuOpen ? 'bg-black text-white border-black ring-2 ring-black/10' : 'border-[#e5e5e0] bg-[#fafaf8] text-[#55554f] hover:bg-[#f0f0ed] hover:text-black'
+              isMoreMenuOpen ? 'bg-black text-white border-black ring-2 ring-black/10' : 'border-[#e5e5e0] bg-[#fcfcfb] text-[#55554f] hover:bg-[#f0f0ed] hover:text-black'
             }`}
             title="更多订单支持操作 (退单、发票、凭据)"
           >
@@ -1370,9 +1370,9 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                       setIsMoreMenuOpen(false);
                       togglePickupQr();
                     }}
-                    className="w-full px-2.5 py-1.5 rounded-lg text-left text-xs font-medium text-[#0284c7] hover:bg-sky-50 flex items-center gap-2 transition-colors cursor-pointer"
+                    className="w-full px-2.5 py-1.5 rounded-lg text-left text-xs font-medium text-[#3f4a5b] hover:bg-[#eef3fa] flex items-center gap-2 transition-colors cursor-pointer"
                   >
-                    <QrCode className="w-3.5 h-3.5 text-[#0284c7] shrink-0" />
+                    <QrCode className="w-3.5 h-3.5 text-[#3f4a5b] shrink-0" />
                     <span>{isPickupQrOpen ? '收起取餐二维码' : '出示取餐核销二维码'}</span>
                   </button>
 
@@ -1384,9 +1384,9 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                         setIsMoreMenuOpen(false);
                         onOpenRefund(order);
                       }}
-                      className="w-full px-2.5 py-1.5 rounded-lg text-left text-xs font-medium text-[#dc2626] hover:bg-rose-50 flex items-center gap-2 transition-colors cursor-pointer"
+                      className="w-full px-2.5 py-1.5 rounded-lg text-left text-xs font-medium text-[#a01616] hover:bg-[#fdf0ef] flex items-center gap-2 transition-colors cursor-pointer"
                     >
-                      <AlertCircle className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                      <AlertCircle className="w-3.5 h-3.5 text-[#a01616] shrink-0" />
                       <span>
                         {order.statusType === 'refund_pending'
                           ? '查看退单审核'
@@ -1448,11 +1448,11 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
               <div className="flex items-center justify-between text-[10.5px]">
                 <div className="flex items-center gap-1.5">
                   <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7f9fc4] opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#1c5598]"></span>
                   </span>
-                  <span className="font-bold text-neutral-800">餐车取餐核销小组件</span>
-                  <span className="text-sky-700 font-bold bg-sky-50 px-1.5 py-0.2 rounded border border-sky-200 text-[9.5px]">
+                  <span className="font-bold text-[#37352F]">餐车取餐核销小组件</span>
+                  <span className="text-[#174578] font-bold bg-[#eef3fa] px-1.5 py-0.2 rounded border border-[#c9d8ec] text-[9.5px]">
                     动态防伪凭据
                   </span>
                 </div>
@@ -1465,7 +1465,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                       loadOrderQr();
                       toast.success('取餐码防伪凭证已实时刷新');
                     }}
-                    className="p-1 rounded-md hover:bg-neutral-200/70 text-[#60605a] hover:text-black transition-colors cursor-pointer flex items-center gap-1 text-[10px] font-medium"
+                    className="p-1 rounded-md hover:bg-[#E2E2DF]/70 text-[#60605a] hover:text-black transition-colors cursor-pointer flex items-center gap-1 text-[10px] font-medium"
                     title="刷新二维码"
                   >
                     <RefreshCw className={`w-2.5 h-2.5 ${isGeneratingOrderQr ? 'animate-spin' : ''}`} />
@@ -1482,8 +1482,8 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                 <div className="absolute bottom-2 right-2 w-2.5 h-2.5 border-b-2 border-r-2 border-black rounded-br" />
 
                 {isGeneratingOrderQr || !orderQrDataUrl ? (
-                  <div className="w-36 h-36 sm:w-40 sm:h-40 flex flex-col items-center justify-center gap-2 text-neutral-400">
-                    <RefreshCw className="w-6 h-6 animate-spin text-neutral-500" />
+                  <div className="w-36 h-36 sm:w-40 sm:h-40 flex flex-col items-center justify-center gap-2 text-[#A8A6A1]">
+                    <RefreshCw className="w-6 h-6 animate-spin text-[#8A9096]" />
                     <span className="text-[10.5px] tabular-nums">生成真实取餐二维码中...</span>
                   </div>
                 ) : (
@@ -1494,7 +1494,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                       className="w-36 h-36 sm:w-40 sm:h-40 object-contain mx-auto select-none rounded-md"
                       referrerPolicy="no-referrer"
                     />
-                    <div className="absolute inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-sky-500/70 to-transparent animate-pulse pointer-events-none top-1/2 -translate-y-1/2" />
+                    <div className="absolute inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-[#1c5598]/70 to-transparent animate-pulse pointer-events-none top-1/2 -translate-y-1/2" />
                   </div>
                 )}
               </div>
@@ -1514,13 +1514,13 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                   <button
                     type="button"
                     onClick={() => copyToClipboard(order.pickupCode || cleanOrderNo.slice(-4) || '8806', 'pickup_code', '取餐码')}
-                    className="px-2 py-0.8 rounded-md bg-neutral-100 hover:bg-neutral-200 active:scale-95 text-[#40403c] text-[10px] font-bold transition cursor-pointer flex items-center gap-1 border border-neutral-200/80"
+                    className="px-2 py-0.8 rounded-md bg-[#F6F6F4] hover:bg-[#E2E2DF] active:scale-95 text-[#40403c] text-[10px] font-bold transition cursor-pointer flex items-center gap-1 border border-[#E2E2DF]/80"
                     title="复制取餐码"
                   >
                     {copiedKey === 'pickup_code' ? (
                       <>
-                        <Check className="w-2.5 h-2.5 text-emerald-600" />
-                        <span className="text-emerald-700">已复制</span>
+                        <Check className="w-2.5 h-2.5 text-[#2b593f]" />
+                        <span className="text-[#244c35]">已复制</span>
                       </>
                     ) : (
                       <>
@@ -1540,7 +1540,7 @@ export const RealTimeOrderCard: React.FC<RealTimeOrderCardProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsPickupQrOpen(false)}
-                  className="px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-[#40403c] font-bold transition-colors cursor-pointer shrink-0 flex items-center gap-1"
+                  className="px-2.5 py-1 rounded-lg bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#40403c] font-bold transition-colors cursor-pointer shrink-0 flex items-center gap-1"
                 >
                   <span>收起小组件</span>
                   <ChevronUp className="w-3 h-3" />

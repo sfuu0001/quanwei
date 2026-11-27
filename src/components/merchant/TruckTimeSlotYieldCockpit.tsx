@@ -101,21 +101,21 @@ export const TruckTimeSlotYieldCockpit: React.FC<TruckTimeSlotYieldCockpitProps>
     <div className="space-y-4">
       {/* 顶部总体坪效与收益宏观概览 */}
       <div className="bg-white border border-[#e3e2e0] rounded-xl p-4 shadow-2xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#f1f1ef]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#f6f6f4]">
           <div className="flex items-center gap-2">
             <TrendingUp className="w-4 h-4 text-[#2b593f]" />
             <h3 className="text-sm font-bold text-[#1a1a17]">
               {truck.name} · 全天分时坪效与点位营收模型 (Yield Cockpit)
             </h3>
           </div>
-          <span className="text-xs text-[#787774] tabular-nums">
+          <span className="text-xs text-[#71767b] tabular-nums">
             餐车操作展开面积: 12 ㎡ · 移动点位效益放大 3.4 倍
           </span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
-          <div className="bg-[#fafaf8] p-3 rounded-xl border border-[#ecebe8]">
-            <div className="text-[11px] text-[#787774] flex items-center justify-between">
+          <div className="bg-[#fcfcfb] p-3 rounded-xl border border-[#ecebe8]">
+            <div className="text-[11px] text-[#71767b] flex items-center justify-between">
               <span>全天营业额预估</span>
               <DollarSign className="w-3.5 h-3.5 text-[#2b593f]" />
             </div>
@@ -127,21 +127,21 @@ export const TruckTimeSlotYieldCockpit: React.FC<TruckTimeSlotYieldCockpitProps>
             </div>
           </div>
 
-          <div className="bg-[#fafaf8] p-3 rounded-xl border border-[#ecebe8]">
-            <div className="text-[11px] text-[#787774] flex items-center justify-between">
+          <div className="bg-[#fcfcfb] p-3 rounded-xl border border-[#ecebe8]">
+            <div className="text-[11px] text-[#71767b] flex items-center justify-between">
               <span>出餐总单量</span>
               <Users className="w-3.5 h-3.5 text-[#1a4d88]" />
             </div>
             <div className="text-xl font-bold tabular-nums text-[#1a1a17] mt-1">
               {totalDayOrders} <span className="text-xs font-normal text-[#8A9096]">单</span>
             </div>
-            <div className="text-[10px] text-[#787774] mt-0.5">
+            <div className="text-[10px] text-[#71767b] mt-0.5">
               翻台/流转率极高
             </div>
           </div>
 
-          <div className="bg-[#fafaf8] p-3 rounded-xl border border-[#ecebe8]">
-            <div className="text-[11px] text-[#787774] flex items-center justify-between">
+          <div className="bg-[#fcfcfb] p-3 rounded-xl border border-[#ecebe8]">
+            <div className="text-[11px] text-[#71767b] flex items-center justify-between">
               <span>平均毛利率</span>
               <PieChart className="w-3.5 h-3.5 text-[#a85b00]" />
             </div>
@@ -153,8 +153,8 @@ export const TruckTimeSlotYieldCockpit: React.FC<TruckTimeSlotYieldCockpitProps>
             </div>
           </div>
 
-          <div className="bg-[#fafaf8] p-3 rounded-xl border border-[#ecebe8]">
-            <div className="text-[11px] text-[#787774] flex items-center justify-between">
+          <div className="bg-[#fcfcfb] p-3 rounded-xl border border-[#ecebe8]">
+            <div className="text-[11px] text-[#71767b] flex items-center justify-between">
               <span>黄金午高峰坪效</span>
               <Sparkles className="w-3.5 h-3.5 text-[#3f4a5b]" />
             </div>
@@ -179,7 +179,7 @@ export const TruckTimeSlotYieldCockpit: React.FC<TruckTimeSlotYieldCockpitProps>
               className={`p-4 rounded-xl border transition cursor-pointer flex flex-col justify-between ${
                 isSelected
                   ? 'border-[#4d7a45] bg-[#edf3ec]/40 shadow-xs'
-                  : 'border-[#e8e7e4] bg-white hover:bg-[#fafaf8]'
+                  : 'border-[#e8e7e4] bg-white hover:bg-[#fcfcfb]'
               }`}
             >
               <div>
@@ -194,26 +194,26 @@ export const TruckTimeSlotYieldCockpit: React.FC<TruckTimeSlotYieldCockpitProps>
                   )}
                 </div>
 
-                <div className="flex items-center gap-1 text-[11px] text-[#787774] tabular-nums mt-1">
+                <div className="flex items-center gap-1 text-[11px] text-[#71767b] tabular-nums mt-1">
                   <Clock className="w-3 h-3 text-[#8A9096]" />
                   <span>{slot.timeRange}</span>
                 </div>
 
                 <div className="mt-3 space-y-1 text-xs">
                   <div className="flex justify-between">
-                    <span className="text-[#787774]">时段营收:</span>
+                    <span className="text-[#71767b]">时段营收:</span>
                     <span className="tabular-nums font-bold text-[#1a1a17]">
                       ¥{slot.revenue}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#787774]">出餐单量 / 客单价:</span>
+                    <span className="text-[#71767b]">出餐单量 / 客单价:</span>
                     <span className="tabular-nums text-[#37352F]">
                       {slot.orderCount} 单 (均 ¥{slot.avgOrderValue})
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#787774]">每小时每平米坪效:</span>
+                    <span className="text-[#71767b]">每小时每平米坪效:</span>
                     <span className="tabular-nums font-bold text-[#244c35]">
                       ¥{slot.yieldPerSqmPerHour}/㎡/h
                     </span>
@@ -222,7 +222,7 @@ export const TruckTimeSlotYieldCockpit: React.FC<TruckTimeSlotYieldCockpitProps>
               </div>
 
               <div className="pt-3 mt-3 border-t border-[#f0efec] flex items-center justify-between text-xs">
-                <span className="text-[10px] text-[#787774] truncate max-w-[140px]">
+                <span className="text-[10px] text-[#71767b] truncate max-w-[140px]">
                   📍 {slot.anchorLocation}
                 </span>
                 <span className="text-[10px] text-[#244c35] font-bold flex items-center">
@@ -236,12 +236,12 @@ export const TruckTimeSlotYieldCockpit: React.FC<TruckTimeSlotYieldCockpitProps>
 
       {/* 选中时段的详细策略深度解析与一键调度 */}
       <div className="bg-white border border-[#e3e2e0] rounded-xl p-4 shadow-2xs space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#f1f1ef]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#f6f6f4]">
           <div>
             <h4 className="text-xs font-bold text-[#1a1a17]">
               【{activeSlot.title}】({activeSlot.timeRange}) 运营与选址流转建议
             </h4>
-            <p className="text-[11px] text-[#787774]">
+            <p className="text-[11px] text-[#71767b]">
               客群洞察：{activeSlot.targetAudience}
             </p>
           </div>

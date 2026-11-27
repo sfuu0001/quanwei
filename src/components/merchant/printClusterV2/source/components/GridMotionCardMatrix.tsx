@@ -234,7 +234,7 @@ export const GridMotionCardMatrix: React.FC<GridMotionCardMatrixProps> = ({
       >
         {/* Subtle HUD status tag during initial boot sequence */}
         {phase === 'entering' && (
-          <div className="absolute top-2 right-3 z-30 flex items-center gap-1.5 px-2.5 py-1 bg-[#006494] text-white text-[10px] font-bold rounded shadow-md animate-pulse">
+          <div className="absolute top-2 right-3 z-30 flex items-center gap-1.5 px-2.5 py-1 bg-[#3f4a5b] text-white text-[10px] font-bold rounded shadow-md animate-pulse">
             <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
             <span>GRID-MOTION · 缓速交错平稳推进归位中 (2.6s)</span>
           </div>
@@ -249,7 +249,7 @@ export const GridMotionCardMatrix: React.FC<GridMotionCardMatrixProps> = ({
                 setMotionGear((prev) => (prev === 'calm' ? 'gentle' : 'calm'))
               }
               title="切换网格交错运动阻尼速度"
-              className="flex items-center gap-1 px-2 py-0.5 bg-white/80 hover:bg-white border border-[#c4c7c8]/50 text-[#444748] hover:text-[#006494] text-[10px] rounded shadow-2xs cursor-pointer"
+              className="flex items-center gap-1 px-2 py-0.5 bg-white/80 hover:bg-white border border-[#d3d1cb]/50 text-[#5a5854] hover:text-[#3f4a5b] text-[10px] rounded shadow-2xs cursor-pointer"
             >
               <Gauge size={10} />
               <span>速度: {motionGear === 'gentle' ? '极缓 0.5x' : '平稳 1.0x'}</span>
@@ -323,7 +323,7 @@ export const GridMotionCardMatrix: React.FC<GridMotionCardMatrixProps> = ({
         {/* 溢出提示：接入大卡片后可见位从 6 降为 4，超出的档口如实告知，不静默丢弃 */}
         {hiddenCount > 0 && (
           <div className="px-1 pt-2 text-[11px] text-[#5f6368] flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[14px] text-[#006494]">info</span>
+            <span className="material-symbols-outlined text-[14px] text-[#3f4a5b]">info</span>
             另有 {hiddenCount} 台档口未在本视图显示（大卡片占用了 2 个卡片位，可切「表单列表」查看全部）
           </div>
         )}

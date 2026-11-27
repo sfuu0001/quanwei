@@ -61,17 +61,17 @@ export const CallRiderModal: React.FC<CallRiderModalProps> = ({ orderId, deliver
         exit={{ opacity: 0, scale: 0.94, y: 16 }}
         transition={{ type: 'spring', damping: 26, stiffness: 380 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-white max-w-sm w-full rounded-[4px] shadow-2xl border border-[#d1d5db] overflow-hidden flex flex-col"
+        className="bg-white max-w-sm w-full rounded-[4px] shadow-2xl border border-[#d3d1cb] overflow-hidden flex flex-col"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-2.5 bg-[#FAF9F7] border-b border-[#d1d5db]">
-          <div className="flex items-center gap-1.5 font-bold text-[#0f172a] text-[13px]">
-            <span className="material-symbols-outlined text-[18px] text-[#006699]">encrypted</span>
+        <div className="flex items-center justify-between px-4 py-2.5 bg-[#FAF9F7] border-b border-[#d3d1cb]">
+          <div className="flex items-center gap-1.5 font-bold text-[#111827] text-[13px]">
+            <span className="material-symbols-outlined text-[18px] text-[#35404e]">encrypted</span>
             <span>加密调度专线 (SIP Trunking)</span>
           </div>
           <button
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center rounded-[3px] text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
+            className="w-7 h-7 flex items-center justify-center rounded-[3px] text-[#8a9096] hover:text-[#5A5854] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
@@ -79,17 +79,17 @@ export const CallRiderModal: React.FC<CallRiderModalProps> = ({ orderId, deliver
 
         {/* Rider Profile Card */}
         <div className="p-4 space-y-4">
-          <div className="flex items-center gap-3 bg-[#FAF9F7] p-3 rounded-[4px] border border-[#d1d5db]">
-            <div className="relative w-12 h-12 rounded-full bg-[#dbe6f5] text-[#006699] flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-3 bg-[#FAF9F7] p-3 rounded-[4px] border border-[#d3d1cb]">
+            <div className="relative w-12 h-12 rounded-full bg-[#dbe6f5] text-[#35404e] flex items-center justify-center shrink-0">
               <span className="material-symbols-outlined text-[28px]">sports_motorsports</span>
               {callState === 'calling' && (
-                <span className="absolute inset-0 rounded-full border-2 border-[#006699] animate-ping pointer-events-none"></span>
+                <span className="absolute inset-0 rounded-full border-2 border-[#35404e] animate-ping pointer-events-none"></span>
               )}
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[14px] text-[#0f172a]">{deliveryInfo.riderName}</span>
-                <span className="tabular-nums text-[#006699] text-[12px] font-bold">专送骑手</span>
+                <span className="font-bold text-[14px] text-[#111827]">{deliveryInfo.riderName}</span>
+                <span className="tabular-nums text-[#35404e] text-[12px] font-bold">专送骑手</span>
               </div>
               <div className="tabular-nums text-[12px] text-[#8A9096]">{deliveryInfo.riderPhone}</div>
               <div className="flex items-center gap-2 text-[11px] text-[#8A9096] mt-0.5">
@@ -104,9 +104,9 @@ export const CallRiderModal: React.FC<CallRiderModalProps> = ({ orderId, deliver
           </div>
 
           {/* Destination */}
-          <div className="p-2.5 rounded-[4px] bg-[#FAF9F7] border border-[#d1d5db]">
+          <div className="p-2.5 rounded-[4px] bg-[#FAF9F7] border border-[#d3d1cb]">
             <div className="text-[10px] text-[#8A9096]">配送目的地 (工单 #{orderId})</div>
-            <div className="text-[12px] font-medium text-[#0f172a] mt-0.5 leading-snug">
+            <div className="text-[12px] font-medium text-[#111827] mt-0.5 leading-snug">
               {deliveryInfo.address}
             </div>
           </div>
@@ -119,8 +119,8 @@ export const CallRiderModal: React.FC<CallRiderModalProps> = ({ orderId, deliver
               </div>
             )}
             {callState === 'calling' && (
-              <div className="flex flex-col items-center gap-1 text-[#006699]">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#006699] animate-ping"></span>
+              <div className="flex flex-col items-center gap-1 text-[#35404e]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#35404e] animate-ping"></span>
                 <span className="tabular-nums text-[13px] font-bold">正在接入流动餐车站端网关...</span>
               </div>
             )}
@@ -140,7 +140,7 @@ export const CallRiderModal: React.FC<CallRiderModalProps> = ({ orderId, deliver
         </div>
 
         {/* Footer Actions */}
-        <div className="p-3 bg-[#FAF9F7] border-t border-[#d1d5db] flex items-center justify-between">
+        <div className="p-3 bg-[#FAF9F7] border-t border-[#d3d1cb] flex items-center justify-between">
           <span className="text-[10px] tabular-nums text-[#8A9096]">NODE-04 SIP·VOIP</span>
           {callState === 'idle' ? (
             <motion.button
@@ -148,7 +148,7 @@ export const CallRiderModal: React.FC<CallRiderModalProps> = ({ orderId, deliver
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.96 }}
               onClick={handleStartCall}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-[4px] bg-[#006699] text-white text-[12px] font-bold hover:bg-[#005580] shadow-2xs cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-[4px] bg-[#35404e] text-white text-[12px] font-bold hover:bg-[#005580] shadow-2xs cursor-pointer"
             >
               <span className="material-symbols-outlined text-[16px]">call</span>
               <span>呼叫骑手</span>

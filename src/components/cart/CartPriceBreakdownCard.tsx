@@ -31,16 +31,16 @@ export const CartPriceBreakdownCard: React.FC<CartPriceBreakdownCardProps> = ({
         className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-white/60 tap-feedback cursor-pointer"
       >
         <div className="flex items-center gap-2 min-w-0">
-          <Receipt className="w-4 h-4 text-neutral-500 shrink-0" />
+          <Receipt className="w-4 h-4 text-[#8A9096] shrink-0" />
           <span className="text-xs font-bold text-[#141413] shrink-0">费用明细</span>
           {!expanded && totals.totalDiscount > 0 && (
-            <span className="text-[11px] font-bold text-emerald-700 tabular-nums truncate">
+            <span className="text-[11px] font-bold text-[#244c35] tabular-nums truncate">
               共省 ¥{totals.totalDiscount.toFixed(2)}
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-1.5 text-neutral-500 shrink-0">
+        <div className="flex items-center gap-1.5 text-[#8A9096] shrink-0">
           <span key={totals.finalTotal} className="qty-pop text-xs font-extrabold text-[#141413] tabular-nums">
             ¥{totals.finalTotal.toFixed(2)}
           </span>
@@ -55,7 +55,7 @@ export const CartPriceBreakdownCard: React.FC<CartPriceBreakdownCardProps> = ({
       {expanded && (
         <div className="accordion-panel-enter px-3.5 pb-3 pt-2 border-t border-black/[0.05] bg-[#fafafa]/80 backdrop-blur-sm space-y-1.5 text-[11px]">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-neutral-500">餐品小计</span>
+            <span className="text-[#8A9096]">餐品小计</span>
             <span className="font-bold text-[#141413] tabular-nums">
               ¥{totals.itemsSubtotal.toFixed(2)}
             </span>
@@ -63,10 +63,10 @@ export const CartPriceBreakdownCard: React.FC<CartPriceBreakdownCardProps> = ({
 
           {diningMode === 'delivery' && (
             <div className="flex items-center justify-between gap-2">
-              <span className="text-neutral-500">
+              <span className="text-[#8A9096]">
                 配送费
                 {totals.deliveryWaivedReason && (
-                  <span className="ml-1 text-emerald-700 font-medium">
+                  <span className="ml-1 text-[#244c35] font-medium">
                     ({totals.deliveryWaivedReason})
                   </span>
                 )}
@@ -79,10 +79,10 @@ export const CartPriceBreakdownCard: React.FC<CartPriceBreakdownCardProps> = ({
 
           {totals.couponDiscount > 0 && (
             <div className="flex items-center justify-between gap-2">
-              <span className="text-neutral-500">
+              <span className="text-[#8A9096]">
                 优惠券{selectedCouponCode ? ` (${selectedCouponCode})` : ''}
               </span>
-              <span className="font-bold text-emerald-700 tabular-nums">
+              <span className="font-bold text-[#244c35] tabular-nums">
                 -¥{totals.couponDiscount.toFixed(2)}
               </span>
             </div>
@@ -90,8 +90,8 @@ export const CartPriceBreakdownCard: React.FC<CartPriceBreakdownCardProps> = ({
 
           {totals.vipDiscount > 0 && (
             <div className="flex items-center justify-between gap-2">
-              <span className="text-neutral-500">VIP 专享权益</span>
-              <span className="font-bold text-emerald-700 tabular-nums">
+              <span className="text-[#8A9096]">VIP 专享权益</span>
+              <span className="font-bold text-[#244c35] tabular-nums">
                 -¥{totals.vipDiscount.toFixed(2)}
               </span>
             </div>
@@ -99,22 +99,22 @@ export const CartPriceBreakdownCard: React.FC<CartPriceBreakdownCardProps> = ({
 
           {activityAndChannelDiscount > 0 && (
             <div className="flex items-center justify-between gap-2">
-              <span className="text-neutral-500">
+              <span className="text-[#8A9096]">
                 {totals.tieredActivityDiscount > 0
                   ? totals.tieredActivityLabel
                   : totals.channelDiscountLabel}
               </span>
-              <span className="font-bold text-emerald-700 tabular-nums">
+              <span className="font-bold text-[#244c35] tabular-nums">
                 -¥{activityAndChannelDiscount.toFixed(2)}
               </span>
             </div>
           )}
 
           <div className="pt-1.5 mt-1 border-t border-dashed border-black/[0.08] flex items-center justify-between gap-2">
-            <span className="text-neutral-600 font-semibold">
+            <span className="text-[#71767B] font-semibold">
               实付合计
               {diningMode === 'delivery' && (
-                <span className="ml-1.5 text-[10px] font-normal text-neutral-400 tabular-nums">
+                <span className="ml-1.5 text-[10px] font-normal text-[#A8A6A1] tabular-nums">
                   (起送计价 ¥{totals.postDiscountDishAmount.toFixed(2)})
                 </span>
               )}

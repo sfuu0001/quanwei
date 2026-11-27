@@ -105,29 +105,29 @@ export const OrderHistoryMessagesView: React.FC<OrderHistoryMessagesViewProps> =
   return (
     <div className="w-full min-h-screen bg-[#F7F7F6] flex flex-col pb-24 transition-colors">
       {/* 顶部专业全屏标题栏 */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-200/80 shadow-xs">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E2DF]/80 shadow-xs">
         <div className="max-w-4xl mx-auto px-3.5 py-2.5 flex items-center justify-between">
           <div className="flex items-center space-x-2.5 min-w-0">
             <button
               type="button"
               onClick={props.onBackToMenu}
-              className="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 flex items-center justify-center transition active:scale-95 cursor-pointer shrink-0"
+              className="w-8 h-8 rounded-full bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] flex items-center justify-center transition active:scale-95 cursor-pointer shrink-0"
               title="返回点单菜单"
             >
               <ArrowLeft className="w-4 h-4 stroke-[2.4]" />
             </button>
             <div className="min-w-0">
               <div className="flex items-center space-x-2">
-                <h1 className="text-[15px] font-extrabold text-neutral-900 tracking-tight flex items-center gap-1.5 truncate">
-                  <MessageSquare className="w-4 h-4 text-emerald-600 shrink-0" />
+                <h1 className="text-[15px] font-extrabold text-[#111827] tracking-tight flex items-center gap-1.5 truncate">
+                  <MessageSquare className="w-4 h-4 text-[#2b593f] shrink-0" />
                   <span>店铺消息与餐车互动</span>
                 </h1>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc] shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] animate-pulse" />
                   三端直连中
                 </span>
               </div>
-              <p className="text-[11px] text-neutral-500 truncate mt-0.5">
+              <p className="text-[11px] text-[#8A9096] truncate mt-0.5">
                 实时对接 {activeTruck.name || '流动餐车'} · GPS 极速协同
               </p>
             </div>
@@ -139,8 +139,8 @@ export const OrderHistoryMessagesView: React.FC<OrderHistoryMessagesViewProps> =
               onClick={handleMarkAllRead}
               className={`px-2.5 py-1 text-xs font-semibold rounded-lg flex items-center space-x-1 transition cursor-pointer ${
                 hasMarkedAllRead
-                  ? 'bg-neutral-100 text-neutral-400'
-                  : 'bg-white hover:bg-neutral-100 text-neutral-700 border border-neutral-200 shadow-2xs'
+                  ? 'bg-[#F6F6F4] text-[#A8A6A1]'
+                  : 'bg-white hover:bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF] shadow-2xs'
               }`}
             >
               <CheckCheck className="w-3.5 h-3.5" />
@@ -151,24 +151,24 @@ export const OrderHistoryMessagesView: React.FC<OrderHistoryMessagesViewProps> =
 
         {/* 实时餐车站台数据小组件 (Food Truck Live Telemetry Widget) */}
         <div className="max-w-4xl mx-auto px-3 sm:px-3.5 pb-2" id="truck-live-status-widget">
-          <div className="rounded-2xl bg-white/95 backdrop-blur-md text-neutral-900 shadow-2xs border border-neutral-200/90 transition duration-normal overflow-hidden hover:border-neutral-300">
+          <div className="rounded-2xl bg-white/95 backdrop-blur-md text-[#111827] shadow-2xs border border-[#E2E2DF]/90 transition duration-normal overflow-hidden hover:border-[#D3D1CB]">
             {/* 小组件紧凑主栏 */}
             <div className="px-3 py-2 flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap">
               {/* 左侧：餐车图标徽标 + 车牌与站台名 */}
               <div className="flex items-center space-x-2.5 min-w-0">
-                <div className="w-7 h-7 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-700 shrink-0 relative">
+                <div className="w-7 h-7 rounded-xl bg-[#4d7a45]/10 border border-[#4d7a45]/20 flex items-center justify-center text-[#244c35] shrink-0 relative">
                   <Truck className="w-3.5 h-3.5" />
-                  <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 border border-white animate-pulse" />
+                  <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#4d7a45] border border-white animate-pulse" />
                 </div>
                 <div className="min-w-0 flex items-center gap-1.5 flex-wrap">
-                  <span className="font-bold text-neutral-900 text-xs truncate">
+                  <span className="font-bold text-[#111827] text-xs truncate">
                     {activeTruck.name || '黑曜石 01 号流动餐车'}
                   </span>
-                  <span className="px-1.5 py-0.2 rounded-md bg-neutral-100 text-neutral-600 text-[10px] font-mono border border-neutral-200/80 shrink-0">
+                  <span className="px-1.5 py-0.2 rounded-md bg-[#F6F6F4] text-[#71767B] text-[10px] tabular-nums border border-[#E2E2DF]/80 shrink-0">
                     {(activeTruck as any).licensePlate || '沪A·TRK01'}
                   </span>
-                  <span className="text-[10px] text-emerald-700 font-mono hidden md:flex items-center gap-0.5 shrink-0 font-medium">
-                    <Navigation className="w-2.5 h-2.5 text-emerald-600" />
+                  <span className="text-[10px] text-[#244c35] tabular-nums hidden md:flex items-center gap-0.5 shrink-0 font-medium">
+                    <Navigation className="w-2.5 h-2.5 text-[#2b593f]" />
                     {activeTruck.latitude ? `${activeTruck.latitude.toFixed(4)}, ${activeTruck.longitude.toFixed(4)}` : '静安大悦城'}
                   </span>
                 </div>
@@ -176,23 +176,23 @@ export const OrderHistoryMessagesView: React.FC<OrderHistoryMessagesViewProps> =
 
               {/* 右侧：出餐广播小组件胶囊 + 展开/折叠控件 */}
               <div className="flex items-center space-x-1.5 ml-auto shrink-0">
-                <div className="px-2 py-0.5 rounded-full bg-amber-50/90 border border-amber-200/80 text-[10.5px] text-amber-950 flex items-center space-x-1.5 shadow-2xs font-medium">
-                  <Radio className="w-3 h-3 text-amber-600 animate-pulse shrink-0" />
-                  <span>排队 <strong className="text-amber-950 font-mono font-bold">3</strong> 份 · 约 <strong className="text-emerald-700 font-mono font-bold">6-8</strong> 分</span>
+                <div className="px-2 py-0.5 rounded-full bg-[#fdf6e3]/90 border border-[#ecd9a8]/80 text-[10.5px] text-[#5e3200] flex items-center space-x-1.5 shadow-2xs font-medium">
+                  <Radio className="w-3 h-3 text-[#a85b00] animate-pulse shrink-0" />
+                  <span>排队 <strong className="text-[#5e3200] tabular-nums font-bold">3</strong> 份 · 约 <strong className="text-[#244c35] tabular-nums font-bold">6-8</strong> 分</span>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setIsWidgetExpanded(!isWidgetExpanded)}
-                  className="flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-neutral-100 text-neutral-500 hover:text-neutral-800 text-[10.5px] font-medium transition cursor-pointer"
+                  className="flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-[#F6F6F4] text-[#8A9096] hover:text-[#37352F] text-[10.5px] font-medium transition cursor-pointer"
                   title={isWidgetExpanded ? '收起小组件详情' : '展开小组件详情'}
                   aria-expanded={isWidgetExpanded}
                 >
                   <span className="hidden xs:inline">{isWidgetExpanded ? '收起' : '组件详情'}</span>
                   {isWidgetExpanded ? (
-                    <ChevronUp className="w-3.5 h-3.5 text-neutral-500" />
+                    <ChevronUp className="w-3.5 h-3.5 text-[#8A9096]" />
                   ) : (
-                    <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
+                    <ChevronDown className="w-3.5 h-3.5 text-[#8A9096]" />
                   )}
                 </button>
               </div>
@@ -200,52 +200,52 @@ export const OrderHistoryMessagesView: React.FC<OrderHistoryMessagesViewProps> =
 
             {/* 小组件展开态：便携 Bento 子卡片网格 */}
             {isWidgetExpanded && (
-              <div className="px-3 pb-2.5 pt-1 border-t border-neutral-100 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] animate-in fade-in duration-fast">
+              <div className="px-3 pb-2.5 pt-1 border-t border-[#F6F6F4] grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] animate-in fade-in duration-fast">
                 {/* 传感器子卡 1：温控 */}
-                <div className="p-2 rounded-xl bg-neutral-50/90 border border-neutral-200/60 flex items-center justify-between">
+                <div className="p-2 rounded-xl bg-[#FCFCFB]/90 border border-[#E2E2DF]/60 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 rounded-lg bg-[#f7e9c9] text-[#8f4d00] flex items-center justify-center shrink-0">
                       <Thermometer className="w-3.5 h-3.5" />
                     </div>
                     <div>
-                      <span className="text-[10px] text-neutral-400 block font-sans">后厨冷链保鲜</span>
-                      <span className="font-mono font-semibold text-neutral-800 text-[11px]">-18℃~72℃ 正常</span>
+                      <span className="text-[10px] text-[#A8A6A1] block font-sans">后厨冷链保鲜</span>
+                      <span className="tabular-nums font-semibold text-[#37352F] text-[11px]">-18℃~72℃ 正常</span>
                     </div>
                   </div>
-                  <span className="text-[9.5px] font-mono text-emerald-700 bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200/60">
+                  <span className="text-[9.5px] tabular-nums text-[#244c35] bg-[#edf3ec] px-1 py-0.2 rounded border border-[#c4dcbc]/60">
                     实时监控
                   </span>
                 </div>
 
                 {/* 传感器子卡 2：主理人 */}
-                <div className="p-2 rounded-xl bg-neutral-50/90 border border-neutral-200/60 flex items-center justify-between">
+                <div className="p-2 rounded-xl bg-[#FCFCFB]/90 border border-[#E2E2DF]/60 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 rounded-lg bg-[#dfe9dc] text-[#244c35] flex items-center justify-center shrink-0">
                       <Clock className="w-3.5 h-3.5" />
                     </div>
                     <div>
-                      <span className="text-[10px] text-neutral-400 block font-sans">站台主理人</span>
-                      <span className="font-semibold text-neutral-800 text-[11px]">周站长</span>
+                      <span className="text-[10px] text-[#A8A6A1] block font-sans">站台主理人</span>
+                      <span className="font-semibold text-[#37352F] text-[11px]">周站长</span>
                     </div>
                   </div>
-                  <span className="text-[9.5px] font-mono text-emerald-700 bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200/60">
+                  <span className="text-[9.5px] tabular-nums text-[#244c35] bg-[#edf3ec] px-1 py-0.2 rounded border border-[#c4dcbc]/60">
                     已认证
                   </span>
                 </div>
 
                 {/* 传感器子卡 3：GPS与网络 */}
-                <div className="p-2 rounded-xl bg-neutral-50/90 border border-neutral-200/60 flex items-center justify-between">
+                <div className="p-2 rounded-xl bg-[#FCFCFB]/90 border border-[#E2E2DF]/60 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 rounded-lg bg-[#dbe6f5] text-[#174578] flex items-center justify-center shrink-0">
                       <Activity className="w-3.5 h-3.5" />
                     </div>
                     <div>
-                      <span className="text-[10px] text-neutral-400 block font-sans">GPS 专网直连</span>
-                      <span className="font-mono font-semibold text-neutral-800 text-[11px]">延迟 &lt; 20ms</span>
+                      <span className="text-[10px] text-[#A8A6A1] block font-sans">GPS 专网直连</span>
+                      <span className="tabular-nums font-semibold text-[#37352F] text-[11px]">延迟 &lt; 20ms</span>
                     </div>
                   </div>
-                  <span className="text-[9.5px] font-mono text-emerald-700 bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200/60 flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="text-[9.5px] tabular-nums text-[#244c35] bg-[#edf3ec] px-1 py-0.2 rounded border border-[#c4dcbc]/60 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] animate-pulse" />
                     在线
                   </span>
                 </div>
@@ -256,8 +256,8 @@ export const OrderHistoryMessagesView: React.FC<OrderHistoryMessagesViewProps> =
 
         {/* 快捷催单/加辣/自提确认互动胶囊栏 */}
         <div className="max-w-4xl mx-auto px-3.5 pb-2.5 overflow-x-auto flex items-center space-x-2 scrollbar-none">
-          <span className="text-[11px] text-neutral-500 font-medium shrink-0 flex items-center gap-1">
-            <Zap className="w-3 h-3 text-neutral-600 stroke-[1.5]" />
+          <span className="text-[11px] text-[#8A9096] font-medium shrink-0 flex items-center gap-1">
+            <Zap className="w-3 h-3 text-[#71767B] stroke-[1.5]" />
             快速联络：
           </span>
           {[
@@ -273,9 +273,9 @@ export const OrderHistoryMessagesView: React.FC<OrderHistoryMessagesViewProps> =
                 type="button"
                 onClick={() => handleSendQuickAction(act.text, act.id)}
                 disabled={quickSendBusy === act.id}
-                className="px-2.5 py-1 rounded-full text-xs font-medium bg-white hover:bg-neutral-50 active:scale-95 border border-neutral-200/90 text-neutral-800 shadow-2xs flex items-center space-x-1 whitespace-nowrap transition cursor-pointer disabled:opacity-50"
+                className="px-2.5 py-1 rounded-full text-xs font-medium bg-white hover:bg-[#FCFCFB] active:scale-95 border border-[#E2E2DF]/90 text-[#37352F] shadow-2xs flex items-center space-x-1 whitespace-nowrap transition cursor-pointer disabled:opacity-50"
               >
-                <Icon className="w-3 h-3 text-neutral-700 stroke-[1.5]" />
+                <Icon className="w-3 h-3 text-[#5A5854] stroke-[1.5]" />
                 <span>{act.label}</span>
               </button>
             );
@@ -283,20 +283,20 @@ export const OrderHistoryMessagesView: React.FC<OrderHistoryMessagesViewProps> =
         </div>
 
         {/* 视图切换分栏导航 */}
-        <div className="max-w-4xl mx-auto px-3.5 flex items-center space-x-6 text-xs border-t border-neutral-100">
+        <div className="max-w-4xl mx-auto px-3.5 flex items-center space-x-6 text-xs border-t border-[#F6F6F4]">
           <button
             type="button"
             onClick={() => setActiveSubView('chatroom')}
             className={`py-2.5 relative font-bold transition flex items-center space-x-1.5 cursor-pointer ${
               activeSubView === 'chatroom'
-                ? 'text-neutral-950'
-                : 'text-neutral-500 hover:text-neutral-800 font-medium'
+                ? 'text-[#001020]'
+                : 'text-[#8A9096] hover:text-[#37352F] font-medium'
             }`}
           >
-            <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
+            <MessageSquare className="w-3.5 h-3.5 text-[#2b593f]" />
             <span>餐车专属联络室 (#{activeOrderNo})</span>
             {activeSubView === 'chatroom' && (
-              <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-neutral-900 rounded-full" />
+              <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#111827] rounded-full" />
             )}
           </button>
 
@@ -305,14 +305,14 @@ export const OrderHistoryMessagesView: React.FC<OrderHistoryMessagesViewProps> =
             onClick={() => setActiveSubView('feeds')}
             className={`py-2.5 relative font-bold transition flex items-center space-x-1.5 cursor-pointer ${
               activeSubView === 'feeds'
-                ? 'text-neutral-950'
-                : 'text-neutral-500 hover:text-neutral-800 font-medium'
+                ? 'text-[#001020]'
+                : 'text-[#8A9096] hover:text-[#37352F] font-medium'
             }`}
           >
-            <BellRing className="w-3.5 h-3.5 text-amber-600" />
+            <BellRing className="w-3.5 h-3.5 text-[#a85b00]" />
             <span>全域互动动态流</span>
             {activeSubView === 'feeds' && (
-              <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-neutral-900 rounded-full" />
+              <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#111827] rounded-full" />
             )}
           </button>
         </div>
@@ -321,7 +321,7 @@ export const OrderHistoryMessagesView: React.FC<OrderHistoryMessagesViewProps> =
       {/* 主视图内容呈现区 */}
       <main className="flex-1 w-full max-w-4xl mx-auto flex flex-col">
         {activeSubView === 'chatroom' ? (
-          <div className="bg-white shadow-xs rounded-b-2xl border-x border-b border-neutral-200/80 overflow-hidden flex flex-col flex-1 h-[calc(100vh-220px)] min-h-[560px]">
+          <div className="bg-white shadow-xs rounded-b-2xl border-x border-b border-[#E2E2DF]/80 overflow-hidden flex flex-col flex-1 h-[calc(100vh-220px)] min-h-[560px]">
             <SynergyChatRoomView
               order={matchedOrder}
               orderNo={activeOrderNo}
@@ -333,7 +333,7 @@ export const OrderHistoryMessagesView: React.FC<OrderHistoryMessagesViewProps> =
             />
           </div>
         ) : (
-          <div className="bg-white shadow-xs border-x border-neutral-200/60 pb-12">
+          <div className="bg-white shadow-xs border-x border-[#E2E2DF]/60 pb-12">
             <DynamicFeedsPageView
               {...props}
               embedded={true}

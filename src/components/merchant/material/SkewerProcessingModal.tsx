@@ -440,11 +440,11 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
         onClick={onClose}
       >
         <div 
-          className="bg-white rounded-none border border-[#cbd5e1] shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[92vh]"
+          className="bg-white rounded-none border border-[#d3d1cb] shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[92vh]"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="p-3.5 border-b border-[#e2e8f0] bg-[#0f172a] text-white flex items-center justify-between shrink-0">
+          <div className="p-3.5 border-b border-[#e2e2df] bg-[#111827] text-white flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-none bg-[#a85b00]/30 border border-[#c26d00] flex items-center justify-center shrink-0">
                 <Flame className="w-4 h-4 text-[#c99b3a]" />
@@ -464,7 +464,7 @@ export const SkewerProcessingModal: React.FC<SkewerProcessingModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="text-[#A8A6A1] hover:text-white p-1 hover:bg-[#37352F] transition-colors cursor-pointer"
+              className="text-[#8a9096] hover:text-white p-1 hover:bg-[#37352F] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

@@ -239,7 +239,7 @@ export const Header: React.FC<HeaderProps> = ({
             <CashRegisterTicker value={`¥${Math.round(totalRevenue).toLocaleString('zh-CN')}`} />
           </span>
           <span
-            className={`material-symbols-outlined text-[14px] text-[#A8A6A1] dark:text-[#8A9096] transition-transform duration-200 leading-none ${
+            className={`material-symbols-outlined text-[14px] text-[#8a9096] dark:text-[#8A9096] transition-transform duration-200 leading-none ${
               isDateOpen ? 'rotate-180 text-[#1a4d88] dark:text-[#7f9fc4]' : ''
             }`}
           >
@@ -285,7 +285,7 @@ export const Header: React.FC<HeaderProps> = ({
                     className={`flex-1 py-1 text-[11px] font-medium rounded-md transition-all text-center cursor-pointer ${
                       isSelected
                         ? 'bg-white dark:bg-[#5A5854] text-[#174578] dark:text-[#adc4dd] font-semibold shadow-xs'
-                        : 'text-[#71767B] dark:text-[#A8A6A1] hover:text-[#111827] dark:hover:text-[#E2E2DF]'
+                        : 'text-[#71767B] dark:text-[#8a9096] hover:text-[#111827] dark:hover:text-[#E2E2DF]'
                     }`}
                   >
                     {p.label}
@@ -307,7 +307,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               <div className="flex items-center gap-1 tabular-nums font-semibold text-[#37352F] dark:text-[#F6F6F4]">
                 <span>{selectedDate}</span>
-                <span className="text-[10px] text-[#A8A6A1] font-normal">
+                <span className="text-[10px] text-[#8a9096] font-normal">
                   ({getDayOfWeek(selectedDate)})
                 </span>
               </div>
@@ -330,7 +330,7 @@ export const Header: React.FC<HeaderProps> = ({
                   sound.playTick();
                   setIsCalendarExpanded((prev) => !prev);
                 }}
-                className="flex items-center justify-between text-[11px] text-[#8A9096] dark:text-[#A8A6A1] hover:text-[#1a4d88] dark:hover:text-[#7f9fc4] px-1 py-0.5 cursor-pointer"
+                className="flex items-center justify-between text-[11px] text-[#8A9096] dark:text-[#8a9096] hover:text-[#1a4d88] dark:hover:text-[#7f9fc4] px-1 py-0.5 cursor-pointer"
               >
                 <span className="flex items-center gap-1">
                   <span className="material-symbols-outlined text-[14px]">calendar_month</span>
@@ -359,20 +359,20 @@ export const Header: React.FC<HeaderProps> = ({
             {/* 档期指标数据概览 */}
             <div className="grid grid-cols-3 gap-1.5 pt-1 border-t border-[#F6F6F4] dark:border-[#37352F]/80 text-center">
               <div className="bg-[#FCFCFB] dark:bg-[#37352F]/40 p-1.5 rounded-lg">
-                <span className="text-[9.5px] text-[#A8A6A1] block">流水营收</span>
+                <span className="text-[9.5px] text-[#8a9096] block">流水营收</span>
                 <span className="font-['Space_Grotesk'] text-[13px] font-bold text-[#2b593f] dark:text-[#7fae76]">
                   <CashRegisterTicker value={`¥${Math.round(totalRevenue)}`} />
                 </span>
               </div>
               <div className="bg-[#FCFCFB] dark:bg-[#37352F]/40 p-1.5 rounded-lg">
-                <span className="text-[9.5px] text-[#A8A6A1] block">总单量</span>
+                <span className="text-[9.5px] text-[#8a9096] block">总单量</span>
                 <span className="font-['Space_Grotesk'] text-[13px] font-bold text-[#37352F] dark:text-[#F6F6F4]">
                   <CashRegisterTicker value={totalOrdersCount} />
-                  <span className="text-[9.5px] font-normal text-[#A8A6A1] ml-0.5">单</span>
+                  <span className="text-[9.5px] font-normal text-[#8a9096] ml-0.5">单</span>
                 </span>
               </div>
               <div className="bg-[#FCFCFB] dark:bg-[#37352F]/40 p-1.5 rounded-lg">
-                <span className="text-[9.5px] text-[#A8A6A1] block">平均出餐</span>
+                <span className="text-[9.5px] text-[#8a9096] block">平均出餐</span>
                 <span className="font-['Space_Grotesk'] text-[13px] font-bold text-[#1a4d88] dark:text-[#7f9fc4]">
                   <CashRegisterTicker value={avgPrepTime} />
                 </span>
@@ -407,7 +407,7 @@ export const Header: React.FC<HeaderProps> = ({
               sound.playTick();
               onOpenAlerts();
             }}
-            className="flex items-center justify-center w-8 h-8 rounded-lg text-[#A8A6A1] hover:text-[#71767B] dark:hover:text-[#D3D1CB] hover:bg-[#F6F6F4]/80 dark:hover:bg-[#37352F]/60 transition-colors cursor-pointer"
+            className="flex items-center justify-center w-8 h-8 rounded-lg text-[#8a9096] hover:text-[#71767B] dark:hover:text-[#D3D1CB] hover:bg-[#F6F6F4]/80 dark:hover:bg-[#37352F]/60 transition-colors cursor-pointer"
             title="系统状态正常，暂无未结告警"
           >
             <span className="material-symbols-outlined text-[17px]">notifications_none</span>
@@ -440,7 +440,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={(e) => e.stopPropagation()}
             >
               {/* 标题 */}
-              <div className="px-2 py-1 text-[11px] font-semibold text-[#A8A6A1] dark:text-[#8A9096] border-b border-[#F6F6F4] dark:border-[#37352F]/80 flex items-center justify-between">
+              <div className="px-2 py-1 text-[11px] font-semibold text-[#8a9096] dark:text-[#8A9096] border-b border-[#F6F6F4] dark:border-[#37352F]/80 flex items-center justify-between">
                 <span>中枢快捷操作</span>
                 <span className="tabular-nums text-[#1a4d88] dark:text-[#7f9fc4] text-[10px]">CAN-04</span>
               </div>
@@ -506,7 +506,7 @@ export const Header: React.FC<HeaderProps> = ({
                   </span>
                   <span>扫码核销</span>
                 </div>
-                <span className="text-[10px] text-[#A8A6A1]">提货码</span>
+                <span className="text-[10px] text-[#8a9096]">提货码</span>
               </button>
 
               {/* 4. 批量打印 */}
@@ -524,7 +524,7 @@ export const Header: React.FC<HeaderProps> = ({
                   </span>
                   <span>批量打印</span>
                 </div>
-                <span className="text-[10px] text-[#A8A6A1]">全量工单</span>
+                <span className="text-[10px] text-[#8a9096]">全量工单</span>
               </button>
 
               <div className="my-0.5 border-t border-[#F6F6F4] dark:border-[#37352F]/80"></div>
@@ -564,7 +564,7 @@ export const Header: React.FC<HeaderProps> = ({
                   </span>
                   <span>当班调度 (阿豪)</span>
                 </div>
-                <span className="text-[10px] text-[#A8A6A1]">交班</span>
+                <span className="text-[10px] text-[#8a9096]">交班</span>
               </button>
 
               {/* 7. 全域审计留痕 */}
@@ -599,7 +599,7 @@ export const Header: React.FC<HeaderProps> = ({
                   </span>
                   <span>界面主题</span>
                 </div>
-                <span className="text-[10px] text-[#A8A6A1]">
+                <span className="text-[10px] text-[#8a9096]">
                   {isDarkMode ? '🌙 深色夜间' : '☀️ 浅色日间'}
                 </span>
               </button>

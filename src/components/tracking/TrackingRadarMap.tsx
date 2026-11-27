@@ -439,21 +439,21 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
 
     radarCircle100Ref.current = L.circle([defaultOrigin.lat, defaultOrigin.lng], {
       radius: 120,
-      color: mapStyle === 'dark' ? '#3B82F6' : '#1a1c1b',
+      color: mapStyle === 'dark' ? '#4a5568' : '#111827',
       weight: 1.2,
       dashArray: '4, 8',
       opacity: 0.35,
-      fillColor: mapStyle === 'dark' ? '#3B82F6' : '#1a1c1b',
+      fillColor: mapStyle === 'dark' ? '#4a5568' : '#111827',
       fillOpacity: 0.04
     }).addTo(map);
 
     radarCircle300Ref.current = L.circle([defaultOrigin.lat, defaultOrigin.lng], {
       radius: 320,
-      color: mapStyle === 'dark' ? '#3B82F6' : '#1a1c1b',
+      color: mapStyle === 'dark' ? '#4a5568' : '#111827',
       weight: 1,
       dashArray: '6, 12',
       opacity: 0.2,
-      fillColor: mapStyle === 'dark' ? '#3B82F6' : '#1a1c1b',
+      fillColor: mapStyle === 'dark' ? '#4a5568' : '#111827',
       fillOpacity: 0.02
     }).addTo(map);
 
@@ -491,7 +491,7 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
       if (!route.points || route.points.length < 2) return;
 
       const casing = L.polyline(route.points, {
-        color: mapStyle === 'dark' ? '#1E293B' : '#FFFFFF',
+        color: mapStyle === 'dark' ? '#1a1a17' : '#FFFFFF',
         weight: 5,
         opacity: 0.75,
         lineCap: 'round',
@@ -593,12 +593,12 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
         className: 'custom-truck-pin',
         html: `
           <div class="relative flex items-center justify-center -translate-x-1/2 -translate-y-1/2 select-none pointer-events-auto cursor-pointer group">
-            <div class="absolute w-14 h-14 rounded-full border border-emerald-500/30 map-radar-pulse-ring"></div>
-            <div class="absolute w-9 h-9 rounded-full bg-emerald-500/15 border border-emerald-500/30 animate-pulse"></div>
+            <div class="absolute w-14 h-14 rounded-full border border-[#4d7a45]/30 map-radar-pulse-ring"></div>
+            <div class="absolute w-9 h-9 rounded-full bg-[#4d7a45]/15 border border-[#4d7a45]/30 animate-pulse"></div>
             <div class="w-7.5 h-7.5 rounded-full bg-[#1A1A17] border-2 border-white shadow-xl flex items-center justify-center text-white relative z-10 transition-transform group-hover:scale-110">
               <span class="w-2.5 h-2.5 rounded-full bg-white border border-[#1A1A17]"></span>
             </div>
-            <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap bg-white/95 backdrop-blur-xs text-gray-900 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md border border-gray-200/90 flex items-center gap-1">
+            <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap bg-white/95 backdrop-blur-xs text-[#111827] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md border border-[#E2E2DF]/90 flex items-center gap-1">
               <span class="w-1.5 h-1.5 rounded-full bg-black"></span>
               <span>${truckName || '流动餐车'} · 驻点</span>
             </div>
@@ -625,15 +625,15 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
         className: 'custom-dest-pin',
         html: `
           <div class="relative flex items-center justify-center -translate-x-1/2 -translate-y-1/2 select-none pointer-events-auto cursor-pointer group">
-            <div class="absolute w-9 h-9 rounded-full bg-red-500/20 animate-pulse"></div>
-            <div class="w-7 h-7 rounded-full bg-red-500 border-2 border-white shadow-xl flex items-center justify-center text-white relative z-10 transition-transform group-hover:scale-110">
+            <div class="absolute w-9 h-9 rounded-full bg-[#ba1a1a]/20 animate-pulse"></div>
+            <div class="w-7 h-7 rounded-full bg-[#ba1a1a] border-2 border-white shadow-xl flex items-center justify-center text-white relative z-10 transition-transform group-hover:scale-110">
               <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                 <circle cx="12" cy="11" r="2.5" stroke-width="2"></circle>
               </svg>
             </div>
-            <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap bg-white/95 backdrop-blur-xs text-gray-900 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md border border-gray-200/90 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+            <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap bg-white/95 backdrop-blur-xs text-[#111827] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md border border-[#E2E2DF]/90 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#ba1a1a]"></span>
               <span>${destinationLabel}</span>
             </div>
           </div>
@@ -662,7 +662,7 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
         <div class="absolute -top-6.5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#1A1A17] text-white text-[9.5px] font-sans font-bold px-2 py-0.5 rounded-full shadow-lg border border-white/20 flex items-center gap-1">
           <span style="color: ${activeRiderColor}">⚡ ${speed}km/h</span>
           <span class="text-white/30">|</span>
-          <span class="text-neutral-200">${activeRoute?.name?.split('·')?.[0]?.trim() || '专送'} ${Math.round(routeProgress)}%</span>
+          <span class="text-[#E2E2DF]">${activeRoute?.name?.split('·')?.[0]?.trim() || '专送'} ${Math.round(routeProgress)}%</span>
         </div>
       </div>
     `;
@@ -769,7 +769,7 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
   };
 
   return (
-    <div className="overflow-hidden bg-[#FAFAF8] border-b border-gray-200 relative select-none font-sans">
+    <div className="overflow-hidden bg-[#fcfcfb] border-b border-[#E2E2DF] relative select-none font-sans">
       {/* 内部 Toast 提示 */}
       <AnimatePresence>
         {toastTip && (
@@ -779,7 +779,7 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
             exit={{ opacity: 0, y: -10 }}
             className="absolute top-12 left-1/2 -translate-x-1/2 z-40 bg-[#181816]/95 text-white text-[10.5px] font-semibold px-3 py-1 rounded-full shadow-lg border border-white/15 flex items-center gap-1.5"
           >
-            <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+            <CheckCircle2 className="w-3 h-3 text-[#7fae76]" />
             <span>{toastTip}</span>
           </motion.div>
         )}
@@ -788,7 +788,7 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
       <motion.div
         animate={{ height: isMapExpanded ? 400 : 256 }}
         transition={{ duration: 0.3, ease: 'easeInOut' }}
-        className="w-full relative overflow-hidden bg-[#FAFAF8]"
+        className="w-full relative overflow-hidden bg-[#fcfcfb]"
       >
         {/* Leaflet 真实高德地图容器 (极简平铺渲染引擎，支持标准/卫星/黑曜暗夜原生图层) */}
         <div
@@ -807,15 +807,15 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
               className="bg-[#1A1A17]/90 hover:bg-[#1A1A17] backdrop-blur-md text-white text-[10.5px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow-md cursor-pointer border border-white/15 transition"
               title="点击查看/配置高德开放平台 API 对接详情"
             >
-              <Compass className="w-3 h-3 text-emerald-400 animate-spin-slow" />
-              <span className="text-emerald-400 font-sans">AMap</span>
-              <span className="text-neutral-200">
+              <Compass className="w-3 h-3 text-[#7fae76] animate-spin-slow" />
+              <span className="text-[#7fae76] font-sans">AMap</span>
+              <span className="text-[#E2E2DF]">
                 {activeRoute?.name?.split('·')?.[1]?.trim() || (routeSource === 'amap' ? '极速绿波' : '网格对齐')}
               </span>
             </button>
 
-            <div className="bg-white/95 backdrop-blur-md text-gray-900 text-[10.5px] font-bold px-2.5 py-1 rounded-full border border-gray-200/90 shadow-sm flex items-center gap-1">
-              <Clock className="w-3 h-3 text-neutral-800" />
+            <div className="bg-white/95 backdrop-blur-md text-[#111827] text-[10.5px] font-bold px-2.5 py-1 rounded-full border border-[#E2E2DF]/90 shadow-sm flex items-center gap-1">
+              <Clock className="w-3 h-3 text-[#37352F]" />
               <span>
                 {routeProgress >= 100
                   ? '已顺利送达'
@@ -833,7 +833,7 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
             <button
               type="button"
               onClick={handleOpenAmapNavigation}
-              className="bg-[#1677FF] hover:bg-blue-600 text-white text-[10.5px] font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 cursor-pointer transition active:scale-95"
+              className="bg-[#1677FF] hover:bg-[#1a4d88] text-white text-[10.5px] font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 cursor-pointer transition active:scale-95"
               title="一键拉起高德地图官方 App / 网页版骑行导航"
             >
               <Navigation className="w-3 h-3 fill-white" />
@@ -855,7 +855,7 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
 
         {/* 备选专送路径智能切换胶囊栏 (路线 1 极速绿波 / 路线 2 宽道直达 / 路线 3 园区穿行) */}
         {allRoutes.length > 0 && (
-          <div className="absolute top-11 left-2.5 z-20 flex items-center gap-1 pointer-events-auto bg-white/95 backdrop-blur-md p-1 rounded-xl shadow-md border border-gray-200/90 max-w-[calc(100%-80px)] overflow-x-auto no-scrollbar">
+          <div className="absolute top-11 left-2.5 z-20 flex items-center gap-1 pointer-events-auto bg-white/95 backdrop-blur-md p-1 rounded-xl shadow-md border border-[#E2E2DF]/90 max-w-[calc(100%-80px)] overflow-x-auto no-scrollbar">
             {allRoutes.map((r) => {
               const isCurrent = r.id === (activeRoute?.id || 'route-1');
               return (
@@ -866,7 +866,7 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
                   className={`flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10.5px] font-bold transition whitespace-nowrap cursor-pointer ${
                     isCurrent
                       ? 'bg-[#181816] text-white shadow-xs'
-                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100 active:scale-95'
+                      : 'text-[#71767B] hover:text-[#111827] hover:bg-[#F6F6F4] active:scale-95'
                   }`}
                   title={`${r.name} - ${r.description} (${r.distanceMeters}米 · ${r.durationMinutes}分钟)`}
                 >
@@ -877,13 +877,13 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
                   <span>{r.name.split('·')[0].trim()}</span>
                   <span
                     className={`text-[9px] px-1 py-0.2 rounded font-sans ${
-                      isCurrent ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-500'
+                      isCurrent ? 'bg-white/20 text-white' : 'bg-[#F6F6F4] text-[#8A9096]'
                     }`}
                   >
                     {r.durationMinutes}分
                   </span>
                   {isCurrent && (
-                    <span className="text-[9px] text-emerald-400 font-normal">
+                    <span className="text-[9px] text-[#7fae76] font-normal">
                       · {r.tag}
                     </span>
                   )}
@@ -910,8 +910,8 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
             }}
             className={`w-7.5 h-7.5 rounded-lg border shadow-sm flex items-center justify-center cursor-pointer active:scale-95 transition ${
               mapStyle === 'dark'
-                ? 'bg-neutral-900 text-white border-neutral-700'
-                : 'bg-white/95 hover:bg-white text-gray-800 border-gray-200/90'
+                ? 'bg-[#111827] text-white border-[#5A5854]'
+                : 'bg-white/95 hover:bg-white text-[#37352F] border-[#E2E2DF]/90'
             }`}
             title={`当前底图: ${mapStyle === 'standard' ? '极简白底' : mapStyle === 'satellite' ? '高分卫星' : '黑曜深色'} (点击切换)`}
           >
@@ -930,21 +930,21 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
                 showInternalToast(`已居中【${activeRoute?.name || '专线'}】全览`);
               }
             }}
-            className="w-7.5 h-7.5 rounded-lg bg-white/95 hover:bg-white text-gray-800 border border-gray-200/90 shadow-sm flex items-center justify-center cursor-pointer active:scale-95 transition"
+            className="w-7.5 h-7.5 rounded-lg bg-white/95 hover:bg-white text-[#37352F] border border-[#E2E2DF]/90 shadow-sm flex items-center justify-center cursor-pointer active:scale-95 transition"
             title="居中重绘专送全线"
           >
-            <Target className="w-3.5 h-3.5 text-gray-700" />
+            <Target className="w-3.5 h-3.5 text-[#5A5854]" />
           </button>
         </div>
 
         {/* 底部左侧：时速、高德路况、模拟操纵台 */}
         <div className="absolute bottom-2.5 left-3 flex items-center gap-1.5 z-20 flex-wrap pointer-events-auto">
-          <div className="bg-white/95 backdrop-blur-md text-gray-900 text-[11px] font-bold px-2 py-0.5 rounded-md border border-gray-200/90 shadow-sm flex items-center gap-1">
-            <Zap className="w-3 h-3 text-neutral-900 fill-neutral-900" />
+          <div className="bg-white/95 backdrop-blur-md text-[#111827] text-[11px] font-bold px-2 py-0.5 rounded-md border border-[#E2E2DF]/90 shadow-sm flex items-center gap-1">
+            <Zap className="w-3 h-3 text-[#111827] fill-[#111827]" />
             <span className="font-sans">{speed} km/h</span>
           </div>
 
-          <div className="bg-white/95 backdrop-blur-md text-gray-800 text-[10.5px] font-medium px-2 py-0.5 rounded-md border border-gray-200/90 shadow-sm flex items-center gap-1">
+          <div className="bg-white/95 backdrop-blur-md text-[#37352F] text-[10.5px] font-medium px-2 py-0.5 rounded-md border border-[#E2E2DF]/90 shadow-sm flex items-center gap-1">
             <Bike className="w-3.5 h-3.5 text-[#00B96B]" />
             <span>实时进度 {Math.round(routeProgress)}%</span>
           </div>
@@ -955,16 +955,16 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
               <button
                 type="button"
                 onClick={handleStepSimulation}
-                className="bg-white/95 hover:bg-white active:scale-95 text-gray-800 text-[10.5px] font-bold px-2 py-0.5 rounded-md border border-gray-200/90 shadow-sm cursor-pointer transition flex items-center gap-1"
+                className="bg-white/95 hover:bg-white active:scale-95 text-[#37352F] text-[10.5px] font-bold px-2 py-0.5 rounded-md border border-[#E2E2DF]/90 shadow-sm cursor-pointer transition flex items-center gap-1"
               >
-                <Play className="w-3 h-3 text-blue-600 fill-blue-600" />
+                <Play className="w-3 h-3 text-[#1a4d88] fill-[#1a4d88]" />
                 <span>{isSimulating ? '模拟中...' : '推进 (+15%)'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleResetRoute}
-                className="bg-white/95 hover:bg-white active:scale-95 text-gray-700 text-[10.5px] font-semibold px-2 py-0.5 rounded-md border border-gray-200/90 shadow-sm cursor-pointer transition flex items-center gap-0.5"
+                className="bg-white/95 hover:bg-white active:scale-95 text-[#5A5854] text-[10.5px] font-semibold px-2 py-0.5 rounded-md border border-[#E2E2DF]/90 shadow-sm cursor-pointer transition flex items-center gap-0.5"
                 title="高德道路全线自动巡航演示"
               >
                 <RotateCcw className="w-3 h-3" />
@@ -978,7 +978,7 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
         <button
           type="button"
           onClick={() => setIsMapExpanded((v) => !v)}
-          className="absolute bottom-2.5 right-3 w-7.5 h-7.5 bg-white/95 hover:bg-white text-gray-800 border border-gray-200/90 shadow-sm rounded-lg flex items-center justify-center cursor-pointer active:scale-95 transition z-20 pointer-events-auto"
+          className="absolute bottom-2.5 right-3 w-7.5 h-7.5 bg-white/95 hover:bg-white text-[#37352F] border border-[#E2E2DF]/90 shadow-sm rounded-lg flex items-center justify-center cursor-pointer active:scale-95 transition z-20 pointer-events-auto"
           title={isMapExpanded ? '收起地图' : '展开高德全景大图'}
         >
           {isMapExpanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -993,69 +993,69 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-md bg-white border border-neutral-300 shadow-2xl p-4.5 space-y-3.5 text-xs text-neutral-800"
+              className="w-full max-w-md bg-white border border-[#D3D1CB] shadow-2xl p-4.5 space-y-3.5 text-xs text-[#37352F]"
             >
-              <div className="flex items-center justify-between border-b border-neutral-200 pb-2.5">
+              <div className="flex items-center justify-between border-b border-[#E2E2DF] pb-2.5">
                 <div className="flex items-center gap-2">
-                  <Compass className="w-4 h-4 text-emerald-600" />
-                  <h3 className="font-bold text-sm text-neutral-900">高德开放平台 (AMap API) 对接中枢</h3>
+                  <Compass className="w-4 h-4 text-[#2b593f]" />
+                  <h3 className="font-bold text-sm text-[#111827]">高德开放平台 (AMap API) 对接中枢</h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsAmapModalOpen(false)}
-                  className="text-neutral-500 hover:text-black font-sans text-base px-1 cursor-pointer"
+                  className="text-[#8A9096] hover:text-black font-sans text-base px-1 cursor-pointer"
                 >
                   ✕
                 </button>
               </div>
 
               {/* 状态总览 */}
-              <div className="space-y-2 bg-neutral-50 p-3 border border-neutral-200">
+              <div className="space-y-2 bg-[#FCFCFB] p-3 border border-[#E2E2DF]">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-neutral-500">接口对接模式:</span>
-                  <span className="font-bold text-emerald-700 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                  <span className="text-[#8A9096]">接口对接模式:</span>
+                  <span className="font-bold text-[#244c35] flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3 text-[#2b593f]" />
                     <span>高德 Web 服务 API + 矢量瓦片双引擎</span>
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-neutral-500">坐标基准体系:</span>
-                  <span className="font-sans font-bold text-blue-700">GCJ-02 (火星加密精确对齐)</span>
+                  <span className="text-[#8A9096]">坐标基准体系:</span>
+                  <span className="font-sans font-bold text-[#174578]">GCJ-02 (火星加密精确对齐)</span>
                 </div>
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-neutral-500">专送路径规划引擎:</span>
-                  <span className="font-medium text-neutral-800">
+                  <span className="text-[#8A9096]">专送路径规划引擎:</span>
+                  <span className="font-medium text-[#37352F]">
                     {routeSource === 'amap' ? '高德 Bicycling v4 骑行绿波算法' : '城市路网智能网格平滑算法'}
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-neutral-500">轨迹节点解析:</span>
-                  <span className="font-sans text-neutral-800 font-bold">
+                  <span className="text-[#8A9096]">轨迹节点解析:</span>
+                  <span className="font-sans text-[#37352F] font-bold">
                     {routeData?.points.length || 0} 个真实路网拐点
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-neutral-500">当前 Key 授权源:</span>
-                  <span className={`font-medium ${isBuiltinKey ? 'text-purple-700' : 'text-blue-700'}`}>
+                  <span className="text-[#8A9096]">当前 Key 授权源:</span>
+                  <span className={`font-medium ${isBuiltinKey ? 'text-[#35404e]' : 'text-[#174578]'}`}>
                     {isBuiltinKey ? '企业默认开发者 Key' : '自定义 Web 服务 Key'}
                   </span>
                 </div>
               </div>
 
               {/* 官方导航外链 */}
-              <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-none space-y-1.5">
-                <div className="font-bold text-blue-950 flex items-center justify-between">
+              <div className="p-3 bg-[#eef3fa]/70 border border-[#c9d8ec] rounded-none space-y-1.5">
+                <div className="font-bold text-[#0e2847] flex items-center justify-between">
                   <span>高德官方导航通道</span>
-                  <span className="text-[10px] text-blue-600 font-sans">amapuri://</span>
+                  <span className="text-[10px] text-[#1a4d88] font-sans">amapuri://</span>
                 </div>
-                <p className="text-[11px] text-blue-900 leading-relaxed">
+                <p className="text-[11px] text-[#113258] leading-relaxed">
                   专送支持一键直达高德地图客户端或高德网页版，实时路况同步查看。
                 </p>
                 <div className="pt-1 flex gap-2">
                   <button
                     type="button"
                     onClick={handleOpenAmapNavigation}
-                    className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-1.5 px-3 flex items-center justify-center gap-1 shadow-xs cursor-pointer text-xs"
+                    className="flex-1 bg-[#1a4d88] hover:bg-[#174578] text-white font-bold py-1.5 px-3 flex items-center justify-center gap-1 shadow-xs cursor-pointer text-xs"
                   >
                     <Navigation className="w-3.5 h-3.5 fill-white" />
                     <span>立即在外部高德打开导航</span>
@@ -1064,8 +1064,8 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
               </div>
 
               {/* 自定义 Key 配置表单 */}
-              <form onSubmit={handleSaveAmapKey} className="space-y-2 pt-1 border-t border-neutral-200">
-                <label className="block text-[11px] font-bold text-neutral-700">
+              <form onSubmit={handleSaveAmapKey} className="space-y-2 pt-1 border-t border-[#E2E2DF]">
+                <label className="block text-[11px] font-bold text-[#5A5854]">
                   自定义高德 Web 服务 Key (可选配置)
                 </label>
                 <input
@@ -1073,9 +1073,9 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
                   value={amapKeyInput}
                   onChange={(e) => setAmapKeyInput(e.target.value)}
                   placeholder={currentAmapKey ? `当前 Key: ${currentAmapKey.slice(0, 8)}**** (留空保存恢复默认)` : '输入高德 Web 服务 Key'}
-                  className="w-full bg-neutral-50 border border-neutral-300 px-2.5 py-1.5 text-xs font-sans text-neutral-900 focus:outline-none focus:border-black"
+                  className="w-full bg-[#FCFCFB] border border-[#D3D1CB] px-2.5 py-1.5 text-xs font-sans text-[#111827] focus:outline-none focus:border-black"
                 />
-                <div className="flex items-center justify-between text-[10px] text-neutral-500">
+                <div className="flex items-center justify-between text-[10px] text-[#8A9096]">
                   <span>支持高德开放平台申请的「Web 服务」类型 Key</span>
                   <div className="flex gap-2">
                     <button
@@ -1087,7 +1087,7 @@ export const TrackingRadarMap: React.FC<TrackingRadarMapProps> = ({
                         setIsBuiltinKey(isUsingBuiltinAmapKey());
                         showInternalToast('已恢复系统内置高德 Key');
                       }}
-                      className="text-neutral-600 hover:text-black underline cursor-pointer"
+                      className="text-[#71767B] hover:text-black underline cursor-pointer"
                     >
                       恢复默认
                     </button>

@@ -280,24 +280,24 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
         exit={{ opacity: 0, scale: 0.95, y: 14 }}
         transition={{ type: 'spring', damping: 26, stiffness: 380 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[430px] bg-white rounded-[4px] shadow-2xl border border-[#d1d5db] overflow-hidden flex flex-col max-h-[94vh]"
+        className="w-full max-w-[430px] bg-white rounded-[4px] shadow-2xl border border-[#d3d1cb] overflow-hidden flex flex-col max-h-[94vh]"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-[#d1d5db] bg-[#FAF9F7]">
+        <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-[#d3d1cb] bg-[#FAF9F7]">
           <div className="flex items-center gap-2">
-            <span className="w-7 h-7 rounded-[3px] bg-[#006699] text-white flex items-center justify-center shadow-2xs">
+            <span className="w-7 h-7 rounded-[3px] bg-[#35404e] text-white flex items-center justify-center shadow-2xs">
               <span className="material-symbols-outlined text-[16px]">confirmation_number</span>
             </span>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="text-[13px] font-bold text-[#0f172a] leading-tight">
+                <span className="text-[13px] font-bold text-[#111827] leading-tight">
                   {title}
                 </span>
-                <span className="tabular-nums text-[9px] px-1.5 py-0.2 rounded-[2px] bg-[#006699]/10 text-[#006699] font-bold border border-[#006699]/20">
+                <span className="tabular-nums text-[9px] px-1.5 py-0.2 rounded-[2px] bg-[#35404e]/10 text-[#35404e] font-bold border border-[#35404e]/20">
                   A-Z 全字母调度
                 </span>
               </div>
-              <p className="text-[9.5px] text-[#64748b] leading-tight mt-0.5">
+              <p className="text-[9.5px] text-[#71767b] leading-tight mt-0.5">
                 {subtitle}
               </p>
             </div>
@@ -305,8 +305,8 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
 
           <div className="flex items-center gap-2">
             <div className="flex flex-col items-end">
-              <span className="text-[9px] text-[#64748b] font-medium leading-none">生成凭条号</span>
-              <span className="tabular-nums font-black text-[15px] text-[#006699] leading-tight tracking-wider">
+              <span className="text-[9px] text-[#71767b] font-medium leading-none">生成凭条号</span>
+              <span className="tabular-nums font-black text-[15px] text-[#35404e] leading-tight tracking-wider">
                 {finalTicketId}
               </span>
             </div>
@@ -316,7 +316,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                 sound.playTick();
                 onClose();
               }}
-              className="w-6.5 h-6.5 flex items-center justify-center rounded-[3px] text-[#64748b] hover:text-[#0f172a] hover:bg-[#e2e8f0] transition-colors cursor-pointer"
+              className="w-6.5 h-6.5 flex items-center justify-center rounded-[3px] text-[#71767b] hover:text-[#111827] hover:bg-[#e2e2df] transition-colors cursor-pointer"
             >
               <span className="material-symbols-outlined text-[16px]">close</span>
             </button>
@@ -326,13 +326,13 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-3.5 flex flex-col gap-3 overflow-y-auto max-h-[calc(94vh-115px)]">
           {/* 1. 首字母 A-Z 选择与数字生成中枢 */}
-          <div className="bg-[#f8fafc] rounded-[4px] border border-[#e2e8f0] p-2.5 flex flex-col gap-2">
+          <div className="bg-[#fcfcfb] rounded-[4px] border border-[#e2e2df] p-2.5 flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[14px] text-[#006699]">
+                <span className="material-symbols-outlined text-[14px] text-[#35404e]">
                   match_case
                 </span>
-                <span className="text-[11px] font-bold text-[#334155]">
+                <span className="text-[11px] font-bold text-[#37352f]">
                   叫号首字母
                 </span>
               </div>
@@ -375,8 +375,8 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                     }}
                     className={`py-1 rounded-[3px] text-center border transition-all cursor-pointer flex flex-col items-center ${
                       isSelected
-                        ? 'bg-[#006699] text-white border-[#006699] shadow-2xs font-bold'
-                        : 'bg-white border-[#cbd5e1] text-[#334155] hover:bg-[#f1f5f9]'
+                        ? 'bg-[#35404e] text-white border-[#35404e] shadow-2xs font-bold'
+                        : 'bg-white border-[#d3d1cb] text-[#37352f] hover:bg-[#f6f6f4]'
                     }`}
                   >
                     <span className="text-[12px] leading-tight font-black">{letter}</span>
@@ -395,10 +395,10 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                   exit={{ opacity: 0, height: 0 }}
                   className="overflow-hidden pt-1"
                 >
-                  <div className="p-2 bg-white rounded-[3px] border border-[#cbd5e1] shadow-2xs">
+                  <div className="p-2 bg-white rounded-[3px] border border-[#d3d1cb] shadow-2xs">
                     <div className="flex items-center justify-between mb-1.5 text-[9px] text-[#8A9096] tabular-nums">
                       <span>选择字母前缀:</span>
-                      <span className="font-bold text-[#006699]">当前: {selectedLetter}</span>
+                      <span className="font-bold text-[#35404e]">当前: {selectedLetter}</span>
                     </div>
                     <div className="grid grid-cols-9 gap-1 tabular-nums">
                       {ALL_LETTERS.map((l) => (
@@ -411,8 +411,8 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                           }}
                           className={`h-6.5 rounded-[2px] text-[11px] font-bold border transition-all cursor-pointer flex items-center justify-center ${
                             selectedLetter === l
-                              ? 'bg-[#006699] text-white border-[#006699] shadow-2xs scale-105'
-                              : 'bg-[#fafafa] border-[#e2e8f0] text-[#5A5854] hover:bg-[#F6F6F4]'
+                              ? 'bg-[#35404e] text-white border-[#35404e] shadow-2xs scale-105'
+                              : 'bg-[#fafafa] border-[#e2e2df] text-[#5A5854] hover:bg-[#F6F6F4]'
                           }`}
                         >
                           {l}
@@ -425,9 +425,9 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
             </AnimatePresence>
 
             {/* 号码生成策略: 顺序生成 VS 1-0 数字自定义 */}
-            <div className="pt-1.5 border-t border-[#e2e8f0] flex flex-col gap-1.5">
+            <div className="pt-1.5 border-t border-[#e2e2df] flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-[#475569] flex items-center gap-1 tabular-nums">
+                <span className="text-[10px] font-bold text-[#5a5854] flex items-center gap-1 tabular-nums">
                   <span>编号生成:</span>
                 </span>
                 <div className="flex items-center gap-1 text-[10px] tabular-nums">
@@ -439,8 +439,8 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                     }}
                     className={`px-2 py-0.5 rounded-[2px] border cursor-pointer ${
                       numberMode === 'auto'
-                        ? 'bg-[#006699] text-white border-[#006699] font-bold'
-                        : 'bg-white border-[#cbd5e1] text-[#71767B] hover:bg-[#FCFCFB]'
+                        ? 'bg-[#35404e] text-white border-[#35404e] font-bold'
+                        : 'bg-white border-[#d3d1cb] text-[#71767B] hover:bg-[#FCFCFB]'
                     }`}
                   >
                     按序 ({calcNextSeqNumber(selectedLetter)})
@@ -453,8 +453,8 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                     }}
                     className={`px-2 py-0.5 rounded-[2px] border cursor-pointer ${
                       numberMode === 'custom'
-                        ? 'bg-[#006699] text-white border-[#006699] font-bold'
-                        : 'bg-white border-[#cbd5e1] text-[#71767B] hover:bg-[#FCFCFB]'
+                        ? 'bg-[#35404e] text-white border-[#35404e] font-bold'
+                        : 'bg-white border-[#d3d1cb] text-[#71767B] hover:bg-[#FCFCFB]'
                     }`}
                   >
                     自定义数字
@@ -464,7 +464,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
 
               {/* 当处于自定义数字模式，显示输入框与 1-0 快捷小键盘 */}
               {numberMode === 'custom' && (
-                <div className="bg-white p-2.5 rounded-[3px] border border-[#cbd5e1] space-y-2 animate-intro-down">
+                <div className="bg-white p-2.5 rounded-[3px] border border-[#d3d1cb] space-y-2 animate-intro-down">
                   {/* 1. 两种模式清晰指示与切换标签 */}
                   <div className="flex items-center gap-1 p-0.5 bg-[#F6F6F4] rounded-[3px] border border-[#E2E2DF] text-[10px] tabular-nums">
                     <button
@@ -473,7 +473,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                       onClick={handleExitFocus}
                       className={`flex-1 py-1 rounded-[2px] font-bold text-center transition-all cursor-pointer flex items-center justify-center gap-1 ${
                         !isInputFocused
-                          ? 'bg-white text-[#006699] shadow-2xs border border-[#D3D1CB]'
+                          ? 'bg-white text-[#35404e] shadow-2xs border border-[#D3D1CB]'
                           : 'text-[#8A9096] hover:text-[#37352F]'
                       }`}
                     >
@@ -571,7 +571,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                           className={`w-18 text-center tabular-nums font-black text-[14px] rounded-[2px] py-0.5 outline-none transition-all cursor-text ${
                             isInputFocused
                               ? 'bg-[#fdf6e3]/90 text-[#6b3900] border-2 border-[#c26d00] shadow-xs ring-1 ring-[#c99b3a]/40'
-                              : 'bg-[#f8fafc] text-[#006699] border border-[#cbd5e1] hover:border-[#006699]'
+                              : 'bg-[#fcfcfb] text-[#35404e] border border-[#d3d1cb] hover:border-[#35404e]'
                           }`}
                         />
                       </div>
@@ -693,20 +693,20 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
           </div>
 
           {/* 2. 宾客信息 */}
-          <div className="bg-[#f8fafc] rounded-[4px] border border-[#e2e8f0] p-2.5 flex flex-col gap-2">
+          <div className="bg-[#fcfcfb] rounded-[4px] border border-[#e2e2df] p-2.5 flex flex-col gap-2">
             <div className="flex items-center justify-between">
-              <span className="text-[10.5px] font-bold text-[#334155] flex items-center gap-1">
-                <span className="material-symbols-outlined text-[13px] text-[#006699]">badge</span>
+              <span className="text-[10.5px] font-bold text-[#37352f] flex items-center gap-1">
+                <span className="material-symbols-outlined text-[13px] text-[#35404e]">badge</span>
                 <span>宾客信息</span>
               </span>
-              <span className="text-[9.5px] text-[#94a3b8] tabular-nums">STEP 02</span>
+              <span className="text-[9.5px] text-[#8a9096] tabular-nums">STEP 02</span>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               {/* 称呼 */}
               <div className="flex flex-col gap-1">
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-semibold text-[#475569]">称谓 / 姓氏</label>
+                  <label className="text-[10px] font-semibold text-[#5a5854]">称谓 / 姓氏</label>
                   <div className="flex items-center gap-0.5">
                     {['先生', '女士', '贵宾'].map((t) => (
                       <button
@@ -715,7 +715,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                         onClick={() => handleQuickTitle(t)}
                         className={`px-1 py-0.2 text-[8.5px] rounded-[2px] border cursor-pointer ${
                           customerName.includes(t)
-                            ? 'bg-[#006699] text-white border-[#006699] font-bold'
+                            ? 'bg-[#35404e] text-white border-[#35404e] font-bold'
                             : 'bg-white text-[#71767B] border-[#D3D1CB]'
                         }`}
                       >
@@ -730,15 +730,15 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="例如：王先生"
-                  className="px-2 py-1 rounded-[3px] border border-[#cbd5e1] text-[11px] text-[#0f172a] bg-white outline-hidden focus:border-[#006699] font-medium"
+                  className="px-2 py-1 rounded-[3px] border border-[#d3d1cb] text-[11px] text-[#111827] bg-white outline-hidden focus:border-[#35404e] font-medium"
                 />
               </div>
 
               {/* 手机号 */}
               <div className="flex flex-col gap-1">
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-semibold text-[#475569]">手机号码 / 尾号</label>
-                  <span className="text-[8.5px] text-[#A8A6A1]">播报通知</span>
+                  <label className="text-[10px] font-semibold text-[#5a5854]">手机号码 / 尾号</label>
+                  <span className="text-[8.5px] text-[#8a9096]">播报通知</span>
                 </div>
                 <input
                   type="tel"
@@ -746,20 +746,20 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="13800000000 / 尾号"
-                  className="px-2 py-1 rounded-[3px] border border-[#cbd5e1] text-[11px] text-[#0f172a] bg-white outline-hidden focus:border-[#006699] tabular-nums"
+                  className="px-2 py-1 rounded-[3px] border border-[#d3d1cb] text-[11px] text-[#111827] bg-white outline-hidden focus:border-[#35404e] tabular-nums"
                 />
               </div>
             </div>
           </div>
 
           {/* 3. 就餐人数与桌型规格 */}
-          <div className="bg-[#f8fafc] rounded-[4px] border border-[#e2e8f0] p-2.5 flex flex-col gap-2">
+          <div className="bg-[#fcfcfb] rounded-[4px] border border-[#e2e2df] p-2.5 flex flex-col gap-2">
             <div className="flex items-center justify-between">
-              <span className="text-[10.5px] font-bold text-[#334155] flex items-center gap-1">
-                <span className="material-symbols-outlined text-[13px] text-[#006699]">group</span>
+              <span className="text-[10.5px] font-bold text-[#37352f] flex items-center gap-1">
+                <span className="material-symbols-outlined text-[13px] text-[#35404e]">group</span>
                 <span>就餐人数规格</span>
               </span>
-              <span className="text-[10px] tabular-nums font-bold text-[#006699] bg-[#006699]/10 px-1.5 py-0.2 rounded-[2px]">
+              <span className="text-[10px] tabular-nums font-bold text-[#35404e] bg-[#35404e]/10 px-1.5 py-0.2 rounded-[2px]">
                 {people} 位宾客
               </span>
             </div>
@@ -776,8 +776,8 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                     }}
                     className={`py-1 rounded-[3px] text-[11.5px] font-bold border transition-all cursor-pointer flex flex-col items-center justify-center ${
                       people === n
-                        ? 'border-[#006699] bg-[#006699] text-white shadow-2xs'
-                        : 'border-[#cbd5e1] bg-white text-[#334155] hover:bg-[#f1f5f9]'
+                        ? 'border-[#35404e] bg-[#35404e] text-white shadow-2xs'
+                        : 'border-[#d3d1cb] bg-white text-[#37352f] hover:bg-[#f6f6f4]'
                     }`}
                   >
                     <span>{n}</span>
@@ -789,7 +789,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
               </div>
 
               {/* 步进器 */}
-              <div className="flex items-center border border-[#cbd5e1] rounded-[3px] bg-white overflow-hidden shrink-0">
+              <div className="flex items-center border border-[#d3d1cb] rounded-[3px] bg-white overflow-hidden shrink-0">
                 <button
                   type="button"
                   onMouseDown={(e) => {
@@ -800,11 +800,11 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                     setPeople((p) => Math.max(1, p - 1));
                     if (isInputFocused) numberInputRef.current?.focus();
                   }}
-                  className="w-6 h-7 flex items-center justify-center text-[#64748b] hover:bg-[#f1f5f9] text-[13px] font-bold cursor-pointer"
+                  className="w-6 h-7 flex items-center justify-center text-[#71767b] hover:bg-[#f6f6f4] text-[13px] font-bold cursor-pointer"
                 >
                   -
                 </button>
-                <span className="w-6 text-center tabular-nums font-bold text-[11px] text-[#0f172a]">
+                <span className="w-6 text-center tabular-nums font-bold text-[11px] text-[#111827]">
                   {people}
                 </span>
                 <button
@@ -817,32 +817,32 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                     setPeople((p) => Math.min(16, p + 1));
                     if (isInputFocused) numberInputRef.current?.focus();
                   }}
-                  className="w-6 h-7 flex items-center justify-center text-[#64748b] hover:bg-[#f1f5f9] text-[13px] font-bold cursor-pointer"
+                  className="w-6 h-7 flex items-center justify-center text-[#71767b] hover:bg-[#f6f6f4] text-[13px] font-bold cursor-pointer"
                 >
                   +
                 </button>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 px-2 py-1 rounded-[2px] bg-[#eff6ff] border border-[#bfdbfe] text-[9.5px] text-[#1e40af]">
-              <span className="material-symbols-outlined text-[13px] text-[#2563eb] shrink-0">
+            <div className="flex items-center gap-1.5 px-2 py-1 rounded-[2px] bg-[#eef3fa] border border-[#c9d8ec] text-[9.5px] text-[#1e40af]">
+              <span className="material-symbols-outlined text-[13px] text-[#3f4a5b] shrink-0">
                 lightbulb
               </span>
               <span className="leading-tight">{getCapacityHint(people)}</span>
             </div>
 
             <div className="flex items-center justify-between pt-0.5">
-              <label className="text-[9.5px] text-[#64748b] flex items-center gap-1 cursor-pointer">
+              <label className="text-[9.5px] text-[#71767b] flex items-center gap-1 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={needBabyChair}
                   onChange={(e) => setNeedBabyChair(e.target.checked)}
-                  className="rounded text-[#006699] focus:ring-0 cursor-pointer"
+                  className="rounded text-[#35404e] focus:ring-0 cursor-pointer"
                 />
                 <span>需要儿童安全座椅 / 轮椅便利位</span>
               </label>
               {needBabyChair && (
-                <span className="text-[9px] text-[#d97706] font-bold">★ 已标注特殊座椅</span>
+                <span className="text-[9px] text-[#c26d00] font-bold">★ 已标注特殊座椅</span>
               )}
             </div>
           </div>
@@ -850,13 +850,13 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
           {/* 4. 意向就餐区域 */}
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between">
-              <label className="text-[10px] font-bold text-[#334155] flex items-center gap-1">
-                <span className="material-symbols-outlined text-[13px] text-[#006699]">
+              <label className="text-[10px] font-bold text-[#37352f] flex items-center gap-1">
+                <span className="material-symbols-outlined text-[13px] text-[#35404e]">
                   storefront
                 </span>
                 <span>意向就餐区域</span>
               </label>
-              <span className="text-[9px] text-[#94a3b8]">可指定偏好席位</span>
+              <span className="text-[9px] text-[#8a9096]">可指定偏好席位</span>
             </div>
 
             <div className="grid grid-cols-2 gap-1.5">
@@ -872,13 +872,13 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                     }}
                     className={`p-1.5 rounded-[3px] border text-left transition-all cursor-pointer flex flex-col gap-0.5 ${
                       isSelected
-                        ? 'border-[#006699] bg-[#f0f9ff] text-[#006699] ring-1 ring-[#006699]/30'
-                        : 'border-[#cbd5e1] bg-white text-[#334155] hover:bg-[#f8fafc]'
+                        ? 'border-[#35404e] bg-[#f0f9ff] text-[#35404e] ring-1 ring-[#35404e]/30'
+                        : 'border-[#d3d1cb] bg-white text-[#37352f] hover:bg-[#fcfcfb]'
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1">
-                        <span className={`material-symbols-outlined text-[13px] ${isSelected ? 'text-[#006699]' : 'text-[#8A9096]'}`}>
+                        <span className={`material-symbols-outlined text-[13px] ${isSelected ? 'text-[#35404e]' : 'text-[#8A9096]'}`}>
                           {opt.icon}
                         </span>
                         <span className="text-[10.5px] font-bold">{opt.name}</span>
@@ -887,7 +887,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                         {opt.speed}
                       </span>
                     </div>
-                    <span className="text-[8.5px] text-[#A8A6A1] leading-tight">{opt.desc}</span>
+                    <span className="text-[8.5px] text-[#8a9096] leading-tight">{opt.desc}</span>
                   </button>
                 );
               })}
@@ -895,13 +895,13 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
           </div>
 
           {/* 5. 预点单服务开关 */}
-          <div className="bg-[#f8fafc] rounded-[4px] border border-[#e2e8f0] p-2.5 flex flex-col gap-2">
+          <div className="bg-[#fcfcfb] rounded-[4px] border border-[#e2e2df] p-2.5 flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[14px] text-[#006699]">
+                <span className="material-symbols-outlined text-[14px] text-[#35404e]">
                   restaurant_menu
                 </span>
-                <span className="text-[11px] font-bold text-[#334155]">
+                <span className="text-[11px] font-bold text-[#37352f]">
                   预点单
                 </span>
               </div>
@@ -925,7 +925,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                     setAllowPreOrder(!allowPreOrder);
                   }}
                   className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
-                    allowPreOrder ? 'bg-[#006699]' : 'bg-[#D3D1CB]'
+                    allowPreOrder ? 'bg-[#35404e]' : 'bg-[#D3D1CB]'
                   }`}
                   role="switch"
                   aria-checked={allowPreOrder}
@@ -962,8 +962,8 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                           }}
                           className={`px-1.5 py-1 rounded-[2px] border text-left cursor-pointer transition-all flex flex-col justify-between ${
                             isChosen
-                              ? 'bg-[#006699]/10 border-[#006699] text-[#006699] font-bold shadow-2xs'
-                              : 'bg-white border-[#cbd5e1] text-[#5A5854] hover:bg-[#FCFCFB]'
+                              ? 'bg-[#35404e]/10 border-[#35404e] text-[#35404e] font-bold shadow-2xs'
+                              : 'bg-white border-[#d3d1cb] text-[#5A5854] hover:bg-[#FCFCFB]'
                           }`}
                         >
                           <span className="text-[9.5px] leading-tight truncate">{item.name}</span>
@@ -986,7 +986,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
                     value={customNote}
                     onChange={(e) => setCustomNote(e.target.value)}
                     placeholder="如: 双人精选餐 / 免葱蒜"
-                    className="w-full bg-white border border-[#cbd5e1] px-2 py-1 rounded-[3px] text-[11px] text-[#0f172a] outline-none focus:border-[#006699] font-medium"
+                    className="w-full bg-white border border-[#d3d1cb] px-2 py-1 rounded-[3px] text-[11px] text-[#111827] outline-none focus:border-[#35404e] font-medium"
                   />
                 </div>
 
@@ -1004,7 +1004,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
               /* 当预点单开关关闭 */
               <div className="p-2 bg-[#F6F6F4] rounded-[3px] border border-[#E2E2DF] text-[#8A9096] space-y-1 animate-intro-down">
                 <div className="flex items-center gap-1 text-[10px] font-bold text-[#71767B]">
-                  <span className="material-symbols-outlined text-[13px] text-[#A8A6A1]">
+                  <span className="material-symbols-outlined text-[13px] text-[#8a9096]">
                     block
                   </span>
                   <span>未开启预点单 (仅取号)</span>
@@ -1014,9 +1014,9 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
           </div>
 
           {/* 6. 凭条预览 */}
-          <div className="p-2 rounded-[4px] bg-[#FAF9F7] border border-dashed border-[#006699]/40 flex flex-col gap-1 text-[10px] text-[#5A5854] tabular-nums">
+          <div className="p-2 rounded-[4px] bg-[#FAF9F7] border border-dashed border-[#35404e]/40 flex flex-col gap-1 text-[10px] text-[#5A5854] tabular-nums">
             <div className="flex items-center justify-between border-b border-dashed border-[#D3D1CB] pb-1">
-              <div className="flex items-center gap-1 text-[#006699] font-bold">
+              <div className="flex items-center gap-1 text-[#35404e] font-bold">
                 <span className="material-symbols-outlined text-[14px]">receipt_long</span>
                 <span>凭条存根</span>
               </div>
@@ -1033,7 +1033,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
 
             <div className="flex items-center justify-between pt-0.5">
               <span>
-                票号: <strong className="text-[13px] text-[#006699] font-black">{finalTicketId}</strong>
+                票号: <strong className="text-[13px] text-[#35404e] font-black">{finalTicketId}</strong>
               </span>
               <span className="text-[#8A9096]">
                 {selectedLetter}型桌 · {people}人 · {preference}
@@ -1058,7 +1058,7 @@ export const RegisterQueueModal: React.FC<RegisterQueueModalProps> = ({
           </div>
 
           {/* 7. Footer Action Buttons */}
-          <div className="flex items-center gap-2 pt-1 border-t border-[#d1d5db]">
+          <div className="flex items-center gap-2 pt-1 border-t border-[#d3d1cb]">
             <AnimatedButton
               type="button"
               variant="outline"

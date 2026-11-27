@@ -222,7 +222,7 @@ export const OrganicCardReveal: React.FC<{
       style={style}
       className={`organic-card-reveal ${className}`}
     >
-      {isNearViewport ? children : <div className="w-full h-36 bg-neutral-100/50 rounded-lg" />}
+      {isNearViewport ? children : <div className="w-full h-36 bg-[#F6F6F4]/50 rounded-lg" />}
     </div>
   );
 };

@@ -86,7 +86,7 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({
 
     const styles = getComputedStyle(canvas);
     const lineSoft = styles.getPropertyValue('--gd-line-soft') || '#efefed';
-    const inkMuted = styles.getPropertyValue('--gd-ink-muted') || '#787774';
+    const inkMuted = styles.getPropertyValue('--gd-ink-muted') || '#71767b';
     const brand = styles.getPropertyValue('--gd-brand') || '#2b593f';
 
     // ---- 网格：只画 3 条 ----

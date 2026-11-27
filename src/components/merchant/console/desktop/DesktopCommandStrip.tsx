@@ -104,12 +104,12 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
             }}
             className={`h-8 px-3 rounded-[6px] border flex items-center gap-1.5 text-[12px] transition-all duration-200 cursor-pointer shadow-sm ${
               isDateOpen
-                ? 'bg-[#f0f9ff] border-[#006494] text-[#006494]'
-                : 'bg-white border-[#e8e8e4] text-[#1a1c1c] hover:border-[#006494]/50 hover:bg-[#fafaf8]'
+                ? 'bg-[#f0f9ff] border-[#3f4a5b] text-[#3f4a5b]'
+                : 'bg-white border-[#e8e8e4] text-[#111827] hover:border-[#3f4a5b]/50 hover:bg-[#fcfcfb]'
             }`}
             title="点击筛选日期档期"
           >
-            <CalendarDays className="w-3.5 h-3.5 text-[#006494] shrink-0" />
+            <CalendarDays className="w-3.5 h-3.5 text-[#3f4a5b] shrink-0" />
             <span className="font-bold whitespace-nowrap">{currentRangeLabel} {todayLabel}</span>
             <span className="text-[#dcdcd6] text-[11px]">·</span>
             <span className="tabular-nums font-bold text-[#2b593f] tabular-nums tracking-tight">
@@ -127,7 +127,7 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
               <div className="absolute top-full left-0 mt-1.5 w-52 bg-white rounded-[6px] border border-[#e8e8e4] shadow-lg p-1 z-40 animate-intro-down">
                 <div className="text-[10px] font-bold text-[#6b6b63] px-2 py-1 border-b border-[#f0efea] flex items-center justify-between">
                   <span>档期检索与数据复盘</span>
-                  <span className="tabular-nums text-[#006494]">DATE-DECK</span>
+                  <span className="tabular-nums text-[#3f4a5b]">DATE-DECK</span>
                 </div>
                 {DATE_OPTIONS.map((opt) => (
                   <button
@@ -137,12 +137,12 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
                       onChangeDateRange(opt.key);
                       setIsDateOpen(false);
                     }}
-                    className={`w-full px-2.5 py-1.5 rounded-[4px] text-left text-[11px] font-bold flex items-center justify-between hover:bg-[#fafaf8] transition-colors cursor-pointer ${
-                      dateRange === opt.key ? 'text-[#006494] bg-[#f0f9ff]' : 'text-[#1a1c1c]'
+                    className={`w-full px-2.5 py-1.5 rounded-[4px] text-left text-[11px] font-bold flex items-center justify-between hover:bg-[#fcfcfb] transition-colors cursor-pointer ${
+                      dateRange === opt.key ? 'text-[#3f4a5b] bg-[#f0f9ff]' : 'text-[#111827]'
                     }`}
                   >
                     <span>{opt.label}</span>
-                    {dateRange === opt.key && <CircleCheck className="w-3.5 h-3.5 text-[#006494]" />}
+                    {dateRange === opt.key && <CircleCheck className="w-3.5 h-3.5 text-[#3f4a5b]" />}
                   </button>
                 ))}
               </div>
@@ -156,7 +156,7 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
           <button
             type="button"
             onClick={() => onNotify?.(`告警中心：当前 ${alertCount} 笔工单待处置（待接单 ${statusCounts.pending} / 退单审核 ${statusCounts.refund}）`)}
-            className="relative w-8 h-8 rounded-[6px] bg-white border border-[#e8e8e4] hover:border-[#fecdd3] hover:bg-[#fff1f2] flex items-center justify-center text-[#5f5f58] transition-colors cursor-pointer active:scale-[0.98]"
+            className="relative w-8 h-8 rounded-[6px] bg-white border border-[#e8e8e4] hover:border-[#f0c9c6] hover:bg-[#fdf0ef] flex items-center justify-center text-[#5f5f58] transition-colors cursor-pointer active:scale-[0.98]"
             title={`${alertCount} 笔系统告警待处置`}
           >
             <Bell className="w-4 h-4" />
@@ -180,8 +180,8 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
               }}
               className={`h-8 px-2.5 rounded-[6px] border flex items-center gap-1.5 text-[12px] font-bold transition-colors cursor-pointer ${
                 isQuickOpen
-                  ? 'bg-[#006494] border-[#006494] text-white'
-                  : 'bg-white border-[#e8e8e4] text-[#1a1c1c] hover:bg-[#fafaf8]'
+                  ? 'bg-[#3f4a5b] border-[#3f4a5b] text-white'
+                  : 'bg-white border-[#e8e8e4] text-[#111827] hover:bg-[#fcfcfb]'
               }`}
               title="快捷动作"
             >
@@ -196,22 +196,22 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
                 <div className="absolute top-full right-0 mt-1.5 w-52 bg-white rounded-[6px] border border-[#e8e8e4] shadow-lg p-1 z-40 animate-intro-down">
                   <div className="text-[10px] font-bold text-[#6b6b63] px-2 py-1 border-b border-[#f0efea] flex items-center justify-between">
                     <span>中枢快捷操作</span>
-                    <span className="tabular-nums text-[#006494]">HUB</span>
+                    <span className="tabular-nums text-[#3f4a5b]">HUB</span>
                   </div>
 
                   {/* 接单开关 */}
                   <button
                     type="button"
                     onClick={() => onUpdateFilters({ isAcceptingOrders: !filters.isAcceptingOrders })}
-                    className="w-full px-2.5 py-1.5 rounded-[4px] hover:bg-[#fafaf8] flex items-center justify-between text-[11px] text-[#1a1c1c] transition-colors cursor-pointer"
+                    className="w-full px-2.5 py-1.5 rounded-[4px] hover:bg-[#fcfcfb] flex items-center justify-between text-[11px] text-[#111827] transition-colors cursor-pointer"
                   >
                     <span className="flex items-center gap-1.5">
-                      <Power className="w-3.5 h-3.5 text-[#006494]" />
+                      <Power className="w-3.5 h-3.5 text-[#3f4a5b]" />
                       <span>接单模式</span>
                     </span>
                     <span
                       className={`tabular-nums text-[9.5px] px-1.5 py-0.5 rounded font-bold ${
-                        filters.isAcceptingOrders ? 'bg-[#ecfdf5] text-[#047857]' : 'bg-[#f0efea] text-[#6b6b63]'
+                        filters.isAcceptingOrders ? 'bg-[#edf3ec] text-[#244c35]' : 'bg-[#f0efea] text-[#6b6b63]'
                       }`}
                     >
                       {filters.isAcceptingOrders ? '营业中' : '暂停接单'}
@@ -222,11 +222,11 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
                   <button
                     type="button"
                     onClick={() => onUpdateFilters({ isVoiceEnabled: !filters.isVoiceEnabled })}
-                    className="w-full px-2.5 py-1.5 rounded-[4px] hover:bg-[#fafaf8] flex items-center justify-between text-[11px] text-[#1a1c1c] transition-colors cursor-pointer"
+                    className="w-full px-2.5 py-1.5 rounded-[4px] hover:bg-[#fcfcfb] flex items-center justify-between text-[11px] text-[#111827] transition-colors cursor-pointer"
                   >
                     <span className="flex items-center gap-1.5">
                       {filters.isVoiceEnabled ? (
-                        <Volume2 className="w-3.5 h-3.5 text-[#006494]" />
+                        <Volume2 className="w-3.5 h-3.5 text-[#3f4a5b]" />
                       ) : (
                         <VolumeX className="w-3.5 h-3.5 text-[#6b6b63]" />
                       )}
@@ -234,7 +234,7 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
                     </span>
                     <span
                       className={`tabular-nums text-[9.5px] px-1.5 py-0.5 rounded font-bold ${
-                        filters.isVoiceEnabled ? 'bg-[#f0f9ff] text-[#006494]' : 'bg-[#f0efea] text-[#6b6b63]'
+                        filters.isVoiceEnabled ? 'bg-[#f0f9ff] text-[#3f4a5b]' : 'bg-[#f0efea] text-[#6b6b63]'
                       }`}
                     >
                       {filters.isVoiceEnabled ? '开启' : '静音'}
@@ -248,10 +248,10 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
                       setIsQuickOpen(false);
                       onOpenScanner?.();
                     }}
-                    className="w-full px-2.5 py-1.5 rounded-[4px] hover:bg-[#fafaf8] flex items-center justify-between text-[11px] text-[#1a1c1c] transition-colors cursor-pointer"
+                    className="w-full px-2.5 py-1.5 rounded-[4px] hover:bg-[#fcfcfb] flex items-center justify-between text-[11px] text-[#111827] transition-colors cursor-pointer"
                   >
                     <span className="flex items-center gap-1.5">
-                      <QrCode className="w-3.5 h-3.5 text-[#006494]" />
+                      <QrCode className="w-3.5 h-3.5 text-[#3f4a5b]" />
                       <span>扫码核销</span>
                     </span>
                     <span className="text-[10px] text-[#6b6b63]">提货码</span>
@@ -264,10 +264,10 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
                       setIsQuickOpen(false);
                       onBatchPrint?.();
                     }}
-                    className="w-full px-2.5 py-1.5 rounded-[4px] hover:bg-[#fafaf8] flex items-center justify-between text-[11px] text-[#1a1c1c] transition-colors cursor-pointer"
+                    className="w-full px-2.5 py-1.5 rounded-[4px] hover:bg-[#fcfcfb] flex items-center justify-between text-[11px] text-[#111827] transition-colors cursor-pointer"
                   >
                     <span className="flex items-center gap-1.5">
-                      <Printer className="w-3.5 h-3.5 text-[#006494]" />
+                      <Printer className="w-3.5 h-3.5 text-[#3f4a5b]" />
                       <span>批量打印</span>
                     </span>
                     <span className="text-[10px] text-[#6b6b63]">全量工单</span>
@@ -293,8 +293,8 @@ export const DesktopCommandStrip: React.FC<DesktopCommandStripProps> = ({
               }}
               className={`h-9 flex items-center justify-center gap-1.5 rounded-[6px] border text-[12px] font-semibold transition-all duration-200 cursor-pointer ${
                 isActive
-                  ? 'bg-[#006494] border-[#006494] text-white font-bold shadow-sm active:scale-[0.98]'
-                  : 'bg-white border-[#e8e8e4] text-[#5f5f58] hover:border-[#006494]/50 hover:text-[#1a1c1c] hover:bg-[#fafaf8] active:scale-[0.98]'
+                  ? 'bg-[#3f4a5b] border-[#3f4a5b] text-white font-bold shadow-sm active:scale-[0.98]'
+                  : 'bg-white border-[#e8e8e4] text-[#5f5f58] hover:border-[#3f4a5b]/50 hover:text-[#111827] hover:bg-[#fcfcfb] active:scale-[0.98]'
               }`}
             >
               <Icon className="w-4 h-4" />

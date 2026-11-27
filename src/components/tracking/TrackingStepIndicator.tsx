@@ -163,27 +163,27 @@ export const TrackingStepIndicator: React.FC<TrackingStepIndicatorProps> = ({
             animate={{ opacity: 1, y: 0 }}
             className={`p-3 rounded-none border flex items-start gap-2.5 shadow-2xs ${
               activeKey === 'merchant_rejected'
-                ? 'bg-rose-50 border-rose-200 text-rose-950'
+                ? 'bg-[#fdf0ef] border-[#f0c9c6] text-[#570c0a]'
                 : activeKey === 'rider_rejected'
-                ? 'bg-orange-50 border-orange-200 text-orange-950'
+                ? 'bg-[#fdf6e3] border-[#ecd9a8] text-[#5e3200]'
                 : activeKey === 'reassigning_rider'
-                ? 'bg-amber-50 border-amber-300 text-amber-950'
+                ? 'bg-[#fdf6e3] border-[#dcbd7e] text-[#5e3200]'
                 : activeKey === 'cancel_requested'
-                ? 'bg-amber-50 border-amber-300 text-amber-950'
-                : 'bg-neutral-100 border-neutral-300 text-neutral-800'
+                ? 'bg-[#fdf6e3] border-[#dcbd7e] text-[#5e3200]'
+                : 'bg-[#F6F6F4] border-[#D3D1CB] text-[#37352F]'
             }`}
           >
             <div className="shrink-0 mt-0.5">
               {activeKey === 'merchant_rejected' ? (
-                <Ban className="w-5 h-5 text-rose-600" />
+                <Ban className="w-5 h-5 text-[#a01616]" />
               ) : activeKey === 'rider_rejected' ? (
-                <ShieldAlert className="w-5 h-5 text-orange-600 animate-pulse" />
+                <ShieldAlert className="w-5 h-5 text-[#a85b00] animate-pulse" />
               ) : activeKey === 'reassigning_rider' ? (
-                <RefreshCw className="w-5 h-5 text-amber-600 animate-spin" />
+                <RefreshCw className="w-5 h-5 text-[#a85b00] animate-spin" />
               ) : activeKey === 'cancel_requested' ? (
-                <AlertTriangle className="w-5 h-5 text-amber-600 animate-bounce" />
+                <AlertTriangle className="w-5 h-5 text-[#a85b00] animate-bounce" />
               ) : (
-                <Clock className="w-5 h-5 text-neutral-600" />
+                <Clock className="w-5 h-5 text-[#71767B]" />
               )}
             </div>
 
@@ -202,18 +202,18 @@ export const TrackingStepIndicator: React.FC<TrackingStepIndicatorProps> = ({
               </p>
               <div className="mt-2 flex items-center gap-2 flex-wrap text-[11px]">
                 {activeKey === 'reassigning_rider' && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-200/70 text-amber-900 font-medium">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-600 animate-ping" />
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#ecd9a8]/70 text-[#6b3900] font-medium">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#a85b00] animate-ping" />
                     已追加 ¥2.00 调度补贴 · 锁定周边 800m 骑手
                   </span>
                 )}
                 {activeKey === 'cancel_requested' && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-200/70 text-amber-900 font-medium">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#ecd9a8]/70 text-[#6b3900] font-medium">
                     待餐车主理人审核中 · 审核通过后原路秒退
                   </span>
                 )}
                 {activeKey === 'merchant_rejected' && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-200/70 text-rose-900 font-medium">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#f0c9c6]/70 text-[#66100d] font-medium">
                     实付款项已原路退回至微信/银联账户
                   </span>
                 )}
@@ -224,9 +224,9 @@ export const TrackingStepIndicator: React.FC<TrackingStepIndicatorProps> = ({
       )}
 
       {/* 2. Active Step Highlight Bar (Current Step Badge + Subtitle) */}
-      <div className="px-3.5 pt-3 pb-1 flex items-center justify-between gap-2 border-b border-neutral-100">
+      <div className="px-3.5 pt-3 pb-1 flex items-center justify-between gap-2 border-b border-[#F6F6F4]">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="text-[11px] font-medium text-neutral-500 shrink-0">当前流转节点:</span>
+          <span className="text-[11px] font-medium text-[#8A9096] shrink-0">当前流转节点:</span>
           <span
             className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-black border ${statusConfig.badgeClass}`}
           >
@@ -241,16 +241,16 @@ export const TrackingStepIndicator: React.FC<TrackingStepIndicatorProps> = ({
         {/* Toggle dynamic state simulation panel or Non-admin Lock Badge */}
         {effectiveAllowSimulation ? (
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-sans font-bold">
+            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#edf3ec] border border-[#c4dcbc] text-[#244c35] text-[10px] font-sans font-bold">
               <Unlock className="w-2.5 h-2.5" /> 管理员可改
             </span>
             <button
               type="button"
               onClick={() => setShowSimulator((prev) => !prev)}
-              className="text-[10.5px] text-neutral-600 hover:text-black font-medium flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-neutral-100 hover:bg-neutral-200 transition cursor-pointer shadow-2xs"
+              className="text-[10.5px] text-[#71767B] hover:text-black font-medium flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F6F6F4] hover:bg-[#E2E2DF] transition cursor-pointer shadow-2xs"
               title="查看或模拟切换所有细化流程节点"
             >
-              <SlidersHorizontal className="w-3 h-3 text-neutral-500" />
+              <SlidersHorizontal className="w-3 h-3 text-[#8A9096]" />
               <span>流转模拟 ({ALL_GRANULAR_FLOW_STEPS.length} 状态)</span>
               {showSimulator ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
             </button>
@@ -259,12 +259,12 @@ export const TrackingStepIndicator: React.FC<TrackingStepIndicatorProps> = ({
           <button
             type="button"
             onClick={() => openDevAuthModal()}
-            className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-600 hover:text-neutral-900 text-[10.5px] font-medium border border-neutral-200/80 transition cursor-pointer shadow-2xs shrink-0"
+            className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#71767B] hover:text-[#111827] text-[10.5px] font-medium border border-[#E2E2DF]/80 transition cursor-pointer shadow-2xs shrink-0"
             title="当前为普通食客视图，流转节点已锁定；点击唤出管理员登录"
           >
-            <Lock className="w-3 h-3 text-neutral-500" />
+            <Lock className="w-3 h-3 text-[#8A9096]" />
             <span>节点已锁定</span>
-            <span className="text-[9.5px] text-neutral-400 font-normal underline">管理员登录</span>
+            <span className="text-[9.5px] text-[#A8A6A1] font-normal underline">管理员登录</span>
           </button>
         )}
       </div>
@@ -278,15 +278,15 @@ export const TrackingStepIndicator: React.FC<TrackingStepIndicatorProps> = ({
             exit={{ opacity: 0, height: 0 }}
             className="px-3.5 pt-2 overflow-hidden"
           >
-            <div className="bg-amber-50 border border-amber-200 text-amber-950 px-3 py-2 rounded-none text-xs flex items-center justify-between gap-2 shadow-2xs">
+            <div className="bg-[#fdf6e3] border border-[#ecd9a8] text-[#5e3200] px-3 py-2 rounded-none text-xs flex items-center justify-between gap-2 shadow-2xs">
               <div className="flex items-center gap-1.5 min-w-0">
-                <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
+                <ShieldAlert className="w-4 h-4 text-[#a85b00] shrink-0" />
                 <span className="font-medium text-[11px] leading-snug">{lockedNotice}</span>
               </div>
               <button
                 type="button"
                 onClick={() => openDevAuthModal()}
-                className="px-2 py-0.5 rounded-none bg-white text-amber-900 font-bold border border-amber-300 text-[10.5px] hover:bg-amber-100 shrink-0 cursor-pointer shadow-2xs"
+                className="px-2 py-0.5 rounded-none bg-white text-[#6b3900] font-bold border border-[#dcbd7e] text-[10.5px] hover:bg-[#f7e9c9] shrink-0 cursor-pointer shadow-2xs"
               >
                 管理员认证
               </button>
@@ -302,21 +302,21 @@ export const TrackingStepIndicator: React.FC<TrackingStepIndicatorProps> = ({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="bg-neutral-900 text-white p-3 space-y-2.5 overflow-hidden"
+            className="bg-[#111827] text-white p-3 space-y-2.5 overflow-hidden"
           >
             <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-amber-400 flex items-center gap-1.5">
+              <span className="font-bold text-[#c99b3a] flex items-center gap-1.5">
                 <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                 <span>全状态流程模拟器 · 点击即时流转切换</span>
               </span>
-              <span className="text-[10px] text-neutral-400 font-sans">
+              <span className="text-[10px] text-[#A8A6A1] font-sans">
                 即时同步订单与跟踪视图
               </span>
             </div>
 
             {/* Forward Normal Flow */}
             <div className="space-y-1">
-              <span className="text-[10px] text-neutral-400 font-semibold block">
+              <span className="text-[10px] text-[#A8A6A1] font-semibold block">
                 正向流转全节点（从餐车接单到送达）：
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -329,11 +329,11 @@ export const TrackingStepIndicator: React.FC<TrackingStepIndicatorProps> = ({
                       onClick={() => onSimulateStep?.(step.key)}
                       className={`px-2 py-1 rounded-none text-[11px] font-medium transition cursor-pointer flex items-center gap-1 ${
                         isCurrent
-                          ? 'bg-amber-400 text-neutral-950 font-bold shadow-xs scale-105'
-                          : 'bg-neutral-800 text-neutral-200 hover:bg-neutral-700 hover:text-white'
+                          ? 'bg-[#c99b3a] text-[#001020] font-bold shadow-xs scale-105'
+                          : 'bg-[#37352F] text-[#E2E2DF] hover:bg-[#5A5854] hover:text-white'
                       }`}
                     >
-                      {isCurrent && <span className="w-1.5 h-1.5 rounded-full bg-neutral-950" />}
+                      {isCurrent && <span className="w-1.5 h-1.5 rounded-full bg-[#001020]" />}
                       <span>{step.title}</span>
                     </button>
                   );
@@ -342,8 +342,8 @@ export const TrackingStepIndicator: React.FC<TrackingStepIndicatorProps> = ({
             </div>
 
             {/* Abnormal / Branch Flow */}
-            <div className="space-y-1 pt-1 border-t border-neutral-800">
-              <span className="text-[10px] text-rose-300 font-semibold block">
+            <div className="space-y-1 pt-1 border-t border-[#37352F]">
+              <span className="text-[10px] text-[#e5aba6] font-semibold block">
                 逆向分支与异常调度节点（客户终止 / 拒单 / 切换骑手）：
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -356,8 +356,8 @@ export const TrackingStepIndicator: React.FC<TrackingStepIndicatorProps> = ({
                       onClick={() => onSimulateStep?.(step.key)}
                       className={`px-2 py-1 rounded-none text-[11px] font-medium transition cursor-pointer flex items-center gap-1 ${
                         isCurrent
-                          ? 'bg-rose-500 text-white font-bold shadow-xs scale-105'
-                          : 'bg-neutral-800 text-rose-200 hover:bg-neutral-700 hover:text-white'
+                          ? 'bg-[#ba1a1a] text-white font-bold shadow-xs scale-105'
+                          : 'bg-[#37352F] text-[#f0c9c6] hover:bg-[#5A5854] hover:text-white'
                       }`}
                     >
                       {isCurrent && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
@@ -375,7 +375,7 @@ export const TrackingStepIndicator: React.FC<TrackingStepIndicatorProps> = ({
       <div className="p-3 py-4 overflow-x-auto notion-scrollbar relative">
         {/* Guide connecting track */}
         <div className="min-w-[580px] sm:min-w-0 relative">
-          <div className="absolute top-[38px] left-6 right-6 h-[2px] bg-neutral-200 z-0 pointer-events-none" />
+          <div className="absolute top-[38px] left-6 right-6 h-[2px] bg-[#E2E2DF] z-0 pointer-events-none" />
 
           <div className="grid grid-cols-8 gap-1 text-center items-start relative z-10">
             {granularSteps.map((step) => {
@@ -402,7 +402,7 @@ export const TrackingStepIndicator: React.FC<TrackingStepIndicatorProps> = ({
                         {step.stepNum}
                       </span>
                     ) : (
-                      <span className="bg-[#f0f0ee] text-[#787872] text-[9px] font-bold font-sans px-1 py-0.2 rounded-none">
+                      <span className="bg-[#f6f6f4] text-[#787872] text-[9px] font-bold font-sans px-1 py-0.2 rounded-none">
                         {step.stepNum}
                       </span>
                     )}
@@ -423,16 +423,16 @@ export const TrackingStepIndicator: React.FC<TrackingStepIndicatorProps> = ({
                       </div>
                     ) : step.isCompleted ? (
                       <div className="relative">
-                        <div className="w-7 h-7 rounded-full bg-neutral-900 text-white flex items-center justify-center shadow-xs border-2 border-white">
+                        <div className="w-7 h-7 rounded-full bg-[#111827] text-white flex items-center justify-center shadow-xs border-2 border-white">
                           <Icon className="w-3.5 h-3.5 stroke-[2]" />
                         </div>
-                        <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-[#10b981] text-white flex items-center justify-center text-[7px] border border-white rounded-full shadow-2xs">
+                        <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-[#2b593f] text-white flex items-center justify-center text-[7px] border border-white rounded-full shadow-2xs">
                           <Check className="w-2 h-2 stroke-[3.5]" />
                         </div>
                       </div>
                     ) : (
                       <div
-                        className={`w-7 h-7 rounded-full bg-[#f0f0ee] text-[#9ca3af] transition-colors flex items-center justify-center border-2 border-white ${
+                        className={`w-7 h-7 rounded-full bg-[#f6f6f4] text-[#9ca3af] transition-colors flex items-center justify-center border-2 border-white ${
                           effectiveAllowSimulation ? 'group-hover:bg-[#e4e4e0]' : ''
                         }`}
                       >
@@ -447,8 +447,8 @@ export const TrackingStepIndicator: React.FC<TrackingStepIndicatorProps> = ({
                       step.isActive
                         ? 'font-black text-black'
                         : step.isCompleted
-                        ? 'font-bold text-neutral-800'
-                        : 'font-medium text-[#787770]'
+                        ? 'font-bold text-[#37352F]'
+                        : 'font-medium text-[#71767b]'
                     }`}
                   >
                     {step.label}
@@ -458,9 +458,9 @@ export const TrackingStepIndicator: React.FC<TrackingStepIndicatorProps> = ({
                   <span
                     className={`text-[9.5px] mt-0.5 line-clamp-1 leading-tight ${
                       step.isActive
-                        ? 'text-[#ea580c] font-bold'
+                        ? 'text-[#a85b00] font-bold'
                         : step.isCompleted
-                        ? 'text-[#059669] font-medium'
+                        ? 'text-[#2b593f] font-medium'
                         : 'text-[#9ca3af] font-normal'
                     }`}
                   >
@@ -474,15 +474,15 @@ export const TrackingStepIndicator: React.FC<TrackingStepIndicatorProps> = ({
 
         {/* Non-Admin Security Lock Hint at Timeline Footer */}
         {!effectiveAllowSimulation && (
-          <div className="mt-2.5 pt-2 border-t border-neutral-100 flex items-center justify-between text-[10px] text-neutral-400 px-0.5">
+          <div className="mt-2.5 pt-2 border-t border-[#F6F6F4] flex items-center justify-between text-[10px] text-[#A8A6A1] px-0.5">
             <span className="flex items-center gap-1 font-sans">
-              <Lock className="w-3 h-3 text-neutral-400 shrink-0" />
+              <Lock className="w-3 h-3 text-[#A8A6A1] shrink-0" />
               <span>食客实时追踪 · 节点流转已受保护锁定</span>
             </span>
             <button
               type="button"
               onClick={() => openDevAuthModal()}
-              className="text-neutral-500 hover:text-neutral-900 underline font-medium cursor-pointer transition-colors"
+              className="text-[#8A9096] hover:text-[#111827] underline font-medium cursor-pointer transition-colors"
             >
               管理员身份验证
             </button>

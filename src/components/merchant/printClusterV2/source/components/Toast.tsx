@@ -20,12 +20,12 @@ export const ToastContainer: React.FC<ToastProps> = ({ toasts, onDismiss }) => {
           key={toast.id}
           className={`pointer-events-auto p-3 rounded-[3px] shadow-lg border text-[12px] flex items-start justify-between gap-2.5 transition duration-slow animate-in slide-in-from-right ${
             toast.type === 'success'
-              ? 'bg-[#EEF7EE] border-[#C6E2C6] text-[#2C682C]'
+              ? 'bg-[#EEF7EE] border-[#C6E2C6] text-[#2b593f]'
               : toast.type === 'warning'
-              ? 'bg-[#FEF3C7] border-[#FCD34D] text-[#92400E]'
+              ? 'bg-[#f7e9c9] border-[#dcbd7e] text-[#92400E]'
               : toast.type === 'error'
               ? 'bg-[#ffdad6] border-[#ba1a1a]/40 text-[#ba1a1a]'
-              : 'bg-white border-[#c4c7c8]/60 text-[#1a1c1c]'
+              : 'bg-white border-[#d3d1cb]/60 text-[#111827]'
           }`}
         >
           <div className="flex items-start gap-2">
@@ -45,7 +45,7 @@ export const ToastContainer: React.FC<ToastProps> = ({ toasts, onDismiss }) => {
           </div>
           <button
             onClick={() => onDismiss(toast.id)}
-            className="text-[#A8A6A1] hover:text-[#5A5854] cursor-pointer"
+            className="text-[#8a9096] hover:text-[#5A5854] cursor-pointer"
           >
             ×
           </button>

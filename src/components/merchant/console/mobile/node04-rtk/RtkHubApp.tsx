@@ -419,7 +419,7 @@ export const RtkHubApp: React.FC<RtkHubAppProps> = ({
   };
 
   return (
-    <div className={`rtk-scope${embedded ? ' rtk-embed' : ''} min-h-screen bg-[#f4f6f8] text-[#1e293b] flex justify-center selection:bg-[#006699] selection:text-white font-sans antialiased overflow-x-hidden`}>
+    <div className={`rtk-scope${embedded ? ' rtk-embed' : ''} min-h-screen bg-[#f4f6f8] text-[#1a1a17] flex justify-center selection:bg-[#35404e] selection:text-white font-sans antialiased overflow-x-hidden`}>
       {/* Toast Notification Capsule */}
       <AnimatePresence>
         {toastMessage && (
@@ -428,9 +428,9 @@ export const RtkHubApp: React.FC<RtkHubAppProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
             transition={{ type: 'spring', damping: 25, stiffness: 400 }}
-            className="fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-[#0f172a]/95 backdrop-blur-md text-white px-3.5 py-1.5 rounded-[4px] shadow-lg text-[12px] font-semibold tracking-wide flex items-center gap-2 border border-[#334155]/80 pointer-events-none max-w-[90vw] truncate"
+            className="fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-[#111827]/95 backdrop-blur-md text-white px-3.5 py-1.5 rounded-[4px] shadow-lg text-[12px] font-semibold tracking-wide flex items-center gap-2 border border-[#37352f]/80 pointer-events-none max-w-[90vw] truncate"
           >
-            <span className="material-symbols-outlined text-[15px] text-[#38bdf8] shrink-0">
+            <span className="material-symbols-outlined text-[15px] text-[#8a99ad] shrink-0">
               notifications_active
             </span>
             <span className="truncate">{toastMessage}</span>
@@ -489,7 +489,7 @@ export const RtkHubApp: React.FC<RtkHubAppProps> = ({
         />
 
         {/* Main Content Area - 纯手机端紧凑布局 */}
-        <main className="flex-1 flex flex-col w-full pt-12 pb-2 px-0 bg-[#FAFAF9]">
+        <main className="flex-1 flex flex-col w-full pt-12 pb-2 px-0 bg-[#fcfcfb]">
           {/* Tab 0: 全渠道工单总控台 (包含6大状态分栏、4渠道、扫码核销、划菜补偿、退单审核、全息抽屉及4大顶栏内嵌视图) */}
           {activeTab === 'orders' && (
             <div key="orders" className="flex-1 flex flex-col w-full animate-tab-view">

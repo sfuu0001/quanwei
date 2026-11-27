@@ -611,7 +611,7 @@ export const TruckLocationMapPicker: React.FC<TruckLocationMapPickerProps> = ({
         <div className="bg-white/90 backdrop-blur-md border border-[#E2E2DF]/80 shadow-xs rounded-full px-2 py-1 text-[10px] text-[#71767B] flex items-center gap-1">
           <Radio className="w-3 h-3 text-[#8A9096]" />
           <span>{radiusKm.toFixed(1)}km 雷达</span>
-          <span className="text-[#A8A6A1]">({coverageMetrics.areaKm2}km²)</span>
+          <span className="text-[#8a9096]">({coverageMetrics.areaKm2}km²)</span>
         </div>
 
         {/* GPS 卫星/基准收敛微标 */}

@@ -19,34 +19,34 @@ export const PresetsPanel: React.FC<PresetsPanelProps> = ({
 }) => {
   return (
     <div className="bento-card p-3.5 flex flex-col">
-      <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+      <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#F6F6F4]">
         <div className="flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-[18px] text-slate-700">
+          <span className="material-symbols-outlined text-[18px] text-[#5A5854]">
             dashboard_customize
           </span>
-          <span className="font-mono text-xs font-bold text-slate-800 uppercase tracking-wider">
+          <span className="tabular-nums text-xs font-bold text-[#37352F] uppercase tracking-wider">
             美学预设库 ({presets.length} Presets)
           </span>
         </div>
-        <div className="flex items-center gap-2 font-mono text-[11px]">
+        <div className="flex items-center gap-2 tabular-nums text-[11px]">
           <button
             type="button"
             onClick={() => {
               printerAudio.playBeep();
               onSavePreset();
             }}
-            className="text-slate-500 hover:text-slate-900 font-medium transition-colors cursor-pointer"
+            className="text-[#8A9096] hover:text-[#111827] font-medium transition-colors cursor-pointer"
           >
             另存
           </button>
-          <span className="text-slate-300">/</span>
+          <span className="text-[#D3D1CB]">/</span>
           <button
             type="button"
             onClick={() => {
               printerAudio.playBeep();
               onResetPreset();
             }}
-            className="text-slate-500 hover:text-slate-900 font-medium transition-colors cursor-pointer"
+            className="text-[#8A9096] hover:text-[#111827] font-medium transition-colors cursor-pointer"
           >
             重置
           </button>
@@ -66,19 +66,19 @@ export const PresetsPanel: React.FC<PresetsPanelProps> = ({
               }}
               className={`text-left p-2 rounded-xl flex flex-col gap-0.5 cursor-pointer transition ${
                 isActive
-                  ? 'bg-slate-50 text-slate-800 border border-slate-400 shadow-2xs ring-1 ring-slate-300/80 font-semibold'
-                  : 'bg-white hover:bg-slate-50 border border-slate-200 text-slate-700'
+                  ? 'bg-[#FCFCFB] text-[#37352F] border border-[#A8A6A1] shadow-2xs ring-1 ring-[#D3D1CB]/80 font-semibold'
+                  : 'bg-white hover:bg-[#FCFCFB] border border-[#E2E2DF] text-[#5A5854]'
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className={`text-xs font-bold ${isActive ? 'text-slate-800' : 'text-slate-800'}`}>
+                <span className={`text-xs font-bold ${isActive ? 'text-[#37352F]' : 'text-[#37352F]'}`}>
                   {preset.name}
                 </span>
-                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>}
+                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45]"></span>}
               </div>
               <span
-                className={`font-mono text-[10px] truncate ${
-                  isActive ? 'text-slate-500' : 'text-slate-400'
+                className={`tabular-nums text-[10px] truncate ${
+                  isActive ? 'text-[#8A9096]' : 'text-[#A8A6A1]'
                 }`}
               >
                 {preset.desc}

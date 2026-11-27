@@ -83,18 +83,18 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.94, y: 16 }}
         transition={{ type: 'spring', damping: 26, stiffness: 380 }}
-        className="bg-white max-w-lg w-full rounded-[4px] shadow-2xl border border-[#d1d5db] overflow-hidden flex flex-col max-h-[92vh]"
+        className="bg-white max-w-lg w-full rounded-[4px] shadow-2xl border border-[#d3d1cb] overflow-hidden flex flex-col max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* 顶部标题栏与翻页导航 */}
-        <div className="flex items-center justify-between px-4 py-3 bg-[#FAF9F7] border-b border-[#d1d5db]">
+        <div className="flex items-center justify-between px-4 py-3 bg-[#FAF9F7] border-b border-[#d3d1cb]">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-[4px] bg-[#006699] text-white font-['Space_Grotesk'] font-bold text-[16px] flex items-center justify-center shadow-2xs">
+            <div className="w-8 h-8 rounded-[4px] bg-[#35404e] text-white font-['Space_Grotesk'] font-bold text-[16px] flex items-center justify-center shadow-2xs">
               {locker.bayNumber}
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
-                <span className="font-bold text-[15px] text-[#0f172a]">
+                <span className="font-bold text-[15px] text-[#111827]">
                   {locker.bayNumber}号智能恒温自提仓
                 </span>
                 <span
@@ -107,7 +107,7 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
                   {locker.targetTemp <= 10 ? '4°C 冷藏' : '55°C 恒温'}
                 </span>
               </div>
-              <span className="text-[11px] text-[#64748b]">
+              <span className="text-[11px] text-[#71767b]">
                 单独作业界面 · 闭门电磁感应 · 独立循环风道
               </span>
             </div>
@@ -115,14 +115,14 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
 
           <div className="flex items-center gap-2">
             {/* 上下格快速翻转 */}
-            <div className="flex items-center gap-0.5 bg-white p-0.5 rounded-[4px] border border-[#d1d5db]">
+            <div className="flex items-center gap-0.5 bg-white p-0.5 rounded-[4px] border border-[#d3d1cb]">
               <button
                 type="button"
                 onClick={() => {
                   sound.playTick();
                   onSelectLocker(prevLocker.bayNumber);
                 }}
-                className="flex items-center gap-0.5 px-2 py-1 rounded-[3px] text-[11px] font-medium text-[#475569] hover:bg-[#FAF9F7] hover:text-[#006699] transition-all cursor-pointer"
+                className="flex items-center gap-0.5 px-2 py-1 rounded-[3px] text-[11px] font-medium text-[#5a5854] hover:bg-[#FAF9F7] hover:text-[#35404e] transition-all cursor-pointer"
                 title={`翻至上一格：${prevLocker.bayNumber}号仓`}
               >
                 <span className="material-symbols-outlined text-[13px]">chevron_left</span>
@@ -134,7 +134,7 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
                   sound.playTick();
                   onSelectLocker(nextLocker.bayNumber);
                 }}
-                className="flex items-center gap-0.5 px-2 py-1 rounded-[3px] text-[11px] font-medium text-[#475569] hover:bg-[#FAF9F7] hover:text-[#006699] transition-all cursor-pointer"
+                className="flex items-center gap-0.5 px-2 py-1 rounded-[3px] text-[11px] font-medium text-[#5a5854] hover:bg-[#FAF9F7] hover:text-[#35404e] transition-all cursor-pointer"
                 title={`翻至下一格：${nextLocker.bayNumber}号仓`}
               >
                 <span>{nextLocker.bayNumber}仓</span>
@@ -146,7 +146,7 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="w-7 h-7 flex items-center justify-center rounded-[3px] text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center rounded-[3px] text-[#8a9096] hover:text-[#5A5854] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
               title="关闭单独作业界面"
             >
               <span className="material-symbols-outlined text-[18px]">close</span>
@@ -157,9 +157,9 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
         {/* 弹窗内容主体 */}
         <div className="p-4 space-y-3.5 overflow-y-auto">
           {/* 实时温度仪表与传感器遥测 */}
-          <div className="grid grid-cols-3 gap-2.5 p-3 rounded-[4px] bg-[#FAF9F7] border border-[#d1d5db] text-center tabular-nums">
+          <div className="grid grid-cols-3 gap-2.5 p-3 rounded-[4px] bg-[#FAF9F7] border border-[#d3d1cb] text-center tabular-nums">
             <div>
-              <div className="text-[11px] text-[#64748b]">当前实时温度</div>
+              <div className="text-[11px] text-[#71767b]">当前实时温度</div>
               <div
                 className={`text-[20px] font-bold mt-0.5 ${
                   locker.targetTemp <= 10 ? 'text-[#1a4d88]' : 'text-[#8f4d00]'
@@ -167,23 +167,23 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
               >
                 {locker.temperature}°C
               </div>
-              <div className="text-[10px] text-[#A8A6A1] mt-0.5">目标 {locker.targetTemp}°C</div>
+              <div className="text-[10px] text-[#8a9096] mt-0.5">目标 {locker.targetTemp}°C</div>
             </div>
 
             <div>
-              <div className="text-[11px] text-[#64748b]">仓内相对湿度</div>
-              <div className="text-[20px] font-bold text-[#0f172a] mt-0.5">
-                {locker.humidity}% <span className="text-[11px] font-normal text-[#64748b]">RH</span>
+              <div className="text-[11px] text-[#71767b]">仓内相对湿度</div>
+              <div className="text-[20px] font-bold text-[#111827] mt-0.5">
+                {locker.humidity}% <span className="text-[11px] font-normal text-[#71767b]">RH</span>
               </div>
               <div className="text-[10px] text-[#2b593f] font-semibold mt-0.5">恒湿微循环开启</div>
             </div>
 
             <div>
-              <div className="text-[11px] text-[#64748b]">电磁阀状态</div>
-              <div className="text-[20px] font-bold text-[#006699] mt-0.5">
+              <div className="text-[11px] text-[#71767b]">电磁阀状态</div>
+              <div className="text-[20px] font-bold text-[#35404e] mt-0.5">
                 {isLockerOpen ? 'OPEN' : 'LOCKED'}
               </div>
-              <div className="text-[10px] text-[#64748b] mt-0.5">PID: 闭环稳定控制</div>
+              <div className="text-[10px] text-[#71767b] mt-0.5">PID: 闭环稳定控制</div>
             </div>
           </div>
 
@@ -192,15 +192,15 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
             <div className="flex flex-col gap-2.5 p-3.5 rounded-[4px] bg-[#f0f9ff] border border-[#b9e6fe]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-[18px] text-[#006699]">
+                  <span className="material-symbols-outlined text-[18px] text-[#35404e]">
                     confirmation_number
                   </span>
-                  <span className="text-[12px] font-bold text-[#006699]">顾客提货核销码</span>
+                  <span className="text-[12px] font-bold text-[#35404e]">顾客提货核销码</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => handleCopyCode(locker.pickupCode || '')}
-                    className="flex items-center gap-0.5 px-2 py-0.5 rounded-[3px] bg-white text-[#006699] border border-[#b9e6fe] text-[11px] font-medium hover:bg-[#e0f2fe] active:scale-95 transition-all cursor-pointer"
+                    className="flex items-center gap-0.5 px-2 py-0.5 rounded-[3px] bg-white text-[#35404e] border border-[#b9e6fe] text-[11px] font-medium hover:bg-[#eef3fa] active:scale-95 transition-all cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-[13px]">
                       {copiedCode ? 'check' : 'content_copy'}
@@ -211,27 +211,27 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
               </div>
 
               {/* 超大提货码卡片 */}
-              <div className="flex items-center justify-between bg-white p-3 rounded-[4px] border border-dashed border-[#006699]/40 shadow-2xs">
-                <span className="tabular-nums text-[24px] font-bold text-[#006699] tracking-wider">
+              <div className="flex items-center justify-between bg-white p-3 rounded-[4px] border border-dashed border-[#35404e]/40 shadow-2xs">
+                <span className="tabular-nums text-[24px] font-bold text-[#35404e] tracking-wider">
                   {locker.pickupCode || '#PK-6688'}
                 </span>
-                <span className="text-[12px] text-[#64748b] tabular-nums">
+                <span className="text-[12px] text-[#71767b] tabular-nums">
                   关联工单: #{locker.orderId}
                 </span>
               </div>
 
               {/* 关联餐品明细 */}
               {currentOrder && (
-                <div className="text-[12px] space-y-1 text-[#334155] pt-1.5 border-t border-[#b9e6fe]/60">
-                  <div className="font-bold text-[#0f172a] flex items-center justify-between">
+                <div className="text-[12px] space-y-1 text-[#37352f] pt-1.5 border-t border-[#b9e6fe]/60">
+                  <div className="font-bold text-[#111827] flex items-center justify-between">
                     <span>仓内现制餐品:</span>
-                    <span className="tabular-nums text-[#006699]">
+                    <span className="tabular-nums text-[#35404e]">
                       {currentOrder.items.length}品 · {currentOrder.items.reduce((s, i) => s + i.quantity, 0)}件
                     </span>
                   </div>
                   <div className="space-y-0.5">
                     {currentOrder.items.map((item) => (
-                      <div key={item.id} className="flex justify-between items-center text-[11px] text-[#475569]">
+                      <div key={item.id} className="flex justify-between items-center text-[11px] text-[#5a5854]">
                         <span>• {item.name} {item.spec}</span>
                         <span className="tabular-nums font-bold">x{item.quantity}</span>
                       </div>
@@ -240,18 +240,18 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
                 </div>
               )}
 
-              <div className="flex items-center justify-between text-[11px] text-[#64748b] tabular-nums pt-1">
+              <div className="flex items-center justify-between text-[11px] text-[#71767b] tabular-nums pt-1">
                 <span>存入时间: {currentOrder?.createdAt || '12:35:00'}</span>
                 <span className="text-[#8f4d00] font-bold">已恒温保护 18分钟</span>
               </div>
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center py-6 bg-[#FAF9F7] rounded-[4px] border border-dashed border-[#d1d5db] text-[#64748b] gap-1.5">
-              <span className="material-symbols-outlined text-[32px] text-[#A8A6A1]">
+            <div className="flex flex-col items-center justify-center py-6 bg-[#FAF9F7] rounded-[4px] border border-dashed border-[#d3d1cb] text-[#71767b] gap-1.5">
+              <span className="material-symbols-outlined text-[32px] text-[#8a9096]">
                 inbox
               </span>
-              <div className="text-[14px] font-bold text-[#0f172a]">该格位当前空闲可用</div>
-              <div className="text-[11px] text-[#64748b]">
+              <div className="text-[14px] font-bold text-[#111827]">该格位当前空闲可用</div>
+              <div className="text-[11px] text-[#71767b]">
                 可在制作完成后，将顾客自提或专送餐品存入此格位
               </div>
             </div>
@@ -286,7 +286,7 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
                 onClick={handleVoiceBroadcast}
                 className="h-10 !w-full justify-center !text-[12.5px] font-bold rounded-[4px]"
               >
-                <span className="material-symbols-outlined text-[16px] text-[#006699] mr-1 shrink-0">
+                <span className="material-symbols-outlined text-[16px] text-[#35404e] mr-1 shrink-0">
                   volume_up
                 </span>
                 <span className="truncate">{announced ? '已播报' : '语音叫号'}</span>
@@ -300,7 +300,7 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
                 onClick={handleRemotePop}
                 className="h-10 !w-full justify-center !text-[12.5px] font-bold rounded-[4px]"
               >
-                <span className="material-symbols-outlined text-[16px] text-[#006699] mr-1 shrink-0">
+                <span className="material-symbols-outlined text-[16px] text-[#35404e] mr-1 shrink-0">
                   key
                 </span>
                 <span className="truncate">测试磁吸</span>
@@ -310,7 +310,7 @@ export const LockerDetailModal: React.FC<LockerDetailModalProps> = ({
 
           {/* 结单/取出餐品辅助动作（若有存单） */}
           {locker.orderId && onResetLocker && (
-            <div className="flex items-center justify-between pt-1 border-t border-[#f1f3f5] text-[10.5px] text-[#64748b]">
+            <div className="flex items-center justify-between pt-1 border-t border-[#f1f3f5] text-[10.5px] text-[#71767b]">
               <span>顾客已取餐离柜？</span>
               <button
                 onClick={() => {

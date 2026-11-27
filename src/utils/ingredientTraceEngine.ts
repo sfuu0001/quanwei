@@ -470,7 +470,7 @@ export function addFoodSafetyStampToCanvas(
   ctx.fillRect(0, h - barHeight, w, barHeight);
 
   // 顶部防伪安全封条细线
-  ctx.fillStyle = '#006d36';
+  ctx.fillStyle = '#2b593f';
   ctx.fillRect(0, h - barHeight, w, 3);
 
   // 水印文字

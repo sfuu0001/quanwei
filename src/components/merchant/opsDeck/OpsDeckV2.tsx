@@ -176,7 +176,7 @@ const Kpi: React.FC<{
         <div
           className="w-9 h-9 rounded-full shrink-0 grid place-items-center tabular-nums text-[9.5px] font-semibold"
           style={{
-            background: `conic-gradient(var(--gd-brand) ${Math.max(0, Math.min(100, ringPct))}%, #f0f0ee 0)`,
+            background: `conic-gradient(var(--gd-brand) ${Math.max(0, Math.min(100, ringPct))}%, #f6f6f4 0)`,
             color: 'var(--gd-ink-strong)'
           }}
           title={`达成率 ${Math.round(ringPct)}%`}
@@ -191,7 +191,7 @@ const Kpi: React.FC<{
         <span className="text-[10.5px] leading-[1.4] text-[var(--gd-ink-muted)] truncate min-w-0 flex-1">{hint}</span>
         {trend && trend.length > 0 && <Sparkline data={trend} width={92} height={28} color={trendColor} />}
       </div>
-      <div className="h-[3px] mt-1.5 rounded-[2px]" style={{ background: '#f0f0ee' }}>
+      <div className="h-[3px] mt-1.5 rounded-[2px]" style={{ background: '#f6f6f4' }}>
         <div
           className="h-full rounded-[1px] transition-[width] duration-500"
           style={{

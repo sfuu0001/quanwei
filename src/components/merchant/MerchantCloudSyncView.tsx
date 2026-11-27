@@ -308,25 +308,25 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
   return (
     <div className="space-y-5 pb-16 font-sans text-[#37352f] max-w-[2000px] mx-auto">
       {/* 1. Header Hero Card with Connection Badge & Actions */}
-      <div className="bg-[#ffffff] border border-[#e6e6e4] rounded-[6px] p-4 shadow-2xs">
+      <div className="bg-[#ffffff] border border-[#e2e2df] rounded p-4 shadow-2xs">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1 flex-wrap">
               <span className="p-1 rounded-[4px] bg-[#2383e2]/10 text-[#2383e2]">
                 <Cloud className="w-5 h-5" />
               </span>
-              <h1 className="text-lg font-bold text-[#37352f] tracking-tight">
+              <h1 className="font-headline-lg-mobile lg:font-headline-lg text-text-prominent uppercase tracking-tight font-bold">
                 腾讯云服务数据同步中枢
               </h1>
-              <span className="text-xs tabular-nums px-2 py-0.5 rounded-[3px] bg-[#0f7b6c]/10 text-[#0f7b6c] font-semibold flex items-center gap-1">
+              <span className="text-xs tabular-nums px-2 py-0.5 rounded-[3px] bg-[#2b593f]/10 text-[#2b593f] font-semibold flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 本地双轨存储（云通道演示未启用）
               </span>
-              <span className="text-xs tabular-nums px-2 py-0.5 rounded-[3px] bg-[#efefed] text-[#787774]">
+              <span className="text-xs tabular-nums px-2 py-0.5 rounded-[3px] bg-[#efefed] text-[#71767b]">
                 环境: <strong className="text-[#37352f]">{TCB_ENV_ID}</strong>
               </span>
             </div>
-            <p className="text-xs text-[#787774] leading-relaxed">
+            <p className="text-xs text-[#71767b] leading-relaxed">
               演示模式：当前云通道未启用，以下功能为本地双轨存储与离线 Outbox 缓冲说明（未真实同步至腾讯云开发 CloudBase 与 TDSQL）。
             </p>
           </div>
@@ -337,12 +337,12 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
               type="button"
               onClick={handlePingTest}
               disabled={isPinging}
-              className="px-2.5 py-1.5 bg-[#f7f7f5] hover:bg-[#efefed] text-[#37352f] border border-[#e6e6e4] rounded-[4px] text-xs font-medium transition flex items-center gap-1.5 cursor-pointer"
+              className="px-2.5 py-1.5 bg-[#f7f7f5] hover:bg-[#efefed] text-[#37352f] border border-[#e2e2df] rounded-[4px] text-xs font-medium transition flex items-center gap-1.5 cursor-pointer"
               title="测试与腾讯云服务的网络延迟"
             >
               <Activity className={`w-3.5 h-3.5 text-[#2383e2] ${isPinging ? 'animate-spin' : ''}`} />
               <span>{isPinging ? '测速中...' : '网络测速 (Ping)'}</span>
-              {pingResult && <span className="tabular-nums text-[#0f7b6c] font-bold">({pingResult.latency}ms)</span>}
+              {pingResult && <span className="tabular-nums text-[#2b593f] font-bold">({pingResult.latency}ms)</span>}
             </button>
 
             <button
@@ -380,51 +380,51 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
 
         {/* Metrics Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3 pt-3 border-t border-[#efefed]">
-          <div className="p-2.5 rounded-[4px] bg-[#fafaf9] border border-[#efefed]">
-            <div className="text-[11px] text-[#787774] flex items-center justify-between">
+          <div className="p-2.5 rounded-[4px] bg-[#fcfcfb] border border-[#efefed]">
+            <div className="text-[11px] text-[#71767b] flex items-center justify-between">
               <span>覆盖数据集合</span>
-              <Database className="w-3.5 h-3.5 text-[#787774]" />
+              <Database className="w-3.5 h-3.5 text-[#71767b]" />
             </div>
             <div className="text-base font-bold text-[#37352f] mt-0.5 tabular-nums">
-              {inventoryList.length} <span className="text-[11px] font-normal text-[#787774]">个业务表</span>
+              {inventoryList.length} <span className="text-[11px] font-normal text-[#71767b]">个业务表</span>
             </div>
           </div>
 
-          <div className="p-2.5 rounded-[4px] bg-[#fafaf9] border border-[#efefed]">
-            <div className="text-[11px] text-[#787774] flex items-center justify-between">
+          <div className="p-2.5 rounded-[4px] bg-[#fcfcfb] border border-[#efefed]">
+            <div className="text-[11px] text-[#71767b] flex items-center justify-between">
               <span>本地业务档案总计</span>
-              <HardDrive className="w-3.5 h-3.5 text-[#787774]" />
+              <HardDrive className="w-3.5 h-3.5 text-[#71767b]" />
             </div>
             <div className="text-base font-bold text-[#37352f] mt-0.5 tabular-nums">
-              {totalRecords} <span className="text-[11px] font-normal text-[#787774]">条实体记录</span>
+              {totalRecords} <span className="text-[11px] font-normal text-[#71767b]">条实体记录</span>
             </div>
           </div>
 
-          <div className="p-2.5 rounded-[4px] bg-[#fafaf9] border border-[#efefed]">
-            <div className="text-[11px] text-[#787774] flex items-center justify-between">
+          <div className="p-2.5 rounded-[4px] bg-[#fcfcfb] border border-[#efefed]">
+            <div className="text-[11px] text-[#71767b] flex items-center justify-between">
               <span>腾讯云服务连接状态</span>
-              <Zap className="w-3.5 h-3.5 text-[#0f7b6c]" />
+              <Zap className="w-3.5 h-3.5 text-[#2b593f]" />
             </div>
-            <div className="text-sm font-bold text-[#0f7b6c] mt-0.5 flex items-center gap-1 tabular-nums">
-              <span className="w-2 h-2 rounded-full bg-[#0f7b6c] animate-pulse"></span>
+            <div className="text-sm font-bold text-[#2b593f] mt-0.5 flex items-center gap-1 tabular-nums">
+              <span className="w-2 h-2 rounded-full bg-[#2b593f] animate-pulse"></span>
               {telemetry.status === 'CONNECTED' ? '直连畅通' : '双轨就绪'} ({telemetry.latencyMs}ms)
             </div>
           </div>
 
-          <div className="p-2.5 rounded-[4px] bg-[#fafaf9] border border-[#efefed]">
-            <div className="text-[11px] text-[#787774] flex items-center justify-between">
+          <div className="p-2.5 rounded-[4px] bg-[#fcfcfb] border border-[#efefed]">
+            <div className="text-[11px] text-[#71767b] flex items-center justify-between">
               <span>离线缓冲 / 冲突解决</span>
-              <ShieldCheck className="w-3.5 h-3.5 text-[#d97706]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#c26d00]" />
             </div>
             <div className="text-sm font-bold text-[#37352f] mt-0.5 tabular-nums">
-              {telemetry.outboxPendingCount} 待发 <span className="text-[10px] text-[#787774]">({telemetry.strategy})</span>
+              {telemetry.outboxPendingCount} 待发 <span className="text-[10px] text-[#71767b]">({telemetry.strategy})</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* 2. Sub-Navigation Tabs */}
-      <div className="flex items-center justify-between border-b border-[#e6e6e4] pb-2 flex-wrap gap-2">
+      <div className="flex items-center justify-between border-b border-[#e2e2df] pb-2 flex-wrap gap-2">
         <div className="flex items-center gap-1.5">
           <button
             type="button"
@@ -432,7 +432,7 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
             className={`px-3 py-1.5 rounded-[4px] text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'matrix'
                 ? 'bg-[#37352f] text-white shadow-2xs'
-                : 'text-[#787774] hover:text-[#37352f] hover:bg-[#efefed]'
+                : 'text-[#71767b] hover:text-[#37352f] hover:bg-[#efefed]'
             }`}
           >
             <Database className="w-3.5 h-3.5" />
@@ -445,7 +445,7 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
             className={`px-3 py-1.5 rounded-[4px] text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'functions'
                 ? 'bg-[#37352f] text-white shadow-2xs'
-                : 'text-[#787774] hover:text-[#37352f] hover:bg-[#efefed]'
+                : 'text-[#71767b] hover:text-[#37352f] hover:bg-[#efefed]'
             }`}
           >
             <Cpu className="w-3.5 h-3.5" />
@@ -458,7 +458,7 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
             className={`px-3 py-1.5 rounded-[4px] text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'topology'
                 ? 'bg-[#37352f] text-white shadow-2xs'
-                : 'text-[#787774] hover:text-[#37352f] hover:bg-[#efefed]'
+                : 'text-[#71767b] hover:text-[#37352f] hover:bg-[#efefed]'
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
@@ -471,7 +471,7 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
             className={`px-3 py-1.5 rounded-[4px] text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'export'
                 ? 'bg-[#37352f] text-white shadow-2xs'
-                : 'text-[#787774] hover:text-[#37352f] hover:bg-[#efefed]'
+                : 'text-[#71767b] hover:text-[#37352f] hover:bg-[#efefed]'
             }`}
           >
             <Download className="w-3.5 h-3.5" />
@@ -485,7 +485,7 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="text-xs bg-[#ffffff] border border-[#e6e6e4] rounded-[4px] px-2 py-1 text-[#37352f] outline-none"
+              className="text-xs bg-[#ffffff] border border-[#e2e2df] rounded-[4px] px-2 py-1 text-[#37352f] outline-none"
             >
               <option value="all">全部业务领域</option>
               <option value="餐饮与交易核心">餐饮与交易核心</option>
@@ -502,7 +502,7 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="搜索集合名/描述..."
-                className="pl-6 pr-2 py-1 text-xs bg-[#f7f7f5] hover:bg-[#ffffff] focus:bg-[#ffffff] border border-[#e6e6e4] rounded-[4px] text-[#37352f] outline-none w-44 transition"
+                className="pl-6 pr-2 py-1 text-xs bg-[#f7f7f5] hover:bg-[#ffffff] focus:bg-[#ffffff] border border-[#e2e2df] rounded-[4px] text-[#37352f] outline-none w-44 transition"
               />
             </div>
           </div>
@@ -526,36 +526,36 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
               return (
                 <div
                   key={item.key}
-                  className="bg-[#ffffff] border border-[#e6e6e4] hover:border-[#37352f]/30 rounded-[6px] p-3.5 transition shadow-2xs flex flex-col justify-between"
+                  className="bg-[#ffffff] border border-[#e2e2df] hover:border-[#37352f]/30 rounded p-3.5 transition shadow-2xs flex flex-col justify-between"
                 >
                   <div>
                     {/* Header */}
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-[4px] bg-[#f7f7f5] border border-[#e6e6e4] text-[#37352f] flex items-center justify-center shrink-0">
+                        <div className="w-7 h-7 rounded-[4px] bg-[#f7f7f5] border border-[#e2e2df] text-[#37352f] flex items-center justify-center shrink-0">
                           <Icon className="w-4 h-4 text-[#37352f]" />
                         </div>
                         <div>
                           <div className="font-bold text-xs text-[#37352f] line-clamp-1">{item.name}</div>
-                          <div className="text-[10px] text-[#787774]">{category}</div>
+                          <div className="text-[10px] text-[#71767b]">{category}</div>
                         </div>
                       </div>
-                      <span className="text-[10px] tabular-nums px-1.5 py-0.5 rounded-[2px] bg-[#0f7b6c]/10 text-[#0f7b6c] font-semibold shrink-0">
+                      <span className="text-[10px] tabular-nums px-1.5 py-0.5 rounded-[3px] bg-[#2b593f]/10 text-[#2b593f] font-semibold shrink-0">
                         {count} 条数据
                       </span>
                     </div>
 
                     {/* Collection info */}
-                    <div className="space-y-1 my-2.5 text-[11px] tabular-nums bg-[#fafaf9] p-2 rounded-[4px] border border-[#efefed]">
-                      <div className="flex items-center justify-between text-[#787774]">
+                    <div className="space-y-1 my-2.5 text-[11px] tabular-nums bg-[#fcfcfb] p-2 rounded-[4px] border border-[#efefed]">
+                      <div className="flex items-center justify-between text-[#71767b]">
                         <span>云端集合:</span>
                         <span className="text-[#37352f] font-semibold select-all truncate max-w-[170px]" title={item.collectionName}>
                           {item.collectionName}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between text-[#787774]">
+                      <div className="flex items-center justify-between text-[#71767b]">
                         <span>本地持久Key:</span>
-                        <span className="text-[#787774] truncate max-w-[170px]" title={item.storageKey}>
+                        <span className="text-[#71767b] truncate max-w-[170px]" title={item.storageKey}>
                           {item.storageKey}
                         </span>
                       </div>
@@ -568,10 +568,10 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
                       <button
                         type="button"
                         onClick={() => handleCopy(JSON.stringify(data, null, 2), item.key)}
-                        className="p-1 hover:bg-[#efefed] text-[#787774] hover:text-[#37352f] rounded-[3px] transition cursor-pointer"
+                        className="p-1 hover:bg-[#efefed] text-[#71767b] hover:text-[#37352f] rounded-[3px] transition cursor-pointer"
                         title="复制该集合本地 JSON 数据"
                       >
-                        {copiedKey === item.key ? <Check className="w-3.5 h-3.5 text-[#0f7b6c]" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedKey === item.key ? <Check className="w-3.5 h-3.5 text-[#2b593f]" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                     </div>
 
@@ -580,7 +580,7 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
                         type="button"
                         onClick={() => handlePullSingle(item.key, item.name)}
                         disabled={isPulling}
-                        className="px-2 py-1 bg-[#f7f7f5] hover:bg-[#efefed] text-[#787774] hover:text-[#37352f] border border-[#e6e6e4] rounded-[3px] text-[11px] font-medium transition flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                        className="px-2 py-1 bg-[#f7f7f5] hover:bg-[#efefed] text-[#71767b] hover:text-[#37352f] border border-[#e2e2df] rounded-[3px] text-[11px] font-medium transition flex items-center gap-1 cursor-pointer disabled:opacity-50"
                         title="从腾讯云拉取最新集合"
                       >
                         <DownloadCloud className={`w-3 h-3 ${isPulling ? 'animate-spin' : ''}`} />
@@ -606,8 +606,8 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
 
           {/* Sync Report Footer if available */}
           {lastReport && (
-            <div className="mt-4 p-3 bg-[#0f7b6c]/5 border border-[#0f7b6c]/20 rounded-[6px] text-xs space-y-1">
-              <div className="font-bold text-[#0f7b6c] flex items-center gap-1.5">
+            <div className="mt-4 p-3 bg-[#2b593f]/5 border border-[#2b593f]/20 rounded text-xs space-y-1">
+              <div className="font-bold text-[#2b593f] flex items-center gap-1.5">
                 <CheckCheck className="w-4 h-4" />
                 上次全量同步报告 ({new Date(lastReport.syncedAt).toLocaleString()})
               </div>
@@ -623,19 +623,19 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
       {activeTab === 'functions' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           {/* Function Selector & Tester */}
-          <div className="lg:col-span-5 bg-[#ffffff] border border-[#e6e6e4] rounded-[6px] p-4 space-y-3 shadow-2xs">
+          <div className="lg:col-span-5 bg-[#ffffff] border border-[#e2e2df] rounded p-4 space-y-3 shadow-2xs">
             <div className="flex items-center justify-between">
               <div className="font-bold text-xs text-[#37352f] flex items-center gap-1.5">
                 <Cpu className="w-4 h-4 text-[#2383e2]" />
                 腾讯云函数在线调试 (Cloud Function Invocation)
               </div>
-              <span className="text-[10px] tabular-nums px-1.5 py-0.5 bg-[#efefed] rounded-[2px] text-[#787774]">
+              <span className="text-[10px] tabular-nums px-1.5 py-0.5 bg-[#efefed] rounded-[3px] text-[#71767b]">
                 Node.js 18+
               </span>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-[#787774]">选择云函数名称:</label>
+              <label className="text-[11px] font-bold text-[#71767b]">选择云函数名称:</label>
               <select
                 value={selectedFunction}
                 onChange={(e) => {
@@ -657,7 +657,7 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
                     setCustomPayload('{\n  "action": "ping"\n}');
                   }
                 }}
-                className="w-full text-xs bg-[#ffffff] border border-[#e6e6e4] focus:border-[#37352f] rounded-[4px] p-2 text-[#37352f] outline-none tabular-nums"
+                className="w-full text-xs bg-[#ffffff] border border-[#e2e2df] focus:border-[#37352f] rounded-[4px] p-2 text-[#37352f] outline-none tabular-nums"
               >
                 <option value="autoAuth">autoAuth (无密硬件指纹识别与自动建档)</option>
                 <option value="userProfile">userProfile (食客资料与防篡改白名单过滤)</option>
@@ -672,7 +672,7 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-[11px]">
-                <span className="font-bold text-[#787774]">请求参数 (JSON Payload):</span>
+                <span className="font-bold text-[#71767b]">请求参数 (JSON Payload):</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -692,7 +692,7 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
                 value={customPayload}
                 onChange={(e) => setCustomPayload(e.target.value)}
                 rows={7}
-                className="w-full text-xs tabular-nums bg-[#fafaf9] border border-[#e6e6e4] focus:border-[#37352f] rounded-[4px] p-2.5 text-[#37352f] outline-none resize-none"
+                className="w-full text-xs tabular-nums bg-[#fcfcfb] border border-[#e2e2df] focus:border-[#37352f] rounded-[4px] p-2.5 text-[#37352f] outline-none resize-none"
               />
             </div>
 
@@ -708,14 +708,14 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
 
             {/* Invoke Result */}
             {fnInvokeResult && (
-              <div className="mt-3 p-3 bg-[#fafaf9] border border-[#e6e6e4] rounded-[4px] space-y-1.5">
+              <div className="mt-3 p-3 bg-[#fcfcfb] border border-[#e2e2df] rounded-[4px] space-y-1.5">
                 <div className="flex items-center justify-between text-xs font-bold">
                   <span className="flex items-center gap-1.5 text-[#37352f]">
-                    <CheckCircle2 className={`w-3.5 h-3.5 ${fnInvokeResult.success ? 'text-[#0f7b6c]' : 'text-[#d97706]'}`} />
+                    <CheckCircle2 className={`w-3.5 h-3.5 ${fnInvokeResult.success ? 'text-[#2b593f]' : 'text-[#c26d00]'}`} />
                     调用响应 ({fnInvokeResult.durationMs || 0}ms)
                   </span>
-                  <span className={`text-[10px] tabular-nums px-1.5 py-0.2 rounded-[2px] ${
-                    fnInvokeResult.source === 'cloud_function' ? 'bg-[#0f7b6c]/10 text-[#0f7b6c]' : 'bg-[#d97706]/10 text-[#d97706]'
+                  <span className={`text-[10px] tabular-nums px-1.5 py-0.2 rounded-[3px] ${
+                    fnInvokeResult.source === 'cloud_function' ? 'bg-[#2b593f]/10 text-[#2b593f]' : 'bg-[#c26d00]/10 text-[#c26d00]'
                   }`}>
                     {fnInvokeResult.source === 'cloud_function' ? '腾讯云函数执行' : '双轨保底模式'}
                   </span>
@@ -728,15 +728,15 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
           </div>
 
           {/* Invocation Logs Stream */}
-          <div className="lg:col-span-7 bg-[#ffffff] border border-[#e6e6e4] rounded-[6px] p-4 space-y-3 shadow-2xs flex flex-col justify-between">
+          <div className="lg:col-span-7 bg-[#ffffff] border border-[#e2e2df] rounded p-4 space-y-3 shadow-2xs flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <div className="font-bold text-xs text-[#37352f] flex items-center gap-1.5">
-                  <Activity className="w-4 h-4 text-[#0f7b6c]" />
+                  <Activity className="w-4 h-4 text-[#2b593f]" />
                   实时调用审计流水 (Live Cloud Logs)
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] text-[#787774] tabular-nums">共 {cfLogs.length} 条记录</span>
+                  <span className="text-[10px] text-[#71767b] tabular-nums">共 {cfLogs.length} 条记录</span>
                   <button
                     type="button"
                     onClick={() => {
@@ -760,29 +760,29 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
                   cfLogs.map((log) => (
                     <div
                       key={log.id}
-                      className="p-2.5 rounded-[4px] bg-[#fafaf9] border border-[#efefed] text-xs tabular-nums space-y-1"
+                      className="p-2.5 rounded-[4px] bg-[#fcfcfb] border border-[#efefed] text-xs tabular-nums space-y-1"
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
                           <span className={`w-2 h-2 rounded-full ${
-                            log.status === 'success' ? 'bg-[#0f7b6c]' : log.status === 'warning' ? 'bg-[#d97706]' : 'bg-[#eb5757]'
+                            log.status === 'success' ? 'bg-[#2b593f]' : log.status === 'warning' ? 'bg-[#c26d00]' : 'bg-[#eb5757]'
                           }`} />
                           <strong className="text-[#37352f]">{log.functionName}</strong>
-                          <span className="text-[10px] text-[#787774]">[{log.action}]</span>
+                          <span className="text-[10px] text-[#71767b]">[{log.action}]</span>
                         </div>
-                        <div className="flex items-center gap-2 text-[10px] text-[#787774]">
+                        <div className="flex items-center gap-2 text-[10px] text-[#71767b]">
                           <span>{log.durationMs}ms</span>
                           <span>{log.timestamp}</span>
                         </div>
                       </div>
-                      <div className="text-[11px] text-[#787774] line-clamp-1">{log.message}</div>
+                      <div className="text-[11px] text-[#71767b] line-clamp-1">{log.message}</div>
                     </div>
                   ))
                 )}
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#efefed] text-[11px] text-[#787774] flex items-center justify-between">
+            <div className="pt-3 border-t border-[#efefed] text-[11px] text-[#71767b] flex items-center justify-between">
               <span>云函数超时阈值: 3000ms</span>
               <span>容灾模式: 本地双轨即时降级</span>
             </div>
@@ -793,47 +793,47 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
       {/* TAB 3: L1~L5 五层架构与安全边界 */}
       {activeTab === 'topology' && (
         <div className="space-y-4">
-          <div className="bg-[#ffffff] border border-[#e6e6e4] rounded-[6px] p-4 shadow-2xs space-y-4">
+          <div className="bg-[#ffffff] border border-[#e2e2df] rounded p-4 shadow-2xs space-y-4">
             <div className="font-bold text-xs text-[#37352f] flex items-center gap-1.5">
               <Layers className="w-4 h-4 text-[#2383e2]" />
               企业级五层数据架构与同步链路说明
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-5 gap-2.5">
-              <div className="p-3 bg-[#fafaf9] border border-[#efefed] rounded-[4px] space-y-1">
+              <div className="p-3 bg-[#fcfcfb] border border-[#efefed] rounded-[4px] space-y-1">
                 <div className="text-[10px] font-bold text-[#2383e2] tabular-nums">L1 层 · 内存快速状态</div>
                 <div className="text-xs font-bold text-[#37352f]">React Store</div>
-                <div className="text-[11px] text-[#787774]">即时响应组件渲染，乐观更新UI交互</div>
+                <div className="text-[11px] text-[#71767b]">即时响应组件渲染，乐观更新UI交互</div>
               </div>
 
-              <div className="p-3 bg-[#fafaf9] border border-[#efefed] rounded-[4px] space-y-1">
-                <div className="text-[10px] font-bold text-[#0f7b6c] tabular-nums">L2 层 · 抗清空本地缓存</div>
+              <div className="p-3 bg-[#fcfcfb] border border-[#efefed] rounded-[4px] space-y-1">
+                <div className="text-[10px] font-bold text-[#2b593f] tabular-nums">L2 层 · 抗清空本地缓存</div>
                 <div className="text-xs font-bold text-[#37352f]">Dual-Track Storage</div>
-                <div className="text-[11px] text-[#787774]">多键备份防浏览器清理，确保离线断网可营业</div>
+                <div className="text-[11px] text-[#71767b]">多键备份防浏览器清理，确保离线断网可营业</div>
               </div>
 
-              <div className="p-3 bg-[#fafaf9] border border-[#efefed] rounded-[4px] space-y-1">
-                <div className="text-[10px] font-bold text-[#d97706] tabular-nums">L4 层 · 离线 Outbox 队列</div>
+              <div className="p-3 bg-[#fcfcfb] border border-[#efefed] rounded-[4px] space-y-1">
+                <div className="text-[10px] font-bold text-[#c26d00] tabular-nums">L4 层 · 离线 Outbox 队列</div>
                 <div className="text-xs font-bold text-[#37352f]">Mutation Queue</div>
-                <div className="text-[11px] text-[#787774]">断网自动排队变更指令，网络恢复自动重放排空</div>
+                <div className="text-[11px] text-[#71767b]">断网自动排队变更指令，网络恢复自动重放排空</div>
               </div>
 
-              <div className="p-3 bg-[#fafaf9] border border-[#efefed] rounded-[4px] space-y-1">
+              <div className="p-3 bg-[#fcfcfb] border border-[#efefed] rounded-[4px] space-y-1">
                 <div className="text-[10px] font-bold text-[#2383e2] tabular-nums">L3 层 · 腾讯云 CloudBase</div>
                 <div className="text-xs font-bold text-[#37352f]">TCB Cloud DB & Fn</div>
-                <div className="text-[11px] text-[#787774]">多集合云端权威存储，支持 WebSocket 实时推送</div>
+                <div className="text-[11px] text-[#71767b]">多集合云端权威存储，支持 WebSocket 实时推送</div>
               </div>
 
-              <div className="p-3 bg-[#fafaf9] border border-[#efefed] rounded-[4px] space-y-1">
+              <div className="p-3 bg-[#fcfcfb] border border-[#efefed] rounded-[4px] space-y-1">
                 <div className="text-[10px] font-bold text-[#6f42c1] tabular-nums">L5 层 · 跨端总线</div>
                 <div className="text-xs font-bold text-[#37352f]">BroadcastChannel</div>
-                <div className="text-[11px] text-[#787774]">食客端、商家端、后厨KDS与骑手端多端即时同步</div>
+                <div className="text-[11px] text-[#71767b]">食客端、商家端、后厨KDS与骑手端多端即时同步</div>
               </div>
             </div>
 
             {/* Security Boundary */}
-            <div className="p-3.5 bg-[#0f7b6c]/5 border border-[#0f7b6c]/20 rounded-[4px] space-y-2">
-              <div className="font-bold text-xs text-[#0f7b6c] flex items-center gap-1.5">
+            <div className="p-3.5 bg-[#2b593f]/5 border border-[#2b593f]/20 rounded-[4px] space-y-2">
+              <div className="font-bold text-xs text-[#2b593f] flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4" />
                 客户端边界与金融资产字段防篡改规则 (Security Boundary Guard)
               </div>
@@ -848,13 +848,13 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
       {/* TAB 4: 数据导出与 SQL 脚本 */}
       {activeTab === 'export' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-[#ffffff] border border-[#e6e6e4] rounded-[6px] p-4 space-y-3 shadow-2xs flex flex-col justify-between">
+          <div className="bg-[#ffffff] border border-[#e2e2df] rounded p-4 space-y-3 shadow-2xs flex flex-col justify-between">
             <div>
               <div className="w-8 h-8 rounded-[4px] bg-[#2383e2]/10 text-[#2383e2] flex items-center justify-center mb-2">
                 <DownloadCloud className="w-4 h-4" />
               </div>
               <h3 className="font-bold text-xs text-[#37352f]">腾讯云 CloudBase 全量 JSON 包</h3>
-              <p className="text-xs text-[#787774] mt-1">
+              <p className="text-xs text-[#71767b] mt-1">
                 导出包含全部 24 大业务集合的完整 JSON 镜像包，可在启用云端后用于腾讯云开发控制台一键恢复或数据迁移（演示：当前仅本地导出，未上传云端）。
               </p>
             </div>
@@ -872,13 +872,13 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
             </button>
           </div>
 
-          <div className="bg-[#ffffff] border border-[#e6e6e4] rounded-[6px] p-4 space-y-3 shadow-2xs flex flex-col justify-between">
+          <div className="bg-[#ffffff] border border-[#e2e2df] rounded p-4 space-y-3 shadow-2xs flex flex-col justify-between">
             <div>
-              <div className="w-8 h-8 rounded-[4px] bg-[#0f7b6c]/10 text-[#0f7b6c] flex items-center justify-center mb-2">
+              <div className="w-8 h-8 rounded-[4px] bg-[#2b593f]/10 text-[#2b593f] flex items-center justify-center mb-2">
                 <FileCode className="w-4 h-4" />
               </div>
               <h3 className="font-bold text-xs text-[#37352f]">TDSQL-C / MySQL DDL 脚本</h3>
-              <p className="text-xs text-[#787774] mt-1">
+              <p className="text-xs text-[#71767b] mt-1">
                 导出适用于腾讯云 MySQL / TDSQL-C 的标准建表语句（DDL）与全量菜品 SKU 批量插入 SQL 语句。
               </p>
             </div>
@@ -889,20 +889,20 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
                 downloadDataFile(`TCB_TDSQL_Dishes_${Date.now()}.sql`, sql, 'text/plain');
                 showToast('已开始下载 TDSQL 建表与导入脚本');
               }}
-              className="w-full py-2 bg-[#0f7b6c] hover:bg-[#0c6256] text-white rounded-[4px] text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+              className="w-full py-2 bg-[#2b593f] hover:bg-[#0c6256] text-white rounded-[4px] text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
             >
               <Download className="w-3.5 h-3.5" />
               <span>下载 TDSQL-C SQL 脚本</span>
             </button>
           </div>
 
-          <div className="bg-[#ffffff] border border-[#e6e6e4] rounded-[6px] p-4 space-y-3 shadow-2xs flex flex-col justify-between">
+          <div className="bg-[#ffffff] border border-[#e2e2df] rounded p-4 space-y-3 shadow-2xs flex flex-col justify-between">
             <div>
-              <div className="w-8 h-8 rounded-[4px] bg-[#d97706]/10 text-[#d97706] flex items-center justify-center mb-2">
+              <div className="w-8 h-8 rounded-[4px] bg-[#c26d00]/10 text-[#c26d00] flex items-center justify-center mb-2">
                 <Code className="w-4 h-4" />
               </div>
               <h3 className="font-bold text-xs text-[#37352f]">腾讯云函数部署源码包</h3>
-              <p className="text-xs text-[#787774] mt-1">
+              <p className="text-xs text-[#71767b] mt-1">
                 包含 autoAuth、userProfile、orders 等标准 Node.js 云函数 package.json 与 index.js 部署代码。
               </p>
             </div>
@@ -913,7 +913,7 @@ export const MerchantCloudSyncView: React.FC<MerchantCloudSyncViewProps> = ({ sh
                 downloadDataFile(`TCB_CloudFunctions_Templates_${Date.now()}.json`, pack);
                 showToast('已下载腾讯云函数模板包');
               }}
-              className="w-full py-2 bg-[#d97706] hover:bg-[#b45309] text-white rounded-[4px] text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+              className="w-full py-2 bg-[#c26d00] hover:bg-[#b45309] text-white rounded-[4px] text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
             >
               <Download className="w-3.5 h-3.5" />
               <span>下载云函数源码包</span>

@@ -104,7 +104,7 @@ export const StateMachineDynamicIcon: React.FC<StateMachineDynamicIconProps> = (
     normStatus.includes('专送') ||
     normStatus.includes('骑手')
   ) {
-    const truckColor = overrideColor || '#0284c7';
+    const truckColor = overrideColor || '#3f4a5b';
 
     return (
       <svg
@@ -167,7 +167,7 @@ export const StateMachineDynamicIcon: React.FC<StateMachineDynamicIconProps> = (
     normStatus.includes('妥投') ||
     normStatus.includes('闭环')
   ) {
-    const doneColor = overrideColor || '#059669';
+    const doneColor = overrideColor || '#2b593f';
 
     return (
       <svg
@@ -197,7 +197,7 @@ export const StateMachineDynamicIcon: React.FC<StateMachineDynamicIconProps> = (
     normStatus.includes('取消') ||
     normStatus.includes('拒单')
   ) {
-    const warnColor = overrideColor || '#dc2626';
+    const warnColor = overrideColor || '#a01616';
 
     return (
       <svg
@@ -219,7 +219,7 @@ export const StateMachineDynamicIcon: React.FC<StateMachineDynamicIconProps> = (
   }
 
   // 6. 待接单 / 历史订单 / 队列等待 (Clock)
-  const pendColor = overrideColor || '#64748b';
+  const pendColor = overrideColor || '#71767b';
   return (
     <svg
       width={size}

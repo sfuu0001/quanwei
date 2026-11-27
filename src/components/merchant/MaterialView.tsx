@@ -3217,9 +3217,9 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
                 </div>
 
                 {/* Calculation Summary */}
-                <div className="bg-[#EDF3EC] p-2.5 rounded-console border border-[#bbf7d0] flex items-center justify-between text-xs">
+                <div className="bg-[#EDF3EC] p-2.5 rounded-console border border-[#c4dcbc] flex items-center justify-between text-xs">
                   <span className="text-[#166534] font-medium">本次补货总支出：</span>
-                  <span className="tabular-nums font-bold text-[#16a34a] text-sm">
+                  <span className="tabular-nums font-bold text-[#2b593f] text-sm">
                     ¥{(restockQty * restockPrice).toFixed(2)}
                   </span>
                 </div>
@@ -3459,7 +3459,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
 
               <div className="bg-[#F5F8FA] p-2.5 rounded-console border border-[#C9D8EC] flex items-center justify-between text-xs">
                 <span className="text-[#1e40af] font-medium">预计订单总额：</span>
-                <span className="tabular-nums font-bold text-[#2563eb] text-sm">
+                <span className="tabular-nums font-bold text-[#3f4a5b] text-sm">
                   ¥{(newOrderForm.quantity * newOrderForm.unitPrice).toFixed(2)}
                 </span>
               </div>

@@ -85,7 +85,7 @@ export const WelcomeCouponModal: React.FC<Props> = ({ mode, onClose, onGoCoupons
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div className="bg-white w-full max-w-[420px] rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95">
-        <div className="relative bg-[#1a1c1b] px-4 pt-5 pb-4 text-white overflow-hidden">
+        <div className="relative bg-[#111827] px-4 pt-5 pb-4 text-white overflow-hidden">
           <button
             type="button"
             onClick={onClose}
@@ -96,7 +96,7 @@ export const WelcomeCouponModal: React.FC<Props> = ({ mode, onClose, onGoCoupons
           </button>
           <div className="flex items-center gap-2">
             <span className="w-8 h-8 rounded-xl bg-white/12 flex items-center justify-center">
-              <Gift className="w-4 h-4 text-amber-300" />
+              <Gift className="w-4 h-4 text-[#dcbd7e]" />
             </span>
             <div>
               <div className="text-[15px] font-bold leading-tight">
@@ -116,7 +116,7 @@ export const WelcomeCouponModal: React.FC<Props> = ({ mode, onClose, onGoCoupons
               <div
                 key={c.id}
                 className={`flex items-stretch gap-3 rounded-xl border p-2.5 transition-colors ${
-                  done ? 'border-emerald-200 bg-emerald-50/60' : 'border-[#e8e8e4] bg-[#fafaf8]'
+                  done ? 'border-[#c4dcbc] bg-[#edf3ec]/60' : 'border-[#e8e8e4] bg-[#fcfcfb]'
                 }`}
               >
                 <div className="w-[74px] shrink-0 flex flex-col items-center justify-center border-r border-dashed border-[#e0e0dc] pr-2">
@@ -130,7 +130,7 @@ export const WelcomeCouponModal: React.FC<Props> = ({ mode, onClose, onGoCoupons
                 </div>
                 <div className="flex-1 min-w-0 flex flex-col justify-center">
                   <div className="text-[13px] font-bold text-[#111] truncate">{c.title}</div>
-                  <div className="flex items-center gap-1 text-[10.5px] text-[#787770] mt-0.5">
+                  <div className="flex items-center gap-1 text-[10.5px] text-[#71767b] mt-0.5">
                     <Clock className="w-3 h-3" />
                     至 {c.expireDate}
                     {c.totalQuantity > 0 && (
@@ -143,7 +143,7 @@ export const WelcomeCouponModal: React.FC<Props> = ({ mode, onClose, onGoCoupons
                   disabled={done}
                   onClick={() => claimOne(c.code)}
                   className={`self-center h-7 px-2.5 rounded-lg text-[11px] font-bold shrink-0 ${
-                    done ? 'bg-emerald-100 text-emerald-700' : 'bg-[#111] text-white active:opacity-80'
+                    done ? 'bg-[#dfe9dc] text-[#244c35]' : 'bg-[#111] text-white active:opacity-80'
                   }`}
                 >
                   {done ? <Check className="w-3.5 h-3.5" /> : '领取'}

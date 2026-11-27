@@ -187,7 +187,7 @@ export const ContextTimeInspectorDock: React.FC<ContextTimeInspectorDockProps> =
       return {
         label: '履约协同中',
         subText: '调度中',
-        colorClass: 'border-emerald-500/80 text-emerald-800 ring-emerald-500/15',
+        colorClass: 'border-[#4d7a45]/80 text-[#1f4230] ring-[#4d7a45]/15',
         icon: Bike
       };
     }
@@ -197,28 +197,28 @@ export const ContextTimeInspectorDock: React.FC<ContextTimeInspectorDockProps> =
         return {
           label: '后厨制作中',
           subText: `约 ${order.etaMinutes || 4} 分钟`,
-          colorClass: 'border-amber-400 text-amber-800 ring-amber-500/15',
+          colorClass: 'border-[#c99b3a] text-[#7a4200] ring-[#c26d00]/15',
           icon: Flame
         };
       case 'delivering':
         return {
           label: '全速专送中',
           subText: `距 350m`,
-          colorClass: 'border-emerald-500 text-emerald-800 ring-emerald-600/15',
+          colorClass: 'border-[#4d7a45] text-[#1f4230] ring-[#2b593f]/15',
           icon: Bike
         };
       case 'pending':
         return {
           label: '待接单出餐',
           subText: '调度排队',
-          colorClass: 'border-sky-400 text-sky-800 ring-sky-500/15',
+          colorClass: 'border-[#7f9fc4] text-[#143c68] ring-[#1c5598]/15',
           icon: Timer
         };
       default:
         return {
           label: '协同履约中',
           subText: `¥${Number(order.totalAmount || 0).toFixed(0)}`,
-          colorClass: 'border-neutral-300 text-neutral-800 ring-neutral-900/10',
+          colorClass: 'border-[#D3D1CB] text-[#37352F] ring-[#111827]/10',
           icon: ShieldCheck
         };
     }
@@ -245,21 +245,21 @@ export const ContextTimeInspectorDock: React.FC<ContextTimeInspectorDockProps> =
         }}
         className={`transition duration-normal cursor-pointer shadow-3xs whitespace-nowrap active:scale-95 ${
           isSlaOverdue
-            ? 'inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[10.5px] tabular-nums font-bold border border-rose-300 ring-1 ring-rose-500/20 hover:bg-rose-100'
-            : 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-500 text-[10.5px] tabular-nums font-medium border border-neutral-200/60 hover:bg-neutral-200/80 hover:text-neutral-800'
+            ? 'inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#fdf0ef] text-[#881313] text-[10.5px] tabular-nums font-bold border border-[#e5aba6] ring-1 ring-[#ba1a1a]/20 hover:bg-[#f7dcda]'
+            : 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F6F6F4] text-[#8A9096] text-[10.5px] tabular-nums font-medium border border-[#E2E2DF]/60 hover:bg-[#E2E2DF]/80 hover:text-[#37352F]'
         }`}
         title={isSlaOverdue ? 'SLA 督察超时 · 点击处置' : `上下文时间 ${displayTime}`}
       >
         {isSlaOverdue ? (
           <>
-            <AlertTriangle className="w-2.5 h-2.5 text-rose-600 animate-pulse shrink-0" />
+            <AlertTriangle className="w-2.5 h-2.5 text-[#a01616] animate-pulse shrink-0" />
             <span>{displayTime}</span>
-            <span className="w-1 h-1 rounded-full bg-rose-400 shrink-0" />
-            <span className="text-[10px] text-rose-800 font-bold">SLA督察超时</span>
+            <span className="w-1 h-1 rounded-full bg-[#d4736d] shrink-0" />
+            <span className="text-[10px] text-[#751010] font-bold">SLA督察超时</span>
           </>
         ) : (
           <>
-            <Clock className="w-2.5 h-2.5 text-neutral-400 stroke-[1.5] shrink-0" />
+            <Clock className="w-2.5 h-2.5 text-[#A8A6A1] stroke-[1.5] shrink-0" />
             <span>{displayTime}</span>
           </>
         )}
@@ -280,15 +280,15 @@ export const ContextTimeInspectorDock: React.FC<ContextTimeInspectorDockProps> =
                 setIsOrderQuickOpen((prev) => !prev);
                 setIsSlaDetailOpen(false);
               }}
-              className={`h-6 px-2.5 rounded-full bg-white text-[10px] transition duration-fast cursor-pointer inline-flex items-center gap-1 shadow-3xs whitespace-nowrap active:scale-95 border ${orderStageInfo.colorClass} hover:bg-neutral-50/80`}
+              className={`h-6 px-2.5 rounded-full bg-white text-[10px] transition duration-fast cursor-pointer inline-flex items-center gap-1 shadow-3xs whitespace-nowrap active:scale-95 border ${orderStageInfo.colorClass} hover:bg-[#FCFCFB]/80`}
               title="订单实时进度 · 点击展开"
             >
               <StageIcon className="w-2.5 h-2.5 shrink-0" />
               <span className="font-bold">#{cleanOrderNo} {orderStageInfo.label}</span>
-              <span className="text-[9px] font-medium px-1 py-0.2 rounded-full bg-neutral-100 text-neutral-700 leading-none shrink-0">
+              <span className="text-[9px] font-medium px-1 py-0.2 rounded-full bg-[#F6F6F4] text-[#5A5854] leading-none shrink-0">
                 {orderStageInfo.subText}
               </span>
-              <ChevronDown className={`w-2.5 h-2.5 text-neutral-400 transition-transform duration-fast ${isOrderQuickOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`w-2.5 h-2.5 text-[#A8A6A1] transition-transform duration-fast ${isOrderQuickOpen ? 'rotate-180' : ''}`} />
             </motion.button>
           </div>
         )}
@@ -302,17 +302,17 @@ export const ContextTimeInspectorDock: React.FC<ContextTimeInspectorDockProps> =
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="mt-2 w-full max-w-sm rounded-xl backdrop-blur-xl bg-white/95 border border-neutral-200/90 shadow-xl shadow-neutral-950/10 p-3 text-xs text-neutral-800 z-20"
+            className="mt-2 w-full max-w-sm rounded-xl backdrop-blur-xl bg-white/95 border border-[#E2E2DF]/90 shadow-xl shadow-[#001020]/10 p-3 text-xs text-[#37352F] z-20"
           >
-            <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
+            <div className="flex items-center justify-between border-b border-[#F6F6F4] pb-2">
               <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span className="font-bold text-neutral-900 text-[12px]">SLA 履约督察处置</span>
+                <ShieldCheck className="w-4 h-4 text-[#2b593f] shrink-0" />
+                <span className="font-bold text-[#111827] text-[12px]">SLA 履约督察处置</span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsSlaDetailOpen(false)}
-                className="p-1 text-neutral-400 hover:text-neutral-700 rounded-lg hover:bg-neutral-100 cursor-pointer"
+                className="p-1 text-[#A8A6A1] hover:text-[#5A5854] rounded-lg hover:bg-[#F6F6F4] cursor-pointer"
               >
                 ✕
               </button>
@@ -320,41 +320,41 @@ export const ContextTimeInspectorDock: React.FC<ContextTimeInspectorDockProps> =
 
             <div className="mt-2.5 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-neutral-500">督察单号：</span>
-                <span className="font-bold text-neutral-800">
+                <span className="text-[#8A9096]">督察单号：</span>
+                <span className="font-bold text-[#37352F]">
                   {activeSlaMessage?.slaSupervision?.ticketId || latestSlaMessage?.slaSupervision?.ticketId || 'SLA-AUTO-LIVE'}
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-neutral-500">当前时效状态：</span>
-                <span className={`font-bold ${isSlaOverdue ? 'text-rose-600' : 'text-emerald-700'}`}>
+                <span className="text-[#8A9096]">当前时效状态：</span>
+                <span className={`font-bold ${isSlaOverdue ? 'text-[#a01616]' : 'text-[#244c35]'}`}>
                   {isSlaOverdue ? '⚠️ 严重超时（加急调度中）' : isSlaResolved ? '已达标完成归档' : '正常履约中'}
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-neutral-500">倒计时 / 时效指标：</span>
-                <span className="font-bold text-neutral-900">
+                <span className="text-[#8A9096]">倒计时 / 时效指标：</span>
+                <span className="font-bold text-[#111827]">
                   {slaResponse.formattedTimer}
                 </span>
               </div>
 
               {activeSlaMessage && (
-                <div className="pt-2 border-t border-neutral-100">
+                <div className="pt-2 border-t border-[#F6F6F4]">
                   <input
                     type="text"
                     value={slaResolutionNote}
                     onChange={(e) => setSlaResolutionNote(e.target.value)}
                     placeholder="处置说明（如：现烤已装箱交接骑手）..."
-                    className="w-full h-8 px-2.5 rounded-lg border border-neutral-200 text-xs bg-white focus:outline-none focus:border-neutral-900 mb-2"
+                    className="w-full h-8 px-2.5 rounded-lg border border-[#E2E2DF] text-xs bg-white focus:outline-none focus:border-[#111827] mb-2"
                   />
                   <div className="flex gap-1.5">
                     {activeSlaMessage.slaSupervision?.status === 'pending' && (
                       <button
                         type="button"
                         onClick={handleRespondSla}
-                        className="flex-1 h-8 rounded-lg bg-white border border-neutral-200 hover:border-neutral-900 text-neutral-800 font-bold transition cursor-pointer"
+                        className="flex-1 h-8 rounded-lg bg-white border border-[#E2E2DF] hover:border-[#111827] text-[#37352F] font-bold transition cursor-pointer"
                       >
                         确认接单响应
                       </button>
@@ -362,7 +362,7 @@ export const ContextTimeInspectorDock: React.FC<ContextTimeInspectorDockProps> =
                     <button
                       type="button"
                       onClick={handleResolveSla}
-                      className="flex-1 h-8 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition cursor-pointer"
+                      className="flex-1 h-8 rounded-lg bg-[#2b593f] text-white font-bold hover:bg-[#244c35] transition cursor-pointer"
                     >
                       办结归档
                     </button>
@@ -382,19 +382,19 @@ export const ContextTimeInspectorDock: React.FC<ContextTimeInspectorDockProps> =
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="mt-2 w-full max-w-sm rounded-xl backdrop-blur-xl bg-white/95 border border-neutral-200/90 shadow-xl shadow-neutral-950/10 p-3 text-xs text-neutral-800 z-20"
+            className="mt-2 w-full max-w-sm rounded-xl backdrop-blur-xl bg-white/95 border border-[#E2E2DF]/90 shadow-xl shadow-[#001020]/10 p-3 text-xs text-[#37352F] z-20"
           >
-            <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
+            <div className="flex items-center justify-between border-b border-[#F6F6F4] pb-2">
               <div className="flex items-center gap-1.5">
-                <StageIcon className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span className="font-bold text-neutral-900 text-[12px]">
+                <StageIcon className="w-4 h-4 text-[#2b593f] shrink-0" />
+                <span className="font-bold text-[#111827] text-[12px]">
                   订单 #{cleanOrderNo} 实时进度
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsOrderQuickOpen(false)}
-                className="p-1 text-neutral-400 hover:text-neutral-700 rounded-lg hover:bg-neutral-100 cursor-pointer"
+                className="p-1 text-[#A8A6A1] hover:text-[#5A5854] rounded-lg hover:bg-[#F6F6F4] cursor-pointer"
               >
                 ✕
               </button>
@@ -402,45 +402,45 @@ export const ContextTimeInspectorDock: React.FC<ContextTimeInspectorDockProps> =
 
             <div className="mt-2.5 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-neutral-500">当前阶段：</span>
-                <span className="font-bold text-neutral-900">{orderStageInfo.label}</span>
+                <span className="text-[#8A9096]">当前阶段：</span>
+                <span className="font-bold text-[#111827]">{orderStageInfo.label}</span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-neutral-500">预计送达：</span>
-                <span className="font-bold text-emerald-700">约 {order.etaMinutes || 4} 分钟 (距 350m)</span>
+                <span className="text-[#8A9096]">预计送达：</span>
+                <span className="font-bold text-[#244c35]">约 {order.etaMinutes || 4} 分钟 (距 350m)</span>
               </div>
 
               <div className="flex items-start justify-between gap-2">
-                <span className="text-neutral-500 shrink-0">配送地址：</span>
-                <span className="font-medium text-neutral-800 text-right truncate">
+                <span className="text-[#8A9096] shrink-0">配送地址：</span>
+                <span className="font-medium text-[#37352F] text-right truncate">
                   {order.deliveryAddress || '徐汇滨江油罐艺术中心 1 号馆'}
                 </span>
               </div>
 
               {order.items && order.items.length > 0 && (
-                <div className="pt-2 border-t border-neutral-100">
+                <div className="pt-2 border-t border-[#F6F6F4]">
                   {/* 抽屉下拉菜单触发栏 (可折叠/展开) */}
                   <button
                     type="button"
                     onClick={() => setIsDishesDropdownOpen(!isDishesDropdownOpen)}
-                    className="w-full flex items-center justify-between py-1.5 px-2 rounded-lg bg-neutral-50/80 hover:bg-neutral-100/90 text-left border border-neutral-200/60 transition-colors cursor-pointer group select-none"
+                    className="w-full flex items-center justify-between py-1.5 px-2 rounded-lg bg-[#FCFCFB]/80 hover:bg-[#F6F6F4]/90 text-left border border-[#E2E2DF]/60 transition-colors cursor-pointer group select-none"
                     aria-expanded={isDishesDropdownOpen}
                   >
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <Utensils className="w-3.5 h-3.5 text-neutral-500 group-hover:text-neutral-800 shrink-0" />
-                      <span className="text-[11.5px] font-bold text-neutral-800">
+                      <Utensils className="w-3.5 h-3.5 text-[#8A9096] group-hover:text-[#37352F] shrink-0" />
+                      <span className="text-[11.5px] font-bold text-[#37352F]">
                         单品快速咨询
                       </span>
-                      <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded-full bg-white text-neutral-600 border border-neutral-200/80 shrink-0 tabular-nums">
+                      <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded-full bg-white text-[#71767B] border border-[#E2E2DF]/80 shrink-0 tabular-nums">
                         {order.items.length} 道菜品
                       </span>
                     </div>
-                    <div className="flex items-center gap-1 text-[10.5px] text-neutral-400 group-hover:text-neutral-700 shrink-0">
+                    <div className="flex items-center gap-1 text-[10.5px] text-[#A8A6A1] group-hover:text-[#5A5854] shrink-0">
                       <span>{isDishesDropdownOpen ? '收起列表' : '展开菜单'}</span>
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-normal ${
-                          isDishesDropdownOpen ? 'rotate-180 text-neutral-700' : ''
+                          isDishesDropdownOpen ? 'rotate-180 text-[#5A5854]' : ''
                         }`}
                       />
                     </div>
@@ -460,25 +460,25 @@ export const ContextTimeInspectorDock: React.FC<ContextTimeInspectorDockProps> =
                           {order.items.map((item: any, idx: number) => (
                             <div
                               key={idx}
-                              className="flex items-center justify-between gap-2.5 p-2 rounded-lg bg-white border border-neutral-200/90 hover:border-neutral-300 shadow-3xs transition duration-fast"
+                              className="flex items-center justify-between gap-2.5 p-2 rounded-lg bg-white border border-[#E2E2DF]/90 hover:border-[#D3D1CB] shadow-3xs transition duration-fast"
                             >
                               {/* 菜品文本表单信息 */}
                               <div className="min-w-0 flex-1 space-y-0.5">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="text-[12px] font-bold text-neutral-900 truncate">
+                                  <span className="text-[12px] font-bold text-[#111827] truncate">
                                     {item.name}
                                   </span>
-                                  <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-neutral-100 text-neutral-600 shrink-0 tabular-nums">
+                                  <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-[#F6F6F4] text-[#71767B] shrink-0 tabular-nums">
                                     x{item.quantity || 1}
                                   </span>
                                 </div>
-                                <div className="flex items-center gap-2 text-[10.5px] text-neutral-500">
+                                <div className="flex items-center gap-2 text-[10.5px] text-[#8A9096]">
                                   {item.price !== undefined && (
-                                    <span className="font-semibold text-neutral-800 tabular-nums">
+                                    <span className="font-semibold text-[#37352F] tabular-nums">
                                       ¥{Number(item.price).toFixed(0)}
                                     </span>
                                   )}
-                                  <span className="text-[10px] text-emerald-700 bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200/70 shrink-0">
+                                  <span className="text-[10px] text-[#244c35] bg-[#edf3ec] px-1 py-0.2 rounded border border-[#c4dcbc]/70 shrink-0">
                                     {order.status === 'cooking' ? '后厨现烤中' : order.status === 'delivering' ? '恒温专送中' : '履约备餐'}
                                   </span>
                                 </div>
@@ -492,7 +492,7 @@ export const ContextTimeInspectorDock: React.FC<ContextTimeInspectorDockProps> =
                                   setIsOrderQuickOpen(false);
                                   showToast('已引用单品', `正在咨询：${item.name}`);
                                 }}
-                                className="h-7 px-2.5 rounded-lg bg-white hover:bg-neutral-900 text-neutral-700 hover:text-white border border-neutral-200/90 hover:border-neutral-900 shadow-3xs text-[11px] font-medium inline-flex items-center gap-1 shrink-0 whitespace-nowrap transition duration-fast cursor-pointer active:scale-95"
+                                className="h-7 px-2.5 rounded-lg bg-white hover:bg-[#111827] text-[#5A5854] hover:text-white border border-[#E2E2DF]/90 hover:border-[#111827] shadow-3xs text-[11px] font-medium inline-flex items-center gap-1 shrink-0 whitespace-nowrap transition duration-fast cursor-pointer active:scale-95"
                                 title={`单独咨询 ${item.name}`}
                               >
                                 <MessageSquareQuote className="w-3 h-3 shrink-0" />
@@ -508,16 +508,16 @@ export const ContextTimeInspectorDock: React.FC<ContextTimeInspectorDockProps> =
               )}
 
               {onScrollToBottom && (
-                <div className="pt-2 border-t border-neutral-100 flex justify-end">
+                <div className="pt-2 border-t border-[#F6F6F4] flex justify-end">
                   <button
                     type="button"
                     onClick={() => {
                       onScrollToBottom();
                       setIsOrderQuickOpen(false);
                     }}
-                    className="h-7 px-2.5 rounded-full bg-white hover:bg-neutral-50 text-neutral-700 text-[11px] font-medium border border-neutral-200/90 inline-flex items-center gap-1 cursor-pointer transition"
+                    className="h-7 px-2.5 rounded-full bg-white hover:bg-[#FCFCFB] text-[#5A5854] text-[11px] font-medium border border-[#E2E2DF]/90 inline-flex items-center gap-1 cursor-pointer transition"
                   >
-                    <ArrowDown className="w-3 h-3 text-neutral-500" />
+                    <ArrowDown className="w-3 h-3 text-[#8A9096]" />
                     <span>查看底部完整时间线</span>
                   </button>
                 </div>

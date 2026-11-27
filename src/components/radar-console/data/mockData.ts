@@ -36,7 +36,7 @@ export const INITIAL_ORDERS: Order[] = [
         spec: '七分熟 · 秘制黑椒汁',
         qty: 1,
         status: '已出餐封盒 (出炉 12:49)',
-        statusClass: 'bg-[#f8f8f8] text-[#444748]',
+        statusClass: 'bg-[#f8f8f8] text-[#5a5854]',
       },
       {
         id: 'd2',
@@ -44,7 +44,7 @@ export const INITIAL_ORDERS: Order[] = [
         spec: '五分熟 · 标配蛋黄酱',
         qty: 1,
         status: '已封装 (出炉 12:50)',
-        statusClass: 'bg-[#f0ffe2] text-[#444748]',
+        statusClass: 'bg-[#f0ffe2] text-[#5a5854]',
       },
       {
         id: 'd3',

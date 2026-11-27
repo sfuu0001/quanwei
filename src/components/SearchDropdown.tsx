@@ -23,12 +23,12 @@ import { CategoryTreeNode, DishRankingItem } from '../types/filter';
 import { buildDishTree, getDishRankings } from '../utils/dishTree';
 
 const HOT_KEYWORD_TAGS = [
-  { text: '和牛汉堡', icon: <Beef className="w-3.5 h-3.5 text-amber-700 shrink-0" /> },
-  { text: '黑松露', icon: <CookingPot className="w-3.5 h-3.5 text-neutral-700 shrink-0" /> },
-  { text: '五花肉', icon: <Drumstick className="w-3.5 h-3.5 text-rose-500 shrink-0" /> },
-  { text: '冷萃咖啡', icon: <Coffee className="w-3.5 h-3.5 text-sky-600 shrink-0" /> },
-  { text: '金黄脆薯', icon: <Utensils className="w-3.5 h-3.5 text-amber-500 shrink-0" /> },
-  { text: '舒芙蕾', icon: <CakeSlice className="w-3.5 h-3.5 text-pink-500 shrink-0" /> }
+  { text: '和牛汉堡', icon: <Beef className="w-3.5 h-3.5 text-[#8f4d00] shrink-0" /> },
+  { text: '黑松露', icon: <CookingPot className="w-3.5 h-3.5 text-[#5A5854] shrink-0" /> },
+  { text: '五花肉', icon: <Drumstick className="w-3.5 h-3.5 text-[#ba1a1a] shrink-0" /> },
+  { text: '冷萃咖啡', icon: <Coffee className="w-3.5 h-3.5 text-[#1a4d88] shrink-0" /> },
+  { text: '金黄脆薯', icon: <Utensils className="w-3.5 h-3.5 text-[#c26d00] shrink-0" /> },
+  { text: '舒芙蕾', icon: <CakeSlice className="w-3.5 h-3.5 text-[#ba1a1a] shrink-0" /> }
 ];
 
 const CATEGORY_ANCHORS = [
@@ -44,23 +44,23 @@ const CATEGORY_ANCHORS = [
 const getTreeCategoryIcon = (catId: string) => {
   switch (catId) {
     case 'skewers':
-      return <UtensilsCrossed className="w-3.5 h-3.5 text-orange-600 shrink-0" />;
+      return <UtensilsCrossed className="w-3.5 h-3.5 text-[#a85b00] shrink-0" />;
     case 'western':
-      return <Beef className="w-3.5 h-3.5 text-amber-700 shrink-0" />;
+      return <Beef className="w-3.5 h-3.5 text-[#8f4d00] shrink-0" />;
     case 'mains':
-      return <CookingPot className="w-3.5 h-3.5 text-emerald-600 shrink-0" />;
+      return <CookingPot className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />;
     case 'drinks':
-      return <Coffee className="w-3.5 h-3.5 text-sky-600 shrink-0" />;
+      return <Coffee className="w-3.5 h-3.5 text-[#1a4d88] shrink-0" />;
     case 'desserts':
-      return <CakeSlice className="w-3.5 h-3.5 text-pink-600 shrink-0" />;
+      return <CakeSlice className="w-3.5 h-3.5 text-[#a01616] shrink-0" />;
     case 'yakitori':
-      return <Flame className="w-3.5 h-3.5 text-amber-500 shrink-0" />;
+      return <Flame className="w-3.5 h-3.5 text-[#c26d00] shrink-0" />;
     case 'baked':
-      return <Utensils className="w-3.5 h-3.5 text-yellow-600 shrink-0" />;
+      return <Utensils className="w-3.5 h-3.5 text-[#a85b00] shrink-0" />;
     case 'popular':
-      return <Flame className="w-3.5 h-3.5 text-red-500 shrink-0" />;
+      return <Flame className="w-3.5 h-3.5 text-[#ba1a1a] shrink-0" />;
     default:
-      return <Utensils className="w-3.5 h-3.5 text-neutral-600 shrink-0" />;
+      return <Utensils className="w-3.5 h-3.5 text-[#71767B] shrink-0" />;
   }
 };
 
@@ -133,8 +133,8 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
         {/* Category Fast Penetration Anchors Bar */}
         {onAnchorToCategory && (
           <div className="px-3 py-1.5 bg-[#f8f8f7] border-b border-[#ecece8] flex items-center gap-1.5 overflow-x-auto no-scrollbar select-none text-[11px] shrink-0">
-            <span className="text-[10px] font-bold text-neutral-600 shrink-0 flex items-center gap-1">
-              <LocateFixed className="w-3 h-3 text-amber-600 shrink-0" />
+            <span className="text-[10px] font-bold text-[#71767B] shrink-0 flex items-center gap-1">
+              <LocateFixed className="w-3 h-3 text-[#a85b00] shrink-0" />
               直达分类:
             </span>
             {CATEGORY_ANCHORS.map((cat) => (
@@ -145,7 +145,7 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
                   onAnchorToCategory(cat.key);
                   onClose();
                 }}
-                className="px-2 py-0.5 rounded-md bg-white border border-neutral-200/90 text-neutral-700 hover:border-black hover:bg-black hover:text-white transition whitespace-nowrap text-[10px] font-semibold cursor-pointer shadow-2xs active:scale-95"
+                className="px-2 py-0.5 rounded-md bg-white border border-[#E2E2DF]/90 text-[#5A5854] hover:border-black hover:bg-black hover:text-white transition whitespace-nowrap text-[10px] font-semibold cursor-pointer shadow-2xs active:scale-95"
               >
                 {cat.name}
               </button>
@@ -158,8 +158,8 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
             {/* Widget Header (单行嵌入式表头) */}
             <div className="px-3.5 py-2.5 bg-white border-b border-[#f0f0ed] flex items-center justify-between gap-1.5 shrink-0 select-none">
               <div className="flex items-center gap-1.5 shrink-0">
-                <Award className="w-4 h-4 text-amber-500 shrink-0" />
-                <span className="text-xs sm:text-sm font-bold text-[#1a1c1b] whitespace-nowrap tracking-tight">
+                <Award className="w-4 h-4 text-[#c26d00] shrink-0" />
+                <span className="text-xs sm:text-sm font-bold text-[#111827] whitespace-nowrap tracking-tight">
                   菜品风向榜
                 </span>
               </div>
@@ -175,7 +175,7 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
                       : 'text-[#71717a] hover:text-black'
                   }`}
                 >
-                  <Flame className="w-3 h-3 text-red-500 shrink-0 fill-red-500/20" />
+                  <Flame className="w-3 h-3 text-[#ba1a1a] shrink-0 fill-[#ba1a1a]/20" />
                   <span>热销榜</span>
                 </button>
                 <button
@@ -187,7 +187,7 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
                       : 'text-[#71717a] hover:text-black'
                   }`}
                 >
-                  <Award className="w-3 h-3 text-amber-500 shrink-0" />
+                  <Award className="w-3 h-3 text-[#c26d00] shrink-0" />
                   <span>主厨榜</span>
                 </button>
                 <button
@@ -199,7 +199,7 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
                       : 'text-[#71717a] hover:text-black'
                   }`}
                 >
-                  <ThumbsUp className="w-3 h-3 text-emerald-600 shrink-0" />
+                  <ThumbsUp className="w-3 h-3 text-[#2b593f] shrink-0" />
                   <span>好评榜</span>
                 </button>
               </div>
@@ -231,18 +231,18 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
                       onSelectDish(item.dish);
                       onClose();
                     }}
-                    className="py-2 flex items-center justify-between gap-2 hover:bg-[#fafaf9] rounded-md transition-colors cursor-pointer group px-1"
+                    className="py-2 flex items-center justify-between gap-2 hover:bg-[#fcfcfb] rounded-md transition-colors cursor-pointer group px-1"
                   >
                     {/* Left: Rank Badge + Dish Thumbnail + Info */}
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
                       <span
                         className={`w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-black shrink-0 ${
                           item.rank === 1
-                            ? 'bg-[#ef4444] text-white shadow-2xs'
+                            ? 'bg-[#ba1a1a] text-white shadow-2xs'
                             : item.rank === 2
                             ? 'bg-[#f97316] text-white shadow-2xs'
                             : item.rank === 3
-                            ? 'bg-[#f59e0b] text-white shadow-2xs'
+                            ? 'bg-[#c26d00] text-white shadow-2xs'
                             : 'bg-[#f4f4f5] text-[#71717a]'
                         }`}
                       >
@@ -252,7 +252,7 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
                       <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                         src={item.dish.imageUrl || '/img/1bb4cc1a03e4.webp'}
                         alt={item.dish.name || 'Dish'}
-                        className="w-10 h-10 rounded-md object-cover bg-neutral-900 shrink-0 border border-[#e4e4e7]"
+                        className="w-10 h-10 rounded-md object-cover bg-[#111827] shrink-0 border border-[#e4e4e7]"
                         onError={(e) => {
                           (e.target as HTMLElement).style.display = 'none';
                         }}
@@ -261,7 +261,7 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
                       {/* Title & Info */}
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-xs font-bold text-[#1a1c1b] group-hover:text-black truncate whitespace-nowrap">
+                          <span className="text-xs font-bold text-[#111827] group-hover:text-black truncate whitespace-nowrap">
                             {item.dish.name || '菜品'}
                           </span>
                           <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#f4f4f5] text-[#71717a] font-medium shrink-0 whitespace-nowrap">
@@ -273,7 +273,7 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
                           <span>·</span>
                           <span>{statusTag}</span>
                           {inCartQty > 0 && (
-                            <span className="ml-1 text-[9px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1 py-0.2 rounded">
+                            <span className="ml-1 text-[9px] font-bold text-[#8f4d00] bg-[#fdf6e3] border border-[#ecd9a8] px-1 py-0.2 rounded">
                               已加 {inCartQty}份
                             </span>
                           )}
@@ -291,10 +291,10 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
                             onAnchorToDish(item.dish);
                             onClose();
                           }}
-                          className="h-7 px-2 rounded-md border border-neutral-200 bg-white hover:bg-black hover:text-white hover:border-black active:scale-95 flex items-center gap-1 text-[11px] font-medium text-neutral-700 transition cursor-pointer group/anchor shadow-2xs"
+                          className="h-7 px-2 rounded-md border border-[#E2E2DF] bg-white hover:bg-black hover:text-white hover:border-black active:scale-95 flex items-center gap-1 text-[11px] font-medium text-[#5A5854] transition cursor-pointer group/anchor shadow-2xs"
                           title="穿透锚点：直达该菜品在点单主页列表的位置并高亮"
                         >
-                          <Target className="w-3.5 h-3.5 text-amber-600 group-hover/anchor:text-amber-400 group-hover/anchor:scale-110 transition-transform" />
+                          <Target className="w-3.5 h-3.5 text-[#a85b00] group-hover/anchor:text-[#c99b3a] group-hover/anchor:scale-110 transition-transform" />
                           <span className="hidden sm:inline">直达锚点</span>
                         </button>
                       )}
@@ -307,8 +307,8 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
                         }}
                         className={`h-7 px-2.5 rounded-md border text-[11px] font-bold active:scale-95 flex items-center gap-1 transition cursor-pointer shadow-2xs ${
                           inCartQty > 0
-                            ? 'bg-black text-white border-black hover:bg-neutral-800'
-                            : 'bg-white text-neutral-900 border-[#e4e4e7] hover:border-black hover:bg-neutral-50'
+                            ? 'bg-black text-white border-black hover:bg-[#37352F]'
+                            : 'bg-white text-[#111827] border-[#e4e4e7] hover:border-black hover:bg-[#FCFCFB]'
                         }`}
                         title={inCartQty > 0 ? `已选购 ${inCartQty} 份，点击继续加购` : '快速加购'}
                       >
@@ -322,7 +322,7 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
             </div>
 
             {/* Bottom Recommendation Pills */}
-            <div className="p-3 bg-[#fafaf9] border-t border-[#f0f0ed] shrink-0">
+            <div className="p-3 bg-[#fcfcfb] border-t border-[#f0f0ed] shrink-0">
               <span className="text-xs font-bold text-[#71717a] block mb-2 whitespace-nowrap">
                 热门搜索推荐:
               </span>
@@ -346,17 +346,17 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
         ) : (
           /* Search Tree View */
           <div className="flex flex-col h-full min-h-0 overflow-hidden">
-            <div className="px-3.5 py-2.5 bg-[#fafaf9] border-b border-[#f0f0ed] flex items-center justify-between gap-2 shrink-0 select-none">
+            <div className="px-3.5 py-2.5 bg-[#fcfcfb] border-b border-[#f0f0ed] flex items-center justify-between gap-2 shrink-0 select-none">
               <div className="flex items-center gap-1.5 min-w-0">
                 <FolderTree className="w-4 h-4 text-black shrink-0" />
-                <span className="text-xs font-bold text-[#1a1c1b] truncate whitespace-nowrap">
+                <span className="text-xs font-bold text-[#111827] truncate whitespace-nowrap">
                   搜索匹配结构树 (共 {searchResults.length} 款)
                 </span>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="w-7 h-7 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-600 hover:text-black active:scale-95 transition cursor-pointer shrink-0"
+                className="w-7 h-7 rounded-full bg-[#F6F6F4] hover:bg-[#E2E2DF] flex items-center justify-center text-[#71767B] hover:text-black active:scale-95 transition cursor-pointer shrink-0"
                 title="关闭搜索结果"
               >
                 <X className="w-3.5 h-3.5" />
@@ -367,7 +367,7 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
               {searchResults.length === 0 ? (
                 <div className="py-8 text-center text-xs text-[#71717a] space-y-2">
                   <p>未检索到与「{searchQuery}」匹配的菜品</p>
-                  <p className="text-[11px] text-neutral-400">试试搜索：和牛、牛排、烧烤、咖啡、意面</p>
+                  <p className="text-[11px] text-[#A8A6A1]">试试搜索：和牛、牛排、烧烤、咖啡、意面</p>
                 </div>
               ) : (
                 dishTree.map((catNode) => {
@@ -401,8 +401,8 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
                       {!isCollapsed && (
                         <div className="p-2 space-y-2 bg-white">
                           {catNode.subcategories.map((subNode) => (
-                            <div key={subNode.id} className="pl-3 border-l-2 border-neutral-300 space-y-1.5">
-                              <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#474741]">
+                            <div key={subNode.id} className="pl-3 border-l-2 border-[#D3D1CB] space-y-1.5">
+                              <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#5a5854]">
                                 <span className="w-1.5 h-1.5 rounded-full bg-black shrink-0"></span>
                                 <span className="truncate whitespace-nowrap">{subNode.name}</span>
                                 <span className="text-[10px] text-[#71717a] shrink-0 whitespace-nowrap">({subNode.dishes.length})</span>
@@ -418,20 +418,20 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
                                         onSelectDish(dish);
                                         onClose();
                                       }}
-                                      className="flex items-center justify-between gap-2 p-1.5 rounded-md hover:bg-[#fafaf9] transition-colors cursor-pointer group border border-transparent hover:border-[#e4e4e7]"
+                                      className="flex items-center justify-between gap-2 p-1.5 rounded-md hover:bg-[#fcfcfb] transition-colors cursor-pointer group border border-transparent hover:border-[#e4e4e7]"
                                     >
                                       <div className="flex items-center gap-2 min-w-0 flex-1">
                                         <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                                           src={dish.imageUrl || '/img/1bb4cc1a03e4.webp'}
                                           alt={dish.name || 'Dish'}
-                                          className="w-9 h-9 rounded-md object-cover bg-neutral-900 shrink-0 border border-[#e4e4e7]"
+                                          className="w-9 h-9 rounded-md object-cover bg-[#111827] shrink-0 border border-[#e4e4e7]"
                                           onError={(e) => {
                                             (e.target as HTMLElement).style.display = 'none';
                                           }}
                                         />
                                         <div className="min-w-0 flex-1">
                                           <div className="flex items-center gap-1">
-                                            <span className="text-xs font-bold text-[#1a1c1b] group-hover:text-black truncate whitespace-nowrap">
+                                            <span className="text-xs font-bold text-[#111827] group-hover:text-black truncate whitespace-nowrap">
                                               {dish.name || '菜品'}
                                             </span>
                                             {dish.badgeText && (
@@ -443,7 +443,7 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
                                           <div className="flex items-center gap-1.5 text-[10px] text-[#71717a] truncate whitespace-nowrap">
                                             <span className="font-bold text-black tabular-nums">¥{(dish.price || 0).toFixed(2)}</span>
                                             {inCartQty > 0 && (
-                                              <span className="text-[9px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1 py-0.2 rounded">
+                                              <span className="text-[9px] font-bold text-[#8f4d00] bg-[#fdf6e3] border border-[#ecd9a8] px-1 py-0.2 rounded">
                                                 已选 {inCartQty}份
                                               </span>
                                             )}
@@ -460,10 +460,10 @@ export const SearchDropdown: React.FC<SearchDropdownProps> = ({
                                               onAnchorToDish(dish);
                                               onClose();
                                             }}
-                                            className="h-6 px-1.5 rounded border border-neutral-200 bg-white hover:bg-black hover:text-white hover:border-black active:scale-95 flex items-center gap-1 text-[10px] font-medium text-neutral-700 transition cursor-pointer group/anchor shadow-2xs"
+                                            className="h-6 px-1.5 rounded border border-[#E2E2DF] bg-white hover:bg-black hover:text-white hover:border-black active:scale-95 flex items-center gap-1 text-[10px] font-medium text-[#5A5854] transition cursor-pointer group/anchor shadow-2xs"
                                             title="穿透锚点：直达主列表对应菜品位置"
                                           >
-                                            <Target className="w-3 h-3 text-amber-600 group-hover/anchor:text-amber-400" />
+                                            <Target className="w-3 h-3 text-[#a85b00] group-hover/anchor:text-[#c99b3a]" />
                                             <span className="hidden sm:inline">直达</span>
                                           </button>
                                         )}

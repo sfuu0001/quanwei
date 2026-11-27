@@ -80,9 +80,9 @@ export const RiderSidebar: React.FC<RiderSidebarProps> = ({
   }, [tabsConfig, activeTab]);
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#ffffff] border-r border-[#e6e6e4] text-[#37352f] select-none font-sans">
+    <div className="flex flex-col h-full bg-[#ffffff] border-r border-[#e2e2df] text-[#37352f] select-none font-sans">
       {/* 1. Sidebar Header / Title bar */}
-      <div className="p-3 border-b border-[#e6e6e4] flex items-center justify-between bg-[#fafaf9] gap-2">
+      <div className="p-3 border-b border-[#e2e2df] flex items-center justify-between bg-[#fcfcfb] gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <div className="w-6 h-6 rounded-[3px] bg-[#2b593f] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
             <Bike className="w-3.5 h-3.5" />
@@ -91,12 +91,12 @@ export const RiderSidebar: React.FC<RiderSidebarProps> = ({
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <span className="font-bold text-xs text-[#37352f] tracking-tight">骑手专送调度</span>
-                <span className="text-[10px] font-mono px-1.5 py-0.2 bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc] rounded-[2px] font-bold">
+                <span className="text-[10px] tabular-nums px-1.5 py-0.2 bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc] rounded-[2px] font-bold">
                   在线
                 </span>
               </div>
-              <div className="text-[10px] text-[#787774] truncate flex items-center gap-1 mt-0.5">
-                <Award className="w-3 h-3 text-[#d97706] shrink-0" />
+              <div className="text-[10px] text-[#71767b] truncate flex items-center gap-1 mt-0.5">
+                <Award className="w-3 h-3 text-[#c26d00] shrink-0" />
                 <span className="truncate">{riderName} · Lv.{levelInfo?.levelGrade || 5}</span>
               </div>
             </div>
@@ -107,7 +107,7 @@ export const RiderSidebar: React.FC<RiderSidebarProps> = ({
         <button
           type="button"
           onClick={onToggleCollapse}
-          className="hidden md:flex p-1 hover:bg-[#efefed] rounded-[3px] text-[#787774] hover:text-[#37352f] transition cursor-pointer items-center justify-center border border-transparent hover:border-[#d3d1cb]"
+          className="hidden md:flex p-1 hover:bg-[#efefed] rounded-[3px] text-[#71767b] hover:text-[#37352f] transition cursor-pointer items-center justify-center border border-transparent hover:border-[#d3d1cb]"
           title={isCollapsed ? '展开完整侧边栏' : '折叠为精简侧边栏'}
         >
           {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -117,7 +117,7 @@ export const RiderSidebar: React.FC<RiderSidebarProps> = ({
         <button
           type="button"
           onClick={onCloseMobile}
-          className="md:hidden p-1 hover:bg-[#efefed] rounded-[3px] text-[#787774] hover:text-[#37352f] transition cursor-pointer items-center justify-center"
+          className="md:hidden p-1 hover:bg-[#efefed] rounded-[3px] text-[#71767b] hover:text-[#37352f] transition cursor-pointer items-center justify-center"
           title="关闭导航栏"
         >
           <X className="w-4 h-4" />
@@ -134,7 +134,7 @@ export const RiderSidebar: React.FC<RiderSidebarProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="搜索配送调度功能..."
-              className="w-full pl-8 pr-7 py-1.5 bg-[#f7f7f5] hover:bg-[#efefed] focus:bg-[#ffffff] border border-[#e6e6e4] focus:border-[#2b593f] rounded-[4px] text-xs text-[#37352f] placeholder:text-[#9b9a97] outline-none transition"
+              className="w-full pl-8 pr-7 py-1.5 bg-[#f7f7f5] hover:bg-[#efefed] focus:bg-[#ffffff] border border-[#e2e2df] focus:border-[#2b593f] rounded-[4px] text-xs text-[#37352f] placeholder:text-[#9b9a97] outline-none transition"
             />
             {searchQuery && (
               <button
@@ -163,7 +163,7 @@ export const RiderSidebar: React.FC<RiderSidebarProps> = ({
                 <button
                   type="button"
                   onClick={() => toggleCategory(cat)}
-                  className="w-full px-2 py-1 flex items-center justify-between text-[11px] font-bold text-[#787774] hover:text-[#37352f] rounded-[3px] transition-colors cursor-pointer group uppercase tracking-wider"
+                  className="w-full px-2 py-1 flex items-center justify-between text-[11px] font-bold text-[#71767b] hover:text-[#37352f] rounded-[3px] transition-colors cursor-pointer group uppercase tracking-wider"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>{cat}</span>
@@ -176,7 +176,7 @@ export const RiderSidebar: React.FC<RiderSidebarProps> = ({
                   />
                 </button>
               ) : (
-                <div className="w-full border-t border-[#e6e6e4] my-2 pt-1">
+                <div className="w-full border-t border-[#e2e2df] my-2 pt-1">
                   <div className="text-[9px] text-[#9b9a97] text-center font-bold truncate px-1">
                     {cat.slice(0, 2)}
                   </div>
@@ -204,10 +204,10 @@ export const RiderSidebar: React.FC<RiderSidebarProps> = ({
                           className={`w-full h-9 rounded-[4px] flex items-center justify-center relative transition cursor-pointer ${
                             isSelected
                               ? 'bg-[#2b593f] text-white shadow-2xs'
-                              : 'text-[#5a5853] hover:bg-[#f1f1ef] hover:text-[#37352f]'
+                              : 'text-[#5a5853] hover:bg-[#f6f6f4] hover:text-[#37352f]'
                           }`}
                         >
-                          <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-[#787774]'}`} />
+                          <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-[#71767b]'}`} />
                           {tab.badge !== undefined && tab.badge > 0 && (
                             <span
                               className={`absolute top-1 right-1 w-2 h-2 rounded-full ${
@@ -231,7 +231,7 @@ export const RiderSidebar: React.FC<RiderSidebarProps> = ({
                         className={`w-full px-2.5 py-2 rounded-[4px] text-xs font-medium flex items-center justify-between gap-2 transition cursor-pointer text-left ${
                           isSelected
                             ? 'bg-[#2b593f] text-white font-semibold shadow-2xs'
-                            : 'text-[#45433d] hover:bg-[#f1f1ef] hover:text-[#191918]'
+                            : 'text-[#45433d] hover:bg-[#f6f6f4] hover:text-[#191918]'
                         }`}
                       >
                         <div className="flex items-center gap-2 min-w-0 truncate">
@@ -246,7 +246,7 @@ export const RiderSidebar: React.FC<RiderSidebarProps> = ({
                         <div className="flex items-center gap-1.5 shrink-0">
                           {tab.badge !== undefined && tab.badge > 0 && (
                             <span
-                              className={`text-[9.5px] font-mono font-bold px-1.5 py-0.2 rounded-[2px] ${
+                              className={`text-[9.5px] tabular-nums font-bold px-1.5 py-0.2 rounded-[2px] ${
                                 isSelected
                                   ? 'bg-white/20 text-white'
                                   : tab.badgeAlert
@@ -277,28 +277,28 @@ export const RiderSidebar: React.FC<RiderSidebarProps> = ({
 
       {/* 4. IoT State & Hardware Quick Monitor Widget */}
       {!isCollapsed && iotState && (
-        <div className="p-2.5 border-t border-[#e6e6e4] bg-[#fafaf9] space-y-1.5 text-[11px]">
-          <div className="text-[10px] font-bold text-[#787774] flex items-center justify-between">
+        <div className="p-2.5 border-t border-[#e2e2df] bg-[#fcfcfb] space-y-1.5 text-[11px]">
+          <div className="text-[10px] font-bold text-[#71767b] flex items-center justify-between">
             <span>智能车载与装备状态</span>
-            <span className="text-[#2b593f] font-mono font-bold">北斗双频</span>
+            <span className="text-[#2b593f] tabular-nums font-bold">北斗双频</span>
           </div>
 
           <div className="grid grid-cols-2 gap-1.5">
-            <div className="bg-white border border-[#e6e6e4] rounded-[3px] p-1.5 flex items-center gap-1.5">
+            <div className="bg-white border border-[#e2e2df] rounded-[3px] p-1.5 flex items-center gap-1.5">
               <Thermometer className="w-3.5 h-3.5 text-[#e03e3e] shrink-0" />
               <div className="min-w-0">
                 <div className="text-[9px] text-[#9b9a97]">热食舱</div>
-                <div className="font-mono font-bold text-[#37352f] text-xs leading-none">
+                <div className="tabular-nums font-bold text-[#37352f] text-xs leading-none">
                   {iotState.hotZoneTemp}℃
                 </div>
               </div>
             </div>
 
-            <div className="bg-white border border-[#e6e6e4] rounded-[3px] p-1.5 flex items-center gap-1.5">
+            <div className="bg-white border border-[#e2e2df] rounded-[3px] p-1.5 flex items-center gap-1.5">
               <BatteryCharging className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />
               <div className="min-w-0">
                 <div className="text-[9px] text-[#9b9a97]">铁塔电量</div>
-                <div className="font-mono font-bold text-[#37352f] text-xs leading-none">
+                <div className="tabular-nums font-bold text-[#37352f] text-xs leading-none">
                   {iotState.batterySoc}%
                 </div>
               </div>
@@ -309,14 +309,14 @@ export const RiderSidebar: React.FC<RiderSidebarProps> = ({
 
       {/* 5. Sidebar Footer - Current Active State Summary */}
       {!isCollapsed && (
-        <div className="p-2.5 border-t border-[#e6e6e4] bg-[#ffffff] flex items-center justify-between text-[11px] text-[#787774]">
+        <div className="p-2.5 border-t border-[#e2e2df] bg-[#ffffff] flex items-center justify-between text-[11px] text-[#71767b]">
           <div className="flex items-center gap-1.5 min-w-0">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[#4d7a45] animate-pulse shrink-0" />
             <span className="truncate font-semibold text-[#37352f]">
               {activeTabConfig.label}
             </span>
           </div>
-          <span className="text-[10px] font-mono text-[#9b9a97]">
+          <span className="text-[10px] tabular-nums text-[#9b9a97]">
             {activeTabConfig.category}
           </span>
         </div>

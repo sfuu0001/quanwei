@@ -25,9 +25,9 @@ export const AlertsModal: React.FC<AlertsModalProps> = ({ alerts, onClose, onRes
         exit={{ opacity: 0, scale: 0.94, y: 16 }}
         transition={{ type: 'spring', damping: 26, stiffness: 380 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-white max-w-sm w-full rounded-[4px] shadow-2xl border border-[#d1d5db] overflow-hidden flex flex-col"
+        className="bg-white max-w-sm w-full rounded-[4px] shadow-2xl border border-[#d3d1cb] overflow-hidden flex flex-col"
       >
-        <div className="flex items-center justify-between px-3 py-2 bg-[#dc2626] text-white">
+        <div className="flex items-center justify-between px-3 py-2 bg-[#a01616] text-white">
           <div className="flex items-center gap-1.5 font-bold text-[12px]">
             <span className="material-symbols-outlined text-[16px]">warning</span>
             <span>系统告警 ({alerts.length})</span>
@@ -75,7 +75,7 @@ export const AlertsModal: React.FC<AlertsModalProps> = ({ alerts, onClose, onRes
                         sound.playTick();
                         onResolve(alert.id);
                       }}
-                      className="px-2.5 py-1 rounded-[4px] bg-[#006699] text-white hover:bg-[#005580] text-[11px] font-bold transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-[4px] bg-[#35404e] text-white hover:bg-[#005580] text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       消警
                     </motion.button>

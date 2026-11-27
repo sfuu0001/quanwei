@@ -20,17 +20,17 @@ export const TicketPreviewModal: React.FC<TicketPreviewModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-[#2f3131]/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-white border border-[#c4c7c8]/60 rounded-[3px] w-full max-w-lg shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-normal">
+      <div className="bg-white border border-[#d3d1cb]/60 rounded-[3px] w-full max-w-lg shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-normal">
         {/* Modal Header */}
-        <div className="px-3.5 py-2.5 bg-[#f3f3f4] border-b border-[#c4c7c8]/30 flex items-center justify-between">
+        <div className="px-3.5 py-2.5 bg-[#f3f3f4] border-b border-[#d3d1cb]/30 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[18px] text-[#006494]">receipt</span>
-            <span className="font-['Space_Grotesk'] text-[15px] font-bold text-[#1a1c1c]">
+            <span className="material-symbols-outlined text-[18px] text-[#3f4a5b]">receipt</span>
+            <span className="font-['Space_Grotesk'] text-[15px] font-bold text-[#111827]">
               热敏票据样式矢量渲染预览 — {printer.name}
             </span>
           </div>
           <button
-            className="w-7 h-7 text-[#444748] hover:text-[#1a1c1c] flex items-center justify-center rounded-[2px] hover:bg-[#E2E2DF] transition-colors cursor-pointer"
+            className="w-7 h-7 text-[#5a5854] hover:text-[#111827] flex items-center justify-center rounded-[2px] hover:bg-[#E2E2DF] transition-colors cursor-pointer"
             onClick={onClose}
             type="button"
           >
@@ -39,15 +39,15 @@ export const TicketPreviewModal: React.FC<TicketPreviewModalProps> = ({
         </div>
 
         {/* Paper format selector */}
-        <div className="px-3.5 py-2 bg-[#f9f9f9] border-b border-[#c4c7c8]/20 flex items-center justify-between text-[12px]">
+        <div className="px-3.5 py-2 bg-[#f9f9f9] border-b border-[#d3d1cb]/20 flex items-center justify-between text-[12px]">
           <div className="flex items-center gap-2">
-            <span className="text-[#444748]">纸卷规格模拟:</span>
+            <span className="text-[#5a5854]">纸卷规格模拟:</span>
             <button
               onClick={() => setTicketWidth('80mm')}
               className={`px-2 py-0.5 rounded-[2px] cursor-pointer ${
                 ticketWidth === '80mm'
-                  ? 'bg-[#006494] text-white font-bold'
-                  : 'bg-[#eeeeee] text-[#1a1c1c] hover:bg-[#e8e8e8]'
+                  ? 'bg-[#3f4a5b] text-white font-bold'
+                  : 'bg-[#eeeeee] text-[#111827] hover:bg-[#e8e8e8]'
               }`}
             >
               80mm 标准联
@@ -56,8 +56,8 @@ export const TicketPreviewModal: React.FC<TicketPreviewModalProps> = ({
               onClick={() => setTicketWidth('58mm')}
               className={`px-2 py-0.5 rounded-[2px] cursor-pointer ${
                 ticketWidth === '58mm'
-                  ? 'bg-[#006494] text-white font-bold'
-                  : 'bg-[#eeeeee] text-[#1a1c1c] hover:bg-[#e8e8e8]'
+                  ? 'bg-[#3f4a5b] text-white font-bold'
+                  : 'bg-[#eeeeee] text-[#111827] hover:bg-[#e8e8e8]'
               }`}
             >
               58mm 紧凑联
@@ -80,7 +80,7 @@ export const TicketPreviewModal: React.FC<TicketPreviewModalProps> = ({
               <div className="text-[10px] text-[#5A5854]">设备ID: {printer.id} | {printer.tag}</div>
             </div>
 
-            <div className="py-2 text-[11px] space-y-0.5 border-b border-[#A8A6A1]">
+            <div className="py-2 text-[11px] space-y-0.5 border-b border-[#8a9096]">
               <div className="flex justify-between">
                 <span>单号: #8841-A</span>
                 <span>台号: A-08</span>
@@ -123,7 +123,7 @@ export const TicketPreviewModal: React.FC<TicketPreviewModalProps> = ({
             </div>
 
             {/* Totals */}
-            <div className="py-2 space-y-1 border-b border-[#A8A6A1] text-[11px]">
+            <div className="py-2 space-y-1 border-b border-[#8a9096] text-[11px]">
               <div className="flex justify-between">
                 <span>商品金额 (4件)</span>
                 <span>¥116.00</span>
@@ -156,29 +156,29 @@ export const TicketPreviewModal: React.FC<TicketPreviewModalProps> = ({
               <div className="text-[9px] text-[#8A9096]">—— 谢谢惠顾，欢迎再次光临 ——</div>
 
               {/* Cut Line Indicator */}
-              <div className="pt-2 flex items-center gap-1 text-[9px] text-[#A8A6A1]">
-                <div className="flex-1 border-b border-dashed border-[#A8A6A1]"></div>
+              <div className="pt-2 flex items-center gap-1 text-[9px] text-[#8a9096]">
+                <div className="flex-1 border-b border-dashed border-[#8a9096]"></div>
                 <span className="material-symbols-outlined text-[12px]">content_cut</span>
                 <span>自动全切裁纸线 (AUTOCUT)</span>
-                <div className="flex-1 border-b border-dashed border-[#A8A6A1]"></div>
+                <div className="flex-1 border-b border-dashed border-[#8a9096]"></div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Modal Footer */}
-        <div className="px-3.5 py-2.5 bg-[#f3f3f4] border-t border-[#c4c7c8]/30 flex items-center justify-between text-[11px]">
-          <span className="text-[#444748]">ESC/POS 指令流格式验证通过 (CRC32 OK)</span>
+        <div className="px-3.5 py-2.5 bg-[#f3f3f4] border-t border-[#d3d1cb]/30 flex items-center justify-between text-[11px]">
+          <span className="text-[#5a5854]">ESC/POS 指令流格式验证通过 (CRC32 OK)</span>
           <div className="flex items-center gap-2">
             <button
-              className="h-7 px-3 bg-white border border-[#c4c7c8]/40 text-[#1a1c1c] rounded-[3px] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
+              className="h-7 px-3 bg-white border border-[#d3d1cb]/40 text-[#111827] rounded-[3px] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
               onClick={onClose}
               type="button"
             >
               关闭
             </button>
             <button
-              className="h-7 px-3.5 bg-[#006494] text-white rounded-[3px] font-bold hover:bg-[#006494]/90 flex items-center gap-1 cursor-pointer shadow-xs active:translate-y-px"
+              className="h-7 px-3.5 bg-[#3f4a5b] text-white rounded-[3px] font-bold hover:bg-[#3f4a5b]/90 flex items-center gap-1 cursor-pointer shadow-xs active:translate-y-px"
               onClick={() => {
                 onSendPrint(printer);
                 onClose();

@@ -453,9 +453,9 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#f9f9f7] w-full h-full flex flex-col overflow-hidden animate-in fade-in duration-fast">
+    <div className="fixed inset-0 z-50 bg-[#fcfcfb] w-full h-full flex flex-col overflow-hidden animate-in fade-in duration-fast">
       {/* 全屏平铺页面容器 - 取消弹窗设计与黑色遮罩 */}
-      <div className="relative bg-[#f9f9f7] w-full h-full flex-1 flex flex-col overflow-hidden rounded-none border-0 shadow-none">
+      <div className="relative bg-[#fcfcfb] w-full h-full flex-1 flex flex-col overflow-hidden rounded-none border-0 shadow-none">
         {/* Toast */}
         <AnimatePresence>
           {toastMessage && (
@@ -471,12 +471,12 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
         </AnimatePresence>
 
         {/* Header - 全屏通栏导航栏 */}
-        <div className="p-3.5 sm:p-4 border-b border-[#e2e3e1] bg-white flex items-center justify-between shrink-0 shadow-xs sticky top-0 z-20">
+        <div className="p-3.5 sm:p-4 border-b border-[#e2e2df] bg-white flex items-center justify-between shrink-0 shadow-xs sticky top-0 z-20">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={isFormOpen ? () => setIsFormOpen(false) : onClose}
-              className="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-black cursor-pointer transition-colors shrink-0"
+              className="w-8 h-8 rounded-full bg-[#F6F6F4] hover:bg-[#E2E2DF] flex items-center justify-center text-black cursor-pointer transition-colors shrink-0"
               title="返回"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -489,9 +489,9 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                     : '补充收货门牌与联系方式'
                   : '送达地址选择与管理'}
               </h3>
-              <p className="text-[11px] text-[#787770] truncate">
+              <p className="text-[11px] text-[#71767b] truncate">
                 【{truckConfig.name}】专送半径{' '}
-                <span className="font-bold text-emerald-700 tabular-nums">
+                <span className="font-bold text-[#244c35] tabular-nums">
                   {truckConfig.deliveryRadiusKm.toFixed(1)} km
                 </span>{' '}
                 · 共 {addresses.length} 个地址
@@ -505,7 +505,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                 <button
                   type="button"
                   onClick={handleOpenAddForm}
-                  className="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-[#edf3ec] hover:bg-[#dfe9dc] text-[#1f4230] border border-[#c4dcbc] text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>新增地址</span>
@@ -516,7 +516,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                   className={`px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors border ${
                     isManageMode
                       ? 'bg-black text-white border-black'
-                      : 'bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-50'
+                      : 'bg-white text-[#5A5854] border-[#E2E2DF] hover:bg-[#FCFCFB]'
                   }`}
                 >
                   <Settings className="w-3.5 h-3.5" />
@@ -526,7 +526,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
             )}
             <button
               onClick={onClose}
-              className="px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#37352F] text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
               title="关闭平铺页"
             >
               <span>退出</span>
@@ -542,17 +542,17 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
             /* ========================================================= */
             <div className="p-3.5 sm:p-4 space-y-3.5 animate-in fade-in duration-fast">
               {/* 定位锚点与配送范围 */}
-              <div className="p-3 rounded-xl border border-neutral-200 bg-[#f9f9f7] space-y-2">
+              <div className="p-3 rounded-xl border border-[#E2E2DF] bg-[#fcfcfb] space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-start gap-2 min-w-0">
-                    <div className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-7 h-7 rounded-lg bg-[#2b593f] text-white flex items-center justify-center shrink-0 mt-0.5">
                       <LocateFixed className="w-3.5 h-3.5" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="text-xs font-black text-black">{formState.title || '定位锚点'}</span>
                         {formState.source === 'gps' && (
-                          <span className="text-[9px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-200 px-1 py-0.2 rounded tabular-nums">
+                          <span className="text-[9px] font-bold text-[#1f4230] bg-[#dfe9dc] border border-[#c4dcbc] px-1 py-0.2 rounded tabular-nums">
                             GPS ±{formState.accuracy ? Math.round(formState.accuracy) : 10}m
                           </span>
                         )}
@@ -568,7 +568,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                       type="button"
                       onClick={handleTriggerGPS}
                       disabled={isLocating}
-                      className="px-2 py-1 rounded bg-white hover:bg-neutral-100 border border-neutral-200 text-[10.5px] font-bold text-neutral-700 flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                      className="px-2 py-1 rounded bg-white hover:bg-[#F6F6F4] border border-[#E2E2DF] text-[10.5px] font-bold text-[#5A5854] flex items-center gap-1 cursor-pointer disabled:opacity-50"
                     >
                       <RefreshCw className={`w-2.5 h-2.5 ${isLocating ? 'animate-spin' : ''}`} />
                       <span>重定</span>
@@ -579,7 +579,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                       className={`px-2 py-1 rounded text-[10.5px] font-bold flex items-center gap-1 cursor-pointer border ${
                         mapOpen
                           ? 'bg-black text-white border-black'
-                          : 'bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-100'
+                          : 'bg-white text-[#5A5854] border-[#E2E2DF] hover:bg-[#F6F6F4]'
                       }`}
                     >
                       <Navigation className="w-2.5 h-2.5" />
@@ -589,15 +589,15 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                 </div>
 
                 {/* 配送范围判定 */}
-                <div className="pt-1 flex items-center gap-2 border-t border-neutral-200/60 text-[10px]">
+                <div className="pt-1 flex items-center gap-2 border-t border-[#E2E2DF]/60 text-[10px]">
                   {formEvaluation.isOutOfRange ? (
-                    <span className="inline-flex items-center gap-1 font-bold text-amber-900 bg-amber-100/90 border border-amber-300 px-1.5 py-0.5 rounded">
-                      <AlertTriangle className="w-2.5 h-2.5 text-amber-700" />
+                    <span className="inline-flex items-center gap-1 font-bold text-[#6b3900] bg-[#f7e9c9]/90 border border-[#dcbd7e] px-1.5 py-0.5 rounded">
+                      <AlertTriangle className="w-2.5 h-2.5 text-[#8f4d00]" />
                       距餐车 {formEvaluation.distanceKm.toFixed(2)}km · 超出 {formEvaluation.exceededKm.toFixed(2)}km
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 font-bold text-emerald-800 bg-emerald-100/80 border border-emerald-200 px-1.5 py-0.5 rounded">
-                      <CheckCircle2 className="w-2.5 h-2.5 text-emerald-600" />
+                    <span className="inline-flex items-center gap-1 font-bold text-[#1f4230] bg-[#dfe9dc]/80 border border-[#c4dcbc] px-1.5 py-0.5 rounded">
+                      <CheckCircle2 className="w-2.5 h-2.5 text-[#2b593f]" />
                       距餐车 {formEvaluation.distanceKm.toFixed(2)}km · 专送覆盖中
                     </span>
                   )}
@@ -609,7 +609,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
 
               {/* 微调地图组件 */}
               {mapOpen && (
-                <div className="border border-neutral-200 rounded-xl overflow-hidden shadow-inner">
+                <div className="border border-[#E2E2DF] rounded-xl overflow-hidden shadow-inner">
                   <CenterAnchorMap
                     key={mapKey}
                     initialLat={formState.latitude}
@@ -618,12 +618,12 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                     flyTo={mapFly}
                     onResolve={handleMapResolve}
                   />
-                  <div className="p-1.5 bg-[#f5f5f2] text-[9.5px] text-[#787770] flex items-center justify-between">
+                  <div className="p-1.5 bg-[#f5f5f2] text-[9.5px] text-[#71767b] flex items-center justify-between">
                     <span>拖动中心锚点微调实际楼栋位置</span>
                     <button
                       type="button"
                       onClick={() => setMapOpen(false)}
-                      className="text-emerald-700 font-bold hover:underline cursor-pointer"
+                      className="text-[#244c35] font-bold hover:underline cursor-pointer"
                     >
                       收起
                     </button>
@@ -637,9 +637,9 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label className="text-xs font-bold text-black flex items-center gap-1">
-                      <Building2 className="w-3.5 h-3.5 text-emerald-700" />
+                      <Building2 className="w-3.5 h-3.5 text-[#244c35]" />
                       <span>小区 / 几幢几楼几室 / 门牌号</span>
-                      <span className="text-rose-500 font-bold">*</span>
+                      <span className="text-[#ba1a1a] font-bold">*</span>
                     </label>
                     <span className="text-[10px] text-[#8e8d87]">骑手配送必看</span>
                   </div>
@@ -648,7 +648,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                     value={formState.houseNumber}
                     onChange={(e) => setFormState({ ...formState, houseNumber: e.target.value })}
                     placeholder="例：3号楼2单元1204室 / 商务座12楼前台"
-                    className="w-full px-3 py-2 text-xs border border-neutral-300 rounded-xl bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none font-medium"
+                    className="w-full px-3 py-2 text-xs border border-[#D3D1CB] rounded-xl bg-white focus:border-[#2b593f] focus:ring-1 focus:ring-[#2b593f] outline-none font-medium"
                   />
                   {/* 快捷推荐门牌补全 */}
                   <div className="flex items-center gap-1.5 flex-wrap mt-1.5">
@@ -658,7 +658,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                         key={ex}
                         type="button"
                         onClick={() => setFormState({ ...formState, houseNumber: ex })}
-                        className="text-[10px] px-1.5 py-0.5 rounded bg-neutral-100 hover:bg-neutral-200 text-neutral-700 tabular-nums transition-colors cursor-pointer"
+                        className="text-[10px] px-1.5 py-0.5 rounded bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] tabular-nums transition-colors cursor-pointer"
                       >
                         {ex}
                       </button>
@@ -670,9 +670,9 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
                     <label className="text-xs font-bold text-black flex items-center gap-1 mb-1">
-                      <User className="w-3.5 h-3.5 text-emerald-700" />
+                      <User className="w-3.5 h-3.5 text-[#244c35]" />
                       <span>联系人姓名</span>
-                      <span className="text-rose-500 font-bold">*</span>
+                      <span className="text-[#ba1a1a] font-bold">*</span>
                     </label>
                     <div className="flex items-center gap-1.5">
                       <input
@@ -680,16 +680,16 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                         value={formState.receiverName}
                         onChange={(e) => setFormState({ ...formState, receiverName: e.target.value })}
                         placeholder="例：张先生"
-                        className="flex-1 px-3 py-2 text-xs border border-neutral-300 rounded-xl bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none font-medium"
+                        className="flex-1 px-3 py-2 text-xs border border-[#D3D1CB] rounded-xl bg-white focus:border-[#2b593f] focus:ring-1 focus:ring-[#2b593f] outline-none font-medium"
                       />
-                      <div className="flex rounded-lg border border-neutral-200 overflow-hidden shrink-0">
+                      <div className="flex rounded-lg border border-[#E2E2DF] overflow-hidden shrink-0">
                         <button
                           type="button"
                           onClick={() => {
                             const base = formState.receiverName.replace(/先生|女士/g, '').trim();
                             setFormState({ ...formState, receiverName: `${base} 先生`.trim() });
                           }}
-                          className="px-2 py-1.5 text-[10px] font-bold bg-neutral-50 hover:bg-neutral-100 border-r border-neutral-200 cursor-pointer"
+                          className="px-2 py-1.5 text-[10px] font-bold bg-[#FCFCFB] hover:bg-[#F6F6F4] border-r border-[#E2E2DF] cursor-pointer"
                         >
                           先生
                         </button>
@@ -699,7 +699,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                             const base = formState.receiverName.replace(/先生|女士/g, '').trim();
                             setFormState({ ...formState, receiverName: `${base} 女士`.trim() });
                           }}
-                          className="px-2 py-1.5 text-[10px] font-bold bg-neutral-50 hover:bg-neutral-100 cursor-pointer"
+                          className="px-2 py-1.5 text-[10px] font-bold bg-[#FCFCFB] hover:bg-[#F6F6F4] cursor-pointer"
                         >
                           女士
                         </button>
@@ -710,16 +710,16 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                   {/* 3. 联系电话 */}
                   <div>
                     <label className="text-xs font-bold text-black flex items-center gap-1 mb-1">
-                      <Phone className="w-3.5 h-3.5 text-emerald-700" />
+                      <Phone className="w-3.5 h-3.5 text-[#244c35]" />
                       <span>联系电话</span>
-                      <span className="text-rose-500 font-bold">*</span>
+                      <span className="text-[#ba1a1a] font-bold">*</span>
                     </label>
                     <input
                       type="tel"
                       value={formState.receiverPhone}
                       onChange={(e) => setFormState({ ...formState, receiverPhone: e.target.value })}
                       placeholder="例：138-8888-9201"
-                      className="w-full px-3 py-2 text-xs border border-neutral-300 rounded-xl bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none font-medium tabular-nums"
+                      className="w-full px-3 py-2 text-xs border border-[#D3D1CB] rounded-xl bg-white focus:border-[#2b593f] focus:ring-1 focus:ring-[#2b593f] outline-none font-medium tabular-nums"
                     />
                   </div>
                 </div>
@@ -727,7 +727,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                 {/* 4. 地址标签 */}
                 <div>
                   <label className="text-xs font-bold text-black flex items-center gap-1 mb-1.5">
-                    <Tag className="w-3.5 h-3.5 text-emerald-700" />
+                    <Tag className="w-3.5 h-3.5 text-[#244c35]" />
                     <span>地址标签</span>
                   </label>
                   <div className="flex items-center gap-2">
@@ -744,7 +744,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                         className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 border transition cursor-pointer ${
                           formState.tag === key
                             ? 'bg-black text-white border-black shadow-xs'
-                            : 'bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-50'
+                            : 'bg-white text-[#5A5854] border-[#E2E2DF] hover:bg-[#FCFCFB]'
                         }`}
                       >
                         <IconComp className="w-3 h-3" />
@@ -757,7 +757,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                 {/* 5. 配送备注 (骑手交代) */}
                 <div>
                   <label className="text-xs font-bold text-black flex items-center gap-1 mb-1">
-                    <FileText className="w-3.5 h-3.5 text-emerald-700" />
+                    <FileText className="w-3.5 h-3.5 text-[#244c35]" />
                     <span>配送备注与交接偏好</span>
                   </label>
                   <input
@@ -765,7 +765,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                     value={formState.remarks}
                     onChange={(e) => setFormState({ ...formState, remarks: e.target.value })}
                     placeholder="例：放门口即可 / 到楼下请电话联系"
-                    className="w-full px-3 py-2 text-xs border border-neutral-300 rounded-xl bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none font-medium"
+                    className="w-full px-3 py-2 text-xs border border-[#D3D1CB] rounded-xl bg-white focus:border-[#2b593f] focus:ring-1 focus:ring-[#2b593f] outline-none font-medium"
                   />
                   {/* 快捷备注标签 */}
                   <div className="flex items-center gap-1.5 flex-wrap mt-1.5">
@@ -774,7 +774,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                         key={tag}
                         type="button"
                         onClick={() => setFormState({ ...formState, remarks: tag })}
-                        className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 font-medium transition-colors cursor-pointer"
+                        className="text-[10px] px-2 py-0.5 rounded-full bg-[#edf3ec] text-[#1f4230] border border-[#c4dcbc] hover:bg-[#dfe9dc] font-medium transition-colors cursor-pointer"
                       >
                         {tag}
                       </button>
@@ -783,16 +783,16 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                 </div>
 
                 {/* 6. 设为默认地址开关 */}
-                <div className="pt-2 flex items-center justify-between border-t border-neutral-100">
+                <div className="pt-2 flex items-center justify-between border-t border-[#F6F6F4]">
                   <span className="text-xs font-bold text-black flex items-center gap-1">
-                    <Star className="w-3.5 h-3.5 text-amber-500" />
+                    <Star className="w-3.5 h-3.5 text-[#c26d00]" />
                     <span>设为默认收货地址</span>
                   </span>
                   <input
                     type="checkbox"
                     checked={formState.isDefault}
                     onChange={(e) => setFormState({ ...formState, isDefault: e.target.checked })}
-                    className="w-4 h-4 text-emerald-600 rounded border-neutral-300 focus:ring-emerald-500 cursor-pointer"
+                    className="w-4 h-4 text-[#2b593f] rounded border-[#D3D1CB] focus:ring-[#4d7a45] cursor-pointer"
                   />
                 </div>
               </div>
@@ -802,7 +802,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsFormOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-white hover:bg-neutral-50 text-xs font-bold text-neutral-700 cursor-pointer"
+                  className="px-3.5 py-2.5 rounded-xl border border-[#E2E2DF] bg-white hover:bg-[#FCFCFB] text-xs font-bold text-[#5A5854] cursor-pointer"
                 >
                   取消
                 </button>
@@ -810,7 +810,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                   type="button"
                   onClick={() => handleSaveForm(false)}
                   disabled={saving}
-                  className="flex-1 py-2.5 rounded-xl border border-neutral-300 bg-neutral-100 hover:bg-neutral-200 text-xs font-bold text-black cursor-pointer transition-colors"
+                  className="flex-1 py-2.5 rounded-xl border border-[#D3D1CB] bg-[#F6F6F4] hover:bg-[#E2E2DF] text-xs font-bold text-black cursor-pointer transition-colors"
                 >
                   存入常用地址簿
                 </button>
@@ -818,7 +818,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                   type="button"
                   onClick={() => handleSaveForm(true)}
                   disabled={saving}
-                  className="flex-1 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs cursor-pointer transition-colors"
+                  className="flex-1 py-2.5 rounded-xl bg-[#244c35] hover:bg-[#1f4230] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs cursor-pointer transition-colors"
                 >
                   <Check className="w-4 h-4 stroke-[3]" />
                   <span>保存并选用</span>
@@ -831,14 +831,14 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
             /* ========================================================= */
             <div>
               {/* GPS 极速识别 Bar */}
-              <div className="px-3.5 py-2.5 bg-emerald-50/70 border-b border-emerald-100 flex items-center justify-between gap-2 text-xs shrink-0">
+              <div className="px-3.5 py-2.5 bg-[#edf3ec]/70 border-b border-[#dfe9dc] flex items-center justify-between gap-2 text-xs shrink-0">
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <Navigation className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                  <span className="text-[11.5px] text-emerald-950 truncate">
+                  <Navigation className="w-3.5 h-3.5 text-[#244c35] shrink-0" />
+                  <span className="text-[11.5px] text-[#16301f] truncate">
                     定位: <span className="font-semibold">{userLocation.locationName}</span>
                   </span>
                   {userLocation.source === 'gps' && !userLocation.isFallback && userLocation.accuracy ? (
-                    <span className="shrink-0 text-[9.5px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-200 px-1 py-0.5 rounded">
+                    <span className="shrink-0 text-[9.5px] font-bold text-[#1f4230] bg-[#dfe9dc] border border-[#c4dcbc] px-1 py-0.5 rounded">
                       ±{Math.round(userLocation.accuracy)}m
                     </span>
                   ) : null}
@@ -850,7 +850,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                   whileTap={{ scale: 0.96 }}
                   onClick={handleTriggerGPS}
                   disabled={isLocating}
-                  className="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[11px] flex items-center gap-1 shrink-0 cursor-pointer shadow-2xs disabled:opacity-50"
+                  className="px-2.5 py-1 rounded-lg bg-[#244c35] hover:bg-[#1f4230] text-white font-bold text-[11px] flex items-center gap-1 shrink-0 cursor-pointer shadow-2xs disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3 h-3 ${isLocating ? 'animate-spin' : ''}`} />
                   <span>{isLocating ? '定位中...' : '重新定位GPS'}</span>
@@ -860,8 +860,8 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
               {/* 搜索框 (联想下拉) */}
               <div className="px-3.5 pt-3 pb-1 space-y-1.5">
                 <div className="relative">
-                  <div className="flex items-center gap-2 bg-[#fbfbfa] border border-[#d3d1cb] rounded-xl px-2.5 focus-within:border-emerald-700 transition-colors">
-                    <Search className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                  <div className="flex items-center gap-2 bg-[#fcfcfb] border border-[#d3d1cb] rounded-xl px-2.5 focus-within:border-[#244c35] transition-colors">
+                    <Search className="w-3.5 h-3.5 text-[#244c35] shrink-0" />
                     <input
                       type="text"
                       value={geoText}
@@ -872,11 +872,11 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                       placeholder="搜索小区 / 道路 / 商圈 (如: 大悦城、三宝郡庭)"
                       className="flex-1 min-w-0 py-2 bg-transparent outline-none text-xs font-medium"
                     />
-                    {geoing && <Loader2 className="w-3.5 h-3.5 animate-spin text-neutral-400 shrink-0" />}
+                    {geoing && <Loader2 className="w-3.5 h-3.5 animate-spin text-[#A8A6A1] shrink-0" />}
                   </div>
 
                   {suggestOpen && suggestions.length > 0 && (
-                    <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-[#e2e3e1] rounded-xl shadow-lg z-[80] max-h-52 overflow-y-auto hide-scrollbar">
+                    <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-[#e2e2df] rounded-xl shadow-lg z-[80] max-h-52 overflow-y-auto hide-scrollbar">
                       <div className="px-3 py-1.5 text-[10px] font-bold text-[#9a937f] flex items-center gap-1 border-b border-[#f2f2ef]">
                         <Sparkles className="w-3 h-3 text-[#d9730d]" />
                         <span>搜索结果 — 点击选定并补充门牌号</span>
@@ -888,12 +888,12 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                           onClick={() => pickSuggestion(s)}
                           className="w-full text-left px-3 py-2 hover:bg-[#f5f5f2] border-b border-[#f2f2ef] last:border-0 flex items-start gap-2 cursor-pointer"
                         >
-                          <MapPin className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                          <MapPin className="w-3.5 h-3.5 text-[#244c35] shrink-0 mt-0.5" />
                           <span className="min-w-0">
                             <span className="block text-xs font-bold text-[#37352f] truncate">{s.title}</span>
-                            <span className="block text-[10.5px] text-[#787774] truncate">{s.detail}</span>
+                            <span className="block text-[10.5px] text-[#71767b] truncate">{s.detail}</span>
                           </span>
-                          <span className="ml-auto shrink-0 text-[9px] tabular-nums px-1 py-0.5 rounded bg-neutral-100 text-neutral-500 self-center">
+                          <span className="ml-auto shrink-0 text-[9px] tabular-nums px-1 py-0.5 rounded bg-[#F6F6F4] text-[#8A9096] self-center">
                             {s.source === 'amap' ? '高德' : 'OSM'}
                           </span>
                         </button>
@@ -912,7 +912,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                 <button
                   type="button"
                   onClick={handleOpenAddForm}
-                  className="text-xs text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-0.5 cursor-pointer"
+                  className="text-xs text-[#244c35] hover:text-[#1f4230] font-bold flex items-center gap-0.5 cursor-pointer"
                 >
                   <Plus className="w-3 h-3" />
                   <span>添加新地址</span>
@@ -942,20 +942,20 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                       onClick={() => handleSelectExisting(item)}
                       className={`p-3 rounded-xl border transition flex items-start justify-between gap-2.5 relative group ${
                         isSelected && !isManageMode
-                          ? 'border-2 border-emerald-600 bg-emerald-50/70 shadow-xs'
+                          ? 'border-2 border-[#2b593f] bg-[#edf3ec]/70 shadow-xs'
                           : isOutOfRange
-                          ? 'border-amber-200 bg-amber-50/30 hover:border-amber-300'
-                          : 'border-[#e2e3e1] bg-white hover:bg-[#f9f9f7]'
+                          ? 'border-[#ecd9a8] bg-[#fdf6e3]/30 hover:border-[#dcbd7e]'
+                          : 'border-[#e2e2df] bg-white hover:bg-[#fcfcfb]'
                       } ${!isManageMode ? 'cursor-pointer' : ''}`}
                     >
                       <div className="flex items-start gap-2.5 min-w-0 flex-1">
                         <div
                           className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
                             isSelected && !isManageMode
-                              ? 'bg-emerald-600 text-white shadow-2xs'
+                              ? 'bg-[#2b593f] text-white shadow-2xs'
                               : isOutOfRange
-                              ? 'bg-amber-100 text-amber-800'
-                              : 'bg-neutral-100 text-neutral-700'
+                              ? 'bg-[#f7e9c9] text-[#7a4200]'
+                              : 'bg-[#F6F6F4] text-[#5A5854]'
                           }`}
                         >
                           <MapPin className="w-3.5 h-3.5" />
@@ -965,7 +965,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                           <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
                             <span
                               className={`text-xs font-bold truncate ${
-                                isSelected && !isManageMode ? 'text-emerald-800 font-black' : 'text-black'
+                                isSelected && !isManageMode ? 'text-[#1f4230] font-black' : 'text-black'
                               }`}
                             >
                               {item.title}
@@ -973,18 +973,18 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                             <span
                               className={`text-[9.5px] px-1.5 py-0.2 rounded font-bold border ${
                                 item.tag === '家'
-                                  ? 'bg-amber-50 text-amber-700 border-amber-200'
+                                  ? 'bg-[#fdf6e3] text-[#8f4d00] border-[#ecd9a8]'
                                   : item.tag === '公司'
-                                  ? 'bg-sky-50 text-sky-700 border-sky-200'
+                                  ? 'bg-[#eef3fa] text-[#174578] border-[#c9d8ec]'
                                   : item.tag === '学校'
-                                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                  : 'bg-[#eeeeec] text-[#474741] border-neutral-200'
+                                  ? 'bg-[#edf3ec] text-[#244c35] border-[#c4dcbc]'
+                                  : 'bg-[#eeeeec] text-[#5a5854] border-[#E2E2DF]'
                               }`}
                             >
                               {item.tag}
                             </span>
                             {item.isDefault && (
-                              <span className="text-[9px] px-1 py-0.2 bg-emerald-100 text-emerald-800 rounded font-bold border border-emerald-200">
+                              <span className="text-[9px] px-1 py-0.2 bg-[#dfe9dc] text-[#1f4230] rounded font-bold border border-[#c4dcbc]">
                                 默认
                               </span>
                             )}
@@ -993,20 +993,20 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                           {/* 门牌号与完整地址 */}
                           <p
                             className={`text-[11.5px] leading-snug line-clamp-2 ${
-                              isSelected && !isManageMode ? 'text-emerald-900 font-medium' : 'text-[#37352f]'
+                              isSelected && !isManageMode ? 'text-[#1a3b29] font-medium' : 'text-[#37352f]'
                             }`}
                           >
                             {item.detail}
                           </p>
 
                           {/* 联系人姓名与电话 */}
-                          <div className="mt-1 flex items-center gap-2 text-[10.5px] text-[#787770]">
-                            <span className="font-semibold text-neutral-800">
+                          <div className="mt-1 flex items-center gap-2 text-[10.5px] text-[#71767b]">
+                            <span className="font-semibold text-[#37352F]">
                               {item.receiverName || '先锋食客'}
                             </span>
                             <span>{item.receiverPhone || '138-8888-9201'}</span>
                             {item.remarks && (
-                              <span className="text-[10px] bg-neutral-100 text-neutral-600 px-1 py-0.2 rounded">
+                              <span className="text-[10px] bg-[#F6F6F4] text-[#71767B] px-1 py-0.2 rounded">
                                 备注: {item.remarks}
                               </span>
                             )}
@@ -1015,13 +1015,13 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                           {/* 配送范围评估 */}
                           <div className="mt-1.5 flex items-center gap-2">
                             {isOutOfRange ? (
-                              <span className="inline-flex items-center gap-1 text-[9.5px] font-bold text-amber-900 bg-amber-100/90 border border-amber-300 px-1.5 py-0.2 rounded">
-                                <AlertTriangle className="w-2.5 h-2.5 text-amber-700" />
+                              <span className="inline-flex items-center gap-1 text-[9.5px] font-bold text-[#6b3900] bg-[#f7e9c9]/90 border border-[#dcbd7e] px-1.5 py-0.2 rounded">
+                                <AlertTriangle className="w-2.5 h-2.5 text-[#8f4d00]" />
                                 距餐车 {evalResult.distanceKm.toFixed(2)}km · 超出 {evalResult.exceededKm.toFixed(2)}km
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 text-[9.5px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded">
-                                <CheckCircle2 className="w-2.5 h-2.5 text-emerald-600" />
+                              <span className="inline-flex items-center gap-1 text-[9.5px] font-bold text-[#1f4230] bg-[#edf3ec] border border-[#c4dcbc] px-1.5 py-0.2 rounded">
+                                <CheckCircle2 className="w-2.5 h-2.5 text-[#2b593f]" />
                                 距餐车 {evalResult.distanceKm.toFixed(2)}km · 专送覆盖中
                               </span>
                             )}
@@ -1036,7 +1036,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                           type="button"
                           title="修改此地址"
                           onClick={(e) => handleOpenEditForm(item, e)}
-                          className="p-1.5 rounded-lg text-neutral-500 hover:text-black hover:bg-neutral-100 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-[#8A9096] hover:text-black hover:bg-[#F6F6F4] transition-colors cursor-pointer"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </button>
@@ -1049,7 +1049,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                                 type="button"
                                 title="设为默认地址"
                                 onClick={(e) => handleSetDefault(item.id, e)}
-                                className="px-1.5 py-1 text-[10px] font-bold rounded text-neutral-600 hover:bg-neutral-100 border border-neutral-200 cursor-pointer"
+                                className="px-1.5 py-1 text-[10px] font-bold rounded text-[#71767B] hover:bg-[#F6F6F4] border border-[#E2E2DF] cursor-pointer"
                               >
                                 设默认
                               </button>
@@ -1060,7 +1060,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                                 <button
                                   type="button"
                                   onClick={(e) => handleDeleteAddress(item.id, e)}
-                                  className="px-1.5 py-1 text-[10px] font-bold rounded bg-rose-600 text-white cursor-pointer"
+                                  className="px-1.5 py-1 text-[10px] font-bold rounded bg-[#a01616] text-white cursor-pointer"
                                 >
                                   确认删
                                 </button>
@@ -1070,7 +1070,7 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                                     e.stopPropagation();
                                     setDeletingId(null);
                                   }}
-                                  className="px-1 py-1 text-[10px] text-neutral-500 cursor-pointer"
+                                  className="px-1 py-1 text-[10px] text-[#8A9096] cursor-pointer"
                                 >
                                   取消
                                 </button>
@@ -1083,18 +1083,18 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
                                   e.stopPropagation();
                                   setDeletingId(item.id);
                                 }}
-                                className="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                                className="p-1.5 rounded-lg text-[#A8A6A1] hover:text-[#a01616] hover:bg-[#fdf0ef] transition-colors cursor-pointer"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
                             )}
                           </div>
                         ) : isSelected ? (
-                          <div className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-xs">
+                          <div className="w-5 h-5 rounded-full bg-[#2b593f] text-white flex items-center justify-center shadow-xs">
                             <Check className="w-3 h-3 stroke-[3]" />
                           </div>
                         ) : (
-                          <div className="w-5 h-5 rounded-full border border-neutral-300 bg-white group-hover:border-neutral-400" />
+                          <div className="w-5 h-5 rounded-full border border-[#D3D1CB] bg-white group-hover:border-[#A8A6A1]" />
                         )}
                       </div>
                     </div>
@@ -1106,12 +1106,12 @@ export const AddressSelectorModal: React.FC<AddressSelectorModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-[#f9f9f7] border-t border-[#e2e3e1] flex items-center justify-between text-xs text-[#787770] shrink-0">
+        <div className="p-3 bg-[#fcfcfb] border-t border-[#e2e2df] flex items-center justify-between text-xs text-[#71767b] shrink-0">
           <span className="truncate pr-2">餐车停靠: {truckConfig.locationName}</span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 bg-black hover:bg-neutral-800 text-white rounded-xl font-bold text-xs cursor-pointer shadow-xs shrink-0"
+            className="px-4 py-1.5 bg-black hover:bg-[#37352F] text-white rounded-xl font-bold text-xs cursor-pointer shadow-xs shrink-0"
           >
             {isFormOpen ? '关闭' : '完成'}
           </button>

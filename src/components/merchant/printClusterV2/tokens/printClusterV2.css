@@ -101,7 +101,7 @@
 /* ---------- 桌面端专属：本副本不在移动端渲染（隔离闸门在 PrintClusterV2.tsx） ---------- */
 .pcv2-root {
   background-color: #f9f9f9;
-  color: #1a1c1c;
+  color: #111827;
   /* 字体沿用主项目令牌：不指定 font-family，继承全局比例无衬线栈（严禁等宽） */
 }
 

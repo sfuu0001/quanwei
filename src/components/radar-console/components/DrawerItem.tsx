@@ -59,7 +59,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
           onToggle();
           onSelectForArbitration();
         }}
-        className={`drawer-item rounded-[5px] h-10 min-h-[40px] px-3 flex items-center justify-between cursor-pointer hover:bg-white/80 transition text-[12px] font-mono tabular-nums ${
+        className={`drawer-item rounded-[5px] h-10 min-h-[40px] px-3 flex items-center justify-between cursor-pointer hover:bg-white/80 transition text-[12px] tabular-nums ${
           isSelectedForArbitration ? 'active-drawer' : ''
         }`}
       >
@@ -71,7 +71,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
           >
             <span
               data-col="id"
-              className="w-full h-6 inline-flex items-center justify-center font-bold text-[12px] leading-none bg-white/75 backdrop-blur-md border border-[#cbd5e1]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-[#334155] px-2 rounded-[3px] whitespace-nowrap"
+              className="w-full h-6 inline-flex items-center justify-center font-bold text-[12px] leading-none bg-white/75 backdrop-blur-md border border-[#d3d1cb]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-[#37352f] px-2 rounded-[3px] whitespace-nowrap"
             >
               {order.id}
             </span>
@@ -84,7 +84,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
           >
             <span
               data-col="type"
-              className="w-fit shrink-0 h-6 inline-flex items-center justify-start text-left px-2.5 bg-[#f5fbff]/85 backdrop-blur-md text-[#001e30] rounded-full text-[11px] leading-none font-medium border border-[#006494]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(0,100,148,0.05)] whitespace-nowrap"
+              className="w-fit shrink-0 h-6 inline-flex items-center justify-start text-left px-2.5 bg-[#f5fbff]/85 backdrop-blur-md text-[#001e30] rounded-full text-[11px] leading-none font-medium border border-[#3f4a5b]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(0,100,148,0.05)] whitespace-nowrap"
             >
               {order.typeLabel}
             </span>
@@ -102,7 +102,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
                   ? 'bg-[#ffdad6]/90 text-[#ba1a1a] font-bold border border-[#ba1a1a]/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]'
                   : order.statusSeverity === 'warning'
                   ? 'bg-[#ffe082]/90 text-[#e65100] border border-[#e65100]/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]'
-                  : 'bg-white/75 border border-[#cbd5e1]/80 text-[#1a1c1c] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
+                  : 'bg-white/75 border border-[#d3d1cb]/80 text-[#111827] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
               }`}
             >
               <span className="material-symbols-outlined shrink-0">
@@ -128,12 +128,12 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
             className={`text-[11px] font-bold ${
               order.slaRiskLevel === 'HIGH' || order.slaRiskLevel === 'CRIT'
                 ? 'text-[#ba1a1a]'
-                : 'text-[#006494]'
+                : 'text-[#3f4a5b]'
             }`}
           >
             {order.slaValue}
           </span>
-          <span className="font-bold text-[#1a1c1c] text-[14px]">
+          <span className="font-bold text-[#111827] text-[14px]">
             {formattedAmount}
           </span>
           <button
@@ -162,7 +162,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
           onToggle();
           onSelectForArbitration();
         }}
-        className="h-10 min-h-[40px] px-3.5 bg-[#ffffff] flex items-center justify-between cursor-pointer hover:bg-white/85 transition-colors border-b border-[#e2e8f0]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]"
+        className="h-10 min-h-[40px] px-3.5 bg-[#ffffff] flex items-center justify-between cursor-pointer hover:bg-white/85 transition-colors border-b border-[#e2e2df]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]"
       >
         <div className="flex items-center gap-2 min-w-0 overflow-hidden whitespace-nowrap">
           {viewMode !== 'card' && (
@@ -171,7 +171,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
                 e.stopPropagation();
                 onToggle();
               }}
-              className={`h-6 w-5 text-[12.5px] text-[#1a1c1c] transition-transform duration-normal cursor-pointer inline-flex items-center justify-center ${
+              className={`h-6 w-5 text-[12.5px] text-[#111827] transition-transform duration-normal cursor-pointer inline-flex items-center justify-center ${
                 showBody ? 'rotate-0' : '-rotate-90'
               }`}
             >
@@ -186,7 +186,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
           >
             <span
               data-col="id"
-              className="w-full h-6 inline-flex items-center justify-center font-mono tabular-nums text-[12.5px] leading-none font-bold tracking-tight bg-white/75 backdrop-blur-md border border-[#cbd5e1]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-[#334155] px-2 rounded-[3.5px] whitespace-nowrap"
+              className="w-full h-6 inline-flex items-center justify-center tabular-nums text-[12.5px] leading-none font-bold tracking-tight bg-white/75 backdrop-blur-md border border-[#d3d1cb]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-[#37352f] px-2 rounded-[3.5px] whitespace-nowrap"
             >
               {order.id}
             </span>
@@ -199,7 +199,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
           >
             <span
               data-col="type"
-              className="w-fit shrink-0 h-6 px-2.5 text-[11px] leading-none font-mono tabular-nums bg-[#f5fbff]/85 backdrop-blur-md text-[#001e30] rounded-full inline-flex items-center justify-start text-left gap-1 border border-[#006494]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(0,100,148,0.05)] whitespace-nowrap"
+              className="w-fit shrink-0 h-6 px-2.5 text-[11px] leading-none tabular-nums bg-[#f5fbff]/85 backdrop-blur-md text-[#001e30] rounded-full inline-flex items-center justify-start text-left gap-1 border border-[#3f4a5b]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(0,100,148,0.05)] whitespace-nowrap"
             >
               <span className="material-symbols-outlined shrink-0">{order.typeIcon}</span>
               <span className="leading-none">{order.typeLabel}</span>
@@ -218,7 +218,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
                   ? 'bg-[#ba1a1a]/92 text-white border border-white/25 shadow-[0_2px_6px_rgba(186,26,26,0.2),inset_0_1px_0_rgba(255,255,255,0.3)]'
                   : order.statusSeverity === 'warning'
                   ? 'bg-[#ffe082]/90 text-[#b71c1c] font-bold border border-[#b71c1c]/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]'
-                  : 'bg-white/75 border border-[#cbd5e1]/80 text-[#444748] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
+                  : 'bg-white/75 border border-[#d3d1cb]/80 text-[#5a5854] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
               }`}
             >
               <span className="material-symbols-outlined shrink-0">
@@ -229,7 +229,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-3 font-mono tabular-nums shrink-0 ml-2">
+        <div className="flex items-center gap-3 tabular-nums shrink-0 ml-2">
           <div className="text-right">
             <span className="text-[10px] text-[#747878] block leading-none">
               {order.slaTitle}
@@ -238,23 +238,23 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
               className={`text-[11.5px] font-bold leading-tight ${
                 order.slaRiskLevel === 'HIGH' || order.slaRiskLevel === 'CRIT'
                   ? 'text-[#ba1a1a]'
-                  : 'text-[#006494]'
+                  : 'text-[#3f4a5b]'
               }`}
             >
               {order.slaValue}
             </span>
           </div>
-          <span className="font-bold text-[17px] text-[#1a1c1c]">
+          <span className="font-bold text-[17px] text-[#111827]">
             {formattedAmount}
           </span>
         </div>
       </div>
 
       {/* Quick Metrics Bar (Frosted Glass Strip) */}
-      <div className="px-3.5 py-1.5 bg-[#ffffff] flex items-center justify-between text-[#444748] font-mono tabular-nums text-[11px] border-b border-[#e2e8f0]/75 whitespace-nowrap overflow-x-auto shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
+      <div className="px-3.5 py-1.5 bg-[#ffffff] flex items-center justify-between text-[#5a5854] tabular-nums text-[11px] border-b border-[#e2e2df]/75 whitespace-nowrap overflow-x-auto shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
         <div className="flex items-center gap-3 leading-none">
           <span>
-            UID: <strong className="text-[#1a1c1c]">{order.uid}</strong>
+            UID: <strong className="text-[#111827]">{order.uid}</strong>
             {order.customerName && ` (${order.customerName})`}
           </span>
           <span>|</span>
@@ -262,7 +262,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
             <>
               <span>
                 骑手:{' '}
-                <strong className="text-[#006494]">
+                <strong className="text-[#3f4a5b]">
                   {order.courierName} ({order.courierId})
                 </strong>
               </span>
@@ -273,7 +273,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
             <>
               <span>
                 叫号:{' '}
-                <strong className="text-[#006494] font-bold">
+                <strong className="text-[#3f4a5b] font-bold">
                   {order.tableNumber}
                 </strong>
               </span>
@@ -284,7 +284,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
             <>
               <span>
                 取件码:{' '}
-                <strong className="text-[#006494] font-bold">
+                <strong className="text-[#3f4a5b] font-bold">
                   {order.pickupCode}
                 </strong>
               </span>
@@ -298,7 +298,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
 
         <div
           className={`inline-flex items-center gap-1 font-semibold ml-2 text-[11px] leading-none ${
-            order.quickAlert.isError ? 'text-[#ba1a1a]' : 'text-[#444748]'
+            order.quickAlert.isError ? 'text-[#ba1a1a]' : 'text-[#5a5854]'
           }`}
         >
           <span className="material-symbols-outlined">
@@ -319,7 +319,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
                   <span className="material-symbols-outlined text-[15px]">warning</span>
                   <span className="leading-none">触发骑手拒单风控预警（已拒单 {order.rejectionCount} 次）</span>
                 </span>
-                <span className="text-[10.5px] font-mono tabular-nums bg-red-100 px-1.5 py-0.5 rounded-[2px]">系统已启动二次加权转派</span>
+                <span className="text-[10.5px] tabular-nums bg-[#f7dcda] px-1.5 py-0.5 rounded-[2px]">系统已启动二次加权转派</span>
               </div>
               <p className="text-[11px] text-[#747878] leading-relaxed">
                 <strong className="text-[#ba1a1a]">最后拒接事由：</strong>
@@ -331,22 +331,22 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
           {/* 退款仲裁横幅（接线自宿主 refundStatus/refundReason/refundFeedback） */}
           {order.refundPending && (
             <div className="rounded-[5px] p-3 bg-[#ffe082]/70 backdrop-blur-md border border-[#e65100]/25 text-[12px] space-y-2">
-              <div className="flex items-center justify-between text-[#1a1c1c] font-semibold leading-none">
+              <div className="flex items-center justify-between text-[#111827] font-semibold leading-none">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-[15px] text-[#e65100]">schedule</span>
                   <span className="leading-none">顾客发起售后退款申请（审核中）</span>
                 </span>
-                <span className="text-[10px] font-mono tabular-nums text-[#747878]">申请时间: {order.refundAppliedAt || '刚刚'}</span>
+                <span className="text-[10px] tabular-nums text-[#747878]">申请时间: {order.refundAppliedAt || '刚刚'}</span>
               </div>
               <div className="bg-white/85 p-2 border border-[#e65100]/20 rounded-[3px] text-[11.5px] space-y-1">
                 <div>
                   <span className="text-[#747878]">退单原因: </span>
-                  <strong className="text-[#1a1c1c]">{order.refundReason || '临时有事 / 行程变更'}</strong>
+                  <strong className="text-[#111827]">{order.refundReason || '临时有事 / 行程变更'}</strong>
                 </div>
                 {order.refundFeedback && (
                   <div>
                     <span className="text-[#747878]">顾客说明: </span>
-                    <span className="italic text-[#444748]">"{order.refundFeedback}"</span>
+                    <span className="italic text-[#5a5854]">"{order.refundFeedback}"</span>
                   </div>
                 )}
               </div>
@@ -356,7 +356,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
                   value={rejectReason}
                   onChange={(e) => setRejectReason(e.target.value)}
                   placeholder="驳回原因（如：餐品已入炉高温炙烤）"
-                  className="flex-1 px-2.5 py-1 bg-white border border-[#e65100]/30 text-[12px] rounded-[3px] outline-none text-[#1a1c1c] focus:border-[#006494]"
+                  className="flex-1 px-2.5 py-1 bg-white border border-[#e65100]/30 text-[12px] rounded-[3px] outline-none text-[#111827] focus:border-[#3f4a5b]"
                 />
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
@@ -386,12 +386,12 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
           )}
 
           {/* Dishes Table (Frosted Glass Inner Container) */}
-          <div className="rounded-[5px] glass-inner bg-white/65 backdrop-blur-xl border border-[#e2e8f0]/85 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.03),inset_0_1px_0_rgba(255,255,255,0.95)] overflow-hidden font-mono tabular-nums text-[12px]">
-            <div className="px-2.5 py-1.5 bg-white/60 backdrop-blur-md flex items-center justify-between border-b border-[#e2e8f0]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+          <div className="rounded-[5px] glass-inner bg-white/65 backdrop-blur-xl border border-[#e2e2df]/85 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.03),inset_0_1px_0_rgba(255,255,255,0.95)] overflow-hidden tabular-nums text-[12px]">
+            <div className="px-2.5 py-1.5 bg-white/60 backdrop-blur-md flex items-center justify-between border-b border-[#e2e2df]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-[#1a1c1c] text-[12px] leading-none inline-flex items-center gap-1.5">
-                  <span className="w-4 h-4 rounded-full bg-white/90 backdrop-blur-md border border-[#cbd5e1] text-[10px] inline-flex items-center justify-center shrink-0 shadow-2xs">
-                    <span className="material-symbols-outlined text-[#006494]">
+                <span className="font-bold text-[#111827] text-[12px] leading-none inline-flex items-center gap-1.5">
+                  <span className="w-4 h-4 rounded-full bg-white/90 backdrop-blur-md border border-[#d3d1cb] text-[10px] inline-flex items-center justify-center shrink-0 shadow-2xs">
+                    <span className="material-symbols-outlined text-[#3f4a5b]">
                       restaurant_menu
                     </span>
                   </span>
@@ -400,28 +400,28 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
                   </span>
                 </span>
                 {order.dishesTotal.tagText && (
-                  <span className="px-1.5 py-0.5 rounded-[2px] bg-[#cbe6ff]/85 backdrop-blur-md text-[#001e30] text-[10px] leading-none font-medium inline-flex items-center border border-[#006494]/20">
+                  <span className="px-1.5 py-0.5 rounded-[2px] bg-[#cbe6ff]/85 backdrop-blur-md text-[#001e30] text-[10px] leading-none font-medium inline-flex items-center border border-[#3f4a5b]/20">
                     {order.dishesTotal.tagText}
                   </span>
                 )}
               </div>
-              <div className="inline-flex items-center gap-1 text-[11px] leading-none text-[#444748]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#006494]"></span>
+              <div className="inline-flex items-center gap-1 text-[11px] leading-none text-[#5a5854]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#3f4a5b]"></span>
                 <span className="leading-none">{order.dishesTotal.completionText}</span>
               </div>
             </div>
 
-            <div className="flex flex-col divide-y divide-[#e2e8f0]/70">
+            <div className="flex flex-col divide-y divide-[#e2e2df]/70">
               {order.dishes.map((dish, idx) => (
                 <div
                   key={dish.id}
                   className="px-2.5 py-1.5 flex items-center justify-between bg-white/35 hover:bg-white/80 backdrop-blur-xs transition-colors"
                 >
                   <div className="flex items-center gap-2 min-w-0 text-[12px] leading-none">
-                    <span className="w-4 h-4 rounded-full bg-white/90 backdrop-blur-md border border-[#cbd5e1] text-[#1a1c1c] font-mono tabular-nums text-[10px] leading-none font-bold inline-flex items-center justify-center shrink-0 shadow-2xs">
+                    <span className="w-4 h-4 rounded-full bg-white/90 backdrop-blur-md border border-[#d3d1cb] text-[#111827] tabular-nums text-[10px] leading-none font-bold inline-flex items-center justify-center shrink-0 shadow-2xs">
                       {idx + 1}
                     </span>
-                    <span className="text-[#1a1c1c] font-semibold truncate leading-none">
+                    <span className="text-[#111827] font-semibold truncate leading-none">
                       {dish.name}
                     </span>
                     <span className="text-[11px] text-[#747878] truncate leading-none">
@@ -431,15 +431,15 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
                   <div className="flex items-center gap-2 shrink-0 ml-2">
                     <span
                       className={`h-5 px-2 rounded-[3px] text-[11px] leading-none whitespace-nowrap inline-flex items-center gap-1 backdrop-blur-md ${
-                        dish.statusClass || 'bg-white/80 border border-[#e2e8f0] text-[#444748] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
+                        dish.statusClass || 'bg-white/80 border border-[#e2e2df] text-[#5a5854] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
                       }`}
                     >
-                      <span className="material-symbols-outlined shrink-0 text-[#006494]">
+                      <span className="material-symbols-outlined shrink-0 text-[#3f4a5b]">
                         {getDishStatusIcon(dish.status)}
                       </span>
                       <span className="leading-none">{dish.status}</span>
                     </span>
-                    <span className="h-5 px-1.5 rounded-[3px] bg-white/80 backdrop-blur-md border border-[#e2e8f0] font-mono tabular-nums text-[11px] leading-none font-bold text-[#1a1c1c] min-w-[28px] inline-flex items-center justify-center whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+                    <span className="h-5 px-1.5 rounded-[3px] bg-white/80 backdrop-blur-md border border-[#e2e2df] tabular-nums text-[11px] leading-none font-bold text-[#111827] min-w-[28px] inline-flex items-center justify-center whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
                       ×{dish.qty}
                     </span>
                   </div>
@@ -449,16 +449,16 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
           </div>
 
           {/* Destination & ETA Info (Frosted Glass Strip) */}
-          <div className="px-2.5 py-1.5 rounded-[4px] bg-white/60 backdrop-blur-md border border-[#e2e8f0]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] flex items-center justify-between text-[12px] leading-none text-[#444748]">
+          <div className="px-2.5 py-1.5 rounded-[4px] bg-white/60 backdrop-blur-md border border-[#e2e2df]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] flex items-center justify-between text-[12px] leading-none text-[#5a5854]">
             <span className="inline-flex items-center gap-1 min-w-0 truncate pr-2 text-[12px] leading-none">
-              <span className="material-symbols-outlined text-[#006494] shrink-0">
+              <span className="material-symbols-outlined text-[#3f4a5b] shrink-0">
                 distance
               </span>
               <span className="truncate leading-none">{order.destinationText}</span>
             </span>
             <span
-              className={`font-mono tabular-nums font-bold whitespace-nowrap shrink-0 text-[11px] leading-none ${
-                order.isEtaDelayed ? 'text-[#ba1a1a]' : 'text-[#006494]'
+              className={`tabular-nums font-bold whitespace-nowrap shrink-0 text-[11px] leading-none ${
+                order.isEtaDelayed ? 'text-[#ba1a1a]' : 'text-[#3f4a5b]'
               }`}
             >
               {order.etaText}
@@ -467,16 +467,16 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
 
           {/* 权威防篡改流转存证（接线自宿主 auditLogs） */}
           {!!order.auditLogs && order.auditLogs.length > 0 && (
-            <div className="rounded-[5px] bg-white/70 backdrop-blur-md p-2 border border-[#e2e8f0]/80 text-[11px] space-y-1">
-              <span className="font-semibold text-[#444748] block leading-none inline-flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[13px] text-[#006494]">verified_user</span>
+            <div className="rounded-[5px] bg-white/70 backdrop-blur-md p-2 border border-[#e2e2df]/80 text-[11px] space-y-1">
+              <span className="font-semibold text-[#5a5854] block leading-none inline-flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-[13px] text-[#3f4a5b]">verified_user</span>
                 权威防篡改流转存证:
               </span>
-              <div className="space-y-0.5 max-h-20 overflow-y-auto font-mono tabular-nums text-[10.5px]">
+              <div className="space-y-0.5 max-h-20 overflow-y-auto tabular-nums text-[10.5px]">
                 {order.auditLogs.map((log, lIdx) => (
                   <div key={lIdx} className="text-[#747878] flex items-center gap-2">
                     <span>{log.time}</span>
-                    <span className="font-semibold text-[#1a1c1c]">[{log.operator}]</span>
+                    <span className="font-semibold text-[#111827]">[{log.operator}]</span>
                     <span>{log.action}</span>
                     {log.note && <span className="text-[#747878]">({log.note})</span>}
                   </div>
@@ -494,10 +494,10 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
                   e.stopPropagation();
                   onOpenChat?.();
                 }}
-                className="h-7 px-2.5 rounded-[3px] bg-[#1a1c1c] hover:bg-black text-white text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer shadow-2xs shrink-0"
+                className="h-7 px-2.5 rounded-[3px] bg-[#111827] hover:bg-black text-white text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer shadow-2xs shrink-0"
                 title="开启三端即时气泡联络室"
               >
-                <span className="material-symbols-outlined text-[14px] text-emerald-400">chat_bubble</span>
+                <span className="material-symbols-outlined text-[14px] text-[#7fae76]">chat_bubble</span>
                 气泡联络室
               </button>
               {(() => {
@@ -531,7 +531,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); onAdvanceStatus(pickup ? 'completed' : 'delivering'); }}
-                      className="h-7 px-3.5 rounded-[3px] bg-[#1a1c1c] hover:bg-black text-white text-[11.5px] font-semibold cursor-pointer shadow-2xs whitespace-nowrap"
+                      className="h-7 px-3.5 rounded-[3px] bg-[#111827] hover:bg-black text-white text-[11.5px] font-semibold cursor-pointer shadow-2xs whitespace-nowrap"
                     >
                       {pickup ? '确认已取 (流转终态)' : '确认已取餐 (推进至配送)'}
                     </button>
@@ -562,7 +562,7 @@ export const DrawerItem: React.FC<DrawerItemProps> = ({
           )}
 
           {/* Action Row */}
-          <div className="flex items-center justify-between pt-1.5 pb-0.5 border-t border-[#c4c7c8]/60 gap-2">
+          <div className="flex items-center justify-between pt-1.5 pb-0.5 border-t border-[#d3d1cb]/60 gap-2">
             <div className="flex items-center gap-2 flex-wrap">
               {order.actions.map((act) => (
                 <button

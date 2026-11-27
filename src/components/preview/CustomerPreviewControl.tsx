@@ -61,7 +61,7 @@ function Switch({
       title={title}
       className={`relative w-9 h-5 rounded-full transition shrink-0 border ${
         disabled
-          ? 'cursor-not-allowed opacity-40 border-[#d3d1cb] bg-[#e5e5e2]'
+          ? 'cursor-not-allowed opacity-40 border-[#d3d1cb] bg-[#e2e2df]'
           : 'cursor-pointer'
       } ${checked ? 'bg-[#1a1918] border-[#1a1918]' : 'bg-[#e5e4df] border-[#d3d1cb]'}`}
     >
@@ -90,23 +90,23 @@ export function CustomerPreviewControl() {
   };
 
   const badgeFor = (role: PreviewRoleId): { text: string; cls: string } => {
-    if (envBlocked) return { text: '仅电脑端可用', cls: 'text-[#854F0B] bg-[#fff8e1] border-[#fde68a]' };
-    if (!pc.masterEnabled) return { text: '已被总开关关闭', cls: 'text-[#787770] bg-[#f4f4f2] border-[#d3d1cb]' };
+    if (envBlocked) return { text: '仅电脑端可用', cls: 'text-[#854F0B] bg-[#fff8e1] border-[#ecd9a8]' };
+    if (!pc.masterEnabled) return { text: '已被总开关关闭', cls: 'text-[#71767b] bg-[#f7f7f5] border-[#d3d1cb]' };
     return pc.ends[role]
-      ? { text: '生效中', cls: 'text-[#006d36] bg-[#e1f5ee] border-[#9fe1cb]' }
-      : { text: '已关闭', cls: 'text-[#787770] bg-[#f4f4f2] border-[#d3d1cb]' };
+      ? { text: '生效中', cls: 'text-[#2b593f] bg-[#e1f5ee] border-[#9fe1cb]' }
+      : { text: '已关闭', cls: 'text-[#71767b] bg-[#f7f7f5] border-[#d3d1cb]' };
   };
 
   return (
-    <section className="bg-[#ffffff] border border-[#e2e3e1] p-3 space-y-2.5">
+    <section className="bg-[#ffffff] border border-[#e2e2df] p-3 space-y-2.5">
       <div className="flex items-center gap-1.5">
         <MonitorSmartphone className="w-3.5 h-3.5 text-[#185FA5]" />
-        <span className="font-headline-sm text-xs font-bold text-[#1a1c1b]">客食端预览管控</span>
-        <span className="ml-auto font-mono text-[9px] text-[#9a9a96]">1+3 SWITCHES</span>
+        <span className="font-headline-sm text-xs font-bold text-[#111827]">客食端预览管控</span>
+        <span className="ml-auto tabular-nums text-[9px] text-[#9a9a96]">1+3 SWITCHES</span>
       </div>
 
       {!isDesktop && (
-        <div className="text-[10px] text-[#854F0B] bg-[#fff8e1] border border-[#fde68a] px-2 py-1 leading-snug">
+        <div className="text-[10px] text-[#854F0B] bg-[#fff8e1] border border-[#ecd9a8] px-2 py-1 leading-snug">
           当前为手机 / 平板设备，客食端预览壳仅电脑端可用
         </div>
       )}
@@ -114,8 +114,8 @@ export function CustomerPreviewControl() {
       {/* 一键总开关 */}
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <div className="text-[11px] font-bold text-[#1a1c1b]">全部工作台启用</div>
-          <div className="text-[9.5px] text-[#787770] leading-snug">
+          <div className="text-[11px] font-bold text-[#111827]">全部工作台启用</div>
+          <div className="text-[9.5px] text-[#71767b] leading-snug">
             关闭后三端预览列全部收起（各端记忆保留，重开自动恢复）
           </div>
         </div>
@@ -133,8 +133,8 @@ export function CustomerPreviewControl() {
           const badge = badgeFor(id);
           const disabled = envBlocked || !pc.masterEnabled;
           return (
-            <div key={id} className="bg-[#f7f7f5] border border-[#e2e3e1] p-2 flex flex-col items-center gap-1.5">
-              <span className="text-[10.5px] font-bold text-[#1a1c1b]">{label}</span>
+            <div key={id} className="bg-[#f7f7f5] border border-[#e2e2df] p-2 flex flex-col items-center gap-1.5">
+              <span className="text-[10.5px] font-bold text-[#111827]">{label}</span>
               <Switch
                 checked={pc.ends[id]}
                 disabled={disabled}
@@ -147,7 +147,7 @@ export function CustomerPreviewControl() {
         })}
       </div>
 
-      <p className="text-[9.5px] text-[#787770] leading-snug">
+      <p className="text-[9.5px] text-[#71767b] leading-snug">
         开关状态账号级保存：本地即时生效 + 云端双向同步；本地记录被清除后，重新进入将自动从云端拉取还原。
       </p>
     </section>

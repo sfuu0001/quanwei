@@ -40,12 +40,12 @@ export const TableQuickSwitchWidget: React.FC<TableQuickSwitchWidgetProps> = ({
       <button
         type="button"
         onClick={() => setIsExpanded(!isExpanded)}
-        className="px-2.5 py-1 rounded-xl text-xs font-bold bg-white hover:bg-neutral-50 active:scale-95 text-neutral-800 border border-neutral-200 shadow-2xs transition flex items-center space-x-1.5 cursor-pointer"
+        className="px-2.5 py-1 rounded-xl text-xs font-bold bg-white hover:bg-[#FCFCFB] active:scale-95 text-[#37352F] border border-[#E2E2DF] shadow-2xs transition flex items-center space-x-1.5 cursor-pointer"
         title="换桌小组件"
       >
-        <Shuffle className="w-3 h-3 text-orange-600" />
-        <span className="font-mono">换桌</span>
-        <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
+        <Shuffle className="w-3 h-3 text-[#a85b00]" />
+        <span className="tabular-nums">换桌</span>
+        <span className="w-1.5 h-1.5 rounded-full bg-[#c26d00]" />
       </button>
 
       {/* Expanded Quick Switch Panel */}
@@ -63,14 +63,14 @@ export const TableQuickSwitchWidget: React.FC<TableQuickSwitchWidgetProps> = ({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 6 }}
               transition={{ duration: 0.16 }}
-              className="absolute top-full left-0 mt-1.5 z-[70] w-64 max-w-[calc(100vw-2.5rem)] p-3 bg-white/95 backdrop-blur-md rounded-2xl border border-neutral-200 shadow-xl origin-top-left"
+              className="absolute top-full left-0 mt-1.5 z-[70] w-64 max-w-[calc(100vw-2.5rem)] p-3 bg-white/95 backdrop-blur-md rounded-2xl border border-[#E2E2DF] shadow-xl origin-top-left"
             >
-              <div className="flex items-center justify-between pb-2 mb-2 border-b border-neutral-100">
-                <span className="text-[11px] font-bold text-neutral-900 flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-orange-500" />
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#F6F6F4]">
+                <span className="text-[11px] font-bold text-[#111827] flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-[#c26d00]" />
                   极速换桌小组件
                 </span>
-                <span className="text-[10px] text-neutral-400 font-mono">
+                <span className="text-[10px] text-[#A8A6A1] tabular-nums">
                   当前: {currentTable}号桌
                 </span>
               </div>
@@ -86,14 +86,14 @@ export const TableQuickSwitchWidget: React.FC<TableQuickSwitchWidgetProps> = ({
                       onClick={() => handleQuickSwitch(table.code)}
                       className={`p-1.5 rounded-xl border text-center transition cursor-pointer ${
                         isCurrent
-                          ? 'border-orange-500 bg-orange-50/90 text-orange-800 font-bold shadow-2xs'
-                          : 'border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-700 font-medium'
+                          ? 'border-[#c26d00] bg-[#fdf6e3]/90 text-[#7a4200] font-bold shadow-2xs'
+                          : 'border-[#E2E2DF] bg-white hover:bg-[#FCFCFB] text-[#5A5854] font-medium'
                       }`}
                     >
-                      <div className="text-xs font-mono font-bold leading-none">
+                      <div className="text-xs tabular-nums font-bold leading-none">
                         {table.code}
                       </div>
-                      <div className="text-[9.5px] text-neutral-500 mt-0.5 truncate">
+                      <div className="text-[9.5px] text-[#8A9096] mt-0.5 truncate">
                         {table.guests}人席
                       </div>
                     </button>
@@ -109,7 +109,7 @@ export const TableQuickSwitchWidget: React.FC<TableQuickSwitchWidgetProps> = ({
                     setIsExpanded(false);
                     onOpenFullMatrix();
                   }}
-                  className="w-full py-1.5 px-2 rounded-xl text-[11px] font-semibold text-neutral-600 hover:text-neutral-900 bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center space-x-1 transition cursor-pointer"
+                  className="w-full py-1.5 px-2 rounded-xl text-[11px] font-semibold text-[#71767B] hover:text-[#111827] bg-[#F6F6F4] hover:bg-[#E2E2DF] flex items-center justify-center space-x-1 transition cursor-pointer"
                 >
                   <span>打开全景桌台选座矩阵</span>
                   <ChevronRight className="w-3 h-3" />

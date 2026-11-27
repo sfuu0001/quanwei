@@ -55,7 +55,7 @@ export const getRouteConfig = (tab?: string, previousTab?: string, isVIP?: boole
         backText: dynamicBackText,
         statusText: '黑曜石 01 号车 · 实时制作',
         statusDotColor: 'bg-black',
-        icon: <ShoppingBag className="w-5 h-5 text-neutral-800" />
+        icon: <ShoppingBag className="w-5 h-5 text-[#37352F]" />
       };
     case 'coupons':
       return {
@@ -64,7 +64,7 @@ export const getRouteConfig = (tab?: string, previousTab?: string, isVIP?: boole
         backText: previousTab === 'profile' ? '返回会员中心' : dynamicBackText,
         statusText: '智能自动抵扣已开启',
         statusDotColor: 'bg-black',
-        icon: <Ticket className="w-5 h-5 text-amber-500" />
+        icon: <Ticket className="w-5 h-5 text-[#c26d00]" />
       };
     case 'checkout':
       return {
@@ -73,7 +73,7 @@ export const getRouteConfig = (tab?: string, previousTab?: string, isVIP?: boole
         backText: previousTab === 'cart' ? '返回选购清单' : dynamicBackText,
         statusText: '黑曜石 01 号餐车 · 现制直达',
         statusDotColor: 'bg-black',
-        icon: <ShoppingBag className="w-5 h-5 text-neutral-800" />
+        icon: <ShoppingBag className="w-5 h-5 text-[#37352F]" />
       };
     case 'orders':
       return {
@@ -90,8 +90,8 @@ export const getRouteConfig = (tab?: string, previousTab?: string, isVIP?: boole
         badge: isVIP ? 'VIP ELITE' : 'MEMBER',
         backText: dynamicBackText,
         statusText: isVIP ? '黑曜石尊享特权生效中' : '尊享会员权益',
-        statusDotColor: isVIP ? 'bg-amber-400' : 'bg-neutral-400',
-        icon: <User className="w-5 h-5 text-amber-500" />
+        statusDotColor: isVIP ? 'bg-[#c99b3a]' : 'bg-[#A8A6A1]',
+        icon: <User className="w-5 h-5 text-[#c26d00]" />
       };
     case 'tracking':
       return {
@@ -99,8 +99,8 @@ export const getRouteConfig = (tab?: string, previousTab?: string, isVIP?: boole
         badge: 'GPS RADAR',
         backText: previousTab === 'orders' ? '返回订单记录' : dynamicBackText,
         statusText: 'GPS 专送实时定位中',
-        statusDotColor: 'bg-sky-500',
-        icon: <Compass className="w-5 h-5 text-sky-500" />
+        statusDotColor: 'bg-[#1c5598]',
+        icon: <Compass className="w-5 h-5 text-[#1c5598]" />
       };
     default:
       return {
@@ -265,8 +265,8 @@ export const Header: React.FC<HeaderProps> = ({
   const diningModeItems = useMemo(() => {
     const all = [
       { mode: 'delivery' as DiningMode, label: '外卖', icon: Bike, title: '外卖专送 · 极速直送', activeBg: 'bg-[#0092D6]' },
-      { mode: 'dine_in' as DiningMode, label: '堂食', icon: Utensils, title: '堂食就餐 · 扫码入座', activeBg: 'bg-[#F59E0B]' },
-      { mode: 'pickup' as DiningMode, label: '自提', icon: ShoppingBag, title: '餐车自提 · 免配送费', activeBg: 'bg-[#10B981]' },
+      { mode: 'dine_in' as DiningMode, label: '堂食', icon: Utensils, title: '堂食就餐 · 扫码入座', activeBg: 'bg-[#c26d00]' },
+      { mode: 'pickup' as DiningMode, label: '自提', icon: ShoppingBag, title: '餐车自提 · 免配送费', activeBg: 'bg-[#2b593f]' },
     ];
     const status = getTruckBusinessStatus();
     const isClosed = (m: DiningMode) =>
@@ -339,10 +339,10 @@ export const Header: React.FC<HeaderProps> = ({
             <span
               className={`w-2 h-2 rounded-full shrink-0 ${
                 diningMode === 'delivery'
-                  ? deliveryEvaluation?.isOutOfRange ? 'bg-[#EF4444]' : 'bg-[#0092D6]'
+                  ? deliveryEvaluation?.isOutOfRange ? 'bg-[#ba1a1a]' : 'bg-[#0092D6]'
                   : diningMode === 'dine_in'
-                  ? currentTable ? 'bg-[#10B981]' : 'bg-[#F59E0B] animate-pulse'
-                  : 'bg-[#10B981]'
+                  ? currentTable ? 'bg-[#2b593f]' : 'bg-[#c26d00] animate-pulse'
+                  : 'bg-[#2b593f]'
               }`}
             />
             <span className="truncate">
@@ -352,7 +352,7 @@ export const Header: React.FC<HeaderProps> = ({
                 ? currentTable ? `${currentTable}号桌` : '选座开台'
                 : truckSpotName ? (truckSpotName.length > 7 ? truckSpotName.slice(0, 7) + '...' : truckSpotName) : '01车自提点'}
             </span>
-            <ChevronDown className="w-3.5 h-3.5 text-gray-400 group-hover:text-black shrink-0 transition-colors" />
+            <ChevronDown className="w-3.5 h-3.5 text-[#A8A6A1] group-hover:text-black shrink-0 transition-colors" />
           </motion.button>
 
           {/* 【2026-11-18 多店】紧凑门店切换器：显示当前门店名，点开列出全部餐车 */}
@@ -366,7 +366,7 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <span className="truncate">{currentTruckName || '选择门店'}</span>
                 <ChevronDown
-                  className={`w-3 h-3 text-gray-400 shrink-0 transition-transform ${truckSwitcherOpen ? 'rotate-180' : ''}`}
+                  className={`w-3 h-3 text-[#A8A6A1] shrink-0 transition-transform ${truckSwitcherOpen ? 'rotate-180' : ''}`}
                 />
               </button>
               {truckSwitcherOpen && (
@@ -382,14 +382,14 @@ export const Header: React.FC<HeaderProps> = ({
                           setTruckSwitcherOpen(false);
                         }}
                         className={`w-full text-left px-2.5 py-2 flex flex-col gap-0.5 rounded-[5px] cursor-pointer transition-colors ${
-                          isCurrent ? 'bg-neutral-100 text-black' : 'text-[#333] hover:bg-neutral-50'
+                          isCurrent ? 'bg-[#F6F6F4] text-black' : 'text-[#333] hover:bg-[#FCFCFB]'
                         }`}
                       >
                         <span className="text-xs font-semibold truncate">
                           {opt.name}
-                          {isCurrent && <span className="ml-1 text-[10px] text-gray-500">· 当前</span>}
+                          {isCurrent && <span className="ml-1 text-[10px] text-[#8A9096]">· 当前</span>}
                         </span>
-                        {opt.address && <span className="text-[10px] text-gray-500 truncate">{opt.address}</span>}
+                        {opt.address && <span className="text-[10px] text-[#8A9096] truncate">{opt.address}</span>}
                       </button>
                     );
                   })}
@@ -448,7 +448,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className={`w-[34px] h-[34px] flex items-center justify-center cursor-pointer transition-colors ${
                     viewMode === 'grid2'
                       ? 'bg-[#1A1A1A] text-white'
-                      : 'text-gray-400 hover:text-black'
+                      : 'text-[#A8A6A1] hover:text-black'
                   }`}
                   title="Grid View"
                 >
@@ -460,7 +460,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className={`w-[34px] h-[34px] flex items-center justify-center cursor-pointer transition-colors ${
                     viewMode === 'list'
                       ? 'bg-[#1A1A1A] text-white'
-                      : 'text-gray-400 hover:text-black'
+                      : 'text-[#A8A6A1] hover:text-black'
                   }`}
                   title="List View"
                 >
@@ -481,7 +481,7 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
             <Search className={`w-[17px] h-[17px] mr-1.5 shrink-0 transition-colors ${
-              Boolean(searchQuery && searchQuery.trim().length > 0) ? 'text-black' : 'text-gray-400'
+              Boolean(searchQuery && searchQuery.trim().length > 0) ? 'text-black' : 'text-[#A8A6A1]'
             }`} />
             <input
               type="text"
@@ -495,12 +495,12 @@ export const Header: React.FC<HeaderProps> = ({
                   (e.target as HTMLElement).blur();
                 }
               }}
-              className="w-full min-w-0 bg-transparent text-[14px] placeholder:text-[14px] placeholder:text-gray-400 focus:outline-none border-none p-0 text-[#111] truncate font-medium"
+              className="w-full min-w-0 bg-transparent text-[14px] placeholder:text-[14px] placeholder:text-[#A8A6A1] focus:outline-none border-none p-0 text-[#111] truncate font-medium"
               placeholder={activeCategoryName ? `在「${activeCategoryName}」中搜索，或搜全店...` : '搜索菜品、食材、炭烤...'}
             />
             {/* Real-time match count badge */}
             {Boolean(searchQuery && searchQuery.trim()) && (
-              <span className="text-[12.5px] font-bold text-neutral-600 bg-neutral-100 border border-neutral-200/80 px-1 py-0.2 rounded shrink-0 mr-1 tabular-nums animate-in fade-in duration-150">
+              <span className="text-[12.5px] font-bold text-[#71767B] bg-[#F6F6F4] border border-[#E2E2DF]/80 px-1 py-0.2 rounded shrink-0 mr-1 tabular-nums animate-in fade-in duration-150">
                 {filteredDishes.length}款
               </span>
             )}
@@ -511,7 +511,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => {
                   if (onSearchChange) onSearchChange('');
                 }}
-                className="w-5 h-5 rounded-full bg-neutral-200 hover:bg-neutral-800 hover:text-white text-neutral-600 flex items-center justify-center mr-1 cursor-pointer shrink-0 transition-colors"
+                className="w-5 h-5 rounded-full bg-[#E2E2DF] hover:bg-[#37352F] hover:text-white text-[#71767B] flex items-center justify-center mr-1 cursor-pointer shrink-0 transition-colors"
                 title="清空搜索 (Esc)"
               >
                 <X className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -519,7 +519,7 @@ export const Header: React.FC<HeaderProps> = ({
             )}
 
             {/* Favorite & Filter Icons inside search */}
-            <div className="flex items-center space-x-1 pl-1 border-l border-gray-100 ml-1 text-gray-400 shrink-0">
+            <div className="flex items-center space-x-1 pl-1 border-l border-[#F6F6F4] ml-1 text-[#A8A6A1] shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -532,20 +532,20 @@ export const Header: React.FC<HeaderProps> = ({
                   className={`w-[17px] h-[17px] transition-colors ${
                     onlyDiscountFilter
                       ? 'fill-[#FF9900] text-[#FF9900]'
-                      : 'text-gray-300 hover:text-[#FF9900]'
+                      : 'text-[#D3D1CB] hover:text-[#FF9900]'
                   }`}
                 />
               </button>
-              <span className="text-gray-200 text-[14px]">|</span>
+              <span className="text-[#E2E2DF] text-[14px]">|</span>
               <button
                 type="button"
                 onClick={onOpenFilterModal}
                 title="高级筛选"
-                className="cursor-pointer flex items-center justify-center text-gray-500 hover:text-black transition-colors relative p-0.5"
+                className="cursor-pointer flex items-center justify-center text-[#8A9096] hover:text-black transition-colors relative p-0.5"
               >
                 <SlidersHorizontal className="w-[17px] h-[17px]" />
                 {activeFilterCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-500 ring-1 ring-white" />
+                  <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#c26d00] ring-1 ring-white" />
                 )}
               </button>
             </div>

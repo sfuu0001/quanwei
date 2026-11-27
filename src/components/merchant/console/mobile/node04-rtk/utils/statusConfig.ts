@@ -77,7 +77,7 @@ export function getOrderStatusConfig(order: Order): StatusStyleConfig {
       badgeBorder: 'border-status-done-border',
       badgeAnimation: 'animate-status-switch',
       cardLeftBorder: 'border-l-status-done-dot',
-      accentGradient: 'from-emerald-500 via-teal-400 to-emerald-600',
+      accentGradient: 'from-[#4d7a45] via-[#7f9fc4] to-[#2b593f]',
     };
   }
 
@@ -95,7 +95,7 @@ export function getOrderStatusConfig(order: Order): StatusStyleConfig {
       badgeBorder: 'border-status-rush-dot/30',
       badgeAnimation: 'animate-rush-flash',
       cardLeftBorder: 'border-l-status-rush-dot',
-      accentGradient: 'from-rose-600 via-red-400 to-rose-700',
+      accentGradient: 'from-[#a01616] via-[#d4736d] to-[#881313]',
     };
   }
 
@@ -113,7 +113,7 @@ export function getOrderStatusConfig(order: Order): StatusStyleConfig {
       badgeBorder: 'border-status-pending-border',
       badgeAnimation: 'animate-status-switch',
       cardLeftBorder: 'border-l-status-pending-dot',
-      accentGradient: 'from-amber-600 via-amber-400 to-orange-600',
+      accentGradient: 'from-[#a85b00] via-[#c99b3a] to-[#a85b00]',
     };
   }
 
@@ -137,7 +137,7 @@ export function getOrderStatusConfig(order: Order): StatusStyleConfig {
       badgeBorder: 'border-status-ready-border',
       badgeAnimation: 'animate-status-switch',
       cardLeftBorder: 'border-l-status-ready-dot',
-      accentGradient: 'from-amber-500 via-yellow-400 to-amber-600',
+      accentGradient: 'from-[#c26d00] via-[#c99b3a] to-[#a85b00]',
     };
   }
 
@@ -161,7 +161,7 @@ export function getOrderStatusConfig(order: Order): StatusStyleConfig {
       badgeBorder: 'border-status-delivering-border',
       badgeAnimation: 'animate-status-switch',
       cardLeftBorder: 'border-l-status-delivering-dot',
-      accentGradient: 'from-indigo-600 via-indigo-400 to-blue-600',
+      accentGradient: 'from-[#1a4d88] via-[#7f9fc4] to-[#1a4d88]',
     };
   }
 
@@ -178,6 +178,6 @@ export function getOrderStatusConfig(order: Order): StatusStyleConfig {
     badgeBorder: 'border-status-making-border',
     badgeAnimation: 'animate-status-switch',
     cardLeftBorder: 'border-l-status-making-dot',
-    accentGradient: 'from-sky-600 via-sky-400 to-brand-primary',
+    accentGradient: 'from-[#1a4d88] via-[#7f9fc4] to-brand-primary',
   };
 }

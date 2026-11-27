@@ -526,7 +526,7 @@ export const MerchantKDSV2: React.FC<MerchantKDSV2Props> = ({
       <div
         style={{
           backgroundColor: '#F9F9F9',
-          color: '#1A1C1C',
+          color: '#111827',
           fontFamily: '"Space Grotesk", "Hanken Grotesk", sans-serif'
         }}
         className="block md:hidden min-h-full w-full antialiased flex flex-col select-none selection:bg-deck-brand-bg selection:text-deck-brand-strong pb-24"

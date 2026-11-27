@@ -296,7 +296,7 @@ export const IngredientPackageCameraModal: React.FC<IngredientPackageCameraModal
               type="checkbox"
               checked={isWatermarkEnabled}
               onChange={(e) => setIsWatermarkEnabled(e.target.checked)}
-              className="w-3.5 h-3.5 accent-[#006d36] cursor-pointer"
+              className="w-3.5 h-3.5 accent-[#2b593f] cursor-pointer"
             />
             <span>自动打上食品安全防伪水印</span>
           </label>

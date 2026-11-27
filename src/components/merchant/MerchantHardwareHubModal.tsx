@@ -78,7 +78,7 @@ export const MerchantHardwareHubModal: React.FC<MerchantHardwareHubModalProps> =
           className="relative z-10 w-full max-w-lg bg-white rounded-xl shadow-2xl border border-[#E2E2DF] overflow-hidden flex flex-col max-h-[90vh]"
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 bg-[#fafaf8] border-b border-[#E2E2DF]">
+          <div className="flex items-center justify-between px-4 py-3 bg-[#fcfcfb] border-b border-[#E2E2DF]">
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-[#2b593f] text-white flex items-center justify-center">
                 <Sliders className="w-4 h-4" />

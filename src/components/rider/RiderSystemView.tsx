@@ -824,13 +824,13 @@ export const RiderSystemView: React.FC<RiderSystemViewProps> = ({
   return (
     <div className="min-h-screen bg-[#f7f7f5] text-[#37352f] flex flex-col font-sans selection:bg-[#37352f] selection:text-white">
       {/* 1. Header Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-[#ffffff] border-b border-[#e6e6e4] px-3.5 sm:px-4 py-2 flex items-center justify-between shadow-2xs">
+      <header className="sticky top-0 z-40 bg-[#ffffff] border-b border-[#e2e2df] px-3.5 sm:px-4 py-2 flex items-center justify-between shadow-2xs">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {/* Mobile Sidebar Trigger Button */}
           <button
             type="button"
             onClick={() => setIsMobileSidebarOpen(true)}
-            className="md:hidden p-1.5 hover:bg-[#efefed] rounded-[3px] text-[#787774] hover:text-[#37352f] transition cursor-pointer flex items-center justify-center border border-[#d3d1cb]"
+            className="md:hidden p-1.5 hover:bg-[#efefed] rounded-[3px] text-[#71767b] hover:text-[#37352f] transition cursor-pointer flex items-center justify-center border border-[#d3d1cb]"
             title="展开功能导航栏"
           >
             <MenuIcon className="w-4 h-4" />
@@ -839,7 +839,7 @@ export const RiderSystemView: React.FC<RiderSystemViewProps> = ({
           <button
             type="button"
             onClick={() => onSwitchRole('customer')}
-            className="px-2 py-1 bg-[#201f1d] hover:bg-black text-white rounded-[4px] transition cursor-pointer flex items-center gap-1 font-bold text-xs shadow-2xs shrink-0"
+            className="px-2 py-1 bg-[#1a1a17] hover:bg-black text-white rounded-[4px] transition cursor-pointer flex items-center gap-1 font-bold text-xs shadow-2xs shrink-0"
             title="返回前台顾客点餐"
             aria-label="返回前台顾客点餐"
           >
@@ -847,7 +847,7 @@ export const RiderSystemView: React.FC<RiderSystemViewProps> = ({
             <span>切回前台</span>
           </button>
 
-          <div className="h-4 w-[1px] bg-[#e6e6e4] shrink-0" />
+          <div className="h-4 w-[1px] bg-[#e2e2df] shrink-0" />
 
           <div className="flex items-center gap-2 min-w-0">
             <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-[3px] bg-[#2b593f] text-white flex items-center justify-center font-bold text-xs shrink-0">
@@ -855,7 +855,7 @@ export const RiderSystemView: React.FC<RiderSystemViewProps> = ({
             </div>
             <div className="flex items-center gap-1.5 min-w-0">
               <span className="font-bold text-xs sm:text-sm text-[#37352f] truncate">骑士工作台</span>
-              <span className="text-[10px] font-mono bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc] px-1 py-0.2 rounded-[2px] shrink-0 hidden xs:inline-block">
+              <span className="text-[10px] tabular-nums bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc] px-1 py-0.2 rounded-[2px] shrink-0 hidden xs:inline-block">
                 在线
               </span>
             </div>
@@ -870,20 +870,20 @@ export const RiderSystemView: React.FC<RiderSystemViewProps> = ({
             <span className="font-bold text-[#2b593f] truncate max-w-[80px] xs:max-w-[110px] sm:max-w-none">
               {riderSession?.name || '陈志远 (R-8821)'}
             </span>
-            <span className="font-mono text-[10.5px] text-[#2b593f]/80 hidden sm:inline">
+            <span className="tabular-nums text-[10.5px] text-[#2b593f]/80 hidden sm:inline">
               {riderSession?.phone ? maskPhoneNumber(riderSession.phone) : '138****9201'}
             </span>
             <span
-              className="text-[9px] bg-emerald-200/70 text-emerald-900 border border-emerald-300 p-0.5 rounded shrink-0 flex items-center"
+              className="text-[9px] bg-[#c4dcbc]/70 text-[#1a3b29] border border-[#a3c79a] p-0.5 rounded shrink-0 flex items-center"
               title={`手机号已实名核验 · 底层硬件指纹 [${riderSession?.hardwareHash || 'HW-INVARIANT'}] 保持绑定`}
             >
-              <Fingerprint className="w-2.5 h-2.5 text-emerald-700" />
+              <Fingerprint className="w-2.5 h-2.5 text-[#244c35]" />
             </span>
             {onOpenPhoneAuth && (
               <button
                 type="button"
                 onClick={onOpenPhoneAuth}
-                className="text-[10px] text-blue-700 hover:text-blue-900 underline ml-0.5 font-medium cursor-pointer"
+                className="text-[10px] text-[#174578] hover:text-[#113258] underline ml-0.5 font-medium cursor-pointer"
                 title="更换登录手机号或切换其他骑手账号"
               >
                 切换
@@ -893,7 +893,7 @@ export const RiderSystemView: React.FC<RiderSystemViewProps> = ({
               <button
                 type="button"
                 onClick={onLogoutRider}
-                className="text-[10px] text-red-600 hover:text-red-800 underline ml-0.5 font-medium cursor-pointer"
+                className="text-[10px] text-[#a01616] hover:text-[#751010] underline ml-0.5 font-medium cursor-pointer"
                 title="退出骑手端登录"
               >
                 退出
@@ -923,7 +923,7 @@ export const RiderSystemView: React.FC<RiderSystemViewProps> = ({
           <button
             type="button"
             onClick={() => onSwitchRole('merchant')}
-            className="px-2 sm:px-2.5 py-1 bg-[#f1f1ef] hover:bg-[#e8e8e6] text-[#37352f] rounded-[3px] font-semibold text-xs transition cursor-pointer border border-[#d3d1cb] shrink-0 hidden sm:inline-block"
+            className="px-2 sm:px-2.5 py-1 bg-[#f6f6f4] hover:bg-[#e8e8e6] text-[#37352f] rounded-[3px] font-semibold text-xs transition cursor-pointer border border-[#d3d1cb] shrink-0 hidden sm:inline-block"
           >
             商家端
           </button>
@@ -950,7 +950,7 @@ export const RiderSystemView: React.FC<RiderSystemViewProps> = ({
         {/* Right Dynamic Workspace */}
         <div className="flex-1 flex flex-col min-w-0 bg-[#f7f7f5]">
           {/* Workspace Sticky Breadcrumb & Quick Jump Bar */}
-          <div className="sticky top-[45px] z-20 bg-[#ffffff] border-b border-[#e6e6e4] px-3.5 sm:px-4 py-2 shadow-2xs">
+          <div className="sticky top-[45px] z-20 bg-[#ffffff] border-b border-[#e2e2df] px-3.5 sm:px-4 py-2 shadow-2xs">
             <div className="flex items-center justify-between gap-3">
               {/* Active Path & Status */}
               <div className="flex items-center gap-2 min-w-0">
@@ -958,12 +958,12 @@ export const RiderSystemView: React.FC<RiderSystemViewProps> = ({
                   <CurrentIcon className="w-3 h-3" />
                 </div>
                 <div className="flex items-center gap-1 text-xs truncate">
-                  <span className="text-[#787774]">{currentTabConfig.category}</span>
+                  <span className="text-[#71767b]">{currentTabConfig.category}</span>
                   <span className="text-[#9b9a97]">/</span>
                   <span className="font-bold text-[#37352f]">{currentTabConfig.label}</span>
                 </div>
                 {currentTabConfig.badge !== undefined && currentTabConfig.badge > 0 && (
-                  <span className="text-[9.5px] font-mono font-bold px-1.5 py-0.2 rounded-[2px] shrink-0 bg-[#2b593f] text-white">
+                  <span className="text-[9.5px] tabular-nums font-bold px-1.5 py-0.2 rounded-[2px] shrink-0 bg-[#2b593f] text-white">
                     {currentTabConfig.badge}
                   </span>
                 )}
@@ -982,15 +982,15 @@ export const RiderSystemView: React.FC<RiderSystemViewProps> = ({
                       className={`px-2.5 py-1 rounded-[3px] text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
                         isSelected
                           ? 'bg-[#2b593f] text-white shadow-2xs'
-                          : 'text-[#787774] hover:bg-[#f1f1ef] hover:text-[#37352f]'
+                          : 'text-[#71767b] hover:bg-[#f6f6f4] hover:text-[#37352f]'
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5" />
                       <span>{quick.label}</span>
                       {quick.badge !== undefined && quick.badge > 0 && (
                         <span
-                          className={`text-[9px] font-mono font-bold px-1 rounded-[2px] ${
-                            isSelected ? 'bg-white/20 text-white' : 'bg-[#e6e6e4] text-[#37352f]'
+                          className={`text-[9px] tabular-nums font-bold px-1 rounded-[2px] ${
+                            isSelected ? 'bg-white/20 text-white' : 'bg-[#e2e2df] text-[#37352f]'
                           }`}
                         >
                           {quick.badge}
@@ -1085,7 +1085,7 @@ export const RiderSystemView: React.FC<RiderSystemViewProps> = ({
       </div>
 
       {/* Fixed Bottom Navigation Bar - Rider (Notion Token Theme) */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#fbfbfa]/95 backdrop-blur-md border-t border-[#e9e9e7] shadow-lg px-2 sm:px-4 py-2">
+      <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#fcfcfb]/95 backdrop-blur-md border-t border-[#e9e9e7] shadow-lg px-2 sm:px-4 py-2">
         <div className="max-w-3xl mx-auto flex items-center justify-between gap-1.5 sm:gap-2">
           {/* Mobile All Modules Drawer Button */}
           <button
@@ -1105,7 +1105,7 @@ export const RiderSystemView: React.FC<RiderSystemViewProps> = ({
             className={`flex-1 py-1.5 px-2 rounded-[4px] flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 transition cursor-pointer ${
               activeTab === 'active'
                 ? 'bg-[#2b593f] text-white shadow-2xs'
-                : 'text-[#787774] hover:bg-[#f1f1ef] hover:text-[#37352f]'
+                : 'text-[#71767b] hover:bg-[#f6f6f4] hover:text-[#37352f]'
             }`}
           >
             <Bike className="w-4 h-4" />
@@ -1113,7 +1113,7 @@ export const RiderSystemView: React.FC<RiderSystemViewProps> = ({
               <div className="text-xs font-bold leading-tight flex items-center gap-1 justify-center sm:justify-start">
                 <span>1. 专送</span>
                 {activeOrders.length > 0 && (
-                  <span className="bg-white/20 text-white font-mono text-[9px] px-1.5 py-0.2 rounded-full font-bold">
+                  <span className="bg-white/20 text-white tabular-nums text-[9px] px-1.5 py-0.2 rounded-full font-bold">
                     {activeOrders.length}
                   </span>
                 )}
@@ -1131,15 +1131,15 @@ export const RiderSystemView: React.FC<RiderSystemViewProps> = ({
             className={`flex-1 py-1.5 px-2 rounded-[4px] flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 transition cursor-pointer relative ${
               activeTab === 'pool'
                 ? 'bg-[#2b593f] text-white shadow-2xs'
-                : 'text-[#787774] hover:bg-[#f1f1ef] hover:text-[#37352f]'
+                : 'text-[#71767b] hover:bg-[#f6f6f4] hover:text-[#37352f]'
             }`}
           >
-            <Zap className="w-4 h-4 text-[#d97706]" />
+            <Zap className="w-4 h-4 text-[#c26d00]" />
             <div className="text-center sm:text-left">
               <div className="text-xs font-bold leading-tight flex items-center gap-1 justify-center sm:justify-start">
                 <span>2. 抢单</span>
                 {poolOrders.length > 0 && (
-                  <span className="bg-[#d97706] text-white font-mono text-[9px] px-1.5 py-0.2 rounded-full font-bold">
+                  <span className="bg-[#c26d00] text-white tabular-nums text-[9px] px-1.5 py-0.2 rounded-full font-bold">
                     {poolOrders.length}
                   </span>
                 )}
@@ -1157,7 +1157,7 @@ export const RiderSystemView: React.FC<RiderSystemViewProps> = ({
             className={`flex-1 py-1.5 px-2 rounded-[4px] flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 transition cursor-pointer relative ${
               activeTab === 'earnings' || activeTab === 'radar'
                 ? 'bg-[#2b593f] text-white shadow-2xs'
-                : 'text-[#787774] hover:bg-[#f1f1ef] hover:text-[#37352f]'
+                : 'text-[#71767b] hover:bg-[#f6f6f4] hover:text-[#37352f]'
             }`}
           >
             <Wallet className="w-4 h-4" />
@@ -1200,7 +1200,7 @@ export const RiderSystemView: React.FC<RiderSystemViewProps> = ({
 
       {/* Global Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-16 right-5 z-50 bg-[#201f1d] text-white px-4 py-2.5 rounded-[3px] shadow-lg text-xs font-semibold flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2 duration-fast border border-white/10">
+        <div className="fixed bottom-16 right-5 z-50 bg-[#1a1a17] text-white px-4 py-2.5 rounded-[3px] shadow-lg text-xs font-semibold flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2 duration-fast border border-white/10">
           <Sparkles className="w-4 h-4 text-[#fde047]" />
           <span>{toastMessage}</span>
         </div>

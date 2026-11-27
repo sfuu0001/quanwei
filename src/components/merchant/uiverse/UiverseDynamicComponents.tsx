@@ -166,7 +166,7 @@ export const UiverseArcadeToggle: React.FC<{
         <span
           className={`inline-block h-4 w-4 transform rounded-full transition-transform duration-slow ${
             checked
-              ? 'translate-x-6 bg-[#7fae76] shadow-[0_0_8px_#10b981]'
+              ? 'translate-x-6 bg-[#7fae76] shadow-[0_0_8px_#2b593f]'
               : 'translate-x-1 bg-[#71767B]'
           }`}
         />

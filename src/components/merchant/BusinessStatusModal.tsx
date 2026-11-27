@@ -130,9 +130,9 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-fast">
-      <div className="relative w-full max-w-lg bg-white rounded-[6px] shadow-2xl border border-[#e6e6e4] overflow-hidden">
+      <div className="relative w-full max-w-lg bg-white rounded-[6px] shadow-2xl border border-[#e2e2df] overflow-hidden">
         {/* Modal Header */}
-        <div className="flex items-center justify-between p-4 border-b border-[#e6e6e4] bg-white">
+        <div className="flex items-center justify-between p-4 border-b border-[#e2e2df] bg-white">
           <div className="flex items-center gap-2.5">
             <div
               className={`w-7 h-7 rounded-full flex items-center justify-center font-normal border shadow-2xs ${
@@ -145,7 +145,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-normal text-[#201f1d] tracking-tight">流动餐车营业状态总控中心</h3>
+                <h3 className="text-sm font-normal text-[#1a1a17] tracking-tight">流动餐车营业状态总控中心</h3>
                 <span
                   className={`text-[10px] font-normal px-1.5 py-0.2 rounded-full border ${
                     targetIsOpen
@@ -156,21 +156,21 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                   {targetIsOpen ? '营业接单中' : '已打烊歇业'}
                 </span>
               </div>
-              <p className="text-[11px] text-[#787774] mt-0.5 font-normal">当前配置餐车: {currentTruckName}</p>
+              <p className="text-[11px] text-[#71767b] mt-0.5 font-normal">当前配置餐车: {currentTruckName}</p>
             </div>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-[#787774] hover:text-[#201f1d] hover:bg-[#f1f1ef] rounded-full cursor-pointer transition-colors"
+            className="p-1.5 text-[#71767b] hover:text-[#1a1a17] hover:bg-[#f6f6f4] rounded-full cursor-pointer transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Truck Selector Tabs if multiple trucks */}
-        <div className="px-4 py-2 bg-[#fbfbfa] border-b border-[#e6e6e4] flex items-center gap-1.5 overflow-x-auto">
+        <div className="px-4 py-2 bg-[#fcfcfb] border-b border-[#e2e2df] flex items-center gap-1.5 overflow-x-auto">
           <span className="text-[10px] font-normal text-[#71767B] shrink-0">选择管理餐车:</span>
           {(allTrucks.length > 0 ? allTrucks : [
             { truckId: 'truck-01', truckName: getUnifiedTruckName('truck-01', 'short') },
@@ -207,7 +207,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
         <form onSubmit={handleSubmit} className="flex flex-col text-xs">
           <SmoothScrollContainer className="p-4 sm:p-5 space-y-4" maxHeight="calc(85vh - 140px)">
             {/* Toggle Switch Selector */}
-          <div className="p-3 bg-[#f7f7f5] rounded-[4px] border border-[#e6e6e4] space-y-2">
+          <div className="p-3 bg-[#f7f7f5] rounded-[4px] border border-[#e2e2df] space-y-2">
             <label className="font-bold text-[#37352f] block">选择当前营业接单模式:</label>
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -219,12 +219,12 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                 className={`p-3 rounded-[3px] border flex flex-col items-center gap-1.5 transition cursor-pointer ${
                   targetIsOpen
                     ? 'bg-[#edf3ec] border-[#2b593f] text-[#1a3b29] shadow-2xs ring-1 ring-[#2b593f]'
-                    : 'bg-white border-[#d3d1cb] text-[#787774] hover:bg-[#fafaf8]'
+                    : 'bg-white border-[#d3d1cb] text-[#71767b] hover:bg-[#fcfcfb]'
                 }`}
               >
                 <span className="text-lg">🟢</span>
                 <span className="font-bold text-xs">营业中 (恢复接单)</span>
-                <span className="text-[10px] text-[#787774]">食客可自由下单并在线结账</span>
+                <span className="text-[10px] text-[#71767b]">食客可自由下单并在线结账</span>
               </button>
 
               <button
@@ -238,21 +238,21 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                 className={`p-3 rounded-[3px] border flex flex-col items-center gap-1.5 transition cursor-pointer ${
                   !targetIsOpen
                     ? 'bg-[#fdf0ef] border-[#a01616] text-[#66100d] shadow-2xs ring-1 ring-[#a01616]'
-                    : 'bg-white border-[#d3d1cb] text-[#787774] hover:bg-[#fafaf8]'
+                    : 'bg-white border-[#d3d1cb] text-[#71767b] hover:bg-[#fcfcfb]'
                 }`}
               >
                 <span className="text-lg">🔴</span>
                 <span className="font-bold text-xs">已打烊 (暂停接单)</span>
-                <span className="text-[10px] text-[#787774]">前台禁用结算，提示打烊</span>
+                <span className="text-[10px] text-[#71767b]">前台禁用结算，提示打烊</span>
               </button>
             </div>
           </div>
 
           {/* 3 Channels Operating Switches: 堂食 = 外卖 = 自提 */}
-          <div className="p-3 bg-[#f7f7f5] rounded-[4px] border border-[#e6e6e4] space-y-2">
+          <div className="p-3 bg-[#f7f7f5] rounded-[4px] border border-[#e2e2df] space-y-2">
             <div className="flex items-center justify-between">
               <label className="font-bold text-[#37352f] block">三大就餐渠道独立营业开关:</label>
-              <span className="text-[10px] text-[#787774]">独立控制各渠道是否接单</span>
+              <span className="text-[10px] text-[#71767b]">独立控制各渠道是否接单</span>
             </div>
             <div className="grid grid-cols-3 gap-2">
               {/* 堂食 */}
@@ -262,7 +262,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                 className={`p-2.5 rounded-[3px] border flex flex-col items-center gap-1.5 transition cursor-pointer ${
                   targetDineIn
                     ? 'bg-white border-[#4d7a45] shadow-2xs text-[#16301f] ring-1 ring-[#4d7a45]/20'
-                    : 'bg-[#fafaf9] border-[#d3d1cb] text-[#787774] opacity-75'
+                    : 'bg-[#fcfcfb] border-[#d3d1cb] text-[#71767b] opacity-75'
                 }`}
               >
                 <div
@@ -273,7 +273,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                   <UtensilsCrossed className="w-3.5 h-3.5" />
                 </div>
                 <div className="text-center">
-                  <span className="font-bold text-xs block text-[#201f1d]">堂食营业</span>
+                  <span className="font-bold text-xs block text-[#1a1a17]">堂食营业</span>
                   <span
                     className={`inline-block mt-0.5 text-[9.5px] font-bold px-1.5 py-0.2 rounded ${
                       targetDineIn ? 'bg-[#dfe9dc] text-[#1f4230]' : 'bg-[#E2E2DF] text-[#5A5854]'
@@ -291,7 +291,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                 className={`p-2.5 rounded-[3px] border flex flex-col items-center gap-1.5 transition cursor-pointer ${
                   targetDelivery
                     ? 'bg-white border-[#1c5598] shadow-2xs text-[#0e2847] ring-1 ring-[#1c5598]/20'
-                    : 'bg-[#fafaf9] border-[#d3d1cb] text-[#787774] opacity-75'
+                    : 'bg-[#fcfcfb] border-[#d3d1cb] text-[#71767b] opacity-75'
                 }`}
               >
                 <div
@@ -302,7 +302,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                   <Bike className="w-3.5 h-3.5" />
                 </div>
                 <div className="text-center">
-                  <span className="font-bold text-xs block text-[#201f1d]">外卖营业</span>
+                  <span className="font-bold text-xs block text-[#1a1a17]">外卖营业</span>
                   <span
                     className={`inline-block mt-0.5 text-[9.5px] font-bold px-1.5 py-0.2 rounded ${
                       targetDelivery ? 'bg-[#dbe6f5] text-[#143c68]' : 'bg-[#E2E2DF] text-[#5A5854]'
@@ -320,7 +320,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                 className={`p-2.5 rounded-[3px] border flex flex-col items-center gap-1.5 transition cursor-pointer ${
                   targetPickup
                     ? 'bg-white border-[#c26d00] shadow-2xs text-[#5e3200] ring-1 ring-[#c26d00]/20'
-                    : 'bg-[#fafaf9] border-[#d3d1cb] text-[#787774] opacity-75'
+                    : 'bg-[#fcfcfb] border-[#d3d1cb] text-[#71767b] opacity-75'
                 }`}
               >
                 <div
@@ -331,7 +331,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
                   <ShoppingBag className="w-3.5 h-3.5" />
                 </div>
                 <div className="text-center">
-                  <span className="font-bold text-xs block text-[#201f1d]">自提营业</span>
+                  <span className="font-bold text-xs block text-[#1a1a17]">自提营业</span>
                   <span
                     className={`inline-block mt-0.5 text-[9.5px] font-bold px-1.5 py-0.2 rounded ${
                       targetPickup ? 'bg-[#f7e9c9] text-[#7a4200]' : 'bg-[#E2E2DF] text-[#5A5854]'
@@ -354,7 +354,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
 
               {/* Quick Presets */}
               <div className="space-y-1">
-                <span className="text-[11px] text-[#787774]">常用快速模版:</span>
+                <span className="text-[11px] text-[#71767b]">常用快速模版:</span>
                 <div className="flex flex-wrap gap-1.5">
                   {quickPresets.map((preset, idx) => (
                     <button
@@ -405,10 +405,10 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
           )}
 
           {/* Auto-accept Toggle */}
-          <div className="flex items-center justify-between p-2.5 bg-[#fbfbfa] border border-[#e6e6e4] rounded-[3px]">
+          <div className="flex items-center justify-between p-2.5 bg-[#fcfcfb] border border-[#e2e2df] rounded-[3px]">
             <div className="space-y-0.5">
               <span className="font-bold text-[#37352f] block">新订单自动确认入后厨 KDS</span>
-              <span className="text-[10.5px] text-[#787774]">
+              <span className="text-[10.5px] text-[#71767b]">
                 开启后，食客下单即自动推入后厨烤架，无需店长逐笔点击“接单”
               </span>
             </div>
@@ -422,7 +422,7 @@ export const BusinessStatusModal: React.FC<BusinessStatusModalProps> = ({
         </SmoothScrollContainer>
 
           {/* Actions */}
-          <div className="flex items-center justify-end gap-2 p-3 bg-[#FCFCFB] border-t border-[#e6e6e4] shrink-0">
+          <div className="flex items-center justify-end gap-2 p-3 bg-[#FCFCFB] border-t border-[#e2e2df] shrink-0">
             <button
               type="button"
               onClick={onClose}

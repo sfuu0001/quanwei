@@ -65,14 +65,14 @@ export const CartCashierModal: React.FC<CartCashierModalProps> = ({
       <div className="sheet-panel-enter w-full max-w-[430px] bg-white/92 backdrop-blur-xl rounded-t-3xl sm:rounded-2xl border border-black/[0.08] shadow-[0_24px_56px_-16px_rgba(20,20,19,0.28)] overflow-hidden flex flex-col max-h-[88vh]">
         <div className="px-4 py-3 border-b border-black/[0.06] flex items-center justify-between gap-2 bg-white/60">
           <div className="flex items-center gap-2">
-            <Lock className="w-4 h-4 text-emerald-700" />
+            <Lock className="w-4 h-4 text-[#244c35]" />
             <h3 className="text-sm font-black text-[#141413]">直通安全收银台</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="关闭收银台"
-            className="w-8 h-8 rounded-xl hover:bg-[#f4f4f5] flex items-center justify-center text-neutral-500 cursor-pointer transition"
+            className="w-8 h-8 rounded-xl hover:bg-[#f4f4f5] flex items-center justify-center text-[#8A9096] cursor-pointer transition"
           >
             <X className="w-4 h-4" />
           </button>
@@ -82,28 +82,28 @@ export const CartCashierModal: React.FC<CartCashierModalProps> = ({
           {/* Amount Summary */}
           <div className="p-3.5 rounded-2xl bg-[#f4f4f5]/80 border border-black/[0.06] flex items-center justify-between gap-2">
             <div>
-              <div className="text-[11px] font-bold text-neutral-500">
+              <div className="text-[11px] font-bold text-[#8A9096]">
                 应付总额 · {modeLabel}
               </div>
               <div key={totals.finalTotal} className="qty-pop text-2xl font-black text-[#141413] tabular-nums mt-0.5">
                 ¥{totals.finalTotal.toFixed(2)}
               </div>
             </div>
-            <div className="text-right text-[11px] text-emerald-700 font-bold tabular-nums">
+            <div className="text-right text-[11px] text-[#244c35] font-bold tabular-nums">
               已叠加减免 ¥{totals.totalDiscount.toFixed(2)}
             </div>
           </div>
 
           {channelAlert && (
-            <div className="p-3 rounded-xl bg-amber-50/90 border border-amber-200/80 text-xs text-amber-900 flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <div className="p-3 rounded-xl bg-[#fdf6e3]/90 border border-[#ecd9a8]/80 text-xs text-[#6b3900] flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 text-[#a85b00] shrink-0 mt-0.5" />
               <span>{channelAlert}</span>
             </div>
           )}
 
           {/* Channel Selector */}
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-[11px] text-neutral-500">
+            <div className="flex items-center justify-between text-[11px] text-[#8A9096]">
               <span className="font-bold text-[#141413]">选择支付渠道（实时校验可用性）</span>
               <span>点右侧开关可测试通道降级</span>
             </div>
@@ -119,7 +119,7 @@ export const CartCashierModal: React.FC<CartCashierModalProps> = ({
                     style={{ '--stagger-index': idx } as React.CSSProperties}
                     className={`stagger-card-enter card-hover-lift rounded-2xl border p-3 flex items-center justify-between gap-2 ${
                       active
-                        ? 'border-[#141413] bg-emerald-50/35'
+                        ? 'border-[#141413] bg-[#edf3ec]/35'
                         : 'border-black/[0.07] bg-white/85'
                     }`}
                   >
@@ -134,21 +134,21 @@ export const CartCashierModal: React.FC<CartCashierModalProps> = ({
                             {ch.name}
                           </span>
                           {ch.badge && (
-                            <span className="text-[10px] font-bold text-emerald-700">
+                            <span className="text-[10px] font-bold text-[#244c35]">
                               · {ch.badge}
                             </span>
                           )}
                           {isDisabled && (
-                            <span className="text-[10px] font-bold text-red-600">
+                            <span className="text-[10px] font-bold text-[#a01616]">
                               · 商家暂未启用
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] text-neutral-500 truncate">
+                        <div className="text-[11px] text-[#8A9096] truncate">
                           {ch.subtitle}
                         </div>
                       </div>
-                      {active && <Check className="check-pop w-4 h-4 text-emerald-600 shrink-0" />}
+                      {active && <Check className="check-pop w-4 h-4 text-[#2b593f] shrink-0" />}
                     </button>
 
                     <button
@@ -157,8 +157,8 @@ export const CartCashierModal: React.FC<CartCashierModalProps> = ({
                       title="模拟该渠道关闭/开启"
                       className={`h-7 px-2.5 rounded-lg text-[10px] font-bold border shrink-0 tap-feedback cursor-pointer ${
                         isDisabled
-                          ? 'bg-red-50 border-red-200 text-red-700'
-                          : 'bg-[#f4f4f5] border-black/[0.06] text-neutral-500 hover:text-[#141413]'
+                          ? 'bg-[#fdf0ef] border-[#f0c9c6] text-[#881313]'
+                          : 'bg-[#f4f4f5] border-black/[0.06] text-[#8A9096] hover:text-[#141413]'
                       }`}
                     >
                       {isDisabled ? '已模拟关闭' : '正常'}
@@ -174,9 +174,9 @@ export const CartCashierModal: React.FC<CartCashierModalProps> = ({
           <button
             type="button"
             onClick={onConfirmPay}
-            className="w-full h-11 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-xs font-extrabold tracking-tight flex items-center justify-center gap-1.5 tap-feedback cursor-pointer tabular-nums"
+            className="w-full h-11 rounded-xl bg-[#141413] hover:bg-[#37352F] text-white text-xs font-extrabold tracking-tight flex items-center justify-center gap-1.5 tap-feedback cursor-pointer tabular-nums"
           >
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <ShieldCheck className="w-4 h-4 text-[#7fae76]" />
             <span>确认安全支付 ¥{totals.finalTotal.toFixed(2)}</span>
           </button>
         </div>
@@ -204,15 +204,15 @@ export const CartVoucherModal: React.FC<CartVoucherModalProps> = ({
       <div className="dialog-card-enter w-full max-w-[390px] bg-white/92 backdrop-blur-xl rounded-2xl border border-black/[0.08] shadow-[0_24px_56px_-16px_rgba(20,20,19,0.3)] overflow-hidden">
         <div className="obsidian-mesh obsidian-sheen-container text-white p-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="check-pop w-5 h-5 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="check-pop w-5 h-5 text-[#7fae76] shrink-0" />
             <div>
               <div className="text-sm font-black">支付成功 · 电子存证已生成</div>
-              <div className="text-[11px] text-neutral-400 tabular-nums">
+              <div className="text-[11px] text-[#A8A6A1] tabular-nums">
                 {voucher.voucherNo}
               </div>
             </div>
           </div>
-          <span className="text-base font-black text-amber-300 tabular-nums">
+          <span className="text-base font-black text-[#dcbd7e] tabular-nums">
             ¥{voucher.paidAmount.toFixed(2)}
           </span>
         </div>
@@ -225,7 +225,7 @@ export const CartVoucherModal: React.FC<CartVoucherModalProps> = ({
                 <QrCode className="w-5 h-5" />
               </div>
               <div>
-                <div className="text-[11px] text-neutral-500">取餐 / 核销凭证码</div>
+                <div className="text-[11px] text-[#8A9096]">取餐 / 核销凭证码</div>
                 <div className="text-xl font-black tracking-widest text-[#141413] tabular-nums">
                   {voucher.offlineRecoveryCode}
                 </div>
@@ -244,27 +244,27 @@ export const CartVoucherModal: React.FC<CartVoucherModalProps> = ({
           {/* 存证字段明细 */}
           <div className="space-y-1.5 text-[11px] border-t border-black/[0.06] pt-2.5">
             <div className="flex justify-between gap-2">
-              <span className="text-neutral-500">订单编号</span>
+              <span className="text-[#8A9096]">订单编号</span>
               <span className="font-bold text-[#141413] tabular-nums">{voucher.orderNo}</span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-neutral-500">履约方式</span>
+              <span className="text-[#8A9096]">履约方式</span>
               <span className="font-bold text-[#141413]">
                 {voucher.diningMode}
                 {voucher.tableCode ? ` · ${voucher.tableCode}号桌` : ''}
               </span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-neutral-500">支付渠道</span>
+              <span className="text-[#8A9096]">支付渠道</span>
               <span className="font-bold text-[#141413]">{voucher.channelName}</span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-neutral-500">交易流水号</span>
-              <span className="text-neutral-600 tabular-nums">{voucher.transactionId}</span>
+              <span className="text-[#8A9096]">交易流水号</span>
+              <span className="text-[#71767B] tabular-nums">{voucher.transactionId}</span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-neutral-500">防伪校验摘要</span>
-              <span className="text-neutral-500 truncate max-w-[190px]">{voucher.securityHash}</span>
+              <span className="text-[#8A9096]">防伪校验摘要</span>
+              <span className="text-[#8A9096] truncate max-w-[190px]">{voucher.securityHash}</span>
             </div>
           </div>
         </div>
@@ -273,7 +273,7 @@ export const CartVoucherModal: React.FC<CartVoucherModalProps> = ({
           <button
             type="button"
             onClick={onDone}
-            className="w-full h-10 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-xs font-bold cursor-pointer transition active:scale-95"
+            className="w-full h-10 rounded-xl bg-[#141413] hover:bg-[#37352F] text-white text-xs font-bold cursor-pointer transition active:scale-95"
           >
             完成并返回
           </button>

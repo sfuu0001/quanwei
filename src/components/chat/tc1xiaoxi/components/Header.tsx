@@ -30,7 +30,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             aria-label="返回点餐"
             onClick={onBack}
-            className="w-8 h-8 flex items-center justify-center text-[#006494] hover:bg-slate-100 transition-colors rounded-[3px] bg-white border border-[#D3D1CB] active:scale-95 cursor-pointer shadow-xs"
+            className="w-8 h-8 flex items-center justify-center text-[#3f4a5b] hover:bg-[#F6F6F4] transition-colors rounded-[3px] bg-white border border-[#D3D1CB] active:scale-95 cursor-pointer shadow-xs"
             title="返回点餐"
             type="button"
           >
@@ -38,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
           <div className="flex flex-col ml-1">
             <div className="flex items-center gap-1.5">
-              <h1 className="text-[16px] font-bold text-slate-900 tracking-tight truncate max-w-[150px] sm:max-w-none">
+              <h1 className="text-[16px] font-bold text-[#111827] tracking-tight truncate max-w-[150px] sm:max-w-none">
                 消息
               </h1>
             </div>
@@ -49,8 +49,8 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             aria-label="刷新数据"
             onClick={onRefreshData}
-            className={`w-8 h-8 flex items-center justify-center rounded-[3px] bg-white border border-[#D3D1CB] text-slate-600 hover:text-slate-900 hover:border-slate-400 transition-all active:scale-95 cursor-pointer shadow-xs ${
-              isRefreshing ? 'border-[#006494] text-[#006494]' : ''
+            className={`w-8 h-8 flex items-center justify-center rounded-[3px] bg-white border border-[#D3D1CB] text-[#71767B] hover:text-[#111827] hover:border-[#A8A6A1] transition-all active:scale-95 cursor-pointer shadow-xs ${
+              isRefreshing ? 'border-[#3f4a5b] text-[#3f4a5b]' : ''
             }`}
             title="刷新数据"
             type="button"
@@ -67,7 +67,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               aria-label="应急中继"
               onClick={onOpenEmergency}
-              className="w-8 h-8 flex items-center justify-center rounded-[3px] bg-white border border-[#D3D1CB] text-slate-600 hover:text-red-600 hover:border-red-300 transition-colors active:scale-95 cursor-pointer shadow-xs"
+              className="w-8 h-8 flex items-center justify-center rounded-[3px] bg-white border border-[#D3D1CB] text-[#71767B] hover:text-[#a01616] hover:border-[#e5aba6] transition-colors active:scale-95 cursor-pointer shadow-xs"
               title="紧急状态"
               type="button"
             >

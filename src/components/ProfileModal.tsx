@@ -30,12 +30,12 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
         onClick={onClose}
       />
 
-      <div className="relative bg-white w-full max-w-md rounded-2xl shadow-2xl border border-[#e2e3e1] flex flex-col overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-normal">
+      <div className="relative bg-white w-full max-w-md rounded-2xl shadow-2xl border border-[#e2e2df] flex flex-col overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-normal">
         {/* Header */}
-        <div className="p-5 bg-neutral-900 text-white flex items-center justify-between">
+        <div className="p-5 bg-[#111827] text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-neutral-800 border-2 border-emerald-500 text-white flex items-center justify-center font-bold text-lg">
-              <User className="w-6 h-6 text-emerald-400" />
+            <div className="w-12 h-12 rounded-full bg-[#37352F] border-2 border-[#4d7a45] text-white flex items-center justify-center font-bold text-lg">
+              <User className="w-6 h-6 text-[#7fae76]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -46,31 +46,31 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                   </span>
                 )}
               </div>
-              <p className="text-xs text-neutral-400 tabular-nums">138****9201 · 静安大悦城</p>
+              <p className="text-xs text-[#A8A6A1] tabular-nums">138****9201 · 静安大悦城</p>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            className="w-7 h-7 rounded-full bg-neutral-800 hover:bg-neutral-700 text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-full bg-[#37352F] hover:bg-[#5A5854] text-white flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-3 p-3 bg-[#f9f9f7] border-b border-[#e2e3e1] text-center text-xs">
+        <div className="grid grid-cols-3 p-3 bg-[#fcfcfb] border-b border-[#e2e2df] text-center text-xs">
           <div className="p-2">
             <span className="font-extrabold text-base text-black block">{orderCount}</span>
-            <span className="text-[11px] text-[#787770]">历史订单</span>
+            <span className="text-[11px] text-[#71767b]">历史订单</span>
           </div>
-          <div className="p-2 border-x border-[#e2e3e1]">
-            <span className="font-extrabold text-base text-emerald-700 block">¥38.00</span>
-            <span className="text-[11px] text-[#787770]">餐车券包</span>
+          <div className="p-2 border-x border-[#e2e2df]">
+            <span className="font-extrabold text-base text-[#244c35] block">¥38.00</span>
+            <span className="text-[11px] text-[#71767b]">餐车券包</span>
           </div>
           <div className="p-2">
             <span className="font-extrabold text-base text-[#B78103] block">1,240</span>
-            <span className="text-[11px] text-[#787770]">能量积分</span>
+            <span className="text-[11px] text-[#71767b]">能量积分</span>
           </div>
         </div>
 
@@ -87,7 +87,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
               <Award className="w-4 h-4 text-[#B78103]" />
               <div>
                 <span className="font-bold text-[#422006] block">黑曜石 VIP 特权中心</span>
-                <span className="text-[10px] text-[#787770]">享极速优先出餐与立减权益</span>
+                <span className="text-[10px] text-[#71767b]">享极速优先出餐与立减权益</span>
               </div>
             </div>
             <ChevronRight className="w-4 h-4 text-[#B78103]" />
@@ -98,39 +98,39 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
               onClose();
               onOpenAddress();
             }}
-            className="w-full p-3 rounded-xl bg-white hover:bg-neutral-50 border border-[#e2e3e1] flex items-center justify-between transition-colors cursor-pointer text-left"
+            className="w-full p-3 rounded-xl bg-white hover:bg-[#FCFCFB] border border-[#e2e2df] flex items-center justify-between transition-colors cursor-pointer text-left"
           >
             <div className="flex items-center gap-2.5">
-              <MapPin className="w-4 h-4 text-emerald-700" />
+              <MapPin className="w-4 h-4 text-[#244c35]" />
               <div>
                 <span className="font-bold text-black block">常用配送地址</span>
-                <span className="text-[10px] text-[#787770] truncate max-w-[220px] block">
+                <span className="text-[10px] text-[#71767b] truncate max-w-[220px] block">
                   {currentAddress}
                 </span>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-[#787770]" />
+            <ChevronRight className="w-4 h-4 text-[#71767b]" />
           </button>
 
-          <div className="p-3 rounded-xl bg-white border border-[#e2e3e1] flex items-center justify-between">
+          <div className="p-3 rounded-xl bg-white border border-[#e2e2df] flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <Shield className="w-4 h-4 text-[#787770]" />
+              <Shield className="w-4 h-4 text-[#71767b]" />
               <div>
                 <span className="font-bold text-black block">食品安全与溯源</span>
-                <span className="text-[10px] text-[#787770]">A5 和牛进出口检疫证与车厢消毒绿码</span>
+                <span className="text-[10px] text-[#71767b]">A5 和牛进出口检疫证与车厢消毒绿码</span>
               </div>
             </div>
-            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+            <span className="text-[10px] font-bold text-[#244c35] bg-[#edf3ec] px-2 py-0.5 rounded">
               已核验
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-white border border-[#e2e3e1] flex items-center justify-between">
+          <div className="p-3 rounded-xl bg-white border border-[#e2e2df] flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <Phone className="w-4 h-4 text-[#787770]" />
+              <Phone className="w-4 h-4 text-[#71767b]" />
               <div>
                 <span className="font-bold text-black block">流动餐车服务专线</span>
-                <span className="text-[10px] text-[#787770]">400-820-9900 (工作时间 10:00-22:00)</span>
+                <span className="text-[10px] text-[#71767b]">400-820-9900 (工作时间 10:00-22:00)</span>
               </div>
             </div>
             <a
@@ -143,7 +143,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-[#f9f9f7] border-t border-[#e2e3e1] text-center text-[11px] text-[#787770]">
+        <div className="p-4 bg-[#fcfcfb] border-t border-[#e2e2df] text-center text-[11px] text-[#71767b]">
           Urban Radar · Obsidian Mobile Food Truck v2.4.0
         </div>
       </div>

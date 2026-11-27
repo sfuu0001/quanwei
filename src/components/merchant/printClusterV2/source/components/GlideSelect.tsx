@@ -106,8 +106,8 @@ export const GlideSelect: React.FC<GlideSelectProps> = ({
       style={style}
       className={`relative inline-flex items-center p-0.5 rounded-[4px] select-none ${
         variant === 'solid'
-          ? 'bg-[#eceeed] border border-[#c4c7c8]/50 shadow-2xs'
-          : 'bg-[#f3f4f6]/80 border border-[#c4c7c8]/40'
+          ? 'bg-[#eceeed] border border-[#d3d1cb]/50 shadow-2xs'
+          : 'bg-[#f3f4f6]/80 border border-[#d3d1cb]/40'
       } ${className}`}
     >
       {/* Gliding Pill Highlight (React Bits Glide Select physics) */}
@@ -121,8 +121,8 @@ export const GlideSelect: React.FC<GlideSelectProps> = ({
         }}
         className={`absolute top-0.5 bottom-0.5 left-0 rounded-[3px] pointer-events-none ${
           hoveredId && hoveredId !== value
-            ? 'bg-white/80 shadow-xs border border-[#c4c7c8]/40'
-            : 'bg-white shadow-xs border border-[#c4c7c8]/60 ring-1 ring-black/[0.04]'
+            ? 'bg-white/80 shadow-xs border border-[#d3d1cb]/40'
+            : 'bg-white shadow-xs border border-[#d3d1cb]/60 ring-1 ring-black/[0.04]'
         }`}
       />
 
@@ -148,10 +148,10 @@ export const GlideSelect: React.FC<GlideSelectProps> = ({
             type="button"
             className={`relative z-10 ${heightClass} ${paddingXClass} rounded-[3px] flex items-center justify-center gap-1.5 font-semibold transition-colors duration-normal cursor-pointer whitespace-nowrap ${
               isSelected
-                ? 'text-[#006494] font-bold'
+                ? 'text-[#3f4a5b] font-bold'
                 : isHovered
-                ? 'text-[#1a1c1c]'
-                : 'text-[#5f6368] hover:text-[#1a1c1c]'
+                ? 'text-[#111827]'
+                : 'text-[#5f6368] hover:text-[#111827]'
             }`}
           >
             {/* Optional Status Dot */}
@@ -166,7 +166,7 @@ export const GlideSelect: React.FC<GlideSelectProps> = ({
             {option.icon && (
               <span
                 className={`material-symbols-outlined shrink-0 text-[15px] ${
-                  isSelected ? 'text-[#006494]' : 'text-[#747878]'
+                  isSelected ? 'text-[#3f4a5b]' : 'text-[#747878]'
                 }`}
               >
                 {option.icon}
@@ -182,7 +182,7 @@ export const GlideSelect: React.FC<GlideSelectProps> = ({
                 className={`px-1.5 py-0.2 rounded-full text-[9px] font-bold ${
                   isSelected
                     ? 'bg-[#cbe6ff] text-[#001e30]'
-                    : option.badgeColor || 'bg-[#e1e3e4] text-[#444748]'
+                    : option.badgeColor || 'bg-[#e1e3e4] text-[#5a5854]'
                 }`}
               >
                 {option.badge}

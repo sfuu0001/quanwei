@@ -28,13 +28,13 @@ export const RiderWeatherBanner: React.FC<RiderWeatherBannerProps> = ({
     <div className={`p-2.5 rounded-[3px] border flex items-center justify-between gap-3 text-xs transition ${
       isBadWeather
         ? 'bg-[#fdf8f0] border-[#ecd9a8] text-[#8f6412]'
-        : 'bg-[#f7f7f5] border-[#e6e6e4] text-[#5a5854]'
+        : 'bg-[#f7f7f5] border-[#e2e2df] text-[#5a5854]'
     }`}>
       <div className="flex items-center gap-2.5 min-w-0">
         <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${
           isBadWeather
             ? 'bg-[#fbf3db] text-[#8f6412] border border-[#ecd9a8]'
-            : 'bg-[#e8e8e6] text-[#787774]'
+            : 'bg-[#e8e8e6] text-[#71767b]'
         }`}>
           {isBadWeather ? <CloudRain className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
         </div>
@@ -45,12 +45,12 @@ export const RiderWeatherBanner: React.FC<RiderWeatherBannerProps> = ({
               {isBadWeather ? '恶劣气象动态加价生效中' : '当前区域天气良好'}
             </span>
             {isBadWeather && (
-              <span className="font-mono text-[10px] font-semibold bg-[#fbf3db] text-[#8f6412] px-1.5 py-0.2 rounded border border-[#ecd9a8]">
+              <span className="tabular-nums text-[10px] font-semibold bg-[#fbf3db] text-[#8f6412] px-1.5 py-0.2 rounded border border-[#ecd9a8]">
                 每单加津贴 +¥{surgeBonusAmount.toFixed(2)} · 超时全免考核
               </span>
             )}
           </div>
-          <p className={`text-[10.5px] truncate ${isBadWeather ? 'text-[#8f6412]/80' : 'text-[#787774]'}`}>
+          <p className={`text-[10.5px] truncate ${isBadWeather ? 'text-[#8f6412]/80' : 'text-[#71767b]'}`}>
             {isBadWeather
               ? '路面湿滑，请控制骑行时速 ≤20km/h，已自动开启保温箱密封'
               : '微风 24℃ · 骑行体感舒适，适合高频短距接单'}

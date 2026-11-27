@@ -47,9 +47,9 @@ export const CartServiceCard: React.FC<CartServiceCardProps> = ({
         className="w-full px-3.5 py-2.5 hover:bg-white/60 flex items-center justify-between gap-2 text-left tap-feedback cursor-pointer"
       >
         <div className="flex items-center gap-2 min-w-0">
-          <Ticket className="w-4 h-4 text-emerald-700 shrink-0" />
+          <Ticket className="w-4 h-4 text-[#244c35] shrink-0" />
           <span className="text-xs font-bold text-[#141413] shrink-0">优惠抵扣</span>
-          <span className="text-[11px] text-neutral-400 truncate">
+          <span className="text-[11px] text-[#A8A6A1] truncate">
             {selectedCoupon ? selectedCoupon.coupon.code : '未选券'}
           </span>
         </div>
@@ -58,21 +58,21 @@ export const CartServiceCard: React.FC<CartServiceCardProps> = ({
           <span
             key={couponDiscount}
             className={`qty-pop tabular-nums ${
-              couponDiscount > 0 ? 'text-emerald-700' : 'text-neutral-500'
+              couponDiscount > 0 ? 'text-[#244c35]' : 'text-[#8A9096]'
             }`}
           >
             {couponDiscount > 0 ? `-¥${couponDiscount.toFixed(2)}` : '选券'}
           </span>
-          <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
+          <ChevronRight className="w-3.5 h-3.5 text-[#A8A6A1]" />
         </span>
       </button>
 
       {/* 2. 包装方式（内联切换） */}
       <div className="px-3.5 py-2 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <Leaf className="w-4 h-4 text-emerald-700 shrink-0" />
+          <Leaf className="w-4 h-4 text-[#244c35] shrink-0" />
           <span className="text-xs font-bold text-[#141413] shrink-0">包装方式</span>
-          <span key={packaging} className="animate-in fade-in text-[10px] text-neutral-400 truncate">
+          <span key={packaging} className="animate-in fade-in text-[10px] text-[#A8A6A1] truncate">
             {packaging === 'eco_cane' ? '减碳25g' : '锁温30分'}
           </span>
         </div>
@@ -85,7 +85,7 @@ export const CartServiceCard: React.FC<CartServiceCardProps> = ({
             className={`h-7 px-2.5 rounded-[10px] text-[11px] font-bold tap-feedback cursor-pointer whitespace-nowrap ${
               packaging === 'eco_cane'
                 ? 'bg-white text-[#141413] shadow-2xs tab-switch-pop'
-                : 'text-neutral-500 hover:text-[#141413]'
+                : 'text-[#8A9096] hover:text-[#141413]'
             }`}
           >
             甘蔗环保
@@ -97,7 +97,7 @@ export const CartServiceCard: React.FC<CartServiceCardProps> = ({
             className={`h-7 px-2.5 rounded-[10px] text-[11px] font-bold tap-feedback cursor-pointer whitespace-nowrap ${
               packaging === 'insulated_std'
                 ? 'bg-white text-[#141413] shadow-2xs tab-switch-pop'
-                : 'text-neutral-500 hover:text-[#141413]'
+                : 'text-[#8A9096] hover:text-[#141413]'
             }`}
           >
             标准保温
@@ -112,11 +112,11 @@ export const CartServiceCard: React.FC<CartServiceCardProps> = ({
         className="w-full px-3.5 py-2.5 hover:bg-white/60 flex items-center justify-between gap-2 text-left tap-feedback cursor-pointer"
       >
         <div className="flex items-center gap-2 shrink-0">
-          <MessageSquareText className="w-4 h-4 text-neutral-500 shrink-0" />
+          <MessageSquareText className="w-4 h-4 text-[#8A9096] shrink-0" />
           <span className="text-xs font-bold text-[#141413]">制作备注</span>
         </div>
 
-        <span className="text-[11px] text-neutral-500 inline-flex items-center gap-1 min-w-0">
+        <span className="text-[11px] text-[#8A9096] inline-flex items-center gap-1 min-w-0">
           <span
             className={`truncate max-w-[190px] ${
               orderRemark ? 'font-bold text-[#141413]' : ''
@@ -124,7 +124,7 @@ export const CartServiceCard: React.FC<CartServiceCardProps> = ({
           >
             {orderRemark || '添加整单口味要求'}
           </span>
-          <ChevronRight className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+          <ChevronRight className="w-3.5 h-3.5 text-[#A8A6A1] shrink-0" />
         </span>
       </button>
 

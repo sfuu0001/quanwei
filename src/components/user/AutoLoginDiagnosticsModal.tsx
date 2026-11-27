@@ -228,11 +228,11 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
       <div className="fixed inset-0 bg-black/60 backdrop-blur-xs cursor-pointer" onClick={onClose} />
 
       {/* Modal Card */}
-      <div className="relative z-10 w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-neutral-200 flex flex-col max-h-[88vh] overflow-hidden">
+      <div className="relative z-10 w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-[#E2E2DF] flex flex-col max-h-[88vh] overflow-hidden">
         {/* Header Bar */}
-        <div className="p-4 bg-gradient-to-r from-neutral-950 via-neutral-900 to-neutral-950 text-white flex items-center justify-between">
+        <div className="p-4 bg-gradient-to-r from-[#001020] via-[#111827] to-[#001020] text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-[#4d7a45]/20 border border-[#7fae76]/40 text-[#7fae76] flex items-center justify-center">
               <Fingerprint className="w-5 h-5" />
             </div>
             <div>
@@ -240,11 +240,11 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
                 <h3 className="font-black text-sm sm:text-base text-white tracking-tight">
                   无密码智能自动登录系统
                 </h3>
-                <span className="text-[9px] bg-emerald-500/20 text-emerald-300 font-sans px-1.5 py-0.2 rounded border border-emerald-500/30">
+                <span className="text-[9px] bg-[#4d7a45]/20 text-[#a3c79a] font-sans px-1.5 py-0.2 rounded border border-[#4d7a45]/30">
                   99.8% 高熵匹配
                 </span>
               </div>
-              <p className="text-[11px] text-neutral-400">
+              <p className="text-[11px] text-[#A8A6A1]">
                 跨浏览器切换 / 清除缓存 依然精准识别账号，未注册自动秒级建档
               </p>
             </div>
@@ -260,14 +260,14 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="px-3 py-2 bg-neutral-50 border-b border-neutral-200 flex items-center gap-1.5">
+        <div className="px-3 py-2 bg-[#FCFCFB] border-b border-[#E2E2DF] flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setActiveTab('fingerprint')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'fingerprint'
                 ? 'bg-black text-white shadow-xs'
-                : 'bg-white text-neutral-600 border border-neutral-200 hover:bg-neutral-100'
+                : 'bg-white text-[#71767B] border border-[#E2E2DF] hover:bg-[#F6F6F4]'
             }`}
           >
             <Cpu className="w-3.5 h-3.5" />
@@ -280,10 +280,10 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'simulation'
                 ? 'bg-black text-white shadow-xs'
-                : 'bg-white text-neutral-600 border border-neutral-200 hover:bg-neutral-100'
+                : 'bg-white text-[#71767B] border border-[#E2E2DF] hover:bg-[#F6F6F4]'
             }`}
           >
-            <RotateCcw className="w-3.5 h-3.5 text-emerald-600" />
+            <RotateCcw className="w-3.5 h-3.5 text-[#2b593f]" />
             <span>抗清缓存/跨浏览器测试</span>
           </button>
 
@@ -293,10 +293,10 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'multidevice'
                 ? 'bg-black text-white shadow-xs'
-                : 'bg-white text-neutral-600 border border-neutral-200 hover:bg-neutral-100'
+                : 'bg-white text-[#71767B] border border-[#E2E2DF] hover:bg-[#F6F6F4]'
             }`}
           >
-            <Smartphone className="w-3.5 h-3.5 text-sky-600" />
+            <Smartphone className="w-3.5 h-3.5 text-[#1a4d88]" />
             <span>多设备互联</span>
           </button>
         </div>
@@ -304,28 +304,28 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
         {/* Scrollable Body */}
         <div className="p-4 overflow-y-auto space-y-3.5 flex-1">
           {/* Current Matched User Status Pill Card */}
-          <div className="p-3 rounded-2xl bg-gradient-to-br from-neutral-900 to-black text-white border border-neutral-800 shadow-sm flex items-center justify-between gap-2">
+          <div className="p-3 rounded-2xl bg-gradient-to-br from-[#111827] to-black text-white border border-[#37352F] shadow-sm flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                 src={currentUser.avatar}
                 alt={currentUser.nickname}
-                className="w-10 h-10 rounded-full object-cover border border-emerald-400 shrink-0"
+                className="w-10 h-10 rounded-full object-cover border border-[#7fae76] shrink-0"
               />
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs font-black text-white truncate">
                     {currentUser.nickname}
                   </span>
-                  <span className="text-[9px] bg-emerald-500/20 text-emerald-300 font-sans px-1 rounded">
+                  <span className="text-[9px] bg-[#4d7a45]/20 text-[#a3c79a] font-sans px-1 rounded">
                     UID: {currentUser.uid}
                   </span>
                 </div>
-                <div className="text-[10px] text-neutral-400 mt-0.5 flex items-center gap-2">
+                <div className="text-[10px] text-[#A8A6A1] mt-0.5 flex items-center gap-2">
                   <span>余额: ¥{currentUser.balance.toFixed(2)}</span>
                   <span>·</span>
                   <span>积分: {currentUser.points}</span>
                   <span>·</span>
-                  <span className="text-emerald-400 flex items-center gap-0.5">
+                  <span className="text-[#7fae76] flex items-center gap-0.5">
                     <ShieldCheck className="w-2.5 h-2.5" /> 硬件免密认证中
                   </span>
                 </div>
@@ -333,8 +333,8 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
             </div>
 
             <div className="text-right shrink-0">
-              <span className="text-[9px] text-neutral-400 block">匹配置信度</span>
-              <span className="text-sm font-black font-sans text-emerald-400">
+              <span className="text-[9px] text-[#A8A6A1] block">匹配置信度</span>
+              <span className="text-sm font-black font-sans text-[#7fae76]">
                 99.8%
               </span>
             </div>
@@ -345,16 +345,16 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
             <div className="space-y-3">
               {/* Primary Signature Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div className="p-2.5 bg-neutral-50 rounded-xl border border-neutral-200">
-                  <div className="flex items-center justify-between text-[10px] text-neutral-500 mb-1">
+                <div className="p-2.5 bg-[#FCFCFB] rounded-xl border border-[#E2E2DF]">
+                  <div className="flex items-center justify-between text-[10px] text-[#8A9096] mb-1">
                     <span className="font-bold flex items-center gap-1">
-                      <HardDrive className="w-3 h-3 text-emerald-600" />
+                      <HardDrive className="w-3 h-3 text-[#2b593f]" />
                       跨浏览器不变量硬件特征码
                     </span>
                     <button
                       type="button"
                       onClick={() => handleCopy(deviceDetails?.hardwareHash || '', '硬件特征码')}
-                      className="text-emerald-600 hover:underline flex items-center gap-0.5 cursor-pointer"
+                      className="text-[#2b593f] hover:underline flex items-center gap-0.5 cursor-pointer"
                     >
                       {copiedKey === '硬件特征码' ? <Check className="w-2.5 h-2.5" /> : <Copy className="w-2.5 h-2.5" />}
                       <span>复制</span>
@@ -363,21 +363,21 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
                   <div className="text-xs font-sans font-black text-black">
                     {deviceDetails?.hardwareHash || 'HW-CALCULATING...'}
                   </div>
-                  <p className="text-[9px] text-neutral-400 mt-0.5">
+                  <p className="text-[9px] text-[#A8A6A1] mt-0.5">
                     基于物理 GPU/声卡/屏幕/CPU 核心数，切浏览器依然不变
                   </p>
                 </div>
 
-                <div className="p-2.5 bg-neutral-50 rounded-xl border border-neutral-200">
-                  <div className="flex items-center justify-between text-[10px] text-neutral-500 mb-1">
+                <div className="p-2.5 bg-[#FCFCFB] rounded-xl border border-[#E2E2DF]">
+                  <div className="flex items-center justify-between text-[10px] text-[#8A9096] mb-1">
                     <span className="font-bold flex items-center gap-1">
-                      <Fingerprint className="w-3 h-3 text-sky-600" />
+                      <Fingerprint className="w-3 h-3 text-[#1a4d88]" />
                       设备多维复合指纹
                     </span>
                     <button
                       type="button"
                       onClick={() => handleCopy(deviceDetails?.deviceFingerprint || '', '复合指纹')}
-                      className="text-sky-600 hover:underline flex items-center gap-0.5 cursor-pointer"
+                      className="text-[#1a4d88] hover:underline flex items-center gap-0.5 cursor-pointer"
                     >
                       {copiedKey === '复合指纹' ? <Check className="w-2.5 h-2.5" /> : <Copy className="w-2.5 h-2.5" />}
                       <span>复制</span>
@@ -386,7 +386,7 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
                   <div className="text-xs font-sans font-black text-black">
                     {deviceDetails?.deviceFingerprint || 'DEV-CALCULATING...'}
                   </div>
-                  <p className="text-[9px] text-neutral-400 mt-0.5">
+                  <p className="text-[9px] text-[#A8A6A1] mt-0.5">
                     全维度栅格化 + 系统环境组合签名
                   </p>
                 </div>
@@ -394,28 +394,28 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
 
               {/* Hardware Spec Matrix Grid */}
               <div className="space-y-1">
-                <div className="text-[11px] font-bold text-neutral-700 flex items-center justify-between">
+                <div className="text-[11px] font-bold text-[#5A5854] flex items-center justify-between">
                   <span>物理设备硬件参数检测表</span>
-                  <span className="text-[9.5px] text-neutral-400">
+                  <span className="text-[9.5px] text-[#A8A6A1]">
                     采集时间: {deviceDetails?.collectedAt ? new Date(deviceDetails.collectedAt).toLocaleTimeString() : '刚刚'}
                   </span>
                 </div>
 
-                <div className="bg-white rounded-xl border border-neutral-200 divide-y divide-neutral-100 text-xs overflow-hidden">
+                <div className="bg-white rounded-xl border border-[#E2E2DF] divide-y divide-[#F6F6F4] text-xs overflow-hidden">
                   {/* GPU */}
                   <div className="p-2.5 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <div className="w-6 h-6 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                      <div className="w-6 h-6 rounded-lg bg-[#fdf6e3] text-[#a85b00] flex items-center justify-center shrink-0">
                         <Tv className="w-3.5 h-3.5" />
                       </div>
                       <div className="min-w-0">
-                        <span className="font-bold text-neutral-800 block text-[11px]">GPU 渲染芯片与供应商</span>
-                        <span className="text-[10px] text-neutral-400 truncate block">
+                        <span className="font-bold text-[#37352F] block text-[11px]">GPU 渲染芯片与供应商</span>
+                        <span className="text-[10px] text-[#A8A6A1] truncate block">
                           {deviceDetails?.gpuRenderer || '正在检测...'} ({deviceDetails?.gpuVendor})
                         </span>
                       </div>
                     </div>
-                    <span className="text-[9px] bg-neutral-100 text-neutral-600 px-1.5 py-0.5 rounded font-sans shrink-0">
+                    <span className="text-[9px] bg-[#F6F6F4] text-[#71767B] px-1.5 py-0.5 rounded font-sans shrink-0">
                       WebGL
                     </span>
                   </div>
@@ -423,17 +423,17 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
                   {/* Audio DSP */}
                   <div className="p-2.5 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <div className="w-6 h-6 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                      <div className="w-6 h-6 rounded-lg bg-[#fdf0ef] text-[#a01616] flex items-center justify-center shrink-0">
                         <Music className="w-3.5 h-3.5" />
                       </div>
                       <div className="min-w-0">
-                        <span className="font-bold text-neutral-800 block text-[11px]">Web Audio 声卡 DSP 指纹</span>
-                        <span className="text-[10px] text-neutral-400 truncate block">
+                        <span className="font-bold text-[#37352F] block text-[11px]">Web Audio 声卡 DSP 指纹</span>
+                        <span className="text-[10px] text-[#A8A6A1] truncate block">
                           DynamicsCompressor 频响采样 Hash: {deviceDetails?.audioDspHash}
                         </span>
                       </div>
                     </div>
-                    <span className="text-[9px] bg-neutral-100 text-neutral-600 px-1.5 py-0.5 rounded font-sans shrink-0">
+                    <span className="text-[9px] bg-[#F6F6F4] text-[#71767B] px-1.5 py-0.5 rounded font-sans shrink-0">
                       AudioContext
                     </span>
                   </div>
@@ -441,17 +441,17 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
                   {/* Physical Screen */}
                   <div className="p-2.5 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <div className="w-6 h-6 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                      <div className="w-6 h-6 rounded-lg bg-[#eef3fa] text-[#1a4d88] flex items-center justify-center shrink-0">
                         <Tv className="w-3.5 h-3.5" />
                       </div>
                       <div className="min-w-0">
-                        <span className="font-bold text-neutral-800 block text-[11px]">物理屏幕几何与色彩深度</span>
-                        <span className="text-[10px] text-neutral-400 truncate block">
+                        <span className="font-bold text-[#37352F] block text-[11px]">物理屏幕几何与色彩深度</span>
+                        <span className="text-[10px] text-[#A8A6A1] truncate block">
                           物理分辨率 {deviceDetails?.physicalResolution}, {deviceDetails?.colorDepth}-bit 色彩
                         </span>
                       </div>
                     </div>
-                    <span className="text-[9px] bg-neutral-100 text-neutral-600 px-1.5 py-0.5 rounded font-sans shrink-0">
+                    <span className="text-[9px] bg-[#F6F6F4] text-[#71767B] px-1.5 py-0.5 rounded font-sans shrink-0">
                       Screen DPR
                     </span>
                   </div>
@@ -459,17 +459,17 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
                   {/* CPU Cores & Platform */}
                   <div className="p-2.5 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <div className="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                      <div className="w-6 h-6 rounded-lg bg-[#edf3ec] text-[#2b593f] flex items-center justify-center shrink-0">
                         <Cpu className="w-3.5 h-3.5" />
                       </div>
                       <div className="min-w-0">
-                        <span className="font-bold text-neutral-800 block text-[11px]">CPU 核心数与平台架构</span>
-                        <span className="text-[10px] text-neutral-400 truncate block">
+                        <span className="font-bold text-[#37352F] block text-[11px]">CPU 核心数与平台架构</span>
+                        <span className="text-[10px] text-[#A8A6A1] truncate block">
                           {deviceDetails?.cpuCores} 逻辑核心, 平台: {deviceDetails?.platform}
                         </span>
                       </div>
                     </div>
-                    <span className="text-[9px] bg-neutral-100 text-neutral-600 px-1.5 py-0.5 rounded font-sans shrink-0">
+                    <span className="text-[9px] bg-[#F6F6F4] text-[#71767B] px-1.5 py-0.5 rounded font-sans shrink-0">
                       Hardware
                     </span>
                   </div>
@@ -477,17 +477,17 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
                   {/* Timezone & Locale */}
                   <div className="p-2.5 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <div className="w-6 h-6 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+                      <div className="w-6 h-6 rounded-lg bg-[#eef3fa] text-[#3f4a5b] flex items-center justify-center shrink-0">
                         <Globe className="w-3.5 h-3.5" />
                       </div>
                       <div className="min-w-0">
-                        <span className="font-bold text-neutral-800 block text-[11px]">时区标识与多语言族</span>
-                        <span className="text-[10px] text-neutral-400 truncate block">
+                        <span className="font-bold text-[#37352F] block text-[11px]">时区标识与多语言族</span>
+                        <span className="text-[10px] text-[#A8A6A1] truncate block">
                           {deviceDetails?.timezone} ({deviceDetails?.languages.slice(0, 2).join(', ')})
                         </span>
                       </div>
                     </div>
-                    <span className="text-[9px] bg-neutral-100 text-neutral-600 px-1.5 py-0.5 rounded font-sans shrink-0">
+                    <span className="text-[9px] bg-[#F6F6F4] text-[#71767B] px-1.5 py-0.5 rounded font-sans shrink-0">
                       Locale
                     </span>
                   </div>
@@ -499,47 +499,47 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
           {/* Tab 2: Interactive Simulation Sandbox */}
           {activeTab === 'simulation' && (
             !isSimulationAllowed ? (
-              <div className="p-6 bg-neutral-50 rounded-2xl border border-neutral-200 text-center space-y-4 my-2">
-                <div className="w-12 h-12 rounded-2xl bg-neutral-900 text-amber-400 flex items-center justify-center mx-auto shadow-sm">
+              <div className="p-6 bg-[#FCFCFB] rounded-2xl border border-[#E2E2DF] text-center space-y-4 my-2">
+                <div className="w-12 h-12 rounded-2xl bg-[#111827] text-[#c99b3a] flex items-center justify-center mx-auto shadow-sm">
                   <Lock className="w-6 h-6" />
                 </div>
                 <div>
                   <h3 className="text-sm font-black text-black">调试模拟沙箱已权限锁定</h3>
-                  <p className="text-xs text-neutral-500 mt-1 max-w-sm mx-auto leading-relaxed">
+                  <p className="text-xs text-[#8A9096] mt-1 max-w-sm mx-auto leading-relaxed">
                     当前处于普通用户访问模式。为保护食客本地凭证与存储状态，清除缓存模拟与多端切换工具已全局锁定。
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={openDevAuthModal}
-                  className="px-4 py-2 bg-black hover:bg-neutral-800 active:scale-95 text-white text-xs font-bold rounded-xl transition cursor-pointer inline-flex items-center gap-1.5 shadow-sm"
+                  className="px-4 py-2 bg-black hover:bg-[#37352F] active:scale-95 text-white text-xs font-bold rounded-xl transition cursor-pointer inline-flex items-center gap-1.5 shadow-sm"
                 >
-                  <KeyRound className="w-3.5 h-3.5 text-amber-400" />
+                  <KeyRound className="w-3.5 h-3.5 text-[#c99b3a]" />
                   <span>管理员/开发者登录解锁沙箱</span>
                 </button>
               </div>
             ) : (
             <SimulationProbe pointId="SIM_DEVICE_FINGERPRINT_WIPE" className="space-y-3">
-              <div className="p-3 bg-amber-50/70 border border-amber-200/80 rounded-2xl text-xs text-amber-900">
+              <div className="p-3 bg-[#fdf6e3]/70 border border-[#ecd9a8]/80 rounded-2xl text-xs text-[#6b3900]">
                 <div className="flex items-center gap-1.5 font-bold mb-1">
-                  <Sparkles className="w-4 h-4 text-amber-600" />
+                  <Sparkles className="w-4 h-4 text-[#a85b00]" />
                   <span>真实场景交互式模拟沙箱 (已授权开发者模式)</span>
                 </div>
-                <p className="text-[11px] text-amber-800 leading-relaxed">
+                <p className="text-[11px] text-[#7a4200] leading-relaxed">
                   下方工具可真实模拟「完全清除浏览器缓存与存储」、「跨浏览器切换」、以及「新未注册设备首次访问建档」全流程，验证无密码自动登录算法的鲁棒性。
                 </p>
               </div>
 
               {/* Action 1: Wipe & Auto-Recover */}
-              <div className="p-3 bg-white rounded-2xl border border-neutral-200 shadow-2xs space-y-2">
+              <div className="p-3 bg-white rounded-2xl border border-[#E2E2DF] shadow-2xs space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                    <div className="w-7 h-7 rounded-xl bg-[#fdf0ef] text-[#a01616] flex items-center justify-center">
                       <Trash2 className="w-3.5 h-3.5" />
                     </div>
                     <div>
                       <h4 className="text-xs font-black text-black">1. 模拟删除所有浏览器缓存与本地持久层</h4>
-                      <p className="text-[10px] text-neutral-500">
+                      <p className="text-[10px] text-[#8A9096]">
                         清空 LocalStorage、SessionStorage 与 Cookies，测试抗清除自愈与云端设备库重连
                       </p>
                     </div>
@@ -549,7 +549,7 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
                   type="button"
                   disabled={isLoading}
                   onClick={handleSimulateWipeAndAutoRecover}
-                  className="w-full py-2 bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="w-full py-2 bg-[#a01616] hover:bg-[#881313] active:scale-[0.99] text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <RotateCcw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
                   <span>{isLoading ? '正在清空并执行硬件指纹匹配...' : '执行清空缓存并自动免密恢复'}</span>
@@ -557,15 +557,15 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
               </div>
 
               {/* Action 2: Cross Browser Switch */}
-              <div className="p-3 bg-white rounded-2xl border border-neutral-200 shadow-2xs space-y-2">
+              <div className="p-3 bg-white rounded-2xl border border-[#E2E2DF] shadow-2xs space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                    <div className="w-7 h-7 rounded-xl bg-[#eef3fa] text-[#1a4d88] flex items-center justify-center">
                       <Globe className="w-3.5 h-3.5" />
                     </div>
                     <div>
                       <h4 className="text-xs font-black text-black">2. 模拟跨浏览器切换访问 (Chrome ⇄ Safari / Edge)</h4>
-                      <p className="text-[10px] text-neutral-500">
+                      <p className="text-[10px] text-[#8A9096]">
                         利用物理硬件不可变核心哈希（GPU/声卡/屏幕），在全新浏览器中无缝匹配已有会员号
                       </p>
                     </div>
@@ -575,7 +575,7 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
                   type="button"
                   disabled={isLoading}
                   onClick={handleSimulateCrossBrowserSwitch}
-                  className="w-full py-2 bg-black hover:bg-neutral-800 active:scale-[0.99] text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="w-full py-2 bg-black hover:bg-[#37352F] active:scale-[0.99] text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
                   <span>模拟切换浏览器并自动匹配账号</span>
@@ -583,15 +583,15 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
               </div>
 
               {/* Action 3: New Unregistered Device Auto-Provisioning */}
-              <div className="p-3 bg-white rounded-2xl border border-neutral-200 shadow-2xs space-y-2">
+              <div className="p-3 bg-white rounded-2xl border border-[#E2E2DF] shadow-2xs space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <div className="w-7 h-7 rounded-xl bg-[#edf3ec] text-[#2b593f] flex items-center justify-center">
                       <UserPlus className="w-3.5 h-3.5" />
                     </div>
                     <div>
                       <h4 className="text-xs font-black text-black">3. 模拟新设备首次访问自动秒级建档</h4>
-                      <p className="text-[10px] text-neutral-500">
+                      <p className="text-[10px] text-[#8A9096]">
                         如果未匹配到任何历史用户，系统自动分配专属 UID、发放迎新礼包与免密设备凭证
                       </p>
                     </div>
@@ -601,7 +601,7 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
                   type="button"
                   disabled={isLoading}
                   onClick={handleSimulateNewDeviceCreation}
-                  className="w-full py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="w-full py-2 bg-[#2b593f] hover:bg-[#244c35] active:scale-[0.99] text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <UserPlus className="w-3.5 h-3.5" />
                   <span>模拟新设备访问并自动创建账户</span>
@@ -610,16 +610,16 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
 
               {/* Last Auth Result Banner */}
               {lastAuthResult && (
-                <div className="p-3 bg-neutral-900 text-white rounded-2xl text-xs space-y-1.5 animate-in fade-in">
-                  <div className="flex items-center justify-between text-[11px] text-emerald-400 font-bold">
+                <div className="p-3 bg-[#111827] text-white rounded-2xl text-xs space-y-1.5 animate-in fade-in">
+                  <div className="flex items-center justify-between text-[11px] text-[#7fae76] font-bold">
                     <span className="flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       判定结果: {lastAuthResult.isNewUser ? '新设备建档成功' : '老用户匹配登录成功'}
                     </span>
                     <span className="font-sans">置信度: {lastAuthResult.matchScore}%</span>
                   </div>
-                  <div className="text-[10px] text-neutral-300">
-                    <span className="text-neutral-400">判定依据: </span>
+                  <div className="text-[10px] text-[#D3D1CB]">
+                    <span className="text-[#A8A6A1]">判定依据: </span>
                     {lastAuthResult.matchReason}
                   </div>
                 </div>
@@ -632,27 +632,27 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
           {activeTab === 'multidevice' && (
             <div className="space-y-3">
               {/* Pairing Code Generator */}
-              <div className="p-3.5 bg-neutral-50 rounded-2xl border border-neutral-200 space-y-2">
+              <div className="p-3.5 bg-[#FCFCFB] rounded-2xl border border-[#E2E2DF] space-y-2">
                 <div className="flex items-center justify-between">
                   <div>
                     <h4 className="text-xs font-bold text-black">当前会员专属 8 位跨设备安全关联码</h4>
-                    <p className="text-[10px] text-neutral-500">
+                    <p className="text-[10px] text-[#8A9096]">
                       在手机或另一台电脑输入该关联码，即可将新设备一键打通为同一个会员
                     </p>
                   </div>
-                  <div className="w-7 h-7 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">
+                  <div className="w-7 h-7 rounded-xl bg-[#dfe9dc] text-[#244c35] flex items-center justify-center font-bold text-xs">
                     #
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <div className="flex-1 p-2 bg-white rounded-xl border border-neutral-300 font-sans font-black text-sm text-center tracking-widest text-black">
+                  <div className="flex-1 p-2 bg-white rounded-xl border border-[#D3D1CB] font-sans font-black text-sm text-center tracking-widest text-black">
                     UR-{currentUser.uid.slice(-4).toUpperCase()}-BIND
                   </div>
                   <button
                     type="button"
                     onClick={() => handleCopy(`UR-${currentUser.uid.slice(-4).toUpperCase()}-BIND`, '关联码')}
-                    className="px-3 py-2 bg-black text-white text-xs font-bold rounded-xl hover:bg-neutral-800 cursor-pointer flex items-center gap-1 shrink-0"
+                    className="px-3 py-2 bg-black text-white text-xs font-bold rounded-xl hover:bg-[#37352F] cursor-pointer flex items-center gap-1 shrink-0"
                   >
                     {copiedKey === '关联码' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>复制</span>
@@ -661,7 +661,7 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
               </div>
 
               {/* Link Another Device Input */}
-              <div className="p-3.5 bg-white rounded-2xl border border-neutral-200 space-y-2">
+              <div className="p-3.5 bg-white rounded-2xl border border-[#E2E2DF] space-y-2">
                 <h4 className="text-xs font-bold text-black">输入其他设备关联码</h4>
                 <div className="flex items-center gap-2">
                   <input
@@ -669,13 +669,13 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
                     placeholder="例如: UR-9821-BIND"
                     value={pairingCodeInput}
                     onChange={(e) => setPairingCodeInput(e.target.value.toUpperCase())}
-                    className="flex-1 px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-sans font-bold text-black focus:bg-white focus:outline-none focus:ring-1 focus:ring-black"
+                    className="flex-1 px-3 py-2 bg-[#FCFCFB] border border-[#E2E2DF] rounded-xl text-xs font-sans font-bold text-black focus:bg-white focus:outline-none focus:ring-1 focus:ring-black"
                   />
                   <button
                     type="button"
                     disabled={isLinking || !pairingCodeInput.trim()}
                     onClick={handleLinkDevice}
-                    className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                    className="px-3.5 py-2 bg-[#2b593f] hover:bg-[#244c35] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {isLinking ? '关联中...' : '确认绑定'}
                   </button>
@@ -683,10 +683,10 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
               </div>
 
               {/* Bound Devices List */}
-              <div className="p-3 bg-neutral-50 rounded-2xl border border-neutral-200 space-y-2">
+              <div className="p-3 bg-[#FCFCFB] rounded-2xl border border-[#E2E2DF] space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-neutral-800">已免密信任的设备列表</span>
-                  <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.2 rounded">
+                  <span className="font-bold text-[#37352F]">已免密信任的设备列表</span>
+                  <span className="text-[10px] text-[#244c35] font-bold bg-[#edf3ec] px-1.5 py-0.2 rounded">
                     {getDeviceBindingsRegistry().length} 台设备
                   </span>
                 </div>
@@ -695,22 +695,22 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
                   {getDeviceBindingsRegistry().map((dev, idx) => (
                     <div
                       key={idx}
-                      className="p-2 bg-white rounded-xl border border-neutral-200 flex items-center justify-between text-xs"
+                      className="p-2 bg-white rounded-xl border border-[#E2E2DF] flex items-center justify-between text-xs"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <div className="w-6 h-6 rounded-lg bg-neutral-100 flex items-center justify-center shrink-0">
-                          <Smartphone className="w-3.5 h-3.5 text-neutral-600" />
+                        <div className="w-6 h-6 rounded-lg bg-[#F6F6F4] flex items-center justify-center shrink-0">
+                          <Smartphone className="w-3.5 h-3.5 text-[#71767B]" />
                         </div>
                         <div className="min-w-0">
                           <span className="font-bold text-black block truncate text-[11px]">
                             {dev.hardwareHash}
                           </span>
-                          <span className="text-[9.5px] text-neutral-400 block truncate">
+                          <span className="text-[9.5px] text-[#A8A6A1] block truncate">
                             {dev.deviceDetails?.gpuRenderer || 'Apple M-Series / NVIDIA'} · {dev.deviceDetails?.physicalResolution || '2560x1440'}
                           </span>
                         </div>
                       </div>
-                      <span className="text-[9px] bg-emerald-50 text-emerald-700 font-bold px-1.5 py-0.5 rounded shrink-0">
+                      <span className="text-[9px] bg-[#edf3ec] text-[#244c35] font-bold px-1.5 py-0.5 rounded shrink-0">
                         已信任
                       </span>
                     </div>
@@ -722,15 +722,15 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-neutral-50 border-t border-neutral-200 flex items-center justify-between gap-2">
+        <div className="p-3 bg-[#FCFCFB] border-t border-[#E2E2DF] flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
             {onOpenCloudCode && (
               <button
                 type="button"
                 onClick={onOpenCloudCode}
-                className="px-2.5 py-1.5 rounded-xl bg-white border border-neutral-200 text-[11px] font-bold text-neutral-700 hover:bg-neutral-100 flex items-center gap-1 cursor-pointer"
+                className="px-2.5 py-1.5 rounded-xl bg-white border border-[#E2E2DF] text-[11px] font-bold text-[#5A5854] hover:bg-[#F6F6F4] flex items-center gap-1 cursor-pointer"
               >
-                <Terminal className="w-3 h-3 text-sky-600" />
+                <Terminal className="w-3 h-3 text-[#1a4d88]" />
                 <span>autoAuth 云函数源码</span>
               </button>
             )}
@@ -739,9 +739,9 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
               <button
                 type="button"
                 onClick={onOpenCloudMonitor}
-                className="px-2.5 py-1.5 rounded-xl bg-white border border-neutral-200 text-[11px] font-bold text-neutral-700 hover:bg-neutral-100 flex items-center gap-1 cursor-pointer"
+                className="px-2.5 py-1.5 rounded-xl bg-white border border-[#E2E2DF] text-[11px] font-bold text-[#5A5854] hover:bg-[#F6F6F4] flex items-center gap-1 cursor-pointer"
               >
-                <Activity className="w-3 h-3 text-emerald-600" />
+                <Activity className="w-3 h-3 text-[#2b593f]" />
                 <span>调用日志链路</span>
               </button>
             )}
@@ -750,7 +750,7 @@ export const AutoLoginDiagnosticsModal: React.FC<AutoLoginDiagnosticsModalProps>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 bg-black hover:bg-neutral-800 text-white text-xs font-bold rounded-xl cursor-pointer"
+            className="px-4 py-1.5 bg-black hover:bg-[#37352F] text-white text-xs font-bold rounded-xl cursor-pointer"
           >
             完成
           </button>

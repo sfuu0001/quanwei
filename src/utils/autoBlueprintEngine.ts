@@ -550,7 +550,7 @@ export function generateArtisanSvgBlueprint(params: {
 
       <!-- 菜品水印与工艺签名 (中文在前，英文在后) -->
       <g>
-        <text x="14" y="162" fill="${isBlueprint ? '#FFFFFF' : '#1A1C1B'}" opacity="0.95" font-family="sans-serif" font-size="11" font-weight="bold">${titleZh}</text>
+        <text x="14" y="162" fill="${isBlueprint ? '#FFFFFF' : '#111827'}" opacity="0.95" font-family="sans-serif" font-size="11" font-weight="bold">${titleZh}</text>
         <text x="14" y="174" fill="${textMuted}" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="bold" text-transform="uppercase">${titleEn}</text>
       </g>
 

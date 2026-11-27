@@ -327,7 +327,7 @@ export const MerchantMarketingHub: React.FC<MerchantMarketingHubProps> = ({ show
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="font-headline-sm font-bold text-text-prominent">营销中心 · 促销优惠引擎</h1>
+              <h1 className="font-headline-lg-mobile lg:font-headline-lg text-text-prominent uppercase tracking-tight font-bold">营销中心 · 促销优惠引擎</h1>
               <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-console bg-signal-live-surface border border-signal-live-border">
                 <span className="w-1.5 h-1.5 rounded-full animate-pulse bg-signal-live" />
                 <span className="font-label-micro uppercase font-bold tracking-wider text-signal-live-text">LIVE</span>

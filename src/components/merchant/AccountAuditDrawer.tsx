@@ -151,7 +151,7 @@ export const AccountAuditDrawer: React.FC<AccountAuditDrawerProps> = ({
               ? 'bg-[#111827] text-white border-[#5A5854]'
               : suspectedMistakeCount > 0
               ? 'bg-[#a01616] hover:bg-[#881313] text-white border-[#ba1a1a] animate-bounce sm:animate-none'
-              : 'bg-white hover:bg-[#FCFCFB] text-[#5A5854] border-[#D3D1CB] hover:border-[#A8A6A1]'
+              : 'bg-white hover:bg-[#FCFCFB] text-[#5A5854] border-[#D3D1CB] hover:border-[#8a9096]'
           }`}
           title={isOpen ? '收起操作对比与数据兜底组件' : '展开当前页面各账号操作记录对比与版本恢复兜底'}
         >
@@ -176,7 +176,7 @@ export const AccountAuditDrawer: React.FC<AccountAuditDrawerProps> = ({
               {suspectedMistakeCount}
             </span>
           ) : (
-            <History className="w-3.5 h-3.5 text-[#A8A6A1] shrink-0" />
+            <History className="w-3.5 h-3.5 text-[#8a9096] shrink-0" />
           )}
         </button>
       </aside>
@@ -211,7 +211,7 @@ export const AccountAuditDrawer: React.FC<AccountAuditDrawerProps> = ({
                   {currentModuleName}
                 </span>
               </div>
-              <p className="text-[11px] text-[#A8A6A1] leading-none mt-1">
+              <p className="text-[11px] text-[#8a9096] leading-none mt-1">
                 聚焦追踪各员工/管理员操作历史，精准比对差异并支持一键版本恢复
               </p>
             </div>
@@ -220,7 +220,7 @@ export const AccountAuditDrawer: React.FC<AccountAuditDrawerProps> = ({
           <button
             type="button"
             onClick={() => setIsOpen(false)}
-            className="p-1.5 text-[#A8A6A1] hover:text-white rounded hover:bg-[#37352F] cursor-pointer"
+            className="p-1.5 text-[#8a9096] hover:text-white rounded hover:bg-[#37352F] cursor-pointer"
             title="关闭侧边栏"
           >
             <X className="w-4 h-4" />
@@ -256,7 +256,7 @@ export const AccountAuditDrawer: React.FC<AccountAuditDrawerProps> = ({
           {/* Search and Scope Toggle */}
           <div className="flex items-center gap-2">
             <div className="relative flex-1">
-              <Search className="w-3.5 h-3.5 text-[#A8A6A1] absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#8a9096] absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="搜索单号/桌号/菜品/操作摘要..."
@@ -311,10 +311,10 @@ export const AccountAuditDrawer: React.FC<AccountAuditDrawerProps> = ({
         {/* Pointer List & Detail Comparison Section */}
         <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 divide-y divide-[#F6F6F4]">
           {filteredPointers.length === 0 ? (
-            <div className="py-12 text-center text-[#A8A6A1] space-y-2">
+            <div className="py-12 text-center text-[#8a9096] space-y-2">
               <CheckCircle2 className="w-8 h-8 mx-auto text-[#4d7a45] opacity-80" />
               <p className="text-xs font-medium">当前筛选条件下暂无操作记录</p>
-              <p className="text-[11px] text-[#A8A6A1]">所有数据版本正常，未监测到异常风险</p>
+              <p className="text-[11px] text-[#8a9096]">所有数据版本正常，未监测到异常风险</p>
             </div>
           ) : (
             filteredPointers.map((p) => {
@@ -351,9 +351,9 @@ export const AccountAuditDrawer: React.FC<AccountAuditDrawerProps> = ({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-1.5 text-[11px] text-[#A8A6A1] tabular-nums">
+                      <div className="flex items-center gap-1.5 text-[11px] text-[#8a9096] tabular-nums">
                         <span>{p.formattedTime}</span>
-                        <ChevronRight className={`w-3.5 h-3.5 text-[#A8A6A1] transition-transform ${isSelected ? 'rotate-90' : ''}`} />
+                        <ChevronRight className={`w-3.5 h-3.5 text-[#8a9096] transition-transform ${isSelected ? 'rotate-90' : ''}`} />
                       </div>
                     </div>
 
@@ -389,7 +389,7 @@ export const AccountAuditDrawer: React.FC<AccountAuditDrawerProps> = ({
                       <div>
                         <div className="flex items-center justify-between text-[11px] font-semibold text-[#71767B] mb-1.5">
                           <span>变更字段深度比对 (Before vs After)</span>
-                          <span className="tabular-nums text-[10px] text-[#A8A6A1]">版本: {p.versionTag}</span>
+                          <span className="tabular-nums text-[10px] text-[#8a9096]">版本: {p.versionTag}</span>
                         </div>
 
                         {p.fieldDiffs && p.fieldDiffs.length > 0 ? (
@@ -435,7 +435,7 @@ export const AccountAuditDrawer: React.FC<AccountAuditDrawerProps> = ({
                           onClick={() => handleRollback(p)}
                           className={`px-3 py-1.5 rounded text-xs font-bold flex items-center gap-1 cursor-pointer transition shadow-xs active:scale-95 ${
                             p.status === 'reverted'
-                              ? 'bg-[#E2E2DF] text-[#A8A6A1] cursor-not-allowed'
+                              ? 'bg-[#E2E2DF] text-[#8a9096] cursor-not-allowed'
                               : isHighRisk
                               ? 'bg-[#881313] hover:bg-[#751010] text-white'
                               : 'bg-[#174578] hover:bg-[#143c68] text-white'

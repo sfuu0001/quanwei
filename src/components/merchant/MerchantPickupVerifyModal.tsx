@@ -98,10 +98,10 @@ export const MerchantPickupVerifyModal: React.FC<MerchantPickupVerifyModalProps>
           exit={{ opacity: 0, scale: 0.95, y: 16 }}
           transition={{ duration: 0.2 }}
           onClick={(e) => e.stopPropagation()}
-          className="bg-white text-[#37352f] w-full max-w-md rounded-2xl border border-[#e6e6e4] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+          className="bg-white text-[#37352f] w-full max-w-md rounded-2xl border border-[#e2e2df] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
         >
           {/* Header */}
-          <div className="bg-[#201f1d] text-white p-4 flex items-center justify-between">
+          <div className="bg-[#1a1a17] text-white p-4 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-[#c26d00]/20 border border-[#c99b3a]/30 flex items-center justify-center text-[#c99b3a]">
                 <Scan className="w-5 h-5" />
@@ -129,7 +129,7 @@ export const MerchantPickupVerifyModal: React.FC<MerchantPickupVerifyModalProps>
           {/* Body */}
           <div className="p-4 sm:p-5 space-y-4 text-xs overflow-y-auto">
             {/* Order Card Info */}
-            <div className="bg-[#fafafa] p-3.5 rounded-xl border border-[#e6e6e4] space-y-2.5">
+            <div className="bg-[#fafafa] p-3.5 rounded-xl border border-[#e2e2df] space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-xs bg-[#E2E2DF] text-[#111827] px-2 py-0.5 rounded">
                   #{cleanOrderNo}
@@ -230,7 +230,7 @@ export const MerchantPickupVerifyModal: React.FC<MerchantPickupVerifyModalProps>
           </div>
 
           {/* Footer */}
-          <div className="p-4 bg-[#f7f7f5] border-t border-[#e6e6e4] flex items-center justify-between gap-3">
+          <div className="p-4 bg-[#f7f7f5] border-t border-[#e2e2df] flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={onClose}

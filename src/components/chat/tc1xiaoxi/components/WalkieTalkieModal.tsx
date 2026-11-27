@@ -80,12 +80,12 @@ export const WalkieTalkieModal: React.FC<WalkieTalkieModalProps> = ({
       aria-labelledby="ptt-modal-title"
       className="fixed inset-0 z-70 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in"
     >
-      <div className="bg-[#111827] text-white rounded-[3px] border border-slate-700 w-full max-w-sm shadow-2xl overflow-hidden flex flex-col">
+      <div className="bg-[#111827] text-white rounded-[3px] border border-[#5A5854] w-full max-w-sm shadow-2xl overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="px-3.5 py-3 border-b border-slate-800 flex items-center justify-between bg-slate-900">
+        <div className="px-3.5 py-3 border-b border-[#37352F] flex items-center justify-between bg-[#111827]">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#38bdf8] animate-ping"></span>
-            <span className="material-symbols-outlined text-[18px] text-[#38bdf8]">sensors</span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#8a99ad] animate-ping"></span>
+            <span className="material-symbols-outlined text-[18px] text-[#8a99ad]">sensors</span>
             <h2 id="ptt-modal-title" className="font-headline-sm font-bold text-sm tracking-wide">
               单手工控对讲 · PTT TRANSMITTER
             </h2>
@@ -93,7 +93,7 @@ export const WalkieTalkieModal: React.FC<WalkieTalkieModalProps> = ({
           <button
             onClick={onClose}
             aria-label="关闭对讲"
-            className="w-7 h-7 flex items-center justify-center text-slate-400 hover:text-white rounded-[3px]"
+            className="w-7 h-7 flex items-center justify-center text-[#A8A6A1] hover:text-white rounded-[3px]"
           >
             <span className="material-symbols-outlined text-[16px]">close</span>
           </button>
@@ -101,17 +101,17 @@ export const WalkieTalkieModal: React.FC<WalkieTalkieModalProps> = ({
 
         {/* Channels */}
         <div className="px-3 pt-3 flex items-center justify-between">
-          <span className="font-mono text-[10px] text-slate-400 font-bold">频段信道</span>
+          <span className="tabular-nums text-[10px] text-[#A8A6A1] font-bold">频段信道</span>
           <div className="flex gap-1">
             {(['CH#04', 'CH#01', 'CH#02', 'CH#03'] as const).map((ch) => (
               <button
                 key={ch}
                 type="button"
                 onClick={() => setChannel(ch)}
-                className={`px-2 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border transition-colors ${
+                className={`px-2 py-0.5 rounded-[2px] tabular-nums text-[10px] font-bold border transition-colors ${
                   channel === ch
-                    ? 'bg-[#006494] text-white border-[#38bdf8]'
-                    : 'bg-slate-800 text-slate-400 border-slate-700 hover:border-slate-500'
+                    ? 'bg-[#3f4a5b] text-white border-[#8a99ad]'
+                    : 'bg-[#37352F] text-[#A8A6A1] border-[#5A5854] hover:border-[#8A9096]'
                 }`}
               >
                 {ch}
@@ -123,7 +123,7 @@ export const WalkieTalkieModal: React.FC<WalkieTalkieModalProps> = ({
         {/* Display Status */}
         <div className="p-4 flex flex-col items-center justify-center gap-2">
           {targetOrderTitle && (
-            <div className="font-mono text-[11px] text-[#38bdf8] bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700">
+            <div className="tabular-nums text-[11px] text-[#8a99ad] bg-[#37352F]/80 px-2 py-0.5 rounded border border-[#5A5854]">
               目标: {targetOrderTitle}
             </div>
           )}
@@ -131,8 +131,8 @@ export const WalkieTalkieModal: React.FC<WalkieTalkieModalProps> = ({
           <div
             className={`w-32 h-32 rounded-full border-4 flex flex-col items-center justify-center transition-all select-none cursor-pointer ${
               isPressing
-                ? 'bg-red-600/30 border-red-500 shadow-[0_0_30px_rgba(239,68,68,0.6)] scale-105'
-                : 'bg-slate-800 border-[#006494] hover:border-[#38bdf8] shadow-lg'
+                ? 'bg-[#a01616]/30 border-[#ba1a1a] shadow-[0_0_30px_rgba(239,68,68,0.6)] scale-105'
+                : 'bg-[#37352F] border-[#3f4a5b] hover:border-[#8a99ad] shadow-lg'
             }`}
             onMouseDown={handleStartTalk}
             onMouseUp={handleStopTalk}
@@ -145,7 +145,7 @@ export const WalkieTalkieModal: React.FC<WalkieTalkieModalProps> = ({
           >
             <span
               className={`material-symbols-outlined text-[36px] transition-transform ${
-                isPressing ? 'text-red-400 scale-110' : 'text-[#38bdf8]'
+                isPressing ? 'text-[#d4736d] scale-110' : 'text-[#8a99ad]'
               }`}
             >
               mic
@@ -153,7 +153,7 @@ export const WalkieTalkieModal: React.FC<WalkieTalkieModalProps> = ({
             <span className="font-bold text-xs mt-1">
               {isPressing ? `正在广播 ${talkDuration}s` : '按住讲话'}
             </span>
-            <span className="font-mono text-[9px] text-slate-400">
+            <span className="tabular-nums text-[9px] text-[#A8A6A1]">
               {isPressing ? '释放发送' : 'HOLD TO TALK'}
             </span>
           </div>
@@ -164,7 +164,7 @@ export const WalkieTalkieModal: React.FC<WalkieTalkieModalProps> = ({
               <span
                 key={i}
                 className={`w-1 rounded-full transition-all ${
-                  isPressing ? 'bg-red-400 animate-pulse' : 'bg-slate-700'
+                  isPressing ? 'bg-[#d4736d] animate-pulse' : 'bg-[#5A5854]'
                 }`}
                 style={{
                   height: isPressing ? `${(height % 24) + 8}px` : '4px',
@@ -175,9 +175,9 @@ export const WalkieTalkieModal: React.FC<WalkieTalkieModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-3 py-2.5 bg-slate-900 border-t border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-400">
+        <div className="px-3 py-2.5 bg-[#111827] border-t border-[#37352F] flex items-center justify-between text-[11px] tabular-nums text-[#A8A6A1]">
           <span className="flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45]"></span>
             RTK: 18ms
           </span>
           <span>按键长按或直接点选快捷回复</span>

@@ -28,7 +28,7 @@ export class GlobalErrorBoundary extends React.Component<Props, State> {
         <div className="min-h-screen bg-page-bg flex flex-col items-center justify-center px-6 text-center">
           <div className="text-3xl mb-3">🛠️</div>
           <div className="text-base font-bold text-text-prominent mb-2">界面出现了一个问题</div>
-          <div className="text-xs text-text-muted mb-4 max-w-sm break-all font-mono">
+          <div className="text-xs text-text-muted mb-4 max-w-sm break-all tabular-nums">
             {digest}
           </div>
           <button

@@ -107,7 +107,7 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
     alipay: { name: '支付宝', bg: '#1677FF' },
     card: { name: '银联云闪付', bg: '#c7000b' },
     dcep: { name: '数字人民币', bg: '#b12a2a' },
-    enterprise: { name: '企业餐补', bg: '#4f46e5' }
+    enterprise: { name: '企业餐补', bg: '#3f4a5b' }
   };
 
   // Load Merchant Payment Settings
@@ -161,9 +161,9 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
       icon: '🟢',
       badge: '首单随机立减 · 推荐',
       subLabel: '商户号: 1688920199 · 微信指纹/面容极速扣款',
-      color: 'text-emerald-600',
-      accentBg: 'bg-emerald-50/80',
-      accentBorder: 'border-emerald-500'
+      color: 'text-[#2b593f]',
+      accentBg: 'bg-[#edf3ec]/80',
+      accentBorder: 'border-[#4d7a45]'
     },
     {
       id: 'alipay',
@@ -171,9 +171,9 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
       icon: '🔵',
       badge: '花呗免息 · 芝麻信用',
       subLabel: 'AppID: 2021003189920112 · 当面付 RSA2 验签',
-      color: 'text-sky-600',
-      accentBg: 'bg-sky-50/80',
-      accentBorder: 'border-sky-500'
+      color: 'text-[#1a4d88]',
+      accentBg: 'bg-[#eef3fa]/80',
+      accentBorder: 'border-[#1c5598]'
     },
     {
       id: 'card',
@@ -181,9 +181,9 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
       icon: '💳',
       badge: '云闪付 · Apple Pay',
       subLabel: '中国银联上海收单中心 · NFC 极速感应',
-      color: 'text-amber-600',
-      accentBg: 'bg-amber-50/80',
-      accentBorder: 'border-amber-500'
+      color: 'text-[#a85b00]',
+      accentBg: 'bg-[#fdf6e3]/80',
+      accentBorder: 'border-[#c26d00]'
     },
     {
       id: 'dcep',
@@ -191,9 +191,9 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
       icon: '🔴',
       badge: '央行0费率 · 双离线',
       subLabel: '工商银行上海数币运营部 · 子钱包智能合约',
-      color: 'text-rose-600',
-      accentBg: 'bg-rose-50/80',
-      accentBorder: 'border-rose-500'
+      color: 'text-[#a01616]',
+      accentBg: 'bg-[#fdf0ef]/80',
+      accentBorder: 'border-[#ba1a1a]'
     },
     {
       id: 'enterprise',
@@ -201,9 +201,9 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
       icon: '🏢',
       badge: '免密直扣 · 白名单',
       subLabel: `签约企业: ${merchantSettings.enterprise.enterpriseName} · 月授信余额可扣`,
-      color: 'text-indigo-600',
-      accentBg: 'bg-indigo-50/80',
-      accentBorder: 'border-indigo-500'
+      color: 'text-[#1a4d88]',
+      accentBg: 'bg-[#eef3fa]/80',
+      accentBorder: 'border-[#1c5598]'
     }
   ];
 
@@ -388,22 +388,22 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 8 }}
         transition={{ duration: 0.2 }}
-        className="bg-white rounded-[5px] border border-[#e2e2dc] shadow-2xl max-w-lg w-full overflow-hidden text-neutral-900"
+        className="bg-white rounded-[5px] border border-[#e2e2dc] shadow-2xl max-w-lg w-full overflow-hidden text-[#111827]"
       >
         {/* Header Strip */}
         <div className="bg-[#1a1a17] text-white px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-[5px] bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
+            <div className="w-7 h-7 rounded-[5px] bg-[#4d7a45]/20 border border-[#7fae76]/40 flex items-center justify-center text-[#7fae76]">
               <ShieldCheck className="w-4 h-4" />
             </div>
             <div>
               <h3 className="text-sm font-black flex items-center gap-1.5">
                 <span>黑曜石餐车 · 安全收银台</span>
-                <span className="text-[9.5px] px-1.5 py-0.2 bg-emerald-500/30 text-emerald-300 rounded-[5px] font-mono font-bold">
+                <span className="text-[9.5px] px-1.5 py-0.2 bg-[#4d7a45]/30 text-[#a3c79a] rounded-[5px] tabular-nums font-bold">
                   256-Bit SSL
                 </span>
               </h3>
-              <p className="text-[10px] text-neutral-400">
+              <p className="text-[10px] text-[#A8A6A1]">
                 订单编号：{orderNo} · 网联实时验签与双轨兜底保护
               </p>
             </div>
@@ -413,26 +413,26 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
             type="button"
             onClick={onClose}
             disabled={isProcessing}
-            className="w-7 h-7 rounded-[5px] bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer disabled:opacity-30"
+            className="w-7 h-7 rounded-[5px] bg-[#37352F] hover:bg-[#5A5854] text-[#D3D1CB] hover:text-white flex items-center justify-center transition-colors cursor-pointer disabled:opacity-30"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Amount Hero Section */}
-        <div className="p-4 sm:p-5 bg-[#fafaf8] border-b border-[#e2e2dc] text-center space-y-1">
-          <div className="text-[10.5px] text-neutral-500 font-bold uppercase tracking-wider">
+        <div className="p-4 sm:p-5 bg-[#fcfcfb] border-b border-[#e2e2dc] text-center space-y-1">
+          <div className="text-[10.5px] text-[#8A9096] font-bold uppercase tracking-wider">
             应付实缴金额 (CNY)
           </div>
-          <div className="text-3xl sm:text-4xl font-black text-neutral-950 font-mono tracking-tight">
+          <div className="text-3xl sm:text-4xl font-black text-[#001020] tabular-nums tracking-tight">
             <span className="text-xl sm:text-2xl mr-0.5">¥</span>
             {finalAmount.toFixed(2)}
           </div>
-          <div className="flex items-center justify-center gap-2 text-[10.5px] text-neutral-600 font-medium">
+          <div className="flex items-center justify-center gap-2 text-[10.5px] text-[#71767B] font-medium">
             <span>小计 ¥{subtotal.toFixed(2)}</span>
             {deliveryFee > 0 && <span>+ 配送 ¥{deliveryFee.toFixed(2)}</span>}
             {discountAmount > 0 && (
-              <span className="text-emerald-700 bg-[#eafaf1] border border-emerald-200 px-1.5 py-0.2 rounded-[5px] font-bold">
+              <span className="text-[#244c35] bg-[#eafaf1] border border-[#c4dcbc] px-1.5 py-0.2 rounded-[5px] font-bold">
                 已享立减 -¥{discountAmount.toFixed(2)}
               </span>
             )}
@@ -444,11 +444,11 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
           {/* Channel Selector */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-neutral-800 flex items-center gap-1.5">
-                <CreditCard className="w-3.5 h-3.5 text-neutral-600" />
+              <span className="text-xs font-black text-[#37352F] flex items-center gap-1.5">
+                <CreditCard className="w-3.5 h-3.5 text-[#71767B]" />
                 <span>支付渠道选择</span>
               </span>
-              <span className="text-[10px] text-neutral-500">
+              <span className="text-[10px] text-[#8A9096]">
                 支持渠道专属补贴与立减
               </span>
             </div>
@@ -471,8 +471,8 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
                       isSelected
                         ? `${opt.accentBg} ${opt.accentBorder} border-2 shadow-2xs`
                         : !isEnabled
-                        ? 'bg-neutral-100/60 border-neutral-200 opacity-60'
-                        : 'bg-white border-[#e2e2dc] hover:bg-[#f9f9f7]'
+                        ? 'bg-[#F6F6F4]/60 border-[#E2E2DF] opacity-60'
+                        : 'bg-white border-[#e2e2dc] hover:bg-[#fcfcfb]'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -481,7 +481,7 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
                         <div className="flex items-center gap-1.5">
                           <span
                             className={`text-xs font-black ${
-                              isSelected ? 'text-black' : 'text-neutral-800'
+                              isSelected ? 'text-black' : 'text-[#37352F]'
                             }`}
                           >
                             {opt.name}
@@ -490,18 +490,18 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
                             className={`text-[9.5px] px-1.5 py-0.2 rounded-[5px] font-bold ${
                               isSelected
                                 ? 'bg-black text-white'
-                                : 'bg-neutral-100 text-neutral-600'
+                                : 'bg-[#F6F6F4] text-[#71767B]'
                             }`}
                           >
                             {opt.badge}
                           </span>
                           {!isEnabled && (
-                            <span className="text-[9px] bg-red-100 text-red-700 px-1 rounded-[5px] font-bold">
+                            <span className="text-[9px] bg-[#f7dcda] text-[#881313] px-1 rounded-[5px] font-bold">
                               商户未开通
                             </span>
                           )}
                         </div>
-                        <p className="text-[10px] text-neutral-500 truncate mt-0.5">
+                        <p className="text-[10px] text-[#8A9096] truncate mt-0.5">
                           {opt.subLabel}
                         </p>
                       </div>
@@ -512,7 +512,7 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
                         className={`w-4 h-4 rounded-full border flex items-center justify-center ${
                           isSelected
                             ? 'bg-black border-black text-white'
-                            : 'border-neutral-300 bg-white'
+                            : 'border-[#D3D1CB] bg-white'
                         }`}
                       >
                         {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
@@ -528,16 +528,16 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
           <div
             className={`p-3 rounded-[5px] border text-xs space-y-2 ${
               validationResult.valid
-                ? 'bg-emerald-50/50 border-emerald-200 text-emerald-950'
-                : 'bg-red-50/60 border-red-200 text-red-950'
+                ? 'bg-[#edf3ec]/50 border-[#c4dcbc] text-[#16301f]'
+                : 'bg-[#fdf0ef]/60 border-[#f0c9c6] text-[#570c0a]'
             }`}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 font-black">
                 {validationResult.valid ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#2b593f] shrink-0" />
                 ) : (
-                  <ShieldAlert className="w-4 h-4 text-red-600 shrink-0" />
+                  <ShieldAlert className="w-4 h-4 text-[#a01616] shrink-0" />
                 )}
                 <span>
                   {validationResult.valid
@@ -546,22 +546,22 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
                 </span>
               </div>
               <span
-                className={`text-[9.5px] px-1.5 py-0.2 rounded-[5px] font-mono font-bold ${
+                className={`text-[9.5px] px-1.5 py-0.2 rounded-[5px] tabular-nums font-bold ${
                   validationResult.valid
-                    ? 'bg-emerald-100 text-emerald-800'
-                    : 'bg-red-100 text-red-800'
+                    ? 'bg-[#dfe9dc] text-[#1f4230]'
+                    : 'bg-[#f7dcda] text-[#751010]'
                 }`}
               >
                 {validationResult.channelSpecs.latencyMs}ms 握手
               </span>
             </div>
 
-            <p className="text-[10.5px] leading-relaxed text-neutral-700">
+            <p className="text-[10.5px] leading-relaxed text-[#5A5854]">
               {validationResult.details || validationResult.message}
             </p>
 
             {/* Spec strip */}
-            <div className="pt-1 border-t border-black/5 flex flex-wrap items-center justify-between gap-2 text-[10px] text-neutral-500 font-mono">
+            <div className="pt-1 border-t border-black/5 flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#8A9096] tabular-nums">
               <span>协议: {validationResult.channelSpecs.protocol}</span>
               <span>费率: {validationResult.channelSpecs.feeRate.toFixed(2)}%</span>
               <span>商户: {validationResult.channelSpecs.mchIdOrAppId}</span>
@@ -570,8 +570,8 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
 
           {/* Validation or Fallback Warning Alerts */}
           {validationError && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-800 text-xs flex items-start gap-2">
-              <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+            <div className="p-3 bg-[#fdf0ef] border border-[#f0c9c6] rounded-xl text-[#751010] text-xs flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 text-[#a01616] shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <p className="font-bold">{validationError}</p>
                 {validationResult.recommendedFallbackChannel && (
@@ -583,7 +583,7 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
                         setValidationError(null);
                       }
                     }}
-                    className="text-[11px] font-bold text-red-700 underline cursor-pointer hover:text-red-900"
+                    className="text-[11px] font-bold text-[#881313] underline cursor-pointer hover:text-[#66100d]"
                   >
                     点击切换至推荐渠道 (
                     {validationResult.recommendedFallbackChannel === 'wechat'
@@ -597,12 +597,12 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
           )}
 
           {fallbackWarning && (
-            <div className="p-3 bg-amber-50 border border-amber-300 rounded-xl text-amber-900 text-xs space-y-2">
+            <div className="p-3 bg-[#fdf6e3] border border-[#dcbd7e] rounded-xl text-[#6b3900] text-xs space-y-2">
               <div className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <AlertTriangle className="w-4 h-4 text-[#a85b00] shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <p className="font-bold">支付网关响应延迟 (兜底模式就绪)</p>
-                  <p className="text-[10.5px] leading-relaxed text-amber-800">
+                  <p className="text-[10.5px] leading-relaxed text-[#7a4200]">
                     {fallbackWarning}
                   </p>
                 </div>
@@ -610,7 +610,7 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
               <button
                 type="button"
                 onClick={handleForceFallbackEscrowPay}
-                className="w-full py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center justify-center gap-1.5 transition"
+                className="w-full py-2 bg-[#a85b00] hover:bg-[#8f4d00] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center justify-center gap-1.5 transition"
               >
                 <Zap className="w-3.5 h-3.5" />
                 <span>启用离线凭据承保（立即通知餐车出单）</span>
@@ -619,16 +619,16 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
           )}
 
           {/* Security & Idempotency Proof Badge */}
-          <div className="p-2.5 bg-neutral-100/70 rounded-xl border border-neutral-200 text-[10.5px] text-neutral-600 space-y-1">
-            <div className="flex items-center justify-between font-mono text-[9.5px]">
-              <span className="text-neutral-500">防重放幂等凭证:</span>
-              <span className="font-bold text-neutral-800 truncate max-w-[220px]">
+          <div className="p-2.5 bg-[#F6F6F4]/70 rounded-xl border border-[#E2E2DF] text-[10.5px] text-[#71767B] space-y-1">
+            <div className="flex items-center justify-between tabular-nums text-[9.5px]">
+              <span className="text-[#8A9096]">防重放幂等凭证:</span>
+              <span className="font-bold text-[#37352F] truncate max-w-[220px]">
                 {validationResult.securityToken}
               </span>
             </div>
-            <div className="flex items-center justify-between text-[9.5px] text-neutral-500">
+            <div className="flex items-center justify-between text-[9.5px] text-[#8A9096]">
               <span>履约保全:</span>
-              <span className="text-emerald-700 font-bold">
+              <span className="text-[#244c35] font-bold">
                 黑曜石双轨对账账本 · 离线不可抵赖
               </span>
             </div>
@@ -643,9 +643,9 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
             onClick={handleConfirmPay}
             className={`w-full py-3 rounded-[5px] font-black text-sm flex items-center justify-center gap-2 shadow-xs transition cursor-pointer active:scale-98 ${
               isProcessing
-                ? 'bg-neutral-800 text-white cursor-wait'
+                ? 'bg-[#37352F] text-white cursor-wait'
                 : !validationResult.valid
-                ? 'bg-neutral-300 text-neutral-500 cursor-not-allowed'
+                ? 'bg-[#D3D1CB] text-[#8A9096] cursor-not-allowed'
                 : 'bg-[#1a1a17] hover:bg-black text-white'
             }`}
           >
@@ -664,16 +664,16 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
               </div>
             ) : (
               <>
-                <Lock className="w-4 h-4 text-emerald-400" />
+                <Lock className="w-4 h-4 text-[#7fae76]" />
                 <span>确认支付 ¥{finalAmount.toFixed(2)}</span>
                 <ArrowRight className="w-4 h-4 ml-0.5" />
               </>
             )}
           </button>
 
-          <div className="flex items-center justify-center gap-3 text-[10px] text-neutral-500">
+          <div className="flex items-center justify-center gap-3 text-[10px] text-[#8A9096]">
             <span className="flex items-center gap-1">
-              <ShieldCheck className="w-3 h-3 text-emerald-600" />
+              <ShieldCheck className="w-3 h-3 text-[#2b593f]" />
               中国人民银行数币与网联清算合规
             </span>
             <span>·</span>
@@ -714,39 +714,39 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
 
             {/* 付款信息 */}
             <div className="px-5 pt-5 pb-4 text-center space-y-1.5 bg-white">
-              <p className="text-[10.5px] text-neutral-500 font-medium">
+              <p className="text-[10.5px] text-[#8A9096] font-medium">
                 向商户「黑曜石餐车」付款
               </p>
-              <div className="text-3xl font-black text-neutral-950 tracking-tight">
+              <div className="text-3xl font-black text-[#001020] tracking-tight">
                 <span className="text-xl mr-0.5">¥</span>
                 {finalAmount.toFixed(2)}
               </div>
-              <div className="flex items-center justify-center gap-1.5 text-[10.5px] text-neutral-500 pt-1">
+              <div className="flex items-center justify-center gap-1.5 text-[10.5px] text-[#8A9096] pt-1">
                 <span>支付方式</span>
-                <span className="font-bold text-neutral-800">
+                <span className="font-bold text-[#37352F]">
                   {currentChannelOption.name}
                 </span>
-                <ChevronRight className="w-3 h-3 text-neutral-400" />
+                <ChevronRight className="w-3 h-3 text-[#A8A6A1]" />
               </div>
-              <p className="text-[9.5px] text-neutral-400 font-mono pt-1">
+              <p className="text-[9.5px] text-[#A8A6A1] tabular-nums pt-1">
                 订单号 {orderNo}
               </p>
 
               {/* 真实动态扫码收款码展示 (支持手机直接扫码) */}
               {cloudPayResult?.qrDisplayUrl && (
                 <div className="pt-2 flex flex-col items-center justify-center">
-                  <div className="p-2 bg-white rounded-[5px] border border-neutral-200 shadow-2xs inline-block">
+                  <div className="p-2 bg-white rounded-[5px] border border-[#E2E2DF] shadow-2xs inline-block">
                     <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                       src={cloudPayResult.qrDisplayUrl}
                       alt="动态收款二维码"
                       className="w-36 h-36 mx-auto rounded-[5px]"
                     />
                   </div>
-                  <span className="text-[10px] font-bold text-neutral-600 mt-1.5 flex items-center gap-1">
-                    <QrCode className="w-3.5 h-3.5 text-neutral-500" />
+                  <span className="text-[10px] font-bold text-[#71767B] mt-1.5 flex items-center gap-1">
+                    <QrCode className="w-3.5 h-3.5 text-[#8A9096]" />
                     <span>支持打开手机直接扫码付</span>
                   </span>
-                  <span className="text-[9px] text-neutral-400 font-mono">
+                  <span className="text-[9px] text-[#A8A6A1] tabular-nums">
                     流水号: {cloudPayResult.outTradeNo}
                   </span>
                 </div>
@@ -755,7 +755,7 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
 
             {/* 操作区 */}
             {payStage === 'awaiting_user' ? (
-              <div className="px-5 pb-6 pt-2 space-y-2.5 bg-neutral-50 border-t border-neutral-100">
+              <div className="px-5 pb-6 pt-2 space-y-2.5 bg-[#FCFCFB] border-t border-[#F6F6F4]">
                 <button
                   type="button"
                   onClick={handleChannelPay}
@@ -768,21 +768,21 @@ export const PaymentConfirmCashierModal: React.FC<PaymentConfirmCashierModalProp
                 <button
                   type="button"
                   onClick={handleCancelChannelPay}
-                  className="w-full py-2.5 rounded-[5px] bg-white border border-neutral-200 text-neutral-600 text-xs font-bold hover:bg-neutral-100 transition cursor-pointer"
+                  className="w-full py-2.5 rounded-[5px] bg-white border border-[#E2E2DF] text-[#71767B] text-xs font-bold hover:bg-[#F6F6F4] transition cursor-pointer"
                 >
                   暂不支付（订单保持待支付）
                 </button>
-                <p className="text-[9.5px] text-neutral-400 text-center leading-relaxed">
+                <p className="text-[9.5px] text-[#A8A6A1] text-center leading-relaxed">
                   已跳转至{channelBrand[selectedChannel]?.name || '渠道'}收款台，请在此完成付款。系统将在付款后自动回查支付状态，验证通过方视为支付成功。
                 </p>
               </div>
             ) : (
-              <div className="px-5 pb-7 pt-4 space-y-3 bg-neutral-50 border-t border-neutral-100 text-center">
-                <div className="flex items-center justify-center gap-2 text-xs font-bold text-neutral-800">
-                  <span className="w-4 h-4 border-2 border-neutral-200 border-t-neutral-700 rounded-full animate-spin" />
+              <div className="px-5 pb-7 pt-4 space-y-3 bg-[#FCFCFB] border-t border-[#F6F6F4] text-center">
+                <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#37352F]">
+                  <span className="w-4 h-4 border-2 border-[#E2E2DF] border-t-[#5A5854] rounded-full animate-spin" />
                   <span>正在验证支付状态，请勿关闭…</span>
                 </div>
-                <p className="text-[10px] text-neutral-500 leading-relaxed">
+                <p className="text-[10px] text-[#8A9096] leading-relaxed">
                   正在向{channelBrand[selectedChannel]?.name || '渠道'}网关查询订单收款结果（防重放校验 · 网联对账回查），验证通过后才会通知餐出餐。
                 </p>
               </div>

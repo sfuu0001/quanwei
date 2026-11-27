@@ -133,12 +133,12 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
   // 档口徽标样式
   const stationBadgeClass = useMemo(() => {
     if (stationInfo.tone === 'blue') {
-      return 'bg-[#e0f2fe] text-[#0369a1] border border-[#bae6fd]';
+      return 'bg-[#eef3fa] text-[#35404e] border border-[#c9d8ec]';
     }
     if (stationInfo.tone === 'orange') {
-      return 'bg-[#ffedd5] text-[#c2410c] border border-[#fed7aa]';
+      return 'bg-[#fdf6e3] text-[#8f4d00] border border-[#f7e9c9]';
     }
-    return 'bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0]';
+    return 'bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc]';
   }, [stationInfo.tone]);
 
   // 第二行状态描述文本 (严格不折行)
@@ -356,8 +356,8 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
           onClick={handleServeAction}
           className={`flex-1 flex flex-col items-center justify-center font-bold text-white transition-all cursor-pointer active:brightness-90 ${
             isServed
-              ? 'bg-[#059669] hover:bg-[#047857]'
-              : 'bg-[#006494] hover:bg-[#005580]'
+              ? 'bg-[#2b593f] hover:bg-[#244c35]'
+              : 'bg-[#3f4a5b] hover:bg-[#005580]'
           }`}
           title={isServed ? '点击撤销已就席' : '划齐上桌并标记送达'}
         >
@@ -373,7 +373,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
         <button
           type="button"
           onClick={handleExpediteAction}
-          className="flex-1 bg-[#ea580c] hover:bg-[#c2410c] text-white flex flex-col items-center justify-center font-bold transition-all cursor-pointer active:brightness-90 px-1"
+          className="flex-1 bg-[#a85b00] hover:bg-[#8f4d00] text-white flex flex-col items-center justify-center font-bold transition-all cursor-pointer active:brightness-90 px-1"
           title="向后厨档口发送加急催单"
         >
           <div className="flex items-center gap-0.5">
@@ -399,14 +399,14 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
         }}
         className={`relative z-10 w-full border border-[#E2E2DF]/90 rounded-[6px] px-2.5 py-2 flex items-center justify-between gap-2 cursor-pointer transition-colors ${
           isServed
-            ? 'bg-[#ecfdf5]'
+            ? 'bg-[#edf3ec]'
             : isStruck
-            ? 'bg-[#f8fafc]'
+            ? 'bg-[#fcfcfb]'
             : isDone
             ? 'bg-white'
             : isKitchen
             ? 'bg-white'
-            : 'bg-[#fafaf9]'
+            : 'bg-[#fcfcfb]'
         }`}
       >
         {/* 左侧菜品核心信息（严格禁止任何折行） */}
@@ -417,10 +417,10 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
             <span
               className={`tabular-nums font-bold tabular-nums shrink-0 ${
                 squeezeTier === 'dense'
-                  ? 'text-[10px] text-[#A8A6A1]'
+                  ? 'text-[10px] text-[#8a9096]'
                   : squeezeTier === 'compact'
-                  ? 'text-[11px] text-[#64748b]'
-                  : 'text-[12px] text-[#64748b]'
+                  ? 'text-[11px] text-[#71767b]'
+                  : 'text-[12px] text-[#71767b]'
               }`}
             >
               <CashRegisterTicker value={indexLabel} />
@@ -432,18 +432,18 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
                 squeezeTier === 'dense' ? 'w-1.5 h-1.5' : 'w-2 h-2'
               } ${
                 isServed
-                  ? 'bg-[#10b981] animate-idle-halo'
+                  ? 'bg-[#2b593f] animate-idle-halo'
                   : isStruck
-                  ? 'bg-[#94a3b8]'
+                  ? 'bg-[#8a9096]'
                   : isDone
-                  ? 'bg-[#10b981] animate-idle-halo'
+                  ? 'bg-[#2b593f] animate-idle-halo'
                   : localRushCount > 0
-                  ? 'bg-[#ea580c] animate-ready-ring'
+                  ? 'bg-[#a85b00] animate-ready-ring'
                   : isKitchen
-                  ? 'bg-[#0284c7] animate-making-halo'
+                  ? 'bg-[#3f4a5b] animate-making-halo'
                   : isPending
-                  ? 'bg-[#d97706] animate-pulse'
-                  : 'bg-[#ea580c] animate-ready-ring'
+                  ? 'bg-[#c26d00] animate-pulse'
+                  : 'bg-[#a85b00] animate-ready-ring'
               }`}
             />
 
@@ -470,8 +470,8 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
                 isServed
                   ? 'text-[#1f4230] kds-strike-line'
                   : isStruck
-                  ? 'text-[#A8A6A1] line-through kds-strike-line'
-                  : 'text-[#0f172a] group-hover:text-[#006494]'
+                  ? 'text-[#8a9096] line-through kds-strike-line'
+                  : 'text-[#111827] group-hover:text-[#3f4a5b]'
               }`}
             >
               {item.name}
@@ -484,7 +484,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
                   ? 'text-[10.5px] text-[#8A9096]'
                   : squeezeTier === 'compact'
                   ? 'text-[11px] text-[#71767B]'
-                  : 'text-[12px] text-[#475569]'
+                  : 'text-[12px] text-[#5a5854]'
               }`}
             >
               <CashRegisterTicker value={`x${item.quantity}`} />
@@ -492,7 +492,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
 
             {/* 6. 核心：常驻催单次数徽标 (客催 N 次，水平端正无倾斜) */}
             {localRushCount > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full bg-[#ea580c] text-white text-[9px] font-bold leading-none shrink-0 inline-flex items-center gap-0.5 transform-none rotate-0">
+              <span className="px-1.5 py-0.5 rounded-full bg-[#a85b00] text-white text-[9px] font-bold leading-none shrink-0 inline-flex items-center gap-0.5 transform-none rotate-0">
                 <span className="material-symbols-outlined text-[11px] animate-flame-flicker">
                   local_fire_department
                 </span>
@@ -527,19 +527,19 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
             }`}
           >
             {isServed ? (
-              <span className="text-[#059669] font-bold flex items-center gap-1 truncate whitespace-nowrap min-w-0">
+              <span className="text-[#2b593f] font-bold flex items-center gap-1 truncate whitespace-nowrap min-w-0">
                 <span className="material-symbols-outlined text-[12px] shrink-0 animate-done-burst">
                   done_all
                 </span>
                 <span className="truncate whitespace-nowrap">{statusLineText}</span>
               </span>
             ) : isStruck ? (
-              <span className="text-[#A8A6A1] flex items-center gap-1 truncate whitespace-nowrap min-w-0">
+              <span className="text-[#8a9096] flex items-center gap-1 truncate whitespace-nowrap min-w-0">
                 <span className="material-symbols-outlined text-[12px] shrink-0">cancel</span>
                 <span className="truncate whitespace-nowrap">{statusLineText}</span>
               </span>
             ) : isDone ? (
-              <span className="text-[#059669] font-semibold flex items-center gap-1 truncate whitespace-nowrap min-w-0">
+              <span className="text-[#2b593f] font-semibold flex items-center gap-1 truncate whitespace-nowrap min-w-0">
                 <span className="material-symbols-outlined text-[12px] shrink-0 animate-done-burst">
                   done_all
                 </span>
@@ -548,7 +548,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
             ) : isKitchen ? (
               <span
                 className={`font-semibold flex items-center gap-1 truncate whitespace-nowrap min-w-0 ${
-                  localRushCount > 0 ? 'text-[#ea580c]' : 'text-[#0369a1]'
+                  localRushCount > 0 ? 'text-[#a85b00]' : 'text-[#35404e]'
                 }`}
               >
                 <span className="material-symbols-outlined text-[12px] shrink-0">
@@ -570,7 +570,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
 
             {/* 温控标签 */}
             {squeezeTier !== 'dense' && !isStruck && !isServed && isKitchen && (
-              <span className="tabular-nums text-[9.5px] text-[#006494] bg-[#e0f2fe] px-1 py-0.2 rounded shrink-0 whitespace-nowrap">
+              <span className="tabular-nums text-[9.5px] text-[#3f4a5b] bg-[#eef3fa] px-1 py-0.2 rounded shrink-0 whitespace-nowrap">
                 温控 55°C
               </span>
             )}
@@ -580,7 +580,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
         {/* 右侧：单项就席/状态指示器 (完全移除右滑按钮，极简自然) */}
         <div className="shrink-0 flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
           {isServed ? (
-            <span className="h-6 px-2 rounded-full bg-[#ecfdf5] border border-[#a7f3d0] text-[#059669] text-[10.5px] font-bold flex items-center gap-0.5 whitespace-nowrap shadow-2xs">
+            <span className="h-6 px-2 rounded-full bg-[#edf3ec] border border-[#c4dcbc] text-[#2b593f] text-[10.5px] font-bold flex items-center gap-0.5 whitespace-nowrap shadow-2xs">
               <span className="material-symbols-outlined text-[12px] animate-done-burst">
                 check_circle
               </span>
@@ -594,7 +594,7 @@ export const OmniDishCard: React.FC<OmniDishCardProps> = ({
           ) : (
             <span
               className={`tabular-nums font-bold text-[11px] ${
-                item.price ? 'text-[#0f172a]' : 'text-[#A8A6A1]'
+                item.price ? 'text-[#111827]' : 'text-[#8a9096]'
               }`}
             >
               {item.price ? `¥${item.price}` : ''}

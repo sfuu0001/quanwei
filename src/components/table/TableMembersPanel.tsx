@@ -117,7 +117,7 @@ export function TableMembersPanel({ open, onClose, showToast }: TableMembersPane
                   >
                     <div className="flex items-center gap-2 mb-2">
                       <span className={`w-2 h-2 rounded-full ${dot.cls}`} aria-label={dot.label} />
-                      <span className="font-mono text-sm font-medium text-text-prominent">
+                      <span className="tabular-nums text-sm font-medium text-text-prominent">
                         {p.maskedId}
                       </span>
                       {isSelf && (

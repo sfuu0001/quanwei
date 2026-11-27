@@ -73,7 +73,7 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
     generateQrCodeDataUrl(generatedUrl, {
       width: 380,
       margin: 2,
-      darkColor: actionType === 'quick_pay' ? '#0f172a' : '#1e293b',
+      darkColor: actionType === 'quick_pay' ? '#111827' : '#1a1a17',
       lightColor: '#ffffff'
     })
       .then((dataUrl) => {
@@ -129,19 +129,19 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
     <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-fade-in">
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl border border-neutral-200 flex flex-col max-h-[92vh]"
+        className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl border border-[#E2E2DF] flex flex-col max-h-[92vh]"
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-neutral-100 flex items-center justify-between bg-neutral-50/70">
+        <div className="px-5 py-4 border-b border-[#F6F6F4] flex items-center justify-between bg-[#FCFCFB]/70">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-xl bg-orange-500/10 text-orange-600 flex items-center justify-center font-mono">
+            <div className="w-8 h-8 rounded-xl bg-[#c26d00]/10 text-[#a85b00] flex items-center justify-center tabular-nums">
               <QrCode className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-neutral-900 tracking-tight">
+              <h2 className="text-sm font-bold text-[#111827] tracking-tight">
                 菜品专属二维码（单点/直付）
               </h2>
-              <p className="text-[11px] text-neutral-500">
+              <p className="text-[11px] text-[#8A9096]">
                 真实标准 QR Code · 任意扫码工具即扫即入
               </p>
             </div>
@@ -149,7 +149,7 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-7 h-7 rounded-full bg-neutral-200/60 hover:bg-neutral-200 text-neutral-600 flex items-center justify-center transition cursor-pointer"
+            className="w-7 h-7 rounded-full bg-[#E2E2DF]/60 hover:bg-[#E2E2DF] text-[#71767B] flex items-center justify-center transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -158,22 +158,22 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
         {/* Content */}
         <div className="p-5 overflow-y-auto space-y-4">
           {/* Dish Basic Info */}
-          <div className="flex items-center space-x-3 p-3 rounded-xl bg-neutral-50 border border-neutral-100">
+          <div className="flex items-center space-x-3 p-3 rounded-xl bg-[#FCFCFB] border border-[#F6F6F4]">
             <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
               src={dish.imageUrl}
               alt={dish.name}
-              className="w-12 h-12 rounded-lg object-cover border border-neutral-200 shrink-0"
+              className="w-12 h-12 rounded-lg object-cover border border-[#E2E2DF] shrink-0"
             />
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold text-neutral-900 truncate">
+                <h3 className="text-xs font-bold text-[#111827] truncate">
                   {dish.name}
                 </h3>
-                <span className="text-xs font-extrabold text-orange-600 font-mono">
+                <span className="text-xs font-extrabold text-[#a85b00] tabular-nums">
                   ¥{effectivePrice}
                 </span>
               </div>
-              <p className="text-[11px] text-neutral-500 truncate mt-0.5">
+              <p className="text-[11px] text-[#8A9096] truncate mt-0.5">
                 {dish.category} · {activeVariant ? `规格: ${activeVariant.name}` : '标准规格'}
               </p>
             </div>
@@ -181,7 +181,7 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
 
           {/* Action Mode Toggle */}
           <div>
-            <label className="block text-[11px] font-bold text-neutral-700 mb-1.5">
+            <label className="block text-[11px] font-bold text-[#5A5854] mb-1.5">
               扫码执行动作引擎配置
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -190,8 +190,8 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
                 onClick={() => setActionType('add_to_cart')}
                 className={`py-2 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center space-x-1.5 transition cursor-pointer ${
                   actionType === 'add_to_cart'
-                    ? 'border-orange-500 bg-orange-50/80 text-orange-700 shadow-2xs'
-                    : 'border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50'
+                    ? 'border-[#c26d00] bg-[#fdf6e3]/80 text-[#8f4d00] shadow-2xs'
+                    : 'border-[#E2E2DF] bg-white text-[#71767B] hover:bg-[#FCFCFB]'
                 }`}
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
@@ -203,11 +203,11 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
                 onClick={() => setActionType('quick_pay')}
                 className={`py-2 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center space-x-1.5 transition cursor-pointer ${
                   actionType === 'quick_pay'
-                    ? 'border-neutral-900 bg-neutral-900 text-white shadow-2xs'
-                    : 'border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50'
+                    ? 'border-[#111827] bg-[#111827] text-white shadow-2xs'
+                    : 'border-[#E2E2DF] bg-white text-[#71767B] hover:bg-[#FCFCFB]'
                 }`}
               >
-                <Zap className="w-3.5 h-3.5 text-amber-400" />
+                <Zap className="w-3.5 h-3.5 text-[#c99b3a]" />
                 <span>自动扫码跳转直接支付</span>
               </button>
             </div>
@@ -216,9 +216,9 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
           {/* Variants Selector (if any) */}
           {dish.variants && dish.variants.length > 0 && (
             <div>
-              <label className="block text-[11px] font-bold text-neutral-700 mb-1.5 flex items-center justify-between">
+              <label className="block text-[11px] font-bold text-[#5A5854] mb-1.5 flex items-center justify-between">
                 <span>绑定特定菜品规格</span>
-                <span className="text-neutral-400 font-normal">扫码直接选定该规格</span>
+                <span className="text-[#A8A6A1] font-normal">扫码直接选定该规格</span>
               </label>
               <div className="flex flex-wrap gap-1.5">
                 <button
@@ -226,8 +226,8 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
                   onClick={() => setSelectedVariantId('')}
                   className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition cursor-pointer ${
                     !selectedVariantId
-                      ? 'border-neutral-900 bg-neutral-900 text-white'
-                      : 'border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50'
+                      ? 'border-[#111827] bg-[#111827] text-white'
+                      : 'border-[#E2E2DF] bg-white text-[#5A5854] hover:bg-[#FCFCFB]'
                   }`}
                 >
                   默认标准
@@ -239,8 +239,8 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
                     onClick={() => setSelectedVariantId(variant.id)}
                     className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition cursor-pointer ${
                       selectedVariantId === variant.id
-                        ? 'border-neutral-900 bg-neutral-900 text-white'
-                        : 'border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50'
+                        ? 'border-[#111827] bg-[#111827] text-white'
+                        : 'border-[#E2E2DF] bg-white text-[#5A5854] hover:bg-[#FCFCFB]'
                     }`}
                   >
                     {variant.name} (¥{variant.price})
@@ -251,21 +251,21 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
           )}
 
           {/* Quantity Selector */}
-          <div className="flex items-center justify-between bg-neutral-50 p-2.5 rounded-xl border border-neutral-100">
-            <span className="text-xs font-medium text-neutral-700">扫单码默认加购份数</span>
+          <div className="flex items-center justify-between bg-[#FCFCFB] p-2.5 rounded-xl border border-[#F6F6F4]">
+            <span className="text-xs font-medium text-[#5A5854]">扫单码默认加购份数</span>
             <div className="flex items-center space-x-2">
               <button
                 type="button"
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                className="w-6 h-6 rounded-md bg-white border border-neutral-200 flex items-center justify-center text-xs text-neutral-700 hover:bg-neutral-100 cursor-pointer"
+                className="w-6 h-6 rounded-md bg-white border border-[#E2E2DF] flex items-center justify-center text-xs text-[#5A5854] hover:bg-[#F6F6F4] cursor-pointer"
               >
                 -
               </button>
-              <span className="text-xs font-bold font-mono px-1.5">{quantity}</span>
+              <span className="text-xs font-bold tabular-nums px-1.5">{quantity}</span>
               <button
                 type="button"
                 onClick={() => setQuantity(quantity + 1)}
-                className="w-6 h-6 rounded-md bg-white border border-neutral-200 flex items-center justify-center text-xs text-neutral-700 hover:bg-neutral-100 cursor-pointer"
+                className="w-6 h-6 rounded-md bg-white border border-[#E2E2DF] flex items-center justify-center text-xs text-[#5A5854] hover:bg-[#F6F6F4] cursor-pointer"
               >
                 +
               </button>
@@ -273,9 +273,9 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
           </div>
 
           {/* Real QR Code Display */}
-          <div className="flex flex-col items-center justify-center p-4 bg-white border border-neutral-200 rounded-2xl shadow-xs relative">
+          <div className="flex flex-col items-center justify-center p-4 bg-white border border-[#E2E2DF] rounded-2xl shadow-xs relative">
             {isGenerating ? (
-              <div className="w-56 h-56 flex items-center justify-center text-xs text-neutral-400">
+              <div className="w-56 h-56 flex items-center justify-center text-xs text-[#A8A6A1]">
                 生成高精度二维码中...
               </div>
             ) : qrDataUrl ? (
@@ -286,17 +286,17 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
                   className="w-52 h-52 object-contain rounded-lg p-1 bg-white"
                 />
                 <div className="absolute inset-x-0 bottom-1 text-center">
-                  <span className="text-[10px] font-bold bg-white/95 px-2 py-0.5 rounded-full border border-neutral-200 text-neutral-700 shadow-xs">
+                  <span className="text-[10px] font-bold bg-white/95 px-2 py-0.5 rounded-full border border-[#E2E2DF] text-[#5A5854] shadow-xs">
                     {actionType === 'add_to_cart' ? '🛒 扫码自动加购' : '⚡ 扫码秒速直付'}
                   </span>
                 </div>
               </div>
             ) : (
-              <div className="w-56 h-56 flex items-center justify-center text-xs text-red-500">
+              <div className="w-56 h-56 flex items-center justify-center text-xs text-[#ba1a1a]">
                 二维码生成失败
               </div>
             )}
-            <p className="text-[10.5px] text-neutral-400 mt-2 font-mono text-center max-w-[280px] truncate">
+            <p className="text-[10.5px] text-[#A8A6A1] mt-2 tabular-nums text-center max-w-[280px] truncate">
               {qrUrl}
             </p>
           </div>
@@ -306,16 +306,16 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
             <button
               type="button"
               onClick={handleCopyLink}
-              className="py-2 px-3 rounded-xl border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-50 flex items-center justify-center space-x-1.5 transition cursor-pointer"
+              className="py-2 px-3 rounded-xl border border-[#E2E2DF] text-xs font-medium text-[#5A5854] hover:bg-[#FCFCFB] flex items-center justify-center space-x-1.5 transition cursor-pointer"
             >
               {isCopied ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-600" />
-                  <span className="text-emerald-600 font-bold">已复制链接</span>
+                  <Check className="w-3.5 h-3.5 text-[#2b593f]" />
+                  <span className="text-[#2b593f] font-bold">已复制链接</span>
                 </>
               ) : (
                 <>
-                  <Copy className="w-3.5 h-3.5 text-neutral-500" />
+                  <Copy className="w-3.5 h-3.5 text-[#8A9096]" />
                   <span>复制点餐直链</span>
                 </>
               )}
@@ -324,9 +324,9 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
             <button
               type="button"
               onClick={handleDownloadQr}
-              className="py-2 px-3 rounded-xl border border-neutral-200 text-xs font-medium text-neutral-700 hover:bg-neutral-50 flex items-center justify-center space-x-1.5 transition cursor-pointer"
+              className="py-2 px-3 rounded-xl border border-[#E2E2DF] text-xs font-medium text-[#5A5854] hover:bg-[#FCFCFB] flex items-center justify-center space-x-1.5 transition cursor-pointer"
             >
-              <Download className="w-3.5 h-3.5 text-neutral-500" />
+              <Download className="w-3.5 h-3.5 text-[#8A9096]" />
               <span>下载二维码图片</span>
             </button>
           </div>
@@ -337,11 +337,11 @@ export const DishQrCodeModal: React.FC<DishQrCodeModalProps> = ({
             onClick={handleSimulateScan}
             className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2 shadow-xs cursor-pointer ${
               actionType === 'quick_pay'
-                ? 'bg-neutral-900 hover:bg-black text-white'
-                : 'bg-orange-500 hover:bg-orange-600 text-white'
+                ? 'bg-[#111827] hover:bg-black text-white'
+                : 'bg-[#c26d00] hover:bg-[#a85b00] text-white'
             }`}
           >
-            <Sparkles className="w-4 h-4 text-amber-300" />
+            <Sparkles className="w-4 h-4 text-[#dcbd7e]" />
             <span>
               {actionType === 'quick_pay'
                 ? '立即触发测试：扫码秒速跳转直接支付'

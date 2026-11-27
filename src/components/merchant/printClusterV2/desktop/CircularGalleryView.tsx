@@ -124,8 +124,8 @@ const STATUS_META: Record<PrinterNode['status'], StatusMeta> = {
   },
   GAP_LOCKED: {
     text: '标定锁定',
-    dot: 'bg-[#006494]',
-    pill: 'bg-[#eef3fa] text-[#006494] border-[#c9d8ec]',
+    dot: 'bg-[#3f4a5b]',
+    pill: 'bg-[#eef3fa] text-[#3f4a5b] border-[#c9d8ec]',
     face: 'border-[#c9d8ec]/80 bg-[#eef3fa]/30',
   },
   OFFLINE: {
@@ -175,7 +175,7 @@ const TELEMETRY_LABELS: Record<PrinterNode['type'], [string, string, string, str
 /** 中心焦点卡动作带（DM-UR-2026-004 §五.2：仅在居中卡片开放完整硬件操作） */
 const CARD_ACTIONS: { key: GalleryAction; label: string; icon: LucideIcon; tone: string }[] = [
   { key: 'printTest', label: '测试出单', icon: ReceiptText, tone: 'text-[#2b593f]' },
-  { key: 'resetCutter', label: '切刀复位', icon: Scissors, tone: 'text-[#006494]' },
+  { key: 'resetCutter', label: '切刀复位', icon: Scissors, tone: 'text-[#3f4a5b]' },
   { key: 'feedPaper', label: '进纸 5mm', icon: FileText, tone: 'text-[#1a4d88]' },
   { key: 'silenceBuzzer', label: '蜂鸣静音', icon: BellOff, tone: 'text-[#a85b00]' },
 ];
@@ -314,7 +314,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({ node, focused, onAction }) =>
           <div className="mt-1 h-1.5 w-full bg-[#F6F6F4] rounded-full overflow-hidden">
             <div
               className={`h-full rounded-full transition duration-500 ${
-                node.status === 'LOW_PAPER' ? 'bg-[#c26d00]' : 'bg-[#006494]'
+                node.status === 'LOW_PAPER' ? 'bg-[#c26d00]' : 'bg-[#3f4a5b]'
               }`}
               style={{ width: `${paperPercent}%` }}
             />
@@ -405,7 +405,7 @@ const TuningSlider: React.FC<TuningSliderProps> = ({
         title={`${label} ${display}`}
         onChange={(e) => onChange(parseFloat(e.target.value))}
         style={{ fontSize: '16px' }}
-        className="w-full h-8 accent-[#006494] cursor-pointer touch-manipulation"
+        className="w-full h-8 accent-[#3f4a5b] cursor-pointer touch-manipulation"
       />
       <span className="text-[11px] font-bold text-[#111827] tabular-nums w-9 text-right shrink-0">
         {display}
@@ -631,7 +631,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative w-full select-none rounded-[3px] border border-[#E2E2DF] bg-[#f4f4f2] overflow-hidden touch-manipulation"
+      className="relative w-full select-none rounded-[3px] border border-[#E2E2DF] bg-[#f6f6f4] overflow-hidden touch-manipulation"
       role="region"
       aria-label="档口打印集群 · 横向 3D 焦点画廊"
     >
@@ -684,7 +684,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
         onKeyDown={handleKeyDown}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
-        className="relative w-full h-[480px] overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[#006494]/30"
+        className="relative w-full h-[480px] overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[#3f4a5b]/30"
       >
         <div className="relative mx-auto w-full max-w-[1300px] h-full" style={{ perspective: '1100px' }}>
           {total === 0 ? (
@@ -757,7 +757,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
                   style={isCenter ? centerLayerStyle : peripheralLayerStyle}
                   className={`absolute top-4 left-0 right-0 mx-auto w-[92%] sm:w-[440px] ${
                     isCenter
-                      ? 'cursor-default ring-2 ring-[#006494]/20 shadow-2xl'
+                      ? 'cursor-default ring-2 ring-[#3f4a5b]/20 shadow-2xl'
                       : 'cursor-pointer shadow-md transform-gpu will-change-transform'
                   }`}
                 >
@@ -771,7 +771,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
 
                   {/* 焦点徽章：仅居中卡片 */}
                   {isCenter && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-40 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#006494] border border-white/20 text-white text-[10px] font-bold shadow-md whitespace-nowrap">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-40 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#3f4a5b] border border-white/20 text-white text-[10px] font-bold shadow-md whitespace-nowrap">
                       <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                       焦点调度中枢 · 节点聚焦
                     </div>
@@ -834,7 +834,7 @@ export const CircularGalleryView: React.FC<CircularGalleryViewProps> = ({
               title={`聚焦到 ${node.name}`}
               className={`shrink-0 transition duration-slow cursor-pointer ${
                 idx === activeIndex
-                  ? 'w-7 h-2.5 rounded-full bg-[#006494] shadow-xs'
+                  ? 'w-7 h-2.5 rounded-full bg-[#3f4a5b] shadow-xs'
                   : 'w-2.5 h-2.5 rounded-full bg-[#E2E2DF] hover:bg-[#8A9096]'
               }`}
             />

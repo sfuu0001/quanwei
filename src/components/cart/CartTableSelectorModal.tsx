@@ -72,14 +72,14 @@ export const CartTableSelectorModal: React.FC<CartTableSelectorModalProps> = ({
       <div className="sheet-panel-enter w-full max-w-[430px] bg-white/92 backdrop-blur-xl rounded-t-3xl sm:rounded-2xl border border-black/[0.08] shadow-[0_24px_56px_-16px_rgba(20,20,19,0.28)] overflow-hidden flex flex-col max-h-[88vh]">
         <div className="px-4 py-3 border-b border-black/[0.06] flex items-center justify-between gap-2 bg-white/60">
           <div className="flex items-center gap-2">
-            <QrCode className="w-4 h-4 text-emerald-700" />
+            <QrCode className="w-4 h-4 text-[#244c35]" />
             <h3 className="text-sm font-black text-[#141413]">堂食选桌与人数确认</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="关闭选桌弹层"
-            className="w-8 h-8 rounded-xl hover:bg-[#f4f4f5] flex items-center justify-center text-neutral-500 cursor-pointer transition"
+            className="w-8 h-8 rounded-xl hover:bg-[#f4f4f5] flex items-center justify-center text-[#8A9096] cursor-pointer transition"
           >
             <X className="w-4 h-4" />
           </button>
@@ -97,22 +97,22 @@ export const CartTableSelectorModal: React.FC<CartTableSelectorModalProps> = ({
                   setErrorMsg('');
                 }}
                 placeholder="扫码或输入桌面短码 (如 A1-8F3K / B1)"
-                className="flex-1 h-10 px-3 rounded-xl border border-black/[0.08] bg-[#f5f5f5]/90 focus:bg-white focus:border-emerald-600 text-xs uppercase outline-none transition"
+                className="flex-1 h-10 px-3 rounded-xl border border-black/[0.08] bg-[#f5f5f5]/90 focus:bg-white focus:border-[#2b593f] text-xs uppercase outline-none transition"
               />
               <button
                 type="submit"
-                className="h-10 px-3.5 rounded-xl bg-[#141413] hover:bg-neutral-800 text-white text-xs font-bold shrink-0 cursor-pointer transition active:scale-95"
+                className="h-10 px-3.5 rounded-xl bg-[#141413] hover:bg-[#37352F] text-white text-xs font-bold shrink-0 cursor-pointer transition active:scale-95"
               >
                 扫码绑桌
               </button>
             </div>
-            {errorMsg && <p className="text-[11px] text-red-600 font-medium">{errorMsg}</p>}
+            {errorMsg && <p className="text-[11px] text-[#a01616] font-medium">{errorMsg}</p>}
           </form>
 
           {/* 就餐人数选择器 */}
           <div className="flex items-center justify-between gap-2 py-2 border-y border-black/[0.06]">
             <div className="flex items-center gap-1.5 text-xs font-bold text-[#141413]">
-              <Users className="w-4 h-4 text-neutral-500" />
+              <Users className="w-4 h-4 text-[#8A9096]" />
               <span>就餐人数</span>
             </div>
             <div className="flex items-center gap-1">
@@ -124,7 +124,7 @@ export const CartTableSelectorModal: React.FC<CartTableSelectorModalProps> = ({
                   className={`w-8 h-8 rounded-xl text-xs font-bold cursor-pointer tap-feedback ${
                     guests === n
                       ? 'bg-[#141413] text-white tab-switch-pop'
-                      : 'border border-black/[0.08] bg-white/90 hover:bg-[#f4f4f5] text-neutral-700'
+                      : 'border border-black/[0.08] bg-white/90 hover:bg-[#f4f4f5] text-[#5A5854]'
                   }`}
                 >
                   {n}
@@ -148,7 +148,7 @@ export const CartTableSelectorModal: React.FC<CartTableSelectorModalProps> = ({
                 type="button"
                 onClick={() => setZone(z.id)}
                 className={`h-8 rounded-[10px] text-[11px] font-bold cursor-pointer tap-feedback ${
-                  zone === z.id ? 'bg-white text-[#141413] shadow-2xs tab-switch-pop' : 'text-neutral-500 hover:text-[#141413]'
+                  zone === z.id ? 'bg-white text-[#141413] shadow-2xs tab-switch-pop' : 'text-[#8A9096] hover:text-[#141413]'
                 }`}
               >
                 {z.label}
@@ -171,7 +171,7 @@ export const CartTableSelectorModal: React.FC<CartTableSelectorModalProps> = ({
                   onClick={() => bindFromTableItem(t)}
                   className={`stagger-card-enter card-hover-lift tap-feedback p-3 rounded-2xl border text-left cursor-pointer flex flex-col justify-between gap-2 ${
                     isSelected
-                      ? 'border-[#141413] bg-emerald-50/40'
+                      ? 'border-[#141413] bg-[#edf3ec]/40'
                       : 'border-black/[0.07] bg-white/85 hover:bg-white'
                   }`}
                 >
@@ -182,10 +182,10 @@ export const CartTableSelectorModal: React.FC<CartTableSelectorModalProps> = ({
                     <span
                       className={`text-[10px] font-bold ${
                         isWaiting
-                          ? 'text-amber-700'
+                          ? 'text-[#8f4d00]'
                           : isBusy
-                            ? 'text-neutral-500'
-                            : 'text-emerald-700'
+                            ? 'text-[#8A9096]'
+                            : 'text-[#244c35]'
                       }`}
                     >
                       {isWaiting ? '等位号' : isBusy ? '同桌加菜' : '空闲可选'}
@@ -194,11 +194,11 @@ export const CartTableSelectorModal: React.FC<CartTableSelectorModalProps> = ({
 
                   <div>
                     <div className="text-xs font-bold text-[#141413] truncate">{t.name}</div>
-                    <div className="text-[10px] text-neutral-500 flex items-center justify-between mt-0.5 tabular-nums">
+                    <div className="text-[10px] text-[#8A9096] flex items-center justify-between mt-0.5 tabular-nums">
                       <span>{t.zoneLabel} · {t.capacity}人座</span>
-                      {isSelected && <Check className="check-pop w-3.5 h-3.5 text-emerald-600" />}
+                      {isSelected && <Check className="check-pop w-3.5 h-3.5 text-[#2b593f]" />}
                       {isBusy && !isSelected && (
-                        <span className="inline-flex items-center gap-0.5 text-neutral-400">
+                        <span className="inline-flex items-center gap-0.5 text-[#A8A6A1]">
                           <Clock className="w-2.5 h-2.5" />
                           {t.elapsedMinutes}m
                         </span>

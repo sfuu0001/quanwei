@@ -195,14 +195,14 @@ function buildTrucks(props: DynamicFeedsPageViewProps): DispatchRadarAppProps['i
         timeAgo: latestAnn
           ? new Date(latestAnn.createdAt).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
           : '实时',
-        badgeColor: 'bg-amber-500'
+        badgeColor: 'bg-[#c26d00]'
       },
       cellularNeighbor: {
         description: annText
           ? `邻站：通告已更新`
           : `邻站：同城中继`,
         tag: isOpen ? '双站联通' : '离线备用',
-        tagColor: isOpen ? 'text-[#0d5c75]' : 'text-slate-500',
+        tagColor: isOpen ? 'text-[#0d5c75]' : 'text-[#8A9096]',
         canTransfer: isOpen
       },
       specs: {

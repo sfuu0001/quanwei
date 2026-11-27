@@ -91,7 +91,7 @@ export const LinkedCategoryFloatingBar: React.FC<LinkedCategoryFloatingBarProps>
           transition={{ type: 'spring', stiffness: 420, damping: 28 }}
           className="fixed bottom-[58px] sm:bottom-[64px] right-2.5 sm:right-5 z-28 pointer-events-auto select-none"
         >
-          <div className="flex items-center gap-1 bg-neutral-950/92 backdrop-blur-md text-white px-2 py-1.5 sm:px-2.5 sm:py-1.5 rounded-full border border-neutral-700/70 shadow-xl shadow-black/25">
+          <div className="flex items-center gap-1 bg-[#001020]/92 backdrop-blur-md text-white px-2 py-1.5 sm:px-2.5 sm:py-1.5 rounded-full border border-[#5A5854]/70 shadow-xl shadow-black/25">
             {/* 当前分类主胶囊按钮 (点击可平滑重置至当前分类起点) */}
             <button
               type="button"
@@ -112,12 +112,12 @@ export const LinkedCategoryFloatingBar: React.FC<LinkedCategoryFloatingBarProps>
                   <span className="text-[11px] sm:text-xs font-black tracking-tight text-white whitespace-nowrap">
                     {currentConfig.name}
                   </span>
-                  <span className="text-[9px] tabular-nums text-amber-400 bg-amber-400/15 px-1 rounded border border-amber-400/30 leading-none">
+                  <span className="text-[9px] tabular-nums text-[#c99b3a] bg-[#c99b3a]/15 px-1 rounded border border-[#c99b3a]/30 leading-none">
                     {currentIndex + 1}/{categories.length}
                   </span>
                 </div>
                 {count > 0 && (
-                  <span className="text-[8.5px] text-neutral-400 tabular-nums leading-none">
+                  <span className="text-[8.5px] text-[#A8A6A1] tabular-nums leading-none">
                     {count}款精选
                   </span>
                 )}
@@ -125,7 +125,7 @@ export const LinkedCategoryFloatingBar: React.FC<LinkedCategoryFloatingBarProps>
             </button>
 
             {/* 分割细线 */}
-            <div className="w-[1px] h-4 bg-neutral-700 mx-0.5" />
+            <div className="w-[1px] h-4 bg-[#5A5854] mx-0.5" />
 
             {/* 上一分类快捷跳转 */}
             <button
@@ -135,8 +135,8 @@ export const LinkedCategoryFloatingBar: React.FC<LinkedCategoryFloatingBarProps>
               title={hasPrev ? `上一类：${CATEGORY_TAXONOMY[categories[currentIndex - 1]]?.name}` : '已是第一类'}
               className={`p-1 sm:p-1.5 rounded-full transition cursor-pointer ${
                 hasPrev
-                  ? 'text-neutral-200 hover:text-white hover:bg-white/15 active:scale-90'
-                  : 'text-neutral-600 cursor-not-allowed opacity-40'
+                  ? 'text-[#E2E2DF] hover:text-white hover:bg-white/15 active:scale-90'
+                  : 'text-[#71767B] cursor-not-allowed opacity-40'
               }`}
             >
               <ChevronUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -150,8 +150,8 @@ export const LinkedCategoryFloatingBar: React.FC<LinkedCategoryFloatingBarProps>
               title={hasNext ? `下一类：${CATEGORY_TAXONOMY[categories[currentIndex + 1]]?.name}` : '已是最后一类'}
               className={`p-1 sm:p-1.5 rounded-full transition cursor-pointer ${
                 hasNext
-                  ? 'text-neutral-200 hover:text-white hover:bg-white/15 active:scale-90'
-                  : 'text-neutral-600 cursor-not-allowed opacity-40'
+                  ? 'text-[#E2E2DF] hover:text-white hover:bg-white/15 active:scale-90'
+                  : 'text-[#71767B] cursor-not-allowed opacity-40'
               }`}
             >
               <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -160,12 +160,12 @@ export const LinkedCategoryFloatingBar: React.FC<LinkedCategoryFloatingBarProps>
             {/* 回到顶部快速按钮 */}
             {onScrollToTop && (
               <>
-                <div className="w-[1px] h-4 bg-neutral-700 mx-0.5" />
+                <div className="w-[1px] h-4 bg-[#5A5854] mx-0.5" />
                 <button
                   type="button"
                   onClick={onScrollToTop}
                   title="回到菜单顶部"
-                  className="p-1 sm:p-1.5 rounded-full text-neutral-300 hover:text-amber-400 hover:bg-white/15 active:scale-90 transition cursor-pointer"
+                  className="p-1 sm:p-1.5 rounded-full text-[#D3D1CB] hover:text-[#c99b3a] hover:bg-white/15 active:scale-90 transition cursor-pointer"
                 >
                   <ArrowUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
@@ -175,7 +175,7 @@ export const LinkedCategoryFloatingBar: React.FC<LinkedCategoryFloatingBarProps>
             {/* 实时滚动百分比填充轨 (反馈当前分类内滚动的具体深度) */}
             <div className="absolute bottom-0 left-3 right-3 h-[2px] bg-white/10 rounded-full overflow-hidden pointer-events-none">
               <div
-                className="h-full bg-gradient-to-r from-amber-400 to-orange-500 rounded-full transition duration-75"
+                className="h-full bg-gradient-to-r from-[#c99b3a] to-[#c26d00] rounded-full transition duration-75"
                 style={{ width: `${Math.max(8, Math.min(100, Math.round(categoryScrollProgress * 100)))}%` }}
               />
             </div>

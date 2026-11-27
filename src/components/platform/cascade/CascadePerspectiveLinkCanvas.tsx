@@ -231,22 +231,22 @@ export const CascadePerspectiveLinkCanvas: React.FC<CascadePerspectiveLinkCanvas
         {/* L1 -> L2 渐变 (曜石黑 -> 科技蓝) */}
         <linearGradient id="grad-l1-l2" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#1a1a17" />
-          <stop offset="60%" stopColor="#2563eb" />
-          <stop offset="100%" stopColor="#3b82f6" />
+          <stop offset="60%" stopColor="#3f4a5b" />
+          <stop offset="100%" stopColor="#4a5568" />
         </linearGradient>
 
         {/* L2 -> L3 渐变 (科技蓝 -> 活力炙烤橙) */}
         <linearGradient id="grad-l2-l3" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#2563eb" />
+          <stop offset="0%" stopColor="#3f4a5b" />
           <stop offset="50%" stopColor="#f97316" />
-          <stop offset="100%" stopColor="#ea580c" />
+          <stop offset="100%" stopColor="#a85b00" />
         </linearGradient>
 
         {/* L3 -> L4 渐变 (活力橙 -> 极速翡翠绿) */}
         <linearGradient id="grad-l3-l4" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#ea580c" />
-          <stop offset="50%" stopColor="#10b981" />
-          <stop offset="100%" stopColor="#059669" />
+          <stop offset="0%" stopColor="#a85b00" />
+          <stop offset="50%" stopColor="#2b593f" />
+          <stop offset="100%" stopColor="#2b593f" />
         </linearGradient>
 
         {/* 脉冲光流粒子标记 */}
@@ -338,8 +338,8 @@ export const CascadePerspectiveLinkCanvas: React.FC<CascadePerspectiveLinkCanvas
       {/* 5. 各节点雷达接驳锚点 (Precision Radar Anchor Rings) */}
       {anchorPoints.map((pt, idx) => {
         // 分别对应 L1 (曜石黑), L2 (指挥蓝), L3 (炙烤橙), L4 (翡翠绿)
-        const colors = ['#1a1a17', '#2563eb', '#ea580c', '#059669'];
-        const color = colors[idx] || '#2563eb';
+        const colors = ['#1a1a17', '#3f4a5b', '#a85b00', '#2b593f'];
+        const color = colors[idx] || '#3f4a5b';
 
         return (
           <g key={`anchor-${idx}`} transform={`translate(${pt.x}, ${pt.y})`}>

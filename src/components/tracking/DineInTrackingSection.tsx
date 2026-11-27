@@ -209,33 +209,33 @@ export const DineInTrackingSection: React.FC<DineInTrackingSectionProps> = ({
   return (
     <div className="space-y-3.5 p-3 sm:p-4 bg-white max-w-3xl mx-auto">
       {/* 1. Table & Order Identity Card */}
-      <div className="bg-white border border-neutral-200/80 rounded-2xl p-3.5 sm:p-4 shadow-2xs space-y-3">
+      <div className="bg-white border border-[#E2E2DF]/80 rounded-2xl p-3.5 sm:p-4 shadow-2xs space-y-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0 flex-1">
             {/* Table Badge */}
-            <div className="w-11 h-11 rounded-xl bg-neutral-900 text-white flex flex-col items-center justify-center shrink-0 shadow-xs">
+            <div className="w-11 h-11 rounded-xl bg-[#111827] text-white flex flex-col items-center justify-center shrink-0 shadow-xs">
               <span className="text-[9px] font-medium opacity-70 leading-none">桌台</span>
               <span className="font-sans font-bold text-base leading-tight mt-0.5">{tableCode}</span>
             </div>
 
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-sm sm:text-base font-bold text-neutral-900 truncate">
+                <h2 className="text-sm sm:text-base font-bold text-[#111827] truncate">
                   堂食就餐 · {order.truckName || '黑曜石流动餐车'}
                 </h2>
-                <span className="text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-700 shrink-0">
+                <span className="text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-[#F6F6F4] text-[#5A5854] shrink-0">
                   室内散座
                 </span>
               </div>
-              <p className="text-xs text-neutral-500 flex items-center gap-2 mt-1 flex-wrap">
+              <p className="text-xs text-[#8A9096] flex items-center gap-2 mt-1 flex-wrap">
                 <span className="flex items-center gap-1">
-                  <Users className="w-3.5 h-3.5 text-neutral-400" />
+                  <Users className="w-3.5 h-3.5 text-[#A8A6A1]" />
                   <span>2 位宾客</span>
                 </span>
-                <span className="text-neutral-300">·</span>
+                <span className="text-[#D3D1CB]">·</span>
                 <span>服务员: 小林</span>
-                <span className="text-neutral-300">·</span>
-                <span className="flex items-center gap-1 text-amber-600">
+                <span className="text-[#D3D1CB]">·</span>
+                <span className="flex items-center gap-1 text-[#a85b00]">
                   <Clock className="w-3 h-3" />
                   <span>已就餐 28m</span>
                 </span>
@@ -244,54 +244,54 @@ export const DineInTrackingSection: React.FC<DineInTrackingSectionProps> = ({
           </div>
 
           <div className="text-right shrink-0">
-            <span className="text-[11px] text-neutral-400 block font-normal">消费合计</span>
-            <span className="font-sans font-bold text-lg sm:text-xl text-neutral-900">
+            <span className="text-[11px] text-[#A8A6A1] block font-normal">消费合计</span>
+            <span className="font-sans font-bold text-lg sm:text-xl text-[#111827]">
               ¥{(order.totalAmount || 186.0).toFixed(2)}
             </span>
           </div>
         </div>
 
         {/* Order Number Row with Quick Copy */}
-        <div className="flex items-center justify-between pt-2.5 border-t border-neutral-100 text-xs">
+        <div className="flex items-center justify-between pt-2.5 border-t border-[#F6F6F4] text-xs">
           <div className="flex items-center gap-1.5 min-w-0">
-            <span className="text-neutral-400 shrink-0">堂食单号:</span>
-            <span className="font-sans font-medium text-neutral-800 tracking-tight truncate">{orderNo}</span>
+            <span className="text-[#A8A6A1] shrink-0">堂食单号:</span>
+            <span className="font-sans font-medium text-[#37352F] tracking-tight truncate">{orderNo}</span>
           </div>
           <button
             type="button"
             onClick={handleCopyOrderNo}
-            className="text-xs font-medium text-neutral-600 hover:text-neutral-900 flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+            className="text-xs font-medium text-[#71767B] hover:text-[#111827] flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-[#F6F6F4] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
             title="复制订单号"
           >
-            {copiedOrderNo ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+            {copiedOrderNo ? <CheckCircle2 className="w-3.5 h-3.5 text-[#2b593f]" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copiedOrderNo ? '已复制' : '复制单号'}</span>
           </button>
         </div>
       </div>
 
       {/* 2. Real-Time Dish Serving & Kitchen Prep Matrix (出餐上菜制作情况) */}
-      <div className="bg-white border border-neutral-200/80 rounded-2xl p-3.5 sm:p-4 shadow-2xs space-y-3.5">
+      <div className="bg-white border border-[#E2E2DF]/80 rounded-2xl p-3.5 sm:p-4 shadow-2xs space-y-3.5">
         {/* Progress Header */}
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-neutral-900 flex items-center gap-1.5 text-sm">
-              <UtensilsCrossed className="w-4 h-4 text-neutral-800" />
+            <span className="font-bold text-[#111827] flex items-center gap-1.5 text-sm">
+              <UtensilsCrossed className="w-4 h-4 text-[#37352F]" />
               <span>菜品出餐进展</span>
             </span>
-            <span className="font-sans font-bold text-xs text-neutral-900">
+            <span className="font-sans font-bold text-xs text-[#111827]">
               已上桌 {servedCount}/{totalCount} 件 ({servePercent}%)
             </span>
           </div>
 
           {/* Master Progress Bar */}
-          <div className="h-1.5 w-full bg-neutral-100 rounded-full overflow-hidden">
+          <div className="h-1.5 w-full bg-[#F6F6F4] rounded-full overflow-hidden">
             <motion.div
               className={`h-full rounded-full transition duration-500 ${
                 servePercent === 100
-                  ? 'bg-emerald-600'
+                  ? 'bg-[#2b593f]'
                   : urgedCount > 0
-                  ? 'bg-rose-500'
-                  : 'bg-neutral-900'
+                  ? 'bg-[#ba1a1a]'
+                  : 'bg-[#111827]'
               }`}
               initial={{ width: 0 }}
               animate={{ width: `${servePercent}%` }}
@@ -299,19 +299,19 @@ export const DineInTrackingSection: React.FC<DineInTrackingSectionProps> = ({
           </div>
 
           {/* Quick Metrics Strip */}
-          <div className="flex items-center justify-between text-xs text-neutral-500 pt-0.5">
+          <div className="flex items-center justify-between text-xs text-[#8A9096] pt-0.5">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[#4d7a45] shrink-0" />
                 <span>已上桌 <strong>{servedCount}</strong> 份</span>
               </span>
               <span className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[#c26d00] shrink-0" />
                 <span>制作中 <strong>{cookingCount}</strong> 份</span>
               </span>
             </div>
             {urgedCount > 0 && (
-              <span className="flex items-center gap-1 text-rose-600 font-medium">
+              <span className="flex items-center gap-1 text-[#a01616] font-medium">
                 <AlertCircle className="w-3.5 h-3.5" />
                 <span>催单加急 {urgedCount} 份</span>
               </span>
@@ -332,8 +332,8 @@ export const DineInTrackingSection: React.FC<DineInTrackingSectionProps> = ({
                   onClick={() => setSelectedStation(st)}
                   className={`text-xs px-3 py-1 rounded-full font-medium transition cursor-pointer shrink-0 whitespace-nowrap ${
                     isSelected
-                      ? 'bg-neutral-900 text-white shadow-2xs'
-                      : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200/70'
+                      ? 'bg-[#111827] text-white shadow-2xs'
+                      : 'bg-[#F6F6F4] text-[#71767B] hover:bg-[#E2E2DF]/70'
                   }`}
                 >
                   {label}
@@ -357,14 +357,14 @@ export const DineInTrackingSection: React.FC<DineInTrackingSectionProps> = ({
                 key={dish.id || idx}
                 className={`p-3 rounded-xl border transition ${
                   isStruck
-                    ? 'bg-rose-50/50 border-rose-200'
+                    ? 'bg-[#fdf0ef]/50 border-[#f0c9c6]'
                     : isGift
-                    ? 'bg-amber-50/50 border-amber-200'
+                    ? 'bg-[#fdf6e3]/50 border-[#ecd9a8]'
                     : isServed
-                    ? 'bg-neutral-50/40 border-neutral-200/60'
+                    ? 'bg-[#FCFCFB]/40 border-[#E2E2DF]/60'
                     : isUrged
-                    ? 'bg-rose-50/30 border-rose-200'
-                    : 'bg-white border-neutral-200/80 shadow-2xs'
+                    ? 'bg-[#fdf0ef]/30 border-[#f0c9c6]'
+                    : 'bg-white border-[#E2E2DF]/80 shadow-2xs'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2.5">
@@ -373,14 +373,14 @@ export const DineInTrackingSection: React.FC<DineInTrackingSectionProps> = ({
                     <div
                       className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 text-xs ${
                         isStruck
-                          ? 'bg-rose-100 text-rose-700'
+                          ? 'bg-[#f7dcda] text-[#881313]'
                           : isGift
-                          ? 'bg-amber-100 text-amber-800'
+                          ? 'bg-[#f7e9c9] text-[#7a4200]'
                           : isServed
-                          ? 'bg-emerald-100 text-emerald-700'
+                          ? 'bg-[#dfe9dc] text-[#244c35]'
                           : isUrged
-                          ? 'bg-rose-100 text-rose-700'
-                          : 'bg-amber-100 text-amber-700'
+                          ? 'bg-[#f7dcda] text-[#881313]'
+                          : 'bg-[#f7e9c9] text-[#8f4d00]'
                       }`}
                     >
                       {isStruck ? (
@@ -400,55 +400,55 @@ export const DineInTrackingSection: React.FC<DineInTrackingSectionProps> = ({
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <h4
                           className={`text-xs sm:text-sm font-bold leading-snug ${
-                            isStruck ? 'line-through text-neutral-400' : 'text-neutral-900'
+                            isStruck ? 'line-through text-[#A8A6A1]' : 'text-[#111827]'
                           }`}
                         >
                           {dish.name}
                         </h4>
                         {dish.station && !isStruck && (
-                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-neutral-100 text-neutral-600">
+                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#F6F6F4] text-[#71767B]">
                             {dish.station.replace(/档/g, '')}
                           </span>
                         )}
                         {isStruck && (
-                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-rose-100 text-rose-700 font-medium">
+                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#f7dcda] text-[#881313] font-medium">
                             已划菜
                           </span>
                         )}
                         {isGift && (
-                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-medium">
+                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#f7e9c9] text-[#7a4200] font-medium">
                             致歉赠送
                           </span>
                         )}
                       </div>
 
                       {dish.options && (
-                        <p className="text-xs text-neutral-500 mt-0.5 truncate">
+                        <p className="text-xs text-[#8A9096] mt-0.5 truncate">
                           规格: {dish.options}
                         </p>
                       )}
 
                       {/* Struck Detail */}
                       {isStruck ? (
-                        <div className="mt-1 text-xs space-y-0.5 bg-white/80 p-2 rounded-lg border border-rose-100">
-                          <div className="text-rose-700">
+                        <div className="mt-1 text-xs space-y-0.5 bg-white/80 p-2 rounded-lg border border-[#f7dcda]">
+                          <div className="text-[#881313]">
                             <span className="font-medium">原因: </span>
                             {dish.struckOffReason || '原料已沽清'}
                           </div>
                           {dish.compensationDetail && (
-                            <div className="text-emerald-700">
+                            <div className="text-[#244c35]">
                               <span className="font-medium">方案: </span>
                               {dish.compensationDetail}
                             </div>
                           )}
                         </div>
                       ) : (
-                        <div className="flex items-center gap-2 mt-1 text-xs font-sans text-neutral-500">
+                        <div className="flex items-center gap-2 mt-1 text-xs font-sans text-[#8A9096]">
                           <span>单价 ¥{dish.price.toFixed(2)}</span>
-                          <span className="text-neutral-300">·</span>
-                          <span className="font-bold text-neutral-900">x{dish.quantity} 份</span>
-                          <span className="text-neutral-300">·</span>
-                          <span className="font-bold text-neutral-900">
+                          <span className="text-[#D3D1CB]">·</span>
+                          <span className="font-bold text-[#111827]">x{dish.quantity} 份</span>
+                          <span className="text-[#D3D1CB]">·</span>
+                          <span className="font-bold text-[#111827]">
                             小计 ¥{(dish.price * dish.quantity).toFixed(2)}
                           </span>
                         </div>
@@ -459,34 +459,34 @@ export const DineInTrackingSection: React.FC<DineInTrackingSectionProps> = ({
                   {/* Right Status Badge */}
                   <div className="text-right shrink-0">
                     {isStruck ? (
-                      <span className="inline-flex items-center text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 whitespace-nowrap">
+                      <span className="inline-flex items-center text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-[#f7dcda] text-[#881313] whitespace-nowrap">
                         已退赔
                       </span>
                     ) : isServed ? (
                       <div className="space-y-0.5 text-right">
-                        <span className="inline-flex items-center gap-1 text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-emerald-100/80 text-emerald-800 whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1 text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-[#dfe9dc]/80 text-[#1f4230] whitespace-nowrap">
                           <CheckCircle2 className="w-3 h-3" />
                           <span>已上桌</span>
                         </span>
                         {dish.serveTime && (
-                          <p className="text-[10px] font-sans text-neutral-400">{dish.serveTime} 送达</p>
+                          <p className="text-[10px] font-sans text-[#A8A6A1]">{dish.serveTime} 送达</p>
                         )}
                       </div>
                     ) : isUrged ? (
-                      <span className="inline-flex items-center gap-1 text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1 text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-[#f7dcda] text-[#881313] whitespace-nowrap">
                         <AlertCircle className="w-3 h-3" />
                         <span>催单中</span>
                       </span>
                     ) : isCooking ? (
                       <div className="space-y-0.5 text-right">
-                        <span className="inline-flex items-center gap-1 text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1 text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-[#f7e9c9] text-[#7a4200] whitespace-nowrap">
                           <Flame className="w-3 h-3" />
                           <span>制作中</span>
                         </span>
-                        <p className="text-[10px] font-sans text-amber-700">{dish.prepProgress || 70}%</p>
+                        <p className="text-[10px] font-sans text-[#8f4d00]">{dish.prepProgress || 70}%</p>
                       </div>
                     ) : (
-                      <span className="inline-flex items-center text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600 whitespace-nowrap">
+                      <span className="inline-flex items-center text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-[#F6F6F4] text-[#71767B] whitespace-nowrap">
                         排单中
                       </span>
                     )}
@@ -495,14 +495,14 @@ export const DineInTrackingSection: React.FC<DineInTrackingSectionProps> = ({
 
                 {/* Sub Progress Bar for Cooking Item */}
                 {!isServed && !isStruck && (
-                  <div className="mt-2 pt-1.5 border-t border-neutral-100 flex items-center gap-2">
-                    <div className="flex-1 h-1 bg-neutral-100 rounded-full overflow-hidden">
+                  <div className="mt-2 pt-1.5 border-t border-[#F6F6F4] flex items-center gap-2">
+                    <div className="flex-1 h-1 bg-[#F6F6F4] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-amber-500 rounded-full transition duration-slow"
+                        className="h-full bg-[#c26d00] rounded-full transition duration-slow"
                         style={{ width: `${dish.prepProgress || 40}%` }}
                       />
                     </div>
-                    <span className="text-[10px] font-sans text-neutral-400">
+                    <span className="text-[10px] font-sans text-[#A8A6A1]">
                       进度 {dish.prepProgress || 40}%
                     </span>
                   </div>
@@ -513,15 +513,15 @@ export const DineInTrackingSection: React.FC<DineInTrackingSectionProps> = ({
         </div>
 
         {/* Action Buttons for Dine-in Customer */}
-        <div className="grid grid-cols-3 gap-2 pt-2 border-t border-neutral-100">
+        <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#F6F6F4]">
           <button
             type="button"
             disabled={isAllServed || isUrgingKitchen}
             onClick={handleUrgeServing}
             className={`h-10 px-2 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer transition border whitespace-nowrap ${
               isAllServed
-                ? 'bg-neutral-100 text-neutral-400 border-neutral-200 cursor-not-allowed'
-                : 'bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-200 active:scale-95'
+                ? 'bg-[#F6F6F4] text-[#A8A6A1] border-[#E2E2DF] cursor-not-allowed'
+                : 'bg-[#fdf0ef] hover:bg-[#f7dcda] text-[#881313] border-[#f0c9c6] active:scale-95'
             }`}
             title="向后厨直接加急催菜"
           >
@@ -533,17 +533,17 @@ export const DineInTrackingSection: React.FC<DineInTrackingSectionProps> = ({
             type="button"
             disabled={isCallingServer}
             onClick={handleCallServer}
-            className="h-10 px-2 rounded-xl text-xs font-medium bg-neutral-50 hover:bg-neutral-100 text-neutral-800 border border-neutral-200 flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95 whitespace-nowrap"
+            className="h-10 px-2 rounded-xl text-xs font-medium bg-[#FCFCFB] hover:bg-[#F6F6F4] text-[#37352F] border border-[#E2E2DF] flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95 whitespace-nowrap"
             title="呼叫桌台值班服务员"
           >
-            <Users className={`w-3.5 h-3.5 shrink-0 ${isCallingServer ? 'text-emerald-600' : 'text-neutral-500'}`} />
+            <Users className={`w-3.5 h-3.5 shrink-0 ${isCallingServer ? 'text-[#2b593f]' : 'text-[#8A9096]'}`} />
             <span>{isCallingServer ? '呼叫中...' : '呼叫服务员'}</span>
           </button>
 
           <button
             type="button"
             onClick={onBackToMenu}
-            className="h-10 px-2 rounded-xl text-xs font-medium bg-neutral-900 hover:bg-black text-white flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95 whitespace-nowrap shadow-xs"
+            className="h-10 px-2 rounded-xl text-xs font-medium bg-[#111827] hover:bg-black text-white flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95 whitespace-nowrap shadow-xs"
             title="继续加点其他美味菜品"
           >
             <Plus className="w-3.5 h-3.5 shrink-0" />
@@ -553,13 +553,13 @@ export const DineInTrackingSection: React.FC<DineInTrackingSectionProps> = ({
       </div>
 
       {/* 3. Dine-In Status Flow Nodes (堂食流转节点) */}
-      <div className="bg-white border border-neutral-200/80 rounded-2xl p-3.5 sm:p-4 shadow-2xs space-y-3">
+      <div className="bg-white border border-[#E2E2DF]/80 rounded-2xl p-3.5 sm:p-4 shadow-2xs space-y-3">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-bold text-neutral-900 flex items-center gap-1.5 text-sm">
-            <Layers className="w-4 h-4 text-neutral-700" />
+          <span className="font-bold text-[#111827] flex items-center gap-1.5 text-sm">
+            <Layers className="w-4 h-4 text-[#5A5854]" />
             <span>堂食服务流转</span>
           </span>
-          <span className="text-[11px] text-neutral-400">
+          <span className="text-[11px] text-[#A8A6A1]">
             全链路实时同步
           </span>
         </div>
@@ -590,19 +590,19 @@ export const DineInTrackingSection: React.FC<DineInTrackingSectionProps> = ({
                 <div
                   className={`h-1.5 rounded-full transition ${
                     isCompleted
-                      ? 'bg-neutral-900'
+                      ? 'bg-[#111827]'
                       : isCurrent
-                      ? 'bg-emerald-500'
-                      : 'bg-neutral-100'
+                      ? 'bg-[#4d7a45]'
+                      : 'bg-[#F6F6F4]'
                   }`}
                 />
                 <p
                   className={`text-[11px] truncate whitespace-nowrap ${
                     isCurrent
-                      ? 'font-bold text-emerald-700'
+                      ? 'font-bold text-[#244c35]'
                       : isCompleted
-                      ? 'font-medium text-neutral-800'
-                      : 'text-neutral-400'
+                      ? 'font-medium text-[#37352F]'
+                      : 'text-[#A8A6A1]'
                   }`}
                 >
                   {shortTitle}
@@ -614,12 +614,12 @@ export const DineInTrackingSection: React.FC<DineInTrackingSectionProps> = ({
       </div>
 
       {/* 4. Dining Logs & Time Audit Strip */}
-      <div className="p-3 bg-neutral-50 border border-neutral-200/60 rounded-xl text-xs flex items-center justify-between text-neutral-500">
+      <div className="p-3 bg-[#FCFCFB] border border-[#E2E2DF]/60 rounded-xl text-xs flex items-center justify-between text-[#8A9096]">
         <span className="flex items-center gap-1.5">
-          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+          <ShieldCheck className="w-4 h-4 text-[#2b593f] shrink-0" />
           <span>炭火现制现烤 SOP 质保 · 当面出餐核对</span>
         </span>
-        <span className="text-[11px] text-neutral-400 shrink-0 font-mono">KDS 联动</span>
+        <span className="text-[11px] text-[#A8A6A1] shrink-0 tabular-nums">KDS 联动</span>
       </div>
     </div>
   );

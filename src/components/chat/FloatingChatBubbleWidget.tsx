@@ -207,7 +207,7 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
               className="bg-white text-[#37352f] rounded-2xl border border-[#d3d1cb] shadow-2xl p-3.5 w-76 sm:w-84 overflow-hidden flex flex-col gap-2.5 backdrop-blur-md mb-1"
             >
               {/* Header with SLA status */}
-              <div className="flex items-center justify-between border-b border-[#f1f1ef] pb-2">
+              <div className="flex items-center justify-between border-b border-[#f6f6f4] pb-2">
                 <div className="flex items-center gap-1.5">
                   <div
                     className={`w-6 h-6 rounded-md flex items-center justify-center text-white ${
@@ -216,7 +216,7 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
                         : role === 'rider'
                         ? 'bg-[#1b442b]'
                         : role === 'platform'
-                        ? 'bg-indigo-600'
+                        ? 'bg-[#1a4d88]'
                         : 'bg-black'
                     }`}
                   >
@@ -247,7 +247,7 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
                 <button
                   type="button"
                   onClick={() => setIsExpandedPreview(false)}
-                  className="p-1 text-[#787774] hover:text-black hover:bg-[#f1f1ef] rounded cursor-pointer"
+                  className="p-1 text-[#71767b] hover:text-black hover:bg-[#f6f6f4] rounded cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -264,25 +264,25 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
                     handleOpenFullChat(activeOrderNo);
                   }
                 }}
-                className="w-full py-2 px-2.5 rounded-xl bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-900 text-white hover:brightness-110 text-xs font-bold flex items-center justify-between transition shadow-xs cursor-pointer border border-neutral-700/80"
+                className="w-full py-2 px-2.5 rounded-xl bg-gradient-to-r from-[#111827] via-[#37352F] to-[#111827] text-white hover:brightness-110 text-xs font-bold flex items-center justify-between transition shadow-xs cursor-pointer border border-[#5A5854]/80"
                 title="打开全网三端即时联络聚合总成"
               >
                 <div className="flex items-center gap-2">
-                  <div className="w-5 h-5 rounded-md bg-amber-400/20 text-amber-300 flex items-center justify-center border border-amber-400/40">
+                  <div className="w-5 h-5 rounded-md bg-[#c99b3a]/20 text-[#dcbd7e] flex items-center justify-center border border-[#c99b3a]/40">
                     <MessageSquareText className="w-3 h-3" />
                   </div>
                   <div className="text-left">
                     <div className="flex items-center gap-1.5">
                       <span className="font-bold text-[11.5px]">消息中心聚合中枢</span>
-                      <span className="text-[9px] px-1 py-0.2 rounded bg-amber-400/20 text-amber-300 tabular-nums font-bold">
+                      <span className="text-[9px] px-1 py-0.2 rounded bg-[#c99b3a]/20 text-[#dcbd7e] tabular-nums font-bold">
                         全网全单
                       </span>
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 text-[10px] text-neutral-300 font-medium">
+                <div className="flex items-center gap-1 text-[10px] text-[#D3D1CB] font-medium">
                   <span>查看全部</span>
-                  <ArrowRight className="w-3 h-3 text-neutral-400" />
+                  <ArrowRight className="w-3 h-3 text-[#A8A6A1]" />
                 </div>
               </button>
 
@@ -290,19 +290,19 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
               <div
                 className={`p-2 rounded-xl text-xs flex items-start gap-2 border transition ${
                   slaResponse.isOverdue
-                    ? 'bg-rose-50 border-rose-200 text-rose-800 animate-pulse'
+                    ? 'bg-[#fdf0ef] border-[#f0c9c6] text-[#751010] animate-pulse'
                     : slaResponse.isWarning
-                    ? 'bg-amber-50 border-amber-200 text-amber-800'
-                    : 'bg-emerald-50/80 border-emerald-200/70 text-emerald-900'
+                    ? 'bg-[#fdf6e3] border-[#ecd9a8] text-[#7a4200]'
+                    : 'bg-[#edf3ec]/80 border-[#c4dcbc]/70 text-[#1a3b29]'
                 }`}
               >
                 <div className="p-1 rounded-md bg-white/80 shrink-0 mt-0.5 shadow-2xs">
                   {slaResponse.isOverdue ? (
-                    <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
+                    <AlertTriangle className="w-3.5 h-3.5 text-[#a01616]" />
                   ) : slaResponse.isWarning ? (
-                    <Timer className="w-3.5 h-3.5 text-amber-600" />
+                    <Timer className="w-3.5 h-3.5 text-[#a85b00]" />
                   ) : (
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#2b593f]" />
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -342,7 +342,7 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
                         className={`px-2 py-0.5 rounded-[4px] text-[11px] tabular-nums font-semibold flex items-center gap-1 shrink-0 transition-colors cursor-pointer border ${
                           isSel
                             ? 'bg-[#37352f] text-white border-[#37352f]'
-                            : 'bg-[#f7f7f5] text-[#5a5854] border-[#e6e6e4] hover:bg-[#eaeae7]'
+                            : 'bg-[#f7f7f5] text-[#5a5854] border-[#e2e2df] hover:bg-[#e2e2df]'
                         }`}
                       >
                         <span>#{cNo}</span>
@@ -358,12 +358,12 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
               {/* Latest message preview box */}
               <div
                 onClick={() => handleOpenFullChat(activeOrderNo)}
-                className="bg-[#fbfbfa] p-2.5 rounded-xl border border-[#e6e6e4] hover:border-[#d3d1cb] hover:bg-[#f7f7f5] transition cursor-pointer space-y-1.5 group"
+                className="bg-[#fcfcfb] p-2.5 rounded-xl border border-[#e2e2df] hover:border-[#d3d1cb] hover:bg-[#f7f7f5] transition cursor-pointer space-y-1.5 group"
               >
                 <div className="flex items-center justify-between text-[11px]">
                   <div className="flex items-center gap-1.5 font-semibold text-[#37352f]">
                     <span>订单 #{activeOrderNo}</span>
-                    <span className="text-[10px] text-[#787774] font-normal">
+                    <span className="text-[10px] text-[#71767b] font-normal">
                       ({currentOrder?.customerName || '食客'})
                     </span>
                   </div>
@@ -371,7 +371,7 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
                     <Clock className="w-3 h-3" />
                     <span>{latestMsg?.timeExact || latestMsg?.time || '刚刚'}</span>
                     {latestMsg?.timestamp && (
-                      <span className="text-[9px] text-[#787774]">({formatRelativeTime(latestMsg.timestamp)})</span>
+                      <span className="text-[9px] text-[#71767b]">({formatRelativeTime(latestMsg.timestamp)})</span>
                     )}
                   </div>
                 </div>
@@ -385,7 +385,7 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
                       : '暂无新消息，点击开启三端即时通话')}
                 </p>
 
-                <div className="flex items-center justify-between text-[10px] text-[#787774] pt-1 border-t border-[#f1f1ef]">
+                <div className="flex items-center justify-between text-[10px] text-[#71767b] pt-1 border-t border-[#f6f6f4]">
                   <span className="text-[#2b593f] font-semibold group-hover:underline flex items-center gap-1">
                     点击进入完整对话室
                     <ArrowRight className="w-2.5 h-2.5" />
@@ -396,14 +396,14 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
 
               {/* Quick Presets */}
               <div className="space-y-1">
-                <span className="text-[10px] font-semibold text-[#787774] block">一键快传给三端:</span>
+                <span className="text-[10px] font-semibold text-[#71767b] block">一键快传给三端:</span>
                 <div className="flex flex-col gap-1">
                   {quickPresets.map((txt, idx) => (
                     <button
                       key={idx}
                       type="button"
                       onClick={() => handleSendQuickReply(txt)}
-                      className="text-left text-[11px] p-1.5 bg-[#f7f7f5] hover:bg-[#edf3ec] hover:text-[#2b593f] rounded-[4px] border border-[#e6e6e4] transition-colors cursor-pointer truncate"
+                      className="text-left text-[11px] p-1.5 bg-[#f7f7f5] hover:bg-[#edf3ec] hover:text-[#2b593f] rounded-[4px] border border-[#e2e2df] transition-colors cursor-pointer truncate"
                     >
                       {txt}
                     </button>
@@ -429,7 +429,7 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
                 <button
                   type="submit"
                   disabled={!quickInput.trim()}
-                  className="p-1.5 bg-[#37352f] text-white hover:bg-[#201f1d] disabled:opacity-40 rounded-lg cursor-pointer transition-colors"
+                  className="p-1.5 bg-[#37352f] text-white hover:bg-[#1a1a17] disabled:opacity-40 rounded-lg cursor-pointer transition-colors"
                 >
                   <Send className="w-3.5 h-3.5" />
                 </button>
@@ -442,16 +442,16 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
         <div
           className={`p-1 sm:p-1.5 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.35)] flex items-center gap-1 sm:gap-1.5 border backdrop-blur-md transition duration-fast ${
             slaResponse.isOverdue
-              ? 'bg-rose-950/95 text-white border-rose-600 ring-2 ring-rose-500/50'
+              ? 'bg-[#570c0a]/95 text-white border-[#a01616] ring-2 ring-[#ba1a1a]/50'
               : slaResponse.isWarning
-              ? 'bg-amber-950/95 text-white border-amber-600'
+              ? 'bg-[#5e3200]/95 text-white border-[#a85b00]'
               : role === 'platform'
-              ? 'bg-indigo-950/95 text-white border-indigo-600'
-              : 'bg-[#181816]/95 text-white border-neutral-700/80 hover:border-neutral-500'
+              ? 'bg-[#0e2847]/95 text-white border-[#1a4d88]'
+              : 'bg-[#181816]/95 text-white border-[#5A5854]/80 hover:border-[#8A9096]'
           }`}
         >
           {/* Grip drag indicator */}
-          <div className="pl-1 pr-0.5 cursor-grab active:cursor-grabbing text-neutral-400 hover:text-neutral-200">
+          <div className="pl-1 pr-0.5 cursor-grab active:cursor-grabbing text-[#A8A6A1] hover:text-[#E2E2DF]">
             <GripVertical className="w-3.5 h-3.5 opacity-60" />
           </div>
 
@@ -469,28 +469,28 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
               }
             }}
             id="floating-msg-center-hub-btn"
-            className="flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-gradient-to-r from-neutral-800 to-neutral-700 hover:from-neutral-700 hover:to-neutral-600 text-white border border-neutral-600/70 transition cursor-pointer shadow-xs group select-none"
+            className="flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-gradient-to-r from-[#37352F] to-[#5A5854] hover:from-[#5A5854] hover:to-[#71767B] text-white border border-[#71767B]/70 transition cursor-pointer shadow-xs group select-none"
             title="点击打开消息中心聚合 (查看全部订单与三端协同流)"
           >
             {/* Animated pulsing dot */}
             <span className="relative flex h-2 w-2 shrink-0">
               <span
                 className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                  slaResponse.isOverdue ? 'bg-rose-400' : slaResponse.isWarning ? 'bg-amber-400' : 'bg-emerald-400'
+                  slaResponse.isOverdue ? 'bg-[#d4736d]' : slaResponse.isWarning ? 'bg-[#c99b3a]' : 'bg-[#7fae76]'
                 }`}
               />
               <span
                 className={`relative inline-flex rounded-full h-2 w-2 ${
-                  slaResponse.isOverdue ? 'bg-rose-500' : slaResponse.isWarning ? 'bg-amber-500' : 'bg-emerald-500'
+                  slaResponse.isOverdue ? 'bg-[#ba1a1a]' : slaResponse.isWarning ? 'bg-[#c26d00]' : 'bg-[#4d7a45]'
                 }`}
               />
             </span>
 
-            <MessageSquareText className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition-transform shrink-0" />
+            <MessageSquareText className="w-3.5 h-3.5 text-[#c99b3a] group-hover:scale-110 transition-transform shrink-0" />
 
             <div className="flex items-center gap-1 text-[11px] sm:text-xs font-bold whitespace-nowrap">
               <span>消息中心</span>
-              <span className="text-[9px] px-1 py-0.2 rounded bg-amber-400/20 text-amber-300 border border-amber-400/30 font-semibold leading-none">
+              <span className="text-[9px] px-1 py-0.2 rounded bg-[#c99b3a]/20 text-[#dcbd7e] border border-[#c99b3a]/30 font-semibold leading-none">
                 聚合
               </span>
             </div>
@@ -504,7 +504,7 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
           </motion.button>
 
           {/* Divider */}
-          <div className="w-[1px] h-3.5 bg-neutral-700/80 shrink-0" />
+          <div className="w-[1px] h-3.5 bg-[#5A5854]/80 shrink-0" />
 
           {/* Secondary Action Pill: 当前订单直达 / 展开快捷抽屉 */}
           <motion.button
@@ -522,7 +522,7 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
             className="flex items-center gap-1 sm:gap-1.5 px-2 py-1 rounded-full text-white hover:bg-white/10 transition cursor-pointer select-none"
             title={`当前专属会话: 订单 #${activeOrderNo} · 点击展开快捷回复`}
           >
-            <span className="text-[10.5px] font-medium text-neutral-300">
+            <span className="text-[10.5px] font-medium text-[#D3D1CB]">
               {role === 'merchant'
                 ? '商家'
                 : role === 'rider'
@@ -531,7 +531,7 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
                 ? '平台'
                 : '客服'}
             </span>
-            <span className="tabular-nums text-[9.5px] text-neutral-300 bg-white/10 px-1 py-0.2 rounded">
+            <span className="tabular-nums text-[9.5px] text-[#D3D1CB] bg-white/10 px-1 py-0.2 rounded">
               #{activeOrderNo}
             </span>
 
@@ -540,8 +540,8 @@ export const FloatingChatBubbleWidget: React.FC<FloatingChatBubbleWidgetProps> =
               <span
                 className={`tabular-nums text-[9px] font-bold px-1 py-0.2 rounded-full flex items-center gap-0.5 ${
                   slaResponse.isOverdue
-                    ? 'bg-rose-600 text-white animate-bounce'
-                    : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                    ? 'bg-[#a01616] text-white animate-bounce'
+                    : 'bg-[#c26d00]/20 text-[#dcbd7e] border border-[#c26d00]/40'
                 }`}
               >
                 <Timer className="w-2.5 h-2.5" />

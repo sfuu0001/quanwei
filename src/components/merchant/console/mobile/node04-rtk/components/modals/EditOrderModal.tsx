@@ -54,26 +54,26 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({ order, onClose, 
         exit={{ opacity: 0, scale: 0.94, y: 16 }}
         transition={{ type: 'spring', damping: 26, stiffness: 380 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-white max-w-[390px] w-[92vw] max-h-[88vh] rounded-[6px] shadow-2xl border border-[#cbd5e1] overflow-hidden flex flex-col"
+        className="bg-white max-w-[390px] w-[92vw] max-h-[88vh] rounded-[6px] shadow-2xl border border-[#d3d1cb] overflow-hidden flex flex-col"
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-4 py-3 bg-[#f8fafc] border-b border-[#e2e8f0]">
-          <div className="flex items-center gap-1.5 font-bold text-[#1e293b] text-[15px]">
-            <span className="material-symbols-outlined text-[18px] text-[#006494]">edit_document</span>
+        <div className="flex items-center justify-between px-4 py-3 bg-[#fcfcfb] border-b border-[#e2e2df]">
+          <div className="flex items-center gap-1.5 font-bold text-[#1a1a17] text-[15px]">
+            <span className="material-symbols-outlined text-[18px] text-[#3f4a5b]">edit_document</span>
             <span>工单修改 · #{order.id}</span>
           </div>
           <button
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center rounded text-[#64748b] hover:text-[#0f172a] hover:bg-[#e2e8f0] transition-colors cursor-pointer"
+            className="w-7 h-7 flex items-center justify-center rounded text-[#71767b] hover:text-[#111827] hover:bg-[#e2e2df] transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
         </div>
 
         {/* Modal Body */}
-        <div className="p-4 space-y-3.5 text-[13px] text-[#334155] max-h-[75vh] overflow-y-auto">
+        <div className="p-4 space-y-3.5 text-[13px] text-[#37352f] max-h-[75vh] overflow-y-auto">
           {/* Order Info Summary */}
-          <div className="flex items-center justify-between p-2.5 rounded-[4px] bg-[#f1f5f9] tabular-nums text-[12px]">
+          <div className="flex items-center justify-between p-2.5 rounded-[4px] bg-[#f6f6f4] tabular-nums text-[12px]">
             <span>渠道: <strong>{order.channelLabel}</strong></span>
             <span>时间: <strong>{order.createdAt}</strong></span>
             <span>状态: <strong>{order.statusText}</strong></span>
@@ -82,12 +82,12 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({ order, onClose, 
           {/* Table / Location (if dine-in) */}
           {order.type === 'dine-in' && (
             <div>
-              <label className="block text-[#475569] font-semibold mb-1 text-[12px]">桌号与就餐区域</label>
+              <label className="block text-[#5a5854] font-semibold mb-1 text-[12px]">桌号与就餐区域</label>
               <input
                 type="text"
                 value={table}
                 onChange={(e) => setTable(e.target.value)}
-                className="w-full px-3 py-1.5 rounded-[4px] border border-[#cbd5e1] focus:border-[#006494] outline-hidden text-[13px] form-input-focus"
+                className="w-full px-3 py-1.5 rounded-[4px] border border-[#d3d1cb] focus:border-[#3f4a5b] outline-hidden text-[13px] form-input-focus"
                 placeholder="例如: A2号桌 (3人)"
               />
             </div>
@@ -95,48 +95,48 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({ order, onClose, 
 
           {/* Notes */}
           <div>
-            <label className="block text-[#475569] font-semibold mb-1 text-[12px]">特别烹饪备注与客诉记录</label>
+            <label className="block text-[#5a5854] font-semibold mb-1 text-[12px]">特别烹饪备注与客诉记录</label>
             <textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               rows={2}
-              className="w-full px-3 py-1.5 rounded-[4px] border border-[#cbd5e1] focus:border-[#006494] outline-hidden text-[13px] form-input-focus"
+              className="w-full px-3 py-1.5 rounded-[4px] border border-[#d3d1cb] focus:border-[#3f4a5b] outline-hidden text-[13px] form-input-focus"
               placeholder="例如: 少油微辣、免葱、加双份酱料、加急制作等"
             />
           </div>
 
           {/* Items count adjustment */}
           <div>
-            <label className="block text-[#475569] font-semibold mb-1.5 text-[12px]">
+            <label className="block text-[#5a5854] font-semibold mb-1.5 text-[12px]">
               已点菜品明细与份数微调
             </label>
             <div className="space-y-1.5 max-h-40 overflow-y-auto pr-1">
               {items.map((item) => (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between p-2 rounded-[4px] bg-[#f8fafc] border border-[#e2e8f0] transition-colors hover:border-[#cbd5e1]"
+                  className="flex items-center justify-between p-2 rounded-[4px] bg-[#fcfcfb] border border-[#e2e2df] transition-colors hover:border-[#d3d1cb]"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="font-bold text-[#1e293b] truncate text-[13px]">{item.name}</div>
-                    <div className="text-[11px] text-[#64748b] truncate">{item.spec}</div>
+                    <div className="font-bold text-[#1a1a17] truncate text-[13px]">{item.name}</div>
+                    <div className="text-[11px] text-[#71767b] truncate">{item.spec}</div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0 ml-2">
                     <motion.button
                       type="button"
                       whileTap={{ scale: 0.86 }}
                       onClick={() => handleQuantityChange(item.id, -1)}
-                      className="w-6 h-6 rounded bg-white border border-[#cbd5e1] text-[#475569] hover:bg-[#e2e8f0] flex items-center justify-center font-bold cursor-pointer"
+                      className="w-6 h-6 rounded bg-white border border-[#d3d1cb] text-[#5a5854] hover:bg-[#e2e2df] flex items-center justify-center font-bold cursor-pointer"
                     >
                       -
                     </motion.button>
-                    <span className="tabular-nums font-bold text-[13px] w-6 text-center text-[#0f172a]">
+                    <span className="tabular-nums font-bold text-[13px] w-6 text-center text-[#111827]">
                       {item.quantity}
                     </span>
                     <motion.button
                       type="button"
                       whileTap={{ scale: 0.86 }}
                       onClick={() => handleQuantityChange(item.id, 1)}
-                      className="w-6 h-6 rounded bg-white border border-[#cbd5e1] text-[#475569] hover:bg-[#e2e8f0] flex items-center justify-center font-bold cursor-pointer"
+                      className="w-6 h-6 rounded bg-white border border-[#d3d1cb] text-[#5a5854] hover:bg-[#e2e2df] flex items-center justify-center font-bold cursor-pointer"
                     >
                       +
                     </motion.button>
@@ -148,12 +148,12 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({ order, onClose, 
         </div>
 
         {/* Modal Footer */}
-        <div className="flex items-center justify-end gap-2 px-4 py-3 bg-[#f8fafc] border-t border-[#e2e8f0]">
+        <div className="flex items-center justify-end gap-2 px-4 py-3 bg-[#fcfcfb] border-t border-[#e2e2df]">
           <motion.button
             type="button"
             whileTap={{ scale: 0.96 }}
             onClick={onClose}
-            className="px-3 py-1.5 rounded-[4px] bg-white border border-[#cbd5e1] text-[#475569] hover:bg-[#f1f5f9] text-[12px] font-semibold transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-[4px] bg-white border border-[#d3d1cb] text-[#5a5854] hover:bg-[#f6f6f4] text-[12px] font-semibold transition-colors cursor-pointer"
           >
             取消
           </motion.button>
@@ -162,7 +162,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({ order, onClose, 
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.96 }}
             onClick={handleConfirm}
-            className="px-4 py-1.5 rounded-[4px] bg-[#006494] text-white hover:brightness-110 text-[12px] font-bold shadow-xs transition-all cursor-pointer"
+            className="px-4 py-1.5 rounded-[4px] bg-[#3f4a5b] text-white hover:brightness-110 text-[12px] font-bold shadow-xs transition-all cursor-pointer"
           >
             保存工单修改
           </motion.button>

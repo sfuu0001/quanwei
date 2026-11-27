@@ -156,24 +156,24 @@ const shouldShowTimeDivider = (currentMsg: ChatMessageItem, prevMsg?: ChatMessag
 
 function DynamicLocationIcon() {
   return (
-    <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-emerald-100/90 text-emerald-800 mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border border-emerald-200/80">
-      <span className="absolute inset-0 rounded-xl bg-emerald-400/25 animate-ping opacity-60 pointer-events-none" />
-      <span className="absolute -inset-1 rounded-full bg-radial from-emerald-300/30 to-transparent animate-pulse" />
-      <MapPin className="w-5 h-5 stroke-[1.85] relative z-10 text-emerald-800 transition-transform duration-slow group-hover:-translate-y-0.5" />
-      <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white shadow-xs animate-pulse z-10" />
+    <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-[#dfe9dc]/90 text-[#1f4230] mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border border-[#c4dcbc]/80">
+      <span className="absolute inset-0 rounded-xl bg-[#7fae76]/25 animate-ping opacity-60 pointer-events-none" />
+      <span className="absolute -inset-1 rounded-full bg-radial from-[#a3c79a]/30 to-transparent animate-pulse" />
+      <MapPin className="w-5 h-5 stroke-[1.85] relative z-10 text-[#1f4230] transition-transform duration-slow group-hover:-translate-y-0.5" />
+      <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#4d7a45] ring-2 ring-white shadow-xs animate-pulse z-10" />
     </div>
   );
 }
 
 function DynamicIntercomIcon() {
   return (
-    <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-amber-100/90 text-amber-900 mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border border-amber-200/80">
-      <span className="absolute inset-0 rounded-xl bg-amber-400/20 animate-pulse pointer-events-none" />
-      <Radio className="w-5 h-5 stroke-[1.85] relative z-10 text-amber-900 transition-transform duration-slow group-hover:scale-105" />
-      <div className="absolute bottom-1.5 right-1.5 flex items-end gap-0.5 h-2.5 z-10 bg-amber-900/10 px-0.5 py-0.2 rounded-xs">
-        <span className="w-0.5 bg-amber-700 rounded-full animate-[pulse_0.7s_ease-in-out_infinite] h-1.5" />
-        <span className="w-0.5 bg-amber-700 rounded-full animate-[pulse_0.5s_ease-in-out_infinite_0.15s] h-2.5" />
-        <span className="w-0.5 bg-amber-700 rounded-full animate-[pulse_0.8s_ease-in-out_infinite_0.3s] h-2" />
+    <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-[#f7e9c9]/90 text-[#6b3900] mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border border-[#ecd9a8]/80">
+      <span className="absolute inset-0 rounded-xl bg-[#c99b3a]/20 animate-pulse pointer-events-none" />
+      <Radio className="w-5 h-5 stroke-[1.85] relative z-10 text-[#6b3900] transition-transform duration-slow group-hover:scale-105" />
+      <div className="absolute bottom-1.5 right-1.5 flex items-end gap-0.5 h-2.5 z-10 bg-[#6b3900]/10 px-0.5 py-0.2 rounded-xs">
+        <span className="w-0.5 bg-[#8f4d00] rounded-full animate-[pulse_0.7s_ease-in-out_infinite] h-1.5" />
+        <span className="w-0.5 bg-[#8f4d00] rounded-full animate-[pulse_0.5s_ease-in-out_infinite_0.15s] h-2.5" />
+        <span className="w-0.5 bg-[#8f4d00] rounded-full animate-[pulse_0.8s_ease-in-out_infinite_0.3s] h-2" />
       </div>
     </div>
   );
@@ -181,22 +181,22 @@ function DynamicIntercomIcon() {
 
 function DynamicCameraIcon() {
   return (
-    <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-sky-100/90 text-sky-900 mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border border-sky-200/80">
-      <div className="absolute inset-1 rounded-lg border border-dashed border-sky-300/70 group-hover:rotate-45 transition-transform duration-500 opacity-60 pointer-events-none" />
-      <Camera className="w-5 h-5 stroke-[1.85] relative z-10 text-sky-800 transition-transform duration-slow group-hover:scale-110" />
-      <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-sky-400 ring-2 ring-white shadow-xs animate-ping" />
-      <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-sky-500 ring-2 ring-white shadow-xs z-10" />
+    <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-[#dbe6f5]/90 text-[#113258] mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border border-[#c9d8ec]/80">
+      <div className="absolute inset-1 rounded-lg border border-dashed border-[#adc4dd]/70 group-hover:rotate-45 transition-transform duration-500 opacity-60 pointer-events-none" />
+      <Camera className="w-5 h-5 stroke-[1.85] relative z-10 text-[#143c68] transition-transform duration-slow group-hover:scale-110" />
+      <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#7f9fc4] ring-2 ring-white shadow-xs animate-ping" />
+      <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#1c5598] ring-2 ring-white shadow-xs z-10" />
     </div>
   );
 }
 
 function DynamicUrgeIcon() {
   return (
-    <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-rose-100/90 text-rose-900 mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border border-rose-200/80">
-      <span className="absolute inset-0 rounded-xl bg-rose-400/25 animate-ping opacity-75 pointer-events-none" />
-      <span className="absolute inset-0 rounded-xl bg-rose-500/10 animate-pulse pointer-events-none" />
-      <AlertTriangle className="w-5 h-5 stroke-[1.85] relative z-10 text-rose-700 transition-transform duration-slow group-hover:scale-110" />
-      <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-rose-600 ring-2 ring-white flex items-center justify-center text-[7px] text-white font-bold animate-pulse z-10">
+    <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-[#f7dcda]/90 text-[#66100d] mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border border-[#f0c9c6]/80">
+      <span className="absolute inset-0 rounded-xl bg-[#d4736d]/25 animate-ping opacity-75 pointer-events-none" />
+      <span className="absolute inset-0 rounded-xl bg-[#ba1a1a]/10 animate-pulse pointer-events-none" />
+      <AlertTriangle className="w-5 h-5 stroke-[1.85] relative z-10 text-[#881313] transition-transform duration-slow group-hover:scale-110" />
+      <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#a01616] ring-2 ring-white flex items-center justify-center text-[7px] text-white font-bold animate-pulse z-10">
         ⚡
       </span>
     </div>
@@ -206,27 +206,27 @@ function DynamicUrgeIcon() {
 function DynamicProposalIcon({ activeRole }: { activeRole: string }) {
   if (activeRole === 'merchant' || activeRole === 'platform') {
     return (
-      <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-emerald-100/90 text-emerald-800 mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border border-emerald-200/80">
-        <span className="absolute inset-0 rounded-xl bg-emerald-400/15 group-hover:animate-pulse pointer-events-none" />
-        <UtensilsCrossed className="w-5 h-5 stroke-[1.85] relative z-10 text-emerald-800 transition-transform duration-slow group-hover:rotate-12" />
-        <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white shadow-xs animate-pulse z-10" />
+      <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-[#dfe9dc]/90 text-[#1f4230] mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border border-[#c4dcbc]/80">
+        <span className="absolute inset-0 rounded-xl bg-[#7fae76]/15 group-hover:animate-pulse pointer-events-none" />
+        <UtensilsCrossed className="w-5 h-5 stroke-[1.85] relative z-10 text-[#1f4230] transition-transform duration-slow group-hover:rotate-12" />
+        <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#4d7a45] ring-2 ring-white shadow-xs animate-pulse z-10" />
       </div>
     );
   }
   if (activeRole === 'rider') {
     return (
-      <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-amber-100/90 text-amber-800 mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border border-amber-200/80">
-        <span className="absolute inset-0 rounded-xl bg-amber-400/20 animate-pulse pointer-events-none" />
-        <Clock className="w-5 h-5 stroke-[1.85] relative z-10 text-amber-800 transition-transform duration-slow group-hover:rotate-45" />
-        <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-500 ring-2 ring-white shadow-xs z-10" />
+      <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-[#f7e9c9]/90 text-[#7a4200] mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border border-[#ecd9a8]/80">
+        <span className="absolute inset-0 rounded-xl bg-[#c99b3a]/20 animate-pulse pointer-events-none" />
+        <Clock className="w-5 h-5 stroke-[1.85] relative z-10 text-[#7a4200] transition-transform duration-slow group-hover:rotate-45" />
+        <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#c26d00] ring-2 ring-white shadow-xs z-10" />
       </div>
     );
   }
   return (
-    <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-emerald-100/90 text-emerald-800 mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border border-emerald-200/80">
-      <span className="absolute inset-0 rounded-xl bg-emerald-400/15 group-hover:animate-pulse pointer-events-none" />
-      <UtensilsCrossed className="w-5 h-5 stroke-[1.85] relative z-10 text-emerald-800 transition-transform duration-slow group-hover:scale-110" />
-      <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-emerald-600 ring-2 ring-white flex items-center justify-center text-[7px] text-white font-bold z-10">
+    <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-[#dfe9dc]/90 text-[#1f4230] mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border border-[#c4dcbc]/80">
+      <span className="absolute inset-0 rounded-xl bg-[#7fae76]/15 group-hover:animate-pulse pointer-events-none" />
+      <UtensilsCrossed className="w-5 h-5 stroke-[1.85] relative z-10 text-[#1f4230] transition-transform duration-slow group-hover:scale-110" />
+      <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#2b593f] ring-2 ring-white flex items-center justify-center text-[7px] text-white font-bold z-10">
         +
       </span>
     </div>
@@ -236,17 +236,17 @@ function DynamicProposalIcon({ activeRole }: { activeRole: string }) {
 function DynamicGuidelineIcon({ activeRole }: { activeRole: string }) {
   const bgClass =
     activeRole === 'merchant' || activeRole === 'platform'
-      ? 'bg-blue-100/90 text-blue-800 border-blue-200/80'
+      ? 'bg-[#dbe6f5]/90 text-[#143c68] border-[#c9d8ec]/80'
       : activeRole === 'rider'
-      ? 'bg-sky-100/90 text-sky-800 border-sky-200/80'
-      : 'bg-indigo-100/90 text-indigo-800 border-indigo-200/80';
+      ? 'bg-[#dbe6f5]/90 text-[#143c68] border-[#c9d8ec]/80'
+      : 'bg-[#dbe6f5]/90 text-[#143c68] border-[#c9d8ec]/80';
 
   return (
     <div className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border ${bgClass}`}>
       <span className="absolute inset-0 rounded-xl bg-current opacity-10 group-hover:animate-pulse pointer-events-none" />
       <MapPin className="w-5 h-5 stroke-[1.85] relative z-10 transition-transform duration-slow group-hover:-translate-y-0.5" />
-      <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-blue-500 ring-2 ring-white shadow-xs animate-ping" />
-      <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-blue-600 ring-2 ring-white shadow-xs z-10" />
+      <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#1c5598] ring-2 ring-white shadow-xs animate-ping" />
+      <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#1a4d88] ring-2 ring-white shadow-xs z-10" />
     </div>
   );
 }
@@ -256,17 +256,17 @@ function DynamicOfflineIcon({ isOffline }: { isOffline: boolean }) {
     <div
       className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border ${
         isOffline
-          ? 'bg-amber-100/90 text-amber-900 border-amber-300/90 ring-2 ring-amber-400/20'
-          : 'bg-neutral-100/90 text-neutral-700 border-neutral-200/80'
+          ? 'bg-[#f7e9c9]/90 text-[#6b3900] border-[#dcbd7e]/90 ring-2 ring-[#c99b3a]/20'
+          : 'bg-[#F6F6F4]/90 text-[#5A5854] border-[#E2E2DF]/80'
       }`}
     >
       {isOffline && (
-        <span className="absolute inset-0 rounded-xl bg-amber-400/25 animate-ping opacity-75 pointer-events-none" />
+        <span className="absolute inset-0 rounded-xl bg-[#c99b3a]/25 animate-ping opacity-75 pointer-events-none" />
       )}
-      <Clock className={`w-5 h-5 stroke-[1.85] relative z-10 transition-transform duration-slow ${isOffline ? 'text-amber-800 animate-spin [animation-duration:8s]' : 'text-neutral-700'}`} />
+      <Clock className={`w-5 h-5 stroke-[1.85] relative z-10 transition-transform duration-slow ${isOffline ? 'text-[#7a4200] animate-spin [animation-duration:8s]' : 'text-[#5A5854]'}`} />
       <span
         className={`absolute top-1.5 right-1.5 w-2 h-2 rounded-full ring-2 ring-white shadow-xs z-10 ${
-          isOffline ? 'bg-amber-500 animate-pulse' : 'bg-neutral-400'
+          isOffline ? 'bg-[#c26d00] animate-pulse' : 'bg-[#A8A6A1]'
         }`}
       />
     </div>
@@ -277,13 +277,13 @@ function DynamicHistoryFoldIcon({ isFolded }: { isFolded: boolean }) {
   return (
     <div
       className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center mb-1.5 transition duration-slow group-hover:scale-105 group-hover:shadow-md shrink-0 shadow-3xs overflow-hidden border ${
-        isFolded ? 'bg-neutral-100/90 text-neutral-700 border-neutral-200/80' : 'bg-indigo-100/90 text-indigo-900 border-indigo-200/80'
+        isFolded ? 'bg-[#F6F6F4]/90 text-[#5A5854] border-[#E2E2DF]/80' : 'bg-[#dbe6f5]/90 text-[#113258] border-[#c9d8ec]/80'
       }`}
     >
       <History className="w-5 h-5 stroke-[1.85] relative z-10 transition-transform duration-500 group-hover:-rotate-45" />
       <span
         className={`absolute top-1.5 right-1.5 w-2 h-2 rounded-full ring-2 ring-white shadow-xs z-10 ${
-          isFolded ? 'bg-neutral-400' : 'bg-indigo-600 animate-pulse'
+          isFolded ? 'bg-[#A8A6A1]' : 'bg-[#1a4d88] animate-pulse'
         }`}
       />
     </div>
@@ -401,32 +401,32 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
   const availableTacticalTabs = useMemo(() => {
     if (activeRole === 'rider') {
       return [
-        { id: 'actions' as const, label: '动作', icon: Zap, color: 'text-amber-500' },
-        { id: 'phrases' as const, label: '话术', icon: Flame, color: 'text-rose-500' },
-        { id: 'evidence' as const, label: '存证', icon: Camera, color: 'text-sky-500' },
-        { id: 'tools' as const, label: '工具', icon: FileText, color: 'text-emerald-600' }
+        { id: 'actions' as const, label: '动作', icon: Zap, color: 'text-[#c26d00]' },
+        { id: 'phrases' as const, label: '话术', icon: Flame, color: 'text-[#ba1a1a]' },
+        { id: 'evidence' as const, label: '存证', icon: Camera, color: 'text-[#1c5598]' },
+        { id: 'tools' as const, label: '工具', icon: FileText, color: 'text-[#2b593f]' }
       ];
     }
     if (activeRole === 'merchant') {
       return [
-        { id: 'actions' as const, label: '动作', icon: Zap, color: 'text-amber-500' },
-        { id: 'phrases' as const, label: '话术', icon: Flame, color: 'text-rose-500' },
-        { id: 'tools' as const, label: '工具', icon: FileText, color: 'text-emerald-600' }
+        { id: 'actions' as const, label: '动作', icon: Zap, color: 'text-[#c26d00]' },
+        { id: 'phrases' as const, label: '话术', icon: Flame, color: 'text-[#ba1a1a]' },
+        { id: 'tools' as const, label: '工具', icon: FileText, color: 'text-[#2b593f]' }
       ];
     }
     if (activeRole === 'platform') {
       return [
-        { id: 'actions' as const, label: '动作', icon: Zap, color: 'text-amber-500' },
-        { id: 'phrases' as const, label: '话术', icon: Flame, color: 'text-rose-500' },
-        { id: 'evidence' as const, label: '存证', icon: Camera, color: 'text-sky-500' },
-        { id: 'tools' as const, label: '工具', icon: FileText, color: 'text-emerald-600' }
+        { id: 'actions' as const, label: '动作', icon: Zap, color: 'text-[#c26d00]' },
+        { id: 'phrases' as const, label: '话术', icon: Flame, color: 'text-[#ba1a1a]' },
+        { id: 'evidence' as const, label: '存证', icon: Camera, color: 'text-[#1c5598]' },
+        { id: 'tools' as const, label: '工具', icon: FileText, color: 'text-[#2b593f]' }
       ];
     }
     // 食客端 (user) 严格隔离，无法看到骑手专属的"存证"选项卡
     return [
-      { id: 'actions' as const, label: '动作', icon: Zap, color: 'text-amber-500' },
-      { id: 'phrases' as const, label: '话术', icon: Flame, color: 'text-rose-500' },
-      { id: 'tools' as const, label: '工具', icon: FileText, color: 'text-emerald-600' }
+      { id: 'actions' as const, label: '动作', icon: Zap, color: 'text-[#c26d00]' },
+      { id: 'phrases' as const, label: '话术', icon: Flame, color: 'text-[#ba1a1a]' },
+      { id: 'tools' as const, label: '工具', icon: FileText, color: 'text-[#2b593f]' }
     ];
   }, [activeRole]);
 
@@ -1477,8 +1477,8 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
     }
     return (
       <div className="flex justify-center my-2 select-none">
-        <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-500 text-[10.5px] tabular-nums font-medium border border-neutral-200/60 shadow-3xs">
-          <Clock className="w-2.5 h-2.5 text-neutral-400 stroke-[1.5]" />
+        <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F6F6F4] text-[#8A9096] text-[10.5px] tabular-nums font-medium border border-[#E2E2DF]/60 shadow-3xs">
+          <Clock className="w-2.5 h-2.5 text-[#A8A6A1] stroke-[1.5]" />
           <span>{time}</span>
         </div>
       </div>
@@ -1574,11 +1574,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
     if (role === 'rider') {
       return (
         <div
-          className="relative w-8 h-8 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center shadow-xs ring-1 ring-sky-300/60 shrink-0"
+          className="relative w-8 h-8 rounded-full bg-gradient-to-br from-[#1c5598] to-[#1a4d88] text-white flex items-center justify-center shadow-xs ring-1 ring-[#adc4dd]/60 shrink-0"
           title={`${msgSenderName || '专线骑手'} (骑手端)`}
         >
           <Bike className="w-4 h-4 stroke-[1.75]" />
-          <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-sky-600 border border-white text-[8px] font-bold text-white flex items-center justify-center shadow-3xs">
+          <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#1a4d88] border border-white text-[8px] font-bold text-white flex items-center justify-center shadow-3xs">
             骑
           </span>
         </div>
@@ -1592,7 +1592,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
 
       return (
         <div
-          className="relative w-8 h-8 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-xs ring-1 ring-amber-300/60 shrink-0 overflow-hidden"
+          className="relative w-8 h-8 rounded-full bg-gradient-to-br from-[#c26d00] to-[#a85b00] text-white flex items-center justify-center shadow-xs ring-1 ring-[#dcbd7e]/60 shrink-0 overflow-hidden"
           title={`${msgSenderName || currentTruck?.name || '餐车主厨'} (商家端)`}
         >
           {truckLogo ? (
@@ -1607,7 +1607,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
           ) : (
             <Store className="w-4 h-4 stroke-[1.75]" />
           )}
-          <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-amber-600 border border-white text-[8px] font-bold text-white flex items-center justify-center shadow-3xs z-10">
+          <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#a85b00] border border-white text-[8px] font-bold text-white flex items-center justify-center shadow-3xs z-10">
             商
           </span>
         </div>
@@ -1617,11 +1617,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
     if (role === 'platform') {
       return (
         <div
-          className="relative w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center shadow-xs ring-1 ring-indigo-300/60 shrink-0"
+          className="relative w-8 h-8 rounded-full bg-gradient-to-br from-[#1c5598] to-[#3f4a5b] text-white flex items-center justify-center shadow-xs ring-1 ring-[#adc4dd]/60 shrink-0"
           title={`${msgSenderName || '平台调度'} (监管端)`}
         >
           <ShieldCheck className="w-4 h-4 stroke-[1.75]" />
-          <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-indigo-600 border border-white text-[8px] font-bold text-white flex items-center justify-center shadow-3xs">
+          <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#1a4d88] border border-white text-[8px] font-bold text-white flex items-center justify-center shadow-3xs">
             控
           </span>
         </div>
@@ -1631,11 +1631,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
     // 顾客 / 食客
     return (
       <div
-        className="relative w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-xs ring-1 ring-emerald-300/60 shrink-0"
+        className="relative w-8 h-8 rounded-full bg-gradient-to-br from-[#4d7a45] to-[#1a4d88] text-white flex items-center justify-center shadow-xs ring-1 ring-[#a3c79a]/60 shrink-0"
         title={`${msgSenderName || '食客顾客'} (客户端)`}
       >
         <User className="w-4 h-4 stroke-[1.75]" />
-        <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-600 border border-white text-[8px] font-bold text-white flex items-center justify-center shadow-3xs">
+        <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#2b593f] border border-white text-[8px] font-bold text-white flex items-center justify-center shadow-3xs">
           客
         </span>
       </div>
@@ -1644,15 +1644,15 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
 
   const getSenderRoleBadge = (role: any) => {
     if (role === 'rider') {
-      return <span className="text-[9.5px] font-medium font-sans px-1.5 py-0.2 rounded bg-sky-50 text-sky-700 border border-sky-200">专送骑手</span>;
+      return <span className="text-[9.5px] font-medium font-sans px-1.5 py-0.2 rounded bg-[#eef3fa] text-[#174578] border border-[#c9d8ec]">专送骑手</span>;
     }
     if (role === 'merchant') {
-      return <span className="text-[9.5px] font-medium font-sans px-1.5 py-0.2 rounded bg-amber-50 text-amber-800 border border-amber-200">餐车主理人</span>;
+      return <span className="text-[9.5px] font-medium font-sans px-1.5 py-0.2 rounded bg-[#fdf6e3] text-[#7a4200] border border-[#ecd9a8]">餐车主理人</span>;
     }
     if (role === 'platform') {
-      return <span className="text-[9.5px] font-medium font-sans px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">平台总控</span>;
+      return <span className="text-[9.5px] font-medium font-sans px-1.5 py-0.2 rounded bg-[#eef3fa] text-[#174578] border border-[#c9d8ec]">平台总控</span>;
     }
-    return <span className="text-[9.5px] font-medium font-sans px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">食客本人</span>;
+    return <span className="text-[9.5px] font-medium font-sans px-1.5 py-0.2 rounded bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc]">食客本人</span>;
   };
 
   return (
@@ -1667,11 +1667,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
       />
 
       {/* 现代极简弹性视口容器，确保消息在内部平滑滚动，底栏永远贴底不遮挡 */}
-      <div className={`w-full flex-1 bg-[#FBFBFA] flex flex-col min-h-0 ${embedded ? 'h-full' : 'h-full max-h-screen'} overflow-hidden relative font-sans`}>
+      <div className={`w-full flex-1 bg-[#fcfcfb] flex flex-col min-h-0 ${embedded ? 'h-full' : 'h-full max-h-screen'} overflow-hidden relative font-sans`}>
         
         {/* BEGIN: TopHeader */}
         {!hideHeader && (
-        <header className={embedded ? "shrink-0 z-20 bg-white text-neutral-800 px-3 sm:px-4 py-2 border-b border-neutral-200/80 shadow-2xs" : "shrink-0 z-20 bg-white/95 backdrop-blur-md text-neutral-800 pt-2.5 px-3.5 sm:px-6 shadow-xs border-b border-neutral-200/80"}>
+        <header className={embedded ? "shrink-0 z-20 bg-white text-[#37352F] px-3 sm:px-4 py-2 border-b border-[#E2E2DF]/80 shadow-2xs" : "shrink-0 z-20 bg-white/95 backdrop-blur-md text-[#37352F] pt-2.5 px-3.5 sm:px-6 shadow-xs border-b border-[#E2E2DF]/80"}>
           {!embedded && (
             /* Top Utility Nav Row (Standalone Mode Only) */
             <div className="flex items-center justify-between gap-2 mb-2.5">
@@ -1681,7 +1681,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                   type="button"
                   onClick={onBack}
                   aria-label="返回上级"
-                  className="w-8 h-8 rounded-lg bg-radar-bg border border-radar-border flex items-center justify-center hover:bg-gray-200/70 transition-colors shrink-0 shadow-xs cursor-pointer"
+                  className="w-8 h-8 rounded-lg bg-radar-bg border border-radar-border flex items-center justify-center hover:bg-[#E2E2DF]/70 transition-colors shrink-0 shadow-xs cursor-pointer"
                   title="返回"
                 >
                   <svg className="w-4 h-4 text-radar-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1691,31 +1691,31 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
 
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="font-mono text-[14px] font-bold tracking-tight text-radar-dark truncate">
+                    <span className="tabular-nums text-[14px] font-bold tracking-tight text-radar-dark truncate">
                       #{currentOrderNo.startsWith('UR-') ? currentOrderNo : `UR-${currentOrderNo}`}
                     </span>
-                    <span className="text-[12px] font-bold text-neutral-800 hidden xs:inline">
+                    <span className="text-[12px] font-bold text-[#37352F] hidden xs:inline">
                       {activeRole === 'rider' ? '骑手专送战术室' : activeRole === 'merchant' ? '餐车档口核销室' : activeRole === 'platform' ? '平台调度监控室' : '食客协同联络室'}
                     </span>
                     <span
                       className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-medium border shadow-3xs ${
                         activeRole === 'rider'
-                          ? 'bg-blue-50 text-blue-700 border-blue-200'
+                          ? 'bg-[#eef3fa] text-[#174578] border-[#c9d8ec]'
                           : activeRole === 'merchant'
-                          ? 'bg-amber-50 text-amber-800 border-amber-200'
+                          ? 'bg-[#fdf6e3] text-[#7a4200] border-[#ecd9a8]'
                           : activeRole === 'platform'
-                          ? 'bg-purple-50 text-purple-700 border-purple-200'
-                          : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                          ? 'bg-[#eef3fa] text-[#35404e] border-[#c9d8ec]'
+                          : 'bg-[#edf3ec] text-[#244c35] border-[#c4dcbc]'
                       }`}
                     >
                       <span className={`w-1.5 h-1.5 rounded-full animate-pulse ${
                         activeRole === 'rider'
-                          ? 'bg-blue-500'
+                          ? 'bg-[#1c5598]'
                           : activeRole === 'merchant'
-                          ? 'bg-amber-500'
+                          ? 'bg-[#c26d00]'
                           : activeRole === 'platform'
-                          ? 'bg-purple-500'
-                          : 'bg-emerald-500'
+                          ? 'bg-[#4a5568]'
+                          : 'bg-[#4d7a45]'
                       }`} />
                       <span>{activeRole === 'rider' ? '骑手端' : activeRole === 'merchant' ? '商家端' : activeRole === 'platform' ? '平台端' : '食客端'}</span>
                     </span>
@@ -1733,8 +1733,8 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                   }}
                   className={`h-8 w-8 rounded-lg border flex items-center justify-center transition-colors shadow-xs cursor-pointer ${
                     isCallActive
-                      ? 'bg-red-100 border-red-300 text-red-700 animate-pulse'
-                      : 'bg-emerald-50 border-emerald-200/80 hover:bg-emerald-100 text-emerald-700'
+                      ? 'bg-[#f7dcda] border-[#e5aba6] text-[#881313] animate-pulse'
+                      : 'bg-[#edf3ec] border-[#c4dcbc]/80 hover:bg-[#dfe9dc] text-[#244c35]'
                   }`}
                   title={isCallActive ? '挂断电话' : '紧急拨号'}
                 >
@@ -1752,10 +1752,10 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       showToast('已跳转门店', '正在进入餐车档口实时菜单');
                     }
                   }}
-                  className="h-8 w-8 rounded-lg bg-amber-50 border border-amber-300/80 hover:bg-amber-100 text-amber-800 flex items-center justify-center transition-colors shadow-xs group cursor-pointer"
+                  className="h-8 w-8 rounded-lg bg-[#fdf6e3] border border-[#dcbd7e]/80 hover:bg-[#f7e9c9] text-[#7a4200] flex items-center justify-center transition-colors shadow-xs group cursor-pointer"
                   title="进店查看"
                 >
-                  <svg className="w-4 h-4 text-amber-700 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 text-[#8f4d00] transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 22V12h6v10" />
                   </svg>
@@ -1766,7 +1766,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                     type="button"
                     id="header-more-menu-btn"
                     onClick={() => setIsHeaderMenuOpen(!isHeaderMenuOpen)}
-                    className="h-8 px-2.5 rounded-[4px] bg-radar-bg hover:bg-gray-200/70 border border-radar-border flex items-center gap-1 text-[12px] font-medium text-radar-dark transition-colors shadow-xs cursor-pointer"
+                    className="h-8 px-2.5 rounded-[4px] bg-radar-bg hover:bg-[#E2E2DF]/70 border border-radar-border flex items-center gap-1 text-[12px] font-medium text-radar-dark transition-colors shadow-xs cursor-pointer"
                   >
                     <span className="text-[11.5px]">操作</span>
                     <svg className="w-3 h-3 text-radar-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1776,7 +1776,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
 
                   {isHeaderMenuOpen && (
                     <div id="header-dropdown-menu" className="absolute right-0 mt-1.5 w-44 bg-radar-surface border border-radar-border rounded-lg shadow-xl py-1 z-50 text-[12px]">
-                      <div className="px-3 py-1 text-[10px] text-radar-muted font-semibold bg-gray-50 border-b border-radar-border/60">
+                      <div className="px-3 py-1 text-[10px] text-radar-muted font-semibold bg-[#FCFCFB] border-b border-radar-border/60">
                         切换端口 (严格角色隔离)
                       </div>
                       <div className="p-1 space-y-0.5 border-b border-radar-border/60">
@@ -1788,11 +1788,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                             setIsHeaderMenuOpen(false);
                           }}
                           className={`w-full text-left px-2 py-1 rounded text-[11px] flex items-center justify-between ${
-                            activeRole === 'user' ? 'bg-sky-100 font-bold text-sky-900' : 'hover:bg-gray-100 text-radar-dark'
+                            activeRole === 'user' ? 'bg-[#dbe6f5] font-bold text-[#113258]' : 'hover:bg-[#F6F6F4] text-radar-dark'
                           }`}
                         >
                           <span>👤 食客端</span>
-                          {activeRole === 'user' && <span className="text-sky-600 font-mono text-[10px]">当前</span>}
+                          {activeRole === 'user' && <span className="text-[#1a4d88] tabular-nums text-[10px]">当前</span>}
                         </button>
                         <button
                           type="button"
@@ -1802,11 +1802,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                             setIsHeaderMenuOpen(false);
                           }}
                           className={`w-full text-left px-2 py-1 rounded text-[11px] flex items-center justify-between ${
-                            activeRole === 'rider' ? 'bg-amber-100 font-bold text-amber-900' : 'hover:bg-gray-100 text-radar-dark'
+                            activeRole === 'rider' ? 'bg-[#f7e9c9] font-bold text-[#6b3900]' : 'hover:bg-[#F6F6F4] text-radar-dark'
                           }`}
                         >
                           <span>🛵 骑手车载端</span>
-                          {activeRole === 'rider' && <span className="text-amber-600 font-mono text-[10px]">当前</span>}
+                          {activeRole === 'rider' && <span className="text-[#a85b00] tabular-nums text-[10px]">当前</span>}
                         </button>
                         <button
                           type="button"
@@ -1816,11 +1816,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                             setIsHeaderMenuOpen(false);
                           }}
                           className={`w-full text-left px-2 py-1 rounded text-[11px] flex items-center justify-between ${
-                            activeRole === 'merchant' ? 'bg-rose-100 font-bold text-rose-900' : 'hover:bg-gray-100 text-radar-dark'
+                            activeRole === 'merchant' ? 'bg-[#f7dcda] font-bold text-[#66100d]' : 'hover:bg-[#F6F6F4] text-radar-dark'
                           }`}
                         >
                           <span>🍳 商家档口端</span>
-                          {activeRole === 'merchant' && <span className="text-rose-600 font-mono text-[10px]">当前</span>}
+                          {activeRole === 'merchant' && <span className="text-[#a01616] tabular-nums text-[10px]">当前</span>}
                         </button>
                         <button
                           type="button"
@@ -1830,11 +1830,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                             setIsHeaderMenuOpen(false);
                           }}
                           className={`w-full text-left px-2 py-1 rounded text-[11px] flex items-center justify-between ${
-                            activeRole === 'platform' ? 'bg-purple-100 font-bold text-purple-900' : 'hover:bg-gray-100 text-radar-dark'
+                            activeRole === 'platform' ? 'bg-[#dbe6f5] font-bold text-[#232b35]' : 'hover:bg-[#F6F6F4] text-radar-dark'
                           }`}
                         >
                           <span>🖥️ 平台调度端</span>
-                          {activeRole === 'platform' && <span className="text-purple-600 font-mono text-[10px]">当前</span>}
+                          {activeRole === 'platform' && <span className="text-[#3f4a5b] tabular-nums text-[10px]">当前</span>}
                         </button>
                       </div>
 
@@ -1844,7 +1844,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           setIsHeaderMenuOpen(false);
                           if (onOpenStore) onOpenStore();
                         }}
-                        className="w-full text-left flex items-center gap-2 px-3 py-1.5 text-radar-dark hover:bg-gray-100 transition-colors cursor-pointer mt-0.5 text-xs font-medium"
+                        className="w-full text-left flex items-center gap-2 px-3 py-1.5 text-radar-dark hover:bg-[#F6F6F4] transition-colors cursor-pointer mt-0.5 text-xs font-medium"
                       >
                         <ExternalLink className="w-3.5 h-3.5 text-radar-muted stroke-[1.5]" />
                         <span>进入档口餐车</span>
@@ -1855,7 +1855,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           setIsHeaderMenuOpen(false);
                           showToast('已屏蔽该协同会话', '三端静默免打扰已生效');
                         }}
-                        className="w-full text-left flex items-center gap-2 px-3 py-1.5 text-radar-dark hover:bg-gray-100 transition-colors cursor-pointer text-xs font-medium"
+                        className="w-full text-left flex items-center gap-2 px-3 py-1.5 text-radar-dark hover:bg-[#F6F6F4] transition-colors cursor-pointer text-xs font-medium"
                       >
                         <VolumeX className="w-3.5 h-3.5 text-radar-muted stroke-[1.5]" />
                         <span className="font-medium">屏蔽会话</span>
@@ -1867,7 +1867,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           setIsHeaderMenuOpen(false);
                           if (onBack) onBack();
                         }}
-                        className="w-full text-left flex items-center gap-2 px-3 py-1.5 text-radar-muted hover:bg-gray-100 hover:text-radar-dark transition-colors cursor-pointer text-xs font-medium"
+                        className="w-full text-left flex items-center gap-2 px-3 py-1.5 text-radar-muted hover:bg-[#F6F6F4] hover:text-radar-dark transition-colors cursor-pointer text-xs font-medium"
                       >
                         <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5]" />
                         <span>返回动态</span>
@@ -1883,21 +1883,21 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
           <div className={`flex items-center justify-between gap-1 w-full ${embedded ? 'py-0.5' : ''}`}>
             {embedded ? (
               /* 嵌入模式：动态图标与状态呼吸微标（全员 / 骑手 / 后厨），高清晰适读与动态指示 */
-              <nav className="inline-flex p-0.5 rounded-lg bg-neutral-100/90 border border-neutral-200/70 text-[11px] font-medium shrink-0" data-purpose="synergy-scope-selector">
+              <nav className="inline-flex p-0.5 rounded-lg bg-[#F6F6F4]/90 border border-[#E2E2DF]/70 text-[11px] font-medium shrink-0" data-purpose="synergy-scope-selector">
                 <button
                   type="button"
                   onClick={() => setActiveChannel('all')}
                   className={`px-2 py-1 rounded-md transition cursor-pointer flex items-center gap-1.5 shrink-0 whitespace-nowrap select-none ${
                     activeChannel === 'all'
-                      ? 'bg-white text-emerald-800 font-bold shadow-2xs'
-                      : 'text-neutral-500 hover:text-neutral-800'
+                      ? 'bg-white text-[#1f4230] font-bold shadow-2xs'
+                      : 'text-[#8A9096] hover:text-[#37352F]'
                   }`}
                   title="三方全员协同"
                 >
-                  <Users className={`w-3 h-3 ${activeChannel === 'all' ? 'text-emerald-700' : 'text-neutral-400'}`} />
+                  <Users className={`w-3 h-3 ${activeChannel === 'all' ? 'text-[#244c35]' : 'text-[#A8A6A1]'}`} />
                   <span>全员</span>
                   {activeChannel === 'all' && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] animate-pulse shrink-0" />
                   )}
                 </button>
                 <button
@@ -1905,15 +1905,15 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                   onClick={() => setActiveChannel('rider')}
                   className={`px-2 py-1 rounded-md transition cursor-pointer flex items-center gap-1.5 shrink-0 whitespace-nowrap select-none ${
                     activeChannel === 'rider'
-                      ? 'bg-white text-amber-800 font-bold shadow-2xs'
-                      : 'text-neutral-500 hover:text-neutral-800'
+                      ? 'bg-white text-[#7a4200] font-bold shadow-2xs'
+                      : 'text-[#8A9096] hover:text-[#37352F]'
                   }`}
                   title="专送骑手频道"
                 >
-                  <Bike className={`w-3 h-3 ${activeChannel === 'rider' ? 'text-amber-600' : 'text-neutral-400'}`} />
+                  <Bike className={`w-3 h-3 ${activeChannel === 'rider' ? 'text-[#a85b00]' : 'text-[#A8A6A1]'}`} />
                   <span>骑手</span>
                   {activeChannel === 'rider' && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#c26d00] animate-pulse shrink-0" />
                   )}
                 </button>
                 <button
@@ -1921,15 +1921,15 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                   onClick={() => setActiveChannel('merchant')}
                   className={`px-2 py-1 rounded-md transition cursor-pointer flex items-center gap-1.5 shrink-0 whitespace-nowrap select-none ${
                     activeChannel === 'merchant'
-                      ? 'bg-white text-rose-800 font-bold shadow-2xs'
-                      : 'text-neutral-500 hover:text-neutral-800'
+                      ? 'bg-white text-[#751010] font-bold shadow-2xs'
+                      : 'text-[#8A9096] hover:text-[#37352F]'
                   }`}
                   title="餐车后厨频道"
                 >
-                  <Flame className={`w-3 h-3 ${activeChannel === 'merchant' ? 'text-rose-600' : 'text-neutral-400'}`} />
+                  <Flame className={`w-3 h-3 ${activeChannel === 'merchant' ? 'text-[#a01616]' : 'text-[#A8A6A1]'}`} />
                   <span>后厨</span>
                   {activeChannel === 'merchant' && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#ba1a1a] animate-pulse shrink-0" />
                   )}
                 </button>
               </nav>
@@ -1941,11 +1941,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                   onClick={() => setActiveChannel('all')}
                   className={`flex items-center justify-center gap-1.5 pb-1.5 border-b-2 transition shrink-0 cursor-pointer ${
                     activeChannel === 'all'
-                      ? 'border-radar-emerald text-emerald-800 font-bold'
+                      ? 'border-radar-emerald text-[#1f4230] font-bold'
                       : 'border-transparent text-radar-muted hover:text-radar-dark'
                   }`}
                 >
-                  <Users className={`w-3.5 h-3.5 ${activeChannel === 'all' ? 'text-emerald-700' : 'text-radar-muted'}`} />
+                  <Users className={`w-3.5 h-3.5 ${activeChannel === 'all' ? 'text-[#244c35]' : 'text-radar-muted'}`} />
                   <span>三方协同 (全员)</span>
                 </button>
                 <button
@@ -1953,11 +1953,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                   onClick={() => setActiveChannel('rider')}
                   className={`flex items-center justify-center gap-1.5 pb-1.5 border-b-2 transition shrink-0 cursor-pointer ${
                     activeChannel === 'rider'
-                      ? 'border-amber-500 text-amber-800 font-bold'
+                      ? 'border-[#c26d00] text-[#7a4200] font-bold'
                       : 'border-transparent text-radar-muted hover:text-radar-dark'
                   }`}
                 >
-                  <Bike className={`w-3.5 h-3.5 ${activeChannel === 'rider' ? 'text-amber-600' : 'text-radar-muted'}`} />
+                  <Bike className={`w-3.5 h-3.5 ${activeChannel === 'rider' ? 'text-[#a85b00]' : 'text-radar-muted'}`} />
                   <span>专送骑手</span>
                 </button>
                 <button
@@ -1965,11 +1965,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                   onClick={() => setActiveChannel('merchant')}
                   className={`flex items-center justify-center gap-1.5 pb-1.5 border-b-2 transition shrink-0 cursor-pointer ${
                     activeChannel === 'merchant'
-                      ? 'border-rose-500 text-rose-800 font-bold'
+                      ? 'border-[#ba1a1a] text-[#751010] font-bold'
                       : 'border-transparent text-radar-muted hover:text-radar-dark'
                   }`}
                 >
-                  <Flame className={`w-3.5 h-3.5 ${activeChannel === 'merchant' ? 'text-rose-600' : 'text-radar-muted'}`} />
+                  <Flame className={`w-3.5 h-3.5 ${activeChannel === 'merchant' ? 'text-[#a01616]' : 'text-radar-muted'}`} />
                   <span>餐车后厨</span>
                 </button>
               </nav>
@@ -1986,8 +1986,8 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                   }}
                   className={`h-7 px-2 rounded-lg border flex items-center gap-1 text-[11px] font-medium transition-colors shadow-2xs cursor-pointer ${
                     isCallActive
-                      ? 'bg-red-100 border-red-300 text-red-700 animate-pulse'
-                      : 'bg-emerald-50 border-emerald-200/80 hover:bg-emerald-100 text-emerald-700'
+                      ? 'bg-[#f7dcda] border-[#e5aba6] text-[#881313] animate-pulse'
+                      : 'bg-[#edf3ec] border-[#c4dcbc]/80 hover:bg-[#dfe9dc] text-[#244c35]'
                   }`}
                   title={isCallActive ? '挂断电话' : '紧急拨号'}
                 >
@@ -2006,10 +2006,10 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       showToast('已跳转门店', '正在进入餐车档口实时菜单');
                     }
                   }}
-                  className="h-7 px-2 rounded-lg bg-amber-50 border border-amber-300/80 hover:bg-amber-100 text-amber-800 flex items-center gap-1 text-[11px] font-medium transition-colors shadow-2xs group cursor-pointer"
+                  className="h-7 px-2 rounded-lg bg-[#fdf6e3] border border-[#dcbd7e]/80 hover:bg-[#f7e9c9] text-[#7a4200] flex items-center gap-1 text-[11px] font-medium transition-colors shadow-2xs group cursor-pointer"
                   title="进店查看"
                 >
-                  <svg className="w-3 h-3 text-amber-700 shrink-0 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-3 h-3 text-[#8f4d00] shrink-0 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 22V12h6v10" />
                   </svg>
@@ -2021,17 +2021,17 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                     type="button"
                     id="embedded-more-menu-btn"
                     onClick={() => setIsHeaderMenuOpen(!isHeaderMenuOpen)}
-                    className="h-7 px-1.5 sm:px-2 rounded-lg bg-neutral-100 hover:bg-neutral-200/80 border border-neutral-200/80 flex items-center gap-0.5 sm:gap-1 text-[11px] font-medium text-neutral-700 transition-colors shadow-2xs cursor-pointer"
+                    className="h-7 px-1.5 sm:px-2 rounded-lg bg-[#F6F6F4] hover:bg-[#E2E2DF]/80 border border-[#E2E2DF]/80 flex items-center gap-0.5 sm:gap-1 text-[11px] font-medium text-[#5A5854] transition-colors shadow-2xs cursor-pointer"
                   >
                     <span>操作</span>
-                    <svg className="w-2.5 h-2.5 text-neutral-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-2.5 h-2.5 text-[#8A9096] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                     </svg>
                   </button>
 
                   {isHeaderMenuOpen && (
                     <div id="embedded-dropdown-menu" className="absolute right-0 mt-1.5 w-44 bg-radar-surface border border-radar-border rounded-lg shadow-xl py-1 z-50 text-[12px]">
-                      <div className="px-3 py-1 text-[10px] text-radar-muted font-semibold bg-gray-50 border-b border-radar-border/60">
+                      <div className="px-3 py-1 text-[10px] text-radar-muted font-semibold bg-[#FCFCFB] border-b border-radar-border/60">
                         切换端口 (严格角色隔离)
                       </div>
                       <div className="p-1 space-y-0.5 border-b border-radar-border/60">
@@ -2043,11 +2043,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                             setIsHeaderMenuOpen(false);
                           }}
                           className={`w-full text-left px-2 py-1 rounded text-[11px] flex items-center justify-between ${
-                            activeRole === 'user' ? 'bg-sky-100 font-bold text-sky-900' : 'hover:bg-gray-100 text-radar-dark'
+                            activeRole === 'user' ? 'bg-[#dbe6f5] font-bold text-[#113258]' : 'hover:bg-[#F6F6F4] text-radar-dark'
                           }`}
                         >
                           <span>👤 食客端</span>
-                          {activeRole === 'user' && <span className="text-sky-600 font-mono text-[10px]">当前</span>}
+                          {activeRole === 'user' && <span className="text-[#1a4d88] tabular-nums text-[10px]">当前</span>}
                         </button>
                         <button
                           type="button"
@@ -2057,11 +2057,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                             setIsHeaderMenuOpen(false);
                           }}
                           className={`w-full text-left px-2 py-1 rounded text-[11px] flex items-center justify-between ${
-                            activeRole === 'rider' ? 'bg-amber-100 font-bold text-amber-900' : 'hover:bg-gray-100 text-radar-dark'
+                            activeRole === 'rider' ? 'bg-[#f7e9c9] font-bold text-[#6b3900]' : 'hover:bg-[#F6F6F4] text-radar-dark'
                           }`}
                         >
                           <span>🛵 骑手车载端</span>
-                          {activeRole === 'rider' && <span className="text-amber-600 font-mono text-[10px]">当前</span>}
+                          {activeRole === 'rider' && <span className="text-[#a85b00] tabular-nums text-[10px]">当前</span>}
                         </button>
                         <button
                           type="button"
@@ -2071,11 +2071,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                             setIsHeaderMenuOpen(false);
                           }}
                           className={`w-full text-left px-2 py-1 rounded text-[11px] flex items-center justify-between ${
-                            activeRole === 'merchant' ? 'bg-rose-100 font-bold text-rose-900' : 'hover:bg-gray-100 text-radar-dark'
+                            activeRole === 'merchant' ? 'bg-[#f7dcda] font-bold text-[#66100d]' : 'hover:bg-[#F6F6F4] text-radar-dark'
                           }`}
                         >
                           <span>🍳 商家档口端</span>
-                          {activeRole === 'merchant' && <span className="text-rose-600 font-mono text-[10px]">当前</span>}
+                          {activeRole === 'merchant' && <span className="text-[#a01616] tabular-nums text-[10px]">当前</span>}
                         </button>
                         <button
                           type="button"
@@ -2085,11 +2085,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                             setIsHeaderMenuOpen(false);
                           }}
                           className={`w-full text-left px-2 py-1 rounded text-[11px] flex items-center justify-between ${
-                            activeRole === 'platform' ? 'bg-purple-100 font-bold text-purple-900' : 'hover:bg-gray-100 text-radar-dark'
+                            activeRole === 'platform' ? 'bg-[#dbe6f5] font-bold text-[#232b35]' : 'hover:bg-[#F6F6F4] text-radar-dark'
                           }`}
                         >
                           <span>🖥️ 平台调度端</span>
-                          {activeRole === 'platform' && <span className="text-purple-600 font-mono text-[10px]">当前</span>}
+                          {activeRole === 'platform' && <span className="text-[#3f4a5b] tabular-nums text-[10px]">当前</span>}
                         </button>
                       </div>
 
@@ -2099,7 +2099,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           setIsHeaderMenuOpen(false);
                           if (onOpenStore) onOpenStore();
                         }}
-                        className="w-full text-left flex items-center gap-2 px-3 py-1.5 text-radar-dark hover:bg-gray-100 transition-colors cursor-pointer mt-0.5 text-xs font-medium"
+                        className="w-full text-left flex items-center gap-2 px-3 py-1.5 text-radar-dark hover:bg-[#F6F6F4] transition-colors cursor-pointer mt-0.5 text-xs font-medium"
                       >
                         <ExternalLink className="w-3.5 h-3.5 text-radar-muted stroke-[1.5]" />
                         <span>进入档口餐车</span>
@@ -2110,7 +2110,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           setIsHeaderMenuOpen(false);
                           showToast('已屏蔽该协同会话', '三端静默免打扰已生效');
                         }}
-                        className="w-full text-left flex items-center gap-2 px-3 py-1.5 text-radar-dark hover:bg-gray-100 transition-colors cursor-pointer text-xs font-medium"
+                        className="w-full text-left flex items-center gap-2 px-3 py-1.5 text-radar-dark hover:bg-[#F6F6F4] transition-colors cursor-pointer text-xs font-medium"
                       >
                         <VolumeX className="w-3.5 h-3.5 text-radar-muted stroke-[1.5]" />
                         <span className="font-medium">屏蔽会话</span>
@@ -2122,7 +2122,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           setIsHeaderMenuOpen(false);
                           if (onBack) onBack();
                         }}
-                        className="w-full text-left flex items-center gap-2 px-3 py-1.5 text-radar-muted hover:bg-gray-100 hover:text-radar-dark transition-colors cursor-pointer text-xs font-medium"
+                        className="w-full text-left flex items-center gap-2 px-3 py-1.5 text-radar-muted hover:bg-[#F6F6F4] hover:text-radar-dark transition-colors cursor-pointer text-xs font-medium"
                       >
                         <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5]" />
                         <span>返回动态</span>
@@ -2138,7 +2138,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
         {/* END: TopHeader */}
 
         {/* BEGIN: MainContent (Scrollable with Momentum, Soft Gradient Masks, and Spring Entrance) */}
-        <div className="relative flex-1 min-h-0 w-full flex flex-col overflow-hidden bg-neutral-50/40">
+        <div className="relative flex-1 min-h-0 w-full flex flex-col overflow-hidden bg-[#FCFCFB]/40">
           {/* Top subtle soft ambient edge when scrolled */}
           <div
             className={`absolute top-0 left-0 right-0 h-4 bg-gradient-to-b from-black/[0.04] to-transparent pointer-events-none z-10 transition-opacity duration-normal ${
@@ -2174,22 +2174,22 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
           
           {/* Secure Encryption Banner */}
           <div className="flex items-center justify-center py-0.5" data-purpose="security-encryption-banner">
-            <span className="inline-flex items-center gap-1 text-[10px] text-neutral-400 select-none">
-              <ShieldCheck className="w-3 h-3 text-emerald-600/70 shrink-0" />
+            <span className="inline-flex items-center gap-1 text-[10px] text-[#A8A6A1] select-none">
+              <ShieldCheck className="w-3 h-3 text-[#2b593f]/70 shrink-0" />
               <span>会话已受云端隐私加密保护</span>
             </span>
           </div>
 
           {/* 对讲双工冲突与占线指示条 (方案 5) */}
           {intercomBusy.isBusy && intercomBusy.role !== activeRole && (
-            <div className="rounded-xl border border-emerald-300 bg-emerald-50/95 px-3 py-2 text-xs text-emerald-900 flex items-center justify-between shadow-2xs animate-pulse font-sans">
+            <div className="rounded-xl border border-[#a3c79a] bg-[#edf3ec]/95 px-3 py-2 text-xs text-[#1a3b29] flex items-center justify-between shadow-2xs animate-pulse font-sans">
               <div className="flex items-center gap-2 min-w-0">
-                <Radio className="w-4 h-4 text-emerald-600 animate-spin shrink-0" />
+                <Radio className="w-4 h-4 text-[#2b593f] animate-spin shrink-0" />
                 <span className="font-semibold truncate">
                   【{intercomBusy.speakerName || '协同成员'}】正在无线电对讲通话中...
                 </span>
               </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-800 shrink-0 font-bold border border-emerald-300">
+              <span className="text-[10px] tabular-nums px-2 py-0.5 rounded-full bg-[#c4dcbc]/80 text-[#1f4230] shrink-0 font-bold border border-[#a3c79a]">
                 信道占用
               </span>
             </div>
@@ -2197,9 +2197,9 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
 
           {/* 弱网离线发信队列与韧性重发指示条 (方案 4) */}
           {isOfflineSim && (
-            <div className="rounded-xl border border-amber-300 bg-amber-50/95 px-3 py-2 text-xs text-amber-900 flex items-center justify-between shadow-2xs font-sans">
+            <div className="rounded-xl border border-[#dcbd7e] bg-[#fdf6e3]/95 px-3 py-2 text-xs text-[#6b3900] flex items-center justify-between shadow-2xs font-sans">
               <div className="flex items-center gap-2 min-w-0">
-                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                <AlertTriangle className="w-4 h-4 text-[#a85b00] shrink-0" />
                 <span className="font-medium truncate">
                   弱网离线仿真激活 · {pendingQueue.length > 0 ? `${pendingQueue.length} 条消息在本地发件箱挂起待重试` : '新发消息将挂起进入离线队列'}
                 </span>
@@ -2210,7 +2210,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                   setIsOfflineSim(false);
                   flushOfflineQueue();
                 }}
-                className="text-[10px] font-semibold px-2 py-1 rounded-lg bg-amber-700 text-white hover:bg-amber-800 cursor-pointer transition shrink-0 ml-2"
+                className="text-[10px] font-semibold px-2 py-1 rounded-lg bg-[#8f4d00] text-white hover:bg-[#7a4200] cursor-pointer transition shrink-0 ml-2"
               >
                 恢复联机重试
               </button>
@@ -2271,8 +2271,8 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                               transition={{ type: 'spring', stiffness: 360, damping: 26 }}
                               className="flex justify-center my-1.5"
                             >
-                              <div className="inline-flex items-center gap-1.5 bg-neutral-100/90 text-neutral-600 text-[11px] px-3 py-1 rounded-full text-center max-w-[90%] shadow-2xs font-medium">
-                                <ShieldCheck className="w-3 h-3 text-emerald-600 shrink-0" />
+                              <div className="inline-flex items-center gap-1.5 bg-[#F6F6F4]/90 text-[#71767B] text-[11px] px-3 py-1 rounded-full text-center max-w-[90%] shadow-2xs font-medium">
+                                <ShieldCheck className="w-3 h-3 text-[#2b593f] shrink-0" />
                                 <span>{cleanNotice}</span>
                               </div>
                             </motion.div>
@@ -2352,8 +2352,8 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                                   )}
 
                                   {!isSelf && (
-                                    <div className="flex items-center gap-1.5 text-[11px] font-mono select-none pl-1 text-neutral-500 mb-0.5">
-                                      <span className="font-semibold text-neutral-700">{msg.senderName}</span>
+                                    <div className="flex items-center gap-1.5 text-[11px] tabular-nums select-none pl-1 text-[#8A9096] mb-0.5">
+                                      <span className="font-semibold text-[#5A5854]">{msg.senderName}</span>
                                       {getSenderRoleBadge(msg.senderRole)}
                                     </div>
                                   )}
@@ -2363,18 +2363,18 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                                   transition={isSending ? { repeat: Infinity, duration: 1.2 } : { duration: 0.2 }}
                                   className={`relative transition duration-slow ${
                                     isHighlighted
-                                      ? 'ring-4 ring-amber-400/90 ring-offset-2 ring-offset-neutral-50 shadow-lg scale-[1.01]'
+                                      ? 'ring-4 ring-[#c99b3a]/90 ring-offset-2 ring-offset-[#FCFCFB] shadow-lg scale-[1.01]'
                                       : ''
                                   } ${
-                                    isSending ? 'opacity-85 ring-1 ring-neutral-400/40' : ''
+                                    isSending ? 'opacity-85 ring-1 ring-[#A8A6A1]/40' : ''
                                   } ${
                                     isPureEmoji
                                       ? 'bg-transparent shadow-none p-0'
                                       : isCardBubble
                                       ? 'p-0 shadow-sm rounded-2xl overflow-hidden active:scale-[0.99] transition-transform duration-fast'
                                       : isSelf
-                                      ? 'bg-neutral-900 text-white rounded-2xl rounded-br-xs px-3.5 py-2 shadow-sm text-[13px] leading-relaxed max-w-[92%] sm:max-w-[85%] break-words active:scale-[0.99] transition-transform duration-fast font-normal'
-                                      : 'bg-white/95 backdrop-blur-md text-neutral-800 rounded-2xl rounded-bl-xs px-3.5 py-2 shadow-sm border border-neutral-200/90 text-[13px] leading-relaxed max-w-[92%] sm:max-w-[85%] break-words active:scale-[0.99] transition-transform duration-fast font-normal'
+                                      ? 'bg-[#111827] text-white rounded-2xl rounded-br-xs px-3.5 py-2 shadow-sm text-[13px] leading-relaxed max-w-[92%] sm:max-w-[85%] break-words active:scale-[0.99] transition-transform duration-fast font-normal'
+                                      : 'bg-white/95 backdrop-blur-md text-[#37352F] rounded-2xl rounded-bl-xs px-3.5 py-2 shadow-sm border border-[#E2E2DF]/90 text-[13px] leading-relaxed max-w-[92%] sm:max-w-[85%] break-words active:scale-[0.99] transition-transform duration-fast font-normal'
                                   }`}
                                 >
                                   <MaterialMessageBubble
@@ -2446,10 +2446,10 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                                 ) : (
                                   activeRole !== 'platform' &&
                                   msg.senderRole !== 'system' && (
-                                    <div className={`flex items-center gap-1.5 mt-0.5 select-none font-mono ${isSelf ? 'pr-1 justify-end' : 'pl-1 justify-start'}`}>
+                                    <div className={`flex items-center gap-1.5 mt-0.5 select-none tabular-nums ${isSelf ? 'pr-1 justify-end' : 'pl-1 justify-start'}`}>
                                       {isSelf && isSending ? (
-                                        <div className="flex items-center gap-1 text-[10px] text-neutral-400">
-                                          <Loader2 className="w-2.5 h-2.5 animate-spin text-neutral-400" />
+                                        <div className="flex items-center gap-1 text-[10px] text-[#A8A6A1]">
+                                          <Loader2 className="w-2.5 h-2.5 animate-spin text-[#A8A6A1]" />
                                           <span>发送中...</span>
                                         </div>
                                       ) : (
@@ -2482,11 +2482,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           setIsHistoryExpanded(false);
                           playChimeSound();
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 hover:bg-neutral-200/80 text-neutral-600 text-[11px] font-medium border border-neutral-200/80 shadow-2xs transition active:scale-[0.98] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F6F6F4] hover:bg-[#E2E2DF]/80 text-[#71767B] text-[11px] font-medium border border-[#E2E2DF]/80 shadow-2xs transition active:scale-[0.98] cursor-pointer"
                         title="点击快速收起早前记录，聚焦最新消息"
                       >
                         <span>早前记录已全部呈现 · 点击快速收起</span>
-                        <ChevronUp className="w-3 h-3 text-neutral-500" />
+                        <ChevronUp className="w-3 h-3 text-[#8A9096]" />
                       </button>
                     </div>
                   </motion.div>
@@ -2520,8 +2520,8 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       transition={{ type: 'spring', stiffness: 360, damping: 26 }}
                       className="flex justify-center my-1.5"
                     >
-                      <div className="inline-flex items-center gap-1.5 bg-neutral-100/90 text-neutral-600 text-[11px] px-3 py-1 rounded-full text-center max-w-[90%] shadow-2xs font-medium">
-                        <ShieldCheck className="w-3 h-3 text-emerald-600 shrink-0" />
+                      <div className="inline-flex items-center gap-1.5 bg-[#F6F6F4]/90 text-[#71767B] text-[11px] px-3 py-1 rounded-full text-center max-w-[90%] shadow-2xs font-medium">
+                        <ShieldCheck className="w-3 h-3 text-[#2b593f] shrink-0" />
                         <span>{cleanNotice}</span>
                       </div>
                     </motion.div>
@@ -2607,8 +2607,8 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       )}
 
                       {!isSelf && (
-                        <div className="flex items-center gap-1.5 text-[11px] font-mono select-none pl-1 text-neutral-500 mb-0.5">
-                          <span className="font-semibold text-neutral-700">{msg.senderName}</span>
+                        <div className="flex items-center gap-1.5 text-[11px] tabular-nums select-none pl-1 text-[#8A9096] mb-0.5">
+                          <span className="font-semibold text-[#5A5854]">{msg.senderName}</span>
                           {getSenderRoleBadge(msg.senderRole)}
                         </div>
                       )}
@@ -2618,18 +2618,18 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       transition={isSending ? { repeat: Infinity, duration: 1.2 } : { duration: 0.2 }}
                       className={`relative transition duration-slow ${
                         isHighlighted
-                          ? 'ring-4 ring-amber-400/90 ring-offset-2 ring-offset-neutral-50 shadow-lg scale-[1.01]'
+                          ? 'ring-4 ring-[#c99b3a]/90 ring-offset-2 ring-offset-[#FCFCFB] shadow-lg scale-[1.01]'
                           : ''
                       } ${
-                        isSending ? 'opacity-85 ring-1 ring-neutral-400/40' : ''
+                        isSending ? 'opacity-85 ring-1 ring-[#A8A6A1]/40' : ''
                       } ${
                         isPureEmoji
                           ? 'bg-transparent shadow-none p-0'
                           : isCardBubble
                           ? 'p-0 shadow-sm rounded-2xl overflow-hidden active:scale-[0.99] transition-transform duration-fast'
                           : isSelf
-                          ? 'bg-neutral-900 text-white rounded-2xl rounded-br-xs px-3.5 py-2 shadow-sm text-[13px] leading-relaxed max-w-[92%] sm:max-w-[85%] break-words active:scale-[0.99] transition-transform duration-fast font-normal'
-                          : 'bg-white/95 backdrop-blur-md text-neutral-800 rounded-2xl rounded-bl-xs px-3.5 py-2 shadow-sm border border-neutral-200/90 text-[13px] leading-relaxed max-w-[92%] sm:max-w-[85%] break-words active:scale-[0.99] transition-transform duration-fast font-normal'
+                          ? 'bg-[#111827] text-white rounded-2xl rounded-br-xs px-3.5 py-2 shadow-sm text-[13px] leading-relaxed max-w-[92%] sm:max-w-[85%] break-words active:scale-[0.99] transition-transform duration-fast font-normal'
+                          : 'bg-white/95 backdrop-blur-md text-[#37352F] rounded-2xl rounded-bl-xs px-3.5 py-2 shadow-sm border border-[#E2E2DF]/90 text-[13px] leading-relaxed max-w-[92%] sm:max-w-[85%] break-words active:scale-[0.99] transition-transform duration-fast font-normal'
                       }`}
                     >
                       <MaterialMessageBubble
@@ -2703,10 +2703,10 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                   ) : (
                     activeRole !== 'platform' &&
                     msg.senderRole !== 'system' && (
-                      <div className={`flex items-center gap-1.5 mt-0.5 select-none font-mono ${isSelf ? 'pr-1 justify-end' : 'pl-1 justify-start'}`}>
+                      <div className={`flex items-center gap-1.5 mt-0.5 select-none tabular-nums ${isSelf ? 'pr-1 justify-end' : 'pl-1 justify-start'}`}>
                         {isSelf && isSending ? (
-                          <div className="flex items-center gap-1 text-[10px] text-neutral-400">
-                            <Loader2 className="w-2.5 h-2.5 animate-spin text-neutral-400" />
+                          <div className="flex items-center gap-1 text-[10px] text-[#A8A6A1]">
+                            <Loader2 className="w-2.5 h-2.5 animate-spin text-[#A8A6A1]" />
                             <span>发送中...</span>
                           </div>
                         ) : (
@@ -2749,9 +2749,9 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                 scrollToBottom('smooth');
                 setUnreadCount(0);
               }}
-              className="absolute bottom-3 right-3 sm:right-4 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-neutral-900/90 hover:bg-neutral-900 text-white text-xs font-medium shadow-md hover:shadow-lg backdrop-blur-md border border-neutral-700/60 cursor-pointer transition select-none"
+              className="absolute bottom-3 right-3 sm:right-4 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#111827]/90 hover:bg-[#111827] text-white text-xs font-medium shadow-md hover:shadow-lg backdrop-blur-md border border-[#5A5854]/60 cursor-pointer transition select-none"
             >
-              <ChevronDown className="w-3.5 h-3.5 text-emerald-400 animate-bounce" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#7fae76] animate-bounce" />
               <span className="text-[11px] font-medium tracking-tight">
                 {unreadCount > 0 ? `${unreadCount} 条新消息` : '回到底部'}
               </span>
@@ -2762,7 +2762,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
       {/* END: MainContent */}
 
         {/* BEGIN: BottomInteractiveDock */}
-        <footer className="shrink-0 w-full bg-white/95 backdrop-blur-md border-t border-neutral-200/80 pt-1.5 pb-2.5 sm:pb-3 px-2 sm:px-3 z-20 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]">
+        <footer className="shrink-0 w-full bg-white/95 backdrop-blur-md border-t border-[#E2E2DF]/80 pt-1.5 pb-2.5 sm:pb-3 px-2 sm:px-3 z-20 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]">
           
           {/* Quick Speech / Auto-Response Button Sliders (Role-Aware & Unified Capsule Aesthetic) */}
           <div className="shrink-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 relative touch-pan-x" data-purpose="quick-replies-tray">
@@ -2771,34 +2771,34 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handleSendIntercomPhrase()}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-emerald-50 hover:bg-emerald-100/90 border border-emerald-200/90 text-emerald-900 text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-[#edf3ec] hover:bg-[#dfe9dc]/90 border border-[#c4dcbc]/90 text-[#1a3b29] text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <Radio className="w-3.5 h-3.5 text-emerald-600 stroke-[1.5]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] animate-pulse" />
+                  <Radio className="w-3.5 h-3.5 text-[#2b593f] stroke-[1.5]" />
                   <span>车载无线电</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSendMessage('🛵 保温箱已密闭锁温，正在全速派送途中！')}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-neutral-50 border border-neutral-200/90 hover:border-neutral-300 text-neutral-700 text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-[#FCFCFB] border border-[#E2E2DF]/90 hover:border-[#D3D1CB] text-[#5A5854] text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <Bike className="w-3.5 h-3.5 text-neutral-500 stroke-[1.5]" />
+                  <Bike className="w-3.5 h-3.5 text-[#8A9096] stroke-[1.5]" />
                   <span>全速派送中</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSendMessage('🚪 餐品已妥善放至自提点/外卖架，请查收！')}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-neutral-50 border border-neutral-200/90 hover:border-neutral-300 text-neutral-700 text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-[#FCFCFB] border border-[#E2E2DF]/90 hover:border-[#D3D1CB] text-[#5A5854] text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <PackageCheck className="w-3.5 h-3.5 text-neutral-500 stroke-[1.5]" />
+                  <PackageCheck className="w-3.5 h-3.5 text-[#8A9096] stroke-[1.5]" />
                   <span>已放外卖架</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSendLocation()}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-neutral-50 border border-neutral-200/90 hover:border-neutral-300 text-neutral-700 text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-[#FCFCFB] border border-[#E2E2DF]/90 hover:border-[#D3D1CB] text-[#5A5854] text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-emerald-600 stroke-[1.5]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#2b593f] stroke-[1.5]" />
                   <span>广播车载GPS</span>
                 </button>
               </>
@@ -2807,33 +2807,33 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handleSendMessage('🔥 现烤出炉装箱，双封签保温锁温中！')}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-amber-50 hover:bg-amber-100/90 border border-amber-200/90 text-amber-900 text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-[#fdf6e3] hover:bg-[#f7e9c9]/90 border border-[#ecd9a8]/90 text-[#6b3900] text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <Flame className="w-3.5 h-3.5 text-amber-600 stroke-[1.5]" />
+                  <Flame className="w-3.5 h-3.5 text-[#a85b00] stroke-[1.5]" />
                   <span>已出炉保温装箱</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSendInvoiceCard()}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-neutral-50 border border-neutral-200/90 hover:border-neutral-300 text-neutral-700 text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-[#FCFCFB] border border-[#E2E2DF]/90 hover:border-[#D3D1CB] text-[#5A5854] text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <Receipt className="w-3.5 h-3.5 text-neutral-500 stroke-[1.5]" />
+                  <Receipt className="w-3.5 h-3.5 text-[#8A9096] stroke-[1.5]" />
                   <span>签发核销账单</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSendMessage('🥢 主副餐及特调酱汁调料包已全量核验齐全！')}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-neutral-50 border border-neutral-200/90 hover:border-neutral-300 text-neutral-700 text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-[#FCFCFB] border border-[#E2E2DF]/90 hover:border-[#D3D1CB] text-[#5A5854] text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <UtensilsCrossed className="w-3.5 h-3.5 text-neutral-500 stroke-[1.5]" />
+                  <UtensilsCrossed className="w-3.5 h-3.5 text-[#8A9096] stroke-[1.5]" />
                   <span>配料齐全验真</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-neutral-50 border border-neutral-200/90 hover:border-neutral-300 text-neutral-700 text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-[#FCFCFB] border border-[#E2E2DF]/90 hover:border-[#D3D1CB] text-[#5A5854] text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <Camera className="w-3.5 h-3.5 text-neutral-500 stroke-[1.5]" />
+                  <Camera className="w-3.5 h-3.5 text-[#8A9096] stroke-[1.5]" />
                   <span>后厨质检拍照</span>
                 </button>
               </>
@@ -2842,25 +2842,25 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                 <button
                   type="button"
                   onClick={() => triggerExpediteUrge()}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-amber-50 hover:bg-amber-100/90 border border-amber-200/90 text-amber-900 text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-[#fdf6e3] hover:bg-[#f7e9c9]/90 border border-[#ecd9a8]/90 text-[#6b3900] text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <BellRing className="w-3.5 h-3.5 text-amber-600 stroke-[1.5]" />
+                  <BellRing className="w-3.5 h-3.5 text-[#a85b00] stroke-[1.5]" />
                   <span>平台督办督促</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSendLocation()}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-neutral-50 border border-neutral-200/90 hover:border-neutral-300 text-neutral-700 text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-[#FCFCFB] border border-[#E2E2DF]/90 hover:border-[#D3D1CB] text-[#5A5854] text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-neutral-500 stroke-[1.5]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#8A9096] stroke-[1.5]" />
                   <span>广播基准坐标</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSendMessage('⚖️ 协同各方网络与坐标基准已校准，专线运转良好。')}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-neutral-50 border border-neutral-200/90 hover:border-neutral-300 text-neutral-700 text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-[#FCFCFB] border border-[#E2E2DF]/90 hover:border-[#D3D1CB] text-[#5A5854] text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5 text-neutral-500 stroke-[1.5]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#8A9096] stroke-[1.5]" />
                   <span>链路状态校准</span>
                 </button>
               </>
@@ -2869,41 +2869,41 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handleSendMessage('⚡ 麻烦主厨与骑手协助加急，请问大概还需要多久？')}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-amber-50 hover:bg-amber-100/90 border border-amber-200/90 text-amber-900 text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-[#fdf6e3] hover:bg-[#f7e9c9]/90 border border-[#ecd9a8]/90 text-[#6b3900] text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <Zap className="w-3.5 h-3.5 text-amber-600 stroke-[1.5]" />
+                  <Zap className="w-3.5 h-3.5 text-[#a85b00] stroke-[1.5]" />
                   <span>催单加急</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSendMessage('📦 麻烦送达后直接放外卖架，非常感谢！')}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-neutral-50 border border-neutral-200/90 hover:border-neutral-300 text-neutral-700 text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-[#FCFCFB] border border-[#E2E2DF]/90 hover:border-[#D3D1CB] text-[#5A5854] text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <Package className="w-3.5 h-3.5 text-neutral-500 stroke-[1.5]" />
+                  <Package className="w-3.5 h-3.5 text-[#8A9096] stroke-[1.5]" />
                   <span>放外卖架</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSendMessage('📞 到达大楼前请提前电话联系，我及时下楼取餐。')}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-neutral-50 border border-neutral-200/90 hover:border-neutral-300 text-neutral-700 text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-[#FCFCFB] border border-[#E2E2DF]/90 hover:border-[#D3D1CB] text-[#5A5854] text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <Phone className="w-3.5 h-3.5 text-neutral-500 stroke-[1.5]" />
+                  <Phone className="w-3.5 h-3.5 text-[#8A9096] stroke-[1.5]" />
                   <span>提前电联</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSendMessage('🍔 炭烤汉堡肉汁饱满，路上辛苦注意防颠簸！')}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-neutral-50 border border-neutral-200/90 hover:border-neutral-300 text-neutral-700 text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-[#FCFCFB] border border-[#E2E2DF]/90 hover:border-[#D3D1CB] text-[#5A5854] text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <UtensilsCrossed className="w-3.5 h-3.5 text-neutral-500 stroke-[1.5]" />
+                  <UtensilsCrossed className="w-3.5 h-3.5 text-[#8A9096] stroke-[1.5]" />
                   <span>注意防颠</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSendMessage('🥢 麻烦后厨随单多配一副餐具与餐巾纸。')}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-neutral-50 border border-neutral-200/90 hover:border-neutral-300 text-neutral-700 text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-[#FCFCFB] border border-[#E2E2DF]/90 hover:border-[#D3D1CB] text-[#5A5854] text-xs font-medium inline-flex items-center gap-1.5 shadow-3xs transition active:scale-95 cursor-pointer whitespace-nowrap"
                 >
-                  <ShoppingBag className="w-3.5 h-3.5 text-neutral-500 stroke-[1.5]" />
+                  <ShoppingBag className="w-3.5 h-3.5 text-[#8A9096] stroke-[1.5]" />
                   <span>多配餐具</span>
                 </button>
               </>
@@ -2918,47 +2918,47 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                   initial={{ opacity: 0, y: 10, height: 0 }}
                   animate={{ opacity: 1, y: 0, height: 'auto' }}
                   exit={{ opacity: 0, y: 10, height: 0 }}
-                  className="mb-2 bg-gradient-to-r from-sky-50 via-white to-sky-50 border border-sky-200/90 rounded-xl p-2.5 shadow-sm space-y-2 overflow-hidden"
+                  className="mb-2 bg-gradient-to-r from-[#eef3fa] via-white to-[#eef3fa] border border-[#c9d8ec]/90 rounded-xl p-2.5 shadow-sm space-y-2 overflow-hidden"
                 >
-                  <div className="flex items-center justify-between text-xs text-sky-950 font-medium">
+                  <div className="flex items-center justify-between text-xs text-[#0e2847] font-medium">
                     <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping" />
-                      <span className="font-bold text-neutral-900">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#ba1a1a] animate-ping" />
+                      <span className="font-bold text-[#111827]">
                         正在录音 ({voiceRecordDuration}s / 60s)
                       </span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-sky-100 text-sky-800 font-mono">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-[#dbe6f5] text-[#143c68] tabular-nums">
                         {voiceMicMode === 'real_mic' ? '真实麦克风' : '对讲电台'}
                       </span>
                     </div>
-                    <span className="text-[11px] text-neutral-500">再次点击麦克风或点击右侧发送</span>
+                    <span className="text-[11px] text-[#8A9096]">再次点击麦克风或点击右侧发送</span>
                   </div>
 
                   {/* 实时动态声波 */}
-                  <div className="flex items-center justify-center gap-1 h-7 bg-sky-900/5 rounded-lg px-2">
+                  <div className="flex items-center justify-center gap-1 h-7 bg-[#113258]/5 rounded-lg px-2">
                     {voiceLiveWaveform.map((h, i) => (
                       <span
                         key={i}
                         style={{ height: `${Math.max(15, h)}%` }}
-                        className="w-1 bg-sky-600 rounded-full transition duration-75"
+                        className="w-1 bg-[#1a4d88] rounded-full transition duration-75"
                       />
                     ))}
                   </div>
 
                   {/* 实时转写文字预览 */}
-                  <div className="text-[11px] text-neutral-800 bg-white p-2 rounded-lg border border-neutral-200 flex items-start gap-1.5 shadow-2xs">
-                    <FileText className="w-3.5 h-3.5 text-neutral-600 stroke-[1.5] shrink-0 mt-0.5" />
+                  <div className="text-[11px] text-[#37352F] bg-white p-2 rounded-lg border border-[#E2E2DF] flex items-start gap-1.5 shadow-2xs">
+                    <FileText className="w-3.5 h-3.5 text-[#71767B] stroke-[1.5] shrink-0 mt-0.5" />
                     <div className="flex-1 min-w-0">
-                      <span className="font-bold text-neutral-900 mr-1">实时转写：</span>
-                      <span className="text-neutral-700">{voiceLiveTranscript || '正在聆听麦克风语音输入...'}</span>
+                      <span className="font-bold text-[#111827] mr-1">实时转写：</span>
+                      <span className="text-[#5A5854]">{voiceLiveTranscript || '正在聆听麦克风语音输入...'}</span>
                     </div>
                   </div>
 
                   {/* 操作快捷按钮组 */}
-                  <div className="flex items-center justify-between gap-2 pt-1 border-t border-sky-100/80">
+                  <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#dbe6f5]/80">
                     <button
                       type="button"
                       onClick={handleCancelVoiceRecording}
-                      className="px-2.5 py-1 text-xs text-neutral-500 hover:text-rose-600 hover:bg-rose-50 rounded-md transition cursor-pointer font-medium"
+                      className="px-2.5 py-1 text-xs text-[#8A9096] hover:text-[#a01616] hover:bg-[#fdf0ef] rounded-md transition cursor-pointer font-medium"
                     >
                       取消录制
                     </button>
@@ -2966,16 +2966,16 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       <button
                         type="button"
                         onClick={handleTranscribeToInput}
-                        className="px-2.5 py-1 text-xs bg-sky-100 hover:bg-sky-200 text-sky-800 rounded-md transition cursor-pointer font-medium shadow-2xs"
+                        className="px-2.5 py-1 text-xs bg-[#dbe6f5] hover:bg-[#c9d8ec] text-[#143c68] rounded-md transition cursor-pointer font-medium shadow-2xs"
                       >
                         转文字输入
                       </button>
                       <button
                         type="button"
                         onClick={handleStopAndSendVoice}
-                        className="px-3 py-1 text-xs bg-neutral-900 hover:bg-black text-white rounded-md transition cursor-pointer font-bold shadow-2xs flex items-center gap-1"
+                        className="px-3 py-1 text-xs bg-[#111827] hover:bg-black text-white rounded-md transition cursor-pointer font-bold shadow-2xs flex items-center gap-1"
                       >
-                        <Send className="w-3 h-3 text-sky-400" />
+                        <Send className="w-3 h-3 text-[#7f9fc4]" />
                         发送语音
                       </button>
                     </div>
@@ -3006,17 +3006,17 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                   }}
                   className={`w-8 sm:w-9 h-8 sm:h-9 rounded-xl border transition shrink-0 flex items-center justify-center shadow-sm cursor-pointer active:scale-95 ${
                     isVoiceRecording
-                      ? 'bg-rose-600 text-white border-rose-700 animate-pulse shadow-md'
-                      : 'bg-white/90 hover:bg-neutral-100 backdrop-blur-md border-neutral-200/90 text-neutral-700'
+                      ? 'bg-[#a01616] text-white border-[#881313] animate-pulse shadow-md'
+                      : 'bg-white/90 hover:bg-[#F6F6F4] backdrop-blur-md border-[#E2E2DF]/90 text-[#5A5854]'
                   }`}
                   title={isVoiceRecording ? '点击立即发送真实录音' : '点击开启真实麦克风录音'}
                 >
-                  <Mic className={`w-3.5 sm:w-4 h-3.5 sm:h-4 ${isVoiceRecording ? 'text-white' : 'text-neutral-700'}`} />
+                  <Mic className={`w-3.5 sm:w-4 h-3.5 sm:h-4 ${isVoiceRecording ? 'text-white' : 'text-[#5A5854]'}`} />
                 </button>
 
                 {/* 文本输入框与素材扩展按钮组 */}
                 <div
-                  className="flex-1 min-w-0 flex items-center bg-neutral-50/90 hover:bg-white focus-within:bg-white border border-neutral-200/90 focus-within:border-neutral-900 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl transition shadow-sm focus-within:ring-1 focus-within:ring-neutral-900/10"
+                  className="flex-1 min-w-0 flex items-center bg-[#FCFCFB]/90 hover:bg-white focus-within:bg-white border border-[#E2E2DF]/90 focus-within:border-[#111827] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl transition shadow-sm focus-within:ring-1 focus-within:ring-[#111827]/10"
                 >
                   <input
                     ref={inputRef}
@@ -3041,7 +3041,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                         handleSendMessage();
                       }
                     }}
-                    className="flex-1 min-w-0 bg-transparent border-0 p-0 text-base sm:text-xs text-neutral-900 placeholder-neutral-400 font-medium focus:ring-0 focus:outline-none"
+                    className="flex-1 min-w-0 bg-transparent border-0 p-0 text-base sm:text-xs text-[#111827] placeholder-[#A8A6A1] font-medium focus:ring-0 focus:outline-none"
                     placeholder={
                       activeRole === 'rider'
                         ? '【骑手车载专线】输入配送协同指令或对讲...'
@@ -3053,7 +3053,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                     }
                     type="text"
                   />
-                  <div className="flex items-center gap-1 text-neutral-400 shrink-0 ml-1.5 border-l border-neutral-200/90 pl-1.5">
+                  <div className="flex items-center gap-1 text-[#A8A6A1] shrink-0 ml-1.5 border-l border-[#E2E2DF]/90 pl-1.5">
                     {/* Button 1: Emoji & Reaction Library */}
                     <button
                       type="button"
@@ -3066,8 +3066,8 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       }}
                       className={`transition p-1 sm:p-1.5 rounded-lg cursor-pointer flex items-center justify-center shrink-0 ${
                         isEmojiLibraryOpen
-                          ? 'text-emerald-700 bg-emerald-100/70 shadow-2xs'
-                          : 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100'
+                          ? 'text-[#244c35] bg-[#dfe9dc]/70 shadow-2xs'
+                          : 'text-[#8A9096] hover:text-[#111827] hover:bg-[#F6F6F4]'
                       }`}
                       title="表情与速发素材库"
                     >
@@ -3092,12 +3092,12 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       }}
                       className={`transition p-1 sm:p-1.5 rounded-lg focus:outline-none cursor-pointer flex items-center justify-center shrink-0 ${
                         isTacticalTrayOpen
-                          ? 'text-neutral-950 bg-neutral-200 shadow-2xs'
-                          : 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100'
+                          ? 'text-[#001020] bg-[#E2E2DF] shadow-2xs'
+                          : 'text-[#8A9096] hover:text-[#111827] hover:bg-[#F6F6F4]'
                       }`}
                       title="协同动作、话术与工具箱"
                     >
-                      <Plus className={`w-4 h-4 stroke-[2] transition-transform duration-normal ${isTacticalTrayOpen ? 'rotate-45 text-neutral-900' : ''}`} />
+                      <Plus className={`w-4 h-4 stroke-[2] transition-transform duration-normal ${isTacticalTrayOpen ? 'rotate-45 text-[#111827]' : ''}`} />
                     </button>
 
                     {/* Hidden/accessible compatibility button for tests/specs expecting toggle-material-tools-trigger */}
@@ -3124,7 +3124,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                   id="chat-send-message-btn"
                   onClick={() => handleSendMessage()}
                   aria-label="发送消息"
-                  className="h-8 sm:h-9 px-3 sm:px-3.5 rounded-xl bg-neutral-900 hover:bg-black active:bg-neutral-800 text-white flex items-center justify-center gap-1 active:scale-95 transition shrink-0 shadow-sm cursor-pointer font-bold text-xs tracking-tight"
+                  className="h-8 sm:h-9 px-3 sm:px-3.5 rounded-xl bg-[#111827] hover:bg-black active:bg-[#37352F] text-white flex items-center justify-center gap-1 active:scale-95 transition shrink-0 shadow-sm cursor-pointer font-bold text-xs tracking-tight"
                 >
                   <Send className="w-3.5 h-3.5 -translate-y-px" />
                   <span className="hidden sm:inline">发送</span>
@@ -3192,7 +3192,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-[11px] text-radar-muted px-1">
                       <span>点击直接填入输入框，双击可直接全员速发：</span>
-                      <span className="text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-mono">
+                      <span className="text-[10px] text-[#244c35] bg-[#edf3ec] px-1.5 py-0.5 rounded tabular-nums">
                         全平台原生适配
                       </span>
                     </div>
@@ -3209,7 +3209,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                             handleSendMessage(emo);
                             setIsEmojiLibraryOpen(false);
                           }}
-                          className="text-xl p-2 bg-white hover:bg-emerald-50 hover:border-emerald-300 border border-radar-border/60 rounded-xl transition active:scale-95 cursor-pointer flex items-center justify-center shadow-2xs hover:shadow-xs group"
+                          className="text-xl p-2 bg-white hover:bg-[#edf3ec] hover:border-[#a3c79a] border border-radar-border/60 rounded-xl transition active:scale-95 cursor-pointer flex items-center justify-center shadow-2xs hover:shadow-xs group"
                           title={`${emo} (单击填入，双击速发)`}
                         >
                           <span className="group-hover:scale-125 transition-transform">{emo}</span>
@@ -3225,7 +3225,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                     {STATUS_PHRASES.map((phrase, idx) => (
                       <div
                         key={idx}
-                        className="p-2 rounded-lg bg-radar-bg/60 hover:bg-emerald-50/70 border border-radar-border hover:border-emerald-300/80 transition flex items-center justify-between gap-2 group"
+                        className="p-2 rounded-lg bg-radar-bg/60 hover:bg-[#edf3ec]/70 border border-radar-border hover:border-[#a3c79a]/80 transition flex items-center justify-between gap-2 group"
                       >
                         <span className="text-xs text-radar-dark truncate font-medium flex-1">
                           {phrase}
@@ -3265,7 +3265,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                     {CUSTOM_TASTE_PHRASES.map((phrase, idx) => (
                       <div
                         key={idx}
-                        className="p-2 rounded-lg bg-radar-bg/60 hover:bg-rose-50/70 border border-radar-border hover:border-rose-300/80 transition flex items-center justify-between gap-2 group"
+                        className="p-2 rounded-lg bg-radar-bg/60 hover:bg-[#fdf0ef]/70 border border-radar-border hover:border-[#e5aba6]/80 transition flex items-center justify-between gap-2 group"
                       >
                         <span className="text-xs text-radar-dark truncate font-medium flex-1">
                           {phrase}
@@ -3288,7 +3288,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                               handleSendMessage(phrase);
                               setIsEmojiLibraryOpen(false);
                             }}
-                            className="px-2 py-0.5 text-[10.5px] bg-rose-700 hover:bg-rose-800 text-white rounded font-medium cursor-pointer transition active:scale-95 shadow-2xs"
+                            className="px-2 py-0.5 text-[10.5px] bg-[#881313] hover:bg-[#751010] text-white rounded font-medium cursor-pointer transition active:scale-95 shadow-2xs"
                             title="立即发送到会话"
                           >
                             发送
@@ -3341,7 +3341,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                     transform: dragDisplacementY > 0 ? `translateY(${dragDisplacementY}px)` : undefined,
                     transition: isDraggingTray ? 'none' : 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)'
                   }}
-                  className="relative z-30 p-3 pt-1.5 bg-white/98 backdrop-blur-md border border-neutral-200/90 rounded-2xl shadow-xl space-y-2.5 max-h-[58vh] overflow-y-auto"
+                  className="relative z-30 p-3 pt-1.5 bg-white/98 backdrop-blur-md border border-[#E2E2DF]/90 rounded-2xl shadow-xl space-y-2.5 max-h-[58vh] overflow-y-auto"
                 >
                   {/* 下拉手势抓手条 (Gesture Handle) */}
                   <div
@@ -3368,8 +3368,8 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       }
                     }}
                   >
-                    <div className="w-10 h-1.5 rounded-full bg-neutral-300 group-hover/grip:bg-neutral-400 group-active/grip:bg-neutral-500 transition-colors" />
-                    <div className="flex items-center gap-1.5 mt-1 text-[9.5px] font-sans text-neutral-400 select-none">
+                    <div className="w-10 h-1.5 rounded-full bg-[#D3D1CB] group-hover/grip:bg-[#A8A6A1] group-active/grip:bg-[#8A9096] transition-colors" />
+                    <div className="flex items-center gap-1.5 mt-1 text-[9.5px] font-sans text-[#A8A6A1] select-none">
                       <span className="flex items-center gap-0.5">
                         <ChevronDown className="w-2.5 h-2.5" />
                         <span>下滑收起</span>
@@ -3380,33 +3380,33 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                   </div>
 
                   {/* 权限身份核验状态栏：展示当前自动检测的终端身份及开放权限 */}
-                  <div className="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-neutral-100/90 border border-neutral-200/80 text-[11px] select-none">
+                  <div className="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-[#F6F6F4]/90 border border-[#E2E2DF]/80 text-[11px] select-none">
                     <div className="flex items-center gap-2 min-w-0">
                       <span className={`w-2 h-2 rounded-full shrink-0 ${
-                        activeRole === 'rider' ? 'bg-sky-500 animate-pulse' :
-                        activeRole === 'merchant' ? 'bg-amber-500 animate-pulse' :
-                        activeRole === 'platform' ? 'bg-purple-500 animate-pulse' : 'bg-emerald-500 animate-pulse'
+                        activeRole === 'rider' ? 'bg-[#1c5598] animate-pulse' :
+                        activeRole === 'merchant' ? 'bg-[#c26d00] animate-pulse' :
+                        activeRole === 'platform' ? 'bg-[#4a5568] animate-pulse' : 'bg-[#4d7a45] animate-pulse'
                       }`} />
                       <div className="flex items-center gap-1 min-w-0">
-                        <span className="font-bold text-neutral-800 shrink-0">
+                        <span className="font-bold text-[#37352F] shrink-0">
                           {activeRole === 'rider' ? '【骑手端专送战术台】' :
                            activeRole === 'merchant' ? '【商家餐车核销台】' :
                            activeRole === 'platform' ? '【平台调度监控总台】' : '【食客端协同中心】'}
                         </span>
-                        <span className="text-[10.5px] text-neutral-500 truncate hidden xs:inline">
+                        <span className="text-[10.5px] text-[#8A9096] truncate hidden xs:inline">
                           {activeRole === 'rider' ? '已激活现场拍照存证、GPS巡航与双封签取餐' :
                            activeRole === 'merchant' ? '已激活备料换餐工单、泊位微调与核销开票' :
                            activeRole === 'platform' ? '全网时空基准广播、异常督办与仲裁权限' : '点餐咨询、加急催单与对账核验权限'}
                         </span>
                       </div>
                     </div>
-                    <span className="text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-white text-neutral-600 border border-neutral-200 shrink-0 font-medium">
+                    <span className="text-[9.5px] tabular-nums px-1.5 py-0.5 rounded bg-white text-[#71767B] border border-[#E2E2DF] shrink-0 font-medium">
                       已自动检测
                     </span>
                   </div>
 
                   {/* 抽屉顶部导航栏：文本类型 Tab 显示 */}
-                  <div className="flex items-center justify-between border-b border-neutral-200/80 pb-0 gap-2">
+                  <div className="flex items-center justify-between border-b border-[#E2E2DF]/80 pb-0 gap-2">
                     <nav className="flex items-center gap-4 sm:gap-6 overflow-x-auto scrollbar-none -mb-px" aria-label="协同动作分类导航">
                       {availableTacticalTabs.map((tab) => {
                         const Icon = tab.icon;
@@ -3421,11 +3421,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                             }}
                             className={`h-8 px-1 text-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap border-b-2 -mb-px transition select-none ${
                               isTabActive
-                                ? 'border-neutral-900 text-neutral-950 font-bold'
-                                : 'border-transparent text-neutral-500 hover:text-neutral-900 hover:border-neutral-300 font-medium'
+                                ? 'border-[#111827] text-[#001020] font-bold'
+                                : 'border-transparent text-[#8A9096] hover:text-[#111827] hover:border-[#D3D1CB] font-medium'
                             }`}
                           >
-                            <Icon className={`w-3.5 h-3.5 shrink-0 ${isTabActive ? tab.color : 'text-neutral-400'}`} />
+                            <Icon className={`w-3.5 h-3.5 shrink-0 ${isTabActive ? tab.color : 'text-[#A8A6A1]'}`} />
                             <span>{tab.label}</span>
                           </button>
                         );
@@ -3437,7 +3437,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                         setIsTacticalTrayOpen(false);
                         setDragDisplacementY(0);
                       }}
-                      className="w-7 h-7 mb-1 flex items-center justify-center text-neutral-400 hover:text-neutral-800 rounded-lg hover:bg-neutral-100 cursor-pointer shrink-0 transition"
+                      className="w-7 h-7 mb-1 flex items-center justify-center text-[#A8A6A1] hover:text-[#37352F] rounded-lg hover:bg-[#F6F6F4] cursor-pointer shrink-0 transition"
                       title="关闭快捷面板"
                     >
                       <X className="w-4 h-4 stroke-[1.75]" />
@@ -3451,12 +3451,12 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleSendLocation()}
-                      className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-emerald-50/40 active:bg-neutral-100 border border-neutral-200/90 hover:border-emerald-300 transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
+                      className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-[#edf3ec]/40 active:bg-[#F6F6F4] border border-[#E2E2DF]/90 hover:border-[#a3c79a] transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
                       title={activeRole === 'rider' ? '巡航实时坐标' : activeRole === 'merchant' ? '餐车停靠位置' : activeRole === 'platform' ? '基准时空信标' : '发送当前收餐位置'}
                     >
                       <DynamicLocationIcon />
                       <div className="w-full text-center px-0.5">
-                        <span className="text-[11px] font-semibold text-neutral-800 whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-emerald-800 transition-colors">
+                        <span className="text-[11px] font-semibold text-[#37352F] whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-[#1f4230] transition-colors">
                           {activeRole === 'rider' ? '车载GPS' : activeRole === 'merchant' ? '餐车泊位' : activeRole === 'platform' ? '时空信标' : '发送位置'}
                         </span>
                       </div>
@@ -3466,12 +3466,12 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleSendIntercomPhrase()}
-                      className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-amber-50/40 active:bg-neutral-100 border border-neutral-200/90 hover:border-amber-300 transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
+                      className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-[#fdf6e3]/40 active:bg-[#F6F6F4] border border-[#E2E2DF]/90 hover:border-[#dcbd7e] transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
                       title={activeRole === 'rider' ? '车队与顾客通话' : activeRole === 'merchant' ? '现烤进度广播' : activeRole === 'platform' ? '全频调度广播' : '顾客语音呼叫'}
                     >
                       <DynamicIntercomIcon />
                       <div className="w-full text-center px-0.5">
-                        <span className="text-[11px] font-semibold text-neutral-800 whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-amber-900 transition-colors">
+                        <span className="text-[11px] font-semibold text-[#37352F] whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-[#6b3900] transition-colors">
                           {activeRole === 'rider' ? '车载对讲' : activeRole === 'merchant' ? '出餐对讲' : activeRole === 'platform' ? '全频对讲' : '语音呼叫'}
                         </span>
                       </div>
@@ -3481,12 +3481,12 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-sky-50/40 active:bg-neutral-100 border border-neutral-200/90 hover:border-sky-300 transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
+                      className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-[#eef3fa]/40 active:bg-[#F6F6F4] border border-[#E2E2DF]/90 hover:border-[#adc4dd] transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
                       title={activeRole === 'rider' ? '拍摄送达交接' : activeRole === 'merchant' ? '现烤出餐拍照' : activeRole === 'platform' ? '监管抽查存证' : '开箱验货拍照'}
                     >
                       <DynamicCameraIcon />
                       <div className="w-full text-center px-0.5">
-                        <span className="text-[11px] font-semibold text-neutral-800 whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-sky-900 transition-colors">
+                        <span className="text-[11px] font-semibold text-[#37352F] whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-[#113258] transition-colors">
                           {activeRole === 'rider' ? '现场拍照' : activeRole === 'merchant' ? '出餐验真' : activeRole === 'platform' ? '监管存证' : '验视拍照'}
                         </span>
                       </div>
@@ -3523,12 +3523,12 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                         }
                         setIsTacticalTrayOpen(false);
                       }}
-                      className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-rose-50/40 active:bg-neutral-100 border border-neutral-200/90 hover:border-rose-300 transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
+                      className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-[#fdf0ef]/40 active:bg-[#F6F6F4] border border-[#E2E2DF]/90 hover:border-[#e5aba6] transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
                       title={activeRole === 'rider' ? '骑手已到档口' : activeRole === 'merchant' ? '出餐通知骑手' : activeRole === 'platform' ? '超时督办工单' : '三方联动督办'}
                     >
                       <DynamicUrgeIcon />
                       <div className="w-full text-center px-0.5">
-                        <span className="text-[11px] font-semibold text-neutral-800 whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-rose-800 transition-colors">
+                        <span className="text-[11px] font-semibold text-[#37352F] whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-[#751010] transition-colors">
                           {activeRole === 'rider' ? '催促出单' : activeRole === 'merchant' ? '呼叫骑手' : activeRole === 'platform' ? '超时督办' : '加急催单'}
                         </span>
                       </div>
@@ -3539,12 +3539,12 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       <button
                         type="button"
                         onClick={handleSendDishReplacementProposal}
-                        className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-emerald-50/40 active:bg-neutral-100 border border-neutral-200/90 hover:border-emerald-300 transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
+                        className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-[#edf3ec]/40 active:bg-[#F6F6F4] border border-[#E2E2DF]/90 hover:border-[#a3c79a] transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
                         title="发起备料告罄换餐协商卡"
                       >
                         <DynamicProposalIcon activeRole={activeRole} />
                         <div className="w-full text-center px-0.5">
-                          <span className="text-[11px] font-semibold text-neutral-800 whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-emerald-800 transition-colors">
+                          <span className="text-[11px] font-semibold text-[#37352F] whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-[#1f4230] transition-colors">
                             换餐工单
                           </span>
                         </div>
@@ -3558,12 +3558,12 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           playWalkieTalkieBeep();
                           showToast('已发起路况报备', '同步至食客与餐车档口');
                         }}
-                        className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-amber-50/40 active:bg-neutral-100 border border-neutral-200/90 hover:border-amber-300 transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
+                        className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-[#fdf6e3]/40 active:bg-[#F6F6F4] border border-[#E2E2DF]/90 hover:border-[#dcbd7e] transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
                         title="发起配送异常与路况报备"
                       >
                         <DynamicProposalIcon activeRole={activeRole} />
                         <div className="w-full text-center px-0.5">
-                          <span className="text-[11px] font-semibold text-neutral-800 whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-amber-800 transition-colors">
+                          <span className="text-[11px] font-semibold text-[#37352F] whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-[#7a4200] transition-colors">
                             路况报备
                           </span>
                         </div>
@@ -3576,12 +3576,12 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           setActiveToolsTab('dishes');
                           showToast('已打开加单推荐', '可选择菜品直接向后厨咨询加烤');
                         }}
-                        className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-emerald-50/40 active:bg-neutral-100 border border-neutral-200/90 hover:border-emerald-300 transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
+                        className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-[#edf3ec]/40 active:bg-[#F6F6F4] border border-[#E2E2DF]/90 hover:border-[#a3c79a] transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
                         title="查看热销加单并咨询后厨"
                       >
                         <DynamicProposalIcon activeRole={activeRole} />
                         <div className="w-full text-center px-0.5">
-                          <span className="text-[11px] font-semibold text-neutral-800 whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-emerald-800 transition-colors">
+                          <span className="text-[11px] font-semibold text-[#37352F] whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-[#1f4230] transition-colors">
                             加单咨询
                           </span>
                         </div>
@@ -3593,12 +3593,12 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       <button
                         type="button"
                         onClick={handleSendBerthRelocationNotice}
-                        className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-blue-50/40 active:bg-neutral-100 border border-neutral-200/90 hover:border-blue-300 transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
+                        className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-[#eef3fa]/40 active:bg-[#F6F6F4] border border-[#E2E2DF]/90 hover:border-[#adc4dd] transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
                         title="广播餐车即时泊位微调通知"
                       >
                         <DynamicGuidelineIcon activeRole={activeRole} />
                         <div className="w-full text-center px-0.5">
-                          <span className="text-[11px] font-semibold text-neutral-800 whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-blue-800 transition-colors">
+                          <span className="text-[11px] font-semibold text-[#37352F] whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-[#143c68] transition-colors">
                             泊位微调
                           </span>
                         </div>
@@ -3612,12 +3612,12 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           playWalkieTalkieBeep();
                           showToast('已发送驻车交付通知', '提醒食客准备交接');
                         }}
-                        className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-sky-50/40 active:bg-neutral-100 border border-neutral-200/90 hover:border-sky-300 transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
+                        className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-[#eef3fa]/40 active:bg-[#F6F6F4] border border-[#E2E2DF]/90 hover:border-[#adc4dd] transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
                         title="广播骑手驻车与楼下交接通知"
                       >
                         <DynamicGuidelineIcon activeRole={activeRole} />
                         <div className="w-full text-center px-0.5">
-                          <span className="text-[11px] font-semibold text-neutral-800 whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-sky-800 transition-colors">
+                          <span className="text-[11px] font-semibold text-[#37352F] whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-[#143c68] transition-colors">
                             驻车交付
                           </span>
                         </div>
@@ -3630,12 +3630,12 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           setIsTacticalTrayOpen(false);
                           showToast('已发送收餐指引', '指引骑手放置于自提区');
                         }}
-                        className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-indigo-50/40 active:bg-neutral-100 border border-neutral-200/90 hover:border-indigo-300 transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
+                        className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-[#eef3fa]/40 active:bg-[#F6F6F4] border border-[#E2E2DF]/90 hover:border-[#adc4dd] transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
                         title="发送门禁与外卖柜指引"
                       >
                         <DynamicGuidelineIcon activeRole={activeRole} />
                         <div className="w-full text-center px-0.5">
-                          <span className="text-[11px] font-semibold text-neutral-800 whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-indigo-800 transition-colors">
+                          <span className="text-[11px] font-semibold text-[#37352F] whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-[#143c68] transition-colors">
                             门禁指引
                           </span>
                         </div>
@@ -3654,12 +3654,12 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           showToast('弱网离线模拟已开启', '新发送的消息将进入本地发件箱挂起');
                         }
                       }}
-                      className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-amber-50/40 active:bg-neutral-100 border border-neutral-200/90 hover:border-amber-300 transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
+                      className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-[#fdf6e3]/40 active:bg-[#F6F6F4] border border-[#E2E2DF]/90 hover:border-[#dcbd7e] transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
                       title="切换弱网断网离线队列模拟"
                     >
                       <DynamicOfflineIcon isOffline={isOfflineSim} />
                       <div className="w-full text-center px-0.5">
-                        <span className="text-[11px] font-semibold text-neutral-800 whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-amber-800 transition-colors">
+                        <span className="text-[11px] font-semibold text-[#37352F] whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-[#7a4200] transition-colors">
                           {isOfflineSim ? '弱网离线中' : '弱网离线'}
                         </span>
                       </div>
@@ -3679,12 +3679,12 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           showToast('已开启旧消息智能折叠', '保持最新动态置顶，早前对话已收纳');
                         }
                       }}
-                      className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-neutral-50 active:bg-neutral-100 border border-neutral-200/90 hover:border-neutral-300 transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
+                      className="flex flex-col items-center justify-center p-2 rounded-xl bg-white hover:bg-[#FCFCFB] active:bg-[#F6F6F4] border border-[#E2E2DF]/90 hover:border-[#D3D1CB] transition duration-fast active:scale-95 cursor-pointer group select-none min-w-0 shadow-2xs hover:shadow-xs"
                       title="切换旧消息智能折叠策略"
                     >
                       <DynamicHistoryFoldIcon isFolded={autoFoldEnabled} />
                       <div className="w-full text-center px-0.5">
-                        <span className="text-[11px] font-semibold text-neutral-800 whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-neutral-950 transition-colors">
+                        <span className="text-[11px] font-semibold text-[#37352F] whitespace-nowrap block truncate leading-tight tracking-tight group-hover:text-[#001020] transition-colors">
                           {autoFoldEnabled ? '折叠旧消息' : '展开全部'}
                         </span>
                       </div>
@@ -3726,8 +3726,8 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           onClick={() => setActivePhraseCategory(tab.id as any)}
                           className={`px-2.5 py-1 rounded-lg shrink-0 transition text-xs font-medium cursor-pointer ${
                             activePhraseCategory === tab.id
-                              ? 'bg-neutral-900 text-white shadow-2xs font-bold'
-                              : 'bg-neutral-100 text-neutral-600 hover:text-neutral-900'
+                              ? 'bg-[#111827] text-white shadow-2xs font-bold'
+                              : 'bg-[#F6F6F4] text-[#71767B] hover:text-[#111827]'
                           }`}
                         >
                           {tab.label}
@@ -3739,7 +3739,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       {(TACTICAL_PHRASES[activePhraseCategory] || []).map((ph, idx) => (
                         <div
                           key={idx}
-                          className="p-2 rounded-xl bg-neutral-50/80 hover:bg-white border border-neutral-200/80 hover:border-neutral-400 transition flex items-center justify-between gap-2 group shadow-3xs"
+                          className="p-2 rounded-xl bg-[#FCFCFB]/80 hover:bg-white border border-[#E2E2DF]/80 hover:border-[#A8A6A1] transition flex items-center justify-between gap-2 group shadow-3xs"
                         >
                           <span
                             onClick={() => {
@@ -3747,7 +3747,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                               inputRef.current?.focus();
                               showToast('话术已填入', '可在输入框微调后发送');
                             }}
-                            className="text-xs text-neutral-800 font-medium flex-1 cursor-pointer hover:text-neutral-950 line-clamp-2 leading-relaxed"
+                            className="text-xs text-[#37352F] font-medium flex-1 cursor-pointer hover:text-[#001020] line-clamp-2 leading-relaxed"
                             title="轻触填入输入框微调"
                           >
                             {ph}
@@ -3760,7 +3760,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                                 inputRef.current?.focus();
                                 showToast('已填入输入框', '可直接追加文字');
                               }}
-                              className="px-1.5 py-1 text-[10.5px] bg-white hover:bg-neutral-100 text-neutral-600 rounded-md font-medium border border-neutral-200 cursor-pointer transition active:scale-95"
+                              className="px-1.5 py-1 text-[10.5px] bg-white hover:bg-[#F6F6F4] text-[#71767B] rounded-md font-medium border border-[#E2E2DF] cursor-pointer transition active:scale-95"
                               title="填入输入框"
                             >
                               填入
@@ -3771,7 +3771,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                                 handleSendMessage(ph);
                                 setIsTacticalTrayOpen(false);
                               }}
-                              className="px-2 py-1 text-[10.5px] bg-neutral-900 hover:bg-black text-white rounded-md font-medium cursor-pointer transition active:scale-95 shadow-2xs flex items-center gap-0.5"
+                              className="px-2 py-1 text-[10.5px] bg-[#111827] hover:bg-black text-white rounded-md font-medium cursor-pointer transition active:scale-95 shadow-2xs flex items-center gap-0.5"
                               title="立即发送"
                             >
                               <Send className="w-2.5 h-2.5" />
@@ -3787,30 +3787,30 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                 {/* Sub Tab 3: 存证 (专送骑手专属业务存证工具，食客/商家端严格阻断) */}
                 {activeTacticalTab === 'evidence' && (
                   activeRole !== 'rider' && activeRole !== 'platform' ? (
-                    <div className="p-4 rounded-xl bg-amber-50/80 border border-amber-200 text-center space-y-2 select-none">
-                      <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center mx-auto">
+                    <div className="p-4 rounded-xl bg-[#fdf6e3]/80 border border-[#ecd9a8] text-center space-y-2 select-none">
+                      <div className="w-10 h-10 rounded-full bg-[#f7e9c9] text-[#7a4200] flex items-center justify-center mx-auto">
                         <Lock className="w-5 h-5 stroke-[1.75]" />
                       </div>
-                      <div className="text-xs font-bold text-amber-950">
+                      <div className="text-xs font-bold text-[#5e3200]">
                         存证归档为【专送骑手】专属权限
                       </div>
-                      <div className="text-[11px] text-amber-800 leading-relaxed max-w-sm mx-auto">
+                      <div className="text-[11px] text-[#7a4200] leading-relaxed max-w-sm mx-auto">
                         系统自动检测当前终端为【{activeRole === 'merchant' ? '商家档口端' : '食客端'}】。现场配送双封签检验与妥投存证仅限骑手操作，已依法依规实施物理隔离。
                       </div>
                     </div>
                   ) : (
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between pb-1.5 border-b border-neutral-100">
+                      <div className="flex items-center justify-between pb-1.5 border-b border-[#F6F6F4]">
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="text-xs font-bold text-neutral-900">现场存证文字包</span>
-                          <span className="text-[10px] text-sky-600 bg-sky-50 px-1.5 py-0.2 rounded border border-sky-200 font-mono">
+                          <span className="text-xs font-bold text-[#111827]">现场存证文字包</span>
+                          <span className="text-[10px] text-[#1a4d88] bg-[#eef3fa] px-1.5 py-0.2 rounded border border-[#c9d8ec] tabular-nums">
                             骑手专属妥投存证
                           </span>
                         </div>
                         <button
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
-                          className="px-2.5 py-1 bg-neutral-900 hover:bg-black text-white text-xs rounded-lg font-medium cursor-pointer shadow-2xs active:scale-95 transition flex items-center gap-1.5 shrink-0"
+                          className="px-2.5 py-1 bg-[#111827] hover:bg-black text-white text-xs rounded-lg font-medium cursor-pointer shadow-2xs active:scale-95 transition flex items-center gap-1.5 shrink-0"
                         >
                           <Camera className="w-3.5 h-3.5 stroke-[1.5]" />
                           <span>拍照或自选存证</span>
@@ -3822,10 +3822,10 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           <div
                             key={idx}
                             onClick={() => handleSendProofPhoto(item.url, item.title, item.detailMeta)}
-                            className="group border border-neutral-200/90 hover:border-neutral-900 rounded-xl overflow-hidden bg-neutral-50/70 hover:bg-white p-2 cursor-pointer transition shadow-3xs hover:shadow-xs flex flex-col justify-between"
+                            className="group border border-[#E2E2DF]/90 hover:border-[#111827] rounded-xl overflow-hidden bg-[#FCFCFB]/70 hover:bg-white p-2 cursor-pointer transition shadow-3xs hover:shadow-xs flex flex-col justify-between"
                           >
                             <div>
-                              <div className="relative rounded-lg overflow-hidden mb-1.5 aspect-[16/10] sm:aspect-video bg-neutral-100">
+                              <div className="relative rounded-lg overflow-hidden mb-1.5 aspect-[16/10] sm:aspect-video bg-[#F6F6F4]">
                                 <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                                   src={item.url}
                                   alt={item.title}
@@ -3833,23 +3833,23 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                                 />
                                 {/* 分类标签徽章 */}
                                 <div className="absolute top-1 left-1 bg-black/65 backdrop-blur-xs text-white text-[9.5px] font-medium px-1.5 py-0.2 rounded flex items-center gap-0.5">
-                                  <span className={`w-1.5 h-1.5 rounded-full ${item.id === 'seal' ? 'bg-emerald-400' : item.id === 'shelf' ? 'bg-sky-400' : item.id === 'kitchen' ? 'bg-amber-400' : 'bg-purple-400'}`} />
+                                  <span className={`w-1.5 h-1.5 rounded-full ${item.id === 'seal' ? 'bg-[#7fae76]' : item.id === 'shelf' ? 'bg-[#7f9fc4]' : item.id === 'kitchen' ? 'bg-[#c99b3a]' : 'bg-[#8a99ad]'}`} />
                                   <span>{item.category}</span>
                                 </div>
-                                <div className="absolute bottom-1 right-1 bg-black/60 text-white text-[8.5px] px-1 py-0.2 rounded font-mono">
+                                <div className="absolute bottom-1 right-1 bg-black/60 text-white text-[8.5px] px-1 py-0.2 rounded tabular-nums">
                                   存证
                                 </div>
                               </div>
-                              <span className="text-xs font-bold text-neutral-900 line-clamp-1 group-hover:text-black">
+                              <span className="text-xs font-bold text-[#111827] line-clamp-1 group-hover:text-black">
                                 {item.title}
                               </span>
-                              <span className="text-[10px] text-neutral-400 line-clamp-1 mt-0.5">
+                              <span className="text-[10px] text-[#A8A6A1] line-clamp-1 mt-0.5">
                                 {item.desc}
                               </span>
                             </div>
                             <button
                               type="button"
-                              className="mt-2 w-full py-1 bg-white group-hover:bg-neutral-900 text-neutral-800 group-hover:text-white rounded-lg text-[11px] font-medium border border-neutral-200 group-hover:border-neutral-900 transition flex items-center justify-center gap-1 active:scale-95 shadow-3xs"
+                              className="mt-2 w-full py-1 bg-white group-hover:bg-[#111827] text-[#37352F] group-hover:text-white rounded-lg text-[11px] font-medium border border-[#E2E2DF] group-hover:border-[#111827] transition flex items-center justify-center gap-1 active:scale-95 shadow-3xs"
                             >
                               <Send className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
                               <span>{item.actionText}</span>
@@ -3865,14 +3865,14 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                 {activeTacticalTab === 'tools' && (
                   <div className="space-y-2.5">
                     {/* Sub Tab Buttons */}
-                    <div className="flex items-center gap-1 bg-neutral-100 p-0.5 rounded-lg text-[10.5px]">
+                    <div className="flex items-center gap-1 bg-[#F6F6F4] p-0.5 rounded-lg text-[10.5px]">
                       <button
                         type="button"
                         onClick={() => setActiveToolsTab('invoice')}
                         className={`px-2.5 py-1 rounded-md transition font-medium cursor-pointer ${
                           activeToolsTab === 'invoice'
-                            ? 'bg-white font-bold text-neutral-900 shadow-2xs'
-                            : 'text-neutral-500 hover:text-neutral-800'
+                            ? 'bg-white font-bold text-[#111827] shadow-2xs'
+                            : 'text-[#8A9096] hover:text-[#37352F]'
                         }`}
                       >
                         {activeRole === 'merchant' ? '核销账单' : activeRole === 'rider' ? '装箱运单' : '订单账单'}
@@ -3882,8 +3882,8 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                         onClick={() => setActiveToolsTab('dishes')}
                         className={`px-2.5 py-1 rounded-md transition font-medium cursor-pointer ${
                           activeToolsTab === 'dishes'
-                            ? 'bg-white font-bold text-neutral-900 shadow-2xs'
-                            : 'text-neutral-500 hover:text-neutral-800'
+                            ? 'bg-white font-bold text-[#111827] shadow-2xs'
+                            : 'text-[#8A9096] hover:text-[#37352F]'
                         }`}
                       >
                         {activeRole === 'rider' ? '箱温巡检' : activeRole === 'merchant' ? '菜品推荐' : '加烤咨询'}
@@ -3893,8 +3893,8 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                         onClick={() => setActiveToolsTab('workorder')}
                         className={`px-2.5 py-1 rounded-md transition font-medium cursor-pointer ${
                           activeToolsTab === 'workorder'
-                            ? 'bg-white font-bold text-neutral-900 shadow-2xs'
-                            : 'text-neutral-500 hover:text-neutral-800'
+                            ? 'bg-white font-bold text-[#111827] shadow-2xs'
+                            : 'text-[#8A9096] hover:text-[#37352F]'
                         }`}
                       >
                         {activeRole === 'rider' ? '配送报备' : activeRole === 'merchant' ? '出餐报备' : '服务工单'}
@@ -3904,8 +3904,8 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                         onClick={() => setActiveToolsTab('audio')}
                         className={`px-2.5 py-1 rounded-md transition font-medium cursor-pointer ${
                           activeToolsTab === 'audio'
-                            ? 'bg-white font-bold text-neutral-900 shadow-2xs'
-                            : 'text-neutral-500 hover:text-neutral-800'
+                            ? 'bg-white font-bold text-[#111827] shadow-2xs'
+                            : 'text-[#8A9096] hover:text-[#37352F]'
                         }`}
                       >
                         设备调试
@@ -3914,29 +3914,29 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
 
                     {/* Sub Tab Contents 1: 订单/账单 */}
                     {activeToolsTab === 'invoice' && (
-                      <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200/90 space-y-2.5 shadow-2xs">
-                        <div className="flex justify-between items-center text-xs text-amber-950 font-bold border-b border-amber-200/70 pb-2">
+                      <div className="p-3 rounded-xl bg-[#fdf6e3]/80 border border-[#ecd9a8]/90 space-y-2.5 shadow-2xs">
+                        <div className="flex justify-between items-center text-xs text-[#5e3200] font-bold border-b border-[#ecd9a8]/70 pb-2">
                           <div className="flex items-center gap-1.5">
-                            <span className="p-1 bg-amber-200/80 rounded text-amber-900">🧾</span>
+                            <span className="p-1 bg-[#ecd9a8]/80 rounded text-[#6b3900]">🧾</span>
                             <span>
                               {activeRole === 'merchant' ? '餐车档口核销总账单（主理人签发）' : activeRole === 'rider' ? '骑手专送运单装箱明细（交接查验）' : '食客订单核销明细（对账查看）'}
                             </span>
                           </div>
-                          <span className="font-mono text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded-[3px] text-[10.5px] border border-amber-200">
+                          <span className="tabular-nums text-[#7a4200] bg-[#f7e9c9] px-1.5 py-0.5 rounded-[3px] text-[10.5px] border border-[#ecd9a8]">
                             #{fullOrder.id.slice(-6).toUpperCase()}
                           </span>
                         </div>
-                        <div className="space-y-1.5 max-h-36 overflow-y-auto font-mono text-xs">
+                        <div className="space-y-1.5 max-h-36 overflow-y-auto tabular-nums text-xs">
                           {fullOrder.items.map((item, idx) => (
-                            <div key={idx} className="flex justify-between text-neutral-700">
+                            <div key={idx} className="flex justify-between text-[#5A5854]">
                               <span>{item.name} ×{item.quantity}</span>
                               <span className="font-medium">¥{(item.price * item.quantity).toFixed(2)}</span>
                             </div>
                           ))}
                         </div>
-                        <div className="pt-2 border-t border-amber-200/80 flex items-center justify-between text-xs font-bold text-amber-950">
+                        <div className="pt-2 border-t border-[#ecd9a8]/80 flex items-center justify-between text-xs font-bold text-[#5e3200]">
                           <span>实收结算总计</span>
-                          <span className="text-sm text-rose-700 font-mono">¥{fullOrder.totalAmount.toFixed(2)}</span>
+                          <span className="text-sm text-[#881313] tabular-nums">¥{fullOrder.totalAmount.toFixed(2)}</span>
                         </div>
 
                         {activeRole === 'merchant' || activeRole === 'platform' ? (
@@ -3946,7 +3946,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                               handleSendInvoiceCard();
                               setIsTacticalTrayOpen(false);
                             }}
-                            className="w-full py-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer active:scale-98"
+                            className="w-full py-1.5 rounded-lg bg-[#8f4d00] hover:bg-[#7a4200] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer active:scale-98"
                           >
                             <Receipt className="w-3.5 h-3.5 stroke-[1.5]" />
                             <span>一键签发核销账单卡片到群聊</span>
@@ -3959,7 +3959,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                               setIsTacticalTrayOpen(false);
                               showToast('已申请对账', '已提示商家档口签发对账单');
                             }}
-                            className="w-full py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer active:scale-98"
+                            className="w-full py-1.5 rounded-lg bg-[#244c35] hover:bg-[#1f4230] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer active:scale-98"
                           >
                             <Receipt className="w-3.5 h-3.5 stroke-[1.5]" />
                             <span>向商家申请开具正式对账单</span>
@@ -3973,7 +3973,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                               playWalkieTalkieBeep();
                               showToast('已完成装箱核验', '已同步至食客与档口');
                             }}
-                            className="w-full py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer active:scale-98"
+                            className="w-full py-1.5 rounded-lg bg-[#174578] hover:bg-[#143c68] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer active:scale-98"
                           >
                             <PackageCheck className="w-3.5 h-3.5 stroke-[1.5]" />
                             <span>发送骑手提餐核验确认单</span>
@@ -3985,17 +3985,17 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                     {/* Sub Tab Contents 2: 菜品推荐 / 加烤咨询 / 保温箱巡检 */}
                     {activeToolsTab === 'dishes' && (
                       activeRole === 'rider' ? (
-                        <div className="p-3 bg-sky-50/80 rounded-xl border border-sky-200/90 space-y-2 text-xs">
-                          <div className="flex items-center justify-between text-sky-950 font-bold">
+                        <div className="p-3 bg-[#eef3fa]/80 rounded-xl border border-[#c9d8ec]/90 space-y-2 text-xs">
+                          <div className="flex items-center justify-between text-[#0e2847] font-bold">
                             <span className="flex items-center gap-1">
-                              <Truck className="w-3.5 h-3.5 text-sky-700" />
+                              <Truck className="w-3.5 h-3.5 text-[#174578]" />
                               <span>车载智能保温箱实时温控巡检</span>
                             </span>
-                            <span className="text-[10.5px] font-mono text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">
+                            <span className="text-[10.5px] tabular-nums text-[#244c35] bg-[#dfe9dc] px-1.5 py-0.5 rounded">
                               达标 62.8°C
                             </span>
                           </div>
-                          <p className="text-[11px] text-sky-800 leading-relaxed">
+                          <p className="text-[11px] text-[#143c68] leading-relaxed">
                             恒温热链仓保持 60°C 以上稳定锁鲜，冷热独立仓密封隔断，双封签无破损。
                           </p>
                           <button
@@ -4006,7 +4006,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                               playWalkieTalkieBeep();
                               showToast('已同步温控通告', '食客与档口可查验');
                             }}
-                            className="w-full py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
+                            className="w-full py-1.5 rounded-lg bg-[#174578] hover:bg-[#143c68] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
                           >
                             <span>同步保温箱温控达标报告</span>
                           </button>
@@ -4016,14 +4016,14 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           {RECOMMENDED_DISHES.map((dish) => (
                             <div
                               key={dish.id}
-                              className="p-2 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 rounded-lg flex flex-col justify-between transition group"
+                              className="p-2 bg-[#FCFCFB] hover:bg-[#F6F6F4] border border-[#E2E2DF] rounded-lg flex flex-col justify-between transition group"
                             >
                               <div>
                                 <div className="flex justify-between items-start">
-                                  <span className="font-bold text-xs text-neutral-900">{dish.name}</span>
-                                  <span className="text-rose-700 font-mono text-xs font-bold">¥{dish.price}</span>
+                                  <span className="font-bold text-xs text-[#111827]">{dish.name}</span>
+                                  <span className="text-[#881313] tabular-nums text-xs font-bold">¥{dish.price}</span>
                                 </div>
-                                <p className="text-[10px] text-neutral-500 mt-0.5 line-clamp-1">{dish.desc}</p>
+                                <p className="text-[10px] text-[#8A9096] mt-0.5 line-clamp-1">{dish.desc}</p>
                               </div>
                               <button
                                 type="button"
@@ -4039,7 +4039,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                                   }
                                   setIsTacticalTrayOpen(false);
                                 }}
-                                className="mt-2 w-full py-1 bg-white hover:bg-neutral-900 text-neutral-800 hover:text-white rounded text-[11px] font-medium border border-neutral-200 transition cursor-pointer"
+                                className="mt-2 w-full py-1 bg-white hover:bg-[#111827] text-[#37352F] hover:text-white rounded text-[11px] font-medium border border-[#E2E2DF] transition cursor-pointer"
                               >
                                 {activeRole === 'user' ? '向后厨咨询加烤' : '推荐此菜品'}
                               </button>
@@ -4051,12 +4051,12 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
 
                     {/* Sub Tab Contents 3: 异常工单 */}
                     {activeToolsTab === 'workorder' && (
-                      <div className="space-y-2 p-2 bg-neutral-50 rounded-xl border border-neutral-200 text-xs">
-                        <div className="flex items-center justify-between text-neutral-700 font-medium">
+                      <div className="space-y-2 p-2 bg-[#FCFCFB] rounded-xl border border-[#E2E2DF] text-xs">
+                        <div className="flex items-center justify-between text-[#5A5854] font-medium">
                           <span>
                             {activeRole === 'rider' ? '骑手现场快速报备' : activeRole === 'merchant' ? '档口异常通告' : '食客服务工单'}
                           </span>
-                          <span className="text-[10px] text-neutral-500">平台客服专线直连</span>
+                          <span className="text-[10px] text-[#8A9096]">平台客服专线直连</span>
                         </div>
                         <div className="grid grid-cols-2 gap-2">
                           {activeRole === 'rider' ? (
@@ -4068,10 +4068,10 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                                   setIsTacticalTrayOpen(false);
                                   playWalkieTalkieBeep();
                                 }}
-                                className="p-2 text-left rounded-lg bg-white border border-neutral-200 hover:border-neutral-900 text-neutral-800 transition cursor-pointer"
+                                className="p-2 text-left rounded-lg bg-white border border-[#E2E2DF] hover:border-[#111827] text-[#37352F] transition cursor-pointer"
                               >
                                 <span className="font-bold block">门禁无法通行</span>
-                                <span className="text-[10.5px] text-neutral-500">提示食客协助开门</span>
+                                <span className="text-[10.5px] text-[#8A9096]">提示食客协助开门</span>
                               </button>
                               <button
                                 type="button"
@@ -4080,10 +4080,10 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                                   setIsTacticalTrayOpen(false);
                                   playWalkieTalkieBeep();
                                 }}
-                                className="p-2 text-left rounded-lg bg-white border border-neutral-200 hover:border-neutral-900 text-neutral-800 transition cursor-pointer"
+                                className="p-2 text-left rounded-lg bg-white border border-[#E2E2DF] hover:border-[#111827] text-[#37352F] transition cursor-pointer"
                               >
                                 <span className="font-bold block">电话无人接听</span>
-                                <span className="text-[10.5px] text-neutral-500">已留存拨打凭据</span>
+                                <span className="text-[10.5px] text-[#8A9096]">已留存拨打凭据</span>
                               </button>
                             </>
                           ) : activeRole === 'merchant' ? (
@@ -4095,10 +4095,10 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                                   setIsTacticalTrayOpen(false);
                                   playChimeSound();
                                 }}
-                                className="p-2 text-left rounded-lg bg-white border border-neutral-200 hover:border-neutral-900 text-neutral-800 transition cursor-pointer"
+                                className="p-2 text-left rounded-lg bg-white border border-[#E2E2DF] hover:border-[#111827] text-[#37352F] transition cursor-pointer"
                               >
                                 <span className="font-bold block">现烤慢功锁鲜</span>
-                                <span className="text-[10.5px] text-neutral-500">通告稍延 2 分钟</span>
+                                <span className="text-[10.5px] text-[#8A9096]">通告稍延 2 分钟</span>
                               </button>
                               <button
                                 type="button"
@@ -4107,10 +4107,10 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                                   setIsTacticalTrayOpen(false);
                                   playChimeSound();
                                 }}
-                                className="p-2 text-left rounded-lg bg-white border border-neutral-200 hover:border-neutral-900 text-neutral-800 transition cursor-pointer"
+                                className="p-2 text-left rounded-lg bg-white border border-[#E2E2DF] hover:border-[#111827] text-[#37352F] transition cursor-pointer"
                               >
                                 <span className="font-bold block">出餐封签加锁</span>
-                                <span className="text-[10.5px] text-neutral-500">通知骑手提餐</span>
+                                <span className="text-[10.5px] text-[#8A9096]">通知骑手提餐</span>
                               </button>
                             </>
                           ) : (
@@ -4121,10 +4121,10 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                                   handleSendMessage('🚨 [食客工单申请] 食客反馈送达定位有微调，请骑手按最新电话指示交付！');
                                   setIsTacticalTrayOpen(false);
                                 }}
-                                className="p-2 text-left rounded-lg bg-white border border-neutral-200 hover:border-neutral-900 text-neutral-800 transition cursor-pointer"
+                                className="p-2 text-left rounded-lg bg-white border border-[#E2E2DF] hover:border-[#111827] text-[#37352F] transition cursor-pointer"
                               >
                                 <span className="font-bold block">地址微调纠偏</span>
-                                <span className="text-[10.5px] text-neutral-500">提示骑手电联确认</span>
+                                <span className="text-[10.5px] text-[#8A9096]">提示骑手电联确认</span>
                               </button>
                               <button
                                 type="button"
@@ -4132,10 +4132,10 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                                   triggerExpediteUrge();
                                   setIsTacticalTrayOpen(false);
                                 }}
-                                className="p-2 text-left rounded-lg bg-white border border-neutral-200 hover:border-neutral-900 text-neutral-800 transition cursor-pointer"
+                                className="p-2 text-left rounded-lg bg-white border border-[#E2E2DF] hover:border-[#111827] text-[#37352F] transition cursor-pointer"
                               >
                                 <span className="font-bold block">加急催促交付</span>
-                                <span className="text-[10.5px] text-neutral-500">三端督办加速</span>
+                                <span className="text-[10.5px] text-[#8A9096]">三端督办加速</span>
                               </button>
                             </>
                           )}
@@ -4144,16 +4144,16 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                     )}
 
                     {activeToolsTab === 'audio' && (
-                      <div className="p-3 bg-neutral-50 rounded-xl border border-neutral-200 space-y-2 text-xs">
-                        <div className="flex items-center justify-between text-neutral-700 font-medium">
+                      <div className="p-3 bg-[#FCFCFB] rounded-xl border border-[#E2E2DF] space-y-2 text-xs">
+                        <div className="flex items-center justify-between text-[#5A5854] font-medium">
                           <span>音效与硬件喇叭试音</span>
-                          <span className="text-[10px] text-emerald-700 font-mono">WebAudio Engine OK</span>
+                          <span className="text-[10px] text-[#244c35] tabular-nums">WebAudio Engine OK</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => playWalkieTalkieBeep()}
-                            className="flex-1 py-1.5 bg-neutral-900 hover:bg-black text-white text-xs font-medium rounded-lg cursor-pointer transition active:scale-95 shadow-2xs flex items-center justify-center gap-1"
+                            className="flex-1 py-1.5 bg-[#111827] hover:bg-black text-white text-xs font-medium rounded-lg cursor-pointer transition active:scale-95 shadow-2xs flex items-center justify-center gap-1"
                           >
                             <Radio className="w-3.5 h-3.5 stroke-[1.5]" />
                             <span>对讲哔声测试</span>
@@ -4161,7 +4161,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           <button
                             type="button"
                             onClick={() => playChimeSound()}
-                            className="flex-1 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium rounded-lg cursor-pointer transition active:scale-95 shadow-2xs flex items-center justify-center gap-1"
+                            className="flex-1 py-1.5 bg-[#244c35] hover:bg-[#1f4230] text-white text-xs font-medium rounded-lg cursor-pointer transition active:scale-95 shadow-2xs flex items-center justify-center gap-1"
                           >
                             <BellRing className="w-3.5 h-3.5 stroke-[1.5]" />
                             <span>三音门铃测试</span>
@@ -4173,12 +4173,12 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                 )}
 
                 {urgeToastVisible && (
-                  <div id="urge-feedback-toast" className="mt-2 p-2 bg-rose-600 text-white rounded-lg shadow-sm flex items-center justify-between text-[11px] font-medium">
+                  <div id="urge-feedback-toast" className="mt-2 p-2 bg-[#a01616] text-white rounded-lg shadow-sm flex items-center justify-between text-[11px] font-medium">
                     <div className="flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-white animate-ping" />
                       <span>加急催单提醒已发送！餐车与骑手端联动提示</span>
                     </div>
-                    <span className="font-mono font-bold text-[10px] bg-black/30 px-1.5 py-0.5 rounded">已加急</span>
+                    <span className="tabular-nums font-bold text-[10px] bg-black/30 px-1.5 py-0.5 rounded">已加急</span>
                   </div>
                 )}
               </div>
@@ -4191,7 +4191,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                 <div className="flex items-center justify-between border-b border-radar-border/70 pb-2">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-radar-dark flex items-center gap-1.5">
-                      <FileText className="w-3.5 h-3.5 text-neutral-600 stroke-[1.5]" />
+                      <FileText className="w-3.5 h-3.5 text-[#71767B] stroke-[1.5]" />
                       <span>订单凭证与菜品素材库</span>
                     </span>
                     <div className="flex items-center gap-1 bg-radar-bg p-0.5 rounded-lg text-[10.5px]">
@@ -4253,55 +4253,55 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
 
                 {/* Sub Tab: Invoice Card (Role-Gated) */}
                 {activeToolsTab === 'invoice' && (
-                  <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200/90 space-y-2.5 shadow-2xs">
-                    <div className="flex justify-between items-center text-xs text-amber-950 font-bold border-b border-amber-200/70 pb-2">
+                  <div className="p-3 rounded-xl bg-[#fdf6e3]/80 border border-[#ecd9a8]/90 space-y-2.5 shadow-2xs">
+                    <div className="flex justify-between items-center text-xs text-[#5e3200] font-bold border-b border-[#ecd9a8]/70 pb-2">
                       <div className="flex items-center gap-1.5">
-                        <span className="p-1 bg-amber-200/80 rounded text-amber-900">🧾</span>
+                        <span className="p-1 bg-[#ecd9a8]/80 rounded text-[#6b3900]">🧾</span>
                         <span>协同订单核销总账单</span>
                       </div>
-                      <span className="font-mono text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded-[3px] text-[10.5px] border border-amber-200">
+                      <span className="tabular-nums text-[#7a4200] bg-[#f7e9c9] px-1.5 py-0.5 rounded-[3px] text-[10.5px] border border-[#ecd9a8]">
                         #{currentOrderNo}
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 text-xs text-amber-900/90 py-1 font-mono">
-                      <div className="p-2 bg-white/70 rounded-lg border border-amber-200/50">
-                        <div className="text-[10px] text-amber-800/70 font-sans">商品核销总额</div>
-                        <div className="text-base font-bold text-amber-950 mt-0.5">
+                    <div className="grid grid-cols-2 gap-2 text-xs text-[#6b3900]/90 py-1 tabular-nums">
+                      <div className="p-2 bg-white/70 rounded-lg border border-[#ecd9a8]/50">
+                        <div className="text-[10px] text-[#7a4200]/70 font-sans">商品核销总额</div>
+                        <div className="text-base font-bold text-[#5e3200] mt-0.5">
                           ¥{Number(fullOrder.totalAmount || 186).toFixed(2)}
                         </div>
                       </div>
-                      <div className="p-2 bg-white/70 rounded-lg border border-amber-200/50">
-                        <div className="text-[10px] text-amber-800/70 font-sans">自提/核销验证码</div>
-                        <div className="text-base font-bold text-emerald-800 mt-0.5">
+                      <div className="p-2 bg-white/70 rounded-lg border border-[#ecd9a8]/50">
+                        <div className="text-[10px] text-[#7a4200]/70 font-sans">自提/核销验证码</div>
+                        <div className="text-base font-bold text-[#1f4230] mt-0.5">
                           #{currentOrderNo.slice(-4) || '8829'}
                         </div>
                       </div>
                     </div>
 
-                    <div className="text-[11.5px] text-amber-900/80 space-y-1 bg-white/50 p-2 rounded-lg border border-amber-200/40">
+                    <div className="text-[11.5px] text-[#6b3900]/80 space-y-1 bg-white/50 p-2 rounded-lg border border-[#ecd9a8]/40">
                       <div className="flex justify-between">
-                        <span className="text-amber-800/70">配送交接：</span>
-                        <span className="truncate max-w-[220px] font-medium text-amber-950">
+                        <span className="text-[#7a4200]/70">配送交接：</span>
+                        <span className="truncate max-w-[220px] font-medium text-[#5e3200]">
                           {fullOrder.deliveryAddress || '科技园区 A 座 1204 室'}
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-amber-800/70">履约状态：</span>
-                        <span className="text-emerald-700 font-medium">商家现烤已就绪 · 保温箱 65℃ 锁温</span>
+                        <span className="text-[#7a4200]/70">履约状态：</span>
+                        <span className="text-[#244c35] font-medium">商家现烤已就绪 · 保温箱 65℃ 锁温</span>
                       </div>
                     </div>
 
                     {activeRole === 'rider' ? (
-                      <div className="p-2 rounded-lg bg-amber-100/70 border border-amber-300/80 text-[11px] text-amber-950 flex items-center gap-1.5">
-                        <span className="text-amber-800">⚠️</span>
+                      <div className="p-2 rounded-lg bg-[#f7e9c9]/70 border border-[#dcbd7e]/80 text-[11px] text-[#5e3200] flex items-center gap-1.5">
+                        <span className="text-[#7a4200]">⚠️</span>
                         <span>【骑手端口受限】专线骑手不可签发或篡改商家核销账单，请由餐车档口签发。</span>
                       </div>
                     ) : activeRole === 'user' ? (
                       <button
                         type="button"
                         onClick={handleSendInvoiceCard}
-                        className="w-full py-2 bg-sky-800 hover:bg-sky-900 text-white rounded-lg text-xs font-bold transition active:scale-98 cursor-pointer shadow-xs flex items-center justify-center gap-1.5"
+                        className="w-full py-2 bg-[#143c68] hover:bg-[#113258] text-white rounded-lg text-xs font-bold transition active:scale-98 cursor-pointer shadow-xs flex items-center justify-center gap-1.5"
                       >
                         <span>🧾</span>
                         <span>向商家档口发起对账与开票申请</span>
@@ -4310,7 +4310,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       <button
                         type="button"
                         onClick={handleSendInvoiceCard}
-                        className="w-full py-2 bg-amber-800 hover:bg-amber-900 text-white rounded-lg text-xs font-bold transition active:scale-98 cursor-pointer shadow-xs flex items-center justify-center gap-1.5"
+                        className="w-full py-2 bg-[#7a4200] hover:bg-[#6b3900] text-white rounded-lg text-xs font-bold transition active:scale-98 cursor-pointer shadow-xs flex items-center justify-center gap-1.5"
                       >
                         <span>🧾</span>
                         <span>{activeRole === 'platform' ? '平台出具官方协同核销凭单' : '发送订单核销账单卡到协同室'}</span>
@@ -4323,7 +4323,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                 {activeToolsTab === 'dishes' && (
                   <div className="space-y-2">
                     {activeRole === 'rider' ? (
-                      <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-[11.5px] text-rose-900">
+                      <div className="p-2.5 rounded-lg bg-[#fdf0ef] border border-[#f0c9c6] text-[11.5px] text-[#66100d]">
                         <span>⚠️【骑手端口受限】为保障配送安全与食品卫生责任追溯，骑手终端不可代客点单或改单。</span>
                       </div>
                     ) : (
@@ -4333,7 +4333,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                           return (
                             <div
                               key={idx}
-                              className="p-2 bg-radar-bg hover:bg-rose-50/60 border border-radar-border hover:border-rose-300 rounded-xl flex items-center gap-2.5 transition group"
+                              className="p-2 bg-radar-bg hover:bg-[#fdf0ef]/60 border border-radar-border hover:border-[#e5aba6] rounded-xl flex items-center gap-2.5 transition group"
                             >
                               <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                                 src={dishImg}
@@ -4346,7 +4346,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                                 </div>
                                 <div className="text-[10px] text-radar-muted truncate mt-0.5">{dish.desc}</div>
                                 <div className="flex items-center justify-between mt-1">
-                                  <span className="text-xs font-mono font-bold text-rose-700">
+                                  <span className="text-xs tabular-nums font-bold text-[#881313]">
                                     ¥{dish.price.toFixed(2)}
                                   </span>
                                   <button
@@ -4376,11 +4376,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleSendWorkOrder('少餐漏餐补发', '核对发现在餐车分包环节少配极夜西西里气泡水1份，需快速补发')}
-                        className="p-2.5 rounded-xl bg-radar-bg hover:bg-amber-50 border border-radar-border hover:border-amber-300 text-left cursor-pointer transition group"
+                        className="p-2.5 rounded-xl bg-radar-bg hover:bg-[#fdf6e3] border border-radar-border hover:border-[#dcbd7e] text-left cursor-pointer transition group"
                       >
                         <div className="flex items-center justify-between mb-1">
-                          <span className="p-1 bg-amber-100 rounded text-amber-900 text-xs">⚠️</span>
-                          <span className="text-[9.5px] font-mono text-amber-800 bg-amber-100/70 px-1.5 py-0.5 rounded font-bold">
+                          <span className="p-1 bg-[#f7e9c9] rounded text-[#6b3900] text-xs">⚠️</span>
+                          <span className="text-[9.5px] tabular-nums text-[#7a4200] bg-[#f7e9c9]/70 px-1.5 py-0.5 rounded font-bold">
                             P1 加急
                           </span>
                         </div>
@@ -4391,11 +4391,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleSendWorkOrder('餐品翻洒拍照协调', '送达开袋发现炭烤汉堡有些许倾覆，已拍照留存并申请质保退赔')}
-                        className="p-2.5 rounded-xl bg-radar-bg hover:bg-rose-50 border border-radar-border hover:border-rose-300 text-left cursor-pointer transition group"
+                        className="p-2.5 rounded-xl bg-radar-bg hover:bg-[#fdf0ef] border border-radar-border hover:border-[#e5aba6] text-left cursor-pointer transition group"
                       >
                         <div className="flex items-center justify-between mb-1">
-                          <span className="p-1 bg-rose-100 rounded text-rose-900 text-xs">🛡️</span>
-                          <span className="text-[9.5px] font-mono text-rose-800 bg-rose-100/70 px-1.5 py-0.5 rounded font-bold">
+                          <span className="p-1 bg-[#f7dcda] rounded text-[#66100d] text-xs">🛡️</span>
+                          <span className="text-[9.5px] tabular-nums text-[#751010] bg-[#f7dcda]/70 px-1.5 py-0.5 rounded font-bold">
                             先行包赔
                           </span>
                         </div>
@@ -4406,11 +4406,11 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleSendWorkOrder('发票与开票开具', '需开具企业数电增值税电子发票，抬头为科技园区先锋创新中心')}
-                        className="p-2.5 rounded-xl bg-radar-bg hover:bg-sky-50 border border-radar-border hover:border-sky-300 text-left cursor-pointer transition group"
+                        className="p-2.5 rounded-xl bg-radar-bg hover:bg-[#eef3fa] border border-radar-border hover:border-[#adc4dd] text-left cursor-pointer transition group"
                       >
                         <div className="flex items-center justify-between mb-1">
-                          <span className="p-1 bg-sky-100 rounded text-sky-900 text-xs">📑</span>
-                          <span className="text-[9.5px] font-mono text-sky-800 bg-sky-100/70 px-1.5 py-0.5 rounded font-bold">
+                          <span className="p-1 bg-[#dbe6f5] rounded text-[#113258] text-xs">📑</span>
+                          <span className="text-[9.5px] tabular-nums text-[#143c68] bg-[#dbe6f5]/70 px-1.5 py-0.5 rounded font-bold">
                             数电发票
                           </span>
                         </div>
@@ -4426,7 +4426,7 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                   <div className="p-3 rounded-xl bg-radar-bg border border-radar-border flex items-center justify-between">
                     <div>
                       <span className="text-xs font-bold text-radar-dark block flex items-center gap-1.5">
-                        <Volume2 className="w-3.5 h-3.5 text-emerald-700" />
+                        <Volume2 className="w-3.5 h-3.5 text-[#244c35]" />
                         <span>对讲与警报音效调试中心</span>
                       </span>
                       <span className="text-[10.5px] text-radar-muted block mt-0.5">测试车载对讲哔哔声与高频加急门铃音</span>
@@ -4435,14 +4435,14 @@ export const SynergyChatRoomView: React.FC<SynergyChatRoomViewProps> = ({
                       <button
                         type="button"
                         onClick={() => playWalkieTalkieBeep()}
-                        className="px-3 py-1.5 bg-white hover:bg-gray-100 border border-radar-border text-xs font-medium rounded-lg cursor-pointer transition active:scale-95 shadow-2xs"
+                        className="px-3 py-1.5 bg-white hover:bg-[#F6F6F4] border border-radar-border text-xs font-medium rounded-lg cursor-pointer transition active:scale-95 shadow-2xs"
                       >
                         📻 对讲哔声
                       </button>
                       <button
                         type="button"
                         onClick={() => playChimeSound()}
-                        className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg cursor-pointer transition active:scale-95 shadow-2xs"
+                        className="px-3 py-1.5 bg-[#244c35] hover:bg-[#1f4230] text-white text-xs font-bold rounded-lg cursor-pointer transition active:scale-95 shadow-2xs"
                       >
                         🔔 加急三音琴
                       </button>

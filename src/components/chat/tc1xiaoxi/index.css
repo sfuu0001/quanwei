@@ -3,12 +3,12 @@
 @layer base {
   :root {
     --color-primary: #2d3748;
-    --color-secondary: #006494;
-    --color-secondary-container: #38bdf8;
+    --color-secondary: #3f4a5b;
+    --color-secondary-container: #8a99ad;
     --color-outline: #D3D1CB;
     --color-surface: #f4f6fa;
     --color-background: #f4f5f7;
-    --color-on-surface: #0f172a;
+    --color-on-surface: #111827;
   }
 
   html, body {
@@ -19,7 +19,7 @@
     overflow-x: hidden;
     font-family: 'Hanken Grotesk', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: #f4f5f7;
-    color: #0f172a;
+    color: #111827;
     -webkit-font-smoothing: antialiased;
   }
 

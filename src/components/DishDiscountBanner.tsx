@@ -184,7 +184,7 @@ export const DishDiscountBanner: React.FC<DishDiscountBannerProps> = ({
         key={`${dish.id}-${activeMessageIndex}`}
         /* 去掉 backdrop-blur：底色已是 85% 黑，磨砂几乎不可见，但每张卡一层模糊
            = 23 层的持续合成开销（实测双实例下是明显负担）。改用更高不透明度等效保真。 */
-        className="max-w-full inline-flex items-center gap-0.5 sm:gap-1 px-1 sm:px-1.5 py-0.5 rounded-[3px] bg-black/85 border border-amber-400/50 text-amber-200 text-[8px] sm:text-[9px] font-bold shadow-md transition duration-700 ease-in-out whitespace-nowrap overflow-hidden"
+        className="max-w-full inline-flex items-center gap-0.5 sm:gap-1 px-1 sm:px-1.5 py-0.5 rounded-[3px] bg-black/85 border border-[#c99b3a]/50 text-[#ecd9a8] text-[8px] sm:text-[9px] font-bold shadow-md transition duration-700 ease-in-out whitespace-nowrap overflow-hidden"
         style={{
           animation: animateOn ? 'dishBannerFadeInOut 3.8s ease-in-out infinite' : undefined,
           // 离屏卡片暂停动画（不消耗合成帧）；进入视口自动续播
@@ -192,19 +192,19 @@ export const DishDiscountBanner: React.FC<DishDiscountBannerProps> = ({
         }}
       >
         {currentMsg.icon === 'drop' ? (
-          <TrendingDown className="w-2.5 h-2.5 text-amber-400 shrink-0" />
+          <TrendingDown className="w-2.5 h-2.5 text-[#c99b3a] shrink-0" />
         ) : currentMsg.icon === 'delivery' ? (
-          <Bike className="w-2.5 h-2.5 text-sky-400 shrink-0" />
+          <Bike className="w-2.5 h-2.5 text-[#7f9fc4] shrink-0" />
         ) : currentMsg.icon === 'dinein' ? (
-          <Utensils className="w-2.5 h-2.5 text-amber-400 shrink-0" />
+          <Utensils className="w-2.5 h-2.5 text-[#c99b3a] shrink-0" />
         ) : currentMsg.icon === 'percent' ? (
-          <Percent className="w-2.5 h-2.5 text-amber-400 shrink-0" />
+          <Percent className="w-2.5 h-2.5 text-[#c99b3a] shrink-0" />
         ) : (
-          <Sparkles className="w-2.5 h-2.5 text-amber-400 shrink-0" />
+          <Sparkles className="w-2.5 h-2.5 text-[#c99b3a] shrink-0" />
         )}
 
         <span className="text-white/85 font-medium truncate shrink min-w-0">{currentMsg.text}</span>
-        <span className="text-amber-300 font-extrabold shrink-0">{currentMsg.highlight}</span>
+        <span className="text-[#dcbd7e] font-extrabold shrink-0">{currentMsg.highlight}</span>
       </div>
     </div>
   );

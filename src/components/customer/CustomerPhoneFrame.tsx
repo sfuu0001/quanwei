@@ -82,7 +82,7 @@ export const CustomerPhoneFrame: React.FC<CustomerPhoneFrameProps> = ({ children
         {/* 视口壳：白底 · 直角 · 1px hairline · 无阴影 —— ⛔ 尺寸锁定，勿改
             translateZ(0)：让壳成为 fixed 后代的包含块（弹层约束在壳内），必须保留 */}
         <div
-          className="relative overflow-hidden bg-[#ffffff] border border-[#e2e3e1]"
+          className="relative overflow-hidden bg-[#ffffff] border border-[#e2e2df]"
           style={{
             width: w,
             height: `min(${h}px, calc(100dvh - 56px))`,

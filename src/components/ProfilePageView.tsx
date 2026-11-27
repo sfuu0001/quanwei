@@ -93,7 +93,7 @@ const MEMBERSHIP_TIERS: MembershipTierConfig[] = [
     pointsMultiplier: '1.0×',
     pointsRate: '¥1 = 1 成长积分',
     badgeHeaderClass:
-      'bg-slate-100 hover:bg-slate-200/80 text-slate-700 border-slate-300/80',
+      'bg-[#F6F6F4] hover:bg-[#E2E2DF]/80 text-[#5A5854] border-[#D3D1CB]/80',
     perks: ['正价餐品 9.8 折起', '首单赠无门槛饮品券', '生日当周双倍成长积分']
   },
   {
@@ -127,7 +127,7 @@ const MEMBERSHIP_TIERS: MembershipTierConfig[] = [
     pointsMultiplier: '1.25×',
     pointsRate: '¥1 = 1.25 成长积分',
     badgeHeaderClass:
-      'bg-[#111111] hover:bg-dark-container-hover text-amber-300 border-amber-400/45 shadow-[0_2px_8px_-3px_rgba(20,20,19,0.4)]',
+      'bg-[#111111] hover:bg-dark-container-hover text-[#dcbd7e] border-[#c99b3a]/45 shadow-[0_2px_8px_-3px_rgba(20,20,19,0.4)]',
     perks: ['全单 9 折无限次自动抵扣', '优先雷达出餐排位 (+30%)', '满 ¥30 免配送费 · 1v1 专属客服']
   },
   {
@@ -144,7 +144,7 @@ const MEMBERSHIP_TIERS: MembershipTierConfig[] = [
     pointsMultiplier: '1.5×',
     pointsRate: '¥1 = 1.5 成长积分',
     badgeHeaderClass:
-      'bg-gradient-to-r from-[#111111] via-[#262522] to-[#111111] hover:opacity-95 text-amber-200 border-[#6EE7B7]/60 shadow-[0_2px_10px_-3px_rgba(16,185,129,0.3)]',
+      'bg-gradient-to-r from-[#111111] via-[#262522] to-[#111111] hover:opacity-95 text-[#ecd9a8] border-[#a3c79a]/60 shadow-[0_2px_10px_-3px_rgba(16,185,129,0.3)]',
     perks: ['顶格全单 8.5 折权益', '全城无门槛 0 元免配送费', '限定和牛/特调新品优先试吃权']
   }
 ];
@@ -156,19 +156,19 @@ const TierTreeStepIcon: React.FC<{
   isUnlocked: boolean;
 }> = ({ level, isCurrent, isSelected, isUnlocked }) => {
   const activeStroke = isCurrent
-    ? '#059669'
+    ? '#2b593f'
     : isSelected
       ? level >= 3
-        ? '#d97706'
+        ? '#c26d00'
         : '#111111'
       : isUnlocked
-        ? '#10b981'
+        ? '#2b593f'
         : '#737373';
 
   const apexFill = isCurrent
-    ? '#10b981'
+    ? '#2b593f'
     : level >= 3 && isSelected
-      ? '#f59e0b'
+      ? '#c26d00'
       : activeStroke;
 
   const nodes = [
@@ -937,7 +937,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                           type="button"
                           onClick={() => setActiveAccountWindow(null)}
                           aria-label="返回账户与安全管理"
-                          className="w-9 h-9 rounded-console-xl bg-[#F4F4F2] hover:bg-[#e8e8ea] text-[#111111] flex items-center justify-center shrink-0 transition cursor-pointer"
+                          className="w-9 h-9 rounded-console-xl bg-[#f7f7f5] hover:bg-[#e8e8ea] text-[#111111] flex items-center justify-center shrink-0 transition cursor-pointer"
                         >
                           <ChevronLeft className="w-4 h-4" />
                         </button>
@@ -968,7 +968,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
 
                       {activeAccountWindow === 'payment' && (
                         /* 【2026-11-21 试水】「支付方式管理」改用黑曜石商户操作台设计令牌：
-                           page-bg #F4F4F2 / card-bg #FFF / border-main #E5E5E5 /
+                           page-bg #f7f7f5 / card-bg #FFF / border-main #E5E5E5 /
                            dark-container #111 / status-olive #1C834F / 圆角 4-6-8 / console-1 阴影 */
                         <div className="space-y-2.5">
                           <div className="flex items-center justify-between px-0.5">
@@ -1122,7 +1122,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                 type="button"
                                 disabled={isGuestIdentity}
                                 onClick={() => setIsPwdUpdateOpen((prev) => !prev)}
-                                className="h-9 px-3 rounded-console-xl bg-[#F4F4F2] hover:bg-[#E5E5E5]/70 disabled:opacity-45 text-xs font-bold text-[#111111] cursor-pointer shrink-0 transition"
+                                className="h-9 px-3 rounded-console-xl bg-[#f7f7f5] hover:bg-[#E5E5E5]/70 disabled:opacity-45 text-xs font-bold text-[#111111] cursor-pointer shrink-0 transition"
                               >
                                 {isPwdUpdateOpen ? '收起' : '修改密码'}
                               </button>
@@ -1182,7 +1182,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                       {activeAccountWindow === 'auth' && (
                         <div className="space-y-3 text-xs bg-card-bg border border-border-main rounded-console-xl shadow-console-1 p-3.5">
                           {/* Sub-tabs */}
-                          <div className="grid grid-cols-3 gap-1 p-1 rounded-console-xl bg-[#F4F4F2]">
+                          <div className="grid grid-cols-3 gap-1 p-1 rounded-console-xl bg-[#f7f7f5]">
                             {[
                               { id: 'sms' as const, label: '短信免密' },
                               { id: 'password' as const, label: '账密登录' },
@@ -1236,7 +1236,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                     type="button"
                                     disabled={isSendingSms || smsCountdown > 0}
                                     onClick={handleSendEmbeddedSms}
-                                    className="h-10 px-3 rounded-console-xl bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 disabled:opacity-50 text-[#111111] text-xs font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer transition"
+                                    className="h-10 px-3 rounded-console-xl bg-[#f7f7f5] hover:bg-[#E5E5E5]/80 disabled:opacity-50 text-[#111111] text-xs font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer transition"
                                   >
                                     <Send className="w-3 h-3" />
                                     <span>{smsCountdown > 0 ? `${smsCountdown}s` : isSendingSms ? '发送中' : '获取验证码'}</span>
@@ -1392,7 +1392,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                     points: INITIAL_USER_PROFILE.points
                                   })
                                 }
-                                className="p-2.5 rounded-console-xl border border-black/[0.07] bg-[#F4F4F2] hover:bg-[#e5e5e5] text-left cursor-pointer transition"
+                                className="p-2.5 rounded-console-xl border border-black/[0.07] bg-[#f7f7f5] hover:bg-[#e5e5e5] text-left cursor-pointer transition"
                               >
                                 <span className="font-bold text-[#111111] block truncate">
                                   {INITIAL_USER_PROFILE.nickname}
@@ -1413,7 +1413,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                     points: 620
                                   })
                                 }
-                                className="p-2.5 rounded-console-xl border border-black/[0.07] bg-[#F4F4F2] hover:bg-[#e5e5e5] text-left cursor-pointer transition"
+                                className="p-2.5 rounded-console-xl border border-black/[0.07] bg-[#f7f7f5] hover:bg-[#e5e5e5] text-left cursor-pointer transition"
                               >
                                 <span className="font-bold text-[#111111] block truncate">
                                   林夕 · 黑曜石尝鲜
@@ -1443,7 +1443,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                               }}
                               className="space-y-2.5"
                             >
-                              <div className="p-2.5 rounded-console-xl bg-status-terracotta-bg border border-status-terracotta-border text-[11px] text-amber-900">
+                              <div className="p-2.5 rounded-console-xl bg-status-terracotta-bg border border-status-terracotta-border text-[11px] text-[#6b3900]">
                                 演示调试账号：<span className="font-bold">admin</span> / 密码：
                                 <span className="font-bold">admin888</span>
                               </div>
@@ -1511,8 +1511,8 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                   onClick={() => setSimulateOffline(!simulateOffline)}
                                   className={`h-8 px-3 rounded-console-lg text-[11px] font-bold cursor-pointer ${
                                     simulateOffline
-                                      ? 'bg-rose-600 text-white'
-                                      : 'bg-[#F4F4F2] text-text-secondary'
+                                      ? 'bg-[#a01616] text-white'
+                                      : 'bg-[#f7f7f5] text-text-secondary'
                                   }`}
                                 >
                                   {simulateOffline ? '已开启' : '已关闭'}
@@ -1530,7 +1530,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                   className={`h-8 px-3 rounded-console-lg text-[11px] font-bold cursor-pointer ${
                                     previewAsConsumer
                                       ? 'bg-status-olive text-white'
-                                      : 'bg-[#F4F4F2] text-text-secondary'
+                                      : 'bg-[#f7f7f5] text-text-secondary'
                                   }`}
                                 >
                                   {previewAsConsumer ? '预览中' : '标准视图'}
@@ -1548,7 +1548,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                       className={`h-9 rounded-console-lg text-[11px] font-bold cursor-pointer ${
                                         networkDelayMs === ms
                                           ? 'bg-[#111111] text-white'
-                                          : 'bg-[#F4F4F2] text-text-secondary hover:bg-[#E5E5E5]/70'
+                                          : 'bg-[#f7f7f5] text-text-secondary hover:bg-[#E5E5E5]/70'
                                       }`}
                                     >
                                       {ms === 0 ? '无延迟' : `${ms}ms`}
@@ -1575,7 +1575,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                       className={`h-9 rounded-console-lg text-[11px] font-bold cursor-pointer ${
                                         simulatePaymentOutcome === item.key
                                           ? 'bg-[#111111] text-white'
-                                          : 'bg-[#F4F4F2] text-text-secondary hover:bg-[#E5E5E5]/70'
+                                          : 'bg-[#f7f7f5] text-text-secondary hover:bg-[#E5E5E5]/70'
                                       }`}
                                     >
                                       {item.label}
@@ -1591,7 +1591,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                     clearAllSimulations();
                                     toast.info('已重置所有模拟参数');
                                   }}
-                                  className="w-full h-10 rounded-console-xl bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 text-text-secondary text-xs font-bold cursor-pointer transition"
+                                  className="w-full h-10 rounded-console-xl bg-[#f7f7f5] hover:bg-[#E5E5E5]/80 text-text-secondary text-xs font-bold cursor-pointer transition"
                                 >
                                   一键清除所有模拟参数
                                 </button>
@@ -1665,7 +1665,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
             title="点击查看会员阶梯与对应折扣权益"
             className={`h-8 px-2.5 rounded-console-xl border text-[11px] font-bold inline-flex items-center gap-1 transition active:scale-95 cursor-pointer whitespace-nowrap shrink min-w-0 max-w-[132px] ${
               isGuestIdentity
-                ? 'bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 text-text-secondary border-black/[0.08]'
+                ? 'bg-[#f7f7f5] hover:bg-[#E5E5E5]/80 text-text-secondary border-black/[0.08]'
                 : currentTier.badgeHeaderClass
             } ${isTierWindowOpen ? 'ring-2 ring-status-olive-border' : ''}`}
           >
@@ -1674,7 +1674,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                 isGuestIdentity
                   ? 'text-text-muted'
                   : currentTier.code === 'L3' || currentTier.code === 'L4'
-                    ? 'text-amber-400'
+                    ? 'text-[#c99b3a]'
                     : 'text-status-olive'
               }`}
             />
@@ -1725,7 +1725,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                 {/* Top Navigation Row */}
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
                   <div className="flex items-center gap-2 min-w-0">
-                    <Crown className="w-4 h-4 text-amber-300 shrink-0" />
+                    <Crown className="w-4 h-4 text-[#dcbd7e] shrink-0" />
                     <span className="text-xs font-extrabold tracking-tight text-white truncate">
                       会员阶梯与折扣权益
                     </span>
@@ -1744,7 +1744,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                 {/* Hero Tier & Big Editorial Discount Readout */}
                 <div className="pt-3.5 flex items-end justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="text-[11px] font-semibold text-amber-300/95 tracking-wide">
+                    <div className="text-[11px] font-semibold text-[#dcbd7e]/95 tracking-wide">
                       {isGuestIdentity ? '访客体验模式' : '当前所在阶梯'}
                     </div>
                     <h2 className="text-lg font-black tracking-tight text-white mt-0.5 truncate">
@@ -1791,7 +1791,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
 
                   <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
                     <div
-                      className="progress-fill-animate h-full rounded-full bg-gradient-to-r from-[#10B981] via-[#6EE7B7] to-amber-300 transition-all duration-500"
+                      className="progress-fill-animate h-full rounded-full bg-gradient-to-r from-[#2b593f] via-[#a3c79a] to-[#dcbd7e] transition-all duration-500"
                       style={{ width: `${tierProgressPercent}%` }}
                     />
                   </div>
@@ -1829,7 +1829,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                     <span className="text-[11px] text-text-muted">点击切换查看各阶梯详情</span>
                   </div>
 
-                  <div className="rounded-console-xl bg-[#F4F4F2] p-1.5 pt-2.5 space-y-1.5">
+                  <div className="rounded-console-xl bg-[#f7f7f5] p-1.5 pt-2.5 space-y-1.5">
                     {/* 树状阶梯主干连接轨 */}
                     <div className="relative grid grid-cols-4 items-center px-0.5">
                       {/* 水平主干底线 */}
@@ -1841,7 +1841,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                       {!isGuestIdentity && currentTierIndex > 0 && (
                         <div
                           aria-hidden="true"
-                          className="absolute left-[12.5%] top-1/2 -translate-y-1/2 h-[2px] rounded-full bg-gradient-to-r from-[#1C834F] to-amber-400 transition-all duration-300"
+                          className="absolute left-[12.5%] top-1/2 -translate-y-1/2 h-[2px] rounded-full bg-gradient-to-r from-[#1C834F] to-[#c99b3a] transition-all duration-300"
                           style={{
                             width: `${(currentTierIndex / (MEMBERSHIP_TIERS.length - 1)) * 75}%`
                           }}
@@ -1861,7 +1861,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                     ? 'bg-[#111111] border-white ring-2 ring-[#111111]/20'
                                     : isUnlocked
                                       ? 'bg-signal-live border-white'
-                                      : 'bg-[#CCCCCC] border-[#F4F4F2]'
+                                      : 'bg-[#CCCCCC] border-[#f7f7f5]'
                               }`}
                             />
                           </div>
@@ -2001,7 +2001,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
               </div>
 
               {/* Zone 4: Quiet Footer Bar */}
-              <div className="bg-[#F4F4F2] px-4 py-3 border-t border-black/[0.06] flex items-center justify-between gap-2">
+              <div className="bg-[#f7f7f5] px-4 py-3 border-t border-black/[0.06] flex items-center justify-between gap-2">
                 <span className="text-[11px] text-text-body truncate">
                   {isGuestIdentity
                     ? '登录后即可激活等级折扣'
@@ -2109,7 +2109,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
               type="button"
               onClick={() => navigateToEditTab('finance')}
               title="查看储值余额与账单明细"
-              className="text-right px-1.5 py-1 -my-1 rounded-console-xl hover:bg-[#F4F4F2] transition cursor-pointer group"
+              className="text-right px-1.5 py-1 -my-1 rounded-console-xl hover:bg-[#f7f7f5] transition cursor-pointer group"
             >
               <div className="text-base font-black text-[#111111] leading-none tabular-nums">
                 ¥{isGuestIdentity ? '0.00' : userProfile.balance.toFixed(2)}
@@ -2122,7 +2122,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
             <button
               type="button"
               onClick={() => handleOpenAuth('presets')}
-              className="h-9 inline-flex items-center gap-1 px-3 bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 rounded-console-xl text-[#111111] text-xs font-bold tracking-tight transition active:scale-95 cursor-pointer"
+              className="h-9 inline-flex items-center gap-1 px-3 bg-[#f7f7f5] hover:bg-[#E5E5E5]/80 rounded-console-xl text-[#111111] text-xs font-bold tracking-tight transition active:scale-95 cursor-pointer"
             >
               <UserCheck className="w-3.5 h-3.5 text-status-olive" />
               <span>换号</span>
@@ -2141,7 +2141,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
             className="w-full obsidian-mesh obsidian-sheen-container tap-feedback rounded-console-xl px-4 py-3 text-white border border-dark-container-border shadow-[0_8px_22px_-12px_rgba(20,20,19,0.42)] flex items-center justify-between gap-2.5 cursor-pointer text-left min-h-[52px]"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-5 h-3.5 rounded-console chip-gold p-[2px] border border-amber-300/80 flex flex-col justify-between shrink-0">
+              <div className="w-5 h-3.5 rounded-console chip-gold p-[2px] border border-[#dcbd7e]/80 flex flex-col justify-between shrink-0">
                 <div className="w-full h-[1px] bg-black/25 rounded" />
                 <div className="w-full h-[1px] bg-black/25 rounded" />
               </div>
@@ -2149,7 +2149,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                 <span className="text-xs font-extrabold tracking-tight text-white shrink-0">
                   黑曜石会员卡
                 </span>
-                <span className="text-[11px] font-bold text-amber-300 shrink-0 tabular-nums">
+                <span className="text-[11px] font-bold text-[#dcbd7e] shrink-0 tabular-nums">
                   · {isGuestIdentity ? 'L0 访客' : `${currentTier.code} ${currentTier.discountLabel}`}
                 </span>
                 <span className="text-[11px] text-[#9C9C9C] tabular-nums truncate">
@@ -2200,12 +2200,12 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
               {/* Top Row: Microchip, Tier Status, Flip & Collapse */}
               <div className="relative z-10 flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-5 rounded-sm chip-gold p-0.5 border border-amber-300 shadow flex flex-col justify-between flex-shrink-0">
+                  <div className="w-7 h-5 rounded-sm chip-gold p-0.5 border border-[#dcbd7e] shadow flex flex-col justify-between flex-shrink-0">
                     <div className="w-full h-0.5 bg-black/25 rounded" />
                     <div className="w-full h-0.5 bg-black/25 rounded" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[11px] font-semibold text-amber-300/95 leading-tight">
+                    <span className="text-[11px] font-semibold text-[#dcbd7e]/95 leading-tight">
                       {isGuestIdentity ? '访客体验卡' : `${currentTier.fullName}`}
                     </span>
                     <span className="text-[11px] font-bold text-white/75 flex items-center gap-1.5 leading-tight mt-0.5">
@@ -2220,7 +2220,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                     onClick={(e) => toggleCardFlip(e)}
                     className="flip-trigger h-8 inline-flex items-center gap-1 text-[11px] font-semibold text-white hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 rounded-console-lg transition active:scale-95 cursor-pointer"
                   >
-                    <RotateCw className="w-3 h-3 text-amber-300" />
+                    <RotateCw className="w-3 h-3 text-[#dcbd7e]" />
                     <span className="leading-none">翻面扫码</span>
                   </button>
                   <button
@@ -2243,7 +2243,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                   <h2 className="text-lg font-extrabold tracking-tight text-white">
                     黑曜石黑金会籍
                   </h2>
-                  <Crown className="w-4 h-4 text-amber-300 flex-shrink-0" />
+                  <Crown className="w-4 h-4 text-[#dcbd7e] flex-shrink-0" />
                 </div>
 
                 <div className="mt-2 w-full max-w-[260px] bg-black/45 border border-white/10 rounded-console-xl px-3 py-2 flex items-center justify-between gap-2.5">
@@ -2284,7 +2284,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                 </div>
                 <div className="w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
                   <div
-                    className="progress-fill-animate bg-gradient-to-r from-[#10B981] to-amber-300 h-full rounded-full transition duration-700"
+                    className="progress-fill-animate bg-gradient-to-r from-[#2b593f] to-[#dcbd7e] h-full rounded-full transition duration-700"
                     style={{
                       width: isGuestIdentity ? '0%' : `${tierProgressPercent}%`
                     }}
@@ -2308,7 +2308,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                   <span className="text-xs font-bold text-white">
                     线下餐车核销码
                   </span>
-                  <span className="text-[11px] font-semibold text-amber-300 tabular-nums">
+                  <span className="text-[11px] font-semibold text-[#dcbd7e] tabular-nums">
                     · {isGuestIdentity ? '访客态' : `${currentTier.code} 生效中`}
                   </span>
                 </div>
@@ -2319,7 +2319,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                     onClick={(e) => toggleCardFlip(e)}
                     className="flip-trigger h-8 inline-flex items-center gap-1 text-[11px] font-semibold text-white/75 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 rounded-console-lg transition active:scale-95 cursor-pointer"
                   >
-                    <RotateCw className="w-3 h-3 text-amber-300" />
+                    <RotateCw className="w-3 h-3 text-[#dcbd7e]" />
                     <span className="leading-none">翻回正面</span>
                   </button>
                   <button
@@ -2340,7 +2340,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                 <div className="flex flex-col gap-1 text-left">
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] text-text-muted">会员编号</span>
-                    <span className="text-xs font-bold text-amber-300 tabular-nums">
+                    <span className="text-xs font-bold text-[#dcbd7e] tabular-nums">
                       #{uidTail6}
                     </span>
                   </div>
@@ -2361,7 +2361,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
 
               <div className="pt-2 relative z-10 border-t border-white/10 flex items-center justify-between text-[11px] text-[#9C9C9C]">
                 <div>
-                  有效期至 <span className="text-amber-300 font-bold tabular-nums">2026/12/31</span>
+                  有效期至 <span className="text-[#dcbd7e] font-bold tabular-nums">2026/12/31</span>
                 </div>
                 <div className="text-signal-live font-semibold">全城通用</div>
               </div>
@@ -2444,8 +2444,8 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                   : perkStates.support
                     ? '在线中'
                     : '已暂停',
-                iconBgActive: 'bg-sky-50',
-                iconColorActive: 'text-[#0284c7]',
+                iconBgActive: 'bg-[#eef3fa]',
+                iconColorActive: 'text-[#3f4a5b]',
                 detailTitle: 'VIP 1v1 极速人工通道',
                 detailDesc: '订单加急协调、地址变更与开票对账由专属客服直连餐车长，平均响应 < 15 秒。',
                 benefitTag: '15s 极速响应'
@@ -2499,10 +2499,10 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                     const isPendingGift = !isGuestIdentity && perk.id === 'gift' && !perkStates.giftClaimed;
 
                     const tileClasses = isGuestIdentity
-                      ? 'bg-[#F4F4F2] border-transparent opacity-70 hover:opacity-100'
+                      ? 'bg-[#f7f7f5] border-transparent opacity-70 hover:opacity-100'
                       : isSelected
                         ? 'bg-[#111111] border-[#111111] text-white shadow-sm'
-                        : 'bg-[#F4F4F2] border-transparent hover:bg-[#e5e5e5]';
+                        : 'bg-[#f7f7f5] border-transparent hover:bg-[#e5e5e5]';
 
                     const iconWrapClasses = isGuestIdentity
                       ? 'bg-black/[0.05] text-text-body'
@@ -2511,7 +2511,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                         : perk.isActive
                           ? `${perk.iconBgActive} ${perk.iconColorActive}`
                           : isPendingGift
-                            ? 'bg-amber-100/90 text-status-terracotta'
+                            ? 'bg-[#f7e9c9]/90 text-status-terracotta'
                             : 'bg-black/[0.05] text-text-muted';
 
                     const statusColor = isGuestIdentity
@@ -2582,7 +2582,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                         type="button"
                         onClick={() => setSelectedPerk(null)}
                         aria-label="收起权益详情"
-                        className="w-8 h-8 rounded-console-lg bg-[#F4F4F2] hover:bg-[#E5E5E5]/70 text-text-body flex items-center justify-center shrink-0 cursor-pointer transition"
+                        className="w-8 h-8 rounded-console-lg bg-[#f7f7f5] hover:bg-[#E5E5E5]/70 text-text-body flex items-center justify-center shrink-0 cursor-pointer transition"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -2648,7 +2648,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                             className={`h-9 px-3 rounded-console-xl text-[11px] font-bold shrink-0 cursor-pointer transition ${
                               perkStates.support
                                 ? 'bg-status-olive-bg text-status-olive border border-status-olive-border'
-                                : 'bg-[#F4F4F2] text-text-secondary'
+                                : 'bg-[#f7f7f5] text-text-secondary'
                             }`}
                           >
                             {perkStates.support ? '生效中 · 暂停' : '已暂停 · 开启'}
@@ -2663,7 +2663,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                                 activeDetail.id === 'delivery' ? 'addresses' : 'preferences'
                               )
                             }
-                            className="h-9 px-3 rounded-console-xl bg-[#F4F4F2] border border-black/[0.08] hover:bg-[#e5e5e5] text-[#111111] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition"
+                            className="h-9 px-3 rounded-console-xl bg-[#f7f7f5] border border-black/[0.08] hover:bg-[#e5e5e5] text-[#111111] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition"
                           >
                             <span>
                               {activeDetail.id === 'delivery' ? '管理配送地址' : '设置雷达偏好'}
@@ -2721,7 +2721,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                       setIsCouponsViewOpen(true);
                     }
                   }}
-                  className="w-full py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between cursor-pointer text-left"
+                  className="w-full py-3.5 hover:bg-[#f7f7f5] transition flex items-center justify-between cursor-pointer text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 rounded-console-xl bg-status-terracotta-bg text-status-terracotta flex items-center justify-center flex-shrink-0">
@@ -2749,7 +2749,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                 <button
                   type="button"
                   onClick={() => navigateToEditTab('finance')}
-                  className="w-full py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between cursor-pointer text-left"
+                  className="w-full py-3.5 hover:bg-[#f7f7f5] transition flex items-center justify-between cursor-pointer text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 rounded-console-xl bg-status-olive-bg text-status-olive flex items-center justify-center flex-shrink-0">
@@ -2776,7 +2776,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                 {/* Auth Center Row（整行可点 → 独立登录页；右侧按钮直接落到短信登录） */}
                 <div
                   onClick={() => setActiveAccountWindow('auth')}
-                  className="py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between gap-2 cursor-pointer"
+                  className="py-3.5 hover:bg-[#f7f7f5] transition flex items-center justify-between gap-2 cursor-pointer"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 rounded-console-xl bg-status-olive-bg text-status-olive flex items-center justify-center flex-shrink-0">
@@ -2806,10 +2806,10 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                 <button
                   type="button"
                   onClick={() => setActiveAccountWindow('device')}
-                  className="w-full py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between cursor-pointer text-left"
+                  className="w-full py-3.5 hover:bg-[#f7f7f5] transition flex items-center justify-between cursor-pointer text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-console-xl bg-[#F4F4F2] text-text-secondary flex items-center justify-center flex-shrink-0">
+                    <div className="w-9 h-9 rounded-console-xl bg-[#f7f7f5] text-text-secondary flex items-center justify-center flex-shrink-0">
                       <Smartphone className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
@@ -2820,7 +2820,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5 text-xs text-text-body font-semibold flex-shrink-0 ml-2">
-                    <span className="text-[11px] font-bold text-[#111111] bg-[#F4F4F2] px-2 py-0.5 rounded-md tabular-nums tracking-wider">
+                    <span className="text-[11px] font-bold text-[#111111] bg-[#f7f7f5] px-2 py-0.5 rounded-md tabular-nums tracking-wider">
                       {deviceCodeLabel || 'DEMO01'}
                     </span>
                     <ChevronRight className="w-4 h-4 text-text-muted" />
@@ -2835,10 +2835,10 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                 <button
                   type="button"
                   onClick={() => navigateToEditTab('profile')}
-                  className="w-full py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between cursor-pointer text-left"
+                  className="w-full py-3.5 hover:bg-[#f7f7f5] transition flex items-center justify-between cursor-pointer text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-console-xl bg-[#F4F4F2] flex items-center justify-center text-text-secondary flex-shrink-0">
+                    <div className="w-9 h-9 rounded-console-xl bg-[#f7f7f5] flex items-center justify-center text-text-secondary flex-shrink-0">
                       <User className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
@@ -2858,10 +2858,10 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                 <button
                   type="button"
                   onClick={() => setActiveAccountWindow('payment')}
-                  className="w-full py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between cursor-pointer text-left"
+                  className="w-full py-3.5 hover:bg-[#f7f7f5] transition flex items-center justify-between cursor-pointer text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-console-xl bg-[#F4F4F2] flex items-center justify-center text-text-secondary flex-shrink-0">
+                    <div className="w-9 h-9 rounded-console-xl bg-[#f7f7f5] flex items-center justify-center text-text-secondary flex-shrink-0">
                       <CreditCard className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
@@ -2878,10 +2878,10 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                 <button
                   type="button"
                   onClick={() => setActiveAccountWindow('security')}
-                  className="w-full py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between cursor-pointer text-left"
+                  className="w-full py-3.5 hover:bg-[#f7f7f5] transition flex items-center justify-between cursor-pointer text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-console-xl bg-[#F4F4F2] flex items-center justify-center text-text-secondary flex-shrink-0">
+                    <div className="w-9 h-9 rounded-console-xl bg-[#f7f7f5] flex items-center justify-center text-text-secondary flex-shrink-0">
                       <Shield className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
@@ -2898,11 +2898,11 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                 <button
                   type="button"
                   onClick={() => setActiveAccountWindow('dev')}
-                  className="w-full py-3.5 hover:bg-[#F4F4F2] transition flex items-center justify-between cursor-pointer text-left"
+                  className="w-full py-3.5 hover:bg-[#f7f7f5] transition flex items-center justify-between cursor-pointer text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-console-xl bg-[#F4F4F2] flex items-center justify-center text-text-secondary flex-shrink-0">
-                      {isAdminDeveloper ? <Sparkles className="w-4 h-4 text-amber-500" /> : <Lock className="w-4 h-4" />}
+                    <div className="w-9 h-9 rounded-console-xl bg-[#f7f7f5] flex items-center justify-center text-text-secondary flex-shrink-0">
+                      {isAdminDeveloper ? <Sparkles className="w-4 h-4 text-[#c26d00]" /> : <Lock className="w-4 h-4" />}
                     </div>
                     <div className="min-w-0">
                       <span className="text-xs font-bold text-[#111111] block">
@@ -2915,7 +2915,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                       </p>
                     </div>
                   </div>
-                  <div className="flex-shrink-0 ml-2 inline-flex items-center gap-1 text-xs font-semibold text-text-secondary bg-[#F4F4F2] px-2.5 py-1.5 rounded-console-lg">
+                  <div className="flex-shrink-0 ml-2 inline-flex items-center gap-1 text-xs font-semibold text-text-secondary bg-[#f7f7f5] px-2.5 py-1.5 rounded-console-lg">
                     <span>{isAdminDeveloper ? '配置中枢' : '登录'}</span>
                     <ChevronRight className="w-3.5 h-3.5 text-text-muted" />
                   </div>
@@ -2960,7 +2960,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
                       );
                       manualForceCloudPurgeAndReload();
                     }}
-                    className="flex-shrink-0 h-9 px-3 inline-flex items-center gap-1 text-xs font-bold text-[#111111] bg-[#F4F4F2] hover:bg-[#E5E5E5]/80 rounded-console-xl transition active:scale-95 cursor-pointer"
+                    className="flex-shrink-0 h-9 px-3 inline-flex items-center gap-1 text-xs font-bold text-[#111111] bg-[#f7f7f5] hover:bg-[#E5E5E5]/80 rounded-console-xl transition active:scale-95 cursor-pointer"
                     title={TCB_CLOUD_ENABLED ? '清空本地所有旧版本缓存并从云端拉取最新数据' : '清空本地所有旧版本缓存并刷新页面'}
                   >
                     <RotateCw className="w-3.5 h-3.5" />
@@ -2980,7 +2980,7 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
             aria-label="切换用户"
             title="切换 / 注册新号"
             onClick={() => handleOpenAuth('presets')}
-            className="h-11 px-4 bg-white border border-black/[0.07] rounded-console-xl text-[#111111] text-xs font-bold shadow-[0_2px_10px_-6px_rgba(20,20,19,0.08)] hover:bg-[#F4F4F2] flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer"
+            className="h-11 px-4 bg-white border border-black/[0.07] rounded-console-xl text-[#111111] text-xs font-bold shadow-[0_2px_10px_-6px_rgba(20,20,19,0.08)] hover:bg-[#f7f7f5] flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer"
           >
             <UserCheck className="w-4 h-4 text-status-olive" />
             <span>切换账号</span>
@@ -3003,9 +3003,9 @@ className="flex-1 overflow-y-auto p-4 bg-page-bg"
               aria-label="安全退出"
               title="安全退出登录"
               onClick={handleSignOut}
-              className="h-11 px-4 bg-white border border-rose-200 rounded-console-xl text-rose-600 text-xs font-bold shadow-[0_2px_10px_-6px_rgba(15,23,42,0.08)] hover:bg-rose-50/70 flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer"
+              className="h-11 px-4 bg-white border border-[#f0c9c6] rounded-console-xl text-[#a01616] text-xs font-bold shadow-[0_2px_10px_-6px_rgba(15,23,42,0.08)] hover:bg-[#fdf0ef]/70 flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer"
             >
-              <LogOut className="w-4 h-4 text-rose-500" />
+              <LogOut className="w-4 h-4 text-[#ba1a1a]" />
               <span>退出登录</span>
             </button>
           )}

@@ -272,7 +272,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
   }, [activeTab, availableCoupons, usedCoupons, expiredCoupons]);
 
   return (
-    <div className="w-full max-w-5xl mx-auto min-h-screen bg-[#fafaf9] text-[#1a1c1b] pb-20 font-sans select-none animate-in fade-in duration-normal">
+    <div className="w-full max-w-5xl mx-auto min-h-screen bg-[#fcfcfb] text-[#111827] pb-20 font-sans select-none animate-in fade-in duration-normal">
       {/* Back Navigation to Point-of-Sale Menu */}
       <div className="px-0.5 pt-0.5 pb-1">
         <BackButton onClick={onBackToMenu} label="返回点餐" />
@@ -283,20 +283,20 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
         <button
           type="button"
           onClick={() => setCatalogOpen(true)}
-          className="w-full mb-1.5 flex items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-left active:opacity-80"
+          className="w-full mb-1.5 flex items-center justify-between gap-2 rounded-xl border border-[#ecd9a8] bg-[#fdf6e3] px-3 py-2 text-left active:opacity-80"
         >
           <span className="flex items-center gap-1.5 min-w-0">
-            <Gift className="w-4 h-4 text-amber-700 shrink-0" />
-            <span className="text-[12.5px] font-bold text-amber-900 truncate">有 {claimableCount} 张优惠券可领取</span>
+            <Gift className="w-4 h-4 text-[#8f4d00] shrink-0" />
+            <span className="text-[12.5px] font-bold text-[#6b3900] truncate">有 {claimableCount} 张优惠券可领取</span>
           </span>
-          <span className="text-[11px] font-bold text-amber-700 shrink-0 inline-flex items-center gap-1">立即领取 →</span>
+          <span className="text-[11px] font-bold text-[#8f4d00] shrink-0 inline-flex items-center gap-1">立即领取 →</span>
         </button>
       )}
 
       {/* Main Content Area */}
       <div className="px-0.5 py-0.5 space-y-2">
         {/* 1. Active Elite Executive Summary Card */}
-        <div className="bg-white rounded-xl border border-[#e5e5e2] p-2.5 shadow-2xs">
+        <div className="bg-white rounded-xl border border-[#e2e2df] p-2.5 shadow-2xs">
           {/* Top Elite Badge */}
           <div className="flex items-center gap-1.5 mb-1.5">
             <div className="w-3.5 h-3.5 rounded-full border-2 border-black flex items-center justify-center">
@@ -311,7 +311,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
           <div className="grid grid-cols-2 divide-x divide-[#ecece8] pt-0.5 pb-0.5">
             {/* Left Column: Available Vouchers */}
             <div className="pr-2">
-              <span className="text-[10.5px] text-[#787770] block font-medium">
+              <span className="text-[10.5px] text-[#71767b] block font-medium">
                 当前可用优惠券
               </span>
               <div className="flex items-baseline gap-1 mt-0.5">
@@ -324,11 +324,11 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
 
             {/* Right Column: Est. Savings */}
             <div className="pl-2.5">
-              <span className="text-[10.5px] text-[#787770] block font-medium">
+              <span className="text-[10.5px] text-[#71767b] block font-medium">
                 预计累计可省
               </span>
               <div className="mt-0.5">
-                <span className="text-lg sm:text-xl font-black text-[#059669] tabular-nums">
+                <span className="text-lg sm:text-xl font-black text-[#2b593f] tabular-nums">
                   ¥{totalPotentialSavings > 0 ? totalPotentialSavings.toFixed(0) : '50'}
                 </span>
               </div>
@@ -342,7 +342,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
             onSubmit={(e) => handleRedeemCode(e)}
             className="flex items-center gap-1.5"
           >
-            <div className="flex-1 bg-white rounded-lg border border-[#e5e5e2] px-2 py-1.5 flex items-center gap-1.5 shadow-2xs focus-within:border-black transition-colors">
+            <div className="flex-1 bg-white rounded-lg border border-[#e2e2df] px-2 py-1.5 flex items-center gap-1.5 shadow-2xs focus-within:border-black transition-colors">
               <Tag className="w-3.5 h-3.5 text-[#8c8b84] shrink-0" />
               <input
                 type="text"
@@ -355,7 +355,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
 
             <button
               type="submit"
-              className="bg-black hover:bg-neutral-800 active:scale-95 text-white font-black text-xs px-3.5 py-1.5 rounded-lg tracking-wider transition shadow-2xs cursor-pointer shrink-0"
+              className="bg-black hover:bg-[#37352F] active:scale-95 text-white font-black text-xs px-3.5 py-1.5 rounded-lg tracking-wider transition shadow-2xs cursor-pointer shrink-0"
             >
               立即兑换
             </button>
@@ -363,7 +363,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
 
           {/* Quick test chips */}
           <div className="flex items-center gap-1 overflow-x-auto hide-scrollbar py-0.5 text-[9.5px]">
-            <span className="text-[#787770] whitespace-nowrap font-medium">快捷试用码:</span>
+            <span className="text-[#71767b] whitespace-nowrap font-medium">快捷试用码:</span>
             {['UR-VIP5', 'UR-LUNCH10', 'UR-DRINK88', 'UR-WEEKEND20'].map((code) => (
               <button
                 key={code}
@@ -378,12 +378,12 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
         </div>
 
         {/* 3. Filter Tabs (Available, Used, Expired) */}
-        <div className="border-b border-[#e5e5e2] flex items-center gap-3 pt-0.5">
+        <div className="border-b border-[#e2e2df] flex items-center gap-3 pt-0.5">
           <button
             type="button"
             onClick={() => setActiveTab('available')}
             className={`pb-1.5 text-xs sm:text-sm font-bold flex items-center gap-1 transition-colors relative cursor-pointer ${
-              activeTab === 'available' ? 'text-black' : 'text-[#787770] hover:text-black'
+              activeTab === 'available' ? 'text-black' : 'text-[#71767b] hover:text-black'
             }`}
           >
             <span>可使用</span>
@@ -402,11 +402,11 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
             type="button"
             onClick={() => setActiveTab('used')}
             className={`pb-1.5 text-xs sm:text-sm font-bold flex items-center gap-1 transition-colors relative cursor-pointer ${
-              activeTab === 'used' ? 'text-black' : 'text-[#787770] hover:text-black'
+              activeTab === 'used' ? 'text-black' : 'text-[#71767b] hover:text-black'
             }`}
           >
             <span>已使用</span>
-            <span className="text-[10.5px] text-[#787770] font-normal">({usedCoupons.length})</span>
+            <span className="text-[10.5px] text-[#71767b] font-normal">({usedCoupons.length})</span>
             {activeTab === 'used' && (
               <motion.div
                 layoutId="activeTabUnderline"
@@ -419,11 +419,11 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
             type="button"
             onClick={() => setActiveTab('expired')}
             className={`pb-1.5 text-xs sm:text-sm font-bold flex items-center gap-1 transition-colors relative cursor-pointer ${
-              activeTab === 'expired' ? 'text-black' : 'text-[#787770] hover:text-black'
+              activeTab === 'expired' ? 'text-black' : 'text-[#71767b] hover:text-black'
             }`}
           >
             <span>已过期</span>
-            <span className="text-[10.5px] text-[#787770] font-normal">({expiredCoupons.length})</span>
+            <span className="text-[10.5px] text-[#71767b] font-normal">({expiredCoupons.length})</span>
             {activeTab === 'expired' && (
               <motion.div
                 layoutId="activeTabUnderline"
@@ -436,7 +436,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
         {/* 4. Voucher Cards List */}
         <div className="space-y-1.5 pt-0.5">
           {displayedCoupons.length === 0 ? (
-            <div className="bg-white rounded-xl p-6 text-center border border-[#e5e5e2] space-y-1">
+            <div className="bg-white rounded-xl p-6 text-center border border-[#e2e2df] space-y-1">
               <p className="text-xs font-bold text-black">
                 {activeTab === 'available'
                   ? '暂无可使用的优惠券'
@@ -444,7 +444,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                   ? '暂无已使用的卡券记录'
                   : '暂无已过期的卡券记录'}
               </p>
-              <p className="text-[10px] text-[#787770]">
+              <p className="text-[10px] text-[#71767b]">
                 {activeTab === 'available'
                   ? '可在上方输入兑换码领取专属优惠券。'
                   : '您已核销或失效的卡券将收纳在此。'}
@@ -460,7 +460,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
               return (
                 <OrganicCardReveal
                   key={item.userCouponId}
-                  className={`bg-white rounded-xl border border-[#e5e5e2] shadow-2xs relative overflow-hidden transition-colors ${
+                  className={`bg-white rounded-xl border border-[#e2e2df] shadow-2xs relative overflow-hidden transition-colors ${
                     isAvailable ? 'hover:border-black' : 'opacity-60 bg-[#f7f7f5]'
                   }`}
                 >
@@ -487,7 +487,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                       ) : coupon.couponType === 'delivery_free' ? (
                         <div className="flex flex-col">
                           <span className="text-base font-black text-black leading-none">免配送</span>
-                          <span className="text-[8px] font-bold text-[#787770] uppercase mt-0.5">
+                          <span className="text-[8px] font-bold text-[#71767b] uppercase mt-0.5">
                             专送特权
                           </span>
                         </div>
@@ -514,7 +514,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                         <h3 className="text-xs sm:text-sm font-bold text-black truncate">
                           {coupon.title}
                         </h3>
-                        <p className="text-[10.5px] text-[#787770]">
+                        <p className="text-[10.5px] text-[#71767b]">
                           {coupon.minSpend === 0
                             ? '全场餐品无门槛可用'
                             : `满 ¥${coupon.minSpend} 可用`}
@@ -530,11 +530,11 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                             e.stopPropagation();
                             handleCopyCode(coupon.code);
                           }}
-                          className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-[#f4f4f2] hover:bg-[#eaeae6] border border-[#e2e3e1] text-[9px] tabular-nums font-bold text-[#37352f] cursor-pointer transition-colors"
+                          className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-[#f7f7f5] hover:bg-[#eaeae6] border border-[#e2e2df] text-[9px] tabular-nums font-bold text-[#37352f] cursor-pointer transition-colors"
                           title="点击复制券码"
                         >
                           {copiedCode === coupon.code ? (
-                            <Check className="w-2.5 h-2.5 text-emerald-600 shrink-0" />
+                            <Check className="w-2.5 h-2.5 text-[#2b593f] shrink-0" />
                           ) : (
                             <Copy className="w-2.5 h-2.5 text-[#8c8b84] shrink-0" />
                           )}
@@ -542,7 +542,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                         </button>
 
                         {/* Scope Chip */}
-                        <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-[#f7f7f5] border border-[#e5e5e2] text-[9px] text-[#555] font-medium">
+                        <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-[#f7f7f5] border border-[#e2e2df] text-[9px] text-[#555] font-medium">
                           {coupon.scopeType === 'all_dishes'
                             ? '全品类通用'
                             : coupon.scopeCategoryNames?.join(' / ') || '限定品类'}
@@ -550,7 +550,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
 
                         {/* Time Slot & Day Restriction Chip */}
                         {(coupon.timeSlotLabel || coupon.dayRestrictionLabel) && (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-[#f7f7f5] border border-[#e5e5e2] text-[9px] text-[#787770]">
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-[#f7f7f5] border border-[#e2e2df] text-[9px] text-[#71767b]">
                             <Clock className="w-2.5 h-2.5 text-[#999] shrink-0" />
                             <span>
                               {coupon.timeSlotLabel || '全天'} · {coupon.dayRestriction === 'workdays_only' ? '工作日' : coupon.dayRestriction === 'weekends_only' ? '周末' : '全周'}
@@ -567,7 +567,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                   {/* Bottom Action / Details Bar */}
                   <div className="px-2.5 py-1.5 flex items-center justify-between gap-2">
                     {/* Left: Validity & Rules */}
-                    <div className="space-y-0.2 text-xs text-[#787770]">
+                    <div className="space-y-0.2 text-xs text-[#71767b]">
                       <div className="flex items-center gap-1 text-[9.5px]">
                         <Calendar className="w-3 h-3 text-[#8c8b84]" />
                         <span>有效期至: {coupon.expireDate}</span>
@@ -575,7 +575,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setSelectedRuleDetail(coupon)}
-                        className="text-black font-bold underline hover:text-neutral-600 text-[9.5px] block cursor-pointer"
+                        className="text-black font-bold underline hover:text-[#71767B] text-[9.5px] block cursor-pointer"
                       >
                         使用规则与说明
                       </button>
@@ -591,7 +591,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                             className={`w-7 h-7 rounded-lg border flex items-center justify-center transition cursor-pointer shadow-2xs ${
                               expandedQrCouponId === item.userCouponId
                                 ? 'bg-black text-white border-black ring-2 ring-black/10 scale-105'
-                                : 'border-[#e5e5e2] bg-white hover:bg-neutral-50 text-black active:scale-95'
+                                : 'border-[#e2e2df] bg-white hover:bg-[#FCFCFB] text-black active:scale-95'
                             }`}
                             title={expandedQrCouponId === item.userCouponId ? '收起核销二维码小组件' : '下拉展开真实核销二维码小组件'}
                           >
@@ -601,14 +601,14 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                           <button
                             type="button"
                             onClick={() => handleUseNow(coupon)}
-                            className="bg-black hover:bg-neutral-800 active:scale-95 text-white font-black text-[11px] px-3 py-1.5 rounded-lg flex items-center gap-1 transition shadow-2xs cursor-pointer tracking-wide"
+                            className="bg-black hover:bg-[#37352F] active:scale-95 text-white font-black text-[11px] px-3 py-1.5 rounded-lg flex items-center gap-1 transition shadow-2xs cursor-pointer tracking-wide"
                           >
                             <span>去使用</span>
                             <ArrowRight className="w-3 h-3" />
                           </button>
                         </>
                       ) : (
-                        <span className="text-[11px] font-bold text-[#8c8b84] px-2 py-0.5 bg-neutral-100 rounded">
+                        <span className="text-[11px] font-bold text-[#8c8b84] px-2 py-0.5 bg-[#F6F6F4] rounded">
                           {effectiveStatus === 'used' ? '已使用' : '已过期'}
                         </span>
                       )}
@@ -630,10 +630,10 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                           <div className="flex items-center justify-between text-[10.5px]">
                             <div className="flex items-center gap-1.5">
                               <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7fae76] opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#4d7a45]"></span>
                               </span>
-                              <span className="font-bold text-neutral-800">真实动态核销小组件</span>
+                              <span className="font-bold text-[#37352F]">真实动态核销小组件</span>
                               <span className="text-[#8a8a82] tabular-nums text-[9.5px]">
                                 (刷新倒计时: {Math.floor(qrRefreshCountdown / 60)}:{(qrRefreshCountdown % 60).toString().padStart(2, '0')})
                               </span>
@@ -643,7 +643,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                               <button
                                 type="button"
                                 onClick={(e) => handleRefreshQr(coupon, e)}
-                                className="p-1 rounded-md hover:bg-neutral-200/70 text-[#60605a] hover:text-black transition-colors cursor-pointer flex items-center gap-1 text-[10px] font-medium"
+                                className="p-1 rounded-md hover:bg-[#E2E2DF]/70 text-[#60605a] hover:text-black transition-colors cursor-pointer flex items-center gap-1 text-[10px] font-medium"
                                 title="手动刷新防伪二维码"
                               >
                                 <RefreshCw className={`w-2.5 h-2.5 ${isGeneratingQr[coupon.code] ? 'animate-spin' : ''}`} />
@@ -656,7 +656,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                                   loadQrCodeForCoupon(coupon);
                                   setSelectedQrCoupon(coupon);
                                 }}
-                                className="p-1 rounded-md hover:bg-neutral-200/70 text-[#60605a] hover:text-black transition-colors cursor-pointer flex items-center gap-1 text-[10px] font-medium"
+                                className="p-1 rounded-md hover:bg-[#E2E2DF]/70 text-[#60605a] hover:text-black transition-colors cursor-pointer flex items-center gap-1 text-[10px] font-medium"
                                 title="放大全屏出示"
                               >
                                 <Maximize2 className="w-2.5 h-2.5" />
@@ -674,8 +674,8 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                             <div className="absolute bottom-2 right-2 w-2.5 h-2.5 border-b-2 border-r-2 border-black rounded-br" />
 
                             {isGeneratingQr[coupon.code] || !qrDataUrls[coupon.code] ? (
-                              <div className="w-36 h-36 sm:w-40 sm:h-40 flex flex-col items-center justify-center gap-2 text-neutral-400">
-                                <RefreshCw className="w-6 h-6 animate-spin text-neutral-500" />
+                              <div className="w-36 h-36 sm:w-40 sm:h-40 flex flex-col items-center justify-center gap-2 text-[#A8A6A1]">
+                                <RefreshCw className="w-6 h-6 animate-spin text-[#8A9096]" />
                                 <span className="text-[10.5px] tabular-nums">生成真实核销二维码中...</span>
                               </div>
                             ) : (
@@ -687,7 +687,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                                   referrerPolicy="no-referrer"
                                 />
                                 {/* 扫描光效 */}
-                                <div className="absolute inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-emerald-500/70 to-transparent animate-pulse pointer-events-none top-1/2 -translate-y-1/2" />
+                                <div className="absolute inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-[#4d7a45]/70 to-transparent animate-pulse pointer-events-none top-1/2 -translate-y-1/2" />
                               </div>
                             )}
                           </div>
@@ -713,13 +713,13 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleCopyCode(coupon.code)}
-                                className="px-2 py-0.8 rounded-md bg-neutral-100 hover:bg-neutral-200 active:scale-95 text-[#40403c] text-[10px] font-bold transition cursor-pointer flex items-center gap-1 border border-neutral-200/80"
+                                className="px-2 py-0.8 rounded-md bg-[#F6F6F4] hover:bg-[#E2E2DF] active:scale-95 text-[#40403c] text-[10px] font-bold transition cursor-pointer flex items-center gap-1 border border-[#E2E2DF]/80"
                                 title="复制券码"
                               >
                                 {copiedCode === coupon.code ? (
                                   <>
-                                    <Check className="w-2.5 h-2.5 text-emerald-600" />
-                                    <span className="text-emerald-700">已复制</span>
+                                    <Check className="w-2.5 h-2.5 text-[#2b593f]" />
+                                    <span className="text-[#244c35]">已复制</span>
                                   </>
                                 ) : (
                                   <>
@@ -739,7 +739,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                             <button
                               type="button"
                               onClick={() => setExpandedQrCouponId(null)}
-                              className="px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-[#40403c] font-bold transition-colors cursor-pointer shrink-0 flex items-center gap-1"
+                              className="px-2.5 py-1 rounded-lg bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#40403c] font-bold transition-colors cursor-pointer shrink-0 flex items-center gap-1"
                             >
                               <span>收起小组件</span>
                               <ChevronUp className="w-3 h-3" />
@@ -759,10 +759,10 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
       {/* Rules & Details Modal */}
       {selectedRuleDetail && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white w-full max-w-sm rounded-3xl p-5 border border-[#e2e3e1] shadow-2xl space-y-4 animate-in zoom-in-95">
+          <div className="bg-white w-full max-w-sm rounded-3xl p-5 border border-[#e2e2df] shadow-2xl space-y-4 animate-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-[#f0f0ed]">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-xl bg-black text-amber-400 flex items-center justify-center text-xs font-bold">
+                <div className="w-7 h-7 rounded-xl bg-black text-[#c99b3a] flex items-center justify-center text-xs font-bold">
                   i
                 </div>
                 <h4 className="font-bold text-sm text-black">卡券使用规则与明细</h4>
@@ -770,16 +770,16 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedRuleDetail(null)}
-                className="w-7 h-7 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-500 text-sm font-bold cursor-pointer"
+                className="w-7 h-7 rounded-full hover:bg-[#F6F6F4] flex items-center justify-center text-[#8A9096] text-sm font-bold cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
             <div className="space-y-2 text-xs text-[#37352f]">
-              <div className="p-3 bg-[#fafaf8] rounded-xl border border-[#e2e3e1]">
+              <div className="p-3 bg-[#fcfcfb] rounded-xl border border-[#e2e2df]">
                 <span className="font-bold text-black block">{selectedRuleDetail.title}</span>
-                <span className="text-[11px] text-[#787770] tabular-nums mt-0.5 block">
+                <span className="text-[11px] text-[#71767b] tabular-nums mt-0.5 block">
                   优惠券编码: {selectedRuleDetail.code}
                 </span>
               </div>
@@ -795,7 +795,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
             <button
               type="button"
               onClick={() => setSelectedRuleDetail(null)}
-              className="w-full py-2.5 bg-black hover:bg-neutral-800 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
+              className="w-full py-2.5 bg-black hover:bg-[#37352F] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
             >
               关闭说明
             </button>
@@ -806,25 +806,25 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
       {/* QR Code Presentation Modal (真实全屏大图核销展示) */}
       {selectedQrCoupon && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white w-full max-w-xs rounded-3xl p-5 border border-[#e2e3e1] shadow-2xl space-y-4 text-center animate-in zoom-in-95">
+          <div className="bg-white w-full max-w-xs rounded-3xl p-5 border border-[#e2e2df] shadow-2xl space-y-4 text-center animate-in zoom-in-95">
             <div className="flex items-center justify-between pb-2 border-b border-[#f0f0ed]">
               <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                <span className="w-2 h-2 rounded-full bg-[#4d7a45] animate-ping" />
                 <span className="text-xs font-bold text-black">餐车核销真实二维码凭证</span>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedQrCoupon(null)}
-                className="w-6 h-6 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-500 cursor-pointer"
+                className="w-6 h-6 rounded-full hover:bg-[#F6F6F4] flex items-center justify-center text-[#8A9096] cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
-            <div className="p-4 bg-[#fafaf9] rounded-2xl border border-[#e2e3e1] inline-block shadow-inner relative">
+            <div className="p-4 bg-[#fcfcfb] rounded-2xl border border-[#e2e2df] inline-block shadow-inner relative">
               {isGeneratingQr[selectedQrCoupon.code] || !qrDataUrls[selectedQrCoupon.code] ? (
-                <div className="w-40 h-40 flex flex-col items-center justify-center gap-2 text-neutral-400">
-                  <RefreshCw className="w-6 h-6 animate-spin text-neutral-500" />
+                <div className="w-40 h-40 flex flex-col items-center justify-center gap-2 text-[#A8A6A1]">
+                  <RefreshCw className="w-6 h-6 animate-spin text-[#8A9096]" />
                   <span className="text-[10.5px] tabular-nums">正在生成真实二维码...</span>
                 </div>
               ) : (
@@ -846,11 +846,11 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handleCopyCode(selectedQrCoupon.code)}
-                  className="p-1 rounded hover:bg-neutral-100 text-[#777] cursor-pointer"
+                  className="p-1 rounded hover:bg-[#F6F6F4] text-[#777] cursor-pointer"
                   title="复制券码"
                 >
                   {copiedCode === selectedQrCoupon.code ? (
-                    <Check className="w-3 h-3 text-emerald-600" />
+                    <Check className="w-3 h-3 text-[#2b593f]" />
                   ) : (
                     <Copy className="w-3 h-3" />
                   )}
@@ -864,7 +864,7 @@ export const UserCouponsPageView: React.FC<UserCouponsPageViewProps> = ({
             <button
               type="button"
               onClick={() => setSelectedQrCoupon(null)}
-              className="w-full py-2.5 bg-black hover:bg-neutral-800 active:scale-98 text-white rounded-xl text-xs font-bold cursor-pointer transition-colors shadow-2xs"
+              className="w-full py-2.5 bg-black hover:bg-[#37352F] active:scale-98 text-white rounded-xl text-xs font-bold cursor-pointer transition-colors shadow-2xs"
             >
               完成出示并关闭
             </button>

@@ -282,7 +282,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
       let category: 'coupon' | 'community' | 'delivery' | 'expired' = 'community';
       let branchTagType: 'location' | 'open' | 'secret' | 'coffee' | 'custom' = 'location';
       let typeTag = '社群互动';
-      let typeTagClass = 'bg-amber-50 text-amber-800 border-amber-200/80 font-semibold';
+      let typeTagClass = 'bg-[#fdf6e3] text-[#7a4200] border-[#ecd9a8]/80 font-semibold';
       let summary = `${truck.locationName} 站台主厨已建立老饕粉丝群，每日限量抢炭火和牛鲜包与独家黑椒串。`;
       let detailedAnnouncement = `【站台主厨通告】${truck.name}老饕群已建立，入群可享每日 11:30 独家和牛鲜包抢购资格、驻点到店立减等专属福利。欢迎各位食客加入！`;
       let actionRowType: 'community_count' | 'voucher_card' | 'delivery_review' | 'night_delivery' = 'community_count';
@@ -293,7 +293,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
       };
       let cornerBadge: TruckFeedItem['cornerBadge'] = {
         type: 'dot',
-        color: 'bg-emerald-500',
+        color: 'bg-[#4d7a45]',
         title: '营业中'
       };
       let date = '约 6-8 分';
@@ -304,7 +304,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
         category = 'coupon';
         branchTagType = 'open';
         typeTag = '满50减10';
-        typeTagClass = 'bg-rose-50 text-rose-700 border-rose-200/80 font-semibold';
+        typeTagClass = 'bg-[#fdf0ef] text-[#881313] border-[#f0c9c6]/80 font-semibold';
         summary = `北座办公区特邀专享：满 50 减 10 限定冷萃咖啡与热狗立减券已发放，午市直达！`;
         detailedAnnouncement = `【午市福利】凭此券在 ${truck.name} 点单满 50 元立减 10 元，适用于精选冷萃咖啡、黑椒烤肠等热门热食，领券后点单自动抵扣。`;
         actionRowType = 'voucher_card';
@@ -322,7 +322,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
         category = 'community';
         branchTagType = 'custom';
         typeTag = '车友社群';
-        typeTagClass = 'bg-cyan-50 text-cyan-800 border-cyan-200/80 font-semibold';
+        typeTagClass = 'bg-[#eef3fa] text-[#143c68] border-[#c9d8ec]/80 font-semibold';
         summary = `苏河湾水岸夜市车友集结中，凭任意餐车订单可至西里广场服务台核销特饮一杯。`;
         detailedAnnouncement = `【水岸夜市集结令】苏河湾滨水车友俱乐部火热开启，点单满 ¥38 并加入车友社群，即可获赠夜市定制气泡特饮一杯。`;
         actionRowType = 'community_count';
@@ -330,7 +330,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
           countText: '车友会已超 350 人 · 专属水岸福利',
           actionBtnText: '入群领特饮 →'
         };
-        cornerBadge = { type: 'dot', color: 'bg-cyan-500', title: '水岸俱乐部' };
+        cornerBadge = { type: 'dot', color: 'bg-[#1c5598]', title: '水岸俱乐部' };
         date = '现制现调';
         prepMinutes = 10;
       } else if (truck.id === 'truck-04' || idx === 3) {
@@ -338,7 +338,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
         category = 'delivery';
         branchTagType = 'coffee';
         typeTag = '极速专送';
-        typeTagClass = 'bg-purple-50 text-purple-700 border-purple-200/80 font-semibold';
+        typeTagClass = 'bg-[#eef3fa] text-[#35404e] border-[#c9d8ec]/80 font-semibold';
         summary = `静安国际中心 24H 夜间热食保温专送通道在线，全程 GPS 动态温控直达。`;
         detailedAnnouncement = `【24H 专送服务】04 号餐车常驻汉中路光复路口，配备车载 70℃ 恒温箱与极速骑手接力，全天候 24 小时极速履约保障，履约好评率 100%。`;
         actionRowType = 'delivery_review';
@@ -361,9 +361,9 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
         date = truck.hardwareStatus.queueOrders > 0 ? `排队 ${truck.hardwareStatus.queueOrders} 单` : '免排队·即刻出餐';
       }
       if (truck.status === 'transit') {
-        cornerBadge = { type: 'dot', color: 'bg-amber-500', title: '巡游中' };
+        cornerBadge = { type: 'dot', color: 'bg-[#c26d00]', title: '巡游中' };
       } else if (truck.status === 'closed') {
-        cornerBadge = { type: 'dot', color: 'bg-neutral-400', title: '打烊中' };
+        cornerBadge = { type: 'dot', color: 'bg-[#A8A6A1]', title: '打烊中' };
       }
 
       const branchTag = truck.locationName.includes('·')
@@ -667,21 +667,21 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
   }, [sortBy]);
 
   return (
-    <div className="min-h-full w-full bg-[#f4f4f2] text-[#111111] font-sans antialiased p-0 m-0 flex justify-center selection:bg-neutral-900 selection:text-white pb-28">
-      <div className="w-full max-w-4xl bg-[#f4f4f2] flex flex-col">
+    <div className="min-h-full w-full bg-[#f7f7f5] text-[#111111] font-sans antialiased p-0 m-0 flex justify-center selection:bg-[#111827] selection:text-white pb-28">
+      <div className="w-full max-w-4xl bg-[#f7f7f5] flex flex-col">
         
         {/* ========================================================
             表单顶栏 1：极简工业控制台头部
             ======================================================== */}
         {!embedded && (
-          <header className="bg-white px-3 sm:px-4 py-2.5 border-b border-neutral-200/90 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
+          <header className="bg-white px-3 sm:px-4 py-2.5 border-b border-[#E2E2DF]/90 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
             <div className="flex items-center gap-2">
               {onBackToMenu && (
                 <button
                   type="button"
                   id="mobile-container-back-btn"
                   onClick={onBackToMenu}
-                  className="h-8 w-8 rounded-lg border border-neutral-200/90 bg-neutral-50 hover:bg-neutral-100 flex items-center justify-center text-neutral-800 active:scale-95 transition cursor-pointer shadow-2xs"
+                  className="h-8 w-8 rounded-lg border border-[#E2E2DF]/90 bg-[#FCFCFB] hover:bg-[#F6F6F4] flex items-center justify-center text-[#37352F] active:scale-95 transition cursor-pointer shadow-2xs"
                   title="返回点单菜单"
                   aria-label="返回菜单"
                 >
@@ -689,11 +689,11 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                 </button>
               )}
               <div className="flex items-center gap-1.5">
-                <Truck className="w-4 h-4 text-emerald-700 shrink-0" />
-                <h1 className="text-xs sm:text-sm font-bold tracking-tight text-neutral-900">
+                <Truck className="w-4 h-4 text-[#244c35] shrink-0" />
+                <h1 className="text-xs sm:text-sm font-bold tracking-tight text-[#111827]">
                   附近流动餐车雷达
                 </h1>
-                <span className="text-[10px] text-neutral-500 font-medium hidden sm:inline">
+                <span className="text-[10px] text-[#8A9096] font-medium hidden sm:inline">
                   · 车队协同调度中枢
                 </span>
               </div>
@@ -701,12 +701,12 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
 
             <div className="flex items-center gap-1.5 sm:gap-2">
               {/* 视图模式平铺/紧凑切换 */}
-              <div className="flex items-center border border-neutral-200/90 rounded-lg overflow-hidden bg-neutral-100/90 p-0.5 h-8 shadow-2xs">
+              <div className="flex items-center border border-[#E2E2DF]/90 rounded-lg overflow-hidden bg-[#F6F6F4]/90 p-0.5 h-8 shadow-2xs">
                 <button
                   type="button"
                   onClick={() => handleToggleViewMode(false)}
                   className={`h-full px-2.5 text-[10.5px] font-semibold flex items-center gap-1 transition cursor-pointer rounded-md ${
-                    !isCompactMode ? 'bg-white text-neutral-900 shadow-2xs' : 'text-neutral-500 hover:text-neutral-900'
+                    !isCompactMode ? 'bg-white text-[#111827] shadow-2xs' : 'text-[#8A9096] hover:text-[#111827]'
                   }`}
                   title="平铺表单样式"
                 >
@@ -717,7 +717,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                   type="button"
                   onClick={() => handleToggleViewMode(true)}
                   className={`h-full px-2.5 text-[10.5px] font-semibold flex items-center gap-1 transition cursor-pointer rounded-md ${
-                    isCompactMode ? 'bg-white text-neutral-900 shadow-2xs' : 'text-neutral-500 hover:text-neutral-900'
+                    isCompactMode ? 'bg-white text-[#111827] shadow-2xs' : 'text-[#8A9096] hover:text-[#111827]'
                   }`}
                   title="紧凑清单样式"
                 >
@@ -728,7 +728,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
 
               {/* 未读动态微标 */}
               {unreadCount > 0 && (
-                <div className="h-8 px-2 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800 text-[10.5px] font-bold flex items-center select-none shadow-2xs">
+                <div className="h-8 px-2 rounded-lg border border-[#c4dcbc] bg-[#edf3ec] text-[#1f4230] text-[10.5px] font-bold flex items-center select-none shadow-2xs">
                   {unreadCount}条新
                 </div>
               )}
@@ -738,7 +738,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                 type="button"
                 id="mark-all-read-btn"
                 onClick={handleMarkAllRead}
-                className="h-8 w-8 rounded-lg border border-neutral-200/90 bg-neutral-50 hover:bg-neutral-100 flex items-center justify-center text-neutral-600 hover:text-neutral-900 active:scale-95 transition cursor-pointer shadow-2xs"
+                className="h-8 w-8 rounded-lg border border-[#E2E2DF]/90 bg-[#FCFCFB] hover:bg-[#F6F6F4] flex items-center justify-center text-[#71767B] hover:text-[#111827] active:scale-95 transition cursor-pointer shadow-2xs"
                 title="全部设为已读"
                 aria-label="设为全部已读"
               >
@@ -756,7 +756,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
         {/* 温感浮标组：顶栏 2 + 顶栏 3 全部触发点共享一个「热」状态 ——
             首次悬停等待 400ms，随后兄弟节点零延迟直出，浮标在触发点之间 spring 滑行 320ms */}
         <IndustrialTooltipGroup delay={400} warmWindow={300} travel={320}>
-        <div className="px-2.5 sm:px-4 py-2 bg-white border-b border-neutral-200/90 flex items-center justify-between gap-1.5 sm:gap-2 w-full flex-nowrap relative z-20 text-xs">
+        <div className="px-2.5 sm:px-4 py-2 bg-white border-b border-[#E2E2DF]/90 flex items-center justify-between gap-1.5 sm:gap-2 w-full flex-nowrap relative z-20 text-xs">
           {/* 1. 测距基准选择器 (极简弹出式菜单 + 半透明毛玻璃背景) */}
           <div className="relative flex-1 min-w-[115px] sm:min-w-[155px] max-w-[215px] shrink-0" data-benchmark-menu-container>
             <IndustrialTooltip content="切换餐车测距基准点" side="bottom" tone="emerald" className="w-full">
@@ -770,20 +770,20 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
               }}
               className={`w-full h-8 rounded-lg border text-left flex items-center px-2 sm:px-2.5 gap-1.5 shadow-2xs transition duration-fast cursor-pointer select-none group ${
                 isBenchmarkMenuOpen
-                  ? 'border-neutral-900 bg-neutral-100 ring-2 ring-neutral-900/10'
-                  : 'border-neutral-200/90 bg-neutral-50/80 hover:bg-neutral-100/90 hover:border-neutral-300'
+                  ? 'border-[#111827] bg-[#F6F6F4] ring-2 ring-[#111827]/10'
+                  : 'border-[#E2E2DF]/90 bg-[#FCFCFB]/80 hover:bg-[#F6F6F4]/90 hover:border-[#D3D1CB]'
               }`}
             >
-              <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0 transition-transform group-hover:scale-110" />
+              <MapPin className="w-3.5 h-3.5 text-[#2b593f] shrink-0 transition-transform group-hover:scale-110" />
               <div className="flex items-center gap-1 min-w-0 flex-1">
-                <span className="text-[10px] text-neutral-400 font-medium shrink-0 hidden xs:inline">基准</span>
-                <span className="text-[11.5px] font-bold text-neutral-900 truncate tracking-tight">
+                <span className="text-[10px] text-[#A8A6A1] font-medium shrink-0 hidden xs:inline">基准</span>
+                <span className="text-[11.5px] font-bold text-[#111827] truncate tracking-tight">
                   {currentBenchmarkDisplay}
                 </span>
               </div>
               <ChevronDown
                 className={`w-3.5 h-3.5 shrink-0 transition-transform duration-normal ${
-                  isBenchmarkMenuOpen ? 'rotate-180 text-neutral-900' : 'text-neutral-400 group-hover:text-neutral-700'
+                  isBenchmarkMenuOpen ? 'rotate-180 text-[#111827]' : 'text-[#A8A6A1] group-hover:text-[#5A5854]'
                 }`}
               />
             </button>
@@ -797,11 +797,11 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 3, scale: 0.98 }}
                   transition={{ duration: 0.14, ease: 'easeOut' }}
-                  className="absolute left-0 top-full mt-1.5 w-72 max-w-[calc(100vw-24px)] rounded-xl backdrop-blur-xl bg-white/92 border border-neutral-200/90 shadow-xl shadow-neutral-950/10 p-1.5 z-50 text-xs"
+                  className="absolute left-0 top-full mt-1.5 w-72 max-w-[calc(100vw-24px)] rounded-xl backdrop-blur-xl bg-white/92 border border-[#E2E2DF]/90 shadow-xl shadow-[#001020]/10 p-1.5 z-50 text-xs"
                 >
-                  <div className="px-2.5 py-1 text-[10px] font-bold text-neutral-400 uppercase tracking-wider flex items-center justify-between border-b border-neutral-100/90 pb-1 mb-1">
+                  <div className="px-2.5 py-1 text-[10px] font-bold text-[#A8A6A1] uppercase tracking-wider flex items-center justify-between border-b border-[#F6F6F4]/90 pb-1 mb-1">
                     <span>测距参考基准</span>
-                    <span className="text-[9.5px] text-emerald-600 font-semibold">就近调度</span>
+                    <span className="text-[9.5px] text-[#2b593f] font-semibold">就近调度</span>
                   </div>
 
                   <div className="space-y-0.5">
@@ -814,53 +814,53 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                           onClick={() => handleSelectBenchmarkOption(preset.id)}
                           className={`w-full px-2.5 py-2 rounded-lg text-left text-xs font-semibold flex items-center justify-between gap-2 transition cursor-pointer select-none ${
                             isSelected
-                              ? 'bg-neutral-900/[0.07] text-neutral-950 font-bold'
-                              : 'text-neutral-700 hover:text-neutral-950 hover:bg-neutral-900/[0.04] active:bg-neutral-900/[0.08]'
+                              ? 'bg-[#111827]/[0.07] text-[#001020] font-bold'
+                              : 'text-[#5A5854] hover:text-[#001020] hover:bg-[#111827]/[0.04] active:bg-[#111827]/[0.08]'
                           }`}
                         >
                           <div className="flex items-center gap-2 min-w-0 flex-1">
-                            <MapPin className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-emerald-700' : 'text-neutral-400'}`} />
+                            <MapPin className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-[#244c35]' : 'text-[#A8A6A1]'}`} />
                             <div className="min-w-0 flex-1">
                               <div className="truncate text-[11.5px] leading-tight">{preset.title}</div>
-                              <div className="text-[9.5px] text-neutral-400 font-normal truncate mt-0.5">{preset.detail}</div>
+                              <div className="text-[9.5px] text-[#A8A6A1] font-normal truncate mt-0.5">{preset.detail}</div>
                             </div>
                           </div>
                           {isSelected && (
-                            <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                            <Check className="w-3.5 h-3.5 text-[#244c35] shrink-0" />
                           )}
                         </button>
                       );
                     })}
                   </div>
 
-                  <div className="my-1 border-t border-neutral-200/60" />
+                  <div className="my-1 border-t border-[#E2E2DF]/60" />
 
                   <div className="space-y-0.5">
                     <button
                       type="button"
                       onClick={() => handleSelectBenchmarkOption('gps')}
-                      className="w-full px-2.5 py-2 rounded-lg text-left text-xs font-medium text-neutral-700 hover:text-emerald-800 hover:bg-emerald-50/70 active:bg-emerald-100/60 transition flex items-center justify-between gap-2 cursor-pointer select-none"
+                      className="w-full px-2.5 py-2 rounded-lg text-left text-xs font-medium text-[#5A5854] hover:text-[#1f4230] hover:bg-[#edf3ec]/70 active:bg-[#dfe9dc]/60 transition flex items-center justify-between gap-2 cursor-pointer select-none"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <RefreshCw className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <RefreshCw className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />
                         <div>
-                          <div className="text-[11.5px] font-semibold text-neutral-900">获取真实 GPS 坐标</div>
-                          <div className="text-[9.5px] text-neutral-400">调用设备浏览器高精传感器</div>
+                          <div className="text-[11.5px] font-semibold text-[#111827]">获取真实 GPS 坐标</div>
+                          <div className="text-[9.5px] text-[#A8A6A1]">调用设备浏览器高精传感器</div>
                         </div>
                       </div>
-                      <span className="text-[10px] text-emerald-700 font-bold bg-emerald-100/80 px-1.5 py-0.5 rounded">实时</span>
+                      <span className="text-[10px] text-[#244c35] font-bold bg-[#dfe9dc]/80 px-1.5 py-0.5 rounded">实时</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleSelectBenchmarkOption('custom_modal')}
-                      className="w-full px-2.5 py-2 rounded-lg text-left text-xs font-medium text-neutral-700 hover:text-neutral-950 hover:bg-neutral-900/[0.04] active:bg-neutral-900/[0.08] transition flex items-center justify-between gap-2 cursor-pointer select-none"
+                      className="w-full px-2.5 py-2 rounded-lg text-left text-xs font-medium text-[#5A5854] hover:text-[#001020] hover:bg-[#111827]/[0.04] active:bg-[#111827]/[0.08] transition flex items-center justify-between gap-2 cursor-pointer select-none"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <Navigation className="w-3.5 h-3.5 text-neutral-500 shrink-0" />
+                        <Navigation className="w-3.5 h-3.5 text-[#8A9096] shrink-0" />
                         <div>
-                          <div className="text-[11.5px] font-semibold text-neutral-900">自定义其它收货地址...</div>
-                          <div className="text-[9.5px] text-neutral-400">手动选择静安核心或外区地址</div>
+                          <div className="text-[11.5px] font-semibold text-[#111827]">自定义其它收货地址...</div>
+                          <div className="text-[9.5px] text-[#A8A6A1]">手动选择静安核心或外区地址</div>
                         </div>
                       </div>
                     </button>
@@ -883,20 +883,20 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
               }}
               className={`h-8 rounded-lg border text-left flex items-center px-2 sm:px-2.5 gap-1.5 shadow-2xs transition duration-fast cursor-pointer select-none group ${
                 isSortMenuOpen
-                  ? 'border-neutral-900 bg-neutral-100 ring-2 ring-neutral-900/10'
-                  : 'border-neutral-200/90 bg-neutral-50/80 hover:bg-neutral-100/90 hover:border-neutral-300'
+                  ? 'border-[#111827] bg-[#F6F6F4] ring-2 ring-[#111827]/10'
+                  : 'border-[#E2E2DF]/90 bg-[#FCFCFB]/80 hover:bg-[#F6F6F4]/90 hover:border-[#D3D1CB]'
               }`}
             >
-              <ArrowUpDown className="w-3 h-3 text-neutral-500 shrink-0 transition-transform group-hover:scale-110" />
+              <ArrowUpDown className="w-3 h-3 text-[#8A9096] shrink-0 transition-transform group-hover:scale-110" />
               <div className="flex items-center gap-1">
-                <span className="text-[10px] text-neutral-400 font-medium shrink-0 hidden md:inline">排序</span>
-                <span className="text-[11.5px] font-semibold text-neutral-800 tracking-tight whitespace-nowrap">
+                <span className="text-[10px] text-[#A8A6A1] font-medium shrink-0 hidden md:inline">排序</span>
+                <span className="text-[11.5px] font-semibold text-[#37352F] tracking-tight whitespace-nowrap">
                   {currentSortDisplay}
                 </span>
               </div>
               <ChevronDown
                 className={`w-3.5 h-3.5 shrink-0 transition-transform duration-normal ${
-                  isSortMenuOpen ? 'rotate-180 text-neutral-900' : 'text-neutral-400 group-hover:text-neutral-700'
+                  isSortMenuOpen ? 'rotate-180 text-[#111827]' : 'text-[#A8A6A1] group-hover:text-[#5A5854]'
                 }`}
               />
             </button>
@@ -910,11 +910,11 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 3, scale: 0.98 }}
                   transition={{ duration: 0.14, ease: 'easeOut' }}
-                  className="absolute right-0 top-full mt-1.5 w-60 max-w-[calc(100vw-24px)] rounded-xl backdrop-blur-xl bg-white/92 border border-neutral-200/90 shadow-xl shadow-neutral-950/10 p-1.5 z-50 text-xs"
+                  className="absolute right-0 top-full mt-1.5 w-60 max-w-[calc(100vw-24px)] rounded-xl backdrop-blur-xl bg-white/92 border border-[#E2E2DF]/90 shadow-xl shadow-[#001020]/10 p-1.5 z-50 text-xs"
                 >
-                  <div className="px-2.5 py-1 text-[10px] font-bold text-neutral-400 uppercase tracking-wider flex items-center justify-between border-b border-neutral-100/90 pb-1 mb-1">
+                  <div className="px-2.5 py-1 text-[10px] font-bold text-[#A8A6A1] uppercase tracking-wider flex items-center justify-between border-b border-[#F6F6F4]/90 pb-1 mb-1">
                     <span>排序规则</span>
-                    <span className="text-[9.5px] text-emerald-600 font-semibold">智能计算</span>
+                    <span className="text-[9.5px] text-[#2b593f] font-semibold">智能计算</span>
                   </div>
 
                   <div className="space-y-0.5">
@@ -932,23 +932,23 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                           onClick={() => handleSelectSortOption(opt.key as SortOption)}
                           className={`w-full px-2.5 py-2 rounded-lg text-left text-xs font-semibold flex items-center justify-between gap-2 transition cursor-pointer select-none ${
                             isSelected
-                              ? 'bg-neutral-900/[0.07] text-neutral-950 font-bold'
-                              : 'text-neutral-700 hover:text-neutral-950 hover:bg-neutral-900/[0.04] active:bg-neutral-900/[0.08]'
+                              ? 'bg-[#111827]/[0.07] text-[#001020] font-bold'
+                              : 'text-[#5A5854] hover:text-[#001020] hover:bg-[#111827]/[0.04] active:bg-[#111827]/[0.08]'
                           }`}
                         >
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-1.5">
                               <span className="text-[11.5px] leading-tight">{opt.title}</span>
                               {opt.badge && (
-                                <span className="text-[9px] font-bold px-1 py-0.2 bg-emerald-100 text-emerald-700 rounded leading-none">
+                                <span className="text-[9px] font-bold px-1 py-0.2 bg-[#dfe9dc] text-[#244c35] rounded leading-none">
                                   {opt.badge}
                                 </span>
                               )}
                             </div>
-                            <div className="text-[9.5px] text-neutral-400 font-normal truncate mt-0.5">{opt.desc}</div>
+                            <div className="text-[9.5px] text-[#A8A6A1] font-normal truncate mt-0.5">{opt.desc}</div>
                           </div>
                           {isSelected && (
-                            <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                            <Check className="w-3.5 h-3.5 text-[#244c35] shrink-0" />
                           )}
                         </button>
                       );
@@ -965,15 +965,15 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
             type="button"
             onClick={handleRequestGps}
             disabled={isLocating}
-            className="h-8 w-8 shrink-0 rounded-lg border border-neutral-200/90 bg-neutral-50/80 hover:bg-neutral-100/90 hover:border-neutral-300 text-neutral-600 hover:text-emerald-700 active:scale-95 transition flex items-center justify-center cursor-pointer shadow-2xs disabled:opacity-50"
+            className="h-8 w-8 shrink-0 rounded-lg border border-[#E2E2DF]/90 bg-[#FCFCFB]/80 hover:bg-[#F6F6F4]/90 hover:border-[#D3D1CB] text-[#71767B] hover:text-[#244c35] active:scale-95 transition flex items-center justify-center cursor-pointer shadow-2xs disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isLocating ? 'animate-spin text-emerald-600' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isLocating ? 'animate-spin text-[#2b593f]' : ''}`} />
           </button>
           </IndustrialTooltip>
 
           {/* 4. 在线餐车总数徽记 (统一 h-8 极致美学微拟态) */}
-          <div className="h-8 px-2 sm:px-2.5 rounded-lg border border-emerald-200/80 bg-emerald-50/80 text-emerald-800 text-[11px] font-bold shrink-0 flex items-center gap-1.5 select-none shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse shrink-0" />
+          <div className="h-8 px-2 sm:px-2.5 rounded-lg border border-[#c4dcbc]/80 bg-[#edf3ec]/80 text-[#1f4230] text-[11px] font-bold shrink-0 flex items-center gap-1.5 select-none shadow-2xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f] animate-pulse shrink-0" />
             <span className="whitespace-nowrap">
               <span className="hidden xs:inline">{dynamicTruckItems.length}辆在线</span>
               <span className="xs:hidden">{dynamicTruckItems.length}辆</span>
@@ -987,8 +987,8 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
             onClick={() => setIsSearchOpen((prev) => !prev)}
             className={`h-8 w-8 shrink-0 rounded-lg border flex items-center justify-center transition cursor-pointer shadow-2xs active:scale-95 ${
               isSearchOpen || searchKeyword
-                ? 'bg-white text-neutral-950 border-neutral-900 ring-2 ring-neutral-900/10 shadow-xs font-bold'
-                : 'border-neutral-200/90 bg-white hover:bg-neutral-50 hover:border-neutral-300 text-neutral-600'
+                ? 'bg-white text-[#001020] border-[#111827] ring-2 ring-[#111827]/10 shadow-xs font-bold'
+                : 'border-[#E2E2DF]/90 bg-white hover:bg-[#FCFCFB] hover:border-[#D3D1CB] text-[#71767B]'
             }`}
           >
             <Search className="w-3.5 h-3.5" />
@@ -1002,7 +1002,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
             高亮态保持纯白底，边框、图标、文本高度统一色彩 (Emerald, Rose, Amber, Purple)
             统一 h-8 高度与 rounded-lg 倒角
             ======================================================== */}
-        <div className="px-3 sm:px-4 py-2 bg-white border-b border-neutral-200/90 flex flex-col gap-2">
+        <div className="px-3 sm:px-4 py-2 bg-white border-b border-[#E2E2DF]/90 flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2 overflow-x-auto scrollbar-none py-0.5">
             <div className="flex items-center gap-1.5 text-xs font-semibold">
               {/* 全部餐车 (极简胶囊按钮) */}
@@ -1012,17 +1012,17 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                 onClick={() => setActiveCategory('all')}
                 className={`h-8 px-3.5 rounded-full text-[11.5px] font-semibold transition duration-fast cursor-pointer shrink-0 border flex items-center justify-center gap-1.5 select-none active:scale-[0.98] ${
                   activeCategory === 'all'
-                    ? 'bg-white text-emerald-700 border-emerald-600 ring-1.5 ring-emerald-600/15 shadow-xs font-bold'
-                    : 'bg-white text-neutral-600 border-neutral-200/90 hover:bg-neutral-50 hover:text-neutral-900 hover:border-neutral-300 shadow-2xs'
+                    ? 'bg-white text-[#244c35] border-[#2b593f] ring-1.5 ring-[#2b593f]/15 shadow-xs font-bold'
+                    : 'bg-white text-[#71767B] border-[#E2E2DF]/90 hover:bg-[#FCFCFB] hover:text-[#111827] hover:border-[#D3D1CB] shadow-2xs'
                 }`}
               >
-                <Truck className={`w-3.5 h-3.5 shrink-0 transition-colors ${activeCategory === 'all' ? 'text-emerald-700' : 'text-emerald-600/70'}`} />
+                <Truck className={`w-3.5 h-3.5 shrink-0 transition-colors ${activeCategory === 'all' ? 'text-[#244c35]' : 'text-[#2b593f]/70'}`} />
                 <span>全部餐车</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold border transition-colors ${
                     activeCategory === 'all'
-                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                      : 'bg-neutral-100 text-neutral-500 border-neutral-200/70'
+                      ? 'bg-[#edf3ec] text-[#244c35] border-[#c4dcbc]'
+                      : 'bg-[#F6F6F4] text-[#8A9096] border-[#E2E2DF]/70'
                   }`}
                 >
                   {dynamicTruckItems.length}
@@ -1037,11 +1037,11 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                 onClick={() => setActiveCategory('coupon')}
                 className={`h-8 px-3.5 rounded-full text-[11.5px] font-semibold transition duration-fast cursor-pointer shrink-0 border flex items-center justify-center gap-1.5 select-none active:scale-[0.98] ${
                   activeCategory === 'coupon'
-                    ? 'bg-white text-rose-600 border-rose-500 ring-1.5 ring-rose-500/15 shadow-xs font-bold'
-                    : 'bg-white text-neutral-600 border-neutral-200/90 hover:bg-neutral-50 hover:text-neutral-900 hover:border-neutral-300 shadow-2xs'
+                    ? 'bg-white text-[#a01616] border-[#ba1a1a] ring-1.5 ring-[#ba1a1a]/15 shadow-xs font-bold'
+                    : 'bg-white text-[#71767B] border-[#E2E2DF]/90 hover:bg-[#FCFCFB] hover:text-[#111827] hover:border-[#D3D1CB] shadow-2xs'
                 }`}
               >
-                <Ticket className={`w-3.5 h-3.5 shrink-0 transition-colors ${activeCategory === 'coupon' ? 'text-rose-600' : 'text-rose-500'}`} />
+                <Ticket className={`w-3.5 h-3.5 shrink-0 transition-colors ${activeCategory === 'coupon' ? 'text-[#a01616]' : 'text-[#ba1a1a]'}`} />
                 <span>卡券特惠</span>
               </button>
               </IndustrialTooltip>
@@ -1053,11 +1053,11 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                 onClick={() => setActiveCategory('community')}
                 className={`h-8 px-3.5 rounded-full text-[11.5px] font-semibold transition duration-fast cursor-pointer shrink-0 border flex items-center justify-center gap-1.5 select-none active:scale-[0.98] ${
                   activeCategory === 'community'
-                    ? 'bg-white text-amber-600 border-amber-500 ring-1.5 ring-amber-500/15 shadow-xs font-bold'
-                    : 'bg-white text-neutral-600 border-neutral-200/90 hover:bg-neutral-50 hover:text-neutral-900 hover:border-neutral-300 shadow-2xs'
+                    ? 'bg-white text-[#a85b00] border-[#c26d00] ring-1.5 ring-[#c26d00]/15 shadow-xs font-bold'
+                    : 'bg-white text-[#71767B] border-[#E2E2DF]/90 hover:bg-[#FCFCFB] hover:text-[#111827] hover:border-[#D3D1CB] shadow-2xs'
                 }`}
               >
-                <Users className={`w-3.5 h-3.5 shrink-0 transition-colors ${activeCategory === 'community' ? 'text-amber-600' : 'text-amber-500'}`} />
+                <Users className={`w-3.5 h-3.5 shrink-0 transition-colors ${activeCategory === 'community' ? 'text-[#a85b00]' : 'text-[#c26d00]'}`} />
                 <span>社群车友</span>
               </button>
               </IndustrialTooltip>
@@ -1069,17 +1069,17 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                 onClick={() => setActiveCategory('delivery')}
                 className={`h-8 px-3.5 rounded-full text-[11.5px] font-semibold transition duration-fast cursor-pointer shrink-0 border flex items-center justify-center gap-1.5 select-none active:scale-[0.98] ${
                   activeCategory === 'delivery'
-                    ? 'bg-white text-purple-600 border-purple-500 ring-1.5 ring-purple-500/15 shadow-xs font-bold'
-                    : 'bg-white text-neutral-600 border-neutral-200/90 hover:bg-neutral-50 hover:text-neutral-900 hover:border-neutral-300 shadow-2xs'
+                    ? 'bg-white text-[#3f4a5b] border-[#4a5568] ring-1.5 ring-[#4a5568]/15 shadow-xs font-bold'
+                    : 'bg-white text-[#71767B] border-[#E2E2DF]/90 hover:bg-[#FCFCFB] hover:text-[#111827] hover:border-[#D3D1CB] shadow-2xs'
                 }`}
               >
-                <ShieldCheck className={`w-3.5 h-3.5 shrink-0 transition-colors ${activeCategory === 'delivery' ? 'text-purple-600' : 'text-purple-500'}`} />
+                <ShieldCheck className={`w-3.5 h-3.5 shrink-0 transition-colors ${activeCategory === 'delivery' ? 'text-[#3f4a5b]' : 'text-[#4a5568]'}`} />
                 <span>专送履约</span>
               </button>
               </IndustrialTooltip>
             </div>
 
-            <span className="text-[10px] text-neutral-400 font-medium shrink-0 hidden md:inline">
+            <span className="text-[10px] text-[#A8A6A1] font-medium shrink-0 hidden md:inline">
               极简统一 · 无突兀感设计
             </span>
           </div>
@@ -1094,20 +1094,20 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                 transition={{ duration: 0.16 }}
                 className="relative flex items-center overflow-hidden pt-0.5 pb-0.5"
               >
-                <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-[#A8A6A1] absolute left-3 pointer-events-none" />
                 <input
                   type="text"
                   value={searchKeyword}
                   onChange={(e) => setSearchKeyword(e.target.value)}
                   placeholder="检索餐车名称、分站商圈、车牌或特色..."
-                  className="w-full h-8.5 bg-neutral-100/80 hover:bg-neutral-100 focus:bg-white border border-neutral-200/90 focus:border-neutral-900 rounded-xl pl-9 pr-8 text-xs text-neutral-900 placeholder:text-neutral-400 focus:ring-2 focus:ring-neutral-900/10 transition font-sans shadow-2xs"
+                  className="w-full h-8.5 bg-[#F6F6F4]/80 hover:bg-[#F6F6F4] focus:bg-white border border-[#E2E2DF]/90 focus:border-[#111827] rounded-xl pl-9 pr-8 text-xs text-[#111827] placeholder:text-[#A8A6A1] focus:ring-2 focus:ring-[#111827]/10 transition font-sans shadow-2xs"
                   autoFocus
                 />
                 {searchKeyword && (
                   <button
                     type="button"
                     onClick={() => setSearchKeyword('')}
-                    className="w-5 h-5 rounded-full bg-neutral-200/80 hover:bg-neutral-300 active:scale-90 text-neutral-600 flex items-center justify-center absolute right-2.5 transition cursor-pointer"
+                    className="w-5 h-5 rounded-full bg-[#E2E2DF]/80 hover:bg-[#D3D1CB] active:scale-90 text-[#71767B] flex items-center justify-center absolute right-2.5 transition cursor-pointer"
                     title="清空搜索词"
                   >
                     <X className="w-3 h-3" />
@@ -1124,51 +1124,51 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
             ======================================================== */}
         <main className="p-3 sm:p-4 space-y-3">
           {filteredItems.length === 0 ? (
-            <div className="py-12 px-4 text-center bg-white rounded border border-neutral-200 shadow-2xs">
-              <MessageSquare className="w-8 h-8 text-neutral-300 mx-auto mb-2 opacity-50" />
-              <p className="text-xs font-semibold text-neutral-700">未找到匹配的流动餐车站台</p>
-              <p className="text-[10px] text-neutral-400 mt-1">请尝试切换分类标签或重置搜索词</p>
+            <div className="py-12 px-4 text-center bg-white rounded border border-[#E2E2DF] shadow-2xs">
+              <MessageSquare className="w-8 h-8 text-[#D3D1CB] mx-auto mb-2 opacity-50" />
+              <p className="text-xs font-semibold text-[#5A5854]">未找到匹配的流动餐车站台</p>
+              <p className="text-[10px] text-[#A8A6A1] mt-1">请尝试切换分类标签或重置搜索词</p>
             </div>
           ) : isCompactMode ? (
             /* -----------------------------------------------------
                视图模式 A：极速紧凑清单 (High-Density Form Rows)
                ----------------------------------------------------- */
-            <div className="bg-white rounded border border-neutral-200 shadow-2xs divide-y divide-neutral-100 overflow-hidden">
+            <div className="bg-white rounded border border-[#E2E2DF] shadow-2xs divide-y divide-[#F6F6F4] overflow-hidden">
               {filteredItems.map((item) => (
                 <div
                   key={item.id}
                   id={`truck-compact-row-${item.truck.id}`}
                   onClick={() => handleMarkItemRead(item.id)}
                   className={`p-2.5 flex items-center justify-between gap-2.5 transition-colors ${
-                    item.isActiveTruck ? 'bg-emerald-50/20' : 'hover:bg-neutral-50'
+                    item.isActiveTruck ? 'bg-[#edf3ec]/20' : 'hover:bg-[#FCFCFB]'
                   }`}
                 >
                   {/* 左侧：车标与名称 */}
                   <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                    <div className="relative shrink-0 w-9 h-9 rounded border border-neutral-200 overflow-hidden bg-neutral-100">
+                    <div className="relative shrink-0 w-9 h-9 rounded border border-[#E2E2DF] overflow-hidden bg-[#F6F6F4]">
                       <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async" alt={item.brandName} className="w-full h-full object-cover" src={item.avatarUrl} />
-                      <span className="absolute bottom-0 right-0 bg-white/95 text-neutral-900 text-[7.5px] font-bold px-1 py-0.2 rounded-tl border-t border-l border-neutral-200 shadow-2xs">
+                      <span className="absolute bottom-0 right-0 bg-white/95 text-[#111827] text-[7.5px] font-bold px-1 py-0.2 rounded-tl border-t border-l border-[#E2E2DF] shadow-2xs">
                         {item.truck.id.replace('truck-', '#')}
                       </span>
                     </div>
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-xs font-bold text-neutral-900 truncate">
+                        <span className="text-xs font-bold text-[#111827] truncate">
                           {item.brandName}
                         </span>
-                        <span className="text-[9.5px] font-medium text-neutral-500 truncate">
+                        <span className="text-[9.5px] font-medium text-[#8A9096] truncate">
                           {item.branchTag}
                         </span>
                         {item.isActiveTruck && (
-                          <span className="text-[8.5px] font-bold text-emerald-800 bg-emerald-50 px-1 py-0.2 rounded border border-emerald-300 flex items-center gap-1">
-                            <span className="w-1 h-1 rounded-full bg-emerald-600 animate-pulse" />
+                          <span className="text-[8.5px] font-bold text-[#1f4230] bg-[#edf3ec] px-1 py-0.2 rounded border border-[#a3c79a] flex items-center gap-1">
+                            <span className="w-1 h-1 rounded-full bg-[#2b593f] animate-pulse" />
                             当前服务
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center gap-2 text-[10px] text-neutral-500 mt-0.5 truncate">
-                        <span className="text-emerald-700 font-bold">
+                      <div className="flex items-center gap-2 text-[10px] text-[#8A9096] mt-0.5 truncate">
+                        <span className="text-[#244c35] font-bold">
                           {item.isEstimatedDistance ? '~' : ''}{item.distanceKm < 0.1 ? '<0.1' : item.distanceKm.toFixed(1)}km
                         </span>
                         <span>·</span>
@@ -1187,7 +1187,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                       <button
                         type="button"
                         onClick={(e) => handleSwitchTruck(item.truck, e)}
-                        className="h-8 px-2.5 rounded-lg border border-neutral-300 bg-white text-neutral-700 text-[11px] font-semibold hover:bg-neutral-100 active:scale-95 transition cursor-pointer flex items-center justify-center shadow-2xs"
+                        className="h-8 px-2.5 rounded-lg border border-[#D3D1CB] bg-white text-[#5A5854] text-[11px] font-semibold hover:bg-[#F6F6F4] active:scale-95 transition cursor-pointer flex items-center justify-center shadow-2xs"
                       >
                         切换
                       </button>
@@ -1197,8 +1197,8 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                       onClick={(e) => handleOrderFromTruck(item.truck, e)}
                       className={`h-8 px-3 rounded-lg text-[11px] font-bold active:scale-95 transition cursor-pointer flex items-center justify-center gap-1 shadow-2xs ${
                         item.isActiveTruck
-                          ? 'bg-emerald-700 text-white hover:bg-emerald-800'
-                          : 'bg-white text-neutral-900 border border-neutral-300 hover:bg-neutral-50 hover:border-neutral-400'
+                          ? 'bg-[#244c35] text-white hover:bg-[#1f4230]'
+                          : 'bg-white text-[#111827] border border-[#D3D1CB] hover:bg-[#FCFCFB] hover:border-[#A8A6A1]'
                       }`}
                     >
                       <span>{item.isActiveTruck ? '进入点单' : '去点单'}</span>
@@ -1227,8 +1227,8 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                     isActionMenuOpen ? 'relative z-50 overflow-visible' : 'relative overflow-hidden'
                   } ${
                     item.isActiveTruck
-                      ? 'border-neutral-900 ring-1 ring-neutral-900/15 border-l-4 border-l-emerald-600'
-                      : 'border-neutral-200/90 hover:border-neutral-300'
+                      ? 'border-[#111827] ring-1 ring-[#111827]/15 border-l-4 border-l-[#2b593f]'
+                      : 'border-[#E2E2DF]/90 hover:border-[#D3D1CB]'
                   }`}
                 >
                   {/* ====================================================
@@ -1239,7 +1239,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                     <div className="flex items-start justify-between gap-2.5">
                       {/* 头像 + 车号徽记 */}
                       <div className="relative shrink-0">
-                        <div className="w-12 h-12 rounded border border-neutral-200 overflow-hidden bg-neutral-100 flex items-center justify-center">
+                        <div className="w-12 h-12 rounded border border-[#E2E2DF] overflow-hidden bg-[#F6F6F4] flex items-center justify-center">
                           <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                             alt={item.brandName}
                             className="w-full h-full object-cover"
@@ -1249,12 +1249,12 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                             }}
                           />
                         </div>
-                        <span className="absolute -bottom-1 -right-1 px-1 py-0.2 bg-white text-neutral-900 text-[8px] font-bold rounded border border-neutral-300 shadow-2xs">
+                        <span className="absolute -bottom-1 -right-1 px-1 py-0.2 bg-white text-[#111827] text-[8px] font-bold rounded border border-[#D3D1CB] shadow-2xs">
                           {item.truck.id.replace('truck-', '#')}
                         </span>
                         {item.cornerBadge && item.unread && (
                           <span
-                            className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-rose-500 rounded-full animate-pulse ring-2 ring-white"
+                            className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#ba1a1a] rounded-full animate-pulse ring-2 ring-white"
                             title="新动态"
                           />
                         )}
@@ -1264,19 +1264,19 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-1.5 mb-1">
                           <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-                            <h2 className="text-xs sm:text-[13px] font-bold text-neutral-900 truncate">
+                            <h2 className="text-xs sm:text-[13px] font-bold text-[#111827] truncate">
                               {item.brandName}
                             </h2>
-                            <span className="text-[9.5px] font-medium text-neutral-600 bg-neutral-100 px-1.5 py-0.2 rounded border border-neutral-200 truncate">
+                            <span className="text-[9.5px] font-medium text-[#71767B] bg-[#F6F6F4] px-1.5 py-0.2 rounded border border-[#E2E2DF] truncate">
                               {item.branchTag}
                             </span>
                             {item.isActiveTruck ? (
-                              <span className="text-[8.5px] font-bold bg-emerald-700 text-white px-1.5 py-0.2 rounded flex items-center gap-1 shadow-2xs">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
+                              <span className="text-[8.5px] font-bold bg-[#244c35] text-white px-1.5 py-0.2 rounded flex items-center gap-1 shadow-2xs">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#a3c79a] animate-pulse" />
                                 正在服务中
                               </span>
                             ) : (
-                              <span className="text-[8.5px] font-medium text-neutral-500 bg-neutral-50 px-1.5 py-0.2 rounded border border-neutral-200">
+                              <span className="text-[8.5px] font-medium text-[#8A9096] bg-[#FCFCFB] px-1.5 py-0.2 rounded border border-[#E2E2DF]">
                                 空闲就绪
                               </span>
                             )}
@@ -1284,26 +1284,26 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
 
                           {/* 测距高亮显示 */}
                           <div
-                            className="shrink-0 flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200/80 cursor-pointer select-none"
+                            className="shrink-0 flex items-center gap-1 text-[11px] font-bold text-[#1f4230] bg-[#edf3ec] px-1.5 py-0.5 rounded border border-[#c4dcbc]/80 cursor-pointer select-none"
                             onClick={(e) => {
                               e.stopPropagation();
                               handleRequestGps();
                             }}
                             title="点击重新校准定位"
                           >
-                            <Navigation className="w-2.5 h-2.5 text-emerald-600" />
+                            <Navigation className="w-2.5 h-2.5 text-[#2b593f]" />
                             <span>
                               {item.isEstimatedDistance ? '~' : ''}
                               {item.distanceKm < 0.1 ? '<0.1' : item.distanceKm.toFixed(1)}km
                             </span>
                             {item.isEstimatedDistance && (
-                              <span className="text-[8px] font-normal text-emerald-700 opacity-80">基准</span>
+                              <span className="text-[8px] font-normal text-[#244c35] opacity-80">基准</span>
                             )}
                           </div>
                         </div>
 
                         {/* 单行摘要预览 */}
-                        <p className="text-[11px] text-neutral-500 truncate leading-tight">
+                        <p className="text-[11px] text-[#8A9096] truncate leading-tight">
                           {item.summary}
                         </p>
                       </div>
@@ -1314,21 +1314,21 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                       平铺表单层 2：核心工况参数网格 (4-Column Strict Grid)
                       起送门槛、配送半径、出餐时效、服务模式统一排版无溢出
                       ==================================================== */}
-                  <div className="grid grid-cols-4 divide-x divide-neutral-200/70 bg-neutral-50/70 border-y border-neutral-200/70 text-[11px] py-1.5 px-0.5 text-center">
+                  <div className="grid grid-cols-4 divide-x divide-[#E2E2DF]/70 bg-[#FCFCFB]/70 border-y border-[#E2E2DF]/70 text-[11px] py-1.5 px-0.5 text-center">
                     <div className="px-1 min-w-0">
-                      <span className="text-neutral-400 block text-[9.5px] font-medium">起送门槛</span>
-                      <span className="font-bold text-neutral-800 truncate block">¥{item.truck.minDeliveryAmount}</span>
+                      <span className="text-[#A8A6A1] block text-[9.5px] font-medium">起送门槛</span>
+                      <span className="font-bold text-[#37352F] truncate block">¥{item.truck.minDeliveryAmount}</span>
                     </div>
                     <div className="px-1 min-w-0">
-                      <span className="text-neutral-400 block text-[9.5px] font-medium">专送半径</span>
-                      <span className="font-bold text-neutral-800 truncate block">{item.truck.deliveryRadiusKm}km</span>
+                      <span className="text-[#A8A6A1] block text-[9.5px] font-medium">专送半径</span>
+                      <span className="font-bold text-[#37352F] truncate block">{item.truck.deliveryRadiusKm}km</span>
                     </div>
                     <div className="px-1 min-w-0">
-                      <span className="text-neutral-400 block text-[9.5px] font-medium">出餐时效</span>
-                      <span className="font-bold text-neutral-800 truncate block">{item.date}</span>
+                      <span className="text-[#A8A6A1] block text-[9.5px] font-medium">出餐时效</span>
+                      <span className="font-bold text-[#37352F] truncate block">{item.date}</span>
                     </div>
                     <div className="px-1 min-w-0">
-                      <span className="text-neutral-400 block text-[9.5px] font-medium">服务类别</span>
+                      <span className="text-[#A8A6A1] block text-[9.5px] font-medium">服务类别</span>
                       <span className={`font-bold text-[11px] truncate block ${item.typeTagClass}`}>
                         {item.typeTag}
                       </span>
@@ -1339,7 +1339,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                       平铺表单层 3：表单操作条 + 优雅内容折叠控制器
                       按钮高度统一为 h-8 (32px)，rounded-lg 极简工业标尺
                       ==================================================== */}
-                  <div className="p-2 sm:px-3 sm:py-2.5 bg-white flex items-center justify-between gap-1 sm:gap-2 border-t border-neutral-100/90 relative z-10">
+                  <div className="p-2 sm:px-3 sm:py-2.5 bg-white flex items-center justify-between gap-1 sm:gap-2 border-t border-[#F6F6F4]/90 relative z-10">
                     {/* 左侧：非必要细则选择器 (统一 h-8 高度，高阶极简胶囊，强制防折行与自适应适读字号) */}
                     <div className="flex items-center gap-1 sm:gap-1.5 min-w-0 flex-1">
                       <button
@@ -1351,36 +1351,36 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                         }}
                         className={`inline-flex items-center gap-1 sm:gap-1.5 h-8 px-2.5 sm:px-3 rounded-full text-xs font-semibold transition duration-fast border cursor-pointer select-none shadow-2xs active:scale-[0.98] whitespace-nowrap shrink-0 max-w-full ${
                           isCardExpanded
-                            ? 'bg-white text-neutral-950 border-neutral-900 ring-1.5 ring-neutral-900/15 shadow-xs font-bold hover:bg-neutral-50'
-                            : 'bg-white text-neutral-700 border-neutral-200/90 hover:bg-neutral-50 hover:border-neutral-300 hover:text-neutral-900'
+                            ? 'bg-white text-[#001020] border-[#111827] ring-1.5 ring-[#111827]/15 shadow-xs font-bold hover:bg-[#FCFCFB]'
+                            : 'bg-white text-[#5A5854] border-[#E2E2DF]/90 hover:bg-[#FCFCFB] hover:border-[#D3D1CB] hover:text-[#111827]'
                         }`}
                         title={isCardExpanded ? '收起表单细则' : '展开表单细则'}
                       >
-                        <FileText className={`w-3.5 h-3.5 shrink-0 ${isCardExpanded ? 'text-emerald-700' : 'text-neutral-400'}`} />
+                        <FileText className={`w-3.5 h-3.5 shrink-0 ${isCardExpanded ? 'text-[#244c35]' : 'text-[#A8A6A1]'}`} />
                         <span className="text-[11px] sm:text-[11.5px] tracking-tight whitespace-nowrap shrink-0">
                           {isCardExpanded ? '收起细则' : '驻点细则与福利'}
                         </span>
 
                         {/* 专属福利提示微标签 (字体调优至标准适读 10.5px，紧凑胶囊，绝不折行或溢出) */}
                         {!isCardExpanded && item.actionRowType === 'voucher_card' && (
-                          <span className="px-1.5 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold bg-rose-50 text-rose-600 border border-rose-200/80 leading-none shrink-0 whitespace-nowrap shadow-2xs">
+                          <span className="px-1.5 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold bg-[#fdf0ef] text-[#a01616] border border-[#f0c9c6]/80 leading-none shrink-0 whitespace-nowrap shadow-2xs">
                             {item.typeTag || '满50减10'}
                           </span>
                         )}
                         {!isCardExpanded && item.actionRowType === 'community_count' && (
-                          <span className="px-1.5 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold bg-amber-50 text-amber-700 border border-amber-200/80 leading-none shrink-0 whitespace-nowrap shadow-2xs">
+                          <span className="px-1.5 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold bg-[#fdf6e3] text-[#8f4d00] border border-[#ecd9a8]/80 leading-none shrink-0 whitespace-nowrap shadow-2xs">
                             老饕群
                           </span>
                         )}
                         {!isCardExpanded && item.actionRowType === 'delivery_review' && (
-                          <span className="px-1.5 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold bg-purple-50 text-purple-700 border border-purple-200/80 leading-none shrink-0 whitespace-nowrap shadow-2xs">
+                          <span className="px-1.5 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold bg-[#eef3fa] text-[#35404e] border border-[#c9d8ec]/80 leading-none shrink-0 whitespace-nowrap shadow-2xs">
                             极速专送
                           </span>
                         )}
 
                         <ChevronDown
                           className={`w-3.5 h-3.5 shrink-0 transition-transform duration-normal ${
-                            isCardExpanded ? 'rotate-180 text-neutral-900' : 'text-neutral-400'
+                            isCardExpanded ? 'rotate-180 text-[#111827]' : 'text-[#A8A6A1]'
                           }`}
                         />
                       </button>
@@ -1394,7 +1394,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                           type="button"
                           id={`switch-truck-btn-${item.truck.id}`}
                           onClick={(e) => handleSwitchTruck(item.truck, e)}
-                          className="h-8 px-2 sm:px-2.5 rounded-lg border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-100 active:scale-95 transition text-[10.5px] sm:text-[11px] font-semibold flex items-center justify-center cursor-pointer shadow-2xs shrink-0 whitespace-nowrap"
+                          className="h-8 px-2 sm:px-2.5 rounded-lg border border-[#D3D1CB] bg-white text-[#5A5854] hover:bg-[#F6F6F4] active:scale-95 transition text-[10.5px] sm:text-[11px] font-semibold flex items-center justify-center cursor-pointer shadow-2xs shrink-0 whitespace-nowrap"
                         >
                           设为当前
                         </button>
@@ -1407,8 +1407,8 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                         onClick={(e) => handleOrderFromTruck(item.truck, e)}
                         className={`h-8 px-2.5 sm:px-3 rounded-lg text-[11px] font-bold active:scale-95 transition flex items-center justify-center gap-1 cursor-pointer shadow-2xs shrink-0 whitespace-nowrap ${
                           item.isActiveTruck
-                            ? 'bg-emerald-700 text-white hover:bg-emerald-800'
-                            : 'bg-white text-neutral-900 border border-neutral-300 hover:bg-neutral-50 hover:border-neutral-400'
+                            ? 'bg-[#244c35] text-white hover:bg-[#1f4230]'
+                            : 'bg-white text-[#111827] border border-[#D3D1CB] hover:bg-[#FCFCFB] hover:border-[#A8A6A1]'
                         }`}
                       >
                         <span>{item.isActiveTruck ? '进入点单' : '去点单'}</span>
@@ -1428,8 +1428,8 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                           }}
                           className={`h-8 w-8 rounded-lg border flex items-center justify-center transition cursor-pointer shadow-2xs ${
                             isActionMenuOpen
-                              ? 'bg-white text-neutral-950 border-neutral-900 ring-2 ring-neutral-900/10 shadow-xs'
-                              : 'border-neutral-200/90 bg-white hover:bg-neutral-50 hover:border-neutral-300 text-neutral-500 hover:text-neutral-900'
+                              ? 'bg-white text-[#001020] border-[#111827] ring-2 ring-[#111827]/10 shadow-xs'
+                              : 'border-[#E2E2DF]/90 bg-white hover:bg-[#FCFCFB] hover:border-[#D3D1CB] text-[#8A9096] hover:text-[#111827]'
                           }`}
                           title="更多餐车操作"
                         >
@@ -1455,9 +1455,9 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                               animate={{ opacity: 1, scale: 1, y: 0 }}
                               exit={{ opacity: 0, scale: 0.96, y: 4 }}
                               transition={{ duration: 0.14, ease: 'easeOut' }}
-                              className="absolute right-0 bottom-full mb-2 w-64 rounded-xl backdrop-blur-xl bg-white/98 border border-neutral-200/90 shadow-2xl shadow-neutral-950/20 p-1.5 z-50 text-xs"
+                              className="absolute right-0 bottom-full mb-2 w-64 rounded-xl backdrop-blur-xl bg-white/98 border border-[#E2E2DF]/90 shadow-2xl shadow-[#001020]/20 p-1.5 z-50 text-xs"
                             >
-                              <div className="px-2.5 py-1 text-[10px] font-bold text-neutral-400 uppercase tracking-wider border-b border-neutral-100/90 pb-1 mb-1">
+                              <div className="px-2.5 py-1 text-[10px] font-bold text-[#A8A6A1] uppercase tracking-wider border-b border-[#F6F6F4]/90 pb-1 mb-1">
                                 餐车操作与中枢
                               </div>
 
@@ -1469,9 +1469,9 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                                       setActiveActionMenuId(null);
                                       handleSwitchTruck(item.truck, e);
                                     }}
-                                    className="w-full px-2.5 py-2 text-left text-neutral-800 hover:text-neutral-950 hover:bg-neutral-900/[0.04] active:bg-neutral-900/[0.08] font-medium rounded-lg flex items-center gap-2 transition cursor-pointer select-none"
+                                    className="w-full px-2.5 py-2 text-left text-[#37352F] hover:text-[#001020] hover:bg-[#111827]/[0.04] active:bg-[#111827]/[0.08] font-medium rounded-lg flex items-center gap-2 transition cursor-pointer select-none"
                                   >
-                                    <Truck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                                    <Truck className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />
                                     <span className="truncate">设为当前服务餐车</span>
                                   </button>
                                 )}
@@ -1481,9 +1481,9 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                                     setActiveActionMenuId(null);
                                     handleCopyTruckAddress(item, e);
                                   }}
-                                  className="w-full px-2.5 py-2 text-left text-neutral-800 hover:text-neutral-950 hover:bg-neutral-900/[0.04] active:bg-neutral-900/[0.08] font-medium rounded-lg flex items-center gap-2 transition cursor-pointer select-none"
+                                  className="w-full px-2.5 py-2 text-left text-[#37352F] hover:text-[#001020] hover:bg-[#111827]/[0.04] active:bg-[#111827]/[0.08] font-medium rounded-lg flex items-center gap-2 transition cursor-pointer select-none"
                                 >
-                                  <Copy className="w-3.5 h-3.5 text-neutral-500 shrink-0" />
+                                  <Copy className="w-3.5 h-3.5 text-[#8A9096] shrink-0" />
                                   <span className="truncate">复制驻点详细地址</span>
                                 </button>
                                 <button
@@ -1493,14 +1493,14 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                                     setActiveActionMenuId(null);
                                     setIsAddressModalOpen(true);
                                   }}
-                                  className="w-full px-2.5 py-2 text-left text-neutral-800 hover:text-neutral-950 hover:bg-neutral-900/[0.04] active:bg-neutral-900/[0.08] font-medium rounded-lg flex items-center gap-2 transition cursor-pointer select-none"
+                                  className="w-full px-2.5 py-2 text-left text-[#37352F] hover:text-[#001020] hover:bg-[#111827]/[0.04] active:bg-[#111827]/[0.08] font-medium rounded-lg flex items-center gap-2 transition cursor-pointer select-none"
                                 >
-                                  <MapPin className="w-3.5 h-3.5 text-neutral-500 shrink-0" />
+                                  <MapPin className="w-3.5 h-3.5 text-[#8A9096] shrink-0" />
                                   <span className="truncate">查看商圈位置地图</span>
                                 </button>
                               </div>
 
-                              <div className="my-1 border-t border-neutral-200/60" />
+                              <div className="my-1 border-t border-[#E2E2DF]/60" />
 
                               <div className="space-y-0.5">
                                 <button
@@ -1510,9 +1510,9 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                                     setActiveActionMenuId(null);
                                     handleItemAction(item, e);
                                   }}
-                                  className="w-full px-2.5 py-2 text-left text-amber-900 hover:text-amber-950 hover:bg-amber-50/70 active:bg-amber-100/60 font-medium rounded-lg flex items-center gap-2 transition cursor-pointer select-none"
+                                  className="w-full px-2.5 py-2 text-left text-[#6b3900] hover:text-[#5e3200] hover:bg-[#fdf6e3]/70 active:bg-[#f7e9c9]/60 font-medium rounded-lg flex items-center gap-2 transition cursor-pointer select-none"
                                 >
-                                  <Users className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                                  <Users className="w-3.5 h-3.5 text-[#a85b00] shrink-0" />
                                   <span className="truncate">老饕社群与专属福利</span>
                                 </button>
                               </div>
@@ -1535,21 +1535,21 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.18 }}
-                        className="overflow-hidden border-t border-neutral-200/90 bg-white"
+                        className="overflow-hidden border-t border-[#E2E2DF]/90 bg-white"
                       >
                         <div className="p-3 sm:p-3.5 space-y-2.5 text-xs">
                           {/* 极简白底分段式控制器 (取消水平均分，自适应内容宽度，全部左对齐，背景极简纯白) */}
-                          <div className="flex items-center justify-start p-1 bg-white rounded-xl border border-neutral-200/90 overflow-x-auto scrollbar-none gap-1.5 shadow-2xs">
+                          <div className="flex items-center justify-start p-1 bg-white rounded-xl border border-[#E2E2DF]/90 overflow-x-auto scrollbar-none gap-1.5 shadow-2xs">
                             <button
                               type="button"
                               onClick={() => handleSelectCardTab(item.id, 'station')}
                               className={`w-auto shrink-0 h-8 px-3 rounded-lg text-[11.5px] transition duration-fast cursor-pointer flex items-center justify-center gap-1.5 select-none ${
                                 activeTab === 'station'
-                                  ? 'bg-white text-neutral-950 shadow-xs font-bold border border-neutral-900 ring-1.5 ring-neutral-900/10'
-                                  : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-50 font-medium border border-transparent'
+                                  ? 'bg-white text-[#001020] shadow-xs font-bold border border-[#111827] ring-1.5 ring-[#111827]/10'
+                                  : 'text-[#71767B] hover:text-[#001020] hover:bg-[#FCFCFB] font-medium border border-transparent'
                               }`}
                             >
-                              <MapPin className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'station' ? 'text-emerald-700' : 'text-neutral-400'}`} />
+                              <MapPin className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'station' ? 'text-[#244c35]' : 'text-[#A8A6A1]'}`} />
                               <span>驻点细则</span>
                             </button>
                             <button
@@ -1557,11 +1557,11 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                               onClick={() => handleSelectCardTab(item.id, 'welfare')}
                               className={`w-auto shrink-0 h-8 px-3 rounded-lg text-[11.5px] transition duration-fast cursor-pointer flex items-center justify-center gap-1.5 select-none ${
                                 activeTab === 'welfare'
-                                  ? 'bg-white text-rose-600 shadow-xs font-bold border border-rose-500 ring-1.5 ring-rose-500/15'
-                                  : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-50 font-medium border border-transparent'
+                                  ? 'bg-white text-[#a01616] shadow-xs font-bold border border-[#ba1a1a] ring-1.5 ring-[#ba1a1a]/15'
+                                  : 'text-[#71767B] hover:text-[#001020] hover:bg-[#FCFCFB] font-medium border border-transparent'
                               }`}
                             >
-                              <Ticket className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'welfare' ? 'text-rose-600' : 'text-neutral-400'}`} />
+                              <Ticket className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'welfare' ? 'text-[#a01616]' : 'text-[#A8A6A1]'}`} />
                               <span>专属福利</span>
                             </button>
                             <button
@@ -1569,11 +1569,11 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                               onClick={() => handleSelectCardTab(item.id, 'announcement')}
                               className={`w-auto shrink-0 h-8 px-3 rounded-lg text-[11.5px] transition duration-fast cursor-pointer flex items-center justify-center gap-1.5 select-none ${
                                 activeTab === 'announcement'
-                                  ? 'bg-white text-amber-600 shadow-xs font-bold border border-amber-500 ring-1.5 ring-amber-500/15'
-                                  : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-50 font-medium border border-transparent'
+                                  ? 'bg-white text-[#a85b00] shadow-xs font-bold border border-[#c26d00] ring-1.5 ring-[#c26d00]/15'
+                                  : 'text-[#71767B] hover:text-[#001020] hover:bg-[#FCFCFB] font-medium border border-transparent'
                               }`}
                             >
-                              <Bell className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'announcement' ? 'text-amber-600' : 'text-neutral-400'}`} />
+                              <Bell className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'announcement' ? 'text-[#a85b00]' : 'text-[#A8A6A1]'}`} />
                               <span>主厨通告</span>
                             </button>
                             <button
@@ -1581,28 +1581,28 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                               onClick={() => handleSelectCardTab(item.id, 'telemetry')}
                               className={`w-auto shrink-0 h-8 px-3 rounded-lg text-[11.5px] transition duration-fast cursor-pointer flex items-center justify-center gap-1.5 select-none ${
                                 activeTab === 'telemetry'
-                                  ? 'bg-white text-purple-600 shadow-xs font-bold border border-purple-500 ring-1.5 ring-purple-500/15'
-                                  : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-50 font-medium border border-transparent'
+                                  ? 'bg-white text-[#3f4a5b] shadow-xs font-bold border border-[#4a5568] ring-1.5 ring-[#4a5568]/15'
+                                  : 'text-[#71767B] hover:text-[#001020] hover:bg-[#FCFCFB] font-medium border border-transparent'
                               }`}
                             >
-                              <Activity className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'telemetry' ? 'text-purple-600' : 'text-neutral-400'}`} />
+                              <Activity className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'telemetry' ? 'text-[#3f4a5b]' : 'text-[#A8A6A1]'}`} />
                               <span>硬件工况</span>
                             </button>
                           </div>
 
                           {/* 细则分项内容 A：驻点与起送细则 (对接后台真实数据) */}
                           {activeTab === 'station' && (
-                            <div className="bg-white rounded-xl border border-neutral-200/90 divide-y divide-neutral-100/90 overflow-hidden shadow-2xs">
-                              <div className="px-3.5 py-2.5 flex items-start gap-3 hover:bg-neutral-50/50 transition-colors">
-                                <span className="w-16 sm:w-20 shrink-0 text-neutral-400 font-semibold text-[11px] tracking-tight pt-0.5">
+                            <div className="bg-white rounded-xl border border-[#E2E2DF]/90 divide-y divide-[#F6F6F4]/90 overflow-hidden shadow-2xs">
+                              <div className="px-3.5 py-2.5 flex items-start gap-3 hover:bg-[#FCFCFB]/50 transition-colors">
+                                <span className="w-16 sm:w-20 shrink-0 text-[#A8A6A1] font-semibold text-[11px] tracking-tight pt-0.5">
                                   详细驻点
                                 </span>
-                                <div className="flex-1 min-w-0 text-[11.5px] text-neutral-800 flex items-center justify-between gap-2 leading-snug font-medium">
+                                <div className="flex-1 min-w-0 text-[11.5px] text-[#37352F] flex items-center justify-between gap-2 leading-snug font-medium">
                                   <span className="truncate">{item.truck.locationName}</span>
                                   <button
                                     type="button"
                                     onClick={(e) => handleCopyTruckAddress(item, e)}
-                                    className="h-6 px-2 rounded-md bg-neutral-100 hover:bg-neutral-200/80 active:scale-95 text-emerald-700 text-[10.5px] font-bold flex items-center gap-1 border border-neutral-200/60 shadow-2xs cursor-pointer shrink-0 transition"
+                                    className="h-6 px-2 rounded-md bg-[#F6F6F4] hover:bg-[#E2E2DF]/80 active:scale-95 text-[#244c35] text-[10.5px] font-bold flex items-center gap-1 border border-[#E2E2DF]/60 shadow-2xs cursor-pointer shrink-0 transition"
                                   >
                                     <Copy className="w-3 h-3" />
                                     <span>复制</span>
@@ -1610,57 +1610,57 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                                 </div>
                               </div>
 
-                              <div className="px-3.5 py-2.5 flex items-start gap-3 hover:bg-neutral-50/50 transition-colors">
-                                <span className="w-16 sm:w-20 shrink-0 text-neutral-400 font-semibold text-[11px] tracking-tight pt-0.5">
+                              <div className="px-3.5 py-2.5 flex items-start gap-3 hover:bg-[#FCFCFB]/50 transition-colors">
+                                <span className="w-16 sm:w-20 shrink-0 text-[#A8A6A1] font-semibold text-[11px] tracking-tight pt-0.5">
                                   具体泊位
                                 </span>
-                                <div className="flex-1 min-w-0 text-[11.5px] text-neutral-800 leading-snug font-medium">
+                                <div className="flex-1 min-w-0 text-[11.5px] text-[#37352F] leading-snug font-medium">
                                   {item.truck.parkingSpotDetail || '沿街指定绿色市政临时外摆泊位 (支持外摆及就近取餐)'}
                                 </div>
                               </div>
 
-                              <div className="px-3.5 py-2.5 flex items-start gap-3 hover:bg-neutral-50/50 transition-colors">
-                                <span className="w-16 sm:w-20 shrink-0 text-neutral-400 font-semibold text-[11px] tracking-tight pt-0.5">
+                              <div className="px-3.5 py-2.5 flex items-start gap-3 hover:bg-[#FCFCFB]/50 transition-colors">
+                                <span className="w-16 sm:w-20 shrink-0 text-[#A8A6A1] font-semibold text-[11px] tracking-tight pt-0.5">
                                   营业时段
                                 </span>
-                                <div className="flex-1 min-w-0 text-[11.5px] text-neutral-800 leading-snug font-medium flex items-center gap-1.5">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                                <div className="flex-1 min-w-0 text-[11.5px] text-[#37352F] leading-snug font-medium flex items-center gap-1.5">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] animate-pulse" />
                                   <span>{item.truck.businessHours || '10:00 - 22:30 (全天候轮值)'}</span>
                                 </div>
                               </div>
 
-                              <div className="px-3.5 py-2.5 flex items-start gap-3 hover:bg-neutral-50/50 transition-colors">
-                                <span className="w-16 sm:w-20 shrink-0 text-neutral-400 font-semibold text-[11px] tracking-tight pt-0.5">
+                              <div className="px-3.5 py-2.5 flex items-start gap-3 hover:bg-[#FCFCFB]/50 transition-colors">
+                                <span className="w-16 sm:w-20 shrink-0 text-[#A8A6A1] font-semibold text-[11px] tracking-tight pt-0.5">
                                   配送履约
                                 </span>
-                                <div className="flex-1 min-w-0 text-[11.5px] text-neutral-800 leading-snug font-medium">
-                                  半径 <span className="font-bold text-neutral-900">{item.truck.deliveryRadiusKm}km</span> 极速专送 · 达到 <span className="font-bold text-neutral-900">¥{item.truck.minDeliveryAmount}</span> 起送门槛免配送费 (基础运费 ¥{item.truck.baseDeliveryFee ?? 3})
+                                <div className="flex-1 min-w-0 text-[11.5px] text-[#37352F] leading-snug font-medium">
+                                  半径 <span className="font-bold text-[#111827]">{item.truck.deliveryRadiusKm}km</span> 极速专送 · 达到 <span className="font-bold text-[#111827]">¥{item.truck.minDeliveryAmount}</span> 起送门槛免配送费 (基础运费 ¥{item.truck.baseDeliveryFee ?? 3})
                                 </div>
                               </div>
 
-                              <div className="px-3.5 py-2.5 flex items-start gap-3 hover:bg-neutral-50/50 transition-colors">
-                                <span className="w-16 sm:w-20 shrink-0 text-neutral-400 font-semibold text-[11px] tracking-tight pt-0.5">
+                              <div className="px-3.5 py-2.5 flex items-start gap-3 hover:bg-[#FCFCFB]/50 transition-colors">
+                                <span className="w-16 sm:w-20 shrink-0 text-[#A8A6A1] font-semibold text-[11px] tracking-tight pt-0.5">
                                   交付保障
                                 </span>
-                                <div className="flex-1 min-w-0 text-[11.5px] text-neutral-800 leading-snug font-medium">
-                                  配备专用车载 <span className="font-bold text-emerald-800">{item.truck.hardwareStatus?.holdingCabinetTemp ?? 70}℃ 恒温箱</span>，支持无接触交接与站点直接提货
+                                <div className="flex-1 min-w-0 text-[11.5px] text-[#37352F] leading-snug font-medium">
+                                  配备专用车载 <span className="font-bold text-[#1f4230]">{item.truck.hardwareStatus?.holdingCabinetTemp ?? 70}℃ 恒温箱</span>，支持无接触交接与站点直接提货
                                 </div>
                               </div>
 
                               {item.truck.stationNotice && (
-                                <div className="px-3.5 py-2.5 flex items-start gap-3 hover:bg-neutral-50/50 transition-colors bg-neutral-50/40">
-                                  <span className="w-16 sm:w-20 shrink-0 text-amber-600 font-semibold text-[11px] tracking-tight pt-0.5">
+                                <div className="px-3.5 py-2.5 flex items-start gap-3 hover:bg-[#FCFCFB]/50 transition-colors bg-[#FCFCFB]/40">
+                                  <span className="w-16 sm:w-20 shrink-0 text-[#a85b00] font-semibold text-[11px] tracking-tight pt-0.5">
                                     驻点须知
                                   </span>
-                                  <div className="flex-1 min-w-0 text-[11px] text-neutral-700 leading-relaxed font-medium">
+                                  <div className="flex-1 min-w-0 text-[11px] text-[#5A5854] leading-relaxed font-medium">
                                     {item.truck.stationNotice}
                                   </div>
                                 </div>
                               )}
 
-                              <div className="px-3.5 py-2 bg-neutral-50/60 flex items-center justify-between text-[10px] text-neutral-500 font-medium">
-                                <span className="flex items-center gap-1.5 text-emerald-700">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                              <div className="px-3.5 py-2 bg-[#FCFCFB]/60 flex items-center justify-between text-[10px] text-[#8A9096] font-medium">
+                                <span className="flex items-center gap-1.5 text-[#244c35]">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45]" />
                                   <span>市政备案绿色临时泊位 · 合规出摊</span>
                                 </span>
                                 <span>实时准点履约保障</span>
@@ -1670,7 +1670,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
 
                           {/* 细则分项内容 B：专属福利与真实优惠券同步 */}
                           {activeTab === 'welfare' && (
-                            <div className="bg-white rounded-xl border border-neutral-200/90 p-3 space-y-2.5 shadow-2xs">
+                            <div className="bg-white rounded-xl border border-[#E2E2DF]/90 p-3 space-y-2.5 shadow-2xs">
                               {/* 实时匹配当前餐车可用的专属优惠券列表 */}
                               {(() => {
                                 const applicableCoupons = merchantCoupons.filter(
@@ -1687,7 +1687,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
 
                                 return applicableCoupons.length > 0 ? (
                                   <div className="space-y-2">
-                                    <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">
+                                    <div className="text-[10px] font-bold text-[#A8A6A1] uppercase tracking-wider">
                                       当前餐车专属福利卡券 ({applicableCoupons.length} 张可用)
                                     </div>
                                     {applicableCoupons.map((coupon) => {
@@ -1698,21 +1698,21 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                                       return (
                                         <div
                                           key={coupon.id}
-                                          className="p-2.5 rounded-xl bg-rose-50/80 border border-rose-200/90 flex items-center justify-between gap-2.5 transition"
+                                          className="p-2.5 rounded-xl bg-[#fdf0ef]/80 border border-[#f0c9c6]/90 flex items-center justify-between gap-2.5 transition"
                                         >
                                           <div className="flex items-center gap-2.5 min-w-0">
-                                            <div className="w-9 h-9 rounded-lg bg-rose-600 text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 shadow-2xs leading-none">
+                                            <div className="w-9 h-9 rounded-lg bg-[#a01616] text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 shadow-2xs leading-none">
                                               <span>¥{coupon.discountValue}</span>
                                               <span className="text-[8px] font-normal opacity-80 mt-0.5">立减</span>
                                             </div>
                                             <div className="min-w-0">
-                                              <div className="text-[11.5px] font-bold text-rose-900 truncate flex items-center gap-1.5">
+                                              <div className="text-[11.5px] font-bold text-[#66100d] truncate flex items-center gap-1.5">
                                                 <span>{coupon.title}</span>
-                                                <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-700 font-semibold border border-rose-200/80 shrink-0">
+                                                <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-[#f7dcda] text-[#881313] font-semibold border border-[#f0c9c6]/80 shrink-0">
                                                   {coupon.badgeText || (coupon.minSpend > 0 ? `满¥${coupon.minSpend}可用` : '无门槛')}
                                                 </span>
                                               </div>
-                                              <div className="text-[10px] text-rose-700/80 truncate mt-0.5">
+                                              <div className="text-[10px] text-[#881313]/80 truncate mt-0.5">
                                                 {coupon.subtitle || `有效期至 ${coupon.expireDate || '本周日 24:00'}`}
                                               </div>
                                             </div>
@@ -1726,8 +1726,8 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                                             }
                                             className={`h-8 px-3 rounded-lg text-[11px] font-bold active:scale-95 transition cursor-pointer shrink-0 flex items-center justify-center shadow-2xs whitespace-nowrap ${
                                               isClaimed
-                                                ? 'bg-white text-rose-700 border border-rose-300 hover:bg-rose-100'
-                                                : 'bg-rose-600 text-white hover:bg-rose-700'
+                                                ? 'bg-white text-[#881313] border border-[#e5aba6] hover:bg-[#f7dcda]'
+                                                : 'bg-[#a01616] text-white hover:bg-[#881313]'
                                             }`}
                                           >
                                             {isClaimed ? '已领·去使用' : '极速领券'}
@@ -1737,16 +1737,16 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                                     })}
                                   </div>
                                 ) : (
-                                  <div className="p-2.5 rounded-lg bg-neutral-50 text-[11px] text-neutral-500 text-center">
+                                  <div className="p-2.5 rounded-lg bg-[#FCFCFB] text-[11px] text-[#8A9096] text-center">
                                     当前餐车暂无限定通用券，进群可享主厨每日限定立减！
                                   </div>
                                 );
                               })()}
 
                               {/* 老饕粉丝群 / 车友社群进群福利 */}
-                              <div className="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/90 flex items-center justify-between gap-2.5">
-                                <div className="text-[11.5px] text-amber-900 font-medium flex items-center gap-2 min-w-0">
-                                  <Users className="w-4 h-4 text-amber-700 shrink-0" />
+                              <div className="p-2.5 rounded-xl bg-[#fdf6e3]/80 border border-[#ecd9a8]/90 flex items-center justify-between gap-2.5">
+                                <div className="text-[11.5px] text-[#6b3900] font-medium flex items-center gap-2 min-w-0">
+                                  <Users className="w-4 h-4 text-[#8f4d00] shrink-0" />
                                   <span className="truncate">
                                     {isTruckCommunityMember(item.truck.id)
                                       ? '已入老饕粉丝群 · 站台主厨王师傅在线'
@@ -1756,7 +1756,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                                 <button
                                   type="button"
                                   onClick={(e) => handleItemAction(item, e)}
-                                  className="h-8 px-3.5 rounded-lg text-[11px] font-bold bg-amber-700 text-white hover:bg-amber-800 active:scale-95 transition cursor-pointer shrink-0 flex items-center justify-center shadow-2xs whitespace-nowrap"
+                                  className="h-8 px-3.5 rounded-lg text-[11px] font-bold bg-[#8f4d00] text-white hover:bg-[#7a4200] active:scale-95 transition cursor-pointer shrink-0 flex items-center justify-center shadow-2xs whitespace-nowrap"
                                 >
                                   {isTruckCommunityMember(item.truck.id) ? '进入群聊 →' : '入群享福利 →'}
                                 </button>
@@ -1766,82 +1766,82 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
 
                           {/* 细则分项内容 C：主厨通告 (支持商家端实时修改和热更新) */}
                           {activeTab === 'announcement' && (
-                            <div className="bg-white rounded-xl border border-neutral-200/90 p-3.5 shadow-2xs space-y-3">
+                            <div className="bg-white rounded-xl border border-[#E2E2DF]/90 p-3.5 shadow-2xs space-y-3">
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2">
-                                  <div className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                                  <span className="text-[11px] font-bold text-neutral-900">
+                                  <div className="w-2 h-2 rounded-full bg-[#c26d00] animate-pulse" />
+                                  <span className="text-[11px] font-bold text-[#111827]">
                                     {item.truck.name} · 主厨实时通告
                                   </span>
                                 </div>
-                                <span className="text-[10px] text-neutral-400">
+                                <span className="text-[10px] text-[#A8A6A1]">
                                   刚刚更新 · 站台广播
                                 </span>
                               </div>
 
-                              <div className="p-3 bg-neutral-50/80 rounded-xl border border-neutral-100 text-[11.5px] text-neutral-800 leading-relaxed font-medium">
+                              <div className="p-3 bg-[#FCFCFB]/80 rounded-xl border border-[#F6F6F4] text-[11.5px] text-[#37352F] leading-relaxed font-medium">
                                 {item.truck.chefAnnouncement || item.detailedAnnouncement || item.summary}
                               </div>
 
-                              <div className="flex items-center justify-between pt-1 border-t border-neutral-100/90 text-[10.5px] text-neutral-500 font-medium">
-                                <span className="flex items-center gap-1 text-emerald-700 font-semibold">
-                                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                              <div className="flex items-center justify-between pt-1 border-t border-[#F6F6F4]/90 text-[10.5px] text-[#8A9096] font-medium">
+                                <span className="flex items-center gap-1 text-[#244c35] font-semibold">
+                                  <ShieldCheck className="w-3.5 h-3.5 text-[#2b593f]" />
                                   <span>站台主厨当日实名认证签发</span>
                                 </span>
-                                <span className="text-[10px] text-neutral-400">全网实时广播同步</span>
+                                <span className="text-[10px] text-[#A8A6A1]">全网实时广播同步</span>
                               </div>
                             </div>
                           )}
 
                           {/* 细则分项内容 D：硬件工况与监控 (对接后台真实硬件遥测数据) */}
                           {activeTab === 'telemetry' && (
-                            <div className="bg-white rounded-xl border border-neutral-200/90 divide-y divide-neutral-100/90 overflow-hidden shadow-2xs">
+                            <div className="bg-white rounded-xl border border-[#E2E2DF]/90 divide-y divide-[#F6F6F4]/90 overflow-hidden shadow-2xs">
                               <div className="px-3.5 py-2.5 flex items-center justify-between text-[11.5px]">
-                                <span className="text-neutral-500 font-medium">车辆协同牌照</span>
-                                <span className="font-semibold text-neutral-900">{item.truck.code || '沪A·TRK01'}</span>
+                                <span className="text-[#8A9096] font-medium">车辆协同牌照</span>
+                                <span className="font-semibold text-[#111827]">{item.truck.code || '沪A·TRK01'}</span>
                               </div>
                               <div className="px-3.5 py-2.5 flex items-center justify-between text-[11.5px]">
-                                <span className="text-neutral-500 font-medium">车载恒温舱温控</span>
-                                <span className="font-semibold text-emerald-700 flex items-center gap-1.5">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                                <span className="text-[#8A9096] font-medium">车载恒温舱温控</span>
+                                <span className="font-semibold text-[#244c35] flex items-center gap-1.5">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] animate-pulse" />
                                   {item.truck.hardwareStatus?.holdingCabinetTemp ?? 70}℃ 恒温巡航中 (正常)
                                 </span>
                               </div>
                               <div className="px-3.5 py-2.5 flex items-center justify-between text-[11.5px]">
-                                <span className="text-neutral-500 font-medium">4℃ 恒温冷藏保鲜舱</span>
-                                <span className="font-semibold text-cyan-700 flex items-center gap-1.5">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-500" />
+                                <span className="text-[#8A9096] font-medium">4℃ 恒温冷藏保鲜舱</span>
+                                <span className="font-semibold text-[#174578] flex items-center gap-1.5">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#1c5598]" />
                                   {item.truck.hardwareStatus?.coldStorageTemp ?? 4}℃ 持续保鲜
                                 </span>
                               </div>
                               <div className="px-3.5 py-2.5 flex items-center justify-between text-[11.5px]">
-                                <span className="text-neutral-500 font-medium">车载动力电池余量</span>
-                                <span className="font-semibold text-emerald-700 flex items-center gap-1.5">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                <span className="text-[#8A9096] font-medium">车载动力电池余量</span>
+                                <span className="font-semibold text-[#244c35] flex items-center gap-1.5">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45]" />
                                   {item.truck.hardwareStatus?.batteryLevel ?? 92}% (供电平稳)
                                 </span>
                               </div>
                               <div className="px-3.5 py-2.5 flex items-center justify-between text-[11.5px]">
-                                <span className="text-neutral-500 font-medium">GPS 卫星锁定状态</span>
-                                <span className="font-semibold text-neutral-800">
+                                <span className="text-[#8A9096] font-medium">GPS 卫星锁定状态</span>
+                                <span className="font-semibold text-[#37352F]">
                                   {item.truck.hardwareStatus?.gpsSatellites ?? 12} 颗 (RTK 厘米级定位)
                                 </span>
                               </div>
                               <div className="px-3.5 py-2.5 flex items-center justify-between text-[11.5px]">
-                                <span className="text-neutral-500 font-medium">当前后厨排队单量</span>
-                                <span className="font-semibold text-neutral-900">
+                                <span className="text-[#8A9096] font-medium">当前后厨排队单量</span>
+                                <span className="font-semibold text-[#111827]">
                                   {item.truck.hardwareStatus?.queueOrders ?? 0} 笔排队中
                                 </span>
                               </div>
                               <div className="px-3.5 py-2.5 flex items-center justify-between text-[11.5px]">
-                                <span className="text-neutral-500 font-medium">车体食品安全检测</span>
-                                <span className="font-semibold text-emerald-700">
+                                <span className="text-[#8A9096] font-medium">车体食品安全检测</span>
+                                <span className="font-semibold text-[#244c35]">
                                   {item.truck.hardwareStatus?.sanitationLevel ?? 'A级'} · 已消毒 · 今日已封签
                                 </span>
                               </div>
-                              <div className="px-3.5 py-2 bg-neutral-50/60 flex items-center justify-between text-[10px] text-neutral-500 font-medium">
-                                <span className="flex items-center gap-1.5 text-emerald-700 font-semibold">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                              <div className="px-3.5 py-2 bg-[#FCFCFB]/60 flex items-center justify-between text-[10px] text-[#8A9096] font-medium">
+                                <span className="flex items-center gap-1.5 text-[#244c35] font-semibold">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] animate-pulse" />
                                   <span>车载 IoT 传感器与温控遥测中枢已接入</span>
                                 </span>
                                 <span>数据 3 秒/次 微秒级自动更新</span>
@@ -1859,11 +1859,11 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
         </main>
 
         {/* 底部系统状态说明 */}
-        <footer className="p-4 bg-[#f4f4f2] border-t border-neutral-200 flex flex-col items-center justify-center gap-1 text-center">
-          <span className="text-[10px] text-neutral-400 uppercase tracking-widest font-semibold">
+        <footer className="p-4 bg-[#f7f7f5] border-t border-[#E2E2DF] flex flex-col items-center justify-center gap-1 text-center">
+          <span className="text-[10px] text-[#A8A6A1] uppercase tracking-widest font-semibold">
             URBAN RADAR FLEET FORM DISPATCH
           </span>
-          <span className="text-[9.5px] text-neutral-400">
+          <span className="text-[9.5px] text-[#A8A6A1]">
             全部流动餐车站台均支持高精 GPS 定位、实时温控监控与即时点单
           </span>
         </footer>
@@ -1885,48 +1885,48 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white border border-neutral-200 rounded-lg max-w-sm w-full p-5 shadow-2xl relative"
+              className="bg-white border border-[#E2E2DF] rounded-lg max-w-sm w-full p-5 shadow-2xl relative"
             >
               <button
                 type="button"
                 onClick={() => setIsCommunityModalOpen(false)}
-                className="absolute top-3 right-3 w-7 h-7 rounded bg-neutral-100 text-neutral-500 hover:text-neutral-900 flex items-center justify-center border border-neutral-200 cursor-pointer"
+                className="absolute top-3 right-3 w-7 h-7 rounded bg-[#F6F6F4] text-[#8A9096] hover:text-[#111827] flex items-center justify-center border border-[#E2E2DF] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
 
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded border border-neutral-200 overflow-hidden">
+                <div className="w-12 h-12 rounded border border-[#E2E2DF] overflow-hidden">
                   <img alt={selectedTruckForModal.name} className="w-full h-full object-cover" src={skewersImg} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-neutral-900">{selectedTruckForModal.name}</h3>
-                  <p className="text-[11px] text-neutral-500">{selectedTruckForModal.locationName}</p>
+                  <h3 className="text-sm font-bold text-[#111827]">{selectedTruckForModal.name}</h3>
+                  <p className="text-[11px] text-[#8A9096]">{selectedTruckForModal.locationName}</p>
                 </div>
               </div>
 
-              <div className="bg-neutral-50 rounded p-3 border border-neutral-200 space-y-2 mb-4 text-xs">
-                <div className="flex justify-between items-center text-neutral-500">
+              <div className="bg-[#FCFCFB] rounded p-3 border border-[#E2E2DF] space-y-2 mb-4 text-xs">
+                <div className="flex justify-between items-center text-[#8A9096]">
                   <span>社群成员总数</span>
-                  <span className="font-bold text-neutral-900">482 / 500 人</span>
+                  <span className="font-bold text-[#111827]">482 / 500 人</span>
                 </div>
-                <div className="flex justify-between items-center text-neutral-500">
+                <div className="flex justify-between items-center text-[#8A9096]">
                   <span>入群特权</span>
-                  <span className="text-amber-700 font-medium">每日 11:30 抢限量和牛鲜包券</span>
+                  <span className="text-[#8f4d00] font-medium">每日 11:30 抢限量和牛鲜包券</span>
                 </div>
-                <div className="flex justify-between items-center text-neutral-500">
+                <div className="flex justify-between items-center text-[#8A9096]">
                   <span>主厨驻点</span>
-                  <span className="text-neutral-900 font-medium">{selectedTruckForModal.locationName}</span>
+                  <span className="text-[#111827] font-medium">{selectedTruckForModal.locationName}</span>
                 </div>
-                <div className="flex justify-between items-center text-neutral-500">
+                <div className="flex justify-between items-center text-[#8A9096]">
                   <span>车牌协同</span>
-                  <span className="text-neutral-900 font-medium">{selectedTruckForModal.code || '沪A·TRK01'}</span>
+                  <span className="text-[#111827] font-medium">{selectedTruckForModal.code || '沪A·TRK01'}</span>
                 </div>
               </div>
 
-              <div className="flex flex-col items-center justify-center py-3 bg-white rounded border border-dashed border-neutral-300 mb-4">
-                <QrCode className="w-28 h-28 text-neutral-900" />
-                <span className="text-[10px] text-neutral-400 mt-1">
+              <div className="flex flex-col items-center justify-center py-3 bg-white rounded border border-dashed border-[#D3D1CB] mb-4">
+                <QrCode className="w-28 h-28 text-[#111827]" />
+                <span className="text-[10px] text-[#A8A6A1] mt-1">
                   扫码或点击下方按钮直接加入老饕粉丝群
                 </span>
               </div>
@@ -1935,16 +1935,16 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsCommunityModalOpen(false)}
-                  className="flex-1 py-2 rounded-lg border border-neutral-200 bg-neutral-50 text-xs font-semibold text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 cursor-pointer transition"
+                  className="flex-1 py-2 rounded-lg border border-[#E2E2DF] bg-[#FCFCFB] text-xs font-semibold text-[#71767B] hover:text-[#111827] hover:bg-[#F6F6F4] cursor-pointer transition"
                 >
                   暂不加入
                 </button>
                 <button
                   type="button"
                   onClick={handleJoinGroup}
-                  className="flex-1 py-2 rounded-lg bg-white border border-neutral-300 hover:border-neutral-900 text-neutral-900 text-xs font-bold hover:bg-neutral-50 shadow-2xs transition cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
+                  className="flex-1 py-2 rounded-lg bg-white border border-[#D3D1CB] hover:border-[#111827] text-[#111827] text-xs font-bold hover:bg-[#FCFCFB] shadow-2xs transition cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
                 >
-                  <Users className="w-3.5 h-3.5 text-emerald-600" />
+                  <Users className="w-3.5 h-3.5 text-[#2b593f]" />
                   <span>确认加入并进入群聊</span>
                 </button>
               </div>
@@ -1961,30 +1961,30 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white border border-neutral-200 rounded-lg max-w-sm w-full p-5 shadow-2xl relative"
+              className="bg-white border border-[#E2E2DF] rounded-lg max-w-sm w-full p-5 shadow-2xl relative"
             >
               <button
                 type="button"
                 onClick={() => setIsRatingModalOpen(false)}
-                className="absolute top-3 right-3 w-7 h-7 rounded bg-neutral-100 text-neutral-500 hover:text-neutral-900 flex items-center justify-center border border-neutral-200 cursor-pointer"
+                className="absolute top-3 right-3 w-7 h-7 rounded bg-[#F6F6F4] text-[#8A9096] hover:text-[#111827] flex items-center justify-center border border-[#E2E2DF] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
 
               <div className="flex items-center gap-2.5 mb-3">
-                <div className="w-9 h-9 rounded bg-purple-50 flex items-center justify-center text-purple-700 font-bold text-sm border border-purple-200">
+                <div className="w-9 h-9 rounded bg-[#eef3fa] flex items-center justify-center text-[#35404e] font-bold text-sm border border-[#c9d8ec]">
                   <Truck className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-neutral-900">{selectedTruckForModal.name}</h3>
-                  <p className="text-[10px] text-neutral-500">
+                  <h3 className="text-sm font-bold text-[#111827]">{selectedTruckForModal.name}</h3>
+                  <p className="text-[10px] text-[#8A9096]">
                     {selectedTruckForModal.locationName} · 满意度履约评价
                   </p>
                 </div>
               </div>
 
               {/* Star Rating */}
-              <div className="flex items-center justify-center gap-2 py-3 bg-neutral-50 rounded border border-neutral-200 mb-3">
+              <div className="flex items-center justify-center gap-2 py-3 bg-[#FCFCFB] rounded border border-[#E2E2DF] mb-3">
                 {[1, 2, 3, 4, 5].map((s) => (
                   <button
                     key={s}
@@ -1995,8 +1995,8 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                     <Star
                       className={`w-6 h-6 ${
                         s <= ratingStars
-                          ? 'text-amber-400 fill-amber-400'
-                          : 'text-neutral-300 fill-transparent'
+                          ? 'text-[#c99b3a] fill-[#c99b3a]'
+                          : 'text-[#D3D1CB] fill-transparent'
                       }`}
                     />
                   </button>
@@ -2005,7 +2005,7 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
 
               {/* Tag Chips */}
               <div className="space-y-1.5 mb-3">
-                <div className="text-[11px] text-neutral-500">评价标签：</div>
+                <div className="text-[11px] text-[#8A9096]">评价标签：</div>
                 <div className="flex flex-wrap gap-1.5">
                   {['包装私密严实', '配送极速', '骑手礼貌', '保温完好', '无接触妥投'].map((tag) => {
                     const isSelected = selectedTags.includes(tag);
@@ -2022,8 +2022,8 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                         }}
                         className={`text-[10px] px-2 py-0.5 rounded border transition cursor-pointer ${
                           isSelected
-                            ? 'bg-purple-100 text-purple-800 border-purple-300 font-bold'
-                            : 'bg-neutral-50 text-neutral-600 border-neutral-200 hover:text-neutral-900'
+                            ? 'bg-[#dbe6f5] text-[#2b3440] border-[#adc4dd] font-bold'
+                            : 'bg-[#FCFCFB] text-[#71767B] border-[#E2E2DF] hover:text-[#111827]'
                         }`}
                       >
                         {tag}
@@ -2039,21 +2039,21 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
                 onChange={(e) => setRatingFeedback(e.target.value)}
                 placeholder="说说这次服务的体验（选填，帮助我们提升专送品质）..."
                 rows={3}
-                className="w-full bg-neutral-50 border border-neutral-200 rounded p-2 text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-hidden focus:bg-white focus:border-neutral-900 mb-4"
+                className="w-full bg-[#FCFCFB] border border-[#E2E2DF] rounded p-2 text-xs text-[#111827] placeholder:text-[#A8A6A1] focus:outline-hidden focus:bg-white focus:border-[#111827] mb-4"
               />
 
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => setIsRatingModalOpen(false)}
-                  className="flex-1 py-2 rounded-lg border border-neutral-200 bg-neutral-50 text-xs font-semibold text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 cursor-pointer transition"
+                  className="flex-1 py-2 rounded-lg border border-[#E2E2DF] bg-[#FCFCFB] text-xs font-semibold text-[#71767B] hover:text-[#111827] hover:bg-[#F6F6F4] cursor-pointer transition"
                 >
                   稍后再评
                 </button>
                 <button
                   type="button"
                   onClick={handleSubmitRating}
-                  className="flex-1 py-2 rounded-lg bg-white border border-neutral-300 hover:border-neutral-900 text-neutral-900 text-xs font-bold hover:bg-neutral-50 shadow-2xs transition cursor-pointer active:scale-95"
+                  className="flex-1 py-2 rounded-lg bg-white border border-[#D3D1CB] hover:border-[#111827] text-[#111827] text-xs font-bold hover:bg-[#FCFCFB] shadow-2xs transition cursor-pointer active:scale-95"
                 >
                   提交评价
                 </button>

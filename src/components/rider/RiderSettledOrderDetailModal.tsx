@@ -431,32 +431,32 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 24, scale: 0.98 }}
           transition={{ duration: 0.22, ease: 'easeOut' }}
-          className="bg-white text-[#37352f] w-full max-w-4xl rounded-t-3xl sm:rounded-2xl border-t sm:border border-[#e6e6e4] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[88vh]"
+          className="bg-white text-[#37352f] w-full max-w-4xl rounded-t-3xl sm:rounded-2xl border-t sm:border border-[#e2e2df] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[88vh]"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Mobile Bottom-sheet Drag Handle */}
           <div className="sm:hidden pt-2 pb-1 bg-[#f7f7f5] flex justify-center shrink-0">
-            <div className="w-10 h-1 bg-neutral-300 rounded-full" />
+            <div className="w-10 h-1 bg-[#D3D1CB] rounded-full" />
           </div>
 
           {/* 1. Modal Top Bar Header */}
-          <div className="bg-[#f7f7f5] px-3.5 sm:px-6 py-2.5 sm:py-3.5 border-b border-[#e6e6e4] shrink-0">
+          <div className="bg-[#f7f7f5] px-3.5 sm:px-6 py-2.5 sm:py-3.5 border-b border-[#e2e2df] shrink-0">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#201f1d] text-white flex items-center justify-center shrink-0 shadow-xs">
-                  <Receipt className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400" />
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#1a1a17] text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <Receipt className="w-4 h-4 sm:w-5 sm:h-5 text-[#7fae76]" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 flex-nowrap">
-                    <span className="text-sm sm:text-base font-black text-[#1a1c1b] font-mono tracking-tight whitespace-nowrap">
+                    <span className="text-sm sm:text-base font-black text-[#111827] tabular-nums tracking-tight whitespace-nowrap">
                       #{cleanOrderNo}
                     </span>
-                    <span className="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 whitespace-nowrap">
+                    <span className="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full bg-[#dfe9dc] text-[#1f4230] border border-[#a3c79a] whitespace-nowrap">
                       微信已到账 +¥{record.earnings.toFixed(2)}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[10.5px] sm:text-[11.5px] text-[#787774] mt-0.5 truncate">
-                    <span className="font-mono text-neutral-700 font-medium whitespace-nowrap">
+                  <div className="flex items-center gap-1.5 text-[10.5px] sm:text-[11.5px] text-[#71767b] mt-0.5 truncate">
+                    <span className="tabular-nums text-[#5A5854] font-medium whitespace-nowrap">
                       {record.time || '17:42'} 妥投
                     </span>
                     <span>·</span>
@@ -464,7 +464,7 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                       基础¥{record.base.toFixed(1)} + 补贴¥{record.subsidy.toFixed(1)}
                     </span>
                     {record.tip > 0 && (
-                      <span className="text-amber-600 font-bold whitespace-nowrap">
+                      <span className="text-[#a85b00] font-bold whitespace-nowrap">
                         + 小费¥{record.tip.toFixed(1)}
                       </span>
                     )}
@@ -478,13 +478,13 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                   type="button"
                   onClick={handleTriggerCloudSync}
                   disabled={isSyncingCloud}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-900 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs active:scale-95"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-xl border border-[#adc4dd] bg-[#eef3fa] hover:bg-[#dbe6f5] text-[#113258] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs active:scale-95"
                   title="调用云函数 riderSettlementTrace 上链存证"
                 >
                   {isSyncingCloud ? (
-                    <RefreshCw className="w-3.5 h-3.5 text-sky-700 animate-spin" />
+                    <RefreshCw className="w-3.5 h-3.5 text-[#174578] animate-spin" />
                   ) : (
-                    <Cloud className="w-3.5 h-3.5 text-sky-700" />
+                    <Cloud className="w-3.5 h-3.5 text-[#174578]" />
                   )}
                   <span className="hidden sm:inline text-xs">{isSyncingCloud ? '上链中...' : '云端同步'}</span>
                 </button>
@@ -492,7 +492,7 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-8 h-8 rounded-full bg-neutral-200/80 hover:bg-neutral-300 text-neutral-700 hover:text-black flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+                  className="w-8 h-8 rounded-full bg-[#E2E2DF]/80 hover:bg-[#D3D1CB] text-[#5A5854] hover:text-black flex items-center justify-center transition-colors cursor-pointer active:scale-95"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -501,7 +501,7 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
           </div>
 
           {/* 2. Navigation Tabs */}
-          <div className="px-3 sm:px-6 py-2 bg-white border-b border-[#e6e6e4] flex items-center justify-between gap-2 shrink-0 overflow-x-auto hide-scrollbar">
+          <div className="px-3 sm:px-6 py-2 bg-white border-b border-[#e2e2df] flex items-center justify-between gap-2 shrink-0 overflow-x-auto hide-scrollbar">
             <div className="flex items-center gap-1 sm:gap-1.5">
               {[
                 { id: 'overview', label: '客商联系', fullLabel: '客商联系与订单信息', icon: Phone },
@@ -519,8 +519,8 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                     onClick={() => setActiveTab(tab.id as any)}
                     className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap cursor-pointer shrink-0 active:scale-95 ${
                       isActive
-                        ? 'bg-[#201f1d] text-white shadow-xs'
-                        : 'bg-neutral-100 hover:bg-neutral-200 text-neutral-700'
+                        ? 'bg-[#1a1a17] text-white shadow-xs'
+                        : 'bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854]'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -528,8 +528,8 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                     <span className="hidden sm:inline">{tab.fullLabel}</span>
                     {tab.badge !== undefined && (
                       <span
-                        className={`text-[9.5px] font-mono px-1.5 py-0.2 rounded-full ${
-                          isActive ? 'bg-white/20 text-white' : 'bg-neutral-200 text-neutral-800'
+                        className={`text-[9.5px] tabular-nums px-1.5 py-0.2 rounded-full ${
+                          isActive ? 'bg-white/20 text-white' : 'bg-[#E2E2DF] text-[#37352F]'
                         }`}
                       >
                         {tab.badge}
@@ -541,8 +541,8 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
             </div>
 
             {/* Cloud Status Pill (Desktop only) */}
-            <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-medium border border-emerald-200 shrink-0">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+            <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#edf3ec] text-[#1f4230] text-[11px] font-medium border border-[#c4dcbc] shrink-0">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#2b593f]" />
               <span>云端双轨加密存证就绪</span>
             </div>
           </div>
@@ -566,7 +566,7 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                       }
                       showToast(`正在拨打顾客电话: ${phone}`);
                     }}
-                    className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs flex items-center gap-1.5 whitespace-nowrap shadow-xs active:scale-95 shrink-0"
+                    className="px-3 py-1.5 bg-[#2b593f] hover:bg-[#244c35] text-white rounded-xl font-bold text-xs flex items-center gap-1.5 whitespace-nowrap shadow-xs active:scale-95 shrink-0"
                   >
                     <Phone className="w-3.5 h-3.5" />
                     <span>一键呼叫买家</span>
@@ -584,9 +584,9 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                       }
                       showToast(`已拨打餐车调度台: ${hotline}`);
                     }}
-                    className="px-3 py-1.5 bg-neutral-800 hover:bg-neutral-900 text-white rounded-xl font-bold text-xs flex items-center gap-1.5 whitespace-nowrap shadow-xs active:scale-95 shrink-0"
+                    className="px-3 py-1.5 bg-[#37352F] hover:bg-[#111827] text-white rounded-xl font-bold text-xs flex items-center gap-1.5 whitespace-nowrap shadow-xs active:scale-95 shrink-0"
                   >
-                    <Store className="w-3.5 h-3.5 text-amber-400" />
+                    <Store className="w-3.5 h-3.5 text-[#c99b3a]" />
                     <span>联系餐车后厨</span>
                   </button>
 
@@ -597,18 +597,18 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                       navigator.clipboard?.writeText?.(text);
                       showToast('已复制订单全维配送信息至剪贴板');
                     }}
-                    className="px-3 py-1.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 border border-neutral-300 rounded-xl font-bold text-xs flex items-center gap-1.5 whitespace-nowrap active:scale-95 shrink-0"
+                    className="px-3 py-1.5 bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#37352F] border border-[#D3D1CB] rounded-xl font-bold text-xs flex items-center gap-1.5 whitespace-nowrap active:scale-95 shrink-0"
                   >
-                    <Copy className="w-3.5 h-3.5 text-neutral-600" />
+                    <Copy className="w-3.5 h-3.5 text-[#71767B]" />
                     <span>复制履约信息</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setActiveTab('chat')}
-                    className="px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-300 rounded-xl font-bold text-xs flex items-center gap-1.5 whitespace-nowrap active:scale-95 shrink-0"
+                    className="px-3 py-1.5 bg-[#eef3fa] hover:bg-[#dbe6f5] text-[#113258] border border-[#adc4dd] rounded-xl font-bold text-xs flex items-center gap-1.5 whitespace-nowrap active:scale-95 shrink-0"
                   >
-                    <MessageSquare className="w-3.5 h-3.5 text-sky-600" />
+                    <MessageSquare className="w-3.5 h-3.5 text-[#1a4d88]" />
                     <span>查看沟通流 ({chatMessages.length})</span>
                   </button>
                 </div>
@@ -616,30 +616,30 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                 {/* Contact Dual Cards Grid (Customer & Merchant) */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                   {/* Customer Card */}
-                  <div className="bg-[#fafaf8] p-4 rounded-xl border border-[#e6e6e4] space-y-3 shadow-2xs">
+                  <div className="bg-[#fcfcfb] p-4 rounded-xl border border-[#e2e2df] space-y-3 shadow-2xs">
                     <div className="flex items-center justify-between border-b border-[#efefed] pb-2.5">
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
+                        <div className="w-8 h-8 rounded-full bg-[#dfe9dc] text-[#1f4230] flex items-center justify-center font-bold">
                           <User className="w-4 h-4" />
                         </div>
                         <div>
-                          <h4 className="font-bold text-sm text-[#1a1c1b]">
+                          <h4 className="font-bold text-sm text-[#111827]">
                             {matchedOrder?.customerName || record.customerName || '先锋食客 · 孙先生'}
                           </h4>
-                          <span className="text-[10.5px] text-[#787774]">订单收件人 (买家)</span>
+                          <span className="text-[10.5px] text-[#71767b]">订单收件人 (买家)</span>
                         </div>
                       </div>
 
-                      <span className="text-[10px] font-mono bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200">
+                      <span className="text-[10px] tabular-nums bg-[#edf3ec] text-[#244c35] px-2 py-0.5 rounded-full border border-[#c4dcbc]">
                         顺路送达
                       </span>
                     </div>
 
                     <div className="space-y-2 text-[11.5px]">
                       <div className="flex items-center justify-between">
-                        <span className="text-neutral-500">顾客手机:</span>
+                        <span className="text-[#8A9096]">顾客手机:</span>
                         <div className="flex items-center gap-2">
-                          <span className="font-mono font-bold text-neutral-800">
+                          <span className="tabular-nums font-bold text-[#37352F]">
                             {matchedOrder?.userPhone || '138-8888-9201'}
                           </span>
                           <button
@@ -648,7 +648,7 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                               navigator.clipboard?.writeText?.(matchedOrder?.userPhone || '138-8888-9201');
                               showToast('已复制顾客电话');
                             }}
-                            className="p-1 hover:bg-neutral-200 rounded text-neutral-500 cursor-pointer"
+                            className="p-1 hover:bg-[#E2E2DF] rounded text-[#8A9096] cursor-pointer"
                             title="复制电话"
                           >
                             <Copy className="w-3 h-3" />
@@ -657,15 +657,15 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                       </div>
 
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-neutral-500 shrink-0">配送地址:</span>
-                        <span className="font-medium text-right text-neutral-800">
+                        <span className="text-[#8A9096] shrink-0">配送地址:</span>
+                        <span className="font-medium text-right text-[#37352F]">
                           {record.destination || '金融大厦 18F 前台'}
                         </span>
                       </div>
 
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-neutral-500 shrink-0">就餐备注:</span>
-                        <span className="text-amber-800 bg-amber-50 px-2 py-0.5 rounded text-[11px] font-medium border border-amber-200 text-right">
+                        <span className="text-[#8A9096] shrink-0">就餐备注:</span>
+                        <span className="text-[#7a4200] bg-[#fdf6e3] px-2 py-0.5 rounded text-[11px] font-medium border border-[#ecd9a8] text-right">
                           {(matchedOrder as any)?.customerNote || '请放置于前台，送达后致电即可。'}
                         </span>
                       </div>
@@ -685,7 +685,7 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                           }
                           showToast(`正在拨打顾客电话: ${phone} (通话加密存证)`);
                         }}
-                        className="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs active:scale-98"
+                        className="flex-1 py-2 bg-[#2b593f] hover:bg-[#244c35] text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs active:scale-98"
                       >
                         <Phone className="w-3.5 h-3.5" />
                         <span>拨打顾客电话</span>
@@ -694,39 +694,39 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                       <button
                         type="button"
                         onClick={() => setActiveTab('chat')}
-                        className="flex-1 py-2 bg-white hover:bg-neutral-100 border border-neutral-300 text-neutral-800 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-98"
+                        className="flex-1 py-2 bg-white hover:bg-[#F6F6F4] border border-[#D3D1CB] text-[#37352F] rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-98"
                       >
-                        <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
+                        <MessageSquare className="w-3.5 h-3.5 text-[#2b593f]" />
                         <span>在线回溯与沟通</span>
                       </button>
                     </div>
                   </div>
 
                   {/* Merchant Food Truck Card */}
-                  <div className="bg-[#fafaf8] p-4 rounded-xl border border-[#e6e6e4] space-y-3 shadow-2xs">
+                  <div className="bg-[#fcfcfb] p-4 rounded-xl border border-[#e2e2df] space-y-3 shadow-2xs">
                     <div className="flex items-center justify-between border-b border-[#efefed] pb-2.5">
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full bg-neutral-800 text-white flex items-center justify-center font-bold">
-                          <Store className="w-4 h-4 text-amber-400" />
+                        <div className="w-8 h-8 rounded-full bg-[#37352F] text-white flex items-center justify-center font-bold">
+                          <Store className="w-4 h-4 text-[#c99b3a]" />
                         </div>
                         <div>
-                          <h4 className="font-bold text-sm text-[#1a1c1b]">
+                          <h4 className="font-bold text-sm text-[#111827]">
                             {matchedOrder?.truckName || truck?.name || '黑曜石移动餐车 · 南广场总站'}
                           </h4>
-                          <span className="text-[10.5px] text-[#787774]">发货餐车与主厨档口</span>
+                          <span className="text-[10.5px] text-[#71767b]">发货餐车与主厨档口</span>
                         </div>
                       </div>
 
-                      <span className="text-[10px] font-mono bg-amber-50 text-amber-800 px-2 py-0.5 rounded-full border border-amber-200">
+                      <span className="text-[10px] tabular-nums bg-[#fdf6e3] text-[#7a4200] px-2 py-0.5 rounded-full border border-[#ecd9a8]">
                         炭火现烤站
                       </span>
                     </div>
 
                     <div className="space-y-2 text-[11.5px]">
                       <div className="flex items-center justify-between">
-                        <span className="text-neutral-500">餐车站长专线:</span>
+                        <span className="text-[#8A9096]">餐车站长专线:</span>
                         <div className="flex items-center gap-2">
-                          <span className="font-mono font-bold text-neutral-800">
+                          <span className="tabular-nums font-bold text-[#37352F]">
                             400-880-9288 (分机 01)
                           </span>
                           <button
@@ -735,7 +735,7 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                               navigator.clipboard?.writeText?.('400-880-9288');
                               showToast('已复制餐车站长电话');
                             }}
-                            className="p-1 hover:bg-neutral-200 rounded text-neutral-500 cursor-pointer"
+                            className="p-1 hover:bg-[#E2E2DF] rounded text-[#8A9096] cursor-pointer"
                             title="复制电话"
                           >
                             <Copy className="w-3 h-3" />
@@ -744,15 +744,15 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                       </div>
 
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-neutral-500 shrink-0">餐车停泊点:</span>
-                        <span className="font-medium text-right text-neutral-800">
+                        <span className="text-[#8A9096] shrink-0">餐车停泊点:</span>
+                        <span className="font-medium text-right text-[#37352F]">
                           {truck?.currentLocationName || '静安大悦城北座 1F 中庭广场'}
                         </span>
                       </div>
 
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-neutral-500 shrink-0">出餐窗口:</span>
-                        <span className="text-neutral-700 bg-neutral-100 px-2 py-0.5 rounded text-[11px] font-mono">
+                        <span className="text-[#8A9096] shrink-0">出餐窗口:</span>
+                        <span className="text-[#5A5854] bg-[#F6F6F4] px-2 py-0.5 rounded text-[11px] tabular-nums">
                           02 号外卖骑手保温核验格
                         </span>
                       </div>
@@ -772,18 +772,18 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                           }
                           showToast(`正在拨打餐车后厨调度台: ${hotline}`);
                         }}
-                        className="flex-1 py-2 bg-neutral-800 hover:bg-neutral-900 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs active:scale-98"
+                        className="flex-1 py-2 bg-[#37352F] hover:bg-[#111827] text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs active:scale-98"
                       >
-                        <Phone className="w-3.5 h-3.5 text-amber-400" />
+                        <Phone className="w-3.5 h-3.5 text-[#c99b3a]" />
                         <span>联系餐车后厨</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => setActiveTab('chat')}
-                        className="flex-1 py-2 bg-white hover:bg-neutral-100 border border-neutral-300 text-neutral-800 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-98"
+                        className="flex-1 py-2 bg-white hover:bg-[#F6F6F4] border border-[#D3D1CB] text-[#37352F] rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-98"
                       >
-                        <MessageSquare className="w-3.5 h-3.5 text-amber-600" />
+                        <MessageSquare className="w-3.5 h-3.5 text-[#a85b00]" />
                         <span>商骑在线协同</span>
                       </button>
                     </div>
@@ -791,13 +791,13 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                 </div>
 
                 {/* Ordered Dishes Detail Table */}
-                <div className="bg-white rounded-xl border border-[#e6e6e4] overflow-hidden shadow-2xs">
-                  <div className="p-3.5 bg-[#f7f7f5] border-b border-[#e6e6e4] flex items-center justify-between">
-                    <h4 className="font-bold text-xs text-[#1a1c1b] flex items-center gap-1.5">
-                      <Receipt className="w-4 h-4 text-emerald-700" />
+                <div className="bg-white rounded-xl border border-[#e2e2df] overflow-hidden shadow-2xs">
+                  <div className="p-3.5 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center justify-between">
+                    <h4 className="font-bold text-xs text-[#111827] flex items-center gap-1.5">
+                      <Receipt className="w-4 h-4 text-[#244c35]" />
                       <span>订单餐品明细与规格核验</span>
                     </h4>
-                    <span className="text-[10.5px] text-[#787774]">
+                    <span className="text-[10.5px] text-[#71767b]">
                       用餐模式: {matchedOrder?.channelType === 'delivery' ? '外卖专送' : '外带自提'}
                     </span>
                   </div>
@@ -813,19 +813,19 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                     ).map((dish, idx) => (
                       <div
                         key={idx}
-                        className="flex items-center justify-between p-2.5 rounded-lg bg-[#fafaf8] border border-neutral-200/70"
+                        className="flex items-center justify-between p-2.5 rounded-lg bg-[#fcfcfb] border border-[#E2E2DF]/70"
                       >
                         <div className="space-y-1 min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-xs text-neutral-900">{dish.name}</span>
-                            <span className="font-mono text-xs text-neutral-600 font-bold">x{dish.quantity}</span>
+                            <span className="font-bold text-xs text-[#111827]">{dish.name}</span>
+                            <span className="tabular-nums text-xs text-[#71767B] font-bold">x{dish.quantity}</span>
                           </div>
                           {dish.flavorTags && dish.flavorTags.length > 0 && (
                             <div className="flex items-center gap-1 flex-wrap">
                               {dish.flavorTags.map((tag: string, tIdx: number) => (
                                 <span
                                   key={tIdx}
-                                  className="text-[9.5px] bg-amber-50 text-amber-800 px-1.5 py-0.2 rounded border border-amber-200"
+                                  className="text-[9.5px] bg-[#fdf6e3] text-[#7a4200] px-1.5 py-0.2 rounded border border-[#ecd9a8]"
                                 >
                                   {tag}
                                 </span>
@@ -834,23 +834,23 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                           )}
                         </div>
 
-                        <div className="font-mono font-bold text-neutral-900 text-sm">
+                        <div className="tabular-nums font-bold text-[#111827] text-sm">
                           ¥{(dish.price * dish.quantity).toFixed(2)}
                         </div>
                       </div>
                     ))}
 
                     {/* Fare and earnings calculation breakdown */}
-                    <div className="pt-3 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center sm:justify-between text-xs gap-2">
-                      <div className="text-[11px] text-neutral-600 space-x-2">
+                    <div className="pt-3 border-t border-[#E2E2DF] flex flex-col sm:flex-row sm:items-center sm:justify-between text-xs gap-2">
+                      <div className="text-[11px] text-[#71767B] space-x-2">
                         <span>订单总额: ¥{matchedOrder?.totalAmount || 104.0}</span>
                         <span>· 配送费: ¥5.50</span>
                         <span>· 餐车专属近距补贴: ¥{record.subsidy.toFixed(1)}</span>
                       </div>
 
                       <div className="text-right">
-                        <span className="text-neutral-500 mr-2 text-[11px]">骑手实际结算到账:</span>
-                        <span className="font-mono font-bold text-base text-emerald-700">
+                        <span className="text-[#8A9096] mr-2 text-[11px]">骑手实际结算到账:</span>
+                        <span className="tabular-nums font-bold text-base text-[#244c35]">
                           +¥{record.earnings.toFixed(2)}
                         </span>
                       </div>
@@ -863,55 +863,55 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
             {/* TAB 2: 订单全链路节点存证 */}
             {activeTab === 'timeline' && (
               <div className="space-y-4 animate-in fade-in duration-fast">
-                <div className="p-3.5 bg-sky-50/80 rounded-xl border border-sky-200/90 text-xs text-sky-950 flex items-center justify-between">
+                <div className="p-3.5 bg-[#eef3fa]/80 rounded-xl border border-[#c9d8ec]/90 text-xs text-[#0e2847] flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-sky-700 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#174578] shrink-0" />
                     <span>该订单已完成全链路六大履约节点，所有时间戳与经办人均已上链存证</span>
                   </div>
-                  <span className="font-mono text-[11px] text-sky-800 font-bold">100% 妥投履约</span>
+                  <span className="tabular-nums text-[11px] text-[#143c68] font-bold">100% 妥投履约</span>
                 </div>
 
-                <div className="relative pl-6 sm:pl-8 space-y-6 before:absolute before:left-3 sm:before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-neutral-200">
+                <div className="relative pl-6 sm:pl-8 space-y-6 before:absolute before:left-3 sm:before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#E2E2DF]">
                   {timelineNodes.map((node, index) => {
                     return (
                       <div key={node.nodeId} className="relative group">
                         {/* Dot Icon */}
-                        <div className="absolute -left-6 sm:-left-8 top-0.5 w-6 h-6 rounded-full bg-white border-2 border-emerald-600 flex items-center justify-center text-emerald-700 shadow-2xs">
+                        <div className="absolute -left-6 sm:-left-8 top-0.5 w-6 h-6 rounded-full bg-white border-2 border-[#2b593f] flex items-center justify-center text-[#244c35] shadow-2xs">
                           <Check className="w-3.5 h-3.5 stroke-3" />
                         </div>
 
                         {/* Node Card */}
-                        <div className="bg-[#fafaf8] p-3.5 rounded-xl border border-[#e6e6e4] hover:border-neutral-800 transition space-y-1.5 shadow-2xs">
+                        <div className="bg-[#fcfcfb] p-3.5 rounded-xl border border-[#e2e2df] hover:border-[#37352F] transition space-y-1.5 shadow-2xs">
                           <div className="flex flex-wrap items-center justify-between gap-1.5">
                             <div className="flex items-center gap-2">
-                              <span className="font-bold text-xs text-[#1a1c1b]">
+                              <span className="font-bold text-xs text-[#111827]">
                                 {index + 1}. {node.title}
                               </span>
                               {node.proofBadge && (
-                                <span className="text-[10px] font-mono px-2 py-0.2 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                <span className="text-[10px] tabular-nums px-2 py-0.2 rounded-full bg-[#edf3ec] text-[#1f4230] border border-[#c4dcbc]">
                                   {node.proofBadge}
                                 </span>
                               )}
                             </div>
 
-                            <div className="flex items-center gap-1.5 text-[11px] font-mono text-neutral-500">
-                              <Clock className="w-3 h-3 text-neutral-400" />
+                            <div className="flex items-center gap-1.5 text-[11px] tabular-nums text-[#8A9096]">
+                              <Clock className="w-3 h-3 text-[#A8A6A1]" />
                               <span>{node.timeExact || node.time}</span>
                             </div>
                           </div>
 
-                          <p className="text-[11.5px] text-neutral-600 leading-relaxed">
+                          <p className="text-[11.5px] text-[#71767B] leading-relaxed">
                             {node.description}
                           </p>
 
-                          <div className="pt-2 border-t border-neutral-200/60 flex flex-wrap items-center justify-between text-[10.5px] text-neutral-500 gap-2">
+                          <div className="pt-2 border-t border-[#E2E2DF]/60 flex flex-wrap items-center justify-between text-[10.5px] text-[#8A9096] gap-2">
                             <div className="flex items-center gap-1.5">
-                              <span className="font-bold text-neutral-700">经办角色:</span>
+                              <span className="font-bold text-[#5A5854]">经办角色:</span>
                               <span>{node.operator}</span>
                             </div>
                             {node.location && (
-                              <div className="flex items-center gap-1 text-neutral-600">
-                                <MapPin className="w-3 h-3 text-neutral-400" />
+                              <div className="flex items-center gap-1 text-[#71767B]">
+                                <MapPin className="w-3 h-3 text-[#A8A6A1]" />
                                 <span className="truncate max-w-[240px]">{node.location}</span>
                               </div>
                             )}
@@ -928,22 +928,22 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
             {activeTab === 'chat' && (
               <div className="space-y-3.5 animate-in fade-in duration-fast">
                 {/* Chat Top Notification */}
-                <div className="p-3 bg-neutral-100 rounded-xl border border-neutral-200 flex items-center justify-between text-xs text-neutral-700">
+                <div className="p-3 bg-[#F6F6F4] rounded-xl border border-[#E2E2DF] flex items-center justify-between text-xs text-[#5A5854]">
                   <div className="flex items-center gap-2">
-                    <MessageSquare className="w-4 h-4 text-emerald-700" />
+                    <MessageSquare className="w-4 h-4 text-[#244c35]" />
                     <span>
-                      会话已锁定该订单的历史三端对话，共 <strong className="text-neutral-900">{chatMessages.length}</strong> 条记录
+                      会话已锁定该订单的历史三端对话，共 <strong className="text-[#111827]">{chatMessages.length}</strong> 条记录
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono bg-white px-2 py-0.5 rounded border border-neutral-300">
+                  <span className="text-[10px] tabular-nums bg-white px-2 py-0.5 rounded border border-[#D3D1CB]">
                     实时总线已对齐
                   </span>
                 </div>
 
                 {/* Messages Stream Container */}
-                <div className="p-3.5 rounded-xl border border-neutral-200 bg-[#fcfcfb] max-h-[340px] overflow-y-auto space-y-3">
+                <div className="p-3.5 rounded-xl border border-[#E2E2DF] bg-[#fcfcfb] max-h-[340px] overflow-y-auto space-y-3">
                   {chatMessages.length === 0 ? (
-                    <div className="py-12 text-center text-neutral-400">
+                    <div className="py-12 text-center text-[#A8A6A1]">
                       <MessageSquare className="w-8 h-8 mx-auto mb-2 opacity-50" />
                       <p className="text-xs">暂无历史聊天记录</p>
                     </div>
@@ -955,8 +955,8 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                       if (isSystem) {
                         return (
                           <div key={msg.id} className="flex justify-center my-1.5">
-                            <div className="bg-neutral-200/90 text-neutral-700 px-3 py-1 rounded-full text-[10.5px] flex items-center gap-1.5 border border-neutral-300 max-w-[90%] text-center">
-                              <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                            <div className="bg-[#E2E2DF]/90 text-[#5A5854] px-3 py-1 rounded-full text-[10.5px] flex items-center gap-1.5 border border-[#D3D1CB] max-w-[90%] text-center">
+                              <ShieldCheck className="w-3.5 h-3.5 text-[#244c35] shrink-0" />
                               <span>{msg.text}</span>
                             </div>
                           </div>
@@ -972,18 +972,18 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                           <div
                             className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 shadow-2xs ${
                               msg.senderRole === 'rider'
-                                ? 'bg-sky-600 text-white'
+                                ? 'bg-[#1a4d88] text-white'
                                 : msg.senderRole === 'merchant'
-                                ? 'bg-neutral-800 text-white'
+                                ? 'bg-[#37352F] text-white'
                                 : msg.senderRole === 'platform'
-                                ? 'bg-purple-600 text-white'
-                                : 'bg-emerald-600 text-white'
+                                ? 'bg-[#3f4a5b] text-white'
+                                : 'bg-[#2b593f] text-white'
                             }`}
                           >
                             {msg.senderRole === 'rider' ? (
                               <Bike className="w-4 h-4" />
                             ) : msg.senderRole === 'merchant' ? (
-                              <Store className="w-4 h-4 text-amber-400" />
+                              <Store className="w-4 h-4 text-[#c99b3a]" />
                             ) : msg.senderRole === 'platform' ? (
                               <ShieldCheck className="w-4 h-4" />
                             ) : (
@@ -993,9 +993,9 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
 
                           {/* Message Content */}
                           <div className={`max-w-[78%] flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
-                            <div className="flex items-center gap-1.5 mb-0.5 px-0.5 text-[10.5px] text-neutral-500">
+                            <div className="flex items-center gap-1.5 mb-0.5 px-0.5 text-[10.5px] text-[#8A9096]">
                               <span className="font-medium">{msg.senderName}</span>
-                              <span className="font-mono text-[9.5px]">{msg.time}</span>
+                              <span className="tabular-nums text-[9.5px]">{msg.time}</span>
                             </div>
 
                             {msg.type === 'voice' ? (
@@ -1004,14 +1004,14 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                                 onClick={() => togglePlayVoice(msg.id)}
                                 className={`p-2.5 rounded-2xl flex items-center gap-2 cursor-pointer transition ${
                                   isMe
-                                    ? 'bg-[#201f1d] text-white rounded-tr-xs'
-                                    : 'bg-white text-neutral-900 border border-neutral-200 shadow-2xs rounded-tl-xs'
+                                    ? 'bg-[#1a1a17] text-white rounded-tr-xs'
+                                    : 'bg-white text-[#111827] border border-[#E2E2DF] shadow-2xs rounded-tl-xs'
                                 }`}
                               >
                                 {playingVoiceId === msg.id ? (
-                                  <Volume2 className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
+                                  <Volume2 className="w-3.5 h-3.5 text-[#7fae76] animate-pulse" />
                                 ) : (
-                                  <VolumeX className="w-3.5 h-3.5 text-neutral-400" />
+                                  <VolumeX className="w-3.5 h-3.5 text-[#A8A6A1]" />
                                 )}
                                 <div className="flex items-center gap-0.5 h-3">
                                   {(msg.voiceWaveform || [20, 60, 90, 40, 80, 50, 70]).map((h, i) => (
@@ -1019,10 +1019,10 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                                       key={i}
                                       className={`w-0.5 rounded-full ${
                                         playingVoiceId === msg.id
-                                          ? 'bg-emerald-400 animate-bounce'
+                                          ? 'bg-[#7fae76] animate-bounce'
                                           : isMe
-                                          ? 'bg-neutral-400'
-                                          : 'bg-neutral-300'
+                                          ? 'bg-[#A8A6A1]'
+                                          : 'bg-[#D3D1CB]'
                                       }`}
                                       style={{
                                         height: `${Math.max(4, (h / 100) * 12)}px`,
@@ -1031,14 +1031,14 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                                     />
                                   ))}
                                 </div>
-                                <span className="text-[10px] font-mono">{msg.voiceDuration || 4}"</span>
+                                <span className="text-[10px] tabular-nums">{msg.voiceDuration || 4}"</span>
                               </button>
                             ) : (
                               <div
                                 className={`px-3.5 py-2 rounded-2xl text-xs leading-relaxed shadow-2xs ${
                                   isMe
-                                    ? 'bg-[#201f1d] text-white rounded-tr-xs'
-                                    : 'bg-white text-neutral-900 border border-neutral-200 rounded-tl-xs'
+                                    ? 'bg-[#1a1a17] text-white rounded-tr-xs'
+                                    : 'bg-white text-[#111827] border border-[#E2E2DF] rounded-tl-xs'
                                 }`}
                               >
                                 {msg.text}
@@ -1046,7 +1046,7 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                             )}
 
                             {msg.voiceTranscribed && (
-                              <div className="text-[10px] text-neutral-500 mt-0.5 italic px-1">
+                              <div className="text-[10px] text-[#8A9096] mt-0.5 italic px-1">
                                 转写: {msg.voiceTranscribed}
                               </div>
                             )}
@@ -1060,7 +1060,7 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
 
                 {/* Quick Phrases */}
                 <div className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar py-1">
-                  <span className="text-[10.5px] font-bold text-neutral-500 shrink-0">快捷:</span>
+                  <span className="text-[10.5px] font-bold text-[#8A9096] shrink-0">快捷:</span>
                   {[
                     '已将餐品安全放置于前台',
                     '餐品封条完好，请放心享用',
@@ -1071,7 +1071,7 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                       key={pIdx}
                       type="button"
                       onClick={() => handleSendChatMessage(phrase)}
-                      className="px-2.5 py-1 rounded-full bg-neutral-100 hover:bg-neutral-200 border border-neutral-200 text-neutral-700 text-[11px] whitespace-nowrap transition-colors cursor-pointer shrink-0"
+                      className="px-2.5 py-1 rounded-full bg-[#F6F6F4] hover:bg-[#E2E2DF] border border-[#E2E2DF] text-[#5A5854] text-[11px] whitespace-nowrap transition-colors cursor-pointer shrink-0"
                     >
                       {phrase}
                     </button>
@@ -1091,15 +1091,15 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                       }
                     }}
                     placeholder="输入留言 / 存证说明，回车即刻发送至云端..."
-                    className="flex-1 px-3.5 py-2 rounded-xl border border-neutral-300 focus:border-neutral-900 focus:outline-none text-xs text-neutral-900 bg-neutral-50/50"
+                    className="flex-1 px-3.5 py-2 rounded-xl border border-[#D3D1CB] focus:border-[#111827] focus:outline-none text-xs text-[#111827] bg-[#FCFCFB]/50"
                   />
                   <button
                     type="button"
                     onClick={() => handleSendChatMessage()}
                     disabled={!chatInputText.trim()}
-                    className="px-4 py-2 bg-[#201f1d] hover:bg-neutral-800 disabled:opacity-40 text-white rounded-xl font-bold text-xs flex items-center gap-1.5 transition shadow-xs cursor-pointer active:scale-95 shrink-0"
+                    className="px-4 py-2 bg-[#1a1a17] hover:bg-[#37352F] disabled:opacity-40 text-white rounded-xl font-bold text-xs flex items-center gap-1.5 transition shadow-xs cursor-pointer active:scale-95 shrink-0"
                   >
-                    <Send className="w-3.5 h-3.5 text-emerald-400" />
+                    <Send className="w-3.5 h-3.5 text-[#7fae76]" />
                     <span>发送</span>
                   </button>
                 </div>
@@ -1111,15 +1111,15 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
               <div className="space-y-4 animate-in fade-in duration-fast text-xs">
                 {/* Proof Photos Grid */}
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-xs text-[#1a1c1b] flex items-center gap-1.5">
-                    <Camera className="w-4 h-4 text-emerald-700" />
+                  <h4 className="font-bold text-xs text-[#111827] flex items-center gap-1.5">
+                    <Camera className="w-4 h-4 text-[#244c35]" />
                     <span>妥投现场照片与温控封条核验证明</span>
                   </h4>
 
                   <button
                     type="button"
                     onClick={handleMockTakePhoto}
-                    className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs active:scale-98"
+                    className="px-3 py-1.5 bg-[#2b593f] hover:bg-[#244c35] text-white rounded-xl font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs active:scale-98"
                   >
                     <Camera className="w-3.5 h-3.5" />
                     <span>现场补拍 / 重新拍照</span>
@@ -1130,10 +1130,10 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                   {proofPhotos.map((photo) => (
                     <div
                       key={photo.id}
-                      className="bg-[#fafaf8] rounded-xl border border-[#e6e6e4] overflow-hidden shadow-2xs flex flex-col"
+                      className="bg-[#fcfcfb] rounded-xl border border-[#e2e2df] overflow-hidden shadow-2xs flex flex-col"
                     >
                       {/* Image Preview with Watermark Overlay */}
-                      <div className="relative aspect-16/10 bg-neutral-900 overflow-hidden group">
+                      <div className="relative aspect-16/10 bg-[#111827] overflow-hidden group">
                         <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                           src={photo.photoUrl}
                           alt="送达拍照存证"
@@ -1141,16 +1141,16 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                         />
 
                         {/* Watermark badge overlay */}
-                        <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-white font-mono text-[10px] space-y-0.5">
+                        <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-white tabular-nums text-[10px] space-y-0.5">
                           <div className="flex items-center justify-between">
-                            <span className="text-emerald-400 font-bold">● 妥投拍摄存证</span>
+                            <span className="text-[#7fae76] font-bold">● 妥投拍摄存证</span>
                             <span>{photo.takenAt}</span>
                           </div>
                           <div className="truncate text-white/90">{photo.locationText}</div>
                         </div>
 
-                        <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-xs text-white text-[9.5px] font-mono flex items-center gap-1 border border-white/20">
-                          <ShieldCheck className="w-3 h-3 text-emerald-400" />
+                        <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-xs text-white text-[9.5px] tabular-nums flex items-center gap-1 border border-white/20">
+                          <ShieldCheck className="w-3 h-3 text-[#7fae76]" />
                           <span>防篡改上链</span>
                         </div>
                       </div>
@@ -1158,30 +1158,30 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                       {/* Photo Metadata Details */}
                       <div className="p-3 space-y-2 text-[11px]">
                         <div className="flex items-center justify-between">
-                          <span className="text-neutral-500">保温箱测温:</span>
-                          <span className="font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
+                          <span className="text-[#8A9096]">保温箱测温:</span>
+                          <span className="tabular-nums font-bold text-[#244c35] bg-[#edf3ec] px-2 py-0.5 rounded border border-[#c4dcbc] flex items-center gap-1">
                             <Thermometer className="w-3 h-3" />
                             {photo.temperatureRecorded}℃ (锁鲜达标)
                           </span>
                         </div>
 
                         <div className="flex items-center justify-between">
-                          <span className="text-neutral-500">防开拆封条:</span>
-                          <span className="font-bold text-neutral-800 flex items-center gap-1">
-                            <FileCheck className="w-3.5 h-3.5 text-emerald-600" />
+                          <span className="text-[#8A9096]">防开拆封条:</span>
+                          <span className="font-bold text-[#37352F] flex items-center gap-1">
+                            <FileCheck className="w-3.5 h-3.5 text-[#2b593f]" />
                             完好无损 (Intact)
                           </span>
                         </div>
 
                         <div className="flex items-center justify-between">
-                          <span className="text-neutral-500">拍照经手人:</span>
-                          <span className="text-neutral-800 font-medium">{photo.uploader}</span>
+                          <span className="text-[#8A9096]">拍照经手人:</span>
+                          <span className="text-[#37352F] font-medium">{photo.uploader}</span>
                         </div>
 
                         {photo.cloudFileId && (
-                          <div className="pt-1.5 border-t border-neutral-200 flex items-center justify-between text-[10px] text-neutral-400 font-mono">
+                          <div className="pt-1.5 border-t border-[#E2E2DF] flex items-center justify-between text-[10px] text-[#A8A6A1] tabular-nums">
                             <span className="truncate max-w-[200px]">{photo.cloudFileId}</span>
-                            <span className="text-emerald-600 font-bold">TCB 已存储</span>
+                            <span className="text-[#2b593f] font-bold">TCB 已存储</span>
                           </div>
                         )}
                       </div>
@@ -1195,17 +1195,17 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
             {activeTab === 'cloud' && (
               <div className="space-y-4 animate-in fade-in duration-fast text-xs">
                 {/* Cloud Function Status Card */}
-                <div className="bg-[#fafaf8] p-4 rounded-xl border border-[#e6e6e4] space-y-3">
+                <div className="bg-[#fcfcfb] p-4 rounded-xl border border-[#e2e2df] space-y-3">
                   <div className="flex items-center justify-between border-b border-[#efefed] pb-2.5">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold">
+                      <div className="w-8 h-8 rounded-xl bg-[#1a4d88] text-white flex items-center justify-center font-bold">
                         <Cloud className="w-4 h-4" />
                       </div>
                       <div>
-                        <h4 className="font-bold text-sm text-[#1a1c1b]">
-                          云函数名称: <span className="font-mono text-sky-800">{TCB_FUNCTION_NAMES.RIDER_SETTLEMENT_TRACE}</span>
+                        <h4 className="font-bold text-sm text-[#111827]">
+                          云函数名称: <span className="tabular-nums text-[#143c68]">{TCB_FUNCTION_NAMES.RIDER_SETTLEMENT_TRACE}</span>
                         </h4>
-                        <p className="text-[10.5px] text-[#787774]">
+                        <p className="text-[10.5px] text-[#71767b]">
                           腾讯云开发 CloudBase 全自动存证云函数，承载履约轨迹、聊天记录、送达拍照全维聚合
                         </p>
                       </div>
@@ -1215,7 +1215,7 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                       type="button"
                       onClick={handleTriggerCloudSync}
                       disabled={isSyncingCloud}
-                      className="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white rounded-xl font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
+                      className="px-3 py-1.5 bg-[#1a4d88] hover:bg-[#174578] disabled:opacity-50 text-white rounded-xl font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
                     >
                       <UploadCloud className="w-3.5 h-3.5" />
                       <span>{isSyncingCloud ? '正在执行云函数...' : '触发云函数调用'}</span>
@@ -1223,28 +1223,28 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-                    <div className="bg-white p-2.5 rounded-lg border border-neutral-200 space-y-0.5">
-                      <span className="text-[10px] text-neutral-500">云端集合</span>
-                      <p className="font-mono font-bold text-xs text-neutral-900">obsidian_settled_deliveries</p>
+                    <div className="bg-white p-2.5 rounded-lg border border-[#E2E2DF] space-y-0.5">
+                      <span className="text-[10px] text-[#8A9096]">云端集合</span>
+                      <p className="tabular-nums font-bold text-xs text-[#111827]">obsidian_settled_deliveries</p>
                     </div>
-                    <div className="bg-white p-2.5 rounded-lg border border-neutral-200 space-y-0.5">
-                      <span className="text-[10px] text-neutral-500">同步状态</span>
-                      <p className="font-mono font-bold text-xs text-emerald-700">● 已同步完成</p>
+                    <div className="bg-white p-2.5 rounded-lg border border-[#E2E2DF] space-y-0.5">
+                      <span className="text-[10px] text-[#8A9096]">同步状态</span>
+                      <p className="tabular-nums font-bold text-xs text-[#244c35]">● 已同步完成</p>
                     </div>
-                    <div className="bg-white p-2.5 rounded-lg border border-neutral-200 space-y-0.5">
-                      <span className="text-[10px] text-neutral-500">最后同步时间</span>
-                      <p className="font-mono font-bold text-xs text-neutral-900">{cloudSyncResult.syncedAt || '刚刚'}</p>
+                    <div className="bg-white p-2.5 rounded-lg border border-[#E2E2DF] space-y-0.5">
+                      <span className="text-[10px] text-[#8A9096]">最后同步时间</span>
+                      <p className="tabular-nums font-bold text-xs text-[#111827]">{cloudSyncResult.syncedAt || '刚刚'}</p>
                     </div>
-                    <div className="bg-white p-2.5 rounded-lg border border-neutral-200 space-y-0.5">
-                      <span className="text-[10px] text-neutral-500">云端文档 Doc ID</span>
-                      <p className="font-mono font-bold text-[11px] text-sky-800 truncate">{cloudSyncResult.docId || `doc-${cleanOrderNo}`}</p>
+                    <div className="bg-white p-2.5 rounded-lg border border-[#E2E2DF] space-y-0.5">
+                      <span className="text-[10px] text-[#8A9096]">云端文档 Doc ID</span>
+                      <p className="tabular-nums font-bold text-[11px] text-[#143c68] truncate">{cloudSyncResult.docId || `doc-${cleanOrderNo}`}</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Cloud Data JSON Payload Inspection */}
-                <div className="bg-[#1e1e1e] text-emerald-400 p-4 rounded-xl font-mono text-[11px] space-y-2 overflow-x-auto shadow-inner">
-                  <div className="flex items-center justify-between text-neutral-400 border-b border-neutral-700 pb-1.5 text-[10px]">
+                <div className="bg-[#1e1e1e] text-[#7fae76] p-4 rounded-xl tabular-nums text-[11px] space-y-2 overflow-x-auto shadow-inner">
+                  <div className="flex items-center justify-between text-[#A8A6A1] border-b border-[#5A5854] pb-1.5 text-[10px]">
                     <span>// CLOUDBASE TRACE RECORD PAYLOAD</span>
                     <span>JSON ENCRYPTED</span>
                   </div>
@@ -1286,9 +1286,9 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
           </div>
 
           {/* 4. Modal Footer Bar */}
-          <div className="bg-[#f7f7f5] px-4 sm:px-6 py-3 border-t border-[#e6e6e4] flex items-center justify-between shrink-0 text-xs">
-            <div className="flex items-center gap-2 text-neutral-600 text-[11px]">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+          <div className="bg-[#f7f7f5] px-4 sm:px-6 py-3 border-t border-[#e2e2df] flex items-center justify-between shrink-0 text-xs">
+            <div className="flex items-center gap-2 text-[#71767B] text-[11px]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#2b593f]" />
               <span>全链路信息与照片已本地归档（演示：当前未链接腾讯云 CloudBase，云通道未启用）</span>
             </div>
 
@@ -1296,7 +1296,7 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
               <button
                 type="button"
                 onClick={handleTriggerCloudSync}
-                className="px-3.5 py-1.5 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-100 text-neutral-800 font-bold transition cursor-pointer shadow-2xs"
+                className="px-3.5 py-1.5 rounded-xl border border-[#D3D1CB] bg-white hover:bg-[#F6F6F4] text-[#37352F] font-bold transition cursor-pointer shadow-2xs"
               >
                 云函数重新同步
               </button>
@@ -1304,7 +1304,7 @@ export const RiderSettledOrderDetailModal: React.FC<RiderSettledOrderDetailModal
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-1.5 rounded-xl bg-[#201f1d] hover:bg-neutral-800 text-white font-bold transition cursor-pointer shadow-xs"
+                className="px-4 py-1.5 rounded-xl bg-[#1a1a17] hover:bg-[#37352F] text-white font-bold transition cursor-pointer shadow-xs"
               >
                 关闭
               </button>

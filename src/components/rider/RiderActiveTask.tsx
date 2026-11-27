@@ -170,13 +170,13 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
           showToast={showToast}
         />
 
-        <div className="bg-white rounded-[3px] p-8 sm:p-12 text-center border border-[#e6e6e4] space-y-4 shadow-2xs">
+        <div className="bg-white rounded-[3px] p-8 sm:p-12 text-center border border-[#e2e2df] space-y-4 shadow-2xs">
           <div className="w-14 h-14 bg-[#edf3ec] rounded-full flex items-center justify-center mx-auto text-[#2b593f]">
             <Bike className="w-8 h-8" />
           </div>
           <div className="space-y-1">
             <h4 className="font-bold text-base text-[#37352f]">暂无进行中的专送任务</h4>
-            <p className="text-xs text-[#787774]">
+            <p className="text-xs text-[#71767b]">
               流动餐车站台周围有高额补贴订单等待接单，点击下方按钮立即开始顺路接单
             </p>
           </div>
@@ -185,7 +185,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
             <button
               type="button"
               onClick={() => onJumpToTab?.('pool')}
-              className="px-5 py-2.5 bg-[#37352f] hover:bg-[#201f1d] active:scale-98 text-white rounded-[3px] font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-md transition"
+              className="px-5 py-2.5 bg-[#37352f] hover:bg-[#1a1a17] active:scale-98 text-white rounded-[3px] font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-md transition"
             >
               <Zap className="w-4 h-4 text-[#fde047]" />
               <span>进入极速抢单大厅</span>
@@ -206,33 +206,33 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
           <button
             type="button"
             onClick={() => setIsIoTOpen(true)}
-            className="p-3 bg-white hover:bg-[#fbfbfa] border border-[#e6e6e4] rounded-[3px] flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-2xs font-bold text-[#37352f]"
+            className="p-3 bg-white hover:bg-[#fcfcfb] border border-[#e2e2df] rounded-[3px] flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-2xs font-bold text-[#37352f]"
           >
-            <Thermometer className="w-4 h-4 text-orange-500" />
+            <Thermometer className="w-4 h-4 text-[#c26d00]" />
             <span>智能温控箱 ({iotState.hotZoneTemp}℃)</span>
           </button>
           <button
             type="button"
             onClick={() => setIsVoiceOpen(true)}
-            className="p-3 bg-white hover:bg-[#fbfbfa] border border-[#e6e6e4] rounded-[3px] flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-2xs font-bold text-[#37352f]"
+            className="p-3 bg-white hover:bg-[#fcfcfb] border border-[#e2e2df] rounded-[3px] flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-2xs font-bold text-[#37352f]"
           >
-            <Mic className="w-4 h-4 text-emerald-600" />
+            <Mic className="w-4 h-4 text-[#2b593f]" />
             <span>免提语音助手</span>
           </button>
           <button
             type="button"
             onClick={() => setIsQuestOpen(true)}
-            className="p-3 bg-white hover:bg-[#fbfbfa] border border-[#e6e6e4] rounded-[3px] flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-2xs font-bold text-[#37352f]"
+            className="p-3 bg-white hover:bg-[#fcfcfb] border border-[#e2e2df] rounded-[3px] flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-2xs font-bold text-[#37352f]"
           >
-            <Award className="w-4 h-4 text-yellow-500" />
+            <Award className="w-4 h-4 text-[#c26d00]" />
             <span>骑士荣誉 (LV.{levelInfo.levelGrade})</span>
           </button>
           <button
             type="button"
             onClick={() => setIsHistoryOpen(true)}
-            className="p-3 bg-white hover:bg-[#fbfbfa] border border-[#e6e6e4] rounded-[3px] flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-2xs font-bold text-[#37352f]"
+            className="p-3 bg-white hover:bg-[#fcfcfb] border border-[#e2e2df] rounded-[3px] flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-2xs font-bold text-[#37352f]"
           >
-            <History className="w-4 h-4 text-cyan-600" />
+            <History className="w-4 h-4 text-[#1a4d88]" />
             <span>今日战绩 ({historyList.length}单)</span>
           </button>
         </div>
@@ -374,26 +374,26 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
             <span className="font-bold text-[#8f6412] shrink-0 whitespace-nowrap">报备已生效:</span>
             <span className="text-[#8f6412] truncate">{activeExceptionNote}</span>
           </div>
-          <span className="text-[10.5px] font-mono bg-[#fbf3db] text-[#8f6412] px-2 py-0.5 rounded border border-[#ecd9a8] shrink-0 font-medium whitespace-nowrap">
+          <span className="text-[10.5px] tabular-nums bg-[#fbf3db] text-[#8f6412] px-2 py-0.5 rounded border border-[#ecd9a8] shrink-0 font-medium whitespace-nowrap">
             免责顺延中
           </span>
         </div>
       )}
 
       {/* 3. Streamlined Auxiliary Tools Bar */}
-      <div className="bg-white p-2 rounded-[3px] border border-[#e6e6e4] flex items-center justify-between gap-2 shadow-2xs overflow-x-auto">
+      <div className="bg-white p-2 rounded-[3px] border border-[#e2e2df] flex items-center justify-between gap-2 shadow-2xs overflow-x-auto">
         <div className="flex items-center gap-1.5 shrink-0">
           {/* 取件码快捷入口 */}
           {isPickupPhase && (
             <button
               type="button"
               onClick={() => setIsPickupCodeModalOpen(true)}
-              className="px-2.5 py-1 bg-amber-50 hover:bg-amber-100 border border-amber-300 rounded-[2px] flex items-center gap-1.5 cursor-pointer text-amber-900 transition-colors whitespace-nowrap shrink-0 shadow-xs font-bold"
+              className="px-2.5 py-1 bg-[#fdf6e3] hover:bg-[#f7e9c9] border border-[#dcbd7e] rounded-[2px] flex items-center gap-1.5 cursor-pointer text-[#6b3900] transition-colors whitespace-nowrap shrink-0 shadow-xs font-bold"
               title="向餐车主厨出示取件核销码"
             >
-              <KeyRound className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+              <KeyRound className="w-3.5 h-3.5 text-[#a85b00] shrink-0" />
               <span className="text-[11px]">取件码</span>
-              <span className="font-mono text-[11px] bg-amber-200/80 px-1.5 py-0.2 rounded text-amber-950 font-black">
+              <span className="tabular-nums text-[11px] bg-[#ecd9a8]/80 px-1.5 py-0.2 rounded text-[#5e3200] font-black">
                 {getOrGeneratePickupCode(activeOrder.orderNo, activeOrder.pickupCode)}
               </span>
             </button>
@@ -402,18 +402,18 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
           <button
             type="button"
             onClick={() => setIsIoTOpen(true)}
-            className="px-2.5 py-1 bg-[#fafafa] hover:bg-[#f1f1ef] border border-[#e6e6e4] rounded-[2px] flex items-center gap-1.5 cursor-pointer text-[#37352f] transition-colors whitespace-nowrap shrink-0"
+            className="px-2.5 py-1 bg-[#fafafa] hover:bg-[#f6f6f4] border border-[#e2e2df] rounded-[2px] flex items-center gap-1.5 cursor-pointer text-[#37352f] transition-colors whitespace-nowrap shrink-0"
             title="查看智能恒温箱"
           >
             <Thermometer className="w-3.5 h-3.5 text-[#d9730d] shrink-0" />
             <span className="font-medium text-[11px]">温控箱</span>
-            <span className="font-mono font-bold text-[11px] text-[#8f6412]">{iotState.hotZoneTemp}℃</span>
+            <span className="tabular-nums font-bold text-[11px] text-[#8f6412]">{iotState.hotZoneTemp}℃</span>
           </button>
 
           <button
             type="button"
             onClick={() => setIsVoiceOpen(true)}
-            className="px-2.5 py-1 bg-[#fafafa] hover:bg-[#f1f1ef] border border-[#e6e6e4] rounded-[2px] flex items-center gap-1.5 cursor-pointer text-[#37352f] transition-colors whitespace-nowrap shrink-0"
+            className="px-2.5 py-1 bg-[#fafafa] hover:bg-[#f6f6f4] border border-[#e2e2df] rounded-[2px] flex items-center gap-1.5 cursor-pointer text-[#37352f] transition-colors whitespace-nowrap shrink-0"
             title="免提语音指令"
           >
             <Mic className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />
@@ -423,7 +423,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
           <button
             type="button"
             onClick={() => setIsExceptionOpen(true)}
-            className="px-2.5 py-1 bg-[#fafafa] hover:bg-[#fdf8f0] hover:border-[#f3e5ce] border border-[#e6e6e4] rounded-[2px] flex items-center gap-1.5 cursor-pointer text-[#8f6412] transition-colors whitespace-nowrap shrink-0"
+            className="px-2.5 py-1 bg-[#fafafa] hover:bg-[#fdf8f0] hover:border-[#f3e5ce] border border-[#e2e2df] rounded-[2px] flex items-center gap-1.5 cursor-pointer text-[#8f6412] transition-colors whitespace-nowrap shrink-0"
             title="异常申诉与延时报备"
           >
             <AlertTriangle className="w-3.5 h-3.5 text-[#d9730d] shrink-0" />
@@ -445,7 +445,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
           <button
             type="button"
             onClick={() => setIsQuestOpen(true)}
-            className="px-2 py-1 text-[11px] text-[#787774] hover:text-[#37352f] flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+            className="px-2 py-1 text-[11px] text-[#71767b] hover:text-[#37352f] flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
           >
             <Award className="w-3.5 h-3.5 text-[#8f6412] shrink-0" />
             <span>LV.{levelInfo.levelGrade}</span>
@@ -454,7 +454,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
           <button
             type="button"
             onClick={() => setIsHistoryOpen(true)}
-            className="px-2 py-1 text-[11px] text-[#787774] hover:text-[#37352f] flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+            className="px-2 py-1 text-[11px] text-[#71767b] hover:text-[#37352f] flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
           >
             <History className="w-3.5 h-3.5 text-[#2383e2] shrink-0" />
             <span>今日 {historyList.length} 单</span>
@@ -467,11 +467,11 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
         <div className="max-w-5xl mx-auto">
           {/* Collapsible Full Closed-Loop Drawer Panel */}
           {isClosedLoopOpen && (
-            <div className="p-3 sm:p-3.5 bg-[#fafafa] border-b border-[#e6e6e4] max-h-[65vh] overflow-y-auto space-y-2.5 animate-in slide-in-from-bottom duration-normal">
+            <div className="p-3 sm:p-3.5 bg-[#fafafa] border-b border-[#e2e2df] max-h-[65vh] overflow-y-auto space-y-2.5 animate-in slide-in-from-bottom duration-normal">
               {/* Header with Step Flow Indicator */}
-              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#e6e6e4]">
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#e2e2df]">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-mono font-bold text-xs text-[#37352f] bg-[#efefed] px-2 py-0.5 rounded-[2px]">
+                  <span className="tabular-nums font-bold text-xs text-[#37352f] bg-[#efefed] px-2 py-0.5 rounded-[2px]">
                     {activeOrder.orderNo}
                   </span>
                   <span className="font-bold text-xs text-[#37352f]">专送履约闭环三步流</span>
@@ -486,7 +486,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsClosedLoopOpen(false)}
-                  className="px-2 py-1 hover:bg-[#e6e6e4] rounded-[2px] text-[#787774] hover:text-[#37352f] transition-colors cursor-pointer flex items-center gap-1 text-[11px] font-medium"
+                  className="px-2 py-1 hover:bg-[#e2e2df] rounded-[2px] text-[#71767b] hover:text-[#37352f] transition-colors cursor-pointer flex items-center gap-1 text-[11px] font-medium"
                 >
                   <span>收起</span>
                   <ChevronDown className="w-3.5 h-3.5" />
@@ -499,7 +499,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                 <div className={`p-2.5 rounded-[3px] border transition flex flex-col justify-between ${
                   isPickupPhase
                     ? 'bg-white border-[#2b593f] ring-1 ring-[#2b593f]/20 shadow-xs'
-                    : 'bg-[#fcfcfc] border-[#e6e6e4] opacity-85'
+                    : 'bg-[#fcfcfc] border-[#e2e2df] opacity-85'
                 }`}>
                   <div>
                     <div className="flex items-center justify-between gap-1 mb-1.5">
@@ -508,7 +508,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                       }`}>
                         1. 餐车取餐
                       </span>
-                      <span className="text-[10.5px] font-mono text-[#787774]">距您 {activeOrder.truckDistanceMeters}m</span>
+                      <span className="text-[10.5px] tabular-nums text-[#71767b]">距您 {activeOrder.truckDistanceMeters}m</span>
                     </div>
                     <div className="font-bold text-xs text-[#37352f] truncate">{activeOrder.truckName}</div>
                     <div className="text-[11px] text-[#5a5854] truncate flex items-center gap-1 mt-0.5">
@@ -516,32 +516,32 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                       <span className="truncate">{activeOrder.truckAddress}</span>
                     </div>
                     {/* 取件码与取餐格 */}
-                    <div className="mt-1.5 p-1.5 bg-amber-50/80 border border-amber-200/80 rounded-[2px] flex items-center justify-between">
+                    <div className="mt-1.5 p-1.5 bg-[#fdf6e3]/80 border border-[#ecd9a8]/80 rounded-[2px] flex items-center justify-between">
                       <div className="flex items-center gap-1">
-                        <KeyRound className="w-3 h-3 text-amber-600 shrink-0" />
-                        <span className="text-[10px] text-amber-800 font-medium">取件码:</span>
-                        <span className="font-mono font-bold text-xs text-amber-950">
+                        <KeyRound className="w-3 h-3 text-[#a85b00] shrink-0" />
+                        <span className="text-[10px] text-[#7a4200] font-medium">取件码:</span>
+                        <span className="tabular-nums font-bold text-xs text-[#5e3200]">
                           {getOrGeneratePickupCode(activeOrder.orderNo, activeOrder.pickupCode)}
                         </span>
                       </div>
-                      <span className="text-[10px] font-mono text-amber-900 bg-amber-200/60 px-1 py-0.2 rounded">
+                      <span className="text-[10px] tabular-nums text-[#6b3900] bg-[#ecd9a8]/60 px-1 py-0.2 rounded">
                         {getPickupShelfCode(activeOrder.id || activeOrder.orderNo, activeOrder.pickupShelfCode)}
                       </span>
                     </div>
 
                     {currentKds && (
-                      <div className="mt-1 text-[10px] bg-[#fbf3db] text-[#8f6412] border border-[#ecd9a8] px-1.5 py-0.5 rounded font-mono font-medium truncate">
+                      <div className="mt-1 text-[10px] bg-[#fbf3db] text-[#8f6412] border border-[#ecd9a8] px-1.5 py-0.5 rounded tabular-nums font-medium truncate">
                         {currentKds.pickupShelfCode} · {currentKds.statusText}
                       </div>
                     )}
                   </div>
 
-                  <div className="mt-2.5 pt-2 border-t border-[#f1f1ef] flex items-center gap-1.5">
+                  <div className="mt-2.5 pt-2 border-t border-[#f6f6f4] flex items-center gap-1.5">
                     {isPickupPhase && (
                       <button
                         type="button"
                         onClick={() => setIsPickupCodeModalOpen(true)}
-                        className="py-1 px-2 bg-amber-500 hover:bg-amber-600 text-white rounded-[2px] font-bold text-[11px] flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap shrink-0 shadow-xs"
+                        className="py-1 px-2 bg-[#c26d00] hover:bg-[#a85b00] text-white rounded-[2px] font-bold text-[11px] flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap shrink-0 shadow-xs"
                       >
                         <Barcode className="w-3 h-3 shrink-0" />
                         <span>出示取件码</span>
@@ -558,7 +558,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                           distanceMeters: activeOrder.truckDistanceMeters
                         });
                       }}
-                      className="flex-1 py-1 px-1.5 bg-[#37352f] hover:bg-[#201f1d] text-white rounded-[2px] font-semibold text-[11px] flex items-center justify-center gap-1 cursor-pointer transition whitespace-nowrap"
+                      className="flex-1 py-1 px-1.5 bg-[#37352f] hover:bg-[#1a1a17] text-white rounded-[2px] font-semibold text-[11px] flex items-center justify-center gap-1 cursor-pointer transition whitespace-nowrap"
                     >
                       <Navigation className="w-3 h-3 text-[#fde047] shrink-0" />
                       <span>导航至餐车</span>
@@ -584,7 +584,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                 <div className={`p-2.5 rounded-[3px] border transition flex flex-col justify-between ${
                   !isPickupPhase
                     ? 'bg-white border-[#2b593f] ring-1 ring-[#2b593f]/20 shadow-xs'
-                    : 'bg-[#fcfcfc] border-[#e6e6e4]'
+                    : 'bg-[#fcfcfc] border-[#e2e2df]'
                 }`}>
                   <div>
                     <div className="flex items-center justify-between gap-1 mb-1.5">
@@ -593,7 +593,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                       }`}>
                         2. 配送核验
                       </span>
-                      <span className="text-[10.5px] text-[#787774]">
+                      <span className="text-[10.5px] text-[#71767b]">
                         已核 <strong className="text-[#2b593f]">{activeOrder.items.filter((it) => it.checked).length}</strong>/{activeOrder.items.length}
                       </span>
                     </div>
@@ -604,20 +604,20 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                           key={idx}
                           onClick={() => onToggleItemCheck(activeOrder.id, idx)}
                           className={`p-1 px-1.5 rounded-[2px] flex items-center justify-between cursor-pointer border text-[11px] transition-colors ${
-                            it.checked ? 'bg-[#f7fbf8] border-[#c4dcbc]' : 'bg-[#fafafa] border-[#e6e6e4] hover:border-[#b4b3ae]'
+                            it.checked ? 'bg-[#f7fbf8] border-[#c4dcbc]' : 'bg-[#fafafa] border-[#e2e2df] hover:border-[#b4b3ae]'
                           }`}
                         >
                           <span className={`truncate ${it.checked ? 'font-bold text-[#2b593f]' : 'text-[#37352f]'}`}>
                             {it.checked ? '✓ ' : '○ '}{it.name}
                           </span>
-                          <span className="font-mono font-bold text-[#37352f] shrink-0 pl-1">x{it.quantity}</span>
+                          <span className="tabular-nums font-bold text-[#37352f] shrink-0 pl-1">x{it.quantity}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="mt-2 pt-2 border-t border-[#f1f1ef] flex items-center justify-between text-[10.5px]">
-                    <span className="text-[#8f6412] flex items-center gap-1 font-mono font-semibold">
+                  <div className="mt-2 pt-2 border-t border-[#f6f6f4] flex items-center justify-between text-[10.5px]">
+                    <span className="text-[#8f6412] flex items-center gap-1 tabular-nums font-semibold">
                       <Thermometer className="w-3 h-3 text-[#d9730d]" />
                       <span>{iotState.hotZoneTemp}℃ 恒温</span>
                     </span>
@@ -642,7 +642,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                 <div className={`p-2.5 rounded-[3px] border transition flex flex-col justify-between ${
                   !isPickupPhase
                     ? 'bg-white border-[#2b593f] ring-1 ring-[#2b593f]/20 shadow-xs'
-                    : 'bg-[#fcfcfc] border-[#e6e6e4] opacity-85'
+                    : 'bg-[#fcfcfc] border-[#e2e2df] opacity-85'
                 }`}>
                   <div>
                     <div className="flex items-center justify-between gap-1 mb-1.5">
@@ -651,12 +651,12 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                       }`}>
                         3. 妥投送达
                       </span>
-                      <span className="text-[10.5px] font-mono text-[#2b593f] font-semibold">{activeOrder.addressDistanceKm}km</span>
+                      <span className="text-[10.5px] tabular-nums text-[#2b593f] font-semibold">{activeOrder.addressDistanceKm}km</span>
                     </div>
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="font-bold text-xs text-[#37352f] truncate">{activeOrder.customerName}</span>
                       {activeOrder.userId && (
-                        <span className="font-mono text-[10px] bg-[#f0f4f8] text-[#1c5598] border border-[#c4d6ec] px-1 py-0.2 rounded-[2px]">
+                        <span className="tabular-nums text-[10px] bg-[#f0f4f8] text-[#1c5598] border border-[#c4d6ec] px-1 py-0.2 rounded-[2px]">
                           UID: {activeOrder.userId.length > 12 ? `${activeOrder.userId.slice(0, 10)}...` : activeOrder.userId}
                         </span>
                       )}
@@ -672,7 +672,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                     )}
                   </div>
 
-                  <div className="mt-2.5 pt-2 border-t border-[#f1f1ef] flex items-center gap-1.5">
+                  <div className="mt-2.5 pt-2 border-t border-[#f6f6f4] flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => {
@@ -736,7 +736,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
             <div className="flex items-center justify-between gap-2 min-w-0 flex-1">
               {/* Left: Key Order Context */}
               <div className="flex items-center gap-1.5 min-w-0">
-                <span className="font-mono font-bold text-xs bg-[#37352f] text-white px-2 py-0.5 rounded-[2px] shrink-0">
+                <span className="tabular-nums font-bold text-xs bg-[#37352f] text-white px-2 py-0.5 rounded-[2px] shrink-0">
                   {activeOrder.orderNo}
                 </span>
                 <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border shrink-0 ${
@@ -753,14 +753,14 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                   <span className="truncate font-medium max-w-[100px] sm:max-w-[180px]">
                     {isPickupPhase ? activeOrder.truckName : activeOrder.deliveryAddress}
                   </span>
-                  <span className="text-[#787774] font-mono text-[10.5px] shrink-0">
+                  <span className="text-[#71767b] tabular-nums text-[10.5px] shrink-0">
                     ({isPickupPhase ? `${activeOrder.truckDistanceMeters}m` : `${activeOrder.addressDistanceKm}km`})
                   </span>
                 </div>
 
                 {/* Earnings */}
-                <div className="hidden xs:flex sm:flex items-center gap-0.5 text-[11px] text-[#787774] pl-1 shrink-0">
-                  <span className="font-mono font-bold text-xs text-[#2b593f]">
+                <div className="hidden xs:flex sm:flex items-center gap-0.5 text-[11px] text-[#71767b] pl-1 shrink-0">
+                  <span className="tabular-nums font-bold text-xs text-[#2b593f]">
                     ¥{(activeOrder.courierEarnings + (isBadWeather ? surgeBonusAmount : 0)).toFixed(2)}
                   </span>
                 </div>
@@ -878,7 +878,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                     className={`p-1.5 rounded-[2px] cursor-pointer border transition shrink-0 ${
                       photoInfo
                         ? 'bg-[#edf3ec] text-[#2b593f] border-[#c4dcbc]'
-                        : 'bg-white text-[#787774] hover:text-[#37352f] border-[#d3d1cb] hover:bg-[#efefed]'
+                        : 'bg-white text-[#71767b] hover:text-[#37352f] border-[#d3d1cb] hover:bg-[#efefed]'
                     }`}
                     title={photoInfo ? '已拍照存证' : '拍照存证'}
                   >
@@ -895,7 +895,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsPickupCodeModalOpen(true)}
-                    className="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 bg-amber-500 hover:bg-amber-600 active:scale-98 text-white rounded-[2px] font-bold text-xs flex items-center justify-center gap-1 cursor-pointer shadow-2xs transition whitespace-nowrap"
+                    className="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 bg-[#c26d00] hover:bg-[#a85b00] active:scale-98 text-white rounded-[2px] font-bold text-xs flex items-center justify-center gap-1 cursor-pointer shadow-2xs transition whitespace-nowrap"
                     title="出示取件条码与口令给商家核销"
                   >
                     <KeyRound className="w-3.5 h-3.5" />
@@ -905,7 +905,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsRiderCameraScannerOpen(true)}
-                    className="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 bg-[#edf6f1] hover:bg-[#d8eedf] text-[#2b593f] border border-[#cbe4d7] rounded-[2px] font-bold text-xs flex items-center justify-center gap-1 cursor-pointer shadow-2xs transition whitespace-nowrap active:scale-98"
+                    className="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 bg-[#edf3ec] hover:bg-[#d8eedf] text-[#2b593f] border border-[#c4dcbc] rounded-[2px] font-bold text-xs flex items-center justify-center gap-1 cursor-pointer shadow-2xs transition whitespace-nowrap active:scale-98"
                     title="手机相机快捷扫码取餐（扫描餐车货架/餐品条码）"
                   >
                     <Camera className="w-3.5 h-3.5 text-[#2b593f]" />
@@ -923,7 +923,7 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                       onAdvancePhase(activeOrder.id);
                       showToast(`取餐成功！订单 ${activeOrder.orderNo} 已进入专送阶段。`);
                     }}
-                    className="flex-1 sm:flex-none px-3.5 py-2 sm:py-1.5 rounded-[2px] font-semibold text-xs flex items-center justify-center gap-1.5 transition shadow-2xs bg-[#37352f] hover:bg-[#201f1d] text-white cursor-pointer active:scale-98 whitespace-nowrap"
+                    className="flex-1 sm:flex-none px-3.5 py-2 sm:py-1.5 rounded-[2px] font-semibold text-xs flex items-center justify-center gap-1.5 transition shadow-2xs bg-[#37352f] hover:bg-[#1a1a17] text-white cursor-pointer active:scale-98 whitespace-nowrap"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#4dab63] shrink-0" />
                     <span>已取餐 · 开始专送</span>
@@ -934,10 +934,10 @@ export const RiderActiveTask: React.FC<RiderActiveTaskProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsRiderCameraScannerOpen(true)}
-                    className="px-3.5 py-2 sm:py-1.5 bg-[#f7f7f5] hover:bg-[#efefed] text-[#37352f] border border-[#e6e6e4] rounded-[2px] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition whitespace-nowrap active:scale-98"
+                    className="px-3.5 py-2 sm:py-1.5 bg-[#f7f7f5] hover:bg-[#efefed] text-[#37352f] border border-[#e2e2df] rounded-[2px] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs transition whitespace-nowrap active:scale-98"
                     title="手机相机扫码核销交付（自提柜/顾客门牌码）"
                   >
-                    <Camera className="w-3.5 h-3.5 text-emerald-600" />
+                    <Camera className="w-3.5 h-3.5 text-[#2b593f]" />
                     <span>扫码交付</span>
                   </button>
                   <button

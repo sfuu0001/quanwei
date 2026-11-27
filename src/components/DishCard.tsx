@@ -47,7 +47,7 @@ const highlightCardText = (text: string, query?: string): React.ReactNode => {
   return (
     <>
       {before}
-      <span className="bg-amber-200/90 text-amber-950 font-black px-0.5 rounded-[2px]">{matched}</span>
+      <span className="bg-[#ecd9a8]/90 text-[#5e3200] font-black px-0.5 rounded-[2px]">{matched}</span>
       {highlightCardText(after, query)}
     </>
   );
@@ -136,17 +136,17 @@ export const DishCard: React.FC<DishCardProps> = ({
         className={`organic-card-reveal bg-white p-2 sm:p-2.5 border border-[#E2E4E8] flex flex-col justify-between min-w-0 select-none ${className || ''}`}
         style={style}
       >
-        <div className="flex items-center justify-between pb-1 mb-1.5 border-b border-gray-100">
-          <div className="h-2.5 w-14 bg-neutral-100 rounded" />
-          <div className="h-2.5 w-5 bg-neutral-100 rounded" />
+        <div className="flex items-center justify-between pb-1 mb-1.5 border-b border-[#F6F6F4]">
+          <div className="h-2.5 w-14 bg-[#F6F6F4] rounded" />
+          <div className="h-2.5 w-5 bg-[#F6F6F4] rounded" />
         </div>
-        <div className="w-full aspect-square bg-neutral-100/70 border border-gray-100 mb-1.5" />
+        <div className="w-full aspect-square bg-[#F6F6F4]/70 border border-[#F6F6F4] mb-1.5" />
         <div className="space-y-1">
-          <div className="h-3 bg-neutral-100 rounded w-4/5" />
-          <div className="h-2 bg-neutral-100 rounded w-1/2" />
-          <div className="flex justify-between items-center pt-1.5 mt-1 border-t border-gray-100">
-            <div className="h-3.5 w-12 bg-neutral-100 rounded" />
-            <div className="w-6 h-6 bg-neutral-100 rounded-[2px]" />
+          <div className="h-3 bg-[#F6F6F4] rounded w-4/5" />
+          <div className="h-2 bg-[#F6F6F4] rounded w-1/2" />
+          <div className="flex justify-between items-center pt-1.5 mt-1 border-t border-[#F6F6F4]">
+            <div className="h-3.5 w-12 bg-[#F6F6F4] rounded" />
+            <div className="w-6 h-6 bg-[#F6F6F4] rounded-[2px]" />
           </div>
         </div>
       </div>
@@ -161,7 +161,7 @@ export const DishCard: React.FC<DishCardProps> = ({
       id={`dish-item-${dish.id}`}
       data-dish-id={dish.id}
       className={`organic-card-reveal bg-white p-2 sm:p-2.5 border border-[#E2E4E8] flex flex-col justify-between cursor-pointer select-none transition-colors duration-fast hover:border-black relative min-w-0 ${
-        isSelected ? 'bg-neutral-100/70 ring-1 ring-black' : ''
+        isSelected ? 'bg-[#F6F6F4]/70 ring-1 ring-black' : ''
       } ${!isAvailable ? 'opacity-70' : ''} ${className || ''}`}
       style={style}
     >
@@ -179,13 +179,13 @@ export const DishCard: React.FC<DishCardProps> = ({
               <Check className="w-3.5 h-3.5 stroke-[3]" />
             </div>
           ) : (
-            <div className="w-5 h-5 rounded-[2px] bg-white border border-gray-300" />
+            <div className="w-5 h-5 rounded-[2px] bg-white border border-[#D3D1CB]" />
           )}
         </div>
       )}
 
       {/* Top Tag Header with Capsule Switch（2026-11-11：胶囊保留为工艺小卡入口；2026-11-20：badgeText 徽章上移至顶条右侧） */}
-      <div className="flex items-center justify-between font-sans text-[9px] text-gray-500 pb-1 mb-1.5 border-b border-gray-100 min-w-0 gap-1">
+      <div className="flex items-center justify-between font-sans text-[9px] text-[#8A9096] pb-1 mb-1.5 border-b border-[#F6F6F4] min-w-0 gap-1">
         <DishArtisanCapsuleToggle
           dish={dish}
           isOpen={isArtisanOpen}
@@ -224,7 +224,7 @@ export const DishCard: React.FC<DishCardProps> = ({
         }`}
       >
         {/* Product Image —— 多媒体旋转木马（图片/GIF/视频，2026-11-20）；空媒体时轮播不渲染，回落纯色底 */}
-        <div className="w-full aspect-square relative bg-black border border-gray-200 overflow-hidden mb-1.5">
+        <div className="w-full aspect-square relative bg-black border border-[#E2E2DF] overflow-hidden mb-1.5">
           <DishMediaCarousel dish={dish} alt={dish.name} />
         {/* 【2026-11-18 多店】门店售罄遮罩 + 角标（贴合方形图区圆角） */}
         {storeSoldOut && (
@@ -248,7 +248,7 @@ export const DishCard: React.FC<DishCardProps> = ({
             />
           </div>
         )}
-        <span className="absolute bottom-0 right-0 bg-black/80 text-gray-200 font-sans text-[8px] px-1 font-semibold">
+        <span className="absolute bottom-0 right-0 bg-black/80 text-[#E2E2DF] font-sans text-[8px] px-1 font-semibold">
           {getSpecRatioLabel()}
         </span>
 
@@ -272,14 +272,14 @@ export const DishCard: React.FC<DishCardProps> = ({
         </div>
 
         {/* Price & Action Row */}
-        <div className="flex items-end justify-between pt-1.5 border-t border-gray-100 mt-1.5 gap-1 min-w-0">
+        <div className="flex items-end justify-between pt-1.5 border-t border-[#F6F6F4] mt-1.5 gap-1 min-w-0">
           <div className="font-amount min-w-0 flex-1">
             <div className="flex items-baseline flex-wrap gap-x-1.5 gap-y-0.5 leading-none">
               <span className="text-base sm:text-lg font-bold text-black leading-none">
                 ¥{dish.price.toFixed(2)}
               </span>
               {hasOriginalPrice && (
-                <span className="text-[11px] text-gray-400 line-through font-amount leading-none">
+                <span className="text-[11px] text-[#A8A6A1] line-through font-amount leading-none">
                   ¥{dish.originalPrice!.toFixed(2)}
                 </span>
               )}
@@ -297,7 +297,7 @@ export const DishCard: React.FC<DishCardProps> = ({
               <button
                 type="button"
                 disabled
-                className="px-3 py-1.5 bg-neutral-200 text-neutral-500 text-[12px] font-semibold rounded-[3px] cursor-not-allowed whitespace-nowrap"
+                className="px-3 py-1.5 bg-[#E2E2DF] text-[#8A9096] text-[12px] font-semibold rounded-[3px] cursor-not-allowed whitespace-nowrap"
               >
                 售罄
               </button>

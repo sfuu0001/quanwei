@@ -86,61 +86,61 @@ const SLIDES: GateSlide[] = [
   {
     image: skewersImg,
     category: 'BINCHOTAN SKEWER · CHAR',
-    categoryTone: 'bg-amber-400/95 text-[#0f172a]',
+    categoryTone: 'bg-[#c99b3a]/95 text-[#111827]',
     refCode: 'IT-011',
     title: '备长炭烤和牛串',
     enName: 'Binchotan Wagyu Skewer',
     desc: '精选 M8-9 和牛分割部位，备长炭白焰直烤 420℃，表面焦壳锁汁、内里粉嫩，佐以主理人特调配方的炙烤椒盐。',
     specs: [
-      { icon: Timer, label: '炭火节拍', value: '90s 翻烤', tone: 'text-amber-300' },
-      { icon: Flame, label: '核心温控', value: '56℃ 三分熟', tone: 'text-amber-300' },
-      { icon: BadgeCheck, label: '出品标准', value: 'L1 招牌必点', tone: 'text-emerald-300' },
-      { icon: Fingerprint, label: '原料溯源', value: '澳洲谷物饲育', tone: 'text-sky-300' }
+      { icon: Timer, label: '炭火节拍', value: '90s 翻烤', tone: 'text-[#dcbd7e]' },
+      { icon: Flame, label: '核心温控', value: '56℃ 三分熟', tone: 'text-[#dcbd7e]' },
+      { icon: BadgeCheck, label: '出品标准', value: 'L1 招牌必点', tone: 'text-[#a3c79a]' },
+      { icon: Fingerprint, label: '原料溯源', value: '澳洲谷物饲育', tone: 'text-[#adc4dd]' }
     ]
   },
   {
     image: wagyuBurgerImg,
     category: 'SMOKED BURGER · WAGYU',
-    categoryTone: 'bg-orange-400/95 text-[#0f172a]',
+    categoryTone: 'bg-[#c99b3a]/95 text-[#111827]',
     refCode: 'IT-035',
     title: '炭烤果木和牛堡',
     enName: 'Smoked Wagyu Burger',
     desc: '果木明火双面炙烤，厚切和牛饼保持 68℃ 粉嫩芯温，叠加车达芝士与秘制黑椒酱，出炉静置 2 分钟锁汁。',
     specs: [
-      { icon: Timer, label: '煎烤控温', value: '9m 00s', tone: 'text-amber-300' },
-      { icon: Flame, label: '面包工艺', value: 'Fermo 极限张力', tone: 'text-orange-300' },
-      { icon: BadgeCheck, label: '酱汁标准', value: '秘制黑椒果木', tone: 'text-emerald-300' },
-      { icon: Fingerprint, label: '原料溯源', value: '和牛肩胛现绞', tone: 'text-sky-300' }
+      { icon: Timer, label: '煎烤控温', value: '9m 00s', tone: 'text-[#dcbd7e]' },
+      { icon: Flame, label: '面包工艺', value: 'Fermo 极限张力', tone: 'text-[#dcbd7e]' },
+      { icon: BadgeCheck, label: '酱汁标准', value: '秘制黑椒果木', tone: 'text-[#a3c79a]' },
+      { icon: Fingerprint, label: '原料溯源', value: '和牛肩胛现绞', tone: 'text-[#adc4dd]' }
     ]
   },
   {
     image: lobsterImg,
     category: 'COASTAL SEAFOOD · BLACK',
-    categoryTone: 'bg-yellow-300/95 text-[#0f172a]',
+    categoryTone: 'bg-[#dcbd7e]/95 text-[#111827]',
     refCode: 'IT-035',
     title: '黄金拉丝芝士焗龙虾',
     enName: 'Baked Lobster Mozzarella',
     desc: '波士顿活虾现杀取肉，高温 260℃ 焗烤 360 秒，双重马苏里拉拉丝成色达焦斑三级，蒜蓉黄油收尾。',
     specs: [
-      { icon: Timer, label: '焗烤控温', value: '260℃ / 360s', tone: 'text-amber-300' },
-      { icon: Flame, label: '拉丝标准', value: '焦斑 3 级', tone: 'text-yellow-300' },
-      { icon: BadgeCheck, label: '出品档口', value: '海鲜焗烤线', tone: 'text-emerald-300' },
-      { icon: Fingerprint, label: '原料溯源', value: '波士顿活鲜', tone: 'text-sky-300' }
+      { icon: Timer, label: '焗烤控温', value: '260℃ / 360s', tone: 'text-[#dcbd7e]' },
+      { icon: Flame, label: '拉丝标准', value: '焦斑 3 级', tone: 'text-[#dcbd7e]' },
+      { icon: BadgeCheck, label: '出品档口', value: '海鲜焗烤线', tone: 'text-[#a3c79a]' },
+      { icon: Fingerprint, label: '原料溯源', value: '波士顿活鲜', tone: 'text-[#adc4dd]' }
     ]
   },
   {
     image: coldBrewImg,
     category: 'MIDNIGHT BREW · COLD',
-    categoryTone: 'bg-sky-300/95 text-[#0f172a]',
+    categoryTone: 'bg-[#adc4dd]/95 text-[#111827]',
     refCode: 'BV-008',
     title: '暗夜冷萃生椰咖啡',
     enName: 'Midnight Coconut Cold Brew',
     desc: '深烘拼配豆 12 小时冰滴慢萃，兑入厚椰乳与黑糖气泡，出品温度恒定 4℃，冰感顺滑不稀释。',
     specs: [
-      { icon: Timer, label: '萃取时长', value: '12h 冰滴', tone: 'text-sky-300' },
-      { icon: Flame, label: '出品温度', value: '4℃ 恒定', tone: 'text-sky-300' },
-      { icon: BadgeCheck, label: '杯型标准', value: '500ml 特调', tone: 'text-emerald-300' },
-      { icon: Fingerprint, label: '豆源溯源', value: '云南日晒拼配', tone: 'text-sky-300' }
+      { icon: Timer, label: '萃取时长', value: '12h 冰滴', tone: 'text-[#adc4dd]' },
+      { icon: Flame, label: '出品温度', value: '4℃ 恒定', tone: 'text-[#adc4dd]' },
+      { icon: BadgeCheck, label: '杯型标准', value: '500ml 特调', tone: 'text-[#a3c79a]' },
+      { icon: Fingerprint, label: '豆源溯源', value: '云南日晒拼配', tone: 'text-[#adc4dd]' }
     ]
   }
 ];
@@ -612,8 +612,8 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
 
   const chipTone = (itemPhone?: string) =>
     activeChipPhone && itemPhone && itemPhone === activeChipPhone
-      ? 'bg-[#006494] border-[#006494] text-white'
-      : 'bg-[#f4f6fa] hover:bg-white border-[#D3D1CB] hover:border-[#006494] text-[#0f172a]';
+      ? 'bg-[#3f4a5b] border-[#3f4a5b] text-white'
+      : 'bg-[#f4f6fa] hover:bg-white border-[#D3D1CB] hover:border-[#3f4a5b] text-[#111827]';
 
   const telemetryRows: Array<{ label: string; value: string }> = hardware
     ? [
@@ -633,9 +633,9 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
       ];
 
   return (
-    <main className="authgate-skin min-h-screen w-full bg-[#f4f4f2] text-[#1a1c1b] flex flex-col">
+    <main className="authgate-skin min-h-screen w-full bg-[#f7f7f5] text-[#111827] flex flex-col">
       {/* ① 顶栏：品牌锁标 + 端别切换 + 安全信道（对齐样本「会员登录」顶栏） */}
-      <header className="sticky top-0 z-30 w-full border-b border-[#e6e5e1] bg-[#f4f4f2]/92 backdrop-blur">
+      <header className="sticky top-0 z-30 w-full border-b border-[#e2e2df] bg-[#f7f7f5]/92 backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-[1240px] items-center justify-between gap-3 px-4 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#111312] text-white">
@@ -645,14 +645,14 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
               <div className="truncate tabular-nums text-[9px] uppercase leading-none tracking-[0.18em] text-[#8f8f8b]">
                 URBAN RADAR · AUTH GATEWAY
               </div>
-              <div className="mt-1 truncate text-[12px] font-semibold leading-none text-[#1a1c1b]">
+              <div className="mt-1 truncate text-[12px] font-semibold leading-none text-[#111827]">
                 黑曜石{isMerchant ? '商户' : '骑手'} · 操作台准入
               </div>
             </div>
 
             <nav
               aria-label="登录端别"
-              className="ml-1 flex min-w-0 items-center gap-2.5 overflow-x-auto border-l border-[#e6e5e1] pl-2.5 text-[10px] md:gap-4 md:pl-4 md:text-[11px]"
+              className="ml-1 flex min-w-0 items-center gap-2.5 overflow-x-auto border-l border-[#e2e2df] pl-2.5 text-[10px] md:gap-4 md:pl-4 md:text-[11px]"
             >
               <button
                 type="button"
@@ -701,7 +701,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
               onClick={onCancel}
               aria-label="返回前台点餐"
               title="返回前台点餐"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e6e5e1] bg-white text-[#6b6b66] transition-colors hover:text-[#111312] cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e2e2df] bg-white text-[#6b6b66] transition-colors hover:text-[#111312] cursor-pointer"
             >
               <X className="h-4 w-4" strokeWidth={2} />
             </button>
@@ -779,7 +779,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
             </section>
 
             {/* 准入凭证：三项真实状态（不写死） */}
-            <section className="overflow-hidden rounded-[10px] border border-[#e6e5e1] bg-white">
+            <section className="overflow-hidden rounded-[10px] border border-[#e2e2df] bg-white">
               <div className="flex items-center justify-between border-b border-[#efeeea] px-4 py-2.5">
                 <span className="tabular-nums text-[9px] uppercase tracking-[0.18em] text-[#9a9a96]">
                   ACCESS PROTOCOL
@@ -790,7 +790,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                 <li className="flex items-start gap-3 px-4 py-3">
                   <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0f7a4f]" strokeWidth={1.9} />
                   <div className="min-w-0 flex-1">
-                    <div className="text-[12px] font-semibold text-[#1a1c1b]">
+                    <div className="text-[12px] font-semibold text-[#111827]">
                       {isMerchant ? '在册当班专员' : '在册当班骑手'}
                     </div>
                     <div className="mt-0.5 text-[11px] leading-relaxed text-[#8f8f8b]">
@@ -804,7 +804,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                 <li className="flex items-start gap-3 px-4 py-3">
                   <Timer className="mt-0.5 h-4 w-4 shrink-0 text-[#8f8f8b]" strokeWidth={1.9} />
                   <div className="min-w-0 flex-1">
-                    <div className="text-[12px] font-semibold text-[#1a1c1b]">动态口令</div>
+                    <div className="text-[12px] font-semibold text-[#111827]">动态口令</div>
                     <div className="mt-0.5 text-[11px] leading-relaxed text-[#8f8f8b]">
                       服务端下发 · 5 分钟有效 · 60 秒可重发
                     </div>
@@ -816,7 +816,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                 <li className="flex items-start gap-3 px-4 py-3">
                   <Fingerprint className="mt-0.5 h-4 w-4 shrink-0 text-[#8f8f8b]" strokeWidth={1.9} />
                   <div className="min-w-0 flex-1">
-                    <div className="text-[12px] font-semibold text-[#1a1c1b]">硬件指纹</div>
+                    <div className="text-[12px] font-semibold text-[#111827]">硬件指纹</div>
                     <div className="mt-0.5 text-[11px] leading-relaxed text-[#8f8f8b]">
                       {hardware ? `本机 ${hardware.cpuCores ?? '--'}C / ${hardware.deviceMemoryGb ?? '--'}GB · 指纹已采集` : '本机指纹采集中…'}
                     </div>
@@ -851,7 +851,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
           </div>
 
           {/* ③ 右列：核验表单卡 */}
-          <aside className="overflow-hidden rounded-[10px] border border-[#e6e5e1] bg-white">
+          <aside className="overflow-hidden rounded-[10px] border border-[#e2e2df] bg-white">
             <div className="flex items-start justify-between gap-3 px-5 pt-5">
               <div className="min-w-0">
                 <div className="tabular-nums text-[9px] uppercase tracking-[0.18em] text-[#9a9a96]">
@@ -869,7 +869,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
 
             {/* 模式切换 */}
             <div className="px-5 pt-4">
-              <div className="grid grid-cols-2 gap-1 rounded-[6px] border border-[#e6e5e1] bg-[#f7f7f5] p-1">
+              <div className="grid grid-cols-2 gap-1 rounded-[6px] border border-[#e2e2df] bg-[#f7f7f5] p-1">
                 <button
                   type="button"
                   aria-label="短信 / 专员速选"
@@ -938,7 +938,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                           type="button"
                           aria-label="搜索在册人员"
                           onClick={() => setRosterSearchOpen(true)}
-                          className="flex h-6 w-6 items-center justify-center rounded-[4px] border border-[#e6e5e1] bg-[#f7f7f5] text-[#6b6b66] transition-colors hover:text-[#111312] cursor-pointer"
+                          className="flex h-6 w-6 items-center justify-center rounded-[4px] border border-[#e2e2df] bg-[#f7f7f5] text-[#6b6b66] transition-colors hover:text-[#111312] cursor-pointer"
                         >
                           <Search className="h-3 w-3" strokeWidth={2} />
                         </button>
@@ -958,7 +958,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                           className={`flex flex-col items-center justify-center rounded-[6px] border px-1 py-2 transition-colors cursor-pointer ${
                             active
                               ? 'border-[#111312] bg-[#111312] text-white'
-                              : 'border-[#e6e5e1] bg-[#f9f9f7] text-[#1a1c1b] hover:border-[#c9c8c3] hover:bg-white'
+                              : 'border-[#e2e2df] bg-[#fcfcfb] text-[#111827] hover:border-[#c9c8c3] hover:bg-white'
                           }`}
                         >
                           <span className="text-[15px] leading-none">{item.avatar}</span>
@@ -992,9 +992,9 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                     {isMasterMode ? 'MASTER KEY' : 'PHONE NUMBER'}
                   </span>
                 </label>
-                <div className="flex overflow-hidden rounded-[6px] border border-[#e2e1dd] bg-[#f9f9f7] transition-colors focus-within:border-[#0f7a4f] focus-within:bg-white">
+                <div className="flex overflow-hidden rounded-[6px] border border-[#e2e1dd] bg-[#fcfcfb] transition-colors focus-within:border-[#0f7a4f] focus-within:bg-white">
                   {!isMasterMode && (
-                    <span className="inline-flex select-none items-center border-r border-[#e6e5e1] px-2.5 tabular-nums text-[11px] text-[#6b6b66]">
+                    <span className="inline-flex select-none items-center border-r border-[#e2e2df] px-2.5 tabular-nums text-[11px] text-[#6b6b66]">
                       +86
                     </span>
                   )}
@@ -1043,7 +1043,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                         value={smsCode}
                         onChange={(event) => setSmsCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
                         placeholder="6 位数字验证码"
-                        className="h-10 w-full rounded-[6px] border border-[#e2e1dd] bg-[#f9f9f7] px-2.5 tabular-nums text-[13px] tracking-[0.32em] text-[#111312] outline-none transition-colors focus:border-[#0f7a4f] focus:bg-white placeholder:text-[#b5b5b0] placeholder:tracking-normal"
+                        className="h-10 w-full rounded-[6px] border border-[#e2e1dd] bg-[#fcfcfb] px-2.5 tabular-nums text-[13px] tracking-[0.32em] text-[#111312] outline-none transition-colors focus:border-[#0f7a4f] focus:bg-white placeholder:text-[#b5b5b0] placeholder:tracking-normal"
                       />
                       <button
                         type="button"
@@ -1061,7 +1061,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                     <div className="mt-1 space-y-1.5 rounded-[6px] border border-[#f0e0c8] bg-[#fdf7ec] p-2">
                       <div className="text-[11px] font-semibold text-[#8a5a12]">操作过于频繁，请完成验证</div>
                       <div className="flex items-center gap-2">
-                        <span className="select-none rounded-[4px] border border-[#e6e5e1] bg-white px-2 py-1 tabular-nums text-sm font-bold tracking-wider text-[#111312]">
+                        <span className="select-none rounded-[4px] border border-[#e2e2df] bg-white px-2 py-1 tabular-nums text-sm font-bold tracking-wider text-[#111312]">
                           {captcha.question}
                         </span>
                         <input
@@ -1100,7 +1100,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                     placeholder="输入操作台主密码"
-                    className="h-10 w-full rounded-[6px] border border-[#e2e1dd] bg-[#f9f9f7] px-2.5 tabular-nums text-[12px] text-[#111312] outline-none transition-colors focus:border-[#0f7a4f] focus:bg-white placeholder:text-[#b5b5b0]"
+                    className="h-10 w-full rounded-[6px] border border-[#e2e1dd] bg-[#fcfcfb] px-2.5 tabular-nums text-[12px] text-[#111312] outline-none transition-colors focus:border-[#0f7a4f] focus:bg-white placeholder:text-[#b5b5b0]"
                   />
                 </div>
               )}
@@ -1115,7 +1115,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
               </div>
 
               {/* 物理工卡 */}
-              <div className="flex items-center justify-between rounded-[6px] border border-[#e6e5e1] bg-[#f9f9f7] px-2.5 py-2">
+              <div className="flex items-center justify-between rounded-[6px] border border-[#e2e2df] bg-[#fcfcfb] px-2.5 py-2">
                 <div className="flex min-w-0 items-center gap-1.5 text-[11px] text-[#5f5f5a]">
                   <BadgeCheck className="h-4 w-4 shrink-0 text-[#0f7a4f]" strokeWidth={1.9} />
                   <span className="truncate">
@@ -1171,7 +1171,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
         </div>
 
         {/* ④ 设备与权限工具台（原三态折叠模块，改为通栏卡片） */}
-        <section className="mt-4 overflow-hidden rounded-[10px] border border-[#e6e5e1] bg-white">
+        <section className="mt-4 overflow-hidden rounded-[10px] border border-[#e2e2df] bg-white">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#efeeea] px-4 py-2.5">
             <div className="flex items-center gap-1.5">
               {(
@@ -1194,7 +1194,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                   className={`flex items-center gap-1.5 rounded-[6px] border px-2.5 py-1.5 text-[10.5px] transition-colors cursor-pointer ${
                     subPanel === tab.key
                       ? 'border-[#111312] bg-[#111312] font-semibold text-white'
-                      : 'border-[#e6e5e1] bg-white text-[#6b6b66] hover:border-[#c9c8c3] hover:text-[#111312]'
+                      : 'border-[#e2e2df] bg-white text-[#6b6b66] hover:border-[#c9c8c3] hover:text-[#111312]'
                   }`}
                 >
                   <tab.icon className="h-3.5 w-3.5" strokeWidth={1.9} />
@@ -1234,7 +1234,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                   </div>
                   <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-4">
                     {telemetryRows.map((row) => (
-                      <div key={row.label} className="rounded-[6px] border border-[#efeeea] bg-[#fafaf8] p-2">
+                      <div key={row.label} className="rounded-[6px] border border-[#efeeea] bg-[#fcfcfb] p-2">
                         <div className="truncate tabular-nums text-[8.5px] uppercase tracking-[0.1em] text-[#a8a8a3]">
                           {row.label}
                         </div>
@@ -1276,7 +1276,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                       onChange={(event) => setOverridePin(event.target.value.replace(/\D/g, '').slice(0, 6))}
                       maxLength={6}
                       placeholder="4-6 位店长授权码"
-                      className="h-8 w-full rounded-[6px] border border-[#e2e1dd] bg-[#f9f9f7] px-2 tabular-nums text-xs text-[#111312] outline-none focus:border-[#0f7a4f] focus:bg-white"
+                      className="h-8 w-full rounded-[6px] border border-[#e2e1dd] bg-[#fcfcfb] px-2 tabular-nums text-xs text-[#111312] outline-none focus:border-[#0f7a4f] focus:bg-white"
                     />
                     <button
                       type="button"
@@ -1316,7 +1316,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                     {roster.map((entry) => (
                       <div
                         key={entry.phone}
-                        className="flex items-center justify-between gap-2 rounded-[6px] border border-[#efeeea] bg-[#fafaf8] p-1.5"
+                        className="flex items-center justify-between gap-2 rounded-[6px] border border-[#efeeea] bg-[#fcfcfb] p-1.5"
                       >
                         <div className="min-w-0">
                           <div className="truncate text-[11.5px] font-semibold text-[#111312]">{entry.name}</div>
@@ -1378,7 +1378,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
           }}
         >
           <div
-            className="w-full max-w-md space-y-3 rounded-[10px] border border-[#e6e5e1] bg-white p-5 text-[#1a1c1b] shadow-2xl"
+            className="w-full max-w-md space-y-3 rounded-[10px] border border-[#e2e2df] bg-white p-5 text-[#111827] shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
@@ -1407,7 +1407,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                 : '检测到当前终端 GPU 指纹与餐车固定 POS 注册签名不吻合（离散度差值超过阈值）。系统已激活沙盒锁定策略，请联系值班店长或向运维上报工单。'}
             </p>
 
-            <div className="space-y-1 rounded-[6px] border border-[#efeeea] bg-[#fafaf8] p-2.5 tabular-nums text-[11px] text-[#5f5f5a]">
+            <div className="space-y-1 rounded-[6px] border border-[#efeeea] bg-[#fcfcfb] p-2.5 tabular-nums text-[11px] text-[#5f5f5a]">
               <div className="flex items-center justify-between gap-2">
                 <span>PROD-HASH</span>
                 <span className="truncate font-semibold text-[#111312]">

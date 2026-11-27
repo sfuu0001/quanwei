@@ -107,7 +107,7 @@ export const MerchantAuditConvertToDeliveryModal: React.FC<MerchantAuditConvertT
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-4 space-y-3.5 overflow-y-auto flex-1 text-xs">
           {/* Order Summary Card */}
-          <div className="p-3 bg-[#f7f7f5] rounded-[3px] border border-[#e6e6e4] space-y-2">
+          <div className="p-3 bg-[#f7f7f5] rounded-[3px] border border-[#e2e2df] space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="font-bold text-xs bg-[#37352f] text-white px-2 py-0.5 rounded-[2px]">
@@ -123,7 +123,7 @@ export const MerchantAuditConvertToDeliveryModal: React.FC<MerchantAuditConvertT
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 text-[11px] text-[#787774] pt-1 border-t border-[#e6e6e4]">
+            <div className="grid grid-cols-2 gap-2 text-[11px] text-[#71767b] pt-1 border-t border-[#e2e2df]">
               <div>
                 <span>原就餐桌台: </span>
                 <strong className="text-[#37352f]">{order.tableCode ? `${order.tableCode} 号桌` : '外摆 A1/A2 桌'}</strong>
@@ -227,10 +227,10 @@ export const MerchantAuditConvertToDeliveryModal: React.FC<MerchantAuditConvertT
           </div>
 
           {/* Extra Delivery Fee Option */}
-          <div className="p-2.5 bg-[#f7f7f5] rounded-[2px] border border-[#e6e6e4] flex items-center justify-between">
+          <div className="p-2.5 bg-[#f7f7f5] rounded-[2px] border border-[#e2e2df] flex items-center justify-between">
             <div>
               <span className="font-bold text-xs text-[#37352f]">加收打包外送费</span>
-              <p className="text-[10px] text-[#787774]">按餐车标准配送服务费核算</p>
+              <p className="text-[10px] text-[#71767b]">按餐车标准配送服务费核算</p>
             </div>
             <div className="flex items-center gap-2">
               {[0, 5].map((fee) => (
@@ -251,13 +251,13 @@ export const MerchantAuditConvertToDeliveryModal: React.FC<MerchantAuditConvertT
           </div>
 
           {/* Audit Signer */}
-          <div className="flex items-center justify-between text-[11px] text-[#787774] pt-1">
+          <div className="flex items-center justify-between text-[11px] text-[#71767b] pt-1">
             <span>审核执行人: <strong className="text-black">{reviewerName}</strong></span>
             <span className="text-[#244c35] font-medium">SOP安全风控已就绪</span>
           </div>
 
           {/* Footer Actions inside Form */}
-          <div className="pt-3 border-t border-[#e6e6e4] flex items-center justify-end gap-2">
+          <div className="pt-3 border-t border-[#e2e2df] flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={onClose}

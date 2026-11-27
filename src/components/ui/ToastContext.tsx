@@ -176,19 +176,19 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                     : Info;
             const iconTone =
               item.type === 'success'
-                ? 'text-emerald-600'
+                ? 'text-[#2b593f]'
                 : item.type === 'warning'
-                  ? 'text-amber-600'
+                  ? 'text-[#a85b00]'
                   : item.type === 'error'
-                    ? 'text-rose-600'
+                    ? 'text-[#a01616]'
                     : 'text-[#141413]';
             const barTone =
               item.type === 'success'
-                ? 'bg-emerald-500'
+                ? 'bg-[#4d7a45]'
                 : item.type === 'warning'
-                  ? 'bg-amber-500'
+                  ? 'bg-[#c26d00]'
                   : item.type === 'error'
-                    ? 'bg-rose-500'
+                    ? 'bg-[#ba1a1a]'
                     : 'bg-[#141413]';
 
             return (
@@ -206,7 +206,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                     {item.title}
                   </div>
                   {item.description && (
-                    <div className="text-[11px] text-neutral-500 leading-snug mt-0.5">
+                    <div className="text-[11px] text-[#8A9096] leading-snug mt-0.5">
                       {item.description}
                     </div>
                   )}
@@ -217,7 +217,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                         item.action?.onClick();
                         removeToast(item.id);
                       }}
-                      className="mt-1.5 text-[11px] font-black text-emerald-700 hover:text-emerald-800 cursor-pointer"
+                      className="mt-1.5 text-[11px] font-black text-[#244c35] hover:text-[#1f4230] cursor-pointer"
                     >
                       {item.action.label}
                     </button>
@@ -227,7 +227,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                   type="button"
                   onClick={() => removeToast(item.id)}
                   aria-label="关闭提示"
-                  className="w-6 h-6 rounded-lg hover:bg-black/[0.05] text-neutral-400 hover:text-[#141413] flex items-center justify-center shrink-0 tap-feedback cursor-pointer"
+                  className="w-6 h-6 rounded-lg hover:bg-black/[0.05] text-[#A8A6A1] hover:text-[#141413] flex items-center justify-center shrink-0 tap-feedback cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>

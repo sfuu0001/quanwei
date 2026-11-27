@@ -75,19 +75,19 @@ function PureIconDockItem({
       }}
       className={`group relative rounded-2xl cursor-pointer select-none flex items-center justify-center shrink-0 shadow-2xs transition duration-normal active:scale-95 ${
         isActive
-          ? 'bg-slate-100 text-slate-900 border-2 border-slate-400 shadow-xs ring-2 ring-slate-200'
-          : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900'
+          ? 'bg-[#F6F6F4] text-[#111827] border-2 border-[#A8A6A1] shadow-xs ring-2 ring-[#E2E2DF]'
+          : 'bg-white hover:bg-[#FCFCFB] text-[#71767B] border border-[#E2E2DF] hover:border-[#D3D1CB] hover:text-[#111827]'
       }`}
     >
       {/* Design Token Tooltip - Top popover */}
       {isHovered && (
-        <div className="absolute -top-11 left-1/2 -translate-x-1/2 px-2.5 py-1 bg-slate-800 text-white font-mono text-[10px] rounded-md shadow-lg pointer-events-none whitespace-nowrap z-50 flex flex-col items-center leading-tight">
+        <div className="absolute -top-11 left-1/2 -translate-x-1/2 px-2.5 py-1 bg-[#37352F] text-white tabular-nums text-[10px] rounded-md shadow-lg pointer-events-none whitespace-nowrap z-50 flex flex-col items-center leading-tight">
           <span className="font-bold flex items-center gap-1">
             {item.title}
-            {isActive && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>}
+            {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#7fae76]"></span>}
           </span>
-          <span className="text-[9px] text-slate-300">{item.subtitle}</span>
-          <div className="w-1.5 h-1.5 bg-slate-800 rotate-45 absolute -bottom-0.5"></div>
+          <span className="text-[9px] text-[#D3D1CB]">{item.subtitle}</span>
+          <div className="w-1.5 h-1.5 bg-[#37352F] rotate-45 absolute -bottom-0.5"></div>
         </div>
       )}
 
@@ -116,17 +116,17 @@ function PureIconDockItem({
       {isActive && (
         <motion.div
           layoutId="active-dock-indicator"
-          className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-slate-700"
+          className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#5A5854]"
         />
       )}
 
       {/* Top-right badge pill */}
       {item.badge && (
         <span
-          className={`absolute -top-1.5 -right-1.5 font-mono text-[9px] font-bold px-1.5 py-0.2 rounded-full border shadow-2xs ${
+          className={`absolute -top-1.5 -right-1.5 tabular-nums text-[9px] font-bold px-1.5 py-0.2 rounded-full border shadow-2xs ${
             isActive
-              ? 'bg-slate-200 text-slate-800 border-slate-300'
-              : 'bg-slate-100 text-slate-700 border-slate-200'
+              ? 'bg-[#E2E2DF] text-[#37352F] border-[#D3D1CB]'
+              : 'bg-[#F6F6F4] text-[#5A5854] border-[#E2E2DF]'
           }`}
         >
           {item.badge}
@@ -143,7 +143,7 @@ export const BottomDockBar: React.FC<DockProps> = ({ items, activeId, isOpen }) 
     <div
       onMouseMove={(e) => mouseX.set(e.pageX)}
       onMouseLeave={() => mouseX.set(Infinity)}
-      className="flex items-center gap-3 p-1.5 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 shadow-[0_4px_24px_rgba(0,0,0,0.06)] transition"
+      className="flex items-center gap-3 p-1.5 bg-white/95 backdrop-blur-md rounded-2xl border border-[#E2E2DF]/90 shadow-[0_4px_24px_rgba(0,0,0,0.06)] transition"
     >
       {items.map((item) => (
         <PureIconDockItem

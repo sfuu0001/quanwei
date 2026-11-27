@@ -3,7 +3,7 @@
  * ---------------------------------------------------------------------------
  * 取向：冷钢工业（Cold Steel Industrial）
  *   · 冷灰中性系（带蓝味的中性灰），仪表盘级扁平高对比
- *   · 延续品牌蓝识别度（#0a5c86，由 v1 的 #006494 冷调化）
+ *   · 延续品牌蓝识别度（#0a5c86，由 v1 的 #3f4a5b 冷调化）
  *   · 状态四色语义收敛：success / warn / danger / info 各一套（bg + solid + strong）
  *
  * 权威数据源：src/index.css 的 @theme 块（Tailwind 工具类消费）
@@ -122,7 +122,7 @@ html[data-deck-theme='mono'] {
   --color-deck-ink-3: #6b7280;
   --color-deck-ink-inv: #ffffff;
 
-  --color-deck-line-1: #d1d5db;
+  --color-deck-line-1: #d3d1cb;
   --color-deck-line-2: #e5e7eb;
 
   --color-deck-brand: #1f2937;
@@ -155,15 +155,15 @@ html[data-deck-theme='warm'] {
   --color-deck-surface-2: #f3f3f4;
   --color-deck-surface-3: #eeeeee;
 
-  --color-deck-ink-1: #1a1c1c;
-  --color-deck-ink-2: #444748;
+  --color-deck-ink-1: #111827;
+  --color-deck-ink-2: #5a5854;
   --color-deck-ink-3: #747878;
   --color-deck-ink-inv: #ffffff;
 
-  --color-deck-line-1: #c4c7c8;
+  --color-deck-line-1: #d3d1cb;
   --color-deck-line-2: #eeeeee;
 
-  --color-deck-brand: #006494;
+  --color-deck-brand: #3f4a5b;
   --color-deck-brand-strong: #004e75;
   --color-deck-brand-bg: #eff6fb;
 
@@ -180,7 +180,7 @@ html[data-deck-theme='warm'] {
   --color-deck-warn-bg-soft: #fffbf2;
 
   --color-deck-danger: #ba1a1a;
-  --color-deck-danger-bg: #fef2f2;
+  --color-deck-danger-bg: #fdf0ef;
 
   --color-deck-info: #1f6fb2;
   --color-deck-info-bg: #f0f9ff;

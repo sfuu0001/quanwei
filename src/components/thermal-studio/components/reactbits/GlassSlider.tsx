@@ -106,12 +106,12 @@ export const GlassSlider: React.FC<GlassSliderProps> = ({
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="relative w-full h-4 rounded-full bg-white border border-gray-200/90 shadow-[inset_0_1px_3px_rgba(0,0,0,0.06)] cursor-pointer flex items-center overflow-visible group"
+          className="relative w-full h-4 rounded-full bg-white border border-[#E2E2DF]/90 shadow-[inset_0_1px_3px_rgba(0,0,0,0.06)] cursor-pointer flex items-center overflow-visible group"
         >
           {/* 左侧填充渐变轨迹 */}
           <motion.div
             style={{ width: useTransform(smoothProgress, (p) => `${p * 100}%`) }}
-            className="absolute left-0 top-0 bottom-0 bg-slate-600 rounded-full"
+            className="absolute left-0 top-0 bottom-0 bg-[#71767B] rounded-full"
           />
 
           {/* 按钮从左侧位置0到100向右侧 */}
@@ -122,23 +122,23 @@ export const GlassSlider: React.FC<GlassSliderProps> = ({
             className="absolute -translate-x-1/2 top-1/2 -translate-y-1/2 pointer-events-none z-10"
           >
             <div
-              className={`w-5 h-5 rounded-full bg-white border-2 border-slate-600 shadow-[0_2px_6px_rgba(0,0,0,0.12)] flex items-center justify-center transition-transform ${
+              className={`w-5 h-5 rounded-full bg-white border-2 border-[#71767B] shadow-[0_2px_6px_rgba(0,0,0,0.12)] flex items-center justify-center transition-transform ${
                 isDragging ? 'scale-110' : 'group-hover:scale-105'
               }`}
             >
-              <div className="w-1.5 h-1.5 rounded-full bg-slate-600" />
+              <div className="w-1.5 h-1.5 rounded-full bg-[#71767B]" />
             </div>
           </motion.div>
         </div>
       </div>
 
       {/* 右侧正方形容器：里面文本是数值或文本 */}
-      <div className="w-[32px] h-[32px] shrink-0 rounded-lg bg-white/95 border border-gray-200/90 shadow-2xs flex flex-col items-center justify-center text-center font-mono overflow-hidden">
+      <div className="w-[32px] h-[32px] shrink-0 rounded-lg bg-white/95 border border-[#E2E2DF]/90 shadow-2xs flex flex-col items-center justify-center text-center tabular-nums overflow-hidden">
         <span className="text-xs font-bold text-black leading-tight">
           {valueDisplay !== undefined ? valueDisplay : value}
         </span>
         {unit && (
-          <span className="text-[8px] text-gray-500 font-medium leading-none tracking-tighter">
+          <span className="text-[8px] text-[#8A9096] font-medium leading-none tracking-tighter">
             {unit}
           </span>
         )}

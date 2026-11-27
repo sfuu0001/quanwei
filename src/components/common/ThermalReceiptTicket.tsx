@@ -97,7 +97,7 @@ export const ThermalReceiptTicket: React.FC<ThermalReceiptTicketProps> = ({
                 ? 'border-[#2b593f] text-[#2b593f]' 
                 : stampColor === 'red'
                 ? 'border-[#d44333] text-[#d44333]'
-                : 'border-amber-600 text-amber-700'
+                : 'border-[#a85b00] text-[#8f4d00]'
             }`}>
               {stampText}
             </div>
@@ -164,7 +164,7 @@ export const ThermalReceiptTicket: React.FC<ThermalReceiptTicketProps> = ({
         <div className="pt-2 border-t border-dashed border-[#b8b8b0] text-[9px] text-[#888] text-center space-y-1">
           <div className="flex justify-between">
             <span>统一信用代码:</span>
-            <span className="font-semibold tracking-wide text-neutral-800">{taxNo}</span>
+            <span className="font-semibold tracking-wide text-[#37352F]">{taxNo}</span>
           </div>
           
           {/* 仿真条形码 */}
@@ -197,9 +197,9 @@ export const ThermalReceiptTicket: React.FC<ThermalReceiptTicketProps> = ({
         <button
           type="button"
           onClick={handleTear}
-          className="px-2.5 py-1 bg-[#f1f1ef] hover:bg-[#e4e4e0] text-[#37352f] rounded-[3px] text-xs flex items-center gap-1 font-medium transition-colors cursor-pointer active:scale-95 shadow-2xs"
+          className="px-2.5 py-1 bg-[#f6f6f4] hover:bg-[#e4e4e0] text-[#37352f] rounded-[3px] text-xs flex items-center gap-1 font-medium transition-colors cursor-pointer active:scale-95 shadow-2xs"
         >
-          <Scissors className="w-3.5 h-3.5 text-[#787774]" />
+          <Scissors className="w-3.5 h-3.5 text-[#71767b]" />
           <span>{isTorn ? '已撕下单据' : '模拟撕下单据'}</span>
         </button>
 

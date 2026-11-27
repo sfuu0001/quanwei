@@ -37,9 +37,9 @@ export const RiderIoTDashboardModal: React.FC<RiderIoTDashboardModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden flex items-center justify-center p-3 sm:p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-fast">
-      <div className="bg-white text-[#37352f] w-full max-w-lg rounded-[4px] border border-[#e6e6e4] shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-white text-[#37352f] w-full max-w-lg rounded-[4px] border border-[#e2e2df] shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="px-4 py-3 bg-[#f7f7f5] border-b border-[#e6e6e4] flex items-center justify-between">
+        <div className="px-4 py-3 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded-[3px] bg-[#fbf3db] text-[#8f6412] border border-[#ecd9a8] flex items-center justify-center">
               <Thermometer className="w-3.5 h-3.5" />
@@ -48,7 +48,7 @@ export const RiderIoTDashboardModal: React.FC<RiderIoTDashboardModalProps> = ({
               <span className="font-bold text-xs text-[#37352f] block">
                 车载恒温箱 & 电池健康控制
               </span>
-              <span className="text-[10px] text-[#787774] font-mono">
+              <span className="text-[10px] text-[#71767b] tabular-nums">
                 IoT 传感器实时连接中
               </span>
             </div>
@@ -57,7 +57,7 @@ export const RiderIoTDashboardModal: React.FC<RiderIoTDashboardModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-[3px] hover:bg-[#efefed] text-[#787774] hover:text-[#37352f] transition-colors cursor-pointer"
+            className="p-1 rounded-[3px] hover:bg-[#efefed] text-[#71767b] hover:text-[#37352f] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -78,7 +78,7 @@ export const RiderIoTDashboardModal: React.FC<RiderIoTDashboardModalProps> = ({
                   onToggleLid();
                   showToast(iotState.lidClosed ? '箱盖已打开（请尽快取放餐品）' : '箱盖已锁紧密封');
                 }}
-                className={`text-[10.5px] px-2 py-0.5 rounded-[3px] font-mono font-medium cursor-pointer transition-colors border ${
+                className={`text-[10.5px] px-2 py-0.5 rounded-[3px] tabular-nums font-medium cursor-pointer transition-colors border ${
                   iotState.lidClosed
                     ? 'bg-[#edf3ec] border-[#c4dcbc] text-[#2b593f]'
                     : 'bg-[#fdf2f2] border-[#f8b4b4] text-[#eb5757]'
@@ -96,17 +96,17 @@ export const RiderIoTDashboardModal: React.FC<RiderIoTDashboardModalProps> = ({
                     <Flame className="w-3.5 h-3.5 text-[#d9730d]" />
                     <span>热食保温舱</span>
                   </span>
-                  <span className="text-[10px] font-mono bg-[#fbf3db] px-1.5 py-0.2 rounded border border-[#ecd9a8]">
+                  <span className="text-[10px] tabular-nums bg-[#fbf3db] px-1.5 py-0.2 rounded border border-[#ecd9a8]">
                     65~75℃ 锁汁
                   </span>
                 </div>
 
                 <div className="flex items-baseline justify-between">
                   <div>
-                    <span className="text-2xl font-bold font-mono text-[#d9730d]">
+                    <span className="text-2xl font-bold tabular-nums text-[#d9730d]">
                       {iotState.hotZoneTemp}℃
                     </span>
-                    <span className="text-[10px] text-[#787774] ml-1">
+                    <span className="text-[10px] text-[#71767b] ml-1">
                       (设定 {iotState.hotZoneTarget}℃)
                     </span>
                   </div>
@@ -120,7 +120,7 @@ export const RiderIoTDashboardModal: React.FC<RiderIoTDashboardModalProps> = ({
                       onAdjustTemp('hot', iotState.hotZoneTarget - 2);
                       showToast('热食舱目标温度调低至 ' + (iotState.hotZoneTarget - 2) + '℃');
                     }}
-                    className="flex-1 py-1 bg-white hover:bg-[#f1f1ef] border border-[#d3d1cb] text-[#37352f] rounded-[3px] text-[11px] font-mono cursor-pointer"
+                    className="flex-1 py-1 bg-white hover:bg-[#f6f6f4] border border-[#d3d1cb] text-[#37352f] rounded-[3px] text-[11px] tabular-nums cursor-pointer"
                   >
                     -2℃
                   </button>
@@ -130,7 +130,7 @@ export const RiderIoTDashboardModal: React.FC<RiderIoTDashboardModalProps> = ({
                       onAdjustTemp('hot', iotState.hotZoneTarget + 2);
                       showToast('热食舱目标温度调高至 ' + (iotState.hotZoneTarget + 2) + '℃');
                     }}
-                    className="flex-1 py-1 bg-[#37352f] hover:bg-[#201f1d] text-white rounded-[3px] text-[11px] font-mono font-medium cursor-pointer"
+                    className="flex-1 py-1 bg-[#37352f] hover:bg-[#1a1a17] text-white rounded-[3px] text-[11px] tabular-nums font-medium cursor-pointer"
                   >
                     +2℃
                   </button>
@@ -144,17 +144,17 @@ export const RiderIoTDashboardModal: React.FC<RiderIoTDashboardModalProps> = ({
                     <Snowflake className="w-3.5 h-3.5 text-[#2383e2]" />
                     <span>冷饮保鲜舱</span>
                   </span>
-                  <span className="text-[10px] font-mono bg-[#edf3ec] px-1.5 py-0.2 rounded border border-[#c4dcbc]">
+                  <span className="text-[10px] tabular-nums bg-[#edf3ec] px-1.5 py-0.2 rounded border border-[#c4dcbc]">
                     0~4℃ 冰块锁鲜
                   </span>
                 </div>
 
                 <div className="flex items-baseline justify-between">
                   <div>
-                    <span className="text-2xl font-bold font-mono text-[#2383e2]">
+                    <span className="text-2xl font-bold tabular-nums text-[#2383e2]">
                       {iotState.coldZoneTemp}℃
                     </span>
-                    <span className="text-[10px] text-[#787774] ml-1">
+                    <span className="text-[10px] text-[#71767b] ml-1">
                       (设定 {iotState.coldZoneTarget}℃)
                     </span>
                   </div>
@@ -168,7 +168,7 @@ export const RiderIoTDashboardModal: React.FC<RiderIoTDashboardModalProps> = ({
                       onAdjustTemp('cold', Math.max(0, iotState.coldZoneTarget - 1));
                       showToast('冷饮舱目标温度调低至 ' + Math.max(0, iotState.coldZoneTarget - 1) + '℃');
                     }}
-                    className="flex-1 py-1 bg-white hover:bg-[#f1f1ef] border border-[#d3d1cb] text-[#37352f] rounded-[3px] text-[11px] font-mono cursor-pointer"
+                    className="flex-1 py-1 bg-white hover:bg-[#f6f6f4] border border-[#d3d1cb] text-[#37352f] rounded-[3px] text-[11px] tabular-nums cursor-pointer"
                   >
                     -1℃
                   </button>
@@ -178,7 +178,7 @@ export const RiderIoTDashboardModal: React.FC<RiderIoTDashboardModalProps> = ({
                       onAdjustTemp('cold', iotState.coldZoneTarget + 1);
                       showToast('冷饮舱目标温度调高至 ' + (iotState.coldZoneTarget + 1) + '℃');
                     }}
-                    className="flex-1 py-1 bg-[#2b593f] hover:bg-[#204430] text-white rounded-[3px] text-[11px] font-mono font-medium cursor-pointer"
+                    className="flex-1 py-1 bg-[#2b593f] hover:bg-[#204430] text-white rounded-[3px] text-[11px] tabular-nums font-medium cursor-pointer"
                   >
                     +1℃
                   </button>
@@ -188,18 +188,18 @@ export const RiderIoTDashboardModal: React.FC<RiderIoTDashboardModalProps> = ({
           </div>
 
           {/* Electric Scooter Battery & Swap Network */}
-          <div className="p-3 bg-[#fafafa] rounded-[3px] border border-[#e6e6e4] space-y-2.5">
+          <div className="p-3 bg-[#fafafa] rounded-[3px] border border-[#e2e2df] space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="font-semibold text-[#37352f] flex items-center gap-1.5">
                 <BatteryCharging className="w-4 h-4 text-[#2b593f]" />
                 <span>电动车动力电池</span>
               </span>
-              <span className="text-[#2b593f] font-mono font-bold text-xs">
+              <span className="text-[#2b593f] tabular-nums font-bold text-xs">
                 {iotState.batterySoc}% (预估剩余 {iotState.batteryRangeKm} km)
               </span>
             </div>
 
-            <div className="w-full bg-[#e6e6e4] h-2 rounded-full overflow-hidden">
+            <div className="w-full bg-[#e2e2df] h-2 rounded-full overflow-hidden">
               <div
                 className="bg-[#2b593f] h-full transition duration-slow"
                 style={{ width: `${iotState.batterySoc}%` }}
@@ -208,21 +208,21 @@ export const RiderIoTDashboardModal: React.FC<RiderIoTDashboardModalProps> = ({
 
             {/* Swap Station List */}
             <div className="space-y-1.5 pt-1">
-              <span className="text-[11px] font-medium text-[#787774] block">
+              <span className="text-[11px] font-medium text-[#71767b] block">
                 附近换电站:
               </span>
               <div className="space-y-1.5">
                 {iotState.nearbySwapStations.map((station) => (
                   <div
                     key={station.name}
-                    className="p-2 bg-white rounded-[3px] border border-[#e6e6e4] flex items-center justify-between gap-2"
+                    className="p-2 bg-white rounded-[3px] border border-[#e2e2df] flex items-center justify-between gap-2"
                   >
                     <div className="min-w-0">
                       <p className="font-medium text-[#37352f] truncate text-xs">{station.name}</p>
-                      <p className="text-[10px] text-[#787774] flex items-center gap-1">
+                      <p className="text-[10px] text-[#71767b] flex items-center gap-1">
                         <MapPin className="w-3 h-3 text-[#eb5757]" />
                         <span>距您 {station.distanceMeters}m · 可用电池: </span>
-                        <span className="text-[#2b593f] font-bold font-mono">{station.availableBatteries} 个</span>
+                        <span className="text-[#2b593f] font-bold tabular-nums">{station.availableBatteries} 个</span>
                       </p>
                     </div>
 
@@ -244,8 +244,8 @@ export const RiderIoTDashboardModal: React.FC<RiderIoTDashboardModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-[#f7f7f5] border-t border-[#e6e6e4] flex items-center justify-between">
-          <span className="text-[10.5px] text-[#787774] font-mono">
+        <div className="p-3 bg-[#f7f7f5] border-t border-[#e2e2df] flex items-center justify-between">
+          <span className="text-[10.5px] text-[#71767b] tabular-nums">
             传感器诊断: 正常无故障码
           </span>
           <button

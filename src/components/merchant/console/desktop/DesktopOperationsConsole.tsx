@@ -334,7 +334,7 @@ export const DesktopOperationsConsole: React.FC<DesktopOperationsConsoleProps> =
 
   return (
     // 根容器挂载 .rtk-scope：激活手机版 RTK 动画类（animate-intro-down 等）与令牌变量
-    <div className="rtk-scope flex flex-col w-full bg-[#fafaf8] border border-[#e8e8e4] rounded-xl shadow-sm select-none font-sans min-h-[820px]">
+    <div className="rtk-scope flex flex-col w-full bg-[#fcfcfb] border border-[#e8e8e4] rounded-xl shadow-sm select-none font-sans min-h-[820px]">
       {/* 1. 顶栏：今日胶囊 + 告警铃铛 + 快捷下拉 + 一级 4 页签（对齐手机版工单页原型） */}
       <DesktopCommandStrip
         filters={commandFilters}
@@ -386,29 +386,29 @@ export const DesktopOperationsConsole: React.FC<DesktopOperationsConsoleProps> =
       {/* 4. 底部状态条（32px 白底密度条，对齐手机版底栏的密度感） */}
       <div className="h-8 border-t border-[#e8e8e4] bg-white px-4 flex items-center justify-between text-[11px] text-[#5f5f58]">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="flex items-center gap-1.5 font-bold text-[#1a1c1c] shrink-0">
-            <Radio className="w-3.5 h-3.5 text-[#006494] animate-pulse" />
+          <div className="flex items-center gap-1.5 font-bold text-[#111827] shrink-0">
+            <Radio className="w-3.5 h-3.5 text-[#3f4a5b] animate-pulse" />
             <span>全渠道订单调度总线 [DESKTOP_ORDER_BUS]</span>
           </div>
           <span className="text-[#e8e8e4]">|</span>
           <span className="text-[11px] text-[#6b6b63] truncate">
-            监视站网: <span className="tabular-nums text-[#1a1c1c]">{selectedTruckId}</span> (主车 <span className="tabular-nums">100%</span> 满电 · GPS 正常)
+            监视站网: <span className="tabular-nums text-[#111827]">{selectedTruckId}</span> (主车 <span className="tabular-nums">100%</span> 满电 · GPS 正常)
           </span>
           <span className="text-[#e8e8e4]">|</span>
-          <span className="text-[11px] text-[#047857] flex items-center gap-1 font-semibold shrink-0">
-            <CheckCircle2 className="w-3 h-3 text-[#047857]" />
+          <span className="text-[11px] text-[#244c35] flex items-center gap-1 font-semibold shrink-0">
+            <CheckCircle2 className="w-3 h-3 text-[#244c35]" />
             <span>双端隔离保护机制: ACTIVE</span>
           </span>
         </div>
 
         <div className="flex items-center gap-3 text-[11px] shrink-0">
           <span className="flex items-center gap-1">
-            后厨心跳: <span className="tabular-nums text-[#1a1c1c]">240ms</span>
+            后厨心跳: <span className="tabular-nums text-[#111827]">240ms</span>
           </span>
           <span className="flex items-center gap-1">
-            出单成功率: <span className="tabular-nums text-[#047857]">100%</span>
+            出单成功率: <span className="tabular-nums text-[#244c35]">100%</span>
           </span>
-          <span className="flex items-center gap-1 text-[#006494] font-semibold">
+          <span className="flex items-center gap-1 text-[#3f4a5b] font-semibold">
             刷新间隔: <span className="tabular-nums">实时推流</span>
           </span>
         </div>
@@ -420,14 +420,14 @@ export const DesktopOperationsConsole: React.FC<DesktopOperationsConsoleProps> =
           <div className="bg-white border border-[#e8e8e4] rounded-[6px] max-w-lg w-full p-4 shadow-lg flex flex-col gap-3">
             <div className="flex items-center justify-between border-b border-[#e8e8e4] pb-2">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-[13px] text-[#1a1c1c]">
+                <span className="font-bold text-[13px] text-[#111827]">
                   工单审计与调度详情 [{selectedOrderForDetail.orderNo}]
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedOrderForDetail(null)}
-                className="w-6 bg-white hover:bg-[#fafaf8] flex items-center justify-center text-[#5f5f58] border border-[#dcdcd6] rounded-[4px] cursor-pointer"
+                className="w-6 bg-white hover:bg-[#fcfcfb] flex items-center justify-center text-[#5f5f58] border border-[#dcdcd6] rounded-[4px] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -439,7 +439,7 @@ export const DesktopOperationsConsole: React.FC<DesktopOperationsConsoleProps> =
                 <span>下单时刻: {selectedOrderForDetail.createdTime || '刚刚'}</span>
               </div>
               <div className="p-2 border border-[#e8e8e4] rounded-[4px] space-y-1">
-                <div className="font-bold text-[#1a1c1c]">餐品明细:</div>
+                <div className="font-bold text-[#111827]">餐品明细:</div>
                 {selectedOrderForDetail.items.map((it, idx) => (
                   <div key={idx} className="flex justify-between">
                     <span>
@@ -455,7 +455,7 @@ export const DesktopOperationsConsole: React.FC<DesktopOperationsConsoleProps> =
               <button
                 type="button"
                 onClick={() => setSelectedOrderForDetail(null)}
-                className="bg-white border border-[#dcdcd6] text-[#5f5f58] hover:bg-[#fafaf8] rounded-[4px] text-[11px] font-bold px-2.5 py-1.5 cursor-pointer"
+                className="bg-white border border-[#dcdcd6] text-[#5f5f58] hover:bg-[#fcfcfb] rounded-[4px] text-[11px] font-bold px-2.5 py-1.5 cursor-pointer"
               >
                 关闭
               </button>
@@ -465,7 +465,7 @@ export const DesktopOperationsConsole: React.FC<DesktopOperationsConsoleProps> =
                   handlePrintReceipt(selectedOrderForDetail);
                   setSelectedOrderForDetail(null);
                 }}
-                className="bg-[#006494] hover:bg-[#016b9d] text-white rounded-[4px] text-[11px] font-bold px-2.5 py-1.5 cursor-pointer"
+                className="bg-[#3f4a5b] hover:bg-[#016b9d] text-white rounded-[4px] text-[11px] font-bold px-2.5 py-1.5 cursor-pointer"
               >
                 打印客单
               </button>

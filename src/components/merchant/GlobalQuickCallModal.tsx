@@ -215,22 +215,22 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
           transition={{ duration: 0.18 }}
-          className="bg-[#ffffff] w-full max-w-xl rounded-[4px] border border-[#d3d1cb] shadow-2xl flex flex-col max-h-[90vh] overflow-hidden text-[#1a1c1b]"
+          className="bg-[#ffffff] w-full max-w-xl rounded-[4px] border border-[#d3d1cb] shadow-2xl flex flex-col max-h-[90vh] overflow-hidden text-[#111827]"
         >
           {/* Header */}
-          <div className="px-4 py-3 bg-white text-[#201f1d] border-b border-[#e6e6e4] flex items-center justify-between shrink-0">
+          <div className="px-4 py-3 bg-white text-[#1a1a17] border-b border-[#e2e2df] flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">
               <div className="w-7 h-7 rounded-full bg-white border border-[#1a1918] text-[#1a1918] flex items-center justify-center font-normal shadow-2xs">
                 <Megaphone className="w-3.5 h-3.5 text-[#1a1918]" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="font-normal text-sm leading-tight text-[#201f1d]">全局即时喊号广播小窗</h3>
-                  <span className="text-[10px] tabular-nums bg-[#F6F6F4] text-[#201f1d] border border-[#E2E2DF] px-1.5 py-0.2 rounded-full font-normal">
+                  <h3 className="font-normal text-sm leading-tight text-[#1a1a17]">全局即时喊号广播小窗</h3>
+                  <span className="text-[10px] tabular-nums bg-[#F6F6F4] text-[#1a1a17] border border-[#E2E2DF] px-1.5 py-0.2 rounded-full font-normal">
                     全域快捷
                   </span>
                 </div>
-                <p className="text-[11px] text-[#787774]">流动餐车外放喇叭 · 蓝牙音箱立体声联动</p>
+                <p className="text-[11px] text-[#71767b]">流动餐车外放喇叭 · 蓝牙音箱立体声联动</p>
               </div>
             </div>
 
@@ -248,7 +248,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1.5 text-[#787774] hover:text-[#201f1d] hover:bg-[#F6F6F4] rounded-full transition-colors cursor-pointer"
+                className="p-1.5 text-[#71767b] hover:text-[#1a1a17] hover:bg-[#F6F6F4] rounded-full transition-colors cursor-pointer"
                 title="关闭浮窗 (ESC)"
               >
                 <X className="w-4 h-4" />
@@ -257,9 +257,9 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
           </div>
 
           {/* Audio Output Status Strip */}
-          <div className="px-4 py-2 bg-[#f7f7f5] border-b border-[#e6e6e4] flex items-center justify-between text-xs flex-wrap gap-2">
+          <div className="px-4 py-2 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center justify-between text-xs flex-wrap gap-2">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-[11px] text-[#37352f] font-medium bg-white px-2 py-0.5 rounded border border-[#e6e6e4]">
+              <span className="inline-flex items-center gap-1 text-[11px] text-[#37352f] font-medium bg-white px-2 py-0.5 rounded border border-[#e2e2df]">
                 <Volume2 className="w-3.5 h-3.5 text-[#2b593f]" />
                 <span>播报音色: <strong>{currentPersona.name}</strong></span>
               </span>
@@ -274,18 +274,18 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
               </span>
             </div>
 
-            <span className="text-[10px] text-[#787774] tabular-nums">快捷键: Alt+C</span>
+            <span className="text-[10px] text-[#71767b] tabular-nums">快捷键: Alt+C</span>
           </div>
 
           {/* Category Tabs */}
-          <div className="flex border-b border-[#e6e6e4] bg-[#fafafa] px-3 pt-2 gap-1 shrink-0 overflow-x-auto">
+          <div className="flex border-b border-[#e2e2df] bg-[#fafafa] px-3 pt-2 gap-1 shrink-0 overflow-x-auto">
             <button
               type="button"
               onClick={() => setActiveCategory('pickup')}
               className={`px-3 py-1.5 text-xs font-bold rounded-t-[3px] border-t border-x transition-colors cursor-pointer flex items-center gap-1.5 ${
                 activeCategory === 'pickup'
                   ? 'bg-white text-[#113258] border-[#d3d1cb] border-b-transparent -mb-[1px] shadow-2xs'
-                  : 'bg-transparent text-[#787774] border-transparent hover:text-[#37352f]'
+                  : 'bg-transparent text-[#71767b] border-transparent hover:text-[#37352f]'
               }`}
             >
               <ShoppingBag className="w-3.5 h-3.5 text-[#1a4d88]" />
@@ -303,7 +303,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
               className={`px-3 py-1.5 text-xs font-bold rounded-t-[3px] border-t border-x transition-colors cursor-pointer flex items-center gap-1.5 ${
                 activeCategory === 'rider'
                   ? 'bg-white text-[#6b3900] border-[#d3d1cb] border-b-transparent -mb-[1px] shadow-2xs'
-                  : 'bg-transparent text-[#787774] border-transparent hover:text-[#37352f]'
+                  : 'bg-transparent text-[#71767b] border-transparent hover:text-[#37352f]'
               }`}
             >
               <Bike className="w-3.5 h-3.5 text-[#a85b00]" />
@@ -321,7 +321,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
               className={`px-3 py-1.5 text-xs font-bold rounded-t-[3px] border-t border-x transition-colors cursor-pointer flex items-center gap-1.5 ${
                 activeCategory === 'dine_in'
                   ? 'bg-white text-[#1a3b29] border-[#d3d1cb] border-b-transparent -mb-[1px] shadow-2xs'
-                  : 'bg-transparent text-[#787774] border-transparent hover:text-[#37352f]'
+                  : 'bg-transparent text-[#71767b] border-transparent hover:text-[#37352f]'
               }`}
             >
               <Utensils className="w-3.5 h-3.5 text-[#2b593f]" />
@@ -334,7 +334,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
               className={`px-3 py-1.5 text-xs font-bold rounded-t-[3px] border-t border-x transition-colors cursor-pointer flex items-center gap-1.5 ${
                 activeCategory === 'custom'
                   ? 'bg-white text-[#232b35] border-[#d3d1cb] border-b-transparent -mb-[1px] shadow-2xs'
-                  : 'bg-transparent text-[#787774] border-transparent hover:text-[#37352f]'
+                  : 'bg-transparent text-[#71767b] border-transparent hover:text-[#37352f]'
               }`}
             >
               <Radio className="w-3.5 h-3.5 text-[#3f4a5b]" />
@@ -350,7 +350,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-[#37352f] flex items-center justify-between">
                     <span>输入顾客自提单号 / 取餐码:</span>
-                    <span className="text-[11px] font-normal text-[#787774]">支持如: 8802、A-12、6889</span>
+                    <span className="text-[11px] font-normal text-[#71767b]">支持如: 8802、A-12、6889</span>
                   </label>
                   <div className="flex gap-2">
                     <input
@@ -374,7 +374,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
 
                 {/* 取餐引导位置微调 */}
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="text-[#787774] shrink-0">指引位置:</span>
+                  <span className="text-[#71767b] shrink-0">指引位置:</span>
                   {['餐车前台取餐窗口', '01号智能保温柜', '侧面自提点'].map((loc) => (
                     <button
                       key={loc}
@@ -383,7 +383,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                       className={`px-2 py-0.5 text-[11px] rounded-[2px] border cursor-pointer transition-colors ${
                         pickupLocation === loc
                           ? 'bg-[#eef3fa] text-[#143c68] border-[#adc4dd] font-bold'
-                          : 'bg-white text-[#787774] border-[#e6e6e4] hover:border-[#37352f]'
+                          : 'bg-white text-[#71767b] border-[#e2e2df] hover:border-[#37352f]'
                       }`}
                     >
                       {loc}
@@ -393,8 +393,8 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
 
                 {/* 当前待自提活跃订单一键直呼 */}
                 {activePickupOrders.length > 0 && (
-                  <div className="space-y-1.5 pt-1 border-t border-dashed border-[#e6e6e4]">
-                    <span className="text-[11px] font-bold text-[#787774] block">进行中自提订单 (点击一键广播):</span>
+                  <div className="space-y-1.5 pt-1 border-t border-dashed border-[#e2e2df]">
+                    <span className="text-[11px] font-bold text-[#71767b] block">进行中自提订单 (点击一键广播):</span>
                     <div className="flex flex-wrap gap-1.5">
                       {activePickupOrders.map((ord) => {
                         const code = getOrGeneratePickupCode(ord.orderNo, ord.pickupCode);
@@ -429,7 +429,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-[#37352f] flex items-center justify-between">
                     <span>输入外卖专送单号:</span>
-                    <span className="text-[11px] font-normal text-[#787774]">支持工单尾号或完整单号</span>
+                    <span className="text-[11px] font-normal text-[#71767b]">支持工单尾号或完整单号</span>
                   </label>
                   <div className="flex gap-2">
                     <input
@@ -453,7 +453,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
 
                 {/* 配送方/渠道 */}
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="text-[#787774] shrink-0">指派骑手:</span>
+                  <span className="text-[#71767b] shrink-0">指派骑手:</span>
                   {['专线/美团骑手', '顺丰同城专送', '黑曜石自营专线', '蜂鸟/饿了么骑手'].map((c) => (
                     <button
                       key={c}
@@ -462,7 +462,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                       className={`px-2 py-0.5 text-[11px] rounded-[2px] border cursor-pointer transition-colors ${
                         riderCarrier === c
                           ? 'bg-[#fdf6e3] text-[#6b3900] border-[#dcbd7e] font-bold'
-                          : 'bg-white text-[#787774] border-[#e6e6e4] hover:border-[#37352f]'
+                          : 'bg-white text-[#71767b] border-[#e2e2df] hover:border-[#37352f]'
                       }`}
                     >
                       {c}
@@ -472,8 +472,8 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
 
                 {/* 进行中外卖订单一键快捷呼叫 */}
                 {activeDeliveryOrders.length > 0 && (
-                  <div className="space-y-1.5 pt-1 border-t border-dashed border-[#e6e6e4]">
-                    <span className="text-[11px] font-bold text-[#787774] block">待取外卖订单 (点击一键呼叫骑手):</span>
+                  <div className="space-y-1.5 pt-1 border-t border-dashed border-[#e2e2df]">
+                    <span className="text-[11px] font-bold text-[#71767b] block">待取外卖订单 (点击一键呼叫骑手):</span>
                     <div className="flex flex-wrap gap-1.5">
                       {activeDeliveryOrders.map((ord) => {
                         const cleanNo = ord.orderNo.replace(/^#/, '');
@@ -527,7 +527,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                           className={`flex-1 py-1.5 text-xs font-bold rounded-[3px] border cursor-pointer ${
                             partySize === num
                               ? 'bg-[#244c35] text-white border-[#244c35]'
-                              : 'bg-white text-[#787774] border-[#d3d1cb] hover:bg-[#FCFCFB]'
+                              : 'bg-white text-[#71767b] border-[#d3d1cb] hover:bg-[#FCFCFB]'
                           }`}
                         >
                           {num}人
@@ -565,7 +565,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-[#37352f] flex items-center justify-between">
                     <span>输入自由喊话语音文本:</span>
-                    <span className="text-[10px] text-[#787774]">真人体感 · 自然和弦前奏</span>
+                    <span className="text-[10px] text-[#71767b]">真人体感 · 自然和弦前奏</span>
                   </label>
                   <textarea
                     rows={2}
@@ -587,8 +587,8 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                 </div>
 
                 {/* 常用预设快捷模板 */}
-                <div className="space-y-1.5 pt-1 border-t border-dashed border-[#e6e6e4]">
-                  <span className="text-[11px] font-bold text-[#787774]">常用场景一键喊话:</span>
+                <div className="space-y-1.5 pt-1 border-t border-dashed border-[#e2e2df]">
+                  <span className="text-[11px] font-bold text-[#71767b]">常用场景一键喊话:</span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                     {QUICK_BROADCAST_TEMPLATES.map((tpl, i) => (
                       <button
@@ -598,13 +598,13 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                           setCustomText(tpl.text);
                           handleBroadcastCustom(tpl.text);
                         }}
-                        className="p-2 text-left bg-[#fbfbfa] hover:bg-[#f1f1ef] border border-[#e6e6e4] hover:border-[#37352f] rounded-[3px] transition-colors cursor-pointer group"
+                        className="p-2 text-left bg-[#fcfcfb] hover:bg-[#f6f6f4] border border-[#e2e2df] hover:border-[#37352f] rounded-[3px] transition-colors cursor-pointer group"
                       >
                         <div className="font-bold text-xs text-[#37352f] group-hover:text-[#2b593f] flex items-center justify-between">
                           <span>{tpl.label}</span>
                           <Megaphone className="w-2.5 h-2.5 opacity-40 group-hover:opacity-100 text-[#2b593f]" />
                         </div>
-                        <p className="text-[10px] text-[#787774] line-clamp-1 mt-0.5">{tpl.text}</p>
+                        <p className="text-[10px] text-[#71767b] line-clamp-1 mt-0.5">{tpl.text}</p>
                       </button>
                     ))}
                   </div>
@@ -614,24 +614,24 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
 
             {/* 最近广播历史 (支持一键重播) */}
             {callHistory.length > 0 && (
-              <div className="pt-3 border-t border-[#e6e6e4] space-y-2">
+              <div className="pt-3 border-t border-[#e2e2df] space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-[#37352f] flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-[#787774]" />
+                    <Clock className="w-3 h-3 text-[#71767b]" />
                     <span>最近播报记录 (点击一键重播)</span>
                   </span>
-                  <span className="text-[10px] text-[#787774]">共保留 {callHistory.length} 条</span>
+                  <span className="text-[10px] text-[#71767b]">共保留 {callHistory.length} 条</span>
                 </div>
 
                 <div className="space-y-1">
                   {callHistory.map((item) => (
                     <div
                       key={item.id}
-                      className="p-2 bg-[#fbfbfa] border border-[#e6e6e4] rounded-[3px] flex items-center justify-between gap-2 text-xs hover:border-[#37352f] transition-colors"
+                      className="p-2 bg-[#fcfcfb] border border-[#e2e2df] rounded-[3px] flex items-center justify-between gap-2 text-xs hover:border-[#37352f] transition-colors"
                     >
                       <div className="min-w-0 flex-1 space-y-0.5">
                         <div className="flex items-center gap-1.5">
-                          <span className="tabular-nums text-[10px] text-[#787774]">{item.time}</span>
+                          <span className="tabular-nums text-[10px] text-[#71767b]">{item.time}</span>
                           <span className="font-bold text-xs text-[#37352f]">{item.title}</span>
                           {item.targetNo && (
                             <span className="tabular-nums font-bold text-[10px] bg-[#E2E2DF] text-[#111827] px-1 py-0.2 rounded">
@@ -639,7 +639,7 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-[#787774] truncate">{item.content}</p>
+                        <p className="text-[11px] text-[#71767b] truncate">{item.content}</p>
                       </div>
 
                       <button
@@ -662,8 +662,8 @@ export const GlobalQuickCallModal: React.FC<GlobalQuickCallModalProps> = ({
           </SmoothScrollContainer>
 
           {/* Modal Footer */}
-          <div className="p-3 bg-[#fafafa] border-t border-[#e6e6e4] flex items-center justify-between text-xs shrink-0">
-            <span className="text-[#787774] text-[11px]">
+          <div className="p-3 bg-[#fafafa] border-t border-[#e2e2df] flex items-center justify-between text-xs shrink-0">
+            <span className="text-[#71767b] text-[11px]">
               提示: 广播将自动优先走已连接的蓝牙外放大喇叭或设备高清声学通道
             </span>
             <button

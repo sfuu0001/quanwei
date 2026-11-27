@@ -774,7 +774,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
   }
 
   return (
-    <div className="w-full space-y-3 font-sans text-[var(--sc-ink-strong)] selection:bg-[#006494]/15">
+    <div className="w-full space-y-3 font-sans text-[var(--sc-ink-strong)] selection:bg-[#3f4a5b]/15">
       {/* ========================================================================= */}
       {/* 2. 全端自适应工业精密台位矩阵 (Responsive Precision Matrix)               */}
       {/* ========================================================================= */}
@@ -1209,10 +1209,10 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   </div>
                 </div>
                 <div className="px-3">
-                  <div className="text-[11px] text-[#047857] font-semibold">空闲</div>
-                  <div className="text-[24px] leading-none font-extrabold text-[#047857] mt-1.5 tracking-tight flex items-baseline gap-1 tabular-nums">
+                  <div className="text-[11px] text-[#244c35] font-semibold">空闲</div>
+                  <div className="text-[24px] leading-none font-extrabold text-[#244c35] mt-1.5 tracking-tight flex items-baseline gap-1 tabular-nums">
                     <AnimatedCounter value={idleCount} />
-                    <span className="text-[11px] text-[#047857]/70 font-sans font-medium">桌</span>
+                    <span className="text-[11px] text-[#244c35]/70 font-sans font-medium">桌</span>
                   </div>
                 </div>
                 <div className="px-3 pt-2.5 sm:pt-0">
@@ -1283,7 +1283,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                     <AnimatedCounter value={totalTablesCount} className="" />
                   </span>
                   <span className="text-[var(--sc-line-strong)]">|</span>
-                  <span className="text-[#047857] font-semibold">
+                  <span className="text-[#244c35] font-semibold">
                     <span className="font-sans">空闲</span> <AnimatedCounter value={idleCount} />
                   </span>
                   <span className="text-[var(--sc-brand-primary)] font-semibold">
@@ -1476,13 +1476,13 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                   <span className="text-[11px] font-medium text-[var(--sc-ink-body)]">自动流转</span>
                   <span
                     className={`text-[11px] font-bold ${
-                      autoTransferOnClean ? 'text-[#047857]' : 'text-[var(--sc-ink-body)]'
+                      autoTransferOnClean ? 'text-[#244c35]' : 'text-[var(--sc-ink-body)]'
                     }`}
                   >
                     {autoTransferOnClean ? '开' : '关'}
                   </span>
                   {autoTransferOnClean ? (
-                    <ToggleRight className="w-4 h-4 text-[#047857]" />
+                    <ToggleRight className="w-4 h-4 text-[#244c35]" />
                   ) : (
                     <ToggleLeft className="w-4 h-4 text-[var(--sc-ink-muted)]" />
                   )}
@@ -1519,7 +1519,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
             {activeWaitings.length === 0 ? (
               <div className="py-2.5 px-3 bg-[var(--sc-surface-raised)] rounded-[var(--sc-radius-sm)] border border-dashed border-[var(--sc-line-strong)] flex items-center justify-between text-xs text-[var(--sc-ink-body)]">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#047857] shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#244c35] shrink-0" />
                   <span>暂无等位排队，台位流转正常</span>
                 </div>
               </div>
@@ -1788,12 +1788,12 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                               </span>
                             )}
                             {isIdle && (
-                              <span className="text-[10.5px] font-bold text-[#047857] bg-[#ECFDF5] border border-[#047857]/25 px-1.5 py-0.5 rounded-[var(--sc-radius-xs)] leading-none">
+                              <span className="text-[10.5px] font-bold text-[#244c35] bg-[#edf3ec] border border-[#244c35]/25 px-1.5 py-0.5 rounded-[var(--sc-radius-xs)] leading-none">
                                 空闲
                               </span>
                             )}
                             {isCleaning && (
-                              <span className="text-[10.5px] font-bold text-[var(--sc-state-warn)] bg-[#FFF7ED] border border-[var(--sc-state-warn)]/30 px-1.5 py-0.5 rounded-[var(--sc-radius-xs)] flex items-center gap-1 tabular-nums leading-none">
+                              <span className="text-[10.5px] font-bold text-[var(--sc-state-warn)] bg-[#fdf6e3] border border-[var(--sc-state-warn)]/30 px-1.5 py-0.5 rounded-[var(--sc-radius-xs)] flex items-center gap-1 tabular-nums leading-none">
                                 <Brush className="w-2.5 h-2.5 text-[var(--sc-state-warn)]" />
                                 <span>保洁 {tbl.elapsedMinutes ? `${tbl.elapsedMinutes}m` : '4m'}</span>
                               </span>
@@ -1857,7 +1857,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                     hasUrged
                                       ? 'bg-[var(--sc-state-danger)]'
                                       : servePercent === 100
-                                      ? 'bg-[#047857]'
+                                      ? 'bg-[#244c35]'
                                       : 'bg-[var(--sc-brand-primary)]'
                                   }`}
                                 />
@@ -1886,7 +1886,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                           ¥{(it.price * it.quantity).toFixed(2)}
                                         </span>
                                         {it.serveStatus === 'served' ? (
-                                          <span className="text-[10px] font-bold text-[#047857] bg-[#ECFDF5] px-1 py-0.2 rounded-[var(--sc-radius-xs)]">
+                                          <span className="text-[10px] font-bold text-[#244c35] bg-[#edf3ec] px-1 py-0.2 rounded-[var(--sc-radius-xs)]">
                                             已齐
                                           </span>
                                         ) : it.serveStatus === 'urged' ? (
@@ -1921,7 +1921,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                               ¥{(it.price * it.quantity).toFixed(2)}
                                             </span>
                                             {it.serveStatus === 'served' ? (
-                                              <span className="text-[10px] font-bold text-[#047857] bg-[#ECFDF5] px-1 py-0.2 rounded-[var(--sc-radius-xs)]">
+                                              <span className="text-[10px] font-bold text-[#244c35] bg-[#edf3ec] px-1 py-0.2 rounded-[var(--sc-radius-xs)]">
                                                 已齐
                                               </span>
                                             ) : it.serveStatus === 'urged' ? (
@@ -1980,7 +1980,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                           </>
                         ) : isIdle ? (
                           <div className="rounded-[var(--sc-radius-sm)] bg-[var(--sc-surface-raised)] border border-[var(--sc-line-soft)] p-3 space-y-2">
-                            <div className="flex items-center gap-2 text-xs font-bold text-[#047857]">
+                            <div className="flex items-center gap-2 text-xs font-bold text-[#244c35]">
                               <CheckCircle2 className="w-4 h-4 shrink-0" />
                               <span>空闲待客</span>
                             </div>
@@ -2079,7 +2079,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                         transition={{ duration: 0.14, ease: DESKTOP_EASE }}
                                         className="inline-flex"
                                       >
-                                        <CheckCheck className="w-3 h-3 text-[#047857]" />
+                                        <CheckCheck className="w-3 h-3 text-[#244c35]" />
                                       </motion.span>
                                     ) : (
                                       <motion.span
@@ -2321,7 +2321,7 @@ export const MerchantTablesV2: React.FC<MerchantTablesV2Props> = ({
                                 transition={{ duration: 0.14, ease: DESKTOP_EASE }}
                                 type="button"
                                 onClick={() => handleCleanComplete(tbl)}
-                                className="sc-btn-press sc-btn-sheen sc-btn-emerald-glow h-7.5 px-3 rounded-[var(--sc-radius-sm)] bg-[#047857] hover:bg-[#065f46] text-white font-bold flex items-center justify-center gap-1.5 cursor-pointer w-auto shadow-2xs"
+                                className="sc-btn-press sc-btn-sheen sc-btn-emerald-glow h-7.5 px-3 rounded-[var(--sc-radius-sm)] bg-[#244c35] hover:bg-[#065f46] text-white font-bold flex items-center justify-center gap-1.5 cursor-pointer w-auto shadow-2xs"
                               >
                                 <CheckCircle2 className="w-3.5 h-3.5" />
                                 <span>保洁完成</span>

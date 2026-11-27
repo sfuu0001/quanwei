@@ -113,7 +113,7 @@ const renderHighlighted = (text: string, query: string) => {
   return (
     <>
       {before}
-      <span className="text-[#3F0EE6] bg-indigo-50 font-bold px-0.5 rounded">
+      <span className="text-[#3F0EE6] bg-[#eef3fa] font-bold px-0.5 rounded">
         {match}
       </span>
       {after}
@@ -308,7 +308,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
           subtitle: `${dishes.slice(0, 20)}${dishes.length > 20 ? '...' : ''} · ¥${o.totalAmount}`,
           badge: {
             text: cfg.label,
-            className: cfg.stageGroup === 'completed' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-sky-50 text-sky-700 border-sky-200'
+            className: cfg.stageGroup === 'completed' ? 'bg-[#edf3ec] text-[#244c35] border-[#c4dcbc]' : 'bg-[#eef3fa] text-[#174578] border-[#c9d8ec]'
           },
           fillValue: o.orderNo,
           order: o
@@ -329,7 +329,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
           subtitle: `${o.truckName} · ¥${o.totalAmount} · ${o.items.length} 件菜品`,
           badge: {
             text: cfg.label,
-            className: 'bg-indigo-50 text-indigo-700 border-indigo-200'
+            className: 'bg-[#eef3fa] text-[#174578] border-[#c9d8ec]'
           },
           fillValue: o.orderNo,
           order: o
@@ -343,7 +343,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
           subtitle: `对应单号: ${o.orderNo} · ${o.truckName}`,
           badge: {
             text: '取餐凭证',
-            className: 'bg-amber-50 text-amber-700 border-amber-200'
+            className: 'bg-[#fdf6e3] text-[#8f4d00] border-[#ecd9a8]'
           },
           fillValue: o.pickupCode,
           order: o
@@ -357,7 +357,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
           subtitle: `对应单号: ${o.orderNo} (${o.tableZone || '堂食区'})`,
           badge: {
             text: '堂食台号',
-            className: 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            className: 'bg-[#edf3ec] text-[#244c35] border-[#c4dcbc]'
           },
           fillValue: o.tableCode,
           order: o
@@ -378,7 +378,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
             subtitle: `在订单 ${o.orderNo} 中 · ¥${item.price} · ${item.station || '后厨出品'}`,
             badge: {
               text: '菜品明细',
-              className: 'bg-rose-50 text-rose-700 border-rose-200'
+              className: 'bg-[#fdf0ef] text-[#881313] border-[#f0c9c6]'
             },
             fillValue: item.name,
             order: o
@@ -397,7 +397,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
           subtitle: `手机号: ${o.userPhone || '未填写'} · UID: ${o.userId?.slice(0, 10)}...`,
           badge: {
             text: '食客档案',
-            className: 'bg-purple-50 text-purple-700 border-purple-200'
+            className: 'bg-[#eef3fa] text-[#35404e] border-[#c9d8ec]'
           },
           fillValue: o.customerName,
           order: o
@@ -410,7 +410,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
           subtitle: `食客: ${o.customerName || ''} · 单号 ${o.orderNo}`,
           badge: {
             text: '用户 UID',
-            className: 'bg-blue-50 text-blue-700 border-blue-200'
+            className: 'bg-[#eef3fa] text-[#174578] border-[#c9d8ec]'
           },
           fillValue: o.userId,
           order: o
@@ -423,7 +423,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
           subtitle: `绑定食客: ${o.customerName || ''} · 单号 ${o.orderNo}`,
           badge: {
             text: '联系手机',
-            className: 'bg-teal-50 text-teal-700 border-teal-200'
+            className: 'bg-[#eef3fa] text-[#174578] border-[#c9d8ec]'
           },
           fillValue: o.userPhone,
           order: o
@@ -889,7 +889,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.22, ease: 'easeOut' }}
-      className="w-full max-w-5xl mx-auto min-h-full flex-1 bg-[#ffffff] text-[#1a1c1b] px-2.5 sm:px-4 pt-1.5 pb-20 sm:pb-24 flex flex-col font-sans select-none"
+      className="w-full max-w-5xl mx-auto min-h-full flex-1 bg-[#ffffff] text-[#111827] px-2.5 sm:px-4 pt-1.5 pb-20 sm:pb-24 flex flex-col font-sans select-none"
     >
       {/* Header Bar —— 【2026-11-21】与「消息 / 餐车 / 我的」统一：整宽 430、高 56、左右 12px、底部 1px 细线。
           原实现被父级 px-2.5 挤到 410 宽、靠 pt-2 pb-2.5 撑高，与其它三个页头对不齐，故用 -mx 归位并定高。 */}
@@ -901,7 +901,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
               initial={{ x: '-100%' }}
               animate={{ x: '100%' }}
               transition={{ repeat: Infinity, duration: 1.0, ease: 'easeInOut' }}
-              className="w-full h-full bg-gradient-to-r from-transparent via-[#10b981] via-[#34d399] to-transparent shadow-[0_0_8px_#10b981]"
+              className="w-full h-full bg-gradient-to-r from-transparent via-[#2b593f] via-[#7fae76] to-transparent shadow-[0_0_8px_#2b593f]"
             />
           </div>
         )}
@@ -911,19 +911,19 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
               type="button"
               id="orders-header-back-btn"
               onClick={onGoToMenu}
-              className="w-8 h-8 rounded-[3px] bg-white border border-[#D3D1CB] hover:bg-neutral-50 hover:border-neutral-300 active:scale-95 transition shadow-2xs flex items-center justify-center cursor-pointer group shrink-0"
+              className="w-8 h-8 rounded-[3px] bg-white border border-[#D3D1CB] hover:bg-[#FCFCFB] hover:border-[#D3D1CB] active:scale-95 transition shadow-2xs flex items-center justify-center cursor-pointer group shrink-0"
               title="返回点餐"
               aria-label="返回点餐"
             >
-              <ArrowLeft className="w-[18px] h-[18px] text-[#006494] stroke-[2.2] transition-transform group-hover:-translate-x-0.5" />
+              <ArrowLeft className="w-[18px] h-[18px] text-[#3f4a5b] stroke-[2.2] transition-transform group-hover:-translate-x-0.5" />
             </button>
           )}
           <div className="flex items-center gap-1.5 sm:gap-2">
-            <h2 className="text-[16px] font-bold tracking-tight text-[#0f172a] flex items-center gap-2">
-              <span className="text-[16px] font-bold text-[#0f172a] tracking-tight">实时订单</span>
+            <h2 className="text-[16px] font-bold tracking-tight text-[#111827] flex items-center gap-2">
+              <span className="text-[16px] font-bold text-[#111827] tracking-tight">实时订单</span>
               <span className="relative flex h-2.5 w-2.5 items-center justify-center">
-                <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${isPullingCloud ? 'bg-amber-400' : 'bg-[#10b981]'} opacity-75`} />
-                <span className={`relative inline-flex rounded-full h-2 w-2 ${isPullingCloud ? 'bg-amber-500' : 'bg-[#10b981]'}`} />
+                <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${isPullingCloud ? 'bg-[#c99b3a]' : 'bg-[#2b593f]'} opacity-75`} />
+                <span className={`relative inline-flex rounded-full h-2 w-2 ${isPullingCloud ? 'bg-[#c26d00]' : 'bg-[#2b593f]'}`} />
               </span>
             </h2>
             <AnimatePresence mode="wait">
@@ -934,7 +934,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
                   animate={{ opacity: 1, x: 0, scale: 1 }}
                   exit={{ opacity: 0, x: 4, scale: 0.9 }}
                   transition={{ duration: 0.18 }}
-                  className="hidden xs:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[4px] text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200/80"
+                  className="hidden xs:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[4px] text-[11px] font-medium bg-[#fdf6e3] text-[#8f4d00] border border-[#ecd9a8]/80"
                 >
                   <RefreshCw className="w-2.5 h-2.5 animate-spin" />
                   <span>同步中</span>
@@ -947,7 +947,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
                   animate={{ opacity: 1, x: 0, scale: 1 }}
                   exit={{ opacity: 0, x: 4, scale: 0.9 }}
                   transition={{ duration: 0.18 }}
-                  className="hidden xs:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[4px] text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80 shadow-2xs"
+                  className="hidden xs:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[4px] text-[11px] font-medium bg-[#edf3ec] text-[#244c35] border border-[#c4dcbc]/80 shadow-2xs"
                 >
                   <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                   <span>已更新 {lastSyncedTime}</span>
@@ -978,15 +978,15 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
             onClick={handleToggleTimelineMode}
             className={`w-8 h-8 rounded-[3px] border transition-colors cursor-pointer flex items-center justify-center shadow-2xs shrink-0 relative overflow-hidden transform-gpu ${
               timelineMode === 'carousel'
-                ? 'bg-[#ecfdf5] text-[#059669] border-[#10b981] ring-1 ring-[#10b981]/25'
-                : 'bg-white text-[#334155] border-[#D3D1CB] hover:bg-neutral-50 hover:border-neutral-300'
+                ? 'bg-[#edf3ec] text-[#2b593f] border-[#2b593f] ring-1 ring-[#2b593f]/25'
+                : 'bg-white text-[#37352f] border-[#D3D1CB] hover:bg-[#FCFCFB] hover:border-[#D3D1CB]'
             }`}
             title={timelineMode === 'carousel' ? '当前：木马时序（点击切换经典横滑）' : '当前：横滑时序（点击切换旋转木马）'}
             aria-label="切换履约时序流转视图样式"
           >
             <Orbit
               className={`w-4 h-4 stroke-[2.2] transition-transform duration-300 ${
-                timelineMode === 'carousel' ? 'text-[#059669] animate-spin' : 'text-[#334155]'
+                timelineMode === 'carousel' ? 'text-[#2b593f] animate-spin' : 'text-[#37352f]'
               }`}
               style={{ animationDuration: '8s' }}
             />
@@ -1012,15 +1012,15 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
             disabled={isPullingCloud}
             className={`w-8 h-8 rounded-[3px] border transition-colors cursor-pointer flex items-center justify-center shadow-2xs shrink-0 relative overflow-hidden disabled:opacity-75 transform-gpu ${
               isPullingCloud
-                ? 'bg-[#ecfdf5] border-[#10b981] text-[#059669] ring-2 ring-[#10b981]/20 shadow-xs'
-                : 'bg-white border-[#D3D1CB] text-[#1e293b] hover:bg-neutral-50 hover:border-neutral-300'
+                ? 'bg-[#edf3ec] border-[#2b593f] text-[#2b593f] ring-2 ring-[#2b593f]/20 shadow-xs'
+                : 'bg-white border-[#D3D1CB] text-[#1a1a17] hover:bg-[#FCFCFB] hover:border-[#D3D1CB]'
             }`}
             title={isPullingCloud ? '正在同步最新订单...' : '手动刷新同步最新订单'}
             aria-label="手动刷新同步最新订单"
           >
             <RefreshCw
               className={`w-4 h-4 stroke-[2.2] transition-transform duration-300 ${
-                isPullingCloud ? 'text-[#059669] animate-spin' : 'text-[#1e293b]'
+                isPullingCloud ? 'text-[#2b593f] animate-spin' : 'text-[#1a1a17]'
               }`}
             />
           </motion.button>
@@ -1044,8 +1044,8 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
             onClick={handleBellClick}
             className={`w-8 h-8 rounded-[3px] border transition-colors cursor-pointer relative flex items-center justify-center shadow-2xs shrink-0 transform-gpu ${
               notifyEnabled
-                ? 'bg-[#ecfdf5] border-[#10b981] text-[#059669] hover:bg-[#dcfce7]'
-                : 'bg-white border-[#D3D1CB] text-[#1e293b] hover:bg-neutral-50 hover:border-neutral-300'
+                ? 'bg-[#edf3ec] border-[#2b593f] text-[#2b593f] hover:bg-[#dfe9dc]'
+                : 'bg-white border-[#D3D1CB] text-[#1a1a17] hover:bg-[#FCFCFB] hover:border-[#D3D1CB]'
             }`}
             title={notifyEnabled ? '订单通知已开启（点击关闭）' : '开启订单通知'}
             aria-label={notifyEnabled ? '订单通知已开启，点击关闭' : '开启订单通知'}
@@ -1060,7 +1060,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ type: 'spring', stiffness: 600, damping: 24, delay: 0.10 }}
                 style={{ willChange: 'transform, opacity' }}
-                className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#10b981] ring-1.5 ring-white shadow-2xs"
+                className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#2b593f] ring-1.5 ring-white shadow-2xs"
               />
             )}
           </motion.button>
@@ -1070,18 +1070,18 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
       {/* UID First Judgment & Account Binding Filter Bar with Animation */}
       <motion.div
         layout
-        className="my-1 p-2 bg-white border border-[#e2e3e1] rounded-none shadow-2xs space-y-1.5 transition-shadow hover:shadow-xs"
+        className="my-1 p-2 bg-white border border-[#e2e2df] rounded-none shadow-2xs space-y-1.5 transition-shadow hover:shadow-xs"
       >
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 min-w-0">
-            <div className="w-6 h-6 rounded-full bg-neutral-900 text-white flex items-center justify-center shrink-0">
-              <User className="w-3 h-3 text-emerald-400" />
+            <div className="w-6 h-6 rounded-full bg-[#111827] text-white flex items-center justify-center shrink-0">
+              <User className="w-3 h-3 text-[#7fae76]" />
             </div>
             <div className="min-w-0 flex items-center gap-1.5">
               <span className="text-xs font-bold text-[#141413] truncate max-w-[80px] sm:max-w-[120px]">
                 {userProfile?.nickname || ''}
               </span>
-              <span className="text-[9.5px] px-1 py-0.2 rounded bg-[#f4f4f2] text-[#55544d] tabular-nums font-semibold border border-[#D3D1CB] shrink-0">
+              <span className="text-[9.5px] px-1 py-0.2 rounded bg-[#f7f7f5] text-[#55544d] tabular-nums font-semibold border border-[#D3D1CB] shrink-0">
                 UID: {currentUid.slice(0, 8)}...
               </span>
             </div>
@@ -1114,7 +1114,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
               <span
                 className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold transition-colors ${
                   uidScope === 'my_uid'
-                    ? 'bg-emerald-100 text-emerald-800'
+                    ? 'bg-[#dfe9dc] text-[#1f4230]'
                     : 'bg-[#e2e2de] text-[#666]'
                 }`}
               >
@@ -1146,7 +1146,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
               <span
                 className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold transition-colors ${
                   uidScope === 'all'
-                    ? 'bg-sky-100 text-sky-800'
+                    ? 'bg-[#dbe6f5] text-[#143c68]'
                     : 'bg-[#e2e2de] text-[#666]'
                 }`}
               >
@@ -1183,7 +1183,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
                   setUidSearchPrefix('');
                   setSelectedSuggestIndex(-1);
                 }}
-                className="absolute right-1.5 text-[10px] text-neutral-400 hover:text-black p-0.5 rounded cursor-pointer"
+                className="absolute right-1.5 text-[10px] text-[#A8A6A1] hover:text-black p-0.5 rounded cursor-pointer"
                 title="清空输入"
               >
                 ✕
@@ -1202,7 +1202,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
                 className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-[#e2e2dd] rounded-xl shadow-xl z-50 overflow-hidden divide-y divide-[#f0f0eb]"
               >
                 {/* 顶栏：联想说明与状态 */}
-                <div className="px-2.5 py-1.5 bg-[#FAF9F7] flex items-center justify-between text-[10px] text-[#787770]">
+                <div className="px-2.5 py-1.5 bg-[#FAF9F7] flex items-center justify-between text-[10px] text-[#71767b]">
                   <div className="flex items-center gap-1 font-semibold text-[#3F0EE6]">
                     <Sparkles className="w-3 h-3 text-[#3F0EE6]" />
                     <span>智能联想推荐</span>
@@ -1255,7 +1255,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
                           onClick={() => handleSelectSuggest(item)}
                           onMouseEnter={() => setSelectedSuggestIndex(index)}
                           className={`w-full px-2 py-1.5 rounded-lg text-left transition cursor-pointer flex items-center justify-between gap-2 ${
-                            isSelected ? 'bg-indigo-50/80 border border-indigo-200/60' : 'hover:bg-[#FAF9F7]'
+                            isSelected ? 'bg-[#eef3fa]/80 border border-[#c9d8ec]/60' : 'hover:bg-[#FAF9F7]'
                           }`}
                         >
                           <div className="min-w-0 flex-1">
@@ -1272,7 +1272,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
                               )}
                             </div>
                             {item.subtitle && (
-                              <p className="text-[10px] text-[#787770] truncate mt-0.5">
+                              <p className="text-[10px] text-[#71767b] truncate mt-0.5">
                                 {item.subtitle}
                               </p>
                             )}
@@ -1333,8 +1333,8 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
             onClick={() => setActiveTab('in_progress')}
             className={`relative px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer flex items-center gap-1.5 shrink-0 transition-all shadow-2xs transform-gpu ${
               activeTab === 'in_progress'
-                ? 'text-[#0284c7] bg-[#f0f9ff] border-2 border-[#0284c7] shadow-xs'
-                : 'text-[#334155] bg-[#f1f5f9] border border-transparent hover:bg-[#e2e8f0]'
+                ? 'text-[#3f4a5b] bg-[#f0f9ff] border-2 border-[#3f4a5b] shadow-xs'
+                : 'text-[#37352f] bg-[#f6f6f4] border border-transparent hover:bg-[#e2e2df]'
             }`}
           >
             <ClochePotIcon className="w-3.5 h-3.5 shrink-0" />
@@ -1345,7 +1345,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
               transition={{ type: 'spring', stiffness: 600, damping: 24, delay: 0.08 }}
               style={{ willChange: 'transform, opacity' }}
               className={`w-4 h-4 rounded-full text-[10px] font-black flex items-center justify-center tabular-nums transition-colors ${
-                activeTab === 'in_progress' ? 'bg-[#0284c7] text-white shadow-2xs' : 'bg-[#e2e8f0] text-[#334155]'
+                activeTab === 'in_progress' ? 'bg-[#3f4a5b] text-white shadow-2xs' : 'bg-[#e2e2df] text-[#37352f]'
               }`}
             >
               <AnimatedNumber value={inProgressList.length} triggerKey={refreshPulseKey} />
@@ -1371,8 +1371,8 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
             onClick={() => setActiveTab('recently_delivered')}
             className={`relative px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer flex items-center gap-1.5 shrink-0 transition-all shadow-2xs transform-gpu ${
               activeTab === 'recently_delivered'
-                ? 'text-[#059669] bg-[#ecfdf5] border-2 border-[#10b981] shadow-xs'
-                : 'text-[#334155] bg-[#fbfbfb] border border-transparent hover:bg-[#e2e8f0]'
+                ? 'text-[#2b593f] bg-[#edf3ec] border-2 border-[#2b593f] shadow-xs'
+                : 'text-[#37352f] bg-[#fbfbfb] border border-transparent hover:bg-[#e2e2df]'
             }`}
           >
             <CheckCircle2 className="w-3.5 h-3.5 shrink-0 stroke-[1.8]" />
@@ -1383,7 +1383,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
               transition={{ type: 'spring', stiffness: 600, damping: 24, delay: 0.10 }}
               style={{ willChange: 'transform, opacity' }}
               className={`w-4 h-4 rounded-full text-[10px] font-black flex items-center justify-center tabular-nums transition-colors ${
-                activeTab === 'recently_delivered' ? 'bg-[#10b981] text-white shadow-2xs' : 'bg-[#e2e8f0] text-[#334155]'
+                activeTab === 'recently_delivered' ? 'bg-[#2b593f] text-white shadow-2xs' : 'bg-[#e2e2df] text-[#37352f]'
               }`}
             >
               <AnimatedNumber value={recentlyDeliveredList.length} triggerKey={refreshPulseKey} />
@@ -1409,8 +1409,8 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
             onClick={() => setActiveTab('history')}
             className={`relative px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer flex items-center gap-1.5 shrink-0 transition-all shadow-2xs transform-gpu ${
               activeTab === 'history'
-                ? 'text-[#d97706] bg-[#fffbeb] border-2 border-[#f59e0b] shadow-xs'
-                : 'text-[#334155] bg-[#fbfbfb] border border-transparent hover:bg-[#e2e8f0]'
+                ? 'text-[#c26d00] bg-[#fdf6e3] border-2 border-[#c26d00] shadow-xs'
+                : 'text-[#37352f] bg-[#fbfbfb] border border-transparent hover:bg-[#e2e2df]'
             }`}
           >
             <Clock className="w-3.5 h-3.5 shrink-0 stroke-[1.8]" />
@@ -1430,9 +1430,9 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
               isDrawerDropdownOpen
                 ? 'bg-black text-white border-black ring-2 ring-black/10'
                 : drawerExpandMode === 'all'
-                ? 'bg-[#fff7ed] border-[#fed7aa] text-[#c2410c] hover:bg-[#ffedd5]'
+                ? 'bg-[#fdf6e3] border-[#f7e9c9] text-[#8f4d00] hover:bg-[#fdf6e3]'
                 : drawerExpandMode === 'first'
-                ? 'bg-[#eff6ff] border-[#bfdbfe] text-[#1d4ed8] hover:bg-[#dbeafe]'
+                ? 'bg-[#eef3fa] border-[#c9d8ec] text-[#35404e] hover:bg-[#eef3fa]'
                 : 'bg-white border-[#e5e5e0] text-[#55554f] hover:bg-[#f6f6f4] hover:text-black'
             }`}
             title={
@@ -1448,10 +1448,10 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
                 isDrawerDropdownOpen
                   ? 'text-white'
                   : drawerExpandMode === 'all'
-                  ? 'text-[#ea580c]'
+                  ? 'text-[#a85b00]'
                   : drawerExpandMode === 'first'
-                  ? 'text-[#2563eb]'
-                  : 'text-[#787770] group-hover:text-black'
+                  ? 'text-[#3f4a5b]'
+                  : 'text-[#71767b] group-hover:text-black'
               }`}
             />
           </button>
@@ -1477,9 +1477,9 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
                       <SlidersHorizontal className="w-3.5 h-3.5 text-obsidian" />
                       出餐制作抽屉视图
                     </span>
-                    <span className="text-[10px] text-[#787770] tabular-nums">下拉菜单</span>
+                    <span className="text-[10px] text-[#71767b] tabular-nums">下拉菜单</span>
                   </div>
-                  <p className="text-[10.5px] text-[#787770] mt-0.5 leading-snug">
+                  <p className="text-[10.5px] text-[#71767b] mt-0.5 leading-snug">
                     设置订单卡片制作进度与配料明细的默认展开状态
                   </p>
                 </div>
@@ -1491,21 +1491,21 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
                     type="button"
                     onClick={() => handleSelectDrawerMode('all')}
                     className={`w-full px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer flex items-start justify-between gap-2 ${
-                      drawerExpandMode === 'all' ? 'bg-[#fff7ed] text-[#9a3412]' : 'hover:bg-[#f6f6f4] text-[#333330]'
+                      drawerExpandMode === 'all' ? 'bg-[#fdf6e3] text-[#9a3412]' : 'hover:bg-[#f6f6f4] text-[#333330]'
                     }`}
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs font-bold text-obsidian">全部自动展开</span>
-                        <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-full bg-[#ea580c]/10 text-[#c2410c]">
+                        <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-full bg-[#a85b00]/10 text-[#8f4d00]">
                           默认推荐
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-[#787770] mt-0.5 leading-tight">
+                      <p className="text-[10.5px] text-[#71767b] mt-0.5 leading-tight">
                         所有进行中订单自动拉开做餐抽屉，实时掌握火候与出餐耗时
                       </p>
                     </div>
-                    {drawerExpandMode === 'all' && <Check className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />}
+                    {drawerExpandMode === 'all' && <Check className="w-4 h-4 text-[#a85b00] shrink-0 mt-0.5" />}
                   </button>
 
                   {/* 仅首单展开 */}
@@ -1513,21 +1513,21 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
                     type="button"
                     onClick={() => handleSelectDrawerMode('first')}
                     className={`w-full px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer flex items-start justify-between gap-2 ${
-                      drawerExpandMode === 'first' ? 'bg-[#eff6ff] text-[#1e40af]' : 'hover:bg-[#f6f6f4] text-[#333330]'
+                      drawerExpandMode === 'first' ? 'bg-[#eef3fa] text-[#1e40af]' : 'hover:bg-[#f6f6f4] text-[#333330]'
                     }`}
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs font-bold text-obsidian">仅首单展开</span>
-                        <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-full bg-blue-50 text-blue-700">
+                        <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-full bg-[#eef3fa] text-[#174578]">
                           聚焦最新
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-[#787770] mt-0.5 leading-tight">
+                      <p className="text-[10.5px] text-[#71767b] mt-0.5 leading-tight">
                         仅置顶第一笔订单展示做餐细节，后续单据紧凑折叠保持清爽
                       </p>
                     </div>
-                    {drawerExpandMode === 'first' && <Check className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />}
+                    {drawerExpandMode === 'first' && <Check className="w-4 h-4 text-[#1a4d88] shrink-0 mt-0.5" />}
                   </button>
 
                   {/* 全部折叠 */}
@@ -1535,17 +1535,17 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
                     type="button"
                     onClick={() => handleSelectDrawerMode('none')}
                     className={`w-full px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer flex items-start justify-between gap-2 ${
-                      drawerExpandMode === 'none' ? 'bg-[#f4f4f2] text-obsidian' : 'hover:bg-[#f6f6f4] text-[#333330]'
+                      drawerExpandMode === 'none' ? 'bg-[#f7f7f5] text-obsidian' : 'hover:bg-[#f6f6f4] text-[#333330]'
                     }`}
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs font-bold text-obsidian">全部默认折叠</span>
-                        <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-full bg-neutral-100 text-[#60605a]">
+                        <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-full bg-[#F6F6F4] text-[#60605a]">
                           紧凑模式
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-[#787770] mt-0.5 leading-tight">
+                      <p className="text-[10.5px] text-[#71767b] mt-0.5 leading-tight">
                         以极简卡片排布节省高度，点击任意订单抽屉时再展开查看
                       </p>
                     </div>
@@ -1558,7 +1558,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
                   <button
                     type="button"
                     onClick={handleExpandAllDrawers}
-                    className="flex-1 py-1.5 px-2 rounded-lg bg-[#fafaf8] hover:bg-[#f0f0ed] text-[#40403c] text-[10.5px] font-bold border border-[#e5e5e0] transition-colors cursor-pointer flex items-center justify-center gap-1 shadow-2xs"
+                    className="flex-1 py-1.5 px-2 rounded-lg bg-[#fcfcfb] hover:bg-[#f0f0ed] text-[#40403c] text-[10.5px] font-bold border border-[#e5e5e0] transition-colors cursor-pointer flex items-center justify-center gap-1 shadow-2xs"
                   >
                     <Layers className="w-3 h-3 text-[#707068]" />
                     <span>一键全开</span>
@@ -1566,7 +1566,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
                   <button
                     type="button"
                     onClick={handleCollapseAllDrawers}
-                    className="flex-1 py-1.5 px-2 rounded-lg bg-[#fafaf8] hover:bg-[#f0f0ed] text-[#40403c] text-[10.5px] font-bold border border-[#e5e5e0] transition-colors cursor-pointer flex items-center justify-center gap-1 shadow-2xs"
+                    className="flex-1 py-1.5 px-2 rounded-lg bg-[#fcfcfb] hover:bg-[#f0f0ed] text-[#40403c] text-[10.5px] font-bold border border-[#e5e5e0] transition-colors cursor-pointer flex items-center justify-center gap-1 shadow-2xs"
                   >
                     <X className="w-3 h-3 text-[#707068]" />
                     <span>一键收起</span>
@@ -1584,20 +1584,20 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-white rounded-none border border-[#e2e3e1] p-6 text-center space-y-2"
+            className="bg-white rounded-none border border-[#e2e2df] p-6 text-center space-y-2"
           >
             <ShoppingBag className="w-8 h-8 mx-auto text-[#8c8b84]" />
             <p className="text-xs font-bold text-black">暂无制作中或配送中的进行中订单</p>
             {activeTab === 'in_progress' && recentlyDeliveredList.length > 0 ? (
               <div className="pt-2 pb-1 space-y-2">
-                <p className="text-[11px] text-emerald-800 font-bold bg-emerald-50 py-1.5 px-3 rounded-lg border border-emerald-200 inline-block">
+                <p className="text-[11px] text-[#1f4230] font-bold bg-[#edf3ec] py-1.5 px-3 rounded-lg border border-[#c4dcbc] inline-block">
                   订单已妥投送达！已实时同步归档至「近期送达」
                 </p>
                 <div>
                   <button
                     type="button"
                     onClick={() => setActiveTab('recently_delivered')}
-                    className="px-4 py-2 bg-[#15803d] hover:bg-[#166534] text-white text-xs font-black rounded-lg cursor-pointer transition shadow-xs inline-flex items-center gap-1.5"
+                    className="px-4 py-2 bg-[#2b593f] hover:bg-[#166534] text-white text-xs font-black rounded-lg cursor-pointer transition shadow-xs inline-flex items-center gap-1.5"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>查看近期已送达订单 ({recentlyDeliveredList.length}) →</span>
@@ -1605,7 +1605,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
                 </div>
               </div>
             ) : (
-              <p className="text-[11px] text-[#787770]">随时可以通过上方「云端拉取」同步最新记录</p>
+              <p className="text-[11px] text-[#71767b]">随时可以通过上方「云端拉取」同步最新记录</p>
             )}
             {onGoToMenu && (
               <motion.button
@@ -1613,7 +1613,7 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
                 whileTap={{ scale: 0.97 }}
                 type="button"
                 onClick={onGoToMenu}
-                className="mt-1 px-4 py-1.5 bg-black text-white text-xs font-bold rounded-lg cursor-pointer hover:bg-neutral-800"
+                className="mt-1 px-4 py-1.5 bg-black text-white text-xs font-bold rounded-lg cursor-pointer hover:bg-[#37352F]"
               >
                 浏览流动餐车菜单
               </motion.button>
@@ -1667,19 +1667,19 @@ export const WorkOrderPage: React.FC<WorkOrderPageProps> = ({
           whileHover={{ scale: 1.01 }}
           whileTap={{ scale: 0.99 }}
           onClick={onOpenVIP}
-          className="bg-black text-white rounded-none p-3 sm:p-3.5 shadow-sm flex items-center justify-between cursor-pointer hover:bg-neutral-900 transition-colors mt-1.5"
+          className="bg-black text-white rounded-none p-3 sm:p-3.5 shadow-sm flex items-center justify-between cursor-pointer hover:bg-[#111827] transition-colors mt-1.5"
         >
           <div className="space-y-0.5 pr-2">
             <h4 className="text-xs sm:text-sm font-black text-white tracking-tight">
               需要更快送达？
             </h4>
-            <p className="text-[10px] sm:text-[11px] text-neutral-400 font-medium">
+            <p className="text-[10px] sm:text-[11px] text-[#A8A6A1] font-medium">
               下次下单开启极速专送与流动餐车站台优先排期
             </p>
           </div>
 
-          <div className="w-8 h-8 rounded-none bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0">
-            <Zap className="w-5 h-5 text-[#22c55e] fill-[#22c55e]" />
+          <div className="w-8 h-8 rounded-none bg-[#111827] border border-[#37352F] flex items-center justify-center shrink-0">
+            <Zap className="w-5 h-5 text-[#4d7a45] fill-[#4d7a45]" />
           </div>
         </motion.div>
       </div>

@@ -116,19 +116,19 @@ function VerticalDockRailItem({
       }}
       className={`group relative rounded-2xl cursor-pointer select-none flex items-center justify-center shrink-0 shadow-2xs transition duration-normal active:scale-95 ${
         isActive
-          ? 'bg-slate-100 text-slate-900 border-2 border-slate-400 shadow-xs ring-2 ring-slate-200'
-          : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900'
+          ? 'bg-[#F6F6F4] text-[#111827] border-2 border-[#A8A6A1] shadow-xs ring-2 ring-[#E2E2DF]'
+          : 'bg-white hover:bg-[#FCFCFB] text-[#71767B] border border-[#E2E2DF] hover:border-[#D3D1CB] hover:text-[#111827]'
       }`}
     >
       {/* 悬停弹出气泡：向右侧弹出 */}
       {isHovered && (
-        <div className="absolute left-full ml-3 top-1/2 -translate-y-1/2 px-2.5 py-1.5 bg-slate-800 text-white font-mono text-[10px] rounded-lg shadow-xl pointer-events-none whitespace-nowrap z-50 flex flex-col items-start leading-tight">
+        <div className="absolute left-full ml-3 top-1/2 -translate-y-1/2 px-2.5 py-1.5 bg-[#37352F] text-white tabular-nums text-[10px] rounded-lg shadow-xl pointer-events-none whitespace-nowrap z-50 flex flex-col items-start leading-tight">
           <span className="font-bold flex items-center gap-1.5">
             {item.title}
-            {isActive && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>}
+            {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#7fae76]"></span>}
           </span>
-          <span className="text-[9px] text-slate-300 mt-0.5">{item.subtitle}</span>
-          <div className="w-2 h-2 bg-slate-800 rotate-45 absolute -left-1 top-1/2 -translate-y-1/2"></div>
+          <span className="text-[9px] text-[#D3D1CB] mt-0.5">{item.subtitle}</span>
+          <div className="w-2 h-2 bg-[#37352F] rotate-45 absolute -left-1 top-1/2 -translate-y-1/2"></div>
         </div>
       )}
 
@@ -157,17 +157,17 @@ function VerticalDockRailItem({
       {isActive && (
         <motion.div
           layoutId="active-left-dock-indicator"
-          className="absolute -right-1.5 top-1/2 -translate-y-1/2 w-1.5 h-4 rounded-full bg-slate-600 shadow-xs"
+          className="absolute -right-1.5 top-1/2 -translate-y-1/2 w-1.5 h-4 rounded-full bg-[#71767B] shadow-xs"
         />
       )}
 
       {/* 右上角角标徽章 */}
       {item.badge && (
         <span
-          className={`absolute -top-1.5 -right-1.5 font-mono text-[9px] font-bold px-1.5 py-0.2 rounded-full border shadow-2xs ${
+          className={`absolute -top-1.5 -right-1.5 tabular-nums text-[9px] font-bold px-1.5 py-0.2 rounded-full border shadow-2xs ${
             isActive
-              ? 'bg-slate-800 text-white border-transparent'
-              : 'bg-slate-100 text-slate-600 border-slate-200'
+              ? 'bg-[#37352F] text-white border-transparent'
+              : 'bg-[#F6F6F4] text-[#71767B] border-[#E2E2DF]'
           }`}
         >
           {item.badge}
@@ -557,12 +557,12 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
 
   // 第一列：经营联别 (7 Copies)
   const renderCopiesColumn = () => (
-    <div className="w-[280px] h-full bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between overflow-y-auto shrink-0">
+    <div className="w-[280px] h-full bg-white/95 backdrop-blur-md border border-[#E2E2DF]/90 rounded-2xl p-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between overflow-y-auto shrink-0">
       <div className="flex flex-col gap-2.5">
-        <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+        <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
           <div className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[18px] text-slate-700">layers</span>
-            <span className="font-mono text-xs font-bold text-slate-800">
+            <span className="material-symbols-outlined text-[18px] text-[#5A5854]">layers</span>
+            <span className="tabular-nums text-xs font-bold text-[#37352F]">
               经营联别 (7 Copies)
             </span>
           </div>
@@ -575,7 +575,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                   setIsPrimaryTagsOpen(true);
                   onShowToast('已展开一级结构网格栏');
                 }}
-                className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 font-semibold cursor-pointer hover:bg-slate-200 transition-colors"
+                className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF] font-semibold cursor-pointer hover:bg-[#E2E2DF] transition-colors"
                 title="展开一级结构网格栏"
               >
                 + 一级结构
@@ -589,13 +589,13 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                   setIsSubTagsOpen(true);
                   onShowToast('已展开二级标签容器网格栏');
                 }}
-                className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 font-semibold cursor-pointer hover:bg-slate-200 transition-colors"
+                className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF] font-semibold cursor-pointer hover:bg-[#E2E2DF] transition-colors"
                 title="展开二级标签容器网格栏"
               >
                 + 二级容器
               </button>
             )}
-            <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold border border-slate-200">
+            <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#F6F6F4] text-[#71767B] font-semibold border border-[#E2E2DF]">
               2列平铺
             </span>
             <button
@@ -606,7 +606,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                 onShowToast('麻将机推牌重新排列');
               }}
               title="重新播放麻将机顺序推升排牌动画"
-              className="flex items-center gap-0.5 font-mono text-[9px] px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold border border-slate-200 cursor-pointer transition-colors"
+              className="flex items-center gap-0.5 tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] font-semibold border border-[#E2E2DF] cursor-pointer transition-colors"
             >
               <span className="material-symbols-outlined text-[12px]">cached</span>
               排牌
@@ -618,7 +618,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                 setIsExpanded(false);
               }}
               title="收起整个左侧面板"
-              className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer flex items-center p-0.5"
+              className="text-[#A8A6A1] hover:text-[#5A5854] transition-colors cursor-pointer flex items-center p-0.5"
             >
               <span className="material-symbols-outlined text-[18px]">close</span>
             </button>
@@ -690,7 +690,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                     className={`checkbox-tile w-full h-[126px] min-h-[126px] max-h-[126px] box-border p-2 rounded-2xl flex flex-col justify-between items-center text-center cursor-pointer relative transition duration-normal overflow-hidden ${
                       isActive
                         ? '!border-[#2260ff] !bg-white/85 !backdrop-blur-md shadow-[0_8px_24px_-4px_rgba(34,96,255,0.22),0_4px_12px_rgba(0,0,0,0.06)] ring-2 ring-[#2260ff]/30 text-[#2260ff]'
-                        : 'bg-white hover:border-[#2260ff]/70 border-slate-200 text-slate-700 shadow-2xs hover:shadow-md'
+                        : 'bg-white hover:border-[#2260ff]/70 border-[#E2E2DF] text-[#5A5854] shadow-2xs hover:shadow-md'
                     }`}
                   >
                     {/* 类别层级从左往右穿透：右向浮动穿透徽标 */}
@@ -703,10 +703,10 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                     {/* 顶部标头: 左侧 #编号（留出左侧对勾空间）, 右侧 业务标签 */}
                     <div className="w-full h-4 flex items-center justify-between pointer-events-none shrink-0 pl-6 pr-0.5">
                       <span
-                        className={`font-mono text-[9px] px-1.5 py-0.2 rounded font-bold leading-none ${
+                        className={`tabular-nums text-[9px] px-1.5 py-0.2 rounded font-bold leading-none ${
                           isActive
                             ? 'bg-[#2260ff]/10 text-[#2260ff] border border-[#2260ff]/30'
-                            : 'bg-slate-100 text-slate-600 border border-slate-200'
+                            : 'bg-[#F6F6F4] text-[#71767B] border border-[#E2E2DF]'
                         }`}
                       >
                         #{copy.number}
@@ -714,7 +714,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                       <div className="h-4 flex items-center justify-end shrink-0">
                         <span
                           className={`font-sans text-[10px] font-semibold leading-none ${
-                            isActive ? 'text-[#2260ff]' : 'text-slate-400'
+                            isActive ? 'text-[#2260ff]' : 'text-[#A8A6A1]'
                           }`}
                         >
                           {copy.tag}
@@ -733,14 +733,14 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                       </div>
                       <span
                         className={`text-[11px] font-bold tracking-tight leading-tight line-clamp-1 shrink-0 checkbox-label transition-colors duration-normal ${
-                          isActive ? 'text-[#2260ff]' : 'text-slate-800'
+                          isActive ? 'text-[#2260ff]' : 'text-[#37352F]'
                         }`}
                       >
                         {copy.title.replace(/^\d+\.\s*/, '')}
                       </span>
                       <span
-                        className={`font-mono text-[8.5px] leading-none shrink-0 ${
-                          isActive ? 'text-[#2260ff]/80 font-medium' : 'text-slate-400'
+                        className={`tabular-nums text-[8.5px] leading-none shrink-0 ${
+                          isActive ? 'text-[#2260ff]/80 font-medium' : 'text-[#A8A6A1]'
                         }`}
                       >
                         {copy.nodes.length} 个二级容器
@@ -748,8 +748,8 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                     </div>
 
                     {/* 底部微小状态与穿透指示 */}
-                    <div className="w-full h-4 flex items-center justify-between pt-1 border-t border-slate-100/90 text-[8.5px] font-mono shrink-0 leading-none">
-                      <span className={isActive ? 'text-[#2260ff] font-semibold' : 'text-slate-400'}>
+                    <div className="w-full h-4 flex items-center justify-between pt-1 border-t border-[#F6F6F4]/90 text-[8.5px] tabular-nums shrink-0 leading-none">
+                      <span className={isActive ? 'text-[#2260ff] font-semibold' : 'text-[#A8A6A1]'}>
                         {isActive ? '正在编辑' : '就绪'}
                       </span>
                       <div className="h-3 flex items-center justify-end shrink-0 leading-none">
@@ -758,7 +758,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                             穿透 <span className="material-symbols-outlined text-[11px] leading-none">chevron_right</span>
                           </span>
                         ) : (
-                          <span className="text-slate-400 leading-none">点击切换</span>
+                          <span className="text-[#A8A6A1] leading-none">点击切换</span>
                         )}
                       </div>
                     </div>
@@ -771,9 +771,9 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
       </div>
 
       {/* 底部快速提示 */}
-      <div className="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[9px] font-mono text-slate-400">
+      <div className="mt-2 pt-2 border-t border-[#F6F6F4] flex items-center justify-between text-[9px] tabular-nums text-[#A8A6A1]">
         <span>L1 经营联别体系</span>
-        <span className="text-emerald-700 font-medium flex items-center gap-0.5">
+        <span className="text-[#244c35] font-medium flex items-center gap-0.5">
           穿透中 <span className="material-symbols-outlined text-[10px]">arrow_forward</span>
         </span>
       </div>
@@ -782,20 +782,20 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
 
   // 第二列（新增列：位于二级标签容器网格之前）：一级结构分区网格 (Primary Tag Sections Grid)
   const renderPrimaryTagsColumn = () => (
-    <div className="w-[280px] h-full bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between overflow-y-auto shrink-0">
+    <div className="w-[280px] h-full bg-white/95 backdrop-blur-md border border-[#E2E2DF]/90 rounded-2xl p-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between overflow-y-auto shrink-0">
       <div className="flex flex-col gap-2.5">
         {/* 顶部标题与操作栏 */}
-        <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+        <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
           <div className="flex items-center gap-1.5 min-w-0">
-            <span className="material-symbols-outlined text-[18px] text-slate-700">
+            <span className="material-symbols-outlined text-[18px] text-[#5A5854]">
               format_list_bulleted
             </span>
             <div className="flex flex-col min-w-0">
-              <span className="font-mono text-xs font-bold text-slate-800 truncate">
+              <span className="tabular-nums text-xs font-bold text-[#37352F] truncate">
                 一级结构网格
               </span>
-              <span className="font-mono text-[9px] text-slate-500 font-medium truncate flex items-center gap-0.5">
-                <span className="text-slate-400">↳</span> #{activeCopy.number} {activeCopy.title.replace(/^\d+\.\s*/, '')}
+              <span className="tabular-nums text-[9px] text-[#8A9096] font-medium truncate flex items-center gap-0.5">
+                <span className="text-[#A8A6A1]">↳</span> #{activeCopy.number} {activeCopy.title.replace(/^\d+\.\s*/, '')}
               </span>
             </div>
           </div>
@@ -809,16 +809,16 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                 setSelectedSectionId(null);
                 onShowToast('已展开全量二级容器');
               }}
-              className={`font-mono text-[9px] px-1.5 py-0.5 rounded border font-semibold cursor-pointer transition-colors ${
+              className={`tabular-nums text-[9px] px-1.5 py-0.5 rounded border font-semibold cursor-pointer transition-colors ${
                 showAllSections || !selectedSectionId
-                  ? 'bg-slate-200 text-slate-900 border-slate-300 font-bold shadow-2xs'
-                  : 'bg-slate-100 text-slate-600 hover:text-slate-900 border-slate-200'
+                  ? 'bg-[#E2E2DF] text-[#111827] border-[#D3D1CB] font-bold shadow-2xs'
+                  : 'bg-[#F6F6F4] text-[#71767B] hover:text-[#111827] border-[#E2E2DF]'
               }`}
               title="展示全部二级容器"
             >
               全部
             </button>
-            <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold border border-blue-200/60">
+            <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#eef3fa] text-[#174578] font-semibold border border-[#c9d8ec]/60">
               {primarySections.length} 分区
             </span>
             {/* 收起此列按钮 */}
@@ -830,7 +830,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                 onShowToast('已收起一级结构网格栏');
               }}
               title="收起此栏"
-              className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer flex items-center p-0.5"
+              className="text-[#A8A6A1] hover:text-[#5A5854] transition-colors cursor-pointer flex items-center p-0.5"
             >
               <span className="material-symbols-outlined text-[18px]">close</span>
             </button>
@@ -838,9 +838,9 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
         </div>
 
         {/* 说明副标 */}
-        <div className="flex items-center justify-between text-[9.5px] font-mono text-slate-500 bg-slate-50/80 p-1.5 rounded-xl border border-slate-100">
+        <div className="flex items-center justify-between text-[9.5px] tabular-nums text-[#8A9096] bg-[#FCFCFB]/80 p-1.5 rounded-xl border border-[#F6F6F4]">
           <span>点击一级分区卡片穿透至二级</span>
-          <span className="text-slate-700 font-semibold">2列平铺网格</span>
+          <span className="text-[#5A5854] font-semibold">2列平铺网格</span>
         </div>
 
         {/* 2 列平铺正方形一级结构分区卡片网格 */}
@@ -868,12 +868,12 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                 className={`w-full h-[122px] min-h-[122px] max-h-[122px] box-border p-2 rounded-2xl transition duration-normal border flex flex-col justify-between items-center text-center cursor-pointer relative overflow-hidden ${
                   isSelected
                     ? 'border-[#2260ff] bg-white/85 backdrop-blur-md shadow-[0_8px_24px_-4px_rgba(34,96,255,0.22),0_4px_12px_rgba(0,0,0,0.06)] z-10 ring-2 ring-[#2260ff]/30 text-[#2260ff]'
-                    : 'bg-white hover:border-[#2260ff]/70 border-slate-200 text-slate-700 shadow-2xs hover:shadow-md'
+                    : 'bg-white hover:border-[#2260ff]/70 border-[#E2E2DF] text-[#5A5854] shadow-2xs hover:shadow-md'
                 }`}
               >
                 {/* 类别层级从左往右穿透：右向浮动穿透徽标 */}
                 {isSelected && (
-                  <div className="absolute -right-2 top-1/2 -translate-y-1/2 w-4.5 h-4.5 bg-slate-800 text-white rounded-full flex items-center justify-center shadow-xs z-20 pointer-events-none ring-2 ring-white">
+                  <div className="absolute -right-2 top-1/2 -translate-y-1/2 w-4.5 h-4.5 bg-[#37352F] text-white rounded-full flex items-center justify-center shadow-xs z-20 pointer-events-none ring-2 ring-white">
                     <span className="material-symbols-outlined text-[12px]">chevron_right</span>
                   </div>
                 )}
@@ -881,24 +881,24 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                 {/* 顶部标头 */}
                 <div className="w-full h-4 flex items-center justify-between pointer-events-none shrink-0">
                   <span
-                    className={`font-mono text-[9px] px-1.5 py-0.2 rounded font-bold leading-none ${
+                    className={`tabular-nums text-[9px] px-1.5 py-0.2 rounded font-bold leading-none ${
                       isSelected
-                        ? 'bg-slate-200/80 text-slate-800 border border-slate-300'
-                        : 'bg-slate-100 text-slate-600 border border-slate-200'
+                        ? 'bg-[#E2E2DF]/80 text-[#37352F] border border-[#D3D1CB]'
+                        : 'bg-[#F6F6F4] text-[#71767B] border border-[#E2E2DF]'
                     }`}
                   >
                     #{sec.tag}
                   </span>
                   <div className="h-4 flex items-center gap-1 shrink-0">
                     <span
-                      className={`font-mono text-[8.5px] leading-none ${
-                        isSelected ? 'text-slate-600 font-semibold' : 'text-slate-400'
+                      className={`tabular-nums text-[8.5px] leading-none ${
+                        isSelected ? 'text-[#71767B] font-semibold' : 'text-[#A8A6A1]'
                       }`}
                     >
                       {sec.nodeIds.length} 容器
                     </span>
                     {isSelected && (
-                      <span className="w-2 h-2 rounded-full bg-[#10b981] shadow-[0_0_6px_#10b981]"></span>
+                      <span className="w-2 h-2 rounded-full bg-[#2b593f] shadow-[0_0_6px_#2b593f]"></span>
                     )}
                   </div>
                 </div>
@@ -921,18 +921,18 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                             }
                       }
                       className={`material-symbols-outlined text-[26px] leading-none select-none inline-block origin-center transform-gpu ${
-                        isSelected ? 'text-slate-800' : 'text-slate-700'
+                        isSelected ? 'text-[#37352F]' : 'text-[#5A5854]'
                       }`}
                     >
                       {sec.icon}
                     </motion.span>
                   </div>
-                  <span className="text-[11px] font-bold tracking-tight leading-tight line-clamp-1 text-slate-800 shrink-0">
+                  <span className="text-[11px] font-bold tracking-tight leading-tight line-clamp-1 text-[#37352F] shrink-0">
                     {sec.name}
                   </span>
                   <span
-                    className={`text-[8.5px] truncate w-full font-mono leading-none shrink-0 ${
-                      isSelected ? 'text-slate-500' : 'text-slate-400'
+                    className={`text-[8.5px] truncate w-full tabular-nums leading-none shrink-0 ${
+                      isSelected ? 'text-[#8A9096]' : 'text-[#A8A6A1]'
                     }`}
                   >
                     {sec.desc}
@@ -940,17 +940,17 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                 </div>
 
                 {/* 底部微小状态与穿透指示 */}
-                <div className="w-full h-4 flex items-center justify-between pt-1 border-t border-slate-100 text-[8.5px] font-mono shrink-0 leading-none">
-                  <span className={isSelected ? 'text-emerald-700 font-semibold' : 'text-slate-400'}>
+                <div className="w-full h-4 flex items-center justify-between pt-1 border-t border-[#F6F6F4] text-[8.5px] tabular-nums shrink-0 leading-none">
+                  <span className={isSelected ? 'text-[#244c35] font-semibold' : 'text-[#A8A6A1]'}>
                     {isSelected ? '已穿透' : '点击穿透'}
                   </span>
                   <div className="h-3 flex items-center justify-end shrink-0 leading-none">
                     {isSelected ? (
-                      <span className="flex items-center gap-0.5 text-slate-700 font-bold leading-none">
+                      <span className="flex items-center gap-0.5 text-[#5A5854] font-bold leading-none">
                         穿透 <span className="material-symbols-outlined text-[10px] leading-none">chevron_right</span>
                       </span>
                     ) : (
-                      <span className="text-slate-400 leading-none">待选</span>
+                      <span className="text-[#A8A6A1] leading-none">待选</span>
                     )}
                   </div>
                 </div>
@@ -961,9 +961,9 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
       </div>
 
       {/* 底部硬件修饰状态 */}
-      <div className="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[9px] font-mono text-slate-400">
+      <div className="mt-2 pt-2 border-t border-[#F6F6F4] flex items-center justify-between text-[9px] tabular-nums text-[#A8A6A1]">
         <span>L2 一级结构层级</span>
-        <span className="text-emerald-700 font-medium flex items-center gap-0.5">
+        <span className="text-[#244c35] font-medium flex items-center gap-0.5">
           穿透中 <span className="material-symbols-outlined text-[10px]">arrow_forward</span>
         </span>
       </div>
@@ -972,20 +972,20 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
 
   // 第三列：二级标签容器卡片网格 (Secondary Tag Containers Grid)
   const renderSubtagsColumn = () => (
-    <div className="w-[290px] h-full bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between overflow-y-auto shrink-0">
+    <div className="w-[290px] h-full bg-white/95 backdrop-blur-md border border-[#E2E2DF]/90 rounded-2xl p-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between overflow-y-auto shrink-0">
       <div className="flex flex-col gap-2.5">
         {/* 顶部标题与状态 */}
-        <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+        <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
           <div className="flex items-center gap-1.5 min-w-0">
-            <span className="material-symbols-outlined text-[18px] text-slate-700">
+            <span className="material-symbols-outlined text-[18px] text-[#5A5854]">
               dashboard_customize
             </span>
             <div className="flex flex-col min-w-0">
-              <span className="font-mono text-xs font-bold text-slate-800 truncate">
+              <span className="tabular-nums text-xs font-bold text-[#37352F] truncate">
                 二级标签容器网格
               </span>
-              <span className="font-mono text-[9px] text-slate-500 font-medium truncate flex items-center gap-0.5">
-                <span className="text-slate-400">↳</span>
+              <span className="tabular-nums text-[9px] text-[#8A9096] font-medium truncate flex items-center gap-0.5">
+                <span className="text-[#A8A6A1]">↳</span>
                 {activeSection && !showAllSections
                   ? `[${activeSection.name}] 包含`
                   : `[全部结构] 包含`}
@@ -994,7 +994,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
-            <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200/60">
+            <span className="tabular-nums text-[9px] px-1.5 py-0.5 rounded bg-[#edf3ec] text-[#244c35] font-semibold border border-[#c4dcbc]/60">
               {filteredSubtagNodes.length} 容器
             </span>
 
@@ -1007,7 +1007,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                 onShowToast('已收起二级容器网格栏');
               }}
               title="收起此栏"
-              className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer flex items-center p-0.5"
+              className="text-[#A8A6A1] hover:text-[#5A5854] transition-colors cursor-pointer flex items-center p-0.5"
             >
               <span className="material-symbols-outlined text-[18px]">close</span>
             </button>
@@ -1015,14 +1015,14 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
         </div>
 
         {/* 快速分类筛选 Filter Chips */}
-        <div className="flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/60">
+        <div className="flex items-center gap-1 bg-[#F6F6F4]/90 p-1 rounded-xl border border-[#E2E2DF]/60">
           <button
             type="button"
             onClick={() => setSubtagFilter('all')}
-            className={`flex-1 py-1 text-[9.5px] font-mono rounded-lg transition cursor-pointer text-center font-semibold ${
+            className={`flex-1 py-1 text-[9.5px] tabular-nums rounded-lg transition cursor-pointer text-center font-semibold ${
               subtagFilter === 'all'
-                ? 'bg-white text-slate-800 shadow-2xs border border-slate-300'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-white text-[#37352F] shadow-2xs border border-[#D3D1CB]'
+                : 'text-[#8A9096] hover:text-[#37352F]'
             }`}
           >
             全部 ({filteredSubtagNodes.length})
@@ -1030,10 +1030,10 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
           <button
             type="button"
             onClick={() => setSubtagFilter('invert')}
-            className={`flex-1 py-1 text-[9.5px] font-mono rounded-lg transition cursor-pointer text-center font-semibold ${
+            className={`flex-1 py-1 text-[9.5px] tabular-nums rounded-lg transition cursor-pointer text-center font-semibold ${
               subtagFilter === 'invert'
-                ? 'bg-white text-slate-800 shadow-2xs border border-slate-300'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-white text-[#37352F] shadow-2xs border border-[#D3D1CB]'
+                : 'text-[#8A9096] hover:text-[#37352F]'
             }`}
           >
             反白通栏
@@ -1041,10 +1041,10 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
           <button
             type="button"
             onClick={() => setSubtagFilter('graphic')}
-            className={`flex-1 py-1 text-[9.5px] font-mono rounded-lg transition cursor-pointer text-center font-semibold ${
+            className={`flex-1 py-1 text-[9.5px] tabular-nums rounded-lg transition cursor-pointer text-center font-semibold ${
               subtagFilter === 'graphic'
-                ? 'bg-white text-slate-800 shadow-2xs border border-slate-300'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-white text-[#37352F] shadow-2xs border border-[#D3D1CB]'
+                : 'text-[#8A9096] hover:text-[#37352F]'
             }`}
           >
             图形/表格
@@ -1071,16 +1071,16 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                 className={`w-full h-[122px] min-h-[122px] max-h-[122px] box-border p-2 rounded-2xl border transition duration-normal flex flex-col justify-between items-center text-center relative cursor-pointer overflow-hidden ${
                   isSelected
                     ? 'border-[#2260ff] bg-white/85 backdrop-blur-md shadow-[0_8px_24px_-4px_rgba(34,96,255,0.22),0_4px_12px_rgba(0,0,0,0.06)] z-10 ring-2 ring-[#2260ff]/30 text-[#2260ff]'
-                    : 'bg-white hover:border-[#2260ff]/70 border-slate-200 text-slate-700 shadow-2xs hover:shadow-md'
+                    : 'bg-white hover:border-[#2260ff]/70 border-[#E2E2DF] text-[#5A5854] shadow-2xs hover:shadow-md'
                 }`}
               >
                 {/* 顶部微型标头 */}
                 <div className="w-full h-4 flex items-center justify-between pointer-events-none shrink-0">
                   <span
-                    className={`font-mono text-[9px] px-1.5 py-0.2 rounded font-bold leading-none ${
+                    className={`tabular-nums text-[9px] px-1.5 py-0.2 rounded font-bold leading-none ${
                       isSelected
-                        ? 'bg-slate-200/80 text-slate-800 border border-slate-300'
-                        : 'bg-slate-100 text-slate-600 border border-slate-200'
+                        ? 'bg-[#E2E2DF]/80 text-[#37352F] border border-[#D3D1CB]'
+                        : 'bg-[#F6F6F4] text-[#71767B] border border-[#E2E2DF]'
                     }`}
                   >
                     #{node.type}
@@ -1089,13 +1089,13 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                   <div className="h-4 flex items-center gap-1 shrink-0">
                     <span
                       className={`text-[8px] px-1 py-0.2 rounded font-sans leading-none ${
-                        isSelected ? 'text-slate-500' : 'text-slate-400'
+                        isSelected ? 'text-[#8A9096]' : 'text-[#A8A6A1]'
                       }`}
                     >
                       {getContainerWrapLabel(node.wrapStyle)}
                     </span>
                     {isSelected && (
-                      <span className="w-2 h-2 rounded-full bg-[#10b981] shadow-[0_0_6px_#10b981]"></span>
+                      <span className="w-2 h-2 rounded-full bg-[#2b593f] shadow-[0_0_6px_#2b593f]"></span>
                     )}
                   </div>
                 </div>
@@ -1118,18 +1118,18 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                             }
                       }
                       className={`material-symbols-outlined text-[24px] leading-none select-none inline-block origin-center transform-gpu ${
-                        isSelected ? 'text-slate-800' : 'text-slate-700'
+                        isSelected ? 'text-[#37352F]' : 'text-[#5A5854]'
                       }`}
                     >
                       {getNodeIcon(node.type)}
                     </motion.span>
                   </div>
-                  <span className="text-[11px] font-bold truncate w-full tracking-tight text-slate-800 leading-tight shrink-0">
+                  <span className="text-[11px] font-bold truncate w-full tracking-tight text-[#37352F] leading-tight shrink-0">
                     {node.name}
                   </span>
                   <span
-                    className={`text-[8.5px] truncate w-full font-mono leading-none shrink-0 ${
-                      isSelected ? 'text-slate-500' : 'text-slate-400'
+                    className={`text-[8.5px] truncate w-full tabular-nums leading-none shrink-0 ${
+                      isSelected ? 'text-[#8A9096]' : 'text-[#A8A6A1]'
                     }`}
                   >
                     {node.text}
@@ -1137,7 +1137,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                 </div>
 
                 {/* 底部硬件修饰符切换 (GS B 反白 / ESC E 粗体) */}
-                <div className="w-full h-4 flex items-center justify-between pt-1 border-t border-slate-100 text-[8px] font-mono shrink-0 leading-none">
+                <div className="w-full h-4 flex items-center justify-between pt-1 border-t border-[#F6F6F4] text-[8px] tabular-nums shrink-0 leading-none">
                   <button
                     type="button"
                     onClick={(e) => {
@@ -1148,8 +1148,8 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                     title="切换 GS B 反显打印"
                     className={`px-1 py-0.5 rounded transition-colors cursor-pointer ${
                       node.invertPrint
-                        ? 'bg-slate-200 text-slate-800 font-semibold border border-slate-300'
-                        : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200'
+                        ? 'bg-[#E2E2DF] text-[#37352F] font-semibold border border-[#D3D1CB]'
+                        : 'bg-white hover:bg-[#FCFCFB] text-[#71767B] border border-[#E2E2DF]'
                     }`}
                   >
                     {node.invertPrint ? 'GS B反白' : '正显'}
@@ -1165,8 +1165,8 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                     title="切换 ESC E 加粗打印"
                     className={`px-1 py-0.5 rounded transition-colors cursor-pointer ${
                       node.doubleStrike
-                        ? 'bg-slate-200 text-slate-800 font-semibold border border-slate-300'
-                        : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200'
+                        ? 'bg-[#E2E2DF] text-[#37352F] font-semibold border border-[#D3D1CB]'
+                        : 'bg-white hover:bg-[#FCFCFB] text-[#71767B] border border-[#E2E2DF]'
                     }`}
                   >
                     {node.doubleStrike ? 'ESC E粗体' : '常规'}
@@ -1179,9 +1179,9 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
       </div>
 
       {/* 底部小提示 */}
-      <div className="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[9px] font-mono text-slate-400">
+      <div className="mt-2 pt-2 border-t border-[#F6F6F4] flex items-center justify-between text-[9px] tabular-nums text-[#A8A6A1]">
         <span>L3 二级标签容器</span>
-        <span className="text-emerald-700 font-medium">● 终端构件就绪</span>
+        <span className="text-[#244c35] font-medium">● 终端构件就绪</span>
       </div>
     </div>
   );
@@ -1192,14 +1192,14 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
       <div
         onMouseMove={(e) => mouseY.set(e.pageY)}
         onMouseLeave={() => mouseY.set(Infinity)}
-        className="flex flex-col items-center justify-between py-3 px-1.5 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 shadow-[0_4px_20px_rgba(0,0,0,0.04)] h-full min-h-[580px]"
+        className="flex flex-col items-center justify-between py-3 px-1.5 bg-white/95 backdrop-blur-md rounded-2xl border border-[#E2E2DF]/90 shadow-[0_4px_20px_rgba(0,0,0,0.04)] h-full min-h-[580px]"
       >
         {/* 顶部标签 */}
         <div className="flex flex-col items-center gap-1 mb-2">
-          <span className="font-mono text-[9px] text-slate-400 font-bold uppercase tracking-wider -rotate-90 origin-center my-2">
+          <span className="tabular-nums text-[9px] text-[#A8A6A1] font-bold uppercase tracking-wider -rotate-90 origin-center my-2">
             DOCK
           </span>
-          <div className="w-4 h-0.5 bg-slate-200 rounded-full"></div>
+          <div className="w-4 h-0.5 bg-[#E2E2DF] rounded-full"></div>
         </div>
 
         {/* 4 个竖向导航纯图标按钮 */}
@@ -1215,7 +1215,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
         </div>
 
         {/* 底部展开/折叠切换按钮 */}
-        <div className="flex flex-col items-center gap-1.5 mt-2 pt-2 border-t border-slate-100">
+        <div className="flex flex-col items-center gap-1.5 mt-2 pt-2 border-t border-[#F6F6F4]">
           <button
             type="button"
             onClick={() => {
@@ -1223,7 +1223,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
               setIsExpanded((prev) => !prev);
             }}
             title={isExpanded ? '收起左侧面板' : '展开左侧面板'}
-            className="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-xl flex items-center justify-center text-[#A8A6A1] hover:text-[#37352F] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px]">
               {isExpanded ? 'chevron_left' : 'chevron_right'}
@@ -1260,31 +1260,31 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
             {activeTab === 'copies' && (
               <div className="flex flex-col gap-2 h-full">
                 {/* 类别层级是从左往右穿透: 全局层级穿透导览指示条 */}
-                <div className="flex items-center justify-between px-3 py-1.5 bg-white/95 backdrop-blur-md rounded-xl border border-slate-200/90 shadow-[0_2px_8px_rgba(0,0,0,0.02)] text-[10.5px] font-mono text-slate-600 shrink-0">
+                <div className="flex items-center justify-between px-3 py-1.5 bg-white/95 backdrop-blur-md rounded-xl border border-[#E2E2DF]/90 shadow-[0_2px_8px_rgba(0,0,0,0.02)] text-[10.5px] tabular-nums text-[#71767B] shrink-0">
                   <div className="flex items-center gap-1.5 overflow-hidden">
-                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-bold border border-slate-200 shrink-0">
+                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#F6F6F4] text-[#5A5854] font-bold border border-[#E2E2DF] shrink-0">
                       层级穿透
                     </span>
-                    <div className="flex items-center gap-1 font-semibold text-slate-800 truncate">
-                      <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span>
-                      <span className="text-slate-400 text-[9px]">L1</span>
+                    <div className="flex items-center gap-1 font-semibold text-[#37352F] truncate">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#1c5598] shrink-0"></span>
+                      <span className="text-[#A8A6A1] text-[9px]">L1</span>
                       <span className="truncate">{activeCopy.title.replace(/^\d+\.\s*/, '')}</span>
                     </div>
-                    <span className="material-symbols-outlined text-[13px] text-slate-400 shrink-0">chevron_right</span>
-                    <div className="flex items-center gap-1 font-semibold text-slate-800 truncate">
-                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0"></span>
-                      <span className="text-slate-400 text-[9px]">L2</span>
+                    <span className="material-symbols-outlined text-[13px] text-[#A8A6A1] shrink-0">chevron_right</span>
+                    <div className="flex items-center gap-1 font-semibold text-[#37352F] truncate">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#1c5598] shrink-0"></span>
+                      <span className="text-[#A8A6A1] text-[9px]">L2</span>
                       <span className="truncate">{activeSection ? activeSection.name : (showAllSections ? '全量结构' : '未定结构')}</span>
                     </div>
-                    <span className="material-symbols-outlined text-[13px] text-slate-400 shrink-0">chevron_right</span>
-                    <div className="flex items-center gap-1 font-semibold text-slate-800 truncate">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
-                      <span className="text-slate-400 text-[9px]">L3</span>
+                    <span className="material-symbols-outlined text-[13px] text-[#A8A6A1] shrink-0">chevron_right</span>
+                    <div className="flex items-center gap-1 font-semibold text-[#37352F] truncate">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#4d7a45] shrink-0"></span>
+                      <span className="text-[#A8A6A1] text-[9px]">L3</span>
                       <span className="truncate">{activeCopy.nodes.find((n) => n.id === selectedNodeId)?.name || `${filteredSubtagNodes.length}个二级容器`}</span>
                     </div>
                   </div>
 
-                  <span className="text-[9px] text-slate-400 font-mono shrink-0 hidden sm:inline-block">
+                  <span className="text-[9px] text-[#A8A6A1] tabular-nums shrink-0 hidden sm:inline-block">
                     从左往右穿透联动
                   </span>
                 </div>
@@ -1304,30 +1304,30 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
 
             {/* Tab 2: 美学预设库 (8 Presets) */}
             {activeTab === 'presets' && (
-              <div className="w-[320px] h-full bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between overflow-y-auto">
+              <div className="w-[320px] h-full bg-white/95 backdrop-blur-md border border-[#E2E2DF]/90 rounded-2xl p-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between overflow-y-auto">
                 <div className="flex flex-col gap-2.5">
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
                     <div className="flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-[18px] text-slate-700">
+                      <span className="material-symbols-outlined text-[18px] text-[#5A5854]">
                         grid_view
                       </span>
-                      <span className="font-mono text-xs font-bold text-slate-800">
+                      <span className="tabular-nums text-xs font-bold text-[#37352F]">
                         美学预设库 (8)
                       </span>
                     </div>
-                    <div className="flex items-center gap-2 font-mono text-[10px]">
+                    <div className="flex items-center gap-2 tabular-nums text-[10px]">
                       <button
                         type="button"
                         onClick={onSavePreset}
-                        className="text-slate-500 hover:text-slate-900 font-medium transition-colors cursor-pointer"
+                        className="text-[#8A9096] hover:text-[#111827] font-medium transition-colors cursor-pointer"
                       >
                         另存
                       </button>
-                      <span className="text-slate-300">/</span>
+                      <span className="text-[#D3D1CB]">/</span>
                       <button
                         type="button"
                         onClick={onResetPreset}
-                        className="text-slate-500 hover:text-slate-900 font-medium transition-colors cursor-pointer"
+                        className="text-[#8A9096] hover:text-[#111827] font-medium transition-colors cursor-pointer"
                       >
                         重置
                       </button>
@@ -1338,7 +1338,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                           setIsExpanded(false);
                         }}
                         title="收起面板"
-                        className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer flex items-center ml-1"
+                        className="text-[#A8A6A1] hover:text-[#5A5854] transition-colors cursor-pointer flex items-center ml-1"
                       >
                         <span className="material-symbols-outlined text-[18px]">close</span>
                       </button>
@@ -1365,21 +1365,21 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                           className={`aspect-square p-2.5 rounded-2xl transition duration-normal border flex flex-col justify-between items-center text-center cursor-pointer relative overflow-hidden ${
                             isActive
                               ? 'border-[#2260ff] bg-white/85 backdrop-blur-md shadow-[0_8px_24px_-4px_rgba(34,96,255,0.22),0_4px_12px_rgba(0,0,0,0.06)] z-10 ring-2 ring-[#2260ff]/30 text-[#2260ff]'
-                              : 'bg-white hover:border-[#2260ff]/70 border-slate-200 text-slate-700 shadow-2xs hover:shadow-md'
+                              : 'bg-white hover:border-[#2260ff]/70 border-[#E2E2DF] text-[#5A5854] shadow-2xs hover:shadow-md'
                           }`}
                         >
                           <div className="w-full flex items-center justify-between">
                             <span
-                              className={`font-mono text-[9px] px-1.5 py-0.5 rounded font-bold ${
+                              className={`tabular-nums text-[9px] px-1.5 py-0.5 rounded font-bold ${
                                 isActive
-                                  ? 'bg-slate-200/80 text-slate-800 border border-slate-300'
-                                  : 'bg-slate-100 text-slate-600 border border-slate-200'
+                                  ? 'bg-[#E2E2DF]/80 text-[#37352F] border border-[#D3D1CB]'
+                                  : 'bg-[#F6F6F4] text-[#71767B] border border-[#E2E2DF]'
                               }`}
                             >
                               {preset.fontType.toUpperCase()}
                             </span>
                             {isActive && (
-                              <span className="w-2 h-2 rounded-full bg-[#10b981] shrink-0 shadow-[0_0_6px_#10b981]"></span>
+                              <span className="w-2 h-2 rounded-full bg-[#2b593f] shrink-0 shadow-[0_0_6px_#2b593f]"></span>
                             )}
                           </div>
 
@@ -1399,19 +1399,19 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                                     }
                               }
                               className={`material-symbols-outlined text-[32px] leading-none select-none inline-block origin-center transform-gpu ${
-                                isActive ? 'text-slate-800' : 'text-slate-700'
+                                isActive ? 'text-[#37352F]' : 'text-[#5A5854]'
                               }`}
                             >
                               {getPresetIcon(preset.id)}
                             </motion.span>
-                            <span className="text-[12px] font-bold tracking-tight leading-snug line-clamp-1 text-slate-800">
+                            <span className="text-[12px] font-bold tracking-tight leading-snug line-clamp-1 text-[#37352F]">
                               {preset.name}
                             </span>
                           </div>
 
                           <span
                             className={`text-[9px] tracking-wide truncate w-full ${
-                              isActive ? 'text-slate-500 font-semibold' : 'text-slate-400 font-normal'
+                              isActive ? 'text-[#8A9096] font-semibold' : 'text-[#A8A6A1] font-normal'
                             }`}
                           >
                             {preset.desc.split('·')[0]}
@@ -1426,17 +1426,17 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
 
             {/* Tab 3: 联别内容要素控制 */}
             {activeTab === 'elements' && (
-              <div className="w-[320px] h-full bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between overflow-y-auto">
+              <div className="w-[320px] h-full bg-white/95 backdrop-blur-md border border-[#E2E2DF]/90 rounded-2xl p-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between overflow-y-auto">
                 <div className="flex flex-col gap-2.5">
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
                     <div className="flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-[18px] text-slate-700">tune</span>
-                      <span className="font-mono text-xs font-bold text-slate-800 truncate max-w-[170px]">
+                      <span className="material-symbols-outlined text-[18px] text-[#5A5854]">tune</span>
+                      <span className="tabular-nums text-xs font-bold text-[#37352F] truncate max-w-[170px]">
                         要素 · {activeCopy.title.replace(/^\d+\.\s*/, '')}
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-[9px] text-slate-400">
+                      <span className="tabular-nums text-[9px] text-[#A8A6A1]">
                         {activeCopy.nodes.length} 个
                       </span>
                       <button
@@ -1446,7 +1446,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                           setIsExpanded(false);
                         }}
                         title="收起面板"
-                        className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer flex items-center p-0.5"
+                        className="text-[#A8A6A1] hover:text-[#5A5854] transition-colors cursor-pointer flex items-center p-0.5"
                       >
                         <span className="material-symbols-outlined text-[18px]">close</span>
                       </button>
@@ -1470,19 +1470,19 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                           className={`aspect-square p-2.5 rounded-2xl border transition duration-normal flex flex-col justify-between items-center text-center relative cursor-pointer overflow-hidden ${
                             isSelected
                               ? 'border-[#2260ff] bg-white/85 backdrop-blur-md shadow-[0_8px_24px_-4px_rgba(34,96,255,0.22),0_4px_12px_rgba(0,0,0,0.06)] z-10 ring-2 ring-[#2260ff]/30 text-[#2260ff]'
-                              : 'bg-white hover:border-[#2260ff]/70 border-slate-200 text-slate-700 shadow-2xs hover:shadow-md'
+                              : 'bg-white hover:border-[#2260ff]/70 border-[#E2E2DF] text-[#5A5854] shadow-2xs hover:shadow-md'
                           }`}
                         >
                           <div className="w-full flex items-center justify-between pointer-events-none">
                             <span
-                              className={`font-mono text-[9px] px-1.5 py-0.5 rounded font-bold ${
-                                isSelected ? 'bg-slate-200/80 text-slate-800 border border-slate-300' : 'bg-slate-100 text-slate-600 border border-slate-200'
+                              className={`tabular-nums text-[9px] px-1.5 py-0.5 rounded font-bold ${
+                                isSelected ? 'bg-[#E2E2DF]/80 text-[#37352F] border border-[#D3D1CB]' : 'bg-[#F6F6F4] text-[#71767B] border border-[#E2E2DF]'
                               }`}
                             >
                               #{node.type}
                             </span>
                             {isSelected && (
-                              <span className="w-2 h-2 rounded-full bg-[#10b981] shadow-[0_0_6px_#10b981]"></span>
+                              <span className="w-2 h-2 rounded-full bg-[#2b593f] shadow-[0_0_6px_#2b593f]"></span>
                             )}
                           </div>
 
@@ -1495,7 +1495,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                                 type="text"
                                 value={quickInput}
                                 onChange={(e) => setQuickInput(e.target.value)}
-                                className="w-full bg-slate-50 text-slate-800 font-mono text-[9px] px-1 py-0.5 rounded border border-slate-300 focus:outline-none text-center"
+                                className="w-full bg-[#FCFCFB] text-[#37352F] tabular-nums text-[9px] px-1 py-0.5 rounded border border-[#D3D1CB] focus:outline-none text-center"
                                 autoFocus
                               />
                               <button
@@ -1505,7 +1505,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                                   setEditingNodeId(null);
                                   onShowToast(`已更新 [${node.name}] 文案`);
                                 }}
-                                className="bg-emerald-600 text-white px-2 py-0.5 rounded font-mono text-[8px] font-semibold cursor-pointer"
+                                className="bg-[#2b593f] text-white px-2 py-0.5 rounded tabular-nums text-[8px] font-semibold cursor-pointer"
                               >
                                 保存
                               </button>
@@ -1536,18 +1536,18 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                                       }
                                 }
                                 className={`material-symbols-outlined text-[30px] leading-none select-none inline-block origin-center transform-gpu ${
-                                  isSelected ? 'text-slate-800' : 'text-slate-700'
+                                  isSelected ? 'text-[#37352F]' : 'text-[#5A5854]'
                                 }`}
                               >
                                 {getNodeIcon(node.type)}
                               </motion.span>
-                              <span className="text-[11px] font-bold truncate w-full text-slate-800">
+                              <span className="text-[11px] font-bold truncate w-full text-[#37352F]">
                                 {node.name}
                               </span>
                             </div>
                           )}
 
-                          <div className="w-full flex items-center justify-between pt-1 border-t border-slate-100 text-[8.5px] font-mono">
+                          <div className="w-full flex items-center justify-between pt-1 border-t border-[#F6F6F4] text-[8.5px] tabular-nums">
                             <button
                               type="button"
                               onClick={(e) => {
@@ -1557,8 +1557,8 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                               }}
                               className={`px-1 py-0.5 rounded transition-colors cursor-pointer ${
                                 node.invertPrint
-                                  ? 'bg-slate-200 text-slate-800 font-semibold border border-slate-300'
-                                  : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200'
+                                  ? 'bg-[#E2E2DF] text-[#37352F] font-semibold border border-[#D3D1CB]'
+                                  : 'bg-white hover:bg-[#FCFCFB] text-[#71767B] border border-[#E2E2DF]'
                               }`}
                             >
                               {node.invertPrint ? '反白' : '正显'}
@@ -1572,8 +1572,8 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                               }}
                               className={`px-1 py-0.5 rounded transition-colors cursor-pointer ${
                                 node.doubleStrike
-                                  ? 'bg-slate-200 text-slate-800 font-semibold border border-slate-300'
-                                  : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200'
+                                  ? 'bg-[#E2E2DF] text-[#37352F] font-semibold border border-[#D3D1CB]'
+                                  : 'bg-white hover:bg-[#FCFCFB] text-[#71767B] border border-[#E2E2DF]'
                               }`}
                             >
                               {node.doubleStrike ? '粗体' : '常规'}
@@ -1589,19 +1589,19 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
 
             {/* Tab 4: 点阵字库 */}
             {activeTab === 'fonts' && (
-              <div className="w-[320px] h-full bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between overflow-y-auto">
+              <div className="w-[320px] h-full bg-white/95 backdrop-blur-md border border-[#E2E2DF]/90 rounded-2xl p-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between overflow-y-auto">
                 <div className="flex flex-col gap-2.5">
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#F6F6F4]">
                     <div className="flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-[18px] text-slate-700">
+                      <span className="material-symbols-outlined text-[18px] text-[#5A5854]">
                         spellcheck
                       </span>
-                      <span className="font-mono text-xs font-bold text-slate-800">
+                      <span className="tabular-nums text-xs font-bold text-[#37352F]">
                         点阵字库选择
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-[9px] text-slate-400">3 种字模</span>
+                      <span className="tabular-nums text-[9px] text-[#A8A6A1]">3 种字模</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -1609,7 +1609,7 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                           setIsExpanded(false);
                         }}
                         title="收起面板"
-                        className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer flex items-center p-0.5"
+                        className="text-[#A8A6A1] hover:text-[#5A5854] transition-colors cursor-pointer flex items-center p-0.5"
                       >
                         <span className="material-symbols-outlined text-[18px]">close</span>
                       </button>
@@ -1636,21 +1636,21 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
                           className={`p-3 rounded-2xl transition duration-normal border flex flex-col gap-2 text-left cursor-pointer relative overflow-hidden ${
                             isActive
                               ? 'border-[#2260ff] bg-white/85 backdrop-blur-md shadow-[0_8px_24px_-4px_rgba(34,96,255,0.22),0_4px_12px_rgba(0,0,0,0.06)] z-10 ring-2 ring-[#2260ff]/30 text-[#2260ff]'
-                              : 'bg-white hover:border-[#2260ff]/70 border-slate-200 text-slate-700 shadow-2xs hover:shadow-md'
+                              : 'bg-white hover:border-[#2260ff]/70 border-[#E2E2DF] text-[#5A5854] shadow-2xs hover:shadow-md'
                           }`}
                         >
                           <div className="w-full flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                              <span className="material-symbols-outlined text-[22px] text-slate-700">
+                              <span className="material-symbols-outlined text-[22px] text-[#5A5854]">
                                 {f.icon}
                               </span>
-                              <span className="text-[13px] font-bold text-slate-800">{f.name}</span>
+                              <span className="text-[13px] font-bold text-[#37352F]">{f.name}</span>
                             </div>
                             <span
-                              className={`font-mono text-[9px] px-1.5 py-0.5 rounded font-bold ${
+                              className={`tabular-nums text-[9px] px-1.5 py-0.5 rounded font-bold ${
                                 isActive
-                                  ? 'bg-slate-200/80 text-slate-800 border border-slate-300'
-                                  : 'bg-slate-100 text-slate-600 border border-slate-200'
+                                  ? 'bg-[#E2E2DF]/80 text-[#37352F] border border-[#D3D1CB]'
+                                  : 'bg-[#F6F6F4] text-[#71767B] border border-[#E2E2DF]'
                               }`}
                             >
                               #{f.tag}
@@ -1659,17 +1659,17 @@ export const LeftVerticalDock: React.FC<LeftVerticalDockProps> = ({
 
                           <p
                             className={`text-[10px] leading-relaxed ${
-                              isActive ? 'text-slate-500' : 'text-slate-500'
+                              isActive ? 'text-[#8A9096]' : 'text-[#8A9096]'
                             }`}
                           >
                             {f.desc}
                           </p>
 
                           <div
-                            className={`font-mono text-[11px] p-2 rounded-lg border font-semibold text-center ${
+                            className={`tabular-nums text-[11px] p-2 rounded-lg border font-semibold text-center ${
                               isActive
-                                ? 'bg-slate-100/90 border-slate-300 text-slate-800'
-                                : 'bg-slate-50 border-slate-200 text-slate-700'
+                                ? 'bg-[#F6F6F4]/90 border-[#D3D1CB] text-[#37352F]'
+                                : 'bg-[#FCFCFB] border-[#E2E2DF] text-[#5A5854]'
                             }`}
                           >
                             {f.sample}

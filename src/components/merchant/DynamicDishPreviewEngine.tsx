@@ -199,7 +199,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
         : (editDineInDiscountTag || `堂食立减 ¥${currentDiscount}`);
 
       return (
-        <div className="relative aspect-16/10 rounded-none overflow-hidden bg-[#eeeeec] border border-[#e2e3e1]">
+        <div className="relative aspect-16/10 rounded-none overflow-hidden bg-[#eeeeec] border border-[#e2e2df]">
           <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async" src={imageUrl} alt={dish.name} className="w-full h-full object-cover" />
           {badge && (
             <span className="absolute top-2.5 left-2.5 bg-[#000000] text-white text-[10px] font-bold px-2 py-0.5 rounded-none uppercase tracking-wider shadow-sm">
@@ -239,7 +239,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
             className={`relative w-22 h-22 sm:w-24 sm:h-24 rounded-none overflow-hidden shrink-0 border transition ${
               blueprintMode === 'blueprint'
                 ? 'bg-[#041224] border-[#00d4ff]/40 shadow-inner'
-                : 'bg-[#eeeeec] border-[#e2e3e1]'
+                : 'bg-[#eeeeec] border-[#e2e2df]'
             }`}
           >
             <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
@@ -270,7 +270,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
           </div>
 
           {/* Dual-Mode Switcher Pills */}
-          <div className="flex items-center bg-[#f4f4f2] p-0.5 rounded-none border border-[#e2e3e1] text-[9.5px] tabular-nums">
+          <div className="flex items-center bg-[#f6f6f4] p-0.5 rounded-none border border-[#e2e2df] text-[9.5px] tabular-nums">
             <button
               type="button"
               onClick={(e) => {
@@ -279,8 +279,8 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
               }}
               className={`px-1.5 py-0.5 rounded-none transition font-bold cursor-pointer ${
                 blueprintMode === 'photo'
-                  ? 'bg-white text-[#1a1c1b] shadow-xs'
-                  : 'text-[#787770] hover:text-[#1a1c1b]'
+                  ? 'bg-white text-[#111827] shadow-xs'
+                  : 'text-[#71767b] hover:text-[#111827]'
               }`}
             >
               实物 PHOTO
@@ -294,7 +294,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
               className={`px-1.5 py-0.5 rounded-none transition font-bold cursor-pointer flex items-center gap-0.5 ${
                 blueprintMode === 'blueprint'
                   ? 'bg-[#041224] text-[#00d4ff] shadow-xs'
-                  : 'text-[#787770] hover:text-[#1a1c1b]'
+                  : 'text-[#71767b] hover:text-[#111827]'
               }`}
             >
               <Sparkles className="w-2.5 h-2.5" />
@@ -323,19 +323,19 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
       return (
         <div className="space-y-0.5">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-bold text-[#1a1c1b] tracking-tight leading-tight flex items-center gap-1.5 flex-wrap">
+            <h3 className="text-lg font-bold text-[#111827] tracking-tight leading-tight flex items-center gap-1.5 flex-wrap">
               <span>{dish.name}</span>
               {currentVariant && (
-                <span className="text-xs font-bold bg-[#f4f4f2] text-[#1a1c1b] px-1.5 py-0.2 rounded-none border border-[#e2e3e1]">
+                <span className="text-xs font-bold bg-[#f6f6f4] text-[#111827] px-1.5 py-0.2 rounded-none border border-[#e2e2df]">
                   {currentVariant.name}
                 </span>
               )}
             </h3>
-            <span className="text-[11px] font-bold text-[#006d36]">
+            <span className="text-[11px] font-bold text-[#2b593f]">
               {dish.available !== false ? '在售接单中' : '全网已沽清'}
             </span>
           </div>
-          {dish.enName && <p className="text-xs text-[#787770] tabular-nums">{dish.enName}</p>}
+          {dish.enName && <p className="text-xs text-[#71767b] tabular-nums">{dish.enName}</p>}
         </div>
       );
     },
@@ -347,21 +347,21 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
       return (
         <div className="min-w-0 flex-1 space-y-1">
           <div>
-            <h4 className="font-bold text-sm text-[#1a1c1b] leading-tight flex items-center gap-1.5 flex-wrap">
+            <h4 className="font-bold text-sm text-[#111827] leading-tight flex items-center gap-1.5 flex-wrap">
               <span>{dish.name}</span>
               {currentVariant && (
-                <span className="text-[10px] font-bold bg-[#f4f4f2] text-[#1a1c1b] px-1.5 py-0.5 rounded-none border border-[#e2e3e1]">
+                <span className="text-[10px] font-bold bg-[#f6f6f4] text-[#111827] px-1.5 py-0.5 rounded-none border border-[#e2e2df]">
                   {currentVariant.name}
                 </span>
               )}
             </h4>
             {dish.enName && (
-              <p className="text-[10px] text-[#787770] tabular-nums truncate">{dish.enName}</p>
+              <p className="text-[10px] text-[#71767b] tabular-nums truncate">{dish.enName}</p>
             )}
           </div>
 
           {blueprintMode === 'blueprint' && (
-            <div className="p-1 bg-[#041224]/5 rounded-none border border-[#041224]/10 text-[9px] tabular-nums text-[#006d36] flex items-center gap-1.5 flex-wrap">
+            <div className="p-1 bg-[#041224]/5 rounded-none border border-[#041224]/10 text-[9px] tabular-nums text-[#2b593f] flex items-center gap-1.5 flex-wrap">
               <span>料号: {resolvedMedia.artisanCode}</span>
               <span>•</span>
               <span>温控: {resolvedMedia.coreTemp}</span>
@@ -391,15 +391,15 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
       const { editSpicinessLevel, editFlavor, editPrepTime } = ctx;
       return (
         <div className="flex flex-wrap gap-1.5">
-          <span className="px-2 py-0.5 rounded-none bg-[#f4f4f2] text-[#1a1c1b] text-[11px] font-medium border border-[#e2e3e1] flex items-center gap-1">
+          <span className="px-2 py-0.5 rounded-none bg-[#f6f6f4] text-[#111827] text-[11px] font-medium border border-[#e2e2df] flex items-center gap-1">
             <Flame className="w-3 h-3 text-[#ba1a1a]" />
             <span>{editSpicinessLevel}</span>
           </span>
-          <span className="px-2 py-0.5 rounded-none bg-[#f4f4f2] text-[#1a1c1b] text-[11px] font-medium border border-[#e2e3e1] flex items-center gap-1">
-            <ChefHat className="w-3 h-3 text-[#006d36]" />
+          <span className="px-2 py-0.5 rounded-none bg-[#f6f6f4] text-[#111827] text-[11px] font-medium border border-[#e2e2df] flex items-center gap-1">
+            <ChefHat className="w-3 h-3 text-[#2b593f]" />
             <span>{editFlavor}</span>
           </span>
-          <span className="px-2 py-0.5 rounded-none bg-[#f4f4f2] text-[#787770] text-[11px] tabular-nums border border-[#e2e3e1]">
+          <span className="px-2 py-0.5 rounded-none bg-[#f6f6f4] text-[#71767b] text-[11px] tabular-nums border border-[#e2e2df]">
             ⏱️ {editPrepTime}
           </span>
         </div>
@@ -410,11 +410,11 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
       return (
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#1a1c1b] flex items-center gap-1.5">
+            <span className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
               <Flame className="w-3.5 h-3.5 text-[#ba1a1a]" />
               <span>辣度偏好定制</span>
             </span>
-            <span className="text-[10px] tabular-nums font-bold text-[#787770]">
+            <span className="text-[10px] tabular-nums font-bold text-[#71767b]">
               当前选择: {selectedSpice}
             </span>
           </div>
@@ -433,7 +433,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
                   className={`min-w-0 px-2.5 py-1.5 rounded-none text-xs font-bold border transition cursor-pointer flex items-center justify-between ${
                     isSel
                       ? 'bg-[#000000] text-white border-[#000000] shadow-xs'
-                      : 'bg-[#ffffff] text-[#1a1c1b] border-[#e2e3e1] hover:bg-[#f4f4f2]'
+                      : 'bg-[#ffffff] text-[#111827] border-[#e2e2df] hover:bg-[#f6f6f4]'
                   }`}
                 >
                   <span className="truncate">{opt}</span>
@@ -465,11 +465,11 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
       return (
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#1a1c1b] flex items-center gap-1.5">
-              <ChefHat className="w-3.5 h-3.5 text-[#006d36]" />
+            <span className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
+              <ChefHat className="w-3.5 h-3.5 text-[#2b593f]" />
               <span>酱料与口味定制</span>
             </span>
-            <span className="text-[10px] tabular-nums font-bold text-[#787770]">
+            <span className="text-[10px] tabular-nums font-bold text-[#71767b]">
               当前口味: {selectedFlavor}
             </span>
           </div>
@@ -488,7 +488,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
                   className={`min-w-0 px-2.5 py-1.5 rounded-none text-xs font-bold border transition cursor-pointer flex items-center justify-between ${
                     isSel
                       ? 'bg-[#000000] text-white border-[#000000] shadow-xs'
-                      : 'bg-[#ffffff] text-[#1a1c1b] border-[#e2e3e1] hover:bg-[#f4f4f2]'
+                      : 'bg-[#ffffff] text-[#111827] border-[#e2e2df] hover:bg-[#f6f6f4]'
                   }`}
                 >
                   <span className="truncate">{fOpt}</span>
@@ -523,7 +523,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
           {editFlavorTags.slice(0, 4).map((tag) => (
             <span
               key={tag}
-              className="text-[10px] bg-[#eeeeec] text-[#474741] px-2 py-0.5 rounded-none font-medium"
+              className="text-[10px] bg-[#eeeeec] text-[#5a5854] px-2 py-0.5 rounded-none font-medium"
             >
               #{tag}
             </span>
@@ -539,7 +539,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
           {editFlavorTags.map((tag) => (
             <span
               key={tag}
-              className="bg-[#f4f4f2] text-[#474741] px-1.5 py-0.2 rounded-none text-[9.5px] font-medium border border-[#e2e3e1]"
+              className="bg-[#f6f6f4] text-[#5a5854] px-1.5 py-0.2 rounded-none text-[9.5px] font-medium border border-[#e2e2df]"
             >
               #{tag}
             </span>
@@ -565,16 +565,16 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
     renderSpecModal: (ctx) => {
       const { editCookingStyle, editCraftStandardNote } = ctx;
       return (
-        <div className="p-2.5 bg-[#f9f9f7] rounded-none border border-[#e2e3e1] space-y-1 text-[10.5px]">
-          <div className="flex items-center justify-between text-[#1a1c1b] font-bold">
+        <div className="p-2.5 bg-[#fcfcfb] rounded-none border border-[#e2e2df] space-y-1 text-[10.5px]">
+          <div className="flex items-center justify-between text-[#111827] font-bold">
             <span className="flex items-center gap-1">
-              <Zap className="w-3 h-3 text-[#006d36]" />
+              <Zap className="w-3 h-3 text-[#2b593f]" />
               <span>工艺与出品标准:</span>
             </span>
-            <span className="text-[#006d36] tabular-nums">{editCookingStyle}</span>
+            <span className="text-[#2b593f] tabular-nums">{editCookingStyle}</span>
           </div>
           {editCraftStandardNote && (
-            <p className="text-[#787770] leading-relaxed pl-3.5">
+            <p className="text-[#71767b] leading-relaxed pl-3.5">
               {editCraftStandardNote}
             </p>
           )}
@@ -601,11 +601,11 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
       if (!editIngredients || editIngredients.length === 0) return null;
       return (
         <div className="p-2 bg-[#f0fbf4] rounded-none border border-[#c3eed4] text-[10.5px] flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-[#006d36] font-bold">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#006d36] shrink-0" />
+          <div className="flex items-center gap-1.5 text-[#2b593f] font-bold">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />
             <span>食安绿标: 已录入 {editIngredients.length} 味原产地溯源食材</span>
           </div>
-          <span className="text-[10px] text-[#006d36] tabular-nums">100% 透明配方</span>
+          <span className="text-[10px] text-[#2b593f] tabular-nums">100% 透明配方</span>
         </div>
       );
     },
@@ -614,12 +614,12 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
       if (!editIngredients || editIngredients.length === 0) return null;
       return (
         <div className="p-2.5 bg-[#f0fbf4] rounded-none border border-[#a8dab5] space-y-1.5 text-[10.5px]">
-          <div className="flex items-center justify-between font-bold text-[#006d36]">
+          <div className="flex items-center justify-between font-bold text-[#2b593f]">
             <span className="flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#006d36]" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2b593f]" />
               <span>食安公开溯源 ({editIngredients.length} 味透明原材)</span>
             </span>
-            <span className="text-[10px] tabular-nums bg-white text-[#006d36] px-1.5 py-0.2 border border-[#a8dab5]">
+            <span className="text-[10px] tabular-nums bg-white text-[#2b593f] px-1.5 py-0.2 border border-[#a8dab5]">
               批批质检
             </span>
           </div>
@@ -627,13 +627,13 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
             {editIngredients.slice(0, 3).map((item, idx) => (
               <span
                 key={item.id || idx}
-                className="bg-white text-[#1a1c1b] px-1.5 py-0.5 rounded-none border border-[#c8c7be] text-[10px]"
+                className="bg-white text-[#111827] px-1.5 py-0.5 rounded-none border border-[#c8c7be] text-[10px]"
               >
                 {item.name} · {item.origin}
               </span>
             ))}
             {editIngredients.length > 3 && (
-              <span className="text-[#006d36] font-bold text-[10px] self-center">
+              <span className="text-[#2b593f] font-bold text-[10px] self-center">
                 +{editIngredients.length - 3} 种
               </span>
             )}
@@ -665,12 +665,12 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
           }}
           className="p-2 bg-[#041224]/5 hover:bg-[#041224]/10 rounded-none border border-[#00d4ff]/30 text-[10.5px] flex items-center justify-between cursor-pointer transition-colors group"
         >
-          <div className="flex items-center gap-1.5 text-[#006d36] font-bold">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#006d36] animate-pulse" />
-            <Video className="w-3.5 h-3.5 text-[#006d36] shrink-0" />
+          <div className="flex items-center gap-1.5 text-[#2b593f] font-bold">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f] animate-pulse" />
+            <Video className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />
             <span>4K原产地/冷链工序视频溯源</span>
           </div>
-          <span className="text-[10px] bg-[#006d36] text-white px-2 py-0.5 tabular-nums flex items-center gap-1 group-hover:bg-[#005528] transition-colors">
+          <span className="text-[10px] bg-[#2b593f] text-white px-2 py-0.5 tabular-nums flex items-center gap-1 group-hover:bg-[#005528] transition-colors">
             <Play className="w-2.5 h-2.5 fill-current" />
             <span>播放存根 00:45</span>
           </span>
@@ -724,9 +724,9 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
       const { editVariants, currentVariantIndex, editPrice } = ctx;
       if (editVariants.length === 0) return null;
       return (
-        <div className="pt-2.5 border-t border-[#e2e3e1] space-y-1.5">
+        <div className="pt-2.5 border-t border-[#e2e2df] space-y-1.5">
           <div className="flex items-center justify-between">
-            <label className="text-[11px] font-bold text-[#787770] uppercase tracking-wider block">
+            <label className="text-[11px] font-bold text-[#71767b] uppercase tracking-wider block">
               选择规格 ({editVariants.length + 1} 种可选):
             </label>
             <button
@@ -735,7 +735,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
                 e.stopPropagation();
                 actions.onSwitchViewMode('spec_modal');
               }}
-              className="text-[11px] text-[#006d36] hover:underline font-bold flex items-center gap-0.5 cursor-pointer"
+              className="text-[11px] text-[#2b593f] hover:underline font-bold flex items-center gap-0.5 cursor-pointer"
             >
               <span>查看完整弹窗 ↗</span>
             </button>
@@ -750,7 +750,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
               className={`p-2 rounded-none border text-left cursor-pointer transition ${
                 currentVariantIndex === -1
                   ? 'border-[#000000] bg-[#000000] text-white font-bold'
-                  : 'border-[#e2e3e1] bg-[#f9f9f7] text-[#1a1c1b]'
+                  : 'border-[#e2e2df] bg-[#fcfcfb] text-[#111827]'
               }`}
             >
               <div className="text-xs truncate">标准份</div>
@@ -770,7 +770,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
                 className={`p-2 rounded-none border text-left cursor-pointer transition ${
                   currentVariantIndex === i
                     ? 'border-[#000000] bg-[#000000] text-white font-bold'
-                    : 'border-[#e2e3e1] bg-[#f9f9f7] text-[#1a1c1b]'
+                    : 'border-[#e2e2df] bg-[#fcfcfb] text-[#111827]'
                 }`}
               >
                 <div className="text-xs truncate">{v.name}</div>
@@ -788,12 +788,12 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
       return (
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#1a1c1b] flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-[#006d36]" />
+            <span className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
+              <Layers className="w-3.5 h-3.5 text-[#2b593f]" />
               <span>份量与规格选择</span>
-              <span className="text-[10px] text-[#787770] font-normal">(必选一项)</span>
+              <span className="text-[10px] text-[#71767b] font-normal">(必选一项)</span>
             </span>
-            <span className="text-[10px] text-[#787770] tabular-nums font-bold">
+            <span className="text-[10px] text-[#71767b] tabular-nums font-bold">
               共 {editVariants.length + 1} 种规格
             </span>
           </div>
@@ -808,7 +808,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
               className={`p-2.5 rounded-none border text-left cursor-pointer transition flex flex-col justify-between ${
                 currentVariantIndex === -1
                   ? 'border-[#000000] bg-[#000000] text-white shadow-xs font-bold'
-                  : 'border-[#e2e3e1] bg-[#ffffff] text-[#1a1c1b] hover:border-[#c8c7be]'
+                  : 'border-[#e2e2df] bg-[#ffffff] text-[#111827] hover:border-[#c8c7be]'
               }`}
             >
               <div className="flex items-start justify-between gap-1">
@@ -816,7 +816,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
                 {currentVariantIndex === -1 && <Check className="w-3.5 h-3.5 text-white shrink-0" />}
               </div>
               <div className="mt-1 flex items-baseline justify-between text-[10px] tabular-nums">
-                <span className={currentVariantIndex === -1 ? 'text-[#E2E2DF]' : 'text-[#787770]'}>
+                <span className={currentVariantIndex === -1 ? 'text-[#E2E2DF]' : 'text-[#71767b]'}>
                   常规单份
                 </span>
                 <span>¥{parseFloat(editPrice || '0').toFixed(2)}</span>
@@ -836,7 +836,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
                   className={`p-2.5 rounded-none border text-left cursor-pointer transition flex flex-col justify-between ${
                     isSel
                       ? 'border-[#000000] bg-[#000000] text-white shadow-xs font-bold'
-                      : 'border-[#e2e3e1] bg-[#ffffff] text-[#1a1c1b] hover:border-[#c8c7be]'
+                      : 'border-[#e2e2df] bg-[#ffffff] text-[#111827] hover:border-[#c8c7be]'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-1">
@@ -844,7 +844,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
                     {isSel && <Check className="w-3.5 h-3.5 text-white shrink-0" />}
                   </div>
                   <div className="mt-1 flex items-baseline justify-between text-[10px] tabular-nums">
-                    <span className={isSel ? 'text-[#E2E2DF]' : 'text-[#787770]'}>
+                    <span className={isSel ? 'text-[#E2E2DF]' : 'text-[#71767b]'}>
                       {v.badgeText || '升级款'}
                     </span>
                     <span>¥{v.price.toFixed(2)}</span>
@@ -874,21 +874,21 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
     renderCard: (ctx, actions) => {
       const { finalUnitPrice, editOriginalPrice, currentDiscount, editVariants } = ctx;
       return (
-        <div className="pt-3 border-t border-[#e2e3e1] flex items-center justify-between gap-2">
+        <div className="pt-3 border-t border-[#e2e2df] flex items-center justify-between gap-2">
           <div>
             <div className="flex items-baseline gap-1">
-              <span className="text-xs font-bold text-[#1a1c1b]">¥</span>
-              <span className="text-xl font-bold tabular-nums text-[#1a1c1b] tracking-tight leading-none">
+              <span className="text-xs font-bold text-[#111827]">¥</span>
+              <span className="text-xl font-bold tabular-nums text-[#111827] tracking-tight leading-none">
                 {finalUnitPrice.toFixed(2)}
               </span>
               {editOriginalPrice && (
-                <span className="text-[11px] tabular-nums text-[#787770] line-through ml-1">
+                <span className="text-[11px] tabular-nums text-[#71767b] line-through ml-1">
                   ¥{parseFloat(editOriginalPrice).toFixed(2)}
                 </span>
               )}
             </div>
             {currentDiscount > 0 && (
-              <span className="text-[10px] text-[#006d36] font-bold block mt-0.5">
+              <span className="text-[10px] text-[#2b593f] font-bold block mt-0.5">
                 已享立减 ¥{currentDiscount.toFixed(2)}
               </span>
             )}
@@ -912,12 +912,12 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
       const { finalUnitPrice, editOriginalPrice, currentDiscount, channel, editDeliveryDiscountTag, editDineInDiscountTag } = ctx;
       return (
         <div className="flex items-baseline gap-1 flex-wrap">
-          <span className="text-xs font-bold text-[#1a1c1b]">¥</span>
-          <span className="text-lg font-bold tabular-nums text-[#1a1c1b] tracking-tight">
+          <span className="text-xs font-bold text-[#111827]">¥</span>
+          <span className="text-lg font-bold tabular-nums text-[#111827] tracking-tight">
             {finalUnitPrice.toFixed(2)}
           </span>
           {editOriginalPrice && (
-            <span className="text-[10.5px] text-[#787770] line-through tabular-nums">
+            <span className="text-[10.5px] text-[#71767b] line-through tabular-nums">
               ¥{parseFloat(editOriginalPrice).toFixed(2)}
             </span>
           )}
@@ -949,27 +949,27 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
     renderSpecModal: (ctx, actions) => {
       const { quantity, minOrderThreshold } = ctx;
       return (
-        <div className="pt-2 border-t border-[#e2e3e1] flex items-center justify-between">
+        <div className="pt-2 border-t border-[#e2e2df] flex items-center justify-between">
           <div>
-            <div className="text-xs font-bold text-[#1a1c1b]">选购数量</div>
-            <div className="text-[10px] text-[#787770]">
+            <div className="text-xs font-bold text-[#111827]">选购数量</div>
+            <div className="text-[10px] text-[#71767b]">
               {minOrderThreshold > 1 ? `起购限制: ${minOrderThreshold}份` : '单笔订购上限 99 份'}
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-[#f4f4f2] p-1 rounded-none border border-[#e2e3e1]">
+          <div className="flex items-center gap-1.5 bg-[#f6f6f4] p-1 rounded-none border border-[#e2e2df]">
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 actions.onUpdateQuantity(-1);
               }}
-              className="w-6 h-6 rounded-none bg-white hover:bg-[#E2E2DF] flex items-center justify-center font-bold text-[#1a1c1b] shadow-xs cursor-pointer active:scale-95 transition"
+              className="w-6 h-6 rounded-none bg-white hover:bg-[#E2E2DF] flex items-center justify-center font-bold text-[#111827] shadow-xs cursor-pointer active:scale-95 transition"
               title="减少"
             >
               <Minus className="w-3 h-3" />
             </button>
-            <span className="w-7 text-center tabular-nums font-bold text-xs text-[#1a1c1b]">
+            <span className="w-7 text-center tabular-nums font-bold text-xs text-[#111827]">
               {quantity}
             </span>
             <button
@@ -978,7 +978,7 @@ export const DEFAULT_PREVIEW_SLOTS: DynamicSlotDefinition[] = [
                 e.stopPropagation();
                 actions.onUpdateQuantity(1);
               }}
-              className="w-6 h-6 rounded-none bg-white hover:bg-[#E2E2DF] flex items-center justify-center font-bold text-[#1a1c1b] shadow-xs cursor-pointer active:scale-95 transition"
+              className="w-6 h-6 rounded-none bg-white hover:bg-[#E2E2DF] flex items-center justify-center font-bold text-[#111827] shadow-xs cursor-pointer active:scale-95 transition"
               title="增加"
             >
               <Plus className="w-3 h-3" />
@@ -1061,9 +1061,9 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
           inspectorEnabled ? 'cursor-crosshair' : ''
         } ${
           isHovered
-            ? 'ring-2 ring-[#006d36] bg-[#006d36]/5 shadow-sm'
+            ? 'ring-2 ring-[#2b593f] bg-[#2b593f]/5 shadow-sm'
             : isLinkedToLeftTab
-            ? 'ring-1.5 ring-[#006d36]/50 bg-[#006d36]/2'
+            ? 'ring-1.5 ring-[#2b593f]/50 bg-[#2b593f]/2'
             : ''
         }`}
       >
@@ -1091,9 +1091,9 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
   return (
     <div className="flex flex-col h-full select-none">
       {/* 1. ENGINE CONTROL HEADER BAR */}
-      <div className="px-3.5 py-2 bg-[#ffffff] border-b border-[#e2e3e1] flex items-center justify-between gap-2 shrink-0 flex-wrap">
+      <div className="px-3.5 py-2 bg-[#ffffff] border-b border-[#e2e2df] flex items-center justify-between gap-2 shrink-0 flex-wrap">
         {/* Channel Selector */}
-        <div className="flex items-center gap-1 bg-[#f4f4f2] p-0.5 rounded-none border border-[#e2e3e1]">
+        <div className="flex items-center gap-1 bg-[#f6f6f4] p-0.5 rounded-none border border-[#e2e2df]">
           <button
             type="button"
             onClick={() => {
@@ -1106,7 +1106,7 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
             className={`px-2 py-1 rounded-none text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
               context.channel === 'delivery'
                 ? 'bg-[#000000] text-white shadow-sm'
-                : 'text-[#787770] hover:text-[#1a1c1b]'
+                : 'text-[#71767b] hover:text-[#111827]'
             }`}
           >
             <Bike className="w-3.5 h-3.5" />
@@ -1124,7 +1124,7 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
             className={`px-2 py-1 rounded-none text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
               context.channel === 'dine_in'
                 ? 'bg-[#000000] text-white shadow-sm'
-                : 'text-[#787770] hover:text-[#1a1c1b]'
+                : 'text-[#71767b] hover:text-[#111827]'
             }`}
           >
             <Utensils className="w-3.5 h-3.5" />
@@ -1133,14 +1133,14 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
         </div>
 
         {/* View Mode Toggle: 卡片 vs 选规格 */}
-        <div className="flex items-center gap-1 bg-[#f4f4f2] p-0.5 rounded-none border border-[#e2e3e1]">
+        <div className="flex items-center gap-1 bg-[#f6f6f4] p-0.5 rounded-none border border-[#e2e2df]">
           <button
             type="button"
             onClick={() => actions.onSwitchViewMode('hud_card')}
             className={`px-2 py-1 rounded-none text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
               context.previewStyleMode === 'hud_card'
                 ? 'bg-[#000000] text-white shadow-sm'
-                : 'text-[#787770] hover:text-[#1a1c1b]'
+                : 'text-[#71767b] hover:text-[#111827]'
             }`}
             title="查看菜品列表单品卡片样式"
           >
@@ -1152,7 +1152,7 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
             className={`px-2 py-1 rounded-none text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
               context.previewStyleMode === 'spec_modal'
                 ? 'bg-[#000000] text-white shadow-sm'
-                : 'text-[#787770] hover:text-[#1a1c1b]'
+                : 'text-[#71767b] hover:text-[#111827]'
             }`}
             title="查看食客端点击选规格时弹出的个性化定制界面"
           >
@@ -1169,8 +1169,8 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
             onClick={() => setInspectorEnabled(!inspectorEnabled)}
             className={`h-7 px-2 text-[11px] font-bold border transition flex items-center gap-1 rounded-none cursor-pointer ${
               inspectorEnabled
-                ? 'border-[#006d36] bg-[#006d36] text-white shadow-xs'
-                : 'border-[#d3d1cb] bg-[#f9f9f7] text-[#474741] hover:bg-[#f4f4f2]'
+                ? 'border-[#2b593f] bg-[#2b593f] text-white shadow-xs'
+                : 'border-[#d3d1cb] bg-[#fcfcfb] text-[#5a5854] hover:bg-[#f6f6f4]'
             }`}
             title={inspectorEnabled ? '点击关闭组件定位侦测模式' : '点击开启组件定位侦测模式（点击任意部件直达左侧编辑项）'}
           >
@@ -1185,7 +1185,7 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
             className={`h-7 px-2 text-[11px] font-bold border transition flex items-center gap-1 rounded-none cursor-pointer ${
               showTypeSchemaDrawer
                 ? 'border-[#000000] bg-[#000000] text-white'
-                : 'border-[#d3d1cb] bg-[#f9f9f7] text-[#474741] hover:bg-[#f4f4f2]'
+                : 'border-[#d3d1cb] bg-[#fcfcfb] text-[#5a5854] hover:bg-[#f6f6f4]'
             }`}
             title="查看软编码动态类型与注册插槽映射表"
           >
@@ -1195,9 +1195,9 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
       </div>
 
       {/* 2. DYNAMIC QUICK JUMP RIBBON (插槽快捷直达条) */}
-      <div className="bg-[#f4f4f2] px-3 py-1.5 border-b border-[#e2e3e1] flex items-center gap-1 overflow-x-auto hide-scrollbar shrink-0 text-[10.5px]">
-        <span className="text-[#787770] font-bold shrink-0 flex items-center gap-1 mr-1">
-          <Crosshair className="w-3 h-3 text-[#006d36]" />
+      <div className="bg-[#f6f6f4] px-3 py-1.5 border-b border-[#e2e2df] flex items-center gap-1 overflow-x-auto hide-scrollbar shrink-0 text-[10.5px]">
+        <span className="text-[#71767b] font-bold shrink-0 flex items-center gap-1 mr-1">
+          <Crosshair className="w-3 h-3 text-[#2b593f]" />
           <span>直达:</span>
         </span>
         {activeSlots.map((slot) => {
@@ -1217,14 +1217,14 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
               className={`px-2 py-0.5 rounded-none font-medium shrink-0 flex items-center gap-1 border transition cursor-pointer ${
                 isLinked
                   ? 'bg-[#000000] text-white border-[#000000] font-bold shadow-xs'
-                  : 'bg-white text-[#474741] border-[#d3d1cb] hover:bg-[#eaeae8] hover:text-[#1a1c1b]'
+                  : 'bg-white text-[#5a5854] border-[#d3d1cb] hover:bg-[#eaeae8] hover:text-[#111827]'
               }`}
               title={`点击直达左侧「${slot.nameZh}」配置并高亮`}
             >
               <Icon className="w-3 h-3 shrink-0" />
               <span>{slot.nameZh}</span>
               {badgeVal && (
-                <span className={`text-[9px] px-1 py-0.1 tabular-nums ${isLinked ? 'bg-white/20 text-white' : 'bg-[#eeeeec] text-[#1a1c1b]'}`}>
+                <span className={`text-[9px] px-1 py-0.1 tabular-nums ${isLinked ? 'bg-white/20 text-white' : 'bg-[#eeeeec] text-[#111827]'}`}>
                   {badgeVal}
                 </span>
               )}
@@ -1235,7 +1235,7 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
 
       {/* 3. DYNAMIC TYPE SCHEMA DRAWER (软编码动态类型体系面板) */}
       {showTypeSchemaDrawer && (
-        <div className="p-3 bg-[#1a1c1b] text-[#f4f4f2] text-xs border-b border-[#333] space-y-2 animate-in fade-in duration-fast shrink-0">
+        <div className="p-3 bg-[#111827] text-[#f6f6f4] text-xs border-b border-[#333] space-y-2 animate-in fade-in duration-fast shrink-0">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 font-bold">
               <span className="w-2 h-2 bg-[#00d4ff]" />
@@ -1281,7 +1281,7 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
         {/* VIEW MODE A: HUD CARD (单品卡片动态渲染)                                    */}
         {/* ========================================================================= */}
         {context.previewStyleMode === 'hud_card' && (
-          <div className="bg-[#ffffff] rounded-none p-4 sm:p-5 border border-[#e2e3e1] shadow-none space-y-4">
+          <div className="bg-[#ffffff] rounded-none p-4 sm:p-5 border border-[#e2e2df] shadow-none space-y-4">
             {/* Slot 1: Hero Media */}
             {renderInspectableSlot(
               'slot_hero_media',
@@ -1339,32 +1339,32 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
         {/* VIEW MODE B: SPEC MODAL (选规格个性化定制弹窗动态渲染)                        */}
         {/* ========================================================================= */}
         {context.previewStyleMode === 'spec_modal' && (
-          <div className="bg-[#ffffff] rounded-none border border-[#e2e3e1] shadow-none overflow-hidden flex flex-col animate-in fade-in duration-fast">
+          <div className="bg-[#ffffff] rounded-none border border-[#e2e2df] shadow-none overflow-hidden flex flex-col animate-in fade-in duration-fast">
             {/* Simulated Mobile Status Bar */}
-            <div className="bg-[#1a1c1b] text-[#c8c7be] px-4 py-1.5 text-[10px] flex items-center justify-between tabular-nums select-none">
+            <div className="bg-[#111827] text-[#c8c7be] px-4 py-1.5 text-[10px] flex items-center justify-between tabular-nums select-none">
               <span className="font-bold">09:41</span>
               <div className="flex items-center gap-2">
-                <span className="text-[9px] bg-[#006d36] text-white px-1.5 py-0.2 rounded-none font-sans font-bold">
+                <span className="text-[9px] bg-[#2b593f] text-white px-1.5 py-0.2 rounded-none font-sans font-bold">
                   5G GPS 极速专送
                 </span>
-                <div className="w-4 h-2 border border-[#787770] rounded-none relative p-[1px]">
+                <div className="w-4 h-2 border border-[#71767b] rounded-none relative p-[1px]">
                   <div className="bg-white h-full w-3/4 rounded-none" />
                 </div>
               </div>
             </div>
 
             {/* Modal Title Bar */}
-            <div className="px-3.5 py-2.5 bg-[#f9f9f7] border-b border-[#e2e3e1] flex items-center justify-between">
+            <div className="px-3.5 py-2.5 bg-[#fcfcfb] border-b border-[#e2e2df] flex items-center justify-between">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="w-2 h-2 rounded-none bg-[#006d36] shrink-0" />
-                <span className="font-bold text-xs text-[#1a1c1b] truncate">
+                <span className="w-2 h-2 rounded-none bg-[#2b593f] shrink-0" />
+                <span className="font-bold text-xs text-[#111827] truncate">
                   选规格与个性化定制
                 </span>
                 <span
                   className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded-none shrink-0 ${
                     context.channel === 'delivery'
-                      ? 'bg-[#e6f4ea] text-[#006d36] border border-[#a8dab5]'
-                      : 'bg-[#f4f4f2] text-[#1a1c1b] border border-[#e2e3e1]'
+                      ? 'bg-[#e6f4ea] text-[#2b593f] border border-[#a8dab5]'
+                      : 'bg-[#f6f6f4] text-[#111827] border border-[#e2e2df]'
                   }`}
                 >
                   {context.channel === 'delivery' ? '🛵 外卖专送' : '🍽️ 餐车堂食'}
@@ -1374,7 +1374,7 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
               <button
                 type="button"
                 onClick={() => actions.onSwitchViewMode('hud_card')}
-                className="text-[11px] font-bold text-[#787770] hover:text-[#000000] px-2 py-1 rounded-none hover:bg-[#eeeeec] transition-colors cursor-pointer flex items-center gap-1 shrink-0"
+                className="text-[11px] font-bold text-[#71767b] hover:text-[#000000] px-2 py-1 rounded-none hover:bg-[#eeeeec] transition-colors cursor-pointer flex items-center gap-1 shrink-0"
                 title="切换回菜品卡片样式"
               >
                 <span>切回卡片</span>
@@ -1385,7 +1385,7 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
             {/* Modal Scrollable Body */}
             <div className="p-3.5 sm:p-4 space-y-4 max-h-[540px] overflow-y-auto overflow-x-hidden hide-scrollbar min-w-0">
               {/* Showcase Row: Slot 1 (Hero Media / CAD) + Slot 2 (Title / Meta) + Slot 9 (Price) */}
-              <div className="flex gap-2.5 sm:gap-3 items-start pb-3.5 border-b border-[#e2e3e1] min-w-0">
+              <div className="flex gap-2.5 sm:gap-3 items-start pb-3.5 border-b border-[#e2e2df] min-w-0">
                 {/* Hero Media Window */}
                 {renderInspectableSlot(
                   'slot_hero_media',
@@ -1405,19 +1405,19 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
                   )}
 
                   {/* Summary of selections */}
-                  <div className="text-[10px] text-[#787770] flex items-center gap-1 flex-wrap pt-0.5">
+                  <div className="text-[10px] text-[#71767b] flex items-center gap-1 flex-wrap pt-0.5">
                     <span>已选:</span>
-                    <span className="text-[#1a1c1b] font-bold">
+                    <span className="text-[#111827] font-bold">
                       {context.currentVariant ? context.currentVariant.name : '标准默认份'}
                     </span>
                     <span>·</span>
-                    <span className="text-[#1a1c1b] font-bold">{context.selectedSpice}</span>
+                    <span className="text-[#111827] font-bold">{context.selectedSpice}</span>
                     <span>·</span>
-                    <span className="text-[#1a1c1b] font-bold">{context.selectedFlavor}</span>
+                    <span className="text-[#111827] font-bold">{context.selectedFlavor}</span>
                   </div>
 
-                  <div className="flex items-center gap-2 text-[9.5px] text-[#787770]">
-                    <span className="flex items-center gap-0.5 text-[#006d36] font-bold">
+                  <div className="flex items-center gap-2 text-[9.5px] text-[#71767b]">
+                    <span className="flex items-center gap-0.5 text-[#2b593f] font-bold">
                       <CheckCircle2 className="w-2.5 h-2.5" /> 现点现烤
                     </span>
                     <span>·</span>
@@ -1476,21 +1476,21 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
             </div>
 
             {/* STICKY BOTTOM ACTION BAR */}
-            <div className="p-3 bg-[#f9f9f7] border-t border-[#e2e3e1] flex items-center justify-between gap-2 min-w-0 flex-wrap sm:flex-nowrap">
+            <div className="p-3 bg-[#fcfcfb] border-t border-[#e2e2df] flex items-center justify-between gap-2 min-w-0 flex-wrap sm:flex-nowrap">
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline gap-1 flex-wrap">
-                  <span className="text-xs text-[#787770] font-bold">合计:</span>
-                  <span className="text-xs font-bold text-[#1a1c1b]">¥</span>
-                  <span className="text-base sm:text-lg font-bold tabular-nums text-[#1a1c1b] tracking-tight">
+                  <span className="text-xs text-[#71767b] font-bold">合计:</span>
+                  <span className="text-xs font-bold text-[#111827]">¥</span>
+                  <span className="text-base sm:text-lg font-bold tabular-nums text-[#111827] tracking-tight">
                     {context.finalTotalPrice.toFixed(2)}
                   </span>
                   {context.editOriginalPrice && (
-                    <span className="text-[10px] text-[#787770] line-through tabular-nums">
+                    <span className="text-[10px] text-[#71767b] line-through tabular-nums">
                       ¥{(parseFloat(context.editOriginalPrice) * context.quantity).toFixed(2)}
                     </span>
                   )}
                 </div>
-                <div className="text-[9.5px] text-[#006d36] font-bold truncate">
+                <div className="text-[9.5px] text-[#2b593f] font-bold truncate">
                   {context.currentDiscount > 0 ? (
                     <span>
                       已享{context.channel === 'delivery' ? '外卖' : '堂食'}立减 ¥{(context.currentDiscount * context.quantity).toFixed(2)}
@@ -1534,7 +1534,7 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
               <button
                 type="button"
                 onClick={() => setIsVideoModalOpen(false)}
-                className="text-[#A8A6A1] hover:text-white cursor-pointer"
+                className="text-[#8a9096] hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1549,7 +1549,7 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
                   <span className="text-white font-bold">CAM-01 牧场/原产工序存根</span>
                   <span>4K UHD · 60FPS</span>
                 </div>
-                <div className="text-[#A8A6A1]">
+                <div className="text-[#8a9096]">
                   RTK: 31.2304°N, 121.4737°E
                 </div>
               </div>
@@ -1588,14 +1588,14 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
             <div className="p-4 bg-[#111827]/90 text-xs space-y-3">
               <div className="grid grid-cols-2 gap-2 text-[11px]">
                 <div className="p-2 bg-[#37352F]/60 border border-[#5A5854]">
-                  <span className="text-[#A8A6A1] block text-[10px]">原产地认证:</span>
+                  <span className="text-[#8a9096] block text-[10px]">原产地认证:</span>
                   <span className="font-bold text-white flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#7fae76]" />
                     国家地理标志保护产品
                   </span>
                 </div>
                 <div className="p-2 bg-[#37352F]/60 border border-[#5A5854]">
-                  <span className="text-[#A8A6A1] block text-[10px]">溯源码与质检编号:</span>
+                  <span className="text-[#8a9096] block text-[10px]">溯源码与质检编号:</span>
                   <span className="tabular-nums font-bold text-[#00d4ff] flex items-center gap-1">
                     <QrCode className="w-3.5 h-3.5" />
                     TR-2026-883921
@@ -1603,7 +1603,7 @@ export const DynamicDishPreviewEngine: React.FC<DynamicDishPreviewEngineProps> =
                 </div>
               </div>
 
-              <div className="text-[11px] text-[#A8A6A1] leading-relaxed">
+              <div className="text-[11px] text-[#8a9096] leading-relaxed">
                 食客可在前台通过微信扫码或点单弹窗点击视频存根，查看从食材养殖采摘、冷链运输、到餐车KDS现烹的4K影像。
               </div>
 

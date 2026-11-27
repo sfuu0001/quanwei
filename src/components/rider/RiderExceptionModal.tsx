@@ -83,7 +83,7 @@ export const RiderExceptionModal: React.FC<RiderExceptionModalProps> = ({
               <span className="font-bold text-xs text-[#8f6412] block">
                 配送异常快速报备与申诉
               </span>
-              <span className="text-[10px] text-[#8f6412]/80 font-mono">订单: {orderNo}</span>
+              <span className="text-[10px] text-[#8f6412]/80 tabular-nums">订单: {orderNo}</span>
             </div>
           </div>
 
@@ -103,7 +103,7 @@ export const RiderExceptionModal: React.FC<RiderExceptionModalProps> = ({
 
         {/* Exception options */}
         <div className="p-4 flex-1 overflow-y-auto space-y-3">
-          <span className="text-[11px] font-bold text-[#787774] block">选择异常原因:</span>
+          <span className="text-[11px] font-bold text-[#71767b] block">选择异常原因:</span>
           <div className="space-y-2">
             {exceptions.map((ex) => {
               const Icon = ex.icon;
@@ -118,20 +118,20 @@ export const RiderExceptionModal: React.FC<RiderExceptionModalProps> = ({
                   className={`p-3 rounded-[4px] border cursor-pointer transition flex items-start gap-2.5 ${
                     isSelected
                       ? 'bg-[#fdf8f0] border-[#d9730d] text-[#37352f] shadow-xs'
-                      : 'bg-[#fbfbfa] border-[#e6e6e4] hover:border-[#b8b6af]'
+                      : 'bg-[#fcfcfb] border-[#e2e2df] hover:border-[#b8b6af]'
                   }`}
                 >
-                  <div className={`p-1.5 rounded-[3px] mt-0.5 ${isSelected ? 'bg-[#d9730d] text-white' : 'bg-[#f1f1ef] text-[#787774]'}`}>
+                  <div className={`p-1.5 rounded-[3px] mt-0.5 ${isSelected ? 'bg-[#d9730d] text-white' : 'bg-[#f6f6f4] text-[#71767b]'}`}>
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-xs">{ex.title}</span>
-                      <span className="text-[10px] font-mono font-bold text-[#d9730d]">
+                      <span className="text-[10px] tabular-nums font-bold text-[#d9730d]">
                         + {ex.defaultMinutes} 分钟
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#787774] mt-0.5 leading-tight">{ex.desc}</p>
+                    <p className="text-[11px] text-[#71767b] mt-0.5 leading-tight">{ex.desc}</p>
                   </div>
                 </div>
               );
@@ -140,7 +140,7 @@ export const RiderExceptionModal: React.FC<RiderExceptionModalProps> = ({
 
           {/* Supplementary note */}
           <div className="space-y-1 pt-1">
-            <span className="text-[11px] font-bold text-[#787774] block">补充说明 (选填):</span>
+            <span className="text-[11px] font-bold text-[#71767b] block">补充说明 (选填):</span>
             <input
               type="text"
               value={note}
@@ -152,8 +152,8 @@ export const RiderExceptionModal: React.FC<RiderExceptionModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-[#f7f7f5] border-t border-[#e6e6e4] flex items-center justify-between gap-2.5">
-          <span className="text-xs text-[#787774] flex items-center gap-1">
+        <div className="p-3 bg-[#f7f7f5] border-t border-[#e2e2df] flex items-center justify-between gap-2.5">
+          <span className="text-xs text-[#71767b] flex items-center gap-1">
             <Clock className="w-3.5 h-3.5 text-[#d9730d]" />
             <span>自动顺延加时: <strong className="text-[#d9730d]">+{addedMinutes} 分钟</strong></span>
           </span>

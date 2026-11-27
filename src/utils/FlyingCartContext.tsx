@@ -128,7 +128,7 @@ export const FlyingCartProvider: React.FC<{ children: React.ReactNode }> = ({ ch
                     referrerPolicy="no-referrer"
                   />
                 ) : (
-                  <div className="w-3 h-3 rounded-full bg-emerald-400 animate-ping" />
+                  <div className="w-3 h-3 rounded-full bg-[#7fae76] animate-ping" />
                 )}
               </motion.div>
             );

@@ -20,8 +20,8 @@ export const COUPON_WALLET_COLOR_PRESETS: { key: string; label: string; value: s
   { key: 'red', label: '经典红', value: '#FF3B30' },
   { key: 'orange', label: '活力橙', value: '#FF9500' },
   { key: 'gold', label: '黑金', value: '#D4A017' },
-  { key: 'emerald', label: '翠绿', value: '#10B981' },
-  { key: 'purple', label: '紫罗兰', value: '#8B5CF6' },
+  { key: 'emerald', label: '翠绿', value: '#2b593f' },
+  { key: 'purple', label: '紫罗兰', value: '#4a5568' },
   { key: 'ink', label: '墨黑', value: '#181818' }
 ];
 

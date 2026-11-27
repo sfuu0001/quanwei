@@ -1168,7 +1168,7 @@ export function getMessageReadReceiptSummary(
     {
       role: 'merchant',
       roleLabel: '餐车商家',
-      roleBadgeColor: 'bg-amber-50 text-amber-800 border-amber-200/80',
+      roleBadgeColor: 'bg-[#fdf6e3] text-[#7a4200] border-[#ecd9a8]/80',
       name: truckName,
       avatarIcon: 'store',
       isRead: Boolean(readBy.merchant),
@@ -1178,7 +1178,7 @@ export function getMessageReadReceiptSummary(
     {
       role: 'user',
       roleLabel: '客户端食客',
-      roleBadgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200/80',
+      roleBadgeColor: 'bg-[#edf3ec] text-[#1f4230] border-[#c4dcbc]/80',
       name: customerName,
       avatarIcon: 'user',
       isRead: Boolean(readBy.user),
@@ -1188,7 +1188,7 @@ export function getMessageReadReceiptSummary(
     {
       role: 'rider',
       roleLabel: '专线骑手',
-      roleBadgeColor: 'bg-sky-50 text-sky-800 border-sky-200/80',
+      roleBadgeColor: 'bg-[#eef3fa] text-[#143c68] border-[#c9d8ec]/80',
       name: courierName,
       avatarIcon: 'bike',
       isRead: Boolean(readBy.rider),
@@ -1202,7 +1202,7 @@ export function getMessageReadReceiptSummary(
     allMembers.push({
       role: 'platform',
       roleLabel: '平台调度总控',
-      roleBadgeColor: 'bg-indigo-50 text-indigo-800 border-indigo-200/80',
+      roleBadgeColor: 'bg-[#eef3fa] text-[#143c68] border-[#c9d8ec]/80',
       name: '平台安防调度中枢',
       avatarIcon: 'shield',
       isRead: Boolean(readBy.platform ?? true),

@@ -321,24 +321,24 @@ export const ActiveMessageFormModal: React.FC<ActiveMessageFormModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
           transition={{ duration: 0.2 }}
-          className="bg-[#ffffff] w-full max-w-2xl rounded-2xl shadow-2xl border border-[#e6e6e4] overflow-hidden flex flex-col my-auto max-h-[92vh]"
+          className="bg-[#ffffff] w-full max-w-2xl rounded-2xl shadow-2xl border border-[#e2e2df] overflow-hidden flex flex-col my-auto max-h-[92vh]"
         >
           {/* Header */}
-          <div className="bg-[#f7f7f5] px-4 sm:px-6 py-3.5 border-b border-[#e6e6e4] flex items-center justify-between shrink-0">
+          <div className="bg-[#f7f7f5] px-4 sm:px-6 py-3.5 border-b border-[#e2e2df] flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-xl bg-[#2b593f] text-white flex items-center justify-center shadow-xs">
                 <MessageSquareText className="w-4 h-4" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-sm sm:text-base font-bold text-[#1a1c1b]">
+                  <h2 className="text-sm sm:text-base font-bold text-[#111827]">
                     激活协同消息表单
                   </h2>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#dfe9dc] text-[#1f4230] border border-[#c4dcbc]">
                     实时全网分发
                   </span>
                 </div>
-                <p className="text-[11px] text-[#787774]">
+                <p className="text-[11px] text-[#71767b]">
                   向顾客、专线骑手、后厨KDS或全员餐车发送结构化协同工单与通知
                 </p>
               </div>
@@ -347,7 +347,7 @@ export const ActiveMessageFormModal: React.FC<ActiveMessageFormModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="w-8 h-8 rounded-full hover:bg-[#e8e8e6] text-[#787774] hover:text-[#1a1c1b] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-full hover:bg-[#e8e8e6] text-[#71767b] hover:text-[#111827] flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -359,15 +359,15 @@ export const ActiveMessageFormModal: React.FC<ActiveMessageFormModalProps> = ({
             <div>
               <label className="block text-[11px] font-bold text-[#37352f] mb-1.5 flex items-center justify-between">
                 <span>1. 选择消息分发目标渠道</span>
-                <span className="text-[10px] text-[#787774] font-normal">多方实时同步</span>
+                <span className="text-[10px] text-[#71767b] font-normal">多方实时同步</span>
               </label>
               <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
                 {[
-                  { id: 'customer', label: '顾客服务', icon: Store, color: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
-                  { id: 'rider', label: '专线骑手', icon: Bike, color: 'text-sky-700 bg-sky-50 border-sky-200' },
-                  { id: 'kitchen', label: '后厨现制', icon: ChefHat, color: 'text-amber-700 bg-amber-50 border-amber-200' },
-                  { id: 'broadcast', label: '全车广播', icon: Megaphone, color: 'text-purple-700 bg-purple-50 border-purple-200' },
-                  { id: 'member', label: '会员关怀', icon: Users, color: 'text-rose-700 bg-rose-50 border-rose-200' }
+                  { id: 'customer', label: '顾客服务', icon: Store, color: 'text-[#244c35] bg-[#edf3ec] border-[#c4dcbc]' },
+                  { id: 'rider', label: '专线骑手', icon: Bike, color: 'text-[#174578] bg-[#eef3fa] border-[#c9d8ec]' },
+                  { id: 'kitchen', label: '后厨现制', icon: ChefHat, color: 'text-[#8f4d00] bg-[#fdf6e3] border-[#ecd9a8]' },
+                  { id: 'broadcast', label: '全车广播', icon: Megaphone, color: 'text-[#35404e] bg-[#eef3fa] border-[#c9d8ec]' },
+                  { id: 'member', label: '会员关怀', icon: Users, color: 'text-[#881313] bg-[#fdf0ef] border-[#f0c9c6]' }
                 ].map((item) => {
                   const Icon = item.icon;
                   const isSelected = selectedChannel === item.id;
@@ -379,7 +379,7 @@ export const ActiveMessageFormModal: React.FC<ActiveMessageFormModalProps> = ({
                       className={`p-2 rounded-xl border text-center flex flex-col items-center gap-1 transition cursor-pointer ${
                         isSelected
                           ? 'bg-[#37352f] text-white border-[#37352f] shadow-xs'
-                          : 'bg-white hover:bg-[#f7f7f5] text-[#37352f] border-[#e6e6e4]'
+                          : 'bg-white hover:bg-[#f7f7f5] text-[#37352f] border-[#e2e2df]'
                       }`}
                     >
                       <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : ''}`} />
@@ -399,7 +399,7 @@ export const ActiveMessageFormModal: React.FC<ActiveMessageFormModalProps> = ({
                 <select
                   value={selectedOrderId}
                   onChange={(e) => setSelectedOrderId(e.target.value)}
-                  className="w-full h-9 px-3 rounded-xl border border-[#d3d1cb] bg-white text-[#37352f] text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-neutral-800"
+                  className="w-full h-9 px-3 rounded-xl border border-[#d3d1cb] bg-white text-[#37352f] text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#37352F]"
                 >
                   {orders.map((o) => (
                     <option key={o.id} value={o.orderNo.replace(/^#/, '')}>
@@ -416,9 +416,9 @@ export const ActiveMessageFormModal: React.FC<ActiveMessageFormModalProps> = ({
                 </label>
                 <div className="flex items-center gap-1.5 h-9">
                   {[
-                    { id: 'normal', label: '普通通知', color: 'bg-neutral-100 text-neutral-800 border-neutral-200' },
-                    { id: 'urgent', label: '⚡ 加急工单', color: 'bg-amber-50 text-amber-900 border-amber-300' },
-                    { id: 'critical', label: '🚨 紧急红线', color: 'bg-rose-50 text-rose-900 border-rose-300' }
+                    { id: 'normal', label: '普通通知', color: 'bg-[#F6F6F4] text-[#37352F] border-[#E2E2DF]' },
+                    { id: 'urgent', label: '⚡ 加急工单', color: 'bg-[#fdf6e3] text-[#6b3900] border-[#dcbd7e]' },
+                    { id: 'critical', label: '🚨 紧急红线', color: 'bg-[#fdf0ef] text-[#66100d] border-[#e5aba6]' }
                   ].map((p) => (
                     <button
                       key={p.id}
@@ -426,8 +426,8 @@ export const ActiveMessageFormModal: React.FC<ActiveMessageFormModalProps> = ({
                       onClick={() => setPriority(p.id as PriorityLevel)}
                       className={`flex-1 h-full rounded-xl border text-[11px] font-bold transition cursor-pointer flex items-center justify-center ${
                         priority === p.id
-                          ? `${p.color} ring-1 ring-neutral-900`
-                          : 'bg-white text-neutral-600 border-[#e6e6e4] hover:bg-neutral-50'
+                          ? `${p.color} ring-1 ring-[#111827]`
+                          : 'bg-white text-[#71767B] border-[#e2e2df] hover:bg-[#FCFCFB]'
                       }`}
                     >
                       {p.label}
@@ -441,7 +441,7 @@ export const ActiveMessageFormModal: React.FC<ActiveMessageFormModalProps> = ({
             <div>
               <label className="block text-[11px] font-bold text-[#37352f] mb-1.5 flex items-center justify-between">
                 <span>快捷表单模板（点击一键填入）</span>
-                <span className="text-[10px] text-emerald-700 font-semibold">推荐常用格式</span>
+                <span className="text-[10px] text-[#244c35] font-semibold">推荐常用格式</span>
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 {currentTemplates.map((tpl) => (
@@ -449,22 +449,22 @@ export const ActiveMessageFormModal: React.FC<ActiveMessageFormModalProps> = ({
                     key={tpl.id}
                     type="button"
                     onClick={() => handleApplyTemplate(tpl)}
-                    className="p-2 text-left rounded-xl border border-[#e6e6e4] bg-[#fcfcfb] hover:bg-emerald-50/50 hover:border-emerald-300 transition cursor-pointer group flex items-start justify-between gap-2"
+                    className="p-2 text-left rounded-xl border border-[#e2e2df] bg-[#fcfcfb] hover:bg-[#edf3ec]/50 hover:border-[#a3c79a] transition cursor-pointer group flex items-start justify-between gap-2"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 mb-0.5">
-                        <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded bg-neutral-200 text-neutral-800">
+                        <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded bg-[#E2E2DF] text-[#37352F]">
                           {tpl.category}
                         </span>
-                        <span className="font-bold text-[11px] text-neutral-900 truncate">
+                        <span className="font-bold text-[11px] text-[#111827] truncate">
                           {tpl.title}
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-neutral-500 line-clamp-1 group-hover:text-neutral-700">
+                      <p className="text-[10.5px] text-[#8A9096] line-clamp-1 group-hover:text-[#5A5854]">
                         {tpl.content}
                       </p>
                     </div>
-                    <Copy className="w-3.5 h-3.5 text-neutral-400 group-hover:text-emerald-700 shrink-0 mt-1" />
+                    <Copy className="w-3.5 h-3.5 text-[#A8A6A1] group-hover:text-[#244c35] shrink-0 mt-1" />
                   </button>
                 ))}
               </div>
@@ -481,14 +481,14 @@ export const ActiveMessageFormModal: React.FC<ActiveMessageFormModalProps> = ({
                   value={messageTitle}
                   onChange={(e) => setMessageTitle(e.target.value)}
                   placeholder="例如：现烤和牛汉堡出餐加急通知 / 停靠点指引"
-                  className="w-full h-9 px-3 rounded-xl border border-[#d3d1cb] bg-white text-[#37352f] text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-neutral-800"
+                  className="w-full h-9 px-3 rounded-xl border border-[#d3d1cb] bg-white text-[#37352f] text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#37352F]"
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
                   <label className="text-[11px] font-bold text-[#37352f]">
-                    表单正文 / 协同说明 <span className="text-rose-500">*</span>
+                    表单正文 / 协同说明 <span className="text-[#ba1a1a]">*</span>
                   </label>
                   <div className="flex items-center gap-2">
                     <button
@@ -496,26 +496,26 @@ export const ActiveMessageFormModal: React.FC<ActiveMessageFormModalProps> = ({
                       onClick={handleToggleVoiceRecording}
                       className={`px-2 py-0.5 rounded-lg text-[10px] font-bold flex items-center gap-1 transition cursor-pointer ${
                         isRecording
-                          ? 'bg-rose-100 text-rose-700 border border-rose-300 animate-pulse'
-                          : 'bg-neutral-100 hover:bg-neutral-200 text-neutral-700 border border-neutral-300'
+                          ? 'bg-[#f7dcda] text-[#881313] border border-[#e5aba6] animate-pulse'
+                          : 'bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854] border border-[#D3D1CB]'
                       }`}
                     >
-                      {isRecording ? <MicOff className="w-3 h-3 text-rose-600" /> : <Mic className="w-3 h-3" />}
+                      {isRecording ? <MicOff className="w-3 h-3 text-[#a01616]" /> : <Mic className="w-3 h-3" />}
                       <span>{isRecording ? `录音中 (${recordSeconds}s) 点击停止` : '语音转写填入'}</span>
                     </button>
-                    <span className="text-[10px] text-[#787774]">{messageContent.length}/300</span>
+                    <span className="text-[10px] text-[#71767b]">{messageContent.length}/300</span>
                   </div>
                 </div>
 
                 {isRecording && (
-                  <div className="mb-2 p-2.5 bg-rose-50 border border-rose-200 rounded-xl space-y-1.5 shadow-2xs">
+                  <div className="mb-2 p-2.5 bg-[#fdf0ef] border border-[#f0c9c6] rounded-xl space-y-1.5 shadow-2xs">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
-                        <span className="text-[11px] font-bold text-rose-900">
+                        <span className="w-2 h-2 rounded-full bg-[#ba1a1a] animate-ping" />
+                        <span className="text-[11px] font-bold text-[#66100d]">
                           正在录音与声学降噪 ({recordSeconds}s)
                         </span>
-                        <span className="text-[9.5px] px-1.5 py-0.2 rounded bg-rose-200/80 text-rose-800 tabular-nums">
+                        <span className="text-[9.5px] px-1.5 py-0.2 rounded bg-[#f0c9c6]/80 text-[#751010] tabular-nums">
                           {micMode === 'real_mic' ? '麦克风拾音' : '对讲电台'}
                         </span>
                       </div>
@@ -523,15 +523,15 @@ export const ActiveMessageFormModal: React.FC<ActiveMessageFormModalProps> = ({
                         {voiceWaveform.map((h, i) => (
                           <div
                             key={i}
-                            className="w-1 bg-rose-500 rounded-full transition duration-fast"
+                            className="w-1 bg-[#ba1a1a] rounded-full transition duration-fast"
                             style={{ height: `${Math.max(4, h / 5)}px` }}
                           />
                         ))}
                       </div>
                     </div>
-                    <div className="text-[11px] text-neutral-800 bg-white/90 p-1.5 rounded-lg border border-neutral-200 flex items-start gap-1">
-                      <FileText className="w-3 h-3 text-neutral-600 stroke-[1.5] shrink-0 mt-0.5" />
-                      <span className="text-neutral-700">
+                    <div className="text-[11px] text-[#37352F] bg-white/90 p-1.5 rounded-lg border border-[#E2E2DF] flex items-start gap-1">
+                      <FileText className="w-3 h-3 text-[#71767B] stroke-[1.5] shrink-0 mt-0.5" />
+                      <span className="text-[#5A5854]">
                         {liveTranscript || '正在聆听您的声音，请清晰说话...'}
                       </span>
                     </div>
@@ -544,32 +544,32 @@ export const ActiveMessageFormModal: React.FC<ActiveMessageFormModalProps> = ({
                   onChange={(e) => setMessageContent(e.target.value)}
                   maxLength={300}
                   placeholder="请输入消息内容，发送后将立即推送到对应订单实时聊天流并记录操作审计日志..."
-                  className="w-full p-3 rounded-xl border border-[#d3d1cb] bg-white text-[#37352f] text-xs font-normal focus:outline-none focus:ring-1 focus:ring-neutral-800 leading-relaxed resize-none"
+                  className="w-full p-3 rounded-xl border border-[#d3d1cb] bg-white text-[#37352f] text-xs font-normal focus:outline-none focus:ring-1 focus:ring-[#37352F] leading-relaxed resize-none"
                 />
               </div>
             </div>
 
             {/* 5. Additional Hardware & Broadcast Options */}
-            <div className="p-3 rounded-xl bg-[#f7f7f5] border border-[#e6e6e4] space-y-2">
+            <div className="p-3 rounded-xl bg-[#f7f7f5] border border-[#e2e2df] space-y-2">
               <div className="flex items-center justify-between">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={enableVoiceBroadcast}
                     onChange={(e) => setEnableVoiceBroadcast(e.target.checked)}
-                    className="w-4 h-4 rounded text-neutral-900 focus:ring-neutral-900 cursor-pointer"
+                    className="w-4 h-4 rounded text-[#111827] focus:ring-[#111827] cursor-pointer"
                   />
                   <span className="font-bold text-[11px] text-[#37352f] flex items-center gap-1.5">
-                    <Volume2 className="w-3.5 h-3.5 text-purple-700" />
+                    <Volume2 className="w-3.5 h-3.5 text-[#35404e]" />
                     同步触发餐车智能大喇叭 / 硬件语音播报
                   </span>
                 </label>
-                <span className="text-[10px] text-neutral-500">TTS语音合成引擎</span>
+                <span className="text-[10px] text-[#8A9096]">TTS语音合成引擎</span>
               </div>
 
               {dishes.length > 0 && (
                 <div className="pt-1 flex items-center gap-2">
-                  <span className="text-[10.5px] text-[#787774] shrink-0">附带菜品卡片 (可选):</span>
+                  <span className="text-[10.5px] text-[#71767b] shrink-0">附带菜品卡片 (可选):</span>
                   <select
                     value={attachedDishId}
                     onChange={(e) => setAttachedDishId(e.target.value)}
@@ -588,7 +588,7 @@ export const ActiveMessageFormModal: React.FC<ActiveMessageFormModalProps> = ({
           </form>
 
           {/* Footer Action Controls */}
-          <div className="bg-[#f7f7f5] px-4 sm:px-6 py-3 border-t border-[#e6e6e4] flex items-center justify-between shrink-0">
+          <div className="bg-[#f7f7f5] px-4 sm:px-6 py-3 border-t border-[#e2e2df] flex items-center justify-between shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -599,7 +599,7 @@ export const ActiveMessageFormModal: React.FC<ActiveMessageFormModalProps> = ({
                   onClose();
                 }
               }}
-              className="text-xs font-semibold text-neutral-600 hover:text-neutral-900 flex items-center gap-1 transition-colors cursor-pointer"
+              className="text-xs font-semibold text-[#71767B] hover:text-[#111827] flex items-center gap-1 transition-colors cursor-pointer"
             >
               <span>查看聚合消息中枢</span>
               <ArrowRight className="w-3 h-3" />
@@ -609,7 +609,7 @@ export const ActiveMessageFormModal: React.FC<ActiveMessageFormModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3 py-1.5 rounded-xl border border-[#d3d1cb] bg-white hover:bg-neutral-100 text-neutral-700 text-xs font-bold transition cursor-pointer"
+                className="px-3 py-1.5 rounded-xl border border-[#d3d1cb] bg-white hover:bg-[#F6F6F4] text-[#5A5854] text-xs font-bold transition cursor-pointer"
               >
                 取消
               </button>

@@ -141,7 +141,7 @@ export const CategoryStickyHeaderBar: React.FC<CategoryStickyHeaderBarProps> = (
             initial="initial"
             animate="animate"
             exit="exit"
-            className="text-[10px] font-sans font-medium text-gray-500 block whitespace-nowrap"
+            className="text-[10px] font-sans font-medium text-[#8A9096] block whitespace-nowrap"
           >
             {itemCount} 款
           </motion.span>

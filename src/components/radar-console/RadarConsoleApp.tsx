@@ -800,7 +800,7 @@ export function RadarConsoleApp({ embedded = false, hostOrders, onAdvanceOrderSt
 
             {/* Stowed Arbitration Workshop Restore Bar (shown when workshop is hidden) */}
             {isWorkshopHidden && (
-              <div className="mb-3 px-4 py-2 bg-card-bg rounded-console-lg border border-border-main flex items-center justify-between text-[12px] font-mono tabular-nums">
+              <div className="mb-3 px-4 py-2 bg-card-bg rounded-console-lg border border-border-main flex items-center justify-between text-[12px] tabular-nums">
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="inline-flex items-center gap-1.5 text-signal-critical-text font-semibold shrink-0">
                     <span className="w-1.5 h-1.5 rounded-full bg-signal-critical"></span>

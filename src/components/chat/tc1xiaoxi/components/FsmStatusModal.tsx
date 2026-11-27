@@ -56,19 +56,19 @@ export const FsmStatusModal: React.FC<FsmStatusModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-[4px] border border-[#D3D1CB] w-full max-w-[480px] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-[#0f172a]"
+        className="bg-white rounded-[4px] border border-[#D3D1CB] w-full max-w-[480px] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-[#111827]"
       >
         {/* Header */}
-        <div className="px-3.5 py-2.5 bg-slate-50 border-b border-[#D3D1CB] flex items-center justify-between">
+        <div className="px-3.5 py-2.5 bg-[#FCFCFB] border-b border-[#D3D1CB] flex items-center justify-between">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="material-symbols-outlined text-[#006494] text-[20px]">
+            <span className="material-symbols-outlined text-[#3f4a5b] text-[20px]">
               reorder
             </span>
             <div className="flex flex-col min-w-0">
-              <h2 id="fsm-modal-title" className="font-headline-sm font-bold text-sm text-slate-900 truncate">
+              <h2 id="fsm-modal-title" className="font-headline-sm font-bold text-sm text-[#111827] truncate">
                 流转动态状态机 · {order.id}
               </h2>
-              <span className="text-[10px] text-slate-500 font-mono truncate">
+              <span className="text-[10px] text-[#8A9096] tabular-nums truncate">
                 {order.truckName} · {order.channelLabel}
               </span>
             </div>
@@ -76,15 +76,15 @@ export const FsmStatusModal: React.FC<FsmStatusModalProps> = ({
           <button
             onClick={onClose}
             aria-label="关闭状态机面板"
-            className="w-7 h-7 flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-[3px] transition-colors cursor-pointer"
+            className="w-7 h-7 flex items-center justify-center text-[#A8A6A1] hover:text-[#5A5854] hover:bg-[#E2E2DF]/60 rounded-[3px] transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[17px]">close</span>
           </button>
         </div>
 
         {/* Current Status Banner */}
-        <div className="px-3.5 py-2 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between text-xs">
-          <span className="text-slate-500 font-medium">当前工况状态:</span>
+        <div className="px-3.5 py-2 bg-[#F6F6F4]/80 border-b border-[#E2E2DF] flex items-center justify-between text-xs">
+          <span className="text-[#8A9096] font-medium">当前工况状态:</span>
           <div className="flex items-center gap-1.5">
             <span
               className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] font-bold text-[11px] border ${getFsmBadgeClass(order.fsmStatus)}`}
@@ -93,29 +93,29 @@ export const FsmStatusModal: React.FC<FsmStatusModalProps> = ({
                 className="w-1.5 h-1.5 rounded-full animate-pulse"
                 style={{ backgroundColor: getFsmDotColor(order.fsmStatus) }}
               />
-              <span className="font-bold underline decoration-slate-400/50">[{getFsmShortLabel(order.fsmStatus)}]</span>
-              <span className="font-medium text-slate-700">{order.fsmStatus}</span>
+              <span className="font-bold underline decoration-[#A8A6A1]/50">[{getFsmShortLabel(order.fsmStatus)}]</span>
+              <span className="font-medium text-[#5A5854]">{order.fsmStatus}</span>
             </span>
           </div>
         </div>
 
         {/* Category Tabs & Quick Search */}
-        <div className="p-3 border-b border-slate-200 bg-white flex flex-col gap-2">
+        <div className="p-3 border-b border-[#E2E2DF] bg-white flex flex-col gap-2">
           {/* Quick Search */}
-          <div className="flex items-center bg-slate-50 px-2.5 h-7 rounded-[3px] border border-slate-200 gap-1.5">
-            <span className="material-symbols-outlined text-slate-400 text-[15px]">search</span>
+          <div className="flex items-center bg-[#FCFCFB] px-2.5 h-7 rounded-[3px] border border-[#E2E2DF] gap-1.5">
+            <span className="material-symbols-outlined text-[#A8A6A1] text-[15px]">search</span>
             <input
               type="text"
               value={filterQuery}
               onChange={(e) => setFilterQuery(e.target.value)}
               placeholder="搜索状态机指令 (例: 炙烤 / 转派 / 妥投 / 退款)"
-              className="bg-transparent w-full text-slate-800 placeholder:text-slate-400 text-xs focus:outline-none"
+              className="bg-transparent w-full text-[#37352F] placeholder:text-[#A8A6A1] text-xs focus:outline-none"
             />
             {filterQuery && (
               <button
                 type="button"
                 onClick={() => setFilterQuery('')}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#A8A6A1] hover:text-[#71767B]"
               >
                 <span className="material-symbols-outlined text-[13px]">cancel</span>
               </button>
@@ -133,8 +133,8 @@ export const FsmStatusModal: React.FC<FsmStatusModalProps> = ({
                   onClick={() => setActiveTab(tab)}
                   className={`px-2 h-6 shrink-0 rounded-[3px] text-[11px] font-bold transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-[#006494] text-white shadow-xs'
-                      : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                      ? 'bg-[#3f4a5b] text-white shadow-xs'
+                      : 'bg-white border border-[#E2E2DF] text-[#71767B] hover:bg-[#FCFCFB] hover:text-[#111827]'
                   }`}
                 >
                   {tab}
@@ -147,21 +147,21 @@ export const FsmStatusModal: React.FC<FsmStatusModalProps> = ({
         {/* Status Groups List */}
         <div className="p-3 overflow-y-auto flex flex-col gap-3 text-xs flex-1">
           {filteredGroups.length === 0 ? (
-            <div className="py-8 text-center text-slate-400 text-xs flex flex-col items-center gap-1">
+            <div className="py-8 text-center text-[#A8A6A1] text-xs flex flex-col items-center gap-1">
               <span className="material-symbols-outlined text-[24px]">search_off</span>
               <span>未匹配到相关状态机文本</span>
             </div>
           ) : (
             filteredGroups.map((group) => (
               <div key={group.category} className="flex flex-col gap-1.5">
-                <div className="flex items-center justify-between text-[11px] font-bold text-slate-600 px-1">
+                <div className="flex items-center justify-between text-[11px] font-bold text-[#71767B] px-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[15px] text-[#006494]">
+                    <span className="material-symbols-outlined text-[15px] text-[#3f4a5b]">
                       {group.icon}
                     </span>
                     <span>{group.title}</span>
                   </div>
-                  <span className="font-mono text-[10px] text-slate-400">
+                  <span className="tabular-nums text-[10px] text-[#A8A6A1]">
                     {group.statuses.length}项
                   </span>
                 </div>
@@ -176,8 +176,8 @@ export const FsmStatusModal: React.FC<FsmStatusModalProps> = ({
                         onClick={() => handleSelect(status)}
                         className={`px-2.5 py-2 rounded-[3px] border text-left flex items-center justify-between transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-[#006494] text-white border-[#006494] font-bold shadow-xs'
-                            : 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50 hover:border-slate-300'
+                            ? 'bg-[#3f4a5b] text-white border-[#3f4a5b] font-bold shadow-xs'
+                            : 'bg-white border-[#E2E2DF] text-[#37352F] hover:bg-[#FCFCFB] hover:border-[#D3D1CB]'
                         }`}
                       >
                         <div className="flex items-center gap-1.5 min-w-0 pr-1">
@@ -188,8 +188,8 @@ export const FsmStatusModal: React.FC<FsmStatusModalProps> = ({
                             }}
                           />
                           <span
-                            className={`text-[10px] px-1 py-0.2 rounded font-mono font-bold shrink-0 ${
-                              isSelected ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-700 border border-slate-200'
+                            className={`text-[10px] px-1 py-0.2 rounded tabular-nums font-bold shrink-0 ${
+                              isSelected ? 'bg-white/25 text-white' : 'bg-[#F6F6F4] text-[#5A5854] border border-[#E2E2DF]'
                             }`}
                           >
                             {getFsmShortLabel(status)}
@@ -203,7 +203,7 @@ export const FsmStatusModal: React.FC<FsmStatusModalProps> = ({
                             check
                           </span>
                         ) : (
-                          <span className="material-symbols-outlined text-[14px] text-slate-300 shrink-0">
+                          <span className="material-symbols-outlined text-[14px] text-[#D3D1CB] shrink-0">
                             chevron_right
                           </span>
                         )}
@@ -217,14 +217,14 @@ export const FsmStatusModal: React.FC<FsmStatusModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-3.5 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
-          <span className="text-[11px] text-slate-500 font-mono">
+        <div className="px-3.5 py-2.5 bg-[#FCFCFB] border-t border-[#E2E2DF] flex items-center justify-between text-xs">
+          <span className="text-[11px] text-[#8A9096] tabular-nums">
             点击任意工况即刻更新车机遥测与履约流水
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs rounded-[3px] transition-colors cursor-pointer"
+            className="px-3 py-1 bg-[#E2E2DF] hover:bg-[#D3D1CB] text-[#5A5854] font-bold text-xs rounded-[3px] transition-colors cursor-pointer"
           >
             取消
           </button>

@@ -133,20 +133,20 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
   return (
     <div className="space-y-4 max-w-[2000px] mx-auto pb-10">
       {/* Top Header Card */}
-      <div className="bg-white p-4 sm:p-5 rounded-[4px] border border-[#e6e6e4] shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white p-4 sm:p-5 rounded-[4px] border border-[#e2e2df] shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-3">
-          <div className="w-10 h-10 rounded-[2px] bg-[#f7f7f5] border border-[#e6e6e4] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[3px] bg-[#f7f7f5] border border-[#e2e2df] flex items-center justify-center shrink-0">
             <Barcode className="w-5 h-5 text-[#37352f]" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="font-semibold text-base text-[#37352f]">智能扫码枪硬件控制台</h2>
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] bg-[#edf6f1] text-[#2b593f] border border-[#cbe4d7] text-xs font-medium">
+              <h2 className="font-headline-lg-mobile lg:font-headline-lg text-text-prominent uppercase tracking-tight font-bold">智能扫码枪硬件控制台</h2>
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc] text-xs font-medium">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#2b593f] animate-pulse"></span>
                 HID 键盘协议全局静默监听中
               </span>
             </div>
-            <p className="text-xs text-[#787774] mt-0.5">
+            <p className="text-xs text-[#71767b] mt-0.5">
               支持市面上任意标准 USB / 2.4G无线 / 蓝牙 / 扫码盒等免驱扫码设备，即插即扫，毫秒级智能分流
             </p>
           </div>
@@ -156,7 +156,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
           <button
             type="button"
             onClick={() => setIsCameraScannerOpen(true)}
-            className="px-3 py-1.5 bg-[#edf6f1] hover:bg-[#d8eedf] text-[#2b593f] border border-[#cbe4d7] rounded-[2px] text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+            className="px-3 py-1.5 bg-[#edf3ec] hover:bg-[#d8eedf] text-[#2b593f] border border-[#c4dcbc] rounded-[3px] text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
             title="开启手机后置相机快捷扫码"
           >
             <Camera className="w-3.5 h-3.5 text-[#2b593f]" />
@@ -168,18 +168,18 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
               setHistory(getScanHistory());
               if (showToast) showToast('已刷新扫码流水');
             }}
-            className="px-3 py-1.5 bg-[#f7f7f5] hover:bg-[#efefed] text-[#37352f] border border-[#e6e6e4] rounded-[2px] text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+            className="px-3 py-1.5 bg-[#f7f7f5] hover:bg-[#efefed] text-[#37352f] border border-[#e2e2df] rounded-[3px] text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
           >
-            <RefreshCw className="w-3.5 h-3.5 text-[#787774]" />
+            <RefreshCw className="w-3.5 h-3.5 text-[#71767b]" />
             <span>刷新流水</span>
           </button>
           <button
             type="button"
             onClick={() => handleUpdateConfig({ soundEnabled: !config.soundEnabled })}
-            className={`px-3 py-1.5 rounded-[2px] text-xs font-medium transition-colors cursor-pointer border flex items-center gap-1.5 shadow-2xs ${
+            className={`px-3 py-1.5 rounded-[3px] text-xs font-medium transition-colors cursor-pointer border flex items-center gap-1.5 shadow-2xs ${
               config.soundEnabled
-                ? 'bg-[#edf6f1] border-[#cbe4d7] text-[#2b593f]'
-                : 'bg-[#f7f7f5] border-[#e6e6e4] text-[#787774]'
+                ? 'bg-[#edf3ec] border-[#c4dcbc] text-[#2b593f]'
+                : 'bg-[#f7f7f5] border-[#e2e2df] text-[#71767b]'
             }`}
           >
             {config.soundEnabled ? (
@@ -189,7 +189,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
               </>
             ) : (
               <>
-                <VolumeX className="w-3.5 h-3.5 text-[#787774]" />
+                <VolumeX className="w-3.5 h-3.5 text-[#71767b]" />
                 <span>硬件蜂鸣器已静音</span>
               </>
             )}
@@ -198,16 +198,16 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
       </div>
 
       {/* Main Container with Sub Tabs */}
-      <div className="bg-white rounded-[4px] border border-[#e6e6e4] shadow-2xs overflow-hidden">
+      <div className="bg-white rounded-[4px] border border-[#e2e2df] shadow-2xs overflow-hidden">
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-1.5 px-3 sm:px-4 pt-2.5 sm:pt-3 bg-[#fafaf8] border-b border-[#e6e6e4] text-xs font-medium overflow-x-auto no-scrollbar flex-wrap sm:flex-nowrap">
+        <div className="flex items-center gap-1.5 px-3 sm:px-4 pt-2.5 sm:pt-3 bg-[#fcfcfb] border-b border-[#e2e2df] text-xs font-medium overflow-x-auto no-scrollbar flex-wrap sm:flex-nowrap">
           <button
             type="button"
             onClick={() => setActiveTab('live')}
             className={`px-3 sm:px-4 py-1.5 sm:py-2 border-b-2 transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               activeTab === 'live'
-                ? 'border-[#37352f] text-[#37352f] bg-white font-semibold rounded-t-[2px]'
-                : 'border-transparent text-[#787774] hover:text-[#37352f]'
+                ? 'border-[#37352f] text-[#37352f] bg-white font-semibold rounded-t-[3px]'
+                : 'border-transparent text-[#71767b] hover:text-[#37352f]'
             }`}
           >
             <Scan className="w-4 h-4" />
@@ -219,8 +219,8 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
             onClick={() => setActiveTab('sku_list')}
             className={`px-3 sm:px-4 py-1.5 sm:py-2 border-b-2 transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               activeTab === 'sku_list'
-                ? 'border-[#37352f] text-[#37352f] bg-white font-semibold rounded-t-[2px]'
-                : 'border-transparent text-[#787774] hover:text-[#37352f]'
+                ? 'border-[#37352f] text-[#37352f] bg-white font-semibold rounded-t-[3px]'
+                : 'border-transparent text-[#71767b] hover:text-[#37352f]'
             }`}
           >
             <ShoppingBag className="w-4 h-4" />
@@ -232,8 +232,8 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
             onClick={() => setActiveTab('history')}
             className={`px-3 sm:px-4 py-1.5 sm:py-2 border-b-2 transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               activeTab === 'history'
-                ? 'border-[#37352f] text-[#37352f] bg-white font-semibold rounded-t-[2px]'
-                : 'border-transparent text-[#787774] hover:text-[#37352f]'
+                ? 'border-[#37352f] text-[#37352f] bg-white font-semibold rounded-t-[3px]'
+                : 'border-transparent text-[#71767b] hover:text-[#37352f]'
             }`}
           >
             <RotateCcw className="w-4 h-4" />
@@ -245,8 +245,8 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
             onClick={() => setActiveTab('settings')}
             className={`px-3 sm:px-4 py-1.5 sm:py-2 border-b-2 transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               activeTab === 'settings'
-                ? 'border-[#37352f] text-[#37352f] bg-white font-semibold rounded-t-[2px]'
-                : 'border-transparent text-[#787774] hover:text-[#37352f]'
+                ? 'border-[#37352f] text-[#37352f] bg-white font-semibold rounded-t-[3px]'
+                : 'border-transparent text-[#71767b] hover:text-[#37352f]'
             }`}
           >
             <Sliders className="w-4 h-4" />
@@ -261,14 +261,14 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
           {activeTab === 'live' && (
             <div className="space-y-5">
               {/* Scan Trigger / Receiver Area */}
-              <div className="p-6 bg-[#fafaf8] border border-dashed border-[#e6e6e4] rounded-[4px] text-center space-y-3 relative overflow-hidden">
-                <div className="w-11 h-11 mx-auto rounded-[2px] bg-[#f7f7f5] border border-[#e6e6e4] text-[#37352f] flex items-center justify-center shadow-2xs">
+              <div className="p-6 bg-[#fcfcfb] border border-dashed border-[#e2e2df] rounded-[4px] text-center space-y-3 relative overflow-hidden">
+                <div className="w-11 h-11 mx-auto rounded-[3px] bg-[#f7f7f5] border border-[#e2e2df] text-[#37352f] flex items-center justify-center shadow-2xs">
                   <Scan className="w-5 h-5 animate-pulse" />
                 </div>
                 <div className="font-semibold text-sm text-[#37352f]">
                   请使用实体扫码枪扫描任意条形码 / 二维码
                 </div>
-                <p className="text-xs text-[#787774] max-w-lg mx-auto leading-relaxed">
+                <p className="text-xs text-[#71767b] max-w-lg mx-auto leading-relaxed">
                   无需点选输入框，系统全局运行 HID 极速按键捕获协议（&lt;50ms），拿起扫码枪即可在前台点餐、后厨配餐、会员核销等任意场景秒级生效。
                 </p>
 
@@ -279,11 +279,11 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                     placeholder="或在此手动输入测试条形码 (按回车模拟扫码)"
                     value={testInput}
                     onChange={(e) => setTestInput(e.target.value)}
-                    className="flex-1 px-3 py-1.5 bg-white border border-[#e6e6e4] rounded-[2px] text-xs focus:outline-none focus:border-[#37352f] tabular-nums text-[#37352f]"
+                    className="flex-1 px-3 py-1.5 bg-white border border-[#e2e2df] rounded-[3px] text-xs focus:outline-none focus:border-[#37352f] tabular-nums text-[#37352f]"
                   />
                   <button
                     type="submit"
-                    className="px-3.5 py-1.5 bg-[#37352f] hover:bg-[#201f1d] text-white rounded-[2px] font-medium text-xs transition-colors cursor-pointer shrink-0 shadow-2xs"
+                    className="px-3.5 py-1.5 bg-[#37352f] hover:bg-[#1a1a17] text-white rounded-[3px] font-medium text-xs transition-colors cursor-pointer shrink-0 shadow-2xs"
                   >
                     模拟扫码
                   </button>
@@ -292,24 +292,24 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
 
               {/* Latest Scanned Feedback Card */}
               {lastScannedResult && (
-                <div className="p-4 bg-white rounded-[4px] border border-[#cbe4d7] shadow-2xs space-y-2.5">
+                <div className="p-4 bg-white rounded-[4px] border border-[#c4dcbc] shadow-2xs space-y-2.5">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-xs text-[#2b593f] flex items-center gap-1.5">
                       <CheckCircle2 className="w-4 h-4 text-[#2b593f]" />
                       <span>最新硬件扫码识别结果</span>
                     </span>
-                    <span className="tabular-nums text-xs text-[#787774]">{lastScannedResult.timestamp}</span>
+                    <span className="tabular-nums text-xs text-[#71767b]">{lastScannedResult.timestamp}</span>
                   </div>
-                  <div className="flex items-start justify-between gap-3 p-3 bg-[#f7f7f5] rounded-[2px] border border-[#efefed]">
+                  <div className="flex items-start justify-between gap-3 p-3 bg-[#f7f7f5] rounded-[3px] border border-[#efefed]">
                     <div>
                       <div className="font-semibold text-sm text-[#37352f]">{lastScannedResult.title}</div>
-                      <div className="text-xs text-[#787774] mt-0.5">{lastScannedResult.subtitle}</div>
+                      <div className="text-xs text-[#71767b] mt-0.5">{lastScannedResult.subtitle}</div>
                       <div className="text-xs text-[#2b593f] font-medium pt-1 flex items-center gap-1">
                         <Zap className="w-3.5 h-3.5 text-[#d9730d]" />
                         <span>触发动作: {lastScannedResult.actionTaken}</span>
                       </div>
                     </div>
-                    <span className="tabular-nums text-xs px-2.5 py-1 bg-[#efefed] text-[#37352f] rounded-[2px] font-semibold border border-[#e6e6e4]">
+                    <span className="tabular-nums text-xs px-2.5 py-1 bg-[#efefed] text-[#37352f] rounded-[3px] font-semibold border border-[#e2e2df]">
                       {lastScannedResult.code}
                     </span>
                   </div>
@@ -326,18 +326,18 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                   {/* Scenario 1: Dish Barcode */}
                   <div
                     onClick={() => handleSimulate(dishes[0]?.barcode || '6979988000018')}
-                    className="p-3.5 bg-white hover:bg-[#fafaf8] border border-[#e6e6e4] rounded-[2px] cursor-pointer transition-colors space-y-1.5 group hover:border-[#37352f] shadow-2xs"
+                    className="p-3.5 bg-white hover:bg-[#fcfcfb] border border-[#e2e2df] rounded-[3px] cursor-pointer transition-colors space-y-1.5 group hover:border-[#37352f] shadow-2xs"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-medium text-[#37352f] flex items-center gap-1.5">
                         <ShoppingBag className="w-4 h-4 text-[#2b593f]" />
                         <span>商品 69 码</span>
                       </span>
-                      <span className="tabular-nums text-[10.5px] bg-[#f7f7f5] px-1.5 py-0.5 rounded-[2px] text-[#37352f] font-medium border border-[#e6e6e4]">
+                      <span className="tabular-nums text-[10.5px] bg-[#f7f7f5] px-1.5 py-0.5 rounded-[3px] text-[#37352f] font-medium border border-[#e2e2df]">
                         {dishes[0]?.barcode || '6979988000018'}
                       </span>
                     </div>
-                    <p className="text-[11.5px] text-[#787774] leading-relaxed">
+                    <p className="text-[11.5px] text-[#71767b] leading-relaxed">
                       扫描【{dishes[0]?.name || '招牌菜品'}】，模拟前台快速加购并鸣响双重蜂鸣音
                     </p>
                   </div>
@@ -345,18 +345,18 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                   {/* Scenario 2: Member VIP QR */}
                   <div
                     onClick={() => handleSimulate('VIP-8888-001')}
-                    className="p-3.5 bg-white hover:bg-[#fafaf8] border border-[#e6e6e4] rounded-[2px] cursor-pointer transition-colors space-y-1.5 group hover:border-[#37352f] shadow-2xs"
+                    className="p-3.5 bg-white hover:bg-[#fcfcfb] border border-[#e2e2df] rounded-[3px] cursor-pointer transition-colors space-y-1.5 group hover:border-[#37352f] shadow-2xs"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-medium text-[#37352f] flex items-center gap-1.5">
                         <UserCheck className="w-4 h-4 text-[#37352f]" />
                         <span>会员 VIP 码</span>
                       </span>
-                      <span className="tabular-nums text-[10.5px] bg-[#f7f7f5] text-[#37352f] px-1.5 py-0.5 rounded-[2px] font-medium border border-[#e6e6e4]">
+                      <span className="tabular-nums text-[10.5px] bg-[#f7f7f5] text-[#37352f] px-1.5 py-0.5 rounded-[3px] font-medium border border-[#e2e2df]">
                         VIP-8888-001
                       </span>
                     </div>
-                    <p className="text-[11.5px] text-[#787774] leading-relaxed">
+                    <p className="text-[11.5px] text-[#71767b] leading-relaxed">
                       扫描顾客微信会员二维码，播放三段迎宾音并自动激活专属 9 折/8.8折特权
                     </p>
                   </div>
@@ -364,18 +364,18 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                   {/* Scenario 3: Coupon Voucher */}
                   <div
                     onClick={() => handleSimulate('COUPON-2026-MINUS10')}
-                    className="p-3.5 bg-white hover:bg-[#fafaf8] border border-[#e6e6e4] rounded-[2px] cursor-pointer transition-colors space-y-1.5 group hover:border-[#37352f] shadow-2xs"
+                    className="p-3.5 bg-white hover:bg-[#fcfcfb] border border-[#e2e2df] rounded-[3px] cursor-pointer transition-colors space-y-1.5 group hover:border-[#37352f] shadow-2xs"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-medium text-[#37352f] flex items-center gap-1.5">
                         <Tag className="w-4 h-4 text-[#d9730d]" />
                         <span>电子优惠券</span>
                       </span>
-                      <span className="tabular-nums text-[10.5px] bg-[#fef3d6] text-[#d9730d] px-1.5 py-0.5 rounded-[2px] font-medium border border-[#fae2a0]">
+                      <span className="tabular-nums text-[10.5px] bg-[#fef3d6] text-[#d9730d] px-1.5 py-0.5 rounded-[3px] font-medium border border-[#ecd9a8]">
                         CPN-MINUS10
                       </span>
                     </div>
-                    <p className="text-[11.5px] text-[#787774] leading-relaxed">
+                    <p className="text-[11.5px] text-[#71767b] leading-relaxed">
                       扫描立减券/代金券二维码，完成核销并在账单中自动减免金额
                     </p>
                   </div>
@@ -383,18 +383,18 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                   {/* Scenario 4: Table Matrix */}
                   <div
                     onClick={() => handleSimulate('TBL-A01')}
-                    className="p-3.5 bg-white hover:bg-[#fafaf8] border border-[#e6e6e4] rounded-[2px] cursor-pointer transition-colors space-y-1.5 group hover:border-[#37352f] shadow-2xs"
+                    className="p-3.5 bg-white hover:bg-[#fcfcfb] border border-[#e2e2df] rounded-[3px] cursor-pointer transition-colors space-y-1.5 group hover:border-[#37352f] shadow-2xs"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-medium text-[#37352f] flex items-center gap-1.5">
                         <Receipt className="w-4 h-4 text-[#37352f]" />
                         <span>桌台定位码</span>
                       </span>
-                      <span className="tabular-nums text-[10.5px] bg-[#f7f7f5] text-[#37352f] px-1.5 py-0.5 rounded-[2px] font-medium border border-[#e6e6e4]">
+                      <span className="tabular-nums text-[10.5px] bg-[#f7f7f5] text-[#37352f] px-1.5 py-0.5 rounded-[3px] font-medium border border-[#e2e2df]">
                         TBL-A01
                       </span>
                     </div>
-                    <p className="text-[11.5px] text-[#787774] leading-relaxed">
+                    <p className="text-[11.5px] text-[#71767b] leading-relaxed">
                       服务员扫桌贴二维码，即刻唤起开台点餐或拉取堂食结账单
                     </p>
                   </div>
@@ -408,18 +408,18 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                         : '8821';
                       handleSimulate(`PICKUP:${pickupCode}`);
                     }}
-                    className="p-3.5 bg-[#fef3d6]/30 hover:bg-[#fef3d6]/60 border border-[#fae2a0] rounded-[2px] cursor-pointer transition-colors space-y-1.5 group hover:border-[#d9730d] shadow-2xs"
+                    className="p-3.5 bg-[#fef3d6]/30 hover:bg-[#fef3d6]/60 border border-[#ecd9a8] rounded-[3px] cursor-pointer transition-colors space-y-1.5 group hover:border-[#d9730d] shadow-2xs"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-medium text-[#37352f] flex items-center gap-1.5">
                         <KeyRound className="w-4 h-4 text-[#d9730d]" />
                         <span>骑手取件码</span>
                       </span>
-                      <span className="tabular-nums text-[10.5px] bg-[#fef3d6] text-[#d9730d] px-1.5 py-0.5 rounded-[2px] font-semibold border border-[#fae2a0]">
+                      <span className="tabular-nums text-[10.5px] bg-[#fef3d6] text-[#d9730d] px-1.5 py-0.5 rounded-[3px] font-semibold border border-[#ecd9a8]">
                         {orders[0] ? getOrGeneratePickupCode(orders[0].orderNo, orders[0].pickupCode) : '8821'}
                       </span>
                     </div>
-                    <p className="text-[11.5px] text-[#787774] leading-relaxed">
+                    <p className="text-[11.5px] text-[#71767b] leading-relaxed">
                       扫描骑手手机端出示的 4 位取件口令/条码，餐车自动放行并通知专送
                     </p>
                   </div>
@@ -433,16 +433,16 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
             <div className="space-y-4">
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <div className="relative flex-1">
-                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#787774]" />
+                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#71767b]" />
                   <input
                     type="text"
                     placeholder="搜索菜品名称 / 69条形码 / 分类..."
                     value={searchSkuQuery}
                     onChange={(e) => setSearchSkuQuery(e.target.value)}
-                    className="w-full pl-9 pr-3 py-1.5 bg-[#f7f7f5] border border-[#e6e6e4] rounded-[2px] text-xs focus:outline-none focus:border-[#37352f] text-[#37352f]"
+                    className="w-full pl-9 pr-3 py-1.5 bg-[#f7f7f5] border border-[#e2e2df] rounded-[3px] text-xs focus:outline-none focus:border-[#37352f] text-[#37352f]"
                   />
                 </div>
-                <div className="text-xs text-[#787774] self-end sm:self-auto font-normal">
+                <div className="text-xs text-[#71767b] self-end sm:self-auto font-normal">
                   共找到 <span className="font-semibold text-[#37352f]">{filteredDishes.length}</span> 款菜品条码
                 </div>
               </div>
@@ -454,19 +454,19 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                   return (
                     <div
                       key={dish.id}
-                      className="p-3 bg-white border border-[#e6e6e4] rounded-[2px] space-y-2.5 shadow-2xs hover:border-[#37352f] transition"
+                      className="p-3 bg-white border border-[#e2e2df] rounded-[3px] space-y-2.5 shadow-2xs hover:border-[#37352f] transition"
                     >
                       <div className="flex items-start justify-between gap-2.5">
                         <div className="flex items-center gap-2.5 min-w-0">
                           <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                             src={dish.imageUrl}
                             alt={dish.name}
-                            className="w-11 h-11 rounded-[2px] object-cover border border-[#e6e6e4] shrink-0"
+                            className="w-11 h-11 rounded-[3px] object-cover border border-[#e2e2df] shrink-0"
                           />
                           <div className="min-w-0">
                             <div className="font-semibold text-xs text-[#37352f] truncate">{dish.name}</div>
-                            <div className="text-[11px] text-[#787774] truncate">{dish.enName}</div>
-                            <span className="inline-block mt-0.5 bg-[#f7f7f5] px-1.5 py-0.2 rounded-[2px] text-[10px] text-[#787774] font-medium border border-[#e6e6e4]">
+                            <div className="text-[11px] text-[#71767b] truncate">{dish.enName}</div>
+                            <span className="inline-block mt-0.5 bg-[#f7f7f5] px-1.5 py-0.2 rounded-[3px] text-[10px] text-[#71767b] font-medium border border-[#e2e2df]">
                               {dish.category}
                             </span>
                           </div>
@@ -479,14 +479,14 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                       </div>
 
                       <div className="pt-2 border-t border-[#efefed] flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-1.5 bg-[#fafaf8] px-2 py-1 rounded-[2px] border border-[#e6e6e4] min-w-0">
+                        <div className="flex items-center gap-1.5 bg-[#fcfcfb] px-2 py-1 rounded-[3px] border border-[#e2e2df] min-w-0">
                           <span className="tabular-nums text-[11px] font-medium tracking-wider text-[#37352f] truncate">
                             {code}
                           </span>
                           <button
                             type="button"
                             onClick={() => handleCopy(code)}
-                            className="p-0.5 text-[#787774] hover:text-[#37352f] cursor-pointer rounded-[2px] shrink-0"
+                            className="p-0.5 text-[#71767b] hover:text-[#37352f] cursor-pointer rounded-[3px] shrink-0"
                             title="复制条码"
                           >
                             {copiedCode === code ? (
@@ -500,7 +500,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                         <button
                           type="button"
                           onClick={() => handleSimulate(code)}
-                          className="px-3 py-1 bg-[#37352f] hover:bg-[#201f1d] text-white rounded-[2px] text-xs font-medium transition-colors cursor-pointer shrink-0 shadow-2xs"
+                          className="px-3 py-1 bg-[#37352f] hover:bg-[#1a1a17] text-white rounded-[3px] text-xs font-medium transition-colors cursor-pointer shrink-0 shadow-2xs"
                         >
                           测试扫码
                         </button>
@@ -511,9 +511,9 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
               </div>
 
               {/* Desktop Table (>= md) */}
-              <div className="hidden md:block border border-[#e6e6e4] rounded-[2px] overflow-hidden overflow-x-auto">
+              <div className="hidden md:block border border-[#e2e2df] rounded-[3px] overflow-hidden overflow-x-auto">
                 <table className="w-full text-left border-collapse min-w-[600px]">
-                  <thead className="bg-[#fafaf8] text-[#787774] text-xs border-b border-[#e6e6e4]">
+                  <thead className="bg-[#fcfcfb] text-[#71767b] text-xs border-b border-[#e2e2df]">
                     <tr>
                       <th className="p-3 font-semibold">菜品信息</th>
                       <th className="p-3 font-semibold">分类</th>
@@ -526,22 +526,22 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                     {filteredDishes.map((dish, idx) => {
                       const code = dish.barcode || generateEan13Barcode(idx + 1);
                       return (
-                        <tr key={dish.id} className="hover:bg-[#fafaf8] transition-colors">
+                        <tr key={dish.id} className="hover:bg-[#fcfcfb] transition-colors">
                           <td className="p-3">
                             <div className="flex items-center gap-3">
                               <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                                 src={dish.imageUrl}
                                 alt={dish.name}
-                                className="w-10 h-10 rounded-[2px] object-cover border border-[#e6e6e4] shrink-0"
+                                className="w-10 h-10 rounded-[3px] object-cover border border-[#e2e2df] shrink-0"
                               />
                               <div className="min-w-0">
                                 <div className="font-semibold text-xs text-[#37352f] truncate max-w-[200px]">{dish.name}</div>
-                                <div className="text-[11px] text-[#787774] truncate">{dish.enName}</div>
+                                <div className="text-[11px] text-[#71767b] truncate">{dish.enName}</div>
                               </div>
                             </div>
                           </td>
-                          <td className="p-3 text-xs text-[#787774]">
-                            <span className="bg-[#f7f7f5] px-2 py-0.5 rounded-[2px] text-[#787774] border border-[#e6e6e4]">
+                          <td className="p-3 text-xs text-[#71767b]">
+                            <span className="bg-[#f7f7f5] px-2 py-0.5 rounded-[3px] text-[#71767b] border border-[#e2e2df]">
                               {dish.category}
                             </span>
                           </td>
@@ -550,13 +550,13 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                           </td>
                           <td className="p-3 tabular-nums text-xs text-[#37352f]">
                             <div className="flex items-center gap-2">
-                              <span className="bg-[#f7f7f5] px-2 py-1 rounded-[2px] border border-[#e6e6e4] font-medium tracking-wider">
+                              <span className="bg-[#f7f7f5] px-2 py-1 rounded-[3px] border border-[#e2e2df] font-medium tracking-wider">
                                 {code}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => handleCopy(code)}
-                                className="p-1 text-[#787774] hover:text-[#37352f] cursor-pointer rounded-[2px]"
+                                className="p-1 text-[#71767b] hover:text-[#37352f] cursor-pointer rounded-[3px]"
                                 title="复制条码"
                               >
                                 {copiedCode === code ? (
@@ -571,7 +571,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                             <button
                               type="button"
                               onClick={() => handleSimulate(code)}
-                              className="px-3 py-1.5 bg-[#37352f] hover:bg-[#201f1d] text-white rounded-[2px] text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
+                              className="px-3 py-1.5 bg-[#37352f] hover:bg-[#1a1a17] text-white rounded-[3px] text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
                             >
                               测试扫码
                             </button>
@@ -589,7 +589,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
           {activeTab === 'history' && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-[#787774]">展示最近 50 条扫码枪识别记录及触发事件流水</span>
+                <span className="text-xs text-[#71767b]">展示最近 50 条扫码枪识别记录及触发事件流水</span>
                 {history.length > 0 && (
                   <button
                     type="button"
@@ -607,29 +607,29 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
               </div>
 
               {history.length === 0 ? (
-                <div className="p-12 text-center text-[#787774] space-y-2 border border-dashed border-[#e6e6e4] rounded-[2px]">
+                <div className="p-12 text-center text-[#71767b] space-y-2 border border-dashed border-[#e2e2df] rounded-[3px]">
                   <RotateCcw className="w-8 h-8 mx-auto text-[#9b9a97]" />
                   <p className="text-xs">暂无扫码记录，拿起扫码枪扫描即可在此查看实时流水</p>
                 </div>
               ) : (
-                <div className="border border-[#e6e6e4] rounded-[2px] divide-y divide-[#efefed] max-h-[480px] overflow-y-auto">
+                <div className="border border-[#e2e2df] rounded-[3px] divide-y divide-[#efefed] max-h-[480px] overflow-y-auto">
                   {history.map((item, idx) => (
-                    <div key={idx} className="p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 hover:bg-[#fafaf8] transition-colors">
+                    <div key={idx} className="p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 hover:bg-[#fcfcfb] transition-colors">
                       <div className="flex items-start gap-2.5 min-w-0">
-                        <span className="tabular-nums text-[11px] sm:text-xs text-[#787774] mt-0.5 shrink-0">{item.timestamp}</span>
+                        <span className="tabular-nums text-[11px] sm:text-xs text-[#71767b] mt-0.5 shrink-0">{item.timestamp}</span>
                         <div className="min-w-0">
                           <div className="font-semibold text-xs text-[#37352f] truncate">{item.title}</div>
-                          <div className="text-[11px] sm:text-xs text-[#787774] truncate">{item.subtitle}</div>
+                          <div className="text-[11px] sm:text-xs text-[#71767b] truncate">{item.subtitle}</div>
                         </div>
                       </div>
                       <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-[#efefed]">
-                        <span className="tabular-nums text-[11px] sm:text-xs bg-[#f7f7f5] px-2 py-0.5 rounded-[2px] text-[#37352f] font-medium border border-[#e6e6e4]">
+                        <span className="tabular-nums text-[11px] sm:text-xs bg-[#f7f7f5] px-2 py-0.5 rounded-[3px] text-[#37352f] font-medium border border-[#e2e2df]">
                           {item.code}
                         </span>
                         <button
                           type="button"
                           onClick={() => handleSimulate(item.code)}
-                          className="px-2.5 py-1 bg-[#f7f7f5] hover:bg-[#efefed] text-[#37352f] rounded-[2px] text-xs font-medium cursor-pointer transition-colors border border-[#e6e6e4] shadow-2xs"
+                          className="px-2.5 py-1 bg-[#f7f7f5] hover:bg-[#efefed] text-[#37352f] rounded-[3px] text-xs font-medium cursor-pointer transition-colors border border-[#e2e2df] shadow-2xs"
                         >
                           重放
                         </button>
@@ -644,8 +644,8 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
           {/* TAB 4: HARDWARE SETTINGS & AUDIO */}
           {activeTab === 'settings' && (
             <div className="space-y-5 max-w-2xl">
-              <div className="p-4 bg-[#fafaf8] rounded-[2px] border border-[#e6e6e4] space-y-4">
-                <div className="font-semibold text-sm text-[#37352f] pb-2 border-b border-[#e6e6e4]">
+              <div className="p-4 bg-[#fcfcfb] rounded-[3px] border border-[#e2e2df] space-y-4">
+                <div className="font-semibold text-sm text-[#37352f] pb-2 border-b border-[#e2e2df]">
                   硬件监听与输入容差设置
                 </div>
 
@@ -653,7 +653,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="font-medium text-xs text-[#37352f]">启用全局扫码枪自动识别</div>
-                    <div className="text-xs text-[#787774] mt-0.5">
+                    <div className="text-xs text-[#71767b] mt-0.5">
                       开启后在收银台、菜单、订单页无需点选输入框即可即扫即响应
                     </div>
                   </div>
@@ -661,7 +661,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                     type="checkbox"
                     checked={config.enabled}
                     onChange={(e) => handleUpdateConfig({ enabled: e.target.checked })}
-                    className="w-4 h-4 rounded-[2px] text-[#37352f] cursor-pointer"
+                    className="w-4 h-4 rounded-[3px] text-[#37352f] cursor-pointer"
                   />
                 </div>
 
@@ -669,45 +669,45 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                 <div className="flex items-center justify-between pt-3 border-t border-[#efefed]">
                   <div>
                     <div className="font-medium text-xs text-[#37352f]">扫码提示音 (Web Audio 硬件蜂鸣器)</div>
-                    <div className="text-xs text-[#787774] mt-0.5">扫码成功/加购时播放清脆的“哔~”确认音</div>
+                    <div className="text-xs text-[#71767b] mt-0.5">扫码成功/加购时播放清脆的“哔~”确认音</div>
                   </div>
                   <input
                     type="checkbox"
                     checked={config.soundEnabled}
                     onChange={(e) => handleUpdateConfig({ soundEnabled: e.target.checked })}
-                    className="w-4 h-4 rounded-[2px] text-[#37352f] cursor-pointer"
+                    className="w-4 h-4 rounded-[3px] text-[#37352f] cursor-pointer"
                   />
                 </div>
 
                 {/* Sound Test Buttons */}
                 <div className="pt-3 border-t border-[#efefed] space-y-2">
-                  <div className="text-xs font-medium text-[#787774]">音效试听:</div>
+                  <div className="text-xs font-medium text-[#71767b]">音效试听:</div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <button
                       type="button"
                       onClick={() => playScannerBeep('beep_success')}
-                      className="px-3 py-1.5 bg-white hover:bg-[#f7f7f5] text-[#37352f] rounded-[2px] text-xs font-medium cursor-pointer transition-colors border border-[#e6e6e4] shadow-2xs"
+                      className="px-3 py-1.5 bg-white hover:bg-[#f7f7f5] text-[#37352f] rounded-[3px] text-xs font-medium cursor-pointer transition-colors border border-[#e2e2df] shadow-2xs"
                     >
                       🔊 标准扫码音 (1800Hz)
                     </button>
                     <button
                       type="button"
                       onClick={() => playScannerBeep('beep_cart')}
-                      className="px-3 py-1.5 bg-[#edf6f1] hover:bg-[#d9ede2] text-[#2b593f] rounded-[2px] text-xs font-medium cursor-pointer transition-colors border border-[#cbe4d7] shadow-2xs"
+                      className="px-3 py-1.5 bg-[#edf3ec] hover:bg-[#d9ede2] text-[#2b593f] rounded-[3px] text-xs font-medium cursor-pointer transition-colors border border-[#c4dcbc] shadow-2xs"
                     >
                       🛒 加购双重音
                     </button>
                     <button
                       type="button"
                       onClick={() => playScannerBeep('beep_member')}
-                      className="px-3 py-1.5 bg-[#f7f7f5] hover:bg-[#efefed] text-[#37352f] rounded-[2px] text-xs font-medium cursor-pointer transition-colors border border-[#e6e6e4] shadow-2xs"
+                      className="px-3 py-1.5 bg-[#f7f7f5] hover:bg-[#efefed] text-[#37352f] rounded-[3px] text-xs font-medium cursor-pointer transition-colors border border-[#e2e2df] shadow-2xs"
                     >
                       👑 VIP迎宾曲 (三和弦)
                     </button>
                     <button
                       type="button"
                       onClick={() => playScannerBeep('beep_error')}
-                      className="px-3 py-1.5 bg-[#fbeae8] hover:bg-[#f8d7d4] text-[#e03e3e] rounded-[2px] text-xs font-medium cursor-pointer transition-colors border border-[#f0c3bf] shadow-2xs"
+                      className="px-3 py-1.5 bg-[#fbeae8] hover:bg-[#f8d7d4] text-[#e03e3e] rounded-[3px] text-xs font-medium cursor-pointer transition-colors border border-[#f0c3bf] shadow-2xs"
                     >
                       ⚠️ 异常提示音
                     </button>
@@ -718,7 +718,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                 <div className="pt-3 border-t border-[#efefed] space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-medium text-xs text-[#37352f]">按键间隔阈值 (毫秒)</span>
-                    <span className="tabular-nums text-xs font-semibold text-[#2b593f] bg-[#edf6f1] px-2 py-0.5 rounded-[2px] border border-[#cbe4d7]">
+                    <span className="tabular-nums text-xs font-semibold text-[#2b593f] bg-[#edf3ec] px-2 py-0.5 rounded-[3px] border border-[#c4dcbc]">
                       {config.maxKeyIntervalMs} ms
                     </span>
                   </div>
@@ -731,7 +731,7 @@ export const MerchantScannerConsole: React.FC<MerchantScannerConsoleProps> = ({
                     onChange={(e) => handleUpdateConfig({ maxKeyIntervalMs: Number(e.target.value) })}
                     className="w-full text-[#37352f] cursor-pointer"
                   />
-                  <div className="flex justify-between text-[10.5px] text-[#787774]">
+                  <div className="flex justify-between text-[10.5px] text-[#71767b]">
                     <span>极速 (高速激光枪 30ms)</span>
                     <span>标准推荐 (50ms)</span>
                     <span>宽松 (慢速蓝牙枪 90ms)</span>

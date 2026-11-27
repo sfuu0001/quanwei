@@ -180,12 +180,12 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.95, opacity: 0, y: 15 }}
         transition={{ type: 'spring', stiffness: 450, damping: 30 }}
-        className="w-full max-w-4xl bg-[#111213] text-white rounded-2xl border border-neutral-800 shadow-2xl overflow-hidden font-sans flex flex-col max-h-[92vh]"
+        className="w-full max-w-4xl bg-[#111213] text-white rounded-2xl border border-[#37352F] shadow-2xl overflow-hidden font-sans flex flex-col max-h-[92vh]"
       >
         {/* Top Header Bar */}
-        <div className="px-5 py-3.5 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between shrink-0">
+        <div className="px-5 py-3.5 bg-[#111827] border-b border-[#37352F] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#c26d00]/15 border border-[#c26d00]/30 text-[#c99b3a] flex items-center justify-center shrink-0">
               <Terminal className="w-5 h-5" />
             </div>
             <div>
@@ -193,13 +193,13 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                 <h3 className="font-black text-sm sm:text-base text-white tracking-tight">
                   前端调试与全状态流转模拟中枢
                 </h3>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/30">
+                <span className="text-[10px] tabular-nums font-bold px-2 py-0.5 rounded bg-[#16301f] text-[#a3c79a] border border-[#4d7a45]/30">
                   {previewAsConsumer ? '👁️ 普通食客模式' : '⚡ 管理员全开'}
                 </span>
               </div>
-              <p className="text-[11px] text-neutral-400 flex items-center gap-2">
-                <span>授权账号: <strong className="text-neutral-200">{adminUser?.username || 'admin'}</strong></span>
-                <span className="text-neutral-600">|</span>
+              <p className="text-[11px] text-[#A8A6A1] flex items-center gap-2">
+                <span>授权账号: <strong className="text-[#E2E2DF]">{adminUser?.username || 'admin'}</strong></span>
+                <span className="text-[#71767B]">|</span>
                 <span>所属部门: {adminUser?.department || '研发工程中枢'}</span>
               </p>
             </div>
@@ -212,12 +212,12 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
               onClick={togglePreviewAsConsumer}
               className={`px-2.5 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 transition cursor-pointer ${
                 previewAsConsumer
-                  ? 'bg-amber-500 text-black border-amber-400 shadow-xs'
-                  : 'bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border-neutral-700'
+                  ? 'bg-[#c26d00] text-black border-[#c99b3a] shadow-xs'
+                  : 'bg-[#37352F] hover:bg-[#5A5854] text-[#E2E2DF] border-[#5A5854]'
               }`}
               title="切换为普通非管理员视角，检验所有模拟按钮是否彻底隐藏并锁定"
             >
-              {previewAsConsumer ? <Eye className="w-3.5 h-3.5 text-black" /> : <EyeOff className="w-3.5 h-3.5 text-amber-400" />}
+              {previewAsConsumer ? <Eye className="w-3.5 h-3.5 text-black" /> : <EyeOff className="w-3.5 h-3.5 text-[#c99b3a]" />}
               <span>{previewAsConsumer ? '切回开发者模式' : '预览普通食客视角'}</span>
             </button>
 
@@ -228,7 +228,7 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                 logoutAdmin();
                 toast.info('已退出管理员身份，客户端所有模拟功能全部锁定');
               }}
-              className="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-neutral-800/80 hover:bg-rose-950/60 text-neutral-400 hover:text-rose-300 border border-neutral-700 hover:border-rose-500/40 transition-colors cursor-pointer"
+              className="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#37352F]/80 hover:bg-[#570c0a]/60 text-[#A8A6A1] hover:text-[#e5aba6] border border-[#5A5854] hover:border-[#ba1a1a]/40 transition-colors cursor-pointer"
               title="清除授权并彻底锁定所有调试模拟能力"
             >
               退出管理
@@ -238,7 +238,7 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
             <button
               type="button"
               onClick={closeDevControlCenter}
-              className="w-8 h-8 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-full bg-[#37352F] hover:bg-[#5A5854] text-[#A8A6A1] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -247,9 +247,9 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
 
         {/* Mode Notice Banner */}
         {previewAsConsumer && (
-          <div className="px-5 py-2.5 bg-amber-500/10 border-b border-amber-500/30 flex items-center justify-between text-xs text-amber-300">
+          <div className="px-5 py-2.5 bg-[#c26d00]/10 border-b border-[#c26d00]/30 flex items-center justify-between text-xs text-[#dcbd7e]">
             <span className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-amber-400" />
+              <AlertCircle className="w-4 h-4 text-[#c99b3a]" />
               <span>当前处于【普通用户端纯净预览】。客户端所有流转模拟组件、单步按钮及调试工具已全部被硬性锁定。</span>
             </span>
             <button
@@ -263,14 +263,14 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
         )}
 
         {/* Navigation Tabs */}
-        <div className="px-5 border-b border-neutral-800 bg-neutral-900/40 flex items-center gap-2 overflow-x-auto shrink-0">
+        <div className="px-5 border-b border-[#37352F] bg-[#111827]/40 flex items-center gap-2 overflow-x-auto shrink-0">
           <button
             type="button"
             onClick={() => setActiveTab('flow')}
             className={`py-3 px-3.5 text-xs font-bold border-b-2 flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
               activeTab === 'flow'
-                ? 'border-amber-500 text-amber-400'
-                : 'border-transparent text-neutral-400 hover:text-neutral-200'
+                ? 'border-[#c26d00] text-[#c99b3a]'
+                : 'border-transparent text-[#A8A6A1] hover:text-[#E2E2DF]'
             }`}
           >
             <RotateCw className="w-3.5 h-3.5" />
@@ -282,8 +282,8 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
             onClick={() => setActiveTab('experiments')}
             className={`py-3 px-3.5 text-xs font-bold border-b-2 flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
               activeTab === 'experiments'
-                ? 'border-amber-500 text-amber-400'
-                : 'border-transparent text-neutral-400 hover:text-neutral-200'
+                ? 'border-[#c26d00] text-[#c99b3a]'
+                : 'border-transparent text-[#A8A6A1] hover:text-[#E2E2DF]'
             }`}
           >
             <Activity className="w-3.5 h-3.5" />
@@ -295,14 +295,14 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
             onClick={() => setActiveTab('inspector')}
             className={`py-3 px-3.5 text-xs font-bold border-b-2 flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
               activeTab === 'inspector'
-                ? 'border-amber-500 text-amber-400'
-                : 'border-transparent text-neutral-400 hover:text-neutral-200'
+                ? 'border-[#c26d00] text-[#c99b3a]'
+                : 'border-transparent text-[#A8A6A1] hover:text-[#E2E2DF]'
             }`}
           >
             <Search className="w-3.5 h-3.5" />
             <span>模拟点位全局探测排查 ({SIMULATION_POINTS_REGISTRY.length})</span>
             {inspectorMode && (
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
+              <span className="w-2 h-2 rounded-full bg-[#c99b3a] animate-ping" />
             )}
           </button>
 
@@ -311,8 +311,8 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
             onClick={() => setActiveTab('identity')}
             className={`py-3 px-3.5 text-xs font-bold border-b-2 flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
               activeTab === 'identity'
-                ? 'border-amber-500 text-amber-400'
-                : 'border-transparent text-neutral-400 hover:text-neutral-200'
+                ? 'border-[#c26d00] text-[#c99b3a]'
+                : 'border-transparent text-[#A8A6A1] hover:text-[#E2E2DF]'
             }`}
           >
             <UserCheck className="w-3.5 h-3.5" />
@@ -326,19 +326,19 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
           {activeTab === 'flow' && (
             <div className="space-y-5">
               {/* Order Selector & Quick Injectors */}
-              <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-4 rounded-xl bg-[#111827] border border-[#37352F] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-neutral-800 text-neutral-300 flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#37352F] text-[#D3D1CB] flex items-center justify-center shrink-0">
                     <ShoppingBag className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[10px] text-neutral-500 uppercase tracking-wider block font-mono">
+                    <span className="text-[10px] text-[#8A9096] uppercase tracking-wider block tabular-nums">
                       当前选定调试订单
                     </span>
                     <select
                       value={selectedOrderNo}
                       onChange={(e) => setSelectedOrderNo(e.target.value)}
-                      className="bg-neutral-800 text-white text-xs font-bold rounded-lg px-2.5 py-1.5 border border-neutral-700 outline-hidden font-mono truncate max-w-[220px]"
+                      className="bg-[#37352F] text-white text-xs font-bold rounded-lg px-2.5 py-1.5 border border-[#5A5854] outline-hidden tabular-nums truncate max-w-[220px]"
                     >
                       {orders.map((o) => (
                         <option key={o.id} value={o.orderNo || o.id}>
@@ -356,17 +356,17 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                       <button
                         type="button"
                         onClick={() => onInjectSampleOrder('standard')}
-                        className="px-2.5 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold flex items-center gap-1 border border-neutral-700 cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-lg bg-[#37352F] hover:bg-[#5A5854] text-[#E2E2DF] text-xs font-semibold flex items-center gap-1 border border-[#5A5854] cursor-pointer"
                       >
-                        <Sparkles className="w-3 h-3 text-amber-400" />
+                        <Sparkles className="w-3 h-3 text-[#c99b3a]" />
                         <span>注入标准配送单</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => onInjectSampleOrder('reassign_flow')}
-                        className="px-2.5 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold flex items-center gap-1 border border-neutral-700 cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-lg bg-[#37352F] hover:bg-[#5A5854] text-[#E2E2DF] text-xs font-semibold flex items-center gap-1 border border-[#5A5854] cursor-pointer"
                       >
-                        <Bike className="w-3 h-3 text-sky-400" />
+                        <Bike className="w-3 h-3 text-[#7f9fc4]" />
                         <span>注入骑手拒单单</span>
                       </button>
                     </>
@@ -379,7 +379,7 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                         closeDevControlCenter();
                         onNavigateToTracking();
                       }}
-                      className="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-lg bg-[#1a4d88] hover:bg-[#1c5598] text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
                     >
                       <span>直达雷达追踪页</span>
                       <ArrowRight className="w-3 h-3" />
@@ -390,7 +390,7 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
 
               {/* Current Status Overview Card */}
               {currentStatusConfig && (
-                <div className="p-4 rounded-xl bg-gradient-to-br from-neutral-900 via-neutral-900/90 to-neutral-850 border border-neutral-800 flex items-center justify-between">
+                <div className="p-4 rounded-xl bg-gradient-to-br from-[#111827] via-[#111827]/90 to-neutral-850 border border-[#37352F] flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <span
                       className="w-3.5 h-3.5 rounded-full animate-pulse shrink-0"
@@ -398,15 +398,15 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                     />
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs text-neutral-400">当前订单状态:</span>
+                        <span className="text-xs text-[#A8A6A1]">当前订单状态:</span>
                         <span className="text-sm font-black text-white">
                           {currentStatusConfig.label}
                         </span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-neutral-800 text-amber-400 border border-neutral-700">
+                        <span className="text-[10px] tabular-nums px-1.5 py-0.5 rounded bg-[#37352F] text-[#c99b3a] border border-[#5A5854]">
                           阶段 {currentStatusConfig.stepIndex + 1} / 8
                         </span>
                       </div>
-                      <p className="text-xs text-neutral-400 mt-0.5">
+                      <p className="text-xs text-[#A8A6A1] mt-0.5">
                         {currentStatusConfig.desc}
                       </p>
                     </div>
@@ -417,7 +417,7 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                     <select
                       value={playSpeed}
                       onChange={(e) => setPlaySpeed(Number(e.target.value))}
-                      className="bg-neutral-800 text-white text-xs font-mono rounded-lg px-2 py-1.5 border border-neutral-700"
+                      className="bg-[#37352F] text-white text-xs tabular-nums rounded-lg px-2 py-1.5 border border-[#5A5854]"
                     >
                       <option value={3000}>1x 速度 (3s/步)</option>
                       <option value={1800}>2x 速度 (1.8s/步)</option>
@@ -429,8 +429,8 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                       onClick={toggleAutoPlay}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
                         isAutoPlaying
-                          ? 'bg-amber-500 text-black shadow-md animate-pulse'
-                          : 'bg-emerald-600 hover:bg-emerald-500 text-white'
+                          ? 'bg-[#c26d00] text-black shadow-md animate-pulse'
+                          : 'bg-[#2b593f] hover:bg-[#4d7a45] text-white'
                       }`}
                     >
                       {isAutoPlaying ? <Pause className="w-3.5 h-3.5 fill-black" /> : <Play className="w-3.5 h-3.5 fill-white" />}
@@ -442,8 +442,8 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
 
               {/* 1. Forward Happy Path (正向履约流) */}
               <div className="space-y-2">
-                <span className="text-xs font-bold text-neutral-300 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-xs font-bold text-[#D3D1CB] flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#7fae76]" />
                   <span>正向履约全流程节点 (点击即时切换)：</span>
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -456,14 +456,14 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                         onClick={() => handleJumpToStatus(step.key)}
                         className={`p-2.5 rounded-xl border text-left transition cursor-pointer relative flex flex-col justify-between min-h-[64px] ${
                           isCurrent
-                            ? 'bg-emerald-950/70 border-emerald-500/80 text-white ring-2 ring-emerald-500/30'
-                            : 'bg-neutral-900/90 hover:bg-neutral-850 border-neutral-800 text-neutral-300'
+                            ? 'bg-[#16301f]/70 border-[#4d7a45]/80 text-white ring-2 ring-[#4d7a45]/30'
+                            : 'bg-[#111827]/90 hover:bg-neutral-850 border-[#37352F] text-[#D3D1CB]'
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-mono text-neutral-500">#{step.key}</span>
+                          <span className="text-[10px] tabular-nums text-[#8A9096]">#{step.key}</span>
                           {isCurrent && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#7fae76] animate-ping" />
                           )}
                         </div>
                         <span className="text-xs font-bold block mt-1">
@@ -476,9 +476,9 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
               </div>
 
               {/* 2. Exception & Dynamic Reassignment Flows (异常与智能转派分支) */}
-              <div className="space-y-2 pt-2 border-t border-neutral-800">
-                <span className="text-xs font-bold text-amber-400 flex items-center gap-1.5">
-                  <AlertCircle className="w-3.5 h-3.5 text-amber-400" />
+              <div className="space-y-2 pt-2 border-t border-[#37352F]">
+                <span className="text-xs font-bold text-[#c99b3a] flex items-center gap-1.5">
+                  <AlertCircle className="w-3.5 h-3.5 text-[#c99b3a]" />
                   <span>异常与动态调度分支流转 (核心业务容灾演习)：</span>
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -491,13 +491,13 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                         onClick={() => handleJumpToStatus(step.key)}
                         className={`p-2.5 rounded-xl border text-left transition cursor-pointer relative flex flex-col justify-between min-h-[64px] ${
                           isCurrent
-                            ? 'bg-amber-950/70 border-amber-500/80 text-white ring-2 ring-amber-500/30'
-                            : 'bg-neutral-900/90 hover:bg-neutral-850 border-neutral-800 text-neutral-300'
+                            ? 'bg-[#5e3200]/70 border-[#c26d00]/80 text-white ring-2 ring-[#c26d00]/30'
+                            : 'bg-[#111827]/90 hover:bg-neutral-850 border-[#37352F] text-[#D3D1CB]'
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-mono text-amber-500/80">#{step.key}</span>
-                          <span className="text-[9px] px-1 rounded bg-amber-500/20 text-amber-300">
+                          <span className="text-[10px] tabular-nums text-[#c26d00]/80">#{step.key}</span>
+                          <span className="text-[9px] px-1 rounded bg-[#c26d00]/20 text-[#dcbd7e]">
                             异常分支
                           </span>
                         </div>
@@ -516,13 +516,13 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
           {activeTab === 'experiments' && (
             <div className="space-y-6">
               {/* 1. Network Simulation */}
-              <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-800 space-y-3">
+              <div className="p-4 rounded-xl bg-[#111827] border border-[#37352F] space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Wifi className="w-4 h-4 text-sky-400" />
+                    <Wifi className="w-4 h-4 text-[#7f9fc4]" />
                     <h4 className="text-xs font-bold text-white">网络环境仿真与弱网延迟注入</h4>
                   </div>
-                  <span className="text-[11px] font-mono text-neutral-400">
+                  <span className="text-[11px] tabular-nums text-[#A8A6A1]">
                     {simulateOffline ? '🔴 离线断网' : networkDelayMs > 0 ? `🟡 延迟 +${networkDelayMs}ms` : '🟢 正常网络'}
                   </span>
                 </div>
@@ -536,8 +536,8 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                     }}
                     className={`py-2 px-3 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                       !simulateOffline && networkDelayMs === 0
-                        ? 'bg-sky-600 text-white border-sky-500'
-                        : 'bg-neutral-800 text-neutral-300 border-neutral-700 hover:bg-neutral-750'
+                        ? 'bg-[#1a4d88] text-white border-[#1c5598]'
+                        : 'bg-[#37352F] text-[#D3D1CB] border-[#5A5854] hover:bg-neutral-750'
                     }`}
                   >
                     标准直连 (0ms)
@@ -551,8 +551,8 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                     }}
                     className={`py-2 px-3 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                       !simulateOffline && networkDelayMs === 800
-                        ? 'bg-amber-600 text-white border-amber-500'
-                        : 'bg-neutral-800 text-neutral-300 border-neutral-700 hover:bg-neutral-750'
+                        ? 'bg-[#a85b00] text-white border-[#c26d00]'
+                        : 'bg-[#37352F] text-[#D3D1CB] border-[#5A5854] hover:bg-neutral-750'
                     }`}
                   >
                     4G 弱网 (+800ms)
@@ -566,8 +566,8 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                     }}
                     className={`py-2 px-3 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                       !simulateOffline && networkDelayMs === 2500
-                        ? 'bg-amber-600 text-white border-amber-500'
-                        : 'bg-neutral-800 text-neutral-300 border-neutral-700 hover:bg-neutral-750'
+                        ? 'bg-[#a85b00] text-white border-[#c26d00]'
+                        : 'bg-[#37352F] text-[#D3D1CB] border-[#5A5854] hover:bg-neutral-750'
                     }`}
                   >
                     Slow 3G (+2500ms)
@@ -580,8 +580,8 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                     }}
                     className={`py-2 px-3 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                       simulateOffline
-                        ? 'bg-rose-600 text-white border-rose-500'
-                        : 'bg-neutral-800 text-neutral-300 border-neutral-700 hover:bg-neutral-750'
+                        ? 'bg-[#a01616] text-white border-[#ba1a1a]'
+                        : 'bg-[#37352F] text-[#D3D1CB] border-[#5A5854] hover:bg-neutral-750'
                     }`}
                   >
                     {simulateOffline ? '🔴 恢复在线' : '模拟断网离线'}
@@ -590,17 +590,17 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
               </div>
 
               {/* 2. Stockout Circuit Simulation */}
-              <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-800 space-y-3">
+              <div className="p-4 rounded-xl bg-[#111827] border border-[#37352F] space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Flame className="w-4 h-4 text-orange-400" />
+                    <Flame className="w-4 h-4 text-[#c99b3a]" />
                     <h4 className="text-xs font-bold text-white">菜品库存售罄熔断实验 (Out-of-Stock)</h4>
                   </div>
-                  <span className="text-[11px] text-neutral-400">
+                  <span className="text-[11px] text-[#A8A6A1]">
                     已熔断: {simulatedOutOfStockDishIds.length} 样菜品
                   </span>
                 </div>
-                <p className="text-[11px] text-neutral-400">
+                <p className="text-[11px] text-[#A8A6A1]">
                   勾选菜品将即刻将其库存模拟为 0，测试前台“已售罄”置灰、加购拦截与结算校验。
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-40 overflow-y-auto p-1">
@@ -616,17 +616,17 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                         }}
                         className={`p-2 rounded-lg border text-xs text-left font-medium flex items-center justify-between transition-colors cursor-pointer ${
                           isOutOfStock
-                            ? 'bg-rose-950/60 border-rose-500/80 text-rose-300'
-                            : 'bg-neutral-800 border-neutral-700 text-neutral-300 hover:bg-neutral-750'
+                            ? 'bg-[#570c0a]/60 border-[#ba1a1a]/80 text-[#e5aba6]'
+                            : 'bg-[#37352F] border-[#5A5854] text-[#D3D1CB] hover:bg-neutral-750'
                         }`}
                       >
                         <span className="truncate">{dish.name}</span>
                         {isOutOfStock ? (
-                          <span className="text-[9px] bg-rose-500 text-white font-bold px-1 rounded">
+                          <span className="text-[9px] bg-[#ba1a1a] text-white font-bold px-1 rounded">
                             已售罄
                           </span>
                         ) : (
-                          <span className="text-[9px] text-neutral-500 font-mono">在售</span>
+                          <span className="text-[9px] text-[#8A9096] tabular-nums">在售</span>
                         )}
                       </button>
                     );
@@ -635,13 +635,13 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
               </div>
 
               {/* 3. Payment Gateway Simulation */}
-              <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-800 space-y-3">
+              <div className="p-4 rounded-xl bg-[#111827] border border-[#37352F] space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <CreditCard className="w-4 h-4 text-emerald-400" />
+                    <CreditCard className="w-4 h-4 text-[#7fae76]" />
                     <h4 className="text-xs font-bold text-white">收银支付网关结果仿真实验</h4>
                   </div>
-                  <span className="text-[11px] font-mono text-neutral-400">
+                  <span className="text-[11px] tabular-nums text-[#A8A6A1]">
                     当前: {simulatePaymentOutcome}
                   </span>
                 </div>
@@ -654,8 +654,8 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                     }}
                     className={`py-2 px-3 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                       simulatePaymentOutcome === 'normal'
-                        ? 'bg-neutral-700 text-white border-neutral-500'
-                        : 'bg-neutral-800 text-neutral-400 border-neutral-700'
+                        ? 'bg-[#5A5854] text-white border-[#8A9096]'
+                        : 'bg-[#37352F] text-[#A8A6A1] border-[#5A5854]'
                     }`}
                   >
                     正常支付流程
@@ -668,8 +668,8 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                     }}
                     className={`py-2 px-3 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                       simulatePaymentOutcome === 'timeout'
-                        ? 'bg-amber-600 text-white border-amber-500'
-                        : 'bg-neutral-800 text-neutral-400 border-neutral-700'
+                        ? 'bg-[#a85b00] text-white border-[#c26d00]'
+                        : 'bg-[#37352F] text-[#A8A6A1] border-[#5A5854]'
                     }`}
                   >
                     强制模拟支付超时
@@ -682,8 +682,8 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                     }}
                     className={`py-2 px-3 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                       simulatePaymentOutcome === 'fail'
-                        ? 'bg-rose-600 text-white border-rose-500'
-                        : 'bg-neutral-800 text-neutral-400 border-neutral-700'
+                        ? 'bg-[#a01616] text-white border-[#ba1a1a]'
+                        : 'bg-[#37352F] text-[#A8A6A1] border-[#5A5854]'
                     }`}
                   >
                     强制模拟拒付失败
@@ -699,7 +699,7 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                     clearAllSimulations();
                     toast.info('所有功能性实验已重置为默认状态');
                   }}
-                  className="text-xs text-neutral-400 hover:text-white flex items-center gap-1 cursor-pointer font-semibold"
+                  className="text-xs text-[#A8A6A1] hover:text-white flex items-center gap-1 cursor-pointer font-semibold"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>一键复位所有实验参数</span>
@@ -712,16 +712,16 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
           {activeTab === 'inspector' && (
             <div className="space-y-4">
               {/* Master Inspector Toggle Banner */}
-              <div className="p-4 rounded-xl bg-gradient-to-r from-amber-500/15 via-neutral-900 to-neutral-900 border border-amber-500/40 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-gradient-to-r from-[#c26d00]/15 via-[#111827] to-[#111827] border border-[#c26d00]/40 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-amber-500 text-black flex items-center justify-center font-bold shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#c26d00] text-black flex items-center justify-center font-bold shrink-0">
                     <Search className="w-5 h-5" />
                   </div>
                   <div>
                     <h4 className="text-sm font-black text-white">
                       全局模拟组件与开发点位探测器 (Inspector Mode)
                     </h4>
-                    <p className="text-xs text-neutral-400">
+                    <p className="text-xs text-[#A8A6A1]">
                       开启后将在全站页面所有具备模拟功能的组件外侧标记琥珀色探测光环及锁定状态。
                     </p>
                   </div>
@@ -735,8 +735,8 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                   }}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
                     inspectorMode
-                      ? 'bg-amber-500 text-black shadow-md'
-                      : 'bg-neutral-800 hover:bg-neutral-750 text-white border border-neutral-700'
+                      ? 'bg-[#c26d00] text-black shadow-md'
+                      : 'bg-[#37352F] hover:bg-neutral-750 text-white border border-[#5A5854]'
                   }`}
                 >
                   <span>{inspectorMode ? '点位高亮中 (点击关闭)' : '开启点位高亮探测'}</span>
@@ -745,32 +745,32 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
 
               {/* Simulation Points Checklist Table */}
               <div className="space-y-2">
-                <span className="text-xs font-bold text-neutral-300 block">
+                <span className="text-xs font-bold text-[#D3D1CB] block">
                   项目模拟能力登记册与锁定审计表 ({SIMULATION_POINTS_REGISTRY.length} 项)：
                 </span>
 
-                <div className="border border-neutral-800 rounded-xl overflow-hidden divide-y divide-neutral-800/60 bg-neutral-900/50">
+                <div className="border border-[#37352F] rounded-xl overflow-hidden divide-y divide-[#37352F]/60 bg-[#111827]/50">
                   {SIMULATION_POINTS_REGISTRY.map((point) => (
-                    <div key={point.id} className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-neutral-900 transition-colors">
+                    <div key={point.id} className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-[#111827] transition-colors">
                       <div className="space-y-1 min-w-0">
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-xs text-white">
                             {point.name}
                           </span>
-                          <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-neutral-800 text-neutral-400">
+                          <span className="text-[9px] tabular-nums px-1.5 py-0.2 rounded bg-[#37352F] text-[#A8A6A1]">
                             {point.category}
                           </span>
                         </div>
-                        <p className="text-[11px] text-neutral-400 leading-snug">
+                        <p className="text-[11px] text-[#A8A6A1] leading-snug">
                           {point.description}
                         </p>
-                        <div className="text-[10px] text-neutral-500 font-mono">
+                        <div className="text-[10px] text-[#8A9096] tabular-nums">
                           📁 {point.filePath}
                         </div>
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="inline-flex items-center gap-1 text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-rose-950/80 text-rose-300 border border-rose-800/60">
+                        <span className="inline-flex items-center gap-1 text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-[#570c0a]/80 text-[#e5aba6] border border-[#751010]/60">
                           <Lock className="w-2.5 h-2.5" />
                           <span>非管理员全锁定</span>
                         </span>
@@ -785,12 +785,12 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
           {/* TAB 4: Customer Identity & Perks Sandbox */}
           {activeTab === 'identity' && (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-800 space-y-3">
+              <div className="p-4 rounded-xl bg-[#111827] border border-[#37352F] space-y-3">
                 <h4 className="text-xs font-bold text-white flex items-center gap-2">
-                  <UserCheck className="w-4 h-4 text-amber-400" />
+                  <UserCheck className="w-4 h-4 text-[#c99b3a]" />
                   <span>食客特权与边界沙盒测试 (快速切换用户状态)</span>
                 </h4>
-                <p className="text-xs text-neutral-400">
+                <p className="text-xs text-[#A8A6A1]">
                   无需切换账号即可瞬时切换当前用户的会员等级、钱包余额与优惠券，检验结算折扣与会员专属通道。
                 </p>
 
@@ -806,10 +806,10 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                         });
                         toast.info('已切换为普通食客身份');
                       }}
-                      className="p-2.5 rounded-lg border border-neutral-700 bg-neutral-800 hover:bg-neutral-750 text-left cursor-pointer"
+                      className="p-2.5 rounded-lg border border-[#5A5854] bg-[#37352F] hover:bg-neutral-750 text-left cursor-pointer"
                     >
                       <span className="text-xs font-bold text-white block">普通食客</span>
-                      <span className="text-[10px] text-neutral-400">无 VIP 专属折扣</span>
+                      <span className="text-[10px] text-[#A8A6A1]">无 VIP 专属折扣</span>
                     </button>
 
                     <button
@@ -822,10 +822,10 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                         });
                         toast.info('已升级为黑曜石黑卡 VIP！享 88 折直降');
                       }}
-                      className="p-2.5 rounded-lg border border-amber-500/50 bg-amber-500/10 hover:bg-amber-500/20 text-left cursor-pointer"
+                      className="p-2.5 rounded-lg border border-[#c26d00]/50 bg-[#c26d00]/10 hover:bg-[#c26d00]/20 text-left cursor-pointer"
                     >
-                      <span className="text-xs font-bold text-amber-300 block">黑曜石黑卡 VIP</span>
-                      <span className="text-[10px] text-amber-400">激活 88 折与专属徽章</span>
+                      <span className="text-xs font-bold text-[#dcbd7e] block">黑曜石黑卡 VIP</span>
+                      <span className="text-[10px] text-[#c99b3a]">激活 88 折与专属徽章</span>
                     </button>
 
                     <button
@@ -837,10 +837,10 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                         });
                         toast.info('已将当前钱包余额清零，测试免密余额不足拦截');
                       }}
-                      className="p-2.5 rounded-lg border border-neutral-700 bg-neutral-800 hover:bg-neutral-750 text-left cursor-pointer"
+                      className="p-2.5 rounded-lg border border-[#5A5854] bg-[#37352F] hover:bg-neutral-750 text-left cursor-pointer"
                     >
-                      <span className="text-xs font-bold text-rose-300 block">余额为 0</span>
-                      <span className="text-[10px] text-neutral-400">测试无余额结算拦截</span>
+                      <span className="text-xs font-bold text-[#e5aba6] block">余额为 0</span>
+                      <span className="text-[10px] text-[#A8A6A1]">测试无余额结算拦截</span>
                     </button>
 
                     <button
@@ -852,10 +852,10 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
                         });
                         toast.info('已将当前钱包充值 ¥999 模拟余额');
                       }}
-                      className="p-2.5 rounded-lg border border-neutral-700 bg-neutral-800 hover:bg-neutral-750 text-left cursor-pointer"
+                      className="p-2.5 rounded-lg border border-[#5A5854] bg-[#37352F] hover:bg-neutral-750 text-left cursor-pointer"
                     >
-                      <span className="text-xs font-bold text-emerald-300 block">余额充沛 (¥999)</span>
-                      <span className="text-[10px] text-neutral-400">测试钱包一键免密闪付</span>
+                      <span className="text-xs font-bold text-[#a3c79a] block">余额充沛 (¥999)</span>
+                      <span className="text-[10px] text-[#A8A6A1]">测试钱包一键免密闪付</span>
                     </button>
                   </div>
                 )}
@@ -865,16 +865,16 @@ export const DevSimulationControlCenter: React.FC<DevSimulationControlCenterProp
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-neutral-950 border-t border-neutral-800 flex items-center justify-between text-xs text-neutral-400 shrink-0">
+        <div className="p-4 bg-[#001020] border-t border-[#37352F] flex items-center justify-between text-xs text-[#A8A6A1] shrink-0">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <ShieldCheck className="w-4 h-4 text-[#7fae76]" />
             <span>前端沙盒状态隔离已激活 · 普通食客端已 100% 锁定</span>
           </div>
 
           <button
             type="button"
             onClick={closeDevControlCenter}
-            className="px-4 py-1.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white font-bold transition-colors cursor-pointer"
+            className="px-4 py-1.5 rounded-xl bg-[#37352F] hover:bg-[#5A5854] text-white font-bold transition-colors cursor-pointer"
           >
             完成并收起
           </button>

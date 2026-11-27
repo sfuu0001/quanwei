@@ -93,6 +93,6 @@ export const FACE_STYLE_KEYS: CouponDesignStyle[] = [
 
 /** 主题色预设（8 色，覆盖常见品牌色） */
 export const THEME_COLOR_PRESETS = [
-  '#047857', '#10B981', '#0EA5E9', '#0284C7',
-  '#B45309', '#EF4444', '#7C3AED', '#111111'
+  '#244c35', '#2b593f', '#4a5568', '#3f4a5b',
+  '#B45309', '#ba1a1a', '#3f4a5b', '#111111'
 ];

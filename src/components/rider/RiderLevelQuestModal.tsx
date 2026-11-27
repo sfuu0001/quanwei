@@ -33,9 +33,9 @@ export const RiderLevelQuestModal: React.FC<RiderLevelQuestModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden flex items-center justify-center p-3 sm:p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-fast">
-      <div className="bg-white text-[#37352f] w-full max-w-md rounded-[4px] border border-[#e6e6e4] shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-white text-[#37352f] w-full max-w-md rounded-[4px] border border-[#e2e2df] shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="p-4 bg-[#f7f7f5] border-b border-[#e6e6e4] flex items-center justify-between">
+        <div className="p-4 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-full bg-[#fbf3db] text-[#8f6412] border border-[#ecd9a8] flex items-center justify-center font-bold shadow-2xs">
               <Award className="w-4 h-4" />
@@ -45,11 +45,11 @@ export const RiderLevelQuestModal: React.FC<RiderLevelQuestModalProps> = ({
                 <span className="font-bold text-xs text-[#37352f]">
                   {levelInfo.levelTitle}
                 </span>
-                <span className="text-[10px] bg-[#fbf3db] text-[#8f6412] px-1.5 py-0.2 rounded font-mono font-bold border border-[#ecd9a8]">
+                <span className="text-[10px] bg-[#fbf3db] text-[#8f6412] px-1.5 py-0.2 rounded tabular-nums font-bold border border-[#ecd9a8]">
                   LV.{levelInfo.levelGrade}
                 </span>
               </div>
-              <p className="text-[10.5px] text-[#787774]">
+              <p className="text-[10.5px] text-[#71767b]">
                 连续跑单 {levelInfo.streakDays} 天 · 专送优先派单权生效中
               </p>
             </div>
@@ -58,7 +58,7 @@ export const RiderLevelQuestModal: React.FC<RiderLevelQuestModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-[3px] hover:bg-[#efefed] text-[#787774] hover:text-[#37352f] transition-colors cursor-pointer"
+            className="p-1 rounded-[3px] hover:bg-[#efefed] text-[#71767b] hover:text-[#37352f] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -67,23 +67,23 @@ export const RiderLevelQuestModal: React.FC<RiderLevelQuestModalProps> = ({
         {/* Content */}
         <div className="p-4 space-y-4 flex-1 overflow-y-auto text-xs">
           {/* Level Progress Card */}
-          <div className="p-3 bg-[#fafafa] rounded-[3px] border border-[#e6e6e4] space-y-2">
+          <div className="p-3 bg-[#fafafa] rounded-[3px] border border-[#e2e2df] space-y-2">
             <div className="flex items-center justify-between text-[11px]">
-              <span className="text-[#787774]">经验成长值</span>
-              <span className="font-mono text-[#8f6412] font-semibold">
+              <span className="text-[#71767b]">经验成长值</span>
+              <span className="tabular-nums text-[#8f6412] font-semibold">
                 {levelInfo.currentExp} / {levelInfo.nextLevelExp} EXP
               </span>
             </div>
-            <div className="w-full bg-[#e6e6e4] h-2 rounded-full overflow-hidden">
+            <div className="w-full bg-[#e2e2df] h-2 rounded-full overflow-hidden">
               <div
                 className="bg-[#2b593f] h-full transition duration-slow"
                 style={{ width: `${(levelInfo.currentExp / levelInfo.nextLevelExp) * 100}%` }}
               />
             </div>
-            <div className="flex items-center justify-between text-[10.5px] text-[#787774] pt-0.5">
-              <span>准时率: <strong className="text-[#2b593f] font-mono">{levelInfo.onTimeRate}%</strong></span>
-              <span>评分: <strong className="text-[#8f6412] font-mono">{levelInfo.fiveStarRating}★</strong></span>
-              <span>累计送达: <strong className="text-[#37352f] font-mono">{levelInfo.totalOrdersDelivered}单</strong></span>
+            <div className="flex items-center justify-between text-[10.5px] text-[#71767b] pt-0.5">
+              <span>准时率: <strong className="text-[#2b593f] tabular-nums">{levelInfo.onTimeRate}%</strong></span>
+              <span>评分: <strong className="text-[#8f6412] tabular-nums">{levelInfo.fiveStarRating}★</strong></span>
+              <span>累计送达: <strong className="text-[#37352f] tabular-nums">{levelInfo.totalOrdersDelivered}单</strong></span>
             </div>
           </div>
 
@@ -98,7 +98,7 @@ export const RiderLevelQuestModal: React.FC<RiderLevelQuestModalProps> = ({
               {quests.map((quest) => (
                 <div
                   key={quest.id}
-                  className="p-3 bg-[#fafafa] rounded-[3px] border border-[#e6e6e4] flex items-center justify-between gap-3"
+                  className="p-3 bg-[#fafafa] rounded-[3px] border border-[#e2e2df] flex items-center justify-between gap-3"
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-1.5">
@@ -107,8 +107,8 @@ export const RiderLevelQuestModal: React.FC<RiderLevelQuestModalProps> = ({
                         {quest.rewardText}
                       </span>
                     </div>
-                    <p className="text-[10.5px] text-[#787774]">{quest.desc}</p>
-                    <div className="text-[10px] text-[#9b9a97] font-mono">
+                    <p className="text-[10.5px] text-[#71767b]">{quest.desc}</p>
+                    <div className="text-[10px] text-[#9b9a97] tabular-nums">
                       进度: {quest.currentCount} / {quest.targetCount}
                     </div>
                   </div>
@@ -130,7 +130,7 @@ export const RiderLevelQuestModal: React.FC<RiderLevelQuestModalProps> = ({
                       <span>领奖励</span>
                     </button>
                   ) : (
-                    <span className="px-3 py-1 bg-[#efefed] text-[#787774] rounded-[3px] text-[11px] shrink-0 font-mono">
+                    <span className="px-3 py-1 bg-[#efefed] text-[#71767b] rounded-[3px] text-[11px] shrink-0 tabular-nums">
                       进行中
                     </span>
                   )}
@@ -141,7 +141,7 @@ export const RiderLevelQuestModal: React.FC<RiderLevelQuestModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-[#f7f7f5] border-t border-[#e6e6e4] text-center">
+        <div className="p-3 bg-[#f7f7f5] border-t border-[#e2e2df] text-center">
           <button
             type="button"
             onClick={onClose}

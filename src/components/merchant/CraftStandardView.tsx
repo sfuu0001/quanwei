@@ -33,7 +33,7 @@ interface CraftStandardViewProps {
 /**
  * 品类语义色（7 类 7 色，全部取自 index.css 权威令牌，彼此肉眼可区分）
  * -------------------------------------------------------------------------
- * 原方案里 status-terracotta(#D98F0B) 与 signal-amber(#F59E0B) 几乎同色，
+ * 原方案里 status-terracotta(#D98F0B) 与 signal-amber(#c26d00) 几乎同色，
  * 特色内脏类的 slate-blue(#555) 又与 text-text-body(#545454) 完全同色 —— 已重排。
  * 色值同时通过「左侧 2px 色条 + 文字」双重编码，不依赖颜色也能区分（色盲可读）。
  */

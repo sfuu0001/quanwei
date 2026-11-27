@@ -17,15 +17,15 @@
  *   全部原样保留，仅调整书写位置以配合新 DOM 结构。
  *
  * 【从参考实现提炼的样式约定】
- *   1. 画布：白底 + 中性灰分层 bg-white / bg-neutral-100 / bg-neutral-50 / bg-neutral-50/60。
+ *   1. 画布：白底 + 中性灰分层 bg-white / bg-[#F6F6F4] / bg-[#FCFCFB] / bg-[#FCFCFB]/60。
  *   2. 强调色：黑色 = 主操作与选中（选中胶囊 bg-black text-white、页签下划线 h-[2.5px]
- *      bg-neutral-900、主按钮黑底白字）；橙色 #f97316 系 = 桌台选中（border-2 border-orange-500
- *      + bg-orange-50/20 + 右上角 rounded-full bg-orange-500 勾选圆标）；
- *      绿色仅用于状态标签（空闲·免排队 text-emerald-600 / bg-emerald-50 / border-emerald-200）。
+ *      bg-[#111827]、主按钮黑底白字）；橙色 #f97316 系 = 桌台选中（border-2 border-[#c26d00]
+ *      + bg-[#fdf6e3]/20 + 右上角 rounded-full bg-[#c26d00] 勾选圆标）；
+ *      绿色仅用于状态标签（空闲·免排队 text-[#2b593f] / bg-[#edf3ec] / border-[#c4dcbc]）。
  *   3. 形状：卡片 rounded-2xl、胶囊与圆形按钮 rounded-full、小标签 rounded(4px)、
  *      人数按钮 rounded-xl、汇总桌号方块 rounded-xl。
  *   4. 排版：标题 14.5px 粗体、副标题 10.5px 灰、卡片主标 16px 特粗（font-extrabold）、
- *      卡内小字 10–11px、状态标签 9px；金额与编号一律 font-mono（等位号另加 tabular-nums）。
+ *      卡内小字 10–11px、状态标签 9px；金额与编号一律 tabular-nums（等位号另加 tabular-nums）。
  *   5. 间距：屏内边距 px-3.5、卡片间距 gap-2.5、卡片内边距 p-2.5、区块间距 12px（mb-3）。
  *   6. 布局：header（返回圆钮 + 标题/副标题 + 关闭圆钮）→ 左对齐文字页签（黑色下划线指示条）
  *      → 可滚动内容区 flex-1 overflow-y-auto → 底部固定操作条（上边框 + 白底）。
@@ -586,10 +586,10 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 bg-[#F7F7F6] flex flex-col w-full h-full overflow-hidden animate-fadeIn">
       {/* 全屏工作台：白底画布 + 三层分区（header / 可滚动内容 / 底部固定操作条） */}
-      <div className="bg-white w-full h-full flex flex-col max-w-3xl mx-auto shadow-2xl border-x border-neutral-200/70">
+      <div className="bg-white w-full h-full flex flex-col max-w-3xl mx-auto shadow-2xl border-x border-[#E2E2DF]/70">
 
         {/* ============ 1. header：返回圆钮 + 标题/副标题 + 关闭圆钮 ============ */}
-        <header className="bg-white text-neutral-900 border-b border-neutral-200/80 px-3.5 pt-3.5 pb-2.5 shrink-0">
+        <header className="bg-white text-[#111827] border-b border-[#E2E2DF]/80 px-3.5 pt-3.5 pb-2.5 shrink-0">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2 min-w-0">
               {/* 返回圆钮 */}
@@ -597,7 +597,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                 type="button"
                 aria-label="返回"
                 onClick={onClose}
-                className="w-8 h-8 rounded-full bg-neutral-50 border border-neutral-200/90 flex items-center justify-center text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100 active:scale-95 transition shrink-0 cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#FCFCFB] border border-[#E2E2DF]/90 flex items-center justify-center text-[#5A5854] hover:text-[#001020] hover:bg-[#F6F6F4] active:scale-95 transition shrink-0 cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4 stroke-[2.2]" />
               </button>
@@ -605,12 +605,12 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
               {/* 标题 + 餐车徽标 + 副标题 */}
               <div className="min-w-0">
                 <div className="flex items-center space-x-1.5 flex-wrap">
-                  <h1 className="text-[14.5px] font-bold tracking-tight text-neutral-900">堂食桌台绑定 · 选座开台</h1>
-                  <span className="text-[9.5px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-300 font-medium">
+                  <h1 className="text-[14.5px] font-bold tracking-tight text-[#111827]">堂食桌台绑定 · 选座开台</h1>
+                  <span className="text-[9.5px] px-1.5 py-0.5 rounded bg-[#fdf6e3] text-[#8f4d00] border border-[#dcbd7e] font-medium">
                     {truckName}
                   </span>
                 </div>
-                <p className="text-[10.5px] text-neutral-400 mt-0.5 leading-tight">堂食订单将直传餐车后厨与桌台，请确认您的就餐座位</p>
+                <p className="text-[10.5px] text-[#A8A6A1] mt-0.5 leading-tight">堂食订单将直传餐车后厨与桌台，请确认您的就餐座位</p>
               </div>
             </div>
 
@@ -619,7 +619,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
               type="button"
               aria-label="关闭"
               onClick={onClose}
-              className="w-7 h-7 rounded-full bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-500 hover:text-neutral-950 hover:bg-neutral-200 transition-colors shrink-0 ml-1.5 cursor-pointer"
+              className="w-7 h-7 rounded-full bg-[#F6F6F4] border border-[#E2E2DF] flex items-center justify-center text-[#8A9096] hover:text-[#001020] hover:bg-[#E2E2DF] transition-colors shrink-0 ml-1.5 cursor-pointer"
             >
               <X className="w-3.5 h-3.5 stroke-[2.2]" />
             </button>
@@ -627,20 +627,20 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
         </header>
 
         {/* ============ 2. 左对齐文字页签（2.5px 黑色下划线指示条） ============ */}
-        <section className="border-b border-neutral-100 px-3.5 pt-1.5 bg-white shrink-0">
+        <section className="border-b border-[#F6F6F4] px-3.5 pt-1.5 bg-white shrink-0">
           <div className="flex items-center space-x-5 text-xs">
             <button
               type="button"
               onClick={() => setActiveTab('matrix')}
               className={`relative flex items-center space-x-1.5 py-2.5 transition cursor-pointer ${
                 activeTab === 'matrix'
-                  ? 'text-neutral-950 font-bold'
-                  : 'text-neutral-500 hover:text-neutral-800 font-medium'
+                  ? 'text-[#001020] font-bold'
+                  : 'text-[#8A9096] hover:text-[#37352F] font-medium'
               }`}
             >
-              <UtensilsCrossed className={`w-3.5 h-3.5 ${activeTab === 'matrix' ? 'text-orange-600' : 'text-neutral-400'}`} />
+              <UtensilsCrossed className={`w-3.5 h-3.5 ${activeTab === 'matrix' ? 'text-[#a85b00]' : 'text-[#A8A6A1]'}`} />
               <span>桌台矩阵</span>
-              <span className={`absolute bottom-0 left-0 right-0 h-[2.5px] bg-neutral-900 rounded-full ${activeTab === 'matrix' ? '' : 'hidden'}`} />
+              <span className={`absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#111827] rounded-full ${activeTab === 'matrix' ? '' : 'hidden'}`} />
             </button>
 
             <button
@@ -648,13 +648,13 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
               onClick={() => setActiveTab('scan')}
               className={`relative flex items-center space-x-1.5 py-2.5 transition cursor-pointer ${
                 activeTab === 'scan'
-                  ? 'text-neutral-950 font-bold'
-                  : 'text-neutral-500 hover:text-neutral-800 font-medium'
+                  ? 'text-[#001020] font-bold'
+                  : 'text-[#8A9096] hover:text-[#37352F] font-medium'
               }`}
             >
-              <QrCode className={`w-3.5 h-3.5 ${activeTab === 'scan' ? 'text-orange-600' : 'text-neutral-400'}`} />
+              <QrCode className={`w-3.5 h-3.5 ${activeTab === 'scan' ? 'text-[#a85b00]' : 'text-[#A8A6A1]'}`} />
               <span>扫码选座</span>
-              <span className={`absolute bottom-0 left-0 right-0 h-[2.5px] bg-neutral-900 rounded-full ${activeTab === 'scan' ? '' : 'hidden'}`} />
+              <span className={`absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#111827] rounded-full ${activeTab === 'scan' ? '' : 'hidden'}`} />
             </button>
 
             <button
@@ -662,13 +662,13 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
               onClick={() => setActiveTab('manual')}
               className={`relative flex items-center space-x-1.5 py-2.5 transition cursor-pointer ${
                 activeTab === 'manual'
-                  ? 'text-neutral-950 font-bold'
-                  : 'text-neutral-500 hover:text-neutral-800 font-medium'
+                  ? 'text-[#001020] font-bold'
+                  : 'text-[#8A9096] hover:text-[#37352F] font-medium'
               }`}
             >
-              <Search className={`w-3.5 h-3.5 ${activeTab === 'manual' ? 'text-orange-600' : 'text-neutral-400'}`} />
+              <Search className={`w-3.5 h-3.5 ${activeTab === 'manual' ? 'text-[#a85b00]' : 'text-[#A8A6A1]'}`} />
               <span>输入桌号</span>
-              <span className={`absolute bottom-0 left-0 right-0 h-[2.5px] bg-neutral-900 rounded-full ${activeTab === 'manual' ? '' : 'hidden'}`} />
+              <span className={`absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#111827] rounded-full ${activeTab === 'manual' ? '' : 'hidden'}`} />
             </button>
           </div>
         </section>
@@ -694,7 +694,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                     className={`rounded-full text-xs whitespace-nowrap transition cursor-pointer ${
                       selectedZone === z.key
                         ? 'px-3.5 py-1.5 bg-black text-white font-semibold shadow-xs'
-                        : 'px-3 py-1.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-700'
+                        : 'px-3 py-1.5 bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#5A5854]'
                     }`}
                   >
                     {z.label}
@@ -727,16 +727,16 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                     ? '就餐中·可加单'
                     : '保洁备桌';
                   const statusClass = liveStatus === 'dining'
-                    ? 'bg-orange-100 text-orange-700'
+                    ? 'bg-[#f7e9c9] text-[#8f4d00]'
                     : liveStatus === 'idle'
-                    ? 'bg-emerald-50 text-emerald-600 border border-emerald-200/60'
+                    ? 'bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc]/60'
                     : liveStatus
-                    ? 'bg-sky-50 text-sky-700 border border-sky-200/60'
+                    ? 'bg-[#eef3fa] text-[#174578] border border-[#c9d8ec]/60'
                     : isIdle
-                    ? 'bg-emerald-50 text-emerald-600 border border-emerald-200/60'
+                    ? 'bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc]/60'
                     : isDining
-                    ? 'bg-orange-100 text-orange-700'
-                    : 'bg-neutral-200/80 text-neutral-600 font-medium';
+                    ? 'bg-[#f7e9c9] text-[#8f4d00]'
+                    : 'bg-[#E2E2DF]/80 text-[#71767B] font-medium';
                   const isQrEnabled = tbl.qrEnabled !== false;
                   const isCurrentlyViewing = previewQrTable?.code.toUpperCase() === tbl.code.toUpperCase();
 
@@ -747,22 +747,22 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                       style={{ animationDelay: `${Math.min(index * 120, 1200)}ms` }}
                       className={`cursor-pointer transition active:scale-[0.98] relative rounded-2xl p-2.5 flex flex-col justify-between h-[106px] overflow-hidden select-none animate-masonry-in ${
                         isSelected
-                          ? 'bg-orange-50/25 border-2 border-orange-500 shadow-sm'
-                          : `border border-neutral-200/90 shadow-xs ${isCleaning ? 'bg-neutral-50/60 opacity-80' : 'bg-white hover:border-neutral-300'}`
+                          ? 'bg-[#fdf6e3]/25 border-2 border-[#c26d00] shadow-sm'
+                          : `border border-[#E2E2DF]/90 shadow-xs ${isCleaning ? 'bg-[#FCFCFB]/60 opacity-80' : 'bg-white hover:border-[#D3D1CB]'}`
                       }`}
                     >
                       {/* 顶栏：左侧桌号与人数 + 右侧快捷操作区（勾选标 + 手机端优化桌码按钮） */}
                       <div className="flex items-start justify-between gap-1">
                         <div className="min-w-0 flex-1 pr-0.5">
                           <div className="flex items-baseline space-x-1">
-                            <span className={`font-mono text-base font-black tracking-tight leading-none ${isCleaning && !isSelected ? 'text-neutral-700' : 'text-neutral-950'}`}>
+                            <span className={`tabular-nums text-base font-black tracking-tight leading-none ${isCleaning && !isSelected ? 'text-[#5A5854]' : 'text-[#001020]'}`}>
                               {tbl.code}
                             </span>
-                            <span className={`text-[10px] shrink-0 font-medium ${isCleaning && !isSelected ? 'text-neutral-400' : 'text-neutral-500'}`}>
+                            <span className={`text-[10px] shrink-0 font-medium ${isCleaning && !isSelected ? 'text-[#A8A6A1]' : 'text-[#8A9096]'}`}>
                               {tbl.capacity}人桌
                             </span>
                           </div>
-                          <p className={`text-[10.5px] mt-0.5 truncate leading-tight ${isCleaning && !isSelected ? 'text-neutral-400' : 'text-neutral-500'}`}>
+                          <p className={`text-[10.5px] mt-0.5 truncate leading-tight ${isCleaning && !isSelected ? 'text-[#A8A6A1]' : 'text-[#8A9096]'}`}>
                             {tbl.zoneLabel}
                           </p>
                         </div>
@@ -771,7 +771,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                         <div className="flex items-center gap-1 shrink-0">
                           {isSelected && (
                             <div
-                              className="w-4 h-4 rounded-full bg-orange-500 flex items-center justify-center text-white shadow-2xs shrink-0 animate-in fade-in zoom-in-75 duration-fast"
+                              className="w-4 h-4 rounded-full bg-[#c26d00] flex items-center justify-center text-white shadow-2xs shrink-0 animate-in fade-in zoom-in-75 duration-fast"
                               title="已选定当前就餐桌台"
                             >
                               <Check className="w-2.5 h-2.5 stroke-[3]" />
@@ -790,20 +790,20 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                             aria-label={`${isCurrentlyViewing ? '收起' : '查看'} ${tbl.code} 号桌点餐二维码`}
                             className={`flex items-center justify-center gap-0.5 h-5 px-1.5 rounded-md text-[9px] font-bold transition active:scale-95 cursor-pointer border shrink-0 ${
                               isCurrentlyViewing
-                                ? 'bg-neutral-900 text-white border-neutral-900 shadow-2xs'
+                                ? 'bg-[#111827] text-white border-[#111827] shadow-2xs'
                                 : isQrEnabled
-                                ? 'bg-white hover:bg-orange-50 text-neutral-700 hover:text-orange-600 border-neutral-200/90 shadow-2xs'
-                                : 'bg-neutral-100 text-neutral-400 border-neutral-200/80'
+                                ? 'bg-white hover:bg-[#fdf6e3] text-[#5A5854] hover:text-[#a85b00] border-[#E2E2DF]/90 shadow-2xs'
+                                : 'bg-[#F6F6F4] text-[#A8A6A1] border-[#E2E2DF]/80'
                             }`}
                           >
-                            <QrCode className={`w-3 h-3 shrink-0 ${isCurrentlyViewing ? 'text-orange-400' : isQrEnabled ? 'text-orange-500' : 'text-neutral-400'}`} />
+                            <QrCode className={`w-3 h-3 shrink-0 ${isCurrentlyViewing ? 'text-[#c99b3a]' : isQrEnabled ? 'text-[#c26d00]' : 'text-[#A8A6A1]'}`} />
                             <span className="leading-none whitespace-nowrap">{isCurrentlyViewing ? '收起' : '桌码'}</span>
                           </button>
                         </div>
                       </div>
 
                       {/* 底栏：左侧就餐状态胶囊 + 右侧订单单号（与桌码解耦，杜绝内容堆叠溢出） */}
-                      <div className="flex items-center justify-between gap-1 min-w-0 pt-1 border-t border-neutral-100/70">
+                      <div className="flex items-center justify-between gap-1 min-w-0 pt-1 border-t border-[#F6F6F4]/70">
                         <span
                           className={`text-[9px] px-1.5 py-0.5 rounded font-semibold tracking-tighter truncate max-w-[66px] ${statusClass}`}
                         >
@@ -812,7 +812,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
 
                         {tbl.orderNo && (
                           <span
-                            className="font-mono text-neutral-400 text-[8.5px] truncate max-w-[36px] text-right shrink-0"
+                            className="tabular-nums text-[#A8A6A1] text-[8.5px] truncate max-w-[36px] text-right shrink-0"
                             title={`关联单号: ${tbl.orderNo}`}
                           >
                             {tbl.orderNo.replace('UR-', '')}
@@ -829,30 +829,30 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                 const queue = getWaitingQueue().filter((w) => w.status === 'waiting');
                 return (
                   <section className="px-3.5 mb-3">
-                    <div className="border border-dashed border-neutral-300 rounded-2xl p-3.5 bg-neutral-50/70">
+                    <div className="border border-dashed border-[#D3D1CB] rounded-2xl p-3.5 bg-[#FCFCFB]/70">
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center space-x-2">
-                          <span className="text-xs font-bold text-neutral-800">现场客满？等位先行点单</span>
-                          <span className="bg-[#d97706] text-white text-[10px] font-bold px-1.5 py-0.5 rounded leading-tight">
+                          <span className="text-xs font-bold text-[#37352F]">现场客满？等位先行点单</span>
+                          <span className="bg-[#c26d00] text-white text-[10px] font-bold px-1.5 py-0.5 rounded leading-tight">
                             候补中 {queue.length} 组
                           </span>
                         </div>
                         <button
                           type="button"
                           onClick={handleTakeWaitingNumber}
-                          className="bg-neutral-800 hover:bg-neutral-900 active:scale-95 text-white text-xs font-medium px-2.5 py-1 rounded-lg transition cursor-pointer whitespace-nowrap"
+                          className="bg-[#37352F] hover:bg-[#111827] active:scale-95 text-white text-xs font-medium px-2.5 py-1 rounded-lg transition cursor-pointer whitespace-nowrap"
                         >
                           + 自助取等位号
                         </button>
                       </div>
 
-                      <p className="text-[11px] text-neutral-500 leading-relaxed">
+                      <p className="text-[11px] text-[#8A9096] leading-relaxed">
                         绑定等位桌号后可先行点餐制作；一旦现有桌台清理完毕，系统将自动或人工为您转移入座！
                       </p>
 
                       {queue.length > 0 && (
                         <div className="mt-2.5 flex items-center space-x-2">
-                          <span className="text-[11px] text-neutral-600 whitespace-nowrap">现有等位号:</span>
+                          <span className="text-[11px] text-[#71767B] whitespace-nowrap">现有等位号:</span>
                           <div className="flex items-center space-x-1.5 overflow-x-auto">
                             {queue.map((w) => {
                               const isSelected = selectedTableCode.toUpperCase() === w.code.toUpperCase();
@@ -864,10 +864,10 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                                     setSelectedTableCode(w.code);
                                     setGuestsCount(w.guests);
                                   }}
-                                  className={`px-2 py-0.5 rounded text-[11px] font-mono tabular-nums whitespace-nowrap transition cursor-pointer border ${
+                                  className={`px-2 py-0.5 rounded text-[11px] tabular-nums whitespace-nowrap transition cursor-pointer border ${
                                     isSelected
                                       ? 'bg-black text-white border-black'
-                                      : 'bg-white border-neutral-200 text-neutral-800 hover:border-neutral-400 active:bg-neutral-100'
+                                      : 'bg-white border-[#E2E2DF] text-[#37352F] hover:border-[#A8A6A1] active:bg-[#F6F6F4]'
                                   }`}
                                 >
                                   {w.code} ({w.guests}人)
@@ -884,14 +884,14 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
 
               {/* 就餐人数确认（1/2/3/4/5+ 胶囊，选中橙色） */}
               <section className="px-3.5 mb-3">
-                <div className="bg-orange-50/20 border border-orange-200/60 rounded-2xl p-3.5">
+                <div className="bg-[#fdf6e3]/20 border border-[#ecd9a8]/60 rounded-2xl p-3.5">
                   <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center space-x-1.5 text-neutral-900 font-bold text-xs">
-                      <Users className="w-4 h-4 text-orange-600" />
+                    <div className="flex items-center space-x-1.5 text-[#111827] font-bold text-xs">
+                      <Users className="w-4 h-4 text-[#a85b00]" />
                       <span>就餐人数确认</span>
                     </div>
-                    <span className="text-xs text-neutral-600">
-                      当前选择: <strong className="text-neutral-950 font-bold">{guestsCount} 人</strong>
+                    <span className="text-xs text-[#71767B]">
+                      当前选择: <strong className="text-[#001020] font-bold">{guestsCount} 人</strong>
                     </span>
                   </div>
 
@@ -904,7 +904,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                         className={`py-1.5 text-xs rounded-xl text-center transition cursor-pointer ${
                           guestsCount === num
                             ? 'bg-[#e66810] text-white font-bold shadow-sm'
-                            : 'bg-white border border-neutral-200 text-neutral-700 font-semibold hover:bg-neutral-50'
+                            : 'bg-white border border-[#E2E2DF] text-[#5A5854] font-semibold hover:bg-[#FCFCFB]'
                         }`}
                       >
                         {num === 5 ? '5人+' : `${num}人`}
@@ -917,22 +917,22 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
               {/* 已选桌台汇总卡（橙色桌号方块 + 绿色「已匹配就绪」标签） */}
               {currentSelectedObj ? (
                 <section className="px-3.5 mb-3">
-                  <div className="bg-white border border-neutral-200/90 rounded-2xl p-3 flex items-center justify-between text-neutral-900 shadow-sm transition">
+                  <div className="bg-white border border-[#E2E2DF]/90 rounded-2xl p-3 flex items-center justify-between text-[#111827] shadow-sm transition">
                     <div className="flex items-center space-x-3 min-w-0">
-                      <div className="w-11 h-11 rounded-xl bg-[#e66810] flex items-center justify-center font-mono font-black text-lg text-white shrink-0 tracking-tight">
+                      <div className="w-11 h-11 rounded-xl bg-[#e66810] flex items-center justify-center tabular-nums font-black text-lg text-white shrink-0 tracking-tight">
                         {currentSelectedObj.code}
                       </div>
                       <div className="min-w-0">
-                        <div className="text-xs font-bold tracking-tight text-neutral-950 flex items-center space-x-1.5 flex-wrap">
+                        <div className="text-xs font-bold tracking-tight text-[#001020] flex items-center space-x-1.5 flex-wrap">
                           <span className="truncate">{currentSelectedObj.name}</span>
-                          <span className="text-orange-600 font-medium text-[11px]">({currentSelectedObj.zoneLabel})</span>
+                          <span className="text-[#a85b00] font-medium text-[11px]">({currentSelectedObj.zoneLabel})</span>
                         </div>
-                        <p className="text-[10px] text-neutral-500 mt-0.5 tabular-nums">
+                        <p className="text-[10px] text-[#8A9096] mt-0.5 tabular-nums">
                           最大容纳 {currentSelectedObj.capacity} 人 · 本次就餐 {guestsCount} 人
                         </p>
                         {guestsCount > currentSelectedObj.capacity && (
-                          <div className="text-[10px] text-amber-600 font-medium flex items-center space-x-1 mt-0.5">
-                            <Info className="w-3 h-3 text-amber-500 shrink-0" />
+                          <div className="text-[10px] text-[#a85b00] font-medium flex items-center space-x-1 mt-0.5">
+                            <Info className="w-3 h-3 text-[#c26d00] shrink-0" />
                             <span>人数可能较拥挤，建议选更大桌型</span>
                           </div>
                         )}
@@ -944,12 +944,12 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                         type="button"
                         onClick={() => handleToggleTableQr(currentSelectedObj)}
                         title={`查看 ${currentSelectedObj.code} 号桌点餐二维码`}
-                        className="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200/80 transition active:scale-95 cursor-pointer shadow-2xs"
+                        className="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold bg-[#fdf6e3] hover:bg-[#f7e9c9] text-[#8f4d00] border border-[#ecd9a8]/80 transition active:scale-95 cursor-pointer shadow-2xs"
                       >
-                        <QrCode className="w-3.5 h-3.5 text-orange-600" />
+                        <QrCode className="w-3.5 h-3.5 text-[#a85b00]" />
                         <span>查看桌码</span>
                       </button>
-                      <span className="text-[11px] px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200/60 font-medium whitespace-nowrap">
+                      <span className="text-[11px] px-2.5 py-1 rounded-full bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc]/60 font-medium whitespace-nowrap">
                         已匹配就绪
                       </span>
                     </div>
@@ -957,24 +957,24 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                 </section>
               ) : selectedTableCode.toUpperCase().startsWith('W') ? (
                 <section className="px-3.5 mb-3">
-                  <div className="bg-white border border-neutral-200/90 rounded-2xl p-3 flex items-center justify-between text-neutral-900 shadow-sm transition">
+                  <div className="bg-white border border-[#E2E2DF]/90 rounded-2xl p-3 flex items-center justify-between text-[#111827] shadow-sm transition">
                     <div className="flex items-center space-x-3 min-w-0">
-                      <div className="w-11 h-11 rounded-xl bg-[#e66810] flex items-center justify-center font-mono font-black text-base text-white shrink-0 tracking-tight">
+                      <div className="w-11 h-11 rounded-xl bg-[#e66810] flex items-center justify-center tabular-nums font-black text-base text-white shrink-0 tracking-tight">
                         {selectedTableCode.toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <div className="text-xs font-bold tracking-tight text-neutral-950 flex items-center space-x-1.5 flex-wrap">
+                        <div className="text-xs font-bold tracking-tight text-[#001020] flex items-center space-x-1.5 flex-wrap">
                           <span>等位候补桌号</span>
-                          <span className="text-orange-600 font-medium text-[11px]">(等位候补区)</span>
+                          <span className="text-[#a85b00] font-medium text-[11px]">(等位候补区)</span>
                         </div>
-                        <p className="text-[10px] text-neutral-500 mt-0.5 tabular-nums">
+                        <p className="text-[10px] text-[#8A9096] mt-0.5 tabular-nums">
                           候补就餐 {guestsCount} 人 · 现有桌台清理后自动/手动转移入座
                         </p>
                       </div>
                     </div>
 
                     <div className="shrink-0 text-right">
-                      <span className="text-[11px] px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200/60 font-medium whitespace-nowrap">
+                      <span className="text-[11px] px-2.5 py-1 rounded-full bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc]/60 font-medium whitespace-nowrap">
                         候补就绪
                       </span>
                     </div>
@@ -989,16 +989,16 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
             <div className="px-4 py-6 flex flex-col items-center text-center">
               {/* 安全上下文提示：裸 IP HTTP 等场景浏览器禁摄像头，明示降级路径 */}
               {!cameraSupported && (
-                <div className="w-full mb-4 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-left">
-                  <div className="text-xs font-bold text-amber-900">当前站点未启用 HTTPS，摄像头不可用</div>
-                  <div className="text-[10px] text-amber-800 mt-0.5 leading-relaxed">
+                <div className="w-full mb-4 rounded-xl border border-[#dcbd7e] bg-[#fdf6e3] px-3 py-2 text-left">
+                  <div className="text-xs font-bold text-[#6b3900]">当前站点未启用 HTTPS，摄像头不可用</div>
+                  <div className="text-[10px] text-[#7a4200] mt-0.5 leading-relaxed">
                     浏览器仅允许安全站点（HTTPS / localhost）调用摄像头。请使用下方桌号按钮识别，或用手机相机扫桌码立牌进入点餐。
                   </div>
                 </div>
               )}
 
               {/* 取景框：摄像头开启时是实时视频，否则是待机/反馈画面 */}
-              <div className="relative w-56 h-56 bg-neutral-900 rounded-3xl overflow-hidden border-4 border-neutral-800 flex items-center justify-center">
+              <div className="relative w-56 h-56 bg-[#111827] rounded-3xl overflow-hidden border-4 border-[#37352F] flex items-center justify-center">
                 <video
                   ref={videoRef}
                   className={`absolute inset-0 w-full h-full object-cover ${cameraActive ? '' : 'hidden'}`}
@@ -1008,13 +1008,13 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                 {cameraActive ? (
                   <>
                     <div className="absolute left-4 right-4 top-4 bottom-4 pointer-events-none">
-                      <div className="qr-scan-line absolute left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-orange-500 to-transparent" />
+                      <div className="qr-scan-line absolute left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#c26d00] to-transparent" />
                     </div>
                     <div className="absolute inset-4 border-2 border-dashed border-white/40 rounded-2xl pointer-events-none" />
                   </>
                 ) : isScanning ? (
                   <div className="text-white/70 text-xs flex flex-col items-center space-y-3">
-                    <div className="w-8 h-8 border-2 border-white/20 border-t-orange-500 rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-2 border-white/20 border-t-[#c26d00] rounded-full animate-spin" />
                     <span>正在光学对焦识别桌贴二维码...</span>
                   </div>
                 ) : (
@@ -1029,7 +1029,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
               {cameraSupported && (
                 <div className="mt-4 w-full flex flex-col items-center gap-2">
                   {cameraError && (
-                    <div className="w-full rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-left text-[10px] leading-relaxed text-red-800">
+                    <div className="w-full rounded-lg border border-[#f0c9c6] bg-[#fdf0ef] px-3 py-2 text-left text-[10px] leading-relaxed text-[#751010]">
                       {cameraError}
                     </div>
                   )}
@@ -1038,7 +1038,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                       type="button"
                       onClick={handleStartCamera}
                       disabled={isScanning}
-                      className="px-4 py-2 bg-neutral-900 text-white text-xs font-bold rounded-xl cursor-pointer transition active:scale-95 hover:bg-neutral-800 disabled:opacity-50 flex items-center gap-1.5"
+                      className="px-4 py-2 bg-[#111827] text-white text-xs font-bold rounded-xl cursor-pointer transition active:scale-95 hover:bg-[#37352F] disabled:opacity-50 flex items-center gap-1.5"
                     >
                       <QrCode className="w-3.5 h-3.5" />
                       开启摄像头扫描
@@ -1047,7 +1047,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                     <button
                       type="button"
                       onClick={handleStopCamera}
-                      className="px-4 py-2 bg-white border border-neutral-300 text-neutral-800 text-xs font-bold rounded-xl cursor-pointer transition active:scale-95 hover:bg-neutral-50"
+                      className="px-4 py-2 bg-white border border-[#D3D1CB] text-[#37352F] text-xs font-bold rounded-xl cursor-pointer transition active:scale-95 hover:bg-[#FCFCFB]"
                     >
                       关闭摄像头
                     </button>
@@ -1055,7 +1055,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                 </div>
               )}
 
-              <p className="text-xs text-neutral-500 mt-3 leading-relaxed">
+              <p className="text-xs text-[#8A9096] mt-3 leading-relaxed">
                 {cameraSupported
                   ? '将桌码立牌二维码置于取景框内，识别后自动绑定桌号'
                   : '当前为演示模式：点击下方「扫 XX 号桌贴」即可模拟扫码识别并绑定桌号'}
@@ -1072,10 +1072,10 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                       key={tbl.id}
                       type="button"
                       onClick={() => handleSimulateScan(tbl.code)}
-                      className="px-3 py-2 bg-white border border-neutral-200 rounded-xl text-left cursor-pointer transition active:scale-95 hover:bg-neutral-50"
+                      className="px-3 py-2 bg-white border border-[#E2E2DF] rounded-xl text-left cursor-pointer transition active:scale-95 hover:bg-[#FCFCFB]"
                     >
-                      <div className="text-xs font-bold text-neutral-900">扫 {tbl.code} 号桌贴</div>
-                      <div className="text-[10px] text-neutral-500 mt-0.5">{tbl.zoneLabel} · {tbl.capacity}人桌</div>
+                      <div className="text-xs font-bold text-[#111827]">扫 {tbl.code} 号桌贴</div>
+                      <div className="text-[10px] text-[#8A9096] mt-0.5">{tbl.zoneLabel} · {tbl.capacity}人桌</div>
                     </button>
                   ))}
                 </div>
@@ -1086,51 +1086,51 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
           {/* ---------- 3.3 页签：手动输入桌号 ---------- */}
           {activeTab === 'manual' && (
             <div className="px-4 py-6">
-              <form onSubmit={handleManualSubmit} className="w-full bg-white p-5 rounded-3xl border border-neutral-200/90 shadow-xl flex flex-col">
-                <div className="flex items-start justify-between pb-3.5 border-b border-neutral-100">
+              <form onSubmit={handleManualSubmit} className="w-full bg-white p-5 rounded-3xl border border-[#E2E2DF]/90 shadow-xl flex flex-col">
+                <div className="flex items-start justify-between pb-3.5 border-b border-[#F6F6F4]">
                   <div className="flex items-center space-x-2.5">
-                    <div className="w-9 h-9 rounded-xl bg-orange-100/70 border border-orange-200/60 flex items-center justify-center text-orange-600 shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-[#f7e9c9]/70 border border-[#ecd9a8]/60 flex items-center justify-center text-[#a85b00] shrink-0">
                       <Search className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-neutral-900 tracking-tight">手动输入桌号</h3>
-                      <p className="text-[10px] text-neutral-400 mt-0.5 leading-tight">输入或选择现场桌台编码 (如 A1, B2 或等位号 W01)</p>
+                      <h3 className="text-sm font-bold text-[#111827] tracking-tight">手动输入桌号</h3>
+                      <p className="text-[10px] text-[#A8A6A1] mt-0.5 leading-tight">输入或选择现场桌台编码 (如 A1, B2 或等位号 W01)</p>
                     </div>
                   </div>
                   <button
                     type="button"
                     aria-label="关闭"
                     onClick={() => setActiveTab('matrix')}
-                    className="w-7 h-7 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-500 flex items-center justify-center transition shrink-0 cursor-pointer"
+                    className="w-7 h-7 rounded-full bg-[#F6F6F4] hover:bg-[#E2E2DF] text-[#8A9096] flex items-center justify-center transition shrink-0 cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5 stroke-[2.2]" />
                   </button>
                 </div>
 
                 <div className="mt-4 mb-3.5">
-                  <label className="block text-[11px] font-semibold text-neutral-700 mb-1.5">输入桌台代码</label>
+                  <label className="block text-[11px] font-semibold text-[#5A5854] mb-1.5">输入桌台代码</label>
                   <div className="relative flex items-center">
                     <input
                       type="text"
                       value={manualCodeInput}
                       onChange={(e) => setManualCodeInput(e.target.value)}
                       placeholder="例: A1 / B2"
-                      className="uppercase w-full h-12 px-4 border-2 border-neutral-200 focus:border-black rounded-xl font-mono font-black text-lg tracking-widest text-center focus:outline-none transition bg-neutral-50/70 focus:bg-white text-neutral-900"
+                      className="uppercase w-full h-12 px-4 border-2 border-[#E2E2DF] focus:border-black rounded-xl tabular-nums font-black text-lg tracking-widest text-center focus:outline-none transition bg-[#FCFCFB]/70 focus:bg-white text-[#111827]"
                     />
                     <div className="absolute right-3.5 flex items-center pointer-events-none">
-                      <span className="text-[10px] font-mono text-neutral-400 px-1.5 py-0.5 rounded bg-neutral-200/60 font-semibold">NUM</span>
+                      <span className="text-[10px] tabular-nums text-[#A8A6A1] px-1.5 py-0.5 rounded bg-[#E2E2DF]/60 font-semibold">NUM</span>
                     </div>
                   </div>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-2.5 bg-black hover:bg-neutral-800 text-white rounded-xl text-xs font-bold shadow-sm transition cursor-pointer active:scale-95"
+                  className="w-full py-2.5 bg-black hover:bg-[#37352F] text-white rounded-xl text-xs font-bold shadow-sm transition cursor-pointer active:scale-95"
                 >
                   校验并选择
                 </button>
 
-                <p className="text-[10px] text-neutral-400 mt-3 leading-relaxed">
+                <p className="text-[10px] text-[#A8A6A1] mt-3 leading-relaxed">
                   可直接在现场餐桌标牌角落查看桌号（大写字母 + 数字编号）
                 </p>
               </form>
@@ -1141,27 +1141,27 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
         {/* ============ 4. 底部固定操作条 ============ */}
         {/* T3 等待授权横幅：requestLink 已发出，TABLE_LINK_SETTLED 驱动收窗 */}
         {waitingRequest && (
-          <div className="shrink-0 bg-amber-50 border-t border-amber-200 px-3.5 py-2.5 flex items-center gap-2.5">
-            <span className="w-4 h-4 border-2 border-amber-400 border-t-amber-600 rounded-full animate-spin shrink-0" />
+          <div className="shrink-0 bg-[#fdf6e3] border-t border-[#ecd9a8] px-3.5 py-2.5 flex items-center gap-2.5">
+            <span className="w-4 h-4 border-2 border-[#c99b3a] border-t-[#a85b00] rounded-full animate-spin shrink-0" />
             <div className="min-w-0 flex-1">
-              <p className="text-[11.5px] font-semibold text-amber-800">
+              <p className="text-[11.5px] font-semibold text-[#7a4200]">
                 已发送加入请求 · 剩余{' '}
                 {Math.max(0, Math.ceil((new Date(waitingRequest.expiresAt).getTime() - nowTick) / 1000))}s
               </p>
-              <p className="text-[10px] text-amber-700/80 truncate">任一同桌成员同意后自动完成绑定</p>
+              <p className="text-[10px] text-[#8f4d00]/80 truncate">任一同桌成员同意后自动完成绑定</p>
             </div>
             <button
               type="button"
               onClick={() => setWaitingRequest(null)}
-              className="text-[10px] text-amber-700 underline shrink-0 cursor-pointer"
+              className="text-[10px] text-[#8f4d00] underline shrink-0 cursor-pointer"
             >
               取消等待
             </button>
           </div>
         )}
 
-        <footer className="shrink-0 bg-white border-t border-neutral-200/80 px-3.5 py-3 flex items-center justify-between">
-          <p className="text-[10px] text-neutral-400 max-w-[130px] leading-tight">
+        <footer className="shrink-0 bg-white border-t border-[#E2E2DF]/80 px-3.5 py-3 flex items-center justify-between">
+          <p className="text-[10px] text-[#A8A6A1] max-w-[130px] leading-tight">
             绑定后桌台将同步至商家端出餐大屏
           </p>
 
@@ -1169,7 +1169,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-neutral-700 bg-white border border-neutral-200 rounded-xl hover:bg-neutral-50 active:scale-95 transition cursor-pointer whitespace-nowrap"
+              className="px-4 py-2 text-xs font-semibold text-[#5A5854] bg-white border border-[#E2E2DF] rounded-xl hover:bg-[#FCFCFB] active:scale-95 transition cursor-pointer whitespace-nowrap"
             >
               暂不绑定
             </button>
@@ -1177,9 +1177,9 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
               type="button"
               onClick={handleConfirmBind}
               disabled={bindBusy || !!waitingRequest}
-              className="px-4 py-2 text-xs font-bold text-white bg-black hover:bg-neutral-800 active:scale-95 rounded-xl flex items-center space-x-1.5 shadow-sm transition cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 text-xs font-bold text-white bg-black hover:bg-[#37352F] active:scale-95 rounded-xl flex items-center space-x-1.5 shadow-sm transition cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#c99b3a]" />
               <span>{bindBusy ? '处理中…' : waitingRequest ? '等待授权中' : '确认绑定该桌台'}</span>
             </button>
           </div>
@@ -1193,34 +1193,34 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
           onClick={() => setPreviewQrTable(null)}
         >
           <div
-            className="bg-white w-full max-w-xs rounded-2xl p-5 shadow-2xl border border-neutral-200 relative"
+            className="bg-white w-full max-w-xs rounded-2xl p-5 shadow-2xl border border-[#E2E2DF] relative"
             onClick={(e) => e.stopPropagation()}
           >
             {/* 关闭按钮 */}
             <button
               type="button"
               onClick={() => setPreviewQrTable(null)}
-              className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-500 transition cursor-pointer"
+              className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-[#F6F6F4] hover:bg-[#E2E2DF] flex items-center justify-center text-[#8A9096] transition cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
             {/* 标题 */}
             <div className="text-center mb-3">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-50 border border-orange-200/60 text-orange-700 text-xs font-semibold mb-1">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fdf6e3] border border-[#ecd9a8]/60 text-[#8f4d00] text-xs font-semibold mb-1">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>流动餐车 · 堂食专属桌码</span>
               </div>
-              <h3 className="text-xl font-black text-neutral-900 tracking-tight">
+              <h3 className="text-xl font-black text-[#111827] tracking-tight">
                 {previewQrTable.code} 号桌
               </h3>
-              <p className="text-xs text-neutral-500">
+              <p className="text-xs text-[#8A9096]">
                 {previewQrTable.zoneLabel} · {previewQrTable.capacity}人桌
               </p>
             </div>
 
             {/* 二维码卡片 */}
-            <div className="bg-neutral-50 p-4 rounded-xl border border-neutral-200/80 flex flex-col items-center justify-center mb-3 relative">
+            <div className="bg-[#FCFCFB] p-4 rounded-xl border border-[#E2E2DF]/80 flex flex-col items-center justify-center mb-3 relative">
               {previewQrDataUrl ? (
                 <img /* 性能手术：非首屏图片懒加载 */ loading="lazy" decoding="async"
                   src={previewQrDataUrl}
@@ -1230,7 +1230,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                   }`}
                 />
               ) : (
-                <div className="w-44 h-44 rounded-lg bg-neutral-200 flex items-center justify-center text-neutral-400 text-xs">
+                <div className="w-44 h-44 rounded-lg bg-[#E2E2DF] flex items-center justify-center text-[#A8A6A1] text-xs">
                   生成二维码中…
                 </div>
               )}
@@ -1238,16 +1238,16 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
               {/* 如果已隐藏，在二维码上打上遮罩 */}
               {previewQrTable.qrEnabled === false && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/80 rounded-xl">
-                  <EyeOff className="w-8 h-8 text-amber-600 mb-1" />
-                  <span className="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">
+                  <EyeOff className="w-8 h-8 text-[#a85b00] mb-1" />
+                  <span className="text-xs font-bold text-[#8f4d00] bg-[#f7e9c9] px-2 py-0.5 rounded">
                     已隐藏 · 暂停扫码点餐
                   </span>
                 </div>
               )}
 
               <div className="mt-2.5 flex items-center gap-2">
-                <span className="text-xs text-neutral-500">人工短码:</span>
-                <span className="font-mono font-bold text-sm text-neutral-900 bg-white px-2 py-0.5 rounded border border-neutral-200">
+                <span className="text-xs text-[#8A9096]">人工短码:</span>
+                <span className="tabular-nums font-bold text-sm text-[#111827] bg-white px-2 py-0.5 rounded border border-[#E2E2DF]">
                   {previewQrTable.qrCode || `${previewQrTable.code}-UR88`}
                 </span>
                 <button
@@ -1259,7 +1259,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                     setTimeout(() => setCopiedCode(false), 1500);
                     toast.success('短码已复制', code);
                   }}
-                  className="text-[11px] text-orange-600 hover:text-orange-700 font-medium cursor-pointer"
+                  className="text-[11px] text-[#a85b00] hover:text-[#8f4d00] font-medium cursor-pointer"
                 >
                   {copiedCode ? '已复制' : '复制'}
                 </button>
@@ -1267,27 +1267,27 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
             </div>
 
             {/* 商家权限管控提示与状态卡片（客户端只读，严禁越权修改） */}
-            <div className="bg-neutral-100/80 p-3 rounded-xl border border-neutral-200/80 flex items-center justify-between mb-4">
+            <div className="bg-[#F6F6F4]/80 p-3 rounded-xl border border-[#E2E2DF]/80 flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 {previewQrTable.qrEnabled !== false ? (
-                  <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#dfe9dc] text-[#244c35] flex items-center justify-center shrink-0">
                     <Eye className="w-4 h-4" />
                   </div>
                 ) : (
-                  <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#f7e9c9] text-[#8f4d00] flex items-center justify-center shrink-0">
                     <EyeOff className="w-4 h-4" />
                   </div>
                 )}
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <p className="text-xs font-bold text-neutral-900">
+                    <p className="text-xs font-bold text-[#111827]">
                       {previewQrTable.qrEnabled !== false ? '扫码点餐开放中' : '此桌已暂停扫码点餐'}
                     </p>
-                    <span className="text-[9px] px-1.5 py-0.2 rounded bg-neutral-200 text-neutral-600 font-medium">
+                    <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#E2E2DF] text-[#71767B] font-medium">
                       商家后台管控
                     </span>
                   </div>
-                  <p className="text-[10px] text-neutral-500 mt-0.5">
+                  <p className="text-[10px] text-[#8A9096] mt-0.5">
                     {previewQrTable.qrEnabled !== false
                       ? '手机/微信现场扫码即可开台或协同点单'
                       : '该桌台点餐开关需由餐车管理端统一启停，食客端只读'}
@@ -1306,7 +1306,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                   navigator.clipboard?.writeText(url);
                   toast.success('扫码点餐网址已复制', url);
                 }}
-                className="flex-1 py-2 text-xs font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200 rounded-xl flex items-center justify-center gap-1 transition cursor-pointer"
+                className="flex-1 py-2 text-xs font-semibold text-[#5A5854] bg-[#F6F6F4] hover:bg-[#E2E2DF] rounded-xl flex items-center justify-center gap-1 transition cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>复制点餐链接</span>
@@ -1322,7 +1322,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
                     toast.success(`已开始下载 ${previewQrTable.code} 号桌立牌二维码物料`);
                   }
                 }}
-                className="flex-1 py-2 text-xs font-bold text-white bg-black hover:bg-neutral-800 rounded-xl flex items-center justify-center gap-1 shadow-xs transition cursor-pointer"
+                className="flex-1 py-2 text-xs font-bold text-white bg-black hover:bg-[#37352F] rounded-xl flex items-center justify-center gap-1 shadow-xs transition cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>下载立牌物料</span>

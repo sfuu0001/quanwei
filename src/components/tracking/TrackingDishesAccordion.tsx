@@ -81,7 +81,7 @@ export const TrackingDishesAccordion: React.FC<TrackingDishesAccordionProps> = (
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-1.5">
                     <span className="font-bold text-black text-[13px]">{dish.name}</span>
-                    <span className="text-[10px] bg-[#f0f0ee] text-[#666] px-1.5 py-0.2 rounded-none">
+                    <span className="text-[10px] bg-[#f6f6f4] text-[#666] px-1.5 py-0.2 rounded-none">
                       x{dish.count}
                     </span>
                   </div>
@@ -95,23 +95,23 @@ export const TrackingDishesAccordion: React.FC<TrackingDishesAccordionProps> = (
 
             {/* Fee Calculations */}
             <div className="border-t border-[#f0f0ed] pt-2.5 space-y-1.5 text-[12px]">
-              <div className="flex justify-between text-[#787770]">
+              <div className="flex justify-between text-[#71767b]">
                 <span>环保餐具与保温袋包装费</span>
                 <span className="text-black font-medium">¥{packageFee.toFixed(2)}</span>
               </div>
 
-              <div className="flex justify-between text-[#787770]">
+              <div className="flex justify-between text-[#71767b]">
                 <span>流动餐车 GPS 专送费</span>
                 <div className="flex items-center gap-1.5">
                   <span className="line-through text-[#aaa] text-[11px]">¥5.00</span>
-                  <span className="text-[#059669] font-bold text-[11px]">尊享免配送费</span>
+                  <span className="text-[#2b593f] font-bold text-[11px]">尊享免配送费</span>
                 </div>
               </div>
 
               {discountFee > 0 && (
-                <div className="flex justify-between text-[#787770]">
+                <div className="flex justify-between text-[#71767b]">
                   <span>餐车会员专享立减</span>
-                  <span className="text-[#ea580c] font-bold">-¥{discountFee.toFixed(2)}</span>
+                  <span className="text-[#a85b00] font-bold">-¥{discountFee.toFixed(2)}</span>
                 </div>
               )}
 
@@ -135,7 +135,7 @@ export const TrackingDishesAccordion: React.FC<TrackingDishesAccordionProps> = (
                 <span>复制餐品清单</span>
               </button>
 
-              <div className="flex items-center gap-1 text-[11px] text-[#787770]">
+              <div className="flex items-center gap-1 text-[11px] text-[#71767b]">
                 <Receipt className="w-3.5 h-3.5" />
                 <span>电子发票已自动开具</span>
               </div>

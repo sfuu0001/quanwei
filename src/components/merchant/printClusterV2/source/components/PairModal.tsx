@@ -86,7 +86,7 @@ const advertisementMatchesPrinter = (ev: { uuids?: unknown[] }): boolean => {
 /** RSSI 信号条：只在真实收到广播时显示，取不到就如实写「信号 —」 */
 const RssiBars: React.FC<{ rssi: number | null }> = ({ rssi }) => {
   if (typeof rssi !== 'number') {
-    return <span className="text-[10px] text-[#c4c7c8] whitespace-nowrap">信号 —</span>;
+    return <span className="text-[10px] text-[#d3d1cb] whitespace-nowrap">信号 —</span>;
   }
   const level = rssi >= -60 ? 4 : rssi >= -75 ? 3 : rssi >= -90 ? 2 : 1;
   return (
@@ -94,7 +94,7 @@ const RssiBars: React.FC<{ rssi: number | null }> = ({ rssi }) => {
       {[1, 2, 3, 4].map((i) => (
         <span
           key={i}
-          className={`w-[3px] rounded-[1px] ${i <= level ? 'bg-[#006494]' : 'bg-[#e0e0e0]'}`}
+          className={`w-[3px] rounded-[1px] ${i <= level ? 'bg-[#3f4a5b]' : 'bg-[#e0e0e0]'}`}
           style={{ height: `${3 + i * 2.5}px` }}
         />
       ))}
@@ -107,10 +107,10 @@ const RssiBars: React.FC<{ rssi: number | null }> = ({ rssi }) => {
 const OutcomePanel: React.FC<{ outcome: HandshakeOutcome | null }> = ({ outcome }) => {
   if (!outcome) return null;
   const tone = outcome.cancelled
-    ? 'bg-[#f3f3f4] border-[#c4c7c8]/60 text-[#444748]'
+    ? 'bg-[#f3f3f4] border-[#d3d1cb]/60 text-[#5a5854]'
     : outcome.ok
-      ? 'bg-[#EEF7EE] border-[#C6E2C6] text-[#2C682C]'
-      : 'bg-[#FEF2F2] border-[#ba1a1a]/40 text-[#ba1a1a]';
+      ? 'bg-[#EEF7EE] border-[#C6E2C6] text-[#2b593f]'
+      : 'bg-[#fdf0ef] border-[#ba1a1a]/40 text-[#ba1a1a]';
   const label = outcome.cancelled ? '已取消选择' : outcome.ok ? '握手成功' : '握手失败';
   const icon = outcome.cancelled ? 'do_not_disturb_on' : outcome.ok ? 'check_circle' : 'error';
   return (
@@ -990,20 +990,20 @@ export const PairModal: React.FC<PairModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-[#2f3131]/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-white border border-[#c4c7c8]/60 rounded-[3px] w-full max-w-xl shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-normal">
+      <div className="bg-white border border-[#d3d1cb]/60 rounded-[3px] w-full max-w-xl shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-normal">
         {/* Header */}
-        <div className="px-3.5 py-2.5 bg-[#f3f3f4] border-b border-[#c4c7c8]/30 flex items-center justify-between">
+        <div className="px-3.5 py-2.5 bg-[#f3f3f4] border-b border-[#d3d1cb]/30 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#006494] animate-pulse" />
-            <span className="font-['Space_Grotesk'] text-[15px] font-bold text-[#1a1c1c]">
+            <span className="w-2 h-2 rounded-full bg-[#3f4a5b] animate-pulse" />
+            <span className="font-['Space_Grotesk'] text-[15px] font-bold text-[#111827]">
               扫描配对与硬件握手
             </span>
-            <span className="px-1.5 py-0.5 rounded-[2px] bg-[#e8e8e8] text-[#1a1c1c] text-[10px] font-bold">
+            <span className="px-1.5 py-0.5 rounded-[2px] bg-[#e8e8e8] text-[#111827] text-[10px] font-bold">
               真实握手
             </span>
           </div>
           <button
-            className="w-7 h-7 text-[#444748] hover:text-[#1a1c1c] flex items-center justify-center rounded-[2px] hover:bg-[#E2E2DF] transition-colors cursor-pointer"
+            className="w-7 h-7 text-[#5a5854] hover:text-[#111827] flex items-center justify-center rounded-[2px] hover:bg-[#E2E2DF] transition-colors cursor-pointer"
             onClick={onClose}
             type="button"
           >
@@ -1012,14 +1012,14 @@ export const PairModal: React.FC<PairModalProps> = ({
         </div>
 
         {/* Tabs（四协议） */}
-        <div className="flex border-b border-[#c4c7c8]/30 bg-[#f9f9f9] text-[12px] overflow-x-auto scrollbar-none">
+        <div className="flex border-b border-[#d3d1cb]/30 bg-[#f9f9f9] text-[12px] overflow-x-auto scrollbar-none">
           {TABS.map((t) => (
             <button
               key={t.id}
               className={`px-3.5 py-2 cursor-pointer transition-colors whitespace-nowrap ${
                 activeTab === t.id
-                  ? 'text-[#1a1c1c] border-b-2 border-[#006494] font-bold bg-white'
-                  : 'text-[#444748] hover:text-[#1a1c1c]'
+                  ? 'text-[#111827] border-b-2 border-[#3f4a5b] font-bold bg-white'
+                  : 'text-[#5a5854] hover:text-[#111827]'
               }`}
               onClick={() => {
                 setActiveTab(t.id);
@@ -1042,7 +1042,7 @@ export const PairModal: React.FC<PairModalProps> = ({
               navigator.usb/bluetooth/serial 全为 undefined；
               http://127.0.0.1:3210 → isSecureContext=true 且三者均为 object。 */}
           {!apiSupport.secureContext && activeTab !== 'ip' && activeTab !== 'bridge' && (
-            <div className="p-2.5 rounded-[3px] border border-[#D97706]/50 bg-[#FFFBEB] text-[11px] leading-relaxed text-[#92400E]">
+            <div className="p-2.5 rounded-[3px] border border-[#c26d00]/50 bg-[#fdf6e3] text-[11px] leading-relaxed text-[#92400E]">
               <div className="flex items-center gap-1.5 font-bold">
                 <span className="material-symbols-outlined text-[14px]">lock_open</span>
                 当前访问地址无法使用
@@ -1050,7 +1050,7 @@ export const PairModal: React.FC<PairModalProps> = ({
               </div>
               <div className="mt-1">{apiSupport.reason}</div>
               <div className="mt-1 font-semibold">{apiSupport.fix}</div>
-              <div className="mt-1.5 pt-1.5 border-t border-[#D97706]/30 text-[10px]">
+              <div className="mt-1.5 pt-1.5 border-t border-[#c26d00]/30 text-[10px]">
                 提示：<b>网口 / WiFi 打印机不受影响</b> —— 它们经本机打印桥代连 TCP，
                 与页面是否安全上下文无关，可照常链接。
               </div>
@@ -1058,7 +1058,7 @@ export const PairModal: React.FC<PairModalProps> = ({
           )}
 
           {/* 协议能力提示（不掩饰差异） */}
-          <div className="p-2.5 bg-[#f3f3f4] rounded-[3px] text-[11px] text-[#444748] leading-relaxed">
+          <div className="p-2.5 bg-[#f3f3f4] rounded-[3px] text-[11px] text-[#5a5854] leading-relaxed">
             {activeTab === 'ble' && '蓝牙：优先页内扫描（扫描、列出、点选、GATT 握手全程内嵌）；若本机浏览器未提供页内扫描能力（requestLEScan 为实验性 API），点下方「系统窗口选一次」完成首次授权，选择后直接握手入库。'}
             {activeTab === 'usb' && 'USB：点「授权 USB 设备」完成首次授权（系统窗口，仅此一次），设备会自动入列并握手；之后点「刷新已授权设备」即可直接列出与链接。'}
             {activeTab === 'ip' &&
@@ -1074,7 +1074,7 @@ export const PairModal: React.FC<PairModalProps> = ({
 
           {/* 纸张规格 */}
           <div className="flex items-center gap-2">
-            <span className="text-[11px] text-[#444748]">纸张规格</span>
+            <span className="text-[11px] text-[#5a5854]">纸张规格</span>
             {(['80mm', '58mm'] as const).map((w) => (
               <button
                 key={w}
@@ -1082,8 +1082,8 @@ export const PairModal: React.FC<PairModalProps> = ({
                 onClick={() => setPaperWidth(w)}
                 className={`h-7 px-3 rounded-[3px] border text-[11px] font-semibold cursor-pointer transition-colors ${
                   paperWidth === w
-                    ? 'border-[#006494] bg-[#cbe6ff] text-[#001e30]'
-                    : 'border-[#c4c7c8]/60 bg-white text-[#444748] hover:bg-[#f3f3f4]'
+                    ? 'border-[#3f4a5b] bg-[#cbe6ff] text-[#001e30]'
+                    : 'border-[#d3d1cb]/60 bg-white text-[#5a5854] hover:bg-[#f3f3f4]'
                 }`}
               >
                 {w}
@@ -1095,7 +1095,7 @@ export const PairModal: React.FC<PairModalProps> = ({
           {activeTab === 'ip' && (
             <>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] text-[#444748]">连接类型</span>
+                <span className="text-[11px] text-[#5a5854]">连接类型</span>
                 {(['network', 'wifi'] as const).map((p) => (
                   <button
                     key={p}
@@ -1103,8 +1103,8 @@ export const PairModal: React.FC<PairModalProps> = ({
                     onClick={() => setIpProtocol(p)}
                     className={`h-7 px-3 rounded-[3px] border text-[11px] font-semibold cursor-pointer transition-colors ${
                       ipProtocol === p
-                        ? 'border-[#006494] bg-[#cbe6ff] text-[#001e30]'
-                        : 'border-[#c4c7c8]/60 bg-white text-[#444748] hover:bg-[#f3f3f4]'
+                        ? 'border-[#3f4a5b] bg-[#cbe6ff] text-[#001e30]'
+                        : 'border-[#d3d1cb]/60 bg-white text-[#5a5854] hover:bg-[#f3f3f4]'
                     }`}
                   >
                     {p === 'network' ? '网口 LAN' : 'WiFi 无线'}
@@ -1113,25 +1113,25 @@ export const PairModal: React.FC<PairModalProps> = ({
               </div>
               <div className="flex items-center gap-2">
                 <div className="flex-1">
-                  <label className="block text-[11px] text-[#444748] mb-1">IP 地址</label>
+                  <label className="block text-[11px] text-[#5a5854] mb-1">IP 地址</label>
                   <input
                     type="text"
                     value={manualIp}
                     onChange={(e) => setManualIp(e.target.value)}
                     placeholder="例如: 192.168.1.120"
                     style={{ fontSize: '16px' }}
-                    className="w-full h-8 px-2.5 bg-white border border-[#c4c7c8]/50 rounded-[3px] text-[#1a1c1c] focus:outline-none focus:border-[#006494]"
+                    className="w-full h-8 px-2.5 bg-white border border-[#d3d1cb]/50 rounded-[3px] text-[#111827] focus:outline-none focus:border-[#3f4a5b]"
                   />
                 </div>
                 <div className="w-24">
-                  <label className="block text-[11px] text-[#444748] mb-1">RAW 端口</label>
+                  <label className="block text-[11px] text-[#5a5854] mb-1">RAW 端口</label>
                   <input
                     type="text"
                     value={manualPort}
                     onChange={(e) => setManualPort(e.target.value)}
                     placeholder="9100"
                     style={{ fontSize: '16px' }}
-                    className="w-full h-8 px-2 bg-white border border-[#c4c7c8]/50 rounded-[3px] text-[#1a1c1c] focus:outline-none focus:border-[#006494] text-center"
+                    className="w-full h-8 px-2 bg-white border border-[#d3d1cb]/50 rounded-[3px] text-[#111827] focus:outline-none focus:border-[#3f4a5b] text-center"
                   />
                 </div>
               </div>
@@ -1141,7 +1141,7 @@ export const PairModal: React.FC<PairModalProps> = ({
                   onClick={() => void probeLan()}
                   disabled={lanProbing || busy}
                   title="经本机打印桥并发探测常见打印机地址（预置清单 + 当前输入网段的默认地址）；桥离线时会如实提示"
-                  className="h-7 px-2.5 rounded-[3px] border border-[#006494]/60 bg-[#cbe6ff]/50 text-[#001e30] text-[11px] font-semibold cursor-pointer hover:bg-[#cbe6ff] disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1"
+                  className="h-7 px-2.5 rounded-[3px] border border-[#3f4a5b]/60 bg-[#cbe6ff]/50 text-[#001e30] text-[11px] font-semibold cursor-pointer hover:bg-[#cbe6ff] disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1"
                 >
                   <span className={`material-symbols-outlined text-[13px] ${lanProbing ? 'animate-spin' : ''}`}>
                     {lanProbing ? 'sync' : 'radar'}
@@ -1149,13 +1149,13 @@ export const PairModal: React.FC<PairModalProps> = ({
                   {lanProbing ? '探测中…' : '扫描网段'}
                 </button>
                 {lanNote && (
-                  <div className="p-2.5 rounded-[3px] border border-[#D97706]/50 bg-[#FFFBEB] text-[11px] leading-relaxed text-[#92400E]">
+                  <div className="p-2.5 rounded-[3px] border border-[#c26d00]/50 bg-[#fdf6e3] text-[11px] leading-relaxed text-[#92400E]">
                     <div>{lanNote}</div>
                     {lanNote.includes('打印桥离线') && (
                       <button
                         type="button"
                         onClick={launchBridgeViaProtocol}
-                        className="mt-1.5 h-7 px-2.5 rounded-[3px] border border-[#D97706]/60 bg-white text-[#92400E] text-[11px] font-semibold cursor-pointer hover:bg-[#FFFBEB] flex items-center gap-1"
+                        className="mt-1.5 h-7 px-2.5 rounded-[3px] border border-[#c26d00]/60 bg-white text-[#92400E] text-[11px] font-semibold cursor-pointer hover:bg-[#fdf6e3] flex items-center gap-1"
                       >
                         <span className="material-symbols-outlined text-[13px]">play_arrow</span>
                         一键启动打印桥
@@ -1164,7 +1164,7 @@ export const PairModal: React.FC<PairModalProps> = ({
                   </div>
                 )}
                 {lanFound.length > 0 && (
-                  <div className="rounded-[3px] border border-[#c4c7c8]/50 divide-y divide-[#c4c7c8]/30 max-h-40 overflow-y-auto pcv2-scroll">
+                  <div className="rounded-[3px] border border-[#d3d1cb]/50 divide-y divide-[#d3d1cb]/30 max-h-40 overflow-y-auto pcv2-scroll">
                     {lanFound.map((f) => (
                       <button
                         key={f.ip}
@@ -1173,7 +1173,7 @@ export const PairModal: React.FC<PairModalProps> = ({
                         className="w-full text-left px-2.5 py-1.5 flex items-center gap-1.5 bg-white hover:bg-[#f3f3f4] cursor-pointer transition-colors"
                       >
                         <span className="material-symbols-outlined text-[14px] text-[#0f7b3d]">check_circle</span>
-                        <span className="text-[11.5px] font-semibold text-[#1a1c1c]">{f.ip}</span>
+                        <span className="text-[11.5px] font-semibold text-[#111827]">{f.ip}</span>
                         <span className="text-[10px] text-[#5f6368]">· {f.latencyMs}ms</span>
                         <span className="text-[10px] text-[#5f6368] ml-auto">点选填入</span>
                       </button>
@@ -1188,7 +1188,7 @@ export const PairModal: React.FC<PairModalProps> = ({
           {activeTab === 'usb' && (
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] text-[#444748]">
+                <span className="text-[11px] text-[#5a5854]">
                   已授权 USB 设备（本界面内点选链接）
                 </span>
                 <button
@@ -1196,7 +1196,7 @@ export const PairModal: React.FC<PairModalProps> = ({
                   onClick={handleFirstGrantUsb}
                   disabled={busy}
                   title="首次授权：经系统窗口选择一次（WebUSB 无扫描 API，这是新设备出现的唯一路径）；选择后自动入列并握手"
-                  className="h-7 px-2.5 rounded-[3px] border border-[#006494] bg-[#006494] text-white text-[11px] font-semibold cursor-pointer hover:bg-[#00527a] disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1"
+                  className="h-7 px-2.5 rounded-[3px] border border-[#3f4a5b] bg-[#3f4a5b] text-white text-[11px] font-semibold cursor-pointer hover:bg-[#00527a] disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1"
                 >
                   <span className="material-symbols-outlined text-[13px]">usb</span>
                   授权 USB 设备
@@ -1205,7 +1205,7 @@ export const PairModal: React.FC<PairModalProps> = ({
                   type="button"
                   onClick={() => void refreshUsbDevices()}
                   disabled={busy}
-                  className="h-7 px-2.5 rounded-[3px] border border-[#006494]/60 bg-[#cbe6ff]/50 text-[#001e30] text-[11px] font-semibold cursor-pointer hover:bg-[#cbe6ff] disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1"
+                  className="h-7 px-2.5 rounded-[3px] border border-[#3f4a5b]/60 bg-[#cbe6ff]/50 text-[#001e30] text-[11px] font-semibold cursor-pointer hover:bg-[#cbe6ff] disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1"
                 >
                   <span className="material-symbols-outlined text-[13px]">refresh</span>
                   刷新已授权设备
@@ -1213,7 +1213,7 @@ export const PairModal: React.FC<PairModalProps> = ({
               </div>
 
               {usbNote && (
-                <div className="p-2.5 rounded-[3px] border border-[#D97706]/50 bg-[#FFFBEB] text-[11px] leading-relaxed text-[#92400E]">
+                <div className="p-2.5 rounded-[3px] border border-[#c26d00]/50 bg-[#fdf6e3] text-[11px] leading-relaxed text-[#92400E]">
                   <div className="flex items-center gap-1.5 font-bold">
                     <span className="material-symbols-outlined text-[14px]">info</span>
                     说明
@@ -1223,7 +1223,7 @@ export const PairModal: React.FC<PairModalProps> = ({
               )}
 
               {usbDevices.length > 0 && (
-                <div className="rounded-[3px] border border-[#c4c7c8]/50 divide-y divide-[#c4c7c8]/30 max-h-52 overflow-y-auto pcv2-scroll">
+                <div className="rounded-[3px] border border-[#d3d1cb]/50 divide-y divide-[#d3d1cb]/30 max-h-52 overflow-y-auto pcv2-scroll">
                   {usbDevices.map((d) => {
                     const active = usbPicked === d.id;
                     return (
@@ -1237,12 +1237,12 @@ export const PairModal: React.FC<PairModalProps> = ({
                       >
                         <span
                           className={`material-symbols-outlined text-[15px] shrink-0 ${
-                            active ? 'text-[#006494]' : 'text-[#c4c7c8]'
+                            active ? 'text-[#3f4a5b]' : 'text-[#d3d1cb]'
                           }`}
                         >
                           {active ? 'radio_button_checked' : 'radio_button_unchecked'}
                         </span>
-                        <span className="text-[11.5px] font-semibold text-[#1a1c1c] truncate">
+                        <span className="text-[11.5px] font-semibold text-[#111827] truncate">
                           {d.label}
                         </span>
                       </button>
@@ -1257,13 +1257,13 @@ export const PairModal: React.FC<PairModalProps> = ({
           {activeTab === 'serial' && (
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] text-[#444748]">已授权串口（本界面内点选打开）</span>
+                <span className="text-[11px] text-[#5a5854]">已授权串口（本界面内点选打开）</span>
                 <button
                   type="button"
                   onClick={handleFirstGrantSerial}
                   disabled={busy}
                   title="首次授权：经系统窗口选择一次（Web Serial 无扫描 API，这是新端口出现的唯一路径）；选择后自动入列并打开"
-                  className="h-7 px-2.5 rounded-[3px] border border-[#006494] bg-[#006494] text-white text-[11px] font-semibold cursor-pointer hover:bg-[#00527a] disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1"
+                  className="h-7 px-2.5 rounded-[3px] border border-[#3f4a5b] bg-[#3f4a5b] text-white text-[11px] font-semibold cursor-pointer hover:bg-[#00527a] disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1"
                 >
                   <span className="material-symbols-outlined text-[13px]">settings_input_component</span>
                   授权串口
@@ -1272,7 +1272,7 @@ export const PairModal: React.FC<PairModalProps> = ({
                   type="button"
                   onClick={() => void refreshSerialPorts()}
                   disabled={busy}
-                  className="h-7 px-2.5 rounded-[3px] border border-[#006494]/60 bg-[#cbe6ff]/50 text-[#001e30] text-[11px] font-semibold cursor-pointer hover:bg-[#cbe6ff] disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1"
+                  className="h-7 px-2.5 rounded-[3px] border border-[#3f4a5b]/60 bg-[#cbe6ff]/50 text-[#001e30] text-[11px] font-semibold cursor-pointer hover:bg-[#cbe6ff] disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1"
                 >
                   <span className="material-symbols-outlined text-[13px]">refresh</span>
                   刷新已授权串口
@@ -1280,7 +1280,7 @@ export const PairModal: React.FC<PairModalProps> = ({
               </div>
 
               {serialNote && (
-                <div className="p-2.5 rounded-[3px] border border-[#D97706]/50 bg-[#FFFBEB] text-[11px] leading-relaxed text-[#92400E]">
+                <div className="p-2.5 rounded-[3px] border border-[#c26d00]/50 bg-[#fdf6e3] text-[11px] leading-relaxed text-[#92400E]">
                   <div className="flex items-center gap-1.5 font-bold">
                     <span className="material-symbols-outlined text-[14px]">info</span>
                     说明
@@ -1290,7 +1290,7 @@ export const PairModal: React.FC<PairModalProps> = ({
               )}
 
               {serialPorts.length > 0 && (
-                <div className="rounded-[3px] border border-[#c4c7c8]/50 divide-y divide-[#c4c7c8]/30 max-h-52 overflow-y-auto pcv2-scroll">
+                <div className="rounded-[3px] border border-[#d3d1cb]/50 divide-y divide-[#d3d1cb]/30 max-h-52 overflow-y-auto pcv2-scroll">
                   {serialPorts.map((p) => {
                     const active = serialPicked === p.id;
                     return (
@@ -1304,12 +1304,12 @@ export const PairModal: React.FC<PairModalProps> = ({
                       >
                         <span
                           className={`material-symbols-outlined text-[15px] shrink-0 ${
-                            active ? 'text-[#006494]' : 'text-[#c4c7c8]'
+                            active ? 'text-[#3f4a5b]' : 'text-[#d3d1cb]'
                           }`}
                         >
                           {active ? 'radio_button_checked' : 'radio_button_unchecked'}
                         </span>
-                        <span className="text-[11.5px] font-semibold text-[#1a1c1c] truncate">
+                        <span className="text-[11.5px] font-semibold text-[#111827] truncate">
                           {p.label}
                         </span>
                       </button>
@@ -1323,7 +1323,7 @@ export const PairModal: React.FC<PairModalProps> = ({
           {/* ④ 串口波特率（参数控件，与上方已授权端口列表同页签） */}
           {activeTab === 'serial' && (
             <div>
-              <label className="block text-[11px] text-[#444748] mb-1">波特率 (Baud)</label>
+              <label className="block text-[11px] text-[#5a5854] mb-1">波特率 (Baud)</label>
               <div className="flex items-center gap-2">
                 {['115200', '38400', '19200', '9600'].map((b) => (
                   <button
@@ -1332,8 +1332,8 @@ export const PairModal: React.FC<PairModalProps> = ({
                     onClick={() => setBaudRate(b)}
                     className={`h-7 px-3 rounded-[3px] border text-[11px] font-semibold cursor-pointer transition-colors ${
                       baudRate === b
-                        ? 'border-[#006494] bg-[#cbe6ff] text-[#001e30]'
-                        : 'border-[#c4c7c8]/60 bg-white text-[#444748] hover:bg-[#f3f3f4]'
+                        ? 'border-[#3f4a5b] bg-[#cbe6ff] text-[#001e30]'
+                        : 'border-[#d3d1cb]/60 bg-white text-[#5a5854] hover:bg-[#f3f3f4]'
                     }`}
                   >
                     {b}
@@ -1346,14 +1346,14 @@ export const PairModal: React.FC<PairModalProps> = ({
           {activeTab === 'bridge' && (
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] text-[#444748]">
+                <span className="text-[11px] text-[#5a5854]">
                   已安装打印机（真实枚举自本机 Windows 打印队列）
                 </span>
                 <button
                   type="button"
                   onClick={enumerateBridgePrinters}
                   disabled={bridgeBusy}
-                  className="h-7 px-2.5 rounded-[3px] border border-[#006494]/60 bg-[#cbe6ff]/50 text-[#001e30] text-[11px] font-semibold cursor-pointer hover:bg-[#cbe6ff] disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1"
+                  className="h-7 px-2.5 rounded-[3px] border border-[#3f4a5b]/60 bg-[#cbe6ff]/50 text-[#001e30] text-[11px] font-semibold cursor-pointer hover:bg-[#cbe6ff] disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1"
                 >
                   <span className={`material-symbols-outlined text-[13px] ${bridgeBusy ? 'animate-spin' : ''}`}>
                     {bridgeBusy ? 'sync' : 'refresh'}
@@ -1369,13 +1369,13 @@ export const PairModal: React.FC<PairModalProps> = ({
               )}
 
               {bridgeError && (
-                <div className="p-2.5 rounded-[3px] border border-[#D97706]/50 bg-[#FFFBEB] text-[11px] leading-relaxed text-[#92400E]">
+                <div className="p-2.5 rounded-[3px] border border-[#c26d00]/50 bg-[#fdf6e3] text-[11px] leading-relaxed text-[#92400E]">
                   <div className="flex items-center gap-1.5 font-bold">
                     <span className="material-symbols-outlined text-[14px]">warning</span>
                     枚举失败
                   </div>
                   <div className="mt-1">{bridgeError}</div>
-                  <div className="mt-1.5 pt-1.5 border-t border-[#D97706]/30">
+                  <div className="mt-1.5 pt-1.5 border-t border-[#c26d00]/30">
                     打印桥离线时的启动方法：点下方「一键启动打印桥」（浏览器会弹一次打开确认，属安全设计），
                     或手动运行本项目 <b>print-bridge/start-bridge.cmd</b>
                     （零依赖 Node 服务，监听 127.0.0.1:17778，窗口保持开启）。已设置开机自启。
@@ -1383,7 +1383,7 @@ export const PairModal: React.FC<PairModalProps> = ({
                   <button
                     type="button"
                     onClick={launchBridgeViaProtocol}
-                    className="mt-1.5 h-7 px-2.5 rounded-[3px] border border-[#D97706]/60 bg-white text-[#92400E] text-[11px] font-semibold cursor-pointer hover:bg-[#FFFBEB] flex items-center gap-1"
+                    className="mt-1.5 h-7 px-2.5 rounded-[3px] border border-[#c26d00]/60 bg-white text-[#92400E] text-[11px] font-semibold cursor-pointer hover:bg-[#fdf6e3] flex items-center gap-1"
                   >
                     <span className="material-symbols-outlined text-[13px]">play_arrow</span>
                     一键启动打印桥
@@ -1392,7 +1392,7 @@ export const PairModal: React.FC<PairModalProps> = ({
               )}
 
               {bridgePrinters && bridgePrinters.length > 0 && (
-                <div className="rounded-[3px] border border-[#c4c7c8]/50 divide-y divide-[#c4c7c8]/30 max-h-52 overflow-y-auto pcv2-scroll">
+                <div className="rounded-[3px] border border-[#d3d1cb]/50 divide-y divide-[#d3d1cb]/30 max-h-52 overflow-y-auto pcv2-scroll">
                   {bridgePrinters.map((p) => {
                     const active = pickedPrinter === p.name;
                     return (
@@ -1407,26 +1407,26 @@ export const PairModal: React.FC<PairModalProps> = ({
                         <span className="flex items-center gap-1.5 min-w-0">
                           <span
                             className={`material-symbols-outlined text-[15px] shrink-0 ${
-                              active ? 'text-[#006494]' : 'text-[#c4c7c8]'
+                              active ? 'text-[#3f4a5b]' : 'text-[#d3d1cb]'
                             }`}
                           >
                             {active ? 'radio_button_checked' : 'radio_button_unchecked'}
                           </span>
-                          <span className="text-[11.5px] font-semibold text-[#1a1c1c] truncate">
+                          <span className="text-[11.5px] font-semibold text-[#111827] truncate">
                             {p.name}
                           </span>
                         </span>
                         <span className="flex items-center gap-1 shrink-0">
                           {p.isDefault && (
-                            <span className="px-1 py-0.5 rounded-[2px] border border-[#006494]/30 bg-[#cbe6ff] text-[#001e30] text-[9px] font-bold whitespace-nowrap">
+                            <span className="px-1 py-0.5 rounded-[2px] border border-[#3f4a5b]/30 bg-[#cbe6ff] text-[#001e30] text-[9px] font-bold whitespace-nowrap">
                               系统默认
                             </span>
                           )}
                           <span
                             className={`px-1 py-0.5 rounded-[2px] border text-[9px] font-bold whitespace-nowrap ${
                               p.valid
-                                ? 'border-[#C6E2C6] bg-[#EEF7EE] text-[#2C682C]'
-                                : 'border-[#ba1a1a]/40 bg-[#FEF2F2] text-[#ba1a1a]'
+                                ? 'border-[#C6E2C6] bg-[#EEF7EE] text-[#2b593f]'
+                                : 'border-[#ba1a1a]/40 bg-[#fdf0ef] text-[#ba1a1a]'
                             }`}
                           >
                             {p.valid ? '可用' : '不可用'}
@@ -1445,7 +1445,7 @@ export const PairModal: React.FC<PairModalProps> = ({
 
               {bridgeDefault && (
                 <div className="text-[10px] text-[#5f6368] flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[13px] text-[#006494]">info</span>
+                  <span className="material-symbols-outlined text-[13px] text-[#3f4a5b]">info</span>
                   系统默认打印机：{bridgeDefault}（选中后档口「测试出单」即从这台出纸）
                 </div>
               )}
@@ -1456,13 +1456,13 @@ export const PairModal: React.FC<PairModalProps> = ({
           {activeTab === 'ble' && (
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] text-[#444748]">
+                <span className="text-[11px] text-[#5a5854]">
                   蓝牙设备（页内嵌入式，全程不弹窗）
                 </span>
                 <div className="flex items-center gap-2">
                   {bleScanning && (
-                    <span className="flex items-center gap-1 text-[10px] text-[#006494] font-bold">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#006494] animate-ping" />
+                    <span className="flex items-center gap-1 text-[10px] text-[#3f4a5b] font-bold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#3f4a5b] animate-ping" />
                       扫描中…
                     </span>
                   )}
@@ -1470,7 +1470,7 @@ export const PairModal: React.FC<PairModalProps> = ({
                     type="button"
                     onClick={() => void refreshBleDevices()}
                     disabled={busy}
-                    className="h-7 px-2.5 rounded-[3px] border border-[#006494]/60 bg-[#cbe6ff]/50 text-[#001e30] text-[11px] font-semibold cursor-pointer hover:bg-[#cbe6ff] disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1"
+                    className="h-7 px-2.5 rounded-[3px] border border-[#3f4a5b]/60 bg-[#cbe6ff]/50 text-[#001e30] text-[11px] font-semibold cursor-pointer hover:bg-[#cbe6ff] disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1"
                   >
                     <span className="material-symbols-outlined text-[13px]">refresh</span>
                     刷新已授权设备
@@ -1479,7 +1479,7 @@ export const PairModal: React.FC<PairModalProps> = ({
               </div>
 
               {bleScanNote && (
-                <div className="p-2.5 rounded-[3px] border border-[#D97706]/50 bg-[#FFFBEB] text-[11px] leading-relaxed text-[#92400E]">
+                <div className="p-2.5 rounded-[3px] border border-[#c26d00]/50 bg-[#fdf6e3] text-[11px] leading-relaxed text-[#92400E]">
                   <div className="flex items-center gap-1.5 font-bold">
                     <span className="material-symbols-outlined text-[14px]">info</span>
                     页内扫描提示
@@ -1497,7 +1497,7 @@ export const PairModal: React.FC<PairModalProps> = ({
 
               {bleDevices.length === 0 && bleScanning && (
                 <div className="p-2.5 bg-[#f3f3f4] rounded-[3px] text-[11px] text-[#5f6368] leading-relaxed flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-[14px] animate-pulse text-[#006494]">
+                  <span className="material-symbols-outlined text-[14px] animate-pulse text-[#3f4a5b]">
                     radar
                   </span>
                   正在监听蓝牙广播…（最长 30 秒；打印机需处于可配对广播状态）
@@ -1505,7 +1505,7 @@ export const PairModal: React.FC<PairModalProps> = ({
               )}
 
               {bleDevices.length > 0 && (
-                <div className="rounded-[3px] border border-[#c4c7c8]/50 divide-y divide-[#c4c7c8]/30 max-h-52 overflow-y-auto pcv2-scroll">
+                <div className="rounded-[3px] border border-[#d3d1cb]/50 divide-y divide-[#d3d1cb]/30 max-h-52 overflow-y-auto pcv2-scroll">
                   {[...bleDevices]
                     .sort((a, b) => {
                       const ar = typeof a.rssi === 'number' ? a.rssi : -999;
@@ -1527,16 +1527,16 @@ export const PairModal: React.FC<PairModalProps> = ({
                           <span className="flex items-center gap-1.5 min-w-0">
                             <span
                               className={`material-symbols-outlined text-[15px] shrink-0 ${
-                                active ? 'text-[#006494]' : 'text-[#c4c7c8]'
+                                active ? 'text-[#3f4a5b]' : 'text-[#d3d1cb]'
                               }`}
                             >
                               {active ? 'radio_button_checked' : 'radio_button_unchecked'}
                             </span>
-                            <span className="text-[11.5px] font-semibold text-[#1a1c1c] truncate">
+                            <span className="text-[11.5px] font-semibold text-[#111827] truncate">
                               {d.name || '未命名蓝牙设备'}
                             </span>
                             {d.printerLikely && (
-                              <span className="px-1 py-0.5 rounded-[2px] border border-[#006494]/30 bg-[#cbe6ff] text-[#001e30] text-[9px] font-bold whitespace-nowrap">
+                              <span className="px-1 py-0.5 rounded-[2px] border border-[#3f4a5b]/30 bg-[#cbe6ff] text-[#001e30] text-[9px] font-bold whitespace-nowrap">
                                 疑似票据机
                               </span>
                             )}
@@ -1558,7 +1558,7 @@ export const PairModal: React.FC<PairModalProps> = ({
 
           {/* 链接按钮 */}
           <button
-            className="w-full h-9 bg-[#006494] text-white rounded-[3px] text-[12px] font-bold hover:bg-[#006494]/90 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:translate-y-px disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full h-9 bg-[#3f4a5b] text-white rounded-[3px] text-[12px] font-bold hover:bg-[#3f4a5b]/90 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:translate-y-px disabled:opacity-60 disabled:cursor-not-allowed"
             onClick={
               activeTab === 'ble'
                 ? blePrimaryAction
@@ -1623,7 +1623,7 @@ export const PairModal: React.FC<PairModalProps> = ({
               onClick={handleBleCompatRequest}
               disabled={busy}
               title="首次授权 / 兼容通道：经系统蓝牙窗口选择一次设备，选择后直接 GATT 握手入库；页内扫描可用时优先用上方按钮"
-              className="w-full h-8 bg-white text-[#006494] border border-[#006494]/60 rounded-[3px] text-[11px] font-semibold hover:bg-[#cbe6ff]/40 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full h-8 bg-white text-[#3f4a5b] border border-[#3f4a5b]/60 rounded-[3px] text-[11px] font-semibold hover:bg-[#cbe6ff]/40 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               <span className="material-symbols-outlined text-[14px]">bluetooth_disabled</span>
               找不到设备？用系统窗口选一次（首次授权）
@@ -1634,23 +1634,23 @@ export const PairModal: React.FC<PairModalProps> = ({
 
           {requiresBridge(activeTab as PrinterProtocol) && (
             <div className="text-[10px] text-[#5f6368] flex items-center gap-1">
-              <span className="material-symbols-outlined text-[13px] text-[#006494]">info</span>
+              <span className="material-symbols-outlined text-[13px] text-[#3f4a5b]">info</span>
               该协议依赖本机打印桥（127.0.0.1:17778）代连；桥离线时会如实报错并给出启动指引。
             </div>
           )}
           {requiresUserGrant(activeTab as PrinterProtocol) && (
             <div className="text-[10px] text-[#5f6368] flex items-center gap-1">
-              <span className="material-symbols-outlined text-[13px] text-[#006494]">info</span>
+              <span className="material-symbols-outlined text-[13px] text-[#3f4a5b]">info</span>
               浏览器设备授权仅在当前页面会话有效；刷新页面后设备仍在列表中，但会标记为「需重新授权」。
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="px-3.5 py-2 bg-[#f3f3f4] border-t border-[#c4c7c8]/30 flex items-center justify-between text-[11px]">
-          <span className="text-[#444748]">链接成功后设备进入「已链接设备」列表，可被收纳接口选用</span>
+        <div className="px-3.5 py-2 bg-[#f3f3f4] border-t border-[#d3d1cb]/30 flex items-center justify-between text-[11px]">
+          <span className="text-[#5a5854]">链接成功后设备进入「已链接设备」列表，可被收纳接口选用</span>
           <button
-            className="h-7 px-3 bg-white border border-[#c4c7c8]/40 text-[#1a1c1c] rounded-[3px] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
+            className="h-7 px-3 bg-white border border-[#d3d1cb]/40 text-[#111827] rounded-[3px] hover:bg-[#F6F6F4] transition-colors cursor-pointer"
             onClick={onClose}
             type="button"
           >

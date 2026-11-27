@@ -212,22 +212,22 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
       >
         {/* 抽屉弹窗主体：纯净白底 */}
         <div
-          className="bg-white text-neutral-900 w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl max-h-[90vh] sm:max-h-[85vh] flex flex-col shadow-2xl border border-neutral-100 overflow-hidden animate-in slide-in-from-bottom-8 duration-300"
+          className="bg-white text-[#111827] w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl max-h-[90vh] sm:max-h-[85vh] flex flex-col shadow-2xl border border-[#F6F6F4] overflow-hidden animate-in slide-in-from-bottom-8 duration-300"
           onClick={(e) => e.stopPropagation()}
         >
           {/* 顶部手柄与工具条 */}
-          <div className="relative pt-2.5 pb-1 px-4 flex items-center justify-between shrink-0 border-b border-neutral-100/80 bg-white">
+          <div className="relative pt-2.5 pb-1 px-4 flex items-center justify-between shrink-0 border-b border-[#F6F6F4]/80 bg-white">
             {/* 手机端拖拽小胶囊 */}
-            <div className="absolute top-2 left-1/2 -translate-x-1/2 w-10 h-1 bg-neutral-200 rounded-full sm:hidden" />
+            <div className="absolute top-2 left-1/2 -translate-x-1/2 w-10 h-1 bg-[#E2E2DF] rounded-full sm:hidden" />
 
             {/* 左侧：专属二维码直达入口 */}
             <button
               type="button"
               onClick={() => setIsQrModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 active:scale-95 text-neutral-700 text-xs font-semibold cursor-pointer transition-all shadow-2xs mt-1 sm:mt-0"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#E2E2DF] bg-[#FCFCFB] hover:bg-[#F6F6F4] active:scale-95 text-[#5A5854] text-xs font-semibold cursor-pointer transition-all shadow-2xs mt-1 sm:mt-0"
               title="查看菜品专属二维码"
             >
-              <QrCode className="w-3.5 h-3.5 text-neutral-800" />
+              <QrCode className="w-3.5 h-3.5 text-[#37352F]" />
               <span>专属码</span>
             </button>
 
@@ -235,7 +235,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="w-7 h-7 rounded-full bg-neutral-100 hover:bg-neutral-200 active:scale-95 text-neutral-600 hover:text-black flex items-center justify-center transition-colors cursor-pointer"
+              className="w-7 h-7 rounded-full bg-[#F6F6F4] hover:bg-[#E2E2DF] active:scale-95 text-[#71767B] hover:text-black flex items-center justify-center transition-colors cursor-pointer"
               title="关闭详情 (Esc)"
             >
               <X className="w-4 h-4 stroke-[2.5]" />
@@ -255,54 +255,54 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
             </div>
 
             {/* 2. 菜品标题与价格信息 */}
-            <div className="border-b border-neutral-100 pb-4">
-              <div className="flex items-center gap-2 text-xs text-neutral-400 font-medium">
+            <div className="border-b border-[#F6F6F4] pb-4">
+              <div className="flex items-center gap-2 text-xs text-[#A8A6A1] font-medium">
                 <span>{categoryName}</span>
                 <span aria-hidden="true">·</span>
                 <span className="inline-flex items-center gap-1">
-                  <Clock className="w-3 h-3 text-neutral-400" />
+                  <Clock className="w-3 h-3 text-[#A8A6A1]" />
                   约{dish.prepTime || '8-12m'}现制
                 </span>
                 {dish.badgeText && (
                   <>
                     <span aria-hidden="true">·</span>
-                    <span className="text-amber-600 font-semibold">{dish.badgeText}</span>
+                    <span className="text-[#a85b00] font-semibold">{dish.badgeText}</span>
                   </>
                 )}
               </div>
 
-              <h2 className="text-xl sm:text-2xl font-bold text-neutral-950 mt-1 tracking-tight leading-snug">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#001020] mt-1 tracking-tight leading-snug">
                 {dish.name}
               </h2>
 
               {dish.description && (
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mt-2">
+                <p className="text-xs sm:text-sm text-[#71767B] leading-relaxed mt-2">
                   {dish.description}
                 </p>
               )}
 
               {/* 实时单价展示 */}
               <div className="flex items-baseline gap-2 mt-3 font-amount">
-                <span className="text-2xl sm:text-3xl font-extrabold text-neutral-950">
+                <span className="text-2xl sm:text-3xl font-extrabold text-[#001020]">
                   ¥{effectiveUnitPrice.toFixed(2)}
                 </span>
                 {hasOriginalPrice && (
-                  <span className="text-sm text-neutral-400 line-through">
+                  <span className="text-sm text-[#A8A6A1] line-through">
                     ¥{dish.originalPrice!.toFixed(2)}
                   </span>
                 )}
                 {discountBadgeText && (
-                  <span className="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80">
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#fdf6e3] text-[#7a4200] border border-[#ecd9a8]/80">
                     {discountBadgeText}
                   </span>
                 )}
               </div>
               {/* 【2026-11-18 多店】售罄原因 / 本店余量提示 */}
               {storeSoldOut && soldOutReason && (
-                <p className="text-[11px] text-red-600 mt-2">{soldOutReason}</p>
+                <p className="text-[11px] text-[#a01616] mt-2">{soldOutReason}</p>
               )}
               {storeStock !== null && (
-                <p className="text-[11px] text-neutral-500 mt-1">本店仅剩 {storeStock} 份</p>
+                <p className="text-[11px] text-[#8A9096] mt-1">本店仅剩 {storeStock} 份</p>
               )}
             </div>
 
@@ -310,8 +310,8 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
             {dish.variants && dish.variants.length > 0 && (
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-neutral-900">份量 / 规格</span>
-                  <span className="text-[11px] text-neutral-400 font-normal">单选</span>
+                  <span className="font-bold text-[#111827]">份量 / 规格</span>
+                  <span className="text-[11px] text-[#A8A6A1] font-normal">单选</span>
                 </div>
                 {/* items-start：同一行里纯图卡会把行高撑到 108，纯文字胶囊不能被拉伸 */}
                 <div className="flex flex-wrap items-start gap-2">
@@ -330,10 +330,10 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                           onClick={() => setSelectedVariantId(v.id)}
                           aria-pressed={isSelected}
                           className={`w-[86px] shrink-0 rounded-xl border overflow-hidden transition-all cursor-pointer text-left ${
-                            isSelected ? 'border-neutral-950 ring-2 ring-neutral-900/10' : 'border-neutral-200 hover:border-neutral-300'
+                            isSelected ? 'border-[#001020] ring-2 ring-[#111827]/10' : 'border-[#E2E2DF] hover:border-[#D3D1CB]'
                           }`}
                         >
-                          <span className="block w-full aspect-square bg-neutral-100 overflow-hidden">
+                          <span className="block w-full aspect-square bg-[#F6F6F4] overflow-hidden">
                             {v.imageUrl ? (
                               <img
                                 src={v.imageUrl}
@@ -343,19 +343,19 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                                 className="w-full h-full object-cover"
                               />
                             ) : (
-                              <span className="w-full h-full grid place-items-center text-neutral-300">
+                              <span className="w-full h-full grid place-items-center text-[#D3D1CB]">
                                 <ImageIcon className="w-5 h-5" />
                               </span>
                             )}
                           </span>
                           <span
                             className={`flex items-center justify-between gap-1 px-1.5 py-1 text-[11px] leading-tight ${
-                              isSelected ? 'bg-neutral-950 text-white font-semibold' : 'bg-white text-neutral-600'
+                              isSelected ? 'bg-[#001020] text-white font-semibold' : 'bg-white text-[#71767B]'
                             }`}
                           >
                             <span className="truncate">{v.name}</span>
                             {diff !== 0 && (
-                              <span className={`shrink-0 ${isSelected ? 'text-amber-300' : 'text-neutral-400'}`}>
+                              <span className={`shrink-0 ${isSelected ? 'text-[#dcbd7e]' : 'text-[#A8A6A1]'}`}>
                                 {diff > 0 ? `+¥${diff}` : `-¥${Math.abs(diff)}`}
                               </span>
                             )}
@@ -372,8 +372,8 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                         aria-pressed={isSelected}
                         className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer flex items-center gap-1.5 ${
                           isSelected
-                            ? 'bg-neutral-950 text-white border-neutral-950 shadow-xs'
-                            : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100 hover:border-neutral-300'
+                            ? 'bg-[#001020] text-white border-[#001020] shadow-xs'
+                            : 'bg-[#FCFCFB] text-[#5A5854] border-[#E2E2DF] hover:bg-[#F6F6F4] hover:border-[#D3D1CB]'
                         }`}
                       >
                         {/* 图文胶囊模式才显示缩略图；纯文字模式不显示 */}
@@ -384,7 +384,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                             loading="lazy"
                             decoding="async"
                             className={`h-5 w-5 rounded-md object-cover shrink-0 ${
-                              isSelected ? 'ring-1 ring-white/50' : 'ring-1 ring-neutral-200'
+                              isSelected ? 'ring-1 ring-white/50' : 'ring-1 ring-[#E2E2DF]'
                             }`}
                           />
                         )}
@@ -393,7 +393,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                         {diff !== 0 && (
                           <span
                             className={`text-[10px] font-bold ${
-                              isSelected ? 'text-amber-300' : 'text-neutral-400'
+                              isSelected ? 'text-[#dcbd7e]' : 'text-[#A8A6A1]'
                             }`}
                           >
                             {diff > 0 ? `+¥${diff}` : `-¥${Math.abs(diff)}`}
@@ -416,8 +416,8 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                 return (
                 <div key={group.name} className="space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-neutral-900">{group.name}</span>
-                    <span className="text-[11px] text-neutral-400 font-normal">
+                    <span className="font-bold text-[#111827]">{group.name}</span>
+                    <span className="text-[11px] text-[#A8A6A1] font-normal">
                       {group.required ? '必选' : '可选'}
                     </span>
                   </div>
@@ -435,11 +435,11 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                             aria-pressed={isSelected}
                             className={`w-[86px] shrink-0 rounded-xl border overflow-hidden transition-all cursor-pointer text-left ${
                               isSelected
-                                ? 'border-neutral-950 ring-2 ring-neutral-900/10'
-                                : 'border-neutral-200 hover:border-neutral-300'
+                                ? 'border-[#001020] ring-2 ring-[#111827]/10'
+                                : 'border-[#E2E2DF] hover:border-[#D3D1CB]'
                             }`}
                           >
-                            <span className="block w-full aspect-square bg-neutral-100 overflow-hidden">
+                            <span className="block w-full aspect-square bg-[#F6F6F4] overflow-hidden">
                               {choice.imageUrl ? (
                                 <img
                                   src={choice.imageUrl}
@@ -449,19 +449,19 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                                   className="w-full h-full object-cover"
                                 />
                               ) : (
-                                <span className="w-full h-full grid place-items-center text-neutral-300">
+                                <span className="w-full h-full grid place-items-center text-[#D3D1CB]">
                                   <ImageIcon className="w-5 h-5" />
                                 </span>
                               )}
                             </span>
                             <span
                               className={`flex items-center justify-between gap-1 px-1.5 py-1 text-[11px] leading-tight ${
-                                isSelected ? 'bg-neutral-950 text-white font-semibold' : 'bg-white text-neutral-600'
+                                isSelected ? 'bg-[#001020] text-white font-semibold' : 'bg-white text-[#71767B]'
                               }`}
                             >
                               <span className="truncate">{choice.label}</span>
                               {Boolean(choice.extraPrice && choice.extraPrice > 0) && (
-                                <span className={`shrink-0 ${isSelected ? 'text-amber-300' : 'text-neutral-400'}`}>
+                                <span className={`shrink-0 ${isSelected ? 'text-[#dcbd7e]' : 'text-[#A8A6A1]'}`}>
                                   +¥{choice.extraPrice}
                                 </span>
                               )}
@@ -488,8 +488,8 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                             aria-pressed={isSelected}
                             className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer flex items-center gap-1.5 ${
                               isSelected
-                                ? 'bg-neutral-950 text-white border-neutral-950 shadow-xs'
-                                : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100 hover:border-neutral-300'
+                                ? 'bg-[#001020] text-white border-[#001020] shadow-xs'
+                                : 'bg-[#FCFCFB] text-[#5A5854] border-[#E2E2DF] hover:bg-[#F6F6F4] hover:border-[#D3D1CB]'
                             }`}
                           >
                             {mode === 'both' && choice.imageUrl && (
@@ -499,7 +499,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                                 loading="lazy"
                                 decoding="async"
                                 className={`h-5 w-5 rounded-md object-cover shrink-0 ${
-                                  isSelected ? 'ring-1 ring-white/50' : 'ring-1 ring-neutral-200'
+                                  isSelected ? 'ring-1 ring-white/50' : 'ring-1 ring-[#E2E2DF]'
                                 }`}
                               />
                             )}
@@ -508,7 +508,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                             {Boolean(choice.extraPrice && choice.extraPrice > 0) && (
                               <span
                                 className={`text-[10px] font-bold ${
-                                  isSelected ? 'text-amber-300' : 'text-neutral-400'
+                                  isSelected ? 'text-[#dcbd7e]' : 'text-[#A8A6A1]'
                                 }`}
                               >
                                 +¥{choice.extraPrice}
@@ -527,8 +527,8 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
             {dish.preparationSelectable && (
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-neutral-900">出餐方式</span>
-                  <span className="text-[11px] text-neutral-400 font-normal">单选</span>
+                  <span className="font-bold text-[#111827]">出餐方式</span>
+                  <span className="text-[11px] text-[#A8A6A1] font-normal">单选</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {[
@@ -543,13 +543,13 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                         onClick={() => setSelectedOptions((prev) => ({ ...prev, 出餐方式: opt.label }))}
                         className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer flex items-center gap-1.5 ${
                           isSelected
-                            ? 'bg-neutral-950 text-white border-neutral-950 shadow-xs'
-                            : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100'
+                            ? 'bg-[#001020] text-white border-[#001020] shadow-xs'
+                            : 'bg-[#FCFCFB] text-[#5A5854] border-[#E2E2DF] hover:bg-[#F6F6F4]'
                         }`}
                       >
                         {isSelected && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
                         <span>{opt.label}</span>
-                        <span className={`text-[10px] ${isSelected ? 'text-white/70' : 'text-neutral-400'}`}>
+                        <span className={`text-[10px] ${isSelected ? 'text-white/70' : 'text-[#A8A6A1]'}`}>
                           {opt.hint}
                         </span>
                       </button>
@@ -563,8 +563,8 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
             {dish.spicinessOptions && dish.spicinessOptions.length > 0 && !dish.optionGroups?.some(g => g.name.includes('辣')) && (
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-neutral-900">辣度选择</span>
-                  <span className="text-[11px] text-neutral-400 font-normal">单选</span>
+                  <span className="font-bold text-[#111827]">辣度选择</span>
+                  <span className="text-[11px] text-[#A8A6A1] font-normal">单选</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {dish.spicinessOptions.map((opt) => {
@@ -578,8 +578,8 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                         }
                         className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer flex items-center gap-1.5 ${
                           isSelected
-                            ? 'bg-neutral-950 text-white border-neutral-950 shadow-xs'
-                            : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100'
+                            ? 'bg-[#001020] text-white border-[#001020] shadow-xs'
+                            : 'bg-[#FCFCFB] text-[#5A5854] border-[#E2E2DF] hover:bg-[#F6F6F4]'
                         }`}
                       >
                         {isSelected && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
@@ -595,8 +595,8 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
             {dish.flavorOptions && dish.flavorOptions.length > 0 && !dish.optionGroups?.some(g => g.name.includes('风味') || g.name.includes('口味')) && (
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-neutral-900">风味定制</span>
-                  <span className="text-[11px] text-neutral-400 font-normal">单选</span>
+                  <span className="font-bold text-[#111827]">风味定制</span>
+                  <span className="text-[11px] text-[#A8A6A1] font-normal">单选</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {dish.flavorOptions.map((opt) => {
@@ -611,8 +611,8 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                         }
                         className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer flex items-center gap-1.5 ${
                           isSelected
-                            ? 'bg-neutral-950 text-white border-neutral-950 shadow-xs'
-                            : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100'
+                            ? 'bg-[#001020] text-white border-[#001020] shadow-xs'
+                            : 'bg-[#FCFCFB] text-[#5A5854] border-[#E2E2DF] hover:bg-[#F6F6F4]'
                         }`}
                       >
                         {/* 口味专属图（文字+图片；无图则纯文本展示） */}
@@ -623,7 +623,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                             loading="lazy"
                             decoding="async"
                             className={`h-5 w-5 rounded-md object-cover shrink-0 ${
-                              isSelected ? 'ring-1 ring-white/50' : 'ring-1 ring-neutral-200'
+                              isSelected ? 'ring-1 ring-white/50' : 'ring-1 ring-[#E2E2DF]'
                             }`}
                           />
                         )}
@@ -637,10 +637,10 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
             )}
 
             {/* 7. 主厨快捷偏好备注 */}
-            <div className="space-y-2 pt-1 border-t border-neutral-100">
+            <div className="space-y-2 pt-1 border-t border-[#F6F6F4]">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-neutral-900">特别偏好备注</span>
-                <span className="text-[11px] text-neutral-400 font-normal">可多选</span>
+                <span className="font-bold text-[#111827]">特别偏好备注</span>
+                <span className="text-[11px] text-[#A8A6A1] font-normal">可多选</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {remarkPresets.map((preset) => {
@@ -653,8 +653,8 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                       aria-pressed={isChecked}
                       className={`px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer flex items-center gap-1 border ${
                         isChecked
-                          ? 'bg-neutral-950 text-white border-neutral-950 font-semibold shadow-xs'
-                          : 'bg-neutral-100 text-neutral-400 border-neutral-200 font-normal hover:bg-neutral-200/70 hover:text-neutral-500'
+                          ? 'bg-[#001020] text-white border-[#001020] font-semibold shadow-xs'
+                          : 'bg-[#F6F6F4] text-[#A8A6A1] border-[#E2E2DF] font-normal hover:bg-[#E2E2DF]/70 hover:text-[#8A9096]'
                       }`}
                     >
                       {remarkPresetImages?.[preset] && (
@@ -664,7 +664,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                           loading="lazy"
                           decoding="async"
                           className={`h-[18px] w-[18px] rounded object-cover shrink-0 ${
-                            isChecked ? 'ring-1 ring-white/50' : 'ring-1 ring-neutral-300/70'
+                            isChecked ? 'ring-1 ring-white/50' : 'ring-1 ring-[#D3D1CB]/70'
                           }`}
                         />
                       )}
@@ -678,16 +678,16 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
 
             {/* 超出配送范围提示条 */}
             {isOutOfRange && (
-              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center justify-between gap-2 text-xs text-amber-900">
+              <div className="p-3 rounded-xl bg-[#fdf6e3] border border-[#ecd9a8]/80 flex items-center justify-between gap-2 text-xs text-[#6b3900]">
                 <div className="flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                  <AlertCircle className="w-4 h-4 text-[#a85b00] shrink-0" />
                   <span>当前地址超出 {deliveryRadiusKm}km 外送范围</span>
                 </div>
                 {onSwitchToPickup && (
                   <button
                     type="button"
                     onClick={onSwitchToPickup}
-                    className="px-2 py-1 rounded-lg bg-amber-600 text-white font-semibold text-[11px] hover:bg-amber-700 transition cursor-pointer shrink-0"
+                    className="px-2 py-1 rounded-lg bg-[#a85b00] text-white font-semibold text-[11px] hover:bg-[#8f4d00] transition cursor-pointer shrink-0"
                   >
                     切为自提
                   </button>
@@ -697,25 +697,25 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
           </div>
 
           {/* 底部吸底操作栏：数量步进 + 总价 + 加入购物车 */}
-          <div className="sticky bottom-0 bg-white/95 backdrop-blur-md border-t border-neutral-100 px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3 shrink-0">
+          <div className="sticky bottom-0 bg-white/95 backdrop-blur-md border-t border-[#F6F6F4] px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3 shrink-0">
             {/* 数量加减步进器 */}
-            <div className="flex items-center border border-neutral-200 rounded-xl p-0.5 bg-neutral-50 shrink-0">
+            <div className="flex items-center border border-[#E2E2DF] rounded-xl p-0.5 bg-[#FCFCFB] shrink-0">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 disabled={quantity <= 1}
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-neutral-700 hover:bg-white active:bg-neutral-200 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-[#5A5854] hover:bg-white active:bg-[#E2E2DF] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
                 title="减少数量"
               >
                 <Minus className="w-3.5 h-3.5" />
               </button>
-              <span className="w-8 text-center font-bold text-sm text-neutral-900 tabular-nums select-none">
+              <span className="w-8 text-center font-bold text-sm text-[#111827] tabular-nums select-none">
                 {quantity}
               </span>
               <button
                 type="button"
                 onClick={() => setQuantity((q) => q + 1)}
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-neutral-700 hover:bg-white active:bg-neutral-200 transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-[#5A5854] hover:bg-white active:bg-[#E2E2DF] transition-colors cursor-pointer"
                 title="增加数量"
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -725,8 +725,8 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
             {/* 合计总价与结算加购主按钮 */}
             <div className="flex items-center gap-3 flex-1 justify-end min-w-0">
               <div className="flex flex-col text-right shrink-0">
-                <span className="text-[10px] text-neutral-400 font-medium">合计金额</span>
-                <span className="text-xl sm:text-2xl font-extrabold text-neutral-950 font-amount tabular-nums">
+                <span className="text-[10px] text-[#A8A6A1] font-medium">合计金额</span>
+                <span className="text-xl sm:text-2xl font-extrabold text-[#001020] font-amount tabular-nums">
                   ¥{(effectiveUnitPrice * quantity).toFixed(2)}
                 </span>
               </div>
@@ -738,15 +738,15 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                 disabled={storeSoldOut}
                 className={`flex-1 max-w-[170px] sm:max-w-[200px] h-11 text-white text-xs sm:text-sm font-semibold rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition-all ${
                   storeSoldOut
-                    ? 'bg-neutral-300 cursor-not-allowed'
-                    : 'bg-neutral-950 hover:bg-black active:scale-95 cursor-pointer'
+                    ? 'bg-[#D3D1CB] cursor-not-allowed'
+                    : 'bg-[#001020] hover:bg-black active:scale-95 cursor-pointer'
                 }`}
               >
                 {storeSoldOut ? (
                   <span>本店已售罄</span>
                 ) : (
                   <>
-                    <ShoppingBag className="w-4 h-4 text-amber-300" />
+                    <ShoppingBag className="w-4 h-4 text-[#dcbd7e]" />
                     <span>加入购物车</span>
                   </>
                 )}

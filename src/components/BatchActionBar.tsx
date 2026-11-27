@@ -33,7 +33,7 @@ export const BatchActionBar: React.FC<BatchActionBarProps> = ({
           transition={{ type: 'spring', damping: 25, stiffness: 350 }}
           className="fixed bottom-16 md:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-2xl"
         >
-          <div className="bg-white text-[#1a1c1b] px-4 sm:px-6 py-3.5 rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.12)] border border-[#e2e3e1] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="bg-white text-[#111827] px-4 sm:px-6 py-3.5 rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.12)] border border-[#e2e2df] flex flex-col sm:flex-row items-center justify-between gap-3">
             {/* Left Stats & Select All */}
             <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start flex-wrap">
               <motion.button
@@ -42,23 +42,23 @@ export const BatchActionBar: React.FC<BatchActionBarProps> = ({
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.92 }}
                 onClick={onToggleSelectAll}
-                className="flex items-center gap-2 text-xs font-bold text-[#1a1c1b] hover:bg-[#eaeae7] transition-colors cursor-pointer bg-[#f4f4f2] px-3 py-1.5 rounded-lg border border-[#e2e3e1]"
+                className="flex items-center gap-2 text-xs font-bold text-[#111827] hover:bg-[#e2e2df] transition-colors cursor-pointer bg-[#f7f7f5] px-3 py-1.5 rounded-lg border border-[#e2e2df]"
                 title={isAllSelected ? '取消全选所有菜品卡片' : '一键全选所有在售菜品卡片'}
               >
                 {isAllSelected ? (
                   <CheckSquare className="w-4 h-4 text-black" />
                 ) : (
-                  <Square className="w-4 h-4 text-neutral-400" />
+                  <Square className="w-4 h-4 text-[#A8A6A1]" />
                 )}
                 <span>{isAllSelected ? '取消全选' : '全选菜品'}</span>
               </motion.button>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#474741]">
+                <span className="text-xs text-[#5a5854]">
                   已选 <strong className="text-black text-sm font-black">{selectedCount}</strong> 款
                 </span>
-                <span className="text-[#e2e3e1]">|</span>
-                <span className="text-xs text-[#474741]">
+                <span className="text-[#e2e2df]">|</span>
+                <span className="text-xs text-[#5a5854]">
                   合计 <strong className="text-black text-sm font-black">¥{totalSelectedAmount.toFixed(2)}</strong>
                 </span>
               </div>
@@ -68,7 +68,7 @@ export const BatchActionBar: React.FC<BatchActionBarProps> = ({
                   type="button"
                   whileTap={{ scale: 0.9 }}
                   onClick={onClearSelection}
-                  className="text-[11px] text-[#787770] hover:text-black underline transition-colors cursor-pointer"
+                  className="text-[11px] text-[#71767b] hover:text-black underline transition-colors cursor-pointer"
                 >
                   清空
                 </motion.button>
@@ -82,7 +82,7 @@ export const BatchActionBar: React.FC<BatchActionBarProps> = ({
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.92 }}
                 onClick={onExitMultiSelect}
-                className="px-3 py-2 rounded-xl text-xs font-bold bg-[#f4f4f2] hover:bg-[#eaeae7] text-[#474741] hover:text-black border border-[#e2e3e1] transition-colors cursor-pointer flex items-center gap-1"
+                className="px-3 py-2 rounded-xl text-xs font-bold bg-[#f7f7f5] hover:bg-[#e2e2df] text-[#5a5854] hover:text-black border border-[#e2e2df] transition-colors cursor-pointer flex items-center gap-1"
               >
                 <X className="w-3.5 h-3.5" />
                 <span>退出多选</span>
@@ -96,8 +96,8 @@ export const BatchActionBar: React.FC<BatchActionBarProps> = ({
                 onClick={onBatchAddToCart}
                 className={`px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition cursor-pointer ${
                   selectedCount > 0
-                    ? 'bg-black text-white hover:bg-neutral-800 shadow-md'
-                    : 'bg-neutral-100 text-neutral-400 cursor-not-allowed border border-neutral-200'
+                    ? 'bg-black text-white hover:bg-[#37352F] shadow-md'
+                    : 'bg-[#F6F6F4] text-[#A8A6A1] cursor-not-allowed border border-[#E2E2DF]'
                 }`}
               >
                 <ShoppingBag className="w-4 h-4" />
