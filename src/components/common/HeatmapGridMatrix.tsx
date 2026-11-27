@@ -245,14 +245,14 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
   return (
     <div 
       id={id} 
-      className={`bg-white rounded-[4px] border border-[#e2e2df] shadow-2xs transition overflow-hidden ${className}`}
+      className={`bg-card-bg rounded-console border border-border-main transition overflow-hidden ${className}`}
     >
       {/* 头部标题与折叠切换栏 */}
-      <div className="p-3 sm:px-4 bg-[#fcfcfb] border-b border-[#efefed] flex items-center justify-between gap-3 flex-wrap">
+      <div className="p-3 sm:px-4 bg-page-bg border-b border-border-main flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2 flex-wrap">
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full" style={{ backgroundColor: themeStyle.activeAccent }} />
-            <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1">
+            <h4 className="font-headline-sm text-text-prominent font-bold flex items-center gap-1">
               <span>{title}</span>
               <span className={`px-1.5 py-0.2 rounded-[2px] text-[10px] tabular-nums font-medium ${themeStyle.badgeBg} ${themeStyle.badgeText} border ${themeStyle.badgeBorder}`}>
                 近 {daysCount} 天热力打卡
@@ -260,7 +260,7 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
             </h4>
           </div>
           {subtitle && (
-            <span className="text-[11px] text-[#71767b] hidden md:inline border-l border-[#e2e2df] pl-2">
+            <span className="text-[11px] text-text-muted hidden md:inline border-l border-border-main pl-2">
               {subtitle}
             </span>
           )}
@@ -268,10 +268,10 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
 
         <div className="flex items-center gap-2 sm:gap-3">
           {/* 活跃打卡天数统计 */}
-          <div className="hidden sm:flex items-center gap-2 text-[10.5px] text-[#71767b] tabular-nums">
-            <span>有效活跃: <strong className="text-[#37352f] font-semibold">{activeDaysCount}</strong> 天</span>
+          <div className="hidden sm:flex items-center gap-2 text-[10.5px] text-text-muted tabular-nums">
+            <span>有效活跃: <strong className="text-text-secondary font-semibold">{activeDaysCount}</strong> 天</span>
             <span>·</span>
-            <span>峰值: <strong className="text-[#37352f] font-semibold">{maxMetricValue}{metricUnit}</strong></span>
+            <span>峰值: <strong className="text-text-secondary font-semibold">{maxMetricValue}{metricUnit}</strong></span>
           </div>
 
           {/* 声触开关 */}
@@ -279,7 +279,7 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
             type="button"
             onClick={toggleSound}
             title={soundEnabled ? '声触反馈已开启（点击静音）' : '声触反馈已静音（点击开启）'}
-            className={`p-1 rounded-[3px] text-xs transition-colors cursor-pointer ${
+            className={`p-1 rounded-console text-xs transition-colors cursor-pointer ${
               soundEnabled
                 ? 'text-[#2b593f] bg-[#edf3ec] hover:bg-[#dff0e7]'
                 : 'text-[#9b9a97] hover:bg-[#efefed]'
@@ -311,7 +311,7 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
                 {gridWeeks.map((week, idx) => (
                   <div key={idx} className="w-[14px] text-center shrink-0">
                     {week.monthLabel && (
-                      <span className="whitespace-nowrap font-medium text-[#71767b]">{week.monthLabel}</span>
+                      <span className="whitespace-nowrap font-medium text-text-muted">{week.monthLabel}</span>
                     )}
                   </div>
                 ))}
@@ -375,7 +375,7 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
             {/* 动态悬浮/选中日期即时提示 */}
             <div className="flex items-center gap-2 min-w-0">
               {hoveredPoint || selectedDate ? (
-                <div className="flex items-center gap-2 flex-wrap animate-fade-in text-[#37352f]">
+                <div className="flex items-center gap-2 flex-wrap animate-fade-in text-text-secondary">
                   <span className="tabular-nums font-semibold px-1.5 py-0.5 bg-[#f6f6f4] rounded-[2px] text-[10px] text-[#1a1a17]">
                     {(hoveredPoint || data.find(d => d.date === selectedDate))?.date || selectedDate}
                   </span>
@@ -386,7 +386,7 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
                     {(hoveredPoint || data.find(d => d.date === selectedDate))?.value || 0} {metricUnit}
                   </span>
                   {(hoveredPoint || data.find(d => d.date === selectedDate))?.extraNote && (
-                    <span className="text-[#71767b] text-[10.5px]">
+                    <span className="text-text-muted text-[10.5px]">
                       ({(hoveredPoint || data.find(d => d.date === selectedDate))?.extraNote})
                     </span>
                   )}
@@ -405,7 +405,7 @@ export const HeatmapGridMatrix: React.FC<HeatmapGridMatrixProps> = ({
             </div>
 
             {/* 5 级色阶图例 (Legend) */}
-            <div className="flex items-center gap-1.5 text-[10px] text-[#71767b] shrink-0 tabular-nums">
+            <div className="flex items-center gap-1.5 text-[10px] text-text-muted shrink-0 tabular-nums">
               <span>{legendLabels[0]}</span>
               <div className="flex items-center gap-0.5">
                 {themeStyle.levelColors.map((colorClass, idx) => (

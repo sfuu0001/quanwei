@@ -318,51 +318,77 @@ export const MerchantMarketingHub: React.FC<MerchantMarketingHubProps> = ({ show
   });
 
   return (
-    <div id="merchant-marketing-hub" className="space-y-space-md text-text-prominent">
-      {/* 1. PageTopDeck —— 母版页头：图标底 + 标题 + 徽标三件套（LIVE / 版本号 / SYS_REF） */}
-      <div className="bg-card-bg rounded-console border border-border-main px-space-md py-space-md flex items-center justify-between gap-space-md flex-wrap">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-7 h-7 rounded-console bg-dark-container text-white flex items-center justify-center shrink-0">
-            <Sparkles className="w-3.5 h-3.5 text-accent-orange" />
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="font-headline-lg-mobile lg:font-headline-lg text-text-prominent uppercase tracking-tight font-bold">营销中心 · 促销优惠引擎</h1>
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-console bg-signal-live-surface border border-signal-live-border">
-                <span className="w-1.5 h-1.5 rounded-full animate-pulse bg-signal-live" />
+    <div id="merchant-marketing-hub" className="bg-page-bg rounded-console p-space-md space-y-space-md font-label-sm text-text-prominent">
+      {/* 0. 统一页头甲板 —— ConsoleTopDeck 同构（编号 19 复用侧栏 tabIndexMap） */}
+      <section className="w-full bg-card-bg px-space-md sm:px-space-lg py-space-md border border-border-main rounded-console">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+          <div className="flex flex-col gap-1 min-w-0">
+            <div className="flex items-center gap-space-sm flex-wrap">
+              <span className="font-label-micro font-bold tabular-nums px-1.5 py-1 rounded-console bg-dark-container text-white leading-none">19</span>
+              <h1 className="font-headline-lg-mobile lg:font-headline-lg text-text-prominent uppercase tracking-tight font-bold">营销活动</h1>
+              <div className="flex items-center gap-1.5 px-2 py-0.5 border rounded-console bg-signal-live-surface border-signal-live-border">
+                <span className="w-2 h-2 rounded-full animate-pulse bg-signal-live" />
                 <span className="font-label-micro uppercase font-bold tracking-wider text-signal-live-text">LIVE</span>
-              </span>
-              <span className="font-label-micro px-1.5 py-0.5 rounded-console bg-page-bg border border-border-main text-text-secondary uppercase font-bold">v2.5-MKT</span>
-              <span className="font-label-micro uppercase tracking-wider text-text-muted hidden sm:inline">SYS_REF: SZ04-MKT-ENGINE</span>
+              </div>
+              <span className="font-label-micro px-1.5 py-0.5 rounded-console bg-page-bg border border-border-main text-text-secondary uppercase">v2.5-MKT</span>
+              <span className="font-label-micro text-text-muted uppercase hidden sm:inline">SYS_REF: SZ04-MKT-ENGINE</span>
             </div>
-            <p className="font-label-sm text-text-body mt-0.5">
+            <p className="font-label-sm text-text-body tracking-normal">
               多阶梯自动满减 · 优惠券同享互斥矩阵 · 支付立减与风控兜底 —— 配置写入促销引擎，结算实时生效。
             </p>
           </div>
+
+          {/* 实时遥测胶囊组（只读派生自既有促销配置） */}
+          <div className="flex items-center gap-space-sm flex-wrap">
+            <div className="flex items-center gap-2 px-space-md py-1.5 border rounded-console bg-card-bg border-border-main">
+              <Sparkles className="w-3.5 h-3.5 shrink-0 text-slate-blue" strokeWidth={2} />
+              <div className="flex flex-col leading-none">
+                <span className="font-label-micro uppercase font-bold tracking-wider text-text-muted">COUPONS</span>
+                <span className="font-label-md font-bold mt-0.5 text-text-prominent">{logCoupons.length}</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 px-space-md py-1.5 border rounded-console bg-card-bg border-border-main">
+              <Flame className="w-3.5 h-3.5 shrink-0 text-slate-blue" strokeWidth={2} />
+              <div className="flex flex-col leading-none">
+                <span className="font-label-micro uppercase font-bold tracking-wider text-text-muted">ACTIVITY RULES</span>
+                <span className="font-label-md font-bold mt-0.5 text-text-prominent">{activityRules.length}</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 px-space-md py-1.5 border rounded-console bg-card-bg border-border-main">
+              <CreditCard className="w-3.5 h-3.5 shrink-0 text-slate-blue" strokeWidth={2} />
+              <div className="flex flex-col leading-none">
+                <span className="font-label-micro uppercase font-bold tracking-wider text-text-muted">PAY RULES</span>
+                <span className="font-label-md font-bold mt-0.5 text-text-prominent">{paymentRules.length}</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* 子页签 —— 母版筛选条形态：h-8 rounded-console，选中=暗色实底 */}
-        <div className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
-          {MKT_SUBTABS.map(({ id, label, icon: Icon }) => {
-            const selected = activeSubTab === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => handleSelectSubTab(id)}
-                className={`h-8 px-2.5 rounded-console font-label-micro font-bold uppercase tracking-wider whitespace-nowrap inline-flex items-center gap-1.5 border transition-colors cursor-pointer ${
-                  selected
-                    ? 'bg-dark-container text-white border-dark-container'
-                    : 'bg-card-bg text-text-secondary border-border-main hover:bg-page-bg hover:text-text-prominent'
-                }`}
-              >
-                <Icon className={`w-3.5 h-3.5 shrink-0 ${selected ? 'text-white' : 'text-text-muted'}`} />
-                <span>{label}</span>
-              </button>
-            );
-          })}
+        {/* 子页签 —— 动作子横带形态 */}
+        <div className="mt-space-md pt-space-sm flex flex-wrap items-center justify-between gap-space-sm bg-page-bg border border-border-main p-space-xs rounded-console">
+          <div className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
+            {MKT_SUBTABS.map(({ id, label, icon: Icon }) => {
+              const selected = activeSubTab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => handleSelectSubTab(id)}
+                  className={`h-8 px-2.5 rounded-console font-label-micro font-bold uppercase tracking-wider whitespace-nowrap inline-flex items-center gap-1.5 border transition-colors cursor-pointer ${
+                    selected
+                      ? 'bg-dark-container text-white border-dark-container shadow-console-1'
+                      : 'bg-card-bg text-text-secondary border-border-main hover:bg-page-bg hover:text-text-prominent'
+                  }`}
+                >
+                  <Icon className={`w-3.5 h-3.5 shrink-0 ${selected ? 'text-white' : 'text-text-muted'}`} />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </div>
+          <span className="font-label-micro text-text-muted uppercase hidden sm:inline">PROMO ENGINE · REALTIME APPLY</span>
         </div>
-      </div>
+      </section>
 
       {/* SUBTAB 1: 优惠券管理与精准定向发放 (MerchantCouponsView) */}
       {activeSubTab === 'coupons' && <MerchantCouponsView showToast={showToast} />}
@@ -706,7 +732,7 @@ export const MerchantMarketingHub: React.FC<MerchantMarketingHubProps> = ({ show
                 }
                 className={`px-3 py-1 rounded-console text-xs font-bold cursor-pointer transition border ${
                   stackingSettings.autoPickBestCombo
-                    ? 'bg-dark-container text-white border-[#1a4d88]'
+                    ? 'bg-dark-container text-white border-deck-info'
                     : 'bg-card-bg text-signal-sky-strong border-signal-sky-border'
                 }`}
               >
@@ -1175,7 +1201,7 @@ export const MerchantMarketingHub: React.FC<MerchantMarketingHubProps> = ({ show
       {/* MODAL: Create New Activity */}
       {isAddActivityOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-3 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto"
           onMouseDown={(e) => { if (e.target === e.currentTarget) setIsAddActivityOpen(false); }}
         >
           <div className="bg-card-bg w-full max-w-lg rounded-console border border-border-main shadow-console-2 overflow-hidden animate-in fade-in zoom-in-95 duration-fast my-6">

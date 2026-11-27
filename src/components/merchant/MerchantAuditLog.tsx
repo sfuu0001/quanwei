@@ -42,6 +42,16 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
   const [dateFilter, setDateFilter] = useState<DateFilterState>({ preset: 'all' });
   const dateRange = useMemo(() => resolveDateRange(dateFilter), [dateFilter]);
 
+  // 页头甲板遥测派生（只读统计，不改数据流）
+  const highRiskDeleteCount = useMemo(
+    () => logs.filter((l) => l.actionType === 'delete').length,
+    [logs]
+  );
+  const pendingReplayCount = useMemo(
+    () => outbox.filter((o) => o.status === 'queued').length,
+    [outbox]
+  );
+
   // Trigger Outbox Sync
   const handleSyncOutbox = () => {
     // 演示模式：isOnline 只是本地显示开关，不存在真实云端连接，不得谎称已上云。
@@ -180,40 +190,146 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
   }, [outbox]);
 
   return (
-    <div className="space-y-4 text-xs">
-      {/* 1. Top Online Status & Outbox Summary Banner */}
-      <div className="bg-white p-3 rounded-[3px] border border-[#e2e2df] flex items-center justify-between gap-3 flex-wrap shadow-2xs">
-        <div className="flex items-center gap-2.5">
-          <div
-            className={`w-8 h-8 rounded-[3px] flex items-center justify-center font-medium ${
-              isOnline ? 'bg-[#edf3ec] text-[#2b593f]' : 'bg-[#fdf6e3] text-[#a85b00]'
-            }`}
-          >
-            {isOnline ? <Wifi className="w-4 h-4" /> : <WifiOff className="w-4 h-4" />}
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h4 className="font-semibold text-sm text-[#37352f]">
-                {isOnline ? 'CloudBase 云端实时在线 (Online)' : '离线韧性工作模式 (Offline Outbox)'}
-              </h4>
-              <span
-                className={`text-[10px] tabular-nums px-1.5 py-0.2 rounded border font-medium ${
-                  isOnline
-                    ? 'bg-[#edf3ec] text-[#2b593f] border-[#c4dcbc]'
-                    : 'bg-[#fdf6e3] text-[#a85b00] border-[#f7e9c9]'
-                }`}
-              >
-                {isOnline ? '5G 专线畅通' : '本地优先暂存'}
+    <div className="bg-page-bg rounded-console p-space-md space-y-space-md font-label-sm text-text-prominent">
+      {/* 0. 统一页头甲板 —— 与「菜品沽清」ConsoleTopDeck 母版同构（MaterialView/HeldOrders/DataFallback 同款） */}
+      {/* 编号 18 复用侧栏 tabIndexMap；LIVE 用 signal-live 族（与页面 Before/After 卡同一绿色系） */}
+      <section className="w-full bg-card-bg px-space-md sm:px-space-lg py-space-md border border-border-main rounded-console">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+          {/* a. 标题块 */}
+          <div className="flex flex-col gap-1 min-w-0">
+            <div className="flex items-center gap-space-sm flex-wrap">
+              <span className="font-label-micro font-bold tabular-nums px-1.5 py-1 rounded-console bg-dark-container text-white leading-none">
+                18
+              </span>
+              <h1 className="font-headline-lg-mobile lg:font-headline-lg text-text-prominent uppercase tracking-tight font-bold">
+                操作审计
+              </h1>
+              {isOnline ? (
+                <div className="flex items-center gap-1.5 px-2 py-0.5 border rounded-console bg-signal-live-surface border-signal-live-border">
+                  <span className="w-2 h-2 rounded-full animate-pulse bg-signal-live" />
+                  <span className="font-label-micro uppercase font-bold tracking-wider text-signal-live-text">
+                    LIVE
+                  </span>
+                </div>
+              ) : (
+                <div className="flex items-center gap-1.5 px-2 py-0.5 border rounded-console bg-signal-critical-surface border-signal-critical-border">
+                  <span className="w-2 h-2 rounded-full animate-pulse bg-signal-critical" />
+                  <span className="font-label-micro uppercase font-bold tracking-wider text-signal-critical-text">
+                    OFFLINE
+                  </span>
+                </div>
+              )}
+              <span className="font-label-micro px-1.5 py-0.5 rounded-console bg-page-bg border border-border-main text-text-secondary uppercase">
+                AUDIT-V2
+              </span>
+              <span className="font-label-micro text-text-muted uppercase hidden sm:inline">
+                SYS_REF: AUDIT-TRAIL + WM_CLOUD_OUTBOX
               </span>
             </div>
-            <p className="text-[11px] text-[#71767b] font-normal">
+            <p className="font-label-sm text-text-body tracking-normal">
               所有改价、作废、折扣、配方修改均记录前后值快照 · 离线操作秒级重放
             </p>
           </div>
+
+          {/* b. 实时遥测胶囊组（ConsoleTopDeck TelemetryPill 同构：上下两行堆叠） */}
+          <div className="flex items-center gap-space-sm flex-wrap">
+            <div
+              className={`flex items-center gap-2 px-space-md py-1.5 border rounded-console ${
+                isOnline
+                  ? 'bg-card-bg border-border-main'
+                  : 'bg-signal-critical-surface border-signal-critical-border'
+              }`}
+            >
+              {isOnline ? (
+                <Wifi className="w-3.5 h-3.5 shrink-0 text-slate-blue" strokeWidth={2} />
+              ) : (
+                <WifiOff className="w-3.5 h-3.5 shrink-0 text-signal-critical" strokeWidth={2} />
+              )}
+              <div className="flex flex-col leading-none">
+                <span className="font-label-micro uppercase font-bold tracking-wider text-text-muted">
+                  CLOUD LINK
+                </span>
+                <span
+                  className={`font-label-md font-bold mt-0.5 ${
+                    isOnline ? 'text-text-prominent' : 'text-signal-critical-text'
+                  }`}
+                >
+                  {isOnline ? '在线' : '离线'}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 px-space-md py-1.5 border rounded-console bg-card-bg border-border-main">
+              <FileText className="w-3.5 h-3.5 shrink-0 text-slate-blue" strokeWidth={2} />
+              <div className="flex flex-col leading-none">
+                <span className="font-label-micro uppercase font-bold tracking-wider text-text-muted">
+                  AUDIT ENTRIES
+                </span>
+                <span className="font-label-md font-bold mt-0.5 text-text-prominent">
+                  {logs.length}
+                </span>
+              </div>
+            </div>
+
+            <div
+              className={`flex items-center gap-2 px-space-md py-1.5 border rounded-console ${
+                pendingReplayCount > 0
+                  ? 'bg-signal-critical-surface border-signal-critical-border'
+                  : 'bg-card-bg border-border-main'
+              }`}
+            >
+              <RotateCw
+                className={`w-3.5 h-3.5 shrink-0 ${
+                  pendingReplayCount > 0 ? 'text-signal-critical' : 'text-slate-blue'
+                }`}
+                strokeWidth={2}
+              />
+              <div className="flex flex-col leading-none">
+                <span className="font-label-micro uppercase font-bold tracking-wider text-text-muted">
+                  PENDING REPLAY
+                </span>
+                <span
+                  className={`font-label-md font-bold mt-0.5 ${
+                    pendingReplayCount > 0 ? 'text-signal-critical-text' : 'text-text-prominent'
+                  }`}
+                >
+                  {pendingReplayCount}
+                </span>
+              </div>
+            </div>
+
+            <div
+              className={`flex items-center gap-2 px-space-md py-1.5 border rounded-console ${
+                highRiskDeleteCount > 0
+                  ? 'bg-signal-critical-surface border-signal-critical-border'
+                  : 'bg-card-bg border-border-main'
+              }`}
+            >
+              <AlertTriangle
+                className={`w-3.5 h-3.5 shrink-0 ${
+                  highRiskDeleteCount > 0 ? 'text-signal-critical' : 'text-slate-blue'
+                }`}
+                strokeWidth={2}
+              />
+              <div className="flex flex-col leading-none">
+                <span className="font-label-micro uppercase font-bold tracking-wider text-text-muted">
+                  DELETIONS
+                </span>
+                <span
+                  className={`font-label-md font-bold mt-0.5 ${
+                    highRiskDeleteCount > 0 ? 'text-signal-critical-text' : 'text-text-prominent'
+                  }`}
+                >
+                  {highRiskDeleteCount}
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Network Toggle and Replay Button */}
-        <div className="flex items-center gap-2">
+        {/* c. 快速工具动作条（ConsoleTopDeck 同构：甲板内浅灰子横带） */}
+        <div className="mt-space-md pt-space-sm flex flex-wrap items-center justify-between gap-space-sm bg-page-bg border border-border-main p-space-xs rounded-console">
+          <div className="flex items-center gap-space-sm flex-wrap">
           <button
             type="button"
             onClick={() => {
@@ -224,21 +340,26 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
                   : '已模拟离线网络！本地操作将自动压入 Outbox 外发队列'
               );
             }}
-            className="px-3 py-1.5 bg-[#f6f6f4] hover:bg-[#e8e8e6] text-[#37352f] rounded-[3px] font-medium text-xs transition cursor-pointer border border-[#d3d1cb]"
+            className="h-8 px-space-md bg-card-bg hover:bg-page-bg border border-border-main text-text-secondary hover:text-text-prominent rounded-console font-medium text-xs transition-colors cursor-pointer flex items-center gap-1.5"
           >
-            切换为 {isOnline ? '离线模拟' : '恢复在线'}
+            <RotateCw className="w-3.5 h-3.5" />
+            <span>切换为 {isOnline ? '离线模拟' : '恢复在线'}</span>
           </button>
 
           <button
             type="button"
             onClick={handleSyncOutbox}
-            className="px-3.5 py-1.5 bg-[#2b593f] hover:bg-[#204430] text-white rounded-[3px] font-medium text-xs flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-98"
+            className="h-8 px-space-md bg-dark-container hover:bg-dark-container-hover text-white rounded-console border border-transparent font-medium text-xs flex items-center gap-1.5 cursor-pointer shadow-console-1 transition-colors active:scale-98"
           >
             <RotateCw className="w-3.5 h-3.5" />
-            <span>重放同步队列 ({outbox.filter((o) => o.status === 'queued').length})</span>
+            <span>重放同步队列 ({pendingReplayCount})</span>
           </button>
+          </div>
+          <span className="font-label-micro text-text-muted uppercase hidden sm:inline">
+            OUTBOX REPLAY · WM_CLOUD_OUTBOX
+          </span>
         </div>
-      </div>
+      </section>
 
       {/* 核心操作风控与外发热力矩阵 */}
       <HeatmapGridMatrix
@@ -262,15 +383,15 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
       />
 
       {/* 2. Sub-tab Controller */}
-      <div className="bg-white p-2.5 rounded-[3px] border border-[#e2e2df] flex items-center justify-between gap-2 flex-wrap shadow-2xs">
+      <div className="bg-card-bg p-2.5 rounded-console border border-border-main flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setActiveTab('audit')}
-            className={`px-3 py-1.5 rounded-[3px] font-medium text-xs transition cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-console font-medium text-xs transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'audit'
-                ? 'bg-[#37352f] text-white shadow-xs'
-                : 'bg-[#f6f6f4] text-[#5a5854] hover:bg-[#e8e8e6]'
+                ? 'bg-dark-container text-white shadow-console-1'
+                : 'bg-page-bg text-text-secondary hover:bg-[#EAEAE8]'
             }`}
           >
             <Shield className="w-3.5 h-3.5 text-[#2b593f]" />
@@ -283,10 +404,10 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
           <button
             type="button"
             onClick={() => setActiveTab('outbox')}
-            className={`px-3 py-1.5 rounded-[3px] font-medium text-xs transition cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-console font-medium text-xs transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'outbox'
-                ? 'bg-[#37352f] text-white shadow-xs'
-                : 'bg-[#f6f6f4] text-[#5a5854] hover:bg-[#e8e8e6]'
+                ? 'bg-dark-container text-white shadow-console-1'
+                : 'bg-page-bg text-text-secondary hover:bg-[#EAEAE8]'
             }`}
           >
             <Database className="w-3.5 h-3.5 text-[#1c5598]" />
@@ -314,8 +435,8 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
                 onClick={() => setFilterAction(f.id)}
                 className={`px-2 py-0.5 rounded-[2px] text-[11px] font-medium cursor-pointer ${
                   filterAction === f.id
-                    ? 'bg-[#37352f] text-white'
-                    : 'bg-[#efefed] text-[#5a5854] hover:bg-[#e2e2df]'
+                    ? 'bg-dark-container text-white'
+                    : 'bg-page-bg text-text-secondary hover:bg-[#E2E2DF]'
                 }`}
               >
                 {f.label}
@@ -327,13 +448,14 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
 
       {/* 3. Audit Logs Timeline / Table View */}
       {activeTab === 'audit' && (
-        <div className="bg-white rounded-[3px] border border-[#e2e2df] overflow-hidden shadow-2xs">
-          <div className="p-3 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center justify-between">
-            <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1.5">
-              <Shield className="w-3.5 h-3.5 text-[#2b593f]" />
-              <span>关键动作前后值对比审计 (Audit Value Differentials)</span>
-            </h4>
-            <span className="text-[10px] text-[#71767b] font-normal">不可篡改哈希存证 · 支持责任倒查</span>
+        <div className="bg-card-bg rounded-console border border-border-main overflow-hidden">
+          <div className="h-8 px-space-md bg-page-bg border-b border-border-main flex items-center justify-between gap-2">
+            <span className="font-label-micro uppercase font-bold tracking-wider text-text-muted flex items-center gap-1.5 min-w-0">
+              <Shield className="w-3.5 h-3.5 text-[#2b593f] shrink-0" />
+              <span className="text-text-prominent">关键动作前后值对比审计</span>
+              <span className="truncate font-medium">· AUDIT VALUE DIFFERENTIALS</span>
+            </span>
+            <span className="font-label-micro text-text-muted font-normal shrink-0">不可篡改哈希存证 · 支持责任倒查</span>
           </div>
 
           <div className="divide-y divide-[#efefed]">
@@ -402,25 +524,26 @@ export const MerchantAuditLog: React.FC<MerchantAuditLogProps> = ({ showToast })
 
       {/* 4. Outbox List View */}
       {activeTab === 'outbox' && (
-        <div className="bg-white rounded-[3px] border border-[#e2e2df] overflow-hidden shadow-2xs">
-          <div className="p-3 bg-[#f7f7f5] border-b border-[#e2e2df] flex items-center justify-between">
-            <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1.5">
-              <Database className="w-3.5 h-3.5 text-[#1c5598]" />
-              <span>离线外发队列明细 (LocalStorage: wm_cloud_outbox)</span>
-            </h4>
-            <span className="text-[10px] text-[#71767b] font-normal">签名内容哈希 · 保证数据不丢失</span>
+        <div className="bg-card-bg rounded-console border border-border-main overflow-hidden">
+          <div className="h-8 px-space-md bg-page-bg border-b border-border-main flex items-center justify-between gap-2">
+            <span className="font-label-micro uppercase font-bold tracking-wider text-text-muted flex items-center gap-1.5 min-w-0">
+              <Database className="w-3.5 h-3.5 text-[#1c5598] shrink-0" />
+              <span className="text-text-prominent">离线外发队列明细</span>
+              <span className="truncate font-medium">· LOCALSTORAGE: WM_CLOUD_OUTBOX</span>
+            </span>
+            <span className="font-label-micro text-text-muted font-normal shrink-0">签名内容哈希 · 保证数据不丢失</span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#e2e2df] bg-[#fcfcfb] text-[#71767b] text-[10.5px]">
-                  <th className="p-2.5 font-medium">时间 / 队列项ID</th>
-                  <th className="p-2.5 font-medium">动作类型 (Action)</th>
-                  <th className="p-2.5 font-medium">目标云集合 (Target)</th>
-                  <th className="p-2.5 font-medium">负载概要 (Payload)</th>
-                  <th className="p-2.5 font-medium">数据签名 (Sign)</th>
-                  <th className="p-2.5 font-medium">同步状态</th>
+                <tr className="border-b border-border-main bg-page-bg text-text-muted font-label-micro uppercase tracking-wider">
+                  <th className="p-2.5 font-bold">时间 / 队列项ID</th>
+                  <th className="p-2.5 font-bold">动作类型 (Action)</th>
+                  <th className="p-2.5 font-bold">目标云集合 (Target)</th>
+                  <th className="p-2.5 font-bold">负载概要 (Payload)</th>
+                  <th className="p-2.5 font-bold">数据签名 (Sign)</th>
+                  <th className="p-2.5 font-bold">同步状态</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#efefed]">

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, shrink-to-fit=no, viewport-fit=cover" />
+    <title>Context Fidelity Probe · mv</title>
+    <!-- 以下外链由 .verify/context-probe.mjs 自动提取自 index.html，禁止手工维护 -->
+    <link href="/fonts/fonts.css" rel="stylesheet">
+    <style>html,body{margin:0;padding:0;background:#f9f9f9}</style>
+  <style>body{margin:0}</style>
+</head>
+  <body>
+    <div id="root"></div>
+<iframe id="fMast" src="/deliverables/design-tokens/master/tile-master.html" style="width:1600px;height:1400px;border:0;position:fixed;right:0;top:0"></iframe>
+<script>
+const PROPS = ['fontSize','fontWeight','letterSpacing','lineHeight','color','backgroundColor','paddingTop','paddingRight','paddingBottom','paddingLeft','borderBottomWidth','borderBottomColor','borderRadius','gap','textTransform'];
+const ROLES = [
+  ['deck',       function(){return document.querySelector('#material-view > section')},       function(){return MF().querySelector('.deck')}],
+  ['title-h1',   function(){return document.querySelector('#material-view h1')},              function(){return MF().querySelector('.pg-title')}],
+  ['live-chip',  function(){return document.querySelector('#material-view section .bg-signal-live-surface')}, function(){return MF().querySelector('.live-chip')}],
+  ['live-dot',   function(){return document.querySelector('#material-view section .animate-pulse')},          function(){return MF().querySelector('.live-dot')}],
+  ['ver-chip',   function(){return document.querySelector('#material-view section span.bg-page-bg')},         function(){return MF().querySelector('.ver-chip')}],
+  ['sysref',     function(){return document.querySelector('#material-view section span.hidden')},             function(){return MF().querySelector('.sysref')}],
+  ['deck-desc',  function(){return document.querySelector('#material-view section p')},                       function(){return MF().querySelector('.deck-desc')}],
+  ['pill',       function(){return document.querySelector('#material-view section .gap-space-md > div:last-child > div')}, function(){return MF().querySelector('.pill')}],
+  ['pill-k',     function(){return PE('#material-view section .gap-space-md > div:last-child > div','.font-label-micro')}, function(){return MF().querySelector('.pill .k')}],
+  ['pill-v',     function(){return PE('#material-view section .gap-space-md > div:last-child > div','.font-label-md')},    function(){return MF().querySelector('.pill .v')}],
+  ['subband',    function(){return document.querySelector('#material-view section .pt-space-sm')},            function(){return MF().querySelector('.deck-actions')}],
+  ['iconbtn',    function(){return document.querySelector('#material-view section .w-8.h-8')},                function(){return MF().querySelector('.iconbtn')}],
+  ['kpi-card',   function(){return document.querySelector('#material-view .xl\\:grid-cols-3 > div')},       function(){return MF().querySelector('.kpi')}],
+  ['kpi-en',     function(){return PE('#material-view .xl\\:grid-cols-3 > div','.font-label-micro')},       function(){return MF().querySelector('.kpi .en')}],
+  ['kpi-cn',     function(){return PE('#material-view .xl\\:grid-cols-3 > div','.font-headline-sm')},       function(){return MF().querySelector('.kpi .cn')}],
+  ['kpi-badge',  function(){return PE('#material-view .xl\\:grid-cols-3 > div','span.bg-page-bg')},         function(){return MF().querySelector('.kpi .total-badge')}],
+  ['kpi-big',    function(){return PE('#material-view .xl\\:grid-cols-3 > div','.text-\\[32px\\]')},    function(){return MF().querySelector('.kpi .big')}],
+  ['kpi-track',  function(){return PE('#material-view .xl\\:grid-cols-3 > div','.h-2')},                    function(){return MF().querySelector('.kpi .prog')}],
+  ['meta-bar',   function(){return document.querySelector('#material-view .bg-page-bg.border-b')},           function(){return MF().querySelector('.pg-card-head')}],
+  ['tbl-th',     function(){return document.querySelector('#material-view th')},                             function(){return MF().querySelector('.tbl th')}]
+];
+function MF(){ var f = document.getElementById('fMast'); return f && f.contentDocument; }
+function PE(rs, s){ var r = document.querySelector(rs); return r && r.querySelector(s); }
+function dump(el, win){
+  if (!el) return 'NOT-FOUND';
+  var cs = win.getComputedStyle(el);
+  var o = {}; PROPS.forEach(function(k){ o[k] = cs[k]; }); return o;
+}
+window.__runDiff = function(){
+  var diffs = {}; var notFound = [];
+  var mastWin = document.getElementById('fMast').contentWindow;
+  if (!mastWin || !mastWin.document || !mastWin.document.querySelector('.deck')) return JSON.stringify({err:'MASTER-NOT-READY'});
+  ROLES.forEach(function(r){
+    var role = r[0], pf = r[1], mf = r[2];
+    var a = dump(pf(), window), b = dump(mf(), mastWin);
+    if (typeof a === 'string' || typeof b === 'string') { notFound.push(role + '[page:' + a + '/mast:' + b + ']'); return; }
+    var d = {};
+    PROPS.forEach(function(k){ if (a[k] !== b[k]) d[k] = a[k] + ' NEQ ' + b[k]; });
+    if (Object.keys(d).length) diffs[role] = d;
+  });
+  return JSON.stringify({ innerWidth: window.innerWidth, diffs: diffs, notFound: notFound }, null, 1);
+};
+setTimeout(function(){
+  var pre = document.createElement('pre');
+  pre.id = 'DIFFOUT';
+  pre.textContent = 'DIFF2-RESULT\n' + window.__runDiff();
+  document.body.appendChild(pre);
+}, 6000);
+</script>
+    <script type="module" src="/_ctxprobe-mv.tsx"></script>
+  </body>
+</html>

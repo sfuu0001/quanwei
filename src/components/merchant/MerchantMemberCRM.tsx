@@ -231,95 +231,125 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
   const totalRechargeCash = recharges.reduce((sum, r) => sum + r.rechargeAmount, 0);
 
   return (
-    <div className="space-y-4 max-w-[2000px] mx-auto pb-10">
-      {/* Header */}
-      <div className="bg-white rounded-[4px] border border-[#e2e2df] p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-[3px] bg-[#f7f7f5] border border-[#e2e2df] flex items-center justify-center shrink-0">
-              <Users className="w-4 h-4 text-[#37352f]" />
+    <div className="bg-page-bg rounded-console p-space-md space-y-space-md font-label-sm text-text-prominent">
+      {/* 0. 统一页头甲板 —— ConsoleTopDeck 同构（编号 20 复用侧栏 tabIndexMap） */}
+      <section className="w-full bg-card-bg px-space-md sm:px-space-lg py-space-md border border-border-main rounded-console">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+          <div className="flex flex-col gap-1 min-w-0">
+            <div className="flex items-center gap-space-sm flex-wrap">
+              <span className="font-label-micro font-bold tabular-nums px-1.5 py-1 rounded-console bg-dark-container text-white leading-none">20</span>
+              <h1 className="font-headline-lg-mobile lg:font-headline-lg text-text-prominent uppercase tracking-tight font-bold">会员储值</h1>
+              <div className="flex items-center gap-1.5 px-2 py-0.5 border rounded-console bg-signal-live-surface border-signal-live-border">
+                <span className="w-2 h-2 rounded-full animate-pulse bg-signal-live" />
+                <span className="font-label-micro uppercase font-bold tracking-wider text-signal-live-text">LIVE</span>
+              </div>
+              <span className="font-label-micro px-1.5 py-0.5 rounded-console bg-page-bg border border-border-main text-text-secondary uppercase">CRM-V2</span>
+              <span className="font-label-micro text-text-muted uppercase hidden sm:inline">SYS_REF: MEMBER-VAULT-CORE</span>
             </div>
-            <h2 className="font-headline-lg-mobile lg:font-headline-lg text-text-prominent uppercase tracking-tight font-bold">会员储值卡与积分资产中心</h2>
-            <span className="px-2 py-0.5 bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc] text-xs font-medium rounded-[3px]">
-              注册会员 {members.length} 人
-            </span>
+            <p className="font-label-sm text-text-body tracking-normal">
+              支持会员等级分层（白银/黄金/黑钻专属折扣）、储值卡充赠流水、积分抵扣与营销资产管理。
+            </p>
           </div>
-          <p className="text-xs text-[#71767b] mt-1">
-            支持会员等级分层（白银/黄金/黑钻专属折扣）、储值卡充赠流水、积分抵扣与营销资产管理。
-          </p>
+
+          {/* 实时遥测胶囊组（只读派生自既有会员台账） */}
+          <div className="flex items-center gap-space-sm flex-wrap">
+            <div className="flex items-center gap-2 px-space-md py-1.5 border rounded-console bg-card-bg border-border-main">
+              <Users className="w-3.5 h-3.5 shrink-0 text-slate-blue" strokeWidth={2} />
+              <div className="flex flex-col leading-none">
+                <span className="font-label-micro uppercase font-bold tracking-wider text-text-muted">MEMBERS</span>
+                <span className="font-label-md font-bold mt-0.5 text-text-prominent">{members.length}<small className="font-label-micro font-normal text-text-muted ml-1">人</small></span>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 px-space-md py-1.5 border rounded-console bg-signal-live-surface border-signal-live-border-strong">
+              <Users className="w-3.5 h-3.5 shrink-0 text-signal-live" strokeWidth={2} />
+              <div className="flex flex-col leading-none">
+                <span className="font-label-micro uppercase font-bold tracking-wider text-signal-live-strong">HIGH-TIER</span>
+                <span className="font-label-md font-bold mt-0.5 text-signal-live-text">{members.filter(m => m.tier === 'diamond' || m.tier === 'gold').length}</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 px-space-md py-1.5 border rounded-console bg-card-bg border-border-main">
+              <div className="flex flex-col leading-none">
+                <span className="font-label-micro uppercase font-bold tracking-wider text-text-muted">STORED BALANCE</span>
+                <span className="font-label-md font-bold mt-0.5 text-text-prominent">¥{totalMemberBalance.toFixed(0)}</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={handleExportMembers}
-            className="px-3 py-1.5 bg-[#f7f7f5] hover:bg-[#efefed] text-[#37352f] rounded-[3px] text-xs font-medium flex items-center gap-1.5 cursor-pointer border border-[#e2e2df] transition-colors shadow-2xs"
-          >
-            <Download className="w-3.5 h-3.5 text-[#71767b]" />
-            <span>导出会员报表</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setIsNewMemberModalOpen(true)}
-            className="px-3.5 py-1.5 bg-[#37352f] hover:bg-[#1a1a17] text-white rounded-[3px] text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>新增会员建档</span>
-          </button>
+        {/* 快速工具动作子横带（原 Header 按钮原样迁入，回调零改动） */}
+        <div className="mt-space-md pt-space-sm flex flex-wrap items-center justify-between gap-space-sm bg-page-bg border border-border-main p-space-xs rounded-console">
+          <div className="flex items-center gap-space-sm flex-wrap">
+            <button
+              type="button"
+              onClick={handleExportMembers}
+              className="h-8 px-space-md bg-card-bg hover:bg-page-bg text-text-secondary hover:text-text-prominent rounded-console border border-border-main text-xs font-medium flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>导出会员报表</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsNewMemberModalOpen(true)}
+              className="h-8 px-space-md bg-dark-container hover:bg-dark-container-hover text-white rounded-console border border-transparent text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-console-1 transition-colors"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>新增会员建档</span>
+            </button>
+          </div>
+          <span className="font-label-micro text-text-muted uppercase hidden sm:inline">TIER RULES · STORED-VALUE LEDGER</span>
         </div>
-      </div>
+      </section>
 
       {/* KPI Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-white p-3.5 sm:p-4 rounded-[4px] border border-[#e2e2df] shadow-2xs">
-          <span className="text-xs text-[#71767b] block">全店储值沉淀资金</span>
+        <div className="bg-card-bg p-3.5 sm:p-4 rounded-console border border-border-main">
+          <span className="text-xs text-text-muted block">全店储值沉淀资金</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-xs text-[#d9730d] font-semibold">¥</span>
-            <span className="text-xl sm:text-2xl font-semibold text-[#37352f] tabular-nums">{totalMemberBalance.toFixed(2)}</span>
+            <span className="text-xs text-signal-amber-strong font-semibold">¥</span>
+            <span className="font-headline-lg text-text-secondary font-bold tabular-nums">{totalMemberBalance.toFixed(2)}</span>
           </div>
         </div>
 
-        <div className="bg-white p-3.5 sm:p-4 rounded-[4px] border border-[#e2e2df] shadow-2xs">
-          <span className="text-xs text-[#71767b] block">本月累计充值实收</span>
+        <div className="bg-card-bg p-3.5 sm:p-4 rounded-console border border-border-main">
+          <span className="text-xs text-text-muted block">本月累计充值实收</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-xs text-[#2b593f] font-semibold">¥</span>
-            <span className="text-xl sm:text-2xl font-semibold text-[#2b593f] tabular-nums">{totalRechargeCash.toFixed(2)}</span>
+            <span className="text-xs text-signal-live-text font-semibold">¥</span>
+            <span className="font-headline-lg text-signal-live-text font-bold tabular-nums">{totalRechargeCash.toFixed(2)}</span>
           </div>
         </div>
 
-        <div className="bg-white p-3.5 sm:p-4 rounded-[4px] border border-[#e2e2df] shadow-2xs">
-          <span className="text-xs text-[#71767b] block">黑钻/黄金高净值会员</span>
+        <div className="bg-card-bg p-3.5 sm:p-4 rounded-console border border-border-main">
+          <span className="text-xs text-text-muted block">黑钻/黄金高净值会员</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-xl sm:text-2xl font-semibold text-[#37352f] tabular-nums">
+            <span className="font-headline-lg text-text-secondary font-bold tabular-nums">
               {members.filter(m => m.tier === 'diamond' || m.tier === 'gold').length}
             </span>
-            <span className="text-xs text-[#71767b]">位 (占比 {Math.round((members.filter(m => m.tier === 'diamond' || m.tier === 'gold').length / (members.length || 1)) * 100)}%)</span>
+            <span className="text-xs text-text-muted">位 (占比 {Math.round((members.filter(m => m.tier === 'diamond' || m.tier === 'gold').length / (members.length || 1)) * 100)}%)</span>
           </div>
         </div>
 
-        <div className="bg-white p-3.5 sm:p-4 rounded-[4px] border border-[#e2e2df] shadow-2xs">
-          <span className="text-xs text-[#71767b] block">会员积分总池</span>
+        <div className="bg-card-bg p-3.5 sm:p-4 rounded-console border border-border-main">
+          <span className="text-xs text-text-muted block">会员积分总池</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-xl sm:text-2xl font-semibold text-[#37352f] tabular-nums">
+            <span className="font-headline-lg text-text-secondary font-bold tabular-nums">
               {members.reduce((s, m) => s + m.points, 0).toLocaleString()}
             </span>
-            <span className="text-xs text-[#71767b]">分 (可抵 ¥{(members.reduce((s, m) => s + m.points, 0) / 100).toFixed(0)})</span>
+            <span className="text-xs text-text-muted">分 (可抵 ¥{(members.reduce((s, m) => s + m.points, 0) / 100).toFixed(0)})</span>
           </div>
         </div>
       </div>
 
       {/* Sub Tabs */}
-      <div className="bg-white rounded-[4px] border border-[#e2e2df] p-3.5 sm:p-4 space-y-4 shadow-2xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#efefed]">
+      <div className="bg-card-bg rounded-console border border-border-main p-3.5 sm:p-4 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border-main">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-nowrap max-w-full">
             <button
               type="button"
               onClick={() => setActiveTab('members')}
-              className={`px-3 py-1 text-xs font-medium rounded-full cursor-pointer whitespace-nowrap shrink-0 transition bg-white border ${
+              className={`px-3 py-1 text-xs font-medium rounded-console cursor-pointer whitespace-nowrap shrink-0 transition bg-card-bg border ${
                 activeTab === 'members'
-                  ? 'border-[#111827] text-[#111827] font-semibold shadow-2xs'
-                  : 'border-[#e2e2df] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
+                  ? 'bg-dark-container text-white border-transparent font-semibold shadow-console-1'
+                  : 'border-border-main text-text-body hover:text-text-prominent hover:border-border-main hover:bg-page-bg'
               }`}
             >
               会员档案名册 ({members.length})
@@ -327,10 +357,10 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
             <button
               type="button"
               onClick={() => setActiveTab('recharges')}
-              className={`px-3 py-1 text-xs font-medium rounded-full cursor-pointer whitespace-nowrap shrink-0 transition bg-white border ${
+              className={`px-3 py-1 text-xs font-medium rounded-console cursor-pointer whitespace-nowrap shrink-0 transition bg-card-bg border ${
                 activeTab === 'recharges'
-                  ? 'border-[#111827] text-[#111827] font-semibold shadow-2xs'
-                  : 'border-[#e2e2df] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
+                  ? 'bg-dark-container text-white border-transparent font-semibold shadow-console-1'
+                  : 'border-border-main text-text-body hover:text-text-prominent hover:border-border-main hover:bg-page-bg'
               }`}
             >
               储值充赠明细流水 ({recharges.length})
@@ -338,10 +368,10 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
             <button
               type="button"
               onClick={() => setActiveTab('rules')}
-              className={`px-3 py-1 text-xs font-medium rounded-full cursor-pointer whitespace-nowrap shrink-0 transition bg-white border ${
+              className={`px-3 py-1 text-xs font-medium rounded-console cursor-pointer whitespace-nowrap shrink-0 transition bg-card-bg border ${
                 activeTab === 'rules'
-                  ? 'border-[#111827] text-[#111827] font-semibold shadow-2xs'
-                  : 'border-[#e2e2df] text-[#5a5854] hover:text-[#111827] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
+                  ? 'bg-dark-container text-white border-transparent font-semibold shadow-console-1'
+                  : 'border-border-main text-text-body hover:text-text-prominent hover:border-border-main hover:bg-page-bg'
               }`}
             >
               等级折扣与充值规则配置
@@ -351,20 +381,20 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
           {activeTab === 'members' && (
             <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
               <div className="relative flex-1 sm:flex-initial">
-                <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#71767b]" />
+                <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-text-muted" />
                 <input
                   type="text"
                   placeholder="搜索卡号/手机号/姓名"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-8 pr-3 py-1.5 text-xs border border-[#e2e2df] bg-[#f7f7f5] rounded-[3px] focus:outline-none focus:border-[#37352f] w-full sm:w-48 text-[#37352f]"
+                  className="pl-8 pr-3 py-1.5 text-xs border border-border-main bg-page-bg rounded-console focus:outline-none focus:border-text-prominent w-full sm:w-48 text-text-secondary"
                 />
               </div>
 
               <select
                 value={selectedTier}
                 onChange={(e) => setSelectedTier(e.target.value)}
-                className="px-2.5 py-1.5 text-xs border border-[#e2e2df] rounded-[3px] bg-white text-[#37352f] shrink-0 focus:outline-none focus:border-[#37352f]"
+                className="px-2.5 py-1.5 text-xs border border-border-main rounded-console bg-card-bg text-text-secondary shrink-0 focus:outline-none focus:border-text-prominent"
               >
                 <option value="all">全部等级</option>
                 <option value="diamond">黑钻会员 (85折)</option>
@@ -384,20 +414,20 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
               {filteredMembers.map(m => (
                 <div
                   key={m.id}
-                  className="p-3 bg-white border border-[#e2e2df] rounded-[3px] space-y-2.5 shadow-2xs hover:border-[#37352f] transition-colors"
+                  className="p-3 bg-card-bg border border-border-main rounded-console space-y-2.5 hover:border-[#37352f] transition-colors"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="font-semibold text-sm text-[#37352f]">{m.name}</span>
-                        <span className={`px-1.5 py-0.2 rounded-[3px] text-[10px] font-medium border inline-flex items-center gap-0.5 ${
+                        <span className="font-headline-sm text-text-secondary font-bold">{m.name}</span>
+                        <span className={`px-1.5 py-0.2 rounded-console text-[10px] font-medium border inline-flex items-center gap-0.5 ${
                           m.tier === 'diamond'
-                            ? 'bg-[#37352f] text-white border-[#37352f]'
+                            ? 'bg-dark-container text-white border-[#37352f]'
                             : m.tier === 'gold'
-                            ? 'bg-[#fef3d6] text-[#d9730d] border-[#ecd9a8]'
+                            ? 'bg-signal-amber-bg text-signal-amber-strong border-signal-amber-border'
                             : m.tier === 'silver'
-                            ? 'bg-[#f7f7f5] text-[#37352f] border-[#e2e2df]'
-                            : 'bg-[#fcfcfb] text-[#71767b] border-[#e2e2df]'
+                            ? 'bg-page-bg text-text-secondary border-border-main'
+                            : 'bg-page-bg text-text-muted border-border-main'
                         }`}>
                           {m.tier === 'diamond' && '💎 '}
                           {m.tier === 'gold' && '🥇 '}
@@ -405,7 +435,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                           {m.tierName} · {Math.round(m.discountRate * 100)}折
                         </span>
                       </div>
-                      <div className="text-[11px] tabular-nums text-[#71767b] mt-0.5">
+                      <div className="text-[11px] tabular-nums text-text-muted mt-0.5">
                         卡号: {m.memberNo} · 手机: {m.phone}
                       </div>
                     </div>
@@ -413,34 +443,34 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                     <button
                       type="button"
                       onClick={() => handleOpenRecharge(m)}
-                      className="px-2.5 py-1 bg-[#f7f7f5] hover:bg-[#efefed] text-[#37352f] border border-[#e2e2df] rounded-[3px] text-xs font-medium cursor-pointer transition-colors shrink-0 shadow-2xs"
+                      className="px-2.5 py-1 bg-page-bg hover:bg-page-bg text-text-secondary border border-border-main rounded-console text-xs font-medium cursor-pointer transition-colors shrink-0"
                     >
                       充值 💳
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-4 gap-1.5 p-2 bg-[#fcfcfb] rounded-[3px] border border-[#efefed] text-center">
+                  <div className="grid grid-cols-4 gap-1.5 p-2 bg-page-bg rounded-console border border-[#efefed] text-center">
                     <div>
-                      <div className="text-[10px] text-[#71767b]">储值余额</div>
-                      <div className="font-semibold text-xs text-[#2b593f] tabular-nums mt-0.5">
+                      <div className="text-[10px] text-text-muted">储值余额</div>
+                      <div className="font-semibold text-xs text-signal-live-text tabular-nums mt-0.5">
                         ¥{m.balance.toFixed(0)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-[#71767b]">当前积分</div>
-                      <div className="tabular-nums text-xs text-[#37352f] font-medium mt-0.5">
+                      <div className="text-[10px] text-text-muted">当前积分</div>
+                      <div className="tabular-nums text-xs text-text-secondary font-medium mt-0.5">
                         {m.points}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-[#71767b]">累计消费</div>
-                      <div className="tabular-nums text-xs text-[#71767b] mt-0.5">
+                      <div className="text-[10px] text-text-muted">累计消费</div>
+                      <div className="tabular-nums text-xs text-text-muted mt-0.5">
                         ¥{m.totalSpent.toFixed(0)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-[#71767b]">最近光顾</div>
-                      <div className="text-[10px] text-[#71767b] truncate mt-0.5">
+                      <div className="text-[10px] text-text-muted">最近光顾</div>
+                      <div className="text-[10px] text-text-muted truncate mt-0.5">
                         {m.lastVisit}
                       </div>
                     </div>
@@ -452,7 +482,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
             {/* Desktop Table (>= md) */}
             <div className="hidden md:block overflow-x-auto -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
               <table className="w-full text-xs text-left min-w-[620px]">
-                <thead className="bg-[#fcfcfb] text-[#71767b] font-medium border-y border-[#e2e2df]">
+                <thead className="bg-page-bg text-text-muted font-medium border-y border-border-main">
                   <tr>
                     <th className="py-2.5 px-3 font-semibold">会员卡号 / 姓名</th>
                     <th className="py-2.5 px-3 font-semibold">手机号</th>
@@ -466,21 +496,21 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                 </thead>
                 <tbody className="divide-y divide-[#efefed]">
                   {filteredMembers.map(m => (
-                    <tr key={m.id} className="hover:bg-[#fcfcfb] transition-colors">
+                    <tr key={m.id} className="hover:bg-page-bg transition-colors">
                       <td className="py-3 px-3">
-                        <div className="font-semibold text-[#37352f]">{m.name}</div>
-                        <span className="text-[11px] tabular-nums text-[#71767b]">{m.memberNo}</span>
+                        <div className="font-semibold text-text-secondary">{m.name}</div>
+                        <span className="text-[11px] tabular-nums text-text-muted">{m.memberNo}</span>
                       </td>
-                      <td className="py-3 px-3 tabular-nums text-[#37352f]">{m.phone}</td>
+                      <td className="py-3 px-3 tabular-nums text-text-secondary">{m.phone}</td>
                       <td className="py-3 px-3">
-                        <span className={`px-2 py-0.5 rounded-[3px] text-[11px] font-medium border inline-flex items-center gap-1 ${
+                        <span className={`px-2 py-0.5 rounded-console text-[11px] font-medium border inline-flex items-center gap-1 ${
                           m.tier === 'diamond'
-                            ? 'bg-[#37352f] text-white border-[#37352f]'
+                            ? 'bg-dark-container text-white border-[#37352f]'
                             : m.tier === 'gold'
-                            ? 'bg-[#fef3d6] text-[#d9730d] border-[#ecd9a8]'
+                            ? 'bg-signal-amber-bg text-signal-amber-strong border-signal-amber-border'
                             : m.tier === 'silver'
-                            ? 'bg-[#f7f7f5] text-[#37352f] border-[#e2e2df]'
-                            : 'bg-[#fcfcfb] text-[#71767b] border-[#e2e2df]'
+                            ? 'bg-page-bg text-text-secondary border-border-main'
+                            : 'bg-page-bg text-text-muted border-border-main'
                         }`}>
                           {m.tier === 'diamond' && '💎 '}
                           {m.tier === 'gold' && '🥇 '}
@@ -488,21 +518,21 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                           {m.tierName} · {Math.round(m.discountRate * 100)}折
                         </span>
                       </td>
-                      <td className="py-3 px-3 text-right font-semibold text-[#2b593f] tabular-nums">
+                      <td className="py-3 px-3 text-right font-semibold text-signal-live-text tabular-nums">
                         ¥{m.balance.toFixed(2)}
                       </td>
-                      <td className="py-3 px-3 text-right tabular-nums text-[#37352f]">
+                      <td className="py-3 px-3 text-right tabular-nums text-text-secondary">
                         {m.points}
                       </td>
-                      <td className="py-3 px-3 text-right tabular-nums text-[#71767b]">
+                      <td className="py-3 px-3 text-right tabular-nums text-text-muted">
                         ¥{m.totalSpent.toFixed(2)}
                       </td>
-                      <td className="py-3 px-3 text-[#71767b]">{m.lastVisit}</td>
+                      <td className="py-3 px-3 text-text-muted">{m.lastVisit}</td>
                       <td className="py-3 px-3 text-right">
                         <button
                           type="button"
                           onClick={() => handleOpenRecharge(m)}
-                          className="px-2.5 py-1 bg-[#f7f7f5] hover:bg-[#efefed] text-[#37352f] border border-[#e2e2df] rounded-[3px] text-xs font-medium cursor-pointer transition-colors shadow-2xs"
+                          className="px-2.5 py-1 bg-page-bg hover:bg-page-bg text-text-secondary border border-border-main rounded-console text-xs font-medium cursor-pointer transition-colors"
                         >
                           充值赠送 💳
                         </button>
@@ -525,31 +555,31 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                 {filteredRecharges.map(r => (
                   <div
                     key={r.id}
-                    className="p-3 bg-white border border-[#e2e2df] rounded-[3px] space-y-2.5 shadow-2xs"
+                    className="p-3 bg-card-bg border border-border-main rounded-console space-y-2.5"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="font-semibold text-sm text-[#37352f]">{r.memberName}</div>
-                        <div className="text-[11px] tabular-nums text-[#71767b] mt-0.5">
-                          {r.phone} · <span className="text-[#71767b]">{r.recordNo}</span>
+                        <div className="font-headline-sm text-text-secondary font-bold">{r.memberName}</div>
+                        <div className="text-[11px] tabular-nums text-text-muted mt-0.5">
+                          {r.phone} · <span className="text-text-muted">{r.recordNo}</span>
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="font-semibold text-sm text-[#37352f] tabular-nums">
+                        <div className="font-headline-sm text-text-secondary font-bold tabular-nums">
                           到账 ¥{r.totalReceived.toFixed(2)}
                         </div>
-                        <div className="text-[10.5px] text-[#71767b]">
+                        <div className="text-[10.5px] text-text-muted">
                           实付 ¥{r.rechargeAmount.toFixed(0)} + 赠 ¥{r.bonusAmount.toFixed(0)}
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-1 border-t border-[#efefed] text-[11px]">
-                      <span className="px-2 py-0.5 bg-[#f7f7f5] border border-[#e2e2df] rounded-[3px] text-[10.5px] font-medium text-[#37352f]">
+                    <div className="flex items-center justify-between pt-1 border-t border-border-main text-[11px]">
+                      <span className="px-2 py-0.5 bg-page-bg border border-border-main rounded-console text-[10.5px] font-medium text-text-secondary">
                         {r.paymentMethod === 'wechat' ? '微信支付' : r.paymentMethod === 'alipay' ? '支付宝' : '现金/POS'}
                       </span>
-                      <span className="text-[#71767b]">经手: {r.operator}</span>
-                      <span className="text-[#71767b] tabular-nums text-[10px]">{r.timestamp}</span>
+                      <span className="text-text-muted">经手: {r.operator}</span>
+                      <span className="text-text-muted tabular-nums text-[10px]">{r.timestamp}</span>
                     </div>
                   </div>
                 ))}
@@ -558,7 +588,7 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
               {/* Desktop Table (>= md) */}
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-xs text-left min-w-[640px]">
-                  <thead className="bg-[#fcfcfb] text-[#71767b] font-medium border-y border-[#e2e2df]">
+                  <thead className="bg-page-bg text-text-muted font-medium border-y border-border-main">
                     <tr>
                       <th className="py-2.5 px-3 font-semibold">流水号</th>
                       <th className="py-2.5 px-3 font-semibold">会员姓名 / 手机号</th>
@@ -572,28 +602,28 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                   </thead>
                   <tbody className="divide-y divide-[#efefed]">
                     {filteredRecharges.map(r => (
-                      <tr key={r.id} className="hover:bg-[#fcfcfb] transition-colors">
-                        <td className="py-3 px-3 tabular-nums text-[#71767b]">{r.recordNo}</td>
+                      <tr key={r.id} className="hover:bg-page-bg transition-colors">
+                        <td className="py-3 px-3 tabular-nums text-text-muted">{r.recordNo}</td>
                         <td className="py-3 px-3">
-                          <div className="font-semibold text-[#37352f]">{r.memberName}</div>
-                          <span className="text-[11px] tabular-nums text-[#71767b]">{r.phone}</span>
+                          <div className="font-semibold text-text-secondary">{r.memberName}</div>
+                          <span className="text-[11px] tabular-nums text-text-muted">{r.phone}</span>
                         </td>
-                        <td className="py-3 px-3 text-right font-semibold text-[#2b593f] tabular-nums">
+                        <td className="py-3 px-3 text-right font-semibold text-signal-live-text tabular-nums">
                           ¥{r.rechargeAmount.toFixed(2)}
                         </td>
-                        <td className="py-3 px-3 text-right text-[#d9730d] font-medium tabular-nums">
+                        <td className="py-3 px-3 text-right text-signal-amber-strong font-medium tabular-nums">
                           +¥{r.bonusAmount.toFixed(2)}
                         </td>
-                        <td className="py-3 px-3 text-right font-semibold text-[#37352f] tabular-nums">
+                        <td className="py-3 px-3 text-right font-semibold text-text-secondary tabular-nums">
                           ¥{r.totalReceived.toFixed(2)}
                         </td>
                         <td className="py-3 px-3">
-                          <span className="px-2 py-0.5 bg-[#f7f7f5] border border-[#e2e2df] rounded-[3px] text-[11px] font-medium text-[#37352f]">
+                          <span className="px-2 py-0.5 bg-page-bg border border-border-main rounded-console text-[11px] font-medium text-text-secondary">
                             {r.paymentMethod === 'wechat' ? '微信支付' : r.paymentMethod === 'alipay' ? '支付宝' : '现金/POS'}
                           </span>
                         </td>
-                        <td className="py-3 px-3 text-[#71767b]">{r.operator}</td>
-                        <td className="py-3 px-3 text-[#71767b] tabular-nums">{r.timestamp}</td>
+                        <td className="py-3 px-3 text-text-muted">{r.operator}</td>
+                        <td className="py-3 px-3 text-text-muted tabular-nums">{r.timestamp}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -607,52 +637,52 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
         {activeTab === 'rules' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-1">
             {/* Tier Rules */}
-            <div className="border border-[#e2e2df] rounded-[4px] p-4 bg-[#fcfcfb] shadow-2xs">
-              <h4 className="font-semibold text-sm text-[#37352f] mb-3 flex items-center gap-1.5">
-                <Award className="w-4 h-4 text-[#d9730d]" />
+            <div className="border border-border-main rounded-console p-4 bg-page-bg">
+              <h4 className="font-headline-sm text-text-secondary font-bold mb-3 flex items-center gap-1.5">
+                <Award className="w-4 h-4 text-signal-amber-strong" />
                 <span>会员等级成长与专属权益矩阵</span>
               </h4>
 
               <div className="space-y-2.5 text-xs">
-                <div className="p-3 bg-white rounded-[3px] border border-[#e2e2df] flex items-center justify-between shadow-2xs">
+                <div className="p-3 bg-card-bg rounded-console border border-border-main flex items-center justify-between">
                   <div>
-                    <span className="font-semibold text-[#37352f] block">💎 黑钻会员 (Diamond)</span>
-                    <span className="text-[11px] text-[#71767b]">门槛：累计消费满 ¥3,000</span>
+                    <span className="font-semibold text-text-secondary block">💎 黑钻会员 (Diamond)</span>
+                    <span className="text-[11px] text-text-muted">门槛：累计消费满 ¥3,000</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-sm font-semibold text-[#d9730d]">全场 8.5 折</span>
-                    <span className="text-[10px] text-[#71767b] block">消费双倍积分</span>
+                    <span className="text-sm font-semibold text-signal-amber-strong">全场 8.5 折</span>
+                    <span className="text-[10px] text-text-muted block">消费双倍积分</span>
                   </div>
                 </div>
 
-                <div className="p-3 bg-white rounded-[3px] border border-[#e2e2df] flex items-center justify-between shadow-2xs">
+                <div className="p-3 bg-card-bg rounded-console border border-border-main flex items-center justify-between">
                   <div>
-                    <span className="font-semibold text-[#37352f] block">🥇 黄金会员 (Gold)</span>
-                    <span className="text-[11px] text-[#71767b]">门槛：累计消费满 ¥1,500</span>
+                    <span className="font-semibold text-text-secondary block">🥇 黄金会员 (Gold)</span>
+                    <span className="text-[11px] text-text-muted">门槛：累计消费满 ¥1,500</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-sm font-semibold text-[#d9730d]">全场 9.0 折</span>
-                    <span className="text-[10px] text-[#71767b] block">消费 1.5 倍积分</span>
+                    <span className="text-sm font-semibold text-signal-amber-strong">全场 9.0 折</span>
+                    <span className="text-[10px] text-text-muted block">消费 1.5 倍积分</span>
                   </div>
                 </div>
 
-                <div className="p-3 bg-white rounded-[3px] border border-[#e2e2df] flex items-center justify-between shadow-2xs">
+                <div className="p-3 bg-card-bg rounded-console border border-border-main flex items-center justify-between">
                   <div>
-                    <span className="font-semibold text-[#37352f] block">🥈 白银会员 (Silver)</span>
-                    <span className="text-[11px] text-[#71767b]">门槛：累计消费满 ¥500</span>
+                    <span className="font-semibold text-text-secondary block">🥈 白银会员 (Silver)</span>
+                    <span className="text-[11px] text-text-muted">门槛：累计消费满 ¥500</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-sm font-semibold text-[#37352f]">全场 9.5 折</span>
-                    <span className="text-[10px] text-[#71767b] block">每月赠 10 元代金券</span>
+                    <span className="text-sm font-semibold text-text-secondary">全场 9.5 折</span>
+                    <span className="text-[10px] text-text-muted block">每月赠 10 元代金券</span>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Popular Recharge Packages */}
-            <div className="border border-[#e2e2df] rounded-[4px] p-4 bg-[#fcfcfb] shadow-2xs">
-              <h4 className="font-semibold text-sm text-[#37352f] mb-3 flex items-center gap-1.5">
-                <Gift className="w-4 h-4 text-[#2b593f]" />
+            <div className="border border-border-main rounded-console p-4 bg-page-bg">
+              <h4 className="font-headline-sm text-text-secondary font-bold mb-3 flex items-center gap-1.5">
+                <Gift className="w-4 h-4 text-signal-live-text" />
                 <span>热门储值充赠活动配置</span>
               </h4>
 
@@ -662,14 +692,14 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                   { pay: 500, gift: 100, tag: '最划算 / 畅销' },
                   { pay: 1000, gift: 250, tag: 'VIP 专属赠礼' }
                 ].map((pkg, idx) => (
-                  <div key={idx} className="p-3 bg-white rounded-[3px] border border-[#e2e2df] flex items-center justify-between shadow-2xs">
+                  <div key={idx} className="p-3 bg-card-bg rounded-console border border-border-main flex items-center justify-between">
                     <div>
-                      <div className="font-semibold text-sm text-[#37352f]">
-                        充值 ¥{pkg.pay} <span className="text-[#d9730d]">赠送 ¥{pkg.gift}</span>
+                      <div className="font-headline-sm text-text-secondary font-bold">
+                        充值 ¥{pkg.pay} <span className="text-signal-amber-strong">赠送 ¥{pkg.gift}</span>
                       </div>
-                      <span className="text-[11px] text-[#71767b]">实际到账 ¥{pkg.pay + pkg.gift}（综合折扣 8.7 折）</span>
+                      <span className="text-[11px] text-text-muted">实际到账 ¥{pkg.pay + pkg.gift}（综合折扣 8.7 折）</span>
                     </div>
-                    <span className="px-2 py-0.5 bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc] rounded-[3px] text-[11px] font-medium">
+                    <span className="px-2 py-0.5 bg-signal-live-surface text-signal-live-text border border-signal-live-border rounded-console text-[11px] font-medium">
                       {pkg.tag}
                     </span>
                   </div>
@@ -683,29 +713,29 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
       {/* Recharge Modal */}
       {isRechargeModalOpen && targetMember && (
         <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-50 animate-in fade-in duration-fast">
-          <div className="bg-white rounded-[4px] border border-[#e2e2df] shadow-2xs w-full max-w-md p-4 sm:p-5 text-[#37352f] max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-[#efefed] mb-4">
-              <h3 className="font-semibold text-base text-[#37352f]">会员储值卡充值</h3>
+          <div className="bg-card-bg rounded-console border border-border-main w-full max-w-md p-4 sm:p-5 text-text-secondary max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-border-main mb-4">
+              <h3 className="font-semibold text-base text-text-secondary">会员储值卡充值</h3>
               <button
                 type="button"
                 onClick={() => setIsRechargeModalOpen(false)}
-                className="text-[#71767b] hover:text-[#37352f] p-1 cursor-pointer rounded-[3px]"
+                className="text-text-muted hover:text-text-secondary p-1 cursor-pointer rounded-console"
               >
                 ✕
               </button>
             </div>
 
-            <div className="bg-[#fcfcfb] p-3 rounded-[3px] border border-[#e2e2df] mb-4 text-xs">
+            <div className="bg-page-bg p-3 rounded-console border border-border-main mb-4 text-xs">
               <div className="flex justify-between font-semibold text-sm mb-1">
                 <span>{targetMember.name} ({targetMember.phone})</span>
-                <span className="text-[#2b593f] tabular-nums">余额 ¥{targetMember.balance.toFixed(2)}</span>
+                <span className="text-signal-live-text tabular-nums">余额 ¥{targetMember.balance.toFixed(2)}</span>
               </div>
-              <span className="text-[#71767b]">等级：{targetMember.tierName}（享受 {Math.round(targetMember.discountRate * 100)} 折）</span>
+              <span className="text-text-muted">等级：{targetMember.tierName}（享受 {Math.round(targetMember.discountRate * 100)} 折）</span>
             </div>
 
             <form onSubmit={handleConfirmRecharge} className="space-y-3.5 text-xs">
               <div>
-                <label className="block text-[#71767b] mb-1 font-medium">快速快捷充值方案</label>
+                <label className="block text-text-muted mb-1 font-medium">快速快捷充值方案</label>
                 <div className="grid grid-cols-3 gap-2">
                   {[
                     { pay: 200, bonus: 30 },
@@ -719,10 +749,10 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                         setRechargeAmount(p.pay);
                         setBonusAmount(p.bonus);
                       }}
-                      className={`p-2 rounded-[3px] border text-center cursor-pointer transition-colors ${
+                      className={`p-2 rounded-console border text-center cursor-pointer transition-colors ${
                         rechargeAmount === p.pay && bonusAmount === p.bonus
-                          ? 'bg-[#37352f] text-white border-[#37352f]'
-                          : 'bg-[#fcfcfb] border-[#e2e2df] hover:bg-[#efefed] text-[#37352f]'
+                          ? 'bg-dark-container text-white border-[#37352f]'
+                          : 'bg-page-bg border-border-main hover:bg-page-bg text-text-secondary'
                       }`}
                     >
                       <div className="font-semibold text-sm tabular-nums">¥{p.pay}</div>
@@ -734,31 +764,31 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[#71767b] mb-1 font-medium">实收金额 (元)</label>
+                  <label className="block text-text-muted mb-1 font-medium">实收金额 (元)</label>
                   <input
                     type="number"
                     min="1"
                     value={rechargeAmount}
                     onChange={(e) => setRechargeAmount(parseFloat(e.target.value) || 0)}
-                    className="w-full px-3 py-1.5 border border-[#e2e2df] bg-[#fcfcfb] rounded-[3px] focus:outline-none focus:border-[#37352f] font-semibold text-[#37352f] tabular-nums"
+                    className="w-full px-3 py-1.5 border border-border-main bg-page-bg rounded-console focus:outline-none focus:border-text-prominent font-semibold text-text-secondary tabular-nums"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[#71767b] mb-1 font-medium">赠送金额 (元)</label>
+                  <label className="block text-text-muted mb-1 font-medium">赠送金额 (元)</label>
                   <input
                     type="number"
                     min="0"
                     value={bonusAmount}
                     onChange={(e) => setBonusAmount(parseFloat(e.target.value) || 0)}
-                    className="w-full px-3 py-1.5 border border-[#e2e2df] bg-[#fcfcfb] rounded-[3px] focus:outline-none focus:border-[#37352f] text-[#d9730d] font-semibold tabular-nums"
+                    className="w-full px-3 py-1.5 border border-border-main bg-page-bg rounded-console focus:outline-none focus:border-text-prominent text-signal-amber-strong font-semibold tabular-nums"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[#71767b] mb-1 font-medium">收款渠道</label>
+                <label className="block text-text-muted mb-1 font-medium">收款渠道</label>
                 <div className="grid grid-cols-3 gap-2">
                   {[
                     { id: 'wechat', label: '微信支付' },
@@ -769,10 +799,10 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                       key={m.id}
                       type="button"
                       onClick={() => setPaymentMethod(m.id as any)}
-                      className={`py-1.5 rounded-[3px] border text-center cursor-pointer transition-colors text-xs ${
+                      className={`py-1.5 rounded-console border text-center cursor-pointer transition-colors text-xs ${
                         paymentMethod === m.id
-                          ? 'bg-[#37352f] text-white border-[#37352f] font-medium'
-                          : 'bg-[#fcfcfb] border-[#e2e2df] hover:bg-[#efefed] text-[#37352f]'
+                          ? 'bg-dark-container text-white border-[#37352f] font-medium'
+                          : 'bg-page-bg border-border-main hover:bg-page-bg text-text-secondary'
                       }`}
                     >
                       {m.label}
@@ -781,22 +811,22 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                 </div>
               </div>
 
-              <div className="pt-2 bg-[#fef3d6]/30 p-2.5 rounded-[3px] border border-[#ecd9a8] text-[#37352f] flex justify-between items-center font-medium">
+              <div className="pt-2 bg-signal-amber-bg/40 p-2.5 rounded-console border border-signal-amber-border text-text-secondary flex justify-between items-center font-medium">
                 <span>实际到账总额：</span>
-                <span className="text-base font-semibold tabular-nums text-[#2b593f]">¥{(rechargeAmount + bonusAmount).toFixed(2)}</span>
+                <span className="text-base font-semibold tabular-nums text-signal-live-text">¥{(rechargeAmount + bonusAmount).toFixed(2)}</span>
               </div>
 
-              <div className="pt-3 border-t border-[#efefed] flex items-center justify-end gap-2">
+              <div className="pt-3 border-t border-border-main flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setIsRechargeModalOpen(false)}
-                  className="px-3 py-1.5 text-[#71767b] hover:text-[#37352f] rounded-[3px] cursor-pointer"
+                  className="px-3 py-1.5 text-text-muted hover:text-text-secondary rounded-console cursor-pointer"
                 >
                   取消
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-[#37352f] hover:bg-[#1a1a17] text-white rounded-[3px] font-medium cursor-pointer shadow-2xs transition-colors"
+                  className="px-4 py-1.5 bg-dark-container hover:bg-dark-container-hover text-white rounded-console font-medium cursor-pointer transition-colors"
                 >
                   确认收款入账
                 </button>
@@ -809,13 +839,13 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
       {/* New Member Registration Modal */}
       {isNewMemberModalOpen && (
         <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-50 animate-in fade-in duration-fast">
-          <div className="bg-white rounded-[4px] border border-[#e2e2df] shadow-2xs w-full max-w-md p-4 sm:p-5 text-[#37352f] max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-[#efefed] mb-4">
-              <h3 className="font-semibold text-base text-[#37352f]">新增会员登记</h3>
+          <div className="bg-card-bg rounded-console border border-border-main w-full max-w-md p-4 sm:p-5 text-text-secondary max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-border-main mb-4">
+              <h3 className="font-semibold text-base text-text-secondary">新增会员登记</h3>
               <button
                 type="button"
                 onClick={() => setIsNewMemberModalOpen(false)}
-                className="text-[#71767b] hover:text-[#37352f] p-1 cursor-pointer rounded-[3px]"
+                className="text-text-muted hover:text-text-secondary p-1 cursor-pointer rounded-console"
               >
                 ✕
               </button>
@@ -823,35 +853,35 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
 
             <form onSubmit={handleCreateMember} className="space-y-3.5 text-xs">
               <div>
-                <label className="block text-[#71767b] mb-1 font-medium">会员姓名</label>
+                <label className="block text-text-muted mb-1 font-medium">会员姓名</label>
                 <input
                   type="text"
                   placeholder="如: 王建国"
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  className="w-full px-3 py-1.5 border border-[#e2e2df] bg-[#fcfcfb] rounded-[3px] focus:outline-none focus:border-[#37352f] text-[#37352f]"
+                  className="w-full px-3 py-1.5 border border-border-main bg-page-bg rounded-console focus:outline-none focus:border-text-prominent text-text-secondary"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-[#71767b] mb-1 font-medium">手机号码</label>
+                <label className="block text-text-muted mb-1 font-medium">手机号码</label>
                 <input
                   type="tel"
                   placeholder="如: 13812345678"
                   value={newPhone}
                   onChange={(e) => setNewPhone(e.target.value)}
-                  className="w-full px-3 py-1.5 border border-[#e2e2df] bg-[#fcfcfb] rounded-[3px] focus:outline-none focus:border-[#37352f] tabular-nums text-[#37352f]"
+                  className="w-full px-3 py-1.5 border border-border-main bg-page-bg rounded-console focus:outline-none focus:border-text-prominent tabular-nums text-text-secondary"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-[#71767b] mb-1 font-medium">初始会员等级</label>
+                <label className="block text-text-muted mb-1 font-medium">初始会员等级</label>
                 <select
                   value={newTier}
                   onChange={(e) => setNewTier(e.target.value as MemberTier)}
-                  className="w-full px-3 py-1.5 border border-[#e2e2df] rounded-[3px] bg-white text-[#37352f] focus:outline-none focus:border-[#37352f]"
+                  className="w-full px-3 py-1.5 border border-border-main rounded-console bg-card-bg text-text-secondary focus:outline-none focus:border-text-prominent"
                 >
                   <option value="regular">大众会员 (无折扣)</option>
                   <option value="silver">白银会员 (9.5折)</option>
@@ -860,17 +890,17 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
                 </select>
               </div>
 
-              <div className="pt-3 border-t border-[#efefed] flex items-center justify-end gap-2">
+              <div className="pt-3 border-t border-border-main flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setIsNewMemberModalOpen(false)}
-                  className="px-3 py-1.5 text-[#71767b] hover:text-[#37352f] rounded-[3px] cursor-pointer"
+                  className="px-3 py-1.5 text-text-muted hover:text-text-secondary rounded-console cursor-pointer"
                 >
                   取消
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-[#37352f] hover:bg-[#1a1a17] text-white rounded-[3px] font-medium cursor-pointer shadow-2xs transition-colors"
+                  className="px-4 py-1.5 bg-dark-container hover:bg-dark-container-hover text-white rounded-console font-medium cursor-pointer transition-colors"
                 >
                   保存并开卡
                 </button>

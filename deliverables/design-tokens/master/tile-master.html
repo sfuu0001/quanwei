@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>母版语义 · 商家端界面甲板（视觉 ↔ 代码逐状态对照）</title>
+<!-- 经 vite dev server 打开时可加载同源字体（file:// 直开则回退系统字体） -->
+<link rel="stylesheet" href="/fonts/fonts.css" />
+<style>
+/* ============================================================
+   母版语义 · 2026-11-27 v2（沿用截图三页的权威设计甲板）
+   数据来源：本轮直接读取源码（非旧文档转录）
+   · 甲板结构：menu-console/ConsoleTopDeck.tsx L188-230 +
+     MaterialView.tsx L962-980（原料库存控制台）+ MerchantHeldOrders.tsx L230-240
+   · 页面根/卡片/表格：MaterialView 同构
+   · 渲染字号：src/index.css L1646-1676 视力提升层（written→rendered）
+   · 令牌真值：src/index.css @theme L226-330 逐行核对
+   · 磁贴语义：MerchantSidebar.tsx L1068-1318（编号体系来源）
+   ============================================================ */
+:root {
+  /* 工作台令牌（index.css @theme 实测值） */
+  --w-page:#f7f7f5; --w-card:#FFFFFF; --w-line:#E5E5E5; --w-dark:#111111; --w-dark-hover:#000000;
+  --w-prominent:#000000; --w-secondary:#303030; --w-body:#545454; --w-muted:#888888;
+  --w-live:#2B593F; --w-live-strong:#244C35; --w-live-surface:#EDF3EC; --w-live-border:#C4DCBC; --w-live-border-strong:#A3C79A;
+  --w-crit:#ba1a1a; --w-crit-text:#a01616; --w-crit-surface:#fdf0ef; --w-crit-border:#e5aba6;
+  --w-slate:#555555; --w-hairline:#E2E2DF;
+  /* 磁贴系统（MerchantSidebar 源码） */
+  --t-canvas:#FCFCFB; --t-line:#E2E2DF; --t-sub:#F6F6F4; --t-hover:#F5F8FA; --t-sel:#F1F7FB;
+  --t-ink:#111827; --t-label:#71767B; --t-weak:#8A9096;
+  --t-brand:#3f4a5b; --t-beacon:#3BB4FE; --t-deep:#001020; --t-alert:#D32F2F; --t-lock:#c26d00; --t-pinbg:#E8F3FA;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  font-family:'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  letter-spacing:-0.01em;
+  background:#ECECEA; color:var(--w-prominent); font-size:13px; padding:24px 20px 60px;
+}
+.wrap { max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:20px; }
+.doc-head { background:var(--t-deep); color:#fff; border-radius:4px; padding:16px 20px; }
+.doc-head h1 { font-size:18px; font-weight:700; }
+.doc-head p { font-size:12px; color:#9fb6c4; margin-top:6px; line-height:1.7; }
+.doc-head code { color:#3BB4FE; font-family:ui-monospace,Consolas,monospace; font-size:11px; }
+.doc-head b { color:#fff; }
+.panel { background:#fff; border:1px solid var(--w-line); border-radius:4px; overflow:hidden; }
+.panel-head { padding:10px 14px; border-bottom:1px solid var(--w-line); background:var(--w-page); display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.panel-head b { font-size:14px; }
+.panel-head span { font-size:11px; color:var(--w-muted); letter-spacing:.06em; text-transform:uppercase; }
+.panel-body { padding:16px; }
+
+/* 代码语义卡 */
+.codecard { background:#0D1B26; color:#C9D6DF; border-radius:4px; padding:10px 12px; font-family:ui-monospace,Consolas,'Courier New',monospace; font-size:10.5px; line-height:1.8; overflow-x:auto; white-space:pre; }
+.codecard .k { color:#3BB4FE; }
+.codecard .v { color:#E8B96A; }
+.codecard .c { color:#5E7889; }
+.state-title { font-size:13px; font-weight:700; margin-bottom:2px; }
+.state-sub { font-size:11.5px; color:var(--w-muted); margin:6px 0 10px; line-height:1.7; letter-spacing:0; }
+.duo { display:grid; grid-template-columns:264px 1fr; gap:14px; align-items:stretch; }
+@media (max-width:900px){ .duo { grid-template-columns:1fr; } }
+
+/* ============ §1 磁贴（侧栏编号体系来源，视觉↔代码对照） ============ */
+.sb-canvas { background:var(--t-canvas); border:1px solid var(--t-line); border-radius:4px; padding:10px; }
+.tile-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.brick { position:relative; animation:masonryBrickIn 400ms cubic-bezier(0.22,1.24,0.36,1) both; animation-delay:var(--bd,0ms); }
+.tile {
+  width:100%; height:68px; border-radius:3px; border:1px solid var(--t-line); background:var(--t-canvas);
+  display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+  padding:6px 6px 8px; position:relative; overflow:hidden; cursor:pointer; font-family:inherit;
+  transition:border-color 150ms, background 150ms;
+}
+.tile-top { width:100%; display:flex; align-items:center; justify-content:space-between; line-height:1; position:relative; z-index:2; }
+.idx { font-size:9.5px; font-weight:700; font-variant-numeric:tabular-nums; padding:2px 4px; border-radius:2px; color:var(--t-label); line-height:1; }
+.ticon { width:16px; height:16px; color:var(--t-ink); position:relative; z-index:2; }
+.ticon svg { width:100%; height:100%; }
+.ticon svg * { stroke-dasharray:96; stroke-dashoffset:96; animation:iconStrokeDraw 480ms var(--ease) both; animation-delay:var(--id,120ms); }
+.tlabel { width:100%; text-align:center; font-size:11px; line-height:15px; letter-spacing:.01em; font-weight:500; color:var(--t-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; position:relative; z-index:2; }
+.hairline { position:absolute; top:0; left:0; right:0; height:1.5px; background:rgba(63,74,91,.65); transform:scaleX(0); transform-origin:left; transition:transform 200ms ease-out; pointer-events:none; }
+.tile:hover { border-color:rgba(63,74,91,.7); background:var(--t-hover); }
+.tile:hover .hairline { transform:scaleX(1); }
+.spec { position:absolute; inset:0; pointer-events:none; z-index:1; opacity:0; transition:opacity 200ms ease;
+  background-size:240% 100%; background-position:var(--mx,50%) 0%;
+  background-image:linear-gradient(115deg, transparent 30%, rgba(0,100,148,.04) 41%, rgba(59,180,254,.14) 47%, rgba(255,255,255,.96) 50%, rgba(59,180,254,.12) 53%, transparent 65%); }
+.tile:hover .spec { opacity:1; }
+.tile.selected { background:var(--t-sel); border-color:rgba(63,74,91,.35); box-shadow:0 2px 6px rgba(0,100,148,.14); }
+.tile.selected .idx { background:var(--t-deep); color:#fff; }
+.tile.selected .ticon, .tile.selected .tlabel { color:var(--t-brand); }
+.tile.selected .tlabel { font-weight:600; }
+.ring { position:absolute; inset:0; border-radius:3px; pointer-events:none; }
+.ring svg { width:100%; height:100%; display:block; }
+.ring rect { fill:none; stroke:var(--t-brand); stroke-width:1.25; vector-effect:non-scaling-stroke; stroke-dasharray:1; stroke-dashoffset:1; animation:borderPathTrace 460ms var(--ease) forwards; }
+.shimmer { position:absolute; top:0; left:0; width:50%; height:1.5px; background:linear-gradient(to right, transparent, var(--t-beacon), transparent); animation:activeScanSweep 2.6s ease-in-out infinite; pointer-events:none; }
+.beacon { position:relative; width:8px; height:8px; display:flex; align-items:center; justify-content:center; }
+.beacon::before { content:''; position:absolute; inset:0; border-radius:3.35544e+07px; background:var(--t-beacon); animation:beaconPulseRing 2.2s cubic-bezier(.16,1,.3,1) infinite; }
+.beacon::after { content:''; width:6px; height:6px; border-radius:3.35544e+07px; background:var(--t-beacon); box-shadow:0 0 6px rgba(59,180,254,.7); }
+.pin { position:absolute; top:4px; right:4px; z-index:3; width:16px; height:16px; border-radius:2px; display:flex; align-items:center; justify-content:center; color:var(--t-brand); background:var(--t-pinbg); border:1px solid rgba(63,74,91,.4); }
+.pin svg { width:10px; height:10px; }
+.badge { position:absolute; top:6px; right:6px; z-index:3; min-width:15px; height:14px; padding:0 4px; border-radius:2px; font-size:9.5px; font-weight:700; font-variant-numeric:tabular-nums; display:flex; align-items:center; justify-content:center; background:#EAEAE8; color:var(--t-ink); }
+.badge.alert { background:var(--t-alert); color:#fff; animation:alertBadgePulse 1.8s ease-in-out infinite; }
+.tile.restricted { background:var(--t-sub); border-color:var(--t-line); opacity:.7; cursor:not-allowed; }
+.tile.restricted .idx, .tile.restricted .ticon, .tile.restricted .tlabel { color:var(--t-weak); }
+.lock { position:absolute; top:6px; right:6px; z-index:3; width:10px; height:10px; color:var(--t-lock); }
+
+/* ============ §2 页面甲板（ConsoleTopDeck 权威同构 · 渲染字号） ============ */
+.pg-root { background:var(--w-page); border-radius:4px; padding:12px; display:flex; flex-direction:column; gap:12px; font-size:12.5px; font-weight:600; letter-spacing:0.01em; line-height:1.45; color:var(--w-prominent); }
+.deck { width:100%; background:var(--w-card); padding:12px; border:1px solid var(--w-line); border-radius:4px; }
+.deck-inner { display:flex; flex-direction:column; gap:12px; }
+@media (min-width:1280px){ .deck-inner { flex-direction:row; align-items:center; justify-content:space-between; } }
+.deck-title-block { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.deck-row1 { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.pg-idx { font-size:11.5px; line-height:1.4; font-weight:700; letter-spacing:0.01em; font-variant-numeric:tabular-nums; padding:4px 6px; border-radius:4px; background:var(--w-dark); color:#fff; }
+.pg-title { font-size:18px; line-height:24px; font-weight:700; text-transform:uppercase; letter-spacing:-0.01em; color:var(--w-prominent); }
+.live-chip { display:flex; align-items:center; gap:6px; padding:2px 8px; border:1px solid var(--w-live-border); border-radius:4px; background:var(--w-live-surface); }
+.live-dot { width:8px; height:8px; border-radius:3.35544e+07px; background:var(--w-live); animation:pulse 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+.live-chip .lb { font-size:11.5px; line-height:1.4; font-weight:600; text-transform:uppercase; letter-spacing:0.01em; color:var(--w-live); }
+.ver-chip { font-size:11.5px; line-height:1.4; font-weight:600; letter-spacing:0.01em; padding:2px 6px; border-radius:4px; background:var(--w-page); border:1px solid var(--w-line); color:var(--w-secondary); text-transform:uppercase; }
+.sysref { font-size:11.5px; line-height:1.4; font-weight:600; letter-spacing:0.01em; color:var(--w-muted); text-transform:uppercase; }
+.deck-desc { font-size:12.5px; line-height:1.45; letter-spacing:0.01em; color:var(--w-body); }
+.pills { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+@media (min-width:1280px){ .pills { margin-top:0; } }
+.pill { display:flex; align-items:center; gap:8px; padding:6px 12px; border:1px solid var(--w-line); border-radius:4px; background:var(--w-card); }
+.pill svg { width:14px; height:14px; color:var(--w-slate); flex:none; }
+.pill .stk { display:flex; flex-direction:column; line-height:1; }
+.pill .k { font-size:11.5px; line-height:1.4; font-weight:600; text-transform:uppercase; letter-spacing:.01em; color:var(--w-muted); }
+.pill .v { font-size:13px; line-height:18px; font-weight:500; letter-spacing:0.01em; margin-top:2px; color:var(--w-prominent); }
+.pill .v small { font-size:11.5px; line-height:1.4; font-weight:600; letter-spacing:0.01em; color:var(--w-muted); margin-left:4px; }
+.pill.live { background:var(--w-live-surface); border-color:var(--w-live-border-strong); }
+.pill.live svg { color:var(--w-live); } .pill.live .k { color:var(--w-live-strong); } .pill.live .v { color:var(--w-live); }
+.pill.crit { background:var(--w-crit-surface); border-color:var(--w-crit-border); }
+.pill.crit svg { color:var(--w-crit); } .pill.crit .k { color:#881313; } .pill.crit .v { color:var(--w-crit-text); }
+.deck-actions { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:12px; padding:4px; background:var(--w-page); border:1px solid var(--w-line); border-radius:4px; }
+.viewtoggle { display:flex; align-items:center; gap:2px; background:var(--w-card); padding:2px; border-radius:4px; border:1px solid var(--w-line); }
+.viewtoggle .vt { font-family:inherit; font-size:inherit; font-weight:inherit; line-height:inherit; letter-spacing:inherit; width:28px; height:28px; border-radius:4px; border:none; background:transparent; color:var(--w-secondary); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
+.viewtoggle .vt:hover { color:var(--w-prominent); background:var(--w-page); }
+.viewtoggle .vt.on { background:var(--w-dark); color:#fff; box-shadow:0 2px 4px rgba(17,17,17,.06); }
+.viewtoggle .vt svg { width:16px; height:16px; }
+.iconbtn { font-family:inherit; font-size:inherit; font-weight:inherit; line-height:inherit; letter-spacing:inherit; width:32px; height:32px; border-radius:4px; border:1px solid var(--w-line); background:var(--w-card); color:var(--w-secondary); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; transition:background 150ms; }
+.iconbtn:hover { background:var(--w-page); }
+.iconbtn svg { width:16px; height:16px; }
+.iconbtn.blue { color:var(--w-slate); }
+.iconbtn.olive { color:#1C834F; border-color:rgba(28,131,79,.28); }
+.iconbtn.terracotta { color:#D98F0B; border-color:rgba(170,90,50,.25); }
+.iconbtn.accent { background:var(--w-dark); border-color:transparent; color:#F97316; box-shadow:0 2px 4px rgba(17,17,17,.06); }
+.btn { font-family:inherit; font-size:inherit; font-weight:inherit; line-height:inherit; letter-spacing:inherit; height:32px; padding:0 12px; border-radius:4px; border:1px solid var(--w-line); background:var(--w-card); color:var(--w-secondary); font-size:12px; font-weight:500; cursor:pointer; display:inline-flex; align-items:center; gap:6px; transition:background 150ms,color 150ms; font-family:inherit; letter-spacing:-0.01em; }
+.btn:hover { background:var(--w-page); color:var(--w-prominent); }
+.btn svg { width:14px; height:14px; }
+.btn.primary { background:var(--w-dark); border-color:transparent; color:#fff; box-shadow:0 2px 4px rgba(17,17,17,.06); }
+.btn.primary:hover { background:var(--w-dark-hover); color:#fff; }
+/* KPI 大数字卡（ConsoleMetricsDeck 同构，MaterialView L1133-1219 逐字） */
+.kpi-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.kpi { background:var(--w-card); border:1px solid var(--w-line); border-radius:4px; padding:12px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
+.kpi .head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.kpi .head .l { display:flex; flex-direction:column; min-width:0; }
+.kpi .en { font-size:11.5px; line-height:1.4; font-weight:600; text-transform:uppercase; letter-spacing:.01em; color:var(--w-muted); }
+.kpi .en.live { color:var(--w-live); } .kpi .en.crit { color:var(--w-crit-text); }
+.kpi .cn { font-size:15px; line-height:22px; font-weight:600; color:var(--w-prominent); margin-top:2px; }
+.kpi .total-badge { font-size:11.5px; line-height:1.4; font-weight:600; letter-spacing:0.01em; padding:2px 8px; border-radius:4px; background:var(--w-page); border:1px solid var(--w-line); color:var(--w-prominent); flex:none; }
+.kpi .state-pill { display:flex; align-items:center; gap:4px; padding:2px 8px; border-radius:4px; border:1px solid var(--w-live-border-strong); background:var(--w-live-surface); flex:none; }
+.kpi .state-pill .dot { width:6px; height:6px; border-radius:3.35544e+07px; background:var(--w-live); }
+.kpi .state-pill .t { font-size:11.5px; line-height:1.4; font-weight:600; letter-spacing:0.01em; text-transform:uppercase; color:var(--w-live-strong); }
+.kpi .state-pill.crit { border-color:var(--w-crit-border); background:var(--w-crit-surface); }
+.kpi .state-pill.crit .dot { background:var(--w-crit); animation:ping 1s cubic-bezier(0,0,0.2,1) infinite; }
+.kpi .state-pill.crit .t { color:#881313; }
+.kpi .bigline { display:flex; align-items:baseline; gap:8px; margin:12px 0; }
+.kpi .big { font-size:24px; line-height:32px; font-weight:700; color:var(--w-prominent); font-variant-numeric:tabular-nums; letter-spacing:-0.02em; }
+.kpi .big.live { color:var(--w-live); } .kpi .big.crit { color:var(--w-crit-text); }
+.kpi .unit { font-size:12.5px; line-height:1.45; color:var(--w-body); }
+.kpi .mini-right { margin-left:auto; font-size:11.5px; line-height:1.4; letter-spacing:0.01em; color:var(--w-muted); }
+.kpi .mini-right.live { color:var(--w-live); font-weight:600; }
+.kpi .track-label { display:flex; justify-content:space-between; font-size:11.5px; line-height:1.4; letter-spacing:0.01em; color:var(--w-muted); }
+.kpi .track-label b { color:var(--w-prominent); font-weight:700; }
+.kpi .track-label b.live { color:var(--w-live); }
+.kpi .prog { height:8px; background:var(--w-page); border:1px solid var(--w-line); border-radius:4px; overflow:hidden; margin:6px 0; }
+.kpi .prog i { display:block; height:100%; background:var(--w-dark); }
+.kpi .prog.live i { background:var(--w-live); }
+.kpi .foot { display:flex; justify-content:space-between; font-size:11.5px; line-height:1.4; letter-spacing:0.01em; color:var(--w-muted); padding-top:2px; }
+.pg-card { background:var(--w-card); border:1px solid var(--w-line); border-radius:4px; overflow:hidden; }
+.pg-card-head { padding:8px 12px; background:var(--w-page); border-bottom:1px solid var(--w-line); display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.pg-card-head .lb { font-size:11.5px; line-height:1.4; font-weight:600; text-transform:uppercase; letter-spacing:0.01em; color:var(--w-muted); display:flex; align-items:center; gap:6px; min-width:0; }
+.pg-card-head .lb .cn { color:var(--w-prominent); }
+.pg-card-head .lb svg { width:14px; height:14px; flex:none; }
+.pg-card-head .note { font-size:11.5px; color:var(--w-muted); font-weight:400; flex:none; }
+.tbl { width:100%; border-collapse:collapse; font-size:13px; }
+.tbl th { background:var(--w-page); border-bottom:1px solid var(--w-line); font-size:11.5px; line-height:1.4; font-weight:600; text-transform:uppercase; letter-spacing:0.01em; color:var(--w-muted); text-align:left; padding:10px; }
+.tbl td { border-bottom:1px solid #EFEFED; padding:10px; color:var(--w-body); }
+.chip { display:inline-flex; align-items:center; gap:4px; height:20px; padding:0 6px; border-radius:2px; font-size:11.5px; letter-spacing:0; border:1px solid var(--w-line); background:var(--w-card); color:var(--w-secondary); }
+.chip.live { background:var(--w-live-surface); border-color:var(--w-live-border); color:var(--w-live); }
+.chip.crit { background:var(--w-crit-surface); border-color:var(--w-crit-border); color:var(--w-crit-text); }
+
+@keyframes masonryBrickIn { 0% { opacity:0; transform:translate3d(-22px,10px,0) scale(.86); filter:brightness(1.04); } 65% { opacity:1; transform:translate3d(2px,-1.5px,0) scale(1.022); } 100% { opacity:1; transform:translate3d(0,0,0) scale(1); } }
+@keyframes iconStrokeDraw { 0% { stroke-dasharray:96; stroke-dashoffset:96; opacity:.15; } 30% { opacity:1; } 100% { stroke-dasharray:96; stroke-dashoffset:0; opacity:1; } }
+@keyframes borderPathTrace { 0% { stroke-dashoffset:1; opacity:.45; } 100% { stroke-dashoffset:0; opacity:1; } }
+@keyframes beaconPulseRing { 0% { transform:scale(1); opacity:.75; } 75%,100% { transform:scale(2.6); opacity:0; } }
+@keyframes activeScanSweep { 0% { transform:translateX(-100%); opacity:0; } 30% { opacity:.85; } 70% { opacity:.85; } 100% { transform:translateX(200%); opacity:0; } }
+@keyframes alertBadgePulse { 0%,100% { box-shadow:0 0 0 0 rgba(211,47,47,.35); } 50% { box-shadow:0 0 0 4px rgba(211,47,47,0); } }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.5; } }
+@keyframes ping { 75%,100% { transform:scale(2); opacity:0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="doc-head">
+    <h1>母版语义 · 商家端界面甲板（视觉 ↔ 代码逐状态对照）</h1>
+    <p>沿用三张截图界面的权威设计甲板：<b>菜品运营控制台（ConsoleTopDeck）· 原料库存控制台（MaterialView）· 每日打烊闭环盘点</b>——三者甲板结构完全同构。本母版 = 该甲板的 1:1 视觉复刻 + 逐条源码语义，作为「支付财务 15-18 / 营销会员 19-22 / 门店位置 23」共 9 页统一优化的唯一基准。附磁贴编号体系（侧栏 tabIndexMap）语义。</p>
+  </header>
+
+  <!-- ============ §1 甲板母版（三张截图同构） ============ -->
+  <div class="panel">
+    <div class="panel-head"><b>§1 页面甲板母版 · 视觉复刻</b><span>ConsoleTopDeck 同构 · 渲染字号 = 视力提升层后的真实值</span></div>
+    <div class="panel-body">
+      <div class="pg-root" style="border:1px dashed #CCCCCC;">
+        <!-- 甲板横带 -->
+        <section class="deck">
+          <div class="deck-inner">
+            <div class="deck-title-block">
+              <div class="deck-row1">
+                <span class="pg-idx">18</span>
+                <h1 class="pg-title">操作审计</h1>
+                <div class="live-chip"><span class="live-dot"></span><span class="lb">LIVE</span></div>
+                <span class="ver-chip">V1.0-STOCK</span>
+                <span class="sysref">SYS_REF: AUDIT-TRAIL-CORE</span>
+              </div>
+              <p class="deck-desc">所有改价、作废、折扣、配方修改均记录前后值快照 · 离线操作秒级重放</p>
+            </div>
+            <div class="pills">
+              <div class="pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+                <div class="stk"><span class="k">AUDIT ENTRIES</span><span class="v">5<small>条留痕</small></span></div>
+              </div>
+              <div class="pill live">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                <div class="stk"><span class="k">CLOUD LINK</span><span class="v">在线</span></div>
+              </div>
+              <div class="pill crit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.73 6.3a2 2 0 0 0-1.73-1H4a2 2 0 0 0-1.73 1L1 11h22z"/><path d="M12 22a8 8 0 0 0 8-8"/></svg>
+                <div class="stk"><span class="k">PENDING REPLAY</span><span class="v">1<small>待重放</small></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="deck-actions">
+            <div class="viewtoggle">
+              <button class="vt on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></button>
+              <button class="vt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg></button>
+              <button class="vt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button class="iconbtn blue" title="同步到云端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></button>
+              <button class="iconbtn blue" title="重匹配图片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 15-4-4-8 8"/></svg></button>
+              <button class="iconbtn olive" title="一键全上架"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></button>
+              <button class="iconbtn terracotta" title="一键全沽清"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg></button>
+              <button class="iconbtn" title="批量操作"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><circle cx="14" cy="4" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="20" r="2"/></svg></button>
+              <button class="iconbtn accent" title="新建"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 三张大数字 KPI 卡（ConsoleMetricsDeck 同构） -->
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="head">
+              <div class="l">
+                <span class="en">AUDIT TRAIL REGISTRY</span>
+                <span class="cn">核心操作审计矩阵</span>
+              </div>
+              <span class="total-badge">TOTAL 5</span>
+            </div>
+            <div class="bigline">
+              <span class="big">5</span>
+              <span class="unit">项留痕资产</span>
+              <span class="mini-right">4 大类目库</span>
+            </div>
+            <div>
+              <div class="track-label"><span>留痕覆盖率 (LOGGED)</span><b>100% REG</b></div>
+              <div class="prog"><i style="width:100%"></i></div>
+              <div class="foot"><span>哈希存证 5 条</span><span>责任倒查已启用</span></div>
+            </div>
+          </div>
+          <div class="kpi">
+            <div class="head">
+              <div class="l">
+                <span class="en live">OUTBOX LIVE MONITOR</span>
+                <span class="cn">离线队列在库监控</span>
+              </div>
+              <div class="state-pill"><span class="dot"></span><span class="t">SYNCED 75%</span></div>
+            </div>
+            <div class="bigline">
+              <span class="big live">3</span>
+              <span class="unit">条全入库</span>
+              <span class="mini-right live">在售 5 项 · RTK OK</span>
+            </div>
+            <div>
+              <div class="track-label"><span>已重放 (SYNCED) 3/4</span><b class="live">库存充裕 3/4</b></div>
+              <div class="prog live"><i style="width:75%"></i></div>
+              <div class="foot"><span>累计重放 12 条</span><span>平均延迟 192s</span></div>
+            </div>
+          </div>
+          <div class="kpi">
+            <div class="head">
+              <div class="l">
+                <span class="en crit">DELETION RISK ALERT</span>
+                <span class="cn">删改高危监控</span>
+              </div>
+              <div class="state-pill crit"><span class="dot"></span><span class="t">OUT OF BAND</span></div>
+            </div>
+            <div class="bigline">
+              <span class="big crit">1</span>
+              <span class="unit">笔需复核</span>
+              <span class="mini-right">CRITICAL INTERVENTION</span>
+            </div>
+            <div>
+              <div class="track-label"><span>风险类型：删单/退菜</span><b style="color:var(--w-crit-text)">1 笔在查</b></div>
+              <div class="prog crit"><i style="width:20%"></i></div>
+              <div class="foot"><span>缺口品类：销毁记录(1)</span><span>调度补给 →</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 区块卡：矩阵元数据横条 + 表格 -->
+        <section class="pg-card">
+          <div class="pg-card-head" style="justify-content:space-between;">
+            <span class="lb" style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <span class="cn" style="text-transform:none;">关键动作前后值对比审计</span>
+              <span style="font-weight:400;background:var(--w-card);border:1px solid var(--w-line);border-radius:4px;padding:1px 6px;color:var(--w-secondary);flex:none;">SCHEMA: AUDIT-V2 · 5 ROWS</span>
+            </span>
+            <span class="note" style="display:flex;align-items:center;gap:12px;">
+              <span>PARALLEL SYNC: <b style="color:#1C834F;font-weight:700">100% OK</b></span>
+              <span style="color:#9C9C9C;">MODE: 时间线 (TIMELINE)</span>
+            </span>
+          </div>
+          <div style="padding:12px;">
+            <table class="tbl">
+              <thead><tr><th>渠道 / 对象</th><th style="text-align:right">操作笔数</th><th style="text-align:right">涉及金额</th><th>结算状态</th></tr></thead>
+              <tbody>
+                <tr><td style="color:var(--w-prominent);font-weight:500">堂食 · 扫码点餐</td><td style="text-align:right;font-variant-numeric:tabular-nums">812</td><td style="text-align:right;font-variant-numeric:tabular-nums">¥3,412.00</td><td><span class="chip live">已结算</span></td></tr>
+                <tr><td style="color:var(--w-prominent);font-weight:500">外卖 · 平台A</td><td style="text-align:right;font-variant-numeric:tabular-nums">318</td><td style="text-align:right;font-variant-numeric:tabular-nums">¥1,866.50</td><td><span class="chip crit">差异 1 笔</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div class="state-title">甲板源码语义（className 逐字照抄 ConsoleTopDeck.tsx / MaterialView.tsx）</div>
+        <div class="codecard"><span class="c">// 页面根（bg-page-bg 圆角画布 + 12px 内距 + 12px 卡间距）</span>
+<span class="k">bg-page-bg rounded-console p-space-md space-y-space-md</span> <span class="v">text-text-prominent</span>
+<span class="c">// 编号徽章（复用侧栏 tabIndexMap 序号，墨黑底）</span>
+<span class="k">font-label-micro font-bold tabular-nums px-1.5 py-1 rounded-console</span> <span class="v">bg-dark-container text-white</span>
+<span class="c">// 甲板横带（白底 + 1px 描边 + 4px 圆角；lg 起标题与胶囊同排）</span>
+<span class="k">w-full bg-card-bg px-space-md sm:px-space-lg py-space-md border border-border-main rounded-console</span>
+<span class="c">// 页面标题（恒 18px/24px：lg:font-headline-lg 是自定义类加变体，Tailwind 不生成，永不生效！）</span>
+<span class="k">font-headline-lg-mobile lg:font-headline-lg</span> <span class="v">text-text-prominent</span> <span class="k">uppercase tracking-tight font-bold</span>
+<span class="c">// LIVE 胶囊（signal-live 绿系 + Tailwind animate-pulse）</span>
+<span class="v">bg-signal-live-surface border-signal-live-border</span> + <span class="k">w-2 h-2 rounded-full animate-pulse bg-signal-live</span>
++ <span class="k">font-label-micro uppercase font-bold tracking-wider</span> <span class="v">text-signal-live-text</span>
+<span class="c">// 版本徽标 / SYS_REF</span>
+<span class="k">font-label-micro px-1.5 py-0.5 rounded-console bg-page-bg border border-border-main</span> <span class="v">text-text-secondary</span>
+<span class="k">font-label-micro</span> <span class="v">text-text-muted</span> uppercase
+<span class="c">// 描述行（12.5px 渲染，tracking 归零）</span>
+<span class="k">font-label-sm</span> <span class="v">text-text-body</span> <span class="k">tracking-normal</span>
+<span class="c">// 遥测胶囊（上下两行堆叠：icon + label/value；异常换 signal-critical 族）</span>
+壳 <span class="k">flex items-center gap-2 px-space-md py-1.5 border rounded-console</span>（olive: <span class="v">bg-signal-live-surface border-signal-live-border-strong</span> · crit: <span class="v">bg-signal-critical-surface border-signal-critical-border</span>）
+label <span class="k">font-label-micro uppercase font-bold tracking-wider</span> <span class="v">text-text-muted</span>
+value <span class="k">font-label-md font-bold mt-0.5</span>（真机渲染 500，font-bold 被无layer font-label-md 压制） <span class="v">text-text-prominent</span> + suffix <span class="k">font-label-micro font-normal</span>
+<span class="c">// 大数字 KPI 卡</span>
+标题 <span class="k">font-headline-sm font-bold</span> · 大数字 <span class="k">font-headline-lg text-[32px] leading-none font-bold</span>（真机渲染 24px/32px，text-[32px] 被无layer font-headline-lg 压制）
+进度条 <span class="k">h-1 rounded</span> 轨道 <span class="v">#EFEFED</span> 填充 <span class="v">signal-live / signal-critical / #111</span>
+<span class="c">// 动作子横带（甲板内的浅灰工具条，非裸排！）</span>
+<span class="k">mt-space-md pt-space-sm flex flex-wrap items-center justify-between gap-space-sm</span>
+<span class="v">bg-page-bg border border-border-main p-space-xs rounded-console</span>
+<span class="c">// 视图切换组（左）</span>
+<span class="k">flex items-center gap-0.5 bg-card-bg p-0.5 rounded-console border border-border-main</span>
+段 <span class="k">w-7 h-7 rounded-console</span> · 选中 <span class="v">bg-dark-container text-white shadow-console-1</span>
+<span class="c">// 图标动作按钮（右，w-8 h-8，语义变体）</span>
+neutral <span class="k">bg-card-bg border-border-main text-text-secondary hover:bg-page-bg</span>
+blue <span class="k">text-slate-blue</span> · olive <span class="k">text-status-olive border-status-olive-border</span>
+terracotta <span class="k">text-status-terracotta border-status-terracotta-border</span>
+accent <span class="v">bg-dark-container text-accent-orange shadow-console-1</span> (新建类主操作)
+<span class="c">// 大数字 KPI 卡（flex-col justify-between）</span>
+壳 <span class="k">bg-card-bg p-space-md border border-border-main rounded-console</span>
+头 <span class="k">flex items-start justify-between</span>：左 = EN 微标(<span class="k">font-label-micro uppercase font-bold tracking-wider</span>) + CN(<span class="k">font-headline-sm font-bold</span>)；右 = TOTAL 徽章(<span class="v">bg-page-bg border</span>) 或 状态胶囊(<span class="v">bg-signal-live-surface border-signal-live-border-strong</span> + <span class="k">w-1.5 h-1.5 rounded-full</span> 圆点，crit 加 animate-ping)
+大数字行 <span class="k">my-space-md flex items-baseline gap-2</span>：<span class="k">font-headline-lg text-[32px] leading-none font-bold</span> + 单位(<span class="k">font-label-sm</span>) + 右注(<span class="k">font-label-micro ml-auto</span>)
+进度区 <span class="k">space-y-1.5 pt-space-xs</span>：标签行(<span class="k">font-label-micro</span> justify-between) → 轨道 <span class="k">h-2 bg-page-bg border border-border-main rounded-console</span> + 填充 <span class="v">bg-dark-container / bg-signal-live</span> → 尾行标签
+<span class="c">// 矩阵元数据横条（表格区头顶带）</span>
+<span class="k">px-space-md py-space-sm bg-page-bg border-b border-border-main</span> justify-between
+标题 <span class="k">font-label-micro font-bold uppercase tracking-wider</span> <span class="v">text-text-prominent</span> + SCHEMA 徽标(<span class="v">bg-card-bg border rounded-console</span>) + 右侧 <span class="v">text-text-light-mono</span></div>
+    </div>
+  </div>
+
+  <!-- ============ §2 磁贴编号语义（侧栏 tabIndexMap） ============ -->
+  <div class="panel">
+    <div class="panel-head"><b>§2 磁贴编号语义 · 视觉 ↔ 源码对照</b><span>MerchantSidebar.tsx L1068-1318</span><span>页面甲板的编号徽章复用此体系</span></div>
+    <div class="panel-body" style="display:flex;flex-direction:column;gap:16px;">
+
+      <div class="duo">
+        <div class="sb-canvas"><div class="tile-grid">
+          <div class="brick" style="--bd:40ms">
+            <button class="tile">
+              <span class="spec"></span>
+              <div class="tile-top"><span class="idx">12</span></div>
+              <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/></svg></span>
+              <span class="tlabel">物料与SKU</span>
+              <span class="hairline"></span>
+            </button>
+          </div>
+        </div></div>
+        <div>
+          <div class="state-title">默认态（截图 12 物料与SKU / 13 打烊盘点）</div>
+          <div class="state-sub">白卡 + 1px 浅灰描边 + 3px 圆角；悬停：描边加深 + 蓝调微染 + 顶部墨线展开 + 镜面高光扫过。</div>
+          <div class="codecard"><span class="c">// 磁贴几何（三列砌筑）</span>
+.grid-cols-3 <span class="k">gap-1.5 p-2.5</span> · <span class="k">h-[68px] rounded-[3px] border</span>
+默认 <span class="k">bg-[#FCFCFB] border-[#E2E2DF]</span> · hover <span class="k">border-[#3f4a5b]/70 bg-[#F5F8FA]</span>
+编号 <span class="k">text-[9.5px] font-bold tabular-nums</span> <span class="v">text-[#71767B]</span>
+图标 <span class="k">w-4 h-4</span> <span class="v">text-[#111827]</span> · 标签 <span class="k">text-[11px] font-medium</span> <span class="v">text-[#111827]</span></div>
+        </div>
+      </div>
+
+      <div class="duo">
+        <div class="sb-canvas"><div class="tile-grid">
+          <div class="brick" style="--bd:40ms">
+            <button class="tile selected">
+              <span class="ring"><svg viewBox="0 0 100 68" preserveAspectRatio="none"><rect x="0.75" y="0.75" width="98.5" height="66.5" rx="2.5" pathLength="1"/></svg></span>
+              <span class="shimmer"></span>
+              <div class="tile-top"><span class="idx">14</span><span class="beacon"></span></div>
+              <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg></span>
+              <span class="tlabel">损耗监控</span>
+            </button>
+          </div>
+        </div></div>
+        <div>
+          <div class="state-title">选中态（截图 14 损耗监控）—— 整屏唯一</div>
+          <div class="state-sub">浅蓝填充 + 品牌蓝逐帧描边 + 顶部微光扫描 + 深墨编号徽章 + 右上信标呼吸点 + 图标/文字转品牌蓝。</div>
+          <div class="codecard"><span class="c">// 选中填充 + SVG 逐帧描边</span>
+<span class="v">bg-[#F1F7FB]</span> <span class="k">border-[#3f4a5b]/35</span> + shadow <span class="v">0 2px 6px rgba(0,100,148,.14)</span>
+rect stroke <span class="v">#3f4a5b</span> 1.25px · <span class="k">borderPathTrace 460ms</span>
+<span class="c">// 微光扫描 + 信标呼吸</span>
+via-<span class="v">#3BB4FE</span> 渐变条 <span class="k">activeScanSweep 2.6s</span> · <span class="v">bg-[#3BB4FE]</span> <span class="k">beaconPulseRing 2.2s</span>
+<span class="c">// 编号徽章 / 图标标签</span>
+<span class="v">bg-[#001020] text-white</span> · 图标标签 <span class="v">text-[#3f4a5b]</span> <span class="k">font-semibold</span></div>
+        </div>
+      </div>
+
+      <div class="duo">
+        <div class="sb-canvas"><div class="tile-grid">
+          <div class="brick" style="--bd:40ms">
+            <button class="tile">
+              <span class="spec" style="opacity:.85;--mx:30%"></span>
+              <div class="tile-top"><span class="idx">11</span></div>
+              <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
+              <span class="tlabel">菜品沽清</span>
+              <span class="pin"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></span>
+            </button>
+          </div>
+          <div class="brick" style="--bd:100ms">
+            <button class="tile">
+              <div class="tile-top"><span class="idx">18</span><span class="badge alert">6</span></div>
+              <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span>
+              <span class="tlabel">告警示例</span>
+            </button>
+          </div>
+          <div class="brick" style="--bd:160ms">
+            <button class="tile restricted">
+              <div class="tile-top"><span class="idx">24</span></div>
+              <span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span>
+              <span class="tlabel">受限示例</span>
+              <span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span>
+            </button>
+          </div>
+        </div></div>
+        <div>
+          <div class="state-title">置顶 / 告警 / 受限（互斥规则）</div>
+          <div class="state-sub">选中（整卡描边）＞ 置顶（右上常驻图钉）≈ 告警（右上红徽章）；徽章与图钉同位冲突时图钉悬停浮现；受限整卡降透明上锁。</div>
+          <div class="codecard"><span class="c">// 置顶图钉（常驻）</span>
+<span class="k">w-4 h-4 rounded-[2px]</span> <span class="v">bg-[#E8F3FA]</span> <span class="k">border border-[#3f4a5b]/40</span> <span class="v">text-[#3f4a5b]</span>
+<span class="c">// 告警徽章</span>
+<span class="v">bg-[#D32F2F] text-white</span> <span class="k">alertBadgePulse 1.8s</span> · 普通 <span class="v">bg-[#EAEAE8] text-[#111827]</span>
+<span class="c">// 受限态（RBAC 拒绝）</span>
+<span class="v">bg-[#F6F6F4]</span> <span class="k">opacity-70</span> · 文字 <span class="v">text-[#8A9096]</span> · Lock <span class="v">text-[#c26d00]</span>
+<span class="c">// 入场 / 分类头</span>
+<span class="k">masonryBrickIn 400ms</span> 横向错峰 60ms · 分类头 3px 墨条 <span class="v">bg-[#001020]</span> + 底线 <span class="v">bg-[#3f4a5b]/25</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ §3 渲染字号对照（视力提升层） ============ -->
+  <div class="panel">
+    <div class="panel-head"><b>§3 渲染字号对照 · 商家工作台视力提升层</b><span>index.css L1646-1676</span><span>写进代码的字号 ≠ 用户看到的字号</span></div>
+    <div class="panel-body">
+      <div class="codecard"><span class="c">// .merchant-workspace-readable 内的强制放大（!important）</span>
+<span class="k">text-[8px] / text-[9px]</span>        → 渲染 <span class="v">11px</span>   (lh 1.35)
+<span class="k">text-[10px] / font-label-micro</span> → 渲染 <span class="v">11.5px</span> (lh 1.4)
+<span class="k">text-[11px] / font-label-sm</span>    → 渲染 <span class="v">12.5px</span> (lh 1.45)
+<span class="k">text-xs (12px) / font-body-sm</span>  → 渲染 <span class="v">13px</span>   (lh 1.45)
+<span class="k">text-[9.5px]</span>             → <span class="s">不在提升表 → 保持 9.5px（仅侧栏磁贴在用，侧栏在提升层外）</span>
+<span class="k">font-label-md (13px)</span>     → 保持 13px（遥测数值）· <span class="k">font-headline-sm (15px)</span> → 15px
+<span class="k">font-headline-lg (24px)</span>  → 24px（页面标题）· KPI 大数字 <span class="v">font-headline-lg + text-[32px]</span>
+<span class="c">// 全局</span>
+字体 <span class="v">'Space Grotesk'</span> + 系统中文回退 · body letter-spacing <span class="v">-0.01em</span> · 工作台基准 <span class="k">14px</span>
+<span class="c">// 铁律</span>
+<span class="s">页面内容（提升层内）一律用语义字号类；裸写 9.5px 会成为全站孤例 —— 此前打样偏差的根因</span></div>
+    </div>
+  </div>
+
+  <!-- ============ §4 九页统一映射 ============ -->
+  <div class="panel">
+    <div class="panel-head"><b>§4 统一优化范围 · 9 页映射（支付财务 / 营销会员 / 门店位置）</b><span>行数为本轮 wc -l 实测</span></div>
+    <div class="panel-body">
+      <div class="codecard"><span class="v">15 营收分析</span>  MerchantAnalytics.tsx             2023 行  <span class="k">→ 加甲板(编号15) + KPI卡/卡壳令牌化</span>
+<span class="v">16 收款渠道</span>  MerchantPaymentChannels.tsx       1808 行  <span class="k">→ 同上</span>
+<span class="v">17 交班对账</span>  MerchantShiftRefund.tsx           1811 行  <span class="k">→ 同上</span>
+<span class="v">18 操作审计</span>  MerchantAuditLog.tsx               472 行  <span class="s">→ ✅ 已完成（ConsoleTopDeck 同构）</span>
+<span class="v">19 营销活动</span>  MerchantMarketingHub.tsx          1360 行  <span class="k">→ 已令牌化，只补甲板(编号19)</span>
+<span class="v">20 会员储值</span>  MerchantMemberCRM.tsx              884 行  <span class="k">→ 加甲板(编号20) + 卡壳令牌化</span>
+<span class="v">21 用户档案</span>  MerchantUserDataCenter.tsx        1106 行  <span class="k">→ 加甲板(编号21) + 卡壳令牌化</span>
+<span class="v">22 类目品牌</span>  MerchantCategoryBrandSettings.tsx  710 行  <span class="k">→ 加甲板(编号22) + 卡壳令牌化</span>
+<span class="v">23 停靠定位</span>  MerchantStallGPS.tsx               998 行  <span class="k">→ 加甲板(编号23) + 残余硬编码收敛</span>
+
+<span class="c">// 铁律：只动页面外壳，不改业务逻辑 / props / 数据流；每页 build + 探针截图验证</span></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

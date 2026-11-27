@@ -939,83 +939,110 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
   };
 
   return (
-    <div className="space-y-4 text-xs max-w-[2000px] mx-auto pb-10">
-      {/* 顶部主横幅与多维日期切换器 */}
-      <div className="bg-white p-4 sm:p-5 rounded-[4px] border border-[#e2e2df] shadow-2xs space-y-3">
-        <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-[2px] bg-[#f7f7f5] border border-[#e2e2df] text-[#37352f] flex items-center justify-center shrink-0">
-              <TrendingUp className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="font-semibold text-sm text-[#37352f]">餐车营业营收与客流大屏</h3>
-                <span className="px-1.5 py-0.5 rounded-[2px] text-[10px] font-medium bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc]">
-                  正在查看：{targetDateBounds.label}
-                </span>
-                {(deletedOrderIds.length > 0 || Object.keys(orderOverrides).length > 0 || customAdjustments.length > 0) && (
-                  <span className="px-1.5 py-0.5 rounded-[2px] text-[10px] font-medium bg-[#fef3d6] text-[#d9730d] border border-[#ecd9a8]">
-                    已包含自定义修改/调账
-                  </span>
-                )}
+    <div className="bg-page-bg rounded-console p-space-md space-y-space-md font-label-sm text-text-prominent">
+      {/* 0. 统一页头甲板 —— ConsoleTopDeck 同构（编号 15 复用侧栏 tabIndexMap） */}
+      <section className="w-full bg-card-bg px-space-md sm:px-space-lg py-space-md border border-border-main rounded-console">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+          <div className="flex flex-col gap-1 min-w-0">
+            <div className="flex items-center gap-space-sm flex-wrap">
+              <span className="font-label-micro font-bold tabular-nums px-1.5 py-1 rounded-console bg-dark-container text-white leading-none">15</span>
+              <h1 className="font-headline-lg-mobile lg:font-headline-lg text-text-prominent uppercase tracking-tight font-bold">营收分析</h1>
+              <div className="flex items-center gap-1.5 px-2 py-0.5 border rounded-console bg-signal-live-surface border-signal-live-border">
+                <span className="w-2 h-2 rounded-full animate-pulse bg-signal-live" />
+                <span className="font-label-micro uppercase font-bold tracking-wider text-signal-live-text">LIVE</span>
               </div>
-              <p className="text-[11px] text-[#71767b] mt-0.5">
-                支持任意自选日期切换、每日菜品销售排行榜单、每日订单号码流水、报表修改与删除
-              </p>
+              <span className="font-label-micro px-1.5 py-0.5 rounded-console bg-page-bg border border-border-main text-text-secondary uppercase">REVENUE-V2</span>
+              <span className="font-label-micro text-text-muted uppercase hidden sm:inline">SYS_REF: ANALYTICS-REV-DECK</span>
             </div>
+            <p className="font-label-sm text-text-body tracking-normal">
+              支持任意自选日期切换、每日菜品销售排行榜单、每日订单号码流水、报表修改与删除 · 正在查看：{targetDateBounds.label}
+            </p>
           </div>
 
-          {/* 核心操作按钮组 */}
-          <div className="flex items-center gap-1.5 flex-wrap">
+          {/* 实时遥测胶囊组（只读派生自既有 state） */}
+          <div className="flex items-center gap-space-sm flex-wrap">
+            <div className="flex items-center gap-2 px-space-md py-1.5 border rounded-console bg-card-bg border-border-main">
+              <Calendar className="w-3.5 h-3.5 shrink-0 text-slate-blue" strokeWidth={2} />
+              <div className="flex flex-col leading-none">
+                <span className="font-label-micro uppercase font-bold tracking-wider text-text-muted">VIEW RANGE</span>
+                <span className="font-label-md font-bold mt-0.5 text-text-prominent">{targetDateBounds.label}</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 px-space-md py-1.5 border rounded-console bg-card-bg border-border-main">
+              <FileSpreadsheet className="w-3.5 h-3.5 shrink-0 text-slate-blue" strokeWidth={2} />
+              <div className="flex flex-col leading-none">
+                <span className="font-label-micro uppercase font-bold tracking-wider text-text-muted">ADJUSTMENTS</span>
+                <span className="font-label-md font-bold mt-0.5 text-text-prominent">{customAdjustments.length}</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 px-space-md py-1.5 border rounded-console bg-card-bg border-border-main">
+              <Database className="w-3.5 h-3.5 shrink-0 text-slate-blue" strokeWidth={2} />
+              <div className="flex flex-col leading-none">
+                <span className="font-label-micro uppercase font-bold tracking-wider text-text-muted">OVERRIDES</span>
+                <span className="font-label-md font-bold mt-0.5 text-text-prominent">{Object.keys(orderOverrides).length}</span>
+              </div>
+            </div>
+            <div className={`flex items-center gap-2 px-space-md py-1.5 border rounded-console ${deletedOrderIds.length > 0 ? 'bg-signal-critical-surface border-signal-critical-border' : 'bg-card-bg border-border-main'}`}>
+              <Trash2 className={`w-3.5 h-3.5 shrink-0 ${deletedOrderIds.length > 0 ? 'text-signal-critical' : 'text-slate-blue'}`} strokeWidth={2} />
+              <div className="flex flex-col leading-none">
+                <span className="font-label-micro uppercase font-bold tracking-wider text-text-muted">DELETED</span>
+                <span className={`font-label-md font-bold mt-0.5 ${deletedOrderIds.length > 0 ? 'text-signal-critical-text' : 'text-text-prominent'}`}>{deletedOrderIds.length}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 快速工具动作子横带（原横幅按钮原样迁入，回调零改动） */}
+        <div className="mt-space-md pt-space-sm flex flex-wrap items-center justify-between gap-space-sm bg-page-bg border border-border-main p-space-xs rounded-console">
+          <div className="flex items-center gap-space-sm flex-wrap">
             {onOpenMasterControl && (
               <button
                 type="button"
                 onClick={onOpenMasterControl}
-                className="px-2.5 py-1.5 bg-[#37352f] hover:bg-[#1a1a17] text-white rounded-[2px] font-medium text-xs flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs"
+                className="h-8 px-space-md bg-dark-container hover:bg-dark-container-hover text-white rounded-console border border-transparent font-medium text-xs flex items-center gap-1.5 cursor-pointer shadow-console-1 transition-colors"
                 title="打开商家端总控 (用户行为全程监听 / 流失节点漏斗 / 全局备份快照)"
               >
-                <Activity className="w-3.5 h-3.5 text-[#7fae76]" />
+                <Activity className="w-3.5 h-3.5" />
                 <span>进入商家端总控中枢</span>
               </button>
             )}
-
             <button
               type="button"
               onClick={() => setIsAddingAdjustment(true)}
-              className="px-2.5 py-1.5 bg-[#2b593f] hover:bg-[#20432f] text-white rounded-[2px] font-medium text-xs flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
+              className="h-8 px-space-md bg-signal-live hover:bg-signal-live-strong text-white rounded-console border border-transparent font-medium text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>+ 录入调账/冲账</span>
+              <span>录入调账/冲账</span>
             </button>
-
             <button
               type="button"
               onClick={handleExportOrdersCsv}
-              className="px-2.5 py-1.5 bg-[#f7f7f5] hover:bg-[#efefed] text-[#37352f] border border-[#e2e2df] rounded-[2px] font-medium text-xs flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
+              className="h-8 px-space-md bg-card-bg hover:bg-page-bg text-text-secondary hover:text-text-prominent border border-border-main rounded-console font-medium text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-[#2b593f]" />
+              <FileSpreadsheet className="w-3.5 h-3.5" />
               <span>导出当前日期流水</span>
             </button>
-
             {(deletedOrderIds.length > 0 || Object.keys(orderOverrides).length > 0 || customAdjustments.length > 0) && (
               <button
                 type="button"
                 onClick={handleResetAllCustomizations}
                 title="清除所有手动修改项，恢复原始真实出单"
-                className="px-2.5 py-1.5 bg-white hover:bg-[#fdf0ef] text-[#881313] border border-[#f0c9c6] rounded-[2px] font-medium text-xs flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
+                className="h-8 px-space-md bg-card-bg hover:bg-signal-critical-bg text-signal-critical-text border border-signal-critical-border rounded-console font-medium text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>恢复原始流水</span>
               </button>
             )}
           </div>
+          <span className="font-label-micro text-text-muted uppercase hidden sm:inline">CSV EXPORT · BACKUP ENGINE</span>
         </div>
+      </section>
 
-        {/* 核心功能 1：日期切换导航条 (支持切换指定的一个具体日期) */}
-        <div className="flex items-center justify-between border-t border-[#efefed] pt-2.5 flex-wrap gap-2.5">
+      {/* 日期切换导航条 (支持切换指定的一个具体日期) */}
+      <div className="bg-card-bg p-space-md border border-border-main rounded-console flex items-center justify-between flex-wrap gap-2.5">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-[11px] font-medium text-[#37352f] flex items-center gap-1">
-              <Calendar className="w-3.5 h-3.5 text-[#2b593f]" />
+            <span className="text-[11px] font-medium text-text-secondary flex items-center gap-1">
+              <Calendar className="w-3.5 h-3.5 text-signal-live-text" />
               <span>日期范围切换:</span>
             </span>
 
@@ -1033,10 +1060,10 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                   key={r.id}
                   type="button"
                   onClick={() => setDateMode(r.id as any)}
-                  className={`px-3 py-1 rounded-full text-xs transition cursor-pointer bg-white border ${
+                  className={`px-3 py-1 rounded-console text-xs transition cursor-pointer bg-card-bg border ${
                     dateMode === r.id
-                      ? 'text-[#111827] font-semibold shadow-2xs border-[#111827]'
-                      : 'text-[#5a5854] hover:text-[#111827] border-[#e2e2df] hover:border-[#D3D1CB] hover:bg-[#FCFCFB]'
+                      ? 'bg-dark-container text-white border-transparent font-semibold shadow-console-1'
+                      : 'text-text-body hover:text-text-prominent border-border-main hover:border-border-main hover:bg-page-bg'
                   }`}
                 >
                   {r.label}
@@ -1049,7 +1076,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
               <button
                 type="button"
                 onClick={() => handleStepDate(-1)}
-                className="px-2.5 py-1 bg-white hover:bg-[#FCFCFB] border border-[#e2e2df] hover:border-[#D3D1CB] rounded-full text-[#37352f] text-xs font-medium cursor-pointer flex items-center gap-0.5 transition-colors shadow-2xs"
+                className="px-2.5 py-1 bg-card-bg hover:bg-page-bg border border-border-main hover:border-border-main rounded-console text-text-secondary hover:text-text-prominent text-xs font-medium cursor-pointer flex items-center gap-0.5 transition-colors"
                 title="切换到前一天"
               >
                 <ChevronLeft className="w-3 h-3" />
@@ -1058,7 +1085,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
               <button
                 type="button"
                 onClick={() => handleStepDate(1)}
-                className="px-2.5 py-1 bg-white hover:bg-[#FCFCFB] border border-[#e2e2df] hover:border-[#D3D1CB] rounded-full text-[#37352f] text-xs font-medium cursor-pointer flex items-center gap-0.5 transition-colors shadow-2xs"
+                className="px-2.5 py-1 bg-card-bg hover:bg-page-bg border border-border-main hover:border-border-main rounded-console text-text-secondary hover:text-text-prominent text-xs font-medium cursor-pointer flex items-center gap-0.5 transition-colors"
                 title="切换到后一天"
               >
                 <span>后一天</span>
@@ -1068,20 +1095,20 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
 
             {/* 自定义区间：开始 — 结束（含首尾） */}
             {dateMode === 'custom' && (
-              <div className="flex items-center gap-1.5 bg-[#edf3ec] px-2.5 py-0.5 rounded-[2px] border border-[#c4dcbc]">
-                <span className="text-[11px] text-[#2b593f] font-medium">区间:</span>
+              <div className="flex items-center gap-1.5 bg-signal-live-surface px-2.5 py-0.5 rounded-[2px] border border-signal-live-border">
+                <span className="text-[11px] text-signal-live-text font-medium">区间:</span>
                 <input
                   type="date"
                   value={customFrom}
                   onChange={(e) => setCustomFrom(e.target.value)}
-                  className="bg-white border border-[#e2e2df] rounded-[2px] px-2 py-0.5 text-xs text-[#37352f] focus:outline-hidden focus:border-[#2b593f]"
+                  className="bg-card-bg border border-border-main rounded-[2px] px-2 py-0.5 text-xs text-text-secondary focus:outline-hidden focus:border-signal-live-text"
                 />
-                <span className="text-[11px] text-[#71767b]">~</span>
+                <span className="text-[11px] text-text-muted">~</span>
                 <input
                   type="date"
                   value={customTo}
                   onChange={(e) => setCustomTo(e.target.value)}
-                  className="bg-white border border-[#e2e2df] rounded-[2px] px-2 py-0.5 text-xs text-[#37352f] focus:outline-hidden focus:border-[#2b593f]"
+                  className="bg-card-bg border border-border-main rounded-[2px] px-2 py-0.5 text-xs text-text-secondary focus:outline-hidden focus:border-signal-live-text"
                 />
                 {customFrom && customTo && customFrom > customTo && (
                   <span className="text-[10px] text-[#ba1a1a]">起止反了</span>
@@ -1091,15 +1118,15 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
 
             {/* 自选指定具体某一天的日历选择器 (Specific Date Picker) */}
             {dateMode === 'specific_day' && (
-              <div className="flex items-center gap-1.5 bg-[#edf3ec] px-2.5 py-0.5 rounded-[2px] border border-[#c4dcbc]">
-                <span className="text-[11px] text-[#2b593f] font-medium">指定日期:</span>
+              <div className="flex items-center gap-1.5 bg-signal-live-surface px-2.5 py-0.5 rounded-[2px] border border-signal-live-border">
+                <span className="text-[11px] text-signal-live-text font-medium">指定日期:</span>
                 <input
                   type="date"
                   value={selectedDateStr}
                   onChange={(e) => setSelectedDateStr(e.target.value)}
-                  className="bg-white border border-[#e2e2df] rounded-[2px] px-2 py-0.5 text-xs text-[#37352f] focus:outline-hidden focus:border-[#2b593f]"
+                  className="bg-card-bg border border-border-main rounded-[2px] px-2 py-0.5 text-xs text-text-secondary focus:outline-hidden focus:border-signal-live-text"
                 />
-                <span className="text-[10px] text-[#2b593f]">已切换至该日全量流水</span>
+                <span className="text-[10px] text-signal-live-text">已切换至该日全量流水</span>
               </div>
             )}
 
@@ -1108,20 +1135,19 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
               <button
                 type="button"
                 onClick={() => handleSeedOrdersForDate(dateMode === 'specific_day' ? selectedDateStr : getTodayStr())}
-                className="px-2.5 py-1 bg-[#edf3ec] hover:bg-[#d6ecdf] text-[#2b593f] border border-[#c4dcbc] rounded-[2px] text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
+                className="px-2.5 py-1 bg-signal-live-surface hover:bg-signal-live-surface text-signal-live-text border border-signal-live-border rounded-[2px] text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
                 title="一键快速载入该日期 12 笔示范出单记录"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#2b593f]" />
+                <Sparkles className="w-3.5 h-3.5 text-signal-live-text" />
                 <span>一键载入该日示范流水 (12笔)</span>
               </button>
             )}
           </div>
 
-          <div className="text-[11px] text-[#71767b]">
-            当前周期统计订单数: <span className="tabular-nums font-semibold text-[#37352f]">{totalOrdersCount}</span> 笔
+          <div className="text-[11px] text-text-muted">
+            当前周期统计订单数: <span className="tabular-nums font-semibold text-text-secondary">{totalOrdersCount}</span> 笔
           </div>
         </div>
-      </div>
 
       {/* 营收与客流打卡热力格子矩阵 */}
       <HeatmapGridMatrix
@@ -1141,100 +1167,118 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
         legendLabels={['无营收', '起步 <500', '常规 <1500', '良好 <3000', '爆单 >3000']}
       />
 
-      {/* 4 项 KPI 指标概览卡片 */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="bg-white p-3.5 rounded-[4px] border border-[#e2e2df] space-y-1 shadow-2xs">
-          <div className="flex items-center justify-between text-[#71767b]">
-            <span className="text-[11px]">总营业额 (GMV)</span>
-            <DollarSign className="w-4 h-4 text-[#2b593f]" />
-          </div>
-          <p className="text-xl tabular-nums font-semibold text-[#2b593f]">
-            ¥{totalSales.toFixed(2)}
-          </p>
-          {totalAdjustmentSum !== 0 && (
-            <div className="text-[10px] tabular-nums text-[#d9730d]">
-              包含手工调账: {totalAdjustmentSum >= 0 ? `+¥${totalAdjustmentSum}` : `-¥${Math.abs(totalAdjustmentSum)}`}
+      {/* 4 项 KPI 指标概览卡 —— 母版指标卡同构（EN 微标 + CN 标题 + 右上徽章 + 24px 大数字行） */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-space-md">
+        <div className="bg-card-bg p-space-md border border-border-main rounded-console flex flex-col justify-between relative overflow-hidden">
+          <div className="flex items-start justify-between gap-space-sm">
+            <div className="flex flex-col min-w-0">
+              <span className="font-label-micro uppercase tracking-wider font-bold text-signal-live-text">GROSS MERCHANDISE VOLUME</span>
+              <span className="font-headline-sm text-text-prominent font-bold mt-0.5">总营业额 (GMV)</span>
             </div>
-          )}
-          {salesDelta === null ? (
-            <span className="text-[10px] text-[#71767b]">环比上一周期 暂无对比数据</span>
-          ) : (() => {
-            const up = salesDelta >= 0;
-            const Icon = up ? ArrowUpRight : ArrowDownRight;
-            return (
-              <span className={`text-[10px] font-medium flex items-center gap-0.5 ${up ? 'text-[#2b593f]' : 'text-[#a01616]'}`}>
-                <Icon className="w-3 h-3" />
-                <span>{up ? `环比上一周期 +${salesDelta.toFixed(1)}%` : `环比上一周期 ${salesDelta.toFixed(1)}%`}</span>
-              </span>
-            );
-          })()}
+            {totalAdjustmentSum !== 0 && (
+              <span className="font-label-micro px-2 py-0.5 bg-page-bg border border-border-main text-signal-amber-strong font-bold rounded-console shrink-0">ADJUSTED</span>
+            )}
+          </div>
+          <div className="my-space-md flex items-baseline gap-2">
+            <span className="font-headline-lg leading-none font-bold text-signal-live-text tabular-nums">¥{totalSales.toFixed(2)}</span>
+            <span className="font-label-sm text-text-body">周期实收</span>
+          </div>
+          <div className="space-y-1 pt-space-xs">
+            {salesDelta === null ? (
+              <div className="flex justify-between font-label-micro text-text-muted"><span>环比上一周期</span><span>暂无对比数据</span></div>
+            ) : (() => {
+              const up = salesDelta >= 0;
+              return (
+                <div className="flex justify-between font-label-micro text-text-muted">
+                  <span>环比上一周期</span>
+                  <span className={`font-bold ${up ? 'text-signal-live-text' : 'text-signal-critical-text'}`}>{up ? '+' : ''}{salesDelta.toFixed(1)}%</span>
+                </div>
+              );
+            })()}
+            {totalAdjustmentSum !== 0 && (
+              <div className="flex justify-between font-label-micro text-text-muted"><span>手工调账</span><span className="font-bold text-signal-amber-strong">{totalAdjustmentSum >= 0 ? '+' : '-'}¥{Math.abs(totalAdjustmentSum)}</span></div>
+            )}
+          </div>
         </div>
 
-        <div className="bg-white p-3.5 rounded-[4px] border border-[#e2e2df] space-y-1 shadow-2xs">
-          <div className="flex items-center justify-between text-[#71767b]">
-            <span className="text-[11px]">有效成单总数</span>
-            <ShoppingBag className="w-4 h-4 text-[#37352f]" />
-          </div>
-          <p className="text-xl tabular-nums font-semibold text-[#37352f]">
-            {totalOrdersCount} <span className="text-xs font-normal text-[#71767b]">单</span>
-          </p>
-          {deletedOrderIds.length > 0 && (
-            <div className="text-[10px] text-[#a01616]">
-              已剔除作废单: {deletedOrderIds.length} 单
+        <div className="bg-card-bg p-space-md border border-border-main rounded-console flex flex-col justify-between relative overflow-hidden">
+          <div className="flex items-start justify-between gap-space-sm">
+            <div className="flex flex-col min-w-0">
+              <span className="font-label-micro uppercase tracking-wider font-bold text-text-muted">VALID ORDERS</span>
+              <span className="font-headline-sm text-text-prominent font-bold mt-0.5">有效成单总数</span>
             </div>
-          )}
-          {countDelta === null ? (
-            <span className="text-[10px] text-[#71767b]">环比上一周期 暂无对比数据</span>
-          ) : (() => {
-            const up = countDelta >= 0;
-            const Icon = up ? ArrowUpRight : ArrowDownRight;
-            return (
-              <span className={`text-[10px] font-medium flex items-center gap-0.5 ${up ? 'text-[#2b593f]' : 'text-[#a01616]'}`}>
-                <Icon className="w-3 h-3" />
-                <span>{up ? `环比上一周期 +${countDelta.toFixed(1)}%` : `环比上一周期 ${countDelta.toFixed(1)}%`}</span>
-              </span>
-            );
-          })()}
+            {deletedOrderIds.length > 0 && (
+              <span className="font-label-micro px-2 py-0.5 bg-signal-critical-surface border border-signal-critical-border text-signal-critical-text font-bold rounded-console shrink-0">已剔除 {deletedOrderIds.length} 单</span>
+            )}
+          </div>
+          <div className="my-space-md flex items-baseline gap-2">
+            <span className="font-headline-lg leading-none font-bold text-text-prominent tabular-nums">{totalOrdersCount}</span>
+            <span className="font-label-sm text-text-body">单</span>
+            <span className="font-label-micro text-text-muted ml-auto">含堂食外摆/外卖/自提</span>
+          </div>
+          <div className="space-y-1 pt-space-xs">
+            {countDelta === null ? (
+              <div className="flex justify-between font-label-micro text-text-muted"><span>环比上一周期</span><span>暂无对比数据</span></div>
+            ) : (() => {
+              const up = countDelta >= 0;
+              return (
+                <div className="flex justify-between font-label-micro text-text-muted">
+                  <span>环比上一周期</span>
+                  <span className={`font-bold ${up ? 'text-signal-live-text' : 'text-signal-critical-text'}`}>{up ? '+' : ''}{countDelta.toFixed(1)}%</span>
+                </div>
+              );
+            })()}
+          </div>
         </div>
 
-        <div className="bg-white p-3.5 rounded-[4px] border border-[#e2e2df] space-y-1 shadow-2xs">
-          <div className="flex items-center justify-between text-[#71767b]">
-            <span className="text-[11px]">笔均客单价</span>
-            <Award className="w-4 h-4 text-[#d9730d]" />
+        <div className="bg-card-bg p-space-md border border-border-main rounded-console flex flex-col justify-between relative overflow-hidden">
+          <div className="flex items-start justify-between gap-space-sm">
+            <div className="flex flex-col min-w-0">
+              <span className="font-label-micro uppercase tracking-wider font-bold text-signal-amber-strong">AVG TICKET PRICE</span>
+              <span className="font-headline-sm text-text-prominent font-bold mt-0.5">笔均客单价</span>
+            </div>
           </div>
-          <p className="text-xl tabular-nums font-semibold text-[#d9730d]">
-            ¥{avgTicketPrice.toFixed(1)}
-          </p>
-          <span className="text-[10px] text-[#71767b]">平均每单消费额度</span>
+          <div className="my-space-md flex items-baseline gap-2">
+            <span className="font-headline-lg leading-none font-bold text-signal-amber-strong tabular-nums">¥{avgTicketPrice.toFixed(1)}</span>
+            <span className="font-label-sm text-text-body">每单均值</span>
+          </div>
+          <div className="space-y-1 pt-space-xs">
+            <div className="flex justify-between font-label-micro text-text-muted"><span>口径</span><span className="font-bold text-text-prominent">周期实收 ÷ 有效成单</span></div>
+          </div>
         </div>
 
-        <div className="bg-white p-3.5 rounded-[4px] border border-[#e2e2df] space-y-1 shadow-2xs">
-          <div className="flex items-center justify-between text-[#71767b]">
-            <span className="text-[11px]">三端占比（外卖 : 堂食 : 自提）</span>
-            <PieChartIcon className="w-4 h-4 text-[#37352f]" />
+        <div className="bg-card-bg p-space-md border border-border-main rounded-console flex flex-col justify-between relative overflow-hidden">
+          <div className="flex items-start justify-between gap-space-sm">
+            <div className="flex flex-col min-w-0">
+              <span className="font-label-micro uppercase tracking-wider font-bold text-text-muted">CHANNEL MIX</span>
+              <span className="font-headline-sm text-text-prominent font-bold mt-0.5">三端占比</span>
+            </div>
           </div>
-          <p className="text-xl tabular-nums font-semibold text-[#37352f]">
-            {dineVsDeliveryTotal > 0 ? `${deliveryShare}% : ${dineShare}% : ${pickupShare}%` : '—'}
-          </p>
-          <span className="text-[10px] text-[#71767b]">
-            专送 {deliverySideCount} 单 · 堂食外摆 {storeSideCount} 单 · 自提 {pickupSideCount} 单
-          </span>
+          <div className="my-space-md flex items-baseline gap-2">
+            <span className="font-headline-lg leading-none font-bold text-text-prominent tabular-nums">
+              {dineVsDeliveryTotal > 0 ? `${deliveryShare}% : ${dineShare}% : ${pickupShare}%` : '—'}
+            </span>
+          </div>
+          <div className="space-y-1 pt-space-xs">
+            <div className="flex justify-between font-label-micro text-text-muted"><span>外卖 : 堂食 : 自提</span></div>
+            <div className="flex justify-between font-label-micro text-text-muted"><span>专送 {deliverySideCount} 单</span><span>堂食外摆 {storeSideCount} 单</span><span>自提 {pickupSideCount} 单</span></div>
+          </div>
         </div>
       </div>
 
       {/* 中部双栏：全天时段出餐波峰 + 核心功能 2：每日菜品销售数据榜单 */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
         {/* 左侧：时段波峰图 (5 列) */}
-        <div className="lg:col-span-5 bg-white p-4 rounded-[4px] border border-[#e2e2df] space-y-3 shadow-2xs">
-          <div className="flex items-center justify-between border-b border-[#efefed] pb-2">
+        <div className="lg:col-span-5 bg-card-bg p-4 rounded-console border border-border-main space-y-3">
+          <div className="flex items-center justify-between border-b border-border-main pb-2">
             <div>
-              <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#2b593f]" />
+              <h4 className="font-headline-sm text-text-secondary font-bold flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-signal-live-text" />
                 <span>全天各时段出单波峰分布</span>
               </h4>
-              <span className="text-[10px] text-[#71767b]">对应选定日期的出单时段聚合</span>
+              <span className="text-[10px] text-text-muted">对应选定日期的出单时段聚合</span>
             </div>
-            <span className="text-[10px] text-[#d9730d] font-medium">● 峰值时段</span>
+            <span className="text-[10px] text-signal-amber-strong font-medium">● 峰值时段</span>
           </div>
 
           <div className="pt-2">
@@ -1245,17 +1289,17 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
 
                 return (
                   <div key={idx} className="flex flex-col items-center gap-1 h-full justify-end">
-                    <span className="tabular-nums text-[9px] text-[#71767b]">
+                    <span className="tabular-nums text-[9px] text-text-muted">
                       {h.amount > 0 ? `¥${h.amount}` : '-'}
                     </span>
                     <div
                       style={{ height: `${heightPercent}%` }}
                       className={`w-full rounded-t-[2px] transition ${
-                        h.isPeak ? 'bg-[#d9730d]' : h.amount > 0 ? 'bg-[#37352f]' : 'bg-[#e2e2df]'
+                        h.isPeak ? 'bg-signal-amber-strong' : h.amount > 0 ? 'bg-dark-container' : 'bg-border-main'
                       }`}
                       title={`${h.hour} : ¥${h.amount} (${h.count}单)`}
                     />
-                    <span className="tabular-nums text-[9.5px] text-[#71767b]">{h.hour}</span>
+                    <span className="tabular-nums font-label-micro text-text-muted">{h.hour}</span>
                   </div>
                 );
               })}
@@ -1264,14 +1308,14 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
         </div>
 
         {/* 右侧：每日菜品销售数据榜单 (7 列) */}
-        <div className="lg:col-span-7 bg-white p-4 rounded-[4px] border border-[#e2e2df] space-y-3 shadow-2xs">
-          <div className="flex items-center justify-between border-b border-[#efefed] pb-2 flex-wrap gap-2">
+        <div className="lg:col-span-7 bg-card-bg p-4 rounded-console border border-border-main space-y-3">
+          <div className="flex items-center justify-between border-b border-border-main pb-2 flex-wrap gap-2">
             <div className="flex items-center gap-2">
-              <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1">
-                <Flame className="w-3.5 h-3.5 text-[#d9730d]" />
+              <h4 className="font-headline-sm text-text-secondary font-bold flex items-center gap-1">
+                <Flame className="w-3.5 h-3.5 text-signal-amber-strong" />
                 <span>每日菜品销售数据榜单</span>
               </h4>
-              <span className="text-[10px] px-1.5 py-0.2 rounded-[2px] bg-[#f7f7f5] border border-[#e2e2df] text-[#71767b]">
+              <span className="text-[10px] px-1.5 py-0.2 rounded-[2px] bg-page-bg border border-border-main text-text-muted">
                 共 {allDishesRankList.length} 道菜品
               </span>
             </div>
@@ -1279,12 +1323,12 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
             {/* 榜单过滤与排序 */}
             <div className="flex items-center gap-2 flex-wrap">
               {/* 排序切换 */}
-              <div className="flex bg-[#f7f7f5] p-0.5 rounded-[2px] border border-[#e2e2df] text-[11px]">
+              <div className="flex bg-page-bg p-0.5 rounded-[2px] border border-border-main text-[11px]">
                 <button
                   type="button"
                   onClick={() => setDishSortBy('qty')}
                   className={`px-2 py-0.5 rounded-[2px] font-medium cursor-pointer ${
-                    dishSortBy === 'qty' ? 'bg-white text-[#37352f] shadow-2xs border border-[#e2e2df]' : 'text-[#71767b]'
+                    dishSortBy === 'qty' ? 'bg-card-bg text-text-secondary border border-border-main' : 'text-text-muted'
                   }`}
                 >
                   按销量(份)
@@ -1293,7 +1337,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                   type="button"
                   onClick={() => setDishSortBy('revenue')}
                   className={`px-2 py-0.5 rounded-[2px] font-medium cursor-pointer ${
-                    dishSortBy === 'revenue' ? 'bg-white text-[#37352f] shadow-2xs border border-[#e2e2df]' : 'text-[#71767b]'
+                    dishSortBy === 'revenue' ? 'bg-card-bg text-text-secondary border border-border-main' : 'text-text-muted'
                   }`}
                 >
                   按销售额(¥)
@@ -1304,7 +1348,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
               <select
                 value={dishCategoryFilter}
                 onChange={(e) => setDishCategoryFilter(e.target.value)}
-                className="px-2 py-0.5 border border-[#e2e2df] rounded-[2px] text-[11px] bg-white text-[#37352f] focus:outline-hidden focus:border-[#37352f]"
+                className="px-2 py-0.5 border border-border-main rounded-[2px] text-[11px] bg-card-bg text-text-secondary focus:outline-hidden focus:border-text-prominent"
               >
                 <option value="all">全部分类</option>
                 {availableCategories.map((c) => (
@@ -1318,7 +1362,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
               <button
                 type="button"
                 onClick={() => setShowAllDishes(!showAllDishes)}
-                className="text-[11px] text-[#2b593f] font-medium hover:underline flex items-center gap-0.5 cursor-pointer"
+                className="text-[11px] text-signal-live-text font-medium hover:underline flex items-center gap-0.5 cursor-pointer"
               >
                 <span>{showAllDishes ? '收起榜单' : '查看全量'}</span>
                 {showAllDishes ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
@@ -1329,7 +1373,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
           {/* 榜单列表 */}
           <div className="space-y-2 max-h-[300px] overflow-y-auto pr-1">
             {displayedDishesRank.length === 0 ? (
-              <div className="text-[11px] text-[#71767b] py-8 text-center">当前所选日期无菜品销售记录</div>
+              <div className="text-[11px] text-text-muted py-8 text-center">当前所选日期无菜品销售记录</div>
             ) : (
               displayedDishesRank.map((dish) => {
                 const isTop1 = dish.rank === 1;
@@ -1348,7 +1392,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                         setDrawerDish(dish.name);
                       }
                     }}
-                    className="space-y-1 p-2 rounded-[2px] hover:bg-[#fcfcfb] transition-colors border border-transparent hover:border-[#e2e2df] cursor-pointer"
+                    className="space-y-1 p-2 rounded-[2px] hover:bg-page-bg transition-colors border border-transparent hover:border-border-main cursor-pointer"
                     title="点击查看单品分析"
                   >
                     <div className="flex items-center justify-between text-[11px]">
@@ -1356,40 +1400,40 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                         <span
                           className={`w-4 h-4 rounded-[2px] tabular-nums text-[10px] font-semibold flex items-center justify-center ${
                             isTop1
-                              ? 'bg-[#37352f] text-white'
+                              ? 'bg-dark-container text-white'
                               : isTop2
                               ? 'bg-[#71767b] text-white'
                               : isTop3
                               ? 'bg-[#9d9d99] text-white'
-                              : 'bg-[#f7f7f5] text-[#71767b] border border-[#e2e2df]'
+                              : 'bg-page-bg text-text-muted border border-border-main'
                           }`}
                         >
                           {dish.rank}
                         </span>
-                        <span className="font-medium text-[#37352f] truncate">{dish.name}</span>
-                        <span className="text-[10px] text-[#71767b] bg-[#f7f7f5] border border-[#e2e2df] px-1.5 py-0.2 rounded-[2px]">
+                        <span className="font-medium text-text-secondary truncate">{dish.name}</span>
+                        <span className="text-[10px] text-text-muted bg-page-bg border border-border-main px-1.5 py-0.2 rounded-[2px]">
                           {dish.category}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-3">
                         <span
-                          className="text-[9.5px] text-[#71767b] tabular-nums whitespace-nowrap"
+                          className="font-label-micro text-text-muted tabular-nums whitespace-nowrap"
                           title={`外卖 ${dish.byChannel.delivery.qty} · 堂食 ${dish.byChannel.dine_in.qty} · 自提 ${dish.byChannel.pickup.qty}${dish.byChannel.unknownQty ? ` · 未标记 ${dish.byChannel.unknownQty}` : ''}`}
                         >
                           外{dish.byChannel.delivery.qty} · 堂{dish.byChannel.dine_in.qty} · 提{dish.byChannel.pickup.qty}
                         </span>
-                        <span className="text-[#71767b] tabular-nums">
-                          <strong className="text-[#37352f] font-semibold">{dish.qty}</strong> 份
+                        <span className="text-text-muted tabular-nums">
+                          <strong className="text-text-secondary font-semibold">{dish.qty}</strong> 份
                         </span>
-                        <span className="tabular-nums font-semibold text-[#2b593f] min-w-[60px] text-right">
+                        <span className="tabular-nums font-semibold text-signal-live-text min-w-[60px] text-right">
                           ¥{dish.revenue.toFixed(0)}
                         </span>
                       </div>
                     </div>
 
                     {/* 进度条 */}
-                    <div className="w-full bg-[#f6f6f4] h-1.5 rounded-[1px] overflow-hidden">
+                    <div className="w-full bg-page-bg h-1.5 rounded-[1px] overflow-hidden">
                       <div
                         style={{ width: `${dish.percent}%` }}
                         className={`h-full ${isTop1 ? 'bg-[#d9730d]' : 'bg-[#37352f]'}`}
@@ -1405,37 +1449,37 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
 
       {/* 调整单与手工核账记录展示条 (若有) */}
       {matchedAdjustments.length > 0 && (
-        <div className="bg-[#fef3d6]/30 p-3.5 rounded-[4px] border border-[#ecd9a8] shadow-2xs space-y-2">
+        <div className="bg-signal-amber-bg/40 p-3.5 rounded-console border border-signal-amber-border space-y-2">
           <div className="flex items-center justify-between">
-            <span className="font-semibold text-xs text-[#37352f] flex items-center gap-1.5">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#d9730d]" />
+            <span className="font-headline-sm text-text-secondary font-bold flex items-center gap-1.5">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-signal-amber-strong" />
               <span>所选日期包含的手工调账与冲账记录 ({matchedAdjustments.length} 笔)</span>
             </span>
-            <span className="tabular-nums font-semibold text-xs text-[#37352f]">
+            <span className="tabular-nums font-headline-sm text-text-secondary font-bold">
               调账合计: {totalAdjustmentSum >= 0 ? `+¥${totalAdjustmentSum}` : `-¥${Math.abs(totalAdjustmentSum)}`}
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
             {matchedAdjustments.map((adj) => (
-              <div key={adj.id} className="p-2 bg-white rounded-[2px] border border-[#e2e2df] flex items-center justify-between shadow-2xs">
+              <div key={adj.id} className="p-2 bg-card-bg rounded-[2px] border border-border-main flex items-center justify-between">
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="font-medium text-xs text-[#37352f]">{adj.title}</span>
-                    <span className="text-[10px] px-1 py-0.2 rounded-[2px] bg-[#f7f7f5] text-[#71767b] border border-[#e2e2df]">
+                    <span className="font-medium text-xs text-text-secondary">{adj.title}</span>
+                    <span className="text-[10px] px-1 py-0.2 rounded-[2px] bg-page-bg text-text-muted border border-border-main">
                       {adj.category}
                     </span>
                   </div>
-                  {adj.remark && <p className="text-[10px] text-[#71767b] mt-0.5">{adj.remark}</p>}
+                  {adj.remark && <p className="text-[10px] text-text-muted mt-0.5">{adj.remark}</p>}
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className={`tabular-nums font-semibold text-xs ${adj.amount >= 0 ? 'text-[#2b593f]' : 'text-[#a01616]'}`}>
+                  <span className={`tabular-nums font-semibold text-xs ${adj.amount >= 0 ? 'text-signal-live-text' : 'text-signal-critical-text'}`}>
                     {adj.amount >= 0 ? `+¥${adj.amount}` : `-¥${Math.abs(adj.amount)}`}
                   </span>
                   <button
                     type="button"
                     onClick={() => handleDeleteAdjustment(adj.id, adj.title)}
-                    className="text-[#71767b] hover:text-[#a01616] p-0.5 cursor-pointer rounded-[2px]"
+                    className="text-text-muted hover:text-signal-critical-text p-0.5 cursor-pointer rounded-[2px]"
                     title="删除此笔调账"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -1449,13 +1493,13 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
 
       {/* ------------------------------------------------------------- */}
       {/* 履约漏斗：三端各自的环节留存与耗时 */}
-      <div className="bg-white p-4 rounded-[4px] border border-[#e2e2df]">
-        <div className="flex items-center justify-between border-b border-[#efefed] pb-2 mb-3">
-          <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1">
-            <Activity className="w-3.5 h-3.5 text-[#2b593f]" />
+      <div className="bg-card-bg p-4 rounded-console border border-border-main">
+        <div className="flex items-center justify-between border-b border-border-main pb-2 mb-3">
+          <h4 className="font-headline-sm text-text-secondary font-bold flex items-center gap-1">
+            <Activity className="w-3.5 h-3.5 text-signal-live-text" />
             <span>履约漏斗 · 环节留存与耗时</span>
           </h4>
-          <span className="text-[10px] text-[#71767b]">
+          <span className="text-[10px] text-text-muted">
             接单/出餐/取餐/送达有时刻的按时刻算；历史单按状态推断
           </span>
         </div>
@@ -1472,20 +1516,20 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
               placed: '—'
             };
             return (
-              <div key={st.key} className="border border-[#e2e2df] rounded-[4px] p-2.5">
+              <div key={st.key} className="border border-border-main rounded-console p-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] text-[#71767b]">{st.label}</span>
+                  <span className="text-[10px] text-text-muted">{st.label}</span>
                   {i > 0 && drop > 0 && (
-                    <span className="text-[9.5px] text-[#ba1a1a] tabular-nums" title="与上一环节的差值">
+                    <span className="font-label-micro text-[#ba1a1a] tabular-nums" title="与上一环节的差值">
                       流失 {drop}
                     </span>
                   )}
                 </div>
-                <div className="text-[20px] font-semibold text-[#37352f] tabular-nums leading-tight">{st.count}</div>
-                <div className="w-full bg-[#f6f6f4] h-1.5 rounded-[1px] overflow-hidden mt-1">
-                  <div className="h-full bg-[#2b593f]" style={{ width: `${width}%` }} />
+                <div className="text-[20px] font-semibold text-text-secondary tabular-nums leading-tight">{st.count}</div>
+                <div className="w-full bg-page-bg h-1.5 rounded-[1px] overflow-hidden mt-1">
+                  <div className="h-full bg-signal-live" style={{ width: `${width}%` }} />
                 </div>
-                <div className="text-[9.5px] text-[#71767b] mt-1 tabular-nums">
+                <div className="font-label-micro text-text-muted mt-1 tabular-nums">
                   均耗时 {avgMap[st.key]}
                   {st.key === 'delivered' && <span className="ml-1">（仅外卖）</span>}
                 </div>
@@ -1497,14 +1541,14 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
 
       {/* 核心功能 3：每日订单列表与订单号码明细看板 (含修改与删除) */}
       {/* ------------------------------------------------------------- */}
-      <div className="bg-white p-4 rounded-[4px] border border-[#e2e2df] shadow-2xs space-y-3">
-        <div className="flex items-center justify-between border-b border-[#efefed] pb-2 flex-wrap gap-2">
+      <div className="bg-card-bg p-4 rounded-console border border-border-main space-y-3">
+        <div className="flex items-center justify-between border-b border-border-main pb-2 flex-wrap gap-2">
           <div>
-            <h4 className="font-semibold text-xs text-[#37352f] flex items-center gap-1.5">
-              <ShoppingBag className="w-4 h-4 text-[#2b593f]" />
+            <h4 className="font-headline-sm text-text-secondary font-bold flex items-center gap-1.5">
+              <ShoppingBag className="w-4 h-4 text-signal-live-text" />
               <span>每日订单列表与订单号码流水记录 ({filteredOrderList.length} 笔)</span>
             </h4>
-            <p className="text-[11px] text-[#71767b]">
+            <p className="text-[11px] text-text-muted">
               展示精确订单号码、下单时点、菜品明细与实付；支持对报表记录进行自定义修改与作废删除
             </p>
           </div>
@@ -1512,20 +1556,20 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
           {/* 搜索与就餐渠道筛选 */}
           <div className="flex items-center gap-2 flex-wrap">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-2 top-2 text-[#71767b]" />
+              <Search className="w-3.5 h-3.5 absolute left-2 top-2 text-text-muted" />
               <input
                 type="text"
                 placeholder="搜索单号 / 顾客 / 菜品..."
                 value={orderSearchKeyword}
                 onChange={(e) => setOrderSearchKeyword(e.target.value)}
-                className="pl-7 pr-2 py-1 text-xs border border-[#e2e2df] bg-[#f7f7f5] rounded-[2px] focus:outline-hidden focus:border-[#37352f] w-48 text-[#37352f]"
+                className="pl-7 pr-2 py-1 text-xs border border-border-main bg-page-bg rounded-[2px] focus:outline-hidden focus:border-text-prominent w-48 text-text-secondary"
               />
             </div>
 
             <select
               value={orderChannelFilter}
               onChange={(e) => setOrderChannelFilter(e.target.value)}
-              className="px-2 py-1 border border-[#e2e2df] rounded-[2px] text-xs bg-white text-[#37352f] focus:outline-hidden focus:border-[#37352f]"
+              className="px-2 py-1 border border-border-main rounded-[2px] text-xs bg-card-bg text-text-secondary focus:outline-hidden focus:border-text-prominent"
             >
               <option value="all">全部就餐渠道</option>
               <option value="dine_in">堂食外摆</option>
@@ -1539,7 +1583,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#e2e2df] bg-[#fcfcfb] text-[#71767b] text-[11px]">
+              <tr className="border-b border-border-main bg-page-bg text-text-muted text-[11px]">
                 <th className="p-2.5 font-semibold">订单号码 (Order ID)</th>
                 <th className="p-2.5 font-semibold">下单时间</th>
                 <th className="p-2.5 font-semibold">顾客/联系方式</th>
@@ -1554,14 +1598,14 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
             <tbody className="divide-y divide-[#efefed] text-[11px]">
               {filteredOrderList.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="p-8 text-center text-[#71767b]">
+                  <td colSpan={9} className="p-8 text-center text-text-muted">
                     <div className="max-w-sm mx-auto space-y-2">
-                      <p className="font-medium text-xs text-[#37352f]">所选日期【{targetDateBounds.label}】暂无出单记录</p>
-                      <p className="text-[11px] text-[#71767b]">您可以手动录入调账/冲账，或一键载入该日示范流水以便进行大屏核算与操作测试。</p>
+                      <p className="font-medium text-xs text-text-secondary">所选日期【{targetDateBounds.label}】暂无出单记录</p>
+                      <p className="text-[11px] text-text-muted">您可以手动录入调账/冲账，或一键载入该日示范流水以便进行大屏核算与操作测试。</p>
                       <button
                         type="button"
                         onClick={() => handleSeedOrdersForDate(dateMode === 'specific_day' ? selectedDateStr : getTodayStr())}
-                        className="px-3 py-1.5 bg-[#37352f] hover:bg-[#1a1a17] text-white rounded-[2px] font-medium text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs"
+                        className="px-3 py-1.5 bg-dark-container hover:bg-dark-container-hover text-white rounded-[2px] font-medium text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                       >
                         <Sparkles className="w-3.5 h-3.5 text-[#dcbd7e]" />
                         <span>一键载入该日示范流水 (12笔典型订单)</span>
@@ -1572,21 +1616,21 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
               ) : (
                 filteredOrderList.map((order: any) => {
                   return (
-                    <tr key={order.orderNo} className="hover:bg-[#fcfcfb] transition-colors">
+                    <tr key={order.orderNo} className="hover:bg-page-bg transition-colors">
                       {/* 单号 + 复制 */}
-                      <td className="p-2.5 tabular-nums font-semibold text-[#37352f]">
+                      <td className="p-2.5 tabular-nums font-semibold text-text-secondary">
                         <div className="flex items-center gap-1">
                           <span>{order.orderNo}</span>
                           <button
                             type="button"
                             onClick={() => copyOrderNo(order.orderNo)}
-                            className="text-[#71767b] hover:text-[#37352f] p-0.5 cursor-pointer rounded-[2px]"
+                            className="text-text-muted hover:text-text-secondary p-0.5 cursor-pointer rounded-[2px]"
                             title="复制单号"
                           >
                             <Copy className="w-3 h-3" />
                           </button>
                           {order.isCustomModified && (
-                            <span className="px-1 py-0.2 rounded-[2px] text-[9px] bg-[#fef3d6] text-[#d9730d] border border-[#ecd9a8] font-normal">
+                            <span className="px-1 py-0.2 rounded-[2px] text-[9px] bg-signal-amber-bg text-signal-amber-strong border border-signal-amber-border font-normal">
                               已修改
                             </span>
                           )}
@@ -1594,26 +1638,26 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                       </td>
 
                       {/* 时间 */}
-                      <td className="p-2.5 tabular-nums text-[#71767b]">
+                      <td className="p-2.5 tabular-nums text-text-muted">
                         {order.createdTime}
                       </td>
 
                       {/* 顾客 */}
                       <td className="p-2.5">
-                        <span className="font-medium text-[#37352f] block">
+                        <span className="font-medium text-text-secondary block">
                           {order.customerName || '散客'}
                         </span>
-                        <span className="tabular-nums text-[10px] text-[#71767b]">
+                        <span className="tabular-nums text-[10px] text-text-muted">
                           {maskPhone(order.userPhone)}
                         </span>
                       </td>
 
                       {/* 菜品 */}
                       <td className="p-2.5 max-w-[220px]">
-                        <div className="truncate text-[#71767b]" title={order.items.map((i: any) => `${i.name}x${i.quantity}`).join(', ')}>
+                        <div className="truncate text-text-muted" title={order.items.map((i: any) => `${i.name}x${i.quantity}`).join(', ')}>
                           {order.items.map((i: any, idx: number) => (
                             <span key={idx} className="mr-1.5 inline-block">
-                              {i.name}<span className="font-semibold text-[#37352f]">×{i.quantity}</span>
+                              {i.name}<span className="font-semibold text-text-secondary">×{i.quantity}</span>
                             </span>
                           ))}
                         </div>
@@ -1626,8 +1670,8 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                             order.channelType === 'delivery'
                               ? 'bg-[#edf3f8] text-[#1c5598] border border-[#cbe0f2]'
                               : order.channelType === 'dine_in'
-                              ? 'bg-[#edf3ec] text-[#2b593f] border border-[#c4dcbc]'
-                              : 'bg-[#fef3d6] text-[#d9730d] border border-[#ecd9a8]'
+                              ? 'bg-signal-live-surface text-signal-live-text border border-signal-live-border'
+                              : 'bg-signal-amber-bg text-signal-amber-strong border border-signal-amber-border'
                           }`}
                         >
                           {order.channelType === 'delivery'
@@ -1639,18 +1683,18 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                       </td>
 
                       {/* 支付方式 */}
-                      <td className="p-2.5 text-[#71767b]">
+                      <td className="p-2.5 text-text-muted">
                         {order.paymentMethod || '微信支付'}
                       </td>
 
                       {/* 金额 */}
-                      <td className="p-2.5 text-right tabular-nums font-semibold text-[#2b593f]">
+                      <td className="p-2.5 text-right tabular-nums font-semibold text-signal-live-text">
                         ¥{order.totalAmount.toFixed(2)}
                       </td>
 
                       {/* 状态 */}
                       <td className="p-2.5">
-                        <span className="px-1.5 py-0.5 rounded-[2px] bg-[#f7f7f5] border border-[#e2e2df] text-[#37352f] font-medium text-[10px]">
+                        <span className="px-1.5 py-0.5 rounded-[2px] bg-page-bg border border-border-main text-text-secondary font-medium text-[10px]">
                           {order.statusText || '已完成'}
                         </span>
                       </td>
@@ -1661,7 +1705,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                           <button
                             type="button"
                             onClick={() => handleOpenEditOrder(order)}
-                            className="p-1 bg-[#f7f7f5] hover:bg-[#efefed] text-[#37352f] border border-[#e2e2df] rounded-[2px] cursor-pointer transition-colors shadow-2xs"
+                            className="p-1 bg-page-bg hover:bg-page-bg text-text-secondary border border-border-main rounded-[2px] cursor-pointer transition-colors"
                             title="修改本单金额/渠道/备注"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
@@ -1669,7 +1713,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                           <button
                             type="button"
                             onClick={() => handleDeleteOrder(order.orderNo, order.totalAmount)}
-                            className="p-1 bg-white hover:bg-[#fdf0ef] text-[#a01616] border border-[#f0c9c6] rounded-[2px] cursor-pointer transition-colors shadow-2xs"
+                            className="p-1 bg-card-bg hover:bg-signal-critical-surface text-signal-critical-text border border-signal-critical-border-soft rounded-[2px] cursor-pointer transition-colors"
                             title="从大屏报表中作废删除此单"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1688,18 +1732,18 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
       {/* 模态框 1：修改订单记录弹窗 */}
       {editingOrder && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-3">
-          <div className="bg-white rounded-[4px] border border-[#e2e2df] shadow-2xs max-w-md w-full p-4 space-y-3 animate-fadeIn">
-            <div className="flex items-center justify-between border-b border-[#efefed] pb-2">
+          <div className="bg-card-bg rounded-console border border-border-main max-w-md w-full p-4 space-y-3 animate-fadeIn">
+            <div className="flex items-center justify-between border-b border-border-main pb-2">
               <div className="flex items-center gap-2">
-                <Edit3 className="w-4 h-4 text-[#2b593f]" />
-                <h4 className="font-semibold text-sm text-[#37352f]">
+                <Edit3 className="w-4 h-4 text-signal-live-text" />
+                <h4 className="font-headline-sm text-text-secondary font-bold">
                   修改报表订单记录: <span className="tabular-nums">{editingOrder.orderNo}</span>
                 </h4>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingOrder(null)}
-                className="text-[#71767b] hover:text-[#37352f] cursor-pointer rounded-[2px]"
+                className="text-text-muted hover:text-text-secondary cursor-pointer rounded-[2px]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1707,7 +1751,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
 
             <form onSubmit={handleSaveOrderEdit} className="space-y-3 text-xs">
               <div>
-                <label className="font-medium text-[#37352f] block mb-1">
+                <label className="font-medium text-text-secondary block mb-1">
                   实收金额 (元)
                 </label>
                 <input
@@ -1716,20 +1760,20 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                   required
                   value={editAmount}
                   onChange={(e) => setEditAmount(parseFloat(e.target.value) || 0)}
-                  className="w-full px-2.5 py-1.5 border border-[#e2e2df] bg-[#fcfcfb] rounded-[2px] tabular-nums font-semibold text-sm text-[#2b593f] focus:outline-hidden focus:border-[#37352f]"
+                  className="w-full px-2.5 py-1.5 border border-border-main bg-page-bg rounded-[2px] tabular-nums font-semibold text-sm text-signal-live-text focus:outline-hidden focus:border-text-prominent"
                 />
-                <span className="text-[10px] text-[#71767b] mt-0.5 block">
+                <span className="text-[10px] text-text-muted mt-0.5 block">
                   原实收金额为 ¥{editingOrder.totalAmount.toFixed(2)}，保存前系统将自动生成安全快照备份
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="font-medium text-[#37352f] block mb-1">就餐渠道</label>
+                  <label className="font-medium text-text-secondary block mb-1">就餐渠道</label>
                   <select
                     value={editChannel}
                     onChange={(e) => setEditChannel(e.target.value)}
-                    className="w-full px-2.5 py-1.5 border border-[#e2e2df] rounded-[2px] bg-white text-xs text-[#37352f] focus:outline-hidden focus:border-[#37352f]"
+                    className="w-full px-2.5 py-1.5 border border-border-main rounded-[2px] bg-card-bg text-xs text-text-secondary focus:outline-hidden focus:border-text-prominent"
                   >
                     <option value="dine_in">堂食外摆</option>
                     <option value="pickup">到店自提</option>
@@ -1738,11 +1782,11 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                 </div>
 
                 <div>
-                  <label className="font-medium text-[#37352f] block mb-1">支付途径</label>
+                  <label className="font-medium text-text-secondary block mb-1">支付途径</label>
                   <select
                     value={editPaymentMethod}
                     onChange={(e) => setEditPaymentMethod(e.target.value)}
-                    className="w-full px-2.5 py-1.5 border border-[#e2e2df] rounded-[2px] bg-white text-xs text-[#37352f] focus:outline-hidden focus:border-[#37352f]"
+                    className="w-full px-2.5 py-1.5 border border-border-main rounded-[2px] bg-card-bg text-xs text-text-secondary focus:outline-hidden focus:border-text-prominent"
                   >
                     <option value="微信支付">微信支付</option>
                     <option value="支付宝">支付宝</option>
@@ -1754,27 +1798,27 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
               </div>
 
               <div>
-                <label className="font-medium text-[#37352f] block mb-1">修改备注 / 冲账说明</label>
+                <label className="font-medium text-text-secondary block mb-1">修改备注 / 冲账说明</label>
                 <input
                   type="text"
                   placeholder="例如：店庆特惠折让核减 / 顾客现场菜品调换冲账"
                   value={editNote}
                   onChange={(e) => setEditNote(e.target.value)}
-                  className="w-full px-2.5 py-1.5 border border-[#e2e2df] bg-[#fcfcfb] rounded-[2px] text-xs text-[#37352f] focus:outline-hidden focus:border-[#37352f]"
+                  className="w-full px-2.5 py-1.5 border border-border-main bg-page-bg rounded-[2px] text-xs text-text-secondary focus:outline-hidden focus:border-text-prominent"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#efefed]">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-border-main">
                 <button
                   type="button"
                   onClick={() => setEditingOrder(null)}
-                  className="px-3 py-1.5 bg-[#f7f7f5] hover:bg-[#efefed] text-[#71767b] border border-[#e2e2df] rounded-[2px] font-medium cursor-pointer"
+                  className="px-3 py-1.5 bg-page-bg hover:bg-page-bg text-text-muted border border-border-main rounded-[2px] font-medium cursor-pointer"
                 >
                   取消
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-[#37352f] hover:bg-[#1a1a17] text-white rounded-[2px] font-medium cursor-pointer shadow-2xs transition-colors"
+                  className="px-4 py-1.5 bg-dark-container hover:bg-dark-container-hover text-white rounded-[2px] font-medium cursor-pointer transition-colors"
                 >
                   确认保存并重新核算
                 </button>
@@ -1787,18 +1831,18 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
       {/* 模态框 2：新增自定义调账/冲账弹窗 */}
       {isAddingAdjustment && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-3">
-          <div className="bg-white rounded-[4px] border border-[#e2e2df] shadow-2xs max-w-md w-full p-4 space-y-3 animate-fadeIn">
-            <div className="flex items-center justify-between border-b border-[#efefed] pb-2">
+          <div className="bg-card-bg rounded-console border border-border-main max-w-md w-full p-4 space-y-3 animate-fadeIn">
+            <div className="flex items-center justify-between border-b border-border-main pb-2">
               <div className="flex items-center gap-2">
-                <Plus className="w-4 h-4 text-[#2b593f]" />
-                <h4 className="font-semibold text-sm text-[#37352f]">
+                <Plus className="w-4 h-4 text-signal-live-text" />
+                <h4 className="font-headline-sm text-text-secondary font-bold">
                   录入报表自定义调整单 / 手工冲账
                 </h4>
               </div>
               <button
                 type="button"
                 onClick={() => setIsAddingAdjustment(false)}
-                className="text-[#71767b] hover:text-[#37352f] cursor-pointer rounded-[2px]"
+                className="text-text-muted hover:text-text-secondary cursor-pointer rounded-[2px]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1806,20 +1850,20 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
 
             <form onSubmit={handleAddAdjustmentSubmit} className="space-y-3 text-xs">
               <div>
-                <label className="font-medium text-[#37352f] block mb-1">调整项目名称</label>
+                <label className="font-medium text-text-secondary block mb-1">调整项目名称</label>
                 <input
                   type="text"
                   required
                   placeholder="例如：线下团餐微信未入账 / 市集赞助补贴"
                   value={adjTitle}
                   onChange={(e) => setAdjTitle(e.target.value)}
-                  className="w-full px-2.5 py-1.5 border border-[#e2e2df] bg-[#fcfcfb] rounded-[2px] text-[#37352f] focus:outline-hidden focus:border-[#37352f]"
+                  className="w-full px-2.5 py-1.5 border border-border-main bg-page-bg rounded-[2px] text-text-secondary focus:outline-hidden focus:border-text-prominent"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="font-medium text-[#37352f] block mb-1">
+                  <label className="font-medium text-text-secondary block mb-1">
                     调整金额 (正数增加/负数扣减)
                   </label>
                   <input
@@ -1829,16 +1873,16 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                     placeholder="如 100 或 -50"
                     value={adjAmount}
                     onChange={(e) => setAdjAmount(parseFloat(e.target.value) || 0)}
-                    className="w-full px-2.5 py-1.5 border border-[#e2e2df] bg-[#fcfcfb] rounded-[2px] tabular-nums font-semibold text-[#37352f] focus:outline-hidden focus:border-[#37352f]"
+                    className="w-full px-2.5 py-1.5 border border-border-main bg-page-bg rounded-[2px] tabular-nums font-semibold text-text-secondary focus:outline-hidden focus:border-text-prominent"
                   />
                 </div>
 
                 <div>
-                  <label className="font-medium text-[#37352f] block mb-1">账目分类</label>
+                  <label className="font-medium text-text-secondary block mb-1">账目分类</label>
                   <select
                     value={adjCategory}
                     onChange={(e) => setAdjCategory(e.target.value as any)}
-                    className="w-full px-2.5 py-1.5 border border-[#e2e2df] rounded-[2px] bg-white text-[#37352f] focus:outline-hidden focus:border-[#37352f]"
+                    className="w-full px-2.5 py-1.5 border border-border-main rounded-[2px] bg-card-bg text-text-secondary focus:outline-hidden focus:border-text-prominent"
                   >
                     <option value="线下手工补录">线下手工补录</option>
                     <option value="活动补贴">活动补贴</option>
@@ -1850,27 +1894,27 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
               </div>
 
               <div>
-                <label className="font-medium text-[#37352f] block mb-1">详细原因备注</label>
+                <label className="font-medium text-text-secondary block mb-1">详细原因备注</label>
                 <input
                   type="text"
                   placeholder="说明调账依据及经办人"
                   value={adjRemark}
                   onChange={(e) => setAdjRemark(e.target.value)}
-                  className="w-full px-2.5 py-1.5 border border-[#e2e2df] bg-[#fcfcfb] rounded-[2px] text-[#37352f] focus:outline-hidden focus:border-[#37352f]"
+                  className="w-full px-2.5 py-1.5 border border-border-main bg-page-bg rounded-[2px] text-text-secondary focus:outline-hidden focus:border-text-prominent"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#efefed]">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-border-main">
                 <button
                   type="button"
                   onClick={() => setIsAddingAdjustment(false)}
-                  className="px-3 py-1.5 bg-[#f7f7f5] hover:bg-[#efefed] text-[#71767b] border border-[#e2e2df] rounded-[2px] font-medium cursor-pointer"
+                  className="px-3 py-1.5 bg-page-bg hover:bg-page-bg text-text-muted border border-border-main rounded-[2px] font-medium cursor-pointer"
                 >
                   取消
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-[#37352f] hover:bg-[#1a1a17] text-white rounded-[2px] font-medium cursor-pointer shadow-2xs transition-colors"
+                  className="px-4 py-1.5 bg-dark-container hover:bg-dark-container-hover text-white rounded-[2px] font-medium cursor-pointer transition-colors"
                 >
                   录入并计入大屏
                 </button>
@@ -1885,18 +1929,18 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
       {drawerDish && drawerData && (
         <div className="fixed inset-0 z-[90] flex justify-end" role="dialog" aria-label={`单品分析：${drawerDish}`}>
           <div className="absolute inset-0 bg-[rgba(26,26,23,0.32)]" onClick={() => setDrawerDish(null)} />
-          <aside className="relative w-full max-w-[420px] h-full bg-white border-l border-[#d3d1cb] flex flex-col overflow-hidden">
-            <header className="px-4 py-3 bg-[#fcfcfb] border-b border-[#e2e2df] flex items-center justify-between shrink-0">
+          <aside className="relative w-full max-w-[420px] h-full bg-card-bg border-l border-border-main flex flex-col overflow-hidden">
+            <header className="px-4 py-3 bg-page-bg border-b border-border-main flex items-center justify-between shrink-0">
               <div className="min-w-0">
-                <h3 className="font-semibold text-sm text-[#37352f] truncate">{drawerDish}</h3>
-                <p className="text-[10px] text-[#71767b]">
+                <h3 className="font-headline-sm text-text-secondary font-bold truncate">{drawerDish}</h3>
+                <p className="text-[10px] text-text-muted">
                   单品分析 · 当前区间 {targetDateBounds.label}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setDrawerDish(null)}
-                className="w-7 h-7 grid place-items-center rounded-[2px] cursor-pointer text-[#71767b] hover:text-[#37352f]"
+                className="w-7 h-7 grid place-items-center rounded-[2px] cursor-pointer text-text-muted hover:text-text-secondary"
                 aria-label="关闭单品分析"
               >
                 <X className="w-4 h-4" />
@@ -1906,21 +1950,21 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
             <div className="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-4">
               {/* 汇总 */}
               <div className="grid grid-cols-3 gap-2">
-                <div className="border border-[#e2e2df] rounded-[4px] p-2.5">
-                  <div className="text-[9.5px] uppercase tracking-[0.06em] text-[#71767b]">销量</div>
-                  <div className="text-[22px] font-semibold text-[#37352f] tabular-nums leading-tight">
-                    {drawerData.totalQty}<span className="text-[11px] font-normal text-[#71767b] ml-1">份</span>
+                <div className="border border-border-main rounded-console p-2.5">
+                  <div className="font-label-micro uppercase tracking-[0.06em] text-text-muted">销量</div>
+                  <div className="text-[22px] font-semibold text-text-secondary tabular-nums leading-tight">
+                    {drawerData.totalQty}<span className="text-[11px] font-normal text-text-muted ml-1">份</span>
                   </div>
                 </div>
-                <div className="border border-[#e2e2df] rounded-[4px] p-2.5">
-                  <div className="text-[9.5px] uppercase tracking-[0.06em] text-[#71767b]">营收</div>
-                  <div className="text-[22px] font-semibold text-[#37352f] tabular-nums leading-tight">
+                <div className="border border-border-main rounded-console p-2.5">
+                  <div className="font-label-micro uppercase tracking-[0.06em] text-text-muted">营收</div>
+                  <div className="text-[22px] font-semibold text-text-secondary tabular-nums leading-tight">
                     ¥{drawerData.totalRevenue.toFixed(0)}
                   </div>
                 </div>
-                <div className="border border-[#e2e2df] rounded-[4px] p-2.5">
-                  <div className="text-[9.5px] uppercase tracking-[0.06em] text-[#71767b]">笔单价</div>
-                  <div className="text-[22px] font-semibold text-[#37352f] tabular-nums leading-tight">
+                <div className="border border-border-main rounded-console p-2.5">
+                  <div className="font-label-micro uppercase tracking-[0.06em] text-text-muted">笔单价</div>
+                  <div className="text-[22px] font-semibold text-text-secondary tabular-nums leading-tight">
                     {drawerData.totalQty ? `¥${(drawerData.totalRevenue / drawerData.totalQty).toFixed(1)}` : '—'}
                   </div>
                 </div>
@@ -1928,7 +1972,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
 
               {/* 分端构成 */}
               <div>
-                <div className="text-[9.5px] uppercase tracking-[0.06em] text-[#71767b] mb-1.5">三端构成（按份）</div>
+                <div className="font-label-micro uppercase tracking-[0.06em] text-text-muted mb-1.5">三端构成（按份）</div>
                 {(() => {
                   const c = drawerData.chanAgg;
                   const total = c.delivery + c.dine_in + c.pickup;
@@ -1941,14 +1985,14 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                     <div className="space-y-1.5">
                       {rows.map(([label, v, color]) => (
                         <div key={label} className="flex items-center gap-2">
-                          <span className="w-8 text-[10.5px] text-[#5a5854]">{label}</span>
+                          <span className="w-8 text-[10.5px] text-text-body">{label}</span>
                           <div className="flex-1 h-2 bg-[#efefed] rounded-[1px] overflow-hidden">
                             <div
                               className="h-full rounded-[1px]"
                               style={{ width: `${total ? (v / total) * 100 : 0}%`, background: color }}
                             />
                           </div>
-                          <span className="text-[10px] text-[#71767b] tabular-nums w-16 text-right">
+                          <span className="text-[10px] text-text-muted tabular-nums w-16 text-right">
                             {v} 份 · {total ? Math.round((v / total) * 100) : 0}%
                           </span>
                         </div>
@@ -1960,21 +2004,21 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
 
               {/* 日曲线 */}
               <div>
-                <div className="text-[9.5px] uppercase tracking-[0.06em] text-[#71767b] mb-1.5">
+                <div className="font-label-micro uppercase tracking-[0.06em] text-text-muted mb-1.5">
                   逐日销量（{drawerData.byDay.length} 天）
                 </div>
                 {drawerData.byDay.length === 0 ? (
-                  <div className="text-[11px] text-[#71767b] py-4 text-center border border-dashed border-[#d3d1cb] rounded-[2px]">
+                  <div className="text-[11px] text-text-muted py-4 text-center border border-dashed border-border-main rounded-[2px]">
                     当前区间该菜品无销售
                   </div>
                 ) : (
-                  <div className="flex items-end gap-1 h-24 border-b border-[#e2e2df] pb-0.5" title="柱高=当日销量">
+                  <div className="flex items-end gap-1 h-24 border-b border-border-main pb-0.5" title="柱高=当日销量">
                     {(() => {
                       const maxQ = Math.max(...drawerData.byDay.map((d) => d.qty), 1);
                       return drawerData.byDay.map((d) => (
                         <div
                           key={d.date}
-                          className="flex-1 min-w-[6px] bg-[#2b593f] rounded-t-[1px] hover:bg-[#204430] transition-colors"
+                          className="flex-1 min-w-[6px] bg-signal-live rounded-t-[1px] hover:bg-[#204430] transition-colors"
                           style={{ height: `${(d.qty / maxQ) * 100}%`, minHeight: d.qty > 0 ? 2 : 1 }}
                           title={`${d.date}：${d.qty} 份 · ¥${d.revenue.toFixed(0)}（外${d.delivery}/堂${d.dine_in}/提${d.pickup}）`}
                         />
@@ -1982,7 +2026,7 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
                     })()}
                   </div>
                 )}
-                <div className="text-[9.5px] text-[#71767b] mt-1">
+                <div className="font-label-micro text-text-muted mt-1">
                   {drawerData.byDay.length > 0 &&
                     `${drawerData.byDay[0].date} ~ ${drawerData.byDay[drawerData.byDay.length - 1].date}`}
                 </div>
@@ -1990,25 +2034,25 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
 
               {/* 订单列表 */}
               <div>
-                <div className="text-[9.5px] uppercase tracking-[0.06em] text-[#71767b] mb-1.5">
+                <div className="font-label-micro uppercase tracking-[0.06em] text-text-muted mb-1.5">
                   该菜品订单（近 30 条）
                 </div>
                 <div className="space-y-1">
                   {drawerData.orders.length === 0 && (
-                    <div className="text-[11px] text-[#71767b] py-2 text-center">无记录</div>
+                    <div className="text-[11px] text-text-muted py-2 text-center">无记录</div>
                   )}
                   {drawerData.orders.map((o) => {
                     const d = new Date(o.at);
                     const hhmm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
                     return (
-                      <div key={o.orderNo + o.at} className="flex items-center gap-2 text-[10.5px] py-1 border-b border-[#efefed] last:border-b-0">
-                        <span className="text-[#71767b] tabular-nums w-10">{hhmm}</span>
-                        <span className="text-[#5a5854] truncate flex-1">{o.orderNo}</span>
-                        <span className="text-[9.5px] px-1 rounded-[2px] bg-[#f7f7f5] border border-[#e2e2df] text-[#71767b]">
+                      <div key={o.orderNo + o.at} className="flex items-center gap-2 text-[10.5px] py-1 border-b border-border-main last:border-b-0">
+                        <span className="text-text-muted tabular-nums w-10">{hhmm}</span>
+                        <span className="text-text-body truncate flex-1">{o.orderNo}</span>
+                        <span className="font-label-micro px-1 rounded-[2px] bg-page-bg border border-border-main text-text-muted">
                           {o.channel}
                         </span>
-                        <span className="tabular-nums text-[#5a5854]">{o.qty} 份</span>
-                        <span className="tabular-nums text-[#37352f] font-medium w-14 text-right">¥{o.amount.toFixed(0)}</span>
+                        <span className="tabular-nums text-text-body">{o.qty} 份</span>
+                        <span className="tabular-nums text-text-secondary font-medium w-14 text-right">¥{o.amount.toFixed(0)}</span>
                       </div>
                     );
                   })}

@@ -126,10 +126,22 @@ setTimeout(() => {
   });
 
   // ② 水平溢出
+  // 2026-11-27 修订：被「可滚动/裁剪祖先」(overflow-x: auto|scroll|hidden|clip) 包住的元素不算真溢出
+  //   —— 页签条 nowrap 按钮、Leaflet 地图瓦片都属容器内部滚动/裁剪，页面本身 hOverflow=NO。
+  //   判定：沿祖先链找最近的有横向裁剪的容器；若元素右缘超出该容器右缘才算真溢出。
+  const isClippedBy = (el) => {
+    let node = el.parentElement;
+    while (node && node !== document.body) {
+      const ox = g(node).overflowX;
+      if (ox === 'auto' || ox === 'scroll' || ox === 'hidden' || ox === 'clip') return 'clipped-ok';
+      node = node.parentElement;
+    }
+    return 'real';
+  };
   const over = [];
   document.querySelectorAll('body *').forEach((el) => {
     const r = el.getBoundingClientRect();
-    if (r.width > 0 && r.right > iw + 1)
+    if (r.width > 0 && r.right > iw + 1 && isClippedBy(el) === 'real')
       over.push(el.tagName + '.' + (el.className || '').toString().slice(0, 40) + ' right=' + Math.round(r.right));
   });
 
