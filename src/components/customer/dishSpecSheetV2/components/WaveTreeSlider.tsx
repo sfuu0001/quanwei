@@ -149,9 +149,9 @@ export function WaveTreeSlider({ spec, grams, onChangeGrams, onClose }: WaveTree
       >
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-obs-ink">{name}克重调节</span>
+            <span className="text-xs font-semibold text-obs-ink">{name}克重调节</span>
             <span
-              className={`px-2 py-0.5 rounded-full font-display tracking-tight tabular-nums text-xs font-bold shadow-sm transition-colors ${
+              className={`px-2 py-0.5 rounded-full font-display tracking-tight tabular-nums text-xs font-semibold shadow-sm transition-colors ${
                 selected ? 'bg-obs-green text-obs-bg' : 'bg-red-50 text-red-700'
               }`}
             >
@@ -168,7 +168,7 @@ export function WaveTreeSlider({ spec, grams, onChangeGrams, onClose }: WaveTree
                 setDisplayRatio(0);
                 onChangeGrams(0);
               }}
-              className="px-2.5 py-1 rounded-full bg-white/80 border border-obs-border/80 text-[11px] font-semibold text-red-700 hover:border-red-400 transition-colors shadow-sm cursor-pointer"
+              className="px-2.5 py-1 rounded-full bg-white/80 border border-obs-border/80 text-[11px] font-medium text-red-700 hover:border-red-400 transition-colors shadow-sm cursor-pointer"
             >
               不加 (0g)
             </button>

@@ -328,7 +328,7 @@ export default function NativeSheet({
             <button
               type="button"
               onClick={onOpenQr}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obs-bg border border-obs-border text-xs font-semibold text-obs-ink hover:bg-obs-surface hover:border-obs-ink/40 active:scale-95 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obs-bg border border-obs-border text-xs font-medium text-obs-ink hover:bg-obs-surface hover:border-obs-ink/40 active:scale-95 transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span className="material-symbols-outlined text-base" aria-hidden="true">
                 qr_code_2
@@ -341,7 +341,7 @@ export default function NativeSheet({
             <button
               type="button"
               onClick={() => setPromoOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obs-bg border border-obs-border text-xs font-semibold text-obs-ink hover:border-obs-ink active:scale-95 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obs-bg border border-obs-border text-xs font-medium text-obs-ink hover:border-obs-ink active:scale-95 transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span className="material-symbols-outlined text-base text-obs-amber" aria-hidden="true">
                 confirmation_number
@@ -399,7 +399,7 @@ export default function NativeSheet({
             </span>
 
             {/* Caption Tag */}
-            <span className="absolute bottom-3 left-3 px-2 py-0.5 rounded-md bg-obs-ink/75 text-obs-bg text-xs font-semibold">
+            <span className="absolute bottom-3 left-3 px-2 py-0.5 rounded-md bg-obs-ink/75 text-obs-bg text-xs font-medium">
               {activeDish.slides[slideIdx]?.caption}
             </span>
 
@@ -461,14 +461,14 @@ export default function NativeSheet({
                 <span>{activeDish.prepTime}</span>
               </span>
               <span>·</span>
-              <span className="text-obs-amber font-semibold">{activeDish.badgeLabel}</span>
+              <span className="text-obs-amber font-medium">{activeDish.badgeLabel}</span>
             </div>
 
             <button
               type="button"
               onClick={scrollToDishTitle}
               aria-label={`向下滚动查看${activeDish.title}详情`}
-              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-obs-surface border border-obs-border text-obs-ink text-[11px] font-semibold shrink-0 hover:border-obs-ink transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-obs-surface border border-obs-border text-obs-ink text-[11px] font-medium shrink-0 hover:border-obs-ink transition-colors cursor-pointer"
             >
               <span
                 className="material-symbols-outlined text-xs text-obs-amber animate-scroll-down-nudge"
@@ -487,8 +487,8 @@ export default function NativeSheet({
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-2xl font-bold text-obs-ink tracking-tight">{activeDish.title}</h1>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-obs-amber text-obs-bg text-xs font-bold">
+            <h1 className="text-2xl font-semibold text-obs-ink tracking-tight">{activeDish.title}</h1>
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-obs-amber text-obs-bg text-xs font-semibold">
               <span
                 className="material-symbols-outlined text-xs"
                 style={{ fontVariationSettings: "'FILL' 1" }}
@@ -505,14 +505,14 @@ export default function NativeSheet({
           <div className="flex items-baseline gap-2 pt-1 flex-wrap">
             <p
               key={`unit-${pricePopKey}`}
-              className="font-display text-2xl font-bold text-obs-green tracking-tight tabular-nums animate-price-pop"
+              className="font-display text-2xl font-semibold text-obs-green tracking-tight tabular-nums animate-price-pop"
             >
               ¥{unitPrice.toFixed(2)}
             </p>
             <span className="font-display text-sm text-obs-muted line-through tracking-tight tabular-nums">
               ¥{origUnitPrice.toFixed(2)}
             </span>
-            <span className="px-1.5 py-0.5 rounded-md bg-obs-bg border border-obs-amber text-obs-amber font-display tabular-nums text-xs font-bold">
+            <span className="px-1.5 py-0.5 rounded-md bg-obs-bg border border-obs-amber text-obs-amber font-display tabular-nums text-xs font-semibold">
               {discountRate}折
             </span>
           </div>
@@ -528,20 +528,20 @@ export default function NativeSheet({
               <span className="material-symbols-outlined text-base text-obs-green" aria-hidden="true">
                 restaurant
               </span>
-              <h2 className="text-sm font-bold text-obs-ink shrink-0">产品配料</h2>
+              <h2 className="text-sm font-semibold text-obs-ink shrink-0">产品配料</h2>
               {activeDish.ingredients.length > 0 ? (
-                <span className="px-2 py-0.5 rounded-full bg-obs-ink text-obs-bg text-[11px] font-semibold truncate max-w-[140px]">
+                <span className="px-2 py-0.5 rounded-full bg-obs-ink text-obs-bg text-[11px] font-medium truncate max-w-[140px]">
                   {selectedLabels.length > 1 ? selectedLabels.join(' + ') : lastFocusedLabel}
                 </span>
               ) : (
-                <span className="px-2 py-0.5 rounded-full bg-obs-surface border border-dashed border-obs-border text-obs-muted text-[11px] font-semibold shrink-0">
+                <span className="px-2 py-0.5 rounded-full bg-obs-surface border border-dashed border-obs-border text-obs-muted text-[11px] font-medium shrink-0">
                   待商家配置
                 </span>
               )}
             </div>
 
             {activeDish.ingredients.length > 4 && (
-              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-obs-surface border border-obs-border text-obs-ink text-[11px] font-semibold shrink-0">
+              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-obs-surface border border-obs-border text-obs-ink text-[11px] font-medium shrink-0">
                 <span
                   className={`material-symbols-outlined text-xs text-obs-amber ${
                     ingTrack.state.hasScrolled ? '' : 'animate-swipe-nudge'
@@ -590,7 +590,7 @@ export default function NativeSheet({
                         key={ing.id}
                         className="ing-card snap-start relative p-1.5 rounded-2xl bg-obs-bg flex flex-col items-center gap-1.5 text-obs-ink"
                       >
-                        <span className="absolute -top-1.5 right-0.5 z-10 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-blue-600 text-white text-[9px] font-bold leading-none shadow-sm ring-1 ring-white">
+                        <span className="absolute -top-1.5 right-0.5 z-10 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-blue-600 text-white text-[9px] font-semibold leading-none shadow-sm ring-1 ring-white">
                           {ing.brand}
                         </span>
                         <div className="w-16 h-16 rounded-xl overflow-hidden bg-obs-bg shrink-0">
@@ -600,8 +600,8 @@ export default function NativeSheet({
                             className="w-full h-full object-contain mix-blend-multiply brightness-105 contrast-105"
                           />
                         </div>
-                        <span className="text-xs font-bold text-obs-ink leading-none">{ing.name}</span>
-                        <span className="px-1.5 py-0.5 rounded-full bg-obs-surface border border-obs-border text-obs-ink font-display tracking-tight text-[11px] font-bold leading-none tabular-nums">
+                        <span className="text-xs font-semibold text-obs-ink leading-none">{ing.name}</span>
+                        <span className="px-1.5 py-0.5 rounded-full bg-obs-surface border border-obs-border text-obs-ink font-display tracking-tight text-[11px] font-semibold leading-none tabular-nums">
                           {qtyText}
                         </span>
                       </div>
@@ -637,7 +637,7 @@ export default function NativeSheet({
               <span className="material-symbols-outlined text-xl text-obs-muted" aria-hidden="true">
                 restaurant
               </span>
-              <span className="text-xs font-semibold text-obs-muted">商家暂未上传配料清单</span>
+              <span className="text-xs font-medium text-obs-muted">商家暂未上传配料清单</span>
             </div>
           )}
 
@@ -661,11 +661,11 @@ export default function NativeSheet({
         <section className="py-4 border-b border-obs-border flex flex-col gap-2.5 obs-enter obs-delay-4">
           <div className="px-4 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold text-obs-ink">份量</h2>
+              <h2 className="text-sm font-semibold text-obs-ink">份量</h2>
               <span className="text-xs text-obs-muted">必选</span>
             </div>
 
-            <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-obs-surface border border-obs-border text-obs-ink text-[11px] font-semibold">
+            <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-obs-surface border border-obs-border text-obs-ink text-[11px] font-medium">
               <span
                 className={`material-symbols-outlined text-xs text-obs-amber ${
                   portionTrack.state.hasScrolled ? '' : 'animate-swipe-nudge'
@@ -714,7 +714,7 @@ export default function NativeSheet({
                         />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-1">
-                            <span className="text-xs font-bold truncate">
+                            <span className="text-xs font-semibold truncate">
                               {portion.shortLabel || portion.label}
                             </span>
                             {portion.extra === 0 ? (
@@ -728,7 +728,7 @@ export default function NativeSheet({
                               </span>
                             ) : (
                               <span
-                                className={`font-customer-mono text-lg font-bold shrink-0 leading-none ${
+                                className={`font-customer-mono text-lg font-semibold shrink-0 leading-none ${
                                   portion.extra < 0 ? 'text-obs-green' : 'text-obs-amber'
                                 }`}
                               >
@@ -789,12 +789,12 @@ export default function NativeSheet({
         <section className="py-4 flex flex-col gap-2.5 obs-enter obs-delay-5">
           <div className="px-4 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold text-obs-ink">佐料克重规格</h2>
+              <h2 className="text-sm font-semibold text-obs-ink">佐料克重规格</h2>
               <span className="text-xs text-obs-muted">点击调克重</span>
             </div>
 
             {activeDish.specs.length > 4 && (
-              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-obs-surface border border-obs-border text-obs-ink text-[11px] font-semibold">
+              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-obs-surface border border-obs-border text-obs-ink text-[11px] font-medium">
                 <span
                   className={`material-symbols-outlined text-xs text-obs-amber ${
                     specTrack.state.hasScrolled ? '' : 'animate-swipe-nudge'
@@ -840,8 +840,8 @@ export default function NativeSheet({
                     onClick={() => handleSpiceModeClick(item.mode)}
                     className={`py-1.5 px-2.5 rounded-lg text-[11px] transition-colors inline-flex items-center gap-1 cursor-pointer ${
                       isActive
-                        ? 'bg-obs-ink text-obs-bg font-bold shadow-sm'
-                        : 'text-obs-muted font-semibold hover:text-obs-ink'
+                        ? 'bg-obs-ink text-obs-bg font-semibold shadow-sm'
+                        : 'text-obs-muted font-medium hover:text-obs-ink'
                     }`}
                   >
                     <span className="material-symbols-outlined text-xs" aria-hidden="true">
@@ -911,9 +911,9 @@ export default function NativeSheet({
                             </div>
                           )}
                         </div>
-                        <span className="text-xs font-bold text-obs-ink leading-none">{spec.name}</span>
+                        <span className="text-xs font-semibold text-obs-ink leading-none">{spec.name}</span>
                         <span
-                          className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full font-display tracking-tight tabular-nums text-[11px] font-bold leading-none ${
+                          className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full font-display tracking-tight tabular-nums text-[11px] font-semibold leading-none ${
                             selected
                               ? 'bg-obs-green text-obs-bg'
                               : 'bg-red-50 text-red-700'
@@ -962,7 +962,7 @@ export default function NativeSheet({
               <span className="material-symbols-outlined text-xl text-obs-muted" aria-hidden="true">
                 tune
               </span>
-              <span className="text-xs font-semibold text-obs-muted">商家暂未配置佐料克重</span>
+              <span className="text-xs font-medium text-obs-muted">商家暂未配置佐料克重</span>
             </div>
           )}
 
@@ -1025,8 +1025,8 @@ export default function NativeSheet({
                   onClick={() => handlePortionSelect(portion.label)}
                   className={`quick-portion-chip shrink-0 px-2.5 py-1 rounded-full border text-[11px] transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-obs-ink text-obs-bg border-obs-ink font-bold'
-                      : 'bg-obs-bg text-obs-ink border-obs-border font-semibold hover:border-obs-ink'
+                      ? 'bg-obs-ink text-obs-bg border-obs-ink font-semibold'
+                      : 'bg-obs-bg text-obs-ink border-obs-border font-medium hover:border-obs-ink'
                   }`}
                 >
                   {portion.shortLabel || portion.label}
@@ -1042,7 +1042,7 @@ export default function NativeSheet({
             type="button"
             aria-pressed={multiSelectMode}
             onClick={toggleMultiSelectMode}
-            className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-bold transition-colors cursor-pointer ${
+            className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-semibold transition-colors cursor-pointer ${
               multiSelectMode
                 ? 'bg-obs-ink text-obs-bg border-obs-ink'
                 : 'bg-obs-bg text-obs-ink border-obs-border hover:border-obs-ink'
@@ -1074,7 +1074,7 @@ export default function NativeSheet({
                 remove
               </span>
             </button>
-            <span className="w-7 text-center font-customer-mono text-sm font-bold text-obs-ink tabular-nums">
+            <span className="w-7 text-center font-customer-mono text-sm font-semibold text-obs-ink tabular-nums">
               {qty}
             </span>
             <button
@@ -1117,7 +1117,7 @@ export default function NativeSheet({
             </span>
             <span
               key={`total-${pricePopKey}`}
-              className="font-display text-lg font-bold text-obs-green tracking-tight tabular-nums leading-tight animate-price-pop"
+              className="font-display text-lg font-semibold text-obs-green tracking-tight tabular-nums leading-tight animate-price-pop"
             >
               ¥{pricing.finalTotal.toFixed(2)}
             </span>
@@ -1129,7 +1129,7 @@ export default function NativeSheet({
             disabled={cartState !== 'idle'}
             aria-busy={cartState === 'loading'}
             onClick={handleAddToCart}
-            className={`shrink-0 px-5 py-2.5 rounded-full text-obs-bg text-xs font-bold inline-flex items-center gap-1.5 hover:-translate-y-0.5 hover:shadow-md active:scale-95 transition-all cursor-pointer whitespace-nowrap ${
+            className={`shrink-0 px-5 py-2.5 rounded-full text-obs-bg text-xs font-semibold inline-flex items-center gap-1.5 hover:-translate-y-0.5 hover:shadow-md active:scale-95 transition-all cursor-pointer whitespace-nowrap ${
               cartState === 'success'
                 ? 'bg-obs-green'
                 : 'bg-obs-ink hover:bg-obs-ink/90'
@@ -1165,7 +1165,7 @@ export default function NativeSheet({
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-28 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full bg-obs-ink text-obs-bg text-xs font-semibold shadow-lg flex items-center gap-1.5 animate-sheet-up whitespace-nowrap"
+          className="fixed bottom-28 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full bg-obs-ink text-obs-bg text-xs font-medium shadow-lg flex items-center gap-1.5 animate-sheet-up whitespace-nowrap"
         >
           <span className="material-symbols-outlined text-sm text-emerald-400" aria-hidden="true">
             check_circle
@@ -1176,7 +1176,7 @@ export default function NativeSheet({
 
       {/* 售罄 / 超距提示条 */}
       {(activeDish.soldOut || activeDish.outOfRange) && (
-        <div className="px-4 py-2 bg-red-50 text-red-700 text-xs text-center font-semibold border-t border-red-200">
+        <div className="px-4 py-2 bg-red-50 text-red-700 text-xs text-center font-medium border-t border-red-200">
           {activeDish.soldOut
             ? `菜品已售罄${activeDish.soldOutReason ? ' · ' + activeDish.soldOutReason : ''}`
             : `超出配送范围（当前 ${activeDish.distanceKm ?? 0}km / 限 ${activeDish.deliveryRadiusKm ?? 3}km）`}
