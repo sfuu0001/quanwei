@@ -8,7 +8,7 @@
  *  - 缺失即隐藏：没有 variants / ingredients / weightGroups / optionGroups 时，
  *    对应区块不渲染，绝不回落到演示数据
  */
-import type { DishItem, DiningMode, DishVariant } from '../../../types';
+import type { DishIngredientItem, DishItem, DiningMode, DishVariant } from '../../../types';
 import type { ResolvedDish } from '../../../utils/dishStoreEngine';
 import { CATEGORY_TAXONOMY } from '../../../data/categoryTaxonomy';
 
@@ -36,6 +36,12 @@ export interface SpecPortion {
   isDefault: boolean;
   /** 与 ingredients 同序的用量文案 */
   ingredients: string[];
+  /**
+   * 该份量独立配料卡（2026-11-28 份量配料变体）
+   * = 菜品级配料 − 份量排除项 + 份量专属配料，qty 已合并 ingredientOverrides
+   * 未配置独立变体时为空数组 → UI 回退菜品级配料 + index 对齐用量
+   */
+  ingredientCards?: SpecIngredient[];
 }
 
 export interface SpecIngredient {
@@ -180,6 +186,44 @@ function ingredientQtyFor(variant: DishVariant | undefined, ingId: string, fallb
   return fallback;
 }
 
+/**
+ * 份量独立配料卡（2026-11-28 份量配料变体）
+ * = 菜品级配料（排除份量 excludedIngredientIds）+ 份量专属 extraIngredients
+ * 基础配料 qty 走 ingredientOverrides 覆盖；专属配料用自己的 dosageGrams
+ * 无排除且无专属时返回 undefined → UI 回退菜品级配料 + index 对齐
+ */
+function ingredientCardsForVariant(
+  variant: DishVariant | undefined,
+  baseIngredients: DishIngredientItem[],
+): SpecIngredient[] | undefined {
+  if (!variant) return undefined;
+  const excluded = variant.excludedIngredientIds || [];
+  const extras = variant.extraIngredients || [];
+  if (excluded.length === 0 && extras.length === 0) return undefined;
+  const cards: SpecIngredient[] = [];
+  baseIngredients.forEach((ing, i) => {
+    const id = ing.id || `ing-${i}`;
+    if (excluded.includes(id)) return;
+    cards.push({
+      id,
+      name: ing.name || '配料',
+      brand: (ing.brand || '').split(/[／/]/)[0].trim(),
+      qty: ingredientQtyFor(variant, id, String(ing.dosageGrams ?? '')),
+      imageUrl: ing.packagingPhotoUrl || '',
+    });
+  });
+  extras.forEach((ing, i) => {
+    cards.push({
+      id: ing.id || `extra-${i}`,
+      name: ing.name || '配料',
+      brand: (ing.brand || '').split(/[／/]/)[0].trim(),
+      qty: String(ing.dosageGrams ?? ''),
+      imageUrl: ing.packagingPhotoUrl || '',
+    });
+  });
+  return cards;
+}
+
 function couponValueText(c: any): { value: string; unit: string } {
   // 折扣券：discountValue 为小数（0.88 → 8.8折）；金额券：整数面额
   if (c?.couponType === 'discount' && typeof c.discountValue === 'number' && c.discountValue > 0 && c.discountValue < 1) {
@@ -222,6 +266,8 @@ export function buildSpecSheetModel(dish: StoreDish, opts: BuildModelOptions = {
   let portions: SpecPortion[] = variants.length
     ? variants.map((v, idx) => {
         const vOrig = Number(v.originalPrice ?? origBase) || origBase;
+        // 份量独立配料变体：基础 − 排除 + 专属（qty 合并 override）
+        const cards = ingredientCardsForVariant(v, dish.ingredients || []);
         return {
           id: v.id || `variant-${idx}`,
           label: v.name || `规格${idx + 1}`,
@@ -234,6 +280,7 @@ export function buildSpecSheetModel(dish: StoreDish, opts: BuildModelOptions = {
           ingredients: (dish.ingredients || []).map((ing, i) =>
             ingredientQtyFor(v, ing.id || `ing-${i}`, String(ing.dosageGrams ?? '')),
           ),
+          ingredientCards: cards,
         };
       })
     : [];

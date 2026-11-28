@@ -31,6 +31,13 @@ export function buildDishConfig(model: SpecSheetModel, tenant: TenantContext = {
       subtitle: p.subtitle || '',
       image: p.imageUrl || '',
       ingredients: p.ingredients || [],
+      ingredientCards: (p.ingredientCards || []).map((ing) => ({
+        id: ing.id || '',
+        name: ing.name || '配料',
+        brand: ing.brand || '',
+        image: ing.imageUrl || '',
+        defaultQty: ing.qty || '',
+      })),
       isQuickChip: idx === 0 || p.isDefault,
       disabled: Boolean(p.disabled),
     };

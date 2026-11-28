@@ -134,6 +134,16 @@ export interface DishVariant {
    * 未设置的配料沿用 ingredients[].dosageGrams
    */
   ingredientOverrides?: Record<string, string>;
+  /**
+   * 该份量排除的菜品级配料 id（2026-11-28 份量独立配料变体）
+   * 份量配料卡 = 菜品级配料 − 排除项 + 专属配料
+   */
+  excludedIngredientIds?: string[];
+  /**
+   * 该份量专属配料（2026-11-28 份量独立配料变体）
+   * 完整 DishIngredientItem 结构（名称/用量/品牌/图），仅在该份量下显示，支持增删改查
+   */
+  extraIngredients?: DishIngredientItem[];
 }
 
 /**

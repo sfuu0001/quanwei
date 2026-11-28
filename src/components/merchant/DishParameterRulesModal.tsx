@@ -2530,77 +2530,196 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                     </table>
                   </div>
 
-                  {/* SECTION 4.3b: 份量 × 配料用量联动（顾客端切换份量时配料卡用量随行变化） */}
-                  {editVariants.length > 0 && editIngredients.length > 0 && (
-                    <div className="p-2.5 bg-[#fcfcfb] border border-[#e2e2df] space-y-1.5">
+                  {/* SECTION 4.3b: 份量独立配料变体（每个份量：基础配料可排除/覆盖用量 + 专属配料增删改查） */}
+                  {editVariants.length > 0 && (
+                    <div className="p-2.5 bg-[#fcfcfb] border border-[#e2e2df] space-y-2">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="font-label-micro text-[8.5px] text-[#71767b]">
-                          份量 × 配料用量联动矩阵（写入每个规格的 ingredientOverrides）
+                          份量独立配料变体（每个份量：可排除基础配料 / 覆盖用量 / 增删专属配料）
                         </span>
                         <span className="font-label-micro text-[8.5px] text-[#a8a6a0]">
-                          留空 = 使用配料默认用量 · 例：小份 250g / 大份 350g
+                          顾客端切换到该份量即展示其独立配料清单
                         </span>
                       </div>
-                      <div className="overflow-x-auto">
-                        <table className="w-full border-collapse min-w-max">
-                          <thead>
-                            <tr>
-                              <th className="p-1.5 text-left font-label-micro text-[8.5px] text-[#71767b] border-b border-[#e2e2df] sticky left-0 bg-[#fcfcfb] whitespace-nowrap">
-                                配料 / 份量
-                              </th>
-                              {editVariants.map((v, vi) => (
-                                <th
-                                  key={v.id || `v-${vi}`}
-                                  className="p-1.5 font-label-micro text-[8.5px] text-[#111827] border-b border-[#e2e2df] text-center whitespace-nowrap"
+                      {editIngredients.length === 0 && (
+                        <p className="text-[11px] text-[#a8a6a0] py-1">
+                          该菜品暂无基础配料清单（可在「食材溯源 SOP」页签维护）；下方仍可为每个份量添加专属配料。
+                        </p>
+                      )}
+                      {editVariants.map((v, vi) => {
+                        const excluded = v.excludedIngredientIds || [];
+                        const extras = v.extraIngredients || [];
+                        const activeBase = editIngredients.filter((ing, ri) => !excluded.includes(ing.id || `i-${ri}`)).length;
+                        return (
+                          <div key={v.id || `v-${vi}`} className="bg-white border border-[#e2e2df] p-2.5 space-y-1.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-[11px] font-bold text-[#111827]">
+                                {v.name || `规格${vi + 1}`}
+                              </span>
+                              <span className="font-label-micro text-[8.5px] text-[#a8a6a0] tabular-nums">
+                                配料 {activeBase + extras.length} 项（含专属 {extras.length}）
+                              </span>
+                            </div>
+
+                            {/* 基础配料行：排除勾选 + 用量覆盖 */}
+                            {editIngredients.map((ing, ri) => {
+                              const ingId = ing.id || `i-${ri}`;
+                              const isExcluded = excluded.includes(ingId);
+                              const overrideVal = v.ingredientOverrides?.[ingId] ?? '';
+                              return (
+                                <div
+                                  key={ingId}
+                                  className={`flex items-center gap-1.5 px-1.5 py-1 border border-[#f0efec] ${isExcluded ? 'opacity-45 bg-[#faf9f7]' : 'bg-white'}`}
                                 >
-                                  {v.name || `规格${vi + 1}`}
-                                </th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {editIngredients.map((ing, ri) => (
-                              <tr key={ing.id || `i-${ri}`} className="hover:bg-white">
-                                <td className="p-1.5 text-[11px] font-bold text-[#111827] border-b border-[#f0efec] sticky left-0 bg-[#fcfcfb] whitespace-nowrap">
-                                  {ing.name || '未命名配料'}
-                                  <span className="ml-1.5 font-label-micro text-[8.5px] text-[#a8a6a0] tabular-nums">
-                                    默认 {String(ing.dosageGrams ?? '—')}
+                                  <button
+                                    type="button"
+                                    title={isExcluded ? '已排除：该份量不展示此配料（点击恢复）' : '点击排除：该份量不展示此配料'}
+                                    onClick={() => {
+                                      const next = [...editVariants];
+                                      const target = { ...next[vi] };
+                                      const set = new Set(target.excludedIngredientIds || []);
+                                      if (set.has(ingId)) set.delete(ingId); else set.add(ingId);
+                                      target.excludedIngredientIds = set.size > 0 ? [...set] : undefined;
+                                      next[vi] = target;
+                                      setEditVariants(next);
+                                    }}
+                                    className={`w-4 h-4 shrink-0 border flex items-center justify-center text-[9px] font-bold cursor-pointer transition-colors ${isExcluded ? 'bg-[#ba1a1a] border-[#ba1a1a] text-white' : 'bg-white border-[#d3d1cb] hover:border-[#000000]'}`}
+                                  >
+                                    {isExcluded ? '✕' : ''}
+                                  </button>
+                                  <span className="text-[11px] text-[#111827] min-w-0 truncate flex-1">
+                                    {ing.name || '未命名配料'}
+                                    <span className="ml-1.5 font-label-micro text-[8.5px] text-[#a8a6a0] tabular-nums">
+                                      默认 {String(ing.dosageGrams ?? '—')}
+                                    </span>
                                   </span>
-                                </td>
-                                {editVariants.map((v, vi) => {
-                                  const overrideVal = v.ingredientOverrides?.[ing.id] ?? '';
-                                  return (
-                                    <td
-                                      key={`${ing.id}-${v.id || vi}`}
-                                      className="p-1 border-b border-[#f0efec] text-center"
-                                    >
-                                      <input
-                                        type="text"
-                                        value={overrideVal}
-                                        placeholder={String(ing.dosageGrams ?? '')}
-                                        onChange={(e) => {
-                                          const next = [...editVariants];
-                                          const target = { ...next[vi] };
-                                          const overrides = { ...(target.ingredientOverrides || {}) };
-                                          const val = e.target.value.trim();
-                                          if (val) overrides[ing.id] = val;
-                                          else delete overrides[ing.id];
-                                          target.ingredientOverrides =
-                                            Object.keys(overrides).length > 0 ? overrides : undefined;
-                                          next[vi] = target;
-                                          setEditVariants(next);
-                                        }}
-                                        className="w-16 px-1 py-0.5 text-[11px] tabular-nums text-center bg-white border border-[#d3d1cb] outline-none focus:border-[#000000] touch-manipulation"
-                                        title={`${v.name || '规格'} · ${ing.name || '配料'} 用量（留空用默认）`}
-                                      />
-                                    </td>
-                                  );
-                                })}
-                              </tr>
+                                  <input
+                                    type="text"
+                                    value={overrideVal}
+                                    placeholder={isExcluded ? '已排除' : String(ing.dosageGrams ?? '')}
+                                    disabled={isExcluded}
+                                    onChange={(e) => {
+                                      const next = [...editVariants];
+                                      const target = { ...next[vi] };
+                                      const overrides = { ...(target.ingredientOverrides || {}) };
+                                      const val = e.target.value.trim();
+                                      if (val) overrides[ingId] = val;
+                                      else delete overrides[ingId];
+                                      target.ingredientOverrides =
+                                        Object.keys(overrides).length > 0 ? overrides : undefined;
+                                      next[vi] = target;
+                                      setEditVariants(next);
+                                    }}
+                                    className="w-16 px-1 py-0.5 text-[11px] tabular-nums text-center bg-white border border-[#d3d1cb] outline-none focus:border-[#000000] disabled:bg-[#f6f6f4] disabled:text-[#a8a6a0] touch-manipulation"
+                                    title={`${v.name || '规格'} · ${ing.name || '配料'} 用量（留空用默认）`}
+                                  />
+                                </div>
+                              );
+                            })}
+
+                            {/* 份量专属配料行：完整增删改查 */}
+                            {extras.map((ex, xi) => (
+                              <div
+                                key={ex.id || `x-${xi}`}
+                                className="flex items-center gap-1.5 px-1.5 py-1 bg-[#f4f9f4] border border-[#c4dcbc]"
+                              >
+                                <span className="px-1 py-0.5 rounded-[2px] bg-[#2b593f] text-white text-[8px] font-bold shrink-0">
+                                  专属
+                                </span>
+                                <input
+                                  type="text"
+                                  value={ex.name || ''}
+                                  placeholder="配料名称"
+                                  onChange={(e) => {
+                                    const next = [...editVariants];
+                                    const target = { ...next[vi] };
+                                    const list = [...(target.extraIngredients || [])];
+                                    list[xi] = { ...list[xi], name: e.target.value };
+                                    target.extraIngredients = list;
+                                    next[vi] = target;
+                                    setEditVariants(next);
+                                  }}
+                                  className="w-24 px-1 py-0.5 text-[11px] font-bold text-[#111827] bg-white border border-[#d3d1cb] outline-none focus:border-[#2b593f] touch-manipulation"
+                                  title="专属配料名称"
+                                />
+                                <input
+                                  type="text"
+                                  value={String(ex.dosageGrams ?? '')}
+                                  placeholder="用量 (如 350g)"
+                                  onChange={(e) => {
+                                    const next = [...editVariants];
+                                    const target = { ...next[vi] };
+                                    const list = [...(target.extraIngredients || [])];
+                                    list[xi] = { ...list[xi], dosageGrams: e.target.value };
+                                    target.extraIngredients = list;
+                                    next[vi] = target;
+                                    setEditVariants(next);
+                                  }}
+                                  className="w-20 px-1 py-0.5 text-[11px] tabular-nums text-center bg-white border border-[#d3d1cb] outline-none focus:border-[#2b593f] touch-manipulation"
+                                  title="专属配料用量"
+                                />
+                                <input
+                                  type="text"
+                                  value={ex.brand || ''}
+                                  placeholder="品牌 (可选)"
+                                  onChange={(e) => {
+                                    const next = [...editVariants];
+                                    const target = { ...next[vi] };
+                                    const list = [...(target.extraIngredients || [])];
+                                    list[xi] = { ...list[xi], brand: e.target.value };
+                                    target.extraIngredients = list;
+                                    next[vi] = target;
+                                    setEditVariants(next);
+                                  }}
+                                  className="w-20 px-1 py-0.5 text-[11px] bg-white border border-[#d3d1cb] outline-none focus:border-[#2b593f] touch-manipulation"
+                                  title="专属配料品牌"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const next = [...editVariants];
+                                    const target = { ...next[vi] };
+                                    const list = [...(target.extraIngredients || [])];
+                                    list.splice(xi, 1);
+                                    target.extraIngredients = list.length > 0 ? list : undefined;
+                                    next[vi] = target;
+                                    setEditVariants(next);
+                                  }}
+                                  className="font-label-micro text-[9px] text-[#ba1a1a] hover:underline cursor-pointer shrink-0 px-1"
+                                >
+                                  删除
+                                </button>
+                              </div>
                             ))}
-                          </tbody>
-                        </table>
-                      </div>
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const next = [...editVariants];
+                                const target = { ...next[vi] };
+                                const list = [...(target.extraIngredients || [])];
+                                list.push({
+                                  id: `x-${target.id || vi}-${Date.now()}`,
+                                  name: '',
+                                  dosageGrams: '',
+                                  brand: '',
+                                  origin: '',
+                                  productionDate: '',
+                                  shelfLife: '',
+                                  freezerLocation: '',
+                                  barcode: '',
+                                });
+                                target.extraIngredients = list;
+                                next[vi] = target;
+                                setEditVariants(next);
+                              }}
+                              className="w-full h-7 border border-dashed border-[#c4dcbc] bg-[#f4f9f4] font-label-micro text-[10px] text-[#2b593f] hover:border-[#2b593f] cursor-pointer"
+                            >
+                              + 新增该份量专属配料
+                            </button>
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
                 </div>

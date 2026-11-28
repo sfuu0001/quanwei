@@ -28,6 +28,8 @@ export interface PortionOption {
   image: string;
   /** 与 ingredients 同序的用量文案（随份量联动） */
   ingredients: string[];
+  /** 该份量独立配料卡（2026-11-28 份量配料变体）：有值时配料区用它替代菜品级配料 */
+  ingredientCards?: IngredientItem[];
   isQuickChip?: boolean;
   /** 该规格是否停售（停售不可选） */
   disabled?: boolean;

@@ -158,6 +158,13 @@ export default function NativeSheet({
   );
 
   const focusPortion = getPortion(lastFocusedLabel);
+  // 份量独立配料变体：该份量有 ingredientCards（基础−排除+专属）时优先，否则回退菜品级配料 + index 对齐用量
+  const ingCards = focusPortion.ingredientCards && focusPortion.ingredientCards.length > 0
+    ? focusPortion.ingredientCards
+    : activeDish.ingredients.map((ing, idx) => ({
+        ...ing,
+        defaultQty: idx < 4 ? focusPortion.ingredients[idx] || ing.defaultQty : ing.defaultQty,
+      }));
   const unitPrice = activeDish.basePrice + focusPortion.extra;
   const origUnitPrice = activeDish.origBasePrice + focusPortion.extra;
   const discountRate = ((unitPrice / origUnitPrice) * 10).toFixed(1).replace(/\.0$/, '');
@@ -529,7 +536,7 @@ export default function NativeSheet({
                 restaurant
               </span>
               <h2 className="text-sm font-semibold text-obs-ink shrink-0">产品配料</h2>
-              {activeDish.ingredients.length > 0 ? (
+              {ingCards.length > 0 ? (
                 <span className="px-2 py-0.5 rounded-full bg-obs-ink text-obs-bg text-[11px] font-medium truncate max-w-[140px]">
                   {selectedLabels.length > 1 ? selectedLabels.join(' + ') : lastFocusedLabel}
                 </span>
@@ -540,7 +547,7 @@ export default function NativeSheet({
               )}
             </div>
 
-            {activeDish.ingredients.length > 4 && (
+            {ingCards.length > 4 && (
               <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-obs-surface border border-obs-border text-obs-ink text-[11px] font-medium shrink-0">
                 <span
                   className={`material-symbols-outlined text-xs text-obs-amber ${
@@ -563,28 +570,27 @@ export default function NativeSheet({
             )}
           </div>
 
-          {activeDish.ingredients.length > 0 ? (
+          {ingCards.length > 0 ? (
           <div className="relative px-2.5">
             <div className="@container">
               <div
                 ref={ingTrack.trackRef}
                 onScroll={ingTrack.handleScroll}
                 className={`no-scrollbar ${
-                  activeDish.ingredients.length > 4
+                  ingCards.length > 4
                     ? 'overflow-x-auto snap-x snap-mandatory scroll-px-1.5'
                     : 'overflow-visible'
                 }`}
               >
                 <div
                   className={`px-1.5 pt-2.5 pb-3.5 grid gap-2 ${
-                    activeDish.ingredients.length > 4
+                    ingCards.length > 4
                       ? 'w-max min-w-full grid-flow-col auto-cols-[22.8cqw] animate-track-peek'
                       : 'grid-cols-4'
                   }`}
                 >
-                  {activeDish.ingredients.map((ing, idx) => {
-                    const qtyText =
-                      idx < 4 ? focusPortion.ingredients[idx] || ing.defaultQty : ing.defaultQty;
+                  {ingCards.map((ing) => {
+                    const qtyText = ing.defaultQty;
                     return (
                       <div
                         key={ing.id}
@@ -611,7 +617,7 @@ export default function NativeSheet({
               </div>
             </div>
 
-            {activeDish.ingredients.length > 4 && (
+            {ingCards.length > 4 && (
               <div
                 className={`pointer-events-none absolute inset-y-0 right-2.5 w-8 bg-gradient-to-l from-obs-bg via-obs-bg/75 to-transparent flex items-center justify-end pr-0.5 transition-opacity duration-300 ${
                   ingTrack.state.atEnd ? 'opacity-0' : 'opacity-100'
@@ -641,7 +647,7 @@ export default function NativeSheet({
             </div>
           )}
 
-          {activeDish.ingredients.length > 4 && (
+          {ingCards.length > 4 && (
             <div className="flex items-center justify-center gap-1.5" aria-hidden="true">
               <span
                 className={`h-1.5 rounded-full transition-all duration-200 ${
