@@ -47,9 +47,13 @@ const rows = names.map((name, i) => {
     category: i===6?'snacks':'noodles', subCategory:'a4v3-signature', subCategoryName:'A4v3 招牌榜',
     truckIds:['truck-01'], pool:'store', ownerTruckId:'truck-01', isPopular:true,
     orderType:'both', badgeText:tops[i], typeTag:i===6?'堂食/外卖 · ¥1/个':'堂食/外卖',
-    prepTime:'约8m', imageUrl:`/img/a4v3-dish-${String(i+1).padStart(2,'0')}.webp`, available:true,
+    prepTime:'约8m', imageUrl:`/img/hero/dish-hero-${String(i+1).padStart(2,'0')}.webp`, available:true,
     customTags:[...titles[i], tops[i]], barcode:'', nutrition:{calories:'',protein:''}, originSource:'', chefNotes:'',
     ingredients, weightGroups: wg.map(g=>({...g})),
+    variants: [
+      { id:`${id}-v-small`, name:'小份', price:prices[i], isDefault:true, imageUrl:`/img/portion/portion-${String(i+1).padStart(2,'0')}-small.webp` },
+      { id:`${id}-v-large`, name:'大份', price:Number((prices[i]*1.4).toFixed(2)), imageUrl:`/img/portion/portion-${String(i+1).padStart(2,'0')}-large.webp` },
+    ],
   };
   const payload = {...dish};
   DISH_COLUMNS.forEach(k=>delete payload[k]);
