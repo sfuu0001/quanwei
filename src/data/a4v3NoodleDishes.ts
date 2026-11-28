@@ -1,4 +1,4 @@
-import type { DishIngredientItem, DishItem } from '../types';
+import type { DishIngredientItem, DishItem, DishWeightGroup } from '../types';
 
 /**
  * 01 号餐车 · A4v3 海报七道招牌面食（2026-11-28 录入）
@@ -11,7 +11,36 @@ import type { DishIngredientItem, DishItem } from '../types';
  *   - 菜品主图   → /img/a4v3-dish-0N.webp（海报中部实拍区裁切，900×900）
  */
 
-/** 配料行字符串 → 食材溯源数组（用户只提供配料名，克重/品牌等留空待商家补录） */
+/**
+ * 配料名 → 专属食材图（2026-11-28 用户提供的 34 张 800×800 WebP，public/img/ingredient/）
+ * 一个图片可覆盖多个近义配料名；未命中 → 空串（食客端显示灰占位）
+ */
+const INGREDIENT_IMAGE_MAP: Record<string, string> = {
+  // 面条
+  '碱水手擀面': 'noodle-alkaline', '手工碱水面': 'noodle-alkaline', '手工碱面': 'noodle-alkaline',
+  '劲道手擀面': 'noodle-handrolled', '手工手擀面': 'noodle-handrolled',
+  '手工细面': 'noodle-thin', '手工面皮': 'dumpling-wrapper',
+  // 蔬菜
+  '上海青菜': 'bok-choy', '小葱香菜': 'scallion-cilantro', '鲜葱花': 'scallion-cilantro',
+  '韭黄段': 'chives', '黄豆芽': 'bean-sprouts', '新鲜青蒜': 'garlic-leaves',
+  // 肉 / 海鲜
+  '牛肋肉': 'braised-beef-shank', '小肠': 'pork-intestine', '大肠': 'pork-large-intestine',
+  '牛碗口': 'beef-brisket', '牛散肚': 'beef-tripe', '卤大排': 'braised-pork-chop',
+  '卤鸭腿': 'braised-duck-leg', '现炒肉丝': 'pork-shredded', '黑猪鲜肉': 'pork-shredded',
+  '鲜虾': 'shrimp', '蛤蜊': 'clam', '小黄鱼': 'yellow-croaker',
+  // 汤底 / 酱汁
+  '牛骨汤': 'beef-bone-broth', '板椒卤汤': 'beef-bone-broth',
+  '鲜咸海鲜清汤': 'seafood-broth', '酱香卤肉汤': 'braised-meat-broth',
+  '香辣红油': 'chili-oil', '微辣红油': 'chili-oil', '香醋辣油': 'vinegar-chili-oil',
+  '古法酱油': 'soy-sauce', '生抽老抽': 'soy-sauce',
+  '秘制酱汁': 'secret-sauce', '特调蘸汁': 'secret-sauce', '现煎冰花': 'crispy-ice',
+};
+const ingImg = (name: string) => {
+  const f = INGREDIENT_IMAGE_MAP[name];
+  return f ? `/img/ingredient/${f}.webp` : '';
+};
+
+/** 配料行字符串 → 食材溯源数组（配专属图；克重/品牌等留空待商家补录） */
 function toIngredients(dishId: string, line: string): DishIngredientItem[] {
   return line.split('·').map((raw, i) => {
     const name = raw.trim();
@@ -25,9 +54,22 @@ function toIngredients(dishId: string, line: string): DishIngredientItem[] {
       shelfLife: '',
       freezerLocation: '',
       barcode: '',
+      packagingPhotoUrl: ingImg(name),
     };
   });
 }
+
+/**
+ * 佐料克重规格（顾客端波形滑块）：七道菜通用的葱花/香菜/酱汁/蒜泥/辣椒
+ * 图片取 topping-* 系列，辣度项由 spiceMode 托管
+ */
+const A4V3_WEIGHT_GROUPS: DishWeightGroup[] = [
+  { id: 'wg-scallion', name: '葱花', min: 0, max: 25, step: 5, grams: 10, imageUrl: '/img/ingredient/topping-scallion.webp' },
+  { id: 'wg-cilantro', name: '香菜', min: 0, max: 25, step: 5, grams: 10, imageUrl: '/img/ingredient/topping-cilantro.webp' },
+  { id: 'wg-sauce', name: '酱汁', min: 0, max: 50, step: 5, grams: 25, imageUrl: '/img/ingredient/topping-sauce.webp' },
+  { id: 'wg-garlic', name: '蒜泥', min: 0, max: 20, step: 5, grams: 10, imageUrl: '/img/ingredient/topping-garlic.webp' },
+  { id: 'wg-chili', name: '辣椒', min: 0, max: 30, step: 5, grams: 10, spiceMode: true, imageUrl: '/img/ingredient/topping-chili.webp' },
+];
 
 interface A4DishSeed {
   no: number;
@@ -136,5 +178,6 @@ export const A4V3_NOODLE_DISHES: DishItem[] = seeds.map((s) => {
     originSource: '',
     chefNotes: '',
     ingredients: toIngredients(id, s.ingredientLine),
+    weightGroups: A4V3_WEIGHT_GROUPS.map((g) => ({ ...g })),
   };
 });
