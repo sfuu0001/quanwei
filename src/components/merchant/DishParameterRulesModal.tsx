@@ -56,8 +56,10 @@ import {
   DishMediaItem,
   FieldSelectorMediaItem,
   DishIngredientItem,
+  DishWeightGroup,
   type DishOptionGroupDisplayMode
 } from '../../types';
+import { WeightGroupEditor } from './WeightGroupEditor';
 import { globalScannerEngine } from '../../utils/barcodeScannerEngine';
 import { globalFranchiseEngine } from '../../utils/franchiseTenantEngine';
 import { FlavorTagSelector } from './FlavorTagSelector';
@@ -394,6 +396,10 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
   });
   const [editSopCookingSteps, setEditSopCookingSteps] = useState<any[]>(() => {
     return dish.sopCookingSteps || [];
+  });
+  // 佐料克重（2026-11-28）——写入 dish.weightGroups，食客端规格页渲染佐料卡+克重滑块
+  const [editWeightGroups, setEditWeightGroups] = useState<DishWeightGroup[]>(() => {
+    return dish.weightGroups ? JSON.parse(JSON.stringify(dish.weightGroups)) : [];
   });
 
   // Right Live Simulator States
@@ -822,6 +828,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
       barcode: editBarcode.trim() || undefined,
       available: channelDeliveryEnabled || channelDineInEnabled || channelPickupEnabled,
       ingredients: editIngredients,
+      weightGroups: editWeightGroups.length > 0 ? editWeightGroups : undefined,
       originSource: editOriginSource.trim() || undefined,
       inspectionBatchNo: editInspectionBatchNo.trim() || undefined,
       coldChainTemp: editColdChainTemp.trim() || undefined,
@@ -2522,6 +2529,80 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                       </tbody>
                     </table>
                   </div>
+
+                  {/* SECTION 4.3b: 份量 × 配料用量联动（顾客端切换份量时配料卡用量随行变化） */}
+                  {editVariants.length > 0 && editIngredients.length > 0 && (
+                    <div className="p-2.5 bg-[#fcfcfb] border border-[#e2e2df] space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span className="font-label-micro text-[8.5px] text-[#71767b]">
+                          份量 × 配料用量联动矩阵（写入每个规格的 ingredientOverrides）
+                        </span>
+                        <span className="font-label-micro text-[8.5px] text-[#a8a6a0]">
+                          留空 = 使用配料默认用量 · 例：小份 250g / 大份 350g
+                        </span>
+                      </div>
+                      <div className="overflow-x-auto">
+                        <table className="w-full border-collapse min-w-max">
+                          <thead>
+                            <tr>
+                              <th className="p-1.5 text-left font-label-micro text-[8.5px] text-[#71767b] border-b border-[#e2e2df] sticky left-0 bg-[#fcfcfb] whitespace-nowrap">
+                                配料 / 份量
+                              </th>
+                              {editVariants.map((v, vi) => (
+                                <th
+                                  key={v.id || `v-${vi}`}
+                                  className="p-1.5 font-label-micro text-[8.5px] text-[#111827] border-b border-[#e2e2df] text-center whitespace-nowrap"
+                                >
+                                  {v.name || `规格${vi + 1}`}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {editIngredients.map((ing, ri) => (
+                              <tr key={ing.id || `i-${ri}`} className="hover:bg-white">
+                                <td className="p-1.5 text-[11px] font-bold text-[#111827] border-b border-[#f0efec] sticky left-0 bg-[#fcfcfb] whitespace-nowrap">
+                                  {ing.name || '未命名配料'}
+                                  <span className="ml-1.5 font-label-micro text-[8.5px] text-[#a8a6a0] tabular-nums">
+                                    默认 {String(ing.dosageGrams ?? '—')}
+                                  </span>
+                                </td>
+                                {editVariants.map((v, vi) => {
+                                  const overrideVal = v.ingredientOverrides?.[ing.id] ?? '';
+                                  return (
+                                    <td
+                                      key={`${ing.id}-${v.id || vi}`}
+                                      className="p-1 border-b border-[#f0efec] text-center"
+                                    >
+                                      <input
+                                        type="text"
+                                        value={overrideVal}
+                                        placeholder={String(ing.dosageGrams ?? '')}
+                                        onChange={(e) => {
+                                          const next = [...editVariants];
+                                          const target = { ...next[vi] };
+                                          const overrides = { ...(target.ingredientOverrides || {}) };
+                                          const val = e.target.value.trim();
+                                          if (val) overrides[ing.id] = val;
+                                          else delete overrides[ing.id];
+                                          target.ingredientOverrides =
+                                            Object.keys(overrides).length > 0 ? overrides : undefined;
+                                          next[vi] = target;
+                                          setEditVariants(next);
+                                        }}
+                                        className="w-16 px-1 py-0.5 text-[11px] tabular-nums text-center bg-white border border-[#d3d1cb] outline-none focus:border-[#000000] touch-manipulation"
+                                        title={`${v.name || '规格'} · ${ing.name || '配料'} 用量（留空用默认）`}
+                                      />
+                                    </td>
+                                  );
+                                })}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -3268,6 +3349,16 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                       onUpdateColdChainTemp={setEditColdChainTemp}
                       onUpdateSupplierName={setEditSupplierName}
                       onUpdateSopCookingSteps={setEditSopCookingSteps}
+                    />
+                  </div>
+
+                  {/* 佐料克重规格（顾客端规格详情页的佐料卡 + 波形克重滑块数据源） */}
+                  <div className="pt-2">
+                    <WeightGroupEditor
+                      dishId={dish.id}
+                      weightGroups={editWeightGroups}
+                      onChange={setEditWeightGroups}
+                      showToast={(m) => showToast(m)}
                     />
                   </div>
                 </div>

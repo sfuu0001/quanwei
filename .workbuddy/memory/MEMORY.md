@@ -186,3 +186,10 @@ node scripts/verify-prod-smoke.mjs <版本号>  # 冒烟：12 项，需传 build
 - App.tsx 三级回滚：`USE_NATIVE_DISH_SPEC_SHEET` → V2；false → V1 注入；`USE_NEW_DISH_SPEC_SHEET=false` → 老 DishDetailModal
 - 活动区无真实模型整块不渲染；领券走 code；加购复用 onAddToCart；新源码无备注/选项组区块（能力集取舍）
 - 验证：`.verify/v2-wired.mjs` + `v2-cart.mjs`（preview:4173 + playwright）；线上入口 index-f1qX3k-r.js
+
+## V2 线上反馈修复：空区块 + 无图占位（2026-11-28 03:59 部署，commit cf373c4 / v2.9.d91eb924）
+
+- **线上空壳根因**：线上菜品未配 ingredients/weightGroups 时，NativeSheet 的配料/佐料 section 无条件渲染 → 标题在卡片 0 张 → "线上端未渲染"；修复 = 两个 section 加 `length > 0` 条件
+- **无图占位**：model.ts 去 5 处 `|| dish.imageUrl` 兜底（V1/V2 共用，份量/配料/佐料无专属图一律空串）；ResilientImage 占位过滤 img 专属类（mix-blend/brightness 洗淡占位）+ 图标 image；入口 index-HNrVVCC3.js
+- **教训**：新 UI 移植时 section 级条件渲染必须对照"缺失即隐藏"铁律逐区检查，区块头渲染 ≠ 有数据
+- 验证 `.verify/v2-noimg.mjs`（A 空数据区块隐藏 / B 全无图 6 处占位 visible）+ v2-wired 回归
