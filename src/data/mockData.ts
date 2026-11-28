@@ -1,6 +1,7 @@
 import { DishItem, Order, TruckInfo } from '../types';
 import { COMPREHENSIVE_SKEWER_SKUS } from './skewerSkuList';
 import { ALL_NEW_YAKITORI_AND_BAKED_SKUS } from './yakitoriAndBakedSkus';
+import { A4V3_NOODLE_DISHES } from './a4v3NoodleDishes';
 import { rematchAllDishImages } from '../utils/dishImageMatcher';
 
 export const INITIAL_TRUCK_INFO: TruckInfo = {
@@ -1279,7 +1280,8 @@ const RAW_INITIAL_DISHES: DishItem[] = [
     chefNotes: '冰镇加薄荷叶出品最佳。'
   },
   ...COMPREHENSIVE_SKEWER_SKUS,
-  ...ALL_NEW_YAKITORI_AND_BAKED_SKUS
+  ...ALL_NEW_YAKITORI_AND_BAKED_SKUS,
+  ...A4V3_NOODLE_DISHES
 ];
 
 // Helper to infer and guarantee rich default flavor tags

@@ -596,9 +596,11 @@ export default function NativeSheet({
                         key={ing.id}
                         className="ing-card snap-start relative p-1.5 rounded-2xl bg-obs-bg flex flex-col items-center gap-1.5 text-obs-ink"
                       >
-                        <span className="absolute -top-1.5 right-0.5 z-10 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-blue-600 text-white text-[9px] font-semibold leading-none shadow-sm ring-1 ring-white">
-                          {ing.brand}
-                        </span>
+                        {ing.brand && (
+                          <span className="absolute -top-1.5 right-0.5 z-10 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-blue-600 text-white text-[9px] font-semibold leading-none shadow-sm ring-1 ring-white">
+                            {ing.brand}
+                          </span>
+                        )}
                         <div className="w-16 h-16 rounded-xl overflow-hidden bg-obs-bg shrink-0">
                           <ResilientImage
                             src={ing.image}
@@ -607,9 +609,11 @@ export default function NativeSheet({
                           />
                         </div>
                         <span className="text-xs font-semibold text-obs-ink leading-none">{ing.name}</span>
-                        <span className="px-1.5 py-0.5 rounded-full bg-obs-surface border border-obs-border text-obs-ink font-display tracking-tight text-[11px] font-semibold leading-none tabular-nums">
-                          {qtyText}
-                        </span>
+                        {qtyText && (
+                          <span className="px-1.5 py-0.5 rounded-full bg-obs-surface border border-obs-border text-obs-ink font-display tracking-tight text-[11px] font-semibold leading-none tabular-nums">
+                            {qtyText}
+                          </span>
+                        )}
                       </div>
                     );
                   })}
