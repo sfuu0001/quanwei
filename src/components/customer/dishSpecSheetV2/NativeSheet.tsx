@@ -519,7 +519,6 @@ export default function NativeSheet({
         </section>
 
         {/* Product Ingredients */}
-        {activeDish.ingredients.length > 0 && (
         <section
           id="portion-ingredients-section"
           className="py-4 border-b border-obs-border flex flex-col gap-3 obs-enter obs-delay-3"
@@ -530,9 +529,15 @@ export default function NativeSheet({
                 restaurant
               </span>
               <h2 className="text-sm font-bold text-obs-ink shrink-0">产品配料</h2>
-              <span className="px-2 py-0.5 rounded-full bg-obs-ink text-obs-bg text-[11px] font-semibold truncate max-w-[140px]">
-                {selectedLabels.length > 1 ? selectedLabels.join(' + ') : lastFocusedLabel}
-              </span>
+              {activeDish.ingredients.length > 0 ? (
+                <span className="px-2 py-0.5 rounded-full bg-obs-ink text-obs-bg text-[11px] font-semibold truncate max-w-[140px]">
+                  {selectedLabels.length > 1 ? selectedLabels.join(' + ') : lastFocusedLabel}
+                </span>
+              ) : (
+                <span className="px-2 py-0.5 rounded-full bg-obs-surface border border-dashed border-obs-border text-obs-muted text-[11px] font-semibold shrink-0">
+                  待商家配置
+                </span>
+              )}
             </div>
 
             {activeDish.ingredients.length > 4 && (
@@ -558,6 +563,7 @@ export default function NativeSheet({
             )}
           </div>
 
+          {activeDish.ingredients.length > 0 ? (
           <div className="relative px-2.5">
             <div className="@container">
               <div
@@ -626,6 +632,14 @@ export default function NativeSheet({
               </div>
             )}
           </div>
+          ) : (
+            <div className="mx-2.5 py-6 rounded-2xl bg-obs-surface border border-dashed border-obs-border flex flex-col items-center justify-center gap-2">
+              <span className="material-symbols-outlined text-xl text-obs-muted" aria-hidden="true">
+                restaurant
+              </span>
+              <span className="text-xs font-semibold text-obs-muted">商家暂未上传配料清单</span>
+            </div>
+          )}
 
           {activeDish.ingredients.length > 4 && (
             <div className="flex items-center justify-center gap-1.5" aria-hidden="true">
@@ -642,7 +656,6 @@ export default function NativeSheet({
             </div>
           )}
         </section>
-        )}
 
         {/* Portion Selection */}
         <section className="py-4 border-b border-obs-border flex flex-col gap-2.5 obs-enter obs-delay-4">
@@ -773,7 +786,6 @@ export default function NativeSheet({
         </section>
 
         {/* Special Preferences / Seasoning Gram Specs */}
-        {activeDish.specs.length > 0 && (
         <section className="py-4 flex flex-col gap-2.5 obs-enter obs-delay-5">
           <div className="px-4 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -805,6 +817,7 @@ export default function NativeSheet({
           </div>
 
           {/* Spice Mode Quick Switch */}
+          {activeDish.specs.length > 0 && (
           <div className="px-4">
             <div
               className="inline-flex items-center self-start flex-wrap gap-1 p-1 rounded-xl bg-obs-surface border border-obs-border"
@@ -840,7 +853,9 @@ export default function NativeSheet({
               })}
             </div>
           </div>
+          )}
 
+          {activeDish.specs.length > 0 ? (
           <div className="relative px-2.5">
             <div className="@container">
               <div
@@ -942,6 +957,14 @@ export default function NativeSheet({
               </div>
             )}
           </div>
+          ) : (
+            <div className="mx-2.5 py-6 rounded-2xl bg-obs-surface border border-dashed border-obs-border flex flex-col items-center justify-center gap-2">
+              <span className="material-symbols-outlined text-xl text-obs-muted" aria-hidden="true">
+                tune
+              </span>
+              <span className="text-xs font-semibold text-obs-muted">商家暂未配置佐料克重</span>
+            </div>
+          )}
 
           {activeDish.specs.length > 4 && (
             <div className="flex items-center justify-center gap-1.5" aria-hidden="true">
@@ -968,7 +991,6 @@ export default function NativeSheet({
             />
           )}
         </section>
-        )}
       </main>
 
       {/* Discount & Total Breakdown Sheet */}

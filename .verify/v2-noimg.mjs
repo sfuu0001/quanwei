@@ -28,11 +28,14 @@ async function runCase(name, dish, shot) {
       visible: d.offsetWidth > 0 && d.offsetHeight > 0,
     }));
     return {
-      ingSectionHidden: !ingSection,
-      ingSectionTitleVisible: ingSection ? txt.includes('产品配料') : false,
+      ingSectionShown: !!ingSection && ingSection.offsetHeight > 0,
+      ingTitleVisible: txt.includes('产品配料'),
+      ingEmptyState: txt.includes('商家暂未上传配料清单'),
+      ingBadgePending: txt.includes('待商家配置'),
       ingCards,
       specCards,
-      specSectionShown: txt.includes('佐料克重规格'),
+      specTitleVisible: txt.includes('佐料克重规格'),
+      specEmptyState: txt.includes('商家暂未配置佐料克重'),
       placeholders: placeholders.slice(0, 6),
     };
   });
@@ -41,8 +44,8 @@ async function runCase(name, dish, shot) {
   await ctx.close();
 }
 
-// 场景 A：无配料、无佐料、份量走 optionGroups（线上真实形态）→ 两区块应整体隐藏
-await runCase('A-空数据区块隐藏', {
+// 场景 A：无配料、无佐料、份量走 optionGroups（线上真实形态）→ 区块常驻 + 空态占位
+await runCase('A-空数据空态占位', {
   id: 'seed-a', name: '清汤小面', description: '清汤现煮。', price: 8, originalPrice: 8, prevPrice: 8,
   category: 'noodles', orderType: 'both', prepTime: '5m',
   imageUrl: '/img/dish-noodle-braised-beef.webp', available: true,
