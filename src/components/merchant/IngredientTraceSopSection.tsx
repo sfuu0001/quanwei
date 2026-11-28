@@ -165,14 +165,19 @@ export const IngredientTraceSopSection: React.FC<IngredientTraceSopSectionProps>
   };
 
   // Receive confirmed photo from camera modal
+  // 注意：必须单次合并写入——若先写 packagingPhotoUrl 再写 packagingPhotos，
+  // 第二次 setEditIngredients 直接值会基于旧闭包 ingredients 覆盖掉第一次的更新
   const handlePhotoConfirmed = (photoUrl: string) => {
     if (!cameraModalIngredient) return;
-    handleFieldChange(cameraModalIngredient.id, 'packagingPhotoUrl', photoUrl);
-    // Also add to packagingPhotos array
+    const targetId = cameraModalIngredient.id;
     const currentList = cameraModalIngredient.packagingPhotos || [];
-    if (!currentList.includes(photoUrl)) {
-      handleFieldChange(cameraModalIngredient.id, 'packagingPhotos', [...currentList, photoUrl]);
-    }
+    const nextList = currentList.includes(photoUrl) ? currentList : [...currentList, photoUrl];
+    const next = ingredients.map((item) =>
+      item.id === targetId
+        ? { ...item, packagingPhotoUrl: photoUrl, packagingPhotos: nextList }
+        : item
+    );
+    onUpdateIngredients(next);
   };
 
   return (
