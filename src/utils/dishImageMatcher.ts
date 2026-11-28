@@ -197,13 +197,13 @@ export const DISH_IMAGE_MAP: Record<string, string> = {
   'braised-kelp': '/img/dish-braised-kelp.webp', // 卤海带
 
   // === 13. A4v3 七道招牌面食（2026-11-28 海报实拍裁图） ===
-  'dish-a4v3-01': '/img/a4v3-dish-01.webp', // 红烧牛肉面
-  'dish-a4v3-02': '/img/a4v3-dish-02.webp', // 海鲜面
-  'dish-a4v3-03': '/img/a4v3-dish-03.webp', // 牛杂面
-  'dish-a4v3-04': '/img/a4v3-dish-04.webp', // 肉丝拌川
-  'dish-a4v3-05': '/img/a4v3-dish-05.webp', // 大排面
-  'dish-a4v3-06': '/img/a4v3-dish-06.webp', // 鸭腿面
-  'dish-a4v3-07': '/img/a4v3-dish-07.webp' // 雪花冰皮煎饺
+  'dish-a4v3-01': '/img/hero/dish-hero-01.webp', // 红烧牛肉面
+  'dish-a4v3-02': '/img/hero/dish-hero-02.webp', // 海鲜面
+  'dish-a4v3-03': '/img/hero/dish-hero-03.webp', // 牛杂面
+  'dish-a4v3-04': '/img/hero/dish-hero-04.webp', // 肉丝拌川
+  'dish-a4v3-05': '/img/hero/dish-hero-05.webp', // 大排面
+  'dish-a4v3-06': '/img/hero/dish-hero-06.webp', // 鸭腿面
+  'dish-a4v3-07': '/img/hero/dish-hero-07.webp' // 雪花冰皮煎饺
 };
 
 /**
