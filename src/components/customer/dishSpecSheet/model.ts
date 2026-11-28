@@ -11,6 +11,7 @@
 import type { DishIngredientItem, DishItem, DiningMode, DishVariant } from '../../../types';
 import type { ResolvedDish } from '../../../utils/dishStoreEngine';
 import { CATEGORY_TAXONOMY } from '../../../data/categoryTaxonomy';
+import { resolveIngredientImage, resolveToppingImage } from '../../../data/ingredientImageFallback';
 
 /** 顾客端菜品在 DishItem 上附带门店解析字段（价格/售罄/库存） */
 export type StoreDish = DishItem &
@@ -209,7 +210,7 @@ function ingredientCardsForVariant(
       name: ing.name || '配料',
       brand: (ing.brand || '').split(/[／/]/)[0].trim(),
       qty: ingredientQtyFor(variant, id, String(ing.dosageGrams ?? '')),
-      imageUrl: ing.packagingPhotoUrl || '',
+      imageUrl: resolveIngredientImage(ing.name || '', ing.packagingPhotoUrl),
     });
   });
   extras.forEach((ing, i) => {
@@ -218,7 +219,7 @@ function ingredientCardsForVariant(
       name: ing.name || '配料',
       brand: (ing.brand || '').split(/[／/]/)[0].trim(),
       qty: String(ing.dosageGrams ?? ''),
-      imageUrl: ing.packagingPhotoUrl || '',
+      imageUrl: resolveIngredientImage(ing.name || '', ing.packagingPhotoUrl),
     });
   });
   return cards;
@@ -259,7 +260,7 @@ export function buildSpecSheetModel(dish: StoreDish, opts: BuildModelOptions = {
     brand: (ing.brand || '').split(/[／/]/)[0].trim(),
     qty: String(ing.dosageGrams ?? ''),
     // 无专属图即空串 → UI 层显示空图片占位（不再拿菜品主图凑数）
-    imageUrl: ing.packagingPhotoUrl || '',
+    imageUrl: resolveIngredientImage(ing.name || '', ing.packagingPhotoUrl),
   }));
 
   const variants = (dish.variants || []).filter(Boolean);
@@ -335,7 +336,7 @@ export function buildSpecSheetModel(dish: StoreDish, opts: BuildModelOptions = {
     step: Number(g.step) > 0 ? Number(g.step) : 5,
     grams: Number.isFinite(g.grams) ? Number(g.grams) : Number(g.max) || 0,
     zeroLabel: g.zeroLabel || '不加',
-    imageUrl: g.imageUrl || '',
+    imageUrl: resolveToppingImage(g.name || '', g.imageUrl),
     spiceMode: Boolean(g.spiceMode),
   }));
 
