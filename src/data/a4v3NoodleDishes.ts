@@ -171,6 +171,8 @@ export const A4V3_NOODLE_DISHES: DishItem[] = seeds.map((s) => {
     typeTag: s.typeTag || '堂食/外卖',
     prepTime: '约8m',
     imageUrl: `/img/hero/dish-hero-${String(s.no).padStart(2, '0')}.webp`,
+    // 列表卡片用 90° 俯视碗图（大份），详情横幅仍用宽幅 hero 图
+    cardImageUrl: `/img/portion/portion-${String(s.no).padStart(2, '0')}-large.webp`,
     available: true,
     customTags: [...s.titleLines, s.top],
     barcode: '',

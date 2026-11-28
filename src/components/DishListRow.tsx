@@ -136,7 +136,7 @@ export const DishListRow: React.FC<DishListRowProps> = ({
       handleClick(e);
       return;
     }
-    triggerFlyToCart(e.currentTarget, dish.imageUrl);
+    triggerFlyToCart(e.currentTarget, dish.cardImageUrl || dish.imageUrl);
     onQuickAdd(dish, e);
   };
 
@@ -240,7 +240,7 @@ export const DishListRow: React.FC<DishListRowProps> = ({
             className={`w-full h-full object-cover transition-opacity duration-normal ${
               imageLoaded ? 'opacity-100' : 'opacity-0'
             }`}
-            src={dish.imageUrl}
+            src={dish.cardImageUrl || dish.imageUrl}
             onLoad={() => setImageLoaded(true)}
             loading="lazy"
             referrerPolicy="no-referrer"

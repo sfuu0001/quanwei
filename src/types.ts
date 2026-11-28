@@ -233,6 +233,10 @@ export interface DishItem {
   discountTag?: string; // e.g. "外卖立减¥5"
   prepTime: string; // e.g. "约8m"
   imageUrl: string;
+  /** 菜品列表卡片专用主图（可选）：
+   *  90° 俯视碗图用于列表卡（方形裁切清晰）；详情横幅仍用 imageUrl（宽幅构图）。
+   *  未设置时卡片回退 imageUrl。 */
+  cardImageUrl?: string;
   available: boolean;
   unavailableReason?: string;
   optionGroups?: DishOptionGroup[];
