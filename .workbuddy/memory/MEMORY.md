@@ -193,3 +193,12 @@ node scripts/verify-prod-smoke.mjs <版本号>  # 冒烟：12 项，需传 build
 - **无图占位**：model.ts 去 5 处 `|| dish.imageUrl` 兜底（V1/V2 共用，份量/配料/佐料无专属图一律空串）；ResilientImage 占位过滤 img 专属类（mix-blend/brightness 洗淡占位）+ 图标 image；入口 index-HNrVVCC3.js
 - **教训**：新 UI 移植时 section 级条件渲染必须对照"缺失即隐藏"铁律逐区检查，区块头渲染 ≠ 有数据
 - 验证 `.verify/v2-noimg.mjs`（A 空数据区块隐藏 / B 全无图 6 处占位 visible）+ v2-wired 回归
+
+## 商家端佐料/联动配置 UI（2026-11-28 11:32 部署，commit 0b5bcf1 / v2.9.33bfb521）
+
+- **WeightGroupEditor**（新组件）：食材溯源SOP页签内，条目式编辑佐料（名称/min/max/步长/默认g/辣度模式/0g文案/图片上传 compressImageFile maxEdge320），保存写 `dish.weightGroups`——补上线上佐料区空白的根因（之前商家端零写入）
+- **份量×配料联动矩阵**：DishParameterRulesModal 规格变体矩阵下方，行=配料(editIngredients)/列=份量/格=覆盖用量留空用默认，写 `variant.ingredientOverrides`；sticky 首列，min-w-max 横滚
+- 验证 `.verify/merchant-wg.mjs` 全链路：新增佐料落库 ✓ / 联动落库 ✓ / 食客端佐料卡「辣椒10g」✓ / 切大份碱水面 250g→350g ✓
+- **踩坑**：Playwright `addInitScript(fn, arg)` 只收单参数，双参 `addInitScript(fn, dish, SESSION)` 第二参被丢 → SESSION=undefined → localStorage 写入字面 "undefined" → 商户门禁挡死（排查半天，非 App bug）；正确写法打包对象单参
+- 商家端编辑入口：菜单页菜品卡片容器内「编辑」按钮 → DishParameterRulesModal；页签「食材溯源 SOP」(ingredient_trace) /「规格变体矩阵」(variants)；保存按钮「保存并全网同步至餐车前台」
+- 入口 index-BJ2SZhuC.js / md5 e361b8c38967a2cdeb204a0bb8a25251
