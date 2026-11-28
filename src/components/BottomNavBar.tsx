@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   ChevronRight,
   MessageSquareText,
-  Truck,
   ShieldCheck,
   ChevronUp,
   XCircle
@@ -32,7 +31,7 @@ import { BottomCartBar } from './BottomCartBar';
 import { safeGetStorage, safeSetStorage } from '../utils/safeStorage';
 import { safeVibrate } from '../utils/haptics';
 
-export type NavTabType = 'home' | 'menu' | 'orders' | 'tracking' | 'profile' | 'checkout' | 'coupons' | 'cart' | 'order_messages' | 'trucks' | 'scan' | 'vip';
+export type NavTabType = 'home' | 'menu' | 'orders' | 'tracking' | 'profile' | 'checkout' | 'coupons' | 'cart' | 'order_messages' | 'scan' | 'vip';
 
 /* ============================================================================
  * 底栏动效参数（2026-11-19）
@@ -243,7 +242,6 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
       badge: totalUnreadMessages > 0 ? (totalUnreadMessages > 9 ? '9+' : String(totalUnreadMessages)) : undefined,
       badgeType: (totalUnreadMessages > 0 ? 'red' : undefined) as any,
     },
-    { id: 'trucks' as const, label: '餐车', icon: Truck, badgeType: 'green-dot' as const },
     {
       id: 'orders' as const,
       label: '工单',

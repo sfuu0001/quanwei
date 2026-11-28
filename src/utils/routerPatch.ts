@@ -17,7 +17,7 @@ import { safeGetStorage } from './safeStorage';
 import { IS_EMBED_CUSTOMER } from './embedMode';
 
 export type AppNavRole = 'customer' | 'merchant' | 'rider' | 'platform';
-export type AppNavTab = 'home' | 'menu' | 'cart' | 'checkout' | 'tracking' | 'orders' | 'profile' | 'coupons' | 'vip' | 'scan' | 'order_messages' | 'trucks';
+export type AppNavTab = 'home' | 'menu' | 'cart' | 'checkout' | 'tracking' | 'orders' | 'profile' | 'coupons' | 'vip' | 'scan' | 'order_messages';
 
 export interface AppRouteLocation {
   role: AppNavRole;

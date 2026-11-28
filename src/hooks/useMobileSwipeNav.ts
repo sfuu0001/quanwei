@@ -8,15 +8,13 @@ import { safeGetStorage } from '../utils/safeStorage';
  * 1. 点餐 (home)
  * 2. 专送 (tracking)
  * 3. 消息 (order_messages)
- * 4. 餐车 (trucks)
- * 5. 工单 (orders)
- * 6. 我的 (profile)
+ * 4. 工单 (orders)
+ * 5. 我的 (profile)
  */
 export const CUSTOMER_SWIPE_TABS: NavTabType[] = [
   'home',
   'tracking',
   'order_messages',
-  'trucks',
   'orders',
   'profile'
 ];
@@ -25,7 +23,6 @@ export const SWIPE_TAB_LABELS: Record<string, string> = {
   home: '点餐',
   tracking: '专送',
   order_messages: '消息',
-  trucks: '餐车',
   orders: '工单',
   profile: '我的',
   cart: '选购单',

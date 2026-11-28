@@ -312,11 +312,6 @@ const OrderHistoryMessagesModal = lazy(() =>
 const TruckSynergyRoomPageView = lazy(() =>
   import('./components/chat/TruckSynergyRoomPageView').then((m) => ({ default: m.TruckSynergyRoomPageView }))
 );
-const DynamicFeedsPageView = lazy(() =>
-  // 「餐车界面」替换换线（2026-11-07）：chance1 版「附近流动餐车雷达」→ AI Studio「流动餐车调度雷达」
-  // 导出名/Props 契约不变（入口适配器 src/components/chat/dispatch-radar/index.tsx），旧目录 trucks-radar 保留未引用
-  import('./components/chat/dispatch-radar').then((m) => ({ default: m.DynamicFeedsPageView }))
-);
 
 export default function App() {
   // 应急调度中枢完整副本（零污染植入，含手机端 + 电脑端双视图）：
@@ -4449,7 +4444,6 @@ function MainAppContent() {
     activeNavTab === 'tracking' ||
     activeNavTab === 'orders' ||
     activeNavTab === 'profile' ||
-    activeNavTab === 'trucks' ||
     activeNavTab === 'order_messages';
 
   // ============ 客食端预览：根层分栏（v3）· 生效判定链 ============
@@ -4845,8 +4839,8 @@ function MainAppContent() {
             ease: 'easeOut'
           }}
           className={`w-full flex-1 flex flex-col min-h-0 ${
-            activeNavTab === 'checkout' || activeNavTab === 'order_messages' || activeNavTab === 'trucks'
-              ? 'h-full'  /* trucks：新「餐车雷达」内嵌滚动容器需要定高链（2026-10-18 chance1 移植） */
+            activeNavTab === 'checkout' || activeNavTab === 'order_messages'
+              ? 'h-full'
               : ''
           }`}
         >
@@ -4994,34 +4988,6 @@ function MainAppContent() {
               toast.success('已加入本单可用券池', '结算时将自动抵扣最优金额');
             }}
           />
-          </Suspense>
-        ) : activeNavTab === 'trucks' ? (
-          <Suspense fallback={RoleViewFallback}>
-            <DynamicFeedsPageView
-              orders={orders}
-              dishes={dishes}
-              viewerRole={currentRole}
-              onBackToMenu={handleBackNav}
-              onTrackOrder={(ordId) => {
-                setActiveTrackingOrderId(ordId);
-                navigateTo('tracking');
-              }}
-              onAdvanceOrderStatus={handleAdvanceOrderStatus}
-              onRejectOrder={handleRejectOrder}
-              onAuditRefund={handleAuditRefund}
-              showToast={(t, d) => toast.success(t, d)}
-              embedded={true} /* chance1 新设计：true = 丢弃源码双层壳，h-full 内嵌宿主手机壳（2026-10-18 移植） */
-              onOpenGroupChat={(channelType, trkId) => {
-                setSynergyInitialRoomMode(channelType);
-                if (trkId) {
-                  setSynergyInitialTruckId(trkId);
-                }
-                try {
-                  sessionStorage.setItem('obsidian_synergy_room_mode', channelType);
-                } catch {}
-                navigateTo('order_messages');
-              }}
-            />
           </Suspense>
         ) : activeNavTab === 'order_messages' ? (
           <Suspense fallback={RoleViewFallback}>
