@@ -170,7 +170,7 @@ export const A4V3_NOODLE_DISHES: DishItem[] = seeds.map((s) => {
     badgeText: s.top,
     typeTag: s.typeTag || '堂食/外卖',
     prepTime: '约8m',
-    imageUrl: `/img/a4v3-dish-${String(s.no).padStart(2, '0')}.webp`,
+    imageUrl: `/img/hero/dish-hero-${String(s.no).padStart(2, '0')}.webp`,
     available: true,
     customTags: [...s.titleLines, s.top],
     barcode: '',
@@ -179,5 +179,20 @@ export const A4V3_NOODLE_DISHES: DishItem[] = seeds.map((s) => {
     chefNotes: '',
     ingredients: toIngredients(id, s.ingredientLine),
     weightGroups: A4V3_WEIGHT_GROUPS.map((g) => ({ ...g })),
+    variants: [
+      {
+        id: `${id}-v-small`,
+        name: '小份',
+        price: s.price,
+        isDefault: true,
+        imageUrl: `/img/portion/portion-${String(s.no).padStart(2, '0')}-small.webp`,
+      },
+      {
+        id: `${id}-v-large`,
+        name: '大份',
+        price: Number((s.price * 1.4).toFixed(2)),
+        imageUrl: `/img/portion/portion-${String(s.no).padStart(2, '0')}-large.webp`,
+      },
+    ],
   };
 });
