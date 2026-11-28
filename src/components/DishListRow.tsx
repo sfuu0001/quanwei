@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ChevronDown, Check } from 'lucide-react';
 import { DishItem, DiningMode } from '../types';
+import { resolveCardImage } from '../data/cardImageFallback';
 import type { ResolvedDish } from '../utils/dishStoreEngine';
 
 // 【2026-11-18 多店】顾客端菜品在 DishItem 上附带门店解析字段（价格/售罄/库存）
@@ -136,7 +137,7 @@ export const DishListRow: React.FC<DishListRowProps> = ({
       handleClick(e);
       return;
     }
-    triggerFlyToCart(e.currentTarget, dish.cardImageUrl || dish.imageUrl);
+    triggerFlyToCart(e.currentTarget, resolveCardImage(dish));
     onQuickAdd(dish, e);
   };
 
@@ -240,7 +241,7 @@ export const DishListRow: React.FC<DishListRowProps> = ({
             className={`w-full h-full object-cover transition-opacity duration-normal ${
               imageLoaded ? 'opacity-100' : 'opacity-0'
             }`}
-            src={dish.cardImageUrl || dish.imageUrl}
+            src={resolveCardImage(dish)}
             onLoad={() => setImageLoaded(true)}
             loading="lazy"
             referrerPolicy="no-referrer"
