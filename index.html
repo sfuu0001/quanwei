@@ -133,7 +133,12 @@
       href="/fonts/misans/MiSans-Bold.1e0c5833949db956.0.woff2"
       crossorigin
     />
-    <link href="/fonts/fonts.css" rel="stylesheet">
+    <!-- 字体 CSS 非阻塞（2026-11-28 首屏性能优化）：fonts.css 338KB，
+         原同步 stylesheet 会阻塞首屏渲染；改为 preload + onload 切换，
+         首屏骨架可立即绘制，字体规则就绪后再生效（已有 woff2 preload 并行下载）。
+         noscript 保留阻塞写法兜底禁用 JS 场景。 -->
+    <link rel="preload" as="style" href="/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="/fonts/fonts.css" rel="stylesheet"></noscript>
 
     <!-- Leaflet 真实地图 (2026-10-10 自托管：bootcdn 免费 CDN 间歇挂起曾阻塞全站启动，
          改为同源 /leaflet/ 静态文件，随站点一同部署，零第三方阻塞依赖)
