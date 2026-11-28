@@ -430,7 +430,11 @@ function MainAppContent() {
         return;
       }
       if (e.domain === 'dishes' || e.domain === 'menu') {
+        // 【2026-11-28 抖动根治】本页自广播(local)若只是 availability 增量，
+        // 本页 setDishes 已生效，无需再套覆盖层重 set（否则回声循环）。
+        // 全量 dishes（改价/换图）与跨标签/跨设备事件仍需处理。
         const payload = e.payload as Record<string, unknown> | undefined;
+        if (e.source === 'local' && payload && !Array.isArray(payload.dishes)) return;
         // 【2026-11-19 门店独立分类】远端全量配置到达 → 覆盖本地并触发重渲染
         if (payload && payload.storeCategoryConfigs && typeof payload.storeCategoryConfigs === 'object') {
           applyRemoteStoreCategoryConfigs(payload.storeCategoryConfigs as Record<string, StoreCategoryConfig>);
