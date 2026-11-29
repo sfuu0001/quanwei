@@ -9,11 +9,11 @@
 
 /** 菜品 id → 90° 俯视碗图（份量大份图，800×800） */
 const CARD_IMAGE_BY_ID: Record<string, string> = {
-  'dish-a4v3-01': '/img/portion/portion-01-large.webp',
+  'dish-a4v3-01': '/img/portion/portion-01-large.webp?v=2', // 2026-11-29 与大排面图互换，加版本防CF缓存
   'dish-a4v3-02': '/img/portion/portion-02-large.webp',
   'dish-a4v3-03': '/img/portion/portion-03-large.webp',
   'dish-a4v3-04': '/img/portion/portion-04-large.webp',
-  'dish-a4v3-05': '/img/portion/portion-05-large.webp',
+  'dish-a4v3-05': '/img/portion/portion-05-large.webp?v=2', // 2026-11-29 与红烧牛肉面图互换
   'dish-a4v3-06': '/img/portion/portion-06-large.webp',
   'dish-a4v3-07': '/img/portion/portion-07-large.webp',
 };

@@ -353,12 +353,12 @@ export const DishListRow: React.FC<DishListRowProps> = ({
                     e.stopPropagation();
                     onSelect(dish);
                   }}
-                  className="px-3 py-1.5 bg-[#121212] hover:bg-black text-white text-[13px] font-semibold rounded-[3px] shadow-xs transition-colors flex items-center space-x-1.5 cursor-pointer select-none whitespace-nowrap"
+                  className="px-1.5 py-[2px] bg-[#121212] hover:bg-black text-white text-[8px] font-semibold rounded-full shadow-xs transition-colors flex items-center space-x-[3px] cursor-pointer select-none whitespace-nowrap"
                 >
                   <span>选规格</span>
-                  <ChevronDown className="w-3.5 h-3.5 text-[#D3D1CB]" />
+                  <ChevronDown className="w-2 h-2 text-[#D3D1CB]" />
                   {cartQuantity > 0 && (
-                    <span className="ml-0.5 bg-[#FF3B30] text-white text-[10px] font-sans font-bold px-1.5 rounded-full leading-tight">
+                    <span className="ml-[2px] bg-[#FF3B30] text-white text-[6px] font-sans font-bold px-[3px] rounded-full leading-tight">
                       {cartQuantity}
                     </span>
                   )}
@@ -367,11 +367,11 @@ export const DishListRow: React.FC<DishListRowProps> = ({
                 <button
                   type="button"
                   onClick={handleQuickAddClick}
-                  className="w-7 h-7 sm:w-8 sm:h-8 bg-[#121212] hover:bg-black text-white flex items-center justify-center rounded-[3px] text-lg sm:text-xl font-bold shadow-xs transition-colors relative cursor-pointer select-none"
+                  className="w-3.5 h-3.5 sm:w-4 sm:h-4 bg-[#121212] hover:bg-black text-white flex items-center justify-center rounded-[3px] text-[9px] sm:text-[10px] font-bold shadow-xs transition-colors relative cursor-pointer select-none"
                 >
                   +
                   {cartQuantity > 0 && (
-                    <span className="absolute -top-1.5 -right-1.5 bg-[#FF3B30] text-white font-sans text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center leading-none">
+                    <span className="absolute -top-1 -right-1 bg-[#FF3B30] text-white font-sans text-[5px] font-bold w-2 h-2 rounded-full flex items-center justify-center leading-none">
                       {cartQuantity}
                     </span>
                   )}

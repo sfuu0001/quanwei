@@ -320,20 +320,20 @@ export const DishCard: React.FC<DishCardProps> = ({
                   e.stopPropagation();
                   onSelect(dish);
                 }}
-                className="px-2.5 py-1.5 bg-[#121212] hover:bg-black text-white text-[12px] font-semibold rounded-[3px] flex items-center space-x-1 cursor-pointer select-none whitespace-nowrap"
+                className="px-[5px] py-[2px] bg-[#121212] hover:bg-black text-white text-[7px] font-semibold rounded-full flex items-center space-x-[2px] cursor-pointer select-none whitespace-nowrap"
               >
                 <span>选规格</span>
-                <ChevronDown className="w-3.5 h-3.5" />
+                <ChevronDown className="w-2 h-2" />
               </button>
             ) : (
               <button
                 type="button"
                 onClick={handleQuickAddClick}
-                className="w-7 h-7 sm:w-8 sm:h-8 bg-[#121212] hover:bg-black active:scale-90 text-white flex items-center justify-center rounded-[3px] text-lg sm:text-xl font-bold shadow-xs cursor-pointer select-none relative transition-transform duration-100"
+                className="w-3.5 h-3.5 sm:w-4 sm:h-4 bg-[#121212] hover:bg-black active:scale-90 text-white flex items-center justify-center rounded-[3px] text-[9px] sm:text-[10px] font-bold shadow-xs cursor-pointer select-none relative transition-transform duration-100"
               >
                 +
                 {cartQuantity > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 bg-[#FF3B30] text-white font-sans text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center leading-none">
+                  <span className="absolute -top-1 -right-1 bg-[#FF3B30] text-white font-sans text-[5px] font-bold w-2 h-2 rounded-full flex items-center justify-center leading-none">
                     {cartQuantity}
                   </span>
                 )}
