@@ -3,6 +3,7 @@ import { publishDomainChange } from './realtimeSync';
 import { wbDb } from './wbCloud';
 import { DOMAIN_CLOUD_ENABLED } from './domainCloudSync';
 import { upsertStoreSetting, peekDishStoreAvailable } from './dishStoreEngine';
+import { assertWritableTruck } from './scopeGuard';
 
 /**
  * 商家端「沽清 / 上架」及各渠道（外卖 / 堂食 / 自提）持久化覆盖层。
@@ -61,6 +62,8 @@ export function getAvailabilityOverrides(): AvailabilityOverrideMap {
 
 export function setAvailabilityOverride(dishId: string, available: boolean, truckId?: string): void {
   if (!dishId) return;
+  /* 【阶段 0 护栏】拒绝虚拟权威车 / 未注册车，杜绝幽灵键 */
+  if (!assertWritableTruck(truckId, 'setAvailabilityOverride')) return;
   const key = scopedKey(dishId, truckId);
   const map = getAvailabilityOverrides();
   map[key] = available;
@@ -371,6 +374,8 @@ export function getChannelOverrides(_truckId?: string): Record<string, DishChann
 
 export function setChannelOverride(dishId: string, status: DishChannelStatus, truckId?: string): void {
   if (!dishId) return;
+  /* 【阶段 0 护栏】拒绝虚拟权威车 / 未注册车，杜绝幽灵键 */
+  if (!assertWritableTruck(truckId, 'setChannelOverride')) return;
   const key = scopedKey(dishId, truckId);
   const map = getChannelOverrides();
   map[key] = status;
@@ -403,6 +408,8 @@ export function setChannelOverride(dishId: string, status: DishChannelStatus, tr
 }
 
 export function setChannelOverridesBulk(overrides: Record<string, DishChannelStatus>, truckId?: string): void {
+  /* 【阶段 0 护栏】拒绝虚拟权威车 / 未注册车，杜绝幽灵键 */
+  if (!assertWritableTruck(truckId, 'setChannelOverridesBulk')) return;
   const map = getChannelOverrides();
   const availMap = getAvailabilityOverrides();
   const avDelta: AvailabilityOverrideMap = {};

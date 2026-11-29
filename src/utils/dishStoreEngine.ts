@@ -14,6 +14,7 @@
 import { wbDb } from './wbCloud';
 import { guardedWrite } from './smsService';
 import { publishDomainChange } from './realtimeSync';
+import { assertWritableTruck } from './scopeGuard';
 import type { DishItem } from '../types';
 
 export interface DishStoreSetting {
@@ -221,6 +222,10 @@ export async function upsertStoreSetting(
   truckId: string,
   patch: Partial<Pick<DishStoreSetting, 'available' | 'sold_out' | 'price' | 'stock' | 'category' | 'sub_category' | 'sort_index'>>
 ): Promise<{ ok: boolean; error?: string }> {
+  /* 【阶段 0 护栏】拒绝虚拟权威车 / 未注册车，杜绝云端幽灵行 */
+  if (!assertWritableTruck(truckId, 'upsertStoreSetting')) {
+    return { ok: false, error: '拒绝写入：无效餐车' };
+  }
   const row: Record<string, unknown> = {
     dish_id: dishId,
     truck_id: truckId,
@@ -243,8 +248,11 @@ export async function batchSetAvailability(
   available: boolean
 ): Promise<{ ok: boolean; count: number; error?: string }> {
   if (!dishIds.length || !truckIds.length) return { ok: true, count: 0 };
+  /* 【阶段 0 护栏】过滤掉虚拟权威车 / 未注册车，杜绝云端幽灵行 */
+  const safeTruckIds = truckIds.filter((id) => assertWritableTruck(id, 'batchSetAvailability'));
+  if (!safeTruckIds.length) return { ok: false, count: 0, error: '拒绝写入：无有效餐车' };
   const rows = dishIds.flatMap((dish_id) =>
-    truckIds.map((truck_id) => ({
+    safeTruckIds.map((truck_id) => ({
       dish_id,
       truck_id,
       available,
@@ -263,7 +271,7 @@ export async function batchSetAvailability(
     }
   }
   invalidateDishStoreCache();
-  for (const tid of new Set(truckIds)) notifyStoreSettingsChanged(tid);
+  for (const tid of new Set(safeTruckIds)) notifyStoreSettingsChanged(tid);
   return firstError ? { ok: false, count, error: firstError } : { ok: true, count };
 }
 

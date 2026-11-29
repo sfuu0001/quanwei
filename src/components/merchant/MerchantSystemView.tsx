@@ -149,6 +149,8 @@ import {
 import { getUnifiedTruckName } from '../../utils/truckNaming';
 // 【2026-11-19 归一批次一】tab 白名单（与 App 层共用单一来源，防已下线 tab 白屏）
 import { isValidMerchantTab as isValidMerchantTabId, MERCHANT_FALLBACK_TAB } from '../../utils/merchantTabRegistry';
+/* 【2026-11-30 阶段 A】权威车视图模式 Provider */
+import { ViewScopeProvider } from '../../contexts/ViewScopeContext';
 
 interface MerchantSystemViewProps {
   dishes: DishItem[];
@@ -571,6 +573,9 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
     /* 【2026-11-29 隔离修复】双键同步：头部切车后 GPS/餐车配置/G merchant 模块读的是
        obsidian_active_truck_id，不同步会导致配置落到旧车（审计 P1 #7） */
     safeSetStorage('obsidian_active_truck_id', truckId);
+    /* 【阶段 A】切到真实车 → 自动退出权威视图（Context 订阅 truck 域会收到） */
+    safeSetStorage('obsidian_merchant_view_mode', 'single');
+    publishDomainChange('truck', { viewMode: 'single' });
     const target = allMerchantTruckConfigs.find((t) => t.truckId === truckId);
     showToast(`已切换管理作用域至: 【${target?.truckName || truckId}】`);
   };
@@ -1718,6 +1723,11 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
   const [isMobileMoreMenuOpen, setIsMobileMoreMenuOpen] = useState(false);
 
   return (
+    <ViewScopeProvider
+      accessibleTruckIds={franchiseContext.accessibleTruckIds}
+      isHqScope={isHqScoped}
+      activeTruckId={selectedTruckId}
+    >
     <div className="h-screen w-full bg-[#f7f7f5] text-text-prominent flex flex-col font-sans overflow-hidden select-none selection:bg-[#37352f] selection:text-white">
       {/* 1. Global Navigation Top Bar */}
       {/* 1. Global Navigation Top Bar —— 2026-11-22 抽为独立组件 MerchantTopBar（原内联 header 1650–2135 行） */}
@@ -2378,5 +2388,6 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
         showToast={showToast}
       />
     </div>
+    </ViewScopeProvider>
   );
 };

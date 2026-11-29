@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import {
   Truck,
   ChevronDown,
@@ -16,6 +16,9 @@ import {
   Plus
 } from 'lucide-react';
 import { createPortal } from 'react-dom';
+/* 【2026-11-30 阶段 A】权威车视图模式 */
+import { useViewScope } from '../../contexts/ViewScopeContext';
+import { AUTHORITY_VIEW_ID } from '../../utils/scopeGuard';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   BusinessStatusConfig,
@@ -235,6 +238,11 @@ export const TruckBusinessScopeDropdown: React.FC<TruckBusinessScopeDropdownProp
   // 1. Toggle master switch for a given truck
   const handleToggleTruckMaster = (truckId: string, e?: React.MouseEvent) => {
     e?.stopPropagation();
+    /* 【阶段 A】虚拟权威车只读：任何营业/渠道开关都拒绝 */
+    if (truckId === AUTHORITY_VIEW_ID) {
+      showToast('🔒 权威视角为只读聚合，请切换到具体餐车后操作');
+      return;
+    }
     const isAccessible =
       franchiseContext.isHqUser || franchiseContext.accessibleTruckIds.includes(truckId);
     const label = getTruckLabel({ truckId, truckName: '' }, 'short');
@@ -264,6 +272,11 @@ export const TruckBusinessScopeDropdown: React.FC<TruckBusinessScopeDropdownProp
     e?: React.MouseEvent
   ) => {
     e?.stopPropagation();
+    /* 【阶段 A】虚拟权威车只读：任何营业/渠道开关都拒绝 */
+    if (truckId === AUTHORITY_VIEW_ID) {
+      showToast('🔒 权威视角为只读聚合，请切换到具体餐车后操作');
+      return;
+    }
     const isAccessible =
       franchiseContext.isHqUser || franchiseContext.accessibleTruckIds.includes(truckId);
     const label = getTruckLabel({ truckId, truckName: '' }, 'short');
@@ -401,9 +414,19 @@ export const TruckBusinessScopeDropdown: React.FC<TruckBusinessScopeDropdownProp
   const isDeliveryActive = activeTruckStatus.deliveryOpen !== false;
   const isPickupActive = activeTruckStatus.pickupOpen !== false;
 
-  // 列表来源：定位引擎派生的实时站点（替代原硬编码数组；改名/新建后由事件重算）
-  // 「共 N 辆餐车」直接使用派生列表长度。
-  const truckList = fleetTrucks;
+  /* 【阶段 A】权威车作为虚拟首行插入（仅 HQ 可见）——不写 storage、不进真实车队配置，
+     避免任何下游把 '__authority__' 当 truckId 使用。 */
+  const { mode: viewMode, canUseAuthority, enterAuthority, exitAuthority } = useViewScope();
+  const isAuthorityView = viewMode === 'authority' && canUseAuthority;
+  const truckList: TruckScopeItem[] = useMemo(() => {
+    const authorityRow: TruckScopeItem = {
+      truckId: AUTHORITY_VIEW_ID,
+      truckName: '00号·权威车',
+      address: '全网聚合只读视角',
+      status: 'active'
+    };
+    return canUseAuthority ? [authorityRow, ...fleetTrucks] : fleetTrucks;
+  }, [canUseAuthority, fleetTrucks]);
 
   return (
     <div
@@ -454,7 +477,7 @@ export const TruckBusinessScopeDropdown: React.FC<TruckBusinessScopeDropdownProp
         })()}
 
         <span className="text-[12px] font-bold text-[var(--sc-ink-strong)] truncate max-w-[128px] lg:max-w-[168px] whitespace-nowrap">
-          {getTruckLabel(currentTruck as any, 'standard')}
+          {isAuthorityView ? '00号·权威车 · 聚合视图' : getTruckLabel(currentTruck as any, 'standard')}
         </span>
 
         <span className="text-[var(--sc-line-strong)] text-[11px]" aria-hidden="true">·</span>
@@ -581,6 +604,11 @@ export const TruckBusinessScopeDropdown: React.FC<TruckBusinessScopeDropdownProp
                           <Building2 className="w-3.5 h-3.5 shrink-0" />
                         )}
                         <span>{franchiseContext.isHqUser ? '品牌总部 (HQ)' : '特许加盟沙箱'}</span>
+                        {isAuthorityView && (
+                          <span className="ml-1 px-1.5 py-0.5 rounded-[var(--sc-radius-xs)] bg-[var(--sc-state-warn-soft)] text-[var(--sc-state-warn)] text-[10px] font-bold">
+                            权威视角
+                          </span>
+                        )}
                       </span>
                       <span className="text-[var(--sc-line-strong)]" aria-hidden="true">·</span>
                       <span className="text-[var(--sc-ink-body)] font-medium whitespace-nowrap">
@@ -588,7 +616,7 @@ export const TruckBusinessScopeDropdown: React.FC<TruckBusinessScopeDropdownProp
                       </span>
                       <span className="hidden xs:inline text-[var(--sc-line-strong)]" aria-hidden="true">·</span>
                       <span className="hidden xs:inline text-[var(--sc-ink-muted)] tabular-nums whitespace-nowrap">
-                        管辖 {franchiseContext.isHqUser ? truckList.length : (franchiseContext.accessibleTruckIds?.length || 1)} 辆
+                        管辖 {franchiseContext.isHqUser ? fleetTrucks.length : (franchiseContext.accessibleTruckIds?.length || 1)} 辆
                       </span>
                     </div>
 
@@ -786,7 +814,7 @@ export const TruckBusinessScopeDropdown: React.FC<TruckBusinessScopeDropdownProp
                             全部餐车站台
                           </span>
                           <span className="tabular-nums text-[11px] text-[var(--sc-ink-muted)]">
-                            ({truckList.length})
+                            ({fleetTrucks.length})
                           </span>
                         </div>
                         {isHqScope && (
@@ -893,10 +921,15 @@ export const TruckBusinessScopeDropdown: React.FC<TruckBusinessScopeDropdownProp
 
                         {/* Vehicles Rows */}
                         {truckList.map((t) => {
-                          const isSelected = t.truckId === selectedTruckId;
-                          const isAccessible =
-                            franchiseContext.isHqUser ||
-                            franchiseContext.accessibleTruckIds.includes(t.truckId);
+                          const isVirtual = t.truckId === AUTHORITY_VIEW_ID;
+                          /* 【阶段 A】虚拟权威车高亮看视图模式；实车在权威模式下不高亮 */
+                          const isSelected = isVirtual
+                            ? isAuthorityView
+                            : (!isAuthorityView && t.truckId === selectedTruckId);
+                          const isAccessible = isVirtual
+                            ? canUseAuthority
+                            : franchiseContext.isHqUser ||
+                              franchiseContext.accessibleTruckIds.includes(t.truckId);
                           const tStatus = allStatuses[t.truckId] || getTruckBusinessStatus(t.truckId);
                           const tDineIn = tStatus.dineInOpen !== false;
                           const tDelivery = tStatus.deliveryOpen !== false;
@@ -916,6 +949,13 @@ export const TruckBusinessScopeDropdown: React.FC<TruckBusinessScopeDropdownProp
                                   role="button"
                                   tabIndex={0}
                                   onClick={() => {
+                                    /* 【阶段 A】虚拟权威车：只切视图模式，绝不传 truckId 给下游客车引擎 */
+                                    if (t.truckId === AUTHORITY_VIEW_ID) {
+                                      enterAuthority();
+                                      showToast('已进入【00号·权威车】全网聚合只读视角；切换具体餐车可退出');
+                                      return;
+                                    }
+                                    exitAuthority();
                                     onSelectTruck(t.truckId);
                                     globalFranchiseEngine.switchTruck(t.truckId);
                                     showToast(
@@ -928,6 +968,13 @@ export const TruckBusinessScopeDropdown: React.FC<TruckBusinessScopeDropdownProp
                                     if (e.target !== e.currentTarget) return;
                                     if (e.key === 'Enter' || e.key === ' ') {
                                       e.preventDefault();
+                                      /* 【阶段 A】虚拟权威车键盘操作与点击同口径 */
+                                      if (t.truckId === AUTHORITY_VIEW_ID) {
+                                        enterAuthority();
+                                        showToast('已进入【00号·权威车】全网聚合只读视角；切换具体餐车可退出');
+                                        return;
+                                      }
+                                      exitAuthority();
                                       onSelectTruck(t.truckId);
                                       globalFranchiseEngine.switchTruck(t.truckId);
                                       showToast(
@@ -979,7 +1026,7 @@ export const TruckBusinessScopeDropdown: React.FC<TruckBusinessScopeDropdownProp
                                       只读
                                     </span>
                                   )}
-                                  {isHqScope && (
+                                  {isHqScope && !isVirtual && (
                                     <button
                                       type="button"
                                       onClick={(e) => openEditTruck(t, e)}

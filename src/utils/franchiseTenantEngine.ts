@@ -182,7 +182,10 @@ class FranchiseTenantEngine {
   }
 
   public switchContext(role: OrganizationRole, franchiseeId: string, truckId?: string): FranchiseTenantContext {
-    let accessibleTrucks: string[] = ['truck-01', 'truck-02', 'truck-03'];
+    /* 【2026-11-30 阶段 A 修正】HQ 分支此前沿用 3 辆初值，与 DEFAULT_TENANT_CONTEXT
+       声明的 5 辆不一致（界面显示「管辖 5 辆」实际只有 3 辆可访问）。
+       现在 HQ 一律取默认 5 辆，加盟商仍从 profile 指派。 */
+    let accessibleTrucks: string[] = [...DEFAULT_TENANT_CONTEXT.accessibleTruckIds];
     let opName = '黑曜石品牌管理总部 (HQ)';
     const isHq = role === 'hq_admin' || role === 'regional_director' || franchiseeId === 'HQ';
 
