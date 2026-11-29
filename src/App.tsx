@@ -4882,6 +4882,7 @@ function MainAppContent() {
                 truckId={truck.id}
                 truckName={truck.name}
                 locationName={truck.currentLocationName}
+                heroImage="/img/hero/landing-hero.webp?v=1"
                 businessStatus={(() => {
                   const st = getTruckBusinessStatus(truck.id || 'truck-01');
                   return {
