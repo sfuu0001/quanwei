@@ -527,16 +527,25 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
   /* 【2026-11-30 修复】切店后沽清界面不刷新：
      - dishes 是全量且可能带着上一辆车的沽清结果 → 必须按当前车重套覆盖层；
      - channelOverrides 原先只在挂载时初始化一次 → 切车时需重读（见下方 effect）；
-     - 沽清真源已切到按车 dish_store_settings → 切车后加载该车 context 并触发重算。 */
-  const [storeCtxTick, setStoreCtxTick] = useState(0);
+     - 沽清真源已切到按车 dish_store_settings → 本组件**自持**按车基线，
+       不读全局共享缓存（该缓存与食客端互相踩踏，曾导致界面与真实数据不一致）。 */
+  const [storeBaseline, setStoreBaseline] = useState<Record<string, boolean> | null>(null);
   const scopedDishes = useMemo(
-    () => applyAvailabilityOverrides(dishes, currentTruckId),
-    [dishes, currentTruckId, storeCtxTick]
+    () => applyAvailabilityOverrides(dishes, currentTruckId, storeBaseline),
+    [dishes, currentTruckId, storeBaseline]
   );
   useEffect(() => {
+    let alive = true;
+    setStoreBaseline(null); // 切车瞬间先清空，避免用旧车基线渲染
     void loadDishStoreContext(currentTruckId)
-      .then(() => setStoreCtxTick((t) => t + 1))
-      .catch(() => {});
+      .then((ctx) => {
+        if (!alive) return;
+        const map: Record<string, boolean> = {};
+        for (const s of ctx.settings) map[s.dish_id] = s.available !== false;
+        setStoreBaseline(map);
+      })
+      .catch(() => { if (alive) setStoreBaseline(null); });
+    return () => { alive = false; };
   }, [currentTruckId]);
 
   /* 【2026-11-30 修复】切店后渠道开关不刷新：useState 只在挂载读一次，

@@ -73,7 +73,9 @@ export function setAvailabilityOverride(dishId: string, available: boolean, truc
      （线上 20/29 道菜 available=false），是「切店沽清不刷新」的根因。
      无车上下文时保持旧通道兜底。 */
   if (truckId) {
-    void upsertStoreSetting(dishId, truckId, { available }).catch(() => {});
+    void upsertStoreSetting(dishId, truckId, { available })
+      .then((res) => { if (!res?.ok) console.warn('[DishAvailability] 按车沽清落库失败:', dishId, truckId, res?.error); })
+      .catch((e) => console.warn('[DishAvailability] 按车沽清落库异常:', dishId, e));
   } else {
     // 【2026-11-19】沽清持久化：专用增量 PATCH 写云端 dishes 表。
     // 根治「纯净浏览器游客端沽清状态回退」：此前沽清只存本设备覆盖层 + 广播事件（事件不落盘），
@@ -382,7 +384,9 @@ export function setChannelOverride(dishId: string, status: DishChannelStatus, tr
 
   // 同步写云端：渠道开关同样落按车真源（2026-11-30 沽清真源切换）
   if (truckId) {
-    void upsertStoreSetting(dishId, truckId, { available: isAnyActive }).catch(() => {});
+    void upsertStoreSetting(dishId, truckId, { available: isAnyActive })
+      .then((res) => { if (!res?.ok) console.warn('[DishAvailability] 渠道开关落库失败:', dishId, truckId, res?.error); })
+      .catch((e) => console.warn('[DishAvailability] 渠道开关落库异常:', dishId, e));
   } else {
     queueCloudAvailabilityPatch(dishId, isAnyActive);
   }
@@ -409,7 +413,9 @@ export function setChannelOverridesBulk(overrides: Record<string, DishChannelSta
     const isAnyActive = status.delivery || status.dineIn || status.pickup;
     availMap[key] = isAnyActive;
     if (truckId) {
-      void upsertStoreSetting(id, truckId, { available: isAnyActive }).catch(() => {});
+      void upsertStoreSetting(id, truckId, { available: isAnyActive })
+        .then((res) => { if (!res?.ok) console.warn('[DishAvailability] 批量沽清落库失败:', id, truckId, res?.error); })
+        .catch((e) => console.warn('[DishAvailability] 批量沽清落库异常:', id, e));
     } else {
       queueCloudAvailabilityPatch(id, isAnyActive);
     }
@@ -454,14 +460,18 @@ export function isDishAvailableInChannel(
 /** 把本地「沽清 / 上架」及渠道覆盖套用到菜品列表上（本地修改优先于云端）。 */
 export function applyAvailabilityOverrides<T extends { id: string; available?: boolean; baseAvailable?: boolean }>(
   dishes: T[],
-  truckId?: string
+  truckId?: string,
+  /** 【2026-11-30】显式按车基线（商家端自持，避免与食客端共享缓存互相踩踏） */
+  storeBaseline?: Record<string, boolean> | null
 ): T[] {
   if (!dishes || dishes.length === 0) return dishes;
   const map = getAvailabilityOverrides();
   const channelMap = getChannelOverrides();
   /* 【2026-11-30 沽清真源切换】按车门店设置为第一基线（dish_store_settings 真隔离），
      云端 dishes.available 全局列已废弃（跨车污染）。 */
-  const storeAvail = truckId ? peekDishStoreAvailable(truckId) : null;
+  const storeAvail = storeBaseline !== undefined
+    ? storeBaseline
+    : (truckId ? peekDishStoreAvailable(truckId) : null);
 
   let changed = false;
   const next = dishes.map((d) => {
