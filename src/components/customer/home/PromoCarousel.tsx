@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Ticket, UtensilsCrossed, Truck } from 'lucide-react';
-import { getTruckPromotions, claimedPromoIdsByTruck, type PromoAccent, type TruckPromo } from '../../../data/truckPromotions';
+import { getTruckPromotions, isTruckPromoClaimed, claimTruckPromo, type PromoAccent, type TruckPromo } from '../../../data/truckPromotions';
 
 /* 主题色映射（对齐设计稿 obs-amber / obs-green / obs-ink） */
 const ACCENT: Record<PromoAccent, { border: string; iconBox: string; iconColor: string; amount: string }> = {
@@ -30,44 +30,47 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({ truckId, showToast
   const promos = bundle.promos;
   const total = promos.length;
 
-  /* 已领状态按餐车隔离 */
-  const claimedSet = useMemo(() => {
-    if (!claimedPromoIdsByTruck[truckId]) claimedPromoIdsByTruck[truckId] = new Set<string>();
-    return claimedPromoIdsByTruck[truckId];
-  }, [truckId]);
+  /* 已领状态：真实券查用户券包、静态券查本地持久化态；跨组件事件同步刷新 */
   const [claimTick, setClaimTick] = useState(0);
+  useEffect(() => {
+    const onClaim = () => setClaimTick((t) => t + 1);
+    window.addEventListener('truck-promos-claimed', onClaim);
+    return () => window.removeEventListener('truck-promos-claimed', onClaim);
+  }, []);
 
   const [current, setCurrent] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const goTo = (idx: number) => setCurrent(((idx % total) + total) % total);
+  /* total=0 时防御：取模会产生 NaN，导致轮播索引失效 */
+  const goTo = (idx: number) => { if (total > 0) setCurrent(((idx % total) + total) % total); };
 
   const stopAuto = () => { if (timerRef.current) { clearInterval(timerRef.current); timerRef.current = null; } };
   const startAuto = () => {
     stopAuto();
+    if (total <= 0) return;
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     timerRef.current = setInterval(() => setCurrent((c) => (c + 1) % total), 3600);
   };
   useEffect(() => { startAuto(); return stopAuto; }, [total]);
 
   const claim = (p: TruckPromo) => {
-    if (claimedSet.has(p.id)) { showToast?.('该优惠已在卡包中，结算自动抵扣'); return; }
-    claimedSet.add(p.id);
-    setClaimTick((t) => t + 1);
-    showToast?.(`已领取：${p.title} ${p.amount}`);
+    if (isTruckPromoClaimed(truckId, p)) { showToast?.('该优惠已在卡包中，结算自动抵扣'); return; }
+    showToast?.(claimTruckPromo(truckId, p).message);
   };
   const claimAll = () => {
     let newly = 0;
-    promos.forEach((p, idx) => {
-      if (!claimedSet.has(p.id)) {
-        newly++;
-        setTimeout(() => { claimedSet.add(p.id); setClaimTick((t) => t + 1); }, idx * 70);
-      }
+    let failed = 0;
+    promos.forEach((p) => {
+      if (isTruckPromoClaimed(truckId, p)) return;
+      if (claimTruckPromo(truckId, p).success) newly += 1;
+      else failed += 1;
     });
-    showToast?.(newly > 0 ? `已为您一键领取全部 ${total} 项优惠` : '全部优惠已在卡包中');
+    showToast?.(newly > 0
+      ? `已为您领取 ${newly} 项优惠${failed > 0 ? `，${failed} 项失败` : ''}`
+      : '全部优惠已在卡包中');
   };
 
-  const claimedCount = promos.filter((p) => claimedSet.has(p.id)).length;
+  const claimedCount = promos.filter((p) => isTruckPromoClaimed(truckId, p)).length;
   const allClaimed = claimedCount === total;
 
   return (
@@ -102,9 +105,12 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({ truckId, showToast
         onTouchEnd={startAuto}
       >
         <div className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ transform: `translateX(-${current * 100}%)` }}>
+          {total === 0 && (
+            <div className="w-full shrink-0 p-6 text-center text-[12px] text-obs-muted">暂无可用优惠</div>
+          )}
           {promos.map((p) => {
             const a = ACCENT[p.accent];
-            const isClaimed = claimedSet.has(p.id);
+            const isClaimed = isTruckPromoClaimed(truckId, p);
             const Icon = PROMO_ICONS[p.icon] || Ticket;
             return (
               <div key={p.id} className={`w-full shrink-0 p-3.5 border-l-[3px] ${a.border} flex flex-col gap-3`}>

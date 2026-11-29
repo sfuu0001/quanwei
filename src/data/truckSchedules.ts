@@ -5,6 +5,7 @@
  * 均按 truckId 维度隔离，切换餐车后食客端排期日历与时段流转互不影响。
  * 数据形状与首屏设计稿（stitch 首屏源码）的 scheduleMonths 对齐。
  */
+import { getTruckEntryConfig } from '../utils/truckEntryConfig';
 
 export interface ScheduleMonth {
   /** 年份 */
@@ -160,7 +161,10 @@ export const TRUCK_SCHEDULES: Record<string, ScheduleMonth[]> = {
   'truck-04': TRUCK04
 };
 
-/** 取指定餐车的排期（未配置的车回退 01 车数据，保证新注册车也有可用排期） */
+/** 取指定餐车的排期：商家端覆盖层优先 → 静态默认 → 01 车兜底 */
 export function getTruckSchedule(truckId: string): ScheduleMonth[] {
+  /* truckEntryConfig 对本项目仅 type-only import ScheduleMonth，运行时无环 */
+  const override = getTruckEntryConfig(truckId).schedule;
+  if (override && override.length > 0) return override;
   return TRUCK_SCHEDULES[truckId] || TRUCK01;
 }

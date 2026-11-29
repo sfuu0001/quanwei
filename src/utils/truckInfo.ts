@@ -11,6 +11,7 @@
 import { safeGetStorage, safeSetStorage } from './safeStorage';
 import { TruckInfo } from '../types';
 import { INITIAL_TRUCK_INFO } from '../data/mockData';
+import { pushTruckInfoToCloud } from './cloudbase';
 
 const TRUCK_INFO_KEY = 'obsidian_truck_info';
 
@@ -26,4 +27,6 @@ export function getTruckInfo(): TruckInfo {
 export function saveTruckInfo(truck: TruckInfo): void {
   if (!truck) return;
   safeSetStorage(TRUCK_INFO_KEY, truck);
+  /* 2026-11-29 审计修复：本地先落盘，再异步镜像上云（失败不影响本地修改） */
+  void pushTruckInfoToCloud(truck).catch(() => {});
 }

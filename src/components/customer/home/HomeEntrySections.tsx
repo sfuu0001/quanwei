@@ -1,9 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Bike, Check, Lock, ShoppingBag, UtensilsCrossed } from 'lucide-react';
 import './homeEntry.css';
 import { PromoCarousel } from './PromoCarousel';
 import { TruckScheduleCalendar } from './TruckScheduleCalendar';
-import { getTruckPromotions, claimedPromoIdsByTruck } from '../../../data/truckPromotions';
+import { getTruckPromotions, isTruckPromoClaimed, claimTruckPromo } from '../../../data/truckPromotions';
 
 export interface HomeBusinessStatus {
   isOpen: boolean;
@@ -56,12 +56,14 @@ const ModeCards: React.FC<{
   truckId: string;
   selected: ModeKey;
   expanded: boolean;
+  /** 全店闭店 */
   closed: boolean;
+  /** 单渠道是否关闭（商家关某端时变灰不可选，但仍占位以保持 morph 布局） */
+  isModeClosed: (m: ModeKey) => boolean;
   onSelect: (m: ModeKey) => void;
   onQuickClaim: (promoIdx: number) => void;
-}> = ({ truckId, selected, expanded, closed, onSelect, onQuickClaim }) => {
+}> = ({ truckId, selected, expanded, closed, isModeClosed, onSelect, onQuickClaim }) => {
   const bundle = useMemo(() => getTruckPromotions(truckId), [truckId]);
-  const claimedSet = claimedPromoIdsByTruck[truckId];
   const modes: ModeKey[] = ['dinein', 'delivery', 'pickup'];
 
   return (
@@ -70,11 +72,13 @@ const ModeCards: React.FC<{
         const meta = OPEN_MODE_META[m];
         const closedMeta = CLOSED_MODE_META[m];
         const isActive = m === selected;
-        const isExpandedCard = isActive && expanded && !closed;
-        const isSqueezed = expanded && !closed && !isActive;
+        /* 单渠道关闭：全店闭店 or 该渠道被商家关闭 → 变灰不可选（保留占位） */
+        const cardClosed = closed || isModeClosed(m);
+        const isExpandedCard = isActive && expanded && !cardClosed;
+        const isSqueezed = expanded && !cardClosed && !isActive;
         const posCls = isSqueezed ? (modes.indexOf(m) === 2 ? 'pos-b' : 'pos-a') : '';
         const quickIdx = bundle.quickClaimByMode[m] || [];
-        const cardCls = closed
+        const cardCls = cardClosed
           ? 'mode-card is-closed rounded-sm p-2.5 flex items-stretch justify-between text-left text-obs-muted'
           : isExpandedCard
             ? 'mode-card is-expanded cursor-pointer rounded-sm border-2 border-obs-ink bg-obs-bg text-obs-ink p-2.5 flex items-stretch justify-between text-left shadow-[0_4px_12px_-2px_rgba(15,19,26,0.10)]'
@@ -95,14 +99,14 @@ const ModeCards: React.FC<{
           >
             <div className="mode-main-col flex-1 min-w-0 flex flex-col justify-between gap-2">
               <div className="w-full flex items-center justify-between">
-                <div className={`mode-icon-box w-8 h-8 rounded-sm flex items-center justify-center shrink-0 ${closed ? 'bg-obs-chip border border-obs-border text-obs-muted' : isActive ? 'bg-obs-ink text-white' : meta.iconCls}`}>
+                <div className={`mode-icon-box w-8 h-8 rounded-sm flex items-center justify-center shrink-0 ${cardClosed ? 'bg-obs-chip border border-obs-border text-obs-muted' : isActive ? 'bg-obs-ink text-white' : meta.iconCls}`}>
                   {(() => {
                     const Icon = m === 'dinein' ? UtensilsCrossed : m === 'delivery' ? Bike : ShoppingBag;
-                    return <Icon className={`w-4 h-4 ${closed ? 'text-obs-muted' : 'text-current'}`} aria-hidden />;
+                    return <Icon className={`w-4 h-4 ${cardClosed ? 'text-obs-muted' : 'text-current'}`} aria-hidden />;
                   })()}
                 </div>
-                <span className={`mode-radio w-4 h-4 rounded-full flex items-center justify-center shrink-0 ${closed ? 'bg-obs-chip border border-obs-border' : isActive ? 'bg-obs-green obs-pop' : 'border border-obs-border bg-obs-bg'}`}>
-                  {closed ? (
+                <span className={`mode-radio w-4 h-4 rounded-full flex items-center justify-center shrink-0 ${cardClosed ? 'bg-obs-chip border border-obs-border' : isActive ? 'bg-obs-green obs-pop' : 'border border-obs-border bg-obs-bg'}`}>
+                  {cardClosed ? (
                     <Lock className="w-2.5 h-2.5 text-obs-muted" aria-hidden />
                   ) : isActive ? (
                     <Check className="w-2.5 h-2.5 text-white font-bold" aria-hidden />
@@ -114,18 +118,18 @@ const ModeCards: React.FC<{
               <div>
                 <div className="flex items-center justify-between gap-1">
                   <span className="mode-title-text text-[15px] font-bold leading-tight">{meta.title}</span>
-                  <span className={`mode-badge px-1 py-0.5 rounded-sm text-[9px] font-semibold leading-none ${closed ? 'bg-obs-chip text-obs-muted' : isActive ? 'bg-obs-ink text-white' : meta.badgeCls}`}>{closed ? closedMeta.badge : meta.badge}</span>
+                  <span className={`mode-badge px-1 py-0.5 rounded-sm text-[9px] font-semibold leading-none ${cardClosed ? 'bg-obs-chip text-obs-muted' : isActive ? 'bg-obs-ink text-white' : meta.badgeCls}`}>{cardClosed ? closedMeta.badge : meta.badge}</span>
                 </div>
-                <span className="mode-sub text-[10.5px] text-obs-muted block mt-1 tabular-nums whitespace-nowrap">{closed ? closedMeta.sub : meta.sub}</span>
+                <span className="mode-sub text-[10.5px] text-obs-muted block mt-1 tabular-nums whitespace-nowrap">{cardClosed ? closedMeta.sub : meta.sub}</span>
               </div>
               <div className="mode-foot pt-1.5 border-t border-obs-border/80 flex items-center justify-between text-[9.5px] text-obs-muted tabular-nums">
-                <span>{closed ? closedMeta.footLeft : meta.footLeft}</span>
-                <span className={`mode-state font-customer-mono text-[9px] font-semibold ${closed ? 'text-obs-muted' : isActive ? 'text-obs-green obs-pop' : 'text-transparent'}`}>{closed ? '不可点' : '已选'}</span>
+                <span>{cardClosed ? closedMeta.footLeft : meta.footLeft}</span>
+                <span className={`mode-state font-customer-mono text-[9px] font-semibold ${cardClosed ? 'text-obs-muted' : isActive ? 'text-obs-green obs-pop' : 'text-transparent'}`}>{cardClosed ? '不可点' : '已选'}</span>
               </div>
             </div>
 
-            {/* 快速领券遮罩（仅展开卡显示，数据按餐车隔离） */}
-            {!closed && (
+            {/* 快速领券遮罩（仅展开卡显示，数据按餐车隔离；渠道关闭时不展示） */}
+            {!cardClosed && (
               <div className="mode-coupon-mask flex flex-col justify-between gap-1.5 shrink-0">
                 <div className="flex items-center justify-between gap-1">
                   <span className="font-customer-mono text-[9px] font-bold text-obs-amber uppercase tracking-wider whitespace-nowrap">{meta.title}可用券</span>
@@ -135,7 +139,7 @@ const ModeCards: React.FC<{
                   {quickIdx.map((idx) => {
                     const p = bundle.promos[idx];
                     if (!p) return null;
-                    const isClaimed = claimedSet?.has(p.id);
+                    const isClaimed = isTruckPromoClaimed(truckId, p);
                     return (
                       <button
                         key={p.id}
@@ -168,6 +172,13 @@ export const HomeEntrySections: React.FC<HomeEntrySectionsProps> = ({
   const fromModeKey = (m: ModeKey): 'dine_in' | 'delivery' | 'pickup' => (m === 'dinein' ? 'dine_in' : m);
   const selected = toModeKey(diningMode);
   const [expanded, setExpanded] = useState(false);
+  /* 快速领券后刷新 ModeCards 的已领态（真实券包 / 持久化态） */
+  const [claimTick, setClaimTick] = useState(0);
+  useEffect(() => {
+    const onClaim = () => setClaimTick((t) => t + 1);
+    window.addEventListener('truck-promos-claimed', onClaim);
+    return () => window.removeEventListener('truck-promos-claimed', onClaim);
+  }, []);
 
   const allClosed = !businessStatus.isOpen;
   const modeClosed = (m: ModeKey) =>
@@ -186,13 +197,8 @@ export const HomeEntrySections: React.FC<HomeEntrySectionsProps> = ({
     const bundle = getTruckPromotions(truckId);
     const p = bundle.promos[promoIdx];
     if (!p) return;
-    if (!claimedPromoIdsByTruck[truckId]) claimedPromoIdsByTruck[truckId] = new Set<string>();
-    const set = claimedPromoIdsByTruck[truckId];
-    if (set.has(p.id)) { showToast?.('该优惠已在卡包中，结算自动抵扣'); return; }
-    set.add(p.id);
-    showToast?.(`已领取：${p.title} ${p.amount}`);
-    /* 触发子组件刷新（订阅同一数据源，用事件兜底） */
-    window.dispatchEvent(new CustomEvent('truck-promos-claimed', { detail: { truckId } }));
+    if (isTruckPromoClaimed(truckId, p)) { showToast?.('该优惠已在卡包中，结算自动抵扣'); return; }
+    showToast?.(claimTruckPromo(truckId, p).message);
   };
 
   if (loading) {
@@ -236,10 +242,15 @@ export const HomeEntrySections: React.FC<HomeEntrySectionsProps> = ({
     <div className="obs-home-entry">
       {/* Hero Banner */}
       <section className="obs-enter obs-live-section relative h-40 overflow-hidden bg-obs-bg border-b border-obs-border">
-        {heroImage ? (
-          <img src={heroImage} alt={truckName} className="obs-hero-img absolute inset-0 w-full h-full object-cover" />
-        ) : (
-          <div className="obs-hero-img absolute inset-0 bg-gradient-to-br from-[#1a1c20] via-[#101216] to-black" />
+        {/* 渐变底层常驻：无图 or 图片加载失败时兜底，避免破图 */}
+        <div className="obs-hero-img absolute inset-0 bg-gradient-to-br from-[#1a1c20] via-[#101216] to-black" />
+        {heroImage && (
+          <img
+            src={heroImage}
+            alt={truckName}
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+            className="obs-hero-img absolute inset-0 w-full h-full object-cover"
+          />
         )}
         <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/65 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/90 via-white/40 to-transparent" />
@@ -275,10 +286,12 @@ export const HomeEntrySections: React.FC<HomeEntrySectionsProps> = ({
         </div>
 
         <ModeCards
+          key={claimTick}
           truckId={truckId}
           selected={selected}
           expanded={expanded}
           closed={allClosed}
+          isModeClosed={modeClosed}
           onSelect={handleSelect}
           onQuickClaim={handleQuickClaim}
         />
@@ -288,6 +301,8 @@ export const HomeEntrySections: React.FC<HomeEntrySectionsProps> = ({
           id="entryCtaBtn"
           onClick={() => {
             if (allClosed) { showToast?.(`当前门店已打烊 · ${businessStatus.reopenTime || '明日 10:30'} 恢复接单`); return; }
+            /* 当前选中的单渠道被商家关闭时拦截，避免「选了已关渠道仍放行点餐」 */
+            if (modeClosed(selected)) { showToast?.(CLOSED_MODE_META[selected].toast); return; }
             onEnterMenu();
           }}
           className={`obs-cta group w-full h-11 rounded-sm px-4 text-[13.5px] font-bold flex items-center justify-between shadow-sm cursor-pointer ${allClosed ? 'bg-obs-chip border border-obs-border text-obs-muted cursor-not-allowed' : 'bg-obs-ink hover:bg-obs-ink/95 text-white'}`}

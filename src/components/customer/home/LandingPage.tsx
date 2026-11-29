@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, QrCode, X } from 'lucide-react';
 import { HomeEntrySections, type HomeBusinessStatus, type HomeDiningModeAlias } from './HomeEntrySections';
+import { getTruckEntryConfig } from '../../../utils/truckEntryConfig';
+import { subscribeDomainChange } from '../../../utils/realtimeSync';
 import './homeEntry.css';
 
 interface LandingPageProps {
@@ -34,6 +36,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 }) => {
   const [pickerOpen, setPickerOpen] = useState(false);
   useEffect(() => { if (!pickerOpen) return; const close = () => setPickerOpen(false); window.addEventListener('click', close); return () => window.removeEventListener('click', close); }, [pickerOpen]);
+
+  /* 商家端在「餐车配置 → 食客首屏」编辑的卖点/时间/主图/排期，经 truck 域广播实时联动 */
+  const [entryTick, setEntryTick] = useState(0);
+  useEffect(() => subscribeDomainChange(['truck'], () => setEntryTick((t) => t + 1)), []);
+  const entryCfg = useMemo(() => getTruckEntryConfig(truckId), [truckId, entryTick]);
+  const heroSrc = entryCfg.heroImage || heroImage;
 
   const currentTruck = useMemo(() => truckOptions.find((t) => t.id === truckId), [truckOptions, truckId]);
   const liveLabel = currentTruck?.name || truckName;
@@ -100,9 +108,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         truckId={truckId}
         truckName={truckName}
         locationName={locationName}
-        heroImage={heroImage}
-        openHours="10:30 - 22:30"
-        sellingPoints={['现熬汤底', '手工碱面']}
+        heroImage={heroSrc}
+        openHours={entryCfg.openHours || '10:30 - 22:30'}
+        sellingPoints={entryCfg.sellingPoints?.length ? entryCfg.sellingPoints : ['现熬汤底', '手工碱面']}
         businessStatus={businessStatus}
         diningMode={diningMode}
         onDiningModeChange={onDiningModeChange}

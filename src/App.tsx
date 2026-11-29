@@ -630,7 +630,17 @@ function MainAppContent() {
     return () => window.removeEventListener(TRUCK_LOCATION_EVENT, onTruckLocationChanged);
   }, []);
 
-  const [cart, setCart] = useState<CartItem[]>([]);
+  /* 非桌台购物车持久化：刷新后恢复（桌台场景仍由云端同步覆盖，见下方 tableCartSync） */
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    try {
+      const raw = window.localStorage.getItem('obsidian_cart_v1');
+      const parsed = raw ? JSON.parse(raw) : null;
+      return Array.isArray(parsed) ? parsed : [];
+    } catch { return []; }
+  });
+  useEffect(() => {
+    try { window.localStorage.setItem('obsidian_cart_v1', JSON.stringify(cart)); } catch { /* 隐私模式忽略 */ }
+  }, [cart]);
   /** 【2026-11-21 性能】异步身份认领回调里需要读「此刻」的购物车长度，
    *  用 ref 同步，避免闭包读到启动瞬间的空数组。 */
   const cartLenRef = useRef(0);
@@ -1394,6 +1404,11 @@ function MainAppContent() {
       if (route.role === 'customer' && route.tabExplicit && route.tab) {
         setActiveNavTab(route.tab);
         setNavHistory((prev) => (prev[prev.length - 1] === route.tab ? prev : [...prev, route.tab]));
+      } else if (route.role === 'customer' && !route.tabExplicit) {
+        /* 裸根路径（无显式 tab）：浏览器后退/前进回到它时对应点餐页 home；
+           首次加载的默认 landing 由初始 state 决定，不受此分支影响。 */
+        setActiveNavTab('home');
+        setNavHistory(['home']);
       }
       if (route.merchantTab) {
         setMerchantActiveTab(route.merchantTab);
@@ -4449,6 +4464,8 @@ function MainAppContent() {
     if (tab === 'home') {
       setNavHistory(['home']);
       setActiveNavTab('home');
+      /* 底栏切「点餐」也同步 URL，避免视图已变 home 而地址栏仍停在 /landing */
+      syncRouteToBrowser({ role: currentRole, tab: 'home' });
       if (mainScrollContainerRef.current) {
         mainScrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
       }

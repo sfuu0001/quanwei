@@ -137,6 +137,10 @@ export function parseCurrentRoute(customUrl?: string): AppRouteLocation {
       table = decodeURIComponent(parts[1].split('/')[0]).toUpperCase();
       diningMode = 'dine_in';
     }
+  } else if (effectivePath.startsWith('/landing')) {
+    /* 独立入口页显式深链（与默认首屏区分：显式 tab 不被默认 home 覆盖） */
+    tab = 'landing';
+    tabExplicit = true;
   } else if (effectivePath.startsWith('/tracking')) {
     tab = 'tracking';
     tabExplicit = true;
@@ -179,7 +183,7 @@ export function parseCurrentRoute(customUrl?: string): AppRouteLocation {
 
   // 查询参数覆盖
   const paramTab = queryParams.get('tab');
-  if (paramTab && ['home', 'menu', 'cart', 'checkout', 'tracking', 'orders', 'profile', 'coupons', 'vip', 'scan'].includes(paramTab)) {
+  if (paramTab && ['landing', 'home', 'menu', 'cart', 'checkout', 'tracking', 'orders', 'profile', 'coupons', 'vip', 'scan'].includes(paramTab)) {
     tab = paramTab as AppNavTab;
     tabExplicit = true;
   }
@@ -304,6 +308,7 @@ export function syncRouteToBrowser(
 
     // 设置网页标题
     const tabTitles: Record<string, string> = {
+      landing: 'Urban Radar · 欢迎光临',
       home: 'Urban Radar · 流动餐车 GPS 极速专送',
       menu: 'Urban Radar · 主厨菜单点餐',
       cart: 'Urban Radar · 购物车',

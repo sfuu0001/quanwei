@@ -2406,8 +2406,8 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
                       className="w-3.5 h-3.5 mt-0.5 accent-dark-container"
                     />
                     <span>
-                      <span className="block font-label-sm font-bold text-text-prominent">首访弹窗展示（新人礼包）</span>
-                      <span className="block font-label-micro text-text-muted">顾客首次进入时弹窗展示，需同时开启「允许自助领取」</span>
+                      <span className="block font-label-sm font-bold text-text-prominent">首屏展示（新人礼包）</span>
+                      <span className="block font-label-micro text-text-muted">开启后在食客入口页「优惠信息」轮播与三栏快速领券中展示，需同时开启「允许自助领取」</span>
                     </span>
                   </label>
                 </div>

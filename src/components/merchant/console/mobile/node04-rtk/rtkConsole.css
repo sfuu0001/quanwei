@@ -353,7 +353,7 @@
 
 /* 2. 警报呼吸与光晕环 */
 @keyframes alert-glow {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.4);
     transform: scale(1);
   }
@@ -816,7 +816,7 @@
 
 /* 6. 状态指示呼吸灯柔和脉动 (Status Pulse Glow) */
 @keyframes pulse-glow {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     opacity: 1;
     transform: scale(1);
   }
@@ -873,7 +873,7 @@
 
 /* 10. 专送配送中光标流动 (Delivery Kinetic Motion) */
 @keyframes delivery-motion {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     transform: translateX(0);
   }
   50% {
@@ -905,7 +905,7 @@
 
 /* 12. 急催状态高频警示震荡 (Rush Emergency Flash & Pulse) */
 @keyframes rush-flash {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     background-color: #ffdad6;
     border-color: #ba1a1a;
     transform: scale(1);
@@ -922,7 +922,7 @@
 
 /* 13. 保洁翻台扫把微摆动 (Cleaning Broom Wobble) */
 @keyframes cleaning-wobble {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     transform: rotate(0deg);
   }
   25% {
@@ -990,7 +990,7 @@
 
 /* 17. 恒温自提仓微热浪微浮动 (Thermal Locker Heat Wave) */
 @keyframes heat-shimmer {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     opacity: 0.85;
     filter: drop-shadow(0 0 1px rgba(245, 158, 11, 0.2));
   }
@@ -1443,7 +1443,7 @@
 
 /* 12. Thermal Locker Dynamic Ambient Glows */
 @keyframes thermal-glow-warm-pulse {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.3), 0 2px 8px rgba(245, 158, 11, 0.12);
   }
   50% {
@@ -1452,7 +1452,7 @@
 }
 
 @keyframes thermal-glow-cold-pulse {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.3), 0 2px 8px rgba(14, 165, 233, 0.12);
   }
   50% {
@@ -1483,7 +1483,7 @@
 }
 
 @keyframes target-reticle-pulse {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     opacity: 0.7;
     transform: scale(1);
   }
@@ -1499,7 +1499,7 @@
 
 /* 14. Audio Waveform Activity */
 @keyframes audio-wave-bar {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     height: 4px;
   }
   50% {
@@ -1578,7 +1578,7 @@
 }
 
 @keyframes sphere-shimmer {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     opacity: 0.6;
   }
   50% {
@@ -1587,7 +1587,7 @@
 }
 
 @keyframes bottle-gleam {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     opacity: 0.45;
     transform: translateY(0);
   }
@@ -1627,7 +1627,7 @@
 
 /* 状态动态效果增强 (Status Dynamic Animation Tokens) */
 @keyframes status-breath-glow {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     transform: scale(1);
     opacity: 0.9;
     box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
@@ -1640,7 +1640,7 @@
 }
 
 @keyframes cleaning-wobble-rotate {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     transform: rotate(0deg) scale(1);
   }
   25% {
@@ -1652,7 +1652,7 @@
 }
 
 @keyframes lock-latch-pulse {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     transform: scale(1);
     opacity: 0.7;
   }
@@ -1678,7 +1678,7 @@
 }
 
 @keyframes badge-gentle-bump {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     transform: translateY(0);
   }
   50% {
@@ -1712,7 +1712,7 @@
 
 /* 1. 炉火微曳跃动 (Flame Flicker for Expedite / Baking Rush) */
 @keyframes flame-flicker {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     transform: scale(1) rotate(0deg) translateY(0);
     filter: drop-shadow(0 0 2px rgba(251, 146, 60, 0.45));
   }
@@ -1735,7 +1735,7 @@
 
 /* 2. 精密沙漏/时钟钟摆摇曳 (Clock Pendulum Swing for Timers) */
 @keyframes clock-swing {
-  .rtk-scope 0%, 100% {
+  0%, 100% {
     transform: rotate(0deg);
   }
   20% {
@@ -1758,7 +1758,7 @@
 
 /* 3. 高压闪电脉冲抖动 (Bolt Zap for Urgent Supervise) */
 @keyframes bolt-zap {
-  .rtk-scope 0%, 82%, 100% {
+  0%, 82%, 100% {
     transform: scale(1) rotate(0deg);
     filter: brightness(1);
   }
