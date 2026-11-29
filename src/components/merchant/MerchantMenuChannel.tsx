@@ -608,15 +608,25 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
     setChannelOverrides(getChannelOverrides(currentTruckId));
   }, [currentTruckId]);
 
-  const filteredDishes = scopedDishes.filter((d) => {
-    // 归属筛选：未标注视为公共池；本店私有需同时匹配 ownerTruckId
-    /* 【2026-11-30 餐车路由硬规则】多餐车站台调度组件选中的车是唯一数据路由：
-       ① 私有菜只属于 ownerTruckId——他车私有菜在任何视图/筛选下一律不可见；
-       ② 公共池（含未标注归属）全车队共享可见；
-       ③ 沽清/渠道状态按当前车读取（scoped 覆盖层 + storeBaseline）。 */
-    if (d.pool === 'store' && d.ownerTruckId !== currentTruckId) return false;
-    if (poolFilter === 'public' && d.pool === 'store') return false;
-    if (poolFilter === 'store' && d.pool !== 'store') return false;
+  /* 【2026-11-30 兜底】两层数据源严格分离：
+     truckDishes = 调度组件当前车视角下的**全部可见菜**（归属硬规则 + 归属筛选），
+                   供顶部统计/分类计数/批量操作消费——不受搜索/分类等临时筛选影响；
+     filteredDishes = truckDishes 再套搜索/分类/状态等筛选，仅供列表渲染。
+     此前统计误用 scopedDishes（全量仅套 available），造成「统计 19 项在售、列表 0 条」的口径分裂。 */
+  const truckDishes = useMemo(
+    () =>
+      scopedDishes.filter((d) => {
+        /* 餐车路由硬规则：私有菜只属于 ownerTruckId，他车私有菜一律不可见；
+           公共池（含未标注）全车队共享；沽清/渠道按当前车读取。 */
+        if (d.pool === 'store' && d.ownerTruckId !== currentTruckId) return false;
+        if (poolFilter === 'public' && d.pool === 'store') return false;
+        if (poolFilter === 'store' && d.pool !== 'store') return false;
+        return true;
+      }),
+    [scopedDishes, currentTruckId, poolFilter]
+  );
+
+  const filteredDishes = truckDishes.filter((d) => {
     if (selectedCategory !== 'all' && d.category !== selectedCategory) return false;
     if (selectedSubCategory !== 'all' && d.subCategory && d.subCategory !== selectedSubCategory) return false;
     if (selectedTag !== 'all') {
@@ -1767,14 +1777,14 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
   const categoriesList = useMemo(() => {
     void categoryVersion;
     return [
-      { id: 'all', name: '全部', count: scopedDishes.length },
+      { id: 'all', name: '全部', count: truckDishes.length },
       ...getAllCategories().map((c) => ({
         id: c.id,
         name: c.name,
-        count: scopedDishes.filter((d) => d.category === c.id).length,
+        count: truckDishes.filter((d) => d.category === c.id).length,
       })),
     ];
-  }, [scopedDishes, categoryVersion]);
+  }, [truckDishes, categoryVersion]);
 
   // （旧硬编码品类列表已由 getAllCategories() 取代，2026-11-09）
 
@@ -1793,7 +1803,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
     >
       {/* 1. Console Top Deck + Metrics Deck + Filter Deck（Industrial Precision Console） */}
       <MerchantMenuHeaderDeck
-        dishes={scopedDishes}
+        dishes={truckDishes}
         truckId={currentTruckId}
         viewMode={viewMode}
         setViewMode={setViewMode}
@@ -1850,19 +1860,19 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
         }}
         onOpenQuickPriceModal={() => setIsQuickPriceModalOpen(true)}
         onBulkAllInStock={() => {
-          /* 【2026-11-30】作用域按当前车（scopedDishes），不再用全车队 dishes */
+          /* 【2026-11-30】作用域按当前车（truckDishes），不再用全车队 dishes */
           const targets =
             selectedDishIds.size > 0
-              ? scopedDishes.filter((d) => selectedDishIds.has(d.id))
-              : scopedDishes;
+              ? truckDishes.filter((d) => selectedDishIds.has(d.id))
+              : truckDishes;
           handleBulkAllInStock(targets);
         }}
         onBulkAllSoldOut={() => {
           // 一键全沽清：作用域为当前餐车全部菜品（selectedDishIds 有选中时只作用于勾选项）
           const targets =
             selectedDishIds.size > 0
-              ? scopedDishes.filter((d) => selectedDishIds.has(d.id))
-              : scopedDishes;
+              ? truckDishes.filter((d) => selectedDishIds.has(d.id))
+              : truckDishes;
           handleBulkAllSoldOut(targets);
         }}
         onOpenBatchModal={() => setIsBatchModalOpen(true)}
@@ -1997,16 +2007,16 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
       {/* 4. 战术批量操作 HUD 浮层（仅在存在选中项时吸附底部） */}
       <ConsoleBatchRibbon
-        selectedDishes={scopedDishes.filter((d) => selectedDishIds.has(d.id))}
+        selectedDishes={truckDishes.filter((d) => selectedDishIds.has(d.id))}
         onOpenQuickPriceModal={() => setIsQuickPriceModalOpen(true)}
         onBulkAllInStock={() =>
           handleBulkAllInStock(
-            selectedDishIds.size > 0 ? scopedDishes.filter((d) => selectedDishIds.has(d.id)) : scopedDishes
+            selectedDishIds.size > 0 ? truckDishes.filter((d) => selectedDishIds.has(d.id)) : truckDishes
           )
         }
         onBulkAllSoldOut={() =>
           handleBulkAllSoldOut(
-            selectedDishIds.size > 0 ? scopedDishes.filter((d) => selectedDishIds.has(d.id)) : scopedDishes
+            selectedDishIds.size > 0 ? truckDishes.filter((d) => selectedDishIds.has(d.id)) : truckDishes
           )
         }
         onClearSelection={() => setSelectedDishIds(new Set())}
@@ -2015,7 +2025,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
       {/* 品类管理弹窗（2026-11-09）：新增 / 重命名 / 删除品类 */}
       {isCategoryManagerOpen && (
         <CategoryManagerModal
-          dishes={scopedDishes}
+          dishes={truckDishes}
           showToast={showToast}
           onClose={() => setIsCategoryManagerOpen(false)}
         />
@@ -2828,7 +2838,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
         onEditDish={(d) => openEditModal(d)}
         onUpdateDish={onUpdateDish}
         onToggleAvailability={(dishId) => {
-          const target = scopedDishes.find((d) => d.id === dishId);
+          const target = truckDishes.find((d) => d.id === dishId);
           if (!guardDishScope(target)) return;
           const live = liveTruckId();
           onToggleAvailability(dishId);
@@ -3740,7 +3750,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
       <ComboQrGeneratorModal
         isOpen={isComboQrModalOpen}
         onClose={() => setIsComboQrModalOpen(false)}
-        dishes={scopedDishes}
+        dishes={truckDishes}
         showToast={showToast}
       />
 
