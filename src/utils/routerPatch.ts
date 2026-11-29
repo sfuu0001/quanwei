@@ -17,11 +17,16 @@ import { safeGetStorage } from './safeStorage';
 import { IS_EMBED_CUSTOMER } from './embedMode';
 
 export type AppNavRole = 'customer' | 'merchant' | 'rider' | 'platform';
-export type AppNavTab = 'home' | 'menu' | 'cart' | 'checkout' | 'tracking' | 'orders' | 'profile' | 'coupons' | 'vip' | 'scan' | 'order_messages';
+export type AppNavTab = 'landing' | 'home' | 'menu' | 'cart' | 'checkout' | 'tracking' | 'orders' | 'profile' | 'coupons' | 'vip' | 'scan' | 'order_messages';
 
 export interface AppRouteLocation {
   role: AppNavRole;
+  /** 解析出的 tab（无显式段时默认 'home'） */
   tab: AppNavTab;
+  /** 【2026-11-29 入口页】URL 是否显式携带 tab 路径段 / ?tab= 参数。
+   *  根路径裸开时 tab 默认 'home' 但 tabExplicit=false —— 食客端首屏入口页
+   *  依赖此标记区分「扫码直达某页」与「普通首次进入」，避免入口页被默认值覆盖。 */
+  tabExplicit: boolean;
   merchantTab?: string;
   orderId?: string;
   dishId?: string;
@@ -44,6 +49,7 @@ export function parseCurrentRoute(customUrl?: string): AppRouteLocation {
     return {
       role: 'customer',
       tab: 'home',
+      tabExplicit: false,
       rawPath: '/',
       rawSearch: '',
       rawHash: ''
@@ -114,8 +120,9 @@ export function parseCurrentRoute(customUrl?: string): AppRouteLocation {
     }
   }
 
-  // 3. 食客端页面 Tab 解析
+  // 3. 食客端页面 Tab 解析（tabExplicit：URL 是否显式携带 tab 段）
   let tab: AppNavTab = 'home';
+  let tabExplicit = false;
   let orderId: string | undefined = queryParams.get('orderId') || queryParams.get('oid') || undefined;
   let dishId: string | undefined = queryParams.get('dishId') || queryParams.get('dish') || undefined;
   let table: string | undefined = queryParams.get('table') || undefined;
@@ -132,31 +139,41 @@ export function parseCurrentRoute(customUrl?: string): AppRouteLocation {
     }
   } else if (effectivePath.startsWith('/tracking')) {
     tab = 'tracking';
+    tabExplicit = true;
     const parts = effectivePath.replace(/^\/tracking\/?/, '').split('/');
     if (parts[0] && !orderId) {
       orderId = decodeURIComponent(parts[0]);
     }
   } else if (effectivePath.startsWith('/orders')) {
     tab = 'orders';
+    tabExplicit = true;
   } else if (effectivePath.startsWith('/coupons')) {
     tab = 'coupons';
+    tabExplicit = true;
   } else if (effectivePath.startsWith('/vip')) {
     tab = 'vip';
+    tabExplicit = true;
   } else if (effectivePath.startsWith('/profile')) {
     tab = 'profile';
+    tabExplicit = true;
   } else if (effectivePath.startsWith('/cart')) {
     tab = 'cart';
+    tabExplicit = true;
   } else if (effectivePath.startsWith('/checkout')) {
     tab = 'checkout';
+    tabExplicit = true;
   } else if (effectivePath.startsWith('/menu')) {
     tab = 'menu';
+    tabExplicit = true;
   } else if (effectivePath.startsWith('/scan')) {
     tab = 'scan';
+    tabExplicit = true;
   } else if (effectivePath.startsWith('/dish/')) {
     const parts = effectivePath.replace(/^\/dish\/?/, '').split('/');
     if (parts[0]) {
       dishId = decodeURIComponent(parts[0]);
       tab = 'menu';
+      tabExplicit = true;
     }
   }
 
@@ -164,6 +181,7 @@ export function parseCurrentRoute(customUrl?: string): AppRouteLocation {
   const paramTab = queryParams.get('tab');
   if (paramTab && ['home', 'menu', 'cart', 'checkout', 'tracking', 'orders', 'profile', 'coupons', 'vip', 'scan'].includes(paramTab)) {
     tab = paramTab as AppNavTab;
+    tabExplicit = true;
   }
 
   if (table) {
@@ -173,6 +191,7 @@ export function parseCurrentRoute(customUrl?: string): AppRouteLocation {
   return {
     role,
     tab,
+    tabExplicit,
     merchantTab,
     orderId,
     dishId,

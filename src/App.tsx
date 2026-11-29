@@ -1,6 +1,8 @@
 import React, { useState, useMemo, useRef, useEffect, useCallback, useSyncExternalStore, lazy, Suspense } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { Header } from './components/Header';
+import { LandingPage } from './components/customer/home/LandingPage';
+import { CustomerBottomNav } from './components/customer/home/CustomerBottomNav';
 import { TruckBanner } from './components/TruckBanner';
 import { DishCard } from './components/DishCard';
 import { DishListRow } from './components/DishListRow';
@@ -1097,8 +1099,21 @@ function MainAppContent() {
     [truckConfigVersion]
   );
 
+  /* 【2026-11-29 首屏入口】切换餐车时的骨架过渡态（对齐设计稿缺失状态补全） */
+  const [homeEntryLoading, setHomeEntryLoading] = useState(false);
+  const homeEntryLoadingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (homeEntryLoadingTimer.current) clearTimeout(homeEntryLoadingTimer.current); }, []);
+  const triggerHomeEntryLoading = () => {
+    setHomeEntryLoading(true);
+    if (homeEntryLoadingTimer.current) clearTimeout(homeEntryLoadingTimer.current);
+    homeEntryLoadingTimer.current = setTimeout(() => setHomeEntryLoading(false), 550);
+  };
+
+
   /** 切换当前门店：只替换当前餐车对象，不重置购物车；顾客端菜单随 truck.id 自动重过滤。 */
   const handleChangeTruck = (id: string) => {
+    // 【2026-11-29 首屏入口】切车走骨架过渡：排期/优惠按车隔离数据随之刷新
+    triggerHomeEntryLoading();
     // 【2026-11-18 多店防串】购物车是门店维度的：切店后原车菜品在该店可能不存在、
     // 或价格/沽清不同，继续沿用会造成"别的店的单按本店价结算"。这里直接清空并提示。
     if (id !== truck.id && cart.length > 0) {
@@ -1153,10 +1168,12 @@ function MainAppContent() {
   const [cloudbaseAuthUserId, setCloudbaseAuthUserId] = useState<string | undefined>(undefined);
   const [activeNavTab, setActiveNavTab] = useState<NavTabType>(() => {
     const parsed = parseCurrentRoute();
-    if (parsed.role === 'customer' && parsed.tab) {
+    /* 只有 URL 显式带 tab 段/参数（扫码直达）才直跳；
+       根路径裸开时 parsed.tab 默认 'home' 但 tabExplicit=false → 食客端进统一入口页 */
+    if (parsed.role === 'customer' && parsed.tabExplicit && parsed.tab) {
       return parsed.tab;
     }
-    return 'home';
+    return currentRole === 'customer' ? 'landing' : 'home';
   });
 
   // 镜像实例（CCTV 手机舱）挂载后：主动向真实客户端索要当前视口（补帧）
@@ -1215,10 +1232,11 @@ function MainAppContent() {
   }, [activeNavTab]);
   const [navHistory, setNavHistory] = useState<NavTabType[]>(() => {
     const parsed = parseCurrentRoute();
-    if (parsed.role === 'customer' && parsed.tab && parsed.tab !== 'home') {
-      return ['home', parsed.tab];
+    if (parsed.role === 'customer' && parsed.tabExplicit && parsed.tab && parsed.tab !== 'home') {
+      return ['landing', parsed.tab];
     }
-    return ['home'];
+    /* 入口页作为食客端历史栈起点（与初始 tab 同步） */
+    return currentRole === 'customer' ? ['landing'] : ['home'];
   });
 
   const navigateTo = (tab: NavTabType) => {
@@ -1373,7 +1391,7 @@ function MainAppContent() {
         persistUserRole(route.role);
       }
 
-      if (route.role === 'customer' && route.tab) {
+      if (route.role === 'customer' && route.tabExplicit && route.tab) {
         setActiveNavTab(route.tab);
         setNavHistory((prev) => (prev[prev.length - 1] === route.tab ? prev : [...prev, route.tab]));
       }
@@ -4750,7 +4768,7 @@ function MainAppContent() {
         <TableLinkAlertDialog showToast={(msg) => toast.info(msg)} />
 
         {/* Top Header with Dynamic Dining Mode Selector, Role Switcher Dropdown (仅在点单等主界面显示，全屏界面由各界面专属标题栏承载) */}
-        {!isFullScreenView && activeNavTab !== 'checkout' && (
+        {!isFullScreenView && activeNavTab !== 'checkout' && activeNavTab !== 'landing' && (
           <div className="shrink-0 w-full z-40">
             <Header
               cartCount={totalCartCount}
@@ -4848,7 +4866,35 @@ function MainAppContent() {
               : ''
           }`}
         >
-            {activeNavTab === 'checkout' ? (
+            {/* 【2026-11-29 统一入口页】独立界面：餐车切换顶栏 + Hero + 三栏模式（快速领券）
+                + 优惠轮播（按车隔离）+ 出摊排期日历（按车隔离）+ 切车骨架屏。
+                点「立即点餐」CTA 进入点餐界面（home 菜单视图）。 */}
+            {activeNavTab === 'landing' ? (
+              <LandingPage
+                truckId={truck.id}
+                truckName={truck.name}
+                locationName={truck.currentLocationName}
+                businessStatus={(() => {
+                  const st = getTruckBusinessStatus(truck.id || 'truck-01');
+                  return {
+                    isOpen: st.isOpen,
+                    statusLabel: st.statusLabel,
+                    closeReason: st.closeReason,
+                    reopenTime: st.reopenTime,
+                    dineInOpen: st.dineInOpen,
+                    deliveryOpen: st.deliveryOpen,
+                    pickupOpen: st.pickupOpen
+                  };
+                })()}
+                diningMode={diningMode}
+                onDiningModeChange={handleDiningModeChange}
+                onChangeTruck={handleChangeTruck}
+                truckOptions={truckOptions}
+                loading={homeEntryLoading}
+                showToast={(msg) => toast.info(msg)}
+                onEnterMenu={() => navigateTo('home')}
+              />
+            ) : activeNavTab === 'checkout' ? (
           <Suspense fallback={<div className="w-full min-h-[60vh]" />}>
           <CheckoutPageView
             items={cart}
@@ -5515,7 +5561,16 @@ function MainAppContent() {
       {/* 【2026-11-21 入口隔离】下面这个导航不再传 onSelectRole：
           那个「全域工作台」入口能从点餐端直接切进商户/骑手控制台。
           前后台分离后，商户只能通过后台地址 https://urbradar.com/merchant 进入。 */}
+      {/* 【2026-11-29 底栏换新】食客端改用 stitch 首屏设计稿的全新导航栏（点餐/消息/工单/我的），
+          旧 BottomNavBar 仅保留给商家端/骑手端。购物车入口由 Header 承载，不丢功能。 */}
       {activeNavTab !== 'checkout' && !(activeNavTab === 'order_messages' && synergySubViewMode === 'chat_room') && (
+        currentRole === 'customer' ? (
+          <CustomerBottomNav
+            activeTab={activeNavTab}
+            onSelectTab={handleNavSelect}
+            unreadMessagesCount={totalUnreadMessages}
+          />
+        ) : (
         <BottomNavBar
           activeTab={activeNavTab}
           onSelectTab={handleNavSelect}
@@ -5544,6 +5599,7 @@ function MainAppContent() {
             navigateTo('order_messages');
           }}
         />
+        )
       )}
 
       {/* Developer Frontend Simulation & Diagnostics Station (Admin Gated + DEV-build gated) */}
