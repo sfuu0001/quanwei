@@ -56,16 +56,17 @@ export interface ResolvedDish extends DishItem {
 }
 
 const CACHE_TTL = 30_000;
-let cache: {
-  truckId: string;
+/* 【2026-11-30】按车 Map 缓存：食客端与商家端各自的车共存不踩踏，
+   切回最近看过的车时瞬时命中、零空窗（原单值 cache 是沽清数据串车污染源之一） */
+const cacheMap = new Map<string, {
   at: number;
   settings: DishStoreSetting[];
   links: DishLink[];
   allSoldOutTriggers: Set<string>;
-} | null = null;
+}>();
 
 export function invalidateDishStoreCache(): void {
-  cache = null;
+  cacheMap.clear();
 }
 
 /** 【2026-11-30】按车设置写后统一广播：让主矩阵/食客端即时重读基线
@@ -83,9 +84,10 @@ function notifyStoreSettingsChanged(truckId: string): void {
  * 未加载过该车的 context 时返回 null（调用方回退本地覆盖层/在售默认）。
  */
 export function peekDishStoreAvailable(truckId: string): Record<string, boolean> | null {
-  if (!cache || cache.truckId !== truckId) return null;
+  const c = cacheMap.get(truckId);
+  if (!c) return null;
   const map: Record<string, boolean> = {};
-  for (const s of cache.settings) {
+  for (const s of c.settings) {
     /* sold_out 与 available 同义合并：任一为否即视为沽清
        （门店面板售罄开关此前对主矩阵完全不可见，是沽清不刷新的根因之一） */
     map[s.dish_id] = s.available !== false && !s.sold_out;
@@ -105,8 +107,9 @@ export async function loadDishStoreContext(truckId: string): Promise<{
   links: DishLink[];
   allSoldOutTriggers: Set<string>;
 }> {
-  if (cache && cache.truckId === truckId && Date.now() - cache.at < CACHE_TTL) {
-    return { settings: cache.settings, links: cache.links, allSoldOutTriggers: cache.allSoldOutTriggers };
+  const cached = cacheMap.get(truckId);
+  if (cached && Date.now() - cached.at < CACHE_TTL) {
+    return { settings: cached.settings, links: cached.links, allSoldOutTriggers: cached.allSoldOutTriggers };
   }
 
   const [{ data: settingRows }, { data: linkRows }, { data: allRows }] = await Promise.all([
@@ -143,7 +146,7 @@ export async function loadDishStoreContext(truckId: string): Promise<{
     (Array.isArray(allRows) ? allRows : []).map((r: any) => String(r.dish_id))
   );
 
-  cache = { truckId, at: Date.now(), settings, links, allSoldOutTriggers };
+  cacheMap.set(truckId, { at: Date.now(), settings, links, allSoldOutTriggers });
   return { settings, links, allSoldOutTriggers };
 }
 

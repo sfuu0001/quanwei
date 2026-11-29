@@ -384,6 +384,9 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
   // Granular Toggle Single Channel for a Dish
   const toggleChannel = (dishId: string, channel: 'dineIn' | 'delivery' | 'pickup') => {
     const targetDish = dishes.find((d) => d.id === dishId);
+    if (!guardDishScope(targetDish)) return;
+    const live = liveTruckId();
+    const liveKey = `${live}::${dishId}`;
     const initialFallback: DishChannelStatus = targetDish
       ? {
           dineIn: targetDish.available !== false,
@@ -392,12 +395,12 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
         }
       : { dineIn: true, delivery: true, pickup: true };
 
-    const current = channelOverrides[ck(dishId)] || initialFallback;
+    const current = channelOverrides[liveKey] || initialFallback;
     const updated: DishChannelStatus = { ...current, [channel]: !current[channel] };
     const hasAnyActive = updated.dineIn || updated.delivery || updated.pickup;
 
-    setChannelOverrides((prev) => ({ ...prev, [ck(dishId)]: updated }));
-    setChannelOverride(dishId, updated, currentTruckId);
+    setChannelOverrides((prev) => ({ ...prev, [liveKey]: updated }));
+    setChannelOverride(dishId, updated, live);
 
     if (targetDish && onUpdateDish) {
       onUpdateDish({
@@ -417,20 +420,20 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
   // One-click All Channels (In-Stock / Sold-Out) for a Single Dish
   const handleSetSingleDishAllChannels = (dish: DishItem, status: boolean) => {
+    if (!guardDishScope(dish)) return;
+    const live = liveTruckId();
+    const liveKey = `${live}::${dish.id}`;
     const newStatus: DishChannelStatus = { dineIn: status, delivery: status, pickup: status };
-    setChannelOverrides((prev) => ({
-      ...prev,
-      [ck(dish.id)]: newStatus
-    }));
-    setChannelOverride(dish.id, newStatus, currentTruckId);
+    setChannelOverrides((prev) => ({ ...prev, [liveKey]: newStatus }));
+    setChannelOverride(dish.id, newStatus, live);
     // 【2026-11-18】沽清/上架必须同时写「可用性覆盖层」并广播，
     // 否则其它端（顾客手机 / 另一台电脑）只能刷新后才从云端拉到，表现为"广播失效"。
-    setAvailabilityOverride(dish.id, status, currentTruckId);
+    setAvailabilityOverride(dish.id, status, live);
     try {
       publishDomainChange('dishes', {
-        availability: { [ck(dish.id)]: status },
-        channel: { [ck(dish.id)]: newStatus },
-        truckId: currentTruckId,
+        availability: { [liveKey]: status },
+        channel: { [liveKey]: newStatus },
+        truckId: live,
         scope: 'channel'
       });
     } catch {
@@ -452,7 +455,9 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
   // Bulk One-click In-Stock (All Channels On)
   // 【2026-11-09】同「一键全沽清」：默认目标改为全量 dishes，避免只作用于当前筛选结果
   const handleBulkAllInStock = (targets: DishItem[] = dishes) => {
-    const list = targets && targets.length > 0 ? targets : dishes;
+    const live = liveTruckId();
+    /* 按钮层兜底：批量前静默过滤掉非当前车菜品，杜绝一键操作串台 */
+    const list = (targets && targets.length > 0 ? targets : dishes).filter((d) => guardDishScope(d, true));
     if (!list || list.length === 0) {
       showToast('当前列表无菜品');
       return;
@@ -463,11 +468,11 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
       newOverrides[d.id] = { dineIn: true, delivery: true, pickup: true };
     });
     setChannelOverrides((prev) => ({ ...prev, ...withScopedKeys(newOverrides) }));
-    setChannelOverridesBulk(newOverrides, currentTruckId);
+    setChannelOverridesBulk(newOverrides, live);
 
     // 【2026-11-18】批量上架：写可用性覆盖层（内部已按车广播）
     try {
-      list.forEach((d) => setAvailabilityOverride(d.id, true, currentTruckId));
+      list.forEach((d) => setAvailabilityOverride(d.id, true, live));
     } catch {
       /* 实时层未就绪时静默 */
     }
@@ -486,10 +491,10 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
   // Bulk One-click Out-of-Stock / Sold-Out (All Channels Off)
   // 【2026-11-29 P0 修复】一键全沽清只作用于**当前餐车**菜品，杜绝误伤全车队
   const handleBulkAllSoldOut = (targets?: DishItem[]) => {
+    const live = liveTruckId();
     const scoped = (targets && targets.length > 0 ? targets : dishes).filter((d) => {
-      const byTruckIds = !d.truckIds?.length || d.truckIds.includes(currentTruckId);
-      const byOwner = d.pool !== 'store' || d.ownerTruckId === currentTruckId;
-      return byTruckIds && byOwner;
+      /* 按钮层兜底：实时读取调度车，不使用渲染闭包中的 possibly-stale currentTruckId */
+      return guardDishScope(d, true);
     });
     const list = scoped;
     if (!list || list.length === 0) {
@@ -502,11 +507,11 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
       newOverrides[d.id] = { dineIn: false, delivery: false, pickup: false };
     });
     setChannelOverrides((prev) => ({ ...prev, ...withScopedKeys(newOverrides) }));
-    setChannelOverridesBulk(newOverrides, currentTruckId);
+    setChannelOverridesBulk(newOverrides, live);
 
     // 【2026-11-18】批量沽清：写可用性覆盖层并广播（按车隔离）
     try {
-      list.forEach((d) => setAvailabilityOverride(d.id, false, currentTruckId));
+      list.forEach((d) => setAvailabilityOverride(d.id, false, live));
     } catch {
       /* 实时层未就绪时静默 */
     }
@@ -536,6 +541,20 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
     [ck]
   );
 
+  /* 【2026-11-30 按钮层防串台兜底】所有沽清/渠道按钮在点击瞬间实时读取调度组件的
+     当前车（不依赖渲染闭包），并校验菜品归属；私有菜/非覆盖车一律拒绝操作，
+     避免「界面还没刷新时点按钮，把 A 车操作写到 B 车」的串台。 */
+  const liveTruckId = useCallback(() => getActiveTruckId(), []);
+  const guardDishScope = useCallback((dish: DishItem | undefined, silent = false): boolean => {
+    if (!dish) return false;
+    const live = liveTruckId();
+    const bad =
+      (dish.pool === 'store' && dish.ownerTruckId !== live) ||
+      Boolean(dish.truckIds?.length && !dish.truckIds.includes(live));
+    if (bad && !silent) showToast(`【${dish.name}】不属于当前餐车，已跳过（防止串台）`);
+    return !bad;
+  }, [liveTruckId, showToast]);
+
   /* 【2026-11-30 修复】切店后沽清界面不刷新：
      - dishes 是全量且可能带着上一辆车的沽清结果 → 必须按当前车重套覆盖层；
      - channelOverrides 原先只在挂载时初始化一次 → 切车时需重读（见下方 effect）；
@@ -548,7 +567,10 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
   );
   useEffect(() => {
     let alive = true;
-    setStoreBaseline(null); // 切车瞬间先清空，避免用旧车基线渲染
+    /* 【2026-11-30 按钮层同步】切车瞬间立即清空按钮状态，杜绝旧车渠道开关/沽清态
+       在新车页面闪现（此前 baseline 清空但 channelOverrides 未清，按钮会先显示旧车状态）。 */
+    setStoreBaseline(null);
+    setChannelOverrides({});
     void loadDishStoreContext(currentTruckId)
       .then((ctx) => {
         if (!alive) return;
@@ -588,8 +610,13 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
   const filteredDishes = scopedDishes.filter((d) => {
     // 归属筛选：未标注视为公共池；本店私有需同时匹配 ownerTruckId
+    /* 【2026-11-30 餐车路由硬规则】多餐车站台调度组件选中的车是唯一数据路由：
+       ① 私有菜只属于 ownerTruckId——他车私有菜在任何视图/筛选下一律不可见；
+       ② 公共池（含未标注归属）全车队共享可见；
+       ③ 沽清/渠道状态按当前车读取（scoped 覆盖层 + storeBaseline）。 */
+    if (d.pool === 'store' && d.ownerTruckId !== currentTruckId) return false;
     if (poolFilter === 'public' && d.pool === 'store') return false;
-    if (poolFilter === 'store' && !(d.pool === 'store' && d.ownerTruckId === currentTruckId)) return false;
+    if (poolFilter === 'store' && d.pool !== 'store') return false;
     if (selectedCategory !== 'all' && d.category !== selectedCategory) return false;
     if (selectedSubCategory !== 'all' && d.subCategory && d.subCategory !== selectedSubCategory) return false;
     if (selectedTag !== 'all') {
@@ -726,12 +753,12 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
       pickup: drawerPickupAvail
     };
 
+    if (!guardDishScope(drawerDish)) return;
+    const live = liveTruckId();
+    const liveKey = `${live}::${drawerDish.id}`;
     // Persist channel availability overrides
-    setChannelOverrides((prev) => ({
-      ...prev,
-      [ck(drawerDish.id)]: channelStatus
-    }));
-    setChannelOverride(drawerDish.id, channelStatus, currentTruckId);
+    setChannelOverrides((prev) => ({ ...prev, [liveKey]: channelStatus }));
+    setChannelOverride(drawerDish.id, channelStatus, live);
 
     if (onUpdateDish) {
       onUpdateDish(updated);
@@ -913,8 +940,9 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
     });
 
     if (Object.keys(newOverrides).length > 0) {
+      const live = liveTruckId();
       setChannelOverrides((prev) => ({ ...prev, ...withScopedKeys(newOverrides) }));
-      setChannelOverridesBulk(newOverrides, currentTruckId);
+      setChannelOverridesBulk(newOverrides, live);
     }
 
     showToast(`成功批量更新 ${selectedDishIds.size} 道菜品的参数与规则！`);
@@ -1845,7 +1873,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
       <div className="px-space-sm sm:px-space-md lg:px-space-lg pt-3 flex items-center gap-2 flex-wrap">
         <span className="text-[11px] tabular-nums text-[#71767B] font-bold">归属</span>
         {([
-          { id: 'all', label: '全部' },
+          { id: 'all', label: '公共池+本店' },
           { id: 'public', label: '公共池' },
           { id: 'store', label: '本店私有' }
         ] as const).map((opt) => (
@@ -2000,14 +2028,16 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
           initialTab={editActiveTab as any}
           onClose={() => setEditingDish(null)}
           onSave={(updatedDish) => {
+            if (!guardDishScope(updatedDish)) return;
+            const live = liveTruckId();
             if (typeof updatedDish.available === 'boolean') {
               const status: DishChannelStatus = {
                 delivery: updatedDish.available,
                 dineIn: updatedDish.available,
                 pickup: updatedDish.available
               };
-              setChannelOverrides((prev) => ({ ...prev, [ck(updatedDish.id)]: status }));
-              setChannelOverride(updatedDish.id, status, currentTruckId);
+              setChannelOverrides((prev) => ({ ...prev, [`${live}::${updatedDish.id}`]: status }));
+              setChannelOverride(updatedDish.id, status, live);
             }
             if (onUpdateDish) {
               onUpdateDish(updatedDish);
@@ -2798,16 +2828,18 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
         onEditDish={(d) => openEditModal(d)}
         onUpdateDish={onUpdateDish}
         onToggleAvailability={(dishId) => {
-          onToggleAvailability(dishId);
           const target = scopedDishes.find((d) => d.id === dishId);
+          if (!guardDishScope(target)) return;
+          const live = liveTruckId();
+          onToggleAvailability(dishId);
           const nextAvail = target ? !target.available : true;
           const status: DishChannelStatus = {
             delivery: nextAvail,
             dineIn: nextAvail,
             pickup: nextAvail
           };
-          setChannelOverrides((prev) => ({ ...prev, [ck(dishId)]: status }));
-          setChannelOverride(dishId, status, currentTruckId);
+          setChannelOverrides((prev) => ({ ...prev, [`${live}::${dishId}`]: status }));
+          setChannelOverride(dishId, status, live);
         }}
         showToast={showToast}
       />
