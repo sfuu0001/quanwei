@@ -23,6 +23,8 @@ import { ConsoleFilterDeck } from './menu-console/ConsoleFilterDeck';
 interface MerchantMenuHeaderDeckProps {
   dishes: DishItem[];
   viewMode: ConsoleViewMode;
+  /** 【2026-11-30】当前餐车：渠道遥测按车键查询必需 */
+  truckId?: string;
   setViewMode: (mode: ConsoleViewMode) => void;
   isSyncingCloud: boolean;
   onSyncAllDishesToCloud: () => void;
@@ -68,6 +70,7 @@ interface MerchantMenuHeaderDeckProps {
 export const MerchantMenuHeaderDeck: React.FC<MerchantMenuHeaderDeckProps> = ({
   dishes,
   viewMode,
+  truckId,
   setViewMode,
   isSyncingCloud,
   onSyncAllDishesToCloud,
@@ -106,9 +109,9 @@ export const MerchantMenuHeaderDeck: React.FC<MerchantMenuHeaderDeckProps> = ({
   onOpenBatchModal,
   channelOverrides
 }) => {
-  const telemetry = getChannelTelemetry(dishes, channelOverrides);
+  const telemetry = getChannelTelemetry(dishes, channelOverrides, truckId);
   const density = getCategoryDensity(dishes);
-  const depletion = getDepletionBreakdown(dishes, channelOverrides);
+  const depletion = getDepletionBreakdown(dishes, channelOverrides, truckId);
   const categoryTotal = new Set(dishes.map((dish) => dish.category)).size;
 
   return (

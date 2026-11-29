@@ -26,6 +26,8 @@ interface MerchantDishListViewProps {
   viewMode: ConsoleViewMode;
   selectedDishIds: Set<string>;
   channelOverrides: Record<string, ConsoleChannelState>;
+  /** 【2026-11-30】当前餐车：矩阵渠道状态按车键查询必需 */
+  truckId?: string;
   moreActionDishId: string | null;
   onToggleSelectDish: (dishId: string) => void;
   onToggleSelectAll: () => void;
@@ -50,6 +52,7 @@ export const MerchantDishListView: React.FC<MerchantDishListViewProps> = ({
   viewMode,
   selectedDishIds,
   channelOverrides,
+  truckId,
   onToggleSelectDish,
   onToggleSelectAll,
   onToggleChannel,
@@ -88,6 +91,7 @@ export const MerchantDishListView: React.FC<MerchantDishListViewProps> = ({
       totalFiltered={filteredDishesCount}
       selectedDishIds={selectedDishIds}
       channelOverrides={channelOverrides}
+      truckId={truckId}
       onToggleSelectDish={onToggleSelectDish}
       onToggleSelectAll={onToggleSelectAll}
       onToggleChannel={onToggleChannel}

@@ -180,6 +180,8 @@ export interface ConsoleMatrixProps {
   totalFiltered: number;
   selectedDishIds: Set<string>;
   channelOverrides: Record<string, ConsoleChannelState>;
+  /** 【2026-11-30】当前餐车：渠道覆盖层按车键查询必需 */
+  truckId?: string;
   onToggleSelectDish: (dishId: string) => void;
   onToggleSelectAll: () => void;
   onToggleChannel: (dishId: string, channel: ConsoleChannelKey) => void;
@@ -203,6 +205,7 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
   totalFiltered,
   selectedDishIds,
   channelOverrides,
+  truckId,
   onToggleSelectDish,
   onToggleSelectAll,
   onToggleChannel,
@@ -290,7 +293,7 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
             </thead>
             <tbody className="divide-y divide-border-main font-body-md text-text-prominent">
               {dishes.map((dish) => {
-                const channelState = resolveChannelState(dish, channelOverrides);
+                const channelState = resolveChannelState(dish, channelOverrides, truckId);
                 const status = resolveSkuStatus(channelState);
                 const isSelected = selectedDishIds.has(dish.id);
                 const isDepleted = status === 'depleted';
@@ -597,7 +600,7 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
       {dishes.length > 0 && showCards && (
         <div className="p-space-md grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-space-md console-view-fade-in">
           {dishes.map((dish) => {
-            const channelState = resolveChannelState(dish, channelOverrides);
+            const channelState = resolveChannelState(dish, channelOverrides, truckId);
             const status = resolveSkuStatus(channelState);
             const isSelected = selectedDishIds.has(dish.id);
             const isDepleted = status === 'depleted';

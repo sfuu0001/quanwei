@@ -76,11 +76,24 @@ export function stableInt(seed: string, min: number, max: number): number {
 /* ---------------------------------------------------------------------------
  * 单品状态判定
  * ------------------------------------------------------------------------- */
+/** 【2026-11-30 显示层口径统一】按车覆盖层键为 ${truckId}::${dishId}，
+ *  裸 dishId 查询会永久 miss 并回退推导值——此前全部渠道 chips 显示错误的根因。 */
+function lookupScopedOverride(
+  overrides: Record<string, ConsoleChannelState> | undefined,
+  dishId: string,
+  truckId?: string
+): ConsoleChannelState | undefined {
+  if (!overrides) return undefined;
+  if (!truckId) return overrides[dishId];
+  return overrides[`${truckId}::${dishId}`];
+}
+
 export function resolveChannelState(
   dish: DishItem,
-  overrides?: Record<string, ConsoleChannelState>
+  overrides?: Record<string, ConsoleChannelState>,
+  truckId?: string
 ): ConsoleChannelState {
-  const override = overrides?.[dish.id];
+  const override = lookupScopedOverride(overrides, dish.id, truckId);
   if (override) return override;
 
   const base = dish.available !== false;
@@ -260,7 +273,8 @@ export interface ChannelTelemetry {
 /** 全渠道遥测聚合：驱动顶部状态胶囊与三张指标卡 */
 export function getChannelTelemetry(
   dishes: DishItem[],
-  overrides?: Record<string, ConsoleChannelState>
+  overrides?: Record<string, ConsoleChannelState>,
+  truckId?: string
 ): ChannelTelemetry {
   const total = dishes.length;
   let active = 0;
@@ -270,7 +284,7 @@ export function getChannelTelemetry(
   let pickupCount = 0;
 
   dishes.forEach((dish) => {
-    const state = resolveChannelState(dish, overrides);
+    const state = resolveChannelState(dish, overrides, truckId);
     const status = resolveSkuStatus(state);
     if (status !== 'depleted') active += 1;
     if (status === 'limited') limited += 1;
@@ -301,10 +315,11 @@ export interface DepletionBreakdown {
 /** 沽清告警聚合：缺口品类归因 + 热力比（用于第三张指标卡） */
 export function getDepletionBreakdown(
   dishes: DishItem[],
-  overrides?: Record<string, ConsoleChannelState>
+  overrides?: Record<string, ConsoleChannelState>,
+  truckId?: string
 ): DepletionBreakdown {
   const depleted = dishes.filter(
-    (dish) => resolveSkuStatus(resolveChannelState(dish, overrides)) === 'depleted'
+    (dish) => resolveSkuStatus(resolveChannelState(dish, overrides, truckId)) === 'depleted'
   );
 
   const buckets = new Map<string, number>();

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   Tag,
   Plus,
@@ -392,11 +392,11 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
         }
       : { dineIn: true, delivery: true, pickup: true };
 
-    const current = channelOverrides[dishId] || initialFallback;
+    const current = channelOverrides[ck(dishId)] || initialFallback;
     const updated: DishChannelStatus = { ...current, [channel]: !current[channel] };
     const hasAnyActive = updated.dineIn || updated.delivery || updated.pickup;
 
-    setChannelOverrides((prev) => ({ ...prev, [dishId]: updated }));
+    setChannelOverrides((prev) => ({ ...prev, [ck(dishId)]: updated }));
     setChannelOverride(dishId, updated, currentTruckId);
 
     if (targetDish && onUpdateDish) {
@@ -420,7 +420,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
     const newStatus: DishChannelStatus = { dineIn: status, delivery: status, pickup: status };
     setChannelOverrides((prev) => ({
       ...prev,
-      [dish.id]: newStatus
+      [ck(dish.id)]: newStatus
     }));
     setChannelOverride(dish.id, newStatus, currentTruckId);
     // 【2026-11-18】沽清/上架必须同时写「可用性覆盖层」并广播，
@@ -428,8 +428,10 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
     setAvailabilityOverride(dish.id, status, currentTruckId);
     try {
       publishDomainChange('dishes', {
-        availability: { [dish.id]: status },
-        channel: { [dish.id]: newStatus }
+        availability: { [ck(dish.id)]: status },
+        channel: { [ck(dish.id)]: newStatus },
+        truckId: currentTruckId,
+        scope: 'channel'
       });
     } catch {
       /* 实时层未就绪时静默 */
@@ -460,7 +462,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
     list.forEach((d) => {
       newOverrides[d.id] = { dineIn: true, delivery: true, pickup: true };
     });
-    setChannelOverrides((prev) => ({ ...prev, ...newOverrides }));
+    setChannelOverrides((prev) => ({ ...prev, ...withScopedKeys(newOverrides) }));
     setChannelOverridesBulk(newOverrides, currentTruckId);
 
     // 【2026-11-18】批量上架：写可用性覆盖层（内部已按车广播）
@@ -499,7 +501,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
     list.forEach((d) => {
       newOverrides[d.id] = { dineIn: false, delivery: false, pickup: false };
     });
-    setChannelOverrides((prev) => ({ ...prev, ...newOverrides }));
+    setChannelOverrides((prev) => ({ ...prev, ...withScopedKeys(newOverrides) }));
     setChannelOverridesBulk(newOverrides, currentTruckId);
 
     // 【2026-11-18】批量沽清：写可用性覆盖层并广播（按车隔离）
@@ -523,6 +525,16 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
   // 【归属】当前账号权限与门店 id：仅总部账号（scope === 'all'）可管理公共池
   const isHqScope = getMerchantSession()?.scope === 'all';
   const currentTruckId = getActiveTruckId();
+
+  /* 【2026-11-30 显示层口径统一】channelOverrides state 的键必须与持久层一致
+     （${truckId}::${dishId}）。此前代码写裸键、切车回读 scoped 键，混存导致
+     刷新/切车后 resolveChannelState 全部 miss、渠道显示回退推导值（审计 P0 #2）。 */
+  const ck = useCallback((dishId: string) => `${currentTruckId}::${dishId}`, [currentTruckId]);
+  const withScopedKeys = useCallback(
+    (overrides: Record<string, DishChannelStatus>) =>
+      Object.fromEntries(Object.entries(overrides).map(([id, st]) => [ck(id), st])),
+    [ck]
+  );
 
   /* 【2026-11-30 修复】切店后沽清界面不刷新：
      - dishes 是全量且可能带着上一辆车的沽清结果 → 必须按当前车重套覆盖层；
@@ -632,7 +644,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
     setDrawerSafetyStock('3');
     setDrawerNightCutoff('21:30');
 
-    const override = channelOverrides[dish.id];
+    const override = channelOverrides[ck(dish.id)];
     setDrawerDeliveryAvail(override ? override.delivery : dish.available);
     setDrawerDineInAvail(override ? override.dineIn : dish.available);
     setDrawerPickupAvail(override ? override.pickup : dish.available);
@@ -697,7 +709,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
     // Persist channel availability overrides
     setChannelOverrides((prev) => ({
       ...prev,
-      [drawerDish.id]: channelStatus
+      [ck(drawerDish.id)]: channelStatus
     }));
     setChannelOverride(drawerDish.id, channelStatus, currentTruckId);
 
@@ -881,7 +893,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
     });
 
     if (Object.keys(newOverrides).length > 0) {
-      setChannelOverrides((prev) => ({ ...prev, ...newOverrides }));
+      setChannelOverrides((prev) => ({ ...prev, ...withScopedKeys(newOverrides) }));
       setChannelOverridesBulk(newOverrides, currentTruckId);
     }
 
@@ -1734,6 +1746,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
       {/* 1. Console Top Deck + Metrics Deck + Filter Deck（Industrial Precision Console） */}
       <MerchantMenuHeaderDeck
         dishes={scopedDishes}
+        truckId={currentTruckId}
         viewMode={viewMode}
         setViewMode={setViewMode}
         isSyncingCloud={isSyncingCloud}
@@ -1860,6 +1873,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
         viewMode={viewMode}
         selectedDishIds={selectedDishIds}
         channelOverrides={channelOverrides}
+        truckId={currentTruckId}
         moreActionDishId={moreActionDishId}
         onToggleSelectDish={handleToggleSelectDish}
         onToggleSelectAll={handleToggleSelectAll}
@@ -1972,7 +1986,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                 dineIn: updatedDish.available,
                 pickup: updatedDish.available
               };
-              setChannelOverrides((prev) => ({ ...prev, [updatedDish.id]: status }));
+              setChannelOverrides((prev) => ({ ...prev, [ck(updatedDish.id)]: status }));
               setChannelOverride(updatedDish.id, status, currentTruckId);
             }
             if (onUpdateDish) {
@@ -2765,14 +2779,14 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
         onUpdateDish={onUpdateDish}
         onToggleAvailability={(dishId) => {
           onToggleAvailability(dishId);
-          const target = dishes.find((d) => d.id === dishId);
+          const target = scopedDishes.find((d) => d.id === dishId);
           const nextAvail = target ? !target.available : true;
           const status: DishChannelStatus = {
             delivery: nextAvail,
             dineIn: nextAvail,
             pickup: nextAvail
           };
-          setChannelOverrides((prev) => ({ ...prev, [dishId]: status }));
+          setChannelOverrides((prev) => ({ ...prev, [ck(dishId)]: status }));
           setChannelOverride(dishId, status, currentTruckId);
         }}
         showToast={showToast}
