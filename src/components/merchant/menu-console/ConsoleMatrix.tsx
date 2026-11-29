@@ -298,9 +298,10 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
                 const isSelected = selectedDishIds.has(dish.id);
                 const isDepleted = status === 'depleted';
                 const isLimited = status === 'limited';
-                const portions = getRemainingPortions(dish, status);
-                const quota = getDailyQuota(dish);
-                const margin = getMarginRate(dish);
+                /* 【2026-11-30 显示层真实化】移除 stableInt 伪随机读数（份数/配额/毛利均无真实数据源），
+                   改用真实可得：开启渠道数 n/3、SOP 完备度。 */
+                const activeChannels =
+                  Number(channelState.dineIn) + Number(channelState.delivery) + Number(channelState.pickup);
                 const spice = getSpicinessReading(dish);
                 const categoryTag = dish.subCategoryName || CATEGORY_LABEL[dish.category] || getCategoryLabel(dish.category) || '全部';
                 const categoryTone = CATEGORY_TONE[dish.category] || 'neutral';
@@ -415,14 +416,14 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
                           </span>
                         )}
                         <div className="flex items-center gap-1 mt-1">
-                          <span className="font-label-micro text-text-body">毛利率 {margin}%</span>
+                          <span className="font-label-micro text-text-body">在售渠道 {activeChannels}/3</span>
                           <span className="w-1 h-1 rounded-full bg-border-main" />
                           <span
                             className={`font-label-micro font-medium ${
-                              margin >= 70 ? 'text-status-olive' : 'text-text-muted'
+                              activeChannels === 3 ? 'text-status-olive' : 'text-text-muted'
                             }`}
                           >
-                            {margin >= 70 ? 'HIGH-YIELD' : 'STANDARD'}
+                            {activeChannels === 3 ? '全渠道' : activeChannels > 0 ? '部分渠道' : '已停售'}
                           </span>
                         </div>
                       </div>
@@ -509,8 +510,8 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
                             {isDepleted
                               ? '已沽清 (0 份)'
                               : isLimited
-                              ? `限定在售 (${portions}/${quota})`
-                              : `在售 (${portions}份)`}
+                              ? `限定在售 (${activeChannels}/3 渠道)`
+                              : '在售'}
                           </span>
                         </div>
 
@@ -605,9 +606,8 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
             const isSelected = selectedDishIds.has(dish.id);
             const isDepleted = status === 'depleted';
             const isLimited = status === 'limited';
-            const portions = getRemainingPortions(dish, status);
-            const quota = getDailyQuota(dish);
-            const margin = getMarginRate(dish);
+            const activeChannels =
+              Number(channelState.dineIn) + Number(channelState.delivery) + Number(channelState.pickup);
             const spice = getSpicinessReading(dish);
             const categoryTag = dish.subCategoryName || CATEGORY_LABEL[dish.category] || getCategoryLabel(dish.category) || '全部';
             const categoryTone = CATEGORY_TONE[dish.category] || 'neutral';
@@ -646,8 +646,8 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
                         {isDepleted
                           ? '已沽清 (0 份)'
                           : isLimited
-                          ? `限定 (${portions}/${quota})`
-                          : `在售 (${portions}份)`}
+                          ? `限定 (${activeChannels}/3 渠道)`
+                          : '在售'}
                       </span>
                     </div>
                   </div>
@@ -726,7 +726,7 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
                         <FlavorIcon dish={dish} />
                         {spice.label} ({spice.shu} SHU)
                       </span>
-                      <span className="text-status-olive font-medium shrink-0">毛利率 {margin}%</span>
+                      <span className="text-status-olive font-medium shrink-0">渠道 {activeChannels}/3</span>
                     </div>
                   </div>
                 </div>

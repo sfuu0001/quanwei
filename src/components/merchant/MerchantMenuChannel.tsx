@@ -1967,7 +1967,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
       {/* 品类管理弹窗（2026-11-09）：新增 / 重命名 / 删除品类 */}
       {isCategoryManagerOpen && (
         <CategoryManagerModal
-          dishes={dishes}
+          dishes={scopedDishes}
           showToast={showToast}
           onClose={() => setIsCategoryManagerOpen(false)}
         />
@@ -3688,15 +3688,15 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
       <ComboQrGeneratorModal
         isOpen={isComboQrModalOpen}
         onClose={() => setIsComboQrModalOpen(false)}
-        dishes={dishes}
+        dishes={scopedDishes}
         showToast={showToast}
       />
 
       {/* 门店下发面板（portal 挂 body，避开 3D transform 层叠上下文） */}
       {dishStorePanelOpen && (
         <MerchantDishStorePanel
-          dishes={dishes}
-          currentTruckId={getActiveTruckId()}
+          dishes={scopedDishes}
+          currentTruckId={currentTruckId}
           showToast={showToast}
           onClose={() => setDishStorePanelOpen(false)}
         />

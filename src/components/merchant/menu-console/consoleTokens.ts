@@ -148,9 +148,9 @@ export function getMarginRate(dish: DishItem): number {
   return raw / 10;
 }
 
-/** SOP 工艺负荷（0–100），驱动行内进度条 */
+/** SOP 工艺完备度（0–100）：有标准工艺参数即完备（此前为 stableInt 伪随机假读数） */
 export function getSopLoad(dish: DishItem): number {
-  return stableInt(`sop:${dish.id}`, 55, 100);
+  return dish.craftStandardNote || dish.coreTemp ? 100 : 30;
 }
 
 /** SOP 编号：优先取菜品自带工匠编号，其次由条码尾部派生 */
