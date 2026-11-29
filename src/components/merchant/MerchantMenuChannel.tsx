@@ -1804,6 +1804,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
       {/* 1. Console Top Deck + Metrics Deck + Filter Deck（Industrial Precision Console） */}
       <MerchantMenuHeaderDeck
         dishes={truckDishes}
+        allDishes={scopedDishes}
         truckId={currentTruckId}
         viewMode={viewMode}
         setViewMode={setViewMode}

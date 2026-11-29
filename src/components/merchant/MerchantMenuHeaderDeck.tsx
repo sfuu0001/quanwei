@@ -22,6 +22,8 @@ import { ConsoleFilterDeck } from './menu-console/ConsoleFilterDeck';
 
 interface MerchantMenuHeaderDeckProps {
   dishes: DishItem[];
+  /** 【2026-11-30】全车队菜品（不受归属过滤），供「全车菜品总数矩阵」 */
+  allDishes: DishItem[];
   viewMode: ConsoleViewMode;
   /** 【2026-11-30】当前餐车：渠道遥测按车键查询必需 */
   truckId?: string;
@@ -69,6 +71,7 @@ interface MerchantMenuHeaderDeckProps {
 
 export const MerchantMenuHeaderDeck: React.FC<MerchantMenuHeaderDeckProps> = ({
   dishes,
+  allDishes,
   viewMode,
   truckId,
   setViewMode,
@@ -138,6 +141,7 @@ export const MerchantMenuHeaderDeck: React.FC<MerchantMenuHeaderDeckProps> = ({
           density={density}
           depletion={depletion}
           categoryTotal={categoryTotal}
+          allDishes={allDishes}
         />
 
         <ConsoleFilterDeck

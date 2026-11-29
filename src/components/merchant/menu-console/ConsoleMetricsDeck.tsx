@@ -1,4 +1,5 @@
 import React from 'react';
+import { DishItem } from '../../../types';
 import {
   CategoryDensitySegment,
   ChannelTelemetry,
@@ -42,6 +43,8 @@ export interface ConsoleMetricsDeckProps {
   depletion: DepletionBreakdown;
   /** 品类库实际类目数（区别于密度分布的分段数） */
   categoryTotal: number;
+  /** 【2026-11-30】全车队菜品（不受当前车归属过滤），用于「全车菜品总数矩阵」 */
+  allDishes: DishItem[];
   /** 平均出品时效（秒）；未接入真实 KDS 时展示派生的稳定读数 */
   avgPrepSeconds?: number;
 }
@@ -51,15 +54,59 @@ export const ConsoleMetricsDeck: React.FC<ConsoleMetricsDeckProps> = ({
   density,
   depletion,
   categoryTotal,
+  allDishes,
   avgPrepSeconds = 182
 }) => {
   const totalLabel = telemetry.total;
   // 密度分布覆盖率：分段百分比之和，用于「xx% REG」读数
   const densityCoverage = density.reduce((sum, seg) => sum + seg.percent, 0);
+  /* 全车队聚合：与当前车视角（telemetry.total）区分，两者口径独立、互不覆盖 */
+  const fleetTotal = allDishes.length;
+  const publicCount = allDishes.filter((d) => d.pool !== 'store').length;
+  const privateCount = fleetTotal - publicCount;
+  const fleetCoverage = fleetTotal > 0 ? Math.round((telemetry.total / fleetTotal) * 100) : 0;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-space-md">
-      {/* 卡 1 · 菜品总数矩阵 */}
+    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+      {/* 卡 0 · 全车菜品总数矩阵（全车队口径，与下方当前车口径形成对比） */}
+      <MetricShell
+        eyebrow="FLEET SKU CLUSTER"
+        eyebrowClass="text-text-muted"
+        title="全车菜品总数矩阵"
+        badge={
+          <span className="font-label-micro px-2 py-0.5 bg-page-bg border border-border-main text-text-prominent font-bold rounded-console shrink-0">
+            FLEET {fleetTotal}
+          </span>
+        }
+      >
+        <div className="my-space-md flex items-baseline gap-2">
+          <span className="font-headline-lg text-[32px] leading-none text-text-prominent font-bold">
+            {fleetTotal}
+          </span>
+          <span className="font-label-sm text-text-body">项全车队资产</span>
+          <span className="font-label-micro font-bold text-slate-blue ml-auto">
+            当前车 {telemetry.total} 项
+          </span>
+        </div>
+        <div className="space-y-1.5 pt-space-xs">
+          <div className="flex justify-between font-label-micro text-text-muted">
+            <span>车队覆盖率 (FLEET COVERAGE)</span>
+            <span className="font-bold text-text-prominent">{fleetCoverage}% COVERED</span>
+          </div>
+          <div className="w-full bg-page-bg border border-border-main h-2 overflow-hidden rounded-console">
+            <div
+              className="h-full bg-slate-blue"
+              style={{ width: `${fleetCoverage}%` }}
+            />
+          </div>
+          <div className="flex justify-between font-label-micro text-text-body">
+            <span>公共池 {publicCount} 项</span>
+            <span>门店私有 {privateCount} 项</span>
+          </div>
+        </div>
+      </MetricShell>
+
+      {/* 卡 1 · 菜品总数矩阵（当前调度车口径） */}
       <MetricShell
         eyebrow="SKU METRICS CLUSTER"
         eyebrowClass="text-text-muted"
