@@ -57,3 +57,6 @@ public/ops-preview.html
 .verify/_mi.json
 .verify/_hos.json
 .verify/_ms-pruned.ttf
+
+# AI 设计样板（不参与构建/部署）
+design-samples/
