@@ -88,7 +88,7 @@ import {
   applyAvailabilityOverrides,
   DishChannelStatus
 } from '../../utils/dishAvailability';
-import { publishDomainChange } from '../../utils/realtimeSync';
+import { publishDomainChange, subscribeDomainChange } from '../../utils/realtimeSync';
 import { loadDishStoreContext } from '../../utils/dishStoreEngine';
 import { MerchantMenuHeaderDeck } from './MerchantMenuHeaderDeck';
 import { CategoryManagerModal } from './CategoryManagerModal';
@@ -553,11 +553,31 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
       .then((ctx) => {
         if (!alive) return;
         const map: Record<string, boolean> = {};
-        for (const s of ctx.settings) map[s.dish_id] = s.available !== false;
+        /* sold_out 与 available 同义合并：面板售罄开关同样驱动主矩阵沽清态 */
+        for (const s of ctx.settings) map[s.dish_id] = s.available !== false && !s.sold_out;
         setStoreBaseline(map);
       })
       .catch(() => { if (alive) setStoreBaseline(null); });
     return () => { alive = false; };
+  }, [currentTruckId]);
+
+  /* 【2026-11-30】门店下发面板/其他端改按车设置（available/sold_out）后，
+     引擎会广播 storeSettingsChanged —— 此处重读基线，杜绝「云端已沽清、矩阵还在售」。 */
+  useEffect(() => {
+    const off = subscribeDomainChange(['dishes'], (e) => {
+      const p = e.payload as { storeSettingsChanged?: boolean; truckId?: string } | undefined;
+      if (!p || !p.storeSettingsChanged) return;
+      const target = p.truckId || currentTruckId;
+      if (target !== currentTruckId) return;
+      void loadDishStoreContext(currentTruckId)
+        .then((ctx) => {
+          const map: Record<string, boolean> = {};
+          for (const s of ctx.settings) map[s.dish_id] = s.available !== false && !s.sold_out;
+          setStoreBaseline(map);
+        })
+        .catch(() => {});
+    });
+    return off;
   }, [currentTruckId]);
 
   /* 【2026-11-30 修复】切店后渠道开关不刷新：useState 只在挂载读一次，

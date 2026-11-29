@@ -13,6 +13,7 @@
 
 import { wbDb } from './wbCloud';
 import { guardedWrite } from './smsService';
+import { publishDomainChange } from './realtimeSync';
 import type { DishItem } from '../types';
 
 export interface DishStoreSetting {
@@ -67,6 +68,14 @@ export function invalidateDishStoreCache(): void {
   cache = null;
 }
 
+/** 【2026-11-30】按车设置写后统一广播：让主矩阵/食客端即时重读基线
+ *  （此前门店面板沽清只写库零广播，云端已沽清而主矩阵永远不知道）。 */
+function notifyStoreSettingsChanged(truckId: string): void {
+  try {
+    publishDomainChange('dishes', { storeSettingsChanged: true, truckId });
+  } catch { /* 实时层未就绪时静默 */ }
+}
+
 /**
  * 【2026-11-30 沽清真源切换】同步读取最近一次加载的按车上架状态。
  * 供 applyAvailabilityOverrides（同步函数）在商家端切车时按车重算沽清，
@@ -77,7 +86,9 @@ export function peekDishStoreAvailable(truckId: string): Record<string, boolean>
   if (!cache || cache.truckId !== truckId) return null;
   const map: Record<string, boolean> = {};
   for (const s of cache.settings) {
-    map[s.dish_id] = s.available !== false;
+    /* sold_out 与 available 同义合并：任一为否即视为沽清
+       （门店面板售罄开关此前对主矩阵完全不可见，是沽清不刷新的根因之一） */
+    map[s.dish_id] = s.available !== false && !s.sold_out;
   }
   return map;
 }
@@ -218,6 +229,7 @@ export async function upsertStoreSetting(
 
   const res = await guardedWrite({ table: 'dish_store_settings', op: 'upsert', data: row });
   invalidateDishStoreCache();
+  if (res.ok) notifyStoreSettingsChanged(truckId);
   return res.ok ? { ok: true } : { ok: false, error: res.message || res.error };
 }
 
@@ -248,6 +260,7 @@ export async function batchSetAvailability(
     }
   }
   invalidateDishStoreCache();
+  for (const tid of new Set(truckIds)) notifyStoreSettingsChanged(tid);
   return firstError ? { ok: false, count, error: firstError } : { ok: true, count };
 }
 

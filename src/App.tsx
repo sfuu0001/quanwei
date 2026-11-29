@@ -475,6 +475,12 @@ function MainAppContent() {
           // 覆盖层增量：沽清 / 渠道开关 / 上架
           if (payload) mergeRemoteOverrides(payload);
           setDishes((prev) => applyAvailabilityOverrides(prev, activeTruckIdRef.current));
+          // 【2026-11-30】按车设置变更（门店面板售罄/下发等）→ 重读食客端 context，
+          // 否则 resolveDishesForStore 用过期 settings，卖态与真实不一致
+          if (payload && (payload as any).storeSettingsChanged) {
+            invalidateDishStoreCache();
+            void loadDishStoreContext(truck.id).then((c) => setStoreCtx(c)).catch(() => {});
+          }
         }
       }
       if (e.domain === 'truck' && e.payload) {
