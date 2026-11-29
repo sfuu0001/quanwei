@@ -101,7 +101,7 @@ import { PaymentVoucher } from './types/payment';
 import { FilterOptions, INITIAL_FILTER_OPTIONS } from './types/filter';
 import { UtensilsCrossed, RefreshCw, FilterX, CheckSquare, Square, Smartphone } from 'lucide-react';
 import { FlyingCartProvider } from './utils/FlyingCartContext';
-import { ToastProvider, useToast } from './components/ui/ToastContext';
+import { ToastProvider, useToast, ToastSurface } from './components/ui/ToastContext';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { DishSkeletonGrid } from './components/ui/DishSkeletonGrid';
 import { safeGetStorage, safeSetStorage } from './utils/safeStorage';
@@ -4569,6 +4569,7 @@ function MainAppContent() {
           className={`w-full min-h-screen ${currentRole === 'merchant' ? 'block' : 'hidden'}`}
           style={{ display: currentRole === 'merchant' ? 'block' : 'none' }}
         >
+          <ToastSurface position="float" />
           <Suspense fallback={RoleViewFallback}>
             <MerchantSystemView
               dishes={dishes}
@@ -4621,6 +4622,7 @@ function MainAppContent() {
           className={`w-full min-h-screen ${currentRole === 'rider' ? 'block' : 'hidden'}`}
           style={{ display: currentRole === 'rider' ? 'block' : 'none' }}
         >
+          <ToastSurface position="float" />
           <Suspense fallback={RoleViewFallback}>
             <RiderSystemView
               orders={orders}
@@ -4654,6 +4656,7 @@ function MainAppContent() {
           className={`min-h-screen bg-[#fcfcfb] text-[#111827] flex flex-col antialiased ${currentRole === 'platform' ? 'flex' : 'hidden'}`}
           style={{ display: currentRole === 'platform' ? 'flex' : 'none' }}
         >
+          <ToastSurface position="float" />
           <Header
             cartCount={totalCartCount}
             onOpenCart={() => navigateTo('cart')}
@@ -4718,6 +4721,10 @@ function MainAppContent() {
         <div 
           className="absolute inset-0 w-full text-[#121212] flex flex-col bg-white selection:bg-black selection:text-white font-sans antialiased overflow-hidden"
         >
+          {/* 【2026-11-29 toast 内嵌置顶槽位】与底部导航栏同级的布局组件：
+              toast 出现时在最顶部平滑展开（推挤内容）、2 秒后收起，任何界面始终置顶 */}
+          <ToastSurface position="embedded" />
+
           {/* 手机端横向滑动快速切换按钮浮动反馈 HUD */}
           <SwipeGestureIndicator feedback={swipeFeedback} />
 

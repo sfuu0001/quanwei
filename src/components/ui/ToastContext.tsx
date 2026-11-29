@@ -29,6 +29,16 @@ interface ToastContextType {
   warning: (title: string, description?: string, action?: ToastAction) => void;
   info: (title: string, description?: string, action?: ToastAction) => void;
   dismissAll: () => void;
+  /** 当前可见 toast 列表（ToastSurface 渲染用） */
+  toasts: ToastMessage[];
+  /** 正在播放退出动画的 id 集合 */
+  exitingIds: Set<string>;
+  /** 手动关闭单条（触发退出动画） */
+  dismiss: (id: string) => void;
+  /** hover 暂停自动关闭计时 */
+  pauseToast: (id: string) => void;
+  /** hover 离开恢复计时 */
+  resumeToast: (id: string, duration?: number) => void;
 }
 
 const ToastContext = createContext<ToastContextType | null>(null);
@@ -47,10 +57,11 @@ const TOAST_DURATION = 2000;
 const EXIT_ANIM_MS = 220;
 
 /**
- * 【2026-11-29 内嵌式顶部通知条】替代原「独立弹窗」式浮层：
- * - 容器 fixed 贴 Header 下缘、全宽横幅（非居中小卡浮层），视觉上内嵌在页面顶部
- * - 顶部滑入 → 2 秒自动滑出关闭；hover 暂停计时（移动端无 hover 不影响）
- * - 进度条/滑入/滑出动画在本文件内定义（原 toast-slide-enter 等类从未在 CSS 定义过）
+ * Toast 状态 Provider —— 只管状态与动作，**不渲染 UI**。
+ * 渲染由 <ToastSurface /> 决定：
+ *   · position="embedded"：文档流置顶槽位（食客端，与底部导航栏同级的布局组件，
+ *     出现时平滑推挤内容、消失时收起 —— 用户指定「不要悬浮，和底部导航栏一样始终置顶」）
+ *   · position="float"：fixed 顶部居中小卡浮层（商家端/骑手端/平台端兜底，不破坏其滚动布局）
  */
 export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -68,7 +79,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   /** 先播放退出动画，动画结束后真正从列表移除 */
-  const removeToast = useCallback((id: string) => {
+  const dismiss = useCallback((id: string) => {
     clearTimer(id);
     const pendingExit = exitTimerMapRef.current.get(id);
     if (pendingExit) return; // 已在退出流程中
@@ -93,11 +104,11 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     clearTimer(id);
     if (duration > 0) {
       const timer = setTimeout(() => {
-        removeToast(id);
+        dismiss(id);
       }, duration);
       timerMapRef.current.set(id, timer);
     }
-  }, [clearTimer, removeToast]);
+  }, [clearTimer, dismiss]);
 
   const showToast = useCallback(
     (input: ToastInput) => {
@@ -189,114 +200,188 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   return (
-    <ToastContext.Provider value={{ showToast, success, error, warning, info, dismissAll }}>
-      {/* 内嵌式通知条动画（原 toast-slide-enter/toast-progress-bar 类从未在 CSS 定义，此处补齐） */}
-      <style>{`
-        @keyframes toastBannerIn {
-          from { opacity: 0; transform: translateY(-16px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes toastBannerOut {
-          from { opacity: 1; transform: translateY(0); }
-          to { opacity: 0; transform: translateY(-14px); }
-        }
-        @keyframes toastBannerProgress {
-          from { transform: scaleX(1); }
-          to { transform: scaleX(0); }
-        }
-        .toast-banner-enter { animation: toastBannerIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
-        .toast-banner-exit { animation: toastBannerOut 0.22s ease-in both; }
-        .toast-progress-bar {
-          transform-origin: left;
-          animation: toastBannerProgress linear forwards;
-          animation-duration: var(--toast-duration, 2000ms);
-        }
-      `}</style>
-
+    <ToastContext.Provider
+      value={{
+        showToast, success, error, warning, info, dismissAll,
+        toasts, exitingIds, dismiss, pauseToast, resumeToast
+      }}
+    >
       {children}
+    </ToastContext.Provider>
+  );
+};
 
-      {toasts.length > 0 && (
-        <div
-          aria-live="polite"
-          aria-label="操作反馈提示"
-          className="fixed top-[53px] left-0 right-0 z-[60] pointer-events-none"
-        >
-          {toasts.map((item) => {
-            const Icon =
-              item.type === 'success'
-                ? CheckCircle2
-                : item.type === 'warning'
-                  ? AlertTriangle
-                  : item.type === 'error'
-                    ? XCircle
-                    : Info;
-            const iconTone =
-              item.type === 'success'
-                ? 'text-[#2b593f]'
-                : item.type === 'warning'
-                  ? 'text-[#a85b00]'
-                  : item.type === 'error'
-                    ? 'text-[#a01616]'
-                    : 'text-[#141413]';
-            const barTone =
-              item.type === 'success'
-                ? 'bg-[#4d7a45]'
-                : item.type === 'warning'
-                  ? 'bg-[#c26d00]'
-                  : item.type === 'error'
-                    ? 'bg-[#ba1a1a]'
-                    : 'bg-[#141413]';
-            const isExiting = exitingIds.has(item.id);
+/** 动画样式（滑入/滑出/进度条），随 ToastSurface 一起挂载 */
+const ToastBannerStyle: React.FC = () => (
+  <style>{`
+    @keyframes toastBannerIn {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes toastBannerOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-14px); }
+    }
+    @keyframes toastBannerProgress {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+    .toast-banner-enter { animation: toastBannerIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .toast-banner-exit { animation: toastBannerOut 0.22s ease-in both; }
+    .toast-progress-bar {
+      transform-origin: left;
+      animation: toastBannerProgress linear forwards;
+      animation-duration: var(--toast-duration, 2000ms);
+    }
+  `}</style>
+);
 
-            return (
-              <div
-                key={item.id}
-                role="status"
-                onMouseEnter={() => !isExiting && pauseToast(item.id)}
-                onMouseLeave={() => !isExiting && resumeToast(item.id, TOAST_DURATION)}
-                style={{ '--toast-duration': `${item.duration ?? TOAST_DURATION}ms` } as React.CSSProperties}
-                className={`pointer-events-auto relative overflow-hidden bg-white/95 backdrop-blur-xl border-b border-black/[0.08] px-3.5 py-2 flex items-start gap-2.5 ${isExiting ? 'toast-banner-exit' : 'toast-banner-enter'}`}
-              >
-                <Icon className={`w-4 h-4 shrink-0 mt-0.5 ${iconTone}`} />
-                <div className="min-w-0 flex-1">
-                  <div className="text-xs font-extrabold text-[#141413] leading-snug">
-                    {item.title}
-                  </div>
-                  {item.description && (
-                    <div className="text-[11px] text-[#8A9096] leading-snug mt-0.5">
-                      {item.description}
-                    </div>
-                  )}
-                  {item.action && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        item.action?.onClick();
-                        removeToast(item.id);
-                      }}
-                      className="mt-1.5 text-[11px] font-black text-[#244c35] hover:text-[#1f4230] cursor-pointer"
-                    >
-                      {item.action.label}
-                    </button>
-                  )}
+/** 单条横幅渲染（embedded / float 共用） */
+const ToastBannerList: React.FC<{
+  toasts: ToastMessage[];
+  exitingIds: Set<string>;
+  dismiss: (id: string) => void;
+  pauseToast: (id: string) => void;
+  resumeToast: (id: string, duration?: number) => void;
+}> = ({ toasts, exitingIds, dismiss, pauseToast, resumeToast }) => {
+  return (
+    <>
+      {toasts.map((item) => {
+        const Icon =
+          item.type === 'success'
+            ? CheckCircle2
+            : item.type === 'warning'
+              ? AlertTriangle
+              : item.type === 'error'
+                ? XCircle
+                : Info;
+        const iconTone =
+          item.type === 'success'
+            ? 'text-[#2b593f]'
+            : item.type === 'warning'
+              ? 'text-[#a85b00]'
+              : item.type === 'error'
+                ? 'text-[#a01616]'
+                : 'text-[#141413]';
+        const barTone =
+          item.type === 'success'
+            ? 'bg-[#4d7a45]'
+            : item.type === 'warning'
+              ? 'bg-[#c26d00]'
+              : item.type === 'error'
+                ? 'bg-[#ba1a1a]'
+                : 'bg-[#141413]';
+        const isExiting = exitingIds.has(item.id);
+
+        return (
+          <div
+            key={item.id}
+            role="status"
+            onMouseEnter={() => !isExiting && pauseToast(item.id)}
+            onMouseLeave={() => !isExiting && resumeToast(item.id, TOAST_DURATION)}
+            style={{ '--toast-duration': `${item.duration ?? TOAST_DURATION}ms` } as React.CSSProperties}
+            className={`pointer-events-auto relative overflow-hidden bg-white/95 backdrop-blur-xl border-b border-black/[0.08] px-3.5 py-2 flex items-start gap-2.5 ${isExiting ? 'toast-banner-exit' : 'toast-banner-enter'}`}
+          >
+            <Icon className={`w-4 h-4 shrink-0 mt-0.5 ${iconTone}`} />
+            <div className="min-w-0 flex-1">
+              <div className="text-xs font-extrabold text-[#141413] leading-snug">
+                {item.title}
+              </div>
+              {item.description && (
+                <div className="text-[11px] text-[#8A9096] leading-snug mt-0.5">
+                  {item.description}
                 </div>
+              )}
+              {item.action && (
                 <button
                   type="button"
-                  onClick={() => removeToast(item.id)}
-                  aria-label="关闭提示"
-                  className="w-6 h-6 rounded-lg hover:bg-black/[0.05] text-[#A8A6A1] hover:text-[#141413] flex items-center justify-center shrink-0 tap-feedback cursor-pointer"
+                  onClick={() => {
+                    item.action?.onClick();
+                    dismiss(item.id);
+                  }}
+                  className="mt-1.5 text-[11px] font-black text-[#244c35] hover:text-[#1f4230] cursor-pointer"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  {item.action.label}
                 </button>
-                <span
-                  aria-hidden="true"
-                  className={`toast-progress-bar absolute left-0 right-0 bottom-0 h-[2px] ${barTone}`}
-                />
-              </div>
-            );
-          })}
-        </div>
-      )}
-    </ToastContext.Provider>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => dismiss(item.id)}
+              aria-label="关闭提示"
+              className="w-6 h-6 rounded-lg hover:bg-black/[0.05] text-[#A8A6A1] hover:text-[#141413] flex items-center justify-center shrink-0 tap-feedback cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+            <span
+              aria-hidden="true"
+              className={`toast-progress-bar absolute left-0 right-0 bottom-0 h-[2px] ${barTone}`}
+            />
+          </div>
+        );
+      })}
+    </>
+  );
+};
+
+export interface ToastSurfaceProps {
+  /**
+   * embedded：文档流置顶槽位 —— 放进 flex 列容器最顶部（与底部导航栏同级），
+   *   出现时平滑展开推挤内容、消失时收起，任何界面始终置顶。
+   * float：fixed 顶部居中小卡浮层 —— 商家端/骑手端/平台端兜底（不破坏其滚动布局）。
+   */
+  position?: 'embedded' | 'float';
+}
+
+/**
+ * toast 渲染插槽。放在目标布局的固定槽位：
+ *   食客端：手机壳 flex 容器最顶部（Header 之上）→ <ToastSurface position="embedded" />
+ *   商家端/骑手端/平台端：角色根容器顶部 → <ToastSurface position="float" />
+ */
+export const ToastSurface: React.FC<ToastSurfaceProps> = ({ position = 'float' }) => {
+  const ctx = useContext(ToastContext);
+  if (!ctx) return null;
+  const { toasts, exitingIds, dismiss, pauseToast, resumeToast } = ctx;
+  const hasVisible = toasts.length > 0;
+
+  if (position === 'embedded') {
+    /* 文档流槽位：出现时 max-height 平滑展开（推挤下方内容），消失时收起 */
+    return (
+      <div
+        aria-live="polite"
+        aria-label="操作反馈提示"
+        className="w-full shrink-0 overflow-hidden transition-[max-height] duration-200 ease-out pointer-events-none relative z-[60]"
+        style={{ maxHeight: hasVisible ? 220 : 0 }}
+      >
+        <ToastBannerStyle />
+        <ToastBannerList
+          toasts={toasts}
+          exitingIds={exitingIds}
+          dismiss={dismiss}
+          pauseToast={pauseToast}
+          resumeToast={resumeToast}
+        />
+      </div>
+    );
+  }
+
+  /* float：商家端等保留轻量浮层（fixed 顶部居中小卡） */
+  return (
+    <>
+      {hasVisible && <ToastBannerStyle />}
+      <div
+        aria-live="polite"
+        aria-label="操作反馈提示"
+        className="fixed top-3 left-1/2 -translate-x-1/2 z-[120] w-[calc(100%-24px)] max-w-[404px] pointer-events-none space-y-2"
+      >
+        <ToastBannerList
+          toasts={toasts}
+          exitingIds={exitingIds}
+          dismiss={dismiss}
+          pauseToast={pauseToast}
+          resumeToast={resumeToast}
+        />
+      </div>
+    </>
   );
 };
