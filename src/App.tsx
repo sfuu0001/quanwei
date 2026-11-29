@@ -4778,6 +4778,7 @@ function MainAppContent() {
               isVIPActive={isVIPActive}
               diningMode={diningMode}
               onDiningModeChange={handleDiningModeChange}
+              onGoLanding={() => navigateTo('landing')}
               deliveryAddress={deliveryAddress}
               onChangeAddress={() => setIsAddressModalOpen(true)}
               currentRole={currentRole}

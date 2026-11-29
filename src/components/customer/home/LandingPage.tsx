@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ChevronDown, QrCode } from 'lucide-react';
+import { ChevronDown, QrCode, X } from 'lucide-react';
 import { HomeEntrySections, type HomeBusinessStatus, type HomeDiningModeAlias } from './HomeEntrySections';
 import './homeEntry.css';
 
@@ -46,11 +46,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-0.5 overflow-hidden">
           <div className={`w-full h-full bg-gradient-to-r from-obs-green via-obs-amber to-obs-green ${loading ? 'animate-loader-sweep' : ''}`} />
         </div>
-        <div className="relative min-w-0">
+        {/* 左侧占满剩余空间（flex-1），按钮 w-full 使 truncate 真正生效——
+            否则长车名按钮会溢出容器盖住右侧关闭按钮（实测遮挡） */}
+        <div className="relative min-w-0 flex-1">
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); setPickerOpen((o) => !o); }}
-            className="obs-btn-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm bg-obs-surface border border-obs-border text-xs font-semibold text-obs-ink hover:border-obs-ink/50 hover:bg-obs-bg min-w-0 cursor-pointer"
+            className="obs-btn-press inline-flex items-center gap-1.5 w-full px-2.5 py-1.5 rounded-sm bg-obs-surface border border-obs-border text-xs font-semibold text-obs-ink hover:border-obs-ink/50 hover:bg-obs-bg min-w-0 cursor-pointer"
           >
             <span className={`w-2 h-2 rounded-full shrink-0 ${businessStatus.isOpen ? 'bg-obs-green obs-live-dot' : 'bg-obs-muted'}`} />
             <span className="truncate">{liveLabel}{locLabel ? ` · ${locLabel}` : ''}</span>
@@ -80,6 +82,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           >
             <QrCode className="w-3.5 h-3.5" aria-hidden />
             <span>会员码</span>
+          </button>
+          {/* 【2026-11-29 界面关闭按钮】关闭入口页 → 直接进入点餐界面 */}
+          <button
+            type="button"
+            onClick={onEnterMenu}
+            title="关闭入口页 · 进入点餐"
+            className="obs-btn-press w-[30px] h-[30px] rounded-sm bg-obs-ink text-white flex items-center justify-center hover:bg-obs-ink/85 cursor-pointer shrink-0"
+          >
+            <X className="w-4 h-4" aria-hidden />
           </button>
         </div>
       </header>
