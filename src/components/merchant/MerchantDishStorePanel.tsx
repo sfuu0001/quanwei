@@ -118,12 +118,11 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
   showToast,
   onClose
 }) => {
-  // ---- 门店选项：按业务约定取 01/02/03 号车 ----
+  // ---- 门店选项：全部已配置餐车（2026-11-29 移除 01/02/03 硬编码，
+  //      否则 truck-04/05 与商家自建车无法在门店面板管理门店价/库存/售罄） ----
   const trucks = useMemo<TruckOption[]>(
     () =>
-      getAllTruckConfigs()
-        .filter((t) => ['truck-01', 'truck-02', 'truck-03'].includes(t.id))
-        .map((t) => ({ truckId: t.id, name: t.name, address: t.locationName })),
+      getAllTruckConfigs().map((t) => ({ truckId: t.id, name: t.name, address: t.locationName })),
     []
   );
   const activeTruckId =

@@ -22,6 +22,7 @@ import { INITIAL_STOCKTAKE_ITEMS, INITIAL_TRANSFERS } from '../../data/mockEnhan
 import { safeGetStorage, safeSetStorage } from '../../utils/safeStorage';
 import { businessTransactionEngine } from '../../utils/businessTransactionEngine';
 import { setAvailabilityOverride } from '../../utils/dishAvailability';
+import { getActiveTruckId } from '../../utils/businessStatusEngine';
 
 interface MerchantInventoryProps {
   showToast: (msg: string) => void;
@@ -95,7 +96,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
           item.name.includes(d.name)
       );
       matched.forEach((dish) => {
-        setAvailabilityOverride(dish.id, !nextStatus);
+        setAvailabilityOverride(dish.id, !nextStatus, getActiveTruckId());
       });
     }
 

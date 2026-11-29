@@ -17,6 +17,16 @@ import { DishItem } from '../types';
 
 const OVERRIDE_KEY = 'obsidian_dish_field_overrides';
 
+/** 2026-11-29 餐车隔离：键改为 `${truckId}::${dishId}`，兼容旧裸 dishId 读取 */
+function scopedKey(dishId: string, truckId?: string): string {
+  return truckId ? `${truckId}::${dishId}` : dishId;
+}
+function readScoped<T>(map: Record<string, T>, dishId: string, truckId?: string): T | undefined {
+  if (!truckId) return map[dishId];
+  const key = scopedKey(dishId, truckId);
+  return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : map[dishId];
+}
+
 export type DishFieldOverride = Partial<DishItem>;
 
 /**
@@ -44,14 +54,15 @@ export function getDishFieldOverrides(): Record<string, DishFieldOverride> {
 }
 
 /** 记录某道菜被商家改过的字段（增量合并，available 由 dishAvailability 独占，这里剥离） */
-export function setDishFieldOverride(dishId: string, fields: Partial<DishItem>): void {
+export function setDishFieldOverride(dishId: string, fields: Partial<DishItem>, truckId?: string): void {
   if (!dishId) return;
+  const key = scopedKey(dishId, truckId);
   const map = getDishFieldOverrides();
   const { id: _ignoreId, available: _ignoreAvail, ...restAll } = fields as any;
   const rest: Record<string, unknown> = { ...restAll };
   for (const k of IMAGE_OVERRIDE_FIELDS) delete rest[k]; // 图片字段不进覆盖层（见上注释）
-  const prev = map[dishId] || {};
-  map[dishId] = { ...prev, ...rest };
+  const prev = map[key] || {};
+  map[key] = { ...prev, ...rest };
   safeSetStorage(OVERRIDE_KEY, map);
 }
 
@@ -64,12 +75,12 @@ export function clearDishFieldOverride(dishId: string): void {
 }
 
 /** 在菜品读取时套用本地字段覆盖（本地商家修改始终优先于云端；图片字段永不覆盖，见顶部注释） */
-export function applyDishFieldOverrides(dishes: DishItem[]): DishItem[] {
+export function applyDishFieldOverrides(dishes: DishItem[], truckId?: string): DishItem[] {
   if (!dishes || dishes.length === 0) return dishes;
   const map = getDishFieldOverrides();
   if (!map || Object.keys(map).length === 0) return dishes;
   return dishes.map((d) => {
-    const ov = map[d.id];
+    const ov = readScoped(map, d.id, truckId);
     if (!ov) return d;
     // available 由 dishAvailability 覆盖层负责，图片字段由 bundle 映射/前端兜底负责，均不参与
     const { available: _ignore, ...restAll } = ov as any;

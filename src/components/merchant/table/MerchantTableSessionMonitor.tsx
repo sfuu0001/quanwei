@@ -31,11 +31,14 @@ import {
 } from '../../../utils/tableSessionEngine';
 import { reactiveSyncBus } from '../../../utils/reactiveSyncBus';
 import { useTableSessionUi } from '../../table/useTableSessionUi';
+import { getMerchantTables } from '../../../utils/tableStorage';
 
 interface MerchantTableSessionMonitorProps {
   showToast: (msg: string) => void;
   /** 打开版本追踪台（字段级退回入口） */
   onOpenVersionTracking?: () => void;
+  /** 【2026-11-29 隔离修复】当前管理餐车：会话/待批请求只显示本车桌台 */
+  truckId?: string;
 }
 
 const PRESENCE_DOT: Record<PresenceState, string> = {
@@ -61,7 +64,8 @@ const MERCHANT_GUARDIAN_ID = 'merchant_session_guardian';
 
 export function MerchantTableSessionMonitor({
   showToast,
-  onOpenVersionTracking
+  onOpenVersionTracking,
+  truckId
 }: MerchantTableSessionMonitorProps) {
   // 借用全局 Hook 的事件绑定（模块级单例，不影响顾客端状态）
   useTableSessionUi();
@@ -88,8 +92,25 @@ export function MerchantTableSessionMonitor({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const rows = useMemo(() => listSessionOverviews(), [now, expandedId]);
-  const pendingAll = useMemo(() => listPendingRequests(), [now, expandedId]);
+  /* 【2026-11-29 隔离修复】按当前餐车过滤会话/待批请求：通过 tableCode 关联
+     桌台物理态的 truckId，未标注归属的桌台仍显示（兼容旧数据）。 */
+  const tableTruckMap = useMemo(
+    () => new Map(getMerchantTables().map((t) => [t.code, t.truckId])),
+    [now]
+  );
+  const inCurrentTruck = (tableCode: string) => {
+    if (!truckId) return true;
+    const t = tableTruckMap.get(tableCode);
+    return !t || t === truckId;
+  };
+  const rows = useMemo(
+    () => listSessionOverviews().filter((r) => inCurrentTruck(r.tableCode)),
+    [now, expandedId, truckId, tableTruckMap]
+  );
+  const pendingAll = useMemo(
+    () => listPendingRequests().filter((r) => inCurrentTruck((r as any).tableCode || '')),
+    [now, expandedId, truckId, tableTruckMap]
+  );
 
   // 到期请求批量过期（商家端兜底；返回过期数>0 时刷新）
   useEffect(() => {

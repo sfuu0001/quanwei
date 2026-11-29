@@ -36,25 +36,31 @@ import { useMemo } from 'react';
 
 interface MerchantMemberCRMProps {
   showToast: (msg: string) => void;
+  /** 【2026-11-29 隔离修复】按餐车隔离会员档案与储值记录 */
+  truckId?: string;
 }
 
-export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast }) => {
+export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast, truckId }) => {
+  /* 按车分键；旧全局键作为首次迁移回退（保证历史会员不丢） */
+  const memberKey = truckId ? `obsidian_members_crm::${truckId}` : 'obsidian_members_crm';
+  const rechargeKey = truckId ? `obsidian_member_recharges::${truckId}` : 'obsidian_member_recharges';
+
   const [members, setMembers] = useState<MemberRecord[]>(() => {
-    const raw = localStorage.getItem('obsidian_members_crm');
+    const raw = localStorage.getItem(memberKey) || localStorage.getItem('obsidian_members_crm');
     return raw ? JSON.parse(raw) : INITIAL_MEMBERS;
   });
 
   const [recharges, setRecharges] = useState<MemberRechargeRecord[]>(() => {
-    const raw = localStorage.getItem('obsidian_member_recharges');
+    const raw = localStorage.getItem(rechargeKey) || localStorage.getItem('obsidian_member_recharges');
     return raw ? JSON.parse(raw) : INITIAL_MEMBER_RECHARGES;
   })
   // 【2026-11-09 实时同步】会员储值变更跨端热更新
   useDomainReload(['members'], () => {
-    const rawM = localStorage.getItem('obsidian_members_crm');
-    const rawR = localStorage.getItem('obsidian_member_recharges');
+    const rawM = localStorage.getItem(memberKey);
+    const rawR = localStorage.getItem(rechargeKey);
     try { if (rawM) setMembers(JSON.parse(rawM)); } catch { /* ignore */ }
     try { if (rawR) setRecharges(JSON.parse(rawR)); } catch { /* ignore */ }
-  });;
+  });
 
   const [activeTab, setActiveTab] = useState<'members' | 'recharges' | 'rules'>('members');
   // 时间区间筛选（充值记录 timestamp）
@@ -86,14 +92,14 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast 
     // 【2026-11-09 实时同步】会员数据变更跨端热更新
     try { publishDomainChange('members', { members: updated }); } catch {}
     setMembers(updated);
-    localStorage.setItem('obsidian_members_crm', JSON.stringify(updated));
+    localStorage.setItem(memberKey, JSON.stringify(updated));
   };
 
   const saveRecharges = (updated: MemberRechargeRecord[]) => {
     // 【2026-11-09 实时同步】会员数据变更跨端热更新
     try { publishDomainChange('members', { recharges: updated }); } catch {}
     setRecharges(updated);
-    localStorage.setItem('obsidian_member_recharges', JSON.stringify(updated));
+    localStorage.setItem(rechargeKey, JSON.stringify(updated));
   };
 
   const handleOpenRecharge = (member: MemberRecord) => {

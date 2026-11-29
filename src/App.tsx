@@ -369,7 +369,11 @@ function MainAppContent() {
     // 不再把 INITIAL_DISHES 演示菜单注入 state —— 否则云端拉取失败后演示菜会经差异上行推上云端并被上架。
     const raw = safeGetStorage<DishItem[]>('obsidian_truck_dishes', []);
     return applyAvailabilityOverrides(
-      applyDishFieldOverrides(ensureDishBarcodes(rematchAllDishImages(Array.isArray(raw) ? raw : [])))
+      applyDishFieldOverrides(
+        ensureDishBarcodes(rematchAllDishImages(Array.isArray(raw) ? raw : [])),
+        truck.id
+      ),
+      truck.id
     );
   });
 
@@ -377,13 +381,24 @@ function MainAppContent() {
   // 只作用于顾客端展示数据；商家端 dishes 状态与上行/落库逻辑保持原样。
   // 依赖 truck.id，切换门店后顾客端菜单、分类统计、搜索结果即时重算（购物车不重置）。
   const activeTruckId = truck.id;
-  const visibleDishes = useMemo(() => dishes.filter((d) => {
-    const scoped = !d.truckIds?.length || d.truckIds.includes(activeTruckId);
-    if (!scoped) return false;
-    // 门店私有菜只在本店可见；公共池/未标注的全局可见
-    if (d.pool === 'store') return d.ownerTruckId === activeTruckId;
-    return true;
-  }), [dishes, activeTruckId]);
+  /* 事件回调（subscribeDomainChange 空依赖）闭包捕获的 truck.id 会过时，
+     用 ref 始终读当前车，保证沽清覆盖层按车落地。 */
+  const activeTruckIdRef = useRef(activeTruckId);
+  activeTruckIdRef.current = activeTruckId;
+  const visibleDishes = useMemo(() => {
+    /* 【2026-11-29 隔离修复】切车后按当前车重套沽清/渠道覆盖：
+       dishes state 可能带着旧车的沽清结果（available=false），若直接沿用会让
+       旧车沽清「跟随」到新车（实测 truck-01 沽清后切 truck-02 仍下架）。
+       applyAvailabilityOverrides 对已应用结果是幂等的，可安全重算。 */
+    const scopedDishes = applyAvailabilityOverrides(dishes, activeTruckId);
+    return scopedDishes.filter((d) => {
+      const inTruck = !d.truckIds?.length || d.truckIds.includes(activeTruckId);
+      if (!inTruck) return false;
+      // 门店私有菜只在本店可见；公共池/未标注的全局可见
+      if (d.pool === 'store') return d.ownerTruckId === activeTruckId;
+      return true;
+    });
+  }, [dishes, activeTruckId]);
 
   // 【2026-11-18 多店】门店维度的价格/售罄/库存/联动解析：顾客端一切菜单消费都读 storeDishes。
   const [storeCtx, setStoreCtx] = useState<{ settings: any[]; links: any[]; allSoldOutTriggers: Set<string> }>({
@@ -450,7 +465,7 @@ function MainAppContent() {
           // 菜品「主数据」：改价/改名/换图/改分类 → 整表落地后再套覆盖层
           const nextDishes = mergeRemoteDishes(payload);
           if (nextDishes) {
-            const applied = applyAvailabilityOverrides(nextDishes);
+            const applied = applyAvailabilityOverrides(nextDishes, activeTruckIdRef.current);
             // 关键：把「刚应用的远端内容」记为已广播签名，避免本端 setDishes 后
             // effect 再把它广播回去（否则两个端会互相回声，各多播一次）
             lastMenuSigRef.current = menuSignatureOf(applied);
@@ -459,7 +474,7 @@ function MainAppContent() {
         } else {
           // 覆盖层增量：沽清 / 渠道开关 / 上架
           if (payload) mergeRemoteOverrides(payload);
-          setDishes((prev) => applyAvailabilityOverrides(prev));
+          setDishes((prev) => applyAvailabilityOverrides(prev, activeTruckIdRef.current));
         }
       }
       if (e.domain === 'truck' && e.payload) {
@@ -1050,7 +1065,7 @@ function MainAppContent() {
             price: payload.newPrice !== undefined ? payload.newPrice : d.price
           };
         });
-        safeSetStorage('obsidian_truck_dishes', applyDishFieldOverrides(mapped));
+        safeSetStorage('obsidian_truck_dishes', applyDishFieldOverrides(mapped, activeTruckIdRef.current));
         return mapped;
       });
     });
@@ -1512,7 +1527,8 @@ function MainAppContent() {
         if (res.rows.length > 0) {
           setDishes(
             applyAvailabilityOverrides(
-              applyDishFieldOverrides(rematchAllDishImages(ensureDishBarcodes(res.rows)))
+              applyDishFieldOverrides(rematchAllDishImages(ensureDishBarcodes(res.rows)), activeTruckIdRef.current),
+              activeTruckIdRef.current
             )
           );
           // 云端内容即基线：记入快照，后续只推真正变化的菜品
@@ -1541,7 +1557,7 @@ function MainAppContent() {
       .then((res) => {
         if (!isMounted) return;
         if (res.success && res.fromCloud && res.dishes && res.dishes.length > 0) {
-          setDishes(applyDishFieldOverrides(applyAvailabilityOverrides(res.dishes)));
+          setDishes(applyDishFieldOverrides(applyAvailabilityOverrides(res.dishes, activeTruckIdRef.current), activeTruckIdRef.current));
         }
       })
       .catch((err) => {
@@ -1757,7 +1773,7 @@ function MainAppContent() {
             setCart((prev) => mergeCartItems(prev, event.data as CartItem[]));
           }
         } else if (event.type === 'DISHES_CHANGED' && event.data && Array.isArray(event.data)) {
-          setDishes(applyDishFieldOverrides(applyAvailabilityOverrides(event.data)));
+          setDishes(applyDishFieldOverrides(applyAvailabilityOverrides(event.data, activeTruckIdRef.current), activeTruckIdRef.current));
         } else if (event.type === 'OUTBOX_DRAINED') {
           fetchOrdersFromCloud().then((res) => {
             if (res.orders && res.orders.length > 0 && isMounted) {
@@ -1778,7 +1794,7 @@ function MainAppContent() {
           if (e.key === 'obsidian_truck_dishes') {
             const parsed = JSON.parse(e.newValue);
             if (Array.isArray(parsed) && parsed.length > 0) {
-              setDishes(applyAvailabilityOverrides(applyDishFieldOverrides(rematchAllDishImages(ensureDishBarcodes(parsed)))));
+              setDishes(applyAvailabilityOverrides(applyDishFieldOverrides(rematchAllDishImages(ensureDishBarcodes(parsed)), activeTruckIdRef.current), activeTruckIdRef.current));
             }
           } else if (e.key === 'obsidian_truck_info') {
             const parsed = JSON.parse(e.newValue);
@@ -1899,7 +1915,7 @@ function MainAppContent() {
     const changedIds = Object.keys(changed);
     if (changedIds.length === 0) return;
 
-    changedIds.forEach((id) => setAvailabilityOverride(id, changed[id]));
+    changedIds.forEach((id) => setAvailabilityOverride(id, changed[id], activeTruckIdRef.current));
     try {
       publishDomainChange('dishes', { availability: changed });
     } catch {
@@ -1935,7 +1951,7 @@ function MainAppContent() {
     try {
       const res = await pullDishes();
       if (!res.ok || res.rows.length === 0) return;
-      setDishes(applyAvailabilityOverrides(res.rows));
+      setDishes(applyAvailabilityOverrides(res.rows, activeTruckIdRef.current));
       try { console.info(`[realtime] 云端对账完成(${reason})：${res.rows.length} 道菜品`); } catch { /* ignore */ }
     } catch { /* 静默：下一周期再试 */ }
   }, []);
@@ -1994,7 +2010,11 @@ function MainAppContent() {
         const fresh = safeGetStorage<DishItem[]>('obsidian_truck_dishes', []);
         setDishes(
           applyAvailabilityOverrides(
-            applyDishFieldOverrides(rematchAllDishImages(ensureDishBarcodes(Array.isArray(fresh) ? fresh : [])))
+            applyDishFieldOverrides(
+              rematchAllDishImages(ensureDishBarcodes(Array.isArray(fresh) ? fresh : [])),
+              activeTruckIdRef.current
+            ),
+            activeTruckIdRef.current
           )
         );
       }
@@ -2010,11 +2030,19 @@ function MainAppContent() {
     const handleDishesUpdated = (e: Event) => {
       const detail = (e as CustomEvent<DishItem[]>).detail;
       if (Array.isArray(detail) && detail.length > 0) {
-        setDishes(applyDishFieldOverrides(applyAvailabilityOverrides(rematchAllDishImages(detail))));
+        setDishes(applyDishFieldOverrides(applyAvailabilityOverrides(rematchAllDishImages(detail), activeTruckIdRef.current), activeTruckIdRef.current));
       } else {
         // 【2026-11-20 菜品污染修复】兜底改空数组，不再注入演示菜
         const fresh = safeGetStorage<DishItem[]>('obsidian_truck_dishes', []);
-        setDishes(applyDishFieldOverrides(applyAvailabilityOverrides(rematchAllDishImages(Array.isArray(fresh) ? fresh : []))));
+        setDishes(
+          applyDishFieldOverrides(
+            applyAvailabilityOverrides(
+              rematchAllDishImages(Array.isArray(fresh) ? fresh : []),
+              activeTruckIdRef.current
+            ),
+            activeTruckIdRef.current
+          )
+        );
       }
     };
     const handleOrdersUpdated = (e: Event) => {
@@ -2260,7 +2288,7 @@ function MainAppContent() {
     fetchDishesFromCloud().then((res) => {
       setIsLoadingMenu(false);
       if (res.success && res.fromCloud && res.dishes.length > 0) {
-        setDishes(applyDishFieldOverrides(applyAvailabilityOverrides(res.dishes)));
+        setDishes(applyDishFieldOverrides(applyAvailabilityOverrides(res.dishes, activeTruckIdRef.current), activeTruckIdRef.current));
         toast.success('菜单已从腾讯云同步至最新', '餐车实时库存与促销状态已刷新');
       } else {
         toast.success('菜单已同步至最新', '餐车实时库存与促销状态已刷新');
@@ -2864,7 +2892,7 @@ function MainAppContent() {
     const set = new Set<string>();
     for (const d of storeDishes) {
       if (d.linkedHidden) continue;
-      if (!isDishAvailableInChannel(d, diningMode)) continue;
+      if (!isDishAvailableInChannel(d, diningMode, activeTruckId)) continue;
       if (d.category) set.add(d.category);
       if (d.isPopular) set.add('popular');
     }
@@ -2900,7 +2928,7 @@ function MainAppContent() {
       const matchingDishes = storeDishes.filter((dish) => {
         // 【2026-11-18 多店】联动规则要求隐藏的菜品，顾客端列表不渲染
         if (dish.linkedHidden) return false;
-        const isAvailableInCurrentMode = isDishAvailableInChannel(dish, diningMode);
+        const isAvailableInCurrentMode = isDishAvailableInChannel(dish, diningMode, activeTruckId);
         if (!isAvailableInCurrentMode) return false;
 
         // Category match
@@ -2990,7 +3018,7 @@ function MainAppContent() {
 
   // Category counts (front-end customer menu)
   const categoryCounts = useMemo(() => {
-    const availableList = storeDishes.filter((d) => isDishAvailableInChannel(d, diningMode));
+    const availableList = storeDishes.filter((d) => isDishAvailableInChannel(d, diningMode, activeTruckId));
     return {
       all: availableList.length,
       popular: availableList.filter((d) => d.isPopular).length,
@@ -3009,7 +3037,7 @@ function MainAppContent() {
   const subCategoryCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     storeDishes.forEach((d) => {
-      if (isDishAvailableInChannel(d, diningMode) && d.subCategory) {
+      if (isDishAvailableInChannel(d, diningMode, activeTruckId) && d.subCategory) {
         counts[d.subCategory] = (counts[d.subCategory] || 0) + 1;
       }
     });

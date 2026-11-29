@@ -568,6 +568,9 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
     setSelectedTruckId(truckId);
     globalFranchiseEngine.switchTruck(truckId);
     safeSetStorage('obsidian_merchant_selected_truck', truckId);
+    /* 【2026-11-29 隔离修复】双键同步：头部切车后 GPS/餐车配置/G merchant 模块读的是
+       obsidian_active_truck_id，不同步会导致配置落到旧车（审计 P1 #7） */
+    safeSetStorage('obsidian_active_truck_id', truckId);
     const target = allMerchantTruckConfigs.find((t) => t.truckId === truckId);
     showToast(`已切换管理作用域至: 【${target?.truckName || truckId}】`);
   };
@@ -1337,12 +1340,12 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
           customSummary: `菜品【${oldDish.name}】状态切换为：${!oldDish.available ? '恢复上架供应' : '下架/沽清'}`
         });
         const nextAvail = !oldDish.available;
-        setAvailabilityOverride(dishId, nextAvail);
+        setAvailabilityOverride(dishId, nextAvail, selectedTruckId);
         setChannelOverride(dishId, {
           delivery: nextAvail,
           dineIn: nextAvail,
           pickup: nextAvail
-        });
+        }, selectedTruckId);
       }
       onUpdateDishes((prev) =>
         prev.map((d) => (d.id === dishId ? { ...d, available: !d.available } : d))
@@ -1378,12 +1381,12 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
       customSummary: `【档口沽清矩阵】菜品【${target.name}】状态切换为：${soldOut ? '全渠道沽清' : '恢复上架供应'}`
     });
 
-    setAvailabilityOverride(dishId, nextAvail);
+    setAvailabilityOverride(dishId, nextAvail, selectedTruckId);
     setChannelOverride(dishId, {
       delivery: nextAvail,
       dineIn: nextAvail,
       pickup: nextAvail
-    });
+    }, selectedTruckId);
     onUpdateDishes((prev) => prev.map((d) => (d.id === dishId ? { ...d, available: nextAvail } : d)));
   };
 
@@ -1425,11 +1428,11 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
           afterData: updatedDish
         });
         if (typeof updatedDish.available === 'boolean') {
-          setAvailabilityOverride(updatedDish.id, updatedDish.available);
+          setAvailabilityOverride(updatedDish.id, updatedDish.available, selectedTruckId);
         }
         // 种下「字段级」本地覆盖：名称/价格/描述/图片/分类/规格/排序等商家改动，
         // 刷新后不会被 fetchDishesFromCloud 的云端覆盖冲掉
-        setDishFieldOverride(updatedDish.id, updatedDish);
+        setDishFieldOverride(updatedDish.id, updatedDish, selectedTruckId);
       }
       onUpdateDishes((prev) =>
         prev.map((d) => (d.id === updatedDish.id ? updatedDish : d))
@@ -1480,7 +1483,13 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
         cookingStyleOptions: newDish.cookingStyleOptions,
         craftStandardNote: newDish.craftStandardNote,
         customTags: newDish.customTags,
-        isCloned: newDish.isCloned
+        isCloned: newDish.isCloned,
+        /* 【2026-11-29 隔离修复】保留菜品归属：此前父组件重建 fullDish 时丢弃
+           pool/ownerTruckId/truckIds，导致新菜变成全车队可见（审计 P1 #2）。
+           总部公共池菜保持 public，其余归属当前餐车。 */
+        pool: newDish.pool || 'store',
+        ownerTruckId: newDish.pool === 'public' ? undefined : (newDish.ownerTruckId || selectedTruckId),
+        truckIds: newDish.truckIds || (newDish.pool === 'public' ? undefined : [selectedTruckId])
       };
 
       globalVersionEngine.recordDataMutation({
@@ -1875,6 +1884,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
             {/* T3：桌台会话监测台（L1/L2/L3 三层下钻 + 商家兜底队列） */}
             <MerchantTableSessionMonitor
               showToast={showToast}
+              truckId={selectedTruckId}
               onOpenVersionTracking={() => setActiveTab('version_tracking')}
             />
             {/* T3：桌码管理（轮换/启停/打印） */}
@@ -2084,6 +2094,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
         {activeTab === 'members' && (
           <MerchantMemberCRM
             showToast={showToast}
+            truckId={selectedTruckId}
           />
         )}
 

@@ -17,6 +17,19 @@ import { DOMAIN_CLOUD_ENABLED } from './domainCloudSync';
 const OVERRIDE_KEY = 'obsidian_dish_availability_overrides';
 const CHANNEL_OVERRIDE_KEY = 'obsidian_dish_channel_overrides';
 
+/**
+ * 2026-11-29 餐车隔离修复：覆盖层键由裸 dishId 改为 `${truckId}::${dishId}`。
+ * 读取时兼容旧键（裸 dishId）作为回退，保证历史沽清不丢失；写入只写新键。
+ */
+function scopedKey(dishId: string, truckId?: string): string {
+  return truckId ? `${truckId}::${dishId}` : dishId;
+}
+function readScoped<T>(map: Record<string, T>, dishId: string, truckId?: string): T | undefined {
+  if (!truckId) return map[dishId];
+  const key = scopedKey(dishId, truckId);
+  return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : map[dishId];
+}
+
 export type AvailabilityOverrideMap = Record<string, boolean>;
 
 export interface DishChannelStatus {
@@ -44,13 +57,15 @@ export function getAvailabilityOverrides(): AvailabilityOverrideMap {
   return safeGetStorage<AvailabilityOverrideMap>(OVERRIDE_KEY, {});
 }
 
-export function setAvailabilityOverride(dishId: string, available: boolean): void {
+export function setAvailabilityOverride(dishId: string, available: boolean, truckId?: string): void {
   if (!dishId) return;
+  const key = scopedKey(dishId, truckId);
   const map = getAvailabilityOverrides();
-  map[dishId] = available;
+  map[key] = available;
   safeSetStorage(OVERRIDE_KEY, map);
   // 【2026-11-09】实时同步：带上增量，跨设备端才能落地（对方本地没有这份覆盖层）
-  publishDomainChange('dishes', { availability: { [dishId]: available } });
+  // 【2026-11-29】增量键按车隔离，并带 truckId 供接收端按车落地
+  publishDomainChange('dishes', { availability: { [key]: available }, truckId, scope: 'availability' });
   // 【2026-11-19】沽清持久化：专用增量 PATCH 写云端 dishes 表。
   // 根治「纯净浏览器游客端沽清状态回退」：此前沽清只存本设备覆盖层 + 广播事件（事件不落盘），
   // 新设备冷启动收不到历史事件、覆盖层为空 → 菜品回退到在售。
@@ -333,7 +348,7 @@ export function getAvailabilitySyncDiagnostics(): AvailabilitySyncDiagnostics {
   };
 }
 
-export function getChannelOverrides(): Record<string, DishChannelStatus> {
+export function getChannelOverrides(_truckId?: string): Record<string, DishChannelStatus> {
   // 2026-11-19 修复「纯净浏览器沽清回退」：本地无渠道覆盖存储时返回空映射（回退云端 available），
   // 不再返回 DEFAULT_CHANNEL_OVERRIDES —— 旧默认值会把 12 个招牌菜（dish-1~8/dish-pos-1~4）
   // 强制救活为在售，无视商家沽清与云端沽清状态，导致纯净环境打开食客端时菜单回退。
@@ -342,44 +357,51 @@ export function getChannelOverrides(): Record<string, DishChannelStatus> {
   return stored && typeof stored === 'object' ? stored : {};
 }
 
-export function setChannelOverride(dishId: string, status: DishChannelStatus): void {
+export function setChannelOverride(dishId: string, status: DishChannelStatus, truckId?: string): void {
   if (!dishId) return;
+  const key = scopedKey(dishId, truckId);
   const map = getChannelOverrides();
-  map[dishId] = status;
+  map[key] = status;
   safeSetStorage(CHANNEL_OVERRIDE_KEY, map);
 
   // 保持全局 available 同步：只要任意渠道开启即为全局在售
   const isAnyActive = status.delivery || status.dineIn || status.pickup;
   const availMap = getAvailabilityOverrides();
-  availMap[dishId] = isAnyActive;
+  availMap[key] = isAnyActive;
   safeSetStorage(OVERRIDE_KEY, availMap);
+
+  // 同步写云端：此前渠道开关不写云端 available，导致「恢复上架后新设备仍显示售罄」
+  queueCloudAvailabilityPatch(dishId, isAnyActive);
 
   // 【2026-11-09 修复】单条渠道开关（堂食/外卖/自提）也必须带 **channel 增量**。
   // 原实现只走 setAvailabilityOverride，广播里只有 availability —— 但顾客端判「堂食可不可售」
   // 读的是 CHANNEL_OVERRIDE_KEY，跨设备端拿不到这份数据，表现为「商家开了堂食，顾客端没反应」。
   publishDomainChange('dishes', {
-    availability: { [dishId]: isAnyActive },
-    channel: { [dishId]: status },
+    availability: { [key]: isAnyActive },
+    channel: { [key]: status },
+    truckId,
+    scope: 'channel'
   });
 }
 
-export function setChannelOverridesBulk(overrides: Record<string, DishChannelStatus>): void {
+export function setChannelOverridesBulk(overrides: Record<string, DishChannelStatus>, truckId?: string): void {
   const map = getChannelOverrides();
   const availMap = getAvailabilityOverrides();
+  const avDelta: AvailabilityOverrideMap = {};
+  const chDelta: Record<string, DishChannelStatus> = {};
   for (const [id, status] of Object.entries(overrides)) {
-    map[id] = status;
-    availMap[id] = status.delivery || status.dineIn || status.pickup;
+    const key = scopedKey(id, truckId);
+    map[key] = status;
+    const isAnyActive = status.delivery || status.dineIn || status.pickup;
+    availMap[key] = isAnyActive;
+    queueCloudAvailabilityPatch(id, isAnyActive);
+    avDelta[key] = isAnyActive;
+    chDelta[key] = status;
   }
   safeSetStorage(CHANNEL_OVERRIDE_KEY, map);
   safeSetStorage(OVERRIDE_KEY, availMap);
   // 【2026-11-09】实时同步：批量操作带上完整增量，其它标签页/设备一次落地
-  const avDelta: AvailabilityOverrideMap = {};
-  const chDelta: Record<string, DishChannelStatus> = {};
-  for (const [id, st] of Object.entries(overrides)) {
-    avDelta[id] = st.delivery || st.dineIn || st.pickup;
-    chDelta[id] = st;
-  }
-  publishDomainChange('dishes', { availability: avDelta, channel: chDelta });
+  publishDomainChange('dishes', { availability: avDelta, channel: chDelta, truckId, scope: 'channel-bulk' });
 }
 
 /**
@@ -387,11 +409,16 @@ export function setChannelOverridesBulk(overrides: Record<string, DishChannelSta
  */
 export function isDishAvailableInChannel(
   dish: { id: string; available?: boolean; orderType?: string },
-  channel?: 'delivery' | 'dine_in' | 'pickup' | 'all' | string
+  channel?: 'delivery' | 'dine_in' | 'pickup' | 'all' | string,
+  truckId?: string
 ): boolean {
   if (!dish) return false;
+  /* 【2026-11-29 P0 修复】全局沽清一票否决：渠道覆盖只能「收窄」渠道，
+     不能把已沽清（available=false）的菜救活——此前 override 分支直接 return，
+     完全跳过 dish.available 判定，导致沽清后食客端仍能点、能下单。 */
+  if (dish.available === false) return false;
   const channelMap = getChannelOverrides();
-  const override = channelMap[dish.id];
+  const override = readScoped(channelMap, dish.id, truckId);
 
   if (override) {
     if (channel === 'delivery') return Boolean(override.delivery);
@@ -401,7 +428,6 @@ export function isDishAvailableInChannel(
   }
 
   // 若无渠道覆盖，按 dish 自身属性回退
-  if (dish.available === false) return false;
   if (channel === 'delivery' && dish.orderType === 'dine_in') return false;
   if (channel === 'dine_in' && dish.orderType === 'delivery') return false;
   return true;
@@ -409,7 +435,8 @@ export function isDishAvailableInChannel(
 
 /** 把本地「沽清 / 上架」及渠道覆盖套用到菜品列表上（本地修改优先于云端）。 */
 export function applyAvailabilityOverrides<T extends { id: string; available?: boolean }>(
-  dishes: T[]
+  dishes: T[],
+  truckId?: string
 ): T[] {
   if (!dishes || dishes.length === 0) return dishes;
   const map = getAvailabilityOverrides();
@@ -417,17 +444,29 @@ export function applyAvailabilityOverrides<T extends { id: string; available?: b
 
   let changed = false;
   const next = dishes.map((d) => {
-    let targetAvail = d.available;
-    if (channelMap[d.id]) {
-      const ch = channelMap[d.id];
-      targetAvail = ch.delivery || ch.dineIn || ch.pickup;
-    } else if (Object.prototype.hasOwnProperty.call(map, d.id)) {
-      targetAvail = map[d.id];
+    /* 【2026-11-29 P0 修复】两级优先级：
+       ① 全局沽清（availability override = false）一票否决，渠道覆盖不能救活；
+       ② 全局上架（=true）时渠道覆盖可进一步「收窄」（某渠道关）；
+       ③ 无全局记录时，渠道覆盖生效，否则以云端 available 为准。
+       此前 channel 优先于 availability，导致「沽清被渠道覆盖救活」——用户所说 bug。 */
+    const globalAvail = readScoped(map, d.id, truckId);
+    if (globalAvail === false) {
+      // 全局沽清一票否决：必须把 available 显式置 false（不能直接 return d，
+      // 否则 d.available 仍是云端原值 true，食客端照样能点）
+      if (d.available === false) return d;
+      changed = true;
+      return { ...d, available: false };
     }
-    // 2026-11-19 修复「纯净浏览器沽清回退」：删除旧的 12 招牌菜强制在售分支。
-    // 原逻辑（dish-1~8/dish-pos-1~4 未被本设备沽清时强制 available=true）会无视云端沽清状态，
-    // 导致纯净浏览器（本地覆盖层为空）打开食客端时，商家已下架的招牌菜回退到在售。
-    // 现语义：本地覆盖层没有记录时，以云端 available 为准（云拉取已带沽清状态）。
+
+    let targetAvail = d.available;
+    const ch = readScoped(channelMap, d.id, truckId);
+    if (ch) {
+      targetAvail = ch.delivery || ch.dineIn || ch.pickup;
+      if (globalAvail === true && !targetAvail) targetAvail = true; // 全局上架优先于渠道全关
+    } else if (globalAvail !== undefined) {
+      targetAvail = globalAvail;
+    }
+    // 无覆盖记录时保持云端 available（云拉取已带沽清状态）
 
     if (targetAvail !== d.available) {
       changed = true;
