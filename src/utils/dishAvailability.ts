@@ -434,7 +434,7 @@ export function isDishAvailableInChannel(
 }
 
 /** 把本地「沽清 / 上架」及渠道覆盖套用到菜品列表上（本地修改优先于云端）。 */
-export function applyAvailabilityOverrides<T extends { id: string; available?: boolean }>(
+export function applyAvailabilityOverrides<T extends { id: string; available?: boolean; baseAvailable?: boolean }>(
   dishes: T[],
   truckId?: string
 ): T[] {
@@ -444,6 +444,9 @@ export function applyAvailabilityOverrides<T extends { id: string; available?: b
 
   let changed = false;
   const next = dishes.map((d) => {
+    /* 2026-11-30 多车隔离：available 可能已被上一辆车的沽清覆盖改写，
+       必须优先用云端原始基线 baseAvailable 重算，否则切车后旧车沽清会残留。 */
+    const base = d.baseAvailable ?? d.available;
     /* 【2026-11-29 P0 修复】两级优先级：
        ① 全局沽清（availability override = false）一票否决，渠道覆盖不能救活；
        ② 全局上架（=true）时渠道覆盖可进一步「收窄」（某渠道关）；
@@ -458,7 +461,7 @@ export function applyAvailabilityOverrides<T extends { id: string; available?: b
       return { ...d, available: false };
     }
 
-    let targetAvail = d.available;
+    let targetAvail = base;
     const ch = readScoped(channelMap, d.id, truckId);
     if (ch) {
       targetAvail = ch.delivery || ch.dineIn || ch.pickup;

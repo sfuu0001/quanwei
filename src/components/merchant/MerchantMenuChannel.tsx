@@ -85,6 +85,7 @@ import {
   setChannelOverride,
   setChannelOverridesBulk,
   setAvailabilityOverride,
+  applyAvailabilityOverrides,
   DishChannelStatus
 } from '../../utils/dishAvailability';
 import { publishDomainChange } from '../../utils/realtimeSync';
@@ -522,7 +523,21 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
   const isHqScope = getMerchantSession()?.scope === 'all';
   const currentTruckId = getActiveTruckId();
 
-  const filteredDishes = dishes.filter((d) => {
+  /* 【2026-11-30 修复】切店后沽清界面不刷新：
+     - dishes 是全量且可能带着上一辆车的沽清结果 → 必须按当前车重套覆盖层；
+     - channelOverrides 原先只在挂载时初始化一次 → 切车时需重读（见下方 effect）。 */
+  const scopedDishes = useMemo(
+    () => applyAvailabilityOverrides(dishes, currentTruckId),
+    [dishes, currentTruckId]
+  );
+
+  /* 【2026-11-30 修复】切店后渠道开关不刷新：useState 只在挂载读一次，
+     活跃车变化时重读当前车的渠道覆盖层。 */
+  useEffect(() => {
+    setChannelOverrides(getChannelOverrides(currentTruckId));
+  }, [currentTruckId]);
+
+  const filteredDishes = scopedDishes.filter((d) => {
     // 归属筛选：未标注视为公共池；本店私有需同时匹配 ownerTruckId
     if (poolFilter === 'public' && d.pool === 'store') return false;
     if (poolFilter === 'store' && !(d.pool === 'store' && d.ownerTruckId === currentTruckId)) return false;
@@ -1675,14 +1690,14 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
   const categoriesList = useMemo(() => {
     void categoryVersion;
     return [
-      { id: 'all', name: '全部', count: dishes.length },
+      { id: 'all', name: '全部', count: scopedDishes.length },
       ...getAllCategories().map((c) => ({
         id: c.id,
         name: c.name,
-        count: dishes.filter((d) => d.category === c.id).length,
+        count: scopedDishes.filter((d) => d.category === c.id).length,
       })),
     ];
-  }, [dishes, categoryVersion]);
+  }, [scopedDishes, categoryVersion]);
 
   // （旧硬编码品类列表已由 getAllCategories() 取代，2026-11-09）
 
@@ -1701,7 +1716,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
     >
       {/* 1. Console Top Deck + Metrics Deck + Filter Deck（Industrial Precision Console） */}
       <MerchantMenuHeaderDeck
-        dishes={dishes}
+        dishes={scopedDishes}
         viewMode={viewMode}
         setViewMode={setViewMode}
         isSyncingCloud={isSyncingCloud}
@@ -1757,20 +1772,19 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
         }}
         onOpenQuickPriceModal={() => setIsQuickPriceModalOpen(true)}
         onBulkAllInStock={() => {
+          /* 【2026-11-30】作用域按当前车（scopedDishes），不再用全车队 dishes */
           const targets =
             selectedDishIds.size > 0
-              ? dishes.filter((d) => selectedDishIds.has(d.id))
-              : dishes;
+              ? scopedDishes.filter((d) => selectedDishIds.has(d.id))
+              : scopedDishes;
           handleBulkAllInStock(targets);
         }}
         onBulkAllSoldOut={() => {
-          // 【2026-11-09】按钮文案是「一键全沽清」，作用域必须是**全量菜品**。
-          // 原实现回退到 filteredDishes（当前分类/筛选结果），导致「选了分类后点全沽清只沽清当前分类」
-          // —— 用户体感就是「执行了但数据没执行」。勾选了具体菜品时仍只作用于勾选项。
+          // 一键全沽清：作用域为当前餐车全部菜品（selectedDishIds 有选中时只作用于勾选项）
           const targets =
             selectedDishIds.size > 0
-              ? dishes.filter((d) => selectedDishIds.has(d.id))
-              : dishes;
+              ? scopedDishes.filter((d) => selectedDishIds.has(d.id))
+              : scopedDishes;
           handleBulkAllSoldOut(targets);
         }}
         onOpenBatchModal={() => setIsBatchModalOpen(true)}
@@ -1904,16 +1918,16 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
       {/* 4. 战术批量操作 HUD 浮层（仅在存在选中项时吸附底部） */}
       <ConsoleBatchRibbon
-        selectedDishes={dishes.filter((d) => selectedDishIds.has(d.id))}
+        selectedDishes={scopedDishes.filter((d) => selectedDishIds.has(d.id))}
         onOpenQuickPriceModal={() => setIsQuickPriceModalOpen(true)}
         onBulkAllInStock={() =>
           handleBulkAllInStock(
-            selectedDishIds.size > 0 ? dishes.filter((d) => selectedDishIds.has(d.id)) : dishes
+            selectedDishIds.size > 0 ? scopedDishes.filter((d) => selectedDishIds.has(d.id)) : scopedDishes
           )
         }
         onBulkAllSoldOut={() =>
           handleBulkAllSoldOut(
-            selectedDishIds.size > 0 ? dishes.filter((d) => selectedDishIds.has(d.id)) : dishes
+            selectedDishIds.size > 0 ? scopedDishes.filter((d) => selectedDishIds.has(d.id)) : scopedDishes
           )
         }
         onClearSelection={() => setSelectedDishIds(new Set())}

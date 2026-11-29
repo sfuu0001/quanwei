@@ -238,6 +238,10 @@ export interface DishItem {
    *  未设置时卡片回退 imageUrl。 */
   cardImageUrl?: string;
   available: boolean;
+  /** 云端原始在售基线（2026-11-30 多车隔离）：
+   *  available 会被「当前车的本地沽清覆盖」改写，切车后无法还原；
+   *  baseAvailable 保留云端真值，供 applyAvailabilityOverrides 按车重算时作为基线。 */
+  baseAvailable?: boolean;
   unavailableReason?: string;
   optionGroups?: DishOptionGroup[];
   nutrition?: {

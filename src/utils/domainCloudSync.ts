@@ -129,6 +129,8 @@ const DISH_COLUMNS = [
 export function dishToRow(dish: DishItem): Record<string, unknown> {
   const payload: Record<string, unknown> = { ...dish };
   for (const key of DISH_COLUMNS) delete payload[key];
+  /* baseAvailable 是本地多云车基线，不上行（云端 available 列才是真值） */
+  delete payload.baseAvailable;
 
   return {
     id: dish.id,
@@ -169,6 +171,9 @@ export function rowToDish(row: unknown): DishItem | null {
     price: toNum(row.price) ?? 0,
     originalPrice: toNum(row.original_price),
     available: row.available !== false,
+    /* 云端真值基线：available 之后会被「当前车本地沽清覆盖」改写，
+       切车/切店时用它还原到云端原始状态（多车隔离）。 */
+    baseAvailable: row.available !== false,
     orderType: row.order_type ?? 'both',
     isPopular: row.is_popular === true,
     isChefSpecial: row.is_chef_special === true
