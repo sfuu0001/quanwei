@@ -89,6 +89,7 @@ import {
   DishChannelStatus
 } from '../../utils/dishAvailability';
 import { publishDomainChange } from '../../utils/realtimeSync';
+import { loadDishStoreContext } from '../../utils/dishStoreEngine';
 import { MerchantMenuHeaderDeck } from './MerchantMenuHeaderDeck';
 import { CategoryManagerModal } from './CategoryManagerModal';
 import { getAllCategories, DISH_CATEGORY_EVENT } from '../../data/dishCategories';
@@ -525,11 +526,18 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
   /* 【2026-11-30 修复】切店后沽清界面不刷新：
      - dishes 是全量且可能带着上一辆车的沽清结果 → 必须按当前车重套覆盖层；
-     - channelOverrides 原先只在挂载时初始化一次 → 切车时需重读（见下方 effect）。 */
+     - channelOverrides 原先只在挂载时初始化一次 → 切车时需重读（见下方 effect）；
+     - 沽清真源已切到按车 dish_store_settings → 切车后加载该车 context 并触发重算。 */
+  const [storeCtxTick, setStoreCtxTick] = useState(0);
   const scopedDishes = useMemo(
     () => applyAvailabilityOverrides(dishes, currentTruckId),
-    [dishes, currentTruckId]
+    [dishes, currentTruckId, storeCtxTick]
   );
+  useEffect(() => {
+    void loadDishStoreContext(currentTruckId)
+      .then(() => setStoreCtxTick((t) => t + 1))
+      .catch(() => {});
+  }, [currentTruckId]);
 
   /* 【2026-11-30 修复】切店后渠道开关不刷新：useState 只在挂载读一次，
      活跃车变化时重读当前车的渠道覆盖层。 */

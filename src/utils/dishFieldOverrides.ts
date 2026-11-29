@@ -22,9 +22,9 @@ function scopedKey(dishId: string, truckId?: string): string {
   return truckId ? `${truckId}::${dishId}` : dishId;
 }
 function readScoped<T>(map: Record<string, T>, dishId: string, truckId?: string): T | undefined {
+  /* 2026-11-30：同 dishAvailability，按车键不回退旧裸键（避免全局历史数据跨车串） */
   if (!truckId) return map[dishId];
-  const key = scopedKey(dishId, truckId);
-  return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : map[dishId];
+  return map[scopedKey(dishId, truckId)];
 }
 
 export type DishFieldOverride = Partial<DishItem>;

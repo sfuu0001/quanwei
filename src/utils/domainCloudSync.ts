@@ -170,10 +170,12 @@ export function rowToDish(row: unknown): DishItem | null {
     subCategory: typeof row.sub_category === 'string' ? row.sub_category : undefined,
     price: toNum(row.price) ?? 0,
     originalPrice: toNum(row.original_price),
-    available: row.available !== false,
-    /* 云端真值基线：available 之后会被「当前车本地沽清覆盖」改写，
-       切车/切店时用它还原到云端原始状态（多车隔离）。 */
-    baseAvailable: row.available !== false,
+    /* 【2026-11-30 沽清真源切换】云端 dishes.available 全局列已废弃：
+       该列无车维度，被跨车 PATCH 污染（线上 20/29 道菜=false），
+       是「切店沽清不刷新」根因。沽清真源改为按车 dish_store_settings，
+       此处一律默认在售。 */
+    available: true,
+    baseAvailable: true,
     orderType: row.order_type ?? 'both',
     isPopular: row.is_popular === true,
     isChefSpecial: row.is_chef_special === true

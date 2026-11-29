@@ -67,6 +67,21 @@ export function invalidateDishStoreCache(): void {
   cache = null;
 }
 
+/**
+ * 【2026-11-30 沽清真源切换】同步读取最近一次加载的按车上架状态。
+ * 供 applyAvailabilityOverrides（同步函数）在商家端切车时按车重算沽清，
+ * 避免再依赖云端 dishes.available 全局单值（它已被跨车 PATCH 污染）。
+ * 未加载过该车的 context 时返回 null（调用方回退本地覆盖层/在售默认）。
+ */
+export function peekDishStoreAvailable(truckId: string): Record<string, boolean> | null {
+  if (!cache || cache.truckId !== truckId) return null;
+  const map: Record<string, boolean> = {};
+  for (const s of cache.settings) {
+    map[s.dish_id] = s.available !== false;
+  }
+  return map;
+}
+
 function toNum(v: unknown): number | null {
   if (v === null || v === undefined || v === '') return null;
   const n = Number(v);

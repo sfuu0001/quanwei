@@ -2,6 +2,7 @@ import { safeGetStorage, safeSetStorage } from './safeStorage';
 import { publishDomainChange } from './realtimeSync';
 import { wbDb } from './wbCloud';
 import { DOMAIN_CLOUD_ENABLED } from './domainCloudSync';
+import { upsertStoreSetting, peekDishStoreAvailable } from './dishStoreEngine';
 
 /**
  * 商家端「沽清 / 上架」及各渠道（外卖 / 堂食 / 自提）持久化覆盖层。
@@ -25,9 +26,10 @@ function scopedKey(dishId: string, truckId?: string): string {
   return truckId ? `${truckId}::${dishId}` : dishId;
 }
 function readScoped<T>(map: Record<string, T>, dishId: string, truckId?: string): T | undefined {
+  /* 2026-11-30：truckId 提供时只查按车新键，不再回退旧裸键——
+     旧键是全局历史数据（无车维度），回退会让切车后沽清依旧串车。 */
   if (!truckId) return map[dishId];
-  const key = scopedKey(dishId, truckId);
-  return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : map[dishId];
+  return map[scopedKey(dishId, truckId)];
 }
 
 export type AvailabilityOverrideMap = Record<string, boolean>;
@@ -66,12 +68,20 @@ export function setAvailabilityOverride(dishId: string, available: boolean, truc
   // 【2026-11-09】实时同步：带上增量，跨设备端才能落地（对方本地没有这份覆盖层）
   // 【2026-11-29】增量键按车隔离，并带 truckId 供接收端按车落地
   publishDomainChange('dishes', { availability: { [key]: available }, truckId, scope: 'availability' });
-  // 【2026-11-19】沽清持久化：专用增量 PATCH 写云端 dishes 表。
-  // 根治「纯净浏览器游客端沽清状态回退」：此前沽清只存本设备覆盖层 + 广播事件（事件不落盘），
-  // 新设备冷启动收不到历史事件、覆盖层为空 → 菜品回退到在售。
-  // 同时主数据上行通道（dishToRow）已排除 available，杜绝多端全量 upsert 的竞态回写。
-  // 防抖批处理：批量沽清（141 条）合并为一次后台队列，逐条 PATCH 不阻塞 UI。
-  queueCloudAvailabilityPatch(dishId, available);
+  /* 【2026-11-30 沽清真源切换】写按车 dish_store_settings（dish_id+truck_id 隔离）。
+     不再 PATCH 全局 dishes.available —— 该列无车维度，已被跨车 PATCH 污染
+     （线上 20/29 道菜 available=false），是「切店沽清不刷新」的根因。
+     无车上下文时保持旧通道兜底。 */
+  if (truckId) {
+    void upsertStoreSetting(dishId, truckId, { available }).catch(() => {});
+  } else {
+    // 【2026-11-19】沽清持久化：专用增量 PATCH 写云端 dishes 表。
+    // 根治「纯净浏览器游客端沽清状态回退」：此前沽清只存本设备覆盖层 + 广播事件（事件不落盘），
+    // 新设备冷启动收不到历史事件、覆盖层为空 → 菜品回退到在售。
+    // 同时主数据上行通道（dishToRow）已排除 available，杜绝多端全量 upsert 的竞态回写。
+    // 防抖批处理：批量沽清（141 条）合并为一次后台队列，逐条 PATCH 不阻塞 UI。
+    queueCloudAvailabilityPatch(dishId, available);
+  }
 }
 
 /* ---- 云端沽清 PATCH 队列（2026-11-19 建；2026-11-20 加固）----
@@ -370,8 +380,12 @@ export function setChannelOverride(dishId: string, status: DishChannelStatus, tr
   availMap[key] = isAnyActive;
   safeSetStorage(OVERRIDE_KEY, availMap);
 
-  // 同步写云端：此前渠道开关不写云端 available，导致「恢复上架后新设备仍显示售罄」
-  queueCloudAvailabilityPatch(dishId, isAnyActive);
+  // 同步写云端：渠道开关同样落按车真源（2026-11-30 沽清真源切换）
+  if (truckId) {
+    void upsertStoreSetting(dishId, truckId, { available: isAnyActive }).catch(() => {});
+  } else {
+    queueCloudAvailabilityPatch(dishId, isAnyActive);
+  }
 
   // 【2026-11-09 修复】单条渠道开关（堂食/外卖/自提）也必须带 **channel 增量**。
   // 原实现只走 setAvailabilityOverride，广播里只有 availability —— 但顾客端判「堂食可不可售」
@@ -394,7 +408,11 @@ export function setChannelOverridesBulk(overrides: Record<string, DishChannelSta
     map[key] = status;
     const isAnyActive = status.delivery || status.dineIn || status.pickup;
     availMap[key] = isAnyActive;
-    queueCloudAvailabilityPatch(id, isAnyActive);
+    if (truckId) {
+      void upsertStoreSetting(id, truckId, { available: isAnyActive }).catch(() => {});
+    } else {
+      queueCloudAvailabilityPatch(id, isAnyActive);
+    }
     avDelta[key] = isAnyActive;
     chDelta[key] = status;
   }
@@ -441,12 +459,18 @@ export function applyAvailabilityOverrides<T extends { id: string; available?: b
   if (!dishes || dishes.length === 0) return dishes;
   const map = getAvailabilityOverrides();
   const channelMap = getChannelOverrides();
+  /* 【2026-11-30 沽清真源切换】按车门店设置为第一基线（dish_store_settings 真隔离），
+     云端 dishes.available 全局列已废弃（跨车污染）。 */
+  const storeAvail = truckId ? peekDishStoreAvailable(truckId) : null;
 
   let changed = false;
   const next = dishes.map((d) => {
     /* 2026-11-30 多车隔离：available 可能已被上一辆车的沽清覆盖改写，
-       必须优先用云端原始基线 baseAvailable 重算，否则切车后旧车沽清会残留。 */
-    const base = d.baseAvailable ?? d.available;
+       基线优先级：按车门店设置 > 云端基线 baseAvailable > 当前值。 */
+    const base =
+      storeAvail && storeAvail[d.id] !== undefined
+        ? storeAvail[d.id]
+        : (d.baseAvailable ?? d.available);
     /* 【2026-11-29 P0 修复】两级优先级：
        ① 全局沽清（availability override = false）一票否决，渠道覆盖不能救活；
        ② 全局上架（=true）时渠道覆盖可进一步「收窄」（某渠道关）；
