@@ -532,6 +532,9 @@ export function mergeRemoteOverrides(payload: unknown): boolean {
     const map = getAvailabilityOverrides();
     for (const [id, v] of Object.entries(p.availability)) {
       if (!id || typeof v !== 'boolean') continue;
+      /* 【2026-11-30 防裸键污染】旧格式广播（裸 dishId，无车维度）一律丢弃：
+         落进存储后虽不再被按车读取，但会永久驻留并误导诊断。 */
+      if (!id.includes('::')) continue;
       if (map[id] !== v) { map[id] = v; changed = true; }
     }
     if (changed) safeSetStorage(OVERRIDE_KEY, map);
@@ -542,6 +545,7 @@ export function mergeRemoteOverrides(payload: unknown): boolean {
     let chChanged = false;
     for (const [id, st] of Object.entries(p.channel)) {
       if (!id || !st) continue;
+      if (!id.includes('::')) continue; // 同上：裸键广播不落地
       const cur = chMap[id];
       if (!cur || cur.dineIn !== st.dineIn || cur.delivery !== st.delivery || cur.pickup !== st.pickup) {
         chMap[id] = st;

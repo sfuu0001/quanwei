@@ -1921,12 +1921,11 @@ function MainAppContent() {
     const changedIds = Object.keys(changed);
     if (changedIds.length === 0) return;
 
-    changedIds.forEach((id) => setAvailabilityOverride(id, changed[id], activeTruckIdRef.current));
-    try {
-      publishDomainChange('dishes', { availability: changed });
-    } catch {
-      /* 实时层未就绪时静默 */
-    }
+    /* 【2026-11-30 拆除回声放大器】dishes.available 变化是沽清操作的**结果**，
+       源头（矩阵按钮/批量/抽屉/门店面板）已各自写按车覆盖层 + dish_store_settings 并广播。
+       这里若再写覆盖层会写错车（activeTruckIdRef 是食客端浏览车，非商家管理车），
+       裸键广播还会经 mergeRemoteOverrides 把裸键污染进存储——实测切车后沽清不一致的根因之一。
+       现仅保留同页 DISH_PRICE_CHANGED 联动（不落任何键）。 */
     try {
       reactiveSyncBus.publish('DISH_PRICE_CHANGED', {
         dishId: changedIds[0],
