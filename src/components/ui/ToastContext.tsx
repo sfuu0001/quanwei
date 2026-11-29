@@ -18,8 +18,8 @@ export interface ToastMessage {
   timestamp: number;
 }
 
-export type ToastInput = 
-  | string 
+export type ToastInput =
+  | string
   | (Omit<ToastMessage, 'id' | 'timestamp'> & { timestamp?: number });
 
 interface ToastContextType {
@@ -41,9 +41,22 @@ export const useToast = () => {
   return context;
 };
 
+/** 统一 2 秒自动关闭（2026-11-29 用户指定：弹出后 2 秒关闭） */
+const TOAST_DURATION = 2000;
+/** 退出动画时长（与 toastBannerOut 同步） */
+const EXIT_ANIM_MS = 220;
+
+/**
+ * 【2026-11-29 内嵌式顶部通知条】替代原「独立弹窗」式浮层：
+ * - 容器 fixed 贴 Header 下缘、全宽横幅（非居中小卡浮层），视觉上内嵌在页面顶部
+ * - 顶部滑入 → 2 秒自动滑出关闭；hover 暂停计时（移动端无 hover 不影响）
+ * - 进度条/滑入/滑出动画在本文件内定义（原 toast-slide-enter 等类从未在 CSS 定义过）
+ */
 export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const [exitingIds, setExitingIds] = useState<Set<string>>(() => new Set());
   const timerMapRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+  const exitTimerMapRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
   const lastToastRef = useRef<{ title: string; type: ToastType; timestamp: number } | null>(null);
 
   const clearTimer = useCallback((id: string) => {
@@ -54,12 +67,29 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, []);
 
+  /** 先播放退出动画，动画结束后真正从列表移除 */
   const removeToast = useCallback((id: string) => {
     clearTimer(id);
-    setToasts((prev) => prev.filter((t) => t.id !== id));
+    const pendingExit = exitTimerMapRef.current.get(id);
+    if (pendingExit) return; // 已在退出流程中
+    setExitingIds((prev) => {
+      const s = new Set(prev);
+      s.add(id);
+      return s;
+    });
+    const t = setTimeout(() => {
+      exitTimerMapRef.current.delete(id);
+      setToasts((prev) => prev.filter((item) => item.id !== id));
+      setExitingIds((prev) => {
+        const s = new Set(prev);
+        s.delete(id);
+        return s;
+      });
+    }, EXIT_ANIM_MS);
+    exitTimerMapRef.current.set(id, t);
   }, [clearTimer]);
 
-  const scheduleDismiss = useCallback((id: string, duration: number = 3200) => {
+  const scheduleDismiss = useCallback((id: string, duration: number = TOAST_DURATION) => {
     clearTimer(id);
     if (duration > 0) {
       const timer = setTimeout(() => {
@@ -71,10 +101,10 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const showToast = useCallback(
     (input: ToastInput) => {
-      const normalized: Omit<ToastMessage, 'id' | 'timestamp'> = 
+      const normalized: Omit<ToastMessage, 'id' | 'timestamp'> =
         typeof input === 'string'
-          ? { title: input, type: 'info', duration: 3200 }
-          : { ...input, type: input.type || 'info', duration: input.duration ?? 3200 };
+          ? { title: input, type: 'info', duration: TOAST_DURATION }
+          : { ...input, type: input.type || 'info', duration: input.duration ?? TOAST_DURATION };
 
       const now = Date.now();
 
@@ -121,49 +151,75 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     clearTimer(id);
   }, [clearTimer]);
 
-  const resumeToast = useCallback((id: string, duration: number = 2000) => {
+  const resumeToast = useCallback((id: string, duration: number = TOAST_DURATION) => {
     scheduleDismiss(id, duration);
   }, [scheduleDismiss]);
 
   const dismissAll = useCallback(() => {
     timerMapRef.current.forEach((t) => clearTimeout(t));
     timerMapRef.current.clear();
+    exitTimerMapRef.current.forEach((t) => clearTimeout(t));
+    exitTimerMapRef.current.clear();
     setToasts([]);
+    setExitingIds(new Set());
   }, []);
 
   const success = useCallback(
-    (title: string, description?: string, action?: ToastAction) => 
+    (title: string, description?: string, action?: ToastAction) =>
       showToast({ title, description, type: 'success', action }),
     [showToast]
   );
 
   const error = useCallback(
-    (title: string, description?: string, action?: ToastAction) => 
-      showToast({ title, description, type: 'error', action, duration: 4200 }),
+    (title: string, description?: string, action?: ToastAction) =>
+      showToast({ title, description, type: 'error', action }),
     [showToast]
   );
 
   const warning = useCallback(
-    (title: string, description?: string, action?: ToastAction) => 
-      showToast({ title, description, type: 'warning', action, duration: 3800 }),
+    (title: string, description?: string, action?: ToastAction) =>
+      showToast({ title, description, type: 'warning', action }),
     [showToast]
   );
 
   const info = useCallback(
-    (title: string, description?: string, action?: ToastAction) => 
+    (title: string, description?: string, action?: ToastAction) =>
       showToast({ title, description, type: 'info', action }),
     [showToast]
   );
 
   return (
     <ToastContext.Provider value={{ showToast, success, error, warning, info, dismissAll }}>
+      {/* 内嵌式通知条动画（原 toast-slide-enter/toast-progress-bar 类从未在 CSS 定义，此处补齐） */}
+      <style>{`
+        @keyframes toastBannerIn {
+          from { opacity: 0; transform: translateY(-16px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes toastBannerOut {
+          from { opacity: 1; transform: translateY(0); }
+          to { opacity: 0; transform: translateY(-14px); }
+        }
+        @keyframes toastBannerProgress {
+          from { transform: scaleX(1); }
+          to { transform: scaleX(0); }
+        }
+        .toast-banner-enter { animation: toastBannerIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .toast-banner-exit { animation: toastBannerOut 0.22s ease-in both; }
+        .toast-progress-bar {
+          transform-origin: left;
+          animation: toastBannerProgress linear forwards;
+          animation-duration: var(--toast-duration, 2000ms);
+        }
+      `}</style>
+
       {children}
 
       {toasts.length > 0 && (
         <div
           aria-live="polite"
           aria-label="操作反馈提示"
-          className="fixed top-3 left-1/2 -translate-x-1/2 z-[120] w-[calc(100%-24px)] max-w-[404px] pointer-events-none space-y-2"
+          className="fixed top-[53px] left-0 right-0 z-[60] pointer-events-none"
         >
           {toasts.map((item) => {
             const Icon =
@@ -190,15 +246,16 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                   : item.type === 'error'
                     ? 'bg-[#ba1a1a]'
                     : 'bg-[#141413]';
+            const isExiting = exitingIds.has(item.id);
 
             return (
               <div
                 key={item.id}
                 role="status"
-                onMouseEnter={() => pauseToast(item.id)}
-                onMouseLeave={() => resumeToast(item.id, 1800)}
-                style={{ '--toast-duration': `${item.duration ?? 3200}ms` } as React.CSSProperties}
-                className="toast-slide-enter pointer-events-auto relative overflow-hidden rounded-2xl bg-white/92 backdrop-blur-xl border border-black/[0.08] shadow-[0_14px_34px_-10px_rgba(20,20,19,0.22)] px-3.5 py-2.5 flex items-start gap-2.5"
+                onMouseEnter={() => !isExiting && pauseToast(item.id)}
+                onMouseLeave={() => !isExiting && resumeToast(item.id, TOAST_DURATION)}
+                style={{ '--toast-duration': `${item.duration ?? TOAST_DURATION}ms` } as React.CSSProperties}
+                className={`pointer-events-auto relative overflow-hidden bg-white/95 backdrop-blur-xl border-b border-black/[0.08] px-3.5 py-2 flex items-start gap-2.5 ${isExiting ? 'toast-banner-exit' : 'toast-banner-enter'}`}
               >
                 <Icon className={`w-4 h-4 shrink-0 mt-0.5 ${iconTone}`} />
                 <div className="min-w-0 flex-1">
