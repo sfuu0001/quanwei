@@ -20,6 +20,8 @@ import { INITIAL_USER_PROFILE } from '../data/mockUser';
 import { safeGetStorage, safeSetStorage } from './safeStorage';
 import { getDeliverySettings } from './deliverySettings';
 import { DOMAIN_CLOUD_ENABLED, pushUserCoupons } from './domainCloudSync';
+/* 【P3-a】券数据 fail-closed 校验 */
+import { normalizeCoupon, getDishScopeIssue } from './couponValidation';
 
 export const USER_COUPONS_KEY = 'obsidian_user_coupons';
 export const MERCHANT_COUPONS_KEY = 'obsidian_merchant_coupons';
@@ -231,9 +233,11 @@ function getActiveUserId(): string {
   return profile?.uid || '';
 }
 
-/** 读取商家券（模板/领券中心）【P0】无存储=空数组 */
+/** 读取商家券（模板/领券中心）【P0】无存储=空数组【P3-a】读后类型清洗 */
 export function getMerchantCoupons(): CouponItem[] {
-  return safeGetStorage<CouponItem[]>(MERCHANT_COUPONS_KEY, []);
+  const raw = safeGetStorage<CouponItem[]>(MERCHANT_COUPONS_KEY, []);
+  if (!Array.isArray(raw)) return [];
+  return raw.map(normalizeCoupon).filter((c): c is CouponItem => c !== null);
 }
 
 /* ============================================================
@@ -308,6 +312,8 @@ export function isCouponEligible(
     itemCategories?: string[];
     truckId?: string;
     now?: Date;
+    /** 【P3】购物车菜品 id（指定菜品券命中判定 + fail-closed 缺参拒用） */
+    dishIds?: string[];
   }
 ): CouponEligibility {
   const { subtotal, diningMode = 'delivery', itemCategories = [], truckId } = opts;
@@ -380,8 +386,23 @@ export function isCouponEligible(
       return { usable: false, reason: '当前餐品不在券适用品类内', maxDiscount: 0 };
     }
   }
-  if (coupon.scopeType === 'specific_dishes' && coupon.scopeDishIds && coupon.scopeDishIds.length > 0) {
-    // 需要 dishIds；此处以 itemCategories 为占位，若外部无法判断则放行（保守）
+  /* 【P3-a/b】指定菜品券 fail-closed：
+     - 配置异常（scopeDishIds 空/非法、delivery_free + 指定菜品）→ 拒用，不放宽
+     - 未传 dishIds → 无法判定 → 拒用（不再"保守放行"）
+     - 任一命中 scopeDishIds 即生效 */
+  if (coupon.scopeType === 'specific_dishes') {
+    const issue = getDishScopeIssue(coupon);
+    if (issue) {
+      return { usable: false, reason: `券配置异常：${issue}`, maxDiscount: 0 };
+    }
+    const dishIds = opts.dishIds;
+    if (!Array.isArray(dishIds)) {
+      return { usable: false, reason: '无法确定购物车菜品，指定菜品券暂不可用', maxDiscount: 0 };
+    }
+    const hit = dishIds.some((id) => coupon.scopeDishIds!.includes(id));
+    if (!hit) {
+      return { usable: false, reason: '当前订单未包含券指定的菜品', maxDiscount: 0 };
+    }
   }
 
   // 7. 金额门槛
