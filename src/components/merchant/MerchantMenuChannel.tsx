@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+/* 【阶段 B2】权威车视图模式：权威模式只读，禁用门店下发 */
+import { useViewScope } from '../../contexts/ViewScopeContext';
 import {
   Tag,
   Plus,
@@ -529,6 +531,9 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
   // 【归属】当前账号权限与门店 id：仅总部账号（scope === 'all'）可管理公共池
   const isHqScope = getMerchantSession()?.scope === 'all';
+  /* 【阶段 B2】权威视图只读：下发/改价/批量写全部禁用（避开本文件已有的表格视图 viewMode） */
+  const { mode: authorityViewMode } = useViewScope();
+  const isAuthorityView = authorityViewMode === 'authority';
   const currentTruckId = getActiveTruckId();
 
   /* 【2026-11-30 显示层口径统一】channelOverrides state 的键必须与持久层一致
@@ -1907,8 +1912,11 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
       <div className="px-space-sm sm:px-space-md lg:px-space-lg pt-3 flex justify-end">
         <button
           type="button"
+          /* 【阶段 B2】仅 HQ 账号且不在权威只读视图时可下发 */
+          disabled={!isHqScope || isAuthorityView}
+          title={!isHqScope ? '仅总部账号可下发门店' : isAuthorityView ? '权威视角为只读，请切换到具体餐车' : '按门店维度批量上架/下架与联动规则'}
           onClick={() => setDishStorePanelOpen(true)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-card-bg border border-border-main rounded-console text-text-prominent text-xs hover:bg-page-bg transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-card-bg border border-border-main rounded-console text-text-prominent text-xs hover:bg-page-bg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Store size={14} />
           门店下发
@@ -3762,6 +3770,9 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
           currentTruckId={currentTruckId}
           showToast={showToast}
           onClose={() => setDishStorePanelOpen(false)}
+          /* 【阶段 B2】非 HQ 仅限本车；权威视角只读 */
+          allowedTruckIds={isHqScope ? undefined : [currentTruckId]}
+          readOnly={isAuthorityView}
         />
       )}
 

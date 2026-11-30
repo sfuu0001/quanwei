@@ -108,7 +108,7 @@ import { safeGetStorage, safeSetStorage } from './utils/safeStorage';
 // 免登录令牌时效检查：令牌失效 → 清除会员登录态（见 MainAppContent 挂载 effect）
 import { validateDeviceToken } from './utils/smsService';
 import { DEVICE_TOKEN_KEY } from './components/user/UserAuthModal';
-import { getTruckBusinessStatus, mergeRemoteBusinessStatus } from './utils/businessStatusEngine';
+import { getTruckBusinessStatus, mergeRemoteBusinessStatus, getActiveTruckId } from './utils/businessStatusEngine';
 import { applyAvailabilityOverrides, setAvailabilityOverride, isDishAvailableInChannel, mergeRemoteOverrides, reconcileAvailabilityToCloud, flushPendingAvailabilityPatches } from './utils/dishAvailability';
 import { reportDishPersistFailure } from './utils/storageBudget';
 import { startRealtime, subscribeDomainChange, publishDomainChange, isRealtimeConnected, getRealtimeDiag } from './utils/realtimeSync';
@@ -561,16 +561,30 @@ function MainAppContent() {
     ordersRef.current = orders;
   }, [orders]);
 
+  /* 【阶段 B4】订单拉取范围：权威模式=管辖全部车，单车模式=[当前车]。
+     App 在 ViewScopeProvider 之外，故直接读 storage + franchise engine 派生（与 Provider 同口径）。 */
+  const [orderScopeTick, setOrderScopeTick] = useState(0);
+  useEffect(() => subscribeDomainChange(['truck'], () => setOrderScopeTick((t) => t + 1)), []);
+  const getOrderScopeTruckIds = useCallback((): string[] => {
+    const vm = safeGetStorage<string>('obsidian_merchant_view_mode', 'single');
+    if (vm === 'authority') {
+      return globalFranchiseEngine.getContext().accessibleTruckIds.filter(
+        (id) => id !== 'truck-00' && id !== '__authority__'
+      );
+    }
+    return [getActiveTruckId()];
+  }, []);
+
   // 2.5 跨设备订单拉取：云端 truck_orders → 本地合并（取餐码/核销/收款状态跨设备可见）
   useEffect(() => {
-    void pullTruckOrders()
+    void pullTruckOrders(getOrderScopeTruckIds())
       .then(({ orders: cloudOrders }) => {
         if (!cloudOrders.length) return;
         setOrders((prev) => mergeTruckOrderLists(prev, cloudOrders));
       })
       .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [orderScopeTick]);
 
   // 【2026-10-03 P0】店内出票执行端：本机打印桥在线（= 收银机）时，监听订单变化自动出票。
   // 解决「顾客手机点单 / 店外流量点单 → 店里打印机不出纸」的断链（详见 merchantAutoPrintWatcher 头注释）。
@@ -5051,7 +5065,7 @@ function MainAppContent() {
             onRefreshOrders={() => {
               // 【2026-11-18 修复】原实现是假刷新：不请求云端，直接把 cooking 改成 delivering，
               // 还提示「订单状态已刷新」。这里改成真拉 truck_orders 并按 orderNo 合并。
-              void pullTruckOrders()
+              void pullTruckOrders(getOrderScopeTruckIds())
                 .then(({ ok, orders: cloudOrders }) => {
                   if (!ok) {
                     toast.error('云端拉取失败', '请检查网络后重试（本地订单不受影响）');

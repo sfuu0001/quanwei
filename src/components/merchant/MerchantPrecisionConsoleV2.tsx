@@ -26,7 +26,7 @@ import {
   setTruckBusinessStatus,
   DEFAULT_TRUCK_BUSINESS_STATUSES
 } from '../../utils/businessStatusEngine';
-import { safeGetStorage, safeSetStorage } from '../../utils/safeStorage';
+import { safeGetStorage } from '../../utils/safeStorage';
 import { getUnifiedTruckName } from '../../utils/truckNaming';
 import { getMerchantSession } from '../../utils/staffAndRiderAuthEngine';
 
@@ -570,11 +570,9 @@ export const MerchantPrecisionConsoleV2: React.FC<MerchantPrecisionConsoleV2Prop
                             onClick={() => {
                               setSelectedStationId(uId);
                               setIsUnitDropdownOpen(false);
+                              /* 【阶段 B3】切车统一由宿主 onStationSelect → handleSelectTruck 处理
+                                 （本店锁 / 越权校验 / 双键 / 退出权威视图），此处不再直写 storage */
                               onStationSelect?.(uId);
-                              const truckId = `truck-0${uId}`;
-                              safeSetStorage('obsidian_merchant_selected_truck', truckId);
-                              safeSetStorage('obsidian_active_truck_id', truckId);
-                              window.dispatchEvent(new CustomEvent('obsidian_merchant_truck_changed', { detail: { truckId } }));
                               showToast(`终端焦点已定位: ${sName}`, true);
                               appendAuditLog(`定向关注站点: ${sName}`, 'FOCUS_SWITCH', 'text-[#3f4a5b]');
                             }}

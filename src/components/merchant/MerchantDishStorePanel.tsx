@@ -31,6 +31,10 @@ interface Props {
   showToast?: (msg: string, detail?: string) => void;
   /** 宿主控制关闭；抽屉右上角 X 与遮罩点击均回调此方法 */
   onClose?: () => void;
+  /** 【阶段 B2】非 HQ 账号只可管理本车；传了则限制门店选项 */
+  allowedTruckIds?: string[];
+  /** 【阶段 B2】权威视角为只读，禁用所有批量写 */
+  readOnly?: boolean;
 }
 
 type TabKey = 'distribute' | 'links' | 'overview';
@@ -116,14 +120,18 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
   dishes,
   currentTruckId,
   showToast,
-  onClose
+  onClose,
+  allowedTruckIds,
+  readOnly = false
 }) => {
-  // ---- 门店选项：全部已配置餐车（2026-11-29 移除 01/02/03 硬编码，
-  //      否则 truck-04/05 与商家自建车无法在门店面板管理门店价/库存/售罄） ----
+  // 门店选项：已配置餐车（2026-11-29 移除 01/02/03 硬编码）
+  // 【阶段 B2】按宿主授权范围收窄；未传则保持全量（兼容调用方）
   const trucks = useMemo<TruckOption[]>(
     () =>
-      getAllTruckConfigs().map((t) => ({ truckId: t.id, name: t.name, address: t.locationName })),
-    []
+      getAllTruckConfigs()
+        .filter((t) => !allowedTruckIds || allowedTruckIds.includes(t.id))
+        .map((t) => ({ truckId: t.id, name: t.name, address: t.locationName })),
+    [allowedTruckIds]
   );
   const activeTruckId =
     currentTruckId && trucks.some((t) => t.truckId === currentTruckId)
@@ -206,6 +214,8 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
 
   // ---- 写操作：批量下发 ----
   const doBatch = async (dishIds: string[], truckIds: string[], available: boolean) => {
+    /* 【阶段 B2】权威视角只读 */
+    if (readOnly) { notify('权威视角为只读，请切换到具体餐车'); return; }
     if (!dishIds.length) {
       notify('请先勾选菜品');
       return;
@@ -230,6 +240,8 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
 
   /** 「全部门店一键上架」：自动全选门店后执行，菜品取勾选项，未勾选则取全量 */
   const handleAllStoresOnline = () => {
+    /* 【阶段 B2】权威视角只读 */
+    if (readOnly) { notify('权威视角为只读，请切换到具体餐车'); return; }
     const allTruckIds = trucks.map((t) => t.truckId);
     setSelectedTruckIds(allTruckIds);
     const targets = selectedDishIds.length ? selectedDishIds : dishes.map((d) => d.id);
@@ -250,6 +262,8 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
 
   /** 失焦提交：空串写 null（价格=用全局价、库存=不限） */
   const commitDraft = async (dishId: string, truckId: string, field: 'price' | 'stock') => {
+    /* 【阶段 B2】权威视角只读 */
+    if (readOnly) { notify('权威视角为只读，请切换到具体餐车'); return; }
     const raw = getDraft(dishId, truckId)[field].trim();
     const value = raw === '' ? null : Number(raw);
     if (value !== null && !Number.isFinite(value)) {
@@ -266,6 +280,8 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
   };
 
   const toggleSoldOut = async (dishId: string, truckId: string, next: boolean) => {
+    /* 【阶段 B2】权威视角只读 */
+    if (readOnly) { notify('权威视角为只读，请切换到具体餐车'); return; }
     const res = await setSoldOut(dishId, truckId, next);
     if (!res.ok) {
       notify('操作失败', res.error);
@@ -284,6 +300,8 @@ export const MerchantDishStorePanel: React.FC<Props> = ({
   });
 
   const saveLink = async () => {
+    /* 【阶段 B2】权威视角只读 */
+    if (readOnly) { notify('权威视角为只读，请切换到具体餐车'); return; }
     if (!linkForm.triggerDishId || !linkForm.linkedDishId) {
       notify('请选择触发菜与被联动菜');
       return;

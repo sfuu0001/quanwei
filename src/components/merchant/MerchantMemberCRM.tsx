@@ -41,17 +41,18 @@ interface MerchantMemberCRMProps {
 }
 
 export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast, truckId }) => {
-  /* 按车分键；旧全局键作为首次迁移回退（保证历史会员不丢） */
+  /* 【阶段 B1】严格按车分键，不再回退全局键——回退会让未建分车数据的车
+     读到别车/历史全量会员。旧全局数据由迁移脚本一次性归 truck-01。 */
   const memberKey = truckId ? `obsidian_members_crm::${truckId}` : 'obsidian_members_crm';
   const rechargeKey = truckId ? `obsidian_member_recharges::${truckId}` : 'obsidian_member_recharges';
 
   const [members, setMembers] = useState<MemberRecord[]>(() => {
-    const raw = localStorage.getItem(memberKey) || localStorage.getItem('obsidian_members_crm');
+    const raw = localStorage.getItem(memberKey);
     return raw ? JSON.parse(raw) : INITIAL_MEMBERS;
   });
 
   const [recharges, setRecharges] = useState<MemberRechargeRecord[]>(() => {
-    const raw = localStorage.getItem(rechargeKey) || localStorage.getItem('obsidian_member_recharges');
+    const raw = localStorage.getItem(rechargeKey);
     return raw ? JSON.parse(raw) : INITIAL_MEMBER_RECHARGES;
   })
   // 【2026-11-09 实时同步】会员储值变更跨端热更新

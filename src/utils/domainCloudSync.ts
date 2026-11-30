@@ -557,6 +557,9 @@ export function rowToOrder(row: unknown): Order | null {
       // 不覆盖 payload 自带的值（部分单 payload.updatedAt 已是 ISO）。
       const rowTs = typeof r.updated_at === 'string' ? r.updated_at : undefined;
       if (rowTs && !order.updatedAt) order.updatedAt = rowTs;
+      /* 【阶段 B4】行级 truck_id 是租户隔离权威字段，回填覆盖 payload 内的旧值 */
+      const rowTruckId = (r as { truck_id?: unknown }).truck_id;
+      if (typeof rowTruckId === 'string' && rowTruckId) order.truckId = rowTruckId;
       return order;
     }
     return null;
@@ -565,13 +568,17 @@ export function rowToOrder(row: unknown): Order | null {
   }
 }
 
-/** 拉取云端顾客订单（按更新时间倒序，上限 500 条） */
-export async function pullTruckOrders(): Promise<{ ok: boolean; orders: Order[]; error?: string }> {
+/** 拉取云端顾客订单（按更新时间倒序，上限 500 条）
+ *  【阶段 B4】truckIds 传入时按车过滤（权威模式传管辖全部，单车传 [当前车]）；
+ *  不传保持全量（兼容老调用与系统工具）。 */
+export async function pullTruckOrders(truckIds?: string[]): Promise<{ ok: boolean; orders: Order[]; error?: string }> {
   if (!DOMAIN_CLOUD_ENABLED) return { ok: false, orders: [], error: 'DOMAIN_CLOUD_DISABLED' };
   try {
-    const { data, error } = await withTimeout(
-      wbDb.from('truck_orders').select('*').order('updated_at', { ascending: false }).limit(500)
-    );
+    let query = wbDb.from('truck_orders').select('*').order('updated_at', { ascending: false }).limit(500);
+    if (truckIds && truckIds.length > 0) {
+      query = query.in('truck_id', truckIds);
+    }
+    const { data, error } = await withTimeout(query);
     if (error) throw error;
     const orders = (data || []).map(rowToOrder).filter((o): o is Order => o !== null);
     return { ok: true, orders };
@@ -601,7 +608,8 @@ export async function pushTruckOrder(order: Order): Promise<PushResult> {
  */
 export function mergeTruckOrderLists(local: Order[], cloud: Order[]): Order[] {
   const byKey = new Map<string, Order>();
-  const keyOf = (o: Order) => String(o.orderNo || o.id || '');
+  /* 【阶段 B4】去重键含 truckId：不同车的同号订单不再互相覆盖 */
+  const keyOf = (o: Order) => `${o.truckId || ''}::${String(o.orderNo || o.id || '')}`;
   for (const o of local) {
     const k = keyOf(o);
     if (k) byKey.set(k, o);

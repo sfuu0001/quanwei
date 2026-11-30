@@ -2101,8 +2101,10 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
           />
         )}
 
+        {/* 【阶段 B1】key 强制切车重挂载：杜绝「读旧车 state / 写新车 key」串数据 */}
         {activeTab === 'members' && (
           <MerchantMemberCRM
+            key={selectedTruckId}
             showToast={showToast}
             truckId={selectedTruckId}
           />
@@ -2188,7 +2190,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
           <Suspense fallback={MerchantTabSkeleton}>
           <MerchantPrecisionConsoleV2
             selectedTruckId={selectedTruckId}
-            onStationSelect={(stNum) => setSelectedTruckId(`truck-0${stNum}`)}
+            onStationSelect={(stNum) => handleSelectTruck(`truck-0${stNum}`)}
           />
           </Suspense>
         )}
