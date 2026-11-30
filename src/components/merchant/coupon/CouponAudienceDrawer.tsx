@@ -24,6 +24,10 @@ interface Props {
   onClose: () => void;
   showToast?: (msg: string) => void;
   initialCouponId?: string;
+  /** 【P1-b】当前操作餐车：派券按车取会员、校验券适用车、打 truckId */
+  truckId?: string;
+  /** 【P1-b】权威视角只读：禁用派券 */
+  readOnly?: boolean;
 }
 
 const TIERS: Array<{ id: MemberTier; label: string }> = [
@@ -33,8 +37,9 @@ const TIERS: Array<{ id: MemberTier; label: string }> = [
   { id: 'diamond', label: '钻石' }
 ];
 
-export const CouponAudienceDrawer: React.FC<Props> = ({ coupons, onClose, showToast, initialCouponId }) => {
-  const members = useMemo(() => getAllMembers(), []);
+export const CouponAudienceDrawer: React.FC<Props> = ({ coupons, onClose, showToast, initialCouponId, truckId, readOnly = false }) => {
+  /* 【P1-b】按当前车读取会员档案（分车键），权威视角无 truckId 时不派券 */
+  const members = useMemo(() => getAllMembers(truckId), [truckId]);
   const userCoupons = useMemo(() => getUserCouponRecords(), []);
   const allTags = useMemo(() => {
     const set = new Set<string>();
@@ -74,10 +79,13 @@ export const CouponAudienceDrawer: React.FC<Props> = ({ coupons, onClose, showTo
   };
 
   const doDispatch = () => {
+    /* 【P1-b】权威视角只读 + 必须有明确操作车，杜绝无车归属派券 */
+    if (readOnly) { showToast?.('权威视角为只读聚合，请切换到具体餐车后派券'); return; }
+    if (!truckId) { showToast?.('无法确定当前餐车，派券已取消'); return; }
     if (!couponId) { showToast?.('请选择要发放的券'); return; }
     if (matched.length === 0) { showToast?.('当前条件未命中任何会员'); return; }
     const res = dispatchCouponToMembers(couponId, matched.map((m) => m.id), {
-      quantity, message, operator: '当前店长'
+      quantity, message, operator: '当前店长', truckId
     });
     setResult(res);
     showToast?.(`发放完成：成功 ${res.success} 人，跳过 ${res.skipped}，失败 ${res.failed}`);

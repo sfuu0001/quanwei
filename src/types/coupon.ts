@@ -106,6 +106,8 @@ export interface UserCouponRecord {
   memberId?: string;
   memberName?: string;
   memberPhone?: string;
+  /** 【P1-b】券归属餐车：派券/领券时写入，用于按车统计、作废追责、跨车隔离 */
+  truckId?: string;
   /** 来源：自助领取 / 商家派发 / 自动发放 / 历史迁移 */
   source?: 'claim' | 'dispatch' | 'auto_new_user' | 'auto_order' | 'migrated';
 

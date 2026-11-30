@@ -69,6 +69,8 @@ import {
 import { saveUserCouponRecords, validateCouponForTruck } from '../../utils/couponEngine';
 /* 【P1-a】视角过滤：00权威聚合全部券，01单车仅显示适用券 */
 import { useViewScope } from '../../contexts/ViewScopeContext';
+/* 【P1-b】派券权限门禁：仅总部账号或店长可派券 */
+import { getMerchantSession } from '../../utils/staffAndRiderAuthEngine';
 import { DateRangeFilter } from '../common/DateRangeFilter';
 import {
   DateFilterState,
@@ -135,6 +137,9 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
      过滤放在 rangedCoupons 层，列表与四个统计卡同时生效、口径一致。 */
   const { mode: viewMode, selectedTruckId } = useViewScope();
   const isAuthorityView = viewMode === 'authority';
+  /* 【P1-b】派券权限：总部(scope=all)或店长(role=manager)才可发放 */
+  const session = getMerchantSession();
+  const canDispatch = !!session && (session.scope === 'all' || session.role === 'manager');
 
   // Coupons List
   const [coupons, setCoupons] = useState<CouponItem[]>(() => {
@@ -1328,9 +1333,11 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
+                    /* 【P1-b】权威视角只读 + 无派券权限时禁用 */
+                    disabled={isAuthorityView || !canDispatch}
+                    title={isAuthorityView ? '权威视角只读，请切换到具体餐车' : !canDispatch ? '仅总部账号或店长可派券' : '按条件圈人后批量发券'}
                     onClick={() => { setAudienceCouponId(coupon.id); setAudienceOpen(true); }}
-                    className="h-8 px-2.5 bg-dark-container hover:bg-dark-container-hover text-white rounded-console font-label-micro font-bold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-                    title="按条件圈人后批量发券"
+                    className="h-8 px-2.5 bg-dark-container hover:bg-dark-container-hover text-white rounded-console font-label-micro font-bold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <Send className="w-3 h-3" />
                     <span>定向派券</span>
@@ -2542,6 +2549,9 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
         initialCouponId={audienceCouponId}
         onClose={() => setAudienceOpen(false)}
         showToast={showToast}
+        /* 【P1-b】按当前车派券，权威视角只读 */
+        truckId={selectedTruckId}
+        readOnly={isAuthorityView}
       />
     )}
 

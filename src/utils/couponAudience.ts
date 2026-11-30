@@ -15,6 +15,7 @@ import {
   getMerchantCoupons,
   getUserCouponRecords,
   saveUserCouponRecords,
+  validateCouponForTruck,
   MERCHANT_COUPONS_KEY,
   COUPON_OP_LOG_KEY
 } from './couponEngine';
@@ -62,9 +63,11 @@ function daysAgo(n: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-export function getAllMembers(): MemberRecord[] {
-  /* 【P0】无存储 = 无会员，返回 []（车隔离与分车键读取留到 P1） */
-  const list = safeGetStorage<MemberRecord[]>('obsidian_members_crm', []);
+/** 【P1-b】按车读取会员档案：有 truckId 读分车键，无则读裸键（兼容）。
+ *  P0 已去 INITIAL_MEMBERS 回退，无数据返回 []。 */
+export function getAllMembers(truckId?: string): MemberRecord[] {
+  const key = truckId ? `obsidian_members_crm::${truckId}` : 'obsidian_members_crm';
+  const list = safeGetStorage<MemberRecord[]>(key, []);
   return Array.isArray(list) ? list : [];
 }
 
@@ -146,7 +149,7 @@ export interface DispatchResult {
 export function dispatchCouponToMembers(
   couponId: string,
   memberIds: string[],
-  opts: { quantity?: number; message?: string; operator?: string }
+  opts: { quantity?: number; message?: string; operator?: string; truckId?: string }
 ): DispatchResult {
   const quantity = Math.max(1, Math.floor(opts.quantity || 1));
   const merchantCoupons = getMerchantCoupons();
@@ -155,8 +158,19 @@ export function dispatchCouponToMembers(
   if (!coupon) {
     return { success: 0, skipped: 0, failed: memberIds.length, details: memberIds.map((id) => ({ memberId: id, memberName: '', status: 'failed', reason: '券模板不存在' })) };
   }
+  /* 【P1-b】车隔离：券必须适用于当前车，否则整批拒绝（防止专属券派给非适用车） */
+  if (opts.truckId) {
+    const check = validateCouponForTruck(coupon, opts.truckId);
+    if (!check.isApplicable) {
+      return {
+        success: 0, skipped: 0, failed: memberIds.length,
+        details: memberIds.map((id) => ({ memberId: id, memberName: '', status: 'failed' as const, reason: check.reason || '券不适用于当前餐车' }))
+      };
+    }
+  }
 
-  const members = getAllMembers();
+  /* 【P1-b】按车读取会员档案（分车键），杜绝跨车派券与裸键假数据 */
+  const members = getAllMembers(opts.truckId);
   const memberMap = new Map(members.map((m) => [m.id, m]));
   let records = getUserCouponRecords();
   let issued = coupon.issuedCount || 0;
@@ -194,6 +208,8 @@ export function dispatchCouponToMembers(
         memberId: member.id,
         memberName: member.name,
         memberPhone: member.phone,
+        /* 【P1-b】券归属车：用于按车统计/作废追责 */
+        truckId: opts.truckId,
         source: 'dispatch'
       });
     }
