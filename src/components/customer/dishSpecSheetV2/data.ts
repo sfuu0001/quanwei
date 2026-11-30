@@ -87,6 +87,13 @@ export interface DishConfig {
   description: string;
   /** 【简介富文本】片段序列 */
   descriptionSegments?: import('../../../types').DescriptionSegment[];
+  /** 【可插拔区块】风味/工艺/溯源正文 */
+  flavorTags?: string[];
+  craftStandardNote?: string;
+  originSource?: string;
+  supplierName?: string;
+  /** 备注预设（SpecRemark 结构，渲染时兼容 string / {label}） */
+  remarks?: unknown[];
   basePrice: number;
   origBasePrice: number;
   slides: HeroSlide[];

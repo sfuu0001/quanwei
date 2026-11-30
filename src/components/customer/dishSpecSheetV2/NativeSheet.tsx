@@ -1032,6 +1032,47 @@ export default function NativeSheet({
             />
           )}
         </section>
+
+        {/* 【可插拔数据区块】仅当传入 layout（工艺中台预览）时渲染这些区块，
+            食客端不传 layout 时保持原样、零变化。 */}
+        {resolvedLayout && (
+          <>
+            <section data-spec-section="flavorTags" style={sectionStyle('flavorTags')} className="px-4 py-4 border-b border-obs-border flex flex-col gap-2">
+              <h2 className="text-sm font-semibold text-obs-ink">风味标签</h2>
+              <div className="flex flex-wrap gap-1.5">
+                {(activeDish.flavorTags || []).length > 0
+                  ? activeDish.flavorTags!.map((tag, i) => (
+                      <span key={i} className="px-2 py-0.5 rounded-full bg-obs-surface border border-obs-border text-xs text-obs-ink">{tag}</span>
+                    ))
+                  : <span className="text-xs text-obs-muted">商家暂未配置风味标签</span>}
+              </div>
+            </section>
+
+            <section data-spec-section="craftSop" style={sectionStyle('craftSop')} className="px-4 py-4 border-b border-obs-border flex flex-col gap-2">
+              <h2 className="text-sm font-semibold text-obs-ink">工艺标准</h2>
+              <p className="text-xs text-obs-muted leading-relaxed">{activeDish.craftStandardNote || '商家暂未配置工艺标准'}</p>
+            </section>
+
+            <section data-spec-section="ingredientTrace" style={sectionStyle('ingredientTrace')} className="px-4 py-4 border-b border-obs-border flex flex-col gap-2">
+              <h2 className="text-sm font-semibold text-obs-ink">食材溯源</h2>
+              <div className="text-xs text-obs-muted leading-relaxed flex flex-col gap-1">
+                <span>产地：{activeDish.originSource || '待标注'}</span>
+                <span>供应商：{activeDish.supplierName || '待标注'}</span>
+              </div>
+            </section>
+
+            <section data-spec-section="remarkPresets" style={sectionStyle('remarkPresets')} className="px-4 py-4 border-b border-obs-border flex flex-col gap-2">
+              <h2 className="text-sm font-semibold text-obs-ink">备注预设</h2>
+              <div className="flex flex-wrap gap-1.5">
+                {(activeDish.remarks || []).length > 0
+                  ? activeDish.remarks!.map((r: any, i: number) => (
+                      <span key={i} className="px-2 py-0.5 rounded-full bg-obs-surface border border-obs-border text-xs text-obs-ink">{typeof r === 'string' ? r : r.label || r.name}</span>
+                    ))
+                  : <span className="text-xs text-obs-muted">商家暂未配置备注预设</span>}
+              </div>
+            </section>
+          </>
+        )}
       </main>
 
       {/* Discount & Total Breakdown Sheet */}

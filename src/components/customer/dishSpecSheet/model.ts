@@ -134,6 +134,12 @@ export interface SpecSheetModel {
   deliveryRadiusKm: number;
   distanceKm: number;
 
+  /** 【可插拔区块】风味/工艺/溯源正文（供规格页数据驱动区块渲染） */
+  flavorTags: string[];
+  craftStandardNote: string;
+  originSource: string;
+  supplierName: string;
+
   /** 各区块是否可渲染 */
   showPortionSection: boolean;
   showIngredientSection: boolean;
@@ -403,6 +409,11 @@ export function buildSpecSheetModel(dish: StoreDish, opts: BuildModelOptions = {
     dishName: dish.name,
     description: dish.description || '',
     descriptionSegments: dish.descriptionSegments,
+    /* 【可插拔区块】风味/工艺/溯源正文 */
+    flavorTags: dish.flavorTags || [],
+    craftStandardNote: dish.craftStandardNote || '',
+    originSource: dish.originSource || '',
+    supplierName: dish.supplierName || '',
     categoryName: (dish as any).categoryName || CATEGORY_TAXONOMY[dish.category]?.name || '现制美味',
     prepTime: dish.prepTime || '',
     badgeText: dish.badgeText || '',

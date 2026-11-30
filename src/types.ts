@@ -226,6 +226,12 @@ export interface DishItem {
   description: string;
   /** 【简介富文本】片段序列（个数不限）；未设置时回退 description 纯文本 */
   descriptionSegments?: DescriptionSegment[];
+  /** 【可插拔规格页】菜品已套用的排版配置（模板实例，含模块显隐） */
+  craftConsoleConfig?: {
+    templateId?: string;
+    layout?: import('./utils/specLayout').SpecLayout;
+    moduleVisibility?: Record<string, boolean>;
+  };
   price: number;
   originalPrice?: number;
   prevPrice?: number;

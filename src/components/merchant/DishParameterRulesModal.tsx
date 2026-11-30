@@ -65,6 +65,12 @@ import { WeightGroupEditor } from './WeightGroupEditor';
 /* 【简介富文本】商家后台编辑器 */
 import { DishDescriptionEditor } from './DishDescriptionEditor';
 import { segmentsToPlainText } from '../customer/DishDescription';
+/* 【可插拔规格页】真实预览 + 布局编辑器 + 模板库 */
+import { CraftSpecPreview } from './CraftSpecPreview';
+import { CraftSpecLayoutEditor } from './CraftSpecLayoutEditor';
+import { DEFAULT_SPEC_LAYOUT, normalizeSpecLayout, type SpecLayout } from '../../utils/specLayout';
+import { availableTemplates, createTemplate, isHqSession } from '../../utils/craftTemplateStore';
+import { useViewScope } from '../../contexts/ViewScopeContext';
 import { globalScannerEngine } from '../../utils/barcodeScannerEngine';
 import { globalFranchiseEngine } from '../../utils/franchiseTenantEngine';
 import { FlavorTagSelector } from './FlavorTagSelector';
@@ -417,6 +423,41 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
   const [rightActiveVariantIndex, setRightActiveVariantIndex] = useState<number>(0);
   const [previewStyleMode, setPreviewStyleMode] = useState<'hud_card' | 'spec_modal'>('hud_card');
   const [previewBlueprintMode, setPreviewBlueprintMode] = useState<'photo' | 'blueprint'>('photo');
+  /* 【可插拔规格页】真实预览开关 + 布局配置（替换手写模拟器） */
+  const [useRealSpecPreview, setUseRealSpecPreview] = useState<boolean>(false);
+  const [specLayout, setSpecLayout] = useState<SpecLayout>(() =>
+    dish.craftConsoleConfig?.layout ? normalizeSpecLayout(dish.craftConsoleConfig.layout) : DEFAULT_SPEC_LAYOUT
+  );
+  const { selectedTruckId: currentTruckId } = useViewScope();
+  /* 【实时预览】从 edit* state 组装 draft dish（核心字段实时联动，其余沿用 dish 原值） */
+  const draftDish = useMemo<DishItem>(() => ({
+    ...dish,
+    descriptionSegments: editDescriptionSegments.length > 0 ? editDescriptionSegments : dish.descriptionSegments,
+    description: editDescriptionSegments.length > 0
+      ? segmentsToPlainText(editDescriptionSegments) : dish.description,
+    price: parseFloat(editPrice) || dish.price,
+    originalPrice: editOriginalPrice ? parseFloat(editOriginalPrice) : dish.originalPrice,
+    badgeText: editBadgeText.trim() || dish.badgeText,
+    prepTime: editPrepTime.trim() || dish.prepTime,
+    spicinessLevel: editSpicinessLevel,
+    spicinessOptions: editSpicinessOptions,
+    flavor: editFlavor,
+    flavorOptions: editFlavorOptions,
+    flavorTags: editFlavorTags,
+    remarkPresets: editRemarkPresets.map((x) => x.trim()).filter(Boolean),
+    mediaList: editMediaList,
+    variants: editVariants,
+    optionGroups: editOptionGroups,
+    weightGroups: editWeightGroups,
+    cookingStyle: editCookingStyle,
+    craftStandardNote: editCraftStandardNote,
+    ingredients: editIngredients
+  }), [dish, editDescriptionSegments, editPrice, editOriginalPrice, editBadgeText, editPrepTime,
+    editSpicinessLevel, editSpicinessOptions, editFlavor, editFlavorOptions, editFlavorTags,
+    editRemarkPresets, editMediaList, editVariants, editOptionGroups, editWeightGroups,
+    editCookingStyle, editCraftStandardNote, editIngredients]);
+  const [templateName, setTemplateName] = useState<string>('');
+  const [previewToast, setPreviewToast] = useState<string | null>(null);
   const [previewQuantity, setPreviewQuantity] = useState<number>(1);
   const [previewSelectedSpice, setPreviewSelectedSpice] = useState<string>(editSpicinessLevel);
   const [previewSelectedFlavor, setPreviewSelectedFlavor] = useState<string>(editFlavor);
@@ -812,6 +853,12 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
       ...dish,
       descriptionSegments: descSegments,
       description: descPlain || dish.description,
+      /* 【可插拔规格页】保存当前排版配置（随菜品走，套用后可单独微调） */
+      craftConsoleConfig: {
+        ...(dish.craftConsoleConfig || {}),
+        layout: specLayout,
+        moduleVisibility: undefined
+      },
       variants: editVariants && editVariants.length > 0 ? editVariants : undefined,
       fieldSelectorMediaMap: editFieldSelectorMediaMap,
       optionGroups: editOptionGroups && editOptionGroups.length > 0 ? editOptionGroups : undefined,
@@ -3563,8 +3610,68 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
                   <Zap className="w-3 h-3 text-[#2b593f]" />
                   <span>{previewBlueprintMode === 'blueprint' ? 'CAD蓝图' : '实物图'}</span>
                 </button>
+                {/* 【可插拔规格页】真实预览开关 */}
+                <button
+                  type="button"
+                  onClick={() => setUseRealSpecPreview((v) => !v)}
+                  className={`h-7 px-2.5 font-label-micro text-[10px] flex items-center gap-1 cursor-pointer font-bold border ${
+                    useRealSpecPreview ? 'bg-[#121212] text-white border-[#121212]' : 'bg-[#f6f6f4] text-[#111827] border-[#d3d1cb]'
+                  }`}
+                  title="用真实食客端规格页组件预览（所见即所得）"
+                >
+                  <span>真实预览</span>
+                </button>
               </div>
             </div>
+
+            {/* 【可插拔规格页】真实预览 + 12 区块编辑器 + 模板库 */}
+            {useRealSpecPreview && (
+              <div className="shrink-0 border border-[#d3d1cb] bg-white p-2 space-y-2">
+                {previewToast && (
+                  <div className="p-1.5 bg-[#e6f4ea] text-[#2b593f] border border-[#a8dab5] text-[10px] font-bold flex items-center justify-between">
+                    <span className="truncate">{previewToast}</span>
+                    <button type="button" onClick={() => setPreviewToast(null)} className="cursor-pointer"><X className="w-3 h-3" /></button>
+                  </div>
+                )}
+                <div className="flex items-center justify-between">
+                  <span className="font-headline-sm text-xs font-bold text-[#111827]">规格页排版 · 所见即所得</span>
+                  <select
+                    onChange={(e) => {
+                      const t = availableTemplates(currentTruckId || 'truck-01').find((x) => x.id === e.target.value);
+                      if (t) { setSpecLayout(t.layout); setTemplateName(t.name); }
+                    }}
+                    className="text-[10px] border border-[#d3d1cb] rounded-console px-1.5 py-0.5 outline-none"
+                    defaultValue=""
+                  >
+                    <option value="">套用模板…</option>
+                    {availableTemplates(currentTruckId || 'truck-01').map((t) => (
+                      <option key={t.id} value={t.id}>{t.name}{t.truckId === '*' ? '（总部）' : ''}</option>
+                    ))}
+                  </select>
+                </div>
+                <CraftSpecLayoutEditor
+                  value={specLayout}
+                  onChange={(next) => setSpecLayout(normalizeSpecLayout(next))}
+                  templateName={templateName}
+                  onTemplateNameChange={setTemplateName}
+                  onSaveTemplate={() => {
+                    const created = createTemplate(
+                      isHqSession() ? '*' : (currentTruckId || 'truck-01'),
+                      templateName,
+                      specLayout
+                    );
+                    setPreviewToast(created ? `模板「${created.name}」已保存` : '仅总部账号可下发全门店模板');
+                  }}
+                  compact
+                />
+                <CraftSpecPreview
+                  dish={draftDish}
+                  layout={specLayout}
+                  diningMode={rightPreviewChannel}
+                  onToast={(title, desc) => setPreviewToast(desc ? `${title} · ${desc}` : title)}
+                />
+              </div>
+            )}
 
             {/* Toast simulated notification */}
             {previewToastMessage && (
