@@ -1209,6 +1209,15 @@ function MainAppContent() {
   const [isCloudbaseModalOpen, setIsCloudbaseModalOpen] = useState(false);
   const [isMessageFormModalOpen, setIsMessageFormModalOpen] = useState(false);
   const [isTableBindModalOpen, setIsTableBindModalOpen] = useState(false);
+  /* 【食客堂食预览模式】点菜品开规格窗的统一入口：
+     堂食且未绑桌时，同时弹出桌台绑定窗（绑桌窗层级已提到 z-130，盖在规格窗之上）。
+     外卖/自提、已绑桌、扫码深链场景不弹。 */
+  const openDishSpec = (dish: DishItem) => {
+    setSelectedDishForDetail(dish);
+    if (diningMode === 'dine_in' && !getCurrentBoundTable() && !tableSession.activeSession) {
+      setIsTableBindModalOpen(true);
+    }
+  };
   const [isCloudbaseConnected, setIsCloudbaseConnected] = useState(false);
   const [cloudbaseAuthUserId, setCloudbaseAuthUserId] = useState<string | undefined>(undefined);
   const [activeNavTab, setActiveNavTab] = useState<NavTabType>(() => {
@@ -2289,11 +2298,9 @@ function MainAppContent() {
       if (activeCode) {
         toast.success('已切换为堂食模式', `当前就餐桌位: ${activeCode} 号桌 · 免包装费现点现制`);
       } else {
-        toast.info('已切换为堂食模式', '请选座开台或扫码，餐车将直接传菜至桌');
-        // 仅在非外部扫码进入时弹出选座开台，避免与外部扫码落点组件双开
-        if (!hasScanParams) {
-          setIsTableBindModalOpen(true);
-        }
+        /* 【食客堂食预览模式】进入堂食默认只预览、不弹绑桌窗；
+           绑桌窗改由「点菜品选规格」时按需弹出（见 openDishSpec）。 */
+        toast.info('已切换为堂食模式', '当前为预览模式，选菜时再绑定桌台即可下单');
       }
     } else if (mode === 'pickup') {
       if (activeTruckStatus.pickupOpen === false) {
@@ -3854,7 +3861,7 @@ function MainAppContent() {
 
     // If has required options or variants, open modal for customization
     if ((dish.optionGroups && dish.optionGroups.length > 0) || (dish.variants && dish.variants.length > 0)) {
-      setSelectedDishForDetail(dish);
+      openDishSpec(dish);
       return;
     }
 
@@ -4902,7 +4909,7 @@ function MainAppContent() {
               dishQuantitiesInCart={dishQuantitiesInCart}
               onSelectDish={(d) => {
                 tableSession.actions.reportDishClick(d.id, d.name);
-                setSelectedDishForDetail(d);
+                openDishSpec(d);
               }}
               onQuickAdd={(d, e) => handleQuickAdd(d, e)}
               onAnchorToDish={(d) => scrollToDish(d.id)}
@@ -5278,7 +5285,7 @@ function MainAppContent() {
                                     cartQuantity={dishQuantitiesInCart[dish.id] || 0}
                                     onSelect={(d) => {
                                       tableSession.actions.reportDishClick(d.id, d.name);
-                                      setSelectedDishForDetail(d);
+                                      openDishSpec(d);
                                     }}
                                     onQuickAdd={(d, e) => handleQuickAdd(d, e)}
                                     isMultiSelectMode={isMultiSelectMode}
@@ -5311,7 +5318,7 @@ function MainAppContent() {
                                     cartQuantity={dishQuantitiesInCart[dish.id] || 0}
                                     onSelect={(d) => {
                                       tableSession.actions.reportDishClick(d.id, d.name);
-                                      setSelectedDishForDetail(d);
+                                      openDishSpec(d);
                                     }}
                                     onQuickAdd={(d, e) => handleQuickAdd(d, e)}
                                     isMultiSelectMode={isMultiSelectMode}
@@ -5614,11 +5621,8 @@ function MainAppContent() {
             isOpen={isTableBindModalOpen}
             onClose={() => {
               setIsTableBindModalOpen(false);
-              // 若关闭时未绑定桌台且未建立会话，平滑回退至外卖模式，避免卡在无桌台状态
-              if (!getCurrentBoundTable() && !tableSession.activeSession) {
-                setDiningMode('delivery');
-                toast.info('已退出堂食选座', '为您保留外卖专送模式');
-              }
+              /* 【食客堂食预览模式】关掉绑桌窗后仍停留在堂食预览，不踢回外卖；
+                 用户可继续浏览/选规格，下单时再由结算守卫提示绑桌。 */
             }}
             currentBoundTable={currentBoundTable}
             onConfirmBind={(table) => {

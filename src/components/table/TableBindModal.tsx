@@ -584,7 +584,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
   const currentSelectedObj = availableTables.find(t => t.code.toUpperCase() === selectedTableCode.toUpperCase());
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#F7F7F6] flex flex-col w-full h-full overflow-hidden animate-fadeIn">
+    <div className="fixed inset-0 z-[130] bg-[#F7F7F6] flex flex-col w-full h-full overflow-hidden animate-fadeIn">
       {/* 全屏工作台：白底画布 + 三层分区（header / 可滚动内容 / 底部固定操作条） */}
       <div className="bg-white w-full h-full flex flex-col max-w-3xl mx-auto shadow-2xl border-x border-[#E2E2DF]/70">
 
@@ -1189,7 +1189,7 @@ export const TableBindModal: React.FC<TableBindModalProps> = ({
       {/* 二维码高清预览与显隐控制浮层 */}
       {previewQrTable && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[130] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setPreviewQrTable(null)}
         >
           <div
