@@ -323,31 +323,7 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
     [coupons, dateRange, isAuthorityView, selectedTruckId]
   );
 
-  /* 【P2-a】客群规模与会员 CRM/派券抽屉同源：single 读分车键，authority 聚合管辖车 */
-  const memberAudienceStats = useMemo(() => {
-    try {
-      const truckIds = isAuthorityView ? scopeTruckIds : [selectedTruckId];
-      const list = truckIds.flatMap((id) => {
-        const members = safeGetStorage<any[]>(`obsidian_members_crm::${id}`, []);
-        return Array.isArray(members) ? members : [];
-      });
-      const nowMs = Date.now();
-      const dayMs = 24 * 3600 * 1000;
-      const vipCount = list.filter((m) => ['diamond', 'gold', 'platinum', 'black_gold'].includes(String(m?.tier))).length;
-      const newCount = list.filter((m) => {
-        const t = Date.parse(String(m?.registeredAt || ''));
-        return Number.isFinite(t) && nowMs - t <= 7 * dayMs;
-      }).length;
-      const dormantCount = list.filter((m) => {
-        const lv = String(m?.lastVisit || '');
-        const match = lv.match(/(\d+)\s*天前/);
-        return match ? Number(match[1]) >= 30 : false;
-      }).length;
-      return { total: list.length, vip: vipCount, newCustomers: newCount, dormant: dormantCount, hasData: list.length > 0 };
-    } catch {
-      return { total: 0, vip: 0, newCustomers: 0, dormant: 0, hasData: false };
-    }
-  }, [isAuthorityView, scopeTruckIds, selectedTruckId]);
+  /* 【P2-b】客群规模 useMemo 已删除：旧假派券弹窗移除后无消费方，属死代码 */
 
   /* 【P2-a】统计口径修正：
      - 发行/核销仍用模板计数器（P0 去假种子后为真实累积；商家端读不到全量顾客券包，
