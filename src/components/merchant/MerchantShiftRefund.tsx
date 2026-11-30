@@ -28,7 +28,6 @@ import { ShiftRecord, RefundRecord, ReservationItem, Order } from '../../types';
 /* 【阶段 E5】交班/退款/预订按车隔离 */
 import { getActiveTruckId } from '../../utils/businessStatusEngine';
 import { readTruckScopedList, writeTruckScopedList, TruckScoped } from '../../utils/scopedList';
-import { INITIAL_SHIFTS, INITIAL_REFUNDS, INITIAL_RESERVATIONS } from '../../data/mockEnhancedData';
 import { exportToCsv } from '../../utils/dataExportEngine';
 import { safeGetStorage, safeSetStorage } from '../../utils/safeStorage';
 import { businessTransactionEngine } from '../../utils/businessTransactionEngine';
@@ -58,10 +57,10 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
   // 交班/退款/预订全部「操作成功但重启即丢」。改为 safeStorage 持久层，与沽清覆盖层同一模式。
   /* 【阶段 E5】交班记录按车隔离 */
   const [shifts, setShifts] = useState<(ShiftRecord & TruckScoped)[]>(() =>
-    readTruckScopedList<ShiftRecord & TruckScoped>('obsidian_shift_records', INITIAL_SHIFTS as (ShiftRecord & TruckScoped)[], getActiveTruckId())
+    readTruckScopedList<ShiftRecord & TruckScoped>('obsidian_shift_records', [] as (ShiftRecord & TruckScoped)[], getActiveTruckId())
   );
   useEffect(() => {
-    writeTruckScopedList('obsidian_shift_records', shifts, getActiveTruckId(), INITIAL_SHIFTS as (ShiftRecord & TruckScoped)[]);
+    writeTruckScopedList('obsidian_shift_records', shifts, getActiveTruckId(), [] as (ShiftRecord & TruckScoped)[]);
     publishDomainChange('shifts', { shifts: shifts });
   }, [shifts]);
   const [isClosingShift, setIsClosingShift] = useState(false);
@@ -141,10 +140,10 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
   // 退款流水为本地台账，仅需本页持久化，故只写 storage 不加广播。
   /* 【阶段 E5】退款流水按车隔离 */
   const [refunds, setRefunds] = useState<(RefundRecord & TruckScoped)[]>(() =>
-    readTruckScopedList<RefundRecord & TruckScoped>('obsidian_shift_refunds', INITIAL_REFUNDS as (RefundRecord & TruckScoped)[], getActiveTruckId())
+    readTruckScopedList<RefundRecord & TruckScoped>('obsidian_shift_refunds', [] as (RefundRecord & TruckScoped)[], getActiveTruckId())
   );
   useEffect(() => {
-    writeTruckScopedList('obsidian_shift_refunds', refunds, getActiveTruckId(), INITIAL_REFUNDS as (RefundRecord & TruckScoped)[]);
+    writeTruckScopedList('obsidian_shift_refunds', refunds, getActiveTruckId(), [] as (RefundRecord & TruckScoped)[]);
   }, [refunds]);
   const [isCreatingRefund, setIsCreatingRefund] = useState(false);
   const [refundOrderNo, setRefundOrderNo] = useState('#ORD-9908');
@@ -160,10 +159,10 @@ export const MerchantShiftRefund: React.FC<MerchantShiftRefundProps> = ({
   // 【2026-11-09 接线修复】预订记录持久化（同上）
   /* 【阶段 E5】预订记录按车隔离 */
   const [reservations, setReservations] = useState<(ReservationItem & TruckScoped)[]>(() =>
-    readTruckScopedList<ReservationItem & TruckScoped>('obsidian_shift_reservations', INITIAL_RESERVATIONS as (ReservationItem & TruckScoped)[], getActiveTruckId())
+    readTruckScopedList<ReservationItem & TruckScoped>('obsidian_shift_reservations', [] as (ReservationItem & TruckScoped)[], getActiveTruckId())
   );
   useEffect(() => {
-    writeTruckScopedList('obsidian_shift_reservations', reservations, getActiveTruckId(), INITIAL_RESERVATIONS as (ReservationItem & TruckScoped)[]);
+    writeTruckScopedList('obsidian_shift_reservations', reservations, getActiveTruckId(), [] as (ReservationItem & TruckScoped)[]);
     publishDomainChange('shifts', { reservations: reservations });
   }, [reservations]);
   const [isAddingReservation, setIsAddingReservation] = useState(false);

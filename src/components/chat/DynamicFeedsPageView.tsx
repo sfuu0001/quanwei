@@ -46,7 +46,6 @@ import { AddressSelectorModal } from '../AddressSelectorModal';
 import { IndustrialTooltip, IndustrialTooltipGroup } from '../ui/IndustrialTooltip';
 import { copyTextToClipboard } from '../../utils/clipboard';
 import { CouponItem, UserCouponRecord } from '../../types/coupon';
-import { INITIAL_MERCHANT_COUPONS, INITIAL_USER_COUPONS } from '../../data/mockCoupons';
 import { safeGetStorage } from '../../utils/safeStorage';
 // 2026-11-08：领券写回统一走 couponEngine 单点（本地落盘 + 云差异上行同一出口）
 import { saveUserCouponRecords } from '../../utils/couponEngine';
@@ -190,10 +189,10 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
 
   // 专属福利与优惠券实时状态
   const [merchantCoupons, setMerchantCoupons] = useState<CouponItem[]>(() =>
-    safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', INITIAL_MERCHANT_COUPONS)
+    safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', [])
   );
   const [userCoupons, setUserCoupons] = useState<UserCouponRecord[]>(() =>
-    safeGetStorage<UserCouponRecord[]>('obsidian_user_coupons', INITIAL_USER_COUPONS)
+    safeGetStorage<UserCouponRecord[]>('obsidian_user_coupons', [])
   );
 
   // 食客端极速领券并前往点单抵扣
@@ -242,8 +241,8 @@ export const DynamicFeedsPageView: React.FC<DynamicFeedsPageViewProps> = ({
       setTrucks(getAllTruckConfigs());
       setActiveTruck(getActiveTruckConfig());
       setUserLocation(getUserLocationState());
-      setMerchantCoupons(safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', INITIAL_MERCHANT_COUPONS));
-      setUserCoupons(safeGetStorage<UserCouponRecord[]>('obsidian_user_coupons', INITIAL_USER_COUPONS));
+      setMerchantCoupons(safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', []));
+      setUserCoupons(safeGetStorage<UserCouponRecord[]>('obsidian_user_coupons', []));
     };
 
     window.addEventListener(TRUCK_LOCATION_EVENT, handleSync);

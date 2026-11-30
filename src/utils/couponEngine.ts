@@ -15,7 +15,7 @@
 import { CouponItem, UserCouponRecord, CouponRedemptionLog } from '../types/coupon';
 import { publishDomainChange } from './realtimeSync';
 import type { UserProfile } from '../types/user';
-import { INITIAL_USER_COUPONS, INITIAL_MERCHANT_COUPONS } from '../data/mockCoupons';
+/* 【P0 数据减假】不再 import INITIAL_USER_COUPONS / INITIAL_MERCHANT_COUPONS */
 import { INITIAL_USER_PROFILE } from '../data/mockUser';
 import { safeGetStorage, safeSetStorage } from './safeStorage';
 import { getDeliverySettings } from './deliverySettings';
@@ -135,10 +135,10 @@ function migrateLegacyUserCoupon(raw: LegacyUserCouponRecord, index: number): {
   };
 }
 
-/** 读取当前用户券包（无存储时回退内置种子数据；顺手迁移历史扁平快照记录） */
+/** 读取当前用户券包（【P0】无存储=空数组，不再回退 6 条假券；顺手迁移历史扁平快照记录） */
 export function getUserCouponRecords(): UserCouponRecord[] {
-  const raw = safeGetStorage<LegacyUserCouponRecord[]>(USER_COUPONS_KEY, INITIAL_USER_COUPONS);
-  if (!Array.isArray(raw)) return INITIAL_USER_COUPONS;
+  const raw = safeGetStorage<LegacyUserCouponRecord[]>(USER_COUPONS_KEY, []);
+  if (!Array.isArray(raw)) return [];
   let migratedCount = 0;
   const records = raw.map((item, index) => {
     const { record, migrated } = migrateLegacyUserCoupon(item, index);
@@ -230,9 +230,9 @@ function getActiveUserId(): string {
   return profile?.uid || INITIAL_USER_PROFILE.uid;
 }
 
-/** 读取商家券（模板/领券中心） */
+/** 读取商家券（模板/领券中心）【P0】无存储=空数组 */
 export function getMerchantCoupons(): CouponItem[] {
-  return safeGetStorage<CouponItem[]>(MERCHANT_COUPONS_KEY, INITIAL_MERCHANT_COUPONS);
+  return safeGetStorage<CouponItem[]>(MERCHANT_COUPONS_KEY, []);
 }
 
 /* ============================================================

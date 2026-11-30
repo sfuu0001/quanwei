@@ -37,7 +37,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
   /* 【阶段 E4】按车隔离 */
   const [items, setItems] = useState<(StocktakeItem & TruckScoped)[]>(
     () => readTruckScopedList<StocktakeItem & TruckScoped>(
-      'obsidian_inventory_stock', INITIAL_STOCKTAKE_ITEMS as (StocktakeItem & TruckScoped)[], getActiveTruckId()
+      'obsidian_inventory_stock', [] as (StocktakeItem & TruckScoped)[], getActiveTruckId()
     )
   );
   const [transfers, setTransfers] = useState<StoreTransferRecord[]>(
@@ -50,7 +50,7 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
   useEffect(() => {
     writeTruckScopedList(
       'obsidian_inventory_stock', items, getActiveTruckId(),
-      INITIAL_STOCKTAKE_ITEMS as (StocktakeItem & TruckScoped)[]
+      [] as (StocktakeItem & TruckScoped)[]
     );
     publishDomainChange('inventory', { stock: items });
   }, [items]);

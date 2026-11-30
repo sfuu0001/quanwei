@@ -46,7 +46,6 @@ import { MaterialItem, PurchaseRecord, DishItem } from '../../types';
 /* 【阶段 E1】采购记录按车隔离（数据项打 truckId，不改 storage 键） */
 import { getActiveTruckId } from '../../utils/businessStatusEngine';
 import { readTruckScopedList, writeTruckScopedList, TruckScoped } from '../../utils/scopedList';
-import { INITIAL_MATERIALS, INITIAL_PURCHASE_RECORDS } from '../../data/mockEnhancedData';
 
 import { safeGetStorage, safeSetStorage } from '../../utils/safeStorage';
 import { globalVersionEngine } from '../../utils/versionPointerEngine';
@@ -75,7 +74,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
   /* 【阶段 E2】物料按当前车隔离：数据项打 truckId（不改 storage 键） */
   const [materials, setMaterials] = useState<(MaterialItem & TruckScoped)[]>(() => {
     return readTruckScopedList<MaterialItem & TruckScoped>(
-      STORAGE_KEY, INITIAL_MATERIALS as (MaterialItem & TruckScoped)[], getActiveTruckId()
+      STORAGE_KEY, [] as (MaterialItem & TruckScoped)[], getActiveTruckId()
     );
   });
 
@@ -86,7 +85,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
       if (!customEvt.detail || customEvt.detail.module === 'materials') {
         /* 【阶段 E2】重读也按当前车过滤 */
         setMaterials(readTruckScopedList<MaterialItem & TruckScoped>(
-          STORAGE_KEY, INITIAL_MATERIALS as (MaterialItem & TruckScoped)[], getActiveTruckId()
+          STORAGE_KEY, [] as (MaterialItem & TruckScoped)[], getActiveTruckId()
         ));
       }
     };
@@ -97,7 +96,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
   /* 【阶段 E1】采购记录按当前车隔离；旧数据（无 truckId）归一为 truck-01 */
   const [purchaseRecords, setPurchaseRecords] = useState<(PurchaseRecord & TruckScoped)[]>(() => {
     return readTruckScopedList<PurchaseRecord & TruckScoped>(
-      PURCHASE_STORAGE_KEY, INITIAL_PURCHASE_RECORDS as (PurchaseRecord & TruckScoped)[], getActiveTruckId()
+      PURCHASE_STORAGE_KEY, [] as (PurchaseRecord & TruckScoped)[], getActiveTruckId()
     );
   });
 
@@ -108,7 +107,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
     /* 【阶段 E2】只替换当前车物料，保留其他车 */
     writeTruckScopedList(
       STORAGE_KEY, scoped, getActiveTruckId(),
-      INITIAL_MATERIALS as (MaterialItem & TruckScoped)[]
+      [] as (MaterialItem & TruckScoped)[]
     );
   };
 
@@ -118,7 +117,7 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
     /* 【阶段 E1】只替换当前车条目，保留其他车采购记录 */
     writeTruckScopedList(
       PURCHASE_STORAGE_KEY, scoped, getActiveTruckId(),
-      INITIAL_PURCHASE_RECORDS as (PurchaseRecord & TruckScoped)[]
+      [] as (PurchaseRecord & TruckScoped)[]
     );
   };
 

@@ -26,10 +26,6 @@ import {
   MemberRechargeRecord, 
   MemberTier 
 } from '../../types';
-import { 
-  INITIAL_MEMBERS, 
-  INITIAL_MEMBER_RECHARGES 
-} from '../../data/merchantExtendedMockData';
 import { exportToCsv } from '../../utils/dataExportEngine';
 import { playChimeSound } from '../../utils/voiceAlertEngine';
 import { DateRangeFilter } from '../common/DateRangeFilter';
@@ -68,16 +64,18 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast,
   const { mode: authorityMode, scopeTruckIds } = useViewScope();
   const isAuthority = authorityMode === 'authority';
 
+  /* 【P0 数据减假】无分车档案 = 空数组，不再回退 4 条 mock 会员/充值流水
+     （原回退会被任意一次充值/新建整表写回，永久固化假数据） */
   const [members, setMembers] = useState<MemberRecord[]>(() => {
     if (isAuthority) return readAuthorityMembers(scopeTruckIds);
     const raw = localStorage.getItem(memberKey);
-    return raw ? JSON.parse(raw) : INITIAL_MEMBERS;
+    return raw ? JSON.parse(raw) : [];
   });
 
   const [recharges, setRecharges] = useState<MemberRechargeRecord[]>(() => {
     if (isAuthority) return readAuthorityRecharges(scopeTruckIds);
     const raw = localStorage.getItem(rechargeKey);
-    return raw ? JSON.parse(raw) : INITIAL_MEMBER_RECHARGES;
+    return raw ? JSON.parse(raw) : [];
   })
   // 【2026-11-09 实时同步】会员储值变更跨端热更新
   useDomainReload(['members'], () => {

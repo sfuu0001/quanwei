@@ -15,7 +15,6 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { CouponItem, UserCouponRecord } from '../types/coupon';
-import { INITIAL_MERCHANT_COUPONS } from '../data/mockCoupons';
 import { safeGetStorage, safeSetStorage } from '../utils/safeStorage';
 import {
   getUserCouponRecords,
@@ -119,7 +118,7 @@ export const CouponsCenterView: React.FC<CouponsCenterViewProps> = ({
   );
 
   const merchantCoupons: CouponItem[] = useMemo(
-    () => safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', INITIAL_MERCHANT_COUPONS),
+    () => safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', []),
     []
   );
 

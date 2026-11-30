@@ -42,7 +42,6 @@ import { safeGetStorage, safeSetStorage } from '../../utils/safeStorage';
 import { getTruckEntryConfig, saveTruckEntryConfig } from '../../utils/truckEntryConfig';
 import { getTruckSchedule, type ScheduleMonth } from '../../data/truckSchedules';
 import { CouponItem } from '../../types/coupon';
-import { INITIAL_MERCHANT_COUPONS } from '../../data/mockCoupons';
 
 interface TruckQuickConfigModalProps {
   isOpen: boolean;
@@ -219,7 +218,7 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
     setEntryScheduleText(JSON.stringify(entryCfg.schedule || getTruckSchedule(truckId), null, 2));
 
     // Load coupons
-    const merchantCoupons = safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', INITIAL_MERCHANT_COUPONS);
+    const merchantCoupons = safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', []);
     setCoupons(merchantCoupons);
   }, [isOpen, truckId]);
 

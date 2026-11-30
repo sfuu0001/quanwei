@@ -1309,7 +1309,7 @@ export async function fetchDishesFromCloud(): Promise<{ success: boolean; dishes
 
   // 熔断生效：直接走本地数据，避免每次加载重放集合 422
   if (isBackendCircuitOpen()) {
-    const cached = safeGetStorage<DishItem[]>('obsidian_truck_dishes', INITIAL_DISHES);
+    const cached = safeGetStorage<DishItem[]>('obsidian_truck_dishes', []);
     const finalDishes = applyDishFieldOverrides(applyAvailabilityOverrides(mergeInitial(cached)));
     return {
       success: false,
@@ -1322,7 +1322,7 @@ export async function fetchDishesFromCloud(): Promise<{ success: boolean; dishes
   try {
     const { db: tcbDb } = getCloudbaseApp();
     if (!tcbDb) {
-      const cached = safeGetStorage<DishItem[]>('obsidian_truck_dishes', INITIAL_DISHES);
+      const cached = safeGetStorage<DishItem[]>('obsidian_truck_dishes', []);
       const merged = mergeInitial(cached);
       const finalDishes = applyDishFieldOverrides(applyAvailabilityOverrides(merged));
       safeSetStorage('obsidian_truck_dishes', finalDishes);
@@ -1353,7 +1353,7 @@ export async function fetchDishesFromCloud(): Promise<{ success: boolean; dishes
     }
 
     // 数据库集合为空，加载本地缓存
-    const cached = safeGetStorage<DishItem[]>('obsidian_truck_dishes', INITIAL_DISHES);
+    const cached = safeGetStorage<DishItem[]>('obsidian_truck_dishes', []);
     const merged = mergeInitial(cached);
     const finalDishes = applyDishFieldOverrides(applyAvailabilityOverrides(merged));
     safeSetStorage('obsidian_truck_dishes', finalDishes);
@@ -1363,7 +1363,7 @@ export async function fetchDishesFromCloud(): Promise<{ success: boolean; dishes
     if (looksLikeBackendNotProvisioned(err)) {
       tripBackendCircuit(`collections/${TCB_COLLECTIONS.DISHES}`, '数据库集合不存在或未授权');
     }
-    const cached = safeGetStorage<DishItem[]>('obsidian_truck_dishes', INITIAL_DISHES);
+    const cached = safeGetStorage<DishItem[]>('obsidian_truck_dishes', []);
     const merged = mergeInitial(cached);
     const finalDishes = applyDishFieldOverrides(applyAvailabilityOverrides(merged));
     safeSetStorage('obsidian_truck_dishes', finalDishes);
@@ -2040,7 +2040,7 @@ export function getEnterpriseDataInventory(): Array<{
       name: '菜品 SKU 菜单库',
       collectionName: TCB_COLLECTIONS.DISHES,
       storageKey: 'obsidian_truck_dishes',
-      getData: () => safeGetStorage<any[]>('obsidian_truck_dishes', INITIAL_DISHES)
+      getData: () => safeGetStorage<any[]>('obsidian_truck_dishes', [])
     },
     {
       key: 'orders',
@@ -2075,28 +2075,28 @@ export function getEnterpriseDataInventory(): Array<{
       name: '会员 CRM 与卡级体系',
       collectionName: TCB_COLLECTIONS.MEMBERS,
       storageKey: 'obsidian_members_crm',
-      getData: () => safeGetStorage<any[]>('obsidian_members_crm', INITIAL_MEMBERS)
+      getData: () => safeGetStorage<any[]>('obsidian_members_crm', [])
     },
     {
       key: 'recharges',
       name: '会员储值明细与流水',
       collectionName: TCB_COLLECTIONS.RECHARGES,
       storageKey: 'obsidian_member_recharges',
-      getData: () => safeGetStorage<any[]>('obsidian_member_recharges', INITIAL_MEMBER_RECHARGES)
+      getData: () => safeGetStorage<any[]>('obsidian_member_recharges', [])
     },
     {
       key: 'staff',
       name: '员工名册与权限矩阵',
       collectionName: TCB_COLLECTIONS.STAFF,
       storageKey: 'obsidian_staff_members',
-      getData: () => safeGetStorage<any[]>('obsidian_staff_members', INITIAL_STAFF_MEMBERS)
+      getData: () => safeGetStorage<any[]>('obsidian_staff_members', [])
     },
     {
       key: 'print_stations',
       name: '多档口飞单打印机集群',
       collectionName: TCB_COLLECTIONS.PRINT_STATIONS,
       storageKey: 'obsidian_printer_stations',
-      getData: () => safeGetStorage<any[]>('obsidian_printer_stations', INITIAL_PRINTER_STATIONS)
+      getData: () => safeGetStorage<any[]>('obsidian_printer_stations', [])
     },
     {
       key: 'print_templates',
@@ -2119,7 +2119,7 @@ export function getEnterpriseDataInventory(): Array<{
       name: '排队叫号大屏流向单',
       collectionName: TCB_COLLECTIONS.QUEUE_TICKETS,
       storageKey: 'obsidian_queue_tickets',
-      getData: () => safeGetStorage<any[]>('obsidian_queue_tickets', INITIAL_QUEUE_TICKETS)
+      getData: () => safeGetStorage<any[]>('obsidian_queue_tickets', [])
     },
     {
       key: 'tables',

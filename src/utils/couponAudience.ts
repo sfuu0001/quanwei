@@ -18,7 +18,8 @@ import {
   MERCHANT_COUPONS_KEY,
   COUPON_OP_LOG_KEY
 } from './couponEngine';
-import { INITIAL_MEMBERS } from '../data/merchantExtendedMockData';
+/* 【P0 数据减假】去掉 INITIAL_MEMBERS 回退：无会员档案时返回 []，
+   不再把 4 条脱敏假手机会员当成真人参与派券。 */
 
 export interface AudienceCondition {
   tiers?: MemberTier[];
@@ -62,7 +63,8 @@ function daysAgo(n: number): string {
 }
 
 export function getAllMembers(): MemberRecord[] {
-  const list = safeGetStorage<MemberRecord[]>('obsidian_members_crm', INITIAL_MEMBERS);
+  /* 【P0】无存储 = 无会员，返回 []（车隔离与分车键读取留到 P1） */
+  const list = safeGetStorage<MemberRecord[]>('obsidian_members_crm', []);
   return Array.isArray(list) ? list : [];
 }
 

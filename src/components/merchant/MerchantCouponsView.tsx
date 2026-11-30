@@ -58,7 +58,6 @@ import {
   UserCouponRecord,
   CouponTruckScopeType
 } from '../../types/coupon';
-import { INITIAL_MERCHANT_COUPONS, INITIAL_USER_COUPONS } from '../../data/mockCoupons';
 import { safeGetStorage, safeSetStorage } from '../../utils/safeStorage';
 import {
   DOMAIN_CLOUD_ENABLED,
@@ -132,7 +131,7 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
 }) => {
   // Coupons List
   const [coupons, setCoupons] = useState<CouponItem[]>(() => {
-    return safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', INITIAL_MERCHANT_COUPONS);
+    return safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', []);
   })
   // 【2026-11-09 实时同步】优惠券变更跨端热更新
   useDomainReload(['marketing'], () => {
@@ -151,7 +150,7 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
     const handleDataRestored = (e: Event) => {
       const customEvt = e as CustomEvent<{ module: string }>;
       if (!customEvt.detail || customEvt.detail.module === 'coupons') {
-        const fresh = safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', INITIAL_MERCHANT_COUPONS);
+        const fresh = safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', []);
         setCoupons(fresh);
       }
     };
@@ -266,7 +265,7 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
         for (const c of res.rows) couponsPushedRef.current.set(c.id, JSON.stringify(c));
       } else {
         // 云端空表 → 用本地券模板播种
-        const local = safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', INITIAL_MERCHANT_COUPONS);
+        const local = safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', []);
         if (local.length > 0) {
           const pushed = await pushCoupons(local);
           if (pushed.ok) {
@@ -586,7 +585,7 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
   const handleExecuteDispatch = () => {
     if (!dispatchCoupon) return;
 
-    let userList = safeGetStorage<UserCouponRecord[]>('obsidian_user_coupons', INITIAL_USER_COUPONS);
+    let userList = safeGetStorage<UserCouponRecord[]>('obsidian_user_coupons', []);
 
     const targetLabelMap = {
       all: `全部会员客户 (共 ${memberAudienceStats.total} 人)`,

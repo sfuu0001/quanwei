@@ -15,7 +15,6 @@ import { ProcessingLossRecord } from '../../types';
 /* 【阶段 E3】损耗台账按车隔离（与 MerchantLossHub 同口径） */
 import { getActiveTruckId } from '../../utils/businessStatusEngine';
 import { readTruckScopedList, writeTruckScopedList, TruckScoped } from '../../utils/scopedList';
-import { INITIAL_PROCESSING_RECORDS } from '../../data/mockEnhancedData';
 
 /* ============================================================================
  * 后厨加工与穿串出肉率核算（菜品供应 / 出肉核算）
@@ -97,13 +96,13 @@ export const ProcessingLossView: React.FC<ProcessingLossViewProps> = ({ showToas
   /* 【阶段 E3】按车隔离（读过滤 + 写保留他车） */
   const [records, setRecords] = useState<(ProcessingLossRecord & TruckScoped)[]>(() =>
     readTruckScopedList<ProcessingLossRecord & TruckScoped>(
-      'obsidian_processing_loss_records', INITIAL_PROCESSING_RECORDS as (ProcessingLossRecord & TruckScoped)[], getActiveTruckId()
+      'obsidian_processing_loss_records', [] as (ProcessingLossRecord & TruckScoped)[], getActiveTruckId()
     )
   );
   useEffect(() => {
     writeTruckScopedList(
       'obsidian_processing_loss_records', records, getActiveTruckId(),
-      INITIAL_PROCESSING_RECORDS as (ProcessingLossRecord & TruckScoped)[]
+      [] as (ProcessingLossRecord & TruckScoped)[]
     );
     publishDomainChange('inventory', { processingLoss: records });
   }, [records]);

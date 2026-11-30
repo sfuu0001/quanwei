@@ -29,7 +29,6 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CouponItem, UserCouponRecord } from '../types/coupon';
-import { INITIAL_MERCHANT_COUPONS } from '../data/mockCoupons';
 import { safeGetStorage } from '../utils/safeStorage';
 import { getUserCouponRecords, saveUserCouponRecords } from '../utils/couponEngine';
 
@@ -62,7 +61,7 @@ export const UserCouponsModal: React.FC<UserCouponsModalProps> = ({
 
   // Load Merchant Available Coupons from safe storage for Market tab
   const merchantCoupons: CouponItem[] = useMemo(() => {
-    return safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', INITIAL_MERCHANT_COUPONS);
+    return safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', []);
   }, []);
 
   const showToast = (msg: string) => {

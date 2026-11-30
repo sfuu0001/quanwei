@@ -15,7 +15,6 @@ import { ProcessingLossRecord, LossTrackingRecord } from '../../types';
 /* 【阶段 E3】损耗台账按车隔离 */
 import { getActiveTruckId } from '../../utils/businessStatusEngine';
 import { readTruckScopedList, writeTruckScopedList, TruckScoped } from '../../utils/scopedList';
-import { INITIAL_PROCESSING_RECORDS, INITIAL_LOSS_RECORDS } from '../../data/mockEnhancedData';
 import { safeGetStorage, safeSetStorage } from '../../utils/safeStorage';
 import { DateRangeFilter } from '../common/DateRangeFilter';
 import { DateFilterState, resolveDateRange, isWithinRange } from '../../utils/dateFilter';
@@ -65,13 +64,13 @@ export const MerchantLossHub: React.FC<MerchantLossHubProps> = ({ showToast }) =
   /* 【阶段 E3】初加工损耗按车隔离（读过滤 + 写保留他车） */
   const [processingRecords, setProcessingRecords] = useState<(ProcessingLossRecord & TruckScoped)[]>(() =>
     readTruckScopedList<ProcessingLossRecord & TruckScoped>(
-      'obsidian_processing_loss_records', INITIAL_PROCESSING_RECORDS as (ProcessingLossRecord & TruckScoped)[], getActiveTruckId()
+      'obsidian_processing_loss_records', [] as (ProcessingLossRecord & TruckScoped)[], getActiveTruckId()
     )
   );
   useEffect(() => {
     writeTruckScopedList(
       'obsidian_processing_loss_records', processingRecords, getActiveTruckId(),
-      INITIAL_PROCESSING_RECORDS as (ProcessingLossRecord & TruckScoped)[]
+      [] as (ProcessingLossRecord & TruckScoped)[]
     );
     publishDomainChange('inventory', { processingLoss: processingRecords });
   }, [processingRecords]);
@@ -89,13 +88,13 @@ export const MerchantLossHub: React.FC<MerchantLossHubProps> = ({ showToast }) =
   /* 【阶段 E3】损耗记录按车隔离 */
   const [lossRecords, setLossRecords] = useState<(LossTrackingRecord & TruckScoped)[]>(() =>
     readTruckScopedList<LossTrackingRecord & TruckScoped>(
-      'obsidian_loss_records', INITIAL_LOSS_RECORDS as (LossTrackingRecord & TruckScoped)[], getActiveTruckId()
+      'obsidian_loss_records', [] as (LossTrackingRecord & TruckScoped)[], getActiveTruckId()
     )
   );
   useEffect(() => {
     writeTruckScopedList(
       'obsidian_loss_records', lossRecords, getActiveTruckId(),
-      INITIAL_LOSS_RECORDS as (LossTrackingRecord & TruckScoped)[]
+      [] as (LossTrackingRecord & TruckScoped)[]
     );
     publishDomainChange('inventory', { loss: lossRecords });
   }, [lossRecords]);
