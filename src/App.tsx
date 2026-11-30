@@ -3955,7 +3955,10 @@ function MainAppContent() {
       subtotal: totalCartPrice,
       deliveryFee: deliveryFeeForCoupon,
       diningMode,
-      itemCategories
+      itemCategories,
+      /* 【P3-c】指定菜品券命中判定 + 命中金额基数（calculatedPrice） */
+      dishIds: cart.map((i) => i.dish.id),
+      dishLines: cart.map((i) => ({ dishId: i.dish.id, price: i.calculatedPrice }))
     });
     let couponSaving = 0;
     let appliedCouponCode: string | undefined;
@@ -3968,7 +3971,8 @@ function MainAppContent() {
     // FIX(审计P0-收口): 落库金额必须与结算页同源。
     // 此前这里写死 `>=80?0:5` 与 VIP 立减 5，导致结算页显示 60、订单入库 63。
     const orderTotals = computeOrderTotals({
-      items: cart.map((i) => ({ calculatedPrice: i.calculatedPrice, quantity: i.quantity })),
+      /* 【P3-c】带 dishId 供落库同源解析指定菜品券 */
+      items: cart.map((i) => ({ calculatedPrice: i.calculatedPrice, quantity: i.quantity, dishId: i.dish.id })),
       diningMode,
       couponCode: couponSaving > 0 ? appliedCouponCode || couponCode : null,
       paymentMethod: paymentMethod || 'wechat',

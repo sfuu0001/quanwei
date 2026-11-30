@@ -61,7 +61,8 @@ export interface OrderTotals {
 }
 
 export interface ComputeOrderTotalsInput {
-  items: { calculatedPrice: number; quantity?: number }[];
+  /** 【P3-c】dishId 用于指定菜品券命中判定与命中金额基数 */
+  items: { calculatedPrice: number; quantity?: number; dishId?: string }[];
   diningMode: 'delivery' | 'dine_in' | 'pickup';
   /** 已应用的优惠券码（经用户券包真实解析） */
   couponCode?: string | null;
@@ -147,7 +148,10 @@ export function computeOrderTotals(input: ComputeOrderTotalsInput): OrderTotals 
   const resolved = resolveCouponByCode(couponCode, {
     subtotal: itemsSubtotal,
     deliveryFee,
-    diningMode
+    diningMode,
+    /* 【P3-c】指定菜品券判定（dishId 可选：老调用方未传时 fail-closed 拒用该券） */
+    dishIds: items.map((i) => i.dishId).filter((id): id is string => !!id),
+    dishLines: items.map((i) => ({ dishId: i.dishId || '', price: i.calculatedPrice }))
   });
   if (resolved?.record && resolved.eligibility.usable) {
     couponDiscount = resolved.eligibility.maxDiscount;
@@ -223,14 +227,21 @@ export function computeOrderTotals(input: ComputeOrderTotalsInput): OrderTotals 
     paymentLabel = undefined;
   }
 
-  const totalDiscount = round2(
+  let totalDiscount = round2(
     activityDiscount + couponDiscount + paymentDiscount + vipDiscount
   );
 
-  const payable = Math.max(
-    0,
-    round2(itemsSubtotal + packagingFee + deliveryFee - totalDiscount)
-  );
+  /* 【P3-c】防过度叠加保护（原本只在模拟器 promotionEngine 生效）：
+     综合优惠最多占商品小计的 65%，实付至少 ¥1（禁止 0 元/负数）。
+     仅对优惠封顶，不触及包装费/配送费。 */
+  const ANTI_ABUSE_MAX_RATIO = 0.65;
+  const ANTI_ABUSE_MIN_PAY = 1;
+  const maxAllowedDiscount = Math.max(0, round2(itemsSubtotal * ANTI_ABUSE_MAX_RATIO));
+  if (totalDiscount > maxAllowedDiscount) {
+    totalDiscount = maxAllowedDiscount;
+  }
+  const gross = itemsSubtotal + packagingFee + deliveryFee;
+  const payable = Math.max(gross > 0 ? ANTI_ABUSE_MIN_PAY : 0, round2(gross - totalDiscount));
 
   const tierLabel = activityResolved.tier?.label;
   const activityLabel = actRule

@@ -264,7 +264,8 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
   const totals = useMemo(
     () =>
       computeOrderTotals({
-        items,
+        /* 【P3-c】带 dishId 供指定菜品券同源解析 */
+        items: items.map((i) => ({ calculatedPrice: i.calculatedPrice, quantity: i.quantity, dishId: i.dish?.id })),
         diningMode,
         couponCode,
         paymentMethod: currentMethod.channelId,
@@ -295,7 +296,10 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
       subtotal,
       deliveryFee: activeDeliveryFee,
       diningMode: diningMode as any,
-      itemCategories: itemCategoryList
+      itemCategories: itemCategoryList,
+      /* 【P3-c】指定菜品券命中判定 */
+      dishIds: items.map((i) => i.dish?.id).filter((id): id is string => !!id),
+      dishLines: items.map((i) => ({ dishId: i.dish?.id || '', price: i.calculatedPrice }))
     });
   }, [couponCode, subtotal, activeDeliveryFee, diningMode, totalQuantity, itemCategoryList]);
 
@@ -306,7 +310,10 @@ export const CheckoutPageView: React.FC<CheckoutPageViewProps> = ({
       subtotal,
       deliveryFee: activeDeliveryFee,
       diningMode: diningMode as any,
-      itemCategories: itemCategoryList
+      itemCategories: itemCategoryList,
+      /* 【P3-c】指定菜品券命中判定 */
+      dishIds: items.map((i) => i.dish?.id).filter((id): id is string => !!id),
+      dishLines: items.map((i) => ({ dishId: i.dish?.id || '', price: i.calculatedPrice }))
     });
     if (best) {
       setCouponCode(best.coupon.code);

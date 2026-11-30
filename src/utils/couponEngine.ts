@@ -314,6 +314,8 @@ export function isCouponEligible(
     now?: Date;
     /** 【P3】购物车菜品 id（指定菜品券命中判定 + fail-closed 缺参拒用） */
     dishIds?: string[];
+    /** 【P3】菜品行金额（calculatedPrice，命中金额基数；不传则回退 subtotal） */
+    dishLines?: Array<{ dishId: string; price: number }>;
   }
 ): CouponEligibility {
   const { subtotal, diningMode = 'delivery', itemCategories = [], truckId } = opts;
@@ -390,6 +392,8 @@ export function isCouponEligible(
      - 配置异常（scopeDishIds 空/非法、delivery_free + 指定菜品）→ 拒用，不放宽
      - 未传 dishIds → 无法判定 → 拒用（不再"保守放行"）
      - 任一命中 scopeDishIds 即生效 */
+  /* 【P3-c】命中菜品金额（仅指定菜品券使用；discount_percent 以此为基数） */
+  let dishScopeSubtotal = subtotal;
   if (coupon.scopeType === 'specific_dishes') {
     const issue = getDishScopeIssue(coupon);
     if (issue) {
@@ -399,9 +403,18 @@ export function isCouponEligible(
     if (!Array.isArray(dishIds)) {
       return { usable: false, reason: '无法确定购物车菜品，指定菜品券暂不可用', maxDiscount: 0 };
     }
+    /* 任一命中即生效 */
     const hit = dishIds.some((id) => coupon.scopeDishIds!.includes(id));
     if (!hit) {
       return { usable: false, reason: '当前订单未包含券指定的菜品', maxDiscount: 0 };
+    }
+    /* 命中金额基数：优先用 dishLines 的 calculatedPrice（含门店价/渠道立减/规格加价），
+       缺失时按 subtotal 保守处理，绝不放大优惠 */
+    if (Array.isArray(opts.dishLines)) {
+      const hitAmount = opts.dishLines
+        .filter((line) => coupon.scopeDishIds!.includes(line.dishId))
+        .reduce((sum, line) => sum + (Number.isFinite(line.price) ? line.price : 0), 0);
+      if (hitAmount > 0) dishScopeSubtotal = Math.min(hitAmount, subtotal);
     }
   }
 
@@ -427,7 +440,11 @@ export function isCouponEligible(
       maxDiscount = coupon.discountValue;
       break;
     case 'discount_percent':
-      maxDiscount = Math.min(subtotal * (1 - coupon.discountValue), coupon.maxDiscountCap ?? Number.MAX_SAFE_INTEGER);
+      /* 【P3-c】指定菜品券按命中菜品金额打折，其他券按整单小计 */
+      maxDiscount = Math.min(
+        dishScopeSubtotal * (1 - coupon.discountValue),
+        coupon.maxDiscountCap ?? Number.MAX_SAFE_INTEGER
+      );
       break;
     case 'delivery_free':
       // 免运费券抵扣额 = 本单真实配送费；调用方未传时回退商家配置的配送费（不再写死 ¥5）
@@ -443,15 +460,12 @@ export function isCouponEligible(
  * 按券码匹配当前用户可用券并解析真实抵扣。
  * 若券存在但当前订单不满足门槛则返回不可用说明；不存在则返回 null。
  */
+/** 【P3-c】资格判定 opts 统一类型（含 dishIds），三函数共用避免遗漏 */
+type CouponEligibilityOpts = Parameters<typeof isCouponEligible>[1];
+
 export function resolveCouponByCode(
   code: string | null | undefined,
-  opts: {
-    subtotal: number;
-    deliveryFee?: number;
-    diningMode?: 'delivery' | 'dine_in' | 'pickup';
-    itemCategories?: string[];
-    truckId?: string;
-  }
+  opts: CouponEligibilityOpts
 ): { record?: UserCouponRecord; eligibility: CouponEligibility } | null {
   if (!code) return null;
   const target = code.trim().toUpperCase();
@@ -463,15 +477,7 @@ export function resolveCouponByCode(
 /**
  * 在用户券包中自动挑选「当前订单可用且抵扣最大」的一张券（自动推荐最佳）。
  */
-export function pickBestAvailableCoupon(
-  opts: {
-    subtotal: number;
-    deliveryFee?: number;
-    diningMode?: 'delivery' | 'dine_in' | 'pickup';
-    itemCategories?: string[];
-    truckId?: string;
-  }
-): UserCouponRecord | null {
+export function pickBestAvailableCoupon(opts: CouponEligibilityOpts): UserCouponRecord | null {
   let best: UserCouponRecord | null = null;
   let bestValue = -1;
   for (const record of getAvailableUserCoupons()) {
