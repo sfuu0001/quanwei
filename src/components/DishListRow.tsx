@@ -8,6 +8,8 @@ import type { ResolvedDish } from '../utils/dishStoreEngine';
 // 【2026-11-18 多店】顾客端菜品在 DishItem 上附带门店解析字段（价格/售罄/库存）
 type StoreDish = DishItem & Partial<Pick<ResolvedDish, 'storeSoldOut' | 'soldOutReason' | 'storeStock' | 'linkedHidden' | 'basePrice' | 'storePrice'>>;
 import { useFlyingCart } from '../utils/FlyingCartContext';
+/* 【简介富文本】有 segments 走彩色片段渲染，无则保留原纯文本高亮 */
+import { DishDescription } from './customer/DishDescription';
 import { useDevSimulation } from '../context/DevSimulationContext';
 import { DishDiscountBanner } from './DishDiscountBanner';
 import { CompanionDishBadge, CompanionDishInteraction } from './table/CompanionDishBadge';
@@ -287,7 +289,9 @@ export const DishListRow: React.FC<DishListRowProps> = ({
               {highlightDishText(dish.name, searchQuery)}
             </h2>
             <p className="text-[10.5px] sm:text-[11px] text-[#8A9096] line-clamp-1 mt-0.5 font-light">
-              {highlightDishText(dish.description, searchQuery)}
+              {dish.descriptionSegments?.length ? (
+                <DishDescription description={dish.description} segments={dish.descriptionSegments} clampOneLine />
+              ) : highlightDishText(dish.description, searchQuery)}
             </p>
             {storeSoldOut && soldOutReason && (
               <p className="text-[10px] text-ink-tertiary truncate mt-0.5">{soldOutReason}</p>

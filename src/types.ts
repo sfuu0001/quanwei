@@ -203,11 +203,29 @@ export interface FieldSelectorMediaItem {
   updatedAt?: string; // 最后更新时间戳
 }
 
+/**
+ * 【简介富文本片段】2026-12-01 新增
+ * - text: 普通文字（可指定 color）
+ * - inlineTag: 彩色文字标签（仅改字色，无底色）
+ * - rectTag: 矩形标签（底色 + 字色 + 边框，圆角 2px）
+ * 颜色一律存 hex，渲染走 React style，禁止 innerHTML。
+ */
+export interface DescriptionSegment {
+  id?: string;
+  type: 'text' | 'inlineTag' | 'rectTag';
+  text: string;
+  color?: string;
+  bgColor?: string;
+  borderColor?: string;
+}
+
 export interface DishItem {
   id: string;
   name: string;
   enName: string;
   description: string;
+  /** 【简介富文本】片段序列（个数不限）；未设置时回退 description 纯文本 */
+  descriptionSegments?: DescriptionSegment[];
   price: number;
   originalPrice?: number;
   prevPrice?: number;

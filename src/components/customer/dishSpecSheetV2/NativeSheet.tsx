@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import type { DishConfig, PortionOption, CouponItem, PromoActivity, TenantInfo } from './data';
 import { ResilientImage } from './components/ResilientImage';
+/* 【简介富文本】 */
+import { DishDescription } from '../DishDescription';
 import { WaveTreeSlider } from './components/WaveTreeSlider';
 import {
   PromoModal,
@@ -507,7 +509,11 @@ export default function NativeSheet({
             </span>
           </div>
 
-          <p className="text-xs text-obs-muted leading-relaxed">{activeDish.description}</p>
+          <p className="text-xs text-obs-muted leading-relaxed">
+            {activeDish.descriptionSegments?.length ? (
+              <DishDescription description={activeDish.description} segments={activeDish.descriptionSegments} />
+            ) : activeDish.description}
+          </p>
 
           <div className="flex items-baseline gap-2 pt-1 flex-wrap">
             <p

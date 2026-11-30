@@ -71,6 +71,7 @@ export function buildDishConfig(model: SpecSheetModel, tenant: TenantContext = {
     badgeLabel: model.badgeText || (model.isSignature ? '招牌' : ''),
     title: model.dishName,
     description: model.description,
+    descriptionSegments: model.descriptionSegments,
     // 价格铁律：新 UI 的 basePrice 是「折后基准价」，需先扣渠道立减；
     // origBasePrice 是划线价。折扣 = 折后基准价 / 划线价，绝不含份量加价。
     basePrice: Math.max(0, Number((model.basePrice - model.channelDiscount).toFixed(2))),

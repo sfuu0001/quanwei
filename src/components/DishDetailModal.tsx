@@ -13,6 +13,8 @@ import {
   ImageIcon
 } from 'lucide-react';
 import { DishItem, DiningMode, DishVariant, type DishOptionGroupDisplayMode } from '../types';
+/* 【简介富文本】 */
+import { DishDescription } from './customer/DishDescription';
 import type { ResolvedDish } from '../utils/dishStoreEngine';
 
 // 【2026-11-18 多店】顾客端菜品在 DishItem 上附带门店解析字段（价格/售罄/库存）
@@ -277,7 +279,9 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
 
               {dish.description && (
                 <p className="text-xs sm:text-sm text-[#71767B] leading-relaxed mt-2">
-                  {dish.description}
+                  {dish.descriptionSegments?.length ? (
+                    <DishDescription description={dish.description} segments={dish.descriptionSegments} />
+                  ) : dish.description}
                 </p>
               )}
 

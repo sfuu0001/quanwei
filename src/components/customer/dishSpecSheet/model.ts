@@ -99,6 +99,8 @@ export interface SpecSheetModel {
   dishId: string;
   dishName: string;
   description: string;
+  /** 【简介富文本】片段序列，透传给规格页渲染 */
+  descriptionSegments?: DishItem['descriptionSegments'];
   categoryName: string;
   prepTime: string;
   badgeText: string;
@@ -400,6 +402,7 @@ export function buildSpecSheetModel(dish: StoreDish, opts: BuildModelOptions = {
     dishId: dish.id,
     dishName: dish.name,
     description: dish.description || '',
+    descriptionSegments: dish.descriptionSegments,
     categoryName: (dish as any).categoryName || CATEGORY_TAXONOMY[dish.category]?.name || '现制美味',
     prepTime: dish.prepTime || '',
     badgeText: dish.badgeText || '',

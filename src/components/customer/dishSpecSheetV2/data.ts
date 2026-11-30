@@ -85,6 +85,8 @@ export interface DishConfig {
   badgeLabel: string;
   title: string;
   description: string;
+  /** 【简介富文本】片段序列 */
+  descriptionSegments?: import('../../../types').DescriptionSegment[];
   basePrice: number;
   origBasePrice: number;
   slides: HeroSlide[];
