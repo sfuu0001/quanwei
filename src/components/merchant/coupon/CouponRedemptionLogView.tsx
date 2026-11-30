@@ -10,6 +10,8 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { RefreshCw, Download, Radio, RadioIcon } from 'lucide-react';
 import type { CouponItem, CouponRedemptionLog } from '../../../types/coupon';
+/* 【P1-d】视角收敛：single 锁当前车，authority 显示管辖全车 */
+import { useViewScope } from '../../../contexts/ViewScopeContext';
 import { getRedemptionLogs } from '../../../utils/couponEngine';
 import { useDomainReload } from '../../../utils/useDomainReload';
 import { maskName, maskPhone } from '../../../utils/couponAudience';
@@ -30,6 +32,9 @@ const fmtTime = (ms: number) => {
 };
 
 export const CouponRedemptionLogView: React.FC<Props> = ({ coupons, showToast }) => {
+  /* 【P1-d】视角口径：single=当前车、authority=管辖全部车 */
+  const { mode: viewMode, selectedTruckId, scopeTruckIds } = useViewScope();
+  const isAuthorityView = viewMode === 'authority';
   const [logs, setLogs] = useState<CouponRedemptionLog[]>(() => getRedemptionLogs({ limit: 500 }));
   const seenRef = useRef<Set<string>>(new Set(getRedemptionLogs({ limit: 500 }).map((l) => l.id)));
   const [freshIds, setFreshIds] = useState<Set<string>>(new Set());
@@ -84,7 +89,14 @@ export const CouponRedemptionLogView: React.FC<Props> = ({ coupons, showToast })
       if (range === 'today' && l.at < todayStart) return false;
       if (range === '7d' && l.at < sevenStart) return false;
       if (couponId !== 'all' && l.couponId !== couponId) return false;
-      if (truckId !== 'all' && l.truckId !== truckId) return false;
+      /* 【P1-d】视角优先于手动筛选：single 强制当前车，authority 仅管辖车，
+         手动下拉只在 authority 下作为二次收窄 */
+      if (!isAuthorityView) {
+        if (l.truckId !== selectedTruckId) return false;
+      } else {
+        if (!scopeTruckIds.includes(l.truckId || '')) return false;
+        if (truckId !== 'all' && l.truckId !== truckId) return false;
+      }
       if (Number.isFinite(min) && min > 0 && l.discountAmount < min) return false;
       if (kw) {
         const hay = `${l.memberName || ''} ${l.memberPhone || ''} ${l.orderNo || ''} ${l.couponCode || ''}`.toLowerCase();
@@ -100,7 +112,7 @@ export const CouponRedemptionLogView: React.FC<Props> = ({ coupons, showToast })
       return sortDesc ? -r : r;
     });
     return list;
-  }, [logs, range, couponId, truckId, keyword, minAmount, sortKey, sortDesc]);
+  }, [logs, range, couponId, truckId, keyword, minAmount, sortKey, sortDesc, isAuthorityView, selectedTruckId, scopeTruckIds]);
 
   const todayStats = useMemo(() => {
     const now = new Date();
