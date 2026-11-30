@@ -12,6 +12,9 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { ProcessingLossRecord, LossTrackingRecord } from '../../types';
+/* 【阶段 E3】损耗台账按车隔离 */
+import { getActiveTruckId } from '../../utils/businessStatusEngine';
+import { readTruckScopedList, writeTruckScopedList, TruckScoped } from '../../utils/scopedList';
 import { INITIAL_PROCESSING_RECORDS, INITIAL_LOSS_RECORDS } from '../../data/mockEnhancedData';
 import { safeGetStorage, safeSetStorage } from '../../utils/safeStorage';
 import { DateRangeFilter } from '../common/DateRangeFilter';
@@ -59,11 +62,17 @@ export const MerchantLossHub: React.FC<MerchantLossHubProps> = ({ showToast }) =
   // Processing state
   // 【2026-11-19 归一批次二】初加工核算接真持久化（原 useState(INITIAL) 刷新即丢）。
   // 数据键沿用 ProcessingLossView 的 obsidian_processing_loss_records，出肉核算独立 tab 下线后数据不迁移不丢。
-  const [processingRecords, setProcessingRecords] = useState<ProcessingLossRecord[]>(() =>
-    safeGetStorage<ProcessingLossRecord[]>('obsidian_processing_loss_records', INITIAL_PROCESSING_RECORDS)
+  /* 【阶段 E3】初加工损耗按车隔离（读过滤 + 写保留他车） */
+  const [processingRecords, setProcessingRecords] = useState<(ProcessingLossRecord & TruckScoped)[]>(() =>
+    readTruckScopedList<ProcessingLossRecord & TruckScoped>(
+      'obsidian_processing_loss_records', INITIAL_PROCESSING_RECORDS as (ProcessingLossRecord & TruckScoped)[], getActiveTruckId()
+    )
   );
   useEffect(() => {
-    safeSetStorage('obsidian_processing_loss_records', processingRecords)
+    writeTruckScopedList(
+      'obsidian_processing_loss_records', processingRecords, getActiveTruckId(),
+      INITIAL_PROCESSING_RECORDS as (ProcessingLossRecord & TruckScoped)[]
+    );
     publishDomainChange('inventory', { processingLoss: processingRecords });
   }, [processingRecords]);
   const [isAddingProcessing, setIsAddingProcessing] = useState(false);
@@ -77,12 +86,18 @@ export const MerchantLossHub: React.FC<MerchantLossHubProps> = ({ showToast }) =
 
   // Loss Tracking state
   // 【2026-11-09 接线修复】损耗记录持久化（原 useState(INITIAL) 刷新即丢）
-  const [lossRecords, setLossRecords] = useState<LossTrackingRecord[]>(() =>
-    safeGetStorage<LossTrackingRecord[]>('obsidian_loss_records', INITIAL_LOSS_RECORDS)
+  /* 【阶段 E3】损耗记录按车隔离 */
+  const [lossRecords, setLossRecords] = useState<(LossTrackingRecord & TruckScoped)[]>(() =>
+    readTruckScopedList<LossTrackingRecord & TruckScoped>(
+      'obsidian_loss_records', INITIAL_LOSS_RECORDS as (LossTrackingRecord & TruckScoped)[], getActiveTruckId()
+    )
   );
   useEffect(() => {
-    safeSetStorage('obsidian_loss_records', lossRecords)
-    publishDomainChange('inventory', { loss: lossRecords });;
+    writeTruckScopedList(
+      'obsidian_loss_records', lossRecords, getActiveTruckId(),
+      INITIAL_LOSS_RECORDS as (LossTrackingRecord & TruckScoped)[]
+    );
+    publishDomainChange('inventory', { loss: lossRecords });
   }, [lossRecords]);
   const [isAddingLoss, setIsAddingLoss] = useState(false);
   const [lossItemName, setLossItemName] = useState<string>('蒜蓉炭烤生蚝');

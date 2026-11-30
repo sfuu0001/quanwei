@@ -12,6 +12,9 @@ import {
   Gauge
 } from 'lucide-react';
 import { ProcessingLossRecord } from '../../types';
+/* 【阶段 E3】损耗台账按车隔离（与 MerchantLossHub 同口径） */
+import { getActiveTruckId } from '../../utils/businessStatusEngine';
+import { readTruckScopedList, writeTruckScopedList, TruckScoped } from '../../utils/scopedList';
 import { INITIAL_PROCESSING_RECORDS } from '../../data/mockEnhancedData';
 
 /* ============================================================================
@@ -91,13 +94,18 @@ const fmtDay = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 export const ProcessingLossView: React.FC<ProcessingLossViewProps> = ({ showToast }) => {
-  // 【2026-11-09 接线修复】出肉核算记录持久化（原 useState(INITIAL) 刷新即丢）
-  const [records, setRecords] = useState<ProcessingLossRecord[]>(() =>
-    safeGetStorage<ProcessingLossRecord[]>('obsidian_processing_loss_records', INITIAL_PROCESSING_RECORDS)
+  /* 【阶段 E3】按车隔离（读过滤 + 写保留他车） */
+  const [records, setRecords] = useState<(ProcessingLossRecord & TruckScoped)[]>(() =>
+    readTruckScopedList<ProcessingLossRecord & TruckScoped>(
+      'obsidian_processing_loss_records', INITIAL_PROCESSING_RECORDS as (ProcessingLossRecord & TruckScoped)[], getActiveTruckId()
+    )
   );
   useEffect(() => {
-    safeSetStorage('obsidian_processing_loss_records', records)
-    publishDomainChange('inventory', { processingLoss: records });;
+    writeTruckScopedList(
+      'obsidian_processing_loss_records', records, getActiveTruckId(),
+      INITIAL_PROCESSING_RECORDS as (ProcessingLossRecord & TruckScoped)[]
+    );
+    publishDomainChange('inventory', { processingLoss: records });
   }, [records]);
   const [selectedStore, setSelectedStore] = useState<string>('all');
 
