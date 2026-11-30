@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
+/* 【阶段 C4】权威视角只读聚合 */
+import { useViewScope } from '../../contexts/ViewScopeContext';
 import { isRealtimeConnected, getRealtimeDiag, getLastRev } from '../../utils/realtimeSync';
 import { getAvailabilitySyncDiagnostics } from '../../utils/dishAvailability';
 import {
@@ -80,6 +82,9 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
   selectedTruckId,
   onSelectTruckId
 }) => {
+  /* 【阶段 C4】权威视角：写操作只读禁用（统计口径由宿主 scopedOrders + 本组件 date 过滤决定） */
+  const { mode: authorityMode } = useViewScope();
+  const isAuthority = authorityMode === 'authority';
   const [activeSubTab, setActiveSubTab] = useState<'channel_matrix' | 'journey_funnel' | 'backup_fallback' | 'audit_logs'>(
     initialSubTab
   );
@@ -187,6 +192,8 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
 
   // 手动触发创建快照
   const handleCreateSnapshotSubmit = (e: React.FormEvent) => {
+    /* 【阶段 C4】权威视角只读 */
+    if (isAuthority) { showToast('权威视角为只读聚合，请切换到具体餐车'); return; }
     e.preventDefault();
     if (!newSnapshotLabel.trim()) {
       showToast('请输入备份版本标签！');
@@ -207,6 +214,8 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
 
   // 执行兜底回滚
   const handleExecuteRollback = (snapId: string) => {
+    /* 【阶段 C4】权威视角只读 */
+    if (isAuthority) { showToast('权威视角为只读聚合，请切换到具体餐车'); return; }
     const res = merchantBackupEngine.rollbackToSnapshot(snapId);
     setConfirmRollbackId(null);
     if (res.success) {
@@ -253,6 +262,8 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
 
   // 快捷模拟高拟真微时序分段链路
   const handleSimulateScenario = (scenario: 'checkout_drop' | 'spec_confusion' | 'delivery_threshold' | 'cart_empty' | 'quick_success') => {
+    /* 【阶段 C4】权威视角只读 */
+    if (isAuthority) { showToast('权威视角为只读聚合，请切换到具体餐车'); return; }
     const newSession = userJourneyTracker.simulateScenario(scenario);
     refreshAllData();
     setSelectedSessionId(newSession.sessionId);
@@ -261,6 +272,8 @@ export const MerchantMasterControlCenter: React.FC<MerchantMasterControlCenterPr
 
   // 重置全量会话数据
   const handleResetSessionData = () => {
+    /* 【阶段 C4】权威视角只读 */
+    if (isAuthority) { showToast('权威视角为只读聚合，请切换到具体餐车'); return; }
     userJourneyTracker.clearAllSessions();
     userJourneyTracker.generateMockSessionsIfEmpty();
     refreshAllData();

@@ -531,8 +531,8 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
   // 【归属】当前账号权限与门店 id：仅总部账号（scope === 'all'）可管理公共池
   const isHqScope = getMerchantSession()?.scope === 'all';
-  /* 【阶段 B2】权威视图只读：下发/改价/批量写全部禁用（避开本文件已有的表格视图 viewMode） */
-  const { mode: authorityViewMode } = useViewScope();
+  /* 【阶段 B2/C1】权威视图只读 + 聚合口径（避开本文件已有的表格视图 viewMode） */
+  const { mode: authorityViewMode, scopeTruckIds } = useViewScope();
   const isAuthorityView = authorityViewMode === 'authority';
   const currentTruckId = getActiveTruckId();
 
@@ -552,6 +552,11 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
   const liveTruckId = useCallback(() => getActiveTruckId(), []);
   const guardDishScope = useCallback((dish: DishItem | undefined, silent = false): boolean => {
     if (!dish) return false;
+    /* 【阶段 C1】权威视角只读：所有写操作统一在此拒绝（覆盖 toggleChannel/单菜全渠道/批量） */
+    if (isAuthorityView) {
+      if (!silent) showToast('权威视角为只读聚合，请切换到具体餐车后操作');
+      return false;
+    }
     const live = liveTruckId();
     const bad =
       (dish.pool === 'store' && dish.ownerTruckId !== live) ||
@@ -618,18 +623,24 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
                    供顶部统计/分类计数/批量操作消费——不受搜索/分类等临时筛选影响；
      filteredDishes = truckDishes 再套搜索/分类/状态等筛选，仅供列表渲染。
      此前统计误用 scopedDishes（全量仅套 available），造成「统计 19 项在售、列表 0 条」的口径分裂。 */
-  const truckDishes = useMemo(
-    () =>
-      scopedDishes.filter((d) => {
-        /* 餐车路由硬规则：私有菜只属于 ownerTruckId，他车私有菜一律不可见；
-           公共池（含未标注）全车队共享；沽清/渠道按当前车读取。 */
-        if (d.pool === 'store' && d.ownerTruckId !== currentTruckId) return false;
-        if (poolFilter === 'public' && d.pool === 'store') return false;
-        if (poolFilter === 'store' && d.pool !== 'store') return false;
-        return true;
-      }),
-    [scopedDishes, currentTruckId, poolFilter]
-  );
+  const truckDishes = useMemo(() => {
+    /* 【阶段 C1】权威视角：管辖全部车的可见菜（公共池 + 各管辖车私有），带车标；
+       单车视角维持原硬规则（私有菜只属于 ownerTruckId）。 */
+    if (isAuthorityView) {
+      return scopedDishes
+        .filter((d) => {
+          if (d.pool === 'store') return scopeTruckIds.includes(d.ownerTruckId || '');
+          return true; // 公共池全车队共享
+        })
+        .map((d) => ({ ...d, _viewTruckId: d.pool === 'store' ? d.ownerTruckId : currentTruckId }));
+    }
+    return scopedDishes.filter((d) => {
+      if (d.pool === 'store' && d.ownerTruckId !== currentTruckId) return false;
+      if (poolFilter === 'public' && d.pool === 'store') return false;
+      if (poolFilter === 'store' && d.pool !== 'store') return false;
+      return true;
+    });
+  }, [scopedDishes, currentTruckId, poolFilter, isAuthorityView, scopeTruckIds]);
 
   const filteredDishes = truckDishes.filter((d) => {
     if (selectedCategory !== 'all' && d.category !== selectedCategory) return false;
@@ -784,6 +795,11 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
 
   // Quick Price apply
   const handleApplyQuickPrice = () => {
+    /* 【阶段 C1】权威视角只读 */
+    if (isAuthorityView) {
+      showToast('权威视角为只读聚合，请切换到具体餐车后操作');
+      return;
+    }
     if (selectedDishIds.size === 0) {
       showToast('请先勾选需要改价的菜品');
       return;
@@ -1941,6 +1957,8 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
         selectedDishIds={selectedDishIds}
         channelOverrides={channelOverrides}
         truckId={currentTruckId}
+        showTruckColumn={isAuthorityView}
+        readOnly={isAuthorityView}
         moreActionDishId={moreActionDishId}
         onToggleSelectDish={handleToggleSelectDish}
         onToggleSelectAll={handleToggleSelectAll}
@@ -2017,6 +2035,7 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
       {/* 4. 战术批量操作 HUD 浮层（仅在存在选中项时吸附底部） */}
       <ConsoleBatchRibbon
         selectedDishes={truckDishes.filter((d) => selectedDishIds.has(d.id))}
+        readOnly={isAuthorityView}
         onOpenQuickPriceModal={() => setIsQuickPriceModalOpen(true)}
         onBulkAllInStock={() =>
           handleBulkAllInStock(

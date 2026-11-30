@@ -869,12 +869,21 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
     prevOrderIdsRef.current = currentIds;
   }, [orders]);
 
+  /* 【阶段 C2】权威视角范围：宿主自身在 Provider 之上，直接读 storage + 订阅 truck 域
+     （与 App 的 B4 适配同口径），供订单/桌台过滤使用。 */
+  const [viewScopeTick, setViewScopeTick] = useState(0);
+  useEffect(() => subscribeDomainChange(['truck'], () => setViewScopeTick((t) => t + 1)), []);
+  const authorityModeHere = safeGetStorage<'single' | 'authority'>('obsidian_merchant_view_mode', 'single') === 'authority';
+  const scopeTruckIdsHere = authorityModeHere
+    ? globalFranchiseEngine.getContext().accessibleTruckIds.filter((id) => id !== 'truck-00' && id !== '__authority__')
+    : [selectedTruckId];
+
   // Tenant-Scoped Orders for Current Selected Truck
   const scopedOrders = useMemo(() => {
     return localOrders.filter((o) => {
       // Match explicit truckId or fallback to matching truckName substring
       if (o.truckId) {
-        return o.truckId === selectedTruckId;
+        return scopeTruckIdsHere.includes(o.truckId);
       }
       if (selectedTruckId === 'truck-01') {
         return !o.truckName || o.truckName.includes('01') || o.truckName.includes('南广场');
@@ -887,7 +896,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
       }
       return false;
     });
-  }, [localOrders, selectedTruckId]);
+  }, [localOrders, selectedTruckId, viewScopeTick, authorityModeHere]);
 
   // Tenant-Scoped Tables for Current Selected Truck
   // 云端占用叠加（2026-10-07）：云上有活跃会话的桌 → 状态提升为「就餐中」；
@@ -905,11 +914,12 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
   const scopedTables = useMemo(() => {
     return tablesWithCloud.filter((t) => {
       if (t.truckId) {
-        return t.truckId === selectedTruckId;
+        /* 【阶段 C2】权威视角显示管辖全部车桌台 */
+        return scopeTruckIdsHere.includes(t.truckId);
       }
       return selectedTruckId === 'truck-01';
     });
-  }, [tablesWithCloud, selectedTruckId]);
+  }, [tablesWithCloud, selectedTruckId, viewScopeTick, authorityModeHere]);
 
   // 档3-lite（2026-10-15）：RTK 中枢演示域四态的宿主持有源（等位/恒温柜/告警/审计日志）。
   // 宿主为单一数据源，副本纯展示 + 变更回流；种子沿用移植包内置演示数据，

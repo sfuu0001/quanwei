@@ -1,3 +1,4 @@
+import { useViewScope } from '../../contexts/ViewScopeContext';
 import React, { useState, useRef, useMemo, useEffect } from 'react';
 import {
   TrendingUp,
@@ -53,6 +54,10 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
   onDataRestored,
   onOpenMasterControl
 }) => {
+  /* 【阶段 C4】权威视角：orders 已由宿主 scopedOrders 聚合；写操作只读禁用 */
+  const { mode: authorityMode } = useViewScope();
+  const isAuthority = authorityMode === 'authority';
+
   // 手机号脱敏：店内屏幕公开可见，只留前三后四（138****1234）
   const maskPhone = (raw?: string): string => {
     if (!raw) return '-';
@@ -742,6 +747,8 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
   };
 
   const handleSaveOrderEdit = (e: React.FormEvent) => {
+    /* 【阶段 C4】权威视角只读 */
+    if (isAuthority) { showToast('权威视角为只读聚合，请切换到具体餐车'); return; }
     e.preventDefault();
     if (!editingOrder) return;
 
@@ -803,6 +810,8 @@ export const MerchantAnalytics: React.FC<MerchantAnalyticsProps> = ({
 
   // 新增手工调整/冲账
   const handleAddAdjustmentSubmit = (e: React.FormEvent) => {
+    /* 【阶段 C4】权威视角只读 */
+    if (isAuthority) { showToast('权威视角为只读聚合，请切换到具体餐车'); return; }
     e.preventDefault();
     if (!adjTitle.trim()) {
       showToast('请输入调整项目名称！');

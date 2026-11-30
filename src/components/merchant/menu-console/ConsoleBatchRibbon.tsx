@@ -16,6 +16,8 @@ import { getSkuCode } from './consoleTokens';
 
 export interface ConsoleBatchRibbonProps {
   selectedDishes: DishItem[];
+  /** 【阶段 C1】权威视角只读 */
+  readOnly?: boolean;
   onOpenQuickPriceModal: () => void;
   onBulkAllInStock: () => void;
   onBulkAllSoldOut: () => void;
@@ -27,15 +29,17 @@ interface RibbonActionProps {
   label: string;
   onClick: () => void;
   className: string;
+  disabled?: boolean;
 }
 
-const RibbonAction: React.FC<RibbonActionProps> = ({ icon: Icon, label, onClick, className }) => (
+const RibbonAction: React.FC<RibbonActionProps> = ({ icon: Icon, label, onClick, className, disabled = false }) => (
   <button
     type="button"
-    title={label}
+    title={disabled ? '权威视角为只读聚合' : label}
     aria-label={label}
     onClick={onClick}
-    className={`flex items-center justify-center gap-1.5 h-8 px-2 sm:w-8 sm:px-0 border rounded-console transition cursor-pointer shrink-0 ${className}`}
+    disabled={disabled}
+    className={`flex items-center justify-center gap-1.5 h-8 px-2 sm:w-8 sm:px-0 border rounded-console transition ${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'} shrink-0 ${className}`}
   >
     <Icon className="w-4 h-4" strokeWidth={1.9} />
     <span className="font-label-micro sm:hidden whitespace-nowrap">{label}</span>
@@ -44,6 +48,7 @@ const RibbonAction: React.FC<RibbonActionProps> = ({ icon: Icon, label, onClick,
 
 export const ConsoleBatchRibbon: React.FC<ConsoleBatchRibbonProps> = ({
   selectedDishes,
+  readOnly = false,
   onOpenQuickPriceModal,
   onBulkAllInStock,
   onBulkAllSoldOut,
@@ -86,18 +91,21 @@ export const ConsoleBatchRibbon: React.FC<ConsoleBatchRibbonProps> = ({
             icon={BadgePercent}
             label="批量改价"
             onClick={onOpenQuickPriceModal}
+            disabled={readOnly}
             className="bg-slate-blue-bg border-border-main text-text-secondary hover:bg-slate-blue hover:text-white"
           />
           <RibbonAction
             icon={Power}
             label="一键全通售"
             onClick={onBulkAllInStock}
+            disabled={readOnly}
             className="bg-signal-live-surface border-signal-live-border text-signal-live-strong hover:bg-status-olive hover:text-white"
           />
           <RibbonAction
             icon={ShoppingCart}
             label="全渠道沽清"
             onClick={onBulkAllSoldOut}
+            disabled={readOnly}
             className="bg-signal-critical-surface border-signal-critical-border-soft text-signal-critical-strong hover:bg-status-terracotta hover:text-white"
           />
           <div className="h-6 w-px bg-border-main hidden sm:block" />

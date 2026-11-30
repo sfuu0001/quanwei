@@ -1,4 +1,6 @@
 import { useDomainReload } from '../../utils/useDomainReload';
+/* 【阶段 C3】权威视角聚合 */
+import { useViewScope } from '../../contexts/ViewScopeContext';
 import { publishDomainChange } from '../../utils/realtimeSync';
 import React, { useState } from 'react';
 import { 
@@ -40,18 +42,40 @@ interface MerchantMemberCRMProps {
   truckId?: string;
 }
 
+/* 【阶段 C3】权威视角聚合：读管辖全部车的分车键会员/储值 */
+function readAuthorityMembers(truckIds: string[]): MemberRecord[] {
+  return truckIds.flatMap((id) => {
+    const raw = localStorage.getItem(`obsidian_members_crm::${id}`);
+    try {
+      const arr = raw ? (JSON.parse(raw) as MemberRecord[]) : [];
+      return arr.map((m) => ({ ...m, _viewTruckId: id } as MemberRecord & { _viewTruckId: string }));
+    } catch { return []; }
+  });
+}
+function readAuthorityRecharges(truckIds: string[]): MemberRechargeRecord[] {
+  return truckIds.flatMap((id) => {
+    const raw = localStorage.getItem(`obsidian_member_recharges::${id}`);
+    try { return raw ? (JSON.parse(raw) as MemberRechargeRecord[]) : []; } catch { return []; }
+  });
+}
+
 export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast, truckId }) => {
   /* 【阶段 B1】严格按车分键，不再回退全局键——回退会让未建分车数据的车
      读到别车/历史全量会员。旧全局数据由迁移脚本一次性归 truck-01。 */
   const memberKey = truckId ? `obsidian_members_crm::${truckId}` : 'obsidian_members_crm';
   const rechargeKey = truckId ? `obsidian_member_recharges::${truckId}` : 'obsidian_member_recharges';
+  /* 【阶段 C3】权威视角：管辖全部车会员聚合（只读） */
+  const { mode: authorityMode, scopeTruckIds } = useViewScope();
+  const isAuthority = authorityMode === 'authority';
 
   const [members, setMembers] = useState<MemberRecord[]>(() => {
+    if (isAuthority) return readAuthorityMembers(scopeTruckIds);
     const raw = localStorage.getItem(memberKey);
     return raw ? JSON.parse(raw) : INITIAL_MEMBERS;
   });
 
   const [recharges, setRecharges] = useState<MemberRechargeRecord[]>(() => {
+    if (isAuthority) return readAuthorityRecharges(scopeTruckIds);
     const raw = localStorage.getItem(rechargeKey);
     return raw ? JSON.parse(raw) : INITIAL_MEMBER_RECHARGES;
   })
@@ -90,6 +114,8 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast,
   const [initialBalance, setInitialBalance] = useState<number>(0);
 
   const saveMembers = (updated: MemberRecord[]) => {
+    /* 【阶段 C3】权威视角只读 */
+    if (isAuthority) { showToast('权威视角为只读聚合，请切换到具体餐车'); return; }
     // 【2026-11-09 实时同步】会员数据变更跨端热更新
     try { publishDomainChange('members', { members: updated }); } catch {}
     setMembers(updated);
@@ -97,6 +123,8 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast,
   };
 
   const saveRecharges = (updated: MemberRechargeRecord[]) => {
+    /* 【阶段 C3】权威视角只读 */
+    if (isAuthority) { showToast('权威视角为只读聚合，请切换到具体餐车'); return; }
     // 【2026-11-09 实时同步】会员数据变更跨端热更新
     try { publishDomainChange('members', { recharges: updated }); } catch {}
     setRecharges(updated);
@@ -104,6 +132,8 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast,
   };
 
   const handleOpenRecharge = (member: MemberRecord) => {
+    /* 【阶段 C3】权威视角只读 */
+    if (isAuthority) { showToast('权威视角为只读聚合，请切换到具体餐车'); return; }
     setTargetMember(member);
     setRechargeAmount(200);
     setBonusAmount(30);
@@ -296,7 +326,10 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast,
             </button>
             <button
               type="button"
-              onClick={() => setIsNewMemberModalOpen(true)}
+              onClick={() => {
+                if (isAuthority) { showToast('权威视角为只读聚合，请切换到具体餐车'); return; }
+                setIsNewMemberModalOpen(true);
+              }}
               className="h-8 px-space-md bg-dark-container hover:bg-dark-container-hover text-white rounded-console border border-transparent text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-console-1 transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
@@ -481,6 +514,9 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast,
                     <div>
                       <div className="flex items-center gap-1.5">
                         <span className="font-headline-sm text-text-secondary font-bold">{m.name}</span>
+                        {isAuthority && (m as any)._viewTruckId && (
+                          <span className="font-label-micro px-1 py-0.5 rounded-[2px] bg-[#f0ede6] text-[#5a5347]">{(m as any)._viewTruckId}</span>
+                        )}
                         <span className={`px-1.5 py-0.2 rounded-console text-[10px] font-medium border inline-flex items-center gap-0.5 ${
                           m.tier === 'diamond'
                             ? 'bg-dark-container text-white border-dark-container-border'
@@ -560,6 +596,9 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast,
                     <tr key={m.id} className="hover:bg-page-bg transition-colors">
                       <td className="py-3 px-3">
                         <div className="font-semibold text-text-secondary">{m.name}</div>
+                        {isAuthority && (m as any)._viewTruckId && (
+                          <div className="font-label-micro text-[#5a5347] mt-0.5">{(m as any)._viewTruckId}</div>
+                        )}
                         <span className="text-[11px] tabular-nums text-text-muted">{m.memberNo}</span>
                       </td>
                       <td className="py-3 px-3 tabular-nums text-text-secondary">{m.phone}</td>

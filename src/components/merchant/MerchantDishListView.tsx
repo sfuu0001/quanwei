@@ -28,6 +28,10 @@ interface MerchantDishListViewProps {
   channelOverrides: Record<string, ConsoleChannelState>;
   /** 【2026-11-30】当前餐车：矩阵渠道状态按车键查询必需 */
   truckId?: string;
+  /** 【阶段 C1】权威视角车标 */
+  showTruckColumn?: boolean;
+  /** 【阶段 C1】权威视角只读 */
+  readOnly?: boolean;
   moreActionDishId: string | null;
   onToggleSelectDish: (dishId: string) => void;
   onToggleSelectAll: () => void;
@@ -53,6 +57,8 @@ export const MerchantDishListView: React.FC<MerchantDishListViewProps> = ({
   selectedDishIds,
   channelOverrides,
   truckId,
+  showTruckColumn = false,
+  readOnly = false,
   onToggleSelectDish,
   onToggleSelectAll,
   onToggleChannel,
@@ -92,6 +98,8 @@ export const MerchantDishListView: React.FC<MerchantDishListViewProps> = ({
       selectedDishIds={selectedDishIds}
       channelOverrides={channelOverrides}
       truckId={truckId}
+      showTruckColumn={showTruckColumn}
+      readOnly={readOnly}
       onToggleSelectDish={onToggleSelectDish}
       onToggleSelectAll={onToggleSelectAll}
       onToggleChannel={onToggleChannel}

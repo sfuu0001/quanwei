@@ -136,14 +136,17 @@ interface ChannelChipProps {
   active: boolean;
   onClick: () => void;
   compact?: boolean;
+  /** 【阶段 C1】权威视角只读 */
+  disabled?: boolean;
 }
 
-const ChannelChip: React.FC<ChannelChipProps> = ({ label, active, onClick, compact }) => (
+const ChannelChip: React.FC<ChannelChipProps> = ({ label, active, onClick, compact, disabled = false }) => (
   <button
     type="button"
     onClick={onClick}
-    title={`切换「${label}」渠道供售状态`}
-    className={`text-[11px] font-medium rounded-[2px] border transition-colors cursor-pointer ${
+    disabled={disabled}
+    title={disabled ? '权威视角为只读聚合' : `切换「${label}」渠道供售状态`}
+    className={`text-[11px] font-medium rounded-[2px] border transition-colors ${disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'} ${
       compact ? 'px-1.5 py-0.5' : 'px-2 py-0.5'
     } ${
       active
@@ -182,6 +185,10 @@ export interface ConsoleMatrixProps {
   channelOverrides: Record<string, ConsoleChannelState>;
   /** 【2026-11-30】当前餐车：渠道覆盖层按车键查询必需 */
   truckId?: string;
+  /** 【阶段 C1】权威视角：在菜名后显示所属车标 */
+  showTruckColumn?: boolean;
+  /** 【阶段 C1】权威视角只读：禁用渠道/沽清按钮 */
+  readOnly?: boolean;
   onToggleSelectDish: (dishId: string) => void;
   onToggleSelectAll: () => void;
   onToggleChannel: (dishId: string, channel: ConsoleChannelKey) => void;
@@ -206,6 +213,8 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
   selectedDishIds,
   channelOverrides,
   truckId,
+  showTruckColumn = false,
+  readOnly = false,
   onToggleSelectDish,
   onToggleSelectAll,
   onToggleChannel,
@@ -347,6 +356,12 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
                             <span className="font-headline-sm text-text-prominent font-semibold leading-tight">
                               {dish.name}
                             </span>
+                            {/* 【阶段 C1】权威视角车标：区分公共池与各车私有菜 */}
+                            {showTruckColumn && (dish as any)._viewTruckId && (
+                              <span className="font-label-micro px-1 py-0.5 rounded-[2px] bg-[#f0ede6] text-[#5a5347] shrink-0" title={`归属：${(dish as any)._viewTruckId}`}>
+                                {(dish as any)._viewTruckId === truckId ? '公共池' : (dish as any)._viewTruckId}
+                              </span>
+                            )}
                             {/* 【2026-11-09】出餐方式徽标：新鲜现制 / 快速预制 */}
                             {dish.preparationMode && (
                               <span
@@ -481,6 +496,7 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
                               key={key}
                               label={CHANNEL_LABELS[key]}
                               active={channelState[key]}
+                              disabled={readOnly}
                               onClick={() => onToggleChannel(dish.id, key)}
                             />
                           ))}
@@ -520,8 +536,9 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
                             <>
                               <button
                                 type="button"
+                                disabled={readOnly}
                                 onClick={() => onSetSingleDishAllChannels(dish, true)}
-                                className="px-2.5 py-1 rounded-[2px] bg-dark-container text-white text-xs font-medium hover:bg-dark-container-hover transition-colors cursor-pointer"
+                                className="px-2.5 py-1 rounded-[2px] bg-dark-container text-white text-xs font-medium hover:bg-dark-container-hover transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                               >
                                 补库上架
                               </button>
@@ -544,8 +561,9 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
                               </button>
                               <button
                                 type="button"
+                                disabled={readOnly}
                                 onClick={() => onSetSingleDishAllChannels(dish, false)}
-                                className="px-2.5 py-1 rounded-[2px] bg-status-terracotta-bg border border-status-terracotta-border hover:bg-status-terracotta hover:text-white text-xs font-medium text-status-terracotta transition-colors cursor-pointer"
+                                className="px-2.5 py-1 rounded-[2px] bg-status-terracotta-bg border border-status-terracotta-border hover:bg-status-terracotta hover:text-white text-xs font-medium text-status-terracotta transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                               >
                                 沽清
                               </button>
@@ -738,6 +756,7 @@ export const ConsoleMatrix: React.FC<ConsoleMatrixProps> = ({
                         key={key}
                         label={CHANNEL_SHORT_LABELS[key]}
                         active={channelState[key]}
+                        disabled={readOnly}
                         onClick={() => onToggleChannel(dish.id, key)}
                         compact
                       />
