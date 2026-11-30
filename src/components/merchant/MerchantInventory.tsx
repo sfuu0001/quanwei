@@ -18,6 +18,8 @@ import {
   Truck
 } from 'lucide-react';
 import { StocktakeItem, StoreTransferRecord, DishItem } from '../../types';
+/* 【阶段 E4】库存盘点按车隔离 */
+import { readTruckScopedList, writeTruckScopedList, TruckScoped } from '../../utils/scopedList';
 import { INITIAL_STOCKTAKE_ITEMS, INITIAL_TRANSFERS } from '../../data/mockEnhancedData';
 import { safeGetStorage, safeSetStorage } from '../../utils/safeStorage';
 import { businessTransactionEngine } from '../../utils/businessTransactionEngine';
@@ -32,8 +34,11 @@ interface MerchantInventoryProps {
 
 export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast, dishes }) => {
   const [activeTab, setActiveTab] = useState<'stocktake' | 'transfers'>('stocktake');
-  const [items, setItems] = useState<StocktakeItem[]>(
-    () => safeGetStorage<StocktakeItem[]>('obsidian_inventory_stock', INITIAL_STOCKTAKE_ITEMS)
+  /* 【阶段 E4】按车隔离 */
+  const [items, setItems] = useState<(StocktakeItem & TruckScoped)[]>(
+    () => readTruckScopedList<StocktakeItem & TruckScoped>(
+      'obsidian_inventory_stock', INITIAL_STOCKTAKE_ITEMS as (StocktakeItem & TruckScoped)[], getActiveTruckId()
+    )
   );
   const [transfers, setTransfers] = useState<StoreTransferRecord[]>(
     () => safeGetStorage<StoreTransferRecord[]>('obsidian_inventory_loss', INITIAL_TRANSFERS)
@@ -43,7 +48,10 @@ export const MerchantInventory: React.FC<MerchantInventoryProps> = ({ showToast,
 
   // Persist inventory counts and transfer records so they survive refresh
   useEffect(() => {
-    safeSetStorage('obsidian_inventory_stock', items);
+    writeTruckScopedList(
+      'obsidian_inventory_stock', items, getActiveTruckId(),
+      INITIAL_STOCKTAKE_ITEMS as (StocktakeItem & TruckScoped)[]
+    );
     publishDomainChange('inventory', { stock: items });
   }, [items]);
 

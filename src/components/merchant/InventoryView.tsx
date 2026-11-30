@@ -16,6 +16,9 @@ import {
   ScanLine
 } from 'lucide-react';
 import { StocktakeItem, SkuParamItem } from '../../types';
+/* 【阶段 E4】库存盘点按车隔离 */
+import { getActiveTruckId } from '../../utils/businessStatusEngine';
+import { readTruckScopedList, writeTruckScopedList, TruckScoped } from '../../utils/scopedList';
 import { INITIAL_STOCKTAKE_ITEMS } from '../../data/mockEnhancedData';
 import { safeGetStorage, safeSetStorage } from '../../utils/safeStorage';
 import { getActiveTruckConfig } from '../../utils/truckLocationEngine';
@@ -51,8 +54,11 @@ const CATEGORY_LABEL: Record<string, string> = {
 };
 
 export const InventoryView: React.FC<InventoryViewProps> = ({ showToast }) => {
-  const [items, setItems] = useState<StocktakeItem[]>(
-    () => safeGetStorage<StocktakeItem[]>('obsidian_inventory_stock', INITIAL_STOCKTAKE_ITEMS)
+  /* 【阶段 E4】按车隔离（读过滤 + 写保留他车） */
+  const [items, setItems] = useState<(StocktakeItem & TruckScoped)[]>(
+    () => readTruckScopedList<StocktakeItem & TruckScoped>(
+      'obsidian_inventory_stock', INITIAL_STOCKTAKE_ITEMS as (StocktakeItem & TruckScoped)[], getActiveTruckId()
+    )
   )
   // 日结报告上的「审核店长」必须来自真实登录会话，不得写死演示人名
   const operatorName = (() => {
@@ -75,7 +81,9 @@ export const InventoryView: React.FC<InventoryViewProps> = ({ showToast }) => {
   })();
   // 【2026-11-09 实时同步】库存变更跨端热更新
   useDomainReload(['inventory'], () => {
-    setItems(safeGetStorage<StocktakeItem[]>('obsidian_inventory_stock', INITIAL_STOCKTAKE_ITEMS));
+    setItems(readTruckScopedList<StocktakeItem & TruckScoped>(
+      'obsidian_inventory_stock', INITIAL_STOCKTAKE_ITEMS as (StocktakeItem & TruckScoped)[], getActiveTruckId()
+    ));
   });
 
   // 【2026-11-19 空账态修复】初始数据源 systemQty/actualQty 全部为 0，
@@ -115,7 +123,10 @@ export const InventoryView: React.FC<InventoryViewProps> = ({ showToast }) => {
 
   // Persist inventory counts to localStorage so edits survive refresh
   useEffect(() => {
-    safeSetStorage('obsidian_inventory_stock', items);
+    writeTruckScopedList(
+      'obsidian_inventory_stock', items, getActiveTruckId(),
+      INITIAL_STOCKTAKE_ITEMS as (StocktakeItem & TruckScoped)[]
+    );
     publishDomainChange('inventory', { stock: items });
   }, [items]);
 
