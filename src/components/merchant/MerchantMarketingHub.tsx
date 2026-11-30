@@ -65,6 +65,8 @@ import { QrAndScannerDiagnosticView } from './QrAndScannerDiagnosticView';
 
 interface MerchantMarketingHubProps {
   showToast: (msg: string) => void;
+  /** 【P3-b】菜品档案，供指定菜品券选择 */
+  dishes?: import('../../types').DishItem[];
 }
 
 /** 营销中心子页签类型（localStorage 记忆键 obsidian_merchant_marketing_subtab） */
@@ -84,7 +86,7 @@ const MKT_SUBTABS: Array<{ id: MarketingSubTab; label: string; icon: React.Compo
   { id: 'qr_diagnostics', label: '二维码/桌号/扫码枪检测', icon: Scan }
 ];
 
-export const MerchantMarketingHub: React.FC<MerchantMarketingHubProps> = ({ showToast }) => {
+export const MerchantMarketingHub: React.FC<MerchantMarketingHubProps> = ({ showToast, dishes = [] }) => {
   const [activeSubTab, setActiveSubTab] = useState<MarketingSubTab>(() => {
     return safeGetStorage('obsidian_merchant_marketing_subtab', 'coupons');
   });
@@ -391,7 +393,7 @@ export const MerchantMarketingHub: React.FC<MerchantMarketingHubProps> = ({ show
       </section>
 
       {/* SUBTAB 1: 优惠券管理与精准定向发放 (MerchantCouponsView) */}
-      {activeSubTab === 'coupons' && <MerchantCouponsView showToast={showToast} />}
+      {activeSubTab === 'coupons' && <MerchantCouponsView showToast={showToast} dishes={dishes} />}
 
       {/* SUBTAB 2: 全场阶梯自动满减活动管理 */}
       {activeSubTab === 'activity' && (

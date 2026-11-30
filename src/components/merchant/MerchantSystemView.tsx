@@ -2109,6 +2109,8 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
         {activeTab === 'marketing' && (
           <MerchantMarketingHub
             showToast={showToast}
+            /* 【P3-b】透传菜品档案供指定菜品券选择 */
+            dishes={dishes}
           />
         )}
 

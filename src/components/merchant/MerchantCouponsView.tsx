@@ -213,6 +213,8 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
   // Scope
   const [scopeType, setScopeType] = useState<CouponScopeType>('all_dishes');
   const [selectedCategories, setSelectedCategories] = useState<('mains' | 'drinks' | 'desserts' | 'snacks')[]>(['mains']);
+  /* 【P3-b】指定菜品多选：单选即数组长度 1 */
+  const [selectedDishIds, setSelectedDishIds] = useState<string[]>([]);
 
   // Time and Day
   const [timeSlotType, setTimeSlotType] = useState<'all_day' | 'lunch_only' | 'dinner_night' | 'custom'>('all_day');
@@ -404,6 +406,8 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
     setIsExclusive(false);
     setScopeType('all_dishes');
     setSelectedCategories(['mains']);
+    /* 【P3-b】新建券重置指定菜品 */
+    setSelectedDishIds([]);
     setTimeSlotType('all_day');
     setCustomTimeStart('11:00');
     setCustomTimeEnd('14:00');
@@ -446,6 +450,8 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
     setIsExclusive(c.isExclusive === true);
     setScopeType(c.scopeType);
     setSelectedCategories(c.scopeCategories || ['mains']);
+    /* 【P3-b】指定菜品回填 */
+    setSelectedDishIds(c.scopeDishIds || []);
     setTimeSlotType(c.timeSlotType);
     setCustomTimeStart(c.customTimeStart || '11:00');
     setCustomTimeEnd(c.customTimeEnd || '14:00');
@@ -630,6 +636,8 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
       scopeType,
       scopeCategories: scopeType === 'category' ? selectedCategories : undefined,
       scopeCategoryNames: scopeType === 'category' ? scopeCategoryNames : undefined,
+      /* 【P3-b】指定菜品券：仅在 specific_dishes 时写入 */
+      scopeDishIds: scopeType === 'specific_dishes' && selectedDishIds.length > 0 ? selectedDishIds : undefined,
       timeSlotType,
       customTimeStart: timeSlotType === 'custom' ? customTimeStart : undefined,
       customTimeEnd: timeSlotType === 'custom' ? customTimeEnd : undefined,
@@ -1186,7 +1194,11 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
 
                   <span className="font-label-micro bg-card-bg border border-border-main text-text-secondary px-1.5 py-0.5 rounded-console inline-flex items-center gap-1">
                     <Layers className="w-2.5 h-2.5 text-text-muted shrink-0" />
-                    {coupon.scopeType === 'all_dishes' ? '全部菜品' : `分类 ${coupon.scopeCategoryNames?.join('/')}`}
+                    {coupon.scopeType === 'all_dishes'
+                      ? '全部菜品'
+                      : coupon.scopeType === 'specific_dishes'
+                        ? `指定${coupon.scopeDishIds?.length || 0}款单品`
+                        : `分类 ${coupon.scopeCategoryNames?.join('/')}`}
                   </span>
 
                   <span className="font-label-micro bg-card-bg border border-border-main text-text-secondary px-1.5 py-0.5 rounded-console inline-flex items-center gap-1">
@@ -1728,6 +1740,8 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
                     onClick={() => {
                       setCouponType('delivery_free');
                       setDiscountValue('5');
+                      /* 【P3-b】免运费券是订单级优惠，自动退出指定单品范围 */
+                      if (scopeType === 'specific_dishes') setScopeType('all_dishes');
                     }}
                     className={`p-2 rounded-console border text-center cursor-pointer transition-colors ${
                       couponType === 'delivery_free'
@@ -1859,6 +1873,21 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
                     />
                     <span className="text-xs font-normal text-text-prominent">限定指定分类菜品</span>
                   </label>
+
+                  {/* 【P3-b】指定菜品：delivery_free（订单级免运费）不支持，禁用 */}
+                  <label className={`flex items-center gap-1.5 ${couponType === 'delivery_free' ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}>
+                    <input
+                      type="radio"
+                      name="scopeType"
+                      checked={scopeType === 'specific_dishes'}
+                      disabled={couponType === 'delivery_free'}
+                      onChange={() => setScopeType('specific_dishes')}
+                      className="accent-dark-container"
+                    />
+                    <span className="text-xs font-normal text-text-prominent">
+                      指定单品{couponType === 'delivery_free' ? '（免运费券不支持）' : ''}
+                    </span>
+                  </label>
                 </div>
 
                 {scopeType === 'category' && (
@@ -1896,6 +1925,41 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
                         );
                       })}
                     </div>
+                  </div>
+                )}
+
+                {/* 【P3-b】指定单品多选：单选即数组长度 1 */}
+                {scopeType === 'specific_dishes' && (
+                  <div className="p-2 bg-page-bg rounded-console border border-border-main space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="font-label-micro font-normal text-text-muted">勾选适用的单品（可多选）：</span>
+                      <span className="font-label-micro text-text-muted">已选 {selectedDishIds.length} 款</span>
+                    </div>
+                    {dishes.length === 0 ? (
+                      <div className="text-xs text-text-muted py-1">暂无菜品档案，请先在「菜品沽清」中建档</div>
+                    ) : (
+                      <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto">
+                        {dishes.map((d) => {
+                          const isChecked = selectedDishIds.includes(d.id);
+                          return (
+                            <button
+                              key={d.id}
+                              type="button"
+                              onClick={() => setSelectedDishIds(
+                                isChecked ? selectedDishIds.filter((x) => x !== d.id) : [...selectedDishIds, d.id]
+                              )}
+                              className={`px-2 py-0.5 rounded-console border text-xs font-medium transition-colors cursor-pointer ${
+                                isChecked
+                                  ? 'bg-dark-container text-white border-dark-container'
+                                  : 'bg-card-bg text-text-prominent border-border-main hover:bg-page-bg'
+                              }`}
+                            >
+                              {d.name}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
