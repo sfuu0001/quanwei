@@ -55,7 +55,6 @@ import {
   CouponScopeType,
   CouponDayRestriction,
   CouponDesignStyle,
-  UserCouponRecord,
   CouponTruckScopeType
 } from '../../types/coupon';
 import { safeGetStorage, safeSetStorage } from '../../utils/safeStorage';
@@ -66,7 +65,7 @@ import {
   pullUserCoupons,
   pushUserCoupons
 } from '../../utils/domainCloudSync';
-import { saveUserCouponRecords, validateCouponForTruck, getRedemptionLogs } from '../../utils/couponEngine';
+import { validateCouponForTruck, getRedemptionLogs } from '../../utils/couponEngine';
 /* 【P1-a】视角过滤：00权威聚合全部券，01单车仅显示适用券 */
 import { useViewScope } from '../../contexts/ViewScopeContext';
 /* 【P1-b】派券权限门禁：仅总部账号或店长可派券 */
@@ -239,12 +238,7 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
   const [expireDate, setExpireDate] = useState('2026-09-30');
   const [status, setStatus] = useState<'active' | 'paused' | 'ended'>('active');
 
-  // Targeted Batch Dispatch Modal
-  const [dispatchModalOpen, setDispatchModalOpen] = useState(false);
-  const [dispatchCoupon, setDispatchCoupon] = useState<CouponItem | null>(null);
-  const [dispatchTarget, setDispatchTarget] = useState<'all' | 'new_customers' | 'vip' | 'dormant'>('all');
-  const [dispatchQuantityPerUser, setDispatchQuantityPerUser] = useState<number>(1);
-  const [dispatchCustomMsg, setDispatchCustomMsg] = useState('黑曜石流动餐车主厨为您送上专属赏味礼券！');
+  /* 【P2-b】旧假派券 state 已删除：统一走 CouponAudienceDrawer + dispatchCouponToMembers */
 
   // Marketing Automation Campaign Switches
   const [autoNewUserCoupon, setAutoNewUserCoupon] = useState<boolean>(() =>
@@ -612,71 +606,7 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
     if (res.ok) setCalibratingCoupon(null);
   };
 
-  // Open targeted dispatch modal
-  const handleOpenDispatchModal = (c: CouponItem) => {
-    setDispatchCoupon(c);
-    setDispatchTarget('all');
-    setDispatchQuantityPerUser(1);
-    setDispatchCustomMsg(`黑曜石餐车送您【${c.title}】，快去选购心仪现烤炙品吧！`);
-    setDispatchModalOpen(true);
-  };
-
-  // Confirm targeted batch dispatch
-  const handleExecuteDispatch = () => {
-    if (!dispatchCoupon) return;
-
-    let userList = safeGetStorage<UserCouponRecord[]>('obsidian_user_coupons', []);
-
-    const targetLabelMap = {
-      all: `全部会员客户 (共 ${memberAudienceStats.total} 人)`,
-      new_customers: `近7天新注册进店客 (共 ${memberAudienceStats.newCustomers} 人)`,
-      vip: `黑金 VIP 尊享会员 (共 ${memberAudienceStats.vip} 人)`,
-      dormant: `超30天未消费沉睡客户 (共 ${memberAudienceStats.dormant} 人)`
-    };
-
-    const countMap = {
-      all: memberAudienceStats.total,
-      new_customers: memberAudienceStats.newCustomers,
-      vip: memberAudienceStats.vip,
-      dormant: memberAudienceStats.dormant
-    };
-
-    const targetCount = countMap[dispatchTarget];
-
-    // Create user coupon records
-    const newRecords: UserCouponRecord[] = [];
-    for (let i = 0; i < dispatchQuantityPerUser; i++) {
-      newRecords.push({
-        userCouponId: `uc-dispatch-${Date.now()}-${i}`,
-        couponId: dispatchCoupon.id,
-        coupon: {
-          ...dispatchCoupon,
-          dispatchMessage: dispatchCustomMsg
-        },
-        status: 'available',
-        acquiredAt: new Date().toISOString().replace('T', ' ').substring(0, 16)
-      });
-    }
-
-    userList = [...newRecords, ...userList];
-    // 2026-11-08：批量派发统一走 couponEngine 单点（本地落盘 + 云差异上行）
-    saveUserCouponRecords(userList);
-
-    // Update merchant issued count
-    const updatedCoupons = coupons.map((c) =>
-      c.id === dispatchCoupon.id
-        ? { ...c, issuedCount: c.issuedCount + targetCount * dispatchQuantityPerUser }
-        : c
-    );
-    saveCoupons(updatedCoupons);
-
-    setDispatchModalOpen(false);
-    // 2026-11-19 诚实化：本环境无跨设备客群推送通道，真实效果 = 向本机会员券包注入 N 张。
-    // 原实现虚报「向 1280 人派 1280 张」却只落 1-3 条记录，账实不符。
-    showToast(
-      `已向本机会员券包注入 ${newRecords.length} 张【${dispatchCoupon.title}】（演示环境无真实客群推送通道，跨客群派发未接入）`
-    );
-  };
+  /* 【P2-b】旧假派券函数已删除（不可达的假实现） */
 
   // Save Modal Form
   const handleSaveForm = (e: React.FormEvent) => {
@@ -1504,140 +1434,7 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
         />
       )}
 
-      {/* MODAL 1: Targeted Batch Dispatch Modal */}
-      {dispatchModalOpen && dispatchCoupon && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/50 backdrop-blur-[2px] animate-in fade-in">
-          <div className="bg-card-bg w-full max-w-lg rounded-console border border-border-main shadow-console-2 overflow-hidden text-text-prominent animate-in zoom-in-95">
-            <div className="bg-dark-container px-space-md py-space-sm flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-console bg-white/10 text-white flex items-center justify-center">
-                  <Send className="w-3.5 h-3.5 text-accent-orange" />
-                </div>
-                <h3 className="font-headline-sm font-bold text-white">
-                  定向精准批量派发优惠券
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setDispatchModalOpen(false)}
-                className="text-white/60 hover:text-white cursor-pointer transition-colors"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-space-md space-y-space-sm">
-              {/* Selected Coupon Card */}
-              <div className="p-2.5 bg-page-bg border border-border-main rounded-console flex items-center justify-between">
-                <div>
-                  <div className="font-medium text-text-prominent">{dispatchCoupon.title}</div>
-                  <div className="font-label-micro text-text-muted">
-                    券码: <span className="font-code-sm">{dispatchCoupon.code}</span> · 面额:{' '}
-                    {dispatchCoupon.couponType === 'discount_percent'
-                      ? `${(dispatchCoupon.discountValue * 10).toFixed(1)}折`
-                      : `¥${dispatchCoupon.discountValue}`}
-                  </div>
-                </div>
-                <span className="font-label-micro bg-card-bg px-2 py-0.5 rounded-console border border-border-main font-medium text-text-prominent">
-                  待派发
-                </span>
-              </div>
-
-              {/* Target Segment */}
-              <div>
-                <label className="block font-label-sm font-medium text-text-prominent mb-1.5">
-                  选择受众客群分层 (Target Segment)
-                </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {[
-                    { id: 'all', label: '全部会员客户', desc: `会员档案 ${memberAudienceStats.total} 人${memberAudienceStats.hasData ? '' : '（档案为空）'}`, icon: Users },
-                    { id: 'new_customers', label: '新客进店客群', desc: `近7天注册 ${memberAudienceStats.newCustomers} 人`, icon: Sparkles },
-                    { id: 'vip', label: '黑金 VIP 尊享', desc: `高等级会员 ${memberAudienceStats.vip} 人`, icon: Award },
-                    { id: 'dormant', label: '唤醒沉睡客户', desc: `超30天未消费 ${memberAudienceStats.dormant} 人`, icon: RefreshCw }
-                  ].map((seg) => {
-                    const IconComp = seg.icon;
-                    const isSelected = dispatchTarget === seg.id;
-                    return (
-                      <button
-                        key={seg.id}
-                        type="button"
-                        onClick={() => setDispatchTarget(seg.id as any)}
-                        className={`p-2 rounded-console border text-left cursor-pointer transition-colors ${
-                          isSelected
-                            ? 'bg-dark-container text-white border-dark-container'
-                            : 'bg-card-bg border-border-main hover:bg-page-bg'
-                        }`}
-                      >
-                        <div className="flex items-center gap-1.5 font-medium text-xs">
-                          <IconComp className={`w-3.5 h-3.5 ${isSelected ? 'text-signal-live' : 'text-text-muted'}`} />
-                          <span>{seg.label}</span>
-                        </div>
-                        <div className={`font-label-micro mt-0.5 ${isSelected ? 'text-white/60' : 'text-text-muted'}`}>
-                          {seg.desc}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Quantity Per User */}
-              <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="block font-label-sm font-medium text-text-prominent mb-1">每人派发张数</label>
-                  <select
-                    value={dispatchQuantityPerUser}
-                    onChange={(e) => setDispatchQuantityPerUser(parseInt(e.target.value, 10) || 1)}
-                    className="w-full p-1.5 bg-card-bg border border-border-main rounded-console font-medium text-xs outline-none"
-                  >
-                    <option value={1}>每人 1 张</option>
-                    <option value={2}>每人 2 张 (双倍惊喜)</option>
-                    <option value={3}>每人 3 张 (全周聚餐券)</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block font-label-sm font-medium text-text-prominent mb-1">到账方式</label>
-                  <div className="p-1.5 bg-page-bg border border-border-main rounded-console font-label-micro text-text-muted">
-                    会员券包内到账（应用内弹窗）；服务号模版消息未接入
-                  </div>
-                </div>
-              </div>
-
-              {/* Custom Marketing Greeting Msg */}
-              <div>
-                <label className="block font-label-sm font-medium text-text-prominent mb-1">
-                  推送赠言与营销话术
-                </label>
-                <input
-                  type="text"
-                  value={dispatchCustomMsg}
-                  onChange={(e) => setDispatchCustomMsg(e.target.value)}
-                  className="w-full p-1.5 bg-card-bg border border-border-main rounded-console text-xs outline-none focus:border-dark-container"
-                />
-              </div>
-            </div>
-
-            <div className="bg-page-bg px-4 py-2.5 border-t border-border-main flex items-center justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setDispatchModalOpen(false)}
-                className="px-3 py-1 bg-card-bg border border-border-main rounded-console text-xs font-medium text-text-muted hover:bg-page-bg cursor-pointer"
-              >
-                取消
-              </button>
-              <button
-                type="button"
-                onClick={handleExecuteDispatch}
-                className="px-3.5 py-1 bg-dark-container hover:bg-dark-container-hover text-white rounded-console font-medium text-xs flex items-center gap-1.5 cursor-pointer"
-              >
-                <Send className="w-3 h-3 text-signal-live" />
-                <span>立即批量派发</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* 【P2-b】旧假派券弹窗已删除，派券统一走 CouponAudienceDrawer */}
 
       {/* MODAL 2: QR Code Poster Modal */}
       {shareQrModalOpen && shareQrCoupon && (
