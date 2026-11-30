@@ -1886,7 +1886,8 @@ function MainAppContent() {
    */
   function menuSignatureOf(list: typeof dishes): string {
     return list
-      .map((d) => `${d.id}|${d.name}|${d.price}|${d.category}|${(d as { imageUrl?: string }).imageUrl || ''}|${d.description ? 1 : 0}`)
+      /* 【简介富文本】签名纳入 segments 内容与拼合纯文本：只改简介/标签也会广播+落盘+上行 */
+      .map((d) => `${d.id}|${d.name}|${d.price}|${d.category}|${(d as { imageUrl?: string }).imageUrl || ''}|${d.description || ''}|${JSON.stringify(d.descriptionSegments || [])}`)
       .join(';');
   }
   useEffect(() => {
