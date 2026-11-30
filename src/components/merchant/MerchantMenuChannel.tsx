@@ -677,9 +677,11 @@ export const MerchantMenuChannel: React.FC<MerchantMenuChannelProps> = ({
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       return (
-        d.name.toLowerCase().includes(q) ||
-        d.enName.toLowerCase().includes(q) ||
-        d.typeTag.toLowerCase().includes(q) ||
+        /* 【阶段 D】运行时防御：云端/注入菜品可能缺 name/enName/typeTag，
+           切视角瞬间若带旧搜索词会崩（Render Error），一律加守卫 */
+        (d.name || '').toLowerCase().includes(q) ||
+        (d.enName || '').toLowerCase().includes(q) ||
+        (d.typeTag || '').toLowerCase().includes(q) ||
         (d.barcode && d.barcode.toLowerCase().includes(q)) ||
         (d.subCategoryName && d.subCategoryName.toLowerCase().includes(q)) ||
         (d.flavorTags && d.flavorTags.some((t) => t.toLowerCase().includes(q))) ||

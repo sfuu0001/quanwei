@@ -874,6 +874,8 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
   const [viewScopeTick, setViewScopeTick] = useState(0);
   useEffect(() => subscribeDomainChange(['truck'], () => setViewScopeTick((t) => t + 1)), []);
   const authorityModeHere = safeGetStorage<'single' | 'authority'>('obsidian_merchant_view_mode', 'single') === 'authority';
+  /* 【阶段 D】漏斗重置 key：切车 / 切权威模式 → 组件重挂载 → 局部筛选 state 自动重置 */
+  const funnelResetKey = `${selectedTruckId}|${authorityModeHere ? 'authority' : 'single'}`;
   const scopeTruckIdsHere = authorityModeHere
     ? globalFranchiseEngine.getContext().accessibleTruckIds.filter((id) => id !== 'truck-00' && id !== '__authority__')
     : [selectedTruckId];
@@ -1977,6 +1979,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
         {activeTab === 'kds' && (
           kdsVersion === 'v2' ? (
             <MerchantKDSV2
+              key={funnelResetKey}
               tickets={tickets}
               onFinishTicket={handleFinishTicket}
               onDeleteTicket={handleDeleteTicket}
@@ -2006,6 +2009,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
                 </button>
               </div>
               <MerchantKDS
+                key={funnelResetKey}
                 tickets={tickets}
                 onFinishTicket={handleFinishTicket}
                 onDeleteTicket={handleDeleteTicket}
@@ -2027,6 +2031,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
 
         {activeTab === 'held' && (
           <MerchantHeldOrders
+            key={funnelResetKey}
             heldOrders={heldOrders}
             onResumeCheckout={handleResumeCheckout}
             onSendReminder={handleSendReminder}
@@ -2038,6 +2043,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
 
         {activeTab === 'materials' && (
           <MaterialSkuHub
+            key={funnelResetKey}
             showToast={showToast}
             merchantSession={merchantSession}
           />
@@ -2057,6 +2063,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
 
         {activeTab === 'inventory' && (
           <MerchantInventory
+            key={funnelResetKey}
             showToast={showToast}
             dishes={dishes}
           />
@@ -2111,10 +2118,10 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
           />
         )}
 
-        {/* 【阶段 B1】key 强制切车重挂载：杜绝「读旧车 state / 写新车 key」串数据 */}
+        {/* 【阶段 B1/D】key 强制切车/切模式重挂载：杜绝串数据 + 筛选残留 */}
         {activeTab === 'members' && (
           <MerchantMemberCRM
-            key={selectedTruckId}
+            key={funnelResetKey}
             showToast={showToast}
             truckId={selectedTruckId}
           />
@@ -2136,6 +2143,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
 
         {activeTab === 'menu' && (
           <MerchantMenuChannel
+            key={funnelResetKey}
             dishes={dishes}
             onToggleAvailability={handleToggleAvailability}
             onAddNewDish={handleAddNewDish}
@@ -2167,6 +2175,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
 
         {activeTab === 'analytics' && (
           <MerchantAnalytics
+            key={funnelResetKey}
             orders={scopedOrders}
             dishes={dishes}
             showToast={showToast}
@@ -2179,7 +2188,7 @@ export const MerchantSystemView: React.FC<MerchantSystemViewProps> = ({
         )}
 
         {activeTab === 'operations_deck' && (
-          <Suspense fallback={MerchantTabSkeleton}>
+          <Suspense key={funnelResetKey} fallback={MerchantTabSkeleton}>
           <OperationsControlHub
             orders={scopedOrders}
             tables={tables}
