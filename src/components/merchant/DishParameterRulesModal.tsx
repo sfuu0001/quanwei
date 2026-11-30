@@ -4,6 +4,7 @@ import {
   Check,
   Flame,
   ChefHat,
+  Highlighter,
   Tag,
   Barcode,
   Layers,
@@ -57,9 +58,13 @@ import {
   FieldSelectorMediaItem,
   DishIngredientItem,
   DishWeightGroup,
-  type DishOptionGroupDisplayMode
+  type DishOptionGroupDisplayMode,
+  type DescriptionSegment
 } from '../../types';
 import { WeightGroupEditor } from './WeightGroupEditor';
+/* 【简介富文本】商家后台编辑器 */
+import { DishDescriptionEditor } from './DishDescriptionEditor';
+import { segmentsToPlainText } from '../customer/DishDescription';
 import { globalScannerEngine } from '../../utils/barcodeScannerEngine';
 import { globalFranchiseEngine } from '../../utils/franchiseTenantEngine';
 import { FlavorTagSelector } from './FlavorTagSelector';
@@ -140,6 +145,11 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
   // Full broadcast sync loading state
   const [isBroadcastingSync, setIsBroadcastingSync] = useState<boolean>(false);
   const [broadcastDone, setBroadcastDone] = useState<boolean>(false);
+
+  /* 【简介富文本】片段序列（个数不限），未设置时沿用 dish.description 纯文本 */
+  const [editDescriptionSegments, setEditDescriptionSegments] = useState<DescriptionSegment[]>(
+    () => (Array.isArray(dish.descriptionSegments) ? dish.descriptionSegments : [])
+  );
 
   // Form states - Pricing
   const [editPrice, setEditPrice] = useState<string>(dish.price.toString());
@@ -438,6 +448,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
     editPreparationMode: '出餐方式',
     editPreparationSelectable: '顾客可选出餐方式',
     editCraftStandardNote: '工艺标准备注',
+    editDescriptionSegments: '菜品简介标签',
     editBadgeText: '角标文案',
     editPrepTime: '出餐预估用时',
     editBarcode: '69条码',
@@ -466,6 +477,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
       editPreparationMode,
       editPreparationSelectable,
       editCraftStandardNote,
+      editDescriptionSegments,
       editBadgeText,
       editPrepTime,
       editBarcode,
@@ -495,6 +507,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
       editPreparationMode,
       editPreparationSelectable,
       editCraftStandardNote,
+      editDescriptionSegments,
       editBadgeText,
       editPrepTime,
       editBarcode,
@@ -529,6 +542,7 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
     出餐方式: 'tab-pane-sop-matrix',
     顾客可选出餐方式: 'tab-pane-sop-matrix',
     工艺标准备注: 'tab-pane-sop-matrix',
+    '菜品简介标签': 'tab-pane-sop-matrix',
     出餐预估用时: 'tab-pane-sop-matrix',
     '69条码': 'tab-pane-barcode-hardware',
     食材溯源清单: 'tab-pane-traceability',
@@ -790,8 +804,14 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
       supplierName: editSupplierName.trim() || undefined
     });
 
+    /* 【简介富文本】有片段则拼回纯文本（保搜索索引），无片段则保留原 description */
+    const descSegments = editDescriptionSegments.length > 0 ? editDescriptionSegments : undefined;
+    const descPlain = descSegments ? segmentsToPlainText(descSegments) : dish.description;
+
     const updated: DishItem = {
       ...dish,
+      descriptionSegments: descSegments,
+      description: descPlain || dish.description,
       variants: editVariants && editVariants.length > 0 ? editVariants : undefined,
       fieldSelectorMediaMap: editFieldSelectorMediaMap,
       optionGroups: editOptionGroups && editOptionGroups.length > 0 ? editOptionGroups : undefined,
@@ -3343,6 +3363,22 @@ export const DishParameterRulesModal: React.FC<DishParameterRulesModalProps> = (
               {/* SECTION 7: SOP MATRIX */}
               {(isTiledView || activeTab === 'cooking_sop') && (
                 <div id="tab-pane-sop-matrix" className="bg-[#ffffff] p-5 border border-[#e2e2df] shadow-xs space-y-4">
+                  {/* 【简介富文本】2026-12-01：文字 + 彩字标签 + 矩形标签，个数不限 */}
+                  <div className="pb-2 border-b border-[#e2e2df]">
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <Highlighter className="w-4 h-4 text-[#000000]" />
+                      <span className="font-headline-sm text-sm uppercase text-[#111827] font-bold">
+                        菜品简介 · 富文本标签
+                      </span>
+                      <span className="font-label-micro text-[9px] text-[#71767b]">
+                        文字可穿插彩色标签 / 矩形标签，不限个数
+                      </span>
+                    </div>
+                    <DishDescriptionEditor
+                      value={editDescriptionSegments}
+                      onChange={setEditDescriptionSegments}
+                    />
+                  </div>
                   <div className="flex items-center justify-between pb-2 border-b border-[#e2e2df] bg-[#fcfcfb] p-2.5">
                     <div className="flex items-center gap-2">
                       <ChefHat className="w-4 h-4 text-[#000000]" />
