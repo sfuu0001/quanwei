@@ -66,7 +66,7 @@ import {
   pullUserCoupons,
   pushUserCoupons
 } from '../../utils/domainCloudSync';
-import { saveUserCouponRecords, validateCouponForTruck } from '../../utils/couponEngine';
+import { saveUserCouponRecords, validateCouponForTruck, getRedemptionLogs } from '../../utils/couponEngine';
 /* 【P1-a】视角过滤：00权威聚合全部券，01单车仅显示适用券 */
 import { useViewScope } from '../../contexts/ViewScopeContext';
 /* 【P1-b】派券权限门禁：仅总部账号或店长可派券 */
@@ -135,7 +135,7 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
 }) => {
   /* 【P1-a】视角口径：authority=聚合管辖全部车；single=仅当前车适用券。
      过滤放在 rangedCoupons 层，列表与四个统计卡同时生效、口径一致。 */
-  const { mode: viewMode, selectedTruckId } = useViewScope();
+  const { mode: viewMode, selectedTruckId, scopeTruckIds } = useViewScope();
   const isAuthorityView = viewMode === 'authority';
   /* 【P1-b】派券权限：总部(scope=all)或店长(role=manager)才可发放 */
   const session = getMerchantSession();
@@ -329,11 +329,14 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
     [coupons, dateRange, isAuthorityView, selectedTruckId]
   );
 
-  // 2026-11-19：客群规模改为读真实会员档案 obsidian_members_crm（原 1280/142/68/215 为写死演示数）
+  /* 【P2-a】客群规模与会员 CRM/派券抽屉同源：single 读分车键，authority 聚合管辖车 */
   const memberAudienceStats = useMemo(() => {
     try {
-      const members = safeGetStorage<any[]>('obsidian_members_crm', []);
-      const list = Array.isArray(members) ? members : [];
+      const truckIds = isAuthorityView ? scopeTruckIds : [selectedTruckId];
+      const list = truckIds.flatMap((id) => {
+        const members = safeGetStorage<any[]>(`obsidian_members_crm::${id}`, []);
+        return Array.isArray(members) ? members : [];
+      });
       const nowMs = Date.now();
       const dayMs = 24 * 3600 * 1000;
       const vipCount = list.filter((m) => ['diamond', 'gold', 'platinum', 'black_gold'].includes(String(m?.tier))).length;
@@ -350,20 +353,35 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
     } catch {
       return { total: 0, vip: 0, newCustomers: 0, dormant: 0, hasData: false };
     }
-  }, []);
+  }, [isAuthorityView, scopeTruckIds, selectedTruckId]);
 
+  /* 【P2-a】统计口径修正：
+     - 发行/核销仍用模板计数器（P0 去假种子后为真实累积；商家端读不到全量顾客券包，
+       改由券包聚合会漏跨设备数据——见方案审计漏洞 A）
+     - 让利合计改用核销流水 discountAmount 求和（原把折扣率 0.9/0.88 当"元"相加是错的）
+     - activeCount 用与券卡一致的状态机（expireDate + status + 库存），不再只看 status
+     - 交叉核验：核销流水条数单独给出，与模板 usedCount 并列暴露差异 */
   const stats = useMemo(() => {
-    const totalIssued = rangedCoupons.reduce((sum, c) => sum + c.issuedCount, 0);
-    const totalUsed = rangedCoupons.reduce((sum, c) => sum + c.usedCount, 0);
-    const activeCount = rangedCoupons.filter((c) => c.status === 'active').length;
+    const totalIssued = rangedCoupons.reduce((sum, c) => sum + (c.issuedCount || 0), 0);
+    const totalUsed = rangedCoupons.reduce((sum, c) => sum + (c.usedCount || 0), 0);
+    const today = new Date().toISOString().slice(0, 10);
+    const activeCount = rangedCoupons.filter((c) => {
+      if (c.status !== 'active') return false;
+      if (c.expireDate && String(c.expireDate) < today) return false;
+      if (c.totalQuantity > 0 && (c.issuedCount || 0) >= c.totalQuantity) return false;
+      return true;
+    }).length;
     const redemptionRate = totalIssued > 0 ? ((totalUsed / totalIssued) * 100).toFixed(1) : '0.0';
-    // 2026-11-19：让利合计改为真实口径 —— 已核销券面额求和（原 totalUsed * 48.5 是编造客单价）
-    const estimatedSaving = rangedCoupons
-      .filter((c) => c.usedCount > 0)
-      .reduce((sum, c) => sum + (Number(c.discountValue) || 0), 0);
-    const estimatedGmv = Math.round(estimatedSaving).toString();
+    /* 让利：真实核销流水的 discountAmount 求和；仅统计当前视角券 id */
+    const rangedIds = new Set(rangedCoupons.map((c) => c.id));
+    const logs = getRedemptionLogs({ limit: 2000 });
+    const scopedLogs = logs.filter((l) => rangedIds.has(l.couponId));
+    const actualSaving = scopedLogs.reduce((sum, l) => sum + (Number(l.discountAmount) || 0), 0);
+    const estimatedGmv = Math.round(actualSaving).toString();
+    /* 交叉核验：流水条数 vs 模板核销计数 */
+    const redemptionLogCount = scopedLogs.length;
 
-    return { totalIssued, totalUsed, activeCount, redemptionRate, estimatedGmv };
+    return { totalIssued, totalUsed, activeCount, redemptionRate, estimatedGmv, redemptionLogCount };
   }, [rangedCoupons]);
 
   // Filtered coupons
@@ -900,7 +918,7 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
             </div>
             <div className="grid grid-cols-2 gap-2 mt-space-xs font-label-micro text-text-muted">
               <span>转化率 {stats.redemptionRate}%</span>
-              <span className="text-right">口径：核销/发行</span>
+              <span className="text-right" title="模板计数器口径；与核销流水条数交叉核验">流水核验 {stats.redemptionLogCount} 条</span>
             </div>
           </div>
 
@@ -925,7 +943,7 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
           <div className="bg-card-bg p-space-md border border-border-main flex flex-col justify-between relative overflow-hidden rounded-console">
             <div>
               <span className="font-label-micro uppercase tracking-wider text-text-muted">EST. SAVING</span>
-              <div className="font-headline-sm text-text-prominent font-bold mt-0.5">已核销让利合计</div>
+              <div className="font-headline-sm text-text-prominent font-bold mt-0.5">核销实际抵扣合计</div>
             </div>
             <div className="flex items-baseline gap-1 my-space-md">
               <span className="font-headline-lg text-[32px] leading-none font-bold tabular-nums text-text-prominent">¥{stats.estimatedGmv}</span>
@@ -934,7 +952,7 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
               <div className="h-full bg-dark-container" style={{ width: '100%' }} />
             </div>
             <div className="grid grid-cols-2 gap-2 mt-space-xs font-label-micro text-text-muted">
-              <span>口径：核销券面额合计</span>
+              <span>口径：核销流水实际抵扣</span>
               <span className="text-right">非平台 GMV</span>
             </div>
           </div>
