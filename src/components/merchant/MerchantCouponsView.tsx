@@ -66,7 +66,9 @@ import {
   pullUserCoupons,
   pushUserCoupons
 } from '../../utils/domainCloudSync';
-import { saveUserCouponRecords } from '../../utils/couponEngine';
+import { saveUserCouponRecords, validateCouponForTruck } from '../../utils/couponEngine';
+/* 【P1-a】视角过滤：00权威聚合全部券，01单车仅显示适用券 */
+import { useViewScope } from '../../contexts/ViewScopeContext';
 import { DateRangeFilter } from '../common/DateRangeFilter';
 import {
   DateFilterState,
@@ -129,6 +131,11 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
   dishes = [],
   tables = []
 }) => {
+  /* 【P1-a】视角口径：authority=聚合管辖全部车；single=仅当前车适用券。
+     过滤放在 rangedCoupons 层，列表与四个统计卡同时生效、口径一致。 */
+  const { mode: viewMode, selectedTruckId } = useViewScope();
+  const isAuthorityView = viewMode === 'authority';
+
   // Coupons List
   const [coupons, setCoupons] = useState<CouponItem[]>(() => {
     return safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', []);
@@ -285,6 +292,11 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
   const [shareQrCoupon, setShareQrCoupon] = useState<CouponItem | null>(null);
 
   const saveCoupons = (newList: CouponItem[]) => {
+    /* 【P1-a】权威视角只读：所有券写操作统一在此拒绝（与会员CRM只读铁律一致） */
+    if (isAuthorityView) {
+      showToast('权威视角为只读聚合，请切换到具体餐车后操作');
+      return;
+    }
     setCoupons(newList);
     safeSetStorage('obsidian_merchant_coupons', newList);
     publishDomainChange('marketing', { coupons: newList });
@@ -301,10 +313,15 @@ export const MerchantCouponsView: React.FC<MerchantCouponsViewProps> = ({
     });
   };
 
-  // Stats calculation（按时间区间过滤后的券集合聚合）
+  /* Stats calculation（【P1-a】先按视角车范围过滤，再按时间区间过滤）
+     单车：all_trucks 恒适用，specific_trucks 按 applicableTruckIds 判定；
+     权威：跳过车过滤，聚合全部券。判定复用 validateCouponForTruck 单一口径。 */
   const rangedCoupons = useMemo(
-    () => coupons.filter((c) => isDayStringWithinRange(c.createdAt || '', dateRange)),
-    [coupons, dateRange]
+    () => coupons.filter((c) => {
+      if (!isAuthorityView && !validateCouponForTruck(c, selectedTruckId).isApplicable) return false;
+      return isDayStringWithinRange(c.createdAt || '', dateRange);
+    }),
+    [coupons, dateRange, isAuthorityView, selectedTruckId]
   );
 
   // 2026-11-19：客群规模改为读真实会员档案 obsidian_members_crm（原 1280/142/68/215 为写死演示数）
