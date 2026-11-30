@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import type { DishConfig, PortionOption, CouponItem, PromoActivity, TenantInfo } from './data';
+/* 【可插拔规格页】布局配置：食客端不传则默认顺序，工艺中台传入实现所见即所得 */
+import { normalizeSpecLayout, specGridClass, specSpanClass, type SpecLayout, type SpecSectionId } from '../../../utils/specLayout';
 import { ResilientImage } from './components/ResilientImage';
 /* 【简介富文本】 */
 import { DishDescription } from '../DishDescription';
@@ -32,6 +34,8 @@ export interface NativeSheetProps {
   onOpenQr?: () => void;
   onClaimCoupon?: (id: string) => boolean;
   onToast?: (title: string, desc?: string) => void;
+  /** 【可插拔规格页】区块布局；不传时用默认顺序（食客端零变化） */
+  layout?: SpecLayout;
 }
 
 interface TrackScrollState {
@@ -81,7 +85,24 @@ export default function NativeSheet({
   onOpenQr,
   onClaimCoupon,
   onToast,
+  layout,
 }: NativeSheetProps) {
+  /* 【可插拔规格页】区块样式：显隐 + 排序 + 栅格占列。
+     未传 layout 时返回空样式（保持食客端原样）。 */
+  const resolvedLayout = useMemo(() => (layout ? normalizeSpecLayout(layout) : null), [layout]);
+  const sectionStyle = useCallback((id: SpecSectionId): React.CSSProperties | undefined => {
+    if (!resolvedLayout) return undefined;
+    const cfg = resolvedLayout.sections.find((s) => s.id === id);
+    if (!cfg) return undefined;
+    return {
+      display: cfg.visible ? undefined : 'none',
+      order: cfg.order,
+      ...(resolvedLayout.mode !== 'single' ? { gridColumn: cfg.span === 1 ? 'span 1 / span 1' : 'span 2 / span 2' } : {})
+    };
+  }, [resolvedLayout]);
+  const mainClassName = resolvedLayout
+    ? `flex-1 ${specGridClass(resolvedLayout.mode)}`
+    : 'flex-1 flex flex-col';
   // 菜品为受控 prop；外层用 key={dish.id} 保证换菜时整块重挂载、状态归零
   const activeDish = dishConfig;
   const spicySpec = activeDish.specs.find((s) => s.spiceMode);
@@ -375,9 +396,9 @@ export default function NativeSheet({
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col">
+      <main className={mainClassName}>
         {/* Full-Bleed Hero Dish Photo Carousel */}
-        <section className="px-0 obs-enter obs-delay-1">
+        <section data-spec-section="hero" style={sectionStyle('hero')} className="px-0 obs-enter obs-delay-1">
           <div
             className="relative rounded-none overflow-hidden bg-obs-bg select-none"
             onPointerDown={(e) => {
@@ -457,6 +478,8 @@ export default function NativeSheet({
         <section
           ref={dishTitleRef}
           id="dish-title-section"
+          data-spec-section="titlePrice"
+          style={sectionStyle('titlePrice')}
           className="scroll-mt-16 px-4 pt-4 pb-4 border-b border-obs-border flex flex-col gap-2 obs-enter obs-delay-2"
         >
           <div className="flex items-center justify-between gap-2">
@@ -534,6 +557,8 @@ export default function NativeSheet({
         {/* Product Ingredients */}
         <section
           id="portion-ingredients-section"
+          data-spec-section="ingredients"
+          style={sectionStyle('ingredients')}
           className="py-4 border-b border-obs-border flex flex-col gap-3 obs-enter obs-delay-3"
         >
           <div className="px-4 flex items-center justify-between gap-2">
@@ -674,7 +699,7 @@ export default function NativeSheet({
         </section>
 
         {/* Portion Selection */}
-        <section className="py-4 border-b border-obs-border flex flex-col gap-2.5 obs-enter obs-delay-4">
+        <section data-spec-section="portions" style={sectionStyle('portions')} className="py-4 border-b border-obs-border flex flex-col gap-2.5 obs-enter obs-delay-4">
           <div className="px-4 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-semibold text-obs-ink">份量</h2>
@@ -802,7 +827,7 @@ export default function NativeSheet({
         </section>
 
         {/* Special Preferences / Seasoning Gram Specs */}
-        <section className="py-4 flex flex-col gap-2.5 obs-enter obs-delay-5">
+        <section data-spec-section="weights" style={sectionStyle('weights')} className="py-4 flex flex-col gap-2.5 obs-enter obs-delay-5">
           <div className="px-4 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-semibold text-obs-ink">佐料克重规格</h2>
