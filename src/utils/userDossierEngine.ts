@@ -326,7 +326,7 @@ export function getAllUserDossiers(): UserUnifiedProfile[] {
   if (saved && Array.isArray(saved) && saved.length > 0) {
     return saved;
   }
-  safeSetStorage(STORAGE_KEY_DOSSIERS, INITIAL_USER_DOSSIERS);
+  /* 【P0-C2】无存储仅返回种子，不写库 */
   return INITIAL_USER_DOSSIERS;
 }
 

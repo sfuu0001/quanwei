@@ -1587,8 +1587,11 @@ function MainAppContent() {
 
     // 2.5 从云端拉取当前用户券包（云端有数据 → 落本地并广播；空/不可达 → 保持本地）
     if (DOMAIN_CLOUD_ENABLED && !IS_READONLY_EMBED) {
-      const uid = profileRef.current?.uid || INITIAL_USER_PROFILE.uid;
-      void pullUserCoupons(uid).then((res) => {
+      /* 【P0-C2】无登录用户不拉云端券包，避免假 uid 把陌生云端数据带到本地 */
+      const uid = profileRef.current?.uid;
+      if (!uid) {
+        settleUserCouponCloudBaseline(getUserCouponRecords());
+      } else void pullUserCoupons(uid).then((res) => {
         if (!isMounted) return;
         if (!res.ok) {
           // 云不可达：以当前本地记录建立基线（不上行）。这样用户后续的真实操作仍能推云，

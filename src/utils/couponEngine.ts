@@ -224,10 +224,11 @@ export function settleUserCouponCloudBaseline(records: UserCouponRecord[]): void
   userCouponBaselineState = 'ready';
 }
 
-/** 取当前用户 uid（本地档案为准；缺省用内置种子 uid） */
+/** 取当前用户 uid（【P0-C2】无档案返回空串，调用方已有 !uid 守卫跳过云端上行；
+    不再用固定假 uid 让所有未登录用户串到同一云端身份） */
 function getActiveUserId(): string {
   const profile = safeGetStorage<UserProfile>(USER_PROFILE_KEY, INITIAL_USER_PROFILE);
-  return profile?.uid || INITIAL_USER_PROFILE.uid;
+  return profile?.uid || '';
 }
 
 /** 读取商家券（模板/领券中心）【P0】无存储=空数组 */

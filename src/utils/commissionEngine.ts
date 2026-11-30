@@ -218,7 +218,7 @@ export function getMerchantCommissionConfigs(): MerchantCommissionConfig[] {
     // ignore
   }
   try {
-    localStorage.setItem(MERCHANTS_CONFIG_KEY, JSON.stringify(INITIAL_MERCHANTS));
+    /* 【P0-C2】无存储仅返回种子，不写库 */
   } catch {
     // ignore
   }

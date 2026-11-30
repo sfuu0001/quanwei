@@ -343,14 +343,9 @@ export function getUserDataRecords(): UserProfile[] {
     list = aggregateFromClient();
   }
 
-  // 保证每一个用户都具备与客户端免密登录系统完全一致的高熵硬件矩阵与互联设备
-  const enriched = list.map(ensureUserHardwareDetails);
-  try {
-    localStorage.setItem(MERCHANT_USER_DATA_KEY, JSON.stringify(enriched));
-  } catch {
-    /* ignore */
-  }
-  return enriched;
+  /* 【P0-C2】getter 只读不改库：原实现每次读取都把聚合的假用户档案写回，
+     导致 mock 被固化为商家端"真用户"。写入只在显式 save 动作中发生。 */
+  return list.map(ensureUserHardwareDetails);
 }
 
 /**

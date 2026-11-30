@@ -1100,10 +1100,10 @@ export function getCascadePermissions(): CascadePermissionItem[] {
       const existing = savedMap.get(init.id);
       return existing ? { ...init, enabled: existing.enabled } : init;
     });
-    safeSetStorage(STORAGE_KEY_PERMISSIONS, merged);
+    /* 【P0-C2】getter 不再写回种子，避免假数据固化 */
     return merged;
   }
-  safeSetStorage(STORAGE_KEY_PERMISSIONS, INITIAL_PERMISSION_ITEMS);
+  /* 【P0-C2】无存储仅返回种子，不写库 */
   return INITIAL_PERMISSION_ITEMS;
 }
 
@@ -1347,7 +1347,7 @@ export function generateTemplateDistributionPayload(templateType: string = 'gold
 export function getAssociatedWorkOrder(): AssociatedWorkOrder {
   const saved = safeGetStorage<AssociatedWorkOrder>(STORAGE_KEY_WORK_ORDER, null as any);
   if (saved) return saved;
-  safeSetStorage(STORAGE_KEY_WORK_ORDER, INITIAL_WORK_ORDER);
+  /* 【P0-C2】无存储仅返回种子，不写库 */
   return INITIAL_WORK_ORDER;
 }
 
@@ -1388,7 +1388,7 @@ export function updateWorkOrderStatus(status: 'approved' | 'rejected' | 'pending
 export function getCascadeAuditLogs(): CascadeAuditLog[] {
   const saved = safeGetStorage<CascadeAuditLog[]>(STORAGE_KEY_AUDIT_LOGS, null as any);
   if (saved && Array.isArray(saved)) return saved;
-  safeSetStorage(STORAGE_KEY_AUDIT_LOGS, INITIAL_AUDIT_LOGS);
+  /* 【P0-C2】无存储仅返回种子，不写库 */
   return INITIAL_AUDIT_LOGS;
 }
 

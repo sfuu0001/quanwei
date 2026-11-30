@@ -495,7 +495,11 @@ export async function callCloudFunction<T = any>(
 export async function fetchUserProfileFromCloud(
   uid?: string
 ): Promise<{ success: boolean; profile: UserProfile; source: 'cloud_function' | 'cloud_database' | 'local_storage'; error?: string }> {
-  const targetUid = uid || INITIAL_USER_PROFILE.uid;
+  /* 【P0-C2】无 uid 直接返回失败，不用假 uid  querying 云端档案 */
+  const targetUid = uid;
+  if (!targetUid) {
+    return { success: false, profile: INITIAL_USER_PROFILE, source: 'local_storage', error: 'NO_ACTIVE_USER' };
+  }
 
   // 1. 优先调用 `userProfile` 云函数
   try {
@@ -923,7 +927,7 @@ export async function createCloudOrder(
   // 2. 尝试云函数推送（异步，不阻塞下单结果；通道关闭时 callCloudFunction 自行降级本地）
   callCloudFunction(TCB_FUNCTION_NAMES.CREATE_ORDER, {
     order,
-    userUid: userUid || INITIAL_USER_PROFILE.uid,
+    userUid: userUid || '' /* 【P0-C2】无用户留空，不用假 uid */,
     action: 'create'
   }).catch(() => {});
 
@@ -938,7 +942,7 @@ export async function createCloudOrder(
     if (tcbDb) {
       const res = await tcbDb.collection(TCB_COLLECTIONS.ORDERS).add({
         ...order,
-        userUid: userUid || INITIAL_USER_PROFILE.uid,
+        userUid: userUid || '' /* 【P0-C2】无用户留空，不用假 uid */,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
       });

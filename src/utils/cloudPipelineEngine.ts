@@ -246,7 +246,7 @@ export function getPipelineTiers(): CloudPipelineTierNode[] {
   if (saved && Array.isArray(saved) && saved.length > 0) {
     return saved;
   }
-  safeSetStorage(STORAGE_KEY_PIPELINE_TIERS, INITIAL_PIPELINE_TIERS);
+  /* 【P0-C2】无存储仅返回种子，不写库 */
   return INITIAL_PIPELINE_TIERS;
 }
 
@@ -256,7 +256,7 @@ export function getLifecyclePolicies(): TieringLifecyclePolicy[] {
   if (saved && Array.isArray(saved) && saved.length > 0) {
     return saved;
   }
-  safeSetStorage(STORAGE_KEY_LIFECYCLE_POLICIES, INITIAL_LIFECYCLE_POLICIES);
+  /* 【P0-C2】无存储仅返回种子，不写库 */
   return INITIAL_LIFECYCLE_POLICIES;
 }
 
@@ -266,7 +266,7 @@ export function getPipelineProbeEvents(): PipelineProbeEvent[] {
   if (saved && Array.isArray(saved) && saved.length > 0) {
     return saved;
   }
-  safeSetStorage(STORAGE_KEY_PROBE_EVENTS, INITIAL_PROBE_EVENTS);
+  /* 【P0-C2】无存储仅返回种子，不写库 */
   return INITIAL_PROBE_EVENTS;
 }
 
