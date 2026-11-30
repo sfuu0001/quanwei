@@ -114,8 +114,8 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast,
   const saveMembers = (updated: MemberRecord[]) => {
     /* 【阶段 C3】权威视角只读 */
     if (isAuthority) { showToast('权威视角为只读聚合，请切换到具体餐车'); return; }
-    // 【2026-11-09 实时同步】会员数据变更跨端热更新
-    try { publishDomainChange('members', { members: updated }); } catch {}
+    // 【2026-11-09 实时同步】会员数据变更跨端热更新【P1-c】payload 带 truckId 供分车落地
+    try { publishDomainChange('members', { members: updated, truckId }); } catch {}
     setMembers(updated);
     localStorage.setItem(memberKey, JSON.stringify(updated));
   };
@@ -123,8 +123,8 @@ export const MerchantMemberCRM: React.FC<MerchantMemberCRMProps> = ({ showToast,
   const saveRecharges = (updated: MemberRechargeRecord[]) => {
     /* 【阶段 C3】权威视角只读 */
     if (isAuthority) { showToast('权威视角为只读聚合，请切换到具体餐车'); return; }
-    // 【2026-11-09 实时同步】会员数据变更跨端热更新
-    try { publishDomainChange('members', { recharges: updated }); } catch {}
+    // 【2026-11-09 实时同步】会员数据变更跨端热更新【P1-c】payload 带 truckId 供分车落地
+    try { publishDomainChange('members', { recharges: updated, truckId }); } catch {}
     setRecharges(updated);
     localStorage.setItem(rechargeKey, JSON.stringify(updated));
   };

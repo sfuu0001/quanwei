@@ -121,15 +121,24 @@ const GENERIC_RULES: Record<string, Array<{ payload: string; storage: string }>>
   ],
 };
 
-/** 按规则把 payload 里的键写回对应 storage；返回是否有写入 */
+/** 按规则把 payload 里的键写回对应 storage；返回是否有写入
+ *  【P1-c】members 域按 truckId 写分车键：payload 带 truckId 时，
+ *  obsidian_members_crm → obsidian_members_crm::truckId，杜绝 A 车广播覆盖 B 车裸键。
+ *  coupons/userCoupons 是全局共享数据（券可跨车适用），保持整表覆盖语义。 */
 export function applyGenericDomainPayload(domain: string, payload: unknown): boolean {
   const rules = GENERIC_RULES[domain];
   if (!rules || !payload || typeof payload !== 'object') return false;
   const p = payload as Record<string, unknown>;
+  const truckId = typeof p.truckId === 'string' && p.truckId ? p.truckId : '';
   let changed = false;
   for (const r of rules) {
     if (p[r.payload] === undefined) continue;
-    safeSetStorage(r.storage, p[r.payload]);
+    /* 【P1-c】members 域按车分键落地 */
+    const scopedStorage =
+      domain === 'members' && truckId && (r.storage === 'obsidian_members_crm' || r.storage === 'obsidian_member_recharges')
+        ? `${r.storage}::${truckId}`
+        : r.storage;
+    safeSetStorage(scopedStorage, p[r.payload]);
     changed = true;
   }
   return changed;

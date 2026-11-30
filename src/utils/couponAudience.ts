@@ -244,7 +244,8 @@ export function dispatchCouponToMembers(
       ].slice(0, 1000));
     } catch { /* 日志失败不阻断 */ }
 
-    publishDomainChange('marketing', { coupons: updatedCoupons, userCoupons: records });
+    /* 【P1-c】payload 带 truckId，供后续按车统计/审计（券模板与用户券包本身全局，落地保持整表） */
+    publishDomainChange('marketing', { coupons: updatedCoupons, userCoupons: records, truckId: opts.truckId });
   }
 
   return result;
