@@ -72,9 +72,11 @@ const STORAGE_KEY = 'obsidian_truck_materials';
 const PURCHASE_STORAGE_KEY = 'obsidian_truck_purchase_records';
 
 export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
-  // 1. Persistent state for materials & purchase records
-  const [materials, setMaterials] = useState<MaterialItem[]>(() => {
-    return safeGetStorage<MaterialItem[]>(STORAGE_KEY, INITIAL_MATERIALS);
+  /* 【阶段 E2】物料按当前车隔离：数据项打 truckId（不改 storage 键） */
+  const [materials, setMaterials] = useState<(MaterialItem & TruckScoped)[]>(() => {
+    return readTruckScopedList<MaterialItem & TruckScoped>(
+      STORAGE_KEY, INITIAL_MATERIALS as (MaterialItem & TruckScoped)[], getActiveTruckId()
+    );
   });
 
   // Listen to external data restoration from Version Tracking Engine
@@ -82,8 +84,10 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
     const handleDataRestored = (e: Event) => {
       const customEvt = e as CustomEvent<{ module: string }>;
       if (!customEvt.detail || customEvt.detail.module === 'materials') {
-        const fresh = safeGetStorage<MaterialItem[]>(STORAGE_KEY, INITIAL_MATERIALS);
-        setMaterials(fresh);
+        /* 【阶段 E2】重读也按当前车过滤 */
+        setMaterials(readTruckScopedList<MaterialItem & TruckScoped>(
+          STORAGE_KEY, INITIAL_MATERIALS as (MaterialItem & TruckScoped)[], getActiveTruckId()
+        ));
       }
     };
     window.addEventListener('obsidian_data_restored', handleDataRestored);
@@ -99,8 +103,13 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
 
   // Save to storage
   const saveMaterials = (newMaterials: MaterialItem[]) => {
-    setMaterials(newMaterials);
-    safeSetStorage(STORAGE_KEY, newMaterials);
+    const scoped = newMaterials as (MaterialItem & TruckScoped)[];
+    setMaterials(scoped);
+    /* 【阶段 E2】只替换当前车物料，保留其他车 */
+    writeTruckScopedList(
+      STORAGE_KEY, scoped, getActiveTruckId(),
+      INITIAL_MATERIALS as (MaterialItem & TruckScoped)[]
+    );
   };
 
   const savePurchaseRecords = (newRecords: PurchaseRecord[]) => {
