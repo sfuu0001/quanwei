@@ -43,6 +43,9 @@ import {
   UserCheck
 } from 'lucide-react';
 import { MaterialItem, PurchaseRecord, DishItem } from '../../types';
+/* 【阶段 E1】采购记录按车隔离（数据项打 truckId，不改 storage 键） */
+import { getActiveTruckId } from '../../utils/businessStatusEngine';
+import { readTruckScopedList, writeTruckScopedList, TruckScoped } from '../../utils/scopedList';
 import { INITIAL_MATERIALS, INITIAL_PURCHASE_RECORDS } from '../../data/mockEnhancedData';
 
 import { safeGetStorage, safeSetStorage } from '../../utils/safeStorage';
@@ -87,8 +90,11 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
     return () => window.removeEventListener('obsidian_data_restored', handleDataRestored);
   }, []);
 
-  const [purchaseRecords, setPurchaseRecords] = useState<PurchaseRecord[]>(() => {
-    return safeGetStorage<PurchaseRecord[]>(PURCHASE_STORAGE_KEY, INITIAL_PURCHASE_RECORDS);
+  /* 【阶段 E1】采购记录按当前车隔离；旧数据（无 truckId）归一为 truck-01 */
+  const [purchaseRecords, setPurchaseRecords] = useState<(PurchaseRecord & TruckScoped)[]>(() => {
+    return readTruckScopedList<PurchaseRecord & TruckScoped>(
+      PURCHASE_STORAGE_KEY, INITIAL_PURCHASE_RECORDS as (PurchaseRecord & TruckScoped)[], getActiveTruckId()
+    );
   });
 
   // Save to storage
@@ -98,8 +104,13 @@ export const MaterialView: React.FC<MaterialViewProps> = ({ showToast }) => {
   };
 
   const savePurchaseRecords = (newRecords: PurchaseRecord[]) => {
-    setPurchaseRecords(newRecords);
-    safeSetStorage(PURCHASE_STORAGE_KEY, newRecords);
+    const scoped = newRecords as (PurchaseRecord & TruckScoped)[];
+    setPurchaseRecords(scoped);
+    /* 【阶段 E1】只替换当前车条目，保留其他车采购记录 */
+    writeTruckScopedList(
+      PURCHASE_STORAGE_KEY, scoped, getActiveTruckId(),
+      INITIAL_PURCHASE_RECORDS as (PurchaseRecord & TruckScoped)[]
+    );
   };
 
   // Filters & Views
