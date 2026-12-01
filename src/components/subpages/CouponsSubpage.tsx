@@ -593,7 +593,7 @@ export const CouponsSubpage: React.FC<CouponsSubpageProps> = ({
                             门店核销码（向店员出示或下单自动抵扣）
                           </div>
                           <div className="flex items-center gap-xs">
-                            <span className="font-mono text-title-sm text-live-dot tracking-wider tabular-nums">
+                            <span className="font-amount text-title-sm text-live-dot tracking-wider tabular-nums">
                               {verifyCode}
                             </span>
                             <button
@@ -633,7 +633,7 @@ export const CouponsSubpage: React.FC<CouponsSubpageProps> = ({
                 <CollapsePanel open={ruleOpen}>
                   <div className="bg-surface-subtle/80 border-t border-line-subtle px-md py-sm flex flex-col gap-xs text-label-sm text-ink-secondary">
                     <p className="leading-relaxed">{getCouponRuleCopy(c)}</p>
-                    <div className="font-mono text-mono-xs text-muted tabular-nums">
+                    <div className="font-amount text-mono-xs text-muted tabular-nums">
                       券编号：{c.id.toUpperCase()}
                     </div>
                   </div>

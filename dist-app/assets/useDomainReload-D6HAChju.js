@@ -1,0 +1,1 @@
+import{r as f}from"./vendor-react-BpAPyGJ_.js";import{ci as n,cq as t}from"./shared-utils-DTtv36Vm.js";function u(a,r){const e=f.useRef(r);e.current=r,f.useEffect(()=>n(a,o=>{o.payload&&t(o.domain,o.payload),e.current()}),[JSON.stringify(a)])}export{u};

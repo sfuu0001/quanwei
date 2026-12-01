@@ -219,7 +219,7 @@ export const KeyGateModal: React.FC<KeyGateModalProps> = ({
                 <h2 id="key-gate-title" className="font-headline text-title-md text-light-on-primary leading-tight">
                   密钥核验门禁
                 </h2>
-                <span className={`font-mono text-mono-xs inline-flex items-center gap-1 ${statusTone}`}>
+                <span className={`font-amount text-mono-xs inline-flex items-center gap-1 ${statusTone}`}>
                   <span
                     aria-hidden="true"
                     className={`w-1.5 h-1.5 rounded-full inline-block ${
@@ -233,7 +233,7 @@ export const KeyGateModal: React.FC<KeyGateModalProps> = ({
                   {statusLabel}
                 </span>
               </div>
-              <p id="key-gate-desc" className="font-mono text-mono-xs text-light-on-primary/65 truncate mt-0.5">
+              <p id="key-gate-desc" className="font-amount text-mono-xs text-light-on-primary/65 truncate mt-0.5">
                 ACCESS GATE · 设备 {deviceCode}
               </p>
             </div>
@@ -256,7 +256,7 @@ export const KeyGateModal: React.FC<KeyGateModalProps> = ({
         <div className="p-md flex flex-col gap-sm">
           <div className="bg-surface-subtle border border-line-subtle rounded-xs px-sm py-xs flex items-center justify-between gap-sm text-label-sm">
             <span className="text-ink-secondary truncate">当前身份：{nickname}</span>
-            <span className="font-mono text-mono-xs text-muted shrink-0 tabular-nums">
+            <span className="font-amount text-mono-xs text-muted shrink-0 tabular-nums">
               余 {attemptsLeft}/{MAX_ATTEMPTS} 次
             </span>
           </div>
@@ -308,7 +308,7 @@ export const KeyGateModal: React.FC<KeyGateModalProps> = ({
                   }
                 }}
                 placeholder="输入密钥或设备码（如 OBS-2026）"
-                className="input-field w-full min-h-[42px] bg-surface-subtle border border-line rounded-xs pl-3 pr-10 py-xs font-mono text-body-sm text-ink placeholder:font-body placeholder:text-muted tracking-wider uppercase placeholder:normal-case placeholder:tracking-normal disabled:opacity-60"
+                className="input-field w-full min-h-[42px] bg-surface-subtle border border-line rounded-xs pl-3 pr-10 py-xs font-amount text-body-sm text-ink placeholder:font-body placeholder:text-muted tracking-wider uppercase placeholder:normal-case placeholder:tracking-normal disabled:opacity-60"
               />
               <button
                 type="button"
@@ -323,8 +323,8 @@ export const KeyGateModal: React.FC<KeyGateModalProps> = ({
               </button>
             </div>
             <p className="text-label-sm text-muted">
-              支持通配密钥 <span className="font-mono">OBS-2026</span> 或本机识别码{' '}
-              <span className="font-mono">{deviceCode}</span> 放行
+              支持通配密钥 <span className="font-amount">OBS-2026</span> 或本机识别码{' '}
+              <span className="font-amount">{deviceCode}</span> 放行
             </p>
           </div>
 
