@@ -4981,6 +4981,7 @@ function MainAppContent() {
                 loading={homeEntryLoading}
                 showToast={(msg) => toast.info(msg)}
                 onEnterMenu={() => navigateTo('home')}
+                orders={orders}
               />
             ) : activeNavTab === 'checkout' ? (
           <Suspense fallback={<div className="w-full min-h-[60vh]" />}>

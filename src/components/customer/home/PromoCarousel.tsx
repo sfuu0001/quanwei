@@ -19,13 +19,51 @@ const PROMO_ICONS: Record<string, React.ComponentType<{ className?: string; 'ari
 interface PromoCarouselProps {
   truckId: string;
   showToast?: (msg: string) => void;
+  /** 空白占位（2026-12-01 重构画布）：渲染骨架而非真实券数据 */
+  loading?: boolean;
 }
 
 /**
  * 优惠信息轮播 —— 数据按餐车隔离（truckId）。
  * 已领状态存 claimedPromoIdsByTruck[truckId]，切车互不影响。
  */
-export const PromoCarousel: React.FC<PromoCarouselProps> = ({ truckId, showToast }) => {
+export const PromoCarousel: React.FC<PromoCarouselProps> = ({ truckId, showToast, loading }) => {
+  /* 空白占位分支：布局骨架保留，不渲染真实券数据（重构落地时移除本分支恢复） */
+  if (loading) {
+    return (
+      <section className="px-4 py-4 flex flex-col gap-2.5 obs-live-section">
+        <div className="flex items-end justify-between">
+          <div className="w-24 h-5 rounded-sm obs-skeleton" />
+          <div className="w-20 h-6 rounded-sm obs-skeleton" />
+        </div>
+        <div className="rounded-sm border border-obs-border bg-obs-bg p-3.5 flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="w-8 h-8 rounded-sm obs-skeleton shrink-0" />
+              <div className="min-w-0 space-y-1.5">
+                <div className="h-4 w-40 rounded-sm obs-skeleton" />
+                <div className="h-3 w-24 rounded-sm obs-skeleton" />
+              </div>
+            </div>
+            <div className="w-12 h-6 rounded-sm obs-skeleton shrink-0" />
+          </div>
+          <div className="pt-2.5 border-t border-dashed border-obs-border flex items-center justify-between">
+            <div className="w-32 h-3 rounded-sm obs-skeleton" />
+            <div className="w-16 h-7 rounded-sm obs-skeleton" />
+          </div>
+        </div>
+        <div className="bg-obs-surface border border-obs-border px-3 py-2 flex items-center justify-between">
+          <div className="w-20 h-3 rounded-sm obs-skeleton" />
+          <div className="flex items-center gap-1.5">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className={`h-1.5 rounded-sm obs-skeleton ${i === 0 ? 'w-4' : 'w-1.5'}`} />
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   const bundle = useMemo(() => getTruckPromotions(truckId), [truckId]);
   const promos = bundle.promos;
   const total = promos.length;

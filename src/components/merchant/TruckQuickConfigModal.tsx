@@ -40,6 +40,9 @@ import {
 } from '../../utils/announcementHistory';
 import { safeGetStorage, safeSetStorage } from '../../utils/safeStorage';
 import { getTruckEntryConfig, saveTruckEntryConfig } from '../../utils/truckEntryConfig';
+import { EntryLayoutDesigner } from './EntryLayoutDesigner';
+import { EntryThemeCustomizer } from './EntryThemeCustomizer';
+import { factoryResetEntry } from '../../utils/entryFactoryReset';
 import { getTruckSchedule, type ScheduleMonth } from '../../data/truckSchedules';
 import { CouponItem } from '../../types/coupon';
 
@@ -102,6 +105,9 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
   const [entryOpenHours, setEntryOpenHours] = useState('10:30 - 22:30');
   const [entryHeroImage, setEntryHeroImage] = useState('/img/hero/landing-hero.webp?v=1');
   const [entryScheduleText, setEntryScheduleText] = useState('');
+  // 2026-12-01 P3：今日限量碗数（空 = 不展示碗数条）与堂食角标随排班自动（显式开关，默认关）
+  const [entryDailyLimit, setEntryDailyLimit] = useState('');
+  const [entryAutoStatus, setEntryAutoStatus] = useState(false);
 
   const [isSaving, setIsSaving] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -216,6 +222,8 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
     setEntryOpenHours(entryCfg.openHours || target?.businessHours || '10:30 - 22:30');
     setEntryHeroImage(entryCfg.heroImage || '/img/hero/landing-hero.webp?v=1');
     setEntryScheduleText(JSON.stringify(entryCfg.schedule || getTruckSchedule(truckId), null, 2));
+    setEntryDailyLimit(entryCfg.dailyLimit !== undefined ? String(entryCfg.dailyLimit) : '');
+    setEntryAutoStatus(entryCfg.autoStatusFromSchedule === true);
 
     // Load coupons
     const merchantCoupons = safeGetStorage<CouponItem[]>('obsidian_merchant_coupons', []);
@@ -395,6 +403,8 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
       sellingPoints: entrySellingPoints.split(/[,，]/).map((s) => s.trim()).filter(Boolean),
       openHours: entryOpenHours.trim() || '10:30 - 22:30',
       heroImage: entryHeroImage.trim(),
+      dailyLimit: entryDailyLimit.trim() ? Number(entryDailyLimit.trim()) : undefined,
+      autoStatusFromSchedule: entryAutoStatus,
       ...(scheduleData ? { schedule: scheduleData } : {})
     });
 
@@ -1468,11 +1478,36 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
           {activeTab === 'entry' && (
             <div className="space-y-4">
               <div className="p-3 rounded-console border border-border-main bg-page-bg">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#244c35] mb-1">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  食客端入口页展示配置
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#244c35]">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    食客端入口页展示配置
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!window.confirm(`确认将餐车 ${truckId} 的入口页恢复出厂默认？\n将清除：布局装修 / 主题外观 / 首屏配置 / 集章进度（不可撤销）`)) return;
+                      const r = factoryResetEntry(truckId);
+                      showToast(r.message);
+                      if (r.ok) {
+                        /* 回填编辑态为出厂默认，避免表单残留旧值误导再次保存 */
+                        const fresh = getTruckEntryConfig(truckId);
+                        setEntrySellingPoints((fresh.sellingPoints || ['现熬汤底', '手工碱面']).join(','));
+                        setEntryOpenHours(fresh.openHours || '10:30 - 22:30');
+                        setEntryHeroImage(fresh.heroImage || '/img/hero/landing-hero.webp?v=1');
+                        setEntryScheduleText(JSON.stringify(fresh.schedule || [], null, 2));
+                        setEntryDailyLimit(fresh.dailyLimit !== undefined ? String(fresh.dailyLimit) : '');
+                        setEntryAutoStatus(fresh.autoStatusFromSchedule === true);
+                      }
+                    }}
+                    className="px-2 py-1 rounded-console border border-[#d3d1cb] bg-white text-[10px] font-semibold text-[#5b6168] hover:border-[#c0392b] hover:text-[#c0392b] cursor-pointer shrink-0"
+                    data-testid="entry-factory-reset-btn"
+                    title="清除布局/主题/首屏配置/集章进度，恢复预设默认（V4 守卫 + 审计留痕）"
+                  >
+                    恢复出厂
+                  </button>
                 </div>
-                <p className="text-[10px] text-[#8A9096] leading-relaxed">
+                <p className="text-[10px] text-[#8A9096] leading-relaxed mt-1">
                   保存后，食客端统一入口页的 Hero 卖点 / 营业时间 / 主图与出摊排期日历实时联动，按当前餐车独立隔离。
                 </p>
               </div>
@@ -1521,6 +1556,39 @@ export const TruckQuickConfigModal: React.FC<TruckQuickConfigModalProps> = ({
                   className="w-full px-2.5 py-2 rounded-console border border-border-main bg-white text-[10px] text-text-prominent outline-none focus:border-[#2b593f] tabular-nums"
                 />
               </label>
+
+              <label className="block space-y-1.5">
+                <span className="block font-label-sm font-bold text-text-prominent">今日限量碗数</span>
+                <span className="block font-label-micro text-text-muted">留空不展示；剩余碗数按当日真实履约订单自动扣减（2026-12-01 P3）</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={9999}
+                  value={entryDailyLimit}
+                  onChange={(e) => setEntryDailyLimit(e.target.value)}
+                  placeholder="如：80"
+                  className="w-full h-8 px-2.5 rounded-console border border-border-main bg-white text-xs text-text-prominent outline-none focus:border-[#2b593f]"
+                />
+              </label>
+
+              <label className="flex items-center justify-between gap-2 p-2.5 rounded-console border border-border-main bg-white">
+                <span className="min-w-0">
+                  <span className="block font-label-sm font-bold text-text-prominent">堂食角标随排班自动</span>
+                  <span className="block font-label-micro text-text-muted">开启后休摊日整店自动打烊、延日展示延时文案；渠道开关仍手动（默认关）</span>
+                </span>
+                <input
+                  type="checkbox"
+                  checked={entryAutoStatus}
+                  onChange={(e) => setEntryAutoStatus(e.target.checked)}
+                  className="w-4 h-4 accent-[#2b593f] shrink-0 cursor-pointer"
+                />
+              </label>
+
+              {/* P1 2026-12-01：食客首屏区块装修（显隐/拖拽排序，即改即存；写路径内置 V4 守卫） */}
+              <EntryLayoutDesigner truckId={truckId} showToast={showToast} />
+
+              {/* P2 2026-12-01：外观定制器（5 预设/配色/圆角/字重/字体，即改即存；写路径内置 V4 守卫） */}
+              <EntryThemeCustomizer truckId={truckId} showToast={showToast} />
             </div>
           )}
         </div>

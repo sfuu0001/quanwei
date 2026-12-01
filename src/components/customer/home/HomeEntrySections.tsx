@@ -3,7 +3,12 @@ import { ArrowRight, Bike, Check, Lock, ShoppingBag, UtensilsCrossed } from 'luc
 import './homeEntry.css';
 import { PromoCarousel } from './PromoCarousel';
 import { TruckScheduleCalendar } from './TruckScheduleCalendar';
+import { EntryActivityCard, EntryLocationCard, EntryOrderQueueCard, EntryPosterCard } from './EntryExtraSections';
+import { getEntryLayout, orderedVisibleEntrySections, type EntrySectionId } from '../../../utils/entrySectionLayout';
+import { subscribeDomainChange } from '../../../utils/realtimeSync';
+import { getTruckEntryConfig, deriveStatusFromSchedule } from '../../../utils/truckEntryConfig';
 import { getTruckPromotions, isTruckPromoClaimed, claimTruckPromo } from '../../../data/truckPromotions';
+import type { Order } from '../../../types';
 
 export interface HomeBusinessStatus {
   isOpen: boolean;
@@ -35,6 +40,8 @@ interface HomeEntrySectionsProps {
   /** 切换餐车过渡骨架屏 */
   loading?: boolean;
   showToast?: (msg: string) => void;
+  /** 真实订单流（App orders state；队列卡按 truckId 过滤只读展示） */
+  orders?: Order[];
 }
 
 type ModeKey = 'dinein' | 'delivery' | 'pickup';
@@ -165,7 +172,7 @@ const ModeCards: React.FC<{
 
 export const HomeEntrySections: React.FC<HomeEntrySectionsProps> = ({
   truckId, truckName, locationName, heroImage, openHours, sellingPoints,
-  businessStatus, diningMode, onDiningModeChange, onEnterMenu, loading, showToast
+  businessStatus, diningMode, onDiningModeChange, onEnterMenu, loading, showToast, orders = []
 }) => {
   /* 线上 DiningMode('dine_in'|'delivery'|'pickup') ↔ 设计稿 mode key 映射 */
   const toModeKey = (m: 'dine_in' | 'delivery' | 'pickup'): ModeKey => (m === 'dine_in' ? 'dinein' : m);
@@ -180,7 +187,18 @@ export const HomeEntrySections: React.FC<HomeEntrySectionsProps> = ({
     return () => window.removeEventListener('truck-promos-claimed', onClaim);
   }, []);
 
-  const allClosed = !businessStatus.isOpen;
+  /* 【P1】布局实时联动 tick（上移至组件顶部：entryCfg/布局均依赖它重算） */
+  const [layoutTick, setLayoutTick] = useState(0);
+  useEffect(() => subscribeDomainChange(['truck'], () => setLayoutTick((t) => t + 1)), []);
+
+  /* 【P3】碗数/自动档位数据源：今日限量（无配置不渲染碗数条）+ 排班推算（显式开关默认关） */
+  const entryCfg = useMemo(() => getTruckEntryConfig(truckId), [truckId, layoutTick]);
+  const derivedStatus = useMemo(
+    () => (entryCfg.autoStatusFromSchedule ? deriveStatusFromSchedule(entryCfg.schedule) : null),
+    [entryCfg]
+  );
+  /* 自动档位：显式开启且排期可推算时，整店 isOpen 由排期决定（渠道开关仍走商家手动引擎） */
+  const allClosed = derivedStatus ? !derivedStatus.isOpen : !businessStatus.isOpen;
   const modeClosed = (m: ModeKey) =>
     allClosed || (m === 'dinein' && !businessStatus.dineInOpen) || (m === 'delivery' && !businessStatus.deliveryOpen) || (m === 'pickup' && !businessStatus.pickupOpen);
   const anySelectable = !allClosed;
@@ -232,16 +250,35 @@ export const HomeEntrySections: React.FC<HomeEntrySectionsProps> = ({
           </div>
           <div className="w-full h-11 rounded-sm obs-skeleton" />
         </div>
-        <PromoCarousel truckId={truckId} showToast={showToast} />
+        <PromoCarousel truckId={truckId} loading showToast={showToast} />
         <TruckScheduleCalendar truckId={truckId} loading showToast={showToast} />
       </div>
     );
   }
 
-  return (
-    <div className="obs-home-entry">
-      {/* Hero Banner */}
-      <section className="obs-enter obs-live-section relative h-40 overflow-hidden bg-obs-bg border-b border-obs-border">
+  /* 【P0 2026-12-01】入口页区块可插拔：显隐/排序由 entrySectionLayout 驱动（对齐 specLayout 模式，总部下发层 '*' 需 isHqSession） */
+  const entryLayout = useMemo(() => getEntryLayout(truckId), [truckId, layoutTick]);
+  const visibleSections = orderedVisibleEntrySections(entryLayout);
+  const truckOrders = useMemo(
+    () => orders.filter((o) => !o.truckId || o.truckId === truckId),
+    [orders, truckId]
+  );
+
+  /* 【P3】当日已完成/履约订单数（碗数条用；ISO 履约时间戳判定当日，旧单无日期不计——宁少勿多） */
+  const todayFulfilledCount = useMemo(() => {
+    const t = new Date();
+    const ymd = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+    const isToday = (s?: string) => !!s && s.startsWith(ymd);
+    return truckOrders.filter((o) =>
+      o.status !== 'cancelled' && o.status !== 'refunded' &&
+      (isToday(o.deliveredAt) || isToday(o.pickedAt) || isToday(o.readyAt) || isToday(o.acceptedAt) || isToday(o.paidAt))
+    ).length;
+  }, [truckOrders]);
+
+  const sectionNodes: Partial<Record<EntrySectionId, React.ReactNode>> = {
+    /* 招牌大图 */
+    hero: (
+      <section data-entry-section="hero" className="obs-enter obs-live-section relative h-40 overflow-hidden bg-obs-bg border-b border-obs-border">
         {/* 渐变底层常驻：无图 or 图片加载失败时兜底，避免破图 */}
         <div className="obs-hero-img absolute inset-0 bg-gradient-to-br from-[#1a1c20] via-[#101216] to-black" />
         {heroImage && (
@@ -272,11 +309,28 @@ export const HomeEntrySections: React.FC<HomeEntrySectionsProps> = ({
             <span className="text-obs-border">|</span>
             <span>{openHours || '10:30 - 22:30'}</span>
           </p>
+          {(() => {
+            if (!entryCfg.dailyLimit) return null;
+            const remaining = Math.max(0, entryCfg.dailyLimit - todayFulfilledCount);
+            const pct = Math.min(100, Math.round((todayFulfilledCount / entryCfg.dailyLimit) * 100));
+            return (
+              <div data-testid="daily-limit-bar" className="mt-2 max-w-[230px]">
+                <div className="flex items-center justify-between text-[9.5px] font-semibold text-obs-muted tabular-nums">
+                  <span>今日限量 {entryCfg.dailyLimit} 碗</span>
+                  <span>{remaining > 0 ? `剩 ${remaining} 碗` : '今日售罄'}</span>
+                </div>
+                <div className="h-1.5 rounded-sm bg-obs-border/60 overflow-hidden mt-1">
+                  <div className="h-full bg-obs-green rounded-sm transition-all duration-500" style={{ width: `${pct}%` }} />
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </section>
-
-      {/* 三栏模式 + CTA */}
-      <section className="obs-enter obs-delay-1 obs-live-section px-4 py-4 border-b border-obs-border flex flex-col gap-3">
+    ),
+    /* 三栏模式 + CTA */
+    modeEntry: (
+      <section data-entry-section="modeEntry" className="obs-enter obs-delay-1 obs-live-section px-4 py-4 border-b border-obs-border flex flex-col gap-3">
         <div className="flex items-end justify-between gap-2">
           <h2 className="text-[15px] font-bold text-obs-ink tracking-tight">选择用餐方式</h2>
           <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm text-[10.5px] font-semibold tabular-nums ${allClosed ? 'bg-obs-chip border border-obs-border text-obs-muted' : 'bg-emerald-50 border border-emerald-200/80 text-obs-green'}`}>
@@ -321,12 +375,42 @@ export const HomeEntrySections: React.FC<HomeEntrySectionsProps> = ({
           </span>
         </button>
       </section>
+    ),
+    /* 优惠信息（按车隔离） */
+    promotions: (
+      <div data-entry-section="promotions" className="contents">
+        <PromoCarousel truckId={truckId} showToast={showToast} />
+      </div>
+    ),
+    /* 出摊排期（按车隔离） */
+    schedule: (
+      <div data-entry-section="schedule" className="contents">
+        <TruckScheduleCalendar truckId={truckId} showToast={showToast} />
+      </div>
+    ),
+    /* 门店主题海报（真实车数据渲染；Canvas 960×1280 导出） */
+    poster: (
+      <EntryPosterCard truckName={truckName} truckId={truckId} locationLabel={locationName} openHours={openHours} sellingPoints={sellingPoints} />
+    ),
+    /* 摊位位置（真实地址；互动地图 P1） */
+    location: (
+      <EntryLocationCard address={locationName} open={!allClosed} statusLabel={derivedStatus?.statusLabel || businessStatus.statusLabel} />
+    ),
+    /* 订单队列（真实订单流只读映射；叫号/核销在商家端） */
+    orderQueue: (
+      <EntryOrderQueueCard orders={truckOrders} />
+    ),
+    /* 活动与福利（套餐卡 + 按车集章，真实订单完成幂等计章） */
+    activity: (
+      <EntryActivityCard truckId={truckId} orders={truckOrders} showToast={showToast} />
+    )
+  };
 
-      {/* 优惠信息（按车隔离） */}
-      <PromoCarousel truckId={truckId} showToast={showToast} />
-
-      {/* 出摊排期（按车隔离） */}
-      <TruckScheduleCalendar truckId={truckId} showToast={showToast} />
+  return (
+    <div className="obs-home-entry">
+      {visibleSections.map(({ id }) => (
+        <React.Fragment key={id}>{sectionNodes[id]}</React.Fragment>
+      ))}
     </div>
   );
 };

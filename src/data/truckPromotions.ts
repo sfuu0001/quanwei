@@ -85,6 +85,13 @@ const TRUCK04: TruckPromoBundle = {
   quickClaimByMode: { dinein: [0, 1], delivery: [2, 1], pickup: [0, 1] }
 };
 
+/* 空券包（2026-12-01 越权审计 V1）：未配置商家券且不在静态表的车 → 展示「暂无可用优惠」。
+   旧实现回退 TRUCK01 会让他车看到车 01 的券并可领进自己卡包（串车越权），已废除。 */
+const EMPTY_BUNDLE: TruckPromoBundle = {
+  promos: [],
+  quickClaimByMode: { dinein: [], delivery: [], pickup: [] }
+};
+
 /** 按 truckId 隔离的优惠表单 */
 export const TRUCK_PROMOTIONS: Record<string, TruckPromoBundle> = {
   'truck-01': TRUCK01,
@@ -132,7 +139,8 @@ function fromMerchantCoupons(truckId: string): TruckPromoBundle | null {
 
 /** 取指定餐车的优惠：商家端首屏券 → 静态默认 → 01 车兜底 */
 export function getTruckPromotions(truckId: string): TruckPromoBundle {
-  return fromMerchantCoupons(truckId) || TRUCK_PROMOTIONS[truckId] || TRUCK01;
+  /* 2026-12-01 审计 V1：末位回退由 TRUCK01 改为空券包——绝不让任意车看到他车券 */
+  return fromMerchantCoupons(truckId) || TRUCK_PROMOTIONS[truckId] || EMPTY_BUNDLE;
 }
 
 /* ---- 已领状态：按 truckId 隔离并持久化 ---- */
