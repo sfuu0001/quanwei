@@ -1,5 +1,0 @@
-2026/11/08-14:19:06.546 7e74 Creating DB C:\Users\Public\wb-p0-ws\.verify\acc-profile-a\Default\Local Storage\leveldb since it was missing.
-2026/11/08-14:19:06.579 7e74 Reusing MANIFEST C:\Users\Public\wb-p0-ws\.verify\acc-profile-a\Default\Local Storage\leveldb/MANIFEST-000001
-2026/11/08-14:19:22.707 4884 Level-0 table #5: started
-2026/11/08-14:19:22.715 4884 Level-0 table #5: 122117 bytes OK
-2026/11/08-14:19:22.719 4884 Delete type=0 #3

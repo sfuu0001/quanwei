@@ -60,3 +60,7 @@ public/ops-preview.html
 
 # AI 设计样板（不参与构建/部署）
 design-samples/
+
+# 验证/截图仓库（2026-12-01）：含源码快照副本（万级文件），会撑爆 GitHub 导入 1000 文件上限
+# 本地保留验证资产，仅不入库
+.verify/
