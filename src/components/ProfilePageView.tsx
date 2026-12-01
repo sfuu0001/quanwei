@@ -1,6 +1,7 @@
 import React from 'react';
 import type { UserProfile, Order } from '../types';
 import { UnifiedPageHeader } from './ui/UnifiedPageHeader';
+import { MemberCenterPage } from '../MemberCenterPage';
 
 /**
  * ==============================================================================
@@ -57,24 +58,9 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
         statusTone="offline"
         statusTitle="界面重构中 · 新版设计植入前"
       />
-      {/* 换皮植入点：新版「我的」界面在此实现 */}
-      <div
-        className="flex-1 flex items-center justify-center px-6"
-        data-testid="profile-skin-blank"
-      >
-        <div className="text-center py-24">
-          <div className="w-14 h-14 mx-auto rounded-2xl border border-[#E2E2DF] bg-white flex items-center justify-center shadow-sm">
-            <span className="text-[20px] font-black text-[#C9C7C2]">空</span>
-          </div>
-          <p className="font-serif text-[15px] font-bold text-[#1a1c1b] mt-4">
-            「我的」界面 · 解耦完成
-          </p>
-          <p className="text-[11px] text-[#8A9096] mt-1.5 leading-relaxed">
-            原内容已清空待换皮植入
-            <br />
-            {isGuest ? '当前为游客身份' : `已登录：${userProfile?.nickname}`}
-          </p>
-        </div>
+      {/* 换皮植入完成（2026-12-02）：新皮会员中心整段植入（通行卡/四模块卡/八子页/可视化编辑器） */}
+      <div className="flex-1 min-h-0" data-testid="profile-skin-v2">
+        <MemberCenterPage onBack={onGoToMenu} />
       </div>
     </div>
   );

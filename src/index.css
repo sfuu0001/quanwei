@@ -3482,3 +3482,801 @@ input, textarea, select {
 body:has([aria-modal="true"]) #ur-zoom-control {
   display: none !important;
 }
+
+
+/* ============================================================================
+ * 【2026-12-02 新皮植入】MemberCenterPage（通行卡/四模块卡/八子页/PTR/可视化编辑器）
+ * 增量样式 —— 提取自新皮工程 index.css 与现役版的差异新增行。
+ * ============================================================================ */
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f4f4f2;
+  --color-card: #ffffff;
+  --color-obsidian-dark: #111312;
+  --color-obsidian-hover: #2a2c2b;
+  --color-ink: #1a1a17;
+  --color-ink-secondary: #474741;
+  --color-muted: #787770;
+  --color-kicker: #9a9a96;
+  --color-placeholder: #b4b4ae;
+  --color-line: #e2e2df;
+  --color-line-subtle: #f0f0ee;
+  --color-surface-subtle: #f6f6f4;
+  --color-verified-green: #0f7a4f;
+  --color-verified-green-bg: #ecfdf5;
+  --color-verified-green-line: #d7e8dd;
+  --color-live-dot: #12a35f;
+  --color-amber-badge: #c2871e;
+  --color-error-toast: #ba1a1a;
+  --color-light-on-primary: #ffffff;
+  --color-light-on-secondary: #ffffff;
+  --color-light-on-error: #ffffff;
+
+  --font-display: "Afacad Flux", sans-serif;
+  --font-headline: "Afacad Flux", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-full: 9999px;
+}
+
+:root {
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 22px;
+  --space-2xl: 28px;
+  --ui-font-scale: 1;
+  --ui-letter-spacing: 0px;
+  --ui-base-radius: 8px;
+  --obsidian-grid-opacity: 0.055;
+  --ease-obsidian: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-body, "Instrument Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif);
+    background-color: var(--color-canvas, #f4f4f2);
+    color: var(--color-ink, #1a1a17);
+    scroll-behavior: smooth;
+    overscroll-behavior-y: contain;
+  }
+}
+
+@layer utilities {
+  .rounded { border-radius: var(--ui-base-radius, 8px); }
+
+  .p-xs { padding: var(--space-xs); }
+  .p-sm { padding: var(--space-sm); }
+  .p-md { padding: var(--space-md); }
+  .p-lg { padding: var(--space-lg); }
+
+  .px-xs { padding-inline: var(--space-xs); }
+  .px-sm { padding-inline: var(--space-sm); }
+  .px-md { padding-inline: var(--space-md); }
+  .px-lg { padding-inline: var(--space-lg); }
+
+  .py-xs { padding-block: var(--space-xs); }
+  .py-sm { padding-block: var(--space-sm); }
+  .py-md { padding-block: var(--space-md); }
+  .py-lg { padding-block: var(--space-lg); }
+
+  .pt-xs { padding-top: var(--space-xs); }
+  .pt-sm { padding-top: var(--space-sm); }
+  .pt-md { padding-top: var(--space-md); }
+
+  .pb-sm { padding-bottom: var(--space-sm); }
+  .pb-md { padding-bottom: var(--space-md); }
+  .pb-lg { padding-bottom: var(--space-lg); }
+
+  .mt-xs { margin-top: var(--space-xs); }
+  .mt-sm { margin-top: var(--space-sm); }
+  .mt-md { margin-top: var(--space-md); }
+  .mt-lg { margin-top: var(--space-lg); }
+
+  .-mx-md { margin-inline: calc(var(--space-md) * -1); }
+  .-mt-md { margin-top: calc(var(--space-md) * -1); }
+
+  .gap-xs { gap: var(--space-xs); }
+  .gap-sm { gap: var(--space-sm); }
+  .gap-md { gap: var(--space-md); }
+  .gap-lg { gap: var(--space-lg); }
+
+  .text-display-lg {
+    font-size: calc(34px * var(--ui-font-scale, 1));
+    line-height: calc(38px * var(--ui-font-scale, 1));
+    letter-spacing: calc(-0.68px + var(--ui-letter-spacing, 0px));
+    font-weight: 700;
+  }
+  .text-display-lg-mobile {
+    font-size: calc(28px * var(--ui-font-scale, 1));
+    line-height: calc(32px * var(--ui-font-scale, 1));
+    letter-spacing: calc(-0.5px + var(--ui-letter-spacing, 0px));
+    font-weight: 700;
+  }
+  .text-headline-lg {
+    font-size: calc(21px * var(--ui-font-scale, 1));
+    line-height: calc(26px * var(--ui-font-scale, 1));
+    letter-spacing: calc(-0.42px + var(--ui-letter-spacing, 0px));
+    font-weight: 700;
+  }
+  .text-headline-sm {
+    font-size: calc(20px * var(--ui-font-scale, 1));
+    line-height: calc(22px * var(--ui-font-scale, 1));
+    letter-spacing: calc(-0.2px + var(--ui-letter-spacing, 0px));
+    font-weight: 600;
+  }
+  .text-title-md {
+    font-size: calc(13px * var(--ui-font-scale, 1));
+    line-height: calc(18px * var(--ui-font-scale, 1));
+    letter-spacing: var(--ui-letter-spacing, 0px);
+    font-weight: 600;
+  }
+  .text-title-sm {
+    font-size: calc(12px * var(--ui-font-scale, 1));
+    line-height: calc(16px * var(--ui-font-scale, 1));
+    letter-spacing: var(--ui-letter-spacing, 0px);
+    font-weight: 600;
+  }
+  .text-body-md {
+    font-size: calc(12.5px * var(--ui-font-scale, 1));
+    line-height: calc(21px * var(--ui-font-scale, 1));
+    letter-spacing: calc(-0.12px + var(--ui-letter-spacing, 0px));
+    font-weight: 400;
+  }
+  .text-body-sm {
+    font-size: calc(12px * var(--ui-font-scale, 1));
+    line-height: calc(17px * var(--ui-font-scale, 1));
+    letter-spacing: var(--ui-letter-spacing, 0px);
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: calc(12px * var(--ui-font-scale, 1));
+    line-height: calc(17px * var(--ui-font-scale, 1));
+    letter-spacing: var(--ui-letter-spacing, 0px);
+    font-weight: 500;
+  }
+  .text-label-md {
+    font-size: calc(11px * var(--ui-font-scale, 1));
+    line-height: calc(15px * var(--ui-font-scale, 1));
+    letter-spacing: var(--ui-letter-spacing, 0px);
+    font-weight: 600;
+  }
+  .text-label-sm {
+    font-size: calc(11px * var(--ui-font-scale, 1));
+    line-height: calc(15px * var(--ui-font-scale, 1));
+    letter-spacing: var(--ui-letter-spacing, 0px);
+    font-weight: 400;
+  }
+  .text-mono-md {
+    font-size: calc(11.5px * var(--ui-font-scale, 1));
+    line-height: calc(16px * var(--ui-font-scale, 1));
+    letter-spacing: var(--ui-letter-spacing, 0px);
+    font-weight: 400;
+  }
+  .text-mono-sm {
+    font-size: calc(10.5px * var(--ui-font-scale, 1));
+    line-height: calc(14px * var(--ui-font-scale, 1));
+    letter-spacing: calc(0.6px + var(--ui-letter-spacing, 0px));
+    font-weight: 500;
+  }
+  .text-mono-xs {
+    font-size: calc(10px * var(--ui-font-scale, 1));
+    line-height: calc(13px * var(--ui-font-scale, 1));
+    letter-spacing: calc(1.1px + var(--ui-letter-spacing, 0px));
+    font-weight: 500;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* 图标风格切换：锐利 (Sharp) 与 柔和 (Soft / Rounded) */
+html[data-icon-style="sharp"] .material-symbols-outlined:not([data-icon-preview]) {
+  font-family: "Material Symbols Sharp", "Material Symbols Outlined" !important;
+  font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24;
+}
+html[data-icon-style="sharp"] .icon-box {
+  border-radius: 2px !important;
+}
+
+html[data-icon-style="soft"] .material-symbols-outlined:not([data-icon-preview]) {
+  font-family: "Material Symbols Rounded", "Material Symbols Outlined" !important;
+  font-variation-settings: "FILL" 1, "wght" 350, "GRAD" 0, "opsz" 24;
+}
+html[data-icon-style="soft"] .icon-box {
+  border-radius: 9999px !important;
+}
+
+.obsidian-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, var(--obsidian-grid-opacity, 0.055)) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, var(--obsidian-grid-opacity, 0.055)) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* WYSIWYG 所见即所得点选与精确元素选中态 */
+[data-ui-inspecting="true"] [data-ui-id] {
+  cursor: crosshair !important;
+}
+[data-ui-inspecting="true"] [data-ui-id] * {
+  cursor: crosshair !important;
+}
+[data-ui-el-hover="true"] {
+  outline: 1.5px dashed #12a35f !important;
+  outline-offset: 2px;
+}
+[data-ui-selected="true"],
+[data-ui-el-active="true"] {
+  outline: 2px solid #12a35f !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(18, 163, 95, 0.16);
+}
+
+/* 模块拖拽布局视觉指示 */
+[data-dnd-dragging="true"] {
+  box-shadow: 0 18px 38px -10px rgba(17, 19, 18, 0.28) !important;
+  outline: 2px solid #12a35f !important;
+  opacity: 0.94 !important;
+}
+[data-dnd-drop="before"]::before,
+[data-dnd-drop="after"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 2px;
+  height: 3px;
+  border-radius: 9999px;
+  background-color: #12a35f;
+  box-shadow: 0 0 10px rgba(18, 163, 95, 0.65);
+  pointer-events: none;
+  z-index: 35;
+}
+[data-dnd-drop="before"]::before {
+  top: -2px;
+}
+[data-dnd-drop="after"]::after {
+  bottom: -2px;
+}
+
+/* =========================================================
+   毛玻璃主题 (Frosted Glass Theme)
+   ========================================================= */
+html[data-theme-glass="true"],
+html[data-theme-glass="true"] body {
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(18, 163, 95, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 88% 22%, rgba(56, 189, 248, 0.18) 0%, transparent 46%),
+    radial-gradient(circle at 46% 78%, rgba(167, 243, 208, 0.22) 0%, transparent 52%),
+    linear-gradient(155deg, #e7eef2 0%, #eff4f1 52%, #e6ecf2 100%);
+  background-attachment: fixed;
+}
+
+#app-shell[data-theme-glass="true"] {
+  background-color: transparent !important;
+}
+
+[data-theme-glass="true"] .bg-card,
+[data-theme-glass="true"] header[data-ui-id="header"],
+[data-theme-glass="true"] #subpage-sheet {
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow:
+    0 10px 30px -12px rgba(17, 24, 22, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+[data-theme-glass="true"] .bg-obsidian-dark {
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  box-shadow:
+    0 16px 36px -14px rgba(12, 20, 18, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+[data-theme-glass="true"] .bg-surface-subtle {
+  background-color: rgba(255, 255, 255, 0.44);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+[data-theme-glass="true"] .input-field {
+  background-color: rgba(255, 255, 255, 0.56);
+}
+[data-theme-glass="true"] .input-field:focus {
+  background-color: rgba(255, 255, 255, 0.88);
+}
+
+/* 编辑器定制滑动条 */
+.ui-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(17, 19, 18, 0.12);
+  outline: none;
+  cursor: pointer;
+}
+.ui-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #111312;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.26);
+  transition: transform 120ms ease-out, background-color 120ms ease-out;
+}
+.ui-range:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+  background: #12a35f;
+}
+.ui-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #111312;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.26);
+}
+
+/* =========================================================
+   完整动画链路：入场 (Entrance) · 过渡 (Transition)
+                交互 (Interaction) · 反馈 (Feedback)
+   ========================================================= */
+
+/* 1. 入场 Keyframes */
+@keyframes obsFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes obsSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes obsScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes obsPanelExpand {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes obsRowIn {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes obsBarGrow {
+  from {
+    transform: scaleX(0.15);
+    transform-origin: left center;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+/* 2. 过渡 & 实时态 Keyframes */
+@keyframes obsShimmer {
+  0% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes obsDotPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(18, 163, 95, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(18, 163, 95, 0);
+  }
+}
+
+@keyframes obsScanBeam {
+  0% {
+    transform: translateY(-14px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(14px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-14px);
+    opacity: 0.35;
+  }
+}
+
+@keyframes obsSkeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes obsSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 3. 反馈 Keyframes */
+@keyframes obsShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes obsPopFeedback {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes obsTxHighlight {
+  0% {
+    background-color: rgba(18, 163, 95, 0.14);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes obsSweepFlash {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+/* 双向平滑折叠面板 */
+.collapse-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    grid-template-rows 220ms var(--ease-spring),
+    opacity 170ms ease-out;
+}
+.collapse-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+}
+.collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+  visibility: hidden;
+  transition: visibility 220ms;
+}
+.collapse-grid[data-open="true"] .collapse-inner {
+  visibility: visible;
+  transition: visibility 0s;
+}
+
+/* 入场动画类 */
+.anim-header {
+  animation: obsSlideDown 220ms var(--ease-obsidian) both;
+}
+.anim-enter {
+  animation: obsFadeUp 240ms var(--ease-obsidian) both;
+}
+.anim-scale-in {
+  animation: obsScaleIn 220ms var(--ease-spring) both;
+}
+.anim-panel-expand {
+  animation: obsPanelExpand 200ms var(--ease-spring) both;
+}
+.anim-row-in {
+  animation: obsRowIn 220ms var(--ease-obsidian) both;
+}
+.anim-bar-grow {
+  animation: obsBarGrow 380ms var(--ease-spring) 80ms both;
+}
+
+.anim-delay-1 { animation-delay: 20ms; }
+.anim-delay-2 { animation-delay: 40ms; }
+.anim-delay-3 { animation-delay: 60ms; }
+.anim-delay-4 { animation-delay: 80ms; }
+.anim-delay-5 { animation-delay: 100ms; }
+.anim-delay-6 { animation-delay: 120ms; }
+.anim-delay-7 { animation-delay: 140ms; }
+.anim-delay-8 { animation-delay: 160ms; }
+
+/* 过渡与状态类 */
+.anim-loading {
+  animation: obsShimmer 900ms ease-in-out infinite;
+}
+.anim-dot-live {
+  animation: obsDotPulse 2.2s ease-in-out infinite;
+}
+.anim-scan-beam {
+  animation: obsScanBeam 1.6s ease-in-out infinite;
+}
+.anim-spin-smooth {
+  animation: obsSpin 750ms linear infinite;
+}
+.anim-skeleton {
+  background: linear-gradient(90deg, #f0f0ee 25%, #e5e5e1 50%, #f0f0ee 75%);
+  background-size: 200% 100%;
+  animation: obsSkeletonShimmer 1.3s ease-in-out infinite;
+}
+.anim-skeleton-dark {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 25%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.08) 75%
+  );
+  background-size: 200% 100%;
+  animation: obsSkeletonShimmer 1.3s ease-in-out infinite;
+}
+.trans-state {
+  transition:
+    color 150ms ease-out,
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    box-shadow 180ms ease-out,
+    opacity 180ms ease-out,
+    transform 180ms var(--ease-obsidian);
+}
+
+/* 交互触控与焦点类 */
+.pressable {
+  transition:
+    transform 110ms ease-out,
+    border-color 150ms ease-out,
+    background-color 150ms ease-out,
+    color 150ms ease-out,
+    box-shadow 150ms ease-out,
+    opacity 150ms ease-out;
+}
+.pressable:active:not(:disabled) {
+  transform: scale(0.975);
+}
+.pressable:focus-visible {
+  outline: 2px solid var(--color-obsidian-dark, #111312);
+  outline-offset: 2px;
+}
+
+.pressable-card {
+  transition:
+    transform 140ms var(--ease-obsidian),
+    border-color 150ms ease-out,
+    background-color 150ms ease-out,
+    box-shadow 180ms ease-out;
+}
+.pressable-card:hover {
+  transform: translateY(-1px);
+}
+.pressable-card:active {
+  transform: scale(0.985);
+}
+.pressable-card:focus-visible {
+  outline: 2px solid var(--color-live-dot, #12a35f);
+  outline-offset: 2px;
+}
+
+.pressable-row {
+  transition:
+    transform 120ms ease-out,
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+.pressable-row:hover {
+  background-color: rgba(246, 246, 244, 0.75);
+}
+.pressable-row:active {
+  transform: scale(0.99);
+}
+.pressable-row:focus-visible {
+  outline: 2px solid var(--color-obsidian-dark, #111312);
+  outline-offset: -2px;
+}
+
+.input-field {
+  transition:
+    border-color 150ms ease-out,
+    background-color 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+.input-field:focus {
+  border-color: var(--color-obsidian-dark, #111312);
+  background-color: var(--color-card, #ffffff);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-obsidian-dark, #111312) 10%, transparent);
+  outline: none;
+}
+
+/* 反馈动画类 */
+.anim-shake {
+  animation: obsShake 280ms var(--ease-obsidian) both;
+}
+.anim-pop-feedback {
+  animation: obsPopFeedback 240ms var(--ease-spring) both;
+}
+.anim-row-exit {
+  opacity: 0 !important;
+  transform: translateX(12px) scale(0.97) !important;
+  transition:
+    opacity 180ms ease-out,
+    transform 180ms var(--ease-obsidian) !important;
+  pointer-events: none;
+}
+.anim-tx-highlight {
+  animation: obsTxHighlight 950ms ease-out both;
+}
+.anim-sweep-flash {
+  animation: obsSweepFlash 700ms var(--ease-obsidian) both;
+}
+
+/* 4. 上下滚动动画链路 (Scroll Choreography & Reveal) */
+header[data-ui-id="header"] {
+  transition:
+    background-color 180ms ease-out,
+    box-shadow 220ms var(--ease-obsidian),
+    border-color 180ms ease-out,
+    backdrop-filter 220ms ease-out;
+}
+header[data-ui-id="header"][data-scrolled="true"] {
+  box-shadow: 0 10px 26px -14px rgba(17, 19, 18, 0.16);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+[data-scroll-reveal] {
+  transition:
+    opacity 240ms var(--ease-obsidian),
+    transform 260ms var(--ease-spring);
+  will-change: transform, opacity;
+}
+[data-scroll-reveal][data-scroll-state="below"] {
+  opacity: 0.72;
+  transform: translate3d(0, 12px, 0) scale(0.992);
+}
+[data-scroll-reveal][data-scroll-state="above"] {
+  opacity: 0.78;
+  transform: translate3d(0, -10px, 0) scale(0.994);
+}
+[data-scroll-reveal][data-scroll-state="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-scroll-reveal="row"][data-scroll-state="below"] {
+  opacity: 0.76;
+  transform: translate3d(0, 8px, 0);
+}
+[data-scroll-reveal="row"][data-scroll-state="above"] {
+  opacity: 0.82;
+  transform: translate3d(0, -7px, 0);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+  .anim-header,
+  .anim-enter,
+  .anim-scale-in,
+  .anim-panel-expand,
+  .anim-row-in,
+  .anim-bar-grow,
+  .anim-loading,
+  .anim-dot-live,
+  .anim-scan-beam,
+  .anim-spin-smooth,
+  .anim-skeleton,
+  .anim-skeleton-dark,
+  .anim-shake,
+  .anim-pop-feedback,
+  .anim-tx-highlight,
+  .anim-sweep-flash {
+    animation: none !important;
+  }
+  .collapse-grid,
+  .pressable,
+  .pressable-card,
+  .pressable-row,
+  .trans-state,
+  .input-field,
+  [data-scroll-reveal] {
+    transition-duration: 0.01ms !important;
+  }
+  [data-scroll-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .pressable:active,
+  .pressable-card:hover,
+  .pressable-card:active,
+  .pressable-row:active {
+    transform: none !important;
+  }
+}
