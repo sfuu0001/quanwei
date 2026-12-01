@@ -98,15 +98,15 @@ export function parseCurrentRoute(customUrl?: string): AppRouteLocation {
   let role: AppNavRole = 'customer';
   let merchantTab: string | undefined = queryParams.get('merchantTab') || queryParams.get('mTab') || undefined;
 
-  if (effectivePath.startsWith('/merchant') || effectivePath === '/admin' || queryParams.get('role') === 'merchant') {
+  if (effectivePath.startsWith('/merchant') || effectivePath.startsWith('/app/merchant') || effectivePath === '/admin' || queryParams.get('role') === 'merchant') {
     role = 'merchant';
     const subParts = effectivePath.replace(/^\/merchant\/?/, '').split('/');
     if (subParts[0] && !merchantTab) {
       merchantTab = subParts[0];
     }
-  } else if (effectivePath.startsWith('/rider') || queryParams.get('role') === 'rider') {
+  } else if (effectivePath.startsWith('/rider') || effectivePath.startsWith('/app/rider') || queryParams.get('role') === 'rider') {
     role = 'rider';
-  } else if (effectivePath.startsWith('/platform') || queryParams.get('role') === 'platform') {
+  } else if (effectivePath.startsWith('/platform') || effectivePath.startsWith('/app/platform') || queryParams.get('role') === 'platform') {
     role = 'platform';
   } else if (queryParams.get('role') === 'customer') {
     role = 'customer';
