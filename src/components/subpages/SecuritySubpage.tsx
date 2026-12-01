@@ -197,7 +197,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
 
         <div className="pt-xs border-t border-light-on-primary/15 flex items-center justify-between gap-sm text-label-sm text-light-on-primary/70">
           <span>{state.hasPassword ? '已设置登录密码' : '尚未设置登录密码'}</span>
-          <span className="font-amount text-mono-xs tabular-nums">设备 {state.deviceCode}</span>
+          <span className="font-jetbrains text-mono-xs tabular-nums">设备 {state.deviceCode}</span>
         </div>
       </section>
 

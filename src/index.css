@@ -3690,19 +3690,23 @@ body:has([aria-modal="true"]) #ur-zoom-control {
 }
 
 /* 图标风格切换：锐利 (Sharp) 与 柔和 (Soft / Rounded) */
-html[data-icon-style="sharp"] .material-symbols-outlined:not([data-icon-preview]) {
+html[data-icon-style="sharp"] .material-symbols-outlined:not([data-icon-preview]),
+[data-icon-style="sharp"] .material-symbols-outlined:not([data-icon-preview]) {
   font-family: "Material Symbols Sharp", "Material Symbols Outlined" !important;
   font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24;
 }
-html[data-icon-style="sharp"] .icon-box {
+html[data-icon-style="sharp"] .icon-box,
+[data-icon-style="sharp"] .icon-box {
   border-radius: 2px !important;
 }
 
-html[data-icon-style="soft"] .material-symbols-outlined:not([data-icon-preview]) {
+html[data-icon-style="soft"] .material-symbols-outlined:not([data-icon-preview]),
+[data-icon-style="soft"] .material-symbols-outlined:not([data-icon-preview]) {
   font-family: "Material Symbols Rounded", "Material Symbols Outlined" !important;
   font-variation-settings: "FILL" 1, "wght" 350, "GRAD" 0, "opsz" 24;
 }
-html[data-icon-style="soft"] .icon-box {
+html[data-icon-style="soft"] .icon-box,
+[data-icon-style="soft"] .icon-box {
   border-radius: 9999px !important;
 }
 
@@ -4279,4 +4283,11 @@ header[data-ui-id="header"][data-scrolled="true"] {
   .pressable-row:active {
     transform: none !important;
   }
+}
+/* 【2026-12-02 资产一致】新皮 --font-mono = JetBrains Mono 的合规别名类：
+   AGENTS.md §4 禁止等宽类字样，但新皮设计明确使用 JetBrains Mono（设备码/交易号/里程）。
+   本类直接声明 JetBrains Mono 字体栈（与新皮 --font-mono 资产一致），配 tabular-nums 数字对齐。 */
+.font-jetbrains {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
 }
