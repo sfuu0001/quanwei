@@ -93,7 +93,11 @@ const header = `/* =============================================================
 
 const out = header + body.join('\n');
 
-fs.writeFileSync(path.join(DIR, 'fonts.css'), out);
+/* 2026-12-01 子路径部署修复：@font-face 的 src 写死根路径 /fonts/，
+   在 /app/ 子路径部署下字体请求 404（字体文件实际随部署在 <base>/fonts/），
+   font-display:swap 永久停留在系统 fallback —— 手机端金额显示系统黑体的根因。
+   改相对路径 url(./)，根 / 与 /app/ 双部署通吃。 */
+fs.writeFileSync(path.join(DIR, 'fonts.css'), out.replaceAll('url(/fonts/', 'url(./'));
 
 const checks = [
   ['字节', String(Buffer.byteLength(out))],
