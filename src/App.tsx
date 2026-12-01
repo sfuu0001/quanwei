@@ -1172,6 +1172,17 @@ function MainAppContent() {
     }
   };
 
+  /* 【2026-12-01 门面引流】?truck=truck-xx → 以该车打开点餐视图：
+     门面（urbradar.com/）选车选模式后跳转至此，按车索引数据（菜单/沽清/分类随车）。 */
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const tid = q.get('truck');
+    if (!tid || tid === truck.id) return;
+    const cfg = getAllTruckConfigs().find((t) => t.id === tid);
+    if (cfg) handleChangeTruck(tid);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const deliveryEvaluation = useMemo(() => {
     const activeTruck = getActiveTruckConfig();
     return evaluateDeliveryRange(activeTruck, deliveryAddress, diningMode);
