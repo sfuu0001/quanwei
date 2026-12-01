@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>运营总控 · 视觉效果预览</title>
+<style>
+  html, body { height: 100%; margin: 0; background: #F4F4F2;
+    font: 13px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #111; }
+  #bar { height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 14px;
+    background: #111; color: #fff; font-size: 11.5px; letter-spacing: .03em; }
+  #bar b { font-weight: 700; }
+  #dot { width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; flex: none; }
+  #dot.ok { background: #10b981; }
+  #bar .hint { color: rgba(255,255,255,.55); font-size: 10.5px; }
+  #bar button { margin-left: auto; height: 24px; padding: 0 10px; border-radius: 3px;
+    border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff;
+    font-size: 11px; cursor: pointer; }
+  #bar button:hover { background: rgba(255,255,255,.12); }
+  #frame { width: 100%; height: calc(100% - 40px); border: 0; display: block; background: #F4F4F2; }
+</style>
+</head>
+<body>
+  <div id="bar">
+    <span id="dot"></span>
+    <span>预览 · <b>运营总控</b></span>
+    <span class="hint">已注入演示数据：今日 22 单 / 昨日 12 单 / 9 张台位 / 4 类退款原因</span>
+    <span class="hint">｜dev 环境下"数据通道异常"顶条属正常（跨域请求线上库被拦）</span>
+    <button id="again">重新注入并刷新</button>
+  </div>
+  <iframe id="frame" src="about:blank"></iframe>
+  <script>
+    (function () {
+      var SESSION = {
+        isLoggedIn: true, phone: '13800000000', staffId: 'staff-01', staffNo: 'M001',
+        name: '本地演示店长', role: 'manager', roleTitle: '店长',
+        permissions: ['staff:manage_members','contingency:view','contingency:rollback','pos:checkout',
+          'loss:record','menu:status_toggle','menu:price_edit','supply:order',
+          'orders:view','orders:operate','tables:view','tables:operate','report:view'],
+        loginAt: Date.now()
+      };
+
+      var pads = function (n) { return String(n).padStart(2, '0'); };
+      var now = new Date();
+      var DAY = 86400000;
+
+      var DISHES = [
+        '黑松露墨汁手工玉棋', '火山岩黑熔岩蛋糕', '炭烤和牛串', '秘制酱烤五花',
+        '松茸菌菇汤', '冰镇青梅气泡饮', '炙烤三文鱼腹', '手工芝士焗虾'
+      ];
+      var PAY = ['wechat', 'alipay', 'cash', 'card'];
+      var REFUND = ['配送超时', '菜品与描述不符', '顾客临时取消', '缺货无法出餐'];
+
+      function order(idx, minAgo, status, channel, amount, tableCode, base, extra) {
+        var t = new Date(base.getTime() - minAgo * 60000);
+        var nm = DISHES[idx % DISHES.length];
+        var nm2 = DISHES[(idx * 3 + 1) % DISHES.length];
+        var o = {
+          id: 'demo-' + idx + '-' + (base === now ? 'T' : 'Y'),
+          orderNo: (base === now ? 'UR-' : 'UR-Y') + (channel === 'delivery' ? 'DEL-' : channel === 'pickup' ? 'TAK-' : 'DIN-') + (9000 + idx),
+          status: status,
+          statusText: status,
+          channel: channel,
+          channelType: channel,
+          orderType: channel === 'delivery' ? 'delivery' : channel === 'pickup' ? 'pickup' : 'dine_in',
+          totalAmount: amount,
+          merchantNetPayout: amount,
+          paymentMethod: PAY[idx % PAY.length],
+          paymentSettlement: 'online_paid',
+          createdTime: pads(t.getHours()) + ':' + pads(t.getMinutes()) + ':' + pads(t.getSeconds()),
+          updatedAt: t.toISOString(),
+          tableCode: tableCode,
+          customerName: '顾客' + (100 + idx),
+          phone: '139' + String(10000000 + idx * 137).slice(0, 8),
+          items: [
+            { name: nm, quantity: 1 + (idx % 3), price: 88, options: '' },
+            { name: nm2, quantity: 1, price: 56, options: '' }
+          ]
+        };
+        if (extra) for (var k in extra) o[k] = extra[k];
+        return o;
+      }
+
+      function buildOrders() {
+        var list = [];
+        var i = 0;
+        // 今日在制
+        list.push(order(i++, 18, 'cooking', 'dine_in', 248, 'A03', now));
+        list.push(order(i++, 42, 'cooking', 'dine_in', 168, 'B02', now));
+        list.push(order(i++, 8, 'pending', 'pickup', 88, null, now));
+        list.push(order(i++, 55, 'waiting_pickup', 'delivery', 128, null, now));
+        list.push(order(i++, 70, 'delivering', 'delivery', 96, null, now));
+        list.push(order(i++, 26, 'cooking', 'dine_in', 316, 'C01', now));
+        // 今日已完成（撑起营收曲线与出餐时长）
+        var done = [35, 62, 95, 120, 150, 180, 210, 240, 285, 330, 380, 430];
+        for (var d = 0; d < done.length; d++) {
+          list.push(order(i++, done[d], 'completed', d % 3 === 0 ? 'pickup' : d % 3 === 1 ? 'dine_in' : 'delivery',
+            76 + d * 22, d % 3 === 1 ? 'A0' + (d + 1) : null, now));
+        }
+        // 退款/取消（B5 用）
+        list.push(order(i++, 40, 'refund_pending', 'delivery', 132, null, now, { refundReason: REFUND[0], refundStatus: 'pending' }));
+        list.push(order(i++, 200, 'refunded', 'dine_in', 152, 'A01', now, { refundReason: REFUND[1], refundStatus: 'approved' }));
+        list.push(order(i++, 260, 'refunded', 'delivery', 88, null, now, { refundReason: REFUND[0], refundStatus: 'approved' }));
+        list.push(order(i++, 300, 'cancelled', 'pickup', 64, null, now, { refundReason: REFUND[2] }));
+        list.push(order(i++, 340, 'refunded', 'dine_in', 96, 'B01', now, { refundReason: REFUND[3], refundStatus: 'approved' }));
+        // 昨日同时段（A2 虚线）
+        var yList = [20, 55, 90, 130, 170, 205, 245, 290, 330, 375, 420, 460];
+        for (var y = 0; y < yList.length; y++) {
+          list.push(order(i++, yList[y], 'completed', y % 3 === 0 ? 'dine_in' : y % 3 === 1 ? 'delivery' : 'pickup',
+            70 + y * 18, y % 3 === 0 ? 'A0' + ((y % 4) + 1) : null,
+            new Date(now.getTime() - DAY)));
+        }
+        return list;
+      }
+
+      function buildTables() {
+        return [
+          { id: 't1', code: 'A01', zone: 'main', status: 'dining', seats: 4, elapsedMinutes: 42, zoneLabel: '散座' },
+          { id: 't2', code: 'A02', zone: 'main', status: 'dining', seats: 4, elapsedMinutes: 18, zoneLabel: '散座' },
+          { id: 't3', code: 'A03', zone: 'main', status: 'dining', seats: 2, elapsedMinutes: 96, zoneLabel: '散座' },
+          { id: 't4', code: 'A04', zone: 'main', status: 'reserved', seats: 4, elapsedMinutes: 0, zoneLabel: '散座' },
+          { id: 't5', code: 'B01', zone: 'booth', status: 'idle', seats: 6, elapsedMinutes: 0, zoneLabel: '卡座' },
+          { id: 't6', code: 'B02', zone: 'booth', status: 'dining', seats: 6, elapsedMinutes: 118, zoneLabel: '卡座' },
+          { id: 't7', code: 'B03', zone: 'booth', status: 'cleaning', seats: 6, elapsedMinutes: 0, zoneLabel: '卡座' },
+          { id: 't8', code: 'C01', zone: 'outdoor', status: 'dining', seats: 4, elapsedMinutes: 34, zoneLabel: '外摆' },
+          { id: 't9', code: 'C02', zone: 'outdoor', status: 'idle', seats: 4, elapsedMinutes: 0, zoneLabel: '外摆' }
+        ];
+      }
+
+      function seed() {
+        localStorage.setItem('obsidian_merchant_auth', JSON.stringify(SESSION));
+        localStorage.setItem('obsidian_merchant_active_tab', JSON.stringify('operations_deck'));
+        localStorage.setItem('obsidian_truck_orders', JSON.stringify(buildOrders()));
+        localStorage.setItem('obsidian_dining_tables', JSON.stringify(buildTables()));
+        // 清掉上次预览留下的偏好与关闭记录，保证每次都是同一套视觉
+        localStorage.removeItem('obsidian_ops_layout_v1');
+        localStorage.removeItem('obsidian_ops_close_v1');
+        localStorage.setItem('obsidian_revenue_target_daily', '6000');
+      }
+
+      var frame = document.getElementById('frame');
+      var dot = document.getElementById('dot');
+
+      seed();
+      frame.src = '/?role=merchant';
+      frame.onload = function () {
+        // iframe 同源，localStorage 共享；首帧可能被 App 初始化覆盖，再补一次
+        seed();
+        dot.className = 'ok';
+      };
+
+      document.getElementById('again').addEventListener('click', function () {
+        seed();
+        frame.contentWindow.location.reload();
+      });
+    })();
+  </script>
+</body>
+</html>

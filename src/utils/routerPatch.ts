@@ -17,7 +17,7 @@ import { safeGetStorage } from './safeStorage';
 import { IS_EMBED_CUSTOMER } from './embedMode';
 
 export type AppNavRole = 'customer' | 'merchant' | 'rider' | 'platform';
-export type AppNavTab = 'landing' | 'home' | 'menu' | 'cart' | 'checkout' | 'tracking' | 'orders' | 'profile' | 'coupons' | 'vip' | 'scan' | 'order_messages';
+export type AppNavTab = 'home' | 'menu' | 'cart' | 'checkout' | 'tracking' | 'orders' | 'profile' | 'coupons' | 'vip' | 'scan' | 'order_messages';
 
 export interface AppRouteLocation {
   role: AppNavRole;
@@ -139,7 +139,7 @@ export function parseCurrentRoute(customUrl?: string): AppRouteLocation {
     }
   } else if (effectivePath.startsWith('/landing')) {
     /* 独立入口页显式深链（与默认首屏区分：显式 tab 不被默认 home 覆盖） */
-    tab = 'landing';
+    tab = 'home';
     tabExplicit = true;
   } else if (effectivePath.startsWith('/tracking')) {
     tab = 'tracking';
@@ -183,7 +183,7 @@ export function parseCurrentRoute(customUrl?: string): AppRouteLocation {
 
   // 查询参数覆盖
   const paramTab = queryParams.get('tab');
-  if (paramTab && ['landing', 'home', 'menu', 'cart', 'checkout', 'tracking', 'orders', 'profile', 'coupons', 'vip', 'scan'].includes(paramTab)) {
+  if (paramTab && ['home', 'menu', 'cart', 'checkout', 'tracking', 'orders', 'profile', 'coupons', 'vip', 'scan'].includes(paramTab)) {
     tab = paramTab as AppNavTab;
     tabExplicit = true;
   }

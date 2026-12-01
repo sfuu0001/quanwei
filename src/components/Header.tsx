@@ -120,7 +120,6 @@ interface HeaderProps {
   diningMode: DiningMode;
   onDiningModeChange: (mode: DiningMode) => void;
   /** 【2026-11-29 模式切换统一走入口页】下拉选完模式后跳转入口页首屏 */
-  onGoLanding?: () => void;
   deliveryAddress: string;
   onChangeAddress: () => void;
   currentRole: UserRole;
@@ -172,7 +171,6 @@ export const Header: React.FC<HeaderProps> = ({
   isVIPActive,
   diningMode,
   onDiningModeChange,
-  onGoLanding,
   deliveryAddress,
   onChangeAddress,
   activeNavTab = 'home',
@@ -307,7 +305,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center gap-1 sm:gap-1.5 min-w-0 flex-1">
           {/* 【2026-11-29 下拉式模式选择器】触发条只显示当前模式；点开下拉选其它端。
               商家关闭的端不在下拉中显示（diningModeItems 已过滤）。
-              选择后统一跳转入口页首屏（onGoLanding），模式切换确认统一在入口页完成。 */}
+              切换后进入点餐界面。 */}
           <motion.div
             initial={{ opacity: 0, y: -10, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -349,8 +347,6 @@ export const Header: React.FC<HeaderProps> = ({
                       onClick={() => {
                         setModeDropdownOpen(false);
                         if (!isSelected) onDiningModeChange(item.mode);
-                        /* 模式切换统一走入口页首屏确认（券/CTA 在入口页） */
-                        onGoLanding?.();
                       }}
                       className={`w-full flex items-center justify-between gap-2 px-2 py-2 rounded-lg text-left cursor-pointer transition-colors ${
                         isSelected ? 'bg-[#F6F6F4]' : 'hover:bg-[#FCFCFB]'

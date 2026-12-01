@@ -31,7 +31,7 @@ import { BottomCartBar } from './BottomCartBar';
 import { safeGetStorage, safeSetStorage } from '../utils/safeStorage';
 import { safeVibrate } from '../utils/haptics';
 
-export type NavTabType = 'landing' | 'home' | 'menu' | 'orders' | 'tracking' | 'profile' | 'checkout' | 'coupons' | 'cart' | 'order_messages' | 'scan' | 'vip';
+export type NavTabType = 'home' | 'menu' | 'orders' | 'tracking' | 'profile' | 'checkout' | 'coupons' | 'cart' | 'order_messages' | 'scan' | 'vip';
 
 /* ============================================================================
  * 底栏动效参数（2026-11-19）

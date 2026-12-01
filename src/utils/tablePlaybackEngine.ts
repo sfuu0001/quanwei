@@ -56,7 +56,7 @@ export interface CctvSimulatorCartItem {
 
 export interface CctvSimulatorState {
   screen:
-    | 'landing'
+    | 'home'
     | 'browsing'
     | 'dish_modal'
     | 'cart_drawer'

@@ -140,7 +140,7 @@ export function buildCctvDemoRawFrames(ctx: CctvDemoScriptContext): CctvRawFrame
       isKeyframe: true,
       keyframeLabel: '扫码进店',
       touchPoint: { x: 50, y: 78, active: true, label: '点击进入菜单' },
-      screen: 'landing',
+      screen: 'home',
       categoryActive: '炭火炙烤',
       cartCount: 0,
       cartTotal: 0,

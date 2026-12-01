@@ -5,8 +5,6 @@
  * 均按 truckId 维度隔离，切换餐车后食客端排期日历与时段流转互不影响。
  * 数据形状与首屏设计稿（stitch 首屏源码）的 scheduleMonths 对齐。
  */
-import { getTruckEntryConfig } from '../utils/truckEntryConfig';
-
 export interface ScheduleMonth {
   /** 年份 */
   year: number;
@@ -163,8 +161,16 @@ export const TRUCK_SCHEDULES: Record<string, ScheduleMonth[]> = {
 
 /** 取指定餐车的排期：商家端覆盖层优先 → 静态默认 → 01 车兜底 */
 export function getTruckSchedule(truckId: string): ScheduleMonth[] {
-  /* truckEntryConfig 对本项目仅 type-only import ScheduleMonth，运行时无环 */
-  const override = getTruckEntryConfig(truckId).schedule;
+  /* 解耦自 truckEntryConfig（2026-12-01 v2 删除首屏引擎）：直接读首屏配置分桶的排期覆盖，缺省为空 */
+  let override: ScheduleMonth[] | null = null;
+  try {
+    const raw = window.localStorage.getItem('obsidian_truck_entry_config');
+    const bucket: Record<string, { schedule?: ScheduleMonth[] }> | null = raw ? JSON.parse(raw) : null;
+    const cfg = bucket && typeof bucket === 'object' ? bucket[truckId] : null;
+    override = Array.isArray(cfg?.schedule) ? (cfg?.schedule as ScheduleMonth[]) : null;
+  } catch {
+    override = null;
+  }
   if (override && override.length > 0) return override;
   return TRUCK_SCHEDULES[truckId] || TRUCK01;
 }

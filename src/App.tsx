@@ -1,8 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect, useCallback, useSyncExternalStore, lazy, Suspense } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { Header } from './components/Header';
-import { LandingPage } from './components/customer/home/LandingPage';
-import { CustomerBottomNav } from './components/customer/home/CustomerBottomNav';
 import { TruckBanner } from './components/TruckBanner';
 import { DishCard } from './components/DishCard';
 import { DishListRow } from './components/DishListRow';
@@ -1144,21 +1142,9 @@ function MainAppContent() {
     [truckConfigVersion]
   );
 
-  /* 【2026-11-29 首屏入口】切换餐车时的骨架过渡态（对齐设计稿缺失状态补全） */
-  const [homeEntryLoading, setHomeEntryLoading] = useState(false);
-  const homeEntryLoadingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => { if (homeEntryLoadingTimer.current) clearTimeout(homeEntryLoadingTimer.current); }, []);
-  const triggerHomeEntryLoading = () => {
-    setHomeEntryLoading(true);
-    if (homeEntryLoadingTimer.current) clearTimeout(homeEntryLoadingTimer.current);
-    homeEntryLoadingTimer.current = setTimeout(() => setHomeEntryLoading(false), 550);
-  };
-
 
   /** 切换当前门店：只替换当前餐车对象，不重置购物车；顾客端菜单随 truck.id 自动重过滤。 */
   const handleChangeTruck = (id: string) => {
-    // 【2026-11-29 首屏入口】切车走骨架过渡：排期/优惠按车隔离数据随之刷新
-    triggerHomeEntryLoading();
     // 【2026-11-18 多店防串】购物车是门店维度的：切店后原车菜品在该店可能不存在、
     // 或价格/沽清不同，继续沿用会造成"别的店的单按本店价结算"。这里直接清空并提示。
     if (id !== truck.id && cart.length > 0) {
@@ -1227,7 +1213,7 @@ function MainAppContent() {
     if (parsed.role === 'customer' && parsed.tabExplicit && parsed.tab) {
       return parsed.tab;
     }
-    return currentRole === 'customer' ? 'landing' : 'home';
+    return 'home';
   });
 
   // 镜像实例（CCTV 手机舱）挂载后：主动向真实客户端索要当前视口（补帧）
@@ -1287,10 +1273,10 @@ function MainAppContent() {
   const [navHistory, setNavHistory] = useState<NavTabType[]>(() => {
     const parsed = parseCurrentRoute();
     if (parsed.role === 'customer' && parsed.tabExplicit && parsed.tab && parsed.tab !== 'home') {
-      return ['landing', parsed.tab];
+      return ['home', parsed.tab];
     }
     /* 入口页作为食客端历史栈起点（与初始 tab 同步） */
-    return currentRole === 'customer' ? ['landing'] : ['home'];
+    return ['home'];
   });
 
   const navigateTo = (tab: NavTabType) => {
@@ -4854,7 +4840,7 @@ function MainAppContent() {
         <TableLinkAlertDialog showToast={(msg) => toast.info(msg)} />
 
         {/* Top Header with Dynamic Dining Mode Selector, Role Switcher Dropdown (仅在点单等主界面显示，全屏界面由各界面专属标题栏承载) */}
-        {!isFullScreenView && activeNavTab !== 'checkout' && activeNavTab !== 'landing' && (
+        {!isFullScreenView && activeNavTab !== 'checkout' && (
           <div className="shrink-0 w-full z-40">
             <Header
               cartCount={totalCartCount}
@@ -4864,7 +4850,6 @@ function MainAppContent() {
               isVIPActive={isVIPActive}
               diningMode={diningMode}
               onDiningModeChange={handleDiningModeChange}
-              onGoLanding={() => navigateTo('landing')}
               deliveryAddress={deliveryAddress}
               onChangeAddress={() => setIsAddressModalOpen(true)}
               currentRole={currentRole}
@@ -4956,34 +4941,7 @@ function MainAppContent() {
             {/* 【2026-11-29 统一入口页】独立界面：餐车切换顶栏 + Hero + 三栏模式（快速领券）
                 + 优惠轮播（按车隔离）+ 出摊排期日历（按车隔离）+ 切车骨架屏。
                 点「立即点餐」CTA 进入点餐界面（home 菜单视图）。 */}
-            {activeNavTab === 'landing' ? (
-              <LandingPage
-                truckId={truck.id}
-                truckName={truck.name}
-                locationName={truck.currentLocationName}
-                heroImage="/img/hero/landing-hero.webp?v=1"
-                businessStatus={(() => {
-                  const st = getTruckBusinessStatus(truck.id || 'truck-01');
-                  return {
-                    isOpen: st.isOpen,
-                    statusLabel: st.statusLabel,
-                    closeReason: st.closeReason,
-                    reopenTime: st.reopenTime,
-                    dineInOpen: st.dineInOpen,
-                    deliveryOpen: st.deliveryOpen,
-                    pickupOpen: st.pickupOpen
-                  };
-                })()}
-                diningMode={diningMode}
-                onDiningModeChange={handleDiningModeChange}
-                onChangeTruck={handleChangeTruck}
-                truckOptions={truckOptions}
-                loading={homeEntryLoading}
-                showToast={(msg) => toast.info(msg)}
-                onEnterMenu={() => navigateTo('home')}
-                orders={orders}
-              />
-            ) : activeNavTab === 'checkout' ? (
+            {activeNavTab === 'checkout' ? (
           <Suspense fallback={<div className="w-full min-h-[60vh]" />}>
           <CheckoutPageView
             items={cart}
@@ -5650,13 +5608,7 @@ function MainAppContent() {
       {/* 【2026-11-29 底栏换新】食客端改用 stitch 首屏设计稿的全新导航栏（点餐/消息/工单/我的），
           旧 BottomNavBar 仅保留给商家端/骑手端。购物车入口由 Header 承载，不丢功能。 */}
       {activeNavTab !== 'checkout' && !(activeNavTab === 'order_messages' && synergySubViewMode === 'chat_room') && (
-        currentRole === 'customer' ? (
-          <CustomerBottomNav
-            activeTab={activeNavTab}
-            onSelectTab={handleNavSelect}
-            unreadMessagesCount={totalUnreadMessages}
-          />
-        ) : (
+        (
         <BottomNavBar
           activeTab={activeNavTab}
           onSelectTab={handleNavSelect}
