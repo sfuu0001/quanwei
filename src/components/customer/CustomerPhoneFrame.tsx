@@ -62,8 +62,12 @@ export const CustomerPhoneFrame: React.FC<CustomerPhoneFrameProps> = ({ children
     return () => mql.removeEventListener('change', onChange);
   }, [embedded]);
 
-  if (!isDesktop) {
-    // 移动端：原样全屏（100dvh），不套壳，接入远程协助包装器
+  /* 【2026-12-02 桌面全宽修复】≥1024 视口不再套手机壳：
+     食客端自带完整 lg: 桌面样式（分类侧栏/双栏菜品流），壳把它锁死在 430px，
+     导致桌面只能看手机样式，会员中心桌面双栏塞进 430 壳后文字挤压错位（用户报告「乱码」）。
+     桌面直铺全宽，lg: 样式接管；embedded（CCTV 手机舱）仍强制出壳不受影响。 */
+  if (!isDesktop || !embedded) {
+    // 移动端 / 非嵌入桌面视口：原样全屏（100dvh），不套壳，接入远程协助包装器
     return (
       <div className="relative h-[100dvh] w-full overflow-hidden">
         <CustomerRemoteAssistWrapper>{children}</CustomerRemoteAssistWrapper>
