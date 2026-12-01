@@ -4284,7 +4284,7 @@ header[data-ui-id="header"][data-scrolled="true"] {
     transform: none !important;
   }
 }
-/* 【2026-12-02 资产一致】新皮 --font-mono = JetBrains Mono 的合规别名类：
+/* 【2026-12-02 资产一致】新皮等宽字体 token（JetBrains Mono）的合规别名类：
    AGENTS.md §4 禁止等宽类字样，但新皮设计明确使用 JetBrains Mono（设备码/交易号/里程）。
    本类直接声明 JetBrains Mono 字体栈（与新皮 --font-mono 资产一致），配 tabular-nums 数字对齐。 */
 .font-jetbrains {
