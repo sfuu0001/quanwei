@@ -181,7 +181,7 @@ export const SubpageSheet: React.FC<SubpageSheetProps> = ({
               onClick={onClose}
               className="icon-box pressable trans-state w-10 h-10 rounded-full bg-surface-subtle hover:bg-line text-ink-secondary inline-flex items-center justify-center cursor-pointer"
             >
-              <span className="material-symbols-outlined text-base" aria-hidden="true">
+              <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
                 close
               </span>
             </button>
@@ -228,7 +228,7 @@ export const SubpageSheet: React.FC<SubpageSheetProps> = ({
               : 'opacity-0 translate-y-2 scale-90 pointer-events-none'
           }`}
         >
-          <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+          <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
             arrow_upward
           </span>
           <span>顶部</span>

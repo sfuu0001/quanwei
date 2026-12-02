@@ -1939,9 +1939,11 @@ html, body, #root {
 }
 
 @media screen and (max-width: 1024px), (hover: none) and (pointer: coarse) {
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
-  textarea,
-  select {
+  /* 【2026-12-02】排除会员中心域（.member-center-scope 内输入框按新皮设计稿 11px，
+     由作用域规则接管；base 层 important 无法被后续无层规则覆盖，故在源头排除）。 */
+  input:not(.member-center-scope *):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  textarea:not(.member-center-scope *),
+  select:not(.member-center-scope *) {
     font-size: 16px !important;
   }
 }
@@ -4309,3 +4311,16 @@ header[data-ui-id="header"][data-scrolled="true"] {
 .member-center-scope .text-obsidian-dark { font-size: 16px; line-height: 24px; letter-spacing: normal; font-weight: 400; }
 .member-center-scope .text-title-sm { font-size: 12px; line-height: 16px; letter-spacing: normal; font-weight: 600; }
 .member-center-scope .text-body-sm { font-size: 11px; line-height: 16px; letter-spacing: normal; font-weight: 400; }
+
+/* 【2026-12-02 资料子页审计】原型口径：输入框 11px（input-field 全类）、小节标签 label-lg=11.5/16/500
+   —— 仅会员中心作用域；全站其它 input 的 16px 防缩放策略不受影响。 */
+.member-center-scope .input-field {
+  /* 提级压过全局 input 防缩放规则（index.css:1945 font-size:16px !important） */
+  font-size: 11px !important;
+}
+.member-center-scope .text-label-lg {
+  font-size: 11.5px;
+  line-height: 16px;
+  letter-spacing: normal;
+  font-weight: 500;
+}
