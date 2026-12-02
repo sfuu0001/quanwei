@@ -10,6 +10,7 @@
  * ==============================================================================
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { getLocalDeviceCode } from './utils/identityBinding';
 import { AccountServicesCard } from './components/AccountServicesCard';
 import { ConfirmDialog } from './components/ConfirmDialog';
 import { DraggableModuleShell } from './components/DraggableModuleShell';
@@ -100,8 +101,37 @@ const SUBPAGE_TITLES: Record<AccountKey, string> = {
   dev: '开发者调试中枢',
 };
 
-export function MemberCenterPage({ onBack }: { onBack?: () => void }) {
-  const [state, setState] = useState<MemberState>(() => loadMemberState());
+export interface MemberCenterPageProps {
+  onBack?: () => void;
+  /** 【2026-12-02 接线】现役真实身份（App userProfile 真源）——覆盖新皮自持 mock */
+  userProfile?: {
+    uid?: string;
+    nickname?: string;
+    phone?: string;
+    points?: number;
+    balance?: number;
+    membershipTier?: string;
+    isVIPActive?: boolean;
+    avatar?: string;
+  };
+}
+
+export function MemberCenterPage({ onBack, userProfile }: MemberCenterPageProps) {
+  const [state, setState] = useState<MemberState>(() => {
+    const base = loadMemberState();
+    /* 【2026-12-02 接线】现役真源优先：身份/积分/余额/设备码不再是新皮自持 mock */
+    const real = {
+      ...base,
+      isGuest: !userProfile?.uid,
+      nickname: userProfile?.nickname || base.nickname,
+      uid: userProfile?.uid || base.uid,
+      phone: userProfile?.phone || base.phone,
+      points: typeof userProfile?.points === 'number' ? userProfile.points : base.points,
+      balance: typeof userProfile?.balance === 'number' ? userProfile.balance : base.balance,
+      deviceCode: (() => { try { return getLocalDeviceCode() || base.deviceCode; } catch { return base.deviceCode; } })(),
+    };
+    return real;
+  });
   const [selectedPerk, setSelectedPerk] = useState<PerkKey | null>(null);
   const [activeSubpage, setActiveSubpage] = useState<ActiveSubpage>(null);
   const [confirmLogoutOpen, setConfirmLogoutOpen] = useState(false);

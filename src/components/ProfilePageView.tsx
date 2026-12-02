@@ -60,7 +60,19 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
       />
       {/* 换皮植入完成（2026-12-02）：新皮会员中心整段植入（通行卡/四模块卡/八子页/可视化编辑器） */}
       <div className="flex-1 min-h-0" data-testid="profile-skin-v2">
-        <MemberCenterPage onBack={onGoToMenu} />
+        <MemberCenterPage
+          onBack={onGoToMenu}
+          userProfile={{
+            uid: userProfile?.uid,
+            nickname: userProfile?.nickname,
+            phone: userProfile?.phone,
+            points: userProfile?.points,
+            balance: userProfile?.balance,
+            membershipTier: userProfile?.membershipTier,
+            isVIPActive: userProfile?.isVIPActive,
+            avatar: userProfile?.avatar,
+          }}
+        />
       </div>
     </div>
   );
