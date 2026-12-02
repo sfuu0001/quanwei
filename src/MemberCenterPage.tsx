@@ -940,7 +940,7 @@ export function MemberCenterPage({ onBack, userProfile }: MemberCenterPageProps)
         }}
         onClickCapture={handleCaptureInspect}
         style={globalStyleVars}
-        className={`min-h-screen max-w-md lg:max-w-4xl mx-auto bg-canvas flex flex-col ${
+        className={`member-center-scope min-h-screen max-w-md lg:max-w-4xl mx-auto bg-canvas flex flex-col ${
           editorOpen && !panelCollapsedToBar ? 'pb-[42vh]' : 'pb-24'
         }`}
       >

@@ -4291,3 +4291,21 @@ header[data-ui-id="header"][data-scrolled="true"] {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
+
+/* ============================================================================
+ * 【2026-12-02 穷尽审计·最终对齐】会员中心文字尺度 = 原型实测值（写死，无缩放变量）
+ * 来源：member-center.html 逐类 computed 采集（权威 1:1）。
+ * 作用域：#app-shell.member-center-scope 内生效；旧组件零影响。
+ * ============================================================================ */
+.member-center-scope .text-headline-lg { font-size: 21px; line-height: 26px; letter-spacing: -0.42px; font-weight: 700; }
+.member-center-scope .text-mono-xs { font-size: 9px; line-height: 12px; letter-spacing: 1.44px; font-weight: 500; }
+.member-center-scope .text-label-md { font-size: 10px; line-height: 14px; letter-spacing: normal; font-weight: 600; }
+.member-center-scope .text-headline-sm { font-size: 20px; line-height: 22px; letter-spacing: -0.2px; font-weight: 600; }
+.member-center-scope .text-title-md { font-size: 13px; line-height: 18px; letter-spacing: normal; font-weight: 600; }
+.member-center-scope .text-mono-sm { font-size: 9.5px; line-height: 13px; letter-spacing: 0.76px; font-weight: 500; }
+.member-center-scope .text-label-sm { font-size: 9.5px; line-height: 14px; letter-spacing: normal; font-weight: 400; }
+.member-center-scope .text-display-lg-mobile { font-size: 28px; line-height: 32px; letter-spacing: -0.5px; font-weight: 700; }
+.member-center-scope .text-mono-md { font-size: 11px; line-height: 15px; letter-spacing: normal; font-weight: 400; }
+.member-center-scope .text-obsidian-dark { font-size: 16px; line-height: 24px; letter-spacing: normal; font-weight: 400; }
+.member-center-scope .text-title-sm { font-size: 12px; line-height: 16px; letter-spacing: normal; font-weight: 600; }
+.member-center-scope .text-body-sm { font-size: 11px; line-height: 16px; letter-spacing: normal; font-weight: 400; }
