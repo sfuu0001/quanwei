@@ -11,6 +11,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getLocalDeviceCode } from './utils/identityBinding';
+import { getUserCouponRecords } from './utils/couponEngine';
 import { AccountServicesCard } from './components/AccountServicesCard';
 import { ConfirmDialog } from './components/ConfirmDialog';
 import { DraggableModuleShell } from './components/DraggableModuleShell';
@@ -129,6 +130,25 @@ export function MemberCenterPage({ onBack, userProfile }: MemberCenterPageProps)
       points: typeof userProfile?.points === 'number' ? userProfile.points : base.points,
       balance: typeof userProfile?.balance === 'number' ? userProfile.balance : base.balance,
       deviceCode: (() => { try { return getLocalDeviceCode() || base.deviceCode; } catch { return base.deviceCode; } })(),
+      /* 【2026-12-02 全部推进·券接线】现役 couponEngine 记录 → 新皮券模型（列表/状态/核销全走真实数据） */
+      coupons: (() => {
+        try {
+          const records = getUserCouponRecords();
+          if (!Array.isArray(records) || records.length === 0) return base.coupons;
+          return records.map((r) => ({
+            id: r.userCouponId || r.couponId,
+            title: r.coupon?.title || '专享礼券',
+            desc: (r.coupon as { desc?: string; condition?: string })?.desc
+              || (r.coupon as { desc?: string; condition?: string })?.condition
+              || '',
+            status: r.status === 'available' ? 'available' : 'used',
+          })) as typeof base.coupons;
+        } catch {
+          return base.coupons;
+        }
+      })(),
+      /* 【2026-12-02 全部推进·流水】现役钱包无交易流水表——不伪造，置空由 FinanceSubpage 空态承载 */
+      transactions: [] as typeof base.transactions,
     };
     return real;
   });
