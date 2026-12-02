@@ -1,7 +1,9 @@
-/* Material Symbols Outlined — 本地子集（134 图标全命中，可变轴完整保留） */
+/* Material Symbols Outlined — 【2026-12-02 全量替换】原 subset 仅 134 图标，
+   switch_account/login/logout/tune 等缺失导致 ligature 回退显示首字母。
+   现指向 Google css2 官方全量可变字体（~4MB，全图标集）。 */
 @font-face {
   font-family: 'Material Symbols Outlined';
   font-style: normal;
   font-weight: 100 700;
-  src: url(/fonts/material-symbols-outlined-subset.woff2) format('woff2');
+  src: url(/fonts/gf-kJEhBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oFsI.woff2) format('woff2');
 }

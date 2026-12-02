@@ -156,7 +156,7 @@ export const DevSubpage: React.FC<DevSubpageProps> = ({
         >
           <span
             key={offlinePopKey}
-            className={offlinePopKey > 0 ? 'anim-pop-feedback inline-block' : 'inline-block'}
+            className={`${offlinePopKey > 0 ? 'anim-pop-feedback' : ''} text-mono-xs inline-block`}
           >
             {state.devOffline ? '模拟离线' : '云端在线'}
           </span>

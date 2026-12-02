@@ -257,14 +257,14 @@ export const DeviceSubpage: React.FC<DeviceSubpageProps> = ({
                           : 'bg-surface-subtle text-ink-secondary'
                       }`}
                     >
-                      <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                      <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
                         {tier.icon}
                       </span>
                     </div>
 
                     <div className="min-w-0 flex flex-col gap-0.5">
                       <div className="flex items-center gap-xs min-w-0">
-                        <span className="text-title-sm text-ink font-semibold truncate">
+                        <span className="text-title-md text-ink font-semibold truncate">
                           {item.nickname}
                         </span>
                         {isActive && (
@@ -472,7 +472,7 @@ export const DeviceSubpage: React.FC<DeviceSubpageProps> = ({
             </div>
             <div className="bg-surface-subtle border border-line rounded-xs p-sm flex items-center justify-between gap-sm">
               <div className="min-w-0">
-                <div className="text-label-md text-ink font-semibold truncate">
+                <div className="text-title-md text-ink font-semibold truncate">
                   先锋食客 (8001) · L3 黑金
                 </div>
                 <div className="text-label-sm text-ink-secondary tabular-nums">

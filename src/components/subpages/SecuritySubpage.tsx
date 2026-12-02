@@ -425,7 +425,7 @@ export const SecuritySubpage: React.FC<SecuritySubpageProps> = ({
                 type="button"
                 disabled={savingPwd}
                 onClick={() => setPwdExpanded(false)}
-                className="pressable trans-state min-h-[40px] px-md border border-line bg-surface-subtle hover:border-obsidian-dark text-ink-secondary hover:text-ink rounded-xs text-label-md font-medium whitespace-nowrap cursor-pointer"
+                className="pressable trans-state min-h-[40px] px-md border border-line bg-surface-subtle hover:border-obsidian-dark text-ink-secondary hover:text-ink rounded-xs text-mono-xs font-medium whitespace-nowrap cursor-pointer"
               >
                 收起
               </button>

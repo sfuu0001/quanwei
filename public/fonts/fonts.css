@@ -1,6 +1,6 @@
 /* ============================================================================
    合并字体样式表（自动生成 · 请勿手改；改源文件后重跑 node scripts/gen-fonts-css.mjs）
-   生成时间：2026-12-01T16:09:18.500Z
+   生成时间：2026-12-02T04:56:31.792Z
    ----------------------------------------------------------------------------
    合并来源：fonts-main.css + fonts-customer.css + fonts-misans.css + fonts-hanken.css + fonts-symbols.css
    目的：把 5 个渲染阻塞请求压成 1 个（丢包链路上省 4 次往返）
@@ -791,11 +791,13 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Material Symbols Outlined — 本地子集（134 图标全命中，可变轴完整保留） */
+/* Material Symbols Outlined — 【2026-12-02 全量替换】原 subset 仅 134 图标，
+   switch_account/login/logout/tune 等缺失导致 ligature 回退显示首字母。
+   现指向 Google css2 官方全量可变字体（~4MB，全图标集）。 */
 @font-face {
   font-display: block;
   font-family: 'Material Symbols Outlined';
   font-style: normal;
   font-weight: 100 700;
-  src: url(./material-symbols-outlined-subset.woff2) format('woff2');
+  src: url(./gf-kJEhBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oFsI.woff2) format('woff2');
 }
