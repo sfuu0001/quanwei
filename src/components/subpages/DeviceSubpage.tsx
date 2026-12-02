@@ -170,6 +170,19 @@ export const DeviceSubpage: React.FC<DeviceSubpageProps> = ({
   return (
     <div {...getRootProps()} className="flex flex-col gap-sm rounded-md">
       <div className="anim-enter bg-obsidian-dark text-light-on-primary obsidian-grid rounded-md p-md flex flex-col gap-sm">
+        {/* 【2026-12-02 新版对齐】当前身份行（昵称 + 渠道徽章 + uid）——原型 member-center.html 顶部新增 */}
+        <div className="min-w-0">
+          <div className="flex items-center gap-xs min-w-0">
+            <span className="font-body text-title-md text-light-on-primary truncate">
+              {state.nickname || '访客食客'}
+              {state.uid && state.uid !== 'guest' ? ` (${state.uid.slice(-4)})` : ''}
+            </span>
+            <span className="trans-state font-body text-mono-xs px-xs py-0.5 rounded-full bg-card/15 text-light-on-primary border border-light-on-primary/25 whitespace-nowrap shrink-0">
+              {state.authMethod || '短信免密'}
+            </span>
+          </div>
+          <div className="text-label-sm text-light-on-primary/60 mt-0.5">{state.uid || 'guest'}</div>
+        </div>
         <div className="flex items-center justify-between">
           <span className="font-body text-mono-xs text-light-on-primary/80 uppercase">
             {getText('codeLabel', '本机识别码')}
@@ -200,7 +213,7 @@ export const DeviceSubpage: React.FC<DeviceSubpageProps> = ({
               key={copiedCode ? 'copied' : 'copy'}
               className={`inline-flex items-center gap-xs ${copiedCode ? 'anim-pop-feedback' : ''}`}
             >
-              <span className="material-symbols-outlined text-sm" aria-hidden="true">
+              <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
                 {copiedCode ? 'check' : 'content_copy'}
               </span>
               <span>{copiedCode ? '已复制' : '复制识别码'}</span>
@@ -264,7 +277,7 @@ export const DeviceSubpage: React.FC<DeviceSubpageProps> = ({
 
                     <div className="min-w-0 flex flex-col gap-0.5">
                       <div className="flex items-center gap-xs min-w-0">
-                        <span className="text-title-md text-ink font-semibold truncate">
+                        <span className="text-title-sm text-ink font-semibold truncate">
                           {item.nickname}
                         </span>
                         {isActive && (
@@ -283,7 +296,7 @@ export const DeviceSubpage: React.FC<DeviceSubpageProps> = ({
                   <div className="flex items-center gap-xs shrink-0">
                     {isActive ? (
                       <span
-                        className="material-symbols-outlined text-[18px] text-verified-green px-xs"
+                        className="material-symbols-outlined text-[24px] text-verified-green px-xs"
                         aria-label="当前活跃身份"
                       >
                         check_circle
@@ -306,7 +319,7 @@ export const DeviceSubpage: React.FC<DeviceSubpageProps> = ({
                           onClick={() => setPendingRemoveItem(item)}
                           className="pressable trans-state w-9 h-9 rounded-xs text-muted hover:text-error-toast hover:bg-error-toast/5 disabled:opacity-45 inline-flex items-center justify-center cursor-pointer"
                         >
-                          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                          <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
                             close
                           </span>
                         </button>
@@ -334,7 +347,7 @@ export const DeviceSubpage: React.FC<DeviceSubpageProps> = ({
         >
           <div className="flex items-center gap-sm min-w-0">
             <div className="icon-box w-8 h-8 rounded-xs bg-surface-subtle border border-line flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[18px] text-verified-green" aria-hidden="true">
+              <span className="material-symbols-outlined text-[24px] text-verified-green" aria-hidden="true">
                 sync_lock
               </span>
             </div>
@@ -358,7 +371,7 @@ export const DeviceSubpage: React.FC<DeviceSubpageProps> = ({
               {state.identityAligned ? '100% MATCH' : '需校验'}
             </span>
             <span
-              className={`material-symbols-outlined text-[18px] text-ink-secondary transition-transform duration-200 ease-[var(--ease-spring)] ${
+              className={`material-symbols-outlined text-[24px] text-ink-secondary transition-transform duration-200 ease-[var(--ease-spring)] ${
                 alignExpanded ? 'rotate-180' : ''
               }`}
               aria-hidden="true"
@@ -418,7 +431,7 @@ export const DeviceSubpage: React.FC<DeviceSubpageProps> = ({
         >
           <div className="flex items-center gap-sm min-w-0">
             <div className="icon-box w-8 h-8 rounded-xs bg-surface-subtle border border-line flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[18px] text-ink" aria-hidden="true">
+              <span className="material-symbols-outlined text-[24px] text-ink" aria-hidden="true">
                 history
               </span>
             </div>
@@ -436,7 +449,7 @@ export const DeviceSubpage: React.FC<DeviceSubpageProps> = ({
               云端加密备份
             </span>
             <span
-              className={`material-symbols-outlined text-[18px] text-ink-secondary transition-transform duration-200 ease-[var(--ease-spring)] ${
+              className={`material-symbols-outlined text-[24px] text-ink-secondary transition-transform duration-200 ease-[var(--ease-spring)] ${
                 recoverExpanded ? 'rotate-180' : ''
               }`}
               aria-hidden="true"
@@ -472,7 +485,7 @@ export const DeviceSubpage: React.FC<DeviceSubpageProps> = ({
             </div>
             <div className="bg-surface-subtle border border-line rounded-xs p-sm flex items-center justify-between gap-sm">
               <div className="min-w-0">
-                <div className="text-title-md text-ink font-semibold truncate">
+                <div className="text-label-md text-ink font-semibold truncate">
                   先锋食客 (8001) · L3 黑金
                 </div>
                 <div className="text-label-sm text-ink-secondary tabular-nums">
